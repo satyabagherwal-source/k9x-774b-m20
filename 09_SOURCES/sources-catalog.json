@@ -1525,8 +1525,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF",
     "sourceVersion": "hf-liquidai-lfm2.5-24b-a2b-gguf",
     "license": "Open-Source",
-    "contentHash": "bb62d335d96cce418ab20ca34c5df6660b36442dfcac438cb5534de8fe8cf352",
-    "lastHarvestedAt": "2026-12-12T17:09:01.756Z",
+    "contentHash": "4b3845f4d0c34927ed0a565cd1b5914da4f64d7bc8f6817c109e2859ae18a025",
+    "lastHarvestedAt": "2026-12-14T13:42:03.857Z",
     "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf"
   },
   "amplifthq-openmeld": {
@@ -7163,10 +7163,10 @@
     "repository": "t8y2/dbx",
     "platform": "github",
     "sourceUrl": "https://github.com/t8y2/dbx",
-    "sourceVersion": "227c92e6",
+    "sourceVersion": "b0f522a1",
     "license": "Apache-2.0",
-    "contentHash": "877ce3001166b245b41b0450a410884aa022fedc91fe89820ad03087424860c3",
-    "lastHarvestedAt": "2026-12-13T10:22:18.084Z",
+    "contentHash": "80eafe0617ebe8fe59b144db6fb82e2f0690317bb4e9f1960baeb2d99ff8e406",
+    "lastHarvestedAt": "2026-12-14T13:42:20.601Z",
     "learningId": "learn-github-t8y2-dbx"
   },
   "ouch-org-ouch": {
@@ -10423,10 +10423,10 @@
     "repository": "mrjackwills/oxker",
     "platform": "github",
     "sourceUrl": "https://github.com/mrjackwills/oxker",
-    "sourceVersion": "791342c0",
+    "sourceVersion": "3f53d31b",
     "license": "MIT",
-    "contentHash": "d6a628b46f31cd4f095fbdad0f54a0915f9443de91b7fd7e28955993a12bd022",
-    "lastHarvestedAt": "2026-10-21T03:24:17.464Z",
+    "contentHash": "3108d45666be2eb21d0d3f030cd8020e6ecfcd5c28190d9ba7bd992cc8899b65",
+    "lastHarvestedAt": "2026-12-14T13:42:07.679Z",
     "learningId": "learn-github-mrjackwills-oxker"
   },
   "hf-orcarouter-orcacyber-nano-1.0": {

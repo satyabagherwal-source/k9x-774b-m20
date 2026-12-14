@@ -18937,3 +18937,6 @@ Every entry in this ledger must capture:
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `9b33dd79` | Multi-dimensional audit evidence | 2026-12-14T12:59:20.550Z |
 | `learn-dom-d-14af18d0` | `project://hf-deepseek-ai-deepseek-v4.1-flash-1214` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings.md` | 2026-12-14T13:00:02.545Z |
 | `learn-huggingface-vllm-sr-d3` | `https://huggingface.co/vllm-sr/d3` | `hf-vllm-sr` | Multi-dimensional audit evidence | 2026-12-14T13:16:49.766Z |
+| `learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-14T13:42:03.857Z |
+| `learn-github-mrjackwills-oxker` | `https://github.com/mrjackwills/oxker` | `3f53d31b` | Multi-dimensional audit evidence | 2026-12-14T13:42:07.679Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `b0f522a1` | Multi-dimensional audit evidence | 2026-12-14T13:42:20.601Z |

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-14T13:00:07.035Z",
+  "updated_at": "2026-12-14T13:42:28.625Z",
   "stats": {
-    "total_discovered": 18199,
-    "approved_pending_harvest": 17320,
+    "total_discovered": 18204,
+    "approved_pending_harvest": 17325,
     "harvested_count": 0,
     "rejected_count": 879,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17246,
+      "COMMUNITY_AND_EXPERT": 17251,
       "OFFICIAL_DOCUMENTATION": 543,
       "STANDARDS_AND_SPECIFICATIONS": 234,
       "ENGINEERING_BLOGS": 9,
@@ -394255,6 +394255,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
         "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-098F51059DE4": {
+      "id": "SRC-098F51059DE4",
+      "url": "https://github.com/mrjackwills/oxker",
+      "title": "https://github.com/mrjackwills/oxker",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T13:42:25.178Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mrjackwills-oxker-learnings.md",
+        "fileName": "mrjackwills-oxker-learnings.md"
+      }
+    },
+    "SRC-E44C38FB7ED5": {
+      "id": "SRC-E44C38FB7ED5",
+      "url": "https://github.com/mrjackwills/oxker/pull/91",
+      "title": "https://github.com/mrjackwills/oxker/pull/91",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T13:42:25.377Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mrjackwills-oxker-learnings.md",
+        "fileName": "mrjackwills-oxker-learnings.md"
+      }
+    },
+    "SRC-91F8365EEFAB": {
+      "id": "SRC-91F8365EEFAB",
+      "url": "https://github.com/mrjackwills/oxker/releases/tag/v0.14.0",
+      "title": "https://github.com/mrjackwills/oxker/releases/tag/v0.14.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T13:42:25.570Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mrjackwills-oxker-learnings.md",
+        "fileName": "mrjackwills-oxker-learnings.md"
+      }
+    },
+    "SRC-D7E75CA24A8F": {
+      "id": "SRC-D7E75CA24A8F",
+      "url": "https://dl.dbxio.com/issue-feedback/2026/12/768af6d1-651b-40bf-9a8a-a9c42ad1cfc6/1-67bd8444-ea4f-499e-b7f7-05cf14a6e69a.png",
+      "title": "https://dl.dbxio.com/issue-feedback/2026/12/768af6d1-651b-40bf-9a8a-a9c42ad1cfc6/1-67bd8444-ea4f-499e-b7f7-05cf14a6e69a.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T13:42:28.448Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
+        "fileName": "t8y2-dbx-learnings.md"
+      }
+    },
+    "SRC-BC71BCD26E96": {
+      "id": "SRC-BC71BCD26E96",
+      "url": "https://dl.dbxio.com/issue-feedback/2026/12/768af6d1-651b-40bf-9a8a-a9c42ad1cfc6/2-8c26009a-0965-4ef2-b0ae-225b7c920ad3.png",
+      "title": "https://dl.dbxio.com/issue-feedback/2026/12/768af6d1-651b-40bf-9a8a-a9c42ad1cfc6/2-8c26009a-0965-4ef2-b0ae-225b7c920ad3.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T13:42:28.625Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
+        "fileName": "t8y2-dbx-learnings.md"
       }
     }
   }

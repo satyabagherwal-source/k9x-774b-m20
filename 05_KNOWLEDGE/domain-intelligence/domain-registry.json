@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T13:17:05.362Z",
-  "total_records": 4076,
+  "last_updated": "2026-12-14T13:42:29.547Z",
+  "total_records": 4078,
   "domains": {
     "A": {
       "total": 40,
@@ -1686,7 +1686,7 @@
       ]
     },
     "G": {
-      "total": 632,
+      "total": 634,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2319,7 +2319,9 @@
         "domain_intelligence-architecture-intelligence-microsoft-frognano-4b-2609-core-invariants",
         "domain_intelligence-architecture-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-invariant",
         "domain_intelligence-architecture-intelligence-speridlabs-iris-3b-core-invariants",
-        "domain_intelligence-architecture-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-mrjackwills-oxker-core-invariants",
+        "domain_intelligence-architecture-intelligence-mrjackwills-oxker-learnings-core-invariants"
       ]
     },
     "H": {
@@ -12117,8 +12119,8 @@
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "b884e735290c548c2af24108aebbf6df3d91e4a5ef4b44d510b052ec30ec59ed",
-      "created_at": "2026-12-13T10:22:18.977Z"
+      "content_hash": "59075779e2ffb3f2e5ee1d1e044d42abf385a3b56820f34449b39dea8716ca5f",
+      "created_at": "2026-12-14T13:42:21.454Z"
     },
     "DOM-D-218A5260": {
       "record_id": "DOM-D-218A5260",
@@ -22163,8 +22165,8 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-learnings-technical-construction-intelligence-t8y2-dbx-learnings-core-i.md",
       "repository": "t8y2-dbx-learnings",
-      "content_hash": "405fc467b03345cfeaca6203749697b6e10a9b79c853eedef353a3b939107339",
-      "created_at": "2026-12-13T10:22:27.338Z"
+      "content_hash": "e24c42bff9abeed3282a397f6b3c5a51d9882bdebc7b7525b5e8ea48d5f1c72d",
+      "created_at": "2026-12-14T13:42:29.547Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
@@ -35590,8 +35592,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM2.5-24B-A2B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm2-5-24b-a2b-gguf-research-knowledge-intelligence-liquidai-lfm2-5-.md",
       "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
-      "content_hash": "78e1b7f447d1aa94f0fd73cb15ddd2ddb7d0ff695d1171f7e09d590668533e75",
-      "created_at": "2026-12-12T17:09:02.084Z"
+      "content_hash": "8b230f8441c929c7fd84988917420f14e12106fcd27ff503584a2078e1e0afac",
+      "created_at": "2026-12-14T13:42:04.325Z"
     },
     "DOM-D-B8ECD4B4": {
       "record_id": "DOM-D-B8ECD4B4",
@@ -35641,8 +35643,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm2.5-24b-a2b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm2-5-24b-a2b-gguf-learnings-research-knowledge-intelligence-hf-liq.md",
       "repository": "hf-liquidai-lfm2.5-24b-a2b-gguf-learnings",
-      "content_hash": "1f4db0682f429441ba157e8c1aa3c9a16b384c26ee9d3dfc996bd4985f52fb72",
-      "created_at": "2026-12-12T17:09:21.589Z"
+      "content_hash": "2f7030628b7d464ea67a4a296d4bd56b23e837b5abdb445c4ffdce93d9c2b6c3",
+      "created_at": "2026-12-14T13:42:27.721Z"
     },
     "domain_intelligence-technical-construction-intelligence-pola-rs-polars-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pola-rs-polars-core-invariants",
@@ -72379,6 +72381,24 @@
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings",
       "content_hash": "23ec3c813cd9ad1c8223d0bdc4ea5869a0549aa2d48ce0addba3af864dc6ff20",
       "created_at": "2026-12-14T13:00:03.286Z"
+    },
+    "domain_intelligence-architecture-intelligence-mrjackwills-oxker-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-mrjackwills-oxker-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: mrjackwills/oxker Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mrjackwills-oxker-architecture-intelligence-mrjackwills-oxker-core-invariants.md",
+      "repository": "mrjackwills/oxker",
+      "content_hash": "4f5b5c34aaa257af8c143de42d2e9529cd45d32686a250bb036cc78bb86d76e2",
+      "created_at": "2026-12-14T13:42:08.563Z"
+    },
+    "domain_intelligence-architecture-intelligence-mrjackwills-oxker-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-mrjackwills-oxker-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: mrjackwills-oxker-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mrjackwills-oxker-learnings-architecture-intelligence-mrjackwills-oxker-learning.md",
+      "repository": "mrjackwills-oxker-learnings",
+      "content_hash": "fed5659b5984f09e37081921f136316deb6639e94f138fa2731e6877fc0a9b5d",
+      "created_at": "2026-12-14T13:42:26.518Z"
     }
   }
 }

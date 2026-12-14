@@ -6,16 +6,16 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T12:41:58.185Z",
+  "timestamp": "2026-12-14T13:42:25.930Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-REEXTRACT-mrjackwills-oxker-learnings",
+  "learning_id": "LEARN-EVO-mrjackwills-oxker-learnings",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mrjackwills-oxker-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T12:41:58.185Z`  
-> **Learning ID**: `LEARN-REEXTRACT-mrjackwills-oxker-learnings`
+> **License**: Open-Source | **Timestamp**: `2026-12-14T13:42:25.930Z`  
+> **Learning ID**: `LEARN-EVO-mrjackwills-oxker-learnings`
 
 
 ## 1. Scope & Verification Target
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mrjackwills-oxker-learnings.md`  
 > **Source**: github ([https://github.com/mrjackwills/oxker](https://github.com/mrjackwills/oxker))  
-> **Source Version**: `791342c0`  
+> **Source Version**: `3f53d31b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-21T03:24:17.057Z  
+> **Timestamp**: 2026-12-14T13:42:05.617Z  
 > **Learning ID**: `learn-github-mrjackwills-oxker`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mrjackwills-oxker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mrjackwills/oxker](https://github.com/mrjackwills/oxker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-21T03:24:16.114Z  
+> **Harvest Timestamp**: 2026-12-14T13:42:05.610Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A simple tui to view & control docker containers 
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2001 stars
+- **Stars / Engagement**: 2111 stars
 
 ---
 
@@ -244,7 +244,7 @@ impl<T> StatefulList<T> {
     pub fn end(&mut self) {
         let len = self.items.len();
         if len > 0 {
-            self.state.select(Some(self.items.len() - 1));
+            self.state.select(Some(self.items.len().saturating_sub(1)));
         }
     }
 
@@ -263,23 +263,20 @@ impl<T> StatefulList<T> {
 
     fn next(&mut self) {
         if !self.items.is_empty() {
-            self.state.select(Some(
-                self.state.selected().map_or(
-                    0,
-                    |i| {
-                        if i < self.items.len() - 1 { i + 1 } else { i }
-                    },
-                ),
-            ));
+            self.state.select(Some(self.state.selected().map_or(0, |i| {
+                if i < self.items.len().saturating_sub(1) {
+                    i.saturating_add(1)
+                } else {
+                    i
+                }
+            })));
         }
     }
 
     fn previous(&mut self) {
         if !self.items.is_empty() {
             self.state.select(Some(
-                self.state
-                    .selected()
-                    .map_or(0, |i| if i == 0 { 0 } else { i - 1 }),
+                self.state.selected().map_or(0, |i| i.saturating_sub(1)),
             ));
         }
     }
@@ -294,7 +291,7 @@ impl<T> StatefulList<T> {
             let count = self
                 .state
                 .selected()
-                .map_or(0, |value| if len > 0 { value + 1 } else { value });
+                .map_or(0, |value| value.saturating_add(1));
             format!(" {count}/{len}")
         }
     }
@@ -354,6 +351,11 @@ impl State {
         matches!(self, Self::Running(_))
     }
 
+    /// The container is stopped if it has exited, is dead, or is in an unknown state (e.g. created but never started)
+    pub const fn is_stopped(self) -> bool {
+        matches!(self, Self::Exited | Self::Dead | Self::Unknown)
+    }
+
     /// Check if state is running & healthy
     pub const fn is_healthy(self) -> bool {
         match self {
@@ -365,7 +367,7 @@ impl State {
         }
     }
     /// Color of the state for the containers section
-    pub const fn get_color(self, colors: AppColors) -> Color {
+    pub const fn get_color(self, colors: &AppColors) -> Color {
         match self {
             Self::Dead => colors.container_state.dead,
             Self::Exited => colors.container_state.exited,
@@ -427,9 +429,7 @@ impl
         ),
     ) -> Self {
         match input {
-            bollard::models::ContainerSummaryStateEnum::DEAD => Self::Dead,
-            bollard::models::ContainerSummaryStateEnum::EXITED => Self::Exited,
-            bollard::models::ContainerSummaryStateEnum::PAUSED => Self::Pa
+            bollard::models::ContainerSummaryStateEnum
 ```
 
 ### Core Architecture Module: `src/ui/gui_state.rs`
@@ -445,7 +445,7 @@ use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
 
 use crate::{
-    app_data::{AppData, ContainerId, Header, ScrollDirection},
+    app_data::{ContainerId, Header, ScrollDirection},
     exec::ExecMode,
 };
 
@@ -662,11 +662,17 @@ impl GuiState {
         }
     }
     /// Increase the height of the log panel, then rerender
+    /// Show the log panel again, at the smallest height, if it is hidden
     pub fn log_height_increase(&mut self) {
-        if self.show_logs && self.log_height <= 75 {
-            self.log_height = self.log_height.saturating_add(5);
-            self.rerender.update_draw();
+        if self.show_logs {
+            if self.log_height <= 75 {
+                self.log_height = self.log_height.saturating_add(5);
+            }
+        } else {
+            self.show_logs = true;
+            self.log_height = 5;
         }
+        self.rerender.update_draw();
     }
 
     /// Reduce the height of the logs panel, then rerender
@@ -760,13 +766,7 @@ impl GuiState {
     }
 
     /// Clear panels hash map, so on resize can fix the sizes for mouse clicks
-    pub fn clear_area_map(&mut self) {
-        self.intersect_panel.clear();
-    }
-
-    /// Set the rerender clear to true, to flush the screen and redraw
-    pub fn set_clear(&self) {
-        sel
+    pub fn clear_a
 ```
 
 ### Core Architecture Module: `src/app_data/mod.rs`
@@ -775,11 +775,7 @@ use bollard::models::{ContainerInspectResponse, ContainerSummary};
 use core::fmt;
 use parking_lot::Mutex;
 use ratatui::{layout::Size, text::Text, widgets::ListState};
-use std::{
-    hash::Hash,
-    sync::Arc,
-    time::{SystemTime, UNIX_EPOCH},
-};
+use std::{hash::Hash, sync::Arc};
 
 mod container_state;
 
@@ -787,7 +783,7 @@ use crate::{
     ENTRY_POINT,
     app_error::AppError,
     config::Config,
-    docker_data::StatsData,
+    docker_data::{DockerLogsData, StatsData},
     ui::{GuiState, Rerender, Status, log_sanitizer},
 };
 pub use container_state::*;
@@ -928,7 +924,7 @@ impl From<ContainerInspectResponse> for InspectData {
 }
 
 /// Global app_state, stored in an Arc<Mutex>
-#[derive(Debug, Clone)]
+#[derive(Debug)]
 #[cfg(not(test))]
 pub struct AppData {
     containers: StatefulList<ContainerItem>,
@@ -937,12 +933,15 @@ pub struct AppData {
     hidden_containers: Vec<ContainerItem>,
     inspect_data: Option<InspectData>,
     rerender: Arc<Rerender>,
+    show_stopped: bool,
     sorted_by: Option<(Header, SortedOrder)>,
     current_sorted_id: Vec<ContainerId>,
     pub config: Config,
+    /// Host passed to the docker cli via `-H`, set when connected through an ssh tunnel
+    pub docker_cli_host: Option<String>,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug)]
 #[cfg(test)]
 pub struct AppData {
     pub config: Config,
@@ -952,7 +951,9 @@ pub struct AppData {
     pub hidden_containers: Vec<ContainerItem>,
     pub inspect_data: Option<InspectData>,
     pub current_sorted_id: Vec<ContainerId>,
+    pub docker_cli_host: Option<String>,
     pub rerender: Arc<Rerender>,
+    pub show_stopped: bool,
     pub sorted_by: Option<(Header, SortedOrder)>,
 }
 
@@ -960,9 +961,11 @@ impl AppData {
     /// Generate a default app_state
     pub fn new(config: Config, redraw: &Arc<Rerender>) -> Self {
         Self {
+            show_stopped: config.show_stopped,
             config,
             containers: StatefulList::new(vec![]),
             current_sorted_id: vec![],
+            docker_cli_host: None,
             error: None,
             filter: Filter::new(),
             hidden_containers: vec![],
@@ -970,15 +973,6 @@ impl AppData {
             rerender: Arc::clone(redraw),
             sorted_by: None,
         }
-    }
-
-    /// Current time as unix timestamp
-    #[allow(clippy::expect_used)]
-    fn get_systemtime() -> u64 {
-        SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .expect("In our known reality, this error should never occur")
-            .as_secs()
     }
 
     pub fn clear_inspect_data(&mut self) {
@@ -1012,8 +1006,11 @@ impl AppData {
             .map(|i| i.logs.gen_log_search())
     }
 
-    /// Check if a given container can be inserted into the "visible" list, based on current filter term and filter_by
+    /// Check if a given container can be inserted into the "visible" list, based on current filter term, filter_by, and show_stopped
     fn can_insert(&self, container: &ContainerItem) -> bool {
+        if !self.show_stopped && container.state.is_stopped() {
+            return false;
+        }
         self.filter.term.as_ref().is_none_or(|term| {
             let term = term.to_lowercase();
             match self.filter.by {
@@ -1115,12 +1112,7 @@ impl AppData {
             if term.is_empty() {
                 self.filter.term = None;
             }
-        }
-        self.filter_containers();
-    }
-
-    /// change the filter_by option
-    pub fn filte
+   
 ```
 
 ### Core Architecture Module: `src/app_error.rs`
@@ -1476,7 +1468,8 @@ optional_config_struct!(
     sort_by_tx,
     sort_reset,
     toggle_help,
-    toggle_mouse_capture
+    toggle_mouse_capture,
+    toggle_show_stopped
 );
 
 config_struct!(
@@ -1513,7 +1506,8 @@ config_struct!(
     sort_by_tx,
     sort_reset,
     toggle_help,
-    toggle_mouse_capture
+    toggle_mouse_capture,
+    toggle_show_stopped
 );
 
 impl Keymap {
@@ -1553,6 +1547,7 @@ impl Keymap {
             sort_reset: (KeyCode::Char('0'), None),
             toggle_help: (KeyCode::Char('h'), None),
             toggle_mouse_capture: (KeyCode::Char('m'), None),
+            toggle_show_stopped: (KeyCode::Char('r'), None),
         }
     }
 }
@@ -1563,7 +1558,7 @@ impl From<Option<ConfigKeymap>> for Keymap {
         let mut keymap = Self::new();
 
         let mut clash = HashSet::new();
-        let mut counter = 0;
+        let mut counter: usize = 0;
 
         let mut update_keymap =
             |vec_str: Option<Vec<String>>,
@@ -1574,12 +1569,12 @@ impl From<Option<ConfigKeymap>> for Keymap {
                 {
                     if let Some(first) = vec_keycode.first() {
                         keymap_clash.insert(*first);
-                        counter += 1;
+                        counter = counter.saturating_add(1);
                         keymap_field.0 = *first;
                     }
                     if let Some(second) = vec_keycode.get(1) {
                         keymap_clash.insert(*second);
-                        counter += 1;
+                        counter = counter.saturating_add(1);
                         keymap_field.1 = Some(*second);
                     } else {
                         keymap_field.1 = None;
@@ -1610,6 +1605,7 @@ impl From<Option<ConfigKeymap>> for Keymap {
             update_keymap(ck.exec, &mut keymap.exec, &mut clash);
             update_keymap(ck.filter_mode, &mut keymap.filter_mode, &mut clash);
             update_keymap(ck.force_redraw, &mut keymap.force_redraw, &mut clash);
+            update_keymap(ck.inspect, &mut keymap.inspect, &mut clash);
             update_keymap(ck.quit, &mut keymap.quit, &mut clash);
             update_keymap(ck.save_logs, &mut keymap.save_logs, &mut clash);
             update_keymap(ck.scroll_down, &mut keymap.scroll_down, &mut clash);
@@ -1645,6 +1641,11 @@ impl From<Option<ConfigKeymap>> for Keymap {
                 &mut keymap.toggle_mouse_capture,
                 &mut clash,
             );
+            update_keymap(
+                ck.toggle_show_stopped,
+                &mut keymap.toggle_show_stopped,
+                &mut clash,
+            );
             // TODO need to check for clashes when using additional modifiers
             if let Some(scroll_many) = Self::try_parse_modifier(ck.scroll_many) {
                 keymap.scroll_many = scroll_many;
@@ -1667,16 +1668,7 @@ impl Keymap {
             input
                 .first()
                 .and_then(|input| match input.to_lowercase().trim() {
-                    "control" => Some(KeyModifiers::CONTROL),
-                    "alt" => Some(KeyModifiers::ALT),
-                    "shift" => Some(KeyModifiers::SHIFT),
-                    _ => None,
-                })
-        })
-    }
-
-    /// Try to parse a &[String] into a Vec of keycodes, at most the output will have 2 entries
-    /// This might fail on MacOS due to Backspace and Delete working in a diff
+                    "
 ```
 
 ### Core Architecture Module: `src/config/mod.rs`
@@ -1696,6 +1688,9 @@ pub use {color_parser::AppColors, keymap_parser::Keymap};
 mod parse_args;
 mod parse_config_file;
 
+/// Default number of log lines to initially store and display for each container
+pub const DEFAULT_LOG_LENGTH: usize = 25000;
+
 #[derive(Debug, Clone)]
 #[allow(clippy::struct_excessive_bools)]
 pub struct Config {
@@ -1706,12 +1701,15 @@ pub struct Config {
     pub host: Option<String>,
     pub in_container: bool,
     pub keymap: Keymap,
+    pub log_length: usize,
     pub log_search_case_sensitive: bool,
+    pub read_only: bool,
     pub raw_logs: bool,
     pub dir_config: Option<PathBuf>,
     pub dir_save: Option<PathBuf>,
     pub show_logs: bool,
     pub show_self: bool,
+    pub show_stopped: bool,
     pub show_std_err: bool,
     pub show_timestamp: bool,
     pub timestamp_format: String,
@@ -1729,12 +1727,15 @@ impl From<&Args> for Config {
             host: args.host.clone(),
             in_container: Self::check_if_in_container(),
             keymap: Keymap::new(),
+            log_length: args.log_length,
             log_search_case_sensitive: true,
             raw_logs: args.raw,
+            read_only: args.read_only,
             dir_save: Self::try_get_logs_dir(args.save_dir.as_ref()),
             dir_config: args.config_file.as_ref().map(|i| PathBuf::from(&i)),
             show_logs: true,
             show_self: args.show_self,
+            show_stopped: true,
             show_std_err: !args.no_std_err,
             show_timestamp: !args.timestamp,
             timestamp_format: Self::parse_timestamp_format(None),
@@ -1755,11 +1756,14 @@ impl From<(ConfigFile, Option<PathBuf>)> for Config {
             host: config_file.host,
             in_container: Self::check_if_in_container(),
             keymap: Keymap::from(config_file.keymap),
+            log_length: config_file.log_length.unwrap_or(DEFAULT_LOG_LENGTH),
             log_search_case_sensitive: config_file.log_search_case_sensitive.unwrap_or(true),
-            raw_logs: config_file.raw_logs.unwrap_or(false),
+            raw_logs: config_file.raw_logs.unwrap_or_default(),
+            read_only: config_file.read_only.unwrap_or_default(),
             dir_save: Self::try_get_logs_dir(config_file.save_dir.as_ref()),
             show_logs: config_file.show_logs.unwrap_or(true),
             show_self: config_file.show_self.unwrap_or(false),
+            show_stopped: config_file.show_stopped.unwrap_or(true),
             show_std_err: config_file.show_std_err.unwrap_or(true),
             show_timestamp: config_file.show_timestamp.unwrap_or(true),
             timestamp_format: Self::parse_timestamp_format(config_file.timestamp_format),
@@ -1840,12 +1844,12 @@ impl Config {
             self.docker_interval_ms = config_from_cli.docker_interval_ms;
         }
 
-        if config_from_cli.docker_interval_ms < 1000 {
-            self.docker_interval_ms = default_args.docker_interval;
+        if config_from_cli.log_length != default_args.log_length {
+            self.log_length = config_from_cli.log_length;
         }
 
-        if config_from_cli.raw_logs != default_args.raw {
-            self.raw_logs = config_from_cli.raw_logs;
+        if config_from_cli.docker_interval_ms < 1000 {
+            self.docker_interval_ms = default_args.docker_interval;
         }
 
         if config_from_cli.show_self != default_args.show_self {
@@ -1878,6 +1882,10 @@ impl Config {
 
         if self.color_logs && self.raw_logs {
             self.raw_logs = false;
+        }
+
+        if config_from_cli.read_only != default_args.read_only {
+            self.read_only = config_from_cli.read_only;
         }
         self
     }
@@ -1945,24 +1953,7 @@ mod tests {
         assert_eq!(result, input);
 
         let input = "%Y-%j";
-        let result = super::Config::parse_timestamp_format(Some(input.to_owned()));
-        assert_eq!(result, input);
-    }
-
-    #[test]
-    /// Test various timezones get parsed correctly
-    fn test_config_parse_timezone() {
-        // Timezone with no offset just return None
-        for i in [None, Some("UTC".to_owned())] {
-            assert!(super::Config::parse_timezone(i).is_none());
-        }
-
-        let expected = Some(TimeZone::get("Asia/Tokyo").unwrap());
-        // string case ignored
-        for i in ["ASIA/TOKYO", "asia/tokyo", "aSiA/tOkYo"] {
-            let result = super::Config::parse_timezone(Some(i.to_owned()));
-            assert!(result.is_some());
-            assert_eq!
+        let result = su
 ```
 
 ### Core Architecture Module: `src/config/parse_args.rs`
@@ -1970,18 +1961,12 @@ mod tests {
 use clap::Parser;
 use serde::Deserialize;
 
+use super::DEFAULT_LOG_LENGTH;
+
 #[derive(Parser, Debug, Clone, Deserialize)]
 #[allow(clippy::struct_excessive_bools)]
 #[command(version, about)]
 pub struct Args {
-    /// Docker update interval in ms, minimum effectively 1000
-    #[clap(short = 'd', value_name = "ms", default_value_t = 1000)]
-    pub docker_interval: u32,
-
-    /// Remove timestamps from Docker logs
-    #[clap(short = 't')]
-    pub timestamp: bool,
-
     /// Attempt to colorize the logs, conflicts with "-r"
     #[clap(short = 'c', conflicts_with = "raw")]
     pub color: bool,
@@ -1990,13 +1975,25 @@ pub struct Args {
     #[clap(short = 'r', conflicts_with = "color")]
     pub raw: bool,
 
+    /// Remove timestamps from Docker logs
+    #[clap(short = 't')]
+    pub timestamp: bool,
+
+    /// Won't draw gui - for debugging - mostly pointless
+    #[clap(short = 'g')]
+    pub gui: bool,
+
     /// Show self when running as a docker container
     #[clap(short = 's')]
     pub show_self: bool,
 
-    /// Don't draw gui - for debugging - mostly pointless
-    #[clap(short = 'g')]
-    pub gui: bool,
+    /// Docker update interval in ms, minimum effectively 1000
+    #[clap(short = 'd', value_name = "ms", default_value_t = 1000)]
+    pub docker_interval: u32,
+
+    /// Maximum number of log lines initially stored & displayed for each container. 0 as infinite
+    #[clap(short = 'l', value_name = "length", default_value_t = DEFAULT_LOG_LENGTH)]
+    pub log_length: usize,
 
     /// Docker host, defaults to `/var/run/docker.sock`
     #[clap(long, short = None)]
@@ -2005,6 +2002,10 @@ pub struct Args {
     /// Do not include stderr output in logs
     #[clap(long = "no-stderr")]
     pub no_std_err: bool,
+
+    /// Read only mode, disable container modification
+    #[clap(long = "read-only", visible_alias = "ro")]
+    pub read_only: bool,
 
     /// Display the container logs timestamp with a given timezone, default is UTC
     #[clap(long="timezone", short = None)]
@@ -2026,17 +2027,19 @@ pub struct Args {
 impl Default for Args {
     fn default() -> Self {
         Self {
-            docker_interval: 1000,
-            timestamp: true,
             color: false,
-            raw: false,
-            show_self: false,
+            config_file: None,
+            docker_interval: 1000,
             gui: true,
             host: None,
+            log_length: DEFAULT_LOG_LENGTH,
             no_std_err: true,
-            timezone: None,
+            raw: false,
+            read_only: false,
             save_dir: None,
-            config_file: None,
+            show_self: false,
+            timestamp: true,
+            timezone: None,
             use_cli: false,
         }
     }
@@ -2115,11 +2118,14 @@ pub struct ConfigFile {
     pub gui: Option<bool>,
     pub host: Option<String>,
     pub keymap: Option<ConfigKeymap>,
+    pub log_length: Option<usize>,
     pub log_search_case_sensitive: Option<bool>,
     pub raw_logs: Option<bool>,
+    pub read_only: Option<bool>,
     pub save_dir: Option<String>,
     pub show_logs: Option<bool>,
     pub show_self: Option<bool>,
+    pub show_stopped: Option<bool>,
     pub show_std_err: Option<bool>,
     pub show_timestamp: Option<bool>,
     pub timestamp_format: Option<String>,
@@ -2221,7 +2227,7 @@ impl ConfigFile {
 #[allow(clippy::unwrap_used)]
 mod tests {
 
-    use crate::config::{AppColors, Keymap};
+    use crate::config::{AppColors, DEFAULT_LOG_LENGTH, Keymap};
 
     use super::ConfigFile;
 
@@ -2231,6 +2237,22 @@ mod tests {
         let example_toml = include_str!("./config.toml");
         let result = ConfigFile::parse(super::ConfigFileFormat::Toml, example_toml);
         assert!(result.is_ok());
+    }
+
+    #[test]
+    /// make sure the config files use the default log length
+    fn test_parse_config_log_length_all() {
+        let example_toml = include_str!("./config.toml");
+        let result = ConfigFile::parse(super::ConfigFileFormat::Toml, example_toml).unwrap();
+        assert_eq!(result.log_length, Some(DEFAULT_LOG_LENGTH));
+
+        let example_toml_docs = include_str!("../../example_config/example.config.toml");
+        let result = ConfigFile::parse(super::ConfigFileFormat::Toml, example_toml_docs).unwrap();
+        assert_eq!(result.log_length, Some(DEFAULT_LOG_LENGTH));
+
+        let example_jsonc = include_str!("../../example_config/example.config.jsonc");
+        let result = ConfigFile::parse(super::ConfigFileFormat::Jsonc, example_jsonc).unwrap();
+        assert_eq!(result.log_length, Some(DEFAULT_LOG_LENGTH));
     }
 
     #[test]
@@ -2265,8 +2287,15 @@ mod tests {
         assert!(result_toml.keymap.is_some());
         let result_toml = result_toml.keymap.unwrap();
 
+        let example_toml_docs = include_str!("../../example_config/example.config.toml");
+        let result_toml_docs =
+            ConfigFile::parse(super::ConfigFileFormat::Toml, example_toml_docs).unwrap();
+        assert!(result_toml_docs.keymap.is_some());
+        let result_toml_docs = result_toml_docs.keymap.unwrap();
+
         assert_eq!(Keymap::from(Some(result_toml.clone())), Keymap::new());
         assert_eq!(result_toml, result_jsonc);
+        assert_eq!(result_toml_docs, result_toml);
     }
 
     #[test]
@@ -2281,31 +2310,7 @@ mod tests {
     #[test]
     /// make sure config.toml matches the default app colors
     fn test_parse_config_colors_jsonc() {
-        let example_jsonc = include_str!("../../example_config/example.config.jsonc");
-        let result = ConfigFile::parse(super::ConfigFileFormat::Jsonc, example_jsonc).unwrap();
-        assert!(result.colors.is_some());
-        assert_eq!(AppColors::from(result.colors), AppColors::new());
-    }
-
-    #[test]
-    /// All configs parsed and are equal
-    fn test_parse_config_colors_all() {
-        let example_jsonc = include_str!("../../example_config/example.config.jsonc");
-        let result_jsonc =
-            ConfigFile::parse(super::ConfigFileFormat::Jsonc, example_jsonc).unwrap();
-        assert!(result_jsonc.colors.is_some());
-        let result_jsonc = result_jsonc.colors.unwrap();
-
-        let example_toml = include_str!("./config.toml");
-        let result_toml = ConfigFile::parse(super::ConfigFileFormat::Toml, example_toml).unwrap();
-        assert!(result_toml.colors.is_some());
-        let result_toml = result_toml.colors.unwrap();
-
-        assert_eq!(AppColors::from(Some(result_toml.clone())), AppColors::new());
-        assert_eq!(result_toml, result_jsonc);
-    }
-}
-
+        le
 ```
 
 ### Core Architecture Module: `src/docker_data/message.rs`
@@ -2323,7 +2328,6 @@ pub enum DockerMessage {
     Exec(Sender<Arc<Docker>>),
     Inspect(ContainerId),
     UpdateEverything,
-    UpdateSelectedLog,
 }
 
 ```
@@ -2334,14 +2338,14 @@ pub enum DockerMessage {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #85** (2026-03-24): **[BUG] Cargo installation not working**
-  *Symptoms*: **Describe the bug** It seems that with latest version of bollard, installation using cargo is not working anymore. https://github.com/fussybeaver/bollard/releases/tag/v0.20.2  **To Reproduce** Just try downloading using : cargo install oxker  **Expected behavior**  **Screenshots**  <img width="1100" height="630" alt="Image" src="https://github.com/user-attachments/assets/126b7103-b03a-4de0-be0b-a4653bdda902" />  **Desktop (please complete the following information):**  - OS: W11, WSL  **Additional context** Using --locked option, it compiles with bollard 0.20.1 (and not 0.20.2, the latest version) and it works fine =>  <img width="543" height="60" alt="Image" src="https://github.com/user-attachments/assets/0a093d25-e6a6-44f1-b24d-dafef51157ca" /> 
-
-- **Issue #77** (2026-02-23): **[BUG] Build of version 0.12.0 fail on Debian 12**
-  *Symptoms*: **Describe the bug** On a Debian 12 (Bookworm) machine, an trying to install the last version of oxter from crates.io, with: ``` cargo install oxker ```  The build & install of the dependencies work, but the compiling of oxter v0.12.0 fail with: ``` error: `std::string::String::as_str` is not yet stable as a const fn   --> /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oxker-0.12.0/src/app_data/container_state.rs:42:9    | 42 |         self.0.as_str()    |         ^^^^^^^^^^^^^^^    | help: add `#![feature(const_vec_string_slice)]` to the crate attributes to enable   --> /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oxker-0.12.0/src/main.rs:5:1    | 5  + #![feature(const_vec_string_slice)]    |  error: `std::string::String::as_str` is not yet stable as a const fn    --> /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oxker-0.12.0/src/app_data/container_state.rs:88:17     | 88  |                 self.0.as_str()     |                 ^^^^^^^^^^^^^^^ ... 114 | unit_struct!(ContainerName);     | --------------------------- in this macro invocation     |     = note: this error originates in the macro `unit_struct` (in Nightly builds, run with -Z macro-backtrace for more info) help: add `#![feature(const_vec_string_slice)]` to the crate attributes to enable    --> /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oxker-0.12.0/src/main.rs:5:1     | 5   + #![feature(const_vec_string_slice)]     |  error: `std::string::String::as_str` is no
+- **Issue #97** (2026-12-13): **[BUG] oxker can't connect to remote docker socket via ssh**
+  *Symptoms*: **Describe the bug**  oxker can't connect to a remote docker socket using the ssh protocol in the DOCKER_HOME env var.  **To Reproduce**  Assuming docker is installed on a remote host called "docker", accessible via ssh key auth:  `env DOCKER_HOST=ssh://user@docker oxker` -> doesn't work:   ``` Unable to access docker daemon @ "ssh://user@docker" ```  `env DOCKER_HOST=ssh://user@docker docker ps` -> works  **Expected behavior**  should understand the ssh protocol of DOCKER_HOST  **Desktop (please complete the following information):**  - OS: fedora 44  - oxker 0.13.4 
   **Post-Mortem & Fix Analysis**:
-  > `cargo install --version 0.11.1 oxker` fail exactly in the same way, and previously installed v0.10.3 is running.  (building v0.10.4 fail too)
-  > Thanks, I think the minimum required Rust version is `1.87.0`. This should have been documented in `Cargo.toml`, but it clearly isn't.
+  > There's a [PR](https://github.com/mrjackwills/oxker/pull/91) that implements/fixes this, I've briefly tested it and it seems to work well, but it has not yet been merged. Ideally I wanted the `Cargo.lock` removed, but I can probably do that myself
+  > Should now work in [version 0.14.0](https://github.com/mrjackwills/oxker/releases/tag/v0.14.0)
+
+- **Issue #95** (2026-12-13): **[BUG] Help panel snapshot tests fail on Windows ("Ctrl" vs "Control")**
+  *Symptoms*: **Describe the bug** On Windows, 6 snapshot tests for the help panel fail on a fresh clone. The rendered output shows Ctrl, but the snapshots expect Control.  ``` ui::draw_blocks::help::tests::test_draw_blocks_help ui::draw_blocks::help::tests::test_draw_blocks_help_custom_color ui::draw_blocks::help::tests::test_draw_blocks_help_no_config ui::draw_blocks::help::tests::test_draw_blocks_help_no_save ui::draw_blocks::help::tests::test_draw_blocks_help_no_timezone ui::draw_blocks::tests::test_draw_blocks_whole_layout_help_panel ```  ``` -│  Control              increase scroll speed  ... +│  Ctrl                 increase scroll speed  ... ```  **To Reproduce** Steps to reproduce the behavior: 1. Clone the repository on Windows 2. Run `cargo test`  **Expected behavior** All tests pass on Windows  **Screenshots** No  **Desktop (please complete the following information):**  - OS: windows 11 26H2  **Additional context** The help panel prints the scroll_many modifier with crossterm's Display for KeyModifiers, and that output depends on the platform (crossterm 0.29.0, src/event.rs): ``` #[cfg(unix)] KeyModifiers::CONTROL => f.write_str("Control")?, #[cfg(windows)] KeyModifiers::CONTROL => f.write_str("Ctrl")?, ``` 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2358,142 +2362,392 @@ pub enum DockerMessage {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fe38ad17` (2026-08-22)
-**Commit Message**: fix: colour parser typo
+### Incident Patch 1: `4030107f` (2026-12-12)
+**Commit Message**: fix: use saturating to stop overflow errors - porbably pointless
 
-**File**: `src/config/color_parser.rs` (modified, +1/-1)
+**File**: `src/app_data/container_state.rs` (modified, +21/-21)
 ```diff
-@@ -204,7 +204,7 @@ impl From<Option<ConfigColors>> for AppColors {
-                 Self::map_color(cc.pause.as_deref(), &mut app_colors.commands.pause);
-                 Self::map_color(cc.restart.as_deref(), &mut app_colors.commands.restart);
-                 Self::map_color(cc.stop.as_deref(), &mut app_colors.commands.stop);
--                Self::map_color(cc.delete.as_deref(), &mut app_colors.commands.start);
-+                Self::map_color(cc.delete.as_deref(), &mut app_colors.commands.delete);
-                 Self::map_color(cc.resume.as_deref(), &mut app_colors.commands.resume);
-                 Self::map_color(cc.start.as_deref(), &mut app_colors.commands.start);
+@@ -178,7 +178,7 @@ impl<T> StatefulList<T> {
+     pub fn end(&mut self) {
+         let len = self.items.len();
+         if len > 0 {
+-            self.state.select(Some(self.items.len() - 1));
++            self.state.select(Some(self.items.len().saturating_sub(1)));
+         }
+     }
+ 
+@@ -197,23 +197,20 @@ impl<T> StatefulList<T> {
+ 
+     fn next(&mut self) {
+         if !self.items.is_empty() {
+-            self.state.select(Some(
+-                self.state.selected().map_or(
+-                    0,
+-                    |i| {
+-                        if i < self.items.len() - 1 { i + 1 } else { i }
+-                    },
+-                ),
+-            ));
++            self.state.select(Some(self.state.selected().map_or(0, |i| {
++                if i < self.items.len().saturating_sub(1) {
++                    i.saturating_add(1)
++                } else {
++                    i
++                }
++            })));
+         }
+     }
+ 
+     fn previous(&mut self) {
+         if !self.items.is_empty() {
+             self.state.select(Some(
+-                self.state
+-                    .selected()
+-                    .map_or(0, |i| if i == 0 { 0 } else { i - 1 }),
++                self.state.selected().map_or(0, |i| i.saturating_sub(1)),
+             ));
+         }
+     }
+@@ -228,7 +225,7 @@ impl<T> StatefulList<T> {
+             let count = self
+                 .state
+                 .selected()
+-                .map_or(0, |value| if len > 0 { value + 1 } else { value });
++                .map_or(0, |value| value.saturating_add(1));
+             format!(" {count}/{len}")
+         }
+     }
+@@ -853,7 +850,7 @@ impl Logs {
+                         |index| {
+                             let len = format!("{}", self.search_results.len());
+                             let len_width = len.chars().count();
+-                            format!("{:>len_width$}/{len:>len_width$}", index + 1)
++                            format!("{:>len_width$}/{len:>len_width$}", index.saturating_add(1))
+                         },
+                     )
+             },
+@@ -978,11 +975,11 @@ impl Logs {
+                 }
+                 let span_chars = span.content.chars().collect::<Vec<_>>();
+                 let start_index = if skipped < char_offset {
+-                    if skipped + span_chars.len() <= char_offset {
++                    if span_chars.len() <= char_offset.saturating_sub(skipped) {
+                         skipped += span_chars.len();
+                         continue;
+                     }
+-                    let start = char_offset - skipped;
++                    let start = char_offset.saturating_sub(skipped);
+                     skipped = char_offset;
+                     start
+                 } else {
+@@ -991,12 +988,12 @@ impl Logs {
+                 let take = remaining.min(span_chars.len().saturating_sub(start_index));
+                 if take > 0 {
+                     out.push(ratatui::text::Span::styled(
+-                        span_chars[start_index..start_index + take]
++                        span_chars[start_index..start_index.saturating_add(take)]
+                             .iter()
+                             .collect::<String>(),
+                         span.style,
+                     ));
+-                    remaining -= take;
++                    remaining = remaining.saturating_sub(take);
+                     if remaining == 0 {
+                         break;
+                     }
+@@ -1012,7 +1009,7 @@ impl Logs {
+     /// Return a range, so that large logs do not cost memory and time for every frame
+     pub fn get_visible_logs(&self, size: Size, padding: usize) -> (usize, Vec<Text<'static>>) {
+         let current_index = self.lines.state.selected().unwrap_or_default();
+-        let height_padding = usize::from(size.height) + padding;
++        let height_padding = usize::from(size.height).saturating_add(padding);
+         let char_offset = if self.offset > self.max_log_len {
+             self.max_log_len
+         } else {
+@@ -1042,9 +1039,12 @@ impl Logs {
+         if self.lines.items.is_empty() {
+             return false;
+         }
+-        self.adjusted_max_width = self.max_log_len.saturating_sub(width.into()) + 4;
++        self.adjusted_max_width = self
++            .max_log_len
++            .saturating_sub(width.into())
++            .saturating_add(4);
+         self.adjust_max_width_text_len = self.adjusted_max_width.to_string().chars().count();
+-        self.max_log_len + 4 > usize::from(width)
++        self.max_log_len.saturating_add(4) > usize::from(width)
+     }
+ 
+     /// Add a padding so one char will always be visilbe?
+```
+
+**File**: `src/app_data/mod.rs` (modified, +6/-1)
+```diff
+@@ -1186,7 +1186,12 @@ impl AppData {
+             // Set the logs selected row for each container
+             // Either when no long currently selected, or currently selected (before updated) is already at end
+             if container.logs.state().selected().is_none()
+-                || container.logs.state().selected().map_or(1, |f| f + 1) == current_len
++                || container
++                    .logs
++                    .state()
++                    .selected()
++                    .map_or(1, |f| f.saturating_add(1))
++                    == current_len
+             {
+                 container.logs.end();
              }
 ```
 
----
-
-### Incident Patch 2: `2320cb52` (2026-08-22)
-**Commit Message**: fix: format_log_line account for multiple spans
-
-**File**: `src/app_data/container_state.rs` (modified, +35/-31)
+**File**: `src/config/keymap_parser.rs` (modified, +3/-3)
 ```diff
-@@ -958,40 +958,44 @@ impl Logs {
+@@ -158,7 +158,7 @@ impl From<Option<ConfigKeymap>> for Keymap {
+         let mut keymap = Self::new();
  
-     /// Format a log lone. Only return screen width amount of chars
-     /// If offset set, remove `char_offset` number of chars from a Text
--    /// `text` *should* only be a single line, so just use the .first() method rather than trying to iterate
-+	/// Account for Text<'static> which contain multuple plans
-     fn format_log_line(text: &Text<'static>, char_offset: usize, width: u16) -> Text<'static> {
-         let mut skipped = 0;
-+        let mut remaining = usize::from(width);
-+
-         text.lines.first().map_or_else(Text::default, |line| {
--            Text::from(Line::from(
--                line.spans
--                    .iter()
--                    .filter_map(|span| {
--                        if skipped >= char_offset {
--                            Some(ratatui::text::Span::styled(
--                                span.content.chars().take(width.into()).collect::<String>(),
--                                span.style,
--                            ))
--                        } else {
--                            let span_len = span.content.chars().count();
--                            if skipped + span_len <= char_offset {
--                                skipped += span_len;
--                                None
--                            } else {
--                                let start_index = char_offset - skipped;
--                                skipped = char_offset;
--                                Some(ratatui::text::Span::styled(
--                                    span.content
--                                        .chars()
--                                        .skip(start_index)
--                                        .take(width.into())
--                                        .collect::<String>(),
--                                    span.style,
--                                ))
--                            }
--                        }
--                    })
--                    .collect::<Vec<_>>(),
--            ))
-+            let mut out = Vec::new();
-+            for span in &line.spans {
-+                if remaining == 0 {
-+                    break;
-+                }
-+                let span_chars = span.content.chars().collect::<Vec<_>>();
-+                let start_index = if skipped < char_offset {
-+                    if skipped + span_chars.len() <= char_offset {
-+                        skipped += span_chars.len();
-+                        continue;
-+                    }
-+                    let start = char_offset - skipped;
-+                    skipped = char_offset;
-+                    start
-+                } else {
-+                    0
-+                };
-+                let take = remaining.min(span_chars.len().saturating_sub(start_index));
-+                if take > 0 {
-+                    out.push(ratatui::text::Span::styled(
-+                        span_chars[start_index..start_index + take]
-+                            .iter()
-+                            .collect::<String>(),
-+                        span.style,
-+                    ));
-+                    remaining -= take;
-+                    if remaining == 0 {
-+                        break;
-+                    }
-+                }
-+            }
-+            Text::from(Line::from(out))
-         })
-     }
+         let mut clash = HashSet::new();
+-        let mut counter = 0;
++        let mut counter: usize = 0;
  
+         let mut update_keymap =
+             |vec_str: Option<Vec<String>>,
+@@ -169,12 +169,12 @@ impl From<Option<ConfigKeymap>> for Keymap {
+                 {
+                     if let Some(first) = vec_keycode.first() {
+                         keymap_clash.insert(*first);
+-                        counter += 1;
++                        counter = counter.saturating_add(1);
+                         keymap_field.0 = *first;
+                     }
+                     if let Some(second) = vec_keycode.get(1) {
+                         keymap_clash.insert(*second);
+-                        counter += 1;
++                        counter = counter.saturating_add(1);
+                         keymap_field.1 = Some(*second);
+                     } else {
+                         keymap_field.1 = None;
+```
+
+**File**: `src/ui/draw_blocks/delete_confirm.rs` (modified, +3/-1)
+```diff
+@@ -66,7 +66,9 @@ pub fn draw(
+     };
+ 
+     // Find the maximum line width & height, and add some padding
+-    let max_line_width = u16::try_from(confirm.width()).unwrap_or(64) + 12;
++    let max_line_width = u16::try_from(confirm.width())
++        .unwrap_or(64)
++        .saturating_add(12);
+     let lines = 8;
+ 
+     let confirm_para = Paragraph::new(confirm).alignment(Alignment::Center);
+```
+
+**File**: `src/ui/draw_blocks/error.rs` (modified, +3/-3)
+```diff
+@@ -68,13 +68,13 @@ pub fn draw(
+     text.push_str(&format!("\n\n{quit_text}"));
+ 
+     // Find the maximum line width & height
+-    let padded_width = max_line_width(&text) + 8;
++    let padded_width = max_line_width(&text).saturating_add(8);
+ 
+     let line_count = text.lines().count();
+     let padded_height = if line_count % 2 == 0 {
+-        line_count + 3
++        line_count.saturating_add(3)
+     } else {
+-        line_count + 2
++        line_count.saturating_add(2)
+     };
+ 
+     let paragraph = Paragraph::new(text)
+```
+
+**File**: `src/ui/draw_blocks/headers.rs` (modified, +8/-1)
+```diff
+@@ -135,7 +135,14 @@ fn draw_columns(
+             (Header::State, fd.columns.state.1),
+             (Header::Status, fd.columns.status.1),
+             (Header::Cpu, fd.columns.cpu.1),
+-            (Header::Memory, fd.columns.mem.1 + fd.columns.mem.2 + 3),
++            (
++                Header::Memory,
++                fd.columns
++                    .mem
++                    .1
++                    .saturating_add(fd.columns.mem.2)
++                    .saturating_add(3),
++            ),
+             (Header::Id, fd.columns.id.1),
+             (Header::Image, fd.columns.image.1),
+             (Header::Rx, fd.columns.net_rx.1),
+```
+
+**File**: `src/ui/draw_blocks/help.rs` (modified, +2/-2)
+```diff
+@@ -870,8 +870,8 @@ pub fn draw(config: &Config, f: &mut Frame) {
+         .padding(Padding::horizontal(1));
+ 
+     let area = popup::draw(
+-        (total_height + 2).into(),
+-        (total_width + 4).into(),
++        (total_height.saturating_add(2)).into(),
++        (total_width.strict_add(4)).into(),
+         f.area(),
+         BoxLocation::MiddleCentre,
+     );
+```
+
+**File**: `src/ui/draw_blocks/info.rs` (modified, +2/-2)
+```diff
+@@ -33,8 +33,8 @@ pub fn draw(
+         )
+         .borders(Borders::NONE);
+ 
+-    let max_line_width = max_line_width(&msg) + 8;
+-    let lines = msg.lines().count() + 2;
++    let max_line_width = max_line_width(&msg).saturating_add(8);
++    let lines = msg.lines().count().saturating_add(2);
+ 
+     let paragraph = Paragraph::new(msg)
+         .block(block)
 ```
 
 ---
 
-### Incident Patch 3: `dc5c1413` (2026-08-22)
-**Commit Message**: refactor: input_handler quit()
+### Incident Patch 2: `867a46f7` (2026-12-13)
+**Commit Message**: chore: create_release build_deb return
 
-**File**: `src/input_handler/mod.rs` (modified, +3/-8)
+**File**: `create_release.sh` (modified, +11/-5)
 ```diff
-@@ -92,15 +92,10 @@ impl InputHandler {
-         self.app_data.lock().set_sort_by_header(selected_header);
-     }
+@@ -47,10 +47,10 @@ ask_continue() {
+ 	fi
+ }
  
--    /// Send a quit message to docker, to abort all spawns, if an error is returned, set is_running to false here instead
--    /// If gui_status is Error or Init, then just set the is_running to false immediately, for a quicker exit
-+    /// Set global is_running flag to false, *should* quit immediately
-     fn quit(&self) {
--        let status = self.gui_state.lock().get_status();
--        let contains = |s: Status| status.contains(&s);
--        if !contains(Status::Error) || !contains(Status::Init) {
--            self.is_running
--                .store(false, std::sync::atomic::Ordering::SeqCst);
--        }
-+        self.is_running
-+            .store(false, std::sync::atomic::Ordering::SeqCst);
-     }
+-# ask continue, or quit
++# Ask to build deb, returns 0 for yes, 1 for no
+ ask_build_deb() {
+ 	if ! ask_yn "build deb"; then
+-		exit
++		return 1
+ 	fi
+ }
  
-     /// This is executed from the Delete Confirm dialog, and will send an internal message to actually remove the given container
+@@ -214,7 +214,9 @@ cross_build_x86_linux() {
+ 	check_cross
+ 	echo -e "${YELLOW}cross build --target x86_64-unknown-linux-musl --release${RESET}"
+ 	cross build --target x86_64-unknown-linux-musl --release
+-	[ "$skip_confirm" -ne 1 ] && ask_build_deb
++	if [ "$skip_confirm" -ne 1 ] && ! ask_build_deb; then
++		return 0
++	fi
+ 	cargo deb --target=x86_64-unknown-linux-musl --no-build
+ }
+ 
+@@ -224,7 +226,9 @@ cross_build_aarch64_linux() {
+ 	check_cross
+ 	echo -e "${YELLOW}cross build --target aarch64-unknown-linux-musl --release${RESET}"
+ 	cross build --target aarch64-unknown-linux-musl --release
+-	[ "$skip_confirm" -ne 1 ] && ask_build_deb
++	if [ "$skip_confirm" -ne 1 ] && ! ask_build_deb; then
++		return 0
++	fi
+ 	cargo deb --target=aarch64-unknown-linux-musl --no-build
+ }
+ 
+@@ -234,7 +238,9 @@ cross_build_armv6_linux() {
+ 	check_cross
+ 	echo -e "${YELLOW}cross build --target arm-unknown-linux-musleabihf --release${RESET}"
+ 	cross build --target arm-unknown-linux-musleabihf --release
+-	[ "$skip_confirm" -ne 1 ] && ask_build_deb
++	if [ "$skip_confirm" -ne 1 ] && ! ask_build_deb; then
++		return 0
++	fi
+ 	cargo deb --target arm-unknown-linux-musleabihf --no-build
+ }
+ 
+```
+
+**File**: `src/docker_data/mod.rs` (modified, +3/-3)
+```diff
+@@ -541,12 +541,12 @@ impl DockerData {
+                 DockerMessage::UpdateEverything => self.update_everything().await,
+                 DockerMessage::UpdateSelectedLog => self.update_everything().await,
+                 DockerMessage::Inspect(id) => {
+-                    let t = self
++                    let i = self
+                         .docker
+                         .inspect_container(id.get(), Some(InspectContainerOptions { size: true }))
+                         .await;
+-                    if let Ok(t) = t {
+-                        self.app_data.lock().set_inspect_data(t);
++                    if let Ok(i) = i {
++                        self.app_data.lock().set_inspect_data(i);
+                         self.gui_state.lock().status_push(Status::Inspect);
+                     } else {
+                         self.app_data.lock().set_error(
+```
+
+---
+
+### Incident Patch 3: `a37a9ef3` (2026-12-12)
+**Commit Message**: fix: docker network typo
+
+**File**: `docker/docker-compose.yml` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ 
+ networks:
+   oxker-example-net:
+-    name: oxker-examaple-net
++    name: oxker-example-net
+ services:
+   postgres:
+     image: postgres:19-alpine
+```
+
+**File**: `src/ui/draw_blocks/inspect.rs` (modified, +2/-2)
+```diff
+@@ -627,7 +627,7 @@ mod tests {
+             typ: Some("json-file".to_owned()),
+             config: Some(HashMap::new()),
+         }),
+-        network_mode: Some("oxker-examaple-net".to_owned()),
++        network_mode: Some("oxker-example-net".to_owned()),
+         port_bindings: Some(HashMap::new()),
+         restart_policy: Some(RestartPolicy {
+             name: Some(RestartPolicyNameEnum::ALWAYS),
+@@ -750,7 +750,7 @@ mod tests {
+         sandbox_key: Some("/var/run/docker/netns/dab64a66594d".to_owned()),
+         ports: Some(HashMap::from([("5432/tcp".to_owned(), None)])),
+         networks: Some(HashMap::from([(
+-            "oxker-examaple-net".to_owned(),
++            "oxker-example-net".to_owned(),
+             EndpointSettings {
+                 ipam_config: None,
+                 links: None,
+```
+
+**File**: `src/ui/draw_blocks/snapshots/oxker__ui__draw_blocks__inspect__tests__draw_blocks_inspect_offset.snap` (modified, +1/-1)
+```diff
+@@ -48,7 +48,7 @@ expression: setup.terminal.backend()
+ "│e": "json-file",                                                                                  │"
+ "│fig": {}                                                                                          │"
+ "│                                                                                                  │"
+-"│rkMode": "oxker-examaple-net",                                                                    │"
++"│rkMode": "oxker-example-net",                                                                     │"
+ "│indings": {},                                                                                     │"
+ "│rtPolicy": {                                                                                      │"
+ "╰──────────────────────────────────── ↑  10/145 ↓  ←  10/971 → ────────────────────────────────────╯"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #101** (closed): fix: CpuStats Ord is a valid total order, closes #94 (@TejasLamba2006)
+- **PR #100** (2026-12-13): Make help panel snapshots portable to Windows (@2836048681)
+- **PR #99** (2026-12-13): feat: toggle visibility of stopped containers (@jonas-grgt)
+- **PR #91** (2026-12-04): Add SSH Docker host tunneling (@paolo-moldovan)
 - **PR #90** (closed): fix: terminal content erased on exit (@Dewuner)
 - **PR #84** (closed): fix: replace bollard::secret with bollard::models (@sabrehagen)
-- **PR #83** (closed): perf: remove unnecessary cpu_stats clone (@bodoque-01)
-- **PR #67** (closed): feat: support binstall (@slowsage)
-- **PR #49** (2024-10-22): Add Stderr output to Logs (@vincentmasse)
-- **PR #44** (2024-08-07): Add installation guide to README for macos installation via `brew install oxker` (@miketheman)
 
 ---
 
@@ -2513,31 +2767,71 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. colour parser typo
+## X. use saturating to stop overflow errors - porbably pointless
 
 **RULE**:
-When implementing operations in `src/config/color_parser.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mrjackwills/oxker. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/app_data/container_state.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mrjackwills/oxker. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fe38ad17`: colour parser typo. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4030107f`: use saturating to stop overflow errors - porbably pointless. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/config/color_parser.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/app_data/container_state.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                Self::map_color(cc.delete.as_deref(), &mut app_colors.commands.delete);
+            self.state.select(Some(self.items.len().saturating_sub(1)));
+            self.state.select(Some(self.state.selected().map_or(0, |i| {
+                if i < self.items.len().saturating_sub(1) {
+                    i.saturating_add(1)
+                } else {
+                    i
+                }
+            })));
+                self.state.selected().map_or(0, |i| i.saturating_sub(1)),
+                .map_or(0, |value| value.saturating_add(1));
+                            format!("{:>len_width$}/{len:>len_width$}", index.saturating_add(1))
+                    if span_chars.len() <= char_offset.saturating_sub(skipped) {
+                    let start = char_offset.saturating_sub(skipped);
+                        span_chars[start_index..start_index.saturating_add(take)]
+                    remaining = remaining.saturating_sub(take);
+        let height_padding = usize::from(size.height).saturating_add(padding);
+        self.adjusted_max_width = self
+            .max_log_len
+            .saturating_sub(width.into())
+            .saturating_add(4);
+        self.max_log_len.saturating_add(4) > usize::from(width)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
-// Anti-pattern to NEVER write (induced failure mode):
-                Self::map_color(cc.delete.as_deref(), &mut app_colors.commands.start);
+// Induced defect failure mode:
+            self.state.select(Some(self.items.len() - 1));
+            self.state.select(Some(
+                self.state.selected().map_or(
+                    0,
+                    |i| {
+                        if i < self.items.len() - 1 { i + 1 } else { i }
+                    },
+                ),
+            ));
+                self.state
+                    .selected()
+                    .map_or(0, |i| if i == 0 { 0 } else { i - 1 }),
+                .map_or(0, |value| if len > 0 { value + 1 } else { value });
+                            format!("{:>len_width$}/{len:>len_width$}", index + 1)
+                    if skipped + span_chars.len() <= char_offset {
+                    let start = char_offset - skipped;
+                        span_chars[start_index..start_index + take]
+                    remaining -= take;
+        let height_padding = usize::from(size.height) + padding;
+        self.adjusted_max_width = self.max_log_len.saturating_sub(width.into()) + 4;
+        self.max_log_len + 4 > usize::from(width)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fe38ad17` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4030107f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

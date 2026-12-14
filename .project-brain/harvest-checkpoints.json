@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T13:16:49.776Z",
+  "last_updated": "2026-12-14T13:42:20.614Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2361,14 +2361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
-      "content_hash": "bb62d335d96cce418ab20ca34c5df6660b36442dfcac438cb5534de8fe8cf352",
-      "verified_at": "2026-12-12T17:09:01.765Z",
+      "content_hash": "4b3845f4d0c34927ed0a565cd1b5914da4f64d7bc8f6817c109e2859ae18a025",
+      "verified_at": "2026-12-14T13:42:03.869Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T17:09:01.765Z"
+      "last_updated": "2026-12-14T13:42:03.869Z"
     },
     "amplifthq/openmeld": {
       "repository": "amplifthq/openmeld",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "877ce3001166b245b41b0450a410884aa022fedc91fe89820ad03087424860c3",
-      "verified_at": "2026-12-13T10:22:18.097Z",
+      "content_hash": "80eafe0617ebe8fe59b144db6fb82e2f0690317bb4e9f1960baeb2d99ff8e406",
+      "verified_at": "2026-12-14T13:42:20.613Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T10:22:18.097Z"
+      "last_updated": "2026-12-14T13:42:20.613Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",
@@ -15666,14 +15666,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mrjackwills-oxker",
-      "content_hash": "d6a628b46f31cd4f095fbdad0f54a0915f9443de91b7fd7e28955993a12bd022",
-      "verified_at": "2026-10-21T03:24:17.471Z",
+      "content_hash": "3108d45666be2eb21d0d3f030cd8020e6ecfcd5c28190d9ba7bd992cc8899b65",
+      "verified_at": "2026-12-14T13:42:07.691Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-21T03:24:17.471Z"
+      "last_updated": "2026-12-14T13:42:07.691Z"
     },
     "orcarouter/OrcaCyber-Nano-1.0": {
       "repository": "orcarouter/OrcaCyber-Nano-1.0",

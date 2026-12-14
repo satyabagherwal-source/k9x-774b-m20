@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T13:17:05.935Z",
-  "total_verified_learnings": 9315,
+  "last_updated": "2026-12-14T13:42:29.899Z",
+  "total_verified_learnings": 9316,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35517,
+  "total_items": 35527,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -215613,8 +215613,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "227c92e6",
-      "content_hash": "877ce3001166b245b41b0450a410884aa022fedc91fe89820ad03087424860c3",
+      "source_version": "b0f522a1",
+      "content_hash": "80eafe0617ebe8fe59b144db6fb82e2f0690317bb4e9f1960baeb2d99ff8e406",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -215777,6 +215777,11 @@
           "number": 13847,
           "title": "show closed folder icon for collapsed schema nodes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13996,
+          "title": "add strip_not_null option to omit non-PK NOT NULL constraints",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215784,7 +215789,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T10:22:17.589Z",
+      "verified_at": "2026-12-14T13:42:20.172Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215826,10 +215831,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "227c92e6",
-      "content_hash": "b884e735290c548c2af24108aebbf6df3d91e4a5ef4b44d510b052ec30ec59ed",
+      "source_version": "b0f522a1",
+      "content_hash": "59075779e2ffb3f2e5ee1d1e044d42abf385a3b56820f34449b39dea8716ca5f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T10:22:18.977Z"
+      "persisted_at": "2026-12-14T13:42:21.454Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx",
@@ -215838,10 +215843,10 @@
       "relative_path": "08_VERIFICATION/t8y2-dbx-verification-protocol-empirical-defect-shield-for-t8y2-dbx.md",
       "title": "Verification Protocol: Empirical Defect Shield for t8y2/dbx",
       "repository": "t8y2/dbx",
-      "source_version": "227c92e6",
-      "content_hash": "b53000541301ed5b2af60ac43f97c3ca290df9a42ffbea761c6fe80676b64d7e",
+      "source_version": "b0f522a1",
+      "content_hash": "947ab745efd4742e77bc5242ca0c024c3737e1119c2470fafa557151d9f83d3c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T10:22:19.407Z"
+      "persisted_at": "2026-12-14T13:42:21.898Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar",
@@ -254360,7 +254365,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF",
       "source_version": "hf-liquidai-lfm2.5-24b-a2b-gguf",
-      "content_hash": "bb62d335d96cce418ab20ca34c5df6660b36442dfcac438cb5534de8fe8cf352",
+      "content_hash": "4b3845f4d0c34927ed0a565cd1b5914da4f64d7bc8f6817c109e2859ae18a025",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md",
       "promoted_rules": [
@@ -254390,7 +254395,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T17:09:01.403Z",
+      "verified_at": "2026-12-14T13:42:03.441Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257606,9 +257611,9 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "405fc467b03345cfeaca6203749697b6e10a9b79c853eedef353a3b939107339",
+      "content_hash": "e24c42bff9abeed3282a397f6b3c5a51d9882bdebc7b7525b5e8ea48d5f1c72d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T10:22:27.338Z"
+      "persisted_at": "2026-12-14T13:42:29.547Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings",
@@ -257618,9 +257623,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for t8y2-dbx-learnings",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5d1d0882ba313eaf09fe2fef4ebe83f5c50eea1f9945bab3a542d2c4d2becd9",
+      "content_hash": "c8509c58f4e0aa93567eff093544f54318d0b6af8e5815ecc133b9b06f501932",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T10:22:27.779Z"
+      "persisted_at": "2026-12-14T13:42:29.899Z"
     },
     "learn-huggingface-tencent-hy-memory-30b-a3b": {
       "learning_id": "learn-huggingface-tencent-hy-memory-30b-a3b",
@@ -316208,9 +316213,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM2.5-24B-A2B-GGUF Core Invariants",
       "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
       "source_version": "hf-liquidai-lfm2.5-24b-a2b-gguf",
-      "content_hash": "78e1b7f447d1aa94f0fd73cb15ddd2ddb7d0ff695d1171f7e09d590668533e75",
+      "content_hash": "8b230f8441c929c7fd84988917420f14e12106fcd27ff503584a2078e1e0afac",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T17:09:02.084Z"
+      "persisted_at": "2026-12-14T13:42:04.325Z"
     },
     "rule-9406": {
       "learning_id": "rule-9406",
@@ -316284,9 +316289,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm2.5-24b-a2b-gguf-learnings Core Invariants",
       "repository": "hf-liquidai-lfm2.5-24b-a2b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f4db0682f429441ba157e8c1aa3c9a16b384c26ee9d3dfc996bd4985f52fb72",
+      "content_hash": "2f7030628b7d464ea67a4a296d4bd56b23e837b5abdb445c4ffdce93d9c2b6c3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T17:09:21.589Z"
+      "persisted_at": "2026-12-14T13:42:27.721Z"
     },
     "rule-9408": {
       "learning_id": "rule-9408",
@@ -496546,6 +496551,151 @@
       "content_hash": "23ec3c813cd9ad1c8223d0bdc4ea5869a0549aa2d48ce0addba3af864dc6ff20",
       "domain_letter": "D",
       "persisted_at": "2026-12-14T13:00:03.286Z"
+    },
+    "learn-github-mrjackwills-oxker": {
+      "learning_id": "learn-github-mrjackwills-oxker",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "mrjackwills/oxker",
+      "repository": "mrjackwills/oxker",
+      "slug": "mrjackwills-oxker",
+      "platform": "github",
+      "source_url": "https://github.com/mrjackwills/oxker",
+      "source_version": "3f53d31b",
+      "content_hash": "3108d45666be2eb21d0d3f030cd8020e6ecfcd5c28190d9ba7bd992cc8899b65",
+      "dossier_path": "07_PROJECT_LEARNING/mrjackwills-oxker-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/mrjackwills-oxker-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 13995,
+          "title": "use saturating to stop overflow errors - porbably pointless",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-14T13:42:07.160Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-13995": {
+      "learning_id": "rule-13995",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13995,
+      "title": "use saturating to stop overflow errors - porbably pointless",
+      "source_url": "https://github.com/mrjackwills/oxker",
+      "source_version": "3f53d31b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T13:42:07.160Z"
+    },
+    "candidate_directive-use-saturating-to-stop-overflow-errors-porbably-pointless": {
+      "item_id": "candidate_directive-use-saturating-to-stop-overflow-errors-porbably-pointless",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O127-use-saturating-to-stop-overflow-errors-porbably-pointless.md",
+      "title": "use saturating to stop overflow errors - porbably pointless",
+      "repository": "mrjackwills-oxker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fb03fd79db5b6f31d07d60e26e99bae6ca74c012b70ad51f5463f3575decd6c4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T13:42:26.145Z"
+    },
+    "domain_intelligence-architecture-intelligence-mrjackwills-oxker-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-mrjackwills-oxker-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mrjackwills-oxker-architecture-intelligence-mrjackwills-oxker-core-invariants.md",
+      "title": "Architecture Intelligence: mrjackwills/oxker Core Invariants",
+      "repository": "mrjackwills/oxker",
+      "source_version": "3f53d31b",
+      "content_hash": "4f5b5c34aaa257af8c143de42d2e9529cd45d32686a250bb036cc78bb86d76e2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T13:42:08.563Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-mrjackwills-oxker": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mrjackwills-oxker",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/mrjackwills-oxker-verification-protocol-empirical-defect-shield-for-mrjackwills-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for mrjackwills/oxker",
+      "repository": "mrjackwills/oxker",
+      "source_version": "3f53d31b",
+      "content_hash": "e5965977af9da9af1915c63f455bcf4d0de951dac5559cc09395677d3077c6cf",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T13:42:08.924Z"
+    },
+    "rule-13996": {
+      "learning_id": "rule-13996",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13996,
+      "title": "add strip_not_null option to omit non-PK NOT NULL constraints",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "b0f522a1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T13:42:20.172Z"
+    },
+    "candidate_directive-add-strip_not_null-option-to-omit-non-pk-not-null-constraints": {
+      "item_id": "candidate_directive-add-strip_not_null-option-to-omit-non-pk-not-null-constraints",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NX54-add-strip_not_null-option-to-omit-non-pk-not-null-constraints.md",
+      "title": "add strip_not_null option to omit non-PK NOT NULL constraints",
+      "repository": "t8y2/dbx",
+      "source_version": "b0f522a1",
+      "content_hash": "6aff6d1cf76b16f9eb719633dd9708427ca0f2783debbb8e5e3c9e15688624e5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T13:42:21.066Z"
+    },
+    "domain_intelligence-architecture-intelligence-mrjackwills-oxker-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-mrjackwills-oxker-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mrjackwills-oxker-learnings-architecture-intelligence-mrjackwills-oxker-learning.md",
+      "title": "Architecture Intelligence: mrjackwills-oxker-learnings Core Invariants",
+      "repository": "mrjackwills-oxker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fed5659b5984f09e37081921f136316deb6639e94f138fa2731e6877fc0a9b5d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T13:42:26.518Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-mrjackwills-oxker-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mrjackwills-oxker-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/mrjackwills-oxker-learnings-verification-protocol-empirical-defect-shield-for-mr.md",
+      "title": "Verification Protocol: Empirical Defect Shield for mrjackwills-oxker-learnings",
+      "repository": "mrjackwills-oxker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "227184a5611fcead928c18e9fbcba0e416bc032f3de63fdce8fb8eef1dc7a970",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T13:42:26.879Z"
+    },
+    "candidate_directive-transfer-add-strip_not_null-option-to-omit-non-pk-not-null-constraints": {
+      "item_id": "candidate_directive-transfer-add-strip_not_null-option-to-omit-non-pk-not-null-constraints",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O3EF-transfer-add-strip_not_null-option-to-omit-non-pk-not-null-constraints.md",
+      "title": "transfer): add strip_not_null option to omit non-PK NOT NULL constraints",
+      "repository": "t8y2-dbx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ca8b9baec739c5c0069c2c9c467e199544ced4235b7e11b2cb2cdc8063eddcc2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T13:42:29.176Z"
     }
   },
   "ai-builder-brain": {

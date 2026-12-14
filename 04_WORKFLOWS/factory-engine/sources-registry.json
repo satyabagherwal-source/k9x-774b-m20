@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-14T12:21:10.402Z",
+    "lastChecked": "2026-12-14T13:42:14.891Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-14T12:21:10.402Z"
+    "lastVerified": "2026-12-14T13:42:14.891Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T13:17:01.157Z",
-    "lastVerified": "2026-12-14T13:17:01.157Z",
+    "lastChecked": "2026-12-14T13:42:24.758Z",
+    "lastVerified": "2026-12-14T13:42:24.758Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1188,14 +1188,14 @@
     "officialUrl": "https://github.com/t8y2/dbx",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T10:22:15.969Z",
-    "lastVerified": "2026-12-13T10:22:15.969Z",
+    "lastChecked": "2026-12-14T13:42:18.650Z",
+    "lastVerified": "2026-12-14T13:42:18.650Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "877ce3001166b245b41b0450a410884aa022fedc91fe89820ad03087424860c3",
+    "contentHash": "80eafe0617ebe8fe59b144db6fb82e2f0690317bb4e9f1960baeb2d99ff8e406",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 12,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1458,9 +1458,9 @@
   "zama-ai-tfhe-rs": {
     "name": "tfhe-rs",
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
-    "lastChecked": "2026-12-14T05:40:35.072Z",
+    "lastChecked": "2026-12-14T13:42:10.231Z",
     "revisionIdentifier": "3de81d2e",
-    "lastVerified": "2026-12-14T05:40:35.072Z"
+    "lastVerified": "2026-12-14T13:42:10.231Z"
   },
   "alibaba-zvec": {
     "name": "zvec",
@@ -1916,9 +1916,9 @@
   "alexellis-k3sup": {
     "name": "k3sup",
     "officialUrl": "https://github.com/alexellis/k3sup",
-    "lastChecked": "2026-12-13T13:06:44.361Z",
+    "lastChecked": "2026-12-14T13:42:07.621Z",
     "revisionIdentifier": "07ee3911",
-    "lastVerified": "2026-12-13T13:06:44.361Z"
+    "lastVerified": "2026-12-14T13:42:07.621Z"
   },
   "aleo-labs-protocol-snarkos": {
     "name": "snarkOS",
@@ -7295,5 +7295,46 @@
     "lastChecked": "2026-12-14T13:16:51.315Z",
     "revisionIdentifier": "2285279d",
     "lastVerified": "2026-12-14T13:16:51.315Z"
+  },
+  "mrjackwills-oxker": {
+    "name": "mrjackwills/oxker",
+    "officialUrl": "https://github.com/mrjackwills/oxker",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-14T13:42:05.610Z",
+    "lastVerified": "2026-12-14T13:42:05.610Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mrjackwills-oxker",
+    "contentHash": "3108d45666be2eb21d0d3f030cd8020e6ecfcd5c28190d9ba7bd992cc8899b65",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-liquidai-lfm2.5-24b-a2b-gguf": {
+    "name": "LiquidAI/LFM2.5-24B-A2B-GGUF",
+    "officialUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T13:42:02.591Z",
+    "lastVerified": "2026-12-14T13:42:02.591Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
+    "contentHash": "4b3845f4d0c34927ed0a565cd1b5914da4f64d7bc8f6817c109e2859ae18a025",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "darrylmorley-whatcable": {
+    "name": "whatcable",
+    "officialUrl": "https://github.com/darrylmorley/whatcable",
+    "lastChecked": "2026-12-14T13:42:05.113Z",
+    "revisionIdentifier": "0b4ecddb",
+    "lastVerified": "2026-12-14T13:42:05.113Z"
   }
 }

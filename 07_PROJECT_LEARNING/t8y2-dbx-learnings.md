@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source**: github ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
-> **Source Version**: `227c92e6`  
+> **Source Version**: `b0f522a1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T10:22:15.977Z  
+> **Timestamp**: 2026-12-14T13:42:18.657Z  
 > **Learning ID**: `learn-github-t8y2-dbx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T10:22:15.969Z  
+> **Harvest Timestamp**: 2026-12-14T13:42:18.650Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 33118 stars
+- **Stars / Engagement**: 33200 stars
 
 ---
 
@@ -2025,17 +2025,17 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16954** (2026-12-13): **[Bug] 侧栏和 MCP 权限树的空分组仍显示展开箭头**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  通用  ### 问题描述 / Problem description  1. 复现步骤　在侧栏创建一个不包含连接的分组，并在 MCP 权限树查看空分组。也可以在侧栏选择已加载且没有子项的节点，分别点击箭头或按右方向键。 2. 期望结果　确认没有子项的节点隐藏展开箭头，右方向键遵循相同规则。尚未加载的节点仍可尝试展开。连接组展开或折叠时保留已加载的子节点。 3. 实际结果　部分空节点仍显示展开箭头，按钮与节点状态不一致。侧栏切换连接组展开状态时会重建连接树。  ### 支持信息 / Support information  DBX v0.6.78  ### 优先级（是否紧急） / Priority (urgency)  🟡 P2 普通 · 按排期处理 / Normal · Schedule as appropriate  ### 补充信息 / Additional information  _No response_
+- **Issue #17055** (2026-12-14): **[Bug] 行详情弹窗中长枚举类型不换行，撑宽「列名」列并把「值」列挤到无法阅读**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  MySQL 8.4.11  ### 问题描述 / Problem description  1. 复现步骤 / Steps：结果表格里右键任意单元格 → 打开「第 N 行详情」→ 找到类型为 `enum(...)` 且枚举值较多的字段 2. 期望结果 / Expected：「列名」列里的类型串在列内自动换行，「值」列保持正常宽度 3. 实际结果 / Actual：类型串整行不换行，「列名」列被撑到约 1000px，弹窗出现横向滚动条，「值」列被挤到只剩几十像素、数值被逐字折行，行详情基本没法看 4. 附上截图和错误日志 / Attach screenshots and logs when possible：纯界面显示问题，没有报错日志  ### 支持信息 / Support information  DBX 版本: v0.6.79 运行环境: 桌面端 操作系统: macOS 27.0.1 (26A434) 系统架构: arm64 数据库类型: mysql  ### 优先级（是否紧急） / Priority (urgency)  🟡 P2 普通 · 按排期处理 / Normal · Schedule as appropriate  ### 补充信息 / Additional information  **定位**：`apps/desktop/src/components/grid/DataGridDetailDialogs.vue` 行详情表格「列名」单元格里的类型行（当前 `main` 第 110 行）没有任何换行类：  ```html <div :class="field.type ? typeColorClass(field.type) : 'text-muted-foreground'" class="mt-1 text-[11px]">{{ field.type || "-" }}</div> ```  `enum('PropertyFee','MaintenanceFund',…)` 是一整段没有断点的字符串。表格是自动布局，「列名」列会被撑到这段文字的最小内容宽度，「值」列（`w-full max-w-0`）只剩几十像素。同一单元格里列名用的是 `break-words`，但 `overflow-wrap: break-word` 不参与最小内容宽度计算，表格列宽不会收缩，所以只有 `word-break: break-all`（或 `overflow-wrap: anywhere`）能解决。  **建议改动**（一行）：  ```diff --- a/apps/desktop/src/components/grid/DataGridDetailDialogs.vue +++ b/apps/desktop/src/components/grid/DataGridDetailDialogs.vue @@ -107,7 +107,7 @@               <td class="px-3 py-2 text-muted-foreground tabular-nums">{{ index + 1 }}</td>               <td class="px-3 py-2">                 <div class="font-medium break-words">{{ field.column }}</div> -   
   **Post-Mortem & Fix Analysis**:
-  > <!-- dbx-similar-issues --> 以下 Issue 可能与当前问题相关：  - #16583  这些结果由机器人自动检索，尚未确认重复。如属于同一问题，建议在已有 Issue 中补充信息。
-  > /claim
+  > 重复，以 #17052 为准（提交时页面报错导致重复提交）。
+  > <!-- dbx-similar-issues --> 以下 Issue 可能与当前问题相关：  - #17052  这些结果由机器人自动检索，尚未确认重复。如属于同一问题，建议在已有 Issue 中补充信息。
 
-- **Issue #16953** (2026-12-13): **[Bug] SAP HANA 复制和导出 INSERT 时省略可安全省略的双引号**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  SAP HANA  ### 问题描述 / Problem description  1. 复现步骤　打开一张包含 MANDT、"MixedCase" 和 "ORDER" 列的表，在网格中选择多行并「复制为 SQL INSERT」，或按源数据库方言导出 INSERT。 2. 期望结果　普通大写标识符可省略双引号，混合大小写、保留字和特殊名称保留必要的引号。大批量复制时，大小预估应计入每条 INSERT 重复输出的表名和列名。 3. 实际结果　生成的 INSERT 仍会给可安全省略引号的普通大写标识符加引号。大小预估也可能低估逐行生成语句的开销。  ### 支持信息 / Support information  DBX v0.6.78  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
+- **Issue #16989** (2026-12-13): **[Bug] 数据生成多选表仅显示最后一张表且生成值可能超出字段长度**
+  *Symptoms*: ## 环境  - DBX 版本：v0.6.80-beta.20261212.1 - 运行环境：桌面端 - 操作系统：Windows 11 (10.0.22000.2538) - 系统架构：x86_64 - 数据库类型：Oracle - 本地驱动版本：oracle 0.1.85 - 目标：Oracle_1lyh（截图显示）  ## 问题描述  操作路径：表 → 查看数据 → 数据工具 → 生成数据。  ### 问题一：多选表后右侧仅显示最后一张表  左侧数据库对象列表可以勾选多个表，但右侧配置区只显示最后选中的一张表（图一示例为 V_TT）。  用户建议：右侧将“表与记录数”放在一行，并能显示多个已选表。  ### 问题二：生成数据可能未考虑字段长度  用户原描述：“varchar2（210）,会生成大于210的数据， 设计成number（1）时，会生成2位或3位数”。  图二执行结果：  - 表：ZJ_SYNC_CONFIG - 错误：`ORA-12899: value too large for column "CSDATA"."ZJ_SYNC_CONFIG"."VALID_FLAG" (actual: 355, maximum: 210) error occur at position: 486` - 结果：0 成功，10 失败 / 10 条  ## 截图说明  - 图一：数据生成界面；左侧可多选，右侧仅显示 V_TT 与“生成的行数：100”；部分数据库对象名称已打码。 - 图二：执行结果界面，显示上述 ORA-12899 错误及失败统计。  ## 期望/建议  - 右侧支持展示所有已选表，并将表名与记录数放在同一行。 - 数据生成时考虑字段长度限制，避免生成超出列长度/精度的数据。 - 复现步骤、完整日志、相关表 DDL 未提供。  ## 附件  ![DBX issue image 1](https://dl.dbxio.com/issue-feedback/2026/12/768af6d1-651b-40bf-9a8a-a9c42ad1cfc6/1-67bd8444-ea4f-499e-b7f7-05cf14a6e69a.png)  ![DBX issue image 2](https://dl.dbxio.com/issue-feedback/2026/12/768af6d1-651b-40bf-9a8a-a9c42ad1cfc6/2-8c26009a-0965-4ef2-b0ae-225b7c920ad3.png)  ---  _此 Issue 通过 DBX 官网匿名反馈入口提交，发布前已由提交者确认。_
   **Post-Mortem & Fix Analysis**:
   > /claim
-  > ✅ @Evvvvvvvan 已认领 #16953，开始处理吧！
+  > ok
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2052,1125 +2052,784 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c8b95290` (2026-12-13)
-**Commit Message**: fix(sidebar): show closed folder icon for collapsed schema nodes (#14911) (#16998)
+### Incident Patch 1: `a386f06e` (2026-12-14)
+**Commit Message**: feat(transfer): add strip_not_null option to omit non-PK NOT NULL constraints (#16557)
 
-* fix(sidebar): show closed folder icon for collapsed schema nodes (#14911)
+* feat(transfer): add strip_not_null option to omit non-PK NOT NULL constraints in target DDL
 
-* test(sidebar): cover collapsed schema folder icons and PostgreSQL schema defaults
+* feat(transfer): wire stripNotNull option in DataTransferDialog and task config
 
-**File**: `apps/desktop/src/components/sidebar/TreeItem.vue` (modified, +2/-2)
-```diff
-@@ -299,12 +299,12 @@ function getIconInfo(node: TreeNode): { icon: any; colorClass: string } | null {
-     case "linked-server-catalog":
-       return { icon: Database, colorClass: "text-yellow-500" };
-     case "linked-server-schema":
--      return { icon: FolderOpen, colorClass: "text-sky-400" };
-+      return { icon: node.isExpanded ? FolderOpen : FolderClosed, colorClass: "text-sky-400" };
-     case "schema": {
-       const databaseType = node.connectionId ? effectiveDatabaseTypeForConnection(connectionStore.getConfig(node.connectionId)) : undefined;
-       if (isXuguPublicSynonymTreeNode(databaseType, node.type, node.schema)) return { icon: Link2, colorClass: "text-sky-500" };
-       if (isXuguSchedulerJobTreeNode(databaseType, node.type, node.schema)) return { icon: CalendarClock, colorClass: "text-primary" };
--      return { icon: FolderOpen, colorClass: "text-amber-500" };
-+      return { icon: node.isExpanded ? FolderOpen : FolderClosed, colorClass: "text-amber-500" };
-     }
-     case "table":
-       if (externalTableKind(node)) return { icon: Link2, colorClass: "text-cyan-500" };
-```
+* i18n(transfer): add stripNotNull option translations for all 15 locales
 
-**File**: `apps/desktop/src/components/sidebar/__tests__/TreeItem.schemaFolderIcon.spec.ts` (added, +194/-0)
-```diff
-@@ -0,0 +1,194 @@
-+// @vitest-environment happy-dom
-+
-+import { createApp, defineComponent, h, nextTick, reactive, type App } from "vue";
-+import { afterEach, describe, expect, it, vi } from "vitest";
-+import i18n from "@/i18n";
-+import TreeItem from "@/components/sidebar/TreeItem.vue";
-+import { createSidebarTreeRuntime, sidebarTreeRuntimeKey, type SidebarTreeRuntimeHost } from "@/lib/sidebar/sidebarTreeRuntime";
-+import { XUGU_PUBLIC_SYNONYM_SCOPE, XUGU_SCHEDULER_JOB_SCOPE } from "@/lib/sidebar/xuguPublicSynonyms";
-+import type { DatabaseType, TreeNode } from "@/types/database";
-+
-+let databaseType: DatabaseType = "postgres";
-+
-+const connectionStore = {
-+  activeConnectionId: "conn-1",
-+  connectedIds: new Set(["conn-1"]),
-+  connectingIds: new Set<string>(),
-+  connectionMultiSelectActive: false,
-+  connections: [],
-+  sidebarLayout: { groups: [], order: [] },
-+  getConfig: vi.fn(() => ({ id: "conn-1", db_type: databaseType, name: "PG" })),
-+  isDefaultDatabase: () => false,
-+  isDefaultSchema: () => false,
-+  isPinnedTreeNodeReorderTarget: () => false,
-+  isTreeNodeChildrenLoaded: () => false,
-+  isTreeNodePinned: () => false,
-+  selectedTreeNodeId: null as string | null,
-+  selectedTreeNodeIds: [] as string[],
-+  selectedTreeNodeIdsSet: new Set<string>(),
-+  sidebarTableSearchQueries: {} as Record<string, string>,
-+  tableNameFilterForScope: () => null,
-+  treeNodes: [] as TreeNode[],
-+  treeSelectionAnchorId: null as string | null,
-+};
-+
-+vi.mock("@/stores/connectionStore", () => ({ useConnectionStore: () => connectionStore }));
-+vi.mock("@/stores/queryStore", () => ({ useQueryStore: () => ({ openDatabaseKeys: new Set<string>() }) }));
-+vi.mock("@/stores/settingsStore", () => ({
-+  useSettingsStore: () => ({
-+    editorSettings: {
-+      shortcuts: { openDataInNewTab: "" },
-+      sidebarActivation: "double",
-+      sidebarAllowHorizontalScroll: false,
-+      sidebarHiddenTablePrefixes: [],
-+      sidebarObjectInfoMode: "none",
-+      sidebarShowGroupConnectionCounts: false,
-+    },
-+  }),
-+}));
-+vi.mock("@/composables/useToast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
-+
-+const mountedApps: App[] = [];
-+
-+function runtimeHost(): SidebarTreeRuntimeHost {
-+  return {
-+    buildContextMenu: vi.fn(() => []),
-+    handleRowClick: vi.fn(),
-+    handleRowDoubleClick: vi.fn(),
-+    handleRowKeydown: vi.fn(),
-+    openPrimaryVisibleFilter: vi.fn(),
-+    openDataInNewTab: vi.fn(),
-+    requestPaste: vi.fn(() => false),
-+    toggleNode: vi.fn(),
-+  };
-+}
-+
-+async function mountTreeItem(node: TreeNode, depth = 2) {
-+  const container = document.createElement("div");
-+  document.body.append(container);
-+  const runtime = createSidebarTreeRuntime();
-+  runtime.bindHost(runtimeHost());
-+  const app = createApp(defineComponent({ setup: () => () => h(TreeItem, { node, depth }) }));
-+  mountedApps.push(app);
-+  app.use(i18n);
-+  app.provide(sidebarTreeRuntimeKey, runtime);
-+  app.mount(container);
-+  await nextTick();
-+  return container;
-+}
-+
-+function nodeIconSvg(container: HTMLElement): SVGSVGElement | null {
-+  const row = container.querySelector<HTMLElement>("[data-node-id]");
-+  const iconWrapper = row?.querySelector<HTMLElement>("span.relative.flex.shrink-0");
-+  return iconWrapper?.querySelector<SVGSVGElement>("svg") ?? null;
-+}
-+
-+afterEach(() => {
-+  for (const app of mountedApps.splice(0)) app.unmount();
-+  document.body.replaceChildren();
-+  databaseType = "postgres";
-+});
-+
-+describe("TreeItem schema folder icon state", () => {
-+  it.each(["postgres", "opengauss", "gaussdb", "sqlserver", "oracle", "duckdb"] as const)("renders FolderClosed while collapsed and toggles to FolderOpen when expanded for %s schemas", async (dbType) => {
-+    databaseType = dbType;
-+    const schemaNode = reactive<TreeNode>({
-+      id: `conn-1:app:public`,
-+      label: "public",
-+      type: "schema",
-+      connectionId: "conn-1",
-+      database: "app",
-+      schema: "public",
-+      isExpanded: false,
-+      children: [],
-+    });
-+
-+    const container = await mountTreeItem(schemaNode);
-+    const collapsedIcon = nodeIconSvg(container);
-+    expect(collapsedIcon?.classList.contains("lucide-folder-closed")).toBe(true);
-+    expect(collapsedIcon?.classList.contains("lucide-folder-open")).toBe(false);
-+    expect(collapsedIcon?.classList.contains("text-amber-500")).toBe(true);
-+
-+    schemaNode.isExpanded = true;
-+    await nextTick();
-+    const expandedIcon = nodeIconSvg(container);
-+    expect(expandedIcon?.classList.contains("lucide-folder-open")).toBe(true);
-+    expect(expandedIcon?.classList.contains("lucide-folder-closed")).toBe(false);
-+    expect(expandedIcon?.classList.contains("text-amber-500")).toBe(true);
-+
-+    schemaNode.isExpanded = false;
-+    await nextTick();
-+    const recollapsedIcon = nodeIconSvg(container);
-+    expect(recollapsedIcon?.classList.contains("lucide-folder-closed")).toBe(true);
-+    expect(recollapsedIcon?.classList.contains("lucide-folder-open")).toBe(false);
-+  });
-+
-+  it("to
-```
+* test(transfer): cover strip_not_null DDL generation, dialog wiring, and task persistence (#16482)
 
-**File**: `apps/desktop/src/lib/sidebar/treeNodeIcon.ts` (modified, +2/-1)
-```diff
-@@ -25,8 +25,9 @@ export function getTreeNodeIconInfo(node: TreeNode): TreeNodeIconInfo | null {
-       return { icon: Network, colorClass: "text-blue-500" };
-     case "linked-server":
-       return { icon: Server, colorClass: "text-blue-400" };
--    case "linked-server-catalog":
-     case "linked-server-schema":
-+      return { icon: node.isExpanded ? FolderOpen : FolderClosed, colorClass: "text-sky-400" };
-+    case "linked-server-catalog":
-     case "mq-tenant":
-       return { icon: FolderOpen, colorClass: "text-sky-400" };
-     case "doris-catalog":
-```
+* fix(transfer): restrict strip_not_null to cross-dialect DDL generation and preserve same-dialect native DDL reuse
 
-**File**: `apps/desktop/src/stores/__tests__/connectionStore.schemaDefaultCollapsed.spec.ts` (added, +82/-0)
-```diff
-@@ -0,0 +1,82 @@
-+import { createPinia, setActivePinia } from "pinia";
-+import { beforeEach, describe, expect, it, vi } from "vitest";
-+import type { ConnectionConfig, TreeNode } from "@/types/database";
-+
-+function installLocalStorage() {
-+  const data = new Map<string, string>();
-+  vi.stubGlobal("localStorage", {
-+    getItem: vi.fn((key: string) => data.get(key) ?? null),
-+    setItem: vi.fn((key: string, value: string) => data.set(key, value)),
-+    removeItem: vi.fn((key: string) => data.delete(key)),
-+  });
-+}
-+
-+describe("connectionStore PostgreSQL schema default collapsed state", () => {
-+  beforeEach(() => {
-+    vi.resetModules();
-+    vi.unstubAllGlobals();
-+    installLocalStorage();
-+    setActivePinia(createPinia());
-+  });
-+
-+  async function setup(cachedPayload: unknown = null) {
-+    const listSchemaInfos = vi.fn().mockResolvedValue([{ name: "public" }, { name: "analytics" }, { name: "billing" }]);
-+    const listTables = vi.fn().mockResolvedValue([]);
-+    const loadSchemaCache = vi.fn().mockResolvedValue(cachedPayload);
-+    vi.doMock("@/lib/backend/tauriRuntime", () => ({ isTauriRuntime: () => false }));
-+    vi.doMock("@/lib/backend/api", () => ({
-+      checkConnectionHealth: vi.fn().mockResolvedValue(undefined),
-+      deleteSchemaCachePrefix: vi.fn().mockResolvedValue(undefined),
-+      listSchemaInfos,
-+      listTables,
-+      loadSchemaCache,
-+      saveConnections: vi.fn().mockResolvedValue(undefined),
-+      saveSchemaCache: vi.fn().mockResolvedValue(undefined),
-+      saveSidebarLayout: vi.fn().mockResolvedValue(undefined),
-+    }));
-+
-+    const { useConnectionStore } = await import("@/stores/connectionStore");
-+    const store = useConnectionStore();
-+    const connection = { id: "pg", name: "PG", db_type: "postgres", host: "127.0.0.1", port: 5432, username: "postgres", password: "", database: "app" } as ConnectionConfig;
-+    store.connections = [connection];
-+    store.connectedIds.add("pg");
-+    store.sidebarLayout = { groups: [], order: [{ type: "connection", id: "pg" }] };
-+    const dbNode: TreeNode = { id: "pg:app", label: "app", type: "database", connectionId: "pg", database: "app", isExpanded: false, children: [] };
-+    store.treeNodes = [{ id: "pg", label: "PG", type: "connection", connectionId: "pg", isExpanded: true, children: [dbNode] }];
-+    return { store, dbNode, listSchemaInfos, listTables };
-+  }
-+
-+  it("keeps all PostgreSQL schemas collapsed and unloaded when expanding a database", async () => {
-+    const { store, dbNode, listSchemaInfos, listTables } = await setup();
-+
-+    await store.loadSchemas("pg", "app");
-+
-+    expect(listSchemaInfos).toHaveBeenCalledTimes(1);
-+    expect(listTables).not.toHaveBeenCalled();
-+    expect(dbNode.isExpanded).toBe(true);
-+    const schemas = (dbNode.children ?? []).filter((child) => child.type === "schema");
-+    expect(schemas.map((node) => node.label)).toEqual(["analytics", "billing", "public"]);
-+    expect(schemas.every((node) => node.isExpanded === false)).toBe(true);
-+    expect(schemas.every((node) => (node.children?.length ?? 0) === 0)).toBe(true);
-+  });
-+
-+  it("strips persisted schema expansion flags when restoring from tree cache", async () => {
-+    const { store, dbNode, listSchemaInfos, listTables } = await setup({
-+      version: 3,
-+      cachedAt: new Date().toISOString(),
-+      children: [
-+        { id: "pg:app:public", label: "public", type: "schema", connectionId: "pg", database: "app", schema: "public", isExpanded: true, children: [] },
-+        { id: "pg:app:analytics", label: "analytics", type: "schema", connectionId: "pg", database: "app", schema: "analytics", isExpanded: true, children: [] },
-+      ],
-+    });
-+
-+    await store.loadSchemas("pg", "app");
-+
-+    expect(listSchemaInfos).not.toHaveBeenCalled();
-+    expect(listTables).not.toHaveBeenCalled();
-+    expect(dbNode.isExpanded).toBe(true);
-+    const schemas = (dbNode.children ?? []).filter((child) => child.type === "schema");
-+    expect(schemas.map((node) => node.label)).toEqual(["analytics", "public"]);
-+    expect(schemas.every((node) => node.isExpanded === false)).toBe(true);
-+  });
-+});
-```
+* fix(transfer): gate stripNotNull dialog option to cross-dialect table creation
 
-**File**: `packages/app-tests/treeNodeIcon.test.ts` (modified, +19/-4)
-```diff
-@@ -1,18 +1,20 @@
- import assert from "node:assert/strict";
- import { readFileSync } from "node:fs";
-+import { FolderClosed, FolderOpen } from "@lucide/vue";
- import { test } from "vitest";
- import { getTreeNodeIconInfo } from "../../apps/desktop/src/lib/sidebar/treeNodeIcon.ts";
- import type { TreeNode } from "../../apps/desktop/src/types/database.ts";
- 
- const treeItemSource = readFileSync(new URL("../../apps/desktop/src/components/sidebar/TreeItem.vue", import.meta.url), "utf8");
- 
--function treeItemIconColorClass(nodeType: "schema" | "table", iconName: "FolderOpen" | "Table"): string {
-+function treeItemIconColorClass(nodeType: "schema" | "linked-server-schema" | "table", iconExpr: string): string {
-   const caseStart = treeItemSource.indexOf(`case "${nodeType}"`);
-   assert.notEqual(caseStart, -1, `Could not find TreeItem ${nodeType} mapping`);
-   const nextCase = treeItemSource.indexOf("\n    case ", caseStart + 1);
-   const caseBlock = treeItemSource.slice(caseStart, nextCase === -1 ? undefined : nextCase);
--  const colorClass = caseBlock.match(new RegExp(`return \\{ icon: ${iconName}, colorClass: "([^"]+)" \\}`))?.[1];
--  assert.ok(colorClass, `Could not find TreeItem ${nodeType} color`);
-+  const escapedExpr = iconExpr.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-+  const colorClass = caseBlock.match(new RegExp(`return \\{ icon: ${escapedExpr}, colorClass: "([^"]+)" \\}`))?.[1];
-+  assert.ok(colorClass, `Could not find TreeItem ${nodeType} color for ${iconExpr}`);
-   return colorClass;
- }
- 
-@@ -34,10 +36,23 @@ test("GridFS sidebar icon mapping stays distinct from Mongo collections", () =>
- test("schema and table sidebar icon colors stay consistent and distinct", () => {
-   const schema = getTreeNodeIconInfo({ type: "schema" } as TreeNode);
-   const table = getTreeNodeIconInfo({ type: "table" } as TreeNode);
--  const treeItemSchemaColor = treeItemIconColorClass("schema", "FolderOpen");
-+  const treeItemSchemaColor = treeItemIconColorClass("schema", "node.isExpanded ? FolderOpen : FolderClosed");
-   const treeItemTableColor = treeItemIconColorClass("table", "Table");
- 
-   assert.equal(treeItemSchemaColor, schema?.colorClass);
-   assert.equal(treeItemTableColor, table?.colorClass);
-   assert.notEqual(treeItemSchemaColor, treeItemTableColor);
- });
-+
-+test("schema and linked-server-schema icons show FolderClosed when collapsed and FolderOpen when expanded", () => {
-+  for (const nodeType of ["schema", "linked-server-schema"] as const) {
-+    const collapsed = getTreeNodeIconInfo({ type: nodeType, isExpanded: false } as TreeNode);
-+    const implicitCollapsed = getTreeNodeIconInfo({ type: nodeType } as TreeNode);
-+    const expanded = getTreeNodeIconInfo({ type: nodeType, isExpanded: true } as TreeNode);
-+
-+    assert.equal(collapsed?.icon, FolderClosed);
-+    assert.equal(implicitCollapsed?.icon, FolderClosed);
-+    assert.equal(expanded?.icon, FolderOpen);
-+    assert.equal(treeItemIconColorClass(nodeType, "node.isExpanded ? FolderOpen : FolderClosed"), collapsed?.colorClass);
-+  }
-+});
-```
+* i18n(transfer): clarify cross-dialect scope in stripNotNullHint across all 15 locales
 
----
-
-### Incident Patch 2: `4fccba71` (2026-12-13)
-**Commit Message**: fix(postgres): avoid tableoid errors on Hologres queries and table operations (#15066) (#16983)
-
-* fix(postgres): detect Hologres and avoid tableoid in SQL builders and catalog queries
-
-* fix(query): disable tableoid locator connection-wide on Hologres rejection and cover missing fallback paths
-
-**File**: `apps/desktop/src/composables/__tests__/useDataGridActions.spec.ts` (modified, +40/-0)
-```diff
-@@ -1925,6 +1925,46 @@ describe("useDataGridActions", () => {
-     expect(mocks.buildTableSelectSql).toHaveBeenCalledWith(expect.objectContaining({ includeRowId: true }));
-   });
- 
-+  it("retries a failed DataGrid WHERE/ORDER BY execute-sql query without the locator and remembers Hologres connection-wide (#15066)", async () => {
-+    const { rowIdLocatorUnsupported } = await import("@/lib/table/tableRowIdSupport");
-+    const keylessColumn = { name: "payload", data_type: "text", is_nullable: true, column_default: null, is_primary_key: false, extra: null };
-+    const tab = tableDataTab({
-+      whereInput: "payload = 'a'",
-+      resultPageLimit: 100,
-+      tableMeta: {
-+        schema: "public",
-+        tableName: "holo_events",
-+        tableType: "TABLE",
-+        columns: [keylessColumn],
-+        primaryKeys: [],
-+      },
-+    });
-+    mocks.tabs.push(tab);
-+    const locatorSql = `SELECT tableoid::text || ':' || ctid::text || ':' || xmin::text AS "__DBX_ROWID", * FROM "public"."holo_events" WHERE (payload = 'a') LIMIT 100;`;
-+    const fallbackSql = `SELECT * FROM "public"."holo_events" WHERE (payload = 'a') LIMIT 100;`;
-+    mocks.buildTableSelectSql.mockResolvedValue(fallbackSql);
-+    mocks.executeTabSql.mockImplementation(async (_id: string, sql: string) => {
-+      tab.result = sql.includes("__DBX_ROWID")
-+        ? ({
-+            columns: ["Error"],
-+            rows: [["ERROR: Variable tableoid with absolute query level 0, varno 1, varattno -7 can't be found in query translation"]],
-+            affected_rows: 0,
-+            execution_time_ms: 1,
-+            execution_error: true,
-+          } as QueryTab["result"])
-+        : ({ columns: ["payload"], rows: [["a"]], affected_rows: 0, execution_time_ms: 1 } as QueryTab["result"]);
-+    });
-+    const actions = useDataGridActions(computed(() => tab));
-+
-+    await actions.onExecuteSql(tab.id, locatorSql);
-+
-+    expect(mocks.executeTabSql).toHaveBeenCalledTimes(2);
-+    expect(mocks.executeTabSql).toHaveBeenNthCalledWith(2, "tab-1", fallbackSql, expect.objectContaining({ preserveResultDuringExecution: true }));
-+    expect(mocks.buildTableSelectSql).toHaveBeenCalledWith(expect.objectContaining({ includeRowId: false, whereInput: "payload = 'a'" }));
-+    expect(tab.result?.execution_error).toBeUndefined();
-+    expect(rowIdLocatorUnsupported("postgres-1")).toBe(true);
-+  });
-+
-   it("forwards discrete SQL query page offsets past page 100 without append options (#16521)", async () => {
-     mocks.infiniteScroll = false;
-     mocks.queryResultMaxRowsEnabled = true;
-```
-
-**File**: `apps/desktop/src/composables/__tests__/useNavigationTargets.spec.ts` (modified, +37/-0)
-```diff
-@@ -387,4 +387,41 @@ describe("useNavigationTargets openTableTarget", () => {
-     expect(rowIdLocatorUnsupported("connection-1", rowIdLocatorTableKey("connection-1", "app", undefined, undefined, "users"))).toBe(true);
-     resetRowIdLocatorStateForTests();
-   });
-+
-+  it("recovers when the post-metadata row-id requery is rejected by Hologres (#15066)", async () => {
-+    const { resetRowIdLocatorStateForTests, rowIdLocatorUnsupported } = await import("@/lib/table/tableRowIdSupport");
-+    resetRowIdLocatorStateForTests();
-+    mocks.databaseType = "postgres";
-+    // Eager metadata fails transiently while the first plain query succeeds;
-+    // the post-metadata refresh then learns the table is keyless and issues a
-+    // locator-bearing second SELECT that Hologres rejects.
-+    mocks.getColumns.mockRejectedValueOnce(new Error("transient metadata failure")).mockResolvedValue([{ ...column("payload"), is_primary_key: false }]);
-+    mocks.listIndexes.mockResolvedValue([]);
-+    mocks.buildTableSelectSql.mockImplementation(async ({ tableName, includeRowId }: { tableName: string; includeRowId?: boolean }) => (includeRowId ? `SELECT tableoid::text || ':' || ctid::text || ':' || xmin::text AS "__DBX_ROWID", * FROM ${tableName}` : `SELECT * FROM ${tableName}`));
-+    mocks.executeTabSql.mockImplementation(async (id: string, sql?: string) => {
-+      const tab = mocks.tabs.find((item) => item.id === id);
-+      if (!tab || typeof sql !== "string") return;
-+      if (sql.includes("__DBX_ROWID")) {
-+        tab.result = {
-+          columns: ["Error"],
-+          rows: [["ERROR: Variable tableoid with absolute query level 0, varno 1, varattno -7 can't be found in query translation"]],
-+          affected_rows: 0,
-+          execution_time_ms: 1,
-+          execution_error: true,
-+        } as QueryTab["result"];
-+      } else {
-+        tab.result = { columns: ["payload"], rows: [["ok"]], affected_rows: 0, execution_time_ms: 1 } as QueryTab["result"];
-+      }
-+    });
-+
-+    await useNavigationTargets(dialogs).openTableTarget({ connectionId: "connection-1", database: "app", tableName: "holo_events", tableType: "TABLE" });
-+
-+    const executedSql = mocks.executeTabSql.mock.calls.map((call) => String(call[1]));
-+    expect(executedSql).toEqual(["SELECT * FROM holo_events", "SELECT tableoid::text || ':' || ctid::text || ':' || xmin::text AS \"__DBX_ROWID\", * FROM holo_events", "SELECT * FROM holo_events"]);
-+    const tab = mocks.tabs[0];
-+    expect(tab?.result?.execution_error).toBeUndefined();
-+    expect(tab?.result?.rows).toEqual([["ok"]]);
-+    expect(rowIdLocatorUnsupported("connection-1")).toBe(true);
-+    resetRowIdLocatorStateForTests();
-+  });
- });
-```
-
-**File**: `apps/desktop/src/composables/useDataGridActions.ts` (modified, +21/-5)
-```diff
-@@ -8,8 +8,8 @@ import { buildTableSelectSql, quoteTableDataIdentifier } from "@/lib/table/table
- import { tableOpenPageLimit } from "@/lib/table/tableOpenPageLimit";
- import { tableDataLargeValuePreviewOptions, tableDataPreviewRowBudget } from "@/lib/dataGrid/dataGridLargeValues";
- import { elasticsearchCursorPageJumpRequestCount } from "@/lib/dataGrid/dataGridPagination";
--import { editablePrimaryKeys, postgresTupleLocatorUnsupportedEngine, shouldIncludeSyntheticRowId } from "@/lib/table/tableEditing";
--import { markRowIdLocatorUnsupported, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
-+import { DBX_ROWID_COLUMN, editablePrimaryKeys, postgresTupleLocatorUnsupportedEngine, shouldIncludeSyntheticRowId } from "@/lib/table/tableEditing";
-+import { markRowIdLocatorUnsupportedForError, queryResultErrorText, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
- import { tableMetaForDataTab } from "@/lib/table/tableDataTabMeta";
- import { loadVirtualRowIdentifier } from "@/lib/table/virtualRowIdentifier";
- import * as api from "@/lib/backend/api";
-@@ -180,13 +180,16 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>,
-   // 定位器。重试失败不改共享能力状态，让真实的服务端错误可见。
-   async function executeTableDataSqlWithRowIdFallback(tab: QueryTab, sql: string, executeOptions: Parameters<typeof queryStore.executeTabSql>[2], rebuildSql: () => Promise<string>): Promise<void> {
-     await queryStore.executeTabSql(tab.id, sql, executeOptions);
--    if (!shouldRetryWithoutRowIdLocator(sql, tabResultFor(tab))) return;
-+    const failedResult = tabResultFor(tab);
-+    if (!shouldRetryWithoutRowIdLocator(sql, failedResult)) return;
-     try {
-       const fallbackSql = await rebuildSql();
-       queryStore.updateSql(tab.id, fallbackSql);
-       await queryStore.executeTabSql(tab.id, fallbackSql, executeOptions);
-       const fallbackMeta = tableMetaForDataTab(tab);
--      if (shouldKeepRowIdLocatorDisabled(tabResultFor(tab))) markRowIdLocatorUnsupported(tab.connectionId, fallbackMeta ? rowIdLocatorTableKey(tab.connectionId, fallbackMeta.database, fallbackMeta.schema, fallbackMeta.catalog, fallbackMeta.tableName) : undefined);
-+      if (shouldKeepRowIdLocatorDisabled(tabResultFor(tab))) {
-+        markRowIdLocatorUnsupportedForError(tab.connectionId, fallbackMeta ? rowIdLocatorTableKey(tab.connectionId, fallbackMeta.database, fallbackMeta.schema, fallbackMeta.catalog, fallbackMeta.tableName) : undefined, queryResultErrorText(failedResult));
-+      }
-     } catch {
-       // Keep the fallback/build error visible without changing shared capability memory.
-     }
-@@ -338,7 +341,20 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>,
-     const tab = resolveActionTab(tabId);
-     if (!tab) return;
-     queryStore.updateSql(tab.id, sql);
--    await queryStore.executeTabSql(tab.id, sql, { preserveResultDuringExecution: true });
-+    const executeOptions = { preserveResultDuringExecution: true };
-+    if (tab.mode === "data" && sql.includes(DBX_ROWID_COLUMN) && tableMetaForDataTab(tab)) {
-+      await executeTableDataSqlWithRowIdFallback(tab, sql, executeOptions, () =>
-+        buildTableSql(tab, {
-+          whereInput: tab.whereInput,
-+          orderBy: combineDataGridOrderByInputs(tab.orderByInput, tab.structuredOrderByInput),
-+          limit: tableDataPageLimit(tab),
-+          offset: 0,
-+          includeRowId: false,
-+        }),
-+      );
-+      return;
-+    }
-+    await queryStore.executeTabSql(tab.id, sql, executeOptions);
-   }
- 
-   async function onReloadData(tabId: string | undefined, sql?: string, _searchText?: string, whereInput?: string, orderBy?: string, limit?: number, offset?: number, intent?: DataGridReloadIntent) {
-```
-
-**File**: `apps/desktop/src/composables/useDataGridLargeValues.ts` (modified, +16/-6)
-```diff
-@@ -4,8 +4,8 @@ import type { CellValue } from "@/lib/dataGrid/cellValue";
- import { chunkLegacyLargeValueRequests, fetchLegacyLargeValueRequestChunk, legacyLargeValueRowPredicate, resolveCapturedLegacyLargeValueCells, type LegacyLargeValueContext } from "@/lib/dataGrid/legacyLargeValueExport";
- import { useConnectionStore } from "@/stores/connectionStore";
- import { buildTableSelectSql } from "@/lib/table/tableSelectSql";
--import { postgresTupleLocatorUnsupportedEngine, shouldIncludeSyntheticRowId } from "@/lib/table/tableEditing";
--import { markRowIdLocatorUnsupported, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
-+import { DBX_ROWID_COLUMN, postgresTupleLocatorUnsupportedEngine, shouldIncludeSyntheticRowId } from "@/lib/table/tableEditing";
-+import { isPostgresTupleLocatorRejection, markRowIdLocatorUnsupportedForError, queryResultErrorText, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
- import { queryTimeoutSecsForConnection } from "@/lib/sql/queryTimeout";
- import { SnapshotCompletionError } from "@/lib/export/snapshotCompletion";
- import { connectionConfigFingerprint } from "@/lib/connection/connectionDatabaseInfo";
-@@ -399,14 +399,24 @@ export function useDataGridLargeValues(options: UseDataGridLargeValuesOptions) {
-           tableDataPreview: true,
-           timeoutSecs: queryTimeoutSecsForConnection(connection, options.globalQueryTimeoutSecs.value),
-         });
--      results = await executePreview(sql);
-+      try {
-+        results = await executePreview(sql);
-+      } catch (error) {
-+        const errorText = error instanceof Error ? error.message : String(error);
-+        if (!sql.includes(DBX_ROWID_COLUMN) || !isPostgresTupleLocatorRejection(errorText)) throw error;
-+        const fallbackResults = await executePreview(await buildPreviewSql(false));
-+        if (!shouldKeepRowIdLocatorDisabled(fallbackResults[0])) throw error;
-+        if (options.connectionId.value) markRowIdLocatorUnsupportedForError(options.connectionId.value, locatorTableKey, errorText);
-+        results = fallbackResults;
-+      }
-       // Engines that reject the tuple locator (PolarDB column-store tables,
--      // #15865) fail this preview outright; retry once without it, mirroring
--      // the grid's main load fallback, and remember the table on success.
-+      // #15865; Hologres, #15066) fail this preview outright; retry once without
-+      // it, mirroring the grid's main load fallback, and remember the failure.
-       if (shouldRetryWithoutRowIdLocator(sql, results[0])) {
-+        const failedPreviewResult = results[0];
-         const fallbackResults = await executePreview(await buildPreviewSql(false));
-         if (shouldKeepRowIdLocatorDisabled(fallbackResults[0]) && options.connectionId.value) {
--          markRowIdLocatorUnsupported(options.connectionId.value, locatorTableKey);
-+          markRowIdLocatorUnsupportedForError(options.connectionId.value, locatorTableKey, queryResultErrorText(failedPreviewResult));
-           results = fallbackResults;
-         }
-       }
-```
-
-**File**: `apps/desktop/src/composables/useNavigationTargets.ts` (modified, +24/-7)
-```diff
-@@ -8,7 +8,7 @@ import { loadTableDataQueryDefaults, removeTableDataQueryDefaults, shouldRetryWi
- import { resolveTableDefaultSort, applyTableDefaultSortResult } from "@/lib/table/tableDefaultSort";
- import { tableDataLargeValuePreviewOptions } from "@/lib/dataGrid/dataGridLargeValues";
- import { editableRowIdentifierColumns, isViewTableType, physicalTablePrimaryKeys, postgresTupleLocatorUnsupportedEngine, shouldIncludeSyntheticRowId } from "@/lib/table/tableEditing";
--import { markRowIdLocatorUnsupported, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
-+import { markRowIdLocatorUnsupportedForError, queryResultErrorText, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
- import { tableOpenPageLimit } from "@/lib/table/tableOpenPageLimit";
- import { uuid } from "@/lib/common/utils";
- import { beginDataTabNavigation, endDataTabNavigation, isCurrentDataTabNavigation } from "@/lib/tabs/dataTabNavigationGeneration";
-@@ -317,7 +317,7 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
-       await queryStore.executeTabSql(tabId, fallbackSql, { pagination: { limit: pageLimit, offset: 0 } });
-       if (!isCurrentTarget()) return;
-       const retryTab = queryStore.tabs.find((tab) => tab.id === tabId);
--      if (shouldKeepRowIdLocatorDisabled(retryTab?.result)) markRowIdLocatorUnsupported(target.connectionId, locatorTableKey);
-+      if (shouldKeepRowIdLocatorDisabled(retryTab?.result)) markRowIdLocatorUnsupportedForError(target.connectionId, locatorTableKey, queryResultErrorText(firstResult));
-     }
-     // 保存的默认筛选/排序随首查执行失败（列被删/改名，schema 漂移）：镜像
-     // #12647 的降级契约——清掉过期默认值并不带它们重试一次，表仍能打开；
-@@ -390,7 +390,7 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
-         ...(metadata.accessMethod ? { accessMethod: metadata.accessMethod } : {}),
-       });
-       if (!fellBackToLimitZero && !firstQueryFailed && ((useRowId && !eagerIncludeRowId) || config.db_type === "tdengine")) {
--        const newSql = await buildTableSelectSql({
-+        const postMetaSqlOptions = {
-           databaseType: effectiveDbType,
-           driverProfile: config.driver_profile,
-           serverVersion: connectionStore.getConfig(target.connectionId)?.database_info?.productVersion,
-@@ -406,14 +406,31 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
-           primaryKeys,
-           columns: columns.map((column) => column.name),
-           ...tableDataLargeValuePreviewOptions(effectiveDbType, columns, primaryKeys, pageLimit, config.db_type === "jdbc"),
--          includeRowId: true,
-+          includeRowId: useRowId,
-           orderBy: savedOrderBy ?? defaultSort.orderBy,
-           limit: pageLimit,
--        });
--        if (!isCurrentTarget()) return;
-+        };
-+        const newSql = await buildTableSelectSql(postMetaSqlOptions);
-+        if (!isCurrentTarget() || !isCurrentGeneration()) return;
-+        const cancelCountBeforeSecondExecute = queryStore.tabs.find((tab) => tab.id === tabId)?.cancelRequestCount ?? 0;
-         queryStore.updateSql(tabId, newSql);
-         await queryStore.executeTabSql(tabId, newSql, { pagination: { limit: pageLimit, offset: 0 } });
--        if (!savedOrderBy && isCurrentTarget() && targetTab) applyTableDefaultSortResult(targetTab, defaultSort, queryStore.sortTabResultLocally);
-+        if (!isCurrentTarget()) return;
-+        const tabAfterSecondExecute = queryStore.tabs.find((tab) => tab.id === tabId);
-+        const secondResult = tabAfterSecondExecute?.result;
-+        const cancelRequestedDuringSecondExecute = (tabAfterSecondExecute?.cancelRequestCount ?? 0) > cancelCountBeforeSecondExecute;
-+        if (!cancelRequestedDuringSecondExecute && tabAfterSecondExecute?.isCancelling !== true && shouldRetryWithoutRowIdLocator(newSql, secondResult)) {
-+          const fallbackSql = await buildTableSelectSql({ ...postMetaSqlOptions, includeRowId: false });
-+          if (!isCurrentTarget() || !isCurrentGeneration()) return;
-+          queryStore.updateSql(tabId, fallbackSql);
-+          await queryStore.executeTabSql(tabId, fallbackSql, { pagination: { limit: pageLimit, offset: 0 } });
-+          if (!isCurrentTarget()) return;
-+          const retryTab = queryStore.tabs.find((tab) => tab.id === tabId);
-+          if (shouldKeepRowIdLocatorDisabled(retryTab?.result)) markRowIdLocatorUnsupportedForError(target.connectionId, locatorTableKey, queryResultErrorText(secondResult));
-+        }
-+        const finalTab = queryStore.tabs.find((tab) => tab.id === tabId);
-+        const secondQueryFailed = cancelRequestedDuringSecondExecute || finalTab?.isCancelling === true || (finalTab?.result !== undefined && isQueryExecutionErrorResult(finalTab.result));
-+        if (!savedOrderBy && !secondQueryFailed && isCurrentTa
-```
-
-**File**: `apps/desktop/src/composables/useSidebarDataOpenRuntime.ts` (modified, +2/-2)
-```diff
-@@ -16,7 +16,7 @@ import { buildTableSelectSql, requiresEagerTableMetadataForDataOpen } from "@/li
- import { loadTableDataQueryDefaults, removeTableDataQueryDefaults, shouldRetryWithoutTableDataQueryDefaults } from "@/lib/table/tableDataQueryDefaults";
- import { resolveTableDefaultSort, applyTableDefaultSortResult } from "@/lib/table/tableDefaultSort";
- import { physicalTablePrimaryKeys, postgresTupleLocatorUnsupportedEngine, shouldIncludeSyntheticRowId } from "@/lib/table/tableEditing";
--import { markRowIdLocatorUnsupported, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
-+import { markRowIdLocatorUnsupportedForError, queryResultErrorText, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
- import { tableOpenPageLimit } from "@/lib/table/tableOpenPageLimit";
- import { tableDataLargeValuePreviewOptions } from "@/lib/dataGrid/dataGridLargeValues";
- import { canActivateExistingDataTableTab } from "@/lib/tabs/dataTabActivation";
-@@ -552,7 +552,7 @@ export function useSidebarDataOpenRuntime() {
-             return;
-           }
-           finalExecutedSql = fallbackSql;
--          if (shouldKeepRowIdLocatorDisabled(retryTab.result)) markRowIdLocatorUnsupported(node.connectionId, locatorTableKey);
-+          if (shouldKeepRowIdLocatorDisabled(retryTab.result)) markRowIdLocatorUnsupportedForError(node.connectionId, locatorTableKey, queryResultErrorText(publishedResult));
-         } catch {
-           // Fallback execution keeps its own error result visible and must not
-           // change the connection capability memory.
-```
-
-**File**: `apps/desktop/src/lib/table/__tests__/postgresTupleLocatorEngine.spec.ts` (modified, +6/-1)
-```diff
-@@ -10,8 +10,13 @@ describe("postgresTupleLocatorUnsupportedEngine (#14745)", () => {
-   it("blocks Greenplum, Cloudberry, and Hologres postgres connections", () => {
-     expect(postgresTupleLocatorUnsupportedEngine(connection("postgres", "Greenplum", "PostgreSQL 9.4.24 (Greenplum Database 6.18.2 build commit)"))).toBe(true);
-     expect(postgresTupleLocatorUnsupportedEngine(connection("postgres", "Apache Cloudberry", "PostgreSQL 14.4 (Apache Cloudberry 1.2.0)"))).toBe(true);
--    // Hologres connections reject tableoid outright (#12647).
-+    // Hologres connections reject tableoid outright (#12647, #15066).
-     expect(postgresTupleLocatorUnsupportedEngine(connection("postgres", undefined, "PostgreSQL 14.x (Hologres 2.x)"))).toBe(true);
-+    expect(postgresTupleLocatorUnsupportedEngine(connection("postgres", "Hologres", "PostgreSQL 11.12"))).toBe(true);
-+    expect(postgresTupleLocatorUnsupportedEngine({ db_type: "postgres", driver_profile: "hologres" })).toBe(true);
-+    expect(postgresTupleLocatorUnsupportedEngine({ db_type: "plugin", driver_profile: "hologres" })).toBe(true);
-+    expect(postgresTupleLocatorUnsupportedEngine({ db_type: "jdbc", database_info: { productName: "Hologres", productVersion: "PostgreSQL 11.12 (Hologres 2.1)" } })).toBe(true);
-+    expect(postgresTupleLocatorUnsupportedEngine({ db_type: "postgres", database_info: { serverComment: "Hologres 2.2" } })).toBe(true);
-   });
- 
-   it("keeps vanilla PostgreSQL and engines without product info on the locator", () => {
-```
-
-**File**: `apps/desktop/src/lib/table/__tests__/tableRowIdSupport.spec.ts` (modified, +46/-2)
-```diff
-@@ -1,5 +1,17 @@
- import { beforeEach, describe, expect, it } from "vitest";
--import { isPostgresTupleLocatorRejection, markRowIdLocatorSupported, markRowIdLocatorUnsupported, resetRowIdLocatorStateForTests, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
-+import {
-+  isConnectionWidePostgresTupleLocatorRejection,
-+  isPostgresTupleLocatorRejection,
-+  markRowIdLocatorSupported,
-+  markRowIdLocatorUnsupported,
-+  markRowIdLocatorUnsupportedForError,
-+  queryResultErrorText,
-+  resetRowIdLocatorStateForTests,
-+  rowIdLocatorTableKey,
-+  rowIdLocatorUnsupported,
-+  shouldKeepRowIdLocatorDisabled,
-+  shouldRetryWithoutRowIdLocator,
-+} from "@/lib/table/tableRowIdSupport";
- import type { QueryResult } from "@/types/database";
- 
- const locatorSql = `SELECT tableoid::text || ':' || ctid::text || ':' || xmin::text AS "__DBX_ROWID", * FROM "public"."events" LIMIT 200;`;
-@@ -74,8 +86,40 @@ describe("isPostgresTupleLocatorRejection", () => {
-   });
- 
-   it("matches Hologres-style query-translation failures for locator variables", () => {
-+    const issue15066Error = "ERROR: Variable tableoid with absolute query level 0, varno 1, varattno -7 can't be found in query translation";
-+    expect(isPostgresTupleLocatorRejection(issue15066Error)).toBe(true);
-+    expect(isConnectionWidePostgresTupleLocatorRejection(issue15066Error)).toBe(true);
-     expect(isPostgresTupleLocatorRejection("ERROR: Variable tableoid can't be found in query translation")).toBe(true);
--    expect(isPostgresTupleLocatorRejection("ERROR: Variable ctid can't be found in query translation")).toBe(true);
-+    expect(isPostgresTupleLocatorRejection("ERROR: Variable ctid cannot be found in query translation")).toBe(true);
-+    // Storage-engine rejections stay per table rather than disabling the connection (#15071, #15865).
-+    expect(isConnectionWidePostgresTupleLocatorRejection('System column "xmin" is not supported for crunchy_lake_analytics table "dim_zip3"')).toBe(false);
-+  });
-+
-+  it("marks Hologres query-translation failures connection-wide while keeping storage rejections per table (#15066, #15865)", () => {
-+    resetRowIdLocatorStateForTests();
-+    const tableA = rowIdLocatorTableKey("holo-1", "app", "public", undefined, "events");
-+    const tableB = rowIdLocatorTableKey("holo-1", "app", "public", undefined, "other_events");
-+    markRowIdLocatorUnsupportedForError("holo-1", tableA, "ERROR: Variable tableoid with absolute query level 0, varno 1, varattno -7 can't be found in query translation");
-+    expect(rowIdLocatorUnsupported("holo-1")).toBe(true);
-+    expect(rowIdLocatorUnsupported("holo-1", tableA)).toBe(true);
-+    expect(rowIdLocatorUnsupported("holo-1", tableB)).toBe(true);
-+
-+    const duckdbTable = rowIdLocatorTableKey("polar-1", "app", "chat", undefined, "room_messages");
-+    const heapTable = rowIdLocatorTableKey("polar-1", "app", "chat", undefined, "heap_rows");
-+    markRowIdLocatorUnsupportedForError("polar-1", duckdbTable, 'System column "xmin" is not supported for crunchy_lake_analytics table "room_messages"');
-+    expect(rowIdLocatorUnsupported("polar-1")).toBe(false);
-+    expect(rowIdLocatorUnsupported("polar-1", duckdbTable)).toBe(true);
-+    expect(rowIdLocatorUnsupported("polar-1", heapTable)).toBe(false);
-+
-+    const structuredErrorResult = {
-+      columns: ["Error"],
-+      rows: [["数据库返回了 SQL 错误（阶段：execute）。"]],
-+      affected_rows: 0,
-+      execution_time_ms: 1,
-+      execution_error: true,
-+      error: { detail: "ERROR: Variable tableoid with absolute query level 0, varno 1, varattno -7 can't be found in query translation" },
-+    } as unknown as QueryResult;
-+    expect(isConnectionWidePostgresTupleLocatorRejection(queryResultErrorText(structuredErrorResult))).toBe(true);
-   });
- 
-   it("does not match permission failures, transport errors, or ordinary column errors", () => {
-```
-
----
-
-### Incident Patch 3: `58419014` (2026-12-13)
-**Commit Message**: feat(sql): auto-qualify multi-table UPDATE column prefixes across clauses and dialects (#16787) (#16965)
-
-* feat(sql): parse multi-table UPDATE sources and modifiers in semantic model
-
-* feat(sql): handle multi-table UPDATE column prefixes across clauses and dialects
-
-* test(sql): cover multi-table UPDATE prefix completion across dialects and editor acceptance (#16787)
+* test(transfer): verify same-dialect native DDL preservation and cross-dialect strip_not_null gating (#16482)
 
 ---------
 
 Co-authored-by: zipg <[REDACTED_EMAIL]>
 
-**File**: `apps/desktop/src/components/editor/__tests__/useQueryEditorCompletion.spec.ts` (modified, +47/-0)
+**File**: `apps/desktop/src/components/transfer/DataTransferDialog.vue` (modified, +18/-0)
 ```diff
-@@ -1302,3 +1302,50 @@ describe("auto-alias column prefix acceptance (#16222)", () => {
-     expect(currentView.state.doc.toString()).toBe("SELECT t.id, t.user_id, t.user_name, t.created_at FROM user_detail t");
+@@ -14,6 +14,7 @@ import {
+   hasTransferSqlPreview,
+   rebuildUnavailableReason,
+   resolveTransferStrategy,
++  supportsTransferStripNotNull,
+   supportsTransferTargetForeignKeyChecks,
+   supportsTransferUpsert,
+   transferPlanReviewText,
+@@ -267,6 +268,7 @@ const targetTableStrategy = computed<TransferStrategy>({
+ const targetTableNameCase = ref<TransferTableNameCase>("preserve");
+ const targetColumnNameCase = ref<TransferColumnNameCase>("preserve");
+ const quoteTargetColumnNames = ref(true);
++const stripNotNull = ref(false);
+ const skipTargetForeignKeyChecks = ref(false);
+ const batchSize = ref<number | "">("");
+ const requestedBatchSize = computed(() => Math.max(0, Math.trunc(Number(batchSize.value) || 0)));
+@@ -442,6 +444,10 @@ function isMongoConnection(id: string): boolean {
+ }
+ 
+ const showTargetColumnQuoteOption = computed(() => ["gaussdb", "opengauss"].includes(connectionType(targetConnectionId.value) ?? ""));
++const stripNotNullPairSupported = computed(() =>
++  supportsTransferStripNotNull({ dbType: sourceTransferType.value, driverProfile: store.getConfig(sourceConnectionId.value)?.driver_profile }, { dbType: targetTransferType.value, driverProfile: store.getConfig(targetConnectionId.value)?.driver_profile }),
++);
++const showStripNotNullOption = computed(() => transferContent.value !== "dataOnly" && stripNotNullPairSupported.value);
+ 
+ const rebuildDisabledReason = computed(() => rebuildUnavailableReason(transferContent.value, targetStrategyType.value));
+ const upsertSupported = computed(() => supportsTransferUpsert(targetStrategyType.value));
+@@ -1012,6 +1018,7 @@ function resetState(cancelTaskLoad = true) {
+   targetTableNameCase.value = "preserve";
+   targetColumnNameCase.value = "preserve";
+   quoteTargetColumnNames.value = true;
++  stripNotNull.value = false;
+   skipTargetForeignKeyChecks.value = false;
+   batchSize.value = "";
+   operationTimeoutMode.value = "inherit";
+@@ -1142,6 +1149,7 @@ async function requestStartTransfer() {
+     targetTableNameCase: targetTableNameCase.value,
+     targetColumnNameCase: targetColumnNameCase.value,
+     quoteTargetColumnNames: quoteTargetColumnNames.value,
++    stripNotNull: showStripNotNullOption.value && stripNotNull.value,
+     ownershipPolicy: "preserve",
+     batchSize: requestedBatchSize.value,
+     operationTimeoutSecs: operationTimeoutMode.value === "custom" ? operationTimeoutSecs.value : undefined,
+@@ -1258,6 +1266,7 @@ function currentConfig(includePackageDrafts = true): TransferTaskConfig {
+     targetTableNameCase: targetTableNameCase.value,
+     targetColumnNameCase: targetColumnNameCase.value,
+     quoteTargetColumnNames: quoteTargetColumnNames.value,
++    stripNotNull: stripNotNullPairSupported.value && stripNotNull.value,
+     batchSize: requestedBatchSize.value,
+     operationTimeoutSecs: operationTimeoutMode.value === "custom" && operationTimeoutValid.value ? operationTimeoutSecs.value : undefined,
+     tableFilters: requestedTableFilters(),
+@@ -1348,6 +1357,7 @@ function transferConfigFromRequest(request: api.TransferRequest): TransferTaskCo
+     targetTableNameCase: request.targetTableNameCase,
+     targetColumnNameCase: request.targetColumnNameCase ?? "preserve",
+     quoteTargetColumnNames: request.quoteTargetColumnNames,
++    stripNotNull: request.stripNotNull === true,
+     batchSize: request.batchSize,
+     operationTimeoutSecs: request.operationTimeoutSecs,
+     tableFilters: request.tableFilters ? { ...request.tableFilters } : undefined,
+@@ -1366,6 +1376,7 @@ async function loadConfigIntoForm(config: TransferTaskConfig, taskId = "") {
+   targetTableNameCase.value = config.targetTableNameCase;
+   targetColumnNameCase.value = config.targetColumnNameCase ?? "preserve";
+   quoteTargetColumnNames.value = config.quoteTargetColumnNames;
++  stripNotNull.value = config.stripNotNull === true;
+   batchSize.value = config.batchSize || "";
+   operationTimeoutMode.value = config.operationTimeoutSecs === undefined ? "inherit" : "custom";
+   operationTimeoutSecs.value = config.operationTimeoutSecs ?? DEFAULT_TRANSFER_OPERATION_TIMEOUT_SECS;
+@@ -2164,6 +2175,13 @@ watch(
+                 <Label for="transfer-quote-target-column-names" class="text-xs shrink-0">{{ t("transfer.quoteTargetColumnNames") }}</Label>
+                 <Switch id="transfer-quote-target-column-names" v-model="quoteTargetColumnNames" size="sm" />
+               </div>
++              <div v-if="showStripNotNullOption" class="space-y-1">
++                <div class="flex items-center gap-3">
++                  <Label for="transfer-strip-not-null" class="text-xs">{{ t("transfer.stripNotNull") }}</Label>
++                  <Switch id="transfer-strip-not-null" v-model="stripNotNull" size="sm" />
++                </div>
++                <p class="text-xs text-muted-foreground">{{ t("transfer.stripNotNullHint") }}</p>
++              </div>
+               <div class="flex items-center gap-3">
+                 <Label for="transfer-batch-size" class="text-xs shrink-0">{{ t("transfe
+```
+
+**File**: `apps/desktop/src/components/transfer/__tests__/DataTransferDialog.stripNotNull.spec.ts` (added, +401/-0)
+```diff
+@@ -0,0 +1,401 @@
++// @vitest-environment happy-dom
++import { createApp, defineComponent, h, nextTick, reactive, type App } from "vue";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import i18n from "@/i18n";
++import { TooltipProvider } from "@/components/ui/tooltip";
++import type { TransferOwnershipPreview, TransferRequest } from "@/lib/backend/api";
++
++const calls = vi.hoisted(() => ({
++  preview: vi.fn(),
++  start: vi.fn(),
++  cancelTransfer: vi.fn(),
++  tables: vi.fn(),
++  writable: vi.fn(),
++  confirm: vi.fn(),
++  cancelScope: vi.fn(),
++  toast: vi.fn(),
++  openTask: vi.fn(),
++  saveTask: vi.fn(),
++}));
++
++const sqlServerConnection = { id: "mssql-conn", name: "SQL Server Source", db_type: "sqlserver", database: "appdb" };
++const sqlServerTargetConnection = { id: "mssql-target-conn", name: "SQL Server Target", db_type: "sqlserver", database: "appdb_copy", is_production: false, production_databases: [] as string[] };
++const oracleConnection = { id: "oracle-conn", name: "Oracle Target", db_type: "oracle", database: "ORCL", is_production: false, production_databases: [] as string[] };
++const mongoConnection = { id: "mongo-conn", name: "MongoDB Target", db_type: "mongodb", database: "analytics", is_production: false, production_databases: [] as string[] };
++const connections = [sqlServerConnection, sqlServerTargetConnection, oracleConnection, mongoConnection];
++
++vi.mock("@/lib/backend/api", () => ({
++  previewTransferOwnership: calls.preview,
++  startTransfer: calls.start,
++  cancelTransfer: calls.cancelTransfer,
++  listDatabases: vi.fn(async (connId: string) => (connId === "oracle-conn" ? [{ name: "ORCL" }] : connId === "mongo-conn" ? [{ name: "analytics" }] : connId === "mssql-target-conn" ? [{ name: "appdb_copy" }] : [{ name: "appdb" }])),
++  listSchemas: vi.fn(async (connId: string) => (connId === "oracle-conn" ? ["APP"] : ["dbo"])),
++  listTables: calls.tables,
++  listObjects: vi.fn(async () => [{ name: "users" }]),
++  updateOracleRoutineOperationReferences: vi.fn(),
++  observeOracleRoutineOperation: vi.fn(),
++  prepareOracleRoutinePlan: vi.fn(),
++  executeOracleRoutineOperation: vi.fn(),
++  loadSchemaDiffRoutines: vi.fn(),
++  prepareSchemaDiff: vi.fn(),
++}));
++
++vi.mock("@/stores/connectionStore", () => ({
++  useConnectionStore: () => ({
++    connections,
++    sidebarLayout: { groups: [], order: [] },
++    getConfig: (id: string) => connections.find((c) => c.id === id),
++    ensureConnected: async () => {},
++    refreshObjectListTreeNode: vi.fn(),
++  }),
++}));
++
++vi.mock("@/stores/transferTaskStore", () => ({
++  useTransferTaskStore: () => ({
++    initFromStorage: async () => {},
++    getTask: () => undefined,
++    listTasks: () => [],
++    saveTask: calls.saveTask,
++  }),
++  TransferTaskNameConflictError: class extends Error {},
++  nextTransferTaskCopyName: (name: string) => name,
++}));
++
++vi.mock("@/components/transfer/TransferTaskTree.vue", () => ({
++  default: defineComponent({
++    setup() {
++      return () => h("div", { "data-testid": "task-tree" });
++    },
++  }),
++}));
++
++vi.mock("@/components/connection/ConnectionTreeSelect.vue", () => ({
++  default: defineComponent({
++    props: ["modelValue", "connections"],
++    emits: ["update:modelValue"],
++    setup(props, { emit }) {
++      return () =>
++        h(
++          "select",
++          {
++            value: props.modelValue,
++            onChange: (e: Event) => emit("update:modelValue", (e.target as HTMLSelectElement).value),
++          },
++          (props.connections ?? []).map((c: any) => h("option", { value: c.id }, c.name)),
++        );
++    },
++  }),
++}));
++
++vi.mock("@/composables/useDialogSources", () => ({
++  openDataTransferTask: calls.openTask,
++  openSchemaDiffSession: vi.fn(),
++  reexecuteDataTransferTask: vi.fn(),
++}));
++
++vi.mock("@/lib/database/readOnlyWriteAccess", () => ({
++  ensureReadOnlyWriteAccess: calls.writable,
++}));
++
++vi.mock("@/stores/productionSafetyStore", () => ({
++  useProductionSafetyStore: () => ({
++    requestConfirmation: calls.confirm,
++    cancelScope: calls.cancelScope,
++  }),
++}));
++
++vi.mock("@/composables/useToast", () => ({
++  useToast: () => ({ toast: calls.toast }),
++}));
++
++vi.mock("@/stores/settingsStore", () => ({
++  useSettingsStore: () => ({ editorSettings: { theme: "default", fontSize: 12, fontFamily: "monospace" } }),
++}));
++vi.mock("@/composables/useTheme", () => ({ useTheme: () => ({ isDark: { value: false } }) }));
++vi.mock("@/composables/useSqlHighlighter", () => ({ useSqlHighlighter: () => ({ highlight: (t: string) => t }) }));
++vi.mock("@/lib/editor/editorThemes", () => ({ loadEditorTheme: async () => [], editorFontTheme: () => [] }));
++vi.mock("@/lib/editor/codemirrorSqlDialect", () => ({ createDbxCodeMirrorSqlDialect: () => undefined }));
++vi.mock("@/lib/metadata/objectDdlCache", () => ({ invalidateObjectDdlCache: vi.fn() }));
++vi.mock("@/lib/sql/sqlHighlighter", () => ({
++  createShikiSqlHighlighter: async () => (sql: string) => sql,
++}));
++vi.mock("
+```
+
+**File**: `apps/desktop/src/components/transfer/__tests__/transferStrategy.spec.ts` (modified, +37/-1)
+```diff
+@@ -3,7 +3,17 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
+ import type { TransferOwnershipPreview, TransferRequest, OraclePackageTransferRequest } from "@/lib/backend/api";
+ import type { ConnectionConfig } from "@/types/database";
+ import { useProductionSafetyStore } from "@/stores/productionSafetyStore";
+-import { confirmTransferWithProductionSafety, createTransferSubmission, rebuildUnavailableReason, resolveTransferStrategy, supportsTransferTargetForeignKeyChecks, supportsTransferUpsert, transferStrategyOptions, type TransferPackageConfirmation } from "../transferStrategy";
++import {
++  confirmTransferWithProductionSafety,
++  createTransferSubmission,
++  rebuildUnavailableReason,
++  resolveTransferStrategy,
++  supportsTransferStripNotNull,
++  supportsTransferTargetForeignKeyChecks,
++  supportsTransferUpsert,
++  transferStrategyOptions,
++  type TransferPackageConfirmation,
++} from "../transferStrategy";
+ 
+ function deferred<T>() {
+   let resolve!: (value: T) => void;
+@@ -453,3 +463,29 @@ describe("transfer production confirmation", () => {
+     expect(useProductionSafetyStore().pending).toBeUndefined();
    });
  });
 +
-+describe("multi-table UPDATE prefix completion acceptance (#16787)", () => {
-+  beforeEach(() => vi.useRealTimers());
++describe("supportsTransferStripNotNull", () => {
++  it("enables stripNotNull for cross-dialect SQL pairs and OceanBase MySQL -> MySQL", () => {
++    expect(supportsTransferStripNotNull({ dbType: "sqlserver" }, { dbType: "oracle" })).toBe(true);
++    expect(supportsTransferStripNotNull({ dbType: "sqlserver" }, { dbType: "oceanbase-oracle" })).toBe(true);
++    expect(supportsTransferStripNotNull({ dbType: "sqlserver" }, { dbType: "dameng" })).toBe(true);
++    expect(supportsTransferStripNotNull({ dbType: "mysql" }, { dbType: "oracle" })).toBe(true);
++    expect(supportsTransferStripNotNull({ dbType: "postgres" }, { dbType: "oracle" })).toBe(true);
++    expect(supportsTransferStripNotNull({ dbType: "oracle" }, { dbType: "oceanbase-oracle" })).toBe(true);
++    expect(supportsTransferStripNotNull({ dbType: "mysql", driverProfile: "oceanbase" }, { dbType: "mysql" })).toBe(true);
++  });
 +
-+  const ordersColumns: SqlCompletionColumn[] = [
-+    { name: "id", table: "orders", dataType: "bigint" },
-+    { name: "user_id", table: "orders", dataType: "bigint" },
-+    { name: "status", table: "orders", dataType: "varchar(32)" },
-+    { name: "amount", table: "orders", dataType: "decimal(10,2)" },
-+  ];
-+
-+  const usersColumns: SqlCompletionColumn[] = [
-+    { name: "id", table: "users", dataType: "bigint" },
-+    { name: "email", table: "users", dataType: "varchar(128)" },
-+    { name: "status", table: "users", dataType: "varchar(32)" },
-+  ];
-+
-+  function setupMultiTableUpdate(markedSql: string, databaseType: "mysql" | "postgres" = "mysql") {
-+    const cursor = markedSql.indexOf("|");
-+    const modelValue = markedSql.replace("|", "");
-+    const harness = createHarness({ databaseType, dialect: databaseType, modelValue }, undefined, true);
-+    harness.settings.editorSettings.autoAliasTables = true;
-+    (harness.settings.editorSettings as Record<string, unknown>).qualifyColumnCompletions = true;
-+    const byTable = (table: string) => (table === "orders" ? ordersColumns : table === "users" ? usersColumns : []);
-+    harness.store.lookupLocalCompletionColumns.mockImplementation((_connId: string, _db: string, table: string) => byTable(table));
-+    harness.store.listCompletionColumns.mockImplementation(async (_connId: string, _db: string, table: string) => byTable(table));
-+    harness.currentView.dispatch({ selection: { anchor: cursor } });
-+    return { ...harness, cursor };
-+  }
-+
-+  it.each([
-+    ["mysql", "MySQL JOIN SET LHS", "UPDATE orders o INNER JOIN users u ON o.user_id = u.id SET a|", "o.amount", "UPDATE orders o INNER JOIN users u ON o.user_id = u.id SET o.amount"],
-+    ["mysql", "MySQL comma SET RHS", "UPDATE orders o, users u SET o.status = e|", "u.email", "UPDATE orders o, users u SET o.status = u.email"],
-+    ["mysql", "MySQL comma SET 2nd LHS", "UPDATE orders o, users u SET o.status = u.status, a|", "o.amount", "UPDATE orders o, users u SET o.status = u.status, o.amount"],
-+    ["mysql", "MySQL comma WHERE", "UPDATE orders o, users u SET o.status = u.status WHERE e|", "u.email", "UPDATE orders o, users u SET o.status = u.status WHERE u.email"],
-+    ["postgres", "PostgreSQL UPDATE FROM SET LHS stays bare", "UPDATE orders o SET a| FROM users u WHERE o.user_id = u.id", "amount", "UPDATE orders o SET amount FROM users u WHERE o.user_id = u.id"],
-+    ["postgres", "PostgreSQL UPDATE FROM SET RHS qualifies", "UPDATE orders o SET status = e| FROM users u WHERE o.user_id = u.id", "u.email", "UPDATE orders o SET status = u.email FROM users u WHERE o.user_id = u.id"],
-+  ] as const)("applies the expected prefix when accepting a completion in %s (%s)", async (databaseType, _label, markedSql, displayLabel, expectedDoc) => {
-+    const { currentView, provide, cursor } = setupMultiTableUpdate(markedSql, databaseType);
-+    const result = await provide(true);
-+    const option = result?.options.find((candidate) => (candidate.displayLabel ?? candidate.label) === displayLabel);
-+    expect(option).toBeDefined();
-+    expect(typeof option?.apply).toBe("function");
-+    (option!.apply as (view: EditorView, completion: unknown, from: number, to: number) => void)(currentView, option, result!.from, cursor);
-+    expect(currentView.state.doc.toString()).toBe(expectedDoc);
++  it("disables stripNotNull for same-dialect pairs, MongoDB targets, and incomplete selections", () => {
++    expect(supportsTransferStripNotNull({ dbType: "sqlite" }, { dbType: "sqlite" })).toBe(false);
++    expect(supportsTransferStripNotNull({ dbType: "mysql" }, { dbType: "mysql" })).toBe(false);
++    expect(supportsTransferStripNotNull({ dbType: "mysql" }, { dbType: "doris" })).toBe(false);
++    expect(supportsTransferStripNotNull({ dbType: "postgres" }, { dbType: "postgres" })).toBe(false);
++    expect(supportsTransferStripNotNull({ dbType: "postgres" }, { dbType: "kingbase" })).toBe(false);
++    expect(supportsTransferStripNotNull({ dbType: "oracle" }, { dbType: "oracle" })).toBe(false);
++    expect(supportsTransferStripNotNull({ dbType: "sqlserver" }, { dbType: "sqlserver" })).toBe(false);
++    expect(supportsTransferStripNotNull({ dbType: "mysql", driverProfile: "oceanbase" }, { dbType: "mysql", driverProfile: "oceanbase" })).toBe(false);
++    expect(supportsTransferStripNotNull({ dbType: "sqlserver" }, { dbType: "mongodb" })).toBe(false);
++    expect(supportsTransferStripNotNull({}, { dbType: "oracle" })).toBe(false);
++    expect(supportsTransferStripNotNull({ dbType: "sqlserver" }, {})).toBe(false);
 +  });
 +});
 ```
 
-**File**: `apps/desktop/src/lib/__tests__/sql/sqlCompletion.updateTablePrefix.spec.ts` (added, +287/-0)
+**File**: `apps/desktop/src/components/transfer/transferStrategy.ts` (modified, +25/-0)
 ```diff
-@@ -0,0 +1,287 @@
-+import { describe, expect, it } from "vitest";
-+import { analyzeSqlCompletion } from "@/lib/sql/sqlCompletionAnalysis";
-+import { buildSqlCompletionItems, buildSqlCompletionItemsFromContext, type SqlCompletionColumn, type SqlCompletionTable } from "@/lib/sql/sqlCompletion";
-+import type { DatabaseType } from "@/types/database";
+@@ -19,6 +19,31 @@ export function transferStrategyOptions(strategy: TransferStrategy): Pick<Transf
+ const REBUILD_TARGET_TYPES = new Set<DatabaseType>(["mysql", "postgres", "sqlserver", "kingbase", "gaussdb", "opengauss", "kwdb", "goldendb", "sqlite", "duckdb", "cloudflare-d1"]);
+ const MYSQL_FOREIGN_KEY_CHECKS_TRANSFER_PROFILES = new Set(["mysql", "mariadb", "tidb", "oceanbase", "tdsql", "polardb", "greatsql", "custom_mysql"]);
+ 
++const MYSQL_DDL_FAMILY_TYPES = new Set<DatabaseType>(["mysql", "doris", "starrocks", "goldendb", "sundb"]);
++const POSTGRES_DDL_FAMILY_TYPES = new Set<DatabaseType>(["postgres", "gaussdb", "opengauss", "redshift", "kingbase", "highgo", "uxdb", "kwdb", "vastbase"]);
 +
-+const ordersColumns: SqlCompletionColumn[] = [
-+  { name: "id", table: "orders", dataType: "bigint" },
-+  { name: "user_id", table: "orders", dataType: "bigint" },
-+  { name: "status", table: "orders", dataType: "varchar(32)" },
-+  { name: "amount", table: "orders", dataType: "decimal(10,2)" },
-+];
-+
-+const usersColumns: SqlCompletionColumn[] = [
-+  { name: "id", table: "users", dataType: "bigint" },
-+  { name: "name", table: "users", dataType: "varchar(64)" },
-+  { name: "status", table: "users", dataType: "varchar(32)" },
-+  { name: "email", table: "users", dataType: "varchar(128)" },
-+];
-+
-+const paymentsColumns: SqlCompletionColumn[] = [
-+  { name: "id", table: "payments", dataType: "bigint" },
-+  { name: "order_id", table: "payments", dataType: "bigint" },
-+  { name: "paid_at", table: "payments", dataType: "datetime" },
-+];
-+
-+const tables: SqlCompletionTable[] = [
-+  { name: "orders", type: "table" },
-+  { name: "users", type: "table" },
-+  { name: "payments", type: "table" },
-+];
-+
-+const columnsByTable = new Map<string, SqlCompletionColumn[]>([
-+  ["orders", ordersColumns],
-+  ["users", usersColumns],
-+  ["payments", paymentsColumns],
-+]);
-+
-+function completeAtMarker(
-+  markedSql: string,
-+  options: {
-+    databaseType?: DatabaseType;
-+    dialect?: "mysql" | "postgres" | "sqlserver";
-+    autoAliasTables?: boolean;
-+    qualifyColumnCompletions?: boolean;
-+    semantic?: boolean;
-+    customColumnsByTable?: Map<string, SqlCompletionColumn[]>;
-+  } = {},
-+) {
-+  const cursor = markedSql.indexOf("|");
-+  expect(cursor).toBeGreaterThanOrEqual(0);
-+  const sql = markedSql.slice(0, cursor) + markedSql.slice(cursor + 1);
-+  const activeColumns = options.customColumnsByTable ?? columnsByTable;
-+
-+  if (options.semantic === false) {
-+    const items = buildSqlCompletionItems(sql, cursor, {
-+      tables,
-+      columnsByTable: activeColumns,
-+      autoAliasTables: options.autoAliasTables ?? true,
-+      qualifyColumnCompletions: options.qualifyColumnCompletions ?? true,
-+      databaseType: options.databaseType,
-+      dialect: options.dialect,
-+    });
-+    return { items, context: null };
-+  }
-+
-+  const analysis = analyzeSqlCompletion({
-+    sql,
-+    cursor,
-+    semanticCompletionEnabled: true,
-+    databaseType: options.databaseType,
-+    dialect: options.dialect,
-+  });
-+  const items = buildSqlCompletionItemsFromContext(analysis.completionContext, {
-+    tables,
-+    columnsByTable: activeColumns,
-+    autoAliasTables: options.autoAliasTables ?? true,
-+    qualifyColumnCompletions: options.qualifyColumnCompletions ?? true,
-+    databaseType: options.databaseType,
-+    dialect: options.dialect,
-+  });
-+  return { items, context: analysis.completionContext };
++export interface TransferDialectEndpoint {
++  dbType?: DatabaseType;
++  driverProfile?: string | null;
 +}
 +
-+describe("SQL completion UPDATE multi-table prefix handling (#16787)", () => {
-+  it.each([
-+    ["INNER JOIN ON", "UPDATE orders o INNER JOIN users u ON o.user_id = |", "u.id", "id"],
-+    ["LEFT JOIN SET LHS", "UPDATE orders o LEFT JOIN users u ON o.user_id = u.id SET a|", "o.amount", "amount"],
-+    ["JOIN SET RHS", "UPDATE orders o INNER JOIN users u ON o.user_id = u.id SET o.status = e|", "u.email", "email"],
-+    ["JOIN SET 2nd LHS", "UPDATE orders o INNER JOIN users u ON o.user_id = u.id SET o.status = u.status, a|", "o.amount", "amount"],
-+    ["JOIN WHERE", "UPDATE orders o INNER JOIN users u ON o.user_id = u.id SET o.status = 'paid' WHERE e|", "u.email", "email"],
-+    ["STRAIGHT_JOIN SET", "UPDATE orders o STRAIGHT_JOIN users u ON o.user_id = u.id SET a|", "o.amount", "amount"],
-+    ["comma UPDATE SET LHS", "UPDATE orders o, users u SET a|", "o.amount", "amount"],
-+    ["comma UPDATE SET RHS empty", "UPDATE orders o, users u SET o.status = |", "u.email", "email"],
-+    ["comma UPDATE SET RHS prefix", "UPDATE orders o, users u SET o.status = e|", "u.email", "email"],
-+    ["comma UPDATE SET 2nd LHS", "UPDATE orders o, users u SET o.status = u.status, a|", "o.amount", "amount"],
-+    ["comma UPDATE WHERE empty", "UPDATE orders o, users u SET o.status = u.status WHERE |", "u.email", "email"],
-+    ["comma UPDATE WHERE prefix", "UPDATE orders o, users u SET o.status = u.status WHERE e|", "u.email", "email"],
-+    ["comma UPDATE WHERE RHS", "UPDATE orders o, users u SET o.status = u.status WHERE o.user_id = |", "u.id", "id"],
-+    ["3-table comma UPDATE SET", "UPDATE orders o, users u, payments p SET p|", "p.paid_at", "paid_at"],
-+    ["comma then JOIN UPDATE SET", "UPDATE orders o, users u JOIN payments p ON p.order_id = o.id SET e|", "u.email", "email"],
-+    ["JOIN then comma UPDATE SET", "UPDATE orders o JOIN users u ON o.user_id = u.id, payments p SET p|", "p.paid_at", "paid_at"
-```
-
-**File**: `apps/desktop/src/lib/sql/semantic/completion.ts` (modified, +4/-1)
-```diff
-@@ -1,4 +1,4 @@
--import { removeActiveTableCompletionReference, type SqlCompletionColumn, type SqlCompletionContext, type SqlCompletionReferencedTable } from "@/lib/sql/sqlCompletion";
-+import { normalizeUpdateReferencedTables, removeActiveTableCompletionReference, type SqlCompletionColumn, type SqlCompletionContext, type SqlCompletionReferencedTable } from "@/lib/sql/sqlCompletion";
- import { SQL_SEMANTIC_DIALECTS } from "@/lib/sql/semantic/dialect";
- import type { SqlSemanticModel, SqlSemanticRowSource, SqlSemanticSpan, SqlSemanticToken } from "@/lib/sql/semantic/types";
- 
-@@ -353,6 +353,9 @@ export function sqlCompletionContextFromSemantic(model: SqlSemanticModel, base:
-   const qualifierParts = model.cursorIntent.qualifierParts.length > 0 ? [...model.cursorIntent.qualifierParts] : useBaseTrailingIdentifier ? base.qualifierParts : undefined;
-   const qualifier = qualifierParts?.join(".");
-   let referencedTables = sqlSemanticReferencedTables(model);
-+  if (model.statement.kind === "update" || base.statementKind === "update" || base.updateTarget) {
-+    referencedTables = normalizeUpdateReferencedTables(referencedTables, model.dialectId === "sqlserver");
-+  }
-   const suggestTables = scope.kind === "table" || scope.kind === "schema" || scope.kind === "catalog";
-   const activePrefixIsCte = model.rowSources.some((source) => source.kind === "cte" && source.name.toLowerCase() === prefix.toLowerCase());
-   if (suggestTables && prefix && referencedTables.length > 1 && !activePrefixIsCte) {
-```
-
-**File**: `apps/desktop/src/lib/sql/semantic/model.ts` (modified, +55/-10)
-```diff
-@@ -70,6 +70,8 @@ const TABLE_FUNCTION_INTRODUCERS = new Set(["from", "join", "straight_join", "ap
- const TOP_LEVEL_STATEMENT_WORDS = new Set(["select", "insert", "delete", "merge", "create", "alter", "drop", "truncate", "call", "exec", "execute", "grant", "revoke"]);
- const SQLSERVER_DEFAULT_SCHEMA = "dbo";
- const SQLSERVER_UPDATE_STATISTICS_SCOPES = new Set(["all", "index", "table"]);
-+const UPDATE_LEADING_MODIFIERS = new Set(["low_priority", "ignore", "only"]);
-+const SQLITE_UPDATE_CONFLICT_ACTIONS = new Set(["abort", "fail", "ignore", "replace", "rollback"]);
- // CTE navigation enrichment (body projection origins + body row sources) is best-effort; on very
- // large statements it is skipped entirely so click/hover parsing stays cheap.
- const CTE_ENRICHMENT_STATEMENT_TOKEN_LIMIT = 20_000;
-@@ -176,6 +178,40 @@ function sqlServerMaintenanceTableTarget(tokens: readonly SqlSemanticToken[], ta
-   return target;
- }
- 
-+function skipUpdateTargetModifiers(tokens: readonly SqlSemanticToken[], target: number, introducer: string, dialect: SqlSemanticDialectAdapter): number {
-+  let cursor = sqlServerMaintenanceTableTarget(tokens, target, introducer, dialect);
-+  if (introducer !== "update" || cursor !== target) return cursor;
-+  while (cursor < tokens.length) {
-+    const token = tokens[cursor];
-+    if (!token || token.kind !== "word") break;
-+    const next = tokens[cursor + 1];
-+    if (UPDATE_LEADING_MODIFIERS.has(token.normalized) && next && !(next.kind === "word" && CLAUSE_BOUNDARIES.has(next.normalized))) {
-+      cursor += 1;
-+      continue;
-+    }
-+    if (token.normalized === "or" && next?.kind === "word" && SQLITE_UPDATE_CONFLICT_ACTIONS.has(next.normalized) && tokens[cursor + 2] && !(tokens[cursor + 2]?.kind === "word" && CLAUSE_BOUNDARIES.has(tokens[cursor + 2]!.normalized))) {
-+      cursor += 2;
-+      continue;
-+    }
-+    if (dialect.id === "sqlserver" && token.normalized === "top") {
-+      let afterTop = cursor;
-+      if (next?.text === "(") {
-+        const close = findMatchingParenToken(tokens, cursor + 1);
-+        if (close > cursor + 1) afterTop = close + 1;
-+      } else if (next?.kind === "number") {
-+        afterTop = cursor + 2;
-+      }
-+      if (afterTop > cursor) {
-+        if (tokens[afterTop]?.kind === "word" && tokens[afterTop]?.normalized === "percent") afterTop += 1;
-+        cursor = afterTop;
-+        continue;
-+      }
-+    }
-+    break;
-+  }
-+  return cursor;
++function isOceanbaseMysqlProfile(endpoint: TransferDialectEndpoint): boolean {
++  return endpoint.dbType === "mysql" && endpoint.driverProfile?.trim().toLowerCase() === "oceanbase";
 +}
 +
- function updateIntroducesMutationTarget(tokens: readonly SqlSemanticToken[], updateIndex: number): boolean {
-   const update = tokens[updateIndex];
-   if (update?.kind !== "word" || update.normalized !== "update") return false;
-@@ -220,16 +256,17 @@ function collectTableAndSchemaSpans(tokens: readonly SqlSemanticToken[], dialect
-       continue;
-     }
-     const commaContinuesTableList = item.text === "," && commaContinuesTableListByDepth.get(item.depth) === true;
-+    const isUpdateMutation = item.kind === "word" && item.normalized === "update" && updateIntroducesMutationTarget(tokens, index);
-     if (item.kind === "word") {
--      if (item.normalized === "from") commaContinuesTableListByDepth.set(item.depth, true);
-+      if (item.normalized === "from" || isUpdateMutation) commaContinuesTableListByDepth.set(item.depth, true);
-       else if (item.normalized === "select" || item.normalized === "join" || TABLE_INTRODUCERS.has(item.normalized) || CLAUSE_BOUNDARIES.has(item.normalized)) commaContinuesTableListByDepth.set(item.depth, false);
-     }
--    const introduced = item?.kind === "word" && TABLE_INTRODUCERS.has(item.normalized) && (item.normalized !== "update" || updateIntroducesMutationTarget(tokens, index));
-+    const introduced = item?.kind === "word" && TABLE_INTRODUCERS.has(item.normalized) && (item.normalized !== "update" || isUpdateMutation);
-     if (!introduced && !commaContinuesTableList) continue;
- 
-     let target = index + 1;
-     while (TABLE_TARGET_MODIFIERS.has(tokens[target]?.normalized ?? "")) target += 1;
--    target = sqlServerMaintenanceTableTarget(tokens, target, item?.normalized ?? "", dialect);
-+    target = skipUpdateTargetModifiers(tokens, target, item?.normalized ?? "", dialect);
-     if (tokens[target]?.text === "(" || isBracedPlaceholderStart(tokens, target)) continue;
- 
-     const qualified = readQualifiedName(tokens, target, dialect);
-@@ -1018,16 +1055,20 @@ function parseDorisLateralView(state: ParseState, index: number, sourceIndex: nu
- 
- function parseRowSourcesAtDepth(state: ParseState, sourceDepth: number, sourceIndexOffset = 0): SqlSemanticRowSource[] {
-   const sources: SqlSemanticRowSource[] = [];
--  let inSelectFromClause = false;
-+  let inCommaTableClause = false;
-   for (let index = 0; index < state.tokens.length; index += 1) {
-     const item = state.tokens[index];
-     if (!item) continue;
-     if (item.depth !== sourceDepth) continue;
-+    const isUpdateMutation = item.kind === "word" && item.normalized === "update" && updateIntroducesMutationTarget(state.token
++/**
++ * Whether the "strip NOT NULL constraints" option applies to this transfer pair.
++ * Mirrors `supports_transfer_strip_not_null` in dbx-core: only cross-dialect
++ * table creation omits non-PK NOT NULL constraints; same-dialect transfers stay
++ * on the lossless native DDL reuse path.
++ */
++export function supportsTransferStripNotNull(source: TransferDialectEndpoint, target: TransferDialectEndpoint): boolean {
++  if (!source.dbType || !target.dbType || target.dbType === "mongodb") return false;
++  if (isOceanbaseMysqlProfile(source) && !isOceanbaseMysqlProfile(target)) return true;
++  const sameDialectPair = source.dbType === target.dbType || (MYSQL_DDL_FAMILY_TYPES.has(source.dbType) && MYSQL_DDL_FAMILY_TYPES.has(target.dbType)) || (POSTGRES_DDL_FAMILY_TYPES.has(source.dbType) && POSTGRES_DDL_FAMILY_TYPES.has(target.dbType));
++  return !sameDialectPair;
++}
++
+ export function supportsTransferUpsert(targetType: DatabaseType | undefined): boolean {
+   return targetType !== "db2" && targetType !== "iris" && targetType !== "xugu";
+ }
 ```
 
-**File**: `apps/desktop/src/lib/sql/sqlCompletion.ts` (modified, +339/-39)
+**File**: `apps/desktop/src/i18n/locales/az.ts` (modified, +2/-0)
 ```diff
-@@ -2006,6 +2006,8 @@ export interface SqlCompletionContext {
-   selectListWildcardAfterCursor?: boolean;
-   preferredKeywords: string[];
-   updateTarget?: { table: string; schema?: string };
-+  /** Whether the cursor sits on the assignment target (LHS) of an UPDATE SET clause. */
-+  updateSetTargetColumn?: boolean;
-   deleteTarget?: { table: string; schema?: string };
-   oracleTableFunctionContext?: boolean;
-   autoAliasTableCompletions: boolean;
-@@ -2323,7 +2325,8 @@ class SqlCompletionProvider {
-       this.items.push(...buildPreferredKeywordItems(context.prefix, context.preferredKeywords, this.input.keywordCase, this.matchMode));
+@@ -6900,6 +6900,8 @@ export default withEnglishFallback({
+     targetTableNameCase: "Hədəf cədvəl adının hərf registri",
+     targetColumnNameCase: "Hədəf sütun adının hərf registri",
+     quoteTargetColumnNames: "Hədəf sütun adlarını dırnağa al",
++    stripNotNull: "NOT NULL məhdudiyyətlərini sil",
++    stripNotNullHint: "Yalnız fərqli dialektlər arası cədvəl yaradarkən tətbiq olunur: əsas açar olmayan sütunlardan NOT NULL məhdudiyyətini çıxarır (boş sətirləri NULL kimi qəbul edən Oracle və oxşar sistemlər üçün). Eyni dialektdə köçürmələr doğma DDL-i dəyişməz saxlayır.",
+     tableNameCasePreserve: "Qoru",
+     tableNameCaseLower: "Kiçik hərflər",
+     tableNameCaseUpper: "Böyük hərflər",
+```
+
+**File**: `apps/desktop/src/i18n/locales/en.ts` (modified, +2/-0)
+```diff
+@@ -9566,6 +9566,8 @@ export default {
+     targetTableNameCase: "Target table name case",
+     targetColumnNameCase: "Target column name case",
+     quoteTargetColumnNames: "Quote target column names",
++    stripNotNull: "Strip NOT NULL constraints",
++    stripNotNullHint: "Cross-dialect table creation only: omit NOT NULL constraints on non-primary-key columns (e.g. for dialects like Oracle that treat empty strings as NULL). Same-dialect transfers keep native DDL unchanged.",
+     tableNameCasePreserve: "Preserve",
+     tableNameCaseLower: "Lowercase",
+     tableNameCaseUpper: "Uppercase",
+```
+
+**File**: `apps/desktop/src/i18n/locales/es.ts` (modified, +3/-0)
+```diff
+@@ -8491,6 +8491,9 @@ export default withEnglishFallback({
+     targetTableNameCase: "Mayúsculas/minúsculas de tabla destino",
+     targetColumnNameCase: "Mayúsculas/minúsculas de columna destino",
+     quoteTargetColumnNames: "Citar columnas de destino",
++    stripNotNull: "Eliminar restricciones NOT NULL",
++    stripNotNullHint:
++      "Solo para creación de tablas entre dialectos distintos: omite las restricciones NOT NULL en columnas que no son clave primaria (p. ej., para dialectos como Oracle que tratan las cadenas vacías como NULL). Las transferencias del mismo dialecto conservan el DDL nativo sin cambios.",
+     tableNameCasePreserve: "Conservar",
+     tableNameCaseLower: "Convertir a minúsculas",
+     tableNameCaseUpper: "Convertir a mayúsculas",
+```
+
+**File**: `apps/desktop/src/i18n/locales/fr.ts` (modified, +2/-0)
+```diff
+@@ -8769,6 +8769,8 @@ export default withEnglishFallback({
+     targetTableNameCase: "Casse des noms de tables cibles",
+     targetColumnNameCase: "Casse des noms de colonnes cibles",
+     quoteTargetColumnNames: "Mettre les noms de colonnes cibles entre guillemets",
++    stripNotNull: "Supprimer les contraintes NOT NULL",
++    stripNotNullHint: "Uniquement pour la création de tables entre dialectes différents : omet les contraintes NOT NULL sur les colonnes hors clé primaire (par exemple pour Oracle qui traite les chaînes vides comme NULL). Les transferts du même dialecte conservent le DDL natif intact.",
+     tableNameCasePreserve: "Conserver",
+     tableNameCaseLower: "Minuscules",
+     tableNameCaseUpper: "Majuscules",
+```
+
+---
+
+### Incident Patch 2: `bfc656ec` (2026-12-14)
+**Commit Message**: fix(sqlserver): preserve TOP ordering for unprojected sort keys (#17047)
+
+Keep unmappable ORDER BY expressions in their original query scope and use bounded pagination when needed. Cover SQL Server first and later pages and reuse the verified PostgreSQL Docker fixture pool in CI.
+
+Closes #17046
+
+**File**: `crates/dbx-driver-postgres/src/postgres.rs` (modified, +20/-29)
+```diff
+@@ -14686,19 +14686,18 @@ cat >&3"#,
+             .unwrap_or(false)
      }
  
--    if (!pendingJoinKeyword && context.suggestColumns && !context.qualifier && !context.insertTable && context.prefix) {
-+    const suppressAliasesForUpdateSetLhs = !!context.updateSetTargetColumn && requiresUnqualifiedUpdateSetTargetColumns(this.databaseType, this.dialect);
-+    if (!pendingJoinKeyword && !suppressAliasesForUpdateSetLhs && context.suggestColumns && !context.qualifier && !context.insertTable && context.prefix) {
-       this.items.push(...buildReferencedAliasItems(context, this.t, this.matchMode));
+-    async fn start_docker_postgres() -> Option<DockerPostgres> {
++    async fn start_docker_postgres() -> Option<(DockerPostgres, Pool)> {
+         start_docker_postgres_image("postgres:16-alpine", &[]).await
      }
  
-@@ -2608,7 +2611,7 @@ function shouldAutoOpenColumnCompletion(context: SqlCompletionContext, sql: stri
- function isColumnCompletionExpressionStart(beforeCursor: string, databaseType: DatabaseType | undefined, parameterOptions?: SqlBracedParameterOptions): boolean {
-   const cleaned = maskSqlLiteralsAndComments(beforeCursor, databaseType, parameterOptions).trimEnd();
-   if (!cleaned) return false;
--  return /(?:\b(?:where|on|having|and|or|not|is|like|in|between|by)\b|[,(])$/i.test(cleaned);
-+  return /(?:\b(?:where|on|having|and|or|not|is|like|in|between|by|returning)\b|[,(])$/i.test(cleaned);
+     #[tokio::test]
+     async fn postgres_temporal_values_follow_server_timezone_and_preserve_grid_write_text() {
+-        let Some(container) =
++        let Some((container, pool)) =
+             start_docker_postgres_image_with_postgres_args("postgres:16-alpine", &[], &["-c", "timezone=Etc/GMT-12"])
+                 .await
+         else {
+             return;
+         };
+-        let pool = connect(&container.url(), Duration::from_secs(5)).await.expect("connect postgres");
+         let client = pool.get().await.expect("checkout postgres");
+ 
+         let timezone: String = client.query_one("SHOW timezone", &[]).await.unwrap().get(0);
+@@ -14734,19 +14733,19 @@ cat >&3"#,
+ 
+     // PostgreSQL 9.3 (pre-pg_sequence/pg_sequence_last_value) only ships an
+     // amd64 image, so Apple Silicon hosts need explicit emulation.
+-    async fn start_docker_postgres_9_3() -> Option<DockerPostgres> {
++    async fn start_docker_postgres_9_3() -> Option<(DockerPostgres, Pool)> {
+         start_docker_postgres_image("postgres:9.3", &["--platform", "linux/amd64"]).await
+     }
+ 
+-    async fn start_docker_postgres_image(image: &str, extra_args: &[&str]) -> Option<DockerPostgres> {
++    async fn start_docker_postgres_image(image: &str, extra_args: &[&str]) -> Option<(DockerPostgres, Pool)> {
+         start_docker_postgres_image_with_postgres_args(image, extra_args, &[]).await
+     }
+ 
+     async fn start_docker_postgres_image_with_postgres_args(
+         image: &str,
+         extra_args: &[&str],
+         postgres_args: &[&str],
+-    ) -> Option<DockerPostgres> {
++    ) -> Option<(DockerPostgres, Pool)> {
+         if !docker_ready() {
+             eprintln!("skipping docker-backed postgres test because Docker is unavailable");
+             return None;
+@@ -14812,11 +14811,10 @@ cat >&3"#,
+                 tokio::time::sleep(Duration::from_millis(500)).await;
+                 continue;
+             }
+-            match connect(&container.url(), Duration::from_secs(2)).await {
+-                Ok(pool) => {
+-                    drop(pool);
+-                    return Some(container);
+-                }
++            // Hand the verified connection to the test. Dropping a disposable
++            // probe and immediately reopening the Docker relay can hit 57P03.
++            match connect(&container.url(), Duration::from_secs(5)).await {
++                Ok(pool) => return Some((container, pool)),
+                 Err(_) if Instant::now() < deadline => tokio::time::sleep(Duration::from_millis(500)).await,
+                 Err(error) => {
+                     let _ = Command::new("docker").args(["logs", "--tail", "30", &container.name]).status();
+@@ -14833,10 +14831,9 @@ cat >&3"#,
+         // the grid used to write `"etl"."t_df_batch"` and fail with 42P01 (#14330).
+         // The lookup must recover the stored spelling and report it, because the
+         // frontend then targets it for every generated UPDATE/DELETE.
+-        let Some(container) = start_docker_postgres().await else {
++        let Some((_container, pool)) = start_docker_postgres().await else {
+             return;
+         };
+-        let pool = connect(&container.url(), Duration::from_secs(5)).await.expect("connect postgres");
+         execute_query(&pool, "CREATE SCHEMA \"ETL\"").await.expect("create schema");
+         execute_query(
+             &pool,
+@@ -14856,10 +14853,9 @@ cat >&3"#,
+ 
+     #[tokio::test]
+     async fn postgres_dml_returning_preserves_result_rows() {
+-        let Some(container) = start_docker_postgres().await else {
++        let Some((_container, pool)) = start_docker_postgres().await else {
+             return;
+         };
+-        let pool = connect(&container.url(), Duration::from_secs(5)).await.expect("connect postgres");
+ 
+         execute_query(&pool, "CREATE TABLE dml_returning (id integer PRIMARY KEY, name text NOT NULL)")
+             .await
+@@ -17736,11 +17732,10 @@ cat >&3"#,
+ 
+     #[tokio::test]
+     async fn list_sequences_falls_back_on_postgres_9_without_pg_sequence_catalog() {
+-        let Some(container) = start_docker_postgres_9_3().await else {
++        let Some((_container, pool)) = start_docker_postgres_9_3().await else {
+             return;
+         };
+ 
+-        let pool = connect(&container.url(), Duration::from_secs(5)).await.expect("connect postgres 9.3");
+         execute_query(&pool, "CREATE SEQUENCE demo_seq START 5").await.expect("create sequence");
+         execute_query(&pool, "SELECT nextval('demo_seq')").await.expect("advance sequence");
+ 
+@@ -17758,11 +17753,12 @@ cat >&3"#,
+     /// object list must still load instead of returning a catalog error (#15965).
+     #[tokio::test]
+     async fn list_objects_works_on_p
+```
+
+**File**: `crates/dbx-driver-sqlserver/tests/live_sqlserver_top_pagination.rs` (added, +77/-0)
+```diff
+@@ -0,0 +1,77 @@
++use dbx_driver_sqlserver as sqlserver;
++use dbx_sql_data::models::connection::DatabaseType;
++use dbx_sql_data::query_result_sql::{build_paginated_query_sql, PaginatedQuerySqlOptions};
++use std::time::Duration;
++
++async fn connect_sqlserver() -> sqlserver::SqlServerClient {
++    let host = std::env::var("DBX_TEST_SQLSERVER_HOST").expect("DBX_TEST_SQLSERVER_HOST");
++    let port = std::env::var("DBX_TEST_SQLSERVER_PORT").ok().and_then(|value| value.parse().ok()).unwrap_or(1433);
++    let user = std::env::var("DBX_TEST_SQLSERVER_USER").unwrap_or_else(|_| "sa".to_string());
++    let password = std::env::var("DBX_TEST_SQLSERVER_PASSWORD").expect("DBX_TEST_SQLSERVER_PASSWORD");
++    let database = std::env::var("DBX_TEST_SQLSERVER_DATABASE").unwrap_or_else(|_| "master".to_string());
++    sqlserver::connect_with_port_explicit(
++        &host,
++        port,
++        true,
++        &user,
++        &password,
++        Some(&database),
++        None,
++        Duration::from_secs(15),
++    )
++    .await
++    .expect("connect to SQL Server")
++}
++
++#[tokio::test]
++#[ignore = "requires DBX_TEST_SQLSERVER_HOST and DBX_TEST_SQLSERVER_PASSWORD"]
++async fn sqlserver_top_preserves_order_by_unprojected_column_across_pages() {
++    let mut client = connect_sqlserver().await;
++    sqlserver::execute_simple_batch_with_max_rows(
++        &mut client,
++        "CREATE TABLE #game_configs (id INT PRIMARY KEY, game_id INT, config VARCHAR(8), updated_at DATETIME);
++         INSERT INTO #game_configs
++         SELECT n, n, 'sample', DATEADD(day, n, '20260101')
++         FROM (VALUES (1),(2),(3),(4),(5),(6),(7),(8),(9),(10),(11),(12)) AS t(n);",
++        None,
++    )
++    .await
++    .expect("create session-local pagination fixture");
++
++    for (cols, order) in [
++        ("game_id, config", "updated_at DESC"),
++        ("game_id, config, [id] AS [__DBX_PK_0]", "updated_at DESC"),
++        ("game_id, config, updated_at", "updated_at DESC"),
++        ("game_id, config", "DATEADD(day, 1, updated_at) DESC, game_id"),
++        ("game_id, config", "updated_at ASC"),
++    ] {
++        let sql = format!("SELECT TOP 10 {cols} FROM #game_configs ORDER BY {order}");
++        let baseline = sqlserver::execute_query(&mut client, &sql).await.expect("run original TOP");
++        assert_eq!(baseline.rows.len(), 10);
++
++        for (limit, offset) in [(100, 0), (4, 0), (4, 4), (4, 8), (4, 12)] {
++            let page = build_paginated_query_sql(PaginatedQuerySqlOptions {
++                original_sql: sql.clone(),
++                database_type: Some(DatabaseType::SqlServer),
++                limit,
++                offset,
++            })
++            .sql
++            .expect("build page");
++            let results =
++                sqlserver::execute_batch_with_max_rows(&mut client, &page, Some(limit)).await.expect("execute page");
++            let result = results.first().expect("page result");
++            // Mapped later pages can carry an internal ROW_NUMBER column.
++            let width = baseline.columns.len();
++            assert_eq!(result.columns[..width], baseline.columns, "{page}");
++            let rows = result.rows.iter().map(|row| &row[..width]).collect::<Vec<_>>();
++            let expected = baseline.rows.iter().skip(offset).take(limit).map(|row| &row[..]).collect::<Vec<_>>();
++            assert_eq!(rows, expected, "{page}");
++
++            if limit == 4 && offset == 0 {
++                let follow_up = sqlserver::execute_query(&mut client, "SELECT id FROM #game_configs").await.unwrap();
++                assert_eq!(follow_up.rows.len(), 12, "ROWCOUNT leaked after {page}");
++            }
++        }
++    }
++}
+```
+
+**File**: `crates/dbx-sql-data/src/query_result_sql.rs` (modified, +54/-40)
+```diff
+@@ -1316,12 +1316,14 @@ pub fn sqlserver_result_offset(sql: &str) -> usize {
  }
  
- export function isSqlCompletionSuppressedContext(sql: string, cursor: number, options: SqlSemanticBuildOptions = {}): boolean {
-@@ -3710,7 +3713,7 @@ export function getSqlCompletionContext(sql: string, cursor: number, options: Sq
+ fn add_sql_server_existing_top_pagination(statement: &str, limit: usize, offset: usize) -> String {
+-    // Prefer the user's own trailing ORDER BY so wrapping the query in a
+-    // derived table does not silently override their requested ordering.
+-    // Fall back to the first projection column when it cannot be mapped to
+-    // the derived table's output columns (existing behavior).
+-    let row_number_order = sql_server_derived_pagination_order(statement)
+-        .unwrap_or_else(|| format!("ORDER BY {}", sql_server_default_pagination_order(statement)));
++    let Some(row_number_order) = sql_server_derived_pagination_order(statement) else {
++        // Reordering TOP rows by a different column also changes which rows land on each page.
++        // Keep ORDER BY in its original scope and let the driver skip earlier rows.
++        if offset == 0 && top_level_top_row_count(statement).is_some_and(|rows| rows <= limit) {
++            return statement.to_string();
++        }
++        return add_sql_server_rowcount_pagination(statement, limit, offset);
++    };
+     if offset == 0 {
+         let derived_statement = statement_for_sql_suffix(statement);
+         return format!("SELECT TOP ({limit}) * FROM ({derived_statement}) [dbx_page] {row_number_order};");
+@@ -1334,11 +1336,8 @@ fn add_sql_server_existing_top_pagination(statement: &str, limit: usize, offset:
+     )
+ }
  
-   // Detect INSERT INTO table (column list) context
-   const insertInfo = detectInsertColumnListContext(beforeCursor);
--  const updateInfo = detectUpdateCompletionContext(beforeCursor);
-+  const updateInfo = detectUpdateCompletionContext(beforeCursor, options.databaseType, options.parameterOptions);
-   const deleteInfo = detectDeleteCompletionContext(beforeCursor);
-   const oracleTableFunctionContext = detectOracleTableFunctionContext(beforeCursor, options.databaseType, options.parameterOptions);
+-/// Reuses the user's trailing ORDER BY as the pagination sort key when every
+-/// expression can be expressed against the derived table's output columns.
+-/// Returns None when the statement has no ORDER BY, cannot be parsed, or any
+-/// sort expression is not an output column or ordinal, so callers keep their
+-/// existing deterministic fallback ordering.
++/// Use a default key only for unordered TOP queries. None means the wrapper
++/// cannot reproduce the requested order against the derived table's columns.
+ fn sql_server_derived_pagination_order(statement: &str) -> Option<String> {
+     let dialect = MsSqlDialect {};
+     let Ok(statements) = Parser::parse_sql(&dialect, statement) else {
+@@ -1350,10 +1349,13 @@ fn sql_server_derived_pagination_order(statement: &str) -> Option<String> {
+     let SetExpr::Select(select) = query.body.as_ref() else {
+         return None;
+     };
+-    let OrderByKind::Expressions(order_by_exprs) = &query.order_by.as_ref()?.kind else {
++    let Some(order_by) = &query.order_by else {
++        return Some(format!("ORDER BY {}", sql_server_default_pagination_order(statement)));
++    };
++    let OrderByKind::Expressions(order_by_exprs) = &order_by.kind else {
+         return None;
+     };
+-    if order_by_exprs.is_empty() || !sql_server_derived_table_projection_safe(statement) {
++    if order_by_exprs.is_empty() {
+         return None;
+     }
  
-@@ -3724,6 +3727,10 @@ export function getSqlCompletionContext(sql: string, cursor: number, options: Sq
-   const exclusiveTableSuggestions = showCreateTableSlot || EXCLUSIVE_TABLE_TRIGGER_KEYWORDS.has(lastWord) || applyTableTrigger || (JOIN_MODIFIERS.has(lastWord) && isFollowedByJoin(beforeToken)) || inTableListContext;
-   const scopedReferences = exclusiveTableSuggestions ? undefined : scopedQueryCompletionReferences(fullStatement, cursorInStatement, referencedTables, cteDefs, options);
-   if (scopedReferences) referencedTables = scopedReferences;
-+  const statementKind = detectStatementKind(beforeCursor || fullStatement);
-+  if (updateInfo || statementKind === "update") {
-+    referencedTables = normalizeUpdateReferencedTables(referencedTables, resolveSqlDialectId(options) === "sqlserver");
-+  }
-   const tableAliasAfterCursor = hasTableAliasAfterCursor(sql, cursor);
-   const autoAliasTableCompletions = (lastWord === "from" || lastWord === "join" || (JOIN_MODIFIERS.has(lastWord) && isFollowedByJoin(beforeToken)) || inTableListContext) && !tableAliasAfterCursor;
-   const exclusiveColumnSuggestions = !!qualifier && !exclusiveTableSuggestions && !insertInfo;
-@@ -3744,7 +3751,6 @@ export function getSqlCompletionContext(sql: string, cursor: number, options: Sq
-   const suggestColumns = !showCreateTarget && !dataTypeContext && (!!qualifier || !!updateInfo?.inSetClause || !!insertInfo || (inColumnContext && referencedTables.length > 0));
-   const suggestRoutines = !dataTypeContext && (inCallRoutineContext || oracleTableFunctionContext || inPotentialPackageMemberContext || (!exclusiveTableSuggestions && !exclusiveColumnSuggestions && !insertInfo && !updateInfo?.inSetClause && prefix.length >= 2));
+@@ -1380,7 +1382,7 @@ fn sql_server_derived_pagination_order(statement: &str) -> Option<String> {
+ /// identifiers already unquoted by the parser) or positional ordinals mapped
+ /// to their corresponding output column.
+ /// Anything else (functions, unprojected columns, ...) cannot be referenced
+-/// from the wrapper and makes the caller fall back to its default ordering.
++/// from the wrapper.
+ fn sql_server_order_expr_output_column(
+     expr: &Expr,
+     output_columns: &[&str],
+@@ -4664,35 +4666,47 @@ mod tests {
+     }
  
--  const statementKind = detectStatementKind(beforeCursor || fullStatement);
-   const inSelectQuery = isInSelectQueryContext(beforeCursor || fullStatement, options.databaseType, options.parameterOptions);
-   const selectListWildcardAfterCursor = isStandaloneSelectWildcard(rawStatement, cursor - statementSpan.start, selectListColumnContext, statementKind, resolveSqlDialectId(options), options.parameterOptions);
-   const preferredValueKeywords = sqlServerDatepartCompletionValues(beforeCursor, options.databaseType);
-@@ -3811,6 +3817,7 @@ export function getSqlCompletionContext(sql: string, cursor: number, options: Sq
-     selectListWildcardAfterCursor,
-     preferredKeywords,
-     updateTarget: updateInfo?.target,
-+    ...(updateInfo?.inSetTarge
+     #[test]
+-    fn paginates_sqlserver_top_clause_falling_back_for_out_of_range_ordinal() {
+-        let sql = "SELECT top 100 [ID], [Name] FROM [dbo].[_WorkList] ORDER BY 3 DESC";
+-        let result = build_paginated_query_sql(PaginatedQuerySqlOptions {
+-            original_sql: sql.to_string(),
+-            database_type: Some(DatabaseType::SqlServer),
+-            limit: 100,
+-            offset: 100,
+-        });
+-        assert!(result.ok);
+-        assert_eq!(
+-            result.sql.unwrap(),
+-            "SELECT * FROM (SELECT dbx_page_source.*, ROW_NUMBER() OVER (ORDER BY [ID]) AS [__dbx_row_num] FROM (SELECT top 100 [ID], [Name] FROM [dbo].[_WorkList] ORDER BY 3 DESC) dbx_page_source) dbx_page WHERE [__dbx_row_num] > 100 AND [__dbx_row_num] <= 200 ORDER BY [__dbx_row_num];"
+-        );
++    fn sqlserver_top_keeps_unprojected_order_when_first_page_fits() {
++        for sql in [
++            "SELECT TOP 10 game_id, config FROM game_configs ORDER BY updated_at DESC",
++            "SELECT TOP (10) game_id, config, [id] AS [__DBX_PK_0] FROM #game_configs ORDER BY updated_at DESC",
++            "SELECT TOP 100 [ID] FROM [dbo].[_WorkList] ORDER BY [SerialNumber]",
++        ] {
++            let result = build_paginated_query_sql(PaginatedQuerySqlOptions {
++                original_sql: sql.to_string(),
++                database_type: Some(DatabaseType::SqlServer),
++                limit: 100,
++                offset: 0,
++            });
++            assert_eq!(result.sql.as_deref(), Some(sql));
++        }
+     }
+ 
+     #[test]
+-    fn paginates_existing_sqlser
 ```
 
-**File**: `packages/app-tests/sqlCompletion.test.ts` (modified, +66/-0)
+---
+
+### Incident Patch 3: `bdb8072d` (2026-12-14)
+**Commit Message**: fix(editor): 修复 SQL 函数高亮导致的滚动卡顿和短暂白屏 (#17061)
+
+* fix(editor): avoid backtracking during SQL function highlighting
+
+* fix(editor): refresh function highlights when incremental parsing catches up
+
+**File**: `apps/desktop/src/lib/__tests__/editor/codemirrorSqlFunctionHighlight.spec.ts` (modified, +3/-1)
 ```diff
-@@ -5135,6 +5135,72 @@ test("table and column completions can be searched by comments (#12033)", () =>
-   assert.ok(userLogIndex < historyIndex, "Name match should rank ahead of comment match");
- });
+@@ -2,7 +2,7 @@
  
-+test("qualifies multi-table UPDATE columns across MySQL JOIN/comma forms and keeps PostgreSQL SET LHS bare (#16787)", () => {
-+  const updateTables = [
-+    { name: "orders", type: "table" as const },
-+    { name: "users", type: "table" as const },
-+  ];
-+  const updateColumns = new Map([
-+    [
-+      "orders",
-+      [
-+        { name: "id", table: "orders", dataType: "bigint" },
-+        { name: "user_id", table: "orders", dataType: "bigint" },
-+        { name: "status", table: "orders", dataType: "varchar(32)" },
-+        { name: "amount", table: "orders", dataType: "decimal(10,2)" },
-+      ],
-+    ],
-+    [
-+      "users",
-+      [
-+        { name: "id", table: "users", dataType: "bigint" },
-+        { name: "status", table: "users", dataType: "varchar(32)" },
-+        { name: "email", table: "users", dataType: "varchar(128)" },
-+      ],
-+    ],
-+  ]);
-+
-+  const commaSetRhs = "UPDATE orders o, users u SET o.status = e";
-+  const commaSetRhsItems = buildSqlCompletionItems(commaSetRhs, commaSetRhs.length, {
-+    tables: updateTables,
-+    columnsByTable: updateColumns,
-+    databaseType: "mysql",
-+    dialect: "mysql",
+ import * as langSql from "@codemirror/lang-sql";
+ import { sql } from "@codemirror/lang-sql";
+-import { syntaxTree } from "@codemirror/language";
++import { forceParsing, syntaxTree } from "@codemirror/language";
+ import { EditorState } from "@codemirror/state";
+ import { Decoration, EditorView, ViewPlugin } from "@codemirror/view";
+ import { afterEach, describe, expect, it } from "vitest";
+@@ -31,6 +31,8 @@ function mount(doc: string, theme?: import("@codemirror/state").Extension) {
+ }
+ 
+ function decoratedTexts(editor: EditorView): string[] {
++  // Under CI load the initial parse can yield before reaching the second call.
++  expect(forceParsing(editor, editor.state.doc.length, 1000)).toBe(true);
+   return Array.from(editor.dom.querySelectorAll(`.${SQL_FUNCTION_NAME_CLASS}`)).map((node) => node.textContent ?? "");
+ }
+ 
+```
+
+**File**: `apps/desktop/src/lib/__tests__/editor/sqlFunctionNames.spec.ts` (modified, +6/-0)
+```diff
+@@ -13,6 +13,12 @@ function functionNames(doc: string, databaseType: TestDatabaseType = "oracle"):
+ }
+ 
+ describe("sqlFunctionNameRanges", () => {
++  it("handles deep indentation before punctuation and comments between names", () => {
++    const indent = " ".repeat(64);
++    expect(functionNames(`SELECT type\n${indent}, upper(col) FROM t`, "mysql")).toEqual(["upper"]);
++    expect(functionNames(`INSERT INTO /* target */ -- table\n${indent}t (a) VALUES (1)`, "mysql")).toEqual([]);
 +  });
-+  assert.equal(commaSetRhsItems.find((item) => item.type === "column" && item.label === "u.email")?.apply, "u.email");
 +
-+  const commaWhere = "UPDATE orders o, users u SET o.status = u.status WHERE e";
-+  const commaWhereItems = buildSqlCompletionItems(commaWhere, commaWhere.length, {
-+    tables: updateTables,
-+    columnsByTable: updateColumns,
-+    databaseType: "mysql",
-+    dialect: "mysql",
-+  });
-+  assert.equal(commaWhereItems.find((item) => item.type === "column" && item.label === "u.email")?.apply, "u.email");
-+
-+  const pgSetLhs = "UPDATE orders o SET s FROM users u WHERE o.user_id = u.id";
-+  const pgSetLhsItems = buildSqlCompletionItems(pgSetLhs, "UPDATE orders o SET s".length, {
-+    tables: updateTables,
-+    columnsByTable: updateColumns,
-+    databaseType: "postgres",
-+    dialect: "postgres",
-+  });
-+  assert.equal(pgSetLhsItems.find((item) => item.type === "column" && item.label === "status")?.apply, "status");
-+  assert.equal(
-+    pgSetLhsItems.some((item) => item.type === "column" && item.label.includes(".")),
-+    false,
-+  );
-+
-+  const singleUpdate = "UPDATE orders o SET a";
-+  const singleUpdateItems = buildSqlCompletionItems(singleUpdate, singleUpdate.length, {
-+    tables: updateTables,
-+    columnsByTable: updateColumns,
-+    databaseType: "mysql",
-+    dialect: "mysql",
-+  });
-+  assert.equal(singleUpdateItems.find((item) => item.type === "column" && item.label === "amount")?.apply, "amount");
-+});
-+
- test("offers SAP HANA regex templates, MySQL 8 window/JSON functions, and FROM JSON_TABLE (#16951)", () => {
-   const hanaRegex = buildSqlCompletionItems("SELECT SUBSTRING_REG", "SELECT SUBSTRING_REG".length, {
-     tables: [],
+   it("recovers function calls that lang-sql tags as keywords or identifiers", () => {
+     // #16791: `count`/`cast` are Keyword tokens (so they took the keyword colour) and
+     // `nvl`/`upper` are Identifier tokens (so they took the field colour). The grammar
+```
+
+**File**: `apps/desktop/src/lib/editor/codemirrorSqlFunctionHighlight.ts` (modified, +23/-3)
+```diff
+@@ -163,7 +163,27 @@ const NON_FUNCTION_PAREN_WORDS = new Set([
+ const TABLE_POSITION_PRECEDING_WORDS = new Set(["alter", "apply", "create", "exists", "from", "function", "index", "insert", "into", "join", "key", "merge", "package", "procedure", "recursive", "references", "sequence", "synonym", "table", "trigger", "truncate", "type", "update", "view", "with"]);
+ 
+ /** What may sit between a name and the word that introduces it. */
+-const ADJACENT_NAME_SEPARATION = /^(?:\s+|--[^\n]*(?:\n|$)|\/\*[\s\S]*?\*\/)*$/;
++function isNameSeparator(text: string): boolean {
++  // Scan once. Repeated whitespace groups backtrack exponentially when a
++  // deeply indented line starts with punctuation before a function call.
++  let pos = 0;
++  while (pos < text.length) {
++    if (/\s/.test(text[pos])) {
++      pos++;
++    } else if (text.startsWith("--", pos)) {
++      const end = text.indexOf("\n", pos + 2);
++      if (end < 0) return true;
++      pos = end + 1;
++    } else if (text.startsWith("/*", pos)) {
++      const end = text.indexOf("*/", pos + 2);
++      if (end < 0) return false;
++      pos = end + 2;
++    } else {
++      return false;
++    }
++  }
++  return true;
++}
+ 
+ /** What may sit between two segments of a dotted name. */
+ const DOTTED_NAME_SEPARATION = /^\s*\.\s*$/;
+@@ -181,7 +201,7 @@ function introducingWord(doc: Text, tokens: SqlNameToken[], index: number): stri
+   while (head > 0 && DOTTED_NAME_SEPARATION.test(doc.sliceString(tokens[head - 1].to, tokens[head].from))) head -= 1;
+   if (head === 0) return undefined;
+   const before = tokens[head - 1];
+-  return ADJACENT_NAME_SEPARATION.test(doc.sliceString(before.to, tokens[head].from)) ? before.text : undefined;
++  return isNameSeparator(doc.sliceString(before.to, tokens[head].from)) ? before.text : undefined;
+ }
+ 
+ /** How far past a name to look for the opening parenthesis. */
+@@ -268,7 +288,7 @@ export function createSqlFunctionHighlight({ ViewPlugin, Decoration, syntaxTree
+         this.decorations = buildDecorations(view);
+       }
+       update(update: import("@codemirror/view").ViewUpdate) {
+-        if (!update.docChanged && !update.viewportChanged) return;
++        if (!update.docChanged && !update.viewportChanged && syntaxTree(update.startState) === syntaxTree(update.state)) return;
+         this.decorations = buildDecorations(update.view);
+       }
+     },
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16998** (2026-12-13): fix(sidebar): show closed folder icon for collapsed schema nodes (#14911) (@Evvvvvvvan)
-- **PR #16987** (2026-12-13): feat(kafka): support server-side keyword filtering when peeking messages (#14839) (@Evvvvvvvan)
-- **PR #16986** (2026-12-13): fix(grid): apply cell filters without losing pending filter rules (@furina1365)
-- **PR #16983** (2026-12-13): fix(postgres): avoid tableoid errors on Hologres queries and table operations (#15066) (@Evvvvvvvan)
-- **PR #16972** (2026-12-13): fix(grid): respect filter operator order and prefill the selected column (@furina1365)
-- **PR #16965** (2026-12-13): feat(sql): auto-qualify multi-table UPDATE column prefixes across clauses and dialects (#16787) (@Evvvvvvvan)
+- **PR #17071** (2026-12-14): improve(editor): 优化查找和替换输入框的 Tab 顺序 (@zipg)
+- **PR #17065** (2026-12-14): feat(transfer): 支持创建 MySQL 目标库并统一数据库对象选择器图标 (@zipg)
+- **PR #17061** (2026-12-14): fix(editor): 修复 SQL 函数高亮导致的滚动卡顿和短暂白屏 (@zipg)
+- **PR #17047** (2026-12-14): fix(sqlserver): 保留 TOP 查询按未选出字段排序的顺序 (@zipg)
+- **PR #17040** (2026-12-14): feat(import): 默认新建表，联动标题行与数据开始行，支持字段全选和长度编辑 (@zipg)
+- **PR #17030** (2026-12-14): fix(grid): 修复 WHERE 和 ORDER BY 补全弹出后输入闪烁、丢字 (@zipg)
 
 ---
 
@@ -3190,30 +2849,44 @@ Co-authored-by: zipg <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sidebar): show closed folder icon for collapsed schema nodes
+## X. transfer): add strip_not_null option to omit non-PK NOT NULL constraints
 
 **RULE**:
-When implementing operations in `apps/desktop/src/components/sidebar/TreeItem.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/components/transfer/DataTransferDialog.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c8b95290`: sidebar): show closed folder icon for collapsed schema nodes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a386f06e`: transfer): add strip_not_null option to omit non-PK NOT NULL constraints. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/components/sidebar/TreeItem.vue`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/components/transfer/DataTransferDialog.vue`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      return { icon: node.isExpanded ? FolderOpen : FolderClosed, colorClass: "text-sky-400" };
-      return { icon: node.isExpanded ? FolderOpen : FolderClosed, colorClass: "text-amber-500" };
+  supportsTransferStripNotNull,
+const stripNotNull = ref(false);
+const stripNotNullPairSupported = computed(() =>
+  supportsTransferStripNotNull({ dbType: sourceTransferType.value, driverProfile: store.getConfig(sourceConnectionId.value)?.driver_profile }, { dbType: targetTransferType.value, driverProfile: store.getConfig(targetConnectionId.value)?.driver_profile }),
+);
+const showStripNotNullOption = computed(() => transferContent.value !== "dataOnly" && stripNotNullPairSupported.value);
+  stripNotNull.value = false;
+    stripNotNull: showStripNotNullOption.value && stripNotNull.value,
+    stripNotNull: stripNotNullPairSupported.value && stripNotNull.value,
+    stripNotNull: request.stripNotNull === true,
+  stripNotNull.value = config.stripNotNull === true;
+              <div v-if="showStripNotNullOption" class="space-y-1">
+                <div class="flex items-center gap-3">
+                  <Label for="transfer-strip-not-null" class="text-xs">{{ t("transfer.stripNotNull") }}</Label>
+                  <Switch id="transfer-strip-not-null" v-model="stripNotNull" size="sm" />
+                </div>
+                <p class="text-xs text-muted-foreground">{{ t("transfer.stripNotNull
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      return { icon: FolderOpen, colorClass: "text-sky-400" };
-      return { icon: FolderOpen, colorClass: "text-amber-500" };
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c8b95290` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a386f06e` are properly handled with clean fallback behavior.

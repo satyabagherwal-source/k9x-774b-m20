@@ -18904,3 +18904,6 @@
 | `CYCLE-20261214-4M01` | `2026-12-14T12:59:20.545Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13994` | Yes (`fd7e97d4...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T13:00:02.545Z` | `hf-deepseek-ai-deepseek-v4.1-flash-1214` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-14AF18D0` [Domain D] | Yes (`3e6f58cb...`) |
 | `CYCLE-20261214-R3KW` | `2026-12-14T13:16:49.760Z` | `vllm-sr/d3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md` | Yes (`4e6b24bd...`) |
+| `CYCLE-20261214-NJUZ` | `2026-12-14T13:42:03.851Z` | `LiquidAI/LFM2.5-24B-A2B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md` | Yes (`4b3845f4...`) |
+| `CYCLE-20261214-NMT5` | `2026-12-14T13:42:07.673Z` | `mrjackwills/oxker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13995` | Yes (`3108d456...`) |
+| `CYCLE-20261214-NWS4` | `2026-12-14T13:42:20.596Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13996` | Yes (`80eafe06...`) |
