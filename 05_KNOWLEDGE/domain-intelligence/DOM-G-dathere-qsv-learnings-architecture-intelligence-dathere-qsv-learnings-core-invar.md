@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T16:20:28.301Z",
+  "timestamp": "2026-12-14T20:38:42.328Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T16:20:28.301Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T20:38:42.328Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere-qsv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `d8315e0f`  
+> **Source Version**: `fdb337a3`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T16:20:18.932Z  
+> **Timestamp**: 2026-12-14T20:38:31.915Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T16:20:18.926Z  
+> **Harvest Timestamp**: 2026-12-14T20:38:31.907Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4009 stars
+- **Stars / Engagement**: 3972 stars
 
 ---
 
@@ -2307,327 +2307,256 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d8315e0f` (2026-12-14)
-**Commit Message**: fix(validate): keep validate's outputs no more readable than the input (#5199)
+### Incident Patch 1: `fdb337a3` (2026-12-14)
+**Commit Message**: fix(geoconvert): valid WKT for mixed 2D/3D geometries and NaN ordinates (#5204)
 
-* fix(validate): keep .valid, .invalid and the error report no more readable than the input
+* fix(geoconvert): valid WKT for mixed 2D/3D geometries and NaN ordinates
 
-validate's outputs hold the input's rows and values, but were created at
-the umask default, so a 0600 CSV yielded 0644 outputs (--split-ragged's
-.valid was the exception, at tempfile's 0600). Build all three through
-util::DerivedFile, as the stats and frequency caches are (#4619): a
-sibling temp created owner-only, widened to the existing output's mode
-(or the umask default) intersected with the input's, then renamed into
-place.
+Two edge cases from #5203 (Z support), found in review:
 
-The mode comes from the user's file: the input itself in JSON Schema
-mode; in --split-ragged mode the file as given, the .sz file, or the zip
-archive. Piped stdin has no such file, so its outputs take no source
-mode (DerivedFile::create_unsourced). The #5198 behaviours for symlinked
-and read-only reports now apply to all three outputs.
+- A geometry mixing 2D and 3D coordinates (e.g. a GeoJSON LineString
+  [[1,2,3],[4,5]]) was tagged Z as a whole, `LINESTRING Z (1 2 3,4 5)`,
+  which isn't valid WKT, so qsv's own CSV input rejected it. WKT can't mix
+  dimensions, so such a feature is now written 2D, as before Z was kept.
+- The Z tagging treated any uppercase run as a keyword, so a NaN ordinate
+  (`NaN`, which a shapefile can hold) became `N ZaN Z`. Only geometry type
+  names are tagged now. A non-finite Z is also dropped (the point is 2D),
+  as it is no elevation and would be invalid JSON in GeoJSON output.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* docs(changelog): validate outputs no more readable than the input (#5199)
+* docs(changelog): geoconvert mixed-dimension and NaN Z handling (#5204)
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(validate): only refuse a read-only output that would be replaced (r
+---------
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-1)
 ```diff
-@@ -50,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -28,7 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- ### Fixed
+ ### Changed
  
-+- `validate`'s `.valid`, `.invalid` and `.validation-errors.tsv` files are no longer readable by anyone the input CSV doesn't admit. They hold the input's rows and values, but were created at the umask default, so a 0600 CSV gave 0644 outputs. They now get the same protection as the stats and frequency caches ([#4619](https://github.com/dathere/qsv/issues/4619)): the existing output's mode, or the umask default for a new one, intersected with the input's, so an existing output wider than the input is narrowed. `--split-ragged`'s `.valid`, which was always 0600, follows the same rule. For a `.sz` or zip input the mode comes from that file, for a `dc:` reference from the cached file, and piped stdin has none. `.valid` and `.invalid` are also written to a temp file and renamed into place, like the error report, so a run that aborts leaves earlier ones as they were. `--valid-output` and `--sarif` are unchanged ([#5199](https://github.com/dathere/qsv/pull/5199)).
- - `validate` and `datefmt` no longer hold `rows ÷ jobs` rows in memory at once when `--batch` is left at its default. The automatic batch size is now capped at 50,000 rows, so the batch buffer no longer grows with the file. With `--jobs 1` the old size was the whole file: `validate` on 1M rows peaked at 1.2 GiB instead of 100 MiB, and `datefmt` on an indexed file at 2.5 GiB instead of 143 MiB. Both are also 5–12% faster at low job counts. An explicit `--batch` value is unaffected ([#5197](https://github.com/dathere/qsv/pull/5197)).
- - `validate` writes its JSON Schema error report (`.validation-errors.tsv`) as rows fail, instead of holding every message in memory until the end. On 1M rows that were all invalid, with a 50,000-row batch, peak memory fell from 388 MiB to 124 MiB and the run was 9–13% faster. Together with the batch-size cap ([#5197](https://github.com/dathere/qsv/pull/5197)), memory on files with many invalid rows no longer grows with the file. The report is written to a temp file and moved into place when the run finishes, so a run that aborts leaves an earlier report as it was. The report's contents are unchanged ([#5198](https://github.com/dathere/qsv/pull/5198)).
- - `--update` and `--updatenow` say "GitHub is rate-limiting self-update checks" when GitHub answers 429, or 403 with an exhausted quota. These responses fell through to the generic "Self-update check failed" message, because `self_update` reports them as `RateLimited`, not as a plain HTTP status ([#5195](https://github.com/dathere/qsv/pull/5195)).
+-- `geoconvert` keeps Z (elevation) values from 3D WKT, 3D GeoJSON positions and shapefiles with Z (PointZ, PolylineZ, …) instead of dropping them. Output for 2D input is unchanged; SVG output stays 2D, and M (measure) values are still dropped ([#5203](https://github.com/dathere/qsv/pull/5203)).
++- `geoconvert` keeps Z (elevation) values from 3D WKT, 3D GeoJSON positions and shapefiles with Z (PointZ, PolylineZ, …) instead of dropping them. Output for 2D input is unchanged; SVG output stays 2D, and M (measure) values are still dropped. A geometry that mixes 2D and 3D coordinates is written 2D, as WKT can't mix them, and a NaN or infinite Z is dropped ([#5203](https://github.com/dathere/qsv/pull/5203), [#5204](https://github.com/dathere/qsv/pull/5204)).
+ - `stats --quantile-method approx` on an unindexed file is now about as fast as `exact` instead of ~45% slower (20M rows: 7.1 s → 4.8 s), with the same small memory footprint. The t-digest updates now run on a helper thread instead of the thread that was the bottleneck. Results are unchanged ([#5188](https://github.com/dathere/qsv/pull/5188)).
+ - `calamine` 0.40 ([release notes](https://github.com/tafia/calamine/releases/tag/v0.40.0)) fixes these `excel` bugs:
+   - XLSB cells stored as short cell records were read as empty.
 ```
 
-**File**: `src/cmd/validate.rs` (modified, +204/-137)
+**File**: `resources/test/geoconvert_points_z_nan.prj` (added, +1/-0)
 ```diff
-@@ -2239,6 +2239,14 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-     // don't panic; first-call value wins, which is fine for a single-shot command.
-     let _ = DELIMITER.set(args.flag_delimiter);
- 
-+    // the file the outputs take their mode from: the input as Config resolved it (a `dc:`
-+    // reference is the cached file). The stdin spool is ours, not the user's.
-+    let output_source: Option<PathBuf> = if stdin_input {
-+        None
-+    } else {
-+        Some(rconfig.path.clone().unwrap_or_else(|| input_path.clone()))
-+    };
-+
-     // in --split-ragged mode, read flexibly so ragged rows don't abort; we detect and
-     // quarantine them ourselves. rconfig stays flexible so split_invalid_records' re-read
-     // (which demuxes the same ragged rows) also tolerates them.
-@@ -2548,7 +2556,8 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
-             let row_number_string = simdutf8::basic::from_utf8(&record[record.len() - 1]).unwrap();
-             let report = match error_report.as_mut() {
-                 Some(report) => report,
--                None => error_report.insert(ErrorReport::create(&output_base)?),
-+                None => error_report
-+                    .insert(ErrorReport::create(output_source.as_deref(), &output_base)?),
-             };
-             report.write_row(row_number_string, &field_errors)?;
-             if let Some(sarif_results) = sarif_results.as_mut() {
-@@ -2655,6 +2664,7 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
- 
-         split_invalid_records(
-             &rconfig,
-+            output_source.as_deref(),
-             &valid_flags[..],
-             &headers,
-             &input_path,
-@@ -2836,6 +2846,7 @@ fn validate_rfc4180_mode(args: &Args) -> CliResult<()> {
-             &valid_suffix,
-             &invalid_suffix,
-             &output_base,
-+            permission_source(&source),
-         );
-         // remove_dir only removes an empty folder, so this never removes split files
-         for dir in &created_dirs {
-@@ -3002,6 +3013,7 @@ fn validate_single_file_rfc4180(
-     valid_suffix: &str,
-     invalid_suffix: &str,
-     output_base: &str,
-+    output_source: Option<&Path>,
- ) -> CliResult<u64> {
-     // first, let's validate the header row
-     let mut header_msg = String::new();
-@@ -3092,42 +3104,19 @@ fn validate_single_file_rfc4180(
-             ByteRecord::new()
-         };
- 
--        // Stream valid rows to a temp file in the target directory, then rename it into
--        // `<output_base>.<valid_suffix>` only if we actually quarantine a ragged row. This way a
--        // clean file never truncates or deletes a pre-existing `.valid` file (matching JSON Schema
--        // mode's "no output when all valid"), and an aborted run leaves no stray files — the
--        // NamedTempFile removes itself on drop. The `.invalid` writer and error report are likewise
--        // created lazily, only once the first ragged row is seen.
-+        // Stream valid rows to a temp `OutputFile`, renamed into `<output_base>.<valid_suffix>`
-+        // only if we actually quarantine a ragged row. This way a clean file never truncates or
-+        // deletes a pre-existing `.valid` file (matching JSON Schema mode's "no output when all
-+        // valid"), and an aborted run leaves no stray files - the temp is removed on drop. The
-+        // `.invalid` writer and error report are likewise created lazily, only once the first
-+        // ragged row is seen.
-         let valid_path = format!("{output_base}.{valid_suffix}");
--        let valid_dir = std::path::Path::new(&valid_path)
--            .parent()
--            .filter(|p| !p.as_os_str().is_empty())
--            .map_or_else(
--                || std::path::PathBuf::from("."),
--                std::path::Path::to_path_buf,
--            );
--        let valid_tmp = tempfile::Builder::new()
--            .prefix(".qsv-validate-")
--            .tempfile_in(&valid_dir)?;
--        // clone the temp file's handle so `valid_tmp` still owns the NamedTempFile for persist().
--        // Mirror Config::writer()'s io_writer(): snappy-compress the temp when the final path is
--        // `.sz` (e.g. `--valid csv.sz`), so the valid output stays consistent with the invalid
--        // writer (which goes through Config::writer()).
--        let valid_cfg = Config::new(Some(&valid_path));
--        let valid_handle = valid_tmp.as_file().try_clone()?;
--        // use the unconditional `is_snappy_extension` helper rather than `Config::is_snappy()`,
--        // which is `#[cfg(feature = "polars")]`-gated and would break non-polars builds (qsvlite).
--        let valid_sink: Box<dyn std::io::Write + 'static> =
--            if crate::config::is_snappy_extension(std::path::Path::new(&valid_path)) {
--                Box::new(snap::write::FrameEncoder::new(valid_handle))
--            } else {
--                Box::new(valid_handle)
--            };
--        let mut valid_wtr = vali
+@@ -0,0 +1 @@
++GEOGCS["GCS_WGS_1984",DATUM["D_WGS_1984",SPHEROID["WGS_1984",6378137.0,298.257223563]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]]
+\ No newline at end of file
 ```
 
-**File**: `src/util/derived_file.rs` (modified, +21/-4)
+**File**: `src/cmd/geoconvert.rs` (modified, +69/-6)
 ```diff
-@@ -151,6 +151,17 @@ impl DerivedFile {
-     /// `source` as described on the type. `tag` names the temp (`.qsv-<tag>-<pid>-<seq>.tmp`)
-     /// so a stray is attributable to the artifact that left it.
-     pub fn create(source: &Path, dest: &Path, tag: &str) -> CliResult<Self> {
-+        Self::create_from(Some(source), dest, tag)
-+    }
-+
-+    /// Like `create`, for an artifact with no source file to take a mode from (piped stdin):
-+    /// rule 1 alone applies, so a new artifact gets the umask default and a replaced one keeps
-+    /// its mode.
-+    pub fn create_unsourced(dest: &Path, tag: &str) -> CliResult<Self> {
-+        Self::create_from(None, dest, tag)
-+    }
-+
-+    fn create_from(source: Option<&Path>, dest: &Path, tag: &str) -> CliResult<Self> {
-         let dir = dest
-             .parent()
-             .filter(|p| !p.as_os_str().is_empty())
-@@ -162,8 +173,14 @@ impl DerivedFile {
-         let (create_mode, target_mode, source_gid, source_group_as_other) = {
-             use std::os::unix::fs::{MetadataExt, PermissionsExt};
- 
--            let src = std::fs::metadata(source)?;
--            let input_mode = src.permissions().mode() & 0o777;
-+            let (input_mode, source_gid) = match source {
-+                Some(source) => {
-+                    let src = std::fs::metadata(source)?;
-+                    (src.permissions().mode() & 0o777, Some(src.gid()))
-+                },
-+                // nothing to intersect with, and no group to compare against
-+                None => (0o777, None),
-+            };
-             let base_mode = match std::fs::metadata(dest) {
-                 // refreshing: start from the mode the user left on the artifact. No probe needed.
-                 Ok(existing) => existing.permissions().mode() & 0o777,
-@@ -176,7 +193,7 @@ impl DerivedFile {
-             (
-                 (base_mode & input_mode) & 0o700,
-                 base_mode & input_mode,
--                src.gid(),
-+                source_gid,
-                 // the source's GROUP bits shifted into the OTHER position - rule 4
-                 (input_mode & 0o070) >> 3,
-             )
-@@ -243,7 +260,7 @@ impl DerivedFile {
-             use std::os::unix::fs::{MetadataExt, PermissionsExt};
- 
-             let meta = derived.file.metadata()?;
--            let allowed = if meta.gid() == source_gid {
-+            let allowed = if source_gid.is_none_or(|gid| meta.gid() == gid) {
-                 target_mode
-             } else {
-                 target_mode & (0o700 | source_group_as_other)
-```
-
-**File**: `tests/test_validate.rs` (modified, +281/-3)
-```diff
-@@ -1487,7 +1487,7 @@ fn assert_no_error_report_temp(wrk: &Workdir) {
-         .filter(|e| {
-             e.file_name()
-                 .to_string_lossy()
--                .starts_with(".qsv-validate-errors-")
-+                .starts_with(".qsv-validate-")
-         })
-         .collect();
-     assert!(strays.is_empty(), "stray temp files: {strays:?}");
-@@ -1565,10 +1565,13 @@ fn validate_read_error_keeps_earlier_error_report() {
- fn validate_replaced_error_report_keeps_its_mode() {
-     use std::os::unix::fs::PermissionsExt;
- 
--    for mode in [0o600, 0o666] {
-+    // a replaced report keeps its mode, but never beyond the source's (0644 here)
-+    for (mode, expected) in [(0o600, 0o600), (0o666, 0o644)] {
-         let wrk = Workdir::new("validate_replaced_error_report_keeps_its_mode");
-         wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
-         wrk.create_from_string("data.csv", "n,s\n1,a\n9,b\n");
-+        std::fs::set_permissions(wrk.path("data.csv"), std::fs::Permissions::from_mode(0o644))
-+            .unwrap();
-         let report_path = wrk.path("data.csv.validation-errors.tsv");
-         wrk.create_from_string("data.csv.validation-errors.tsv", "earlier report\n");
-         std::fs::set_permissions(&report_path, std::fs::Permissions::from_mode(mode)).unwrap();
-@@ -1587,7 +1590,7 @@ fn validate_replaced_error_report_keeps_its_mode() {
-             .permissions()
-             .mode()
-             & 0o777;
--        assert_eq!(got, mode, "report mode {got:o}, expected {mode:o}");
-+        assert_eq!(got, expected, "report mode {got:o}, expected {expected:o}");
-     }
+@@ -850,6 +850,8 @@ struct CsvWktWriter<W: Write> {
+     wkt:            geozero::wkt::WktWriter<SharedBuf>,
+     wkt_out:        SharedBuf,
+     has_z:          bool,
++    /// The feature also has a coordinate without Z.
++    has_2d:         bool,
  }
  
-@@ -1654,6 +1657,281 @@ fn validate_symlinked_error_report_writes_its_target() {
+ impl<W: Write> CsvWktWriter<W> {
+@@ -863,6 +865,7 @@ impl<W: Write> CsvWktWriter<W> {
+             wkt: geozero::wkt::WktWriter::with_dims(wkt_out.clone(), CoordDimensions::xyz()),
+             wkt_out,
+             has_z: false,
++            has_2d: false,
+         }
      }
+ 
+@@ -880,16 +883,35 @@ fn csv_error(err: csv::Error) -> geozero::error::GeozeroError {
+     geozero::error::GeozeroError::IoError(io::Error::other(err))
  }
  
-+#[cfg(unix)]
-+fn mode_of(path: &std::path::Path) -> u32 {
-+    use std::os::unix::fs::PermissionsExt;
-+    std::fs::metadata(path).unwrap().permissions().mode() & 0o777
-+}
++/// The geometry type keywords that `tag_wkt_z` tags.
++const WKT_TYPES: [&[u8]; 15] = [
++    b"POINT",
++    b"LINESTRING",
++    b"POLYGON",
++    b"MULTIPOINT",
++    b"MULTILINESTRING",
++    b"MULTIPOLYGON",
++    b"GEOMETRYCOLLECTION",
++    b"CIRCULARSTRING",
++    b"COMPOUNDCURVE",
++    b"CURVEPOLYGON",
++    b"MULTICURVE",
++    b"MULTISURFACE",
++    b"TRIANGLE",
++    b"POLYHEDRALSURFACE",
++    b"TIN",
++];
 +
-+#[test]
-+#[cfg(unix)]
-+fn validate_outputs_no_wider_than_source() {
-+    use std::os::unix::fs::PermissionsExt;
-+
-+    // (JSON Schema mode?, data); both write .valid, .invalid and the report
-+    let runs = [(true, "n,s\n1,a\n9,b\n"), (false, "n,s\n1,a\n2\n")];
-+    for (schema, data) in runs {
-+        for source_mode in [0o600, 0o644] {
-+            for replacing in [false, true] {
-+                let wrk = Workdir::new("validate_outputs_no_wider_than_source").flexible(true);
-+                wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
-+                wrk.create_from_string("data.csv", data);
-+                std::fs::set_permissions(
-+                    wrk.path("data.csv"),
-+                    std::fs::Permissions::from_mode(source_mode),
-+                )
-+                .unwrap();
-+                let outputs = [
-+                    "data.csv.valid",
-+                    "data.csv.invalid",
-+                    "data.csv.validation-errors.tsv",
-+                ];
-+                if replacing {
-+                    for output in outputs {
-+                        wrk.create_from_string(output, "earlier\n");
-+                        std::fs::set_permissions(
-+                            wrk.path(output),
-+                            std::fs::Permissions::from_mode(0o644),
-+                        )
-+                        .unwrap();
-+                    }
-+                }
-+
-+                let mut cmd = wrk.command("validate");
-+                if schema {
-+                    cmd.args(["data.csv", "schema.json"]);
-+                } else {
-+                    cmd.args(["--split-ragged", "data.csv"]);
-+                }
-+                wrk.assert_err(&mut cmd);
-+
-+                for output in outputs {
-+                    let got = mode_of(&wrk.path(output));
-+                    let case = format!(
-+                        "{output} (schema: {schema}, source {source_mode:o}, replacing: \
-+                         {replacing})"
-+                    );
-+                    assert_eq!(got & !source_mode, 0, "{case}: mode {got:o}");
-+                    if replacing {
-+                        assert_eq!(got, 0o644 & source_mode, "{case}: mode {got:o}");
-+                    }
-+                }
-+                assert_no_error_report_temp(&wrk);
-+            }
+ /// Add ISO WKT's Z tag to every geometry type in `wkt`, as written by geozero's
+ /// `WktWriter`: `POINT(1 2 3)` becomes `POINT Z (1 2 3)`, and `POINT EMPTY`
+-/// `POINT Z EMPTY`. Its keywords are its only uppercase letters: f64's
+-/// Display writes no exponent, and `inf`/`NaN` in lowercase.
++/// `POINT Z EMPTY`. Only the geometry types are tagged, not `EMPTY` or a
++/// coordinate's `NaN`/`inf`.
+ fn tag_wkt_z(wkt: &[u8]) -> Vec<u8> {
+     let mut out = Vec::with_capacity(wkt.len() + 8);
+     let mut i = 0;
+     while i < wkt.len() {
+         let start = i;
+-        while i < wkt.len() && wkt[i].is_ascii_uppercase() {
++        while i < wkt.len() && wkt[i].is_ascii_alphabetic() {
+             i += 1;
+         }
+         if i == start {
+@@ -899,7 +921,7 @@ fn tag_wkt_z(wkt: &[u8]) -> Vec<u8> {
+         }
+         let word = &wkt[start..i];
+         out.extend_from_slice(word);
+-        if word != b"EMPTY" {
++        if WKT_TYPES.contains(&word) {
+             out.extend_from_slice(b" Z");
+             if wkt.get(i) == Some(&b'(') {
+                 out.push(b' ');
+@@ -909,15 +931,52 @@ fn tag_wkt_z(wkt: &[u8]) -> Vec<u8> {
+     out
+ }
+ 
++/// Drop the Z from every 3D coordinate in `wkt`, as written by geozero's
++/// `WktWriter` (`x y z`, between `(`, `,` and `)`): `LINESTRING(1 2 3,4 5)`
++/// becomes `LINESTRING(1 2,4 5)`.
++fn strip_wkt_z(wkt: &[u8]) -> Vec<u8> {
++    let mut out = Vec::with_capacity(wkt.len());
++    for part in wkt.split_inclusive(|b| matches!(b, b'(' | b')' | b',')) {
++        let (body, delimiter) = match part.split_last() {
++            Some((last, body)) if matches!(last, b'(' | b')' | b',') => {
++                (body, std::slice::from_ref(last))
++            },
++            _ => (part, &[][..]),
++        };
++        let ordinates: Vec<&[u8]> = body.split(|&b| b == b' ').collect();
++        let is_3d_coordinate = ordinates.len() == 3
++            && ordinates.iter().all(|ordinate| {
++                std::str::from_utf8(ordinate).is_ok_and(|o| o.parse::<f64>().is_ok())
++            });
++        if is_3d_coordinate {
++            out.extend_from_slice(ordinates[0]);
++            out.push(b' ');
++            out.extend_from_slice(ordinates[1]);
++        } else {
++            out.extend_from_slice(body);
 +        }
++        out.extend_from_slice(delimiter);
 +    }
++    out
++}
++
+ impl<W: Write> FeatureProcessor for CsvWktWriter<W> {
+     fn feature_end(&mut self, _idx: u64) -> geozero::error::Result<()> {
+         if !self.header_written {
+             self.header_written = true;
+             self.csv.write_record(&self.headers).map_err(csv_error)?;
+         }
+         let wkt = std::mem::take(&mut *self.wkt_out.0.borrow_mut());
+-        let geometry = if self.has_z { tag_wkt_z(&wkt) } else { wkt };
++        // WKT has no way to mix 2D and 3D coordinates (e.g. a GeoJSON LineString
++        // [[1,2,3],[4,5]]), so such a feature is written 2D, as it was before Z
++        // was kept.
++        let geometry = match (self.has_z, self.has_2d) {
++            (true, false) => tag_wkt_z(&wkt),
++            (true, true) => strip_wkt_z(&wkt),
++            (false, _) => wkt,
++        };
+         self.has_z = false;
++        self.has_2d = false;
+         self.csv.write_field(geometry).map_err(csv_error)?;
+         for value in &self.properties {
+             self.csv.write_field(value).map_err(csv_error)?;
+@@ -1000,6 +1059,7 @@ impl<W: Write> GeomProcessor for CsvWktWriter<W> {
+     }
+ 
+     fn xy(&mut self, x: f64, y: f64, idx: usize) -> geozero::error::Result<()> {
++        self.has_2d = true;
+         self.wkt.xy(x, y, idx)
+     }
+ 
+@@ -1016,6 +1076,7 @@ impl<W: Write> GeomProcessor for CsvWktWriter<W> {
+         // Only Z is kept: the WKT reader passes M even when it isn't asked for,
+         // and WktWriter would print an M with no Z as if it were Z.
+         self.has_z |= z.is_some();
++        self.has_2d |= z.is_n
+```
+
+**File**: `tests/test_geoconvert.rs` (modified, +50/-0)
+```diff
+@@ -1229,6 +1229,56 @@ fn geoconvert_geojson_z_to_csv() {
+     );
+ }
+ 
++#[test]
++fn geoconvert_mixed_z_falls_back_to_2d_wkt() {
++    // WKT can't mix 2D and 3D coordinates in one geometry, so a feature that
++    // does is written 2D - and qsv must be able to read it back.
++    let wrk = Workdir::new("geoconvert_mixed_z_falls_back_to_2d_wkt");
++    wrk.create_from_string(
++        "data.geojson",
++        r#"{"type":"FeatureCollection","features":[
++{"type":"Feature","properties":{"n":"mixed"},"geometry":{"type":"GeometryCollection","geometries":[{"type":"Point","coordinates":[1,2,3]},{"type":"Point","coordinates":[4,5]}]}},
++{"type":"Feature","properties":{"n":"line"},"geometry":{"type":"LineString","coordinates":[[1,2,3],[4,5]]}},
++{"type":"Feature","properties":{"n":"3d"},"geometry":{"type":"LineString","coordinates":[[1,2,3],[4,5,6]]}}]}"#,
++    );
++    let mut cmd = wrk.command("geoconvert");
++    cmd.args(["data.geojson", "geojson", "csv", "-o", "out.csv"]);
++    wrk.assert_success(&mut cmd);
++    let expected = vec![
++        svec!["GEOMETRYCOLLECTION(POINT(1 2),POINT(4 5))", "mixed"],
++        svec!["LINESTRING(1 2,4 5)", "line"],
++        svec!["LINESTRING Z (1 2 3,4 5 6)", "3d"],
++    ];
++    assert_eq!(wrk.read_csv("out.csv"), expected);
++
++    let mut cmd = wrk.command("geoconvert");
++    cmd.args(["out.csv", "csv", "csv", "-g", "geometry"]);
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    assert_eq!(got[1..], expected);
 +}
 +
 +#[test]
-+#[cfg(unix)]
-+fn validate_split_ragged_compressed_outputs_take_the_archive_mode() {
-+    use std::os::unix::fs::PermissionsExt;
++fn geoconvert_shp_non_finite_z() {
++    // PointZ: "nanz" (1, 2, NaN), "z" (3, 4, 5), "nanx" (NaN, 6, 7).
++    // A NaN Z is no elevation, and the Z tag must not mangle a NaN ordinate.
++    let wrk = Workdir::new("geoconvert_shp_non_finite_z");
++    let shp = load_shapefile(&wrk, "geoconvert_points_z_nan");
 +
-+    // the mode comes from the .sz file or zip archive as given, not the temp it is unpacked to
-+    for source_mode in [0o600, 0o644] {
-+        for zip in [false, true] {
-+            let wrk =
-+                Workdir::new("validate_split_ragged_compressed_outputs_take_the_archive_mode")
-+                    .flexible(true);
-+            let (input, base) = if zip {
-+                create_zip(&wrk, "data.zip", &[("data.csv", "x,y\n1,2\n3\n")]);
-+                ("data.zip", "data.zip.data.csv")
-+            } else {
-+                wrk.create_from_string("data.csv", "x,y\n1,2\n3\n");
-+       
++    let mut cmd = wrk.command("geoconvert");
++    cmd.arg(&shp).args(["shp", "csv"]);
++    let got: String = wrk.stdout_on_success(&mut cmd);
++    assert_eq!(
++        got,
++        "geometry,name\nPOINT(1 2),nanz\nPOINT Z (3 4 5),z\nPOINT Z (NaN 6 7),nanx"
++    );
++
++    let mut cmd = wrk.command("geoconvert");
++    cmd.arg(&shp).args(["shp", "geojsonl"]);
++    let got: String = wrk.stdout_on_success(&mut cmd);
++    let first: serde_json::Value = serde_json::from_str(got.lines().next().unwrap()).unwrap();
++    assert_eq!(first["geometry"]["coordinates"].to_string(), "[1,2]");
++}
++
+ #[test]
+ fn geoconvert_reproject_keeps_z_across_datums() {
+     // WGS-84 -> British National Grid (OSGB36) is a datum shift. PROJ leaves Z
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5204** (2026-12-14): fix(geoconvert): valid WKT for mixed 2D/3D geometries and NaN ordinates (@jqnatividad)
+- **PR #5203** (2026-12-14): feat(geoconvert): keep Z (elevation), and add --elevation for CSV input (@jqnatividad)
+- **PR #5202** (2026-12-14): fix(geoconvert): stop GeoJSON → GeoJSONL writing a stray comma before geometries (@jqnatividad)
+- **PR #5200** (2026-12-14): feat(geoconvert): reproject coordinates with --from-crs/--to-crs (@jqnatividad)
 - **PR #5199** (2026-12-14): fix(validate): keep validate's outputs no more readable than the input (@jqnatividad)
 - **PR #5198** (2026-12-14): fix(validate): stream the JSON Schema error report instead of holding it in memory (@jqnatividad)
-- **PR #5197** (2026-12-14): fix(validate,datefmt): cap the automatic batch size at 50,000 rows (@jqnatividad)
-- **PR #5196** (2026-12-13): feat(update): --update-all updates every qsv variant from one download (@jqnatividad)
-- **PR #5195** (2026-12-13): deps: self_update 1.4.0; cap --update downloads at 1 GiB (@jqnatividad)
-- **PR #5194** (2026-12-13): deps(viz): vendor DataTables 3.1.8; keep Buttons at 4.1.3 (@jqnatividad)
 
 ---
 
@@ -2647,13 +2576,13 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. validate): keep validate's outputs no more readable than the input
+## X. geoconvert): valid WKT for mixed 2D/3D geometries and NaN ordinates
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d8315e0f`: validate): keep validate's outputs no more readable than the input. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fdb337a3`: geoconvert): valid WKT for mixed 2D/3D geometries and NaN ordinates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2661,17 +2590,17 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `validate`'s `.valid`, `.invalid` and `.validation-errors.tsv` files are no longer readable by anyone the input CSV doesn't admit. They hold the input's rows and values, but were created at the umask default, so a 0600 CSV gave 0644 outputs. They now get the same protection as the stats and frequency caches ([#4619](https://github.com/dathere/qsv/issues/4619)): the existing output's mode, or the umask default for a new one, intersected with the input's, so an existing output wider than the input is narrowed. `--split-ragged`'s `.valid`, which was always 0600, follows the same rule. For a `.sz` or zip input the mode comes from that file, for a `dc:` reference from the cached file, and piped stdin has none. `.valid` and `.invalid` are also written to a temp file and renamed into place, like the error report, so a run that aborts leaves earlier ones as they were. `--valid-output` and `--sarif` are unchanged ([#5199](https://github.com/dathere/qsv/pull/5199)).
+- `geoconvert` keeps Z (elevation) values from 3D WKT, 3D GeoJSON positions and shapefiles with Z (PointZ, PolylineZ, …) instead of dropping them. Output for 2D input is unchanged; SVG output stays 2D, and M (measure) values are still dropped. A geometry that mixes 2D and 3D coordinates is written 2D, as WKT can't mix them, and a NaN or infinite Z is dropped ([#5203](https://github.com/dathere/qsv/pull/5203), [#5204](https://github.com/dathere/qsv/pull/5204)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- `geoconvert` keeps Z (elevation) values from 3D WKT, 3D GeoJSON positions and shapefiles with Z (PointZ, PolylineZ, …) instead of dropping them. Output for 2D input is unchanged; SVG output stays 2D, and M (measure) values are still dropped ([#5203](https://github.com/dathere/qsv/pull/5203)).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d8315e0f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fdb337a3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

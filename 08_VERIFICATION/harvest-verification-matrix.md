@@ -18972,3 +18972,5 @@
 | `CYCLE-20261214-WSRP` | `2026-12-14T20:21:09.925Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md` | Yes (`35eb6c9f...`) |
 | `CYCLE-20261214-WWX6` | `2026-12-14T20:21:15.306Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14041` | Yes (`b47e83a8...`) |
 | `CYCLE-20261214-WXT6` | `2026-12-14T20:21:16.458Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14042` | Yes (`fb2dd463...`) |
+| `CYCLE-20261214-IZ1Z` | `2026-12-14T20:38:24.503Z` | `igorescodro/alkaa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14043` | Yes (`588f1a3c...`) |
+| `CYCLE-20261214-J6B2` | `2026-12-14T20:38:33.902Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14044` | Yes (`c22afda0...`) |

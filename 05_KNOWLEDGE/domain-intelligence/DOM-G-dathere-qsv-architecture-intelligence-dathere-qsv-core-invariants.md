@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "700e36e6",
+  "source_version": "fdb337a3",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-14T19:39:16.412Z",
+  "timestamp": "2026-12-14T20:38:34.385Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `700e36e6`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-14T19:39:16.412Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `fdb337a3`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-14T20:38:34.385Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T19:39:14.345Z  
+> **Harvest Timestamp**: 2026-12-14T20:38:31.907Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4009 stars
+- **Stars / Engagement**: 3972 stars
 
 ---
 
@@ -2293,27 +2293,25 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `700e36e6` (2026-12-14)
-**Commit Message**: fix(geoconvert): stop GeoJSON → GeoJSONL writing a stray comma before geometries (#5202)
+### Incident Patch 1: `fdb337a3` (2026-12-14)
+**Commit Message**: fix(geoconvert): valid WKT for mixed 2D/3D geometries and NaN ordinates (#5204)
 
-* fix(geoconvert): stop GeoJSON → GeoJSONL writing a stray comma before geometries
+* fix(geoconvert): valid WKT for mixed 2D/3D geometries and NaN ordinates
 
-geozero's GeoJSON reader passes each feature's index as its top-level
-geometry's index, and GeoJsonLineWriter writes a separating comma before
-any geometry whose index is > 0 inside a feature. So every feature after
-the first came out as `"geometry": ,{...}`, which isn't valid JSON.
+Two edge cases from #5203 (Z support), found in review:
 
-Reproject, which already sits in front of every output writer, now
-passes 0 as the index of a feature's top-level geometry (as the other
-readers do), tracking nesting depth so that the members of polygons,
-multi-geometries and geometry collections keep their indexes and
-separators.
-
-Fixes #5201
+- A geometry mixing 2D and 3D coordinates (e.g. a GeoJSON LineString
+  [[1,2,3],[4,5]]) was tagged Z as a whole, `LINESTRING Z (1 2 3,4 5)`,
+  which isn't valid WKT, so qsv's own CSV input rejected it. WKT can't mix
+  dimensions, so such a feature is now written 2D, as before Z was kept.
+- The Z tagging treated any uppercase run as a keyword, so a NaN ordinate
+  (`NaN`, which a shapefile can hold) became `N ZaN Z`. Only geometry type
+  names are tagged now. A non-finite Z is also dropped (the point is 2D),
+  as it is no elevation and would be invalid JSON in GeoJSON output.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* docs(changelog): geoconvert GeoJSONL fix (#5202); backtick a doc type name
+* docs(changelog): geoconvert mixed-dimension and NaN Z handling (#5204)
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
@@ -2321,212 +2319,230 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +1/-1)
 ```diff
-@@ -51,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -28,7 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- ### Fixed
+ ### Changed
  
-+- `geoconvert` GeoJSON → GeoJSONL output is valid JSON again: every feature after the first had a stray comma before its geometry (`"geometry": ,{…}`). geozero's GeoJSON reader passes each feature's index as its geometry's, and the GeoJSONL writer took that as a cue for a separator ([#5202](https://github.com/dathere/qsv/pull/5202), fixes [#5201](https://github.com/dathere/qsv/issues/5201)).
- - `validate`'s `.valid`, `.invalid` and `.validation-errors.tsv` files are no longer readable by anyone the input CSV doesn't admit. They hold the input's rows and values, but were created at the umask default, so a 0600 CSV gave 0644 outputs. They now get the same protection as the stats and frequency caches ([#4619](https://github.com/dathere/qsv/issues/4619)): the existing output's mode, or the umask default for a new one, intersected with the input's, so an existing output wider than the input is narrowed. `--split-ragged`'s `.valid`, which was always 0600, follows the same rule. For a `.sz` or zip input the mode comes from that file, for a `dc:` reference from the cached file, and piped stdin has none. `.valid` and `.invalid` are also written to a temp file and renamed into place, like the error report, so a run that aborts leaves earlier ones as they were. `--valid-output` and `--sarif` are unchanged ([#5199](https://github.com/dathere/qsv/pull/5199)).
- - `validate` and `datefmt` no longer hold `rows ÷ jobs` rows in memory at once when `--batch` is left at its default. The automatic batch size is now capped at 50,000 rows, so the batch buffer no longer grows with the file. With `--jobs 1` the old size was the whole file: `validate` on 1M rows peaked at 1.2 GiB instead of 100 MiB, and `datefmt` on an indexed file at 2.5 GiB instead of 143 MiB. Both are also 5–12% faster at low job counts. An explicit `--batch` value is unaffected ([#5197](https://github.com/dathere/qsv/pull/5197)).
- - `validate` writes its JSON Schema error report (`.validation-errors.tsv`) as rows fail, instead of holding every message in memory until the end. On 1M rows that were all invalid, with a 50,000-row batch, peak memory fell from 388 MiB to 124 MiB and the run was 9–13% faster. Together with the batch-size cap ([#5197](https://github.com/dathere/qsv/pull/5197)), memory on files with many invalid rows no longer grows with the file. The report is written to a temp file and moved into place when the run finishes, so a run that aborts leaves an earlier report as it was. The report's contents are unchanged ([#5198](https://github.com/dathere/qsv/pull/5198)).
+-- `geoconvert` keeps Z (elevation) values from 3D WKT, 3D GeoJSON positions and shapefiles with Z (PointZ, PolylineZ, …) instead of dropping them. Output for 2D input is unchanged; SVG output stays 2D, and M (measure) values are still dropped ([#5203](https://github.com/dathere/qsv/pull/5203)).
++- `geoconvert` keeps Z (elevation) values from 3D WKT, 3D GeoJSON positions and shapefiles with Z (PointZ, PolylineZ, …) instead of dropping them. Output for 2D input is unchanged; SVG output stays 2D, and M (measure) values are still dropped. A geometry that mixes 2D and 3D coordinates is written 2D, as WKT can't mix them, and a NaN or infinite Z is dropped ([#5203](https://github.com/dathere/qsv/pull/5203), [#5204](https://github.com/dathere/qsv/pull/5204)).
+ - `stats --quantile-method approx` on an unindexed file is now about as fast as `exact` instead of ~45% slower (20M rows: 7.1 s → 4.8 s), with the same small memory footprint. The t-digest updates now run on a helper thread instead of the thread that was the bottleneck. Results are unchanged ([#5188](https://github.com/dathere/qsv/pull/5188)).
+ - `calamine` 0.40 ([release notes](https://github.com/tafia/calamine/releases/tag/v0.40.0)) fixes these `excel` bugs:
+   - XLSB cells stored as short cell records were read as empty.
 ```
 
-**File**: `src/cmd/geoconvert.rs` (modified, +88/-32)
+**File**: `resources/test/geoconvert_points_z_nan.prj` (added, +1/-0)
 ```diff
-@@ -758,6 +758,8 @@ struct Reproject<'a, P> {
-     skip:        &'a BTreeSet<u64>,
-     skipping:    bool,
-     skipped:     u64,
-+    /// How deeply nested the current geometry call is (see `geometry_idx`).
-+    depth:       usize,
-     failure:     Option<TransformFailure>,
+@@ -0,0 +1 @@
++GEOGCS["GCS_WGS_1984",DATUM["D_WGS_1984",SPHEROID["WGS_1984",6378137.0,298.257223563]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]]
+\ No newline at end of file
+```
+
+**File**: `src/cmd/geoconvert.rs` (modified, +69/-6)
+```diff
+@@ -850,6 +850,8 @@ struct CsvWktWriter<W: Write> {
+     wkt:            geozero::wkt::WktWriter<SharedBuf>,
+     wkt_out:        SharedBuf,
+     has_z:          bool,
++    /// The feature also has a coordinate without Z.
++    has_2d:         bool,
  }
  
-@@ -773,6 +775,7 @@ impl<'a, P> Reproject<'a, P> {
-             skip,
-             skipping: false,
-             skipped: 0,
-+            depth: 0,
-             failure: None,
+ impl<W: Write> CsvWktWriter<W> {
+@@ -863,6 +865,7 @@ impl<W: Write> CsvWktWriter<W> {
+             wkt: geozero::wkt::WktWriter::with_dims(wkt_out.clone(), CoordDimensions::xyz()),
+             wkt_out,
+             has_z: false,
++            has_2d: false,
          }
      }
-@@ -787,6 +790,15 @@ impl<'a, P> Reproject<'a, P> {
-         })
-     }
  
-+    /// The index to give a geometry: 0 for a top-level one. geozero's GeoJSON
-+    /// reader passes a feature's index as its geometry's, and `GeoJsonLineWriter`
-+    /// then writes a separating comma before every feature's geometry but the
-+    /// first, breaking the JSON (#5201). A feature's top-level geometry is its
-+    /// only one, as other readers have it.
-+    const fn geometry_idx(&self, idx: usize) -> usize {
-+        if self.depth == 0 { 0 } else { idx }
-+    }
-+
-     fn take_error(&mut self) -> CliResult<()> {
-         let Some(TransformFailure { kind, x, y }) = self.failure.take() else {
-             return Ok(());
-@@ -907,6 +919,40 @@ fn warn_skipped_pole_features(skip: &BTreeSet<u64>) {
-     }
+@@ -880,16 +883,35 @@ fn csv_error(err: csv::Error) -> geozero::error::GeozeroError {
+     geozero::error::GeozeroError::IoError(io::Error::other(err))
  }
  
-+/// Forward a geometry's `*_begin` methods (whose last argument is `idx`) to
-+/// `self.inner`, one level deeper.
-+macro_rules! forward_begin {
-+    ($($method:ident($($arg:ident: $ty:ty),*);)*) => {
-+        $(
-+            fn $method(&mut self, $($arg: $ty,)* idx: usize) -> geozero::error::Result<()> {
-+                if self.skipping {
-+                    return Ok(());
-+                }
-+                let idx = self.geometry_idx(idx);
-+                self.depth += 1;
-+                self.inner.$method($($arg,)* idx)
-+            }
-+        )*
-+    };
-+}
++/// The geometry type keywords that `tag_wkt_z` tags.
++const WKT_TYPES: [&[u8]; 15] = [
++    b"POINT",
++    b"LINESTRING",
++    b"POLYGON",
++    b"MULTIPOINT",
++    b"MULTILINESTRING",
++    b"MULTIPOLYGON",
++    b"GEOMETRYCOLLECTION",
++    b"CIRCULARSTRING",
++    b"COMPOUNDCURVE",
++    b"CURVEPOLYGON",
++    b"MULTICURVE",
++    b"MULTISURFACE",
++    b"TRIANGLE",
++    b"POLYHEDRALSURFACE",
++    b"TIN",
++];
 +
-+/// Forward a geometry's `*_end` methods (whose last argument is `idx`) to
-+/// `self.inner`, one level up.
-+macro_rules! forward_end {
-+    ($($method:ident($($arg:ident: $ty:ty),*);)*) => {
-+        $(
-+            fn $method(&mut self, $($arg: $ty,)* idx: usize) -> geozero::error::Result<()> {
-+                if self.skipping {
-+                    return Ok(());
-+                }
-+                self.depth = self.depth.saturating_sub(1);
-+                let idx = self.geometry_idx(idx);
-+                self.inner.$method($($arg,)* idx)
-+            }
-+        )*
-+    };
-+}
-+
- /// Forward `GeomProcessor`/`FeatureProcessor` methods to `self.inner`.
- macro_rules! forward {
-     ($($method:ident($($arg:ident: $ty:ty),*);)*) => {
-@@ -965,38 +1011,48 @@ impl<P: FeatureProcessor> FeatureProcessor for Reproject<'_, P> {
+ /// Add ISO WKT's Z tag to every geometry type in `wkt`, as written by geozero's
+ /// `WktWriter`: `POINT(1 2 3)` becomes `POINT Z (1 2 3)`, and `POINT EMPTY`
+-/// `POINT Z EMPTY`. Its keywords are its only uppercase letters: f64's
+-/// Display writes no exponent, and `inf`/`NaN` in lowercase.
++/// `POINT Z EMPTY`. Only the geometry types are tagged, not `EMPTY` or a
++/// coordinate's `NaN`/`inf`.
+ fn tag_wkt_z(wkt: &[u8]) -> Vec<u8> {
+     let mut out = Vec::with_capacity(wkt.len() + 8);
+     let mut i = 0;
+     while i < wkt.len() {
+         let start = i;
+-        while i < wkt.len() && wkt[i].is_ascii_uppercase() {
++        while i < wkt.len() && wkt[i].is_ascii_alphabetic() {
+             i += 1;
+         }
+         if i == start {
+@@ -899,7 +921,7 @@ fn tag_wkt_z(wkt: &[u8]) -> Vec<u8> {
+         }
+         let word = &wkt[start..i];
+         out.extend_from_slice(word);
+-        if word != b"EMPTY" {
++        if WKT_TYPES.contains(&word) {
+             out.extend_from_slice(b" Z");
+             if wkt.get(i) == Some(&b'(') {
+                 out.push(b' ');
+@@ -909,15 +931,52 @@ fn tag_wkt_z(wkt: &[u8]) -> Vec<u8> {
+     out
  }
  
- impl<P: FeatureProcessor> GeomProcessor for Reproject<'_, P> {
--    forward! {
--        empty_point(idx: usize);
--        point_begin(idx: usize);
--        point_end(idx: usize);
--        multipoint_begin(size: usize, idx: usize);
--        multipoint_end(idx: usize);
--        linestring_begin(tagged: bool, size: usize, idx: usize);
--        linestring_end(tagged: bool, idx: usize);
--        multilinestring_begin(size: usize, idx: usize);
--        multilinestring_end(idx: usize);
--        polygon_begin(tagged: bool, size: usize, idx: usize);
--        polygon_end(tagged: bool, idx: usize);
--        multipolygon_begin(size: usize, idx: usize);
--        multipolygon_end(idx: usize);
--        geometrycollection_begin(size: usize, idx: usize);
--        geometrycollection_end(idx: usize);
--        circularstring_begin(size: usize, idx: usize);
--        circularstring_end(idx: usize);
--        compoundcurve_begin(size: usize, idx: usize);
--        compoundcurve_end(idx: usize);
--        curvepolygon_begin(size: usize, idx: usize);
--        curvepolygon_end(idx: usize);
--        multicurve_begin(size: usize, idx: usize);
--        multicurve_end(idx: usize);
--        multisurface_begin(size: usize, idx: usize);
--        multisurface_end(idx: usize);
--        triangle_begin(tagged: bool, size: usize, idx: usize);
--        triangle_end(tagged: bool, idx: usize);
--        polyhedralsurface_begin(size: usize, idx: usize);
--        polyhedralsurface_end(idx: usize);
--        tin_begin(size: usize, idx: usize);
--        tin_end(idx: usize);
-+    forward_begin! {
-+        point_begin();
-+        multipoint_begin(size: usize);
-+        linestring_begin(tagged: bool, size: usize);
-+        multilinestring_begin(size: usize);
-+        polygon_begin(tagged: bool, size: usize);
-+        multipolygon_begin(size: usize);
-+        geometrycollection_begin(size: usize);
-+        circularstring_begin(size: usize);
-+        compoundcurve_begin(size: usize);
-+        curvepolygon_begin(size: usize);
-+        multicurve_begin(size: usize);
-+        multisurface_begin(size: usize);
-+        triangle_begin(tagged: bool, size: usize);
-+        polyhedralsurface_begin(size: usize);
-+        tin_begin(size: usize);
++/// Drop the Z from every 3D coordinate in `wkt`, as written by geozero's
++/// `WktWriter` (`x y z`, between `(`, `,` and `)`): `LINESTRING(1 2 3,4 5)`
++/// becomes `LINESTRING(1 2,4 5)`.
++fn strip_wkt_z(wkt: &[u8]) -> Vec<u8> {
++    let mut out = Vec::with_capacity(wkt.len());
++    for part in wkt.split_inclusive(|b| matches!(b, b'(' | b')' | b',')) {
++        let (body, delimiter) = match part.split_last() {
++            Some((last, body)) if matches!(last, b'(' | b')' | b',') => {
++                (body, std::slice::from_ref(last))
++            },
++            _ => (part, &[][..]),
++        };
++        let ordinates: Vec<&[u8]> = body.split(|&b| b == b' ').collect();
++        let is_3d_coordinate = ordinates.len() == 3
++            && ordinates.iter().all(|ordinate| {
++                std::str::from_utf8(ordinate).is_ok_and(|o| o.parse::<f64>().is_ok())
++            });
++        if is_3d_coordinate {
++            out.extend_from_slice(ordinates[0]);
++            out.push(b' ');
++            out.extend_from_slice(ordinates[1]);
++        } else {
++            out.extend_from_slice(body);
++        }
++        out.extend_from_slice(delimiter);
 +    }
++    out
++}
 +
-+    forward_end! {
-+        point_end();
-+        multipoint_end();
-+        lin
+ impl<W: Write> FeatureProcessor for CsvWktWriter<W> {
+     fn feature_end(&mut self, _idx: u64) -> geozero::error::Result<()> {
+         if !self.header_written {
+             self.header_written = true;
+             self.csv.write_record(&self.headers).map_err(csv_error)?;
+         }
+         let wkt = std::mem::take(&mut *self.wkt_out.0.borrow_mut());
+-        let geometry = if self.has_z { tag_wkt_z(&wkt) } else { wkt };
++        // WKT has no way to mix 2D and 3D coordinates (e.g. a GeoJSON LineString
++        // [[1,2,3],[4,5]]), so such a feature is written 2D, as it was before Z
++        // was kept.
++        let geometry = match (self.has_z, self.has_2d) {
++            (true, false) => tag_wkt_z(&wkt),
++            (true, true) => strip_wkt_z(&wkt),
++            (false, _) => wkt,
++        };
+         self.has_z = false;
++        self.has_2d = false;
+         self.csv.write_field(geometry).map_err(csv_error)?;
+         for value in &self.properties {
+             self.csv.write_field(value).map_err(csv_error)?;
+@@ -1000,6 +1059,7 @@ impl<W: Write> GeomProcessor for CsvWktWriter<W> {
+     }
+ 
+     fn xy(&mut self, x: f64, y: f64, idx: usize) -> geozero::error::Result<()> {
++        self.has_2d = true;
+         self.wkt.xy(x, y, idx)
+     }
+ 
+@@ -1016,6 +1076,7 @@ impl<W: Write> GeomProcessor for CsvWktWriter<W> {
+         // Only Z is kept: the WKT reader passes M even when it isn't asked for,
+         // and WktWriter would print an M with no Z as if it were Z.
+         self.has_z |= z.is_some();
++        self.has_2d |= z.is_n
 ```
 
-**File**: `tests/test_geoconvert.rs` (modified, +40/-0)
+**File**: `tests/test_geoconvert.rs` (modified, +50/-0)
 ```diff
-@@ -1008,6 +1008,46 @@ fn geoconvert_geojson_reproject_to_utm() {
-     assert_eq!(round_numbers(&got[1][0], 2), "POINT(583959.37 4507351.00)");
+@@ -1229,6 +1229,56 @@ fn geoconvert_geojson_z_to_csv() {
+     );
  }
  
 +#[test]
-+fn geoconvert_geojson_to_geojsonl_every_line_is_valid() {
-+    // geozero's GeoJSON reader passes each feature's index as its geometry's,
-+    // and GeoJsonLineWriter wrote `"geometry": ,{` for every feature after the
-+    // first (#5201). Nested members must keep their separators.
-+    let wrk = Workdir::new("geoconvert_geojson_to_geojsonl_every_line_is_valid");
-+    let geometries = [
-+        r#"{"type":"Point","coordinates":[0,0]}"#,
-+        r#"{"type":"Polygon","coordinates":[[[0,0],[1,0],[1,1],[0,0]],[[0.2,0.2],[0.3,0.2],[0.3,0.3],[0.2,0.2]]]}"#,
-+        r#"{"type":"GeometryCollection","geometries":[{"type":"Point","coordinates":[1,2]},{"type":"MultiPolygon","coordinates":[[[[0,0],[1,0],[1,1],[0,0]]],[[[5,5],[6,5],[6,6],[5,5]]]]}]}"#,
-+        r#"{"type":"MultiLineString","coordinates":[[[0,0],[1,1]],[[2,2],[3,3]]]}"#,
-+    ];
-+    let features: Vec<String> = geometries
-+        .iter()
-+        .enumerate()
-+        .map(|(i, geometry)| {
-+            format!(r#"{{"type":"Feature","properties":{{"id":{i}}},"geometry":{geometry}}}"#)
-+        })
-+        .collect();
++fn geoconvert_mixed_z_falls_back_to_2d_wkt() {
++    // WKT can't mix 2D and 3D coordinates in one geometry, so a feature that
++    // does is written 2D - and qsv must be able to read it back.
++    let wrk = Workdir::new("geoconvert_mixed_z_falls_back_to_2d_wkt");
 +    wrk.create_from_string(
 +        "data.geojson",
-+        &format!(
-+            r#"{{"type":"FeatureCollection","features":[{}]}}"#,
-+            features.join(",")
-+        ),
++        r#"{"type":"FeatureCollection","features":[
++{"type":"Feature","properties":{"n":"mixed"},"geometry":{"type":"GeometryCollection","geometries":[{"type":"Point","coordinates":[1,2,3]},{"type":"Point","coordinates":[4,5]}]}},
++{"type":"Feature","properties":{"n":"line"},"geometry":{"type":"LineString","coordinates":[[1,2,3],[4,5]]}},
++{"type":"Feature","properties":{"n":"3d"},"geometry":{"type":"LineString","coordinates":[[1,2,3],[4,5,6]]}}]}"#,
++    );
++    let mut cmd = wrk.command("geoconvert");
++    cmd.args(["data.geojson", "geojson", "csv", "-o", "out.csv"]);
++    wrk.assert_success(&mut cmd);
++    let expected = vec![
++        svec!["GEOMETRYCOLLECTION(POINT(1 2),POINT(4 5))", "mixed"],
++        svec!["LINESTRING(1 2,4 5)", "line"],
++        svec!["LINESTRING Z (1 2 3,4 5 6)", "3d"],
++    ];
++    assert_eq!(wrk.read_csv("out.csv"), expected);
++
++    let mut cmd = wrk.command("geoconvert");
++    cmd.args(["out.csv", "csv", "csv", "-g", "geometry"]);
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    assert_eq!(got[1..], expected);
++}
++
++#[test]
++fn geoconvert_shp_non_finite_z() {
++    // PointZ: "nanz" (1, 2, NaN), "z" (3, 4, 5), "nanx" (NaN, 6, 7).
++    // A NaN Z is no elevation, and the Z tag must not mangle a NaN ordinate.
++    let wrk = Workdir::new("geoconvert_shp_non_finite_z");
++    let shp = load_shapefile(&wrk, "geoconvert_points_z_nan");
++
++    let mut cmd = wrk.command("geoconvert");
++    cmd.arg(&shp).args(["shp", "csv"]);
++    let got: String = wrk.stdout_on_success(&mut cmd);
++    assert_eq!(
++        got,
++        "geometry,name\nPOINT(1 2),nanz\nPOINT Z (3 4 5),z\nPOINT Z (NaN 6 7),nanx"
 +    );
 +
 +    let mut cmd = wrk.command("geoconvert");
-+    cmd.args(["data.geojson", "geojson", "geojsonl"]);
++    cmd.arg(&shp).args(["shp", "geojsonl"]);
 +    let got: String = wrk.stdout_on_success(&mut cmd);
-+    let lines: Vec<&str> = got.lines().collect();
-+    assert_eq!(lines.len(), geometries.len(), "got: {got}");
-+    for (line, geometry) in lines.iter().zip(geometries) {
-+        let feature: serde_json::Value =
-+            serde_json::from_str(line).unwrap_or_else(|e| panic!("{e}: {line}"));
-+        let expected: serde_json::Value = serde_json::from_str(geometry).unwrap();
-+        assert_eq!(feature["geometry"], expected, "line: {line}");
-+    }
++    let first: serde_json::Value = serde_json::from_str(got.lines().next().unwrap()).unwrap();
++    assert_eq!(first["geometry"]["coordinates"].to_string(), "[1,2]");
 +}
 +
- // geoconvert_points_poles: "south" (0,-90), "origin" (0,0), "north" (45,90), "east" (10,10)
- const POLE_WARNING: &str = "Skipped 2 feature(s) with a vertex at a pole (latitude 90 or -90), \
-                             which the target CRS (--to-crs) cannot represent.";
+ #[test]
+ fn geoconvert_reproject_keeps_z_across_datums() {
+     // WGS-84 -> British National Grid (OSGB36) is a datum shift. PROJ leaves Z
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5204** (2026-12-14): fix(geoconvert): valid WKT for mixed 2D/3D geometries and NaN ordinates (@jqnatividad)
+- **PR #5203** (2026-12-14): feat(geoconvert): keep Z (elevation), and add --elevation for CSV input (@jqnatividad)
 - **PR #5202** (2026-12-14): fix(geoconvert): stop GeoJSON → GeoJSONL writing a stray comma before geometries (@jqnatividad)
 - **PR #5200** (2026-12-14): feat(geoconvert): reproject coordinates with --from-crs/--to-crs (@jqnatividad)
 - **PR #5199** (2026-12-14): fix(validate): keep validate's outputs no more readable than the input (@jqnatividad)
 - **PR #5198** (2026-12-14): fix(validate): stream the JSON Schema error report instead of holding it in memory (@jqnatividad)
-- **PR #5197** (2026-12-14): fix(validate,datefmt): cap the automatic batch size at 50,000 rows (@jqnatividad)
-- **PR #5196** (2026-12-13): feat(update): --update-all updates every qsv variant from one download (@jqnatividad)
 
 ---
 
@@ -2546,13 +2562,13 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. geoconvert): stop GeoJSON → GeoJSONL writing a stray comma before geometries
+## X. geoconvert): valid WKT for mixed 2D/3D geometries and NaN ordinates
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `700e36e6`: geoconvert): stop GeoJSON → GeoJSONL writing a stray comma before geometries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fdb337a3`: geoconvert): valid WKT for mixed 2D/3D geometries and NaN ordinates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2560,17 +2576,17 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `geoconvert` GeoJSON → GeoJSONL output is valid JSON again: every feature after the first had a stray comma before its geometry (`"geometry": ,{…}`). geozero's GeoJSON reader passes each feature's index as its geometry's, and the GeoJSONL writer took that as a cue for a separator ([#5202](https://github.com/dathere/qsv/pull/5202), fixes [#5201](https://github.com/dathere/qsv/issues/5201)).
+- `geoconvert` keeps Z (elevation) values from 3D WKT, 3D GeoJSON positions and shapefiles with Z (PointZ, PolylineZ, …) instead of dropping them. Output for 2D input is unchanged; SVG output stays 2D, and M (measure) values are still dropped. A geometry that mixes 2D and 3D coordinates is written 2D, as WKT can't mix them, and a NaN or infinite Z is dropped ([#5203](https://github.com/dathere/qsv/pull/5203), [#5204](https://github.com/dathere/qsv/pull/5204)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- `geoconvert` keeps Z (elevation) values from 3D WKT, 3D GeoJSON positions and shapefiles with Z (PointZ, PolylineZ, …) instead of dropping them. Output for 2D input is unchanged; SVG output stays 2D, and M (measure) values are still dropped ([#5203](https://github.com/dathere/qsv/pull/5203)).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `700e36e6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fdb337a3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

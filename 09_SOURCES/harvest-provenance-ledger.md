@@ -19005,3 +19005,5 @@ Every entry in this ledger must capture:
 | `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `1c67628b` | Multi-dimensional audit evidence | 2026-12-14T20:21:09.931Z |
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `70ac9cfc` | Multi-dimensional audit evidence | 2026-12-14T20:21:15.312Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `c3abe524` | Multi-dimensional audit evidence | 2026-12-14T20:21:16.463Z |
+| `learn-github-igorescodro-alkaa` | `https://github.com/igorescodro/alkaa` | `590c957e` | Multi-dimensional audit evidence | 2026-12-14T20:38:24.509Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `fdb337a3` | Multi-dimensional audit evidence | 2026-12-14T20:38:33.908Z |

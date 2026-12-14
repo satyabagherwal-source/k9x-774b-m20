@@ -4,22 +4,22 @@
 {
   "source_repository": "igorescodro/alkaa",
   "source_url": "https://github.com/igorescodro/alkaa",
-  "source_version": "d9793cc5",
+  "source_version": "590c957e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T06:30:54.366Z",
+  "timestamp": "2026-12-14T20:38:24.975Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-igorescodro-alkaa",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [igorescodro/alkaa](https://github.com/igorescodro/alkaa) (Revision: `d9793cc5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T06:30:54.366Z`  
+> **Provenance**: Harvested from [igorescodro/alkaa](https://github.com/igorescodro/alkaa) (Revision: `590c957e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T20:38:24.975Z`  
 > **Learning ID**: `learn-github-igorescodro-alkaa`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `igorescodro/alkaa` (Commit: `d9793cc5`)
+- **Target Repository**: `igorescodro/alkaa` (Commit: `590c957e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/igorescodro-alkaa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/igorescodro/alkaa](https://github.com/igorescodro/alkaa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T06:30:51.989Z  
+> **Harvest Timestamp**: 2026-12-14T20:38:22.386Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Kotlin multiplatform app to manage your tasks
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1649 stars
+- **Stars / Engagement**: 1650 stars
 
 ---
 
@@ -428,29 +428,115 @@ internal data class TaskStateHandler(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8e7833d8` (2026-12-09)
-**Commit Message**: Update dependency org.jetbrains.androidx.navigation3:navigation3-ui to v1.2.0
+### Incident Patch 1: `0974fbca` (2026-12-14)
+**Commit Message**: 🐺 Serialize Kotlin/Native link tasks via a Gradle BuildService
 
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+Running two `KotlinNativeLink` tasks at once on macOS CI runners still
+caused heavy memory contention, stretching 20-30s links into 5-7 minutes
+while compilation stayed fast. Registering a shared `BuildService` with
+`maxParallelUsages = 1` keeps KMP compilation parallel while ensuring
+only one LLVM linker runs at a time.
+
+**File**: `plugins/src/main/java/com.escodro.multiplatform.gradle.kts` (modified, +13/-0)
 ```diff
-@@ -46,7 +46,7 @@ compose_uiTooling = "1.13.0"
- compose_uiToolingPreview = "1.13.0"
- compose_uiTest = "1.13.0"
- compose_material3AdaptiveNavigationSuite = "1.13.0"
--compose_navigation = "1.0.0-alpha06"
-+compose_navigation = "1.2.0"
- compose_adaptive = "1.3.0"
+@@ -1,7 +1,9 @@
++import extension.KotlinNativeLinkService
+ import extension.applySdkVersion
+ import extension.sdkCompile
+ import extension.sdkMin
+ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
++import org.jetbrains.kotlin.gradle.tasks.KotlinNativeLink
  
- # Koin
+ plugins {
+     kotlin("multiplatform")
+@@ -48,3 +50,14 @@ tasks.withType<Test> {
+     // Prevent the task from failing when no tests are found for Android targets
+     failOnNoDiscoveredTests = false
+ }
++
++val kotlinNativeLinkService = gradle.sharedServices.registerIfAbsent(
++    "kotlinNativeLink",
++    KotlinNativeLinkService::class.java,
++) {
++    maxParallelUsages.set(1)
++}
++
++tasks.withType<KotlinNativeLink>().configureEach {
++    usesService(kotlinNativeLinkService)
++}
+```
+
+**File**: `plugins/src/main/java/extension/KotlinNativeLinkService.kt` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++package extension
++
++import org.gradle.api.services.BuildService
++import org.gradle.api.services.BuildServiceParameters
++
++/**
++ * Gradle build service used to serialize Kotlin/Native link tasks so concurrent LLVM linkers do
++ * not contend for memory on CI runners.
++ */
++abstract class KotlinNativeLinkService : BuildService<BuildServiceParameters.None>
+```
+
+---
+
+### Incident Patch 2: `15b8ab6b` (2026-12-13)
+**Commit Message**: 🧣 Cap Gradle memory and workers on macOS CI jobs
+
+The project's 6 GB JVM heap and unrestricted parallelism caused multiple
+Kotlin/Native linkers to thrash swap on standard macOS runners,
+stretching iOS test runs past 35 minutes. Overriding the heap to 3 GB
+and capping workers at 2 via user-level Gradle properties applies to
+both direct Gradle runs and Xcode's embedded build phase.
+
+**File**: `.github/workflows/build.yml` (modified, +8/-0)
+```diff
+@@ -72,6 +72,14 @@ jobs:
+       - name: Setup Gradle
+         uses: gradle/actions/setup-gradle@v6
+ 
++      - name: Configure Gradle memory limits
++        run: |
++          mkdir -p ~/.gradle
++          cat << 'EOF' >> ~/.gradle/gradle.properties
++          org.gradle.jvmargs=-Xmx3g
++          org.gradle.workers.max=2
++          EOF
++
+       - name: Build with Xcode
+         run: xcodebuild -workspace ios-app/alkaa.xcodeproj/project.xcworkspace -configuration Debug -scheme alkaa -sdk iphonesimulator COMPILER_INDEX_STORE_ENABLE=NO
+ 
+```
+
+**File**: `.github/workflows/tests.yml` (modified, +8/-0)
+```diff
+@@ -61,6 +61,14 @@ jobs:
+       - name: Setup Gradle
+         uses: gradle/actions/setup-gradle@v6
+ 
++      - name: Configure Gradle memory limits
++        run: |
++          mkdir -p ~/.gradle
++          cat << 'EOF' >> ~/.gradle/gradle.properties
++          org.gradle.jvmargs=-Xmx3g
++          org.gradle.workers.max=2
++          EOF
++
+       - name: Run tests
+         run: ./gradlew iosSimulatorArm64Test
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1308** (2026-12-14): 🎃 Optimize CI concurrency, iOS linking, and Gradle caching (@igorescodro)
+- **PR #1307** (closed): 🐺 Serialize Kotlin/Native link tasks via a Gradle BuildService (@igorescodro)
+- **PR #1306** (closed): 🧃 Set explicit rootProject.name in Gradle settings (@igorescodro)
+- **PR #1302** (2026-12-13): 🥨 Improve CI caching, runner usage, and build speed (@igorescodro)
 - **PR #1292** (2026-12-11): Update Gradle to v9.9.4 (@renovate[bot])
 - **PR #1291** (2026-12-06): Update actions/setup-java action to v6 (@renovate[bot])
-- **PR #1290** (2026-12-06): Update actions/checkout action to v7 (@renovate[bot])
-- **PR #1289** (2026-12-06): Update sqldelight to v2.4.1 (@renovate[bot])
-- **PR #1288** (2026-12-06): Update glance to v1.2.0 (@renovate[bot])
-- **PR #1287** (2026-12-05): Update dependency org.robolectric:robolectric to v4.18.1 (@renovate[bot])
 
 ---
 
@@ -470,31 +556,43 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update dependency org.jetbrains.androidx.navigation3:navigation3-ui to v1.2.0
+## X. 🐺 Serialize Kotlin/Native link tasks via a Gradle BuildService
 
 **RULE**:
-When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in igorescodro/alkaa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugins/src/main/java/com.escodro.multiplatform.gradle.kts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in igorescodro/alkaa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8e7833d8`: Update dependency org.jetbrains.androidx.navigation3:navigation3-ui to v1.2.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0974fbca`: 🐺 Serialize Kotlin/Native link tasks via a Gradle BuildService. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/src/main/java/com.escodro.multiplatform.gradle.kts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-compose_navigation = "1.2.0"
+import extension.KotlinNativeLinkService
+import org.jetbrains.kotlin.gradle.tasks.KotlinNativeLink
+
+val kotlinNativeLinkService = gradle.sharedServices.registerIfAbsent(
+    "kotlinNativeLink",
+    KotlinNativeLinkService::class.java,
+) {
+    maxParallelUsages.set(1)
+}
+
+tasks.withType<KotlinNativeLink>().configureEach {
+    usesService(kotlinNativeLinkService)
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-compose_navigation = "1.0.0-alpha06"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8e7833d8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0974fbca` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

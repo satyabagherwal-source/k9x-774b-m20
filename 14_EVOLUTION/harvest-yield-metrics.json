@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T20:21:16.470Z",
-  "total_cycles_completed": 17871,
-  "total_learnings_persisted": 17871,
-  "total_rules_promoted": 15200,
+  "last_updated": "2026-12-14T20:38:33.915Z",
+  "total_cycles_completed": 17873,
+  "total_learnings_persisted": 17873,
+  "total_rules_promoted": 15202,
   "history": [
-    {
-      "timestamp": "2026-12-14T00:12:10.005Z",
-      "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
-      "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T00:12:20.012Z",
-      "repository": "gocd/gocd",
-      "learningId": "learn-github-gocd-gocd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T00:12:26.033Z",
       "repository": "apache/shardingsphere",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-14T20:21:16.470Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T20:38:24.517Z",
+      "repository": "igorescodro/alkaa",
+      "learningId": "learn-github-igorescodro-alkaa",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T20:38:33.915Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

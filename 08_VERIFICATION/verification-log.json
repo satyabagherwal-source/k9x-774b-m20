@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-FGYA",
-    "timestamp": "2026-12-12T13:32:26.386Z",
-    "repository": "Phocinae/Phocinae-Largha-150M-v1",
-    "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
-    "contentHash": "09d4c1dcd4ad0b25ed6e0bb462a8c29b9da4491020c82c83e334d6417014dcb7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-FJAV",
-    "timestamp": "2026-12-12T13:32:29.431Z",
-    "repository": "agent-of-empires/agent-of-empires",
-    "learningId": "learn-github-agent-of-empires-agent-of-empires",
-    "contentHash": "b537c6d60661b0079ea1228f07ad8d73d8df30ab619c9c091d8ce7c2ba58209b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-FMV2",
     "timestamp": "2026-12-12T13:32:34.046Z",
     "repository": "CrossPaste/crosspaste-desktop",
@@ -7490,6 +7460,36 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
     "contentHash": "fb2dd4631479666c623b0a53ca3366e7df674349c12e40a28bb449c6c48268f6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-IZ1Z",
+    "timestamp": "2026-12-14T20:38:24.503Z",
+    "repository": "igorescodro/alkaa",
+    "learningId": "learn-github-igorescodro-alkaa",
+    "contentHash": "588f1a3c055d90eee530827684dc32c6180d6e84a034af414df5cf98c52b84eb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-J6B2",
+    "timestamp": "2026-12-14T20:38:33.902Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "c22afda0692cde75a8e52f61d3df36afb4ef3738f4d94250d413843b5a4760ee",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

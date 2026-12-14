@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T20:21:26.004Z",
+  "last_updated": "2026-12-14T20:38:45.465Z",
   "total_verified_learnings": 9318,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35652,
+  "total_items": 35657,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "700e36e6",
-      "content_hash": "b4d7dd51b327864bcf69add3f589ee1070578f60613db11f47c3c490c4061964",
+      "source_version": "fdb337a3",
+      "content_hash": "cfc27b9ba30c1d4be257561f0b99a14ba2ebcfac456e2550cff95ad5bba0ad80",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T19:39:17.007Z"
+      "persisted_at": "2026-12-14T20:38:35.240Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "948af6550781b2e671abb39308c1bbb32a2a421f5d4752a163cb4d7c5ef81ed6",
+      "content_hash": "0fc964f1bb43bda0f203a23e56c84f8202a7ead97e8206e75a780824548d8aa1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T16:20:29.056Z"
+      "persisted_at": "2026-12-14T20:38:43.272Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b1cf7e1d93e38069d5ab4c08c51d065c0823deaca751c1a031a674534215d95c",
+      "content_hash": "9321590c9fafc7baf3ac464b24f476ea843962bead80880deafc13c772a74755",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T19:52:48.195Z"
+      "persisted_at": "2026-12-14T20:38:45.099Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee5772d1445d8e054bebeee7db0c12ed430dcee4d521dbb7086dc0f0b492747f",
+      "content_hash": "5423eb715e5d33a60de59999a8038d5581ef4d946de35f8d48ce9456b275d514",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T19:52:48.560Z"
+      "persisted_at": "2026-12-14T20:38:45.465Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -223266,8 +223266,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "700e36e6",
-      "content_hash": "f8fa0f922fbbe0f09f5306754cf376b96bdf0c09270f8d744d29417e68627a14",
+      "source_version": "fdb337a3",
+      "content_hash": "c22afda0692cde75a8e52f61d3df36afb4ef3738f4d94250d413843b5a4760ee",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -223780,6 +223780,11 @@
           "number": 14037,
           "title": "stop GeoJSON → GeoJSONL writing a stray comma before geometries",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14044,
+          "title": "valid WKT for mixed 2D/3D geometries and NaN ordinates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223787,7 +223792,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T19:39:15.654Z",
+      "verified_at": "2026-12-14T20:38:33.469Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225369,10 +225374,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "700e36e6",
-      "content_hash": "63e979872fffa38cab3d855257ef0b7474ceb3bd0ad35b899d888162bd04e36d",
+      "source_version": "fdb337a3",
+      "content_hash": "07366351ca566184f2a5e8f4c64df152efb634cd979f488dcc9ceab12e92ca7e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T19:39:16.716Z"
+      "persisted_at": "2026-12-14T20:38:34.786Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -225442,9 +225447,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "81be3e7672118b6a2eb5bef36df93952c3088cbdd07920fa953eab07e9c38686",
+      "content_hash": "cb103de0764b1fbdaa63f5d5dd9865b41e48fa05b5126ed6ef238992e4dfc1c3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T16:20:28.780Z"
+      "persisted_at": "2026-12-14T20:38:42.909Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -433650,8 +433655,8 @@
       "slug": "igorescodro-alkaa",
       "platform": "github",
       "source_url": "https://github.com/igorescodro/alkaa",
-      "source_version": "d9793cc5",
-      "content_hash": "f0de0e55b9c2adf1e6202a96d166f1f36b70b6147d2688737ce15828b49e5e05",
+      "source_version": "590c957e",
+      "content_hash": "588f1a3c055d90eee530827684dc32c6180d6e84a034af414df5cf98c52b84eb",
       "dossier_path": "07_PROJECT_LEARNING/igorescodro-alkaa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/igorescodro-alkaa-learnings.md",
       "promoted_rules": [
@@ -433669,6 +433674,11 @@
           "number": 13413,
           "title": "Update dependency org.jetbrains.androidx.navigation3:navigation3-ui to v1.2.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14043,
+          "title": "🐺 Serialize Kotlin/Native link tasks via a Gradle BuildService",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -433676,7 +433686,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T06:30:53.519Z",
+      "verified_at": "2026-12-14T20:38:24.073Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -433730,10 +433740,10 @@
       "relative_path": "08_VERIFICATION/igorescodro-alkaa-verification-protocol-empirical-defect-shield-for-igorescodro-.md",
       "title": "Verification Protocol: Empirical Defect Shield for igorescodro/alkaa",
       "repository": "igorescodro/alkaa",
-      "source_version": "d9793cc5",
-      "content_hash": "d8de45598dfd37bd98eef8c927987918a7a90401354cc25d3a47ae5aff5ff84f",
+      "source_version": "590c957e",
+      "content_hash": "cdea38e3f1f1d64a9a8c967497c7203555b1ab7ba7deb2aa8b8b696c706668a6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T06:30:55.189Z"
+      "persisted_at": "2026-12-14T20:38:25.822Z"
     },
     "domain_intelligence-quality-verification-intelligence-igorescodro-alkaa-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-igorescodro-alkaa-learnings-core-invariants",
@@ -433755,9 +433765,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for igorescodro-alkaa-learnings",
       "repository": "igorescodro-alkaa-learnings",
       "source_version": "HEAD",
-      "content_hash": "0025bd85f4d3f97c93aa1b0a91ab676cf1c78e4a8b080a09f2042d5065993367",
+      "content_hash": "edb71671bea415aa715bd40b040c3697cac2f1c713d0d66392c1846a8fe501bd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T06:31:03.344Z"
+      "persisted_at": "2026-12-14T20:38:39.862Z"
     },
     "rule-12346": {
       "learning_id": "rule-12346",
@@ -453373,10 +453383,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-igorescodro-alkaa-architecture-intelligence-igorescodro-alkaa-core-invariants.md",
       "title": "Architecture Intelligence: igorescodro/alkaa Core Invariants",
       "repository": "igorescodro/alkaa",
-      "source_version": "d9793cc5",
-      "content_hash": "08fb71c2891e912e8da708566f78895123324ce9a88cdba4408d4f9f5579b96e",
+      "source_version": "590c957e",
+      "content_hash": "de87097a98fd1c8a933b7d4b06aafcb90515c1a9fa81f57fe184f29990996c11",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T06:30:54.766Z"
+      "persisted_at": "2026-12-14T20:38:25.373Z"
     },
     "rule-12848": {
       "learning_id": "rule-12848",
@@ -453436,9 +453446,9 @@
       "title": "Architecture Intelligence: igorescodro-alkaa-learnings Core Invariants",
       "repository": "igorescodro-alkaa-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf3e0fb85cc66bb91550ba0ccfc9c9a3855bccaa988b76e62a54f42865879b1c",
+      "content_hash": "dde7f42551cdf4b8eecf9d5487851b3b231f494f2eb05180d08369e0a72d2254",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T06:31:02.946Z"
+      "persisted_at": "2026-12-14T20:38:39.496Z"
     },
     "candidate_directive-nm-399-add-auto-relay-reset-apis": {
       "item_id": "candidate_directive-nm-399-add-auto-relay-reset-apis",
@@ -492905,13 +492915,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WBE8-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JEMR-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d446815ba5be961ffdcc786acaa227986a86119ec23679727b83e43776783bc",
+      "content_hash": "6813f605db9f410e631afed40cf8cde39d75f43b174838b846fa81bfd11a0695",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T19:52:47.793Z"
+      "persisted_at": "2026-12-14T20:38:44.692Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -498542,6 +498552,70 @@
       "content_hash": "42e70fb0facc0b82bd2add6eedb8aa0612f900f8c26515702e8e94e5ae3738f0",
       "domain_letter": "G",
       "persisted_at": "2026-12-14T20:21:25.360Z"
+    },
+    "rule-14043": {
+      "learning_id": "rule-14043",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14043,
+      "title": "🐺 Serialize Kotlin/Native link tasks via a Gradle BuildService",
+      "source_url": "https://github.com/igorescodro/alkaa",
+      "source_version": "590c957e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T20:38:24.073Z"
+    },
+    "candidate_directive-serialize-kotlin-native-link-tasks-via-a-gradle-buildservice": {
+      "item_id": "candidate_directive-serialize-kotlin-native-link-tasks-via-a-gradle-buildservice",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JABQ-serialize-kotlin-native-link-tasks-via-a-gradle-buildservice.md",
+      "title": "🐺 Serialize Kotlin/Native link tasks via a Gradle BuildService",
+      "repository": "igorescodro-alkaa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "69b0b0468ef55eec23ba09185dc4c192873c57c88c820acc72408ae4b2d3a477",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T20:38:39.111Z"
+    },
+    "rule-14044": {
+      "learning_id": "rule-14044",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14044,
+      "title": "valid WKT for mixed 2D/3D geometries and NaN ordinates",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "fdb337a3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T20:38:33.469Z"
+    },
+    "candidate_directive-valid-wkt-for-mixed-2d-3d-geometries-and-nan-ordinates": {
+      "item_id": "candidate_directive-valid-wkt-for-mixed-2d-3d-geometries-and-nan-ordinates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J6OH-valid-wkt-for-mixed-2d-3d-geometries-and-nan-ordinates.md",
+      "title": "valid WKT for mixed 2D/3D geometries and NaN ordinates",
+      "repository": "dathere/qsv",
+      "source_version": "fdb337a3",
+      "content_hash": "980fc5dd5f0c2873c430f53c544ffc6cf7c2f68d56474a6b65862c15eb3fda5f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T20:38:34.386Z"
+    },
+    "candidate_directive-geoconvert-valid-wkt-for-mixed-2d-3d-geometries-and-nan-ordinates": {
+      "item_id": "candidate_directive-geoconvert-valid-wkt-for-mixed-2d-3d-geometries-and-nan-ordinates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JCYM-geoconvert-valid-wkt-for-mixed-2d-3d-geometries-and-nan-ordinates.md",
+      "title": "geoconvert): valid WKT for mixed 2D/3D geometries and NaN ordinates",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7b23500bfa181ede9a5858b31ca132e109d11f4da30acd1b03e9dae3db1be78f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T20:38:42.526Z"
     }
   },
   "ai-builder-brain": {

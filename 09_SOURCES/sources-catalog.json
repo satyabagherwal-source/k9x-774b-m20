@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "700e36e6",
+    "sourceVersion": "fdb337a3",
     "license": "NOASSERTION",
-    "contentHash": "f8fa0f922fbbe0f09f5306754cf376b96bdf0c09270f8d744d29417e68627a14",
-    "lastHarvestedAt": "2026-12-14T19:39:16.064Z",
+    "contentHash": "c22afda0692cde75a8e52f61d3df36afb4ef3738f4d94250d413843b5a4760ee",
+    "lastHarvestedAt": "2026-12-14T20:38:33.908Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -8153,10 +8153,10 @@
     "repository": "igorescodro/alkaa",
     "platform": "github",
     "sourceUrl": "https://github.com/igorescodro/alkaa",
-    "sourceVersion": "d9793cc5",
+    "sourceVersion": "590c957e",
     "license": "Apache-2.0",
-    "contentHash": "f0de0e55b9c2adf1e6202a96d166f1f36b70b6147d2688737ce15828b49e5e05",
-    "lastHarvestedAt": "2026-12-11T06:30:53.974Z",
+    "contentHash": "588f1a3c055d90eee530827684dc32c6180d6e84a034af414df5cf98c52b84eb",
+    "lastHarvestedAt": "2026-12-14T20:38:24.509Z",
     "learningId": "learn-github-igorescodro-alkaa"
   },
   "vanniktech-emoji": {

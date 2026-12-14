@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T20:21:16.475Z",
+  "last_updated": "2026-12-14T20:38:33.920Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "f8fa0f922fbbe0f09f5306754cf376b96bdf0c09270f8d744d29417e68627a14",
-      "verified_at": "2026-12-14T19:39:16.073Z",
+      "content_hash": "c22afda0692cde75a8e52f61d3df36afb4ef3738f4d94250d413843b5a4760ee",
+      "verified_at": "2026-12-14T20:38:33.919Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T19:39:16.073Z"
+      "last_updated": "2026-12-14T20:38:33.919Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -12261,14 +12261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-igorescodro-alkaa",
-      "content_hash": "f0de0e55b9c2adf1e6202a96d166f1f36b70b6147d2688737ce15828b49e5e05",
-      "verified_at": "2026-12-11T06:30:53.987Z",
+      "content_hash": "588f1a3c055d90eee530827684dc32c6180d6e84a034af414df5cf98c52b84eb",
+      "verified_at": "2026-12-14T20:38:24.521Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T06:30:53.987Z"
+      "last_updated": "2026-12-14T20:38:24.521Z"
     },
     "vanniktech/Emoji": {
       "repository": "vanniktech/Emoji",
