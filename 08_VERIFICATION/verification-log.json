@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-HOZY",
-    "timestamp": "2026-12-12T00:58:20.494Z",
-    "repository": "Qwen/Qwen3.8-Flash-Next",
-    "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
-    "contentHash": "d93149c1102166ad7ee3dbbd29005a67484199fef2652eee7eab487aae7f1004",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-HRL9",
-    "timestamp": "2026-12-12T00:58:23.853Z",
-    "repository": "actix/actix-web",
-    "learningId": "learn-github-actix-actix-web",
-    "contentHash": "b3de0b4c0b510ab5d0181e621e197e97c6977c324a395f4e5dc770b49c09af74",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-XUDJ",
     "timestamp": "2026-12-12T01:10:53.959Z",
     "repository": "deepseek-ai/DeepSeek-V4-Pro",
@@ -7492,6 +7462,36 @@
     "contentHash": "0b4d4e8329a4018ab321357adf3d9017d043f5e299f910ed68063d6315cbb9d9",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-PV29",
+    "timestamp": "2026-12-14T04:23:59.361Z",
+    "repository": "lilylilith/QI_2.1_AnyAngle",
+    "learningId": "learn-huggingface-lilylilith-qi_2-1_anyangle",
+    "contentHash": "fb413724251efaa93af37aac8f35cbdff3d164e69acb19bbdf4b577baac1d42f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-Q6P8",
+    "timestamp": "2026-12-14T04:24:14.444Z",
+    "repository": "genkit-ai/genkit",
+    "learningId": "learn-github-genkit-ai-genkit",
+    "contentHash": "5151c3a16851ba68a0473f007f6b5847ead78691bbb5290d85e755954e7c9114",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

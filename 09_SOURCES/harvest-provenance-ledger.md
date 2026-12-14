@@ -18822,3 +18822,5 @@ Every entry in this ledger must capture:
 | `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `a4489da5` | Multi-dimensional audit evidence | 2026-12-14T04:00:40.841Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `46ca6b69` | Multi-dimensional audit evidence | 2026-12-14T04:00:48.360Z |
 | `learn-huggingface-bingsu-adetailer` | `https://huggingface.co/Bingsu/adetailer` | `hf-bingsu-` | Multi-dimensional audit evidence | 2026-12-14T04:12:23.158Z |
+| `learn-huggingface-lilylilith-qi_2-1_anyangle` | `https://huggingface.co/lilylilith/QI_2.1_AnyAngle` | `hf-lilylil` | Multi-dimensional audit evidence | 2026-12-14T04:23:59.366Z |
+| `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `791b8a7b` | Multi-dimensional audit evidence | 2026-12-14T04:24:14.449Z |

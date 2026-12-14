@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T05:19:15.183Z",
+  "timestamp": "2026-12-14T04:24:20.161Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-genkit-ai-genkit-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [genkit-ai-genkit-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T05:19:15.183Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T04:24:20.161Z`  
 > **Learning ID**: `LEARN-EVO-genkit-ai-genkit-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source**: github ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
-> **Source Version**: `c99ffed8`  
+> **Source Version**: `791b8a7b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T05:19:06.183Z  
+> **Timestamp**: 2026-12-14T04:24:12.543Z  
 > **Learning ID**: `learn-github-genkit-ai-genkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T05:19:06.176Z  
+> **Harvest Timestamp**: 2026-12-14T04:24:12.537Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -50,9 +50,9 @@ PROVENANCE_END -->
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `genkit-ai/genkit`
 - **Description**: Open-source framework for building agentic apps in JavaScript, Go, Dart, and Python, built and used in production by Google
-- **Primary Language / Ecosystem**: Go
+- **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 6715 stars
+- **Stars / Engagement**: 6720 stars
 
 ---
 
@@ -245,6 +245,320 @@ export class McpRuntimeManager {
   }
 }
 
+```
+
+### Core Architecture Module: `genkit-tools/cli/src/utils/help.ts`
+```
+/**
+ * Copyright 2026 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import { createColors } from 'colorette';
+import { Help, Option, type Command } from 'commander';
+import { stripVTControlCharacters } from 'node:util';
+
+const { bold } = createColors({ useColor: true });
+
+/**
+ * Custom Commander help renderer that enforces consistent section ordering,
+ * bold uppercase section headings (when color is enabled), alphabetical
+ * subcommand sorting within groups, clean subcommand names, and inherited
+ * global flags on subcommands.
+ */
+export class GenkitHelp extends Help {
+  override sortSubcommands = true;
+  override showGlobalOptions = true;
+
+  override styleTitle(str: string): string {
+    return bold(str.replace(/:$/, '').toUpperCase());
+  }
+
+  override commandUsage(cmd: Command): string {
+    return super.commandUsage(cmd).replace(/\[options\]/g, '[flags]');
+  }
+
+  override optionDescription(option: Option): string {
+    if (
+      option.isBoolean() &&
+      option.defaultValue === false &&
+      !option.defaultValueDescription
+    ) {
+      const withoutDefault = Object.create(option, {
+        defaultValue: { value: undefined },
+      }) as Option;
+      return super.optionDescription(withoutDefault);
+    }
+    return super.optionDescription(option);
+  }
+
+  override subcommandTerm(cmd: Command): string {
+    return cmd.name();
+  }
+
+  override visibleGlobalOptions(cmd: Command): Option[] {
+    return super
+      .visibleGlobalOptions(cmd)
+      .filter((option) => option.long !== '--version');
+  }
+
+  override formatHelp(cmd: Command, helper: Help): string {
+    const termWidth = helper.padWidth(cmd, helper);
+    const helpWidth = helper.helpWidth ?? 80;
+
+    const callFormatItem = (term: string, description: string): string =>
+      helper.formatItem(term, termWidth, description, helper);
+
+    const output: string[] = [];
+
+    // Description
+    const commandDescription = helper.commandDescription(cmd);
+    if (commandDescription.length > 0) {
+      output.push(
+        helper.boxWrap(
+          helper.styleCommandDescription(commandDescription),
+          helpWidth
+        ),
+        ''
+      );
+    }
+
+    // Usage
+    output.push(
+      helper.styleTitle('USAGE'),
+      `  ${helper.styleUsage(helper.commandUsage(cmd))}`,
+      ''
+    );
+
+    // Commands
+    const commandGroups = this.groupItems(
+      [...cmd.commands],
+      helper.visibleCommands(cmd),
+      (sub) => sub.helpGroup() || 'COMMANDS'
+    );
+    commandGroups.forEach((commands, group) => {
+      const commandList = commands.map((sub) =>
+        callFormatItem(
+          helper.styleSubcommandTerm(helper.subcommandTerm(sub)),
+          helper.styleSubcommandDescription(helper.subcommandDescription(sub))
+        )
+      );
+      output.push(...this.formatItemList(group, commandList, helper));
+    });
+
+    // Arguments
+    const argumentList = helper
+      .visibleArguments(cmd)
+      .map((argument) =>
+        callFormatItem(
+          helper.styleArgumentTerm(helper.argumentTerm(argument)),
+          helper.styleArgumentDescription(helper.argumentDescription(argument))
+        )
+      );
+    output.push(...this.formatItemList('ARGUMENTS', argumentList, helper));
+
+    // Flags
+    const optionGroups = this.groupItems(
+      [...cmd.options],
+      helper.visibleOptions(cmd),
+      (option) => option.helpGroupHeading ?? 'FLAGS'
+    );
+    optionGroups.forEach((options, group) => {
+      const optionList = options.map((option) =>
+        callFormatItem(
+          helper.styleOptionTerm(helper.optionTerm(option)),
+          helper.styleOptionDescription(helper.optionDescription(option))
+        )
+      );
+      output.push(...this.formatItemList(group, optionList, helper));
+    });
+
+    // Global Flags
+    if (helper.showGlobalOptions) {
+      const globalOptionList = helper
+        .visibleGlobalOptions(cmd)
+        .map((option) =>
+          callFormatItem(
+            helper.styleOptionTerm(helper.optionTerm(option)),
+            helper.styleOptionDescription(helper.optionDescription(option))
+          )
+        );
+      output.push(
+        ...this.formatItemList('GLOBAL FLAGS', globalOptionList, helper)
+      );
+    }
+
+    return output.join('\n');
+  }
+}
+
+/**
+ * Formats an additional help section matching the bold uppercase heading and
+ * 2-space body indentation of {@link GenkitHelp}. Commander automatically
+ * strips ANSI color codes when the target stream has color disabled.
+ */
+export function formatHelpSection(heading: string, lines: string[]): string {
+  const title = bold(heading.replace(/:$/, '').toUpperCase());
+  const body = lines.map((line) => `  ${line}`).join('\n');
+  return `\n${title}\n${body}`;
+}
+
+/**
+ * Computes restricted Damerau-Levenshtein (Optimal String Alignment) distance
+ * so single-character typos and adjacent transpositions (e.g. `veiw` -> `view`)
+ * count as a single edit.
+ */
+function editDistance(a: string, b: string): number {
+  const m = a.length;
+  const n = b.length;
+  const dp: number[][] = Array.from({ length: m + 1 }, () =>
+    Array<number>(n + 1).fill(0)
+  );
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] + cost
+      );
+      // Adjacent character transposition (e.g. "veiw" -> "view").
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        dp[i][j] = Math.min(dp[i][j], dp[i - 2][j - 2] + 1);
+      }
+    }
+  }
+  return dp[m][n];
+}
+
+/**
+ * Returns the closest matching command names for an unknown input.
+ *
+ * Needed because registering a custom `command:*` listener bypasses Commander's
+ * internal `suggestSimilar` helper. Accepts 2+ character prefix matches or
+ * edits within 40% of the longer string's length (capped at 3), returning only
+ * the lowest-distance ties.
+ */
+function suggestCommands(word: string, candidates: string[]): string[] {
+  if (!word || candidates.length === 0) return [];
+  const lower = word.toLowerCase();
+  let bestDist = Infinity;
+  let matches: string[] = [];
+
+  for (const candidate of candidates) {
+    const candidateLower = candidate.toLowerCase();
+    const isPrefix = lower.length >= 2 && candidateLower.startsWith(lower);
+    const dist =
+      candidateLower === lower
+        ? 0
+        : isPrefix
+          ? 1
+          : editDistance(lower, candidateLower);
+    const maxLen = Math.max(lower.length, candidateLower.length);
+    const threshold = Math.min(3, Math.max(1, Math.floor(maxLen * 0.4)));
+    if (!isPrefix && dist > threshold) continue;
+
+    if (dist < bestDist) {
+      bestDist = dist;
+      matches = [candidate];
+    } else if (dist === bestDist) {
+      matches.push(candidate);
+    }
+  }
+  return matches.sort();
+}
+
+function getFullCommandName(cmd: Command): string {
+  const names: string[] = [];
+  let current: Command | null = cmd;
+  while (current) {
+    names.unshift(current.name());
+    current = current.parent;
+  }
+  return names.join(' ');
+}
+
+/**
+ * Formats a scoped unknown-command error message listing typo suggestions (when
+ * applicable), the command's USAGE, and available subcommands (matching the
+ * styling and color config of {@link GenkitHelp}).
+ */
+export function formatUnknownCommand(cmd: Command, unknownArg: string): string {
+  const helper = cmd.createHelp();
+  const outputConfig = cmd.configureOutput();
+  helper.prepareContext({
+    error: true,
+    outputHasColors: outputConfig.getErrHasColors?.(),
+    helpWidth: outputConfig.getErrHelpWidth?.(),
+  });
+
+  const cmdPath = getFullCommandName(cmd);
+  const availableNames = helper
+    .visibleCommands(cmd)
+    .map((sub) => helper.subcommandTerm(sub));
+  const suggestions = suggestCommands(unknownArg, availableNames);
+
+  const lines = [`unknown command '${unknownArg}' for '${cmdPath}'`];
+  if (suggestions.length > 0) {
+    lines.push(
+      '',
+      'Did you mean this?',
+      ...suggestions.map((name) => `  ${name}`)
+    );
+  }
+  lines.push('', helper.styleTitle('USAGE'), `  ${helper.commandUsage(cmd)}`);
+  if (availableNames.length > 0) {
+    lines.push(
+      '',
+      helper.styleTitle('AVAILABLE COMMANDS'),
+      ...availableNames.map((name) => `  ${name}`)
+    );
+  }
+  const result = `${lines.join('\n')}\n`;
+  if (outputConfig.getErrHasColors?.()) {
+    return result;
+  }
+  return outputConfig.stripColor
+    ? outputConfig.stripColor(result)
+    : stripVTControlCharacters(result);
+}
+
+const configuredUnknownCommandHandlers = new WeakSet<Command>();
+
+/**
+ * Recursively attaches {@link GenkitHelp} and scoped unknown-command handling
+ * to a command and all of its registered subcommands (including nested
+ * subcommands and plugin commands).
+ */
+export function applyHelpConfig(cmd: Command): void {
+  cmd.addHelpOption(
+    new Option('-h, --help', 'Show help for command').helpGroup('FLAGS')
+  );
+  cmd.createHelp = () => Object.assign(new GenkitHelp(), cmd.configureHelp());
+  if (cmd.commands.length > 0 && !configuredUnknownCommandHandlers.has(cmd)) {
+    configuredUnknownCommandHandlers.add(cmd);
+    cmd.on('command:*', (operands: string[]) => {
+      const outputConfig = cmd.configureOutput();
+      const writeErr =
+        outputConfig.writeErr ??
+        ((str: string) => {
+          process.stderr.write(str);
+        });
+      writeErr(formatUnknownCommand(cmd, operands[0]));
+      pr
 ```
 
 ### Core Architecture Module: `genkit-tools/cli/src/utils/legacy-context-warning.ts`
@@ -1899,58 +2213,6 @@ async function recordInternal(
             .replace('.', ''
 ```
 
-### Core Architecture Module: `genkit-tools/common/src/utils/configstore.ts`
-```
-/**
- * Copyright 2024 Google LLC
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
-import Configstore from 'configstore';
-import os from 'node:os';
-import path from 'node:path';
-import { toolsPackage } from './package.js';
-
-const USER_SETTINGS_TAG = 'userSettings';
-
-// configstore v8 rejects scoped package names (containing `/`) in `id`;
-// pass `configPath` explicitly to preserve the existing config location
-// (`$XDG_CONFIG_HOME/configstore/@genkit-ai/tools-common.json`).
-const homeDirectory = os.homedir();
-const configDirectory =
-  process.env.XDG_CONFIG_HOME ||
-  (homeDirectory ? path.join(homeDirectory, '.config') : undefined);
-const configPath = configDirectory
-  ? path.join(configDirectory, 'configstore', `${toolsPackage.name}.json`)
-  : undefined;
-
-export const configstore = new Configstore(
-  'genkit-ai-tools-common',
-  undefined,
-  configPath ? { configPath } : undefined
-);
-
-export function getUserSettings(): Record<string, string | boolean | number> {
-  return configstore.get(USER_SETTINGS_TAG) || {};
-}
-
-export function setUserSettings(s: Record<string, string | boolean | number>) {
-  configstore.set(USER_SETTINGS_TAG, s);
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1978,863 +2240,607 @@ export function setUserSettings(s: Record<string, string | boolean | number>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0520e197` (2026-12-08)
-**Commit Message**: fix(go/core): preserve partial results from failed flow steps (#7103)
+### Incident Patch 1: `76c40057` (2026-12-13)
+**Commit Message**: fix(js/plugins/vertexai): send Model Garden Anthropic system parts as text blocks (#7214)
 
-**File**: `go/core/bidi_action.go` (modified, +1/-4)
+Co-authored-by: Michael Doyle <[REDACTED_EMAIL]>
+
+**File**: `js/plugins/vertexai/src/modelgarden/v2/anthropic.ts` (modified, +12/-12)
 ```diff
-@@ -210,10 +210,7 @@ func (b *BidiAction[In, Out, Stream, Init]) spanInitValue(init Init) any {
- // Experimental: bidirectional streaming is experimental and subject to change.
- func (b *BidiAction[In, Out, Stream, Init]) RunBidi(ctx context.Context, init Init, input In, cb StreamCallback[Stream]) (Out, error) {
- 	r, err := b.Action.runWithTelemetry(ctx, input, cb, b.oneShotFn(init), b.spanInitValue(init))
--	if err != nil {
--		return base.Zero[Out](), err
--	}
--	return r.Result, nil
-+	return r.Result, err
- }
+@@ -283,20 +283,20 @@ export function toAnthropicRequest(
+   model: string,
+   input: GenerateRequest<typeof AnthropicConfigSchema>
+ ): MessageCreateParamsBase {
+-  let system: string | undefined = undefined;
++  const system: TextBlockParam[] = [];
+   const messages: MessageParam[] = [];
+   for (const msg of input.messages) {
+     if (msg.role === 'system') {
+-      system = msg.content
+-        .map((c) => {
+-          if (!c.text) {
+-            throw new Error(
+-              'Only text context is supported for system messages.'
+-            );
+-          }
+-          return c.text;
+-        })
+-        .join();
++      for (const part of msg.content) {
++        if (part.text === undefined) {
++          throw new Error(
++            'Only text context is supported for system messages.'
++          );
++        }
++        if (part.text) {
++          system.push({ type: 'text', text: part.text });
++        }
++      }
+     }
+     // If the last message is a tool response, we need to add a user message.
+     // https://docs.anthropic.com/en/docs/build-with-claude/tool-use#handling-tool-use-and-tool-result-content-blocks
+@@ -335,7 +335,7 @@ export function toAnthropicRequest(
+     ...restConfig,
+   } as MessageCreateParamsBase & Record<string, any>;
  
- // RunBidiJSON runs the bidi action as a single one-shot call: input is
+-  if (system) {
++  if (system.length) {
+     request['system'] = system;
+   }
+   if (input.tools) {
 ```
 
-**File**: `go/core/bidi_action_test.go` (modified, +24/-0)
+**File**: `js/plugins/vertexai/tests/modelgarden/v2/anthropic_test.ts` (modified, +80/-1)
 ```diff
-@@ -361,6 +361,30 @@ func TestRunBidi(t *testing.T) {
- 	}
- }
+@@ -137,7 +137,7 @@ describe('toAnthropicRequest', () => {
+       expectedOutput: {
+         max_tokens: 4096,
+         model: MODEL_ID,
+-        system: 'Talk like a pirate.',
++        system: [{ type: 'text', text: 'Talk like a pirate.' }],
+         messages: [
+           {
+             role: 'user',
+@@ -146,6 +146,69 @@ describe('toAnthropicRequest', () => {
+         ],
+       },
+     },
++    {
++      should: 'should keep every system text part as its own block',
++      input: {
++        messages: [
++          {
++            role: 'system',
++            content: [
++              { text: 'You are terse.' },
++              { text: '' },
++              { text: 'Output should be in JSON format.' },
++            ],
++          },
++          {
++            role: 'system',
++            content: [{ text: 'Reply in French.' }],
++          },
++          {
++            role: 'user',
++            content: [{ text: 'hi' }],
++          },
++        ],
++      },
++      expectedOutput: {
++        max_tokens: 4096,
++        model: MODEL_ID,
++        system: [
++          { type: 'text', text: 'You are terse.' },
++          { type: 'text', text: 'Output should be in JSON format.' },
++          { type: 'text', text: 'Reply in French.' },
++        ],
++        messages: [
++          {
++            role: 'user',
++            content: [{ type: 'text', text: 'hi' }],
++          },
++        ],
++      },
++    },
++    {
++      should: 'should omit system when system messages contain only empty text',
++      input: {
++        messages: [
++          {
++            role: 'system',
++            content: [{ text: '' }],
++          },
++          {
++            role: 'user',
++            content: [{ text: 'hi' }],
++          },
++        ],
++      },
++      expectedOutput: {
++        max_tokens: 4096,
++        model: MODEL_ID,
++        messages: [
++          {
++            role: 'user',
++            content: [{ type: 'text', text: 'hi' }],
++          },
++        ],
++      },
++    },
+     {
+       should: 'should transform thinking and output_config parameters',
+       input: {
+@@ -222,6 +285,22 @@ describe('toAnthropicRequest', () => {
+       );
+     });
+   }
++
++  it('should reject non text system parts', () => {
++    assert.throws(
++      () =>
++        toAnthropicRequest(MODEL_ID, {
++          messages: [
++            {
++              role: 'system',
++              content: [{ media: { url: 'https://example.com/a.png' } }],
++            },
++            { role: 'user', content: [{ text: 'hi' }] },
++          ],
++        }),
++      /Only text context is supported for system messages/
++    );
++  });
+ });
  
-+// TestRunBidiPreservesPartialResult verifies that a one-shot call that fails
-+// still returns what the function produced, like [Action.Run].
-+func TestRunBidiPreservesPartialResult(t *testing.T) {
-+	boom := errors.New("turn failed")
-+	action := NewBidiActionOf(
-+		api.ActionTypeCustom, "partial-oneshot", nil,
-+		func(ctx context.Context, _ struct{}, inCh <-chan string, outCh chan<- string) (string, error) {
-+			var out string
-+			for in := range inCh {
-+				out = in
-+			}
-+			return out, boom
-+		},
-+	)
-+
-+	got, err := action.RunBidi(context.Background(), struct{}{}, "partial result", nil)
-+	if !errors.Is(err, boom) {
-+		t.Errorf("RunBidi error = %v, want %v", err, boom)
-+	}
-+	if got != "partial result" {
-+		t.Errorf("output = %q, want %q", got, "partial result")
-+	}
-+}
-+
- // TestBidiActionInterfaceDetection verifies that registry lookups return
- // values whose api.BidiAction conformance matches the action kind: bidi
- // actions satisfy it (pinning the BidiAction.Register override, which must
-```
-
-**File**: `go/core/flow.go` (modified, +1/-5)
-```diff
-@@ -120,11 +120,7 @@ func runStep[Out any](ctx context.Context, caller, name string, fn func(context.
- 		Subtype: "flowStep",
- 	}
- 	return tracing.RunInNewSpan(ctx, spanMetadata, nil, func(ctx context.Context, _ any) (Out, error) {
--		o, err := fn(ctx)
--		if err != nil {
--			return base.Zero[Out](), err
--		}
--		return o, nil
-+		return fn(ctx)
- 	})
- }
- 
-```
-
-**File**: `go/core/flow_test.go` (modified, +47/-0)
-```diff
-@@ -18,6 +18,7 @@ package core
- 
- import (
- 	"context"
-+	"errors"
- 	"slices"
- 	"strings"
- 	"testing"
-@@ -70,6 +71,52 @@ func TestRunFlow(t *testing.T) {
- 	}
- }
- 
-+func TestRunInFlowPreservesPartialResult(t *testing.T) {
-+	for _, tc := range []struct {
-+		name string
-+		run  func(context.Context, string, func() (string, error)) (string, error)
-+	}{
-+		{"Run", Run[string]},
-+		{"RunWithContext", func(ctx context.Context, name string, fn func() (string, error)) (string, error) {
-+			return RunWithContext(ctx, name, func(context.Context) (string, error) { return fn() })
-+		}},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			r := registry.New()
-+			capture := tracingtest.Capture(t)
-+			boom := errors.New("step failed")
-+			var stepErr error
-+			flow := defineFlow(r, "recover-partial", func(ctx context.Context, input string) (string, error) {
-+				output, err := tc.run(ctx, "partial-step", func() (string, error) {
-+					return input, boom
-+				})
-+				stepErr = err
-+				return output, nil
-+			})
-+
-+			const want = "partial result"
-+			got, err := flow.Run(context.Background(), want)
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if !errors.Is(stepErr, boom) {
-+				t.Errorf("step error = %v, want %v", stepErr, boom)
-+			}
-+			if got != want {
-+				t.Errorf("recovered flow output = %q, want %q", got, want)
-+			}
-+
-+			step := capture.First("partial-step")
-+			if step == nil {
-+				t.Fatal("partial step span was not recorded")
-+			}
-+			if output, ok := tracingtest.Attr(step, "genkit:output"); !ok || output != `"partial result"` {
-+				t.Errorf("step trace output = %q (present %v), want %q", output, ok, `"partial result"`)
-+			}
-+		})
-+	}
-+}
-+
- func TestFlowNameFromContext(t *testing.T) {
- 	r := registry.New()
- 	flows := []*Flow[struct{}, string, struct{}]{
-```
-
----
-
-### Incident Patch 2: `5a397293` (2026-12-08)
-**Commit Message**: fix(go/plugins/ollama): surface streaming callback, HTTP, and mid-stream errors (#7365)
-
-**File**: `go/plugins/ollama/ollama.go` (modified, +33/-9)
-```diff
-@@ -406,13 +406,18 @@ type ollamaChatResponse struct {
- 		Thinking  string           `json:"thinking"`
- 		ToolCalls []ollamaToolCall `json:"tool_calls,omitempty"`
- 	} `json:"message"`
-+	// Error is set when a reply with a 200 status reports a failure, as a
-+	// stream line does once the stream has started.
-+	Error string `json:"error"`
- 	ollamaUsage
- }
- 
- type ollamaModelResponse struct {
- 	Model     string `json:"model"`
- 	CreatedAt string `json:"created_at"`
- 	Response  string `json:"response"`
-+	// Error is as in [ollamaChatResponse].
-+	Error string `json:"error"`
- 	ollamaUsage
- }
- 
-@@ -754,15 +759,20 @@ func (g *generator) generate(ctx context.Context, input *ai.ModelRequest, cb fun
- 	}
- 	defer resp.Body.Close()
- 
-+	// Check the status before reading the body in either mode: a streaming
-+	// request would otherwise decode the error reply as a chunk. Ollama's
-+	// error replies are short, so a longer body is cut off.
-+	if resp.StatusCode != http.StatusOK {
-+		body, _ := io.ReadAll(io.LimitReader(resp.Body, 4<<10))
-+		return nil, fmt.Errorf("server returned non-200 status: %d, body: %s", resp.StatusCode, body)
-+	}
-+
- 	if cb == nil {
- 		// Existing behavior for non-streaming responses
- 		var err error
- 		body, err := io.ReadAll(resp.Body)
- 		if err != nil {
--			return nil, fmt.Errorf("failed to read response body: %v", err)
--		}
--		if resp.StatusCode != http.StatusOK {
--			return nil, fmt.Errorf("server returned non-200 status: %d, body: %s", resp.StatusCode, body)
-+			return nil, fmt.Errorf("failed to read response body: %w", err)
- 		}
- 
- 		var response *ai.ModelResponse
-@@ -772,7 +782,7 @@ func (g *generator) generate(ctx context.Context, input *ai.ModelRequest, cb fun
- 			response, err = translateModelResponse(body)
- 		}
- 		if err != nil {
--			return nil, fmt.Errorf("failed to parse response: %v", err)
-+			return nil, fmt.Errorf("failed to parse response: %w", err)
- 		}
- 		response.Request = input
- 		return response, nil
-@@ -784,10 +794,10 @@ func (g *generator) generate(ctx context.Context, input *ai.ModelRequest, cb fun
- 
- 		for {
- 			var raw json.RawMessage
--			if err := decoder.Decode(&raw); err == io.EOF {
-+			if err := decoder.Decode(&raw); errors.Is(err, io.EOF) {
- 				break
- 			} else if err != nil {
--				return nil, fmt.Errorf("reading response stream: %v", err)
-+				return nil, fmt.Errorf("reading response stream: %w", err)
- 			}
- 			chunkCount++
- 
-@@ -799,13 +809,15 @@ func (g *generator) generate(ctx context.Context, input *ai.ModelRequest, cb fun
- 				chunk, u, err = translateGenerateChunk(string(raw))
- 			}
- 			if err != nil {
--				return nil, fmt.Errorf("failed to translate chunk: %v", err)
-+				return nil, fmt.Errorf("failed to translate chunk: %w", err)
- 			}
- 			if u != (ollamaUsage{}) {
- 				usage = u
- 			}
- 			chunks = append(chunks, chunk)
--			cb(ctx, chunk)
-+			if err := cb(ctx, chunk); err != nil {
-+				return nil, err
-+			}
- 		}
- 
- 		// Create a final response with the merged chunks
-@@ -903,6 +915,9 @@ func translateChatResponse(responseData []byte, thinkingEnabled bool) (*ai.Model
- 	if err := json.Unmarshal(responseData, &response); err != nil {
- 		return nil, fmt.Errorf("failed to parse response JSON: %v", err)
- 	}
-+	if response.Error != "" {
-+		return nil, fmt.Errorf("server reported an error: %s", response.Error)
-+	}
- 
- 	modelResponse := &ai.ModelResponse{
- 		FinishReason: ai.FinishReason("stop"),
-@@ -956,6 +971,9 @@ func translateModelResponse(responseData []byte) (*ai.ModelResponse, error) {
- 	if err := json.Unmarshal(responseData, &response); err != nil {
- 		return nil, fmt.Errorf("failed to parse response JSON: %v", err)
- 	}
-+	if response.Error != "" {
-+		return nil, fmt.Errorf("server reported an error: %s", response.Error)
-+	}
- 
- 	modelResponse := &ai.ModelResponse{
- 		FinishReason: ai.FinishReason("stop"),
-@@ -978,6 +996,9 @@ func translateChatChunk(input string) (*ai.ModelResponseChunk, ollamaUsage, erro
- 	if err := json.Unmarshal([]byte(input), &response); err != nil {
- 		return nil, ollamaUsage{}, fmt.Errorf("failed to parse response JSON: %v", err)
- 	}
-+	if response.Error != "" {
-+		return nil, ollamaUsage{}, fmt.Errorf("server reported an error: %s", response.Error)
-+	}
- 	chunk := &ai.ModelResponseChunk{}
- 
- 	// Check for thinking/reasoning first
-@@ -1013,6 +1034,9 @@ func translateGenerateChunk(input string) (*ai.ModelResponseChunk, ollamaUsage,
- 	if err := json.Unmarshal([]byte(input), &response); err != nil {
- 		return nil, ollamaUsage{}, fmt.Errorf("failed to parse response JSON: %v", err)
- 	}
-+	if response.Error != "" {
-+		return nil, ollamaUsage{}, fmt.Errorf("server reported an error: %s", response.Error)
-+	}
- 	chunk := &ai.ModelResponseChunk{}
- 	aiPart := ai.NewTextPart(response.Response)
- 	chunk.Content = append(chunk.Content, aiPart)
-```
-
-**File**: `go/plugins/ollama/ollama_test.go` (modified, +119/-0)
-```diff
-@@ -25,6 +25,7 @@ import (
- 	"net/http/httptest"
- 	"reflect"
- 	"slices"
-+	"strings"
- 	"sync"
- 	"sync/atomic"
- 	"testing"
-@@ -1337,3 +1338,121 @@ func TestAPIKeyFromEnvironment(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestGenerateErrors(t *testing.T) {
-+	input := &ai.ModelRequest{Messages: []*ai.Message{ai.NewUserTextMessage("hi")}}
-+
-+	t.Run("stops and returns the callback's error", func(t *testing.T) {
-+		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+			for _, text := range []string{"a", "b", "c"} {
-+				fmt.Fprintf(w, `{"message":{"role":"assistant","content":%q},"done":false}`+"\n", text)
-+			}
-+		}))
-+		defer server.Close()
-+
-+		g := &generator{model: ModelDefinition{Name: "test-model", Type: "chat"}, serverAddress: server.URL}
-+		wantErr := errors.New("client went away")
-+		calls := 0
-+		_, err := g.generate(t.Context(), input, func(context.Context, *ai.ModelResponseChunk) error {
-+			calls++
-+			return wantErr
-+		})
-+		if !errors.Is(err, wantErr) {
-+			t.Errorf("generate() error = %v, want %v", err, wantErr)
-+		}
-+		if calls != 1 {
-+			t.Errorf("callback called %d times, want 1", calls)
-+		}
-+	})
-+
-+	// The status check runs before either read path, for both endpoints.
-+	for _, modelType := range []string{"chat", "generate"} {
-+		for _, stream := range []bool{false, true} {
-+			t.Run(fmt.Sprintf("returns an error for a non-200 reply (%s, stream=%v)", modelType, stream), func(t *testing.T) {
-+				server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+					http.Error(w, `{"error":"model \"llama9\" not found, try pulling it first"}`, http.StatusNotFound)
-+				}))
-+				defer server.Close()
-+
-+				g := &generator{model: ModelDefinition{Name: "llama9", Type: modelType}, serverAddress: server.URL}
-+				calls := 0
-+				var cb func(context.Context, *ai.ModelResponseChunk) error
-+				if stream {
-+					cb = func(context.Context, *ai.ModelResponseChunk) error {
-+						calls++
-+						return nil
-+					}
-+				}
-+				_, err := g.generate(t.Context(), input, cb)
-+				if err == nil || !strings.Contains(err.Error(), "non-200 status: 404") {
-+					t.Errorf("generate() error = %v, want a non-200 status error", err)
-+				}
-+				if calls != 0 {
-+					t.Errorf("callback called %d times, want 0", calls)
-+				}
-+			})
-+		}
-+	}
-+
-+	// Once a stream has started, Ollama reports a failure as an error line
-+	// in the 200 reply.
-+	for _, tc := range []struct{ modelType, first string }{
-+		{"chat", `{"message":{"role":"assistant","content":"a"},"done":false}`},
-+		{"generate", `{"response":"a","done":false}`},
-+	} {
-+		t.Run("returns an error line from the stream ("+tc.modelType+")", func(t *testing.T) {
-+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+				fmt.Fprintln(w, tc.first)
-+				fmt.Fprintln(w, `{"error":"llama runner process has terminated"}`)
-+			}))
-+			defer server.Close()
-+
-+			g := &generator{model: ModelDefinition{Name: "test-model", Type: tc.modelType}, serverAddress: server.URL}
-+			calls := 0
-+			_, err := g.generate(t.Context(), input, func(context.Context, *ai.ModelResponseChunk) error {
-+				calls++
-+				return nil
-+			})
-+			if err == nil || !strings.Contains(err.Error(), "llama runner process has terminated") {
-+				t.Errorf("generate() error = %v, want the stream's error", err)
-+			}
-+			if calls != 1 {
-+				t.Errorf("callback called %d times, want 1", calls)
-+			}
-+		})
-+	}
-+
-+	// A proxy or server edge case can send an error object on a 200
-+	// non-streaming reply.
-+	for _, modelType := range []string{"chat", "generate"} {
-+		t.Run("returns an error object from a 200 reply ("+modelType+")", func(t *testing.T) {
-+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+				fmt.Fprint(w, `{"error":"llama runner process has terminated"}`)
-+			}))
-+			defer server.Close()
-+
-+			g := &generator{model: ModelDefinition{Name: "test-model", Type: modelType}, serverAddress: server.URL}
-+			_, err := g.generate(t.Context(), input, nil)
-+			if err == nil || !strings.Contains(err.Error(), "llama runner process has terminated") {
-+				t.Errorf("generate() error = %v, want the reply's error", err)
-+			}
-+		})
-+	}
-+
-+	t.Run("keeps a deadline that ends the stream matchable", func(t *testing.T) {
-+		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+			fmt.Fprintln(w, `{"message":{"role":"assistant","content":"a"},"done":false}`)
-+			w.(http.Flusher).Flush()
-+			<-r.Context().Done()
-+		}))
-+		defer server.Close()
-+
-+		ctx, cancel := context.WithTimeout(t.Context(), 100*time.Millisecond)
-+		defer cancel()
-+		g := &generator{model: ModelDefinition{Name: "test-model", Type: "chat"}, serverAddress: server.URL}
-+		_, err := g.generate(ctx, input, func(context.Context, *ai.ModelResponseChunk) error { return nil })
-+		if !errors.Is(err, context.DeadlineExceeded) {
-+			t.Errorf("generate() error = %v, want %v", err, cont
+ describe('fromAnthropicResponse', () => {
 ```
 
 ---
 
-### Incident Patch 3: `266230a1` (2026-12-08)
-**Commit Message**: fix(go): send X-Goog-Api-Client header on Vertex AI Model Garden requests (#7405)
+### Incident Patch 2: `791b8a7b` (2026-12-13)
+**Commit Message**: fix(js/genkit): keep primitive items in the array output format (#6920)
 
-**File**: `go/plugins/anthropic/anthropic.go` (modified, +24/-0)
+Co-authored-by: Michael Doyle <[REDACTED_EMAIL]>
+
+**File**: `js/genkit/src/ai/extract.ts` (modified, +38/-41)
 ```diff
-@@ -18,8 +18,10 @@ package anthropic
- 
- import (
- 	"context"
-+	"net/http"
- 	"os"
- 	"regexp"
-+	"strings"
- 	"sync"
- 	"time"
- 
-@@ -152,6 +154,10 @@ func (a *Anthropic) Init(ctx context.Context) []api.Action {
- 		opts = append(opts, option.WithBaseURL(baseURL))
- 	}
- 
-+	// When requests target a Google Cloud API (e.g. via vertex.WithGoogleAuth
-+	// in Opts), attach Genkit's X-Goog-Api-Client attribution header.
-+	opts = append(opts, option.WithMiddleware(googleAPIClientMiddleware))
-+
- 	// The caller's options come last so they win over the fields above.
- 	opts = append(opts, a.Opts...)
- 
-@@ -161,6 +167,24 @@ func (a *Anthropic) Init(ctx context.Context) []api.Action {
- 	return []api.Action{}
+@@ -112,71 +112,68 @@ interface ExtractItemsResult {
  }
  
-+// googleAPIClientMiddleware adds Genkit's X-Goog-Api-Client attribution header
-+// when the outbound request targets a Google Cloud API host (such as Vertex AI
-+// via anthropic-sdk-go/vertex). Requests to non-Google hosts are untouched.
-+func googleAPIClientMiddleware(req *http.Request, next option.MiddlewareNext) (*http.Response, error) {
-+	if req.URL != nil && internal.IsGoogleAPIHost(req.URL.Hostname()) {
-+		token := internal.GoogleAPIClientHeader()
-+		// Join every value so tokens a caller added with WithHeaderAdd survive
-+		// the Set below.
-+		cur := strings.Join(req.Header.Values(internal.XGoogAPIClientHeader), " ")
-+		if cur == "" {
-+			req.Header.Set(internal.XGoogAPIClientHeader, token)
-+		} else if !strings.Contains(cur, "genkit-go/") {
-+			req.Header.Set(internal.XGoogAPIClientHeader, cur+" "+token)
-+		}
-+	}
-+	return next(req)
-+}
-+
- // ListActions describes every model the API currently advertises. A discovery
- // failure is reported as an empty catalog rather than an error, since the
- // interface has nowhere to return one.
-```
-
-**File**: `go/plugins/anthropic/anthropic_test.go` (modified, +99/-0)
-```diff
-@@ -23,6 +23,7 @@ import (
- 	"net/http/httptest"
- 	"reflect"
- 	"slices"
-+	"strings"
- 	"sync"
- 	"testing"
+ /**
+- * Extracts complete objects from the first array found in the text.
++ * Extracts complete items from the first array found in the text.
+  * Processes text from the cursor position and returns both complete items
+  * and the new cursor position.
+  */
+ export function extractItems(text: string, cursor = 0): ExtractItemsResult {
+   const items: unknown[] = [];
+   let currentCursor = cursor;
  
-@@ -32,6 +33,7 @@ import (
- 	"github.com/firebase/genkit/go/core/api"
- 	"github.com/firebase/genkit/go/genkit"
- 	"github.com/firebase/genkit/go/internal/base"
-+	"github.com/firebase/genkit/go/plugins/internal"
- )
+-  // Find the first array start if we haven't already processed any text
+   if (cursor === 0) {
+     const arrayStart = text.indexOf('[');
+     if (arrayStart === -1) {
+-      return { items: [], cursor: text.length };
++      return { items: [], cursor: 0 };
+     }
+     currentCursor = arrayStart + 1;
+   }
  
- // TestModelOptionsKnownModels verifies the curated Claude models resolve through
-@@ -603,3 +605,100 @@ func TestOverrideKeysAcceptProviderPrefix(t *testing.T) {
- 		}
- 	}
- }
-+
-+type roundTripFunc func(*http.Request) (*http.Response, error)
-+
-+func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
-+
-+// TestGoogleAPIClientHeader verifies that X-Goog-Api-Client is attached only
-+// when requests target a Google Cloud API host (e.g. Vertex AI via Opts),
-+// preserving any caller-supplied tokens, and never sent to non-Google hosts.
-+func TestGoogleAPIClientHeader(t *testing.T) {
-+	t.Setenv("ANTHROPIC_API_KEY", "")
-+	t.Setenv("ANTHROPIC_AUTH_TOKEN", "")
-+	t.Setenv("ANTHROPIC_BASE_URL", "")
-+
-+	newCapturingClient := func(captured *http.Header) *http.Client {
-+		return &http.Client{
-+			Transport: roundTripFunc(func(req *http.Request) (*http.Response, error) {
-+				*captured = req.Header.Clone()
-+				return &http.Response{
-+					StatusCode: http.StatusOK,
-+					Header:     http.Header{"Content-Type": []string{"application/json"}},
-+					Body:       io.NopCloser(strings.NewReader(`{"data":[],"has_more":false}`)),
-+					Request:    req,
-+				}, nil
-+			}),
-+		}
-+	}
-+
-+	t.Run("VertexAIHostSetsHeader", func(t *testing.T) {
-+		var gotHeader http.Header
-+		a := &Anthropic{Opts: []option.RequestOption{
-+			option.WithBaseURL("https://aiplatform.googleapis.com/"),
-+			option.WithHTTPClient(newCapturingClient(&gotHeader)),
-+		}}
-+		a.Init(context.Background())
-+		_ = a.ListActions(context.Background())
-+
-+		got := gotHeader.Get(internal.XGoogAPIClientHeader)
-+		if want := internal.GoogleAPIClientHeader(); got != want {
-+			t.Errorf("%s = %q, want %q", internal.XGoogAPIClientHeader, got, want)
-+		}
-+	})
-+
-+	t.Run("VertexAIHostAppendsToCallerHeader", func(t *testing.T) {
-+		var gotHeader http.Header
-+		a := &Anthropic{Opts: []option.RequestOption{
-+			option.WithBaseURL("https://us-east5-aiplatform.googleapis.com/"),
-+			option.WithHeader(internal.XGoogAPIClientHeader, "custom-app/1.0"),
-+			option.WithHTTPClient(newCapturingClient(&gotHeader)),
-+		}}
-+		a.Init(context.Background())
-+		_ = a.ListActions(context.Background())
-+
-+		got := gotHeader.Get(internal.XGoogAPIClientHeader)
-+		want := "custom-app/1.0 " + internal.GoogleAPIClientHeader()
-+		if got != want {
-+			t.Errorf("%s = %q, want %q", internal.XGoogAPIClientHeader, got, want)
-+		}
-+	})
-+
-+	t.Run("VertexAIHostKeepsEveryCallerValue", func(t *testing.T) {
-+		var gotHeader http.Header
-+		a := &Anthropic{Opts: []option.RequestOption{
-+			option.WithBaseURL("https://aiplatform.googleapis.com/"),
-+			option.WithHeaderAdd(internal.XGoogAPIClientHeader, "app-a/1.0"),
-+			option.WithHeaderAdd(internal.XGoogAPIClientHeader, "app-b/2.0"),
-+			option.WithHTTPClient(newCapturingClient(&gotHeader)),
-+		}}
-+		a.Init(context.Background())
-+		_ = a.ListActions(context.Background())
-+
-+		got := strings.Join(gotHeader.Values(internal.XGoogAPIClientHeader), " ")
-+		want := "app-a/1.0 app-b/2.0 " + internal.GoogleAPIClientHeader()
-+		if got != want {
-+			t.Errorf("%s = %q, want %q", internal.XGoogAPIClientHeader, got, want)
-+		}
-+	})
-+
-+	t.Run("DirectAnthropicHostOmitsHeader", func(t *testing.T) {
-+		var gotHeader http.Header
-+		a := &Anthropic{
-+			APIKey: "test-key",
-+			Opts: []option.RequestOption{
-+				option.WithBaseURL("https://api.anthropic.com/"),
-+				option.WithHTTPClient(newCapturingClient(&gotHeader)),
-+			},
-+		}
-+		a.Init(context.Background())
-+		_ = a.ListActions(context.Background())
-+
-+		if gotHeader == nil {
-+			t.Fatal("no outbound HTTP request captured")
-+		}
-+		if got := gotHeader.Get(internal.XGoogAPIClientHeader); got != "" {
-+			t.Errorf("%s = %q on api.anthropic.com, want empty", internal.XGoogAPIClientHeader, got)
-+		}
-+	})
-+}
-```
-
-**File**: `go/plugins/googlegenai/gemini.go` (modified, +4/-4)
-```diff
-@@ -38,10 +38,10 @@ import (
- )
+-  let objectStart = -1;
+-  let braceCount = 0;
+-  let inString = false;
++  let itemStart = -1;
++  let depth = 0;
++  let quote = '';
+   let escapeNext = false;
  
- var (
--	// Attribution header
--	xGoogApiClientHeader = http.CanonicalHeaderKey("x-goog-api-client")
--	genkitClientHeader   = http.Header{
--		xGoogApiClientHeader: {fmt.Sprintf("genkit-go/%s", internal.Version)},
-+	// Attribution header. The genai SDK appends its own gl-go token, so only
-+	// the genkit-go token is set here.
-+	genkitClientHeader = http.Header{
-+		plugininternal.XGoogAPIClientHeader: {fmt.Sprintf("genkit-go/%s", internal.Version)},
- 	}
- )
+-  // Process the text from the cursor position
++  const takeItem = (end: number, next: number) => {
++    try {
++      items.push(JSON5.parse(text.substring(itemStart, end)));
++    } catch {}
++    itemStart = -1;
++    currentCursor = next;
++  };
++
+   for (let i = currentCursor; i < text.length; i++) {
+     const char = text[i];
+ 
+-    if (escapeNext) {
+-      escapeNext = false;
+-      continue;
+-    }
+-
+-    if (char === '\\') {
+-      escapeNext = true;
+-      continue;
+-    }
+-
+-    if (char === '"') {
+-      inString = !inString;
+-      continue;
+-    }
+-
+-    if (inString) {
++    if (quote) {
++      if (escapeNext) {
++        escapeNext = false;
++      } else if (char === '\\') {
++        escapeNext = true;
++      } else if (char === quote) {
++        quote = '';
++        if (depth === 0) takeItem(i + 1, i + 1);
++      }
+       continue;
+     }
+ 
+-    if (char === '{') {
+-      if (braceCount === 0) {
+-        objectStart = i;
++    if (char === '"' || char === "'" || char === '{' || char === '[') {
++      if (depth === 0) itemStart = i;
++      if (char === '{' || char === '[') depth++;
++      else quote = char;
++    } else if (char === '}' || char === ']') {
++      if (depth > 0) {
++        depth--;
++        if (depth === 0) takeItem(i + 1, i + 1);
++      } else if (char === ']') {
++        if (itemStart !== -1) takeItem(i, i);
++        break;
+       }
+-      braceCount++;
+-    } else if (char === '}') {
+-      braceCount--;
+-      if (braceCount === 0 && objectStart !== -1) {
+-        try {
+-          const obj = JSON5.parse(text.substring(objectStart, i + 1));
+-          items.push(obj);
+-          currentCursor = i + 1;
+-          objectStart = -1;
+-        } catch {
+-          // If parsing fails, continue
+-        }
++    } else if (depth === 0) {
++      if (char === ',') {
++        if (itemStart !== -1) takeItem(i, i + 1);
++      } else if (itemStart === -1 && char.trim()) {
++        itemStart = i;
+       }
+-    } else if (char === ']' && braceCount === 0) {
+-      // End of array
+-      break;
+     }
+   }
  
 ```
 
-**File**: `go/plugins/internal/client_header.go` (added, +48/-0)
+**File**: `js/genkit/tests/ai/extract_test.ts` (modified, +36/-0)
 ```diff
-@@ -0,0 +1,48 @@
-+// Copyright 2026 Google LLC
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+//
-+// SPDX-License-Identifier: Apache-2.0
-+
-+package internal
-+
-+import (
-+	"runtime"
-+	"strings"
-+
-+	genkitinternal "github.com/firebase/genkit/go/internal"
-+)
-+
-+// XGoogAPIClientHeader is the canonical HTTP header name Google Cloud APIs
-+// inspect for client library attribution.
-+const XGoogAPIClientHeader = "X-Goog-Api-Client"
-+
-+// googleAPIClientHeader is computed once: neither the Genkit version nor the
-+// Go runtime version changes while the process runs.
-+var googleAPIClientHeader = "genkit-go/" + genkitinternal.Version + " gl-go/" + strings.TrimPrefix(runtime.Version(), "go")
-+
-+// GoogleAPIClientHeader returns the X-Goog-Api-Client header value for Genkit
-+// Go requests sent to Google Cloud APIs (for example,
-+// "genkit-go/1.14.0 gl-go/1.24.2"). Including the gl-go runtime token ensures
-+// language attribution works even when requests go through non-Google SDKs
-+// (such as anthropic-sdk-go or openai-go) that do not append it themselves.
-+func GoogleAPIClientHeader() string {
-+	return googleAPIClientHeader
-+}
-+
-+// IsGoogleAPIHost reports whether host targets a Google Cloud API endpoint
-+// (googleapis.com or any subdomain such as aiplatform.googleapis.com).
-+func IsGoogleAPIHost(host string) bool {
-+	host = strings.ToLower(strings.TrimSuffix(host, "."))
-+	return host == "googleapis.com" || strings.HasSuffix(host, ".googleapis.com")
-+}
+@@ -71,6 +71,42 @@ describe('extract', () => {
+           { chunk: '{"b": 2}]\n```\nDid you like my array?', want: [{ b: 2 }] },
+         ],
+       },
++      {
++        name: 'handles strings',
++        steps: [
++          { chunk: '["a", "b', want: ['a'] },
++          { chunk: ', c\\"d",', want: ['b, c"d'] },
++          { chunk: " 'e,]'", want: ['e,]'] },
++          { chunk: ']', want: [] },
++        ],
++      },
++      {
++        name: 'handles numbers, booleans and null',
++        steps: [
++          { chunk: '[1, 2', want: [1] },
++          { chunk: '3, true,', want: [23, true] },
++          { chunk: ' null, -4.5e1]', want: [null, -45] },
++          { chunk: '\n```\n[99]', want: [] },
++        ],
++      },
++      {
++        name: 'handles nested arrays',
++        steps: [
++          { chunk: '[[1, [2]], ["]"', want: [[1, [2]]] },
++          { chunk: '], {"a": [3]}]', want: [[']'], { a: [3] }] },
++        ],
++      },
++      {
++        name: 'finds the array once it arrives',
++        steps: [
++          { chunk: '```json\n', want: [] },
++          { chunk: '["a", "b"]', want: ['a', 'b'] },
++        ],
++      },
++      {
++        name: 'skips unparseable items and continues',
++        steps: [{ chunk: '[invalid, "ok", 1]', want: ['ok', 1] }],
++      },
+       {
+         name: 'handles whitespace',
+         steps: [
 ```
 
-**File**: `go/plugins/internal/client_header_test.go` (added, +58/-0)
+**File**: `js/genkit/tests/ai/formats/array_test.ts` (modified, +37/-0)
 ```diff
-@@ -0,0 +1,58 @@
-+// Copyright 2026 Google LLC
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+//
-+// SPDX-License-Identifier: Apache-2.0
-+
-+package internal
-+
-+import (
-+	"runtime"
-+	"strings"
-+	"testing"
-+
-+	genkitinternal "github.com/firebase/genkit/go/internal"
-+)
-+
-+func TestGoogleAPIClientHeader(t *testing.T) {
-+	got := GoogleAPIClientHeader()
-+	wantGenkit := "genkit-go/" + genkitinternal.Version
-+	wantGo := "gl-go/" + strings.TrimPrefix(runtime.Version(), "go")
-+	if !strings.Contains(got, wantGenkit) {
-+		t.Errorf("GoogleAPIClientHeader() = %q, want token %q", got, wantGenkit)
-+	}
-+	if !strings.Contains(got, wantGo) {
-+		t.Errorf("GoogleAPIClientHeader() = %q, want token %q", got, wantGo)
-+	}
-+}
-+
-+func TestIsGoogleAPIHost(t *testing.T) {
-+	tests := []struct {
-+		host string
-+		want bool
-+	}{
-+		{"aiplatform.googleapis.com", true},
-+		{"us-east5-aiplatform.googleapis.com", true},
-+		{"AIPLATFORM.GOOGLEAPIS.COM.", true},
-+		{"googleapis.com", true},
-+		{"api.anthropic.com", false},
-+		{"notgoogleapis.com", false},
-+		{"googleapis.com.evil.example", false},
-+		{"", false},
-+	}
-+	for _, tc := range tests {
-+		if got := IsGoogleAPIHost(tc.host); got != tc.want {
-+			t.Errorf("IsGoogleAPIHost(%q) = %v, want %v", tc.host, got, tc.want)
-+		}
-+	}
-+}
+@@ -65,6 +65,27 @@ describe('arrayFormat', () => {
+         },
+       ],
+     },
++    {
++      desc: 'streams primitive items across chunks after preamble',
++      chunks: [
++        {
++          text: '```json\n',
++          want: [],
++        },
++        {
++          text: '["red", "gr',
++          want: ['red'],
++        },
++        {
++          text: 'een", 1',
++          want: ['green'],
++        },
++        {
++          text: '2, true]\n```',
++          want: [12, true],
++        },
++      ],
++    },
+   ];
+ 
+   for (const st of streamingTests) {
+@@ -110,6 +131,22 @@ describe('arrayFormat', () => {
+       },
+       want: [],
+     },
++    {
++      desc: 'parses array of strings',
++      message: {
++        role: 'model',
++        content: [{ text: '["red", "green", "blue"]' }],
++      },
++      want: ['red', 'green', 'blue'],
++    },
++    {
++      desc: 'parses array of numbers',
++      message: {
++        role: 'model',
++        content: [{ text: '[1, 2.5, -3]' }],
++      },
++      want: [1, 2.5, -3],
++    },
+     {
+       desc: 'parses array with preamble and code fence',
+       message: {
 ```
 
-**File**: `go/plugins/vertexai/modelgarden/anthropic.go` (modified, +13/-2)
+---
+
+### Incident Patch 3: `dc660668` (2026-12-13)
+**Commit Message**: fix(js/genkit): keep model stage in registered model metadata (#7224)
+
+Co-authored-by: Michael Doyle <[REDACTED_EMAIL]>
+
+**File**: `js/genkit/src/ai/model.ts` (modified, +4/-0)
 ```diff
-@@ -22,6 +22,7 @@ import (
- 	"sync"
+@@ -138,6 +138,8 @@ export type DefineModelOptions<
+   configSchema?: CustomOptionsSchema;
+   /** Descriptive name for this model e.g. 'Google AI - Gemini Pro'. */
+   label?: string;
++  /** At which stage of development this model is (e.g. `'featured'`, `'stable'`, `'deprecated'`). */
++  stage?: ModelInfo['stage'];
+ };
  
- 	"github.com/anthropics/anthropic-sdk-go"
-+	anthropicoption "github.com/anthropics/anthropic-sdk-go/option"
- 	"github.com/anthropics/anthropic-sdk-go/vertex"
- 	"github.com/firebase/genkit/go/ai"
- 	"github.com/firebase/genkit/go/core/api"
-@@ -59,9 +60,9 @@ func (a *Anthropic) Init(ctx context.Context) []api.Action {
- 
- 	projectID, location := resolveVertexMaasEnv(a.ProjectID, a.Location)
- 
--	c := anthropic.NewClient(
-+	c := anthropic.NewClient(anthropicClientOptions(
- 		vertex.WithGoogleAuth(ctx, location, projectID, "https://www.googleapis.com/auth/cloud-platform"),
--	)
-+	)...)
- 	a.client = c
- 	a.initted = true
- 
-@@ -101,3 +102,13 @@ func (a *Anthropic) DefineModel(name string, opts *ai.ModelOptions) (ai.Model, e
- 	}
- 	return ant.NewModel(a.client, provider, name, *opts), nil
- }
-+
-+// anthropicClientOptions combines the Vertex auth option with Genkit's
-+// X-Goog-Api-Client attribution header so Vertex AI Model Garden requests are
-+// attributed to Genkit Go.
-+func anthropicClientOptions(authOpt anthropicoption.RequestOption) []anthropicoption.RequestOption {
-+	return []anthropicoption.RequestOption{
-+		authOpt,
-+		anthropicoption.WithHeader(internal.XGoogAPIClientHeader, internal.GoogleAPIClientHeader()),
-+	}
-+}
+ /**
+@@ -203,6 +205,7 @@ function modelActionOptions<
+           : undefined,
+         versions: options.versions,
+         supports: options.supports,
++        stage: options.stage,
+       },
+     },
+   };
+@@ -285,6 +288,7 @@ export function backgroundModel<
+           : undefined,
+         versions: options.versions,
+         supports: options.supports,
++        stage: options.stage,
+       },
+     },
+     async start(request, opts) {
 ```
 
-**File**: `go/plugins/vertexai/modelgarden/anthropic_test.go` (added, +49/-0)
+**File**: `js/genkit/src/ai/testing/mock-model.ts` (modified, +2/-1)
 ```diff
-@@ -0,0 +1,49 @@
-+// Copyright 2026 Google LLC
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+//
-+// SPDX-License-Identifier: Apache-2.0
-+
-+package modelgarden
-+
-+import (
-+	"context"
-+	"net/http"
-+	"testing"
-+
-+	"github.com/anthropics/anthropic-sdk-go"
-+	anthropicoption "github.com/anthropics/anthropic-sdk-go/option"
-+	"github.com/firebase/genkit/go/plugins/internal"
-+)
-+
-+func TestAnthropicClientOptionsAttributionHeader(t *testing.T) {
-+	inner := &captureRoundTripper{}
-+	authStub := anthropicoption.WithHTTPClient(&http.Client{Transport: inner})
-+	opts := append(
-+		anthropicClientOptions(authStub),
-+		anthropicoption.WithBaseURL("https://aiplatform.googleapis.com/"),
-+		anthropicoption.WithMaxRetries(0),
-+	)
-+	client := anthropic.NewClient(opts...)
-+	_, _ = client.Messages.New(context.Background(), anthropic.MessageNewParams{
-+		Model:     anthropic.Model("claude-haiku-4-5"),
-+		MaxTokens: 16,
-+		Messages:  []anthropic.MessageParam{anthropic.NewUserMessage(anthropic.NewTextBlock("hi"))},
-+	})
-+	if inner.last == nil {
-+		t.Fatal("no outbound HTTP request captured")
-+	}
-+	if got, want := inner.last.Header.Get(internal.XGoogAPIClientHeader), internal.GoogleAPIClientHeader(); got != want {
-+		t.Errorf("%s = %q, want %q", internal.XGoogAPIClientHeader, got, want)
-+	}
-+}
+@@ -368,9 +368,10 @@ export function mockModel(
+     {
+       name: options.name ?? 'mockModel',
+       // Forward only the metadata fields defineModel accepts; ModelInfo's
+-      // `configSchema`/`stage` aren't part of DefineModelOptions.
++      // `configSchema` isn't part of DefineModelOptions.
+       versions: options.info?.versions,
+       label: options.info?.label,
++      stage: options.info?.stage,
+       // Default to native constrained generation (like modern provider models),
+       // so a structured-output request reaches `respond` with `output.schema`
+       // intact instead of the framework injecting a schema blob into the prompt
 ```
 
-**File**: `go/plugins/vertexai/modelgarden/llama.go` (modified, +14/-4)
+**File**: `js/genkit/tests/ai/model/background-model_test.ts` (modified, +35/-2)
 ```diff
-@@ -19,12 +19,14 @@ package modelgarden
- import (
- 	"context"
- 	"fmt"
-+	"net/http"
- 	"sync"
+@@ -15,14 +15,15 @@
+  */
  
- 	"github.com/firebase/genkit/go/ai"
- 	"github.com/firebase/genkit/go/core/api"
- 	"github.com/firebase/genkit/go/genkit"
- 	"github.com/firebase/genkit/go/plugins/compat_oai"
-+	"github.com/firebase/genkit/go/plugins/internal"
- 	"github.com/openai/openai-go/option"
- 	"golang.org/x/oauth2"
- 	"golang.org/x/oauth2/google"
-@@ -85,10 +87,7 @@ func (l *Llama) Init(ctx context.Context) []api.Action {
- 	)
- 
- 	l.oai.Provider = provider
--	l.oai.Opts = []option.RequestOption{
--		option.WithBaseURL(baseURL),
--		option.WithHTTPClient(httpClient),
--	}
-+	l.oai.Opts = openAIClientOptions(baseURL, httpClient)
- 
- 	var actions []api.Action
- 	actions = append(actions, l.oai.Init(ctx)...)
-@@ -120,3 +119,14 @@ func (l *Llama) DefineModel(name string, opts *ai.ModelOptions) (ai.Model, error
- 	}
- 	return l.oai.NewModel(name, *opts), nil
- }
+ import * as assert from 'assert';
+-import { beforeEach, describe, it } from 'node:test';
++import { beforeEach, describe, it, mock } from 'node:test';
+ import { GenkitAI } from '../../../src/ai/genkit-ai.js';
+ import { GenerateResponseData } from '../../../src/ai/model-types.js';
+-import { defineBackgroundModel } from '../../../src/ai/model.js';
++import { defineBackgroundModel, resolveModel } from '../../../src/ai/model.js';
+ import {
+   BackgroundActionRunOptions,
+   Operation,
+ } from '../../../src/core/index.js';
++import { logger } from '../../../src/core/logging.js';
+ import { initNodeFeatures } from '../../../src/core/node.js';
+ import { Registry } from '../../../src/core/registry.js';
+ import { configureInstrumentation } from '../../../src/core/tracing.js';
+@@ -138,4 +139,36 @@ describe('background model', () => {
+       'start should receive trace info'
+     );
+   });
 +
-+// openAIClientOptions builds the openai-go request options shared by Vertex AI
-+// Model Garden plugins backed by compat_oai, including Genkit's
-+// X-Goog-Api-Client attribution header.
-+func openAIClientOptions(baseURL string, httpClient *http.Client) []option.RequestOption {
-+	return []option.RequestOption{
-+		option.WithBaseURL(baseURL),
-+		option.WithHTTPClient(httpClient),
-+		option.WithHeader(internal.XGoogAPIClientHeader, internal.GoogleAPIClientHeader()),
-+	}
-+}
++  it('keeps stage in metadata and warns when deprecated', async () => {
++    defineBackgroundModel(registry, {
++      name: 'old-background-model',
++      stage: 'deprecated',
++      start: async () => ({ id: 'op' }),
++      check: async (op) => op,
++    });
++    const warn = mock.method(logger, 'warn', () => {});
++    let resolved;
++    try {
++      resolved = await resolveModel(registry, 'old-background-model', {
++        background: true,
++        warnDeprecated: true,
++      });
++    } finally {
++      warn.mock.restore();
++    }
++
++    assert.strictEqual(
++      resolved.modelAction.__action.metadata?.model?.stage,
++      'deprecated'
++    );
++    assert.deepStrictEqual(
++      warn.mock.calls.map((c) => c.arguments),
++      [
++        [
++          "Model 'old-background-model' is deprecated and may be removed in a future release.",
++        ],
++      ]
++    );
++  });
+ });
+```
+
+**File**: `js/genkit/tests/ai/model/model_test.ts` (modified, +56/-1)
+```diff
+@@ -15,19 +15,21 @@
+  */
+ 
+ import assert from 'assert';
+-import { describe, it } from 'node:test';
++import { describe, it, mock } from 'node:test';
+ import { z } from 'zod';
+ import { z as z3 } from 'zod/v3';
+ import {
+   GenerateResponseChunkData,
+   GenerateResponseData,
+   defineModel,
+   model,
++  resolveModel,
+ } from '../../../src/ai/model.js';
+ import {
+   ActionFnArg,
+   sentinelNoopStreamingCallback,
+ } from '../../../src/core/index.js';
++import { logger } from '../../../src/core/logging.js';
+ import { initNodeFeatures } from '../../../src/core/node.js';
+ import { Registry } from '../../../src/core/registry.js';
+ 
+@@ -213,3 +215,56 @@ describe('model wire schemas', () => {
+     assert.deepStrictEqual(result, response);
+   });
+ });
++
++describe('model stage', () => {
++  it('keeps stage in model metadata', () => {
++    const registry = new Registry();
++    const defined = defineModel(
++      registry,
++      { name: 'defined', stage: 'legacy' },
++      async () => GENERATE_RESPONSE
++    );
++    const dynamic = model(
++      { name: 'dynamic', stage: 'unstable' },
++      async () => GENERATE_RESPONSE
++    );
++    const unset = model({ name: 'unset' }, async () => GENERATE_RESPONSE);
++
++    assert.strictEqual(defined.__action.metadata?.model?.stage, 'legacy');
++    assert.strictEqual(dynamic.__action.metadata?.model?.stage, 'unstable');
++    assert.strictEqual(unset.__action.metadata?.model?.stage, undefined);
++  });
++
++  for (const [stage, warns] of [
++    ['deprecated', true],
++    ['legacy', false],
++    ['stable', false],
++    ['unstable', false],
++    [undefined, false],
++  ] as const) {
++    it(`${warns ? 'warns' : 'does not warn'} when resolving a ${stage ?? 'stageless'} model`, async () => {
++      const registry = new Registry();
++      defineModel(
++        registry,
++        { name: 'a/m', stage },
++        async () => GENERATE_RESPONSE
++      );
++      const warn = mock.method(logger, 'warn', () => {});
++      try {
++        await resolveModel(registry, 'a/m', { warnDeprecated: true });
++      } finally {
++        warn.mock.restore();
++      }
++      assert.deepStrictEqual(
++        warn.mock.calls.map((c) => c.arguments),
++        warns
++          ? [
++              [
++                "Model 'a/m' is deprecated and may be removed in a future release.",
++              ],
++            ]
++          : []
++      );
++    });
++  }
++});
+```
+
+**File**: `js/genkit/tests/mock-model_test.ts` (modified, +9/-0)
+```diff
+@@ -364,6 +364,15 @@ describe('mockModel', () => {
+     // ...and injects it into the prompt instead.
+     assert.match(model.lastRequestText!, /conform to the following schema/i);
+   });
++
++  it('forwards info.stage into registered model metadata', () => {
++    const model = mockModel(ai, {
++      info: { stage: 'deprecated' },
++      respond: () => 'ok',
++    });
++
++    assert.strictEqual(model.__action.metadata?.model?.stage, 'deprecated');
++  });
+ });
+ 
+ describe('echoModel', () => {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7524** (2026-12-08): fix(genkit-tools/cli): flush stdio before process.exit (@MichaelDoyle)
-- **PR #7523** (2026-12-09): feat(go/plugins/googlegenai)!: serve Gemini models through the Interactions API (@apascal07)
-- **PR #7518** (2026-12-08): refactor(go)!: consolidate `core`, `ai`, and `genkit` into the root package (@apascal07)
-- **PR #7513** (2026-12-08): feat(genkit-tools/cli)!: remove deprecated commands and flags (@MichaelDoyle)
-- **PR #7510** (closed): fix(go): add the current Gemini models to the googlegenai catalog (@Dopetaiga)
-- **PR #7502** (closed): fix(genkit-tools/telemetry-server): refuse foreign Host headers and drop wildcard CORS on the trace stream (@abhiramshaji-cyber)
+- **PR #7587** (2026-12-13): fix(js/plugins/vertexai): send tool descriptions to Model Garden OpenAI compatible models (@abhiramshaji-cyber)
+- **PR #7586** (closed): fix(js/plugins/vertexai): pass abortSignal to Model Garden v2 SDK calls (@abhiramshaji-cyber)
+- **PR #7585** (closed): fix(js/plugins/vertexai): build the Model Garden Mistral streamed response from its chunks (@abhiramshaji-cyber)
+- **PR #7582** (2026-12-12): feat(go)!: bound tool concurrency, add inline Hooks middleware, Init defaults, and normalize options (@apascal07)
+- **PR #7581** (2026-12-12): refactor(go)!: require Go 1.27 and move `Genkit`, `OutputAs`, and `InterruptAs` functions to methods (@apascal07)
+- **PR #7576** (2026-12-10): refactor(go)!: replace `tool.IsInterruptError` with `genkit.IsInterruptError` and `InterruptErrorAs` (@apascal07)
 
 ---
 
@@ -2854,34 +2860,53 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. go/core): preserve partial results from failed flow steps
+## X. js/plugins/vertexai): send Model Garden Anthropic system parts as text blocks
 
 **RULE**:
-When implementing operations in `go/core/bidi_action.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `js/plugins/vertexai/src/modelgarden/v2/anthropic.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0520e197`: go/core): preserve partial results from failed flow steps. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `76c40057`: js/plugins/vertexai): send Model Garden Anthropic system parts as text blocks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go/core/bidi_action.go`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `js/plugins/vertexai/src/modelgarden/v2/anthropic.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
-```go
+```typescript
 // Verified production-grade fix pattern:
-	return r.Result, err
+  const system: TextBlockParam[] = [];
+      for (const part of msg.content) {
+        if (part.text === undefined) {
+          throw new Error(
+            'Only text context is supported for system messages.'
+          );
+        }
+        if (part.text) {
+          system.push({ type: 'text', text: part.text });
+        }
+      }
+  if (system.length) {
 ```
 
 **NEGATIVE CONSTRAINT**:
-```go
+```typescript
 // Induced defect failure mode:
-	if err != nil {
-		return base.Zero[Out](), err
-	}
-	return r.Result, nil
+  let system: string | undefined = undefined;
+      system = msg.content
+        .map((c) => {
+          if (!c.text) {
+            throw new Error(
+              'Only text context is supported for system messages.'
+            );
+          }
+          return c.text;
+        })
+        .join();
+  if (system) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0520e197` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `76c40057` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

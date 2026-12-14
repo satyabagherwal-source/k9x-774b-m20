@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T04:12:38.754Z",
+  "last_updated": "2026-12-14T04:24:23.453Z",
   "total_records": 4031,
   "domains": {
     "A": {
@@ -10764,8 +10764,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "8755368fb025fc919a285fd3e09f233e9e7074880e3ea059f2d1906c35dcea65",
-      "created_at": "2026-12-14T04:12:38.754Z"
+      "content_hash": "d2444d59e2cdd685ae48cab000b0e73278a89240309058aa8d98d8f69a344db6",
+      "created_at": "2026-12-14T04:24:23.453Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -18037,8 +18037,8 @@
       "title": "Research & Knowledge Intelligence: lilylilith/QI_2.1_AnyAngle Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lilylilith-qi_2-1_anyangle-research-knowledge-intelligence-lilylilith-qi_2-1_.md",
       "repository": "lilylilith/QI_2.1_AnyAngle",
-      "content_hash": "649827b71249f74cce27665ed3a137824f5b3ab0019aaa619cf2d8bd7312d2d2",
-      "created_at": "2026-12-11T07:03:35.241Z"
+      "content_hash": "5c43fd6817a291fec12799791cf018a562ecf32bc3a67280180032708c6c8db8",
+      "created_at": "2026-12-14T04:23:59.765Z"
     },
     "domain_intelligence-architecture-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-biomejs-biome-core-invariants",
@@ -19901,8 +19901,8 @@
       "title": "Technical Construction Intelligence: genkit-ai/genkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-technical-construction-intelligence-genkit-ai-genkit-core-invar.md",
       "repository": "genkit-ai/genkit",
-      "content_hash": "a9201e2bc579afd212731c1cac029af6f53bc2f3f298d7a982cb11feca9b6747",
-      "created_at": "2026-12-12T08:48:46.977Z"
+      "content_hash": "251b1530d9338f54e8a870dc237210a117eef0c29b98fc196578db383bf44b7c",
+      "created_at": "2026-12-14T04:24:15.235Z"
     },
     "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants",
@@ -34702,8 +34702,8 @@
       "title": "Research & Knowledge Intelligence: hf-lilylilith-qi_2.1_anyangle-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lilylilith-qi_2-1_anyangle-learnings-research-knowledge-intelligence-hf-lilyl.md",
       "repository": "hf-lilylilith-qi_2.1_anyangle-learnings",
-      "content_hash": "adc6fbc04072554890aa51a6485a4e3a031e5aa5b7dbc231479a40874a85dd58",
-      "created_at": "2026-12-06T01:50:55.922Z"
+      "content_hash": "3835036759fa1eae20d55c8a1fafd4a04bfa8330537568aaff7e9a42037a71f2",
+      "created_at": "2026-12-14T04:24:21.809Z"
     },
     "domain_intelligence-technical-construction-intelligence-genkit-ai-genkit-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-genkit-ai-genkit-learnings-core-invariants",
@@ -34711,8 +34711,8 @@
       "title": "Technical Construction Intelligence: genkit-ai-genkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-learnings-technical-construction-intelligence-genkit-ai-genkit-.md",
       "repository": "genkit-ai-genkit-learnings",
-      "content_hash": "330855fd3a95bce725c432c14ceb7f0f40a8b03fe5f68568a2850da3d223ddd1",
-      "created_at": "2026-12-09T05:19:15.795Z"
+      "content_hash": "f4cada0319ace710cc5eb8ccc28ad70871b8fe73674519438d50e1a6585c9e7c",
+      "created_at": "2026-12-14T04:24:20.760Z"
     },
     "domain_intelligence-technical-construction-intelligence-onejs-one-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onejs-one-core-invariants",
