@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T12:25:11.721Z",
+  "last_updated": "2026-12-14T12:42:08.425Z",
   "total_verified_learnings": 9314,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35505,
+  "total_items": 35510,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "2e30688d",
-      "content_hash": "306f2fe28a3005b623bcbcca96f57867eadab7b28e6399fc7813ba79e59049b5",
+      "source_version": "6a4b92dd",
+      "content_hash": "4bd70e3d584ebde5b0ccff43b003bd93bc53b94745b2e7b74e8ad8ca80acc481",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T02:00:45.293Z"
+      "persisted_at": "2026-12-14T12:42:01.295Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "db81cc67fc817338b1d4c69018d01c90601b53e459b33782fa153ad67d348b9a",
+      "content_hash": "5a3ce31f9314116a2d884d770aecab2dcf49eabb5d9596a37b9c5ee43ec405c5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T15:36:12.764Z"
+      "persisted_at": "2026-12-14T12:42:08.425Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -223216,8 +223216,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "2e30688d",
-      "content_hash": "197509ba8c3fe5abaa8366f55d4755efa382b449dcb24f0b43f8d2fe1c1263c4",
+      "source_version": "6a4b92dd",
+      "content_hash": "ecc446f45ae4cd4235c4b0d1a29b0f7c752b5fef95e6cb6c2ab00822058a242a",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -223715,6 +223715,11 @@
           "number": 13910,
           "title": "stream the JSON Schema error report instead of holding it in memory",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13992,
+          "title": "bump jsonschema, kiddo, other transitive deps",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223722,7 +223727,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T02:00:44.016Z",
+      "verified_at": "2026-12-14T12:41:59.956Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225304,10 +225309,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "d22d4074",
-      "content_hash": "990a882420f4dd054bc3334f0041ed71380070f2ff9a09c3f1f47a28e45948c9",
+      "source_version": "6a4b92dd",
+      "content_hash": "6be7e522e2231985649c0db2b0fe0d32b5777835ba7b2bb5f22087e3cc1187b5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T15:36:06.288Z"
+      "persisted_at": "2026-12-14T12:42:01.013Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -225377,9 +225382,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "37a09594f438381371f29fd539224e0ff05bceb3137b65c6e8525dfceeb1276d",
+      "content_hash": "2a224f18d74df28288f1ccc663ba7c5b49dde3017415aa9c5f8931675eea7813",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T15:36:12.441Z"
+      "persisted_at": "2026-12-14T12:42:08.145Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -253361,7 +253366,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/fishaudio/drama-3",
       "source_version": "hf-fishaudio-drama-3",
-      "content_hash": "d963b771193586ac4b65fddb3c15718a2b207f4dc84723f358517cc98f5a7bcd",
+      "content_hash": "45b3171fa7d2b2b5ec4aff9a9ab69daa8790f550203415c133dc5e56fca57d90",
       "dossier_path": "07_PROJECT_LEARNING/hf-fishaudio-drama-3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-fishaudio-drama-3-learnings.md",
       "promoted_rules": [],
@@ -253370,7 +253375,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T16:31:14.168Z",
+      "verified_at": "2026-12-14T12:41:43.464Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253387,9 +253392,9 @@
       "title": "Research & Knowledge Intelligence: fishaudio/drama-3 Core Invariants",
       "repository": "fishaudio/drama-3",
       "source_version": "hf-fishaudio-drama-3",
-      "content_hash": "af4a98ad8491b6d313d07a477e8170abade0829954babb88f96d265e78779cdc",
+      "content_hash": "d46a563cdec4170a2729d2c4faba96c8ad67672ba4b122af93c29e02b7acab1a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T16:31:14.788Z"
+      "persisted_at": "2026-12-14T12:41:44.174Z"
     },
     "learn-github-kcl-lang-kcl": {
       "learning_id": "learn-github-kcl-lang-kcl",
@@ -253507,9 +253512,9 @@
       "title": "Research & Knowledge Intelligence: hf-fishaudio-drama-3-learnings Core Invariants",
       "repository": "hf-fishaudio-drama-3-learnings",
       "source_version": "HEAD",
-      "content_hash": "f56f63dea358bc8806e03fbaaf0123f889edda9fe34240074492be05b620bd7e",
+      "content_hash": "fac810429f1170e2bdeffd686b287d3bef5ebd9838e0f88abdd2e72139fe484d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T16:31:36.609Z"
+      "persisted_at": "2026-12-14T12:42:04.710Z"
     },
     "candidate_directive-evaluator-skip-the-assignment-copy-of-lambda-locals-when-it-is-unobservable": {
       "item_id": "candidate_directive-evaluator-skip-the-assignment-copy-of-lambda-locals-when-it-is-unobservable",
@@ -259689,8 +259694,8 @@
       "slug": "thaw-app-thaw",
       "platform": "github",
       "source_url": "https://github.com/thaw-app/Thaw",
-      "source_version": "2be654f2",
-      "content_hash": "3d8e1ff946d4655e5b9c89f83b50ee20b76476e12dac08d5976d460bba8e6c09",
+      "source_version": "63897bf6",
+      "content_hash": "6078543d9704807801f684f24a2ce0d8b56e442cc3cf3c4adb64862797f857e0",
       "dossier_path": "07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
       "promoted_rules": [
@@ -259748,6 +259753,11 @@
           "number": 13721,
           "title": "let the clock open Notification Center under Full hiding",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13991,
+          "title": "3.0.1 fixes for clicks, profiles, Settings pictures and Shortcuts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259755,7 +259765,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T16:15:04.804Z",
+      "verified_at": "2026-12-14T12:41:50.525Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259809,10 +259819,10 @@
       "relative_path": "08_VERIFICATION/thaw-app-thaw-verification-protocol-empirical-defect-shield-for-thaw-app-thaw.md",
       "title": "Verification Protocol: Empirical Defect Shield for thaw-app/Thaw",
       "repository": "thaw-app/Thaw",
-      "source_version": "2be654f2",
-      "content_hash": "51f93c70ac75dd8f772fd5db9f1fa1e2a3cda2477c5042771525e12944e0bb36",
+      "source_version": "63897bf6",
+      "content_hash": "fa855e417cbac053a1b4b8439f6f0100042ec5253971d6ced67fe2e8676dfe04",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T16:15:06.537Z"
+      "persisted_at": "2026-12-14T12:41:51.912Z"
     },
     "learn-github-open-policy-agent-gatekeeper": {
       "learning_id": "learn-github-open-policy-agent-gatekeeper",
@@ -260035,9 +260045,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for thaw-app-thaw-learnings",
       "repository": "thaw-app-thaw-learnings",
       "source_version": "HEAD",
-      "content_hash": "c873e05dc0add8dee0f1d53be1be314e1b5fb30d0012589c97e0d86f51939da2",
+      "content_hash": "27c7fee97662e2f9e8eaaaa240dd523d7b3ad5d9dff69120784bb7315ae8f3b7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T16:15:22.909Z"
+      "persisted_at": "2026-12-14T12:42:06.324Z"
     },
     "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-learnings-core-in": {
       "item_id": "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-learnings-core-in",
@@ -341001,10 +341011,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-thaw-app-thaw-design-intelligence-thaw-app-thaw-core-invariants.md",
       "title": "Design Intelligence: thaw-app/Thaw Core Invariants",
       "repository": "thaw-app/Thaw",
-      "source_version": "50b2558d",
-      "content_hash": "b36d14438ad4715538900f0534703fce4a35642b95cf82f75714d194f567c025",
+      "source_version": "63897bf6",
+      "content_hash": "08e540ce823396b7812d10a7b3631b4043227374d2a8cb164fc1169900b86f8f",
       "domain_letter": "F",
-      "persisted_at": "2026-11-22T17:35:23.837Z"
+      "persisted_at": "2026-12-14T12:41:51.563Z"
     },
     "rule-9964": {
       "learning_id": "rule-9964",
@@ -341052,9 +341062,9 @@
       "title": "Design Intelligence: thaw-app-thaw-learnings Core Invariants",
       "repository": "thaw-app-thaw-learnings",
       "source_version": "HEAD",
-      "content_hash": "087d186fb1904e1317b3caa68647429edde3afbd982e49e5dedf55b195b2cbd4",
+      "content_hash": "d8a263b395799a7d0a85e59ea9445a1c39ee781408104e2086b172054935ea9a",
       "domain_letter": "F",
-      "persisted_at": "2026-11-22T17:35:38.919Z"
+      "persisted_at": "2026-12-14T12:42:06.042Z"
     },
     "candidate_directive-images-update-cilium-runtime-builder": {
       "item_id": "candidate_directive-images-update-cilium-runtime-builder",
@@ -496359,6 +496369,70 @@
       "content_hash": "4fa09ec6bfa22cb4ca487fd2a22e230ae2bfbaf9b26af2492c114cd763e2010d",
       "domain_letter": "K",
       "persisted_at": "2026-12-14T12:24:00.148Z"
+    },
+    "rule-13991": {
+      "learning_id": "rule-13991",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13991,
+      "title": "3.0.1 fixes for clicks, profiles, Settings pictures and Shortcuts",
+      "source_url": "https://github.com/thaw-app/Thaw",
+      "source_version": "63897bf6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T12:41:50.525Z"
+    },
+    "candidate_directive-3-0-1-fixes-for-clicks-profiles-settings-pictures-and-shortcuts": {
+      "item_id": "candidate_directive-3-0-1-fixes-for-clicks-profiles-settings-pictures-and-shortcuts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IFJK-3-0-1-fixes-for-clicks-profiles-settings-pictures-and-shortcuts.md",
+      "title": "3.0.1 fixes for clicks, profiles, Settings pictures and Shortcuts",
+      "repository": "thaw-app-thaw-learnings",
+      "source_version": "HEAD",
+      "content_hash": "485adf683ff537a7e5c010e6902f5da55db7c066a9c0328bea8e1e36b50c4435",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-14T12:42:05.745Z"
+    },
+    "rule-13992": {
+      "learning_id": "rule-13992",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13992,
+      "title": "bump jsonschema, kiddo, other transitive deps",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "6a4b92dd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T12:41:59.956Z"
+    },
+    "candidate_directive-bump-jsonschema-kiddo-other-transitive-deps": {
+      "item_id": "candidate_directive-bump-jsonschema-kiddo-other-transitive-deps",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IBNM-bump-jsonschema-kiddo-other-transitive-deps.md",
+      "title": "bump jsonschema, kiddo, other transitive deps",
+      "repository": "dathere/qsv",
+      "source_version": "6a4b92dd",
+      "content_hash": "b08cc0304ae41f4355fbc329ca079366ea218fd04a2c996ff7505fd1a8e61109",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T12:42:00.707Z"
+    },
+    "candidate_directive-deps-bump-jsonschema-kiddo-other-transitive-deps": {
+      "item_id": "candidate_directive-deps-bump-jsonschema-kiddo-other-transitive-deps",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IH56-deps-bump-jsonschema-kiddo-other-transitive-deps.md",
+      "title": "deps: bump jsonschema, kiddo, other transitive deps",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "68d06ae528d506d5ca4fdc1c33cf88e2d6beb9254dde19ebdb5ee57fef9255bd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T12:42:07.819Z"
     }
   },
   "ai-builder-brain": {

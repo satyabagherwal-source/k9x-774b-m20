@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T12:25:11.721Z",
+  "last_updated": "2026-12-14T12:42:08.145Z",
   "total_records": 4073,
   "domains": {
     "A": {
@@ -14130,8 +14130,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "990a882420f4dd054bc3334f0041ed71380070f2ff9a09c3f1f47a28e45948c9",
-      "created_at": "2026-12-13T15:36:06.288Z"
+      "content_hash": "6be7e522e2231985649c0db2b0fe0d32b5777835ba7b2bb5f22087e3cc1187b5",
+      "created_at": "2026-12-14T12:42:01.013Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -14199,8 +14199,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "37a09594f438381371f29fd539224e0ff05bceb3137b65c6e8525dfceeb1276d",
-      "created_at": "2026-12-13T15:36:12.441Z"
+      "content_hash": "2a224f18d74df28288f1ccc663ba7c5b49dde3017415aa9c5f8931675eea7813",
+      "created_at": "2026-12-14T12:42:08.145Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -20984,8 +20984,8 @@
       "title": "Research & Knowledge Intelligence: fishaudio/drama-3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-drama-3-research-knowledge-intelligence-fishaudio-drama-3-core-inva.md",
       "repository": "fishaudio/drama-3",
-      "content_hash": "af4a98ad8491b6d313d07a477e8170abade0829954babb88f96d265e78779cdc",
-      "created_at": "2026-12-12T16:31:14.788Z"
+      "content_hash": "d46a563cdec4170a2729d2c4faba96c8ad67672ba4b122af93c29e02b7acab1a",
+      "created_at": "2026-12-14T12:41:44.174Z"
     },
     "domain_intelligence-content-information-intelligence-kcl-lang-kcl-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kcl-lang-kcl-core-invariants",
@@ -21044,8 +21044,8 @@
       "title": "Research & Knowledge Intelligence: hf-fishaudio-drama-3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-drama-3-learnings-research-knowledge-intelligence-hf-fishaudio-dram.md",
       "repository": "hf-fishaudio-drama-3-learnings",
-      "content_hash": "f56f63dea358bc8806e03fbaaf0123f889edda9fe34240074492be05b620bd7e",
-      "created_at": "2026-12-12T16:31:36.609Z"
+      "content_hash": "fac810429f1170e2bdeffd686b287d3bef5ebd9838e0f88abdd2e72139fe484d",
+      "created_at": "2026-12-14T12:42:04.710Z"
     },
     "domain_intelligence-content-information-intelligence-kcl-lang-kcl-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kcl-lang-kcl-learnings-core-invariants",
@@ -41520,8 +41520,8 @@
       "title": "Design Intelligence: thaw-app/Thaw Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-thaw-app-thaw-design-intelligence-thaw-app-thaw-core-invariants.md",
       "repository": "thaw-app/Thaw",
-      "content_hash": "b36d14438ad4715538900f0534703fce4a35642b95cf82f75714d194f567c025",
-      "created_at": "2026-11-22T17:35:23.837Z"
+      "content_hash": "08e540ce823396b7812d10a7b3631b4043227374d2a8cb164fc1169900b86f8f",
+      "created_at": "2026-12-14T12:41:51.563Z"
     },
     "domain_intelligence-design-intelligence-thaw-app-thaw-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-thaw-app-thaw-learnings-core-invariants",
@@ -41529,8 +41529,8 @@
       "title": "Design Intelligence: thaw-app-thaw-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-thaw-app-thaw-learnings-design-intelligence-thaw-app-thaw-learnings-core-invaria.md",
       "repository": "thaw-app-thaw-learnings",
-      "content_hash": "087d186fb1904e1317b3caa68647429edde3afbd982e49e5dedf55b195b2cbd4",
-      "created_at": "2026-11-22T17:35:38.919Z"
+      "content_hash": "d8a263b395799a7d0a85e59ea9445a1c39ee781408104e2086b172054935ea9a",
+      "created_at": "2026-12-14T12:42:06.042Z"
     },
     "domain_intelligence-architecture-intelligence-baarai-artex-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-baarai-artex-core-invariants",

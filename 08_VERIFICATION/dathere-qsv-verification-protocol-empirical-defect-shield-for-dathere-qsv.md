@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "2e30688d",
+  "source_version": "6a4b92dd",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-14T02:00:44.712Z",
+  "timestamp": "2026-12-14T12:42:00.706Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `2e30688d`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-14T02:00:44.712Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `6a4b92dd`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-14T12:42:00.706Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `2e30688d`)
+- **Target Repository**: `dathere/qsv` (Commit: `6a4b92dd`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T02:00:42.684Z  
+> **Harvest Timestamp**: 2026-12-14T12:41:58.672Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4004 stars
+- **Stars / Engagement**: 4009 stars
 
 ---
 
@@ -2290,401 +2290,189 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2e30688d` (2026-12-14)
-**Commit Message**: fix(validate): stream the JSON Schema error report instead of holding it in memory (#5198)
+### Incident Patch 1: `6a4b92dd` (2026-12-14)
+**Commit Message**: deps: bump jsonschema, kiddo, other transitive deps
 
-* fix(validate): stream the JSON Schema error report instead of holding it in memory
-
-validate collected every error message in a Vec<String> and wrote
-<input>.validation-errors.tsv only after the run, so on an error-heavy
-file memory grew with the file (1M all-invalid rows: ~233 MB of
-messages).
-
-Write each invalid row's errors as it is consumed, into a sibling temp
-that is renamed into place where the report used to be written. The
-temp is opened at the first invalid row, so an all-valid run still
-leaves an earlier report untouched, and a run that aborts drops the temp
-and leaves an earlier report intact instead of a partial one. On unix
-the temp is created 0666 & !umask, the mode File::create gave the
-report before (tempfile's own default is 0600).
-
-The RFC 4180 mode's report is unchanged: it only holds ragged rows.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(changelog): stream the validate error report (#5198)
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(validate): keep a replaced error report's mode
-
-File::create truncated an existing .validation-errors.tsv
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `Cargo.lock` (modified, +25/-49)
 ```diff
-@@ -51,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- ### Fixed
+@@ -33,9 +33,9 @@ dependencies = [
  
- - `validate` and `datefmt` no longer hold `rows ÷ jobs` rows in memory at once when `--batch` is left at its default. The automatic batch size is now capped at 50,000 rows, so the batch buffer no longer grows with the file. With `--jobs 1` the old size was the whole file: `validate` on 1M rows peaked at 1.2 GiB instead of 100 MiB, and `datefmt` on an indexed file at 2.5 GiB instead of 143 MiB. Both are also 5–12% faster at low job counts. An explicit `--batch` value is unaffected ([#5197](https://github.com/dathere/qsv/pull/5197)).
-+- `validate` writes its JSON Schema error report (`.validation-errors.tsv`) as rows fail, instead of holding every message in memory until the end. On 1M rows that were all invalid, with a 50,000-row batch, peak memory fell from 388 MiB to 124 MiB and the run was 9–13% faster. Together with the batch-size cap ([#5197](https://github.com/dathere/qsv/pull/5197)), memory on files with many invalid rows no longer grows with the file. The report is written to a temp file and moved into place when the run finishes, so a run that aborts leaves an earlier report as it was. The report's contents are unchanged ([#5198](https://github.com/dathere/qsv/pull/5198)).
- - `--update` and `--updatenow` say "GitHub is rate-limiting self-update checks" when GitHub answers 429, or 403 with an exhausted quota. These responses fell through to the generic "Self-update check failed" message, because `self_update` reports them as `RateLimited`, not as a plain HTTP status ([#5195](https://github.com/dathere/qsv/pull/5195)).
+ [[package]]
+ name = "actix-http"
+-version = "3.22.6"
++version = "3.23.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9a12e00cfd3b41da215e9b16ac1ffcc7c26df8b9e8b184a7d845fcf55dbbb96c"
++checksum = "63cf7d36481470b144b3b8593340dd0dcedaf2c24437b23cacc44625b10cea0a"
+ dependencies = [
+  "actix-codec",
+  "actix-service",
+@@ -128,9 +128,9 @@ dependencies = [
  
- - `sort --numeric`, `dedup --numeric` and `sortcheck --numeric` compare numbers exactly, so they no longer delete rows whose values are distinct. Integers past 2^53, past `u64::MAX` and past `i128::MAX` used to be rounded to `f64`, which made neighbours compare equal; `dedup -N` and `sort -N --unique` then dropped all but one of them. `NaN` now sorts after every number and equal only to itself, where it used to compare equal to every number and let `dedup -N` discard real values. Non-numeric text still sorts first ([#5191](https://github.com/dathere/qsv/pull/5191)).
-```
-
-**File**: `src/cmd/validate.rs` (modified, +102/-11)
-```diff
-@@ -2388,7 +2388,8 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
-     let batch_size = util::optimal_batch_size(&rconfig, args.flag_batch, num_jobs);
-     let mut batch = Vec::with_capacity(batch_size);
-     let mut batch_validation_results: Vec<Option<Vec<FieldError>>> = Vec::with_capacity(batch_size);
--    let mut validation_error_messages: Vec<String> = Vec::with_capacity(50);
-+    // opened at the first invalid row, so an all-valid run leaves an earlier report untouched
-+    let mut error_report: Option<ErrorReport> = None;
-     let mut sarif_results: Option<Vec<SarifResult>> = args.flag_sarif.as_ref().map(|_| Vec::new());
-     let mut sarif_truncated = false;
-     let sarif_max_results = match args.flag_sarif_max_results {
-@@ -2545,15 +2546,11 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
-             // the row number is always the last appended field, regardless of raggedness
-             // safety: row number was appended via itoa, so it is always valid ASCII
-             let row_number_string = simdutf8::basic::from_utf8(&record[record.len() - 1]).unwrap();
--            // there can be multiple validation errors for a single record,
--            // squash them into one String with linebreaks
--            validation_error_messages.push(
--                field_errors
--                    .iter()
--                    .map(|fe| format!("{row_number_string}\t{}\t{}", fe.field, fe.message))
--                    .collect::<Vec<_>>()
--                    .join("\n"),
--            );
-+            let report = match error_report.as_mut() {
-+                Some(report) => report,
-+                None => error_report.insert(ErrorReport::create(&output_base)?),
-+            };
-+            report.write_row(row_number_string, &field_errors)?;
-             if let Some(sarif_results) = sarif_results.as_mut() {
-                 if sarif_results.len() == sarif_max_results {
-                     sarif_truncated = true;
-@@ -2649,7 +2646,9 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
+ [[package]]
+ name = "actix-web"
+-version = "4.23.0"
++version = "4.23.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8e3cb50e0ba178f59687dff34204b4bd3b403c590e76081ea209ccd37c245409"
++checksum = "e71d86e045041f0a23fd623ae4b370d05b41bbf4aa8ded07d5bf758a067bd600"
+ dependencies = [
+  "actix-codec",
+  "actix-http",
+@@ -818,9 +818,9 @@ dependencies = [
  
-         let input_path = output_base;
+ [[package]]
+ name = "autocfg"
+-version = "1.5.1"
++version = "1.5.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
++checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
  
--        write_error_report(&input_path, validation_error_messages)?;
-+        if let Some(report) = error_report {
-+            report.install()?;
-+        }
+ [[package]]
+ name = "avro-schema"
+@@ -2997,21 +2997,6 @@ version = "0.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "7b93a4238a98f7f34ff4462543eae8587175d7cf24879dd9bfb1b90c3670033e"
  
-         let valid_suffix = args.flag_valid.unwrap_or_else(|| "valid".to_string());
-         let invalid_suffix = args.flag_invalid.unwrap_or_else(|| "invalid".to_string());
-@@ -3439,6 +3438,98 @@ fn split_invalid_records(
-     Ok(())
- }
+-[[package]]
+-name = "generator"
+-version = "0.8.11"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1be81b31c9ce4caf7f3178eeb90662bb1864d3ad363ec6bdada3201adff19c37"
+-dependencies = [
+- "cc",
+- "cfg-if",
+- "libc",
+- "log",
+- "rustversion",
+- "windows-link 0.2.1",
+- "windows-result 0.4.1",
+-]
+-
+ [[package]]
+ name = "generic-array"
+ version = "0.14.7"
+@@ -3545,12 +3530,6 @@ dependencies = [
+  "uuid",
+ ]
  
-+/// The `.validation-errors.tsv` report of a JSON Schema run, streamed to a sibling temp as rows
-+/// fail and renamed into place by `install` once the run gets that far. Its messages are never
-+/// all held in memory, and a run that aborts leaves an earlier report as it was rather than a
-+/// partial one: the temp is removed when this is dropped uninstalled.
-+struct ErrorReport {
-+    wtr:  BufWriter<tempfile::NamedTempFile>,
-+    dest: PathBuf,
-+}
-+
-+impl ErrorReport {
-+    fn create(output_base: &str) -> CliResult<Self> {
-+        let mut dest = PathBuf::from(format!("{output_base}.validation-errors.tsv"));
-+        // File::create wrote through a symlinked report; replace its target, not the link
-+        if std::fs::symlink_metadata(&dest).is_ok_and(|m| m.file_type().is_symlink()) {
-+            dest = match std::fs::canonicalize(&dest) {
-+                Ok(target) => target,
-+                // dangling: File::create would have created the target
-+                Err(_) => {
-+                    let target = std::fs::read_link(&dest)?;
-+                    dest.parent().unwrap_or_else(|| Path::new("")).join(target)
-+                },
-+            };
-+        }
-+        // File::create refused a report it couldn't write (e.g. read-only); so must we, rather
-+        // than rename over it. Opening for write without truncating leaves its contents alone.
-+        if let Err(e) = std::fs::OpenOptions::new().write(true).open(&dest)
-+            && e.kind() != std::io::ErrorKind::NotFound
-+        {
-+            return Err(e.into());
-+        }
-+        let dir = dest
-+            .parent()
-+            .filter(|p| !p.as_os_str().is_empty())
-+            .unwrap_or_else(|| Path::new("."));
-+        let mut builder = tempfile::Builder::new();
-+        builder.prefix(".qsv-validate-errors-");
-+        // Give the report the mode File::create used to: a new one gets 0666 & !umask
-+        // (tempfile's own default is 0600), and one being replaced keeps its own mode, which
-+        // truncating it in place used to keep. The temp is created at that mode, so the data it
-+        // holds is never readable more widely than the report it replaces.
-+        #[cfg(unix)]
-+        let existing_mode = {
-+            use std::os::unix::fs::{MetadataExt, PermissionsExt};
-+            let existing_mode = std::fs::metadata(&dest).ok().map(|m| m.mode() & 0o7777);
-+            builder.permissions(std::f
-```
-
-**File**: `tests/test_validate.rs` (modified, +184/-0)
-```diff
-@@ -1470,6 +1470,190 @@ fn validate_adur_public_toilets_dataset_with_json_schema() {
-     assert_eq!(adur_errors(), validation_error_output);
- }
+-[[package]]
+-name = "humantime"
+-version = "2.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "15cdd26707701c53297e2fa6afb323d55fbc1d0810c3aec078ae3ef0424c3c15"
+-
+ [[package]]
+ name = "hybrid-array"
+ version = "0.4.16"
+@@ -4217,9 +4196,9 @@ dependencies = [
  
-+const STREAMED_REPORT_SCHEMA: &str = r#"{
-+    "$schema": "https://json-schema.org/draft/2020-12/schema",
-+    "type": "object",
-+    "properties": {
-+        "n": {"type": "integer", "maximum": 5},
-+        "s": {"type": "string", "maxLength": 2}
-+    }
-+}"#;
-+
-+// no temp from the streamed error report may be left beside the CSV
-+fn assert_no_error_report_temp(wrk: &Workdir) {
-+    let strays: Vec<_> = std::fs::read_dir(wrk.path("."))
-+        .unwrap()
-+        .filter_map(|e| e.ok())
-+        .filter(|e| {
-+            e.file_name()
-+                .to_string_lossy()
-+                .starts_with(".qsv-validate-errors-")
-+        })
-+        .collect();
-+    assert!(strays.is_empty(), "stray temp files: {strays:?}");
-+}
-+
-+// the error report is written as rows fail, across batches (--batch 1 --jobs 2 splits these
-+// 10 rows into two batches of 5), in row order, one line per error
-+#[test]
-+fn validate_error_report_streamed_across_batches() {
-+    let wrk = Workdir::new("validate_error_report_streamed_across_batches");
-+    wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
-+    wrk.create_from_string(
-+        "data.csv",
-+        "n,s\n1,a\n9,b\n3,c\n4,dddd\n5,e\n1,f\n8,ggg\n2,h\n3,i\n4,j\n",
-+    );
-+
-+    let mut cmd = wrk.command("validate");
-+    cmd.args(["data.csv", "schema.json", "--batch", "1", "--jobs", "2"]);
-+    wrk.assert_err(&mut cmd);
-+
-+    let report: String = wrk.from_str(&wrk.path("data.csv.validation-errors.tsv"));
-+    assert_eq!(
-+        report,
-+        "row_number\tfield\terror\n2\tn\t9 is greater than the maximum of 5\n4\ts\t\"dddd\" is \
-+         longer than 2 characters\n7\tn\t8 is greater than the maximum of 5\n7\ts\t\"ggg\" is \
-+         longer than 2 characters\n"
-+    );
-+    assert_no_error_report_temp(&wrk);
-+}
-+
-+// an all-valid run writes no report, so one left by an earlier run stays as it was
-+#[test]
-+fn validate_all_valid_run_keeps_earlier_error_report() {
-+    let wrk = Workdir::new("validate_all_valid_run_keeps_earlier_error_report");
-+    wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
-+    wrk.create_from_string("data.csv", "n,s\n1,a\n2,b\n3,c\n");
-+    wrk.create_from_string("data.csv.validation-errors.tsv", "earlier report\n");
-+
-+    let mut cmd = wrk.command("validate");
-+    cmd.args(["data.csv", "schema.json"]);
-+    wrk.assert_success(&mut cmd);
-+
-+    let report: String = wrk.from_str(&wrk.path("data.csv.validation-errors.tsv"));
-+    assert_eq!(report, "earlier report\n");
-+    assert_no_error_report_temp(&wrk);
-+}
-+
-+// a run that aborts after an invalid row has already been reported (row 2, in the first
-+// batch; the ragged row 8 fails the reader in the second) leaves the earlier report intact,
-+// not a partial one, and no temp behind
-+#[test]
-+fn validate_read_error_keeps_earlier_error_report() {
-+    let wrk = Workdir::new("validate_read_error_keeps_earlier_error_report");
-+    wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
-+    wrk.create_from_string(
-+        "data.csv",
-+        "n,s\n1,a\n9,b\n3,c\n4,d\n5,e\n1,f\n2,g\n1,h,extra\n3,i\n4,j\n",
-+    );
-+    wrk.create_from_string("data.csv.validation-errors.tsv", "earlier report\n");
-+
-+    let mut cmd = wrk.command("validate");
-+    cmd.args(["data.csv", "schema.json", "--batch", "1", "--jobs", "2"]);
-+    let stderr = wrk.stderr_on_error(&mut cmd);
-+    assert!(stderr.contains("Error reading row"), "stderr: {stderr}");
-+
-+    let report: String = wrk.from_str(&wrk.path("data.csv.validation-errors.tsv"));
-+    assert_eq!(report, "earlier report\n");
-+    assert_no_error_report_temp(&wrk);
-+}
-+
-+// a report being replaced keeps the mode it had - restricted (0600) or wider than the umask
-+// allows a new file (0666) - as it did when it was truncated in place
-+#[cfg(unix)]
-+#[test]
-+fn validate_replaced_error_report_keeps_its_mode() {
-+    use std::os::unix::fs::PermissionsExt;
-+
-+    for mode in [0o600, 0o666] {
-+        let wrk = Workdir::new("validate_replaced_error_report_keeps_its_mode");
-+        wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
-+        wrk.create_from_string("data.csv", "n,s\n1,a\n9,b\n");
-+        let report_path = wrk.path("data.csv.validation-errors.tsv");
-+        wrk.create_from_string("data.csv.validation-errors.tsv", "earlier report\n");
-+        std::fs::set_permissions(&report_path, std::fs::Permissions::from_mode(mode)).unwrap();
-+
-+        let mut cmd = wrk.command("validate");
-+        cmd.args(["data.csv", "schema.json"]);
-+        wrk.assert_err(&mut cmd);
-+
-+        let report: String = wrk.from_str(&report_path);
-+        assert_eq!(
-+            report,
-+            "row_number\tfield\terror\n2\tn\t9 is greater than the maximum of 5\n"
-+        );
-+        let got = std::fs::metadata(&report_path)
-+            .unwrap()
-+            .permissions()
-+
-```
-
----
-
-### Incident Patch 2: `f73a51f0` (2026-12-14)
-**Commit Message**: fix(validate,datefmt): cap the automatic batch size at 50,000 rows (#5197)
-
-* fix(validate,datefmt): cap the automatic batch size at 50,000 rows
-
-When --batch was left at its default, optimal_batch_size split the
-rows evenly across the jobs, so a batch - which is held in memory
-whole - grew with the file: with --jobs 1 it was the entire file.
-
-Cap the even split at DEFAULT_BATCH_SIZE. The sizing arithmetic moves
-into a pure batch_size_for_rows so it can be unit-tested without the
-process-wide ROW_COUNT. --batch 0 still loads every row in one batch.
-
-Release qsvlite, 1M-row NYC 311 sample (peak RSS, wall):
-  validate -j 1           1241 -> 100 MiB, 1458 -> 1276 ms
-  validate -j 4            436 -> 101 MiB,  898 ->  849 ms
-  validate -j 16           125 -> 104 MiB,  767 ->  768 ms
-  datefmt -j 1 (indexed)  2589 -> 143 MiB, 2593 -> 2287 ms
-  datefmt -j 16 (indexed)  208 -> 170 MiB, 1288 -> 1288 ms
-At the default -j 16, validate on a 4M-row file used 440 MiB vs
-104 MiB with a 50,000-row batch, so memory grew with the file.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(changelog): cap the automatic validate/datefmt batch size (#5197)
-
-Co-Authored-By: Claude Opus 5.5 <[REDA
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -50,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ [[package]]
+ name = "jsonschema"
+-version = "0.66.0"
++version = "0.66.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1b57785680d0f569e72def6e0580e49621fa807274aaf2286e251704c882d5b3"
++checksum = "4c61a58bdc092eb91bc2b8753f82109b0a317b892cc74da6e56141375da9326b"
+ dependencies = [
+  "ahash",
+  "bytecount",
+@@ -4248,9 +4227,9 @@ dependencies = [
  
- ### Fixed
+ [[package]]
+ name = "jsonschema-graph"
+-version = "0.66.0"
++version = "0.66.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ed747ab4744d881ecbcdcca192ec788eab249e8a2fadce2aa7c1aaef7e9cc712"
++checksum = "ad5e5b98294f58c524d65562fed8c6d50c6326f4d85bccebe2407e96a004a393"
+ dependencies = [
+  "ahash",
+  "jsonschema-value",
+@@ -4260,18 +4239,18 @@ dependencies = [
  
-+- `validate` and `datefmt` no longer hold `rows ÷ jobs` rows in memory at once when `--batch` is left at its default. The automatic batch size is now capped at 50,000 rows, so the batch buffer no longer grows with the file. With `--jobs 1` the old size was the whole file: `validate` on 1M rows peaked at 1.2 GiB instead of 100 MiB, and `datefmt` on an indexed file at 2.5 GiB instead of 143 MiB. Both are also 5–12% faster at low job counts. An explicit `--batch` value is unaffected ([#5197](https://github.com/dathere/qsv/pull/5197)).
- - `--update` and `--updatenow` say "GitHub is rate-limiting self-update checks" when GitHub answers 429, or 403 with an exhausted quota. These responses fell through to the generic "Self-update check failed" message, because `self_update` reports them as `RateLimited`, not as a plain HTTP status ([#5195](https://github.com/dathere/qsv/pull/5195)).
+ [[package]]
+ name = "jsonschema-regex"
+-version = "0.66.0"
++version = "0.66.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "04286cb54546e126e4faada8d582643c2e77e7ca201f8f9c058629c3edecadbc"
++checksum = "f85528c391db0b0197f06b8ebae6e75896619651f94af94d0328488bbda0cad5"
+ dependencies = [
+  "regex-syntax",
+ ]
  
- - `sort --numeric`, `dedup --numeric` and `sortcheck --numeric` compare numbers exactly, so they no longer delete rows whose values are distinct. Integers past 2^53, past `u64::MAX` and past `i128::MAX` used to be rounded to `f64`, which made neighbours compare equal; `dedup -N` and `sort -N --unique` then dropped all but one of them. `NaN` now sorts after every number and equal only to itself, where it used to compare equal to every number and let `dedup -N` discard real values. Non-numeric text still sorts first ([#5191](https://github.com/dathere/qsv/pull/5191)).
-```
-
-**File**: `src/util/json_out.rs` (modified, +14/-15)
-```diff
-@@ -371,11 +371,7 @@ pub fn csv_to_json_array_writer<W: Write>(
+ [[package]]
+ name = "jsonschema-value"
+-version = "0.66.0"
++version = "0.66.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "192e8a8cf9df479487b77fb470128c7191403130d5eee90981e96181d86e46d6"
++checksum = "2a339befdd8d68a7f4c4d0a68cd31daf31808a292395a9a48d193c7cd02fa066"
+ dependencies = [
+  "ahash",
+  "bytecount",
+@@ -4294,17 +4273,15 @@ dependencies = [
  
- /// get the optimal batch size
- /// if CSV is not indexed and `ROW_COUNT` is not set, return `DEFAULT_BATCH_SIZE`
--/// if `batch_size` is 0, return the number of rows in the CSV, effectively disabling batching
--/// if `batch_size` is 1, force `batch_size` to be set to "`optimal_size`", even though
--/// its not recommended (number of rows is too small for parallel processing)
--/// if `batch_size` is equal to `DEFAULT_BATCH_SIZE`, return the `optimal_size`
--/// failing everything above, return the requested `batch_size`
-+/// otherwise see `batch_size_for_rows`
- #[inline]
- pub fn optimal_batch_size(rconfig: &Config, batch_size: usize, num_jobs: usize) -> usize {
-     if batch_size > 1 && batch_size < DEFAULT_BATCH_SIZE {
-@@ -395,21 +391,24 @@ pub fn optimal_batch_size(rconfig: &Config, batch_size: usize, num_jobs: usize)
-         },
-     };
+ [[package]]
+ name = "kiddo"
+-version = "6.3.2"
++version = "6.4.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "302df6ce3cc13782b6ea7171686366e712f0e22325086c6742ff9fba80e0c3a4"
++checksum = "101fe83f7284d792f94d14f19b172a8b458839d6ae662d18dfa785238d620920"
+ dependencies = [
+  "aligned-vec",
+  "array-init",
+  "az",
+  "bytecheck",
+- "cmov",
+  "fixed",
+- "generator",
+  "nonmax",
+  "num-traits",
+  "ptr_meta",
+@@ -5379,9 +5356,9 @@ dependencies = [
  
-+    batch_size_for_rows(num_rows, batch_size, num_jobs)
-+}
-+
-+/// the batch size for a CSV of `num_rows` rows
-+/// if `batch_size` is 0, return `num_rows`, effectively disabling batching
-+/// if `batch_size` is 1, or `DEFAULT_BATCH_SIZE` for a CSV with more rows than that,
-+/// split the rows evenly across the jobs, but never beyond `DEFAULT_BATCH_SIZE`
-+/// failing everything above, return the requested `batch_size`
-+#[inline]
-+pub fn batch_size_for_rows(num_rows: usize, batch_size: usize, num_jobs: usize) -> usize {
-     if batch_size == 0 {
--        // disable batching, handle all rows in one batch
-         num_rows
-     } else if (num_rows > DEFAULT_BATCH_SIZE && (batch_size == DEFAULT_BATCH_SIZE))
-         || batch_size == 1
-     {
--        // the optimal batch size is the number of rows divided by the number of jobs
--        if num_rows.is_multiple_of(num_jobs) {
--            // there is no remainder as num_rows is divisible by num_jobs
--            num_rows / num_jobs
--        } else {
--            // there is a remainder, we add 1 to the batch size
--            // this is to ensure that all rows are processed
--            (num_rows / num_jobs) + 1
--        }
-+        // A batch is held in memory whole, so an uncapped share grows with the file:
-+        // with --jobs 1 it is the entire file. Larger batches don't run any faster.
-+        num_rows.div_ceil(num_jobs).min(DEFAULT_BATCH_SIZE)
-     } else {
-         batch_size
-     }
-```
-
-**File**: `src/util/tests.rs` (modified, +34/-0)
-```diff
-@@ -1300,3 +1300,37 @@ fn load_valid_pschema_honors_freshness() {
-     assert!(!super::pschema_is_current(&input, &schema_file));
-     assert!(super::load_valid_pschema(&input).unwrap().is_none());
- }
-+
-+// a batch is held in memory whole, so the automatic size must not grow with the file:
-+// with --jobs 1 it used to be the entire file
-+#[test]
-+fn batch_size_for_rows_is_capped() {
-+    use super::{DEFAULT_BATCH_SIZE, batch_size_for_rows};
-+    assert_eq!(
-+        batch_size_for_rows(1_000_000, DEFAULT_BATCH_SIZE, 1),
-+        DEFAULT_BATCH_SIZE
-+    );
-+    assert_eq!(
-+        batch_size_for_rows(4_000_000, DEFAULT_BATCH_SIZE, 16),
-+        DEFAULT_BATCH_SIZE
-+    );
-+    // an even split below the cap is kept, rounded up so no row is left over
-+    assert_eq!(batch_size_for_rows(100_001, DEFAULT_BATCH_SIZE, 4), 25_001);
-+    // --batch 1 forces the split even for a small CSV
-+    assert_eq!(batch_size_for_rows(100, 1, 16), 7);
-+    assert_eq!(batch_size_for_rows(1_000_000, 1, 1), DEFAULT_BATCH_SIZE);
-+}
-+
-+#[test]
-+fn batch_size_for_rows_explicit_sizes() {
-+    use super::{DEFAULT_BATCH_SIZE, batch_size_for_rows};
-+    // --batch 0 still loads every row in one batch
-+    assert_eq!(batch_size_for_rows(1_000_000, 0, 1), 1_000_000);
-+    // an explicit size above the default is honoured
-+    assert_eq!(batch_size_for_rows(1_000_000, 200_000, 1), 200_000);
-+    // the default on a CSV no larger than it is left alone
-+    assert_eq!(
-+        batch_size_for_rows(50_000, DEFAULT_BATCH_SIZE, 16),
-+        DEFAULT_BATCH_SIZE
-+    );
-+}
+ [[package]]
+ name = "object_store"
+-version = "0.14.2"
++version = "0.14.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f1796bc93603f78c5760a69f2d58badc9618d22adade0a95385bb2adbae4eb94"
++checksum = "051c2a7c924939feca727590c50b06d1dbe6cd3842f017c5229980cfabbf9c89"
+ dependencies = [
+  "async-trait",
+  "aws-lc-rs",
+@@ -5396,14 +5373,13 @@ dependencies = [
+  "http 1.6.0",
+  "http-body-util",
+  "httparse",
+- "humantime",
+  "hyper",
+  "itertools 0.15.0",
+  "md-5 0.11.0",
+- "nix 0.31.4",
+- "parking_lot 0.12.5",
++ "nix 0.32.0",
++ "parking_lot 0.13.0",
+  "percent-encoding",
+- "quick-xml 0.41.0",
++ "quick-xml 0.42.0",
+  "rand 0.10.5",
+  "reqwest",
+  "rustls-pki-types",
+@@ -5417,7 +5393,7 @@ dependencies = [
+  "walkdir",
+  "wasm-bindgen-futures",
+  "web-time",
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+@@ -7200,7 +7176,6 @@ checksum = "e660451e55124f798a69a5af3f49ccfbef
 ```
 
 #### Recent Merged Pull Requests:
@@ -2713,31 +2501,87 @@ Co-Authored-By: Claude Opus 5.5 <[REDA
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. validate): stream the JSON Schema error report instead of holding it in memory
+## X. deps: bump jsonschema, kiddo, other transitive deps
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2e30688d`: validate): stream the JSON Schema error report instead of holding it in memory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6a4b92dd`: deps: bump jsonschema, kiddo, other transitive deps. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `validate` writes its JSON Schema error report (`.validation-errors.tsv`) as rows fail, instead of holding every message in memory until the end. On 1M rows that were all invalid, with a 50,000-row batch, peak memory fell from 388 MiB to 124 MiB and the run was 9–13% faster. Together with the batch-size cap ([#5197](https://github.com/dathere/qsv/pull/5197)), memory on files with many invalid rows no longer grows with the file. The report is written to a temp file and moved into place when the run finishes, so a run that aborts leaves an earlier report as it was. The report's contents are unchanged ([#5198](https://github.com/dathere/qsv/pull/5198)).
+version = "3.23.0"
+checksum = "63cf7d36481470b144b3b8593340dd0dcedaf2c24437b23cacc44625b10cea0a"
+version = "4.23.1"
+checksum = "e71d86e045041f0a23fd623ae4b370d05b41bbf4aa8ded07d5bf758a067bd600"
+version = "1.5.2"
+checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
+version = "0.66.1"
+checksum = "4c61a58bdc092eb91bc2b8753f82109b0a317b892cc74da6e56141375da9326b"
+version = "0.66.1"
+checksum = "ad5e5b98294f58c524d65562fed8c6d50c6326f4d85bccebe2407e96a004a393"
+version = "0.66.1"
+checksum = "f85528c391db0b0197f06b8ebae6e75896619651f94af94d0328488bbda0cad5"
+version = "0.66.1"
+checksum = "2a339befdd8d68a7f4c4d0a68cd31daf31808a292395a9a48d193c7cd02fa066"
+version = "6.4.0"
+checksum = "101fe83f7284d792f94d14f19b172a8b458839d6ae662d18dfa785238d620920"
+version = "0.14.3"
+checksum = "051c2a7c924939feca727590c50b06d1dbe6cd3842f017c5229980cfabbf9c89"
+ "nix 0.32.0",
+ "parking_lot 0.13.0",
+ "quick-xml 0.42.0",
+ "windows-sys 0.101.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version = "3.22.6"
+checksum = "9a12e00cfd3b41da215e9b16ac1ffcc7c26df8b9e8b184a7d845fcf55dbbb96c"
+version = "4.23.0"
+checksum = "8e3cb50e0ba178f59687dff34204b4bd3b403c590e76081ea209ccd37c245409"
+version = "1.5.1"
+checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+[[package]]
+name = "generator"
+version = "0.8.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1be81b31c9ce4caf7f3178eeb90662bb1864d3ad363ec6bdada3201adff19c37"
+dependencies = [
+ "cc",
+ "cfg-if",
+ "libc",
+ "log",
+ "rustversion",
+ "windows-link 0.2.1",
+ "windows-result 0.4.1",
+]
+
+[[package]]
+name = "humantime"
+version = "2.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "15cdd26707701c53297e2fa6afb323d55fbc1d0810c3aec078ae3ef0424c3c15"
+
+version = "0.66.0"
+checksum = "1b57785680d0f569e72def6e0580e49621fa807274aaf2286e251704c882d5b3"
+version = "0.66.0"
+checksum = "ed747ab4744d881ecbcdcca192ec788eab249e8a2fadce2aa7c1aaef7e9cc712"
+version = "0.66.0"
+checksum = "04286cb54546e126e4faada8d582643c2e77e7ca201f8f9c058629c3edecadbc"
+version = "0.66.0"
+checksum = "192e8a8cf9df479487b77fb470128c7191403130d5eee90981e96181d86e46d6"
+version = "6.3.2"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2e30688d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6a4b92dd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

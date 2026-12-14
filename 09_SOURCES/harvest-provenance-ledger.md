@@ -18928,3 +18928,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-a093821f` | `project://google-tcmalloc` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/google-tcmalloc-learnings.md` | 2026-12-14T12:23:06.224Z |
 | `learn-dom-h-6fa3578e` | `project://hf-liquidai-lfm2.5-24b-a2b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-learnings.md` | 2026-12-14T12:23:57.635Z |
 | `learn-dom-d-8bd893a5` | `project://meshtastic-meshtastic-android` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md` | 2026-12-14T12:25:04.807Z |
+| `learn-huggingface-fishaudio-drama-3` | `https://huggingface.co/fishaudio/drama-3` | `hf-fishaud` | Multi-dimensional audit evidence | 2026-12-14T12:41:43.831Z |
+| `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `63897bf6` | Multi-dimensional audit evidence | 2026-12-14T12:41:50.896Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `6a4b92dd` | Multi-dimensional audit evidence | 2026-12-14T12:42:00.364Z |

@@ -4,24 +4,24 @@
 {
   "source_repository": "thaw-app/Thaw",
   "source_url": "https://github.com/thaw-app/Thaw",
-  "source_version": "50b2558d",
+  "source_version": "63897bf6",
   "license": "GPL-3.0",
-  "timestamp": "2026-11-22T17:35:23.644Z",
+  "timestamp": "2026-12-14T12:41:51.246Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-thaw-app-thaw",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [thaw-app/Thaw](https://github.com/thaw-app/Thaw) (Revision: `50b2558d`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-11-22T17:35:23.644Z`  
+> **Provenance**: Harvested from [thaw-app/Thaw](https://github.com/thaw-app/Thaw) (Revision: `63897bf6`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-14T12:41:51.246Z`  
 > **Learning ID**: `learn-github-thaw-app-thaw`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from thaw-app/Thaw:
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/thaw-app-thaw-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/thaw-app/Thaw](https://github.com/thaw-app/Thaw))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-22T17:35:22.220Z  
+> **Harvest Timestamp**: 2026-12-14T12:41:49.169Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `thaw-app/Thaw`
-- **Description**: The open source menu bar manager
+- **Description**: The open source menu bar manager. Home of Thaw and Punkto
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12869 stars
+- **Stars / Engagement**: 13196 stars
 
 ---
 
@@ -107,6 +107,119 @@ extension AppState {
             return
         }
         NSApp.setActivationPolicy(Self.storedShowDockIconWithSettings ? .regular : .accessory)
+    }
+}
+
+```
+
+### Core Architecture Module: `Thaw/App/AppState+ItemManager+Live.swift`
+```
+//
+//  AppState+ItemManager+Live.swift
+//  Project: Thaw
+//
+//  Copyright (Thaw) © 2026 Toni Förster
+//  Licensed under the GNU GPLv3
+
+extension AppState {
+    /// The host's calls into status items, event taps, captures and Native hiding,
+    /// which only do something against a live menu bar.
+    func addLiveCalls(to host: inout MenuBarItemManager.Host) {
+        host.restartApp = { [weak self] in self?.restartSelf() }
+        host.pauseInput = { [weak self] in self?.hidEventManager.stopAll() }
+        host.resumeInput = { [weak self] in self?.hidEventManager.startAll() }
+        host.refreshItemBoundsLookup = { [weak self] in self?.hidEventManager.refreshMenuBarItemBoundsLookup() }
+        host.refreshImagesAfterReorder = { [weak self] in await self?.imageCache.refreshAfterReorder() }
+        host.recaptureImagesIfWarranted = { [weak self] in
+            await self?.imageCache.recaptureIfWarranted(sections: MenuBarSection.Name.allCases)
+        }
+        host.controlItemWindowNumber = { [weak self] name in
+            self?.menuBarManager.controlItem(withName: name)?.window?.windowNumber
+        }
+        host.markControlItemSeated = { [weak self] name in self?.menuBarManager.controlItem(withName: name)?.markSeated() }
+        host.republishControlItemIfUnseated = { [weak self] name in
+            guard let controlItem = self?.menuBarManager.controlItem(withName: name),
+                  case .republish = controlItem.republishIfUnseated()
+            else { return false }
+            return true
+        }
+        host.requestAgentPositionRefresh = { [weak self] in
+            self?.menuBarManager.requestMenuBarAgentPositionRefresh() ?? false
+        }
+        host.noteRevealStarting = { [weak self] alreadyRevealed in
+            guard let menuBarManager = self?.menuBarManager else { return }
+            menuBarManager.nativeAppHidingExperiment.noteRevealStarting(
+                hiddenBundleIDs: menuBarManager.nativeHiddenBundleIDs,
+                alreadyRevealed: alreadyRevealed
+            )
+        }
+        // Only a profile other than the one in place is applied, so drags made since survive. An
+        // apply already running waits on the settle's own task, so awaiting that one would deadlock.
+        host.settleActiveProfile = { [weak self] reason in
+            guard let profiles = self?.profileManager else { return }
+            switch ProfileSettleReapply.Record().settle(
+                activeProfileID: profiles.activeProfileID,
+                pendingApplyProfileID: profiles.pendingApplyProfileID
+            ) {
+            case .reapply:
+                MenuBarItemManager.diagLog.info("\(reason): applying active display profile after settling")
+                profiles.reapplyActiveProfile()
+                await profiles.layoutTask?.value
+            case .leavePendingApply, .keep:
+                break
+            }
+        }
+    }
+
+    func setUpItemManager() async {
+        installItemManagerHost()
+        await itemManager.performSetup(with: self)
+        PartnerItemsNotifier.shared.start(watching: self)
+    }
+}
+
+```
+
+### Core Architecture Module: `Thaw/App/AppState+ItemManager.swift`
+```
+//
+//  AppState+ItemManager.swift
+//  Project: Thaw
+//
+//  Copyright (Thaw) © 2026 Toni Förster
+//  Licensed under the GNU GPLv3
+
+extension AppState {
+    /// The calls that act on the live menu bar are filled in by addLiveCalls(to:).
+    func makeItemManagerHost() -> MenuBarItemManager.Host {
+        var host = MenuBarItemManager.Host(
+            sectionController: { [weak self] in self?.menuBarManager.sectionController },
+            isUserDraggingItem: { [weak self] in self?.isDraggingMenuBarItem ?? false },
+            ownsWindow: { [weak self] windowID in
+                guard let self else { return false }
+                return spacerManager.ownsWindowID(windowID) || groupFolders.ownsWindowID(windowID)
+            },
+            noteManualSectionChange: { [weak self] in
+                self?.layoutFeedback.post(LayoutBarFeedbackCenter.manualSectionChange())
+            },
+            itemsRenderingBlank: { [weak self] items, displayID in
+                await self?.imageCache.itemsRenderingBlank(among: items, displayID: displayID) ?? []
+            },
+            setSection: { [weak self] section, items in self?.menuBarManager.setSection(section, items: items) },
+            isNativeHidingActive: { [weak self] in self?.menuBarManager.nativeAppHidingExperiment.isActive == true },
+            nativeHiddenBundleIDs: { [weak self] in self?.menuBarManager.nativeHiddenBundleIDs ?? [] },
+            appsSwitchedOnForReveal: { [weak self] in
+                self?.menuBarManager.nativeAppHidingExperiment.switchedOnForReveal ?? []
+            },
+            groupSet: { [weak self] in self?.itemGroupManager.groupSet ?? .empty }
+        )
+        addLiveCalls(to: &host)
+        return host
+    }
+
+    /// Apart from setup, so the connection can be made without starting the manager.
+    func installItemManagerHost() {
+        itemManager.host = makeItemManagerHost()
     }
 }
 
@@ -281,10 +394,6 @@ final class AppState {
     /// profiles, and reach the section and zen toggles without the menu.
     let swapBarManager = SwapBarManager()
 
-    /// The panel Thaw's own icon raises in place of its status menu. Nothing
-    /// is constructed until the first press with it on.
-    let controlItemPanel = ControlItemPanelController()
-
     /// Reads the camera and microphone for Zen Mode, using only public CoreAudio and CoreMediaIO state.
     let recordingWatchManager = RecordingWatchManager()
 
@@ -372,7 +481,8 @@ final class AppState {
 
         diagLog.debug("bootstrap: starting AppState setup sequence")
 
-        // Choos
+        // Choose helper capture routing once, before any subsystem captures a frame.
+        ScreenCapture.routesThroughCaptureService = Defaults.bool(forKey: .captureViaXPCService) && !CapturePeerSigning.en
 ```
 
 ### Core Architecture Module: `Thaw/App/ControlStatePublisher.swift`
@@ -779,6 +889,69 @@ final class AppNavigationState {
 
 ```
 
+### Core Architecture Module: `Thaw/Input/Events/HIDEventManager+GuardState.swift`
+```
+//
+//  HIDEventManager+GuardState.swift
+//  Project: Thaw
+//
+//  Copyright (Thaw) © 2026 Toni Förster
+//  Licensed under the GNU GPLv3
+//
+
+extension HIDEventManager {
+    /// Tracks the state of the swallow/disarm lifecycle for the click guard tap.
+    nonisolated enum GuardMouseUpState {
+        /// No mouse-down has been swallowed; guard tap is idle between clicks.
+        case idle
+        /// A mouse-down was swallowed; swallow the matching mouse-up but keep
+        /// the guard armed afterward (double-click window still open).
+        case swallowing
+        /// A mouse-down was swallowed and teardown is pending; swallow the
+        /// matching mouse-up then fully disarm the guard.
+        case swallowingThenDisarm
+    }
+
+    /// The input driving a GuardMouseUpState transition.
+    nonisolated enum GuardMouseUpSignal {
+        /// A leftMouseUp arrived while the guard tap was armed.
+        case mouseUp
+        /// A leftMouseDown landed in the guard region and should be
+        /// swallowed while keeping the guard armed for the following
+        /// mouse-up.
+        case swallow
+        /// A leftMouseDown landed in the guard region and completed an
+        /// action (double-click reveal, option-click toggle) that also
+        /// requires disarming the guard once the matching mouse-up is
+        /// swallowed.
+        case swallowThenDisarm
+        /// The guard's deadline expired, or the guard is being torn down,
+        /// while a mouse button may still be held; disarming must be
+        /// deferred until the pending mouse-up is swallowed.
+        case disarmRequested
+    }
+
+    /// Next GuardMouseUpState for the guard tap. Pure, so the swallow/disarm
+    /// contract is testable without a live CGEventTap.
+    static nonisolated func nextGuardState(
+        from current: GuardMouseUpState,
+        given signal: GuardMouseUpSignal
+    ) -> GuardMouseUpState {
+        switch signal {
+        case .mouseUp:
+            return .idle
+        case .swallow:
+            return .swallowing
+        case .swallowThenDisarm:
+            return .swallowingThenDisarm
+        case .disarmRequested:
+            return current == .idle ? .idle : .swallowingThenDisarm
+        }
+    }
+}
+
+```
+
 ### Core Architecture Module: `Thaw/Input/Events/HIDEventManager+Lifecycle.swift`
 ```
 //
@@ -932,315 +1105,6 @@ extension HIDEventManager {
 
 ```
 
-### Core Architecture Module: `Thaw/Input/Events/NotificationCenterInputState.swift`
-```
-//
-//  NotificationCenterInputState.swift
-//  Project: Thaw
-//
-//  Copyright (Thaw) © 2026 Toni Förster
-//  Licensed under the GNU GPLv3
-
-import CoreGraphics
-
-/// Balances only the physical events claimed by the Notification Center bridge.
-nonisolated struct NotificationCenterInputState {
-    enum KeyDisposition: Equatable {
-        case passThrough
-        case consume
-        case activate
-    }
-
-    private var heldKeys = Set<CGKeyCode>()
-    private var clockPress: (point: CGPoint, bounds: CGRect, cancelled: Bool)?
-
-    var hasClockPress: Bool {
-        clockPress != nil
-    }
-
-    var hasHeldKeys: Bool {
-        !heldKeys.isEmpty
-    }
-
-    mutating func key(
-        type: CGEventType,
-        code: CGKeyCode,
-        isRepeat: Bool,
-        matches: Bool,
-        shouldBridge: Bool
-    ) -> KeyDisposition {
-        switch type {
-        case .keyUp:
-            return heldKeys.remove(code) != nil ? .consume : .passThrough
-        case .keyDown:
-            if isRepeat {
-                return heldKeys.contains(code) ? .consume : .passThrough
-            }
-            // A fresh press supersedes a release lost when macOS disabled a tap.
-            heldKeys.remove(code)
-            guard matches, shouldBridge else { return .passThrough }
-            heldKeys.insert(code)
-            return .activate
-        default:
-            return .passThrough
-        }
-    }
-
-    mutating func beginClockPress(at point: CGPoint, bounds: CGRect) {
-        clockPress = (point, bounds, false)
-    }
-
-    mutating func dragClockPress(to point: CGPoint) {
-        guard let press = clockPress else { return }
-        if !press.bounds.insetBy(dx: -4, dy: -4).contains(point) {
-            clockPress?.cancelled = true
-        }
-    }
-
-    mutating func endClockPress(at point: CGPoint) -> CGPoint? {
-        dragClockPress(to: point)
-        defer { clockPress = nil }
-        guard let press = clockPress, !press.cancelled else { return nil }
-        return press.point
-    }
-
-    mutating func discardClockPress() {
-        clockPress = nil
-    }
-}
-
-```
-
-### Core Architecture Module: `Thaw/Items/Capture/DiskLoadState.swift`
-```
-//
-//  DiskLoadState.swift
-//  Project: Thaw
-//
-//  Copyright (Thaw) © 2026 Toni Förster
-//  Licensed under the GNU GPLv3
-
-/// Where the image cache's lazy disk load stands. A save during a load would rewrite the file
-/// without the pictures not merged yet, so it is held until the load is done.
-nonisolated struct DiskLoadState: Equatable {
-    /// Bumped whenever the cache is emptied on purpose. A load merges only under the generation it started with.
-    private(set) var generation = 0
-    private(set) var isInFlight = false
-    private(set) var isSaveOwed = false
-
-    mutating func began() {
-        isInFlight = true
-    }
-
-    /// Whether a save must wait for the load in flight; the save is then owed.
-    mutating func holdsSave() -> Bool {
-        guard isInFlight else { return false }
-        isSaveOwed = true
-        return true
-    }
-
-    /// The load is done. Returns whether a save was held for it and should run now.
-    mutating func finished() -> Bool {
-        defer { isSaveOwed = false }
-        isInFlight = false
-        return isSaveOwed
-    }
-
-    /// The cache was emptied on purpose: the load's result is refused, and nothing is left for a held save to protect.
-    mutating func abandoned() {
-        generation &+= 1
-        isInFlight = false
-        isSaveOwed = false
-    }
-}
-
-```
-
-### Core Architecture Module: `Thaw/MenuBar/MenuBarEngineConfiguration.swift`
-```
-//
-//  MenuBarEngineConfiguration.swift
-//  Project: Thaw
-//
-//  Copyright (Thaw) © 2026 Toni Förster
-//  Licensed under the GNU GPLv3
-
-import Foundation
-import Observation
-
-/// Every setting the menu bar engine reads, as plain read-only data, so the
-/// engine can run without AppState behind it. Writes go through an explicit
-/// manager dependency instead.
-@MainActor
-protocol MenuBarEngineConfiguration: AnyObject, Observable {
-    // Sections
-    var isAlwaysHiddenSectionEnabled: Bool { get }
-    var sectionDividerStyle: SectionDividerStyle { get }
-    var customSectionDividerMark: SectionDividerCustomMark? { get }
-    var showAllSectionsOnUserDrag: Bool { get }
-
-    // Reveal gestures
-    var showOnClick: Bool { get }
-    var showOnHover: Bool { get }
-    var showOnHoverDelay: TimeInterval { get }
-    var showOnScroll: Bool { get }
-    var usesIconDoubleClickForAlwaysHidden: Bool { get }
-    var swapOnThawIconClick: Bool { get }
-
-    // Rehiding
-    var autoRehide: Bool { get }
-    var rehideStrategy: RehideStrategy { get }
-    var rehideInterval: TimeInterval { get }
-    var tempShowInterval: TimeInterval { get }
-
-    // Presentation
-    var showThawIcon: Bool { get }
-    var thawIcon: ControlItemImageSet { get }
-    var customThawIconIsTemplate: Bool { get }
-    var hideApplicationMenus: Bool { get }
-    var showMenuBarTooltips: Bool { get }
-    var enableSecondaryContextMenu: Bool { get }
-    var tooltipDelay: TimeInterval { get }
-    var simpleMode: Bool { get }
-
-    // Item handling
-    var enableMenuBarItemOverflow: Bool { get }
-    var enableExperimentalSystemItemHiding: Bool { get }
-    var enableExperimentalOverflowPrevention: Bool { get }
-    var iconRefreshInterval: TimeInterval { get }
-    var alwaysUseAppIconForMenuBarItems: Bool { get }
-    var menuBarOrderFulfillmentTimeout: TimeInterval { get }
-}
-
-/// Forwards to the per-pane settings models, so the engine sees one flat surface.
-extension AppSettings {
-    /// Used before performSetup(with:). Shared, since building one per read
-    /// would touch UserDefaults on a hot path.
-    @MainActor
-    static let engineDefaults = AppSettings()
-}
-
-extension AppSettings: MenuBarEngineConfiguration {
-    var isAlwaysHiddenSectionEnabled: Bool {
-        layout.isAlwaysHiddenSectionEnabled
-    }
-
-    var sectionDividerStyle: SectionDividerStyle {
-        layout.sectionDividerStyle
-    }
-
-    var customSectionDividerMark: SectionDividerCustomMark? {
-        layout.customSectionDividerImage.map {
-            SectionDividerCustomMark(data: $0, isTemplate: layout.customSectionDividerIsTemplate)
-        }
-    }
-
-    var showAllSectionsOnUserDrag: Bool {
-        layout.showAllSectionsOnUserDrag
-    }
-
-    var showOnClick: Bool {
-        visibility.showOnClick
-    }
-
-    var showOnHover: Bool {
-        visibility.showOnHover
-    }
-
-    var showOnHoverDelay: TimeInterval {
-        visibility.showOnHoverDelay
-    }
-
-    var showOnScroll: Bool {
-        visibility.showOnScroll
-    }
-
-    var usesIconDoubleClickForAlwaysHidden: Bool {
-        ControlItem.usesIconDoubleClickForAlwaysHidden(
-            isSectionEnabled: layout.isAlwaysHiddenSectionEnabled,
-            isGestureEnabled: visibility.showAlwaysHiddenOnIconDoubleClick
-        )
-    }
-
-    var swapOnThawIconClick: Bool {
-        visibility.swapOnThawIconClick
-    }
-
-    var autoRehide: Bool {
-        visibility.autoRehide
-    }
-
-    var rehideStrategy: RehideStrategy {
-        visibility.rehideStrategy
-    }
-
-    var rehideInterval: TimeInterval {
-        visibility.rehideInterval
-    }
-
-    var tempShowInterval: TimeInterval {
-        visibility.tempShowInterval
-    }
-
-    var showThawIcon: Bool {
-        general.showThawIcon
-    }
-
-    var thawIcon: ControlItemImageSet {
-        general.thawIcon
-    }
-
-    var customThawIconIsTemplate: Bool {
-        general.customThawIconIsTemplate
-    }
-
-    var hideApplicationMenus: Bool {
-        general.hideApplicationMenus
-    }
-
-    var showMenuBarTooltips: Bool {
-        visibility.showMenuBarTooltips
-    }
-
-    var enableSecondaryContextMenu: Bool {
-        general.enableSecondaryContextMenu
-    }
-
-    var tooltipDelay: TimeInterval {
-        visibility.tooltipDelay
-    }
-
-    var simpleMode: Bool {
-        general.simpleMode
-    }
-
-    var enableMenuBarItemOverflow: Bool {
-        layout.enableMenuBarItemOverflow
-    }
-
-    var enableExperimentalSystemItemHiding: Bool {
-        layout.enableExperimentalSystemItemHiding
-    }
-
-    var enableExperimentalOverflowPrevention: Bool {
-        layout.enableExperimentalOverflowPrevention
-    }
-
-    var iconRefreshInterval: TimeInterval {
-        layout.iconRefreshInterval
-    }
-
-    var alwaysUseAppIconForMenuBarItems: Bool {
-        layout.alwaysUseAppIconForMenuBarItems
-    }
-
-    var menuBarOrderFulfillmentTimeout: TimeInterval {
-        layout.menuBarOrderFulfillmentTimeout
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1268,672 +1132,881 @@ extension AppSettings: MenuBarEngineConfiguration {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0328ac82` (2026-11-22)
-**Commit Message**: fix(menubar): stop the closed section dividers from leaving a gap in the menu bar (#1679)
+### Incident Patch 1: `dfe8138a` (2026-12-13)
+**Commit Message**: fix: 3.0.1 fixes for clicks, profiles, Settings pictures and Shortcuts (#1866)
 
-* fix(menubar): stop the hidden section dividers from leaving a gap in the menu bar
+* fix(input): give back a permit taken while a timed wait is cancelled
 
-macOS adds the menu bar's item spacing to every status item, a zero-length one
-included, so each collapsed divider took that much room: an empty, clickable
-gap between the icons on every display, and one cause of the shape missing the
-first item on a second display.
-
-Thaw now lays out its own status items with no spacing, set for this process
-alone in the argument domain before the first item is made, and puts the room
-back around the items it shows: the icon, a shown divider, group folder icons,
-the Reduced Mode icon and spacers. A collapsed divider keeps one point, so its
-window still measures a width and the two dividers keep their order.
+wait(timeout:) released a permit its wait task had acquired only when the
+timeout won. When the caller was cancelled as the permit arrived, the
+cancellation error came out of the group first, the acquired permit was
+dropped, and every later click waited 3.5 s for a permit nobody held. It
+now drains the group and releases the permit on cancellation as well.
 
 Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
 
-* docs: shorten comments that ran past two lines
+* fix(intents): report a profile whose arrangement did not run
 
-Each is cut to the constraint it states. No code changes.
+The Apply Menu Bar Profile intent awaited the layout task but never read
+layoutDidNotRun, so it showed the Profile applied notice and answered
+Applied even when no layout engine was running. Settings and
+thaw://apply-profile already report it. The intent now throws an error
+that says the settings were applied and the arrangement was not.
 
 Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
 
-* chore: name Toni Förster in the headers of the new files
+* fix(profiles): apply a profile once when its spacing restarts apps
 
-Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
+A profile apply that may restart apps hands its display configurations to
+the display settings, whose change applies 
 
-* fix(menubar): resize spacers when the menu bar spacing cha
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +4/-0)
 ```diff
-@@ -52,6 +52,7 @@ the items under New and Fixed.
- - **A hidden item you open from the Thaw Bar on another display opens its menu on that display,** instead of on the display with the active menu bar. Reported by @RyuSeongbin in [#1356](https://github.com/thaw-app/Thaw/issues/1356).
- - **An app's icons no longer show in a folder and in the menu bar at once.** macOS hides an app as a whole, so when you put one of an app's items in a folder, its other items now join that folder too. Reported by @AuthorProxy in [#1617](https://github.com/thaw-app/Thaw/issues/1617).
- - **Thaw no longer asks every running app for menu bar items each time it looks.** Apps that have none are checked again every few minutes, so the log no longer fills with failed lookups or a repeated warning about Thaw's own icon. Reported by @wangzi0218 in [#1662](https://github.com/thaw-app/Thaw/issues/1662).
-+- **The menu bar no longer has an empty gap where Thaw's section dividers sit while their sections are closed.** macOS gave each hidden divider the full spacing between items, so a gap could appear after a Space switch and stay until Thaw restarted. Reported by @void-AGT in [#1596](https://github.com/thaw-app/Thaw/issues/1596).
+@@ -26,6 +26,10 @@ the items under New and Fixed.
  
- ## [3.0.0-beta.7] - 2026-11-17
+ ### Fixed
  
++- **Opening a menu bar item through Thaw no longer keeps timing out after one attempt was interrupted.**
++- **The Apply Menu Bar Profile action in Shortcuts no longer reports success when the profile's arrangement could not be applied.**
++- **Applying a profile that restarts apps to change spacing now applies it once, so its scripts no longer run twice.**
++- **Settings no longer shows outdated pictures of menu bar items, or app icons in their place, when you open it.**
+ - **The Displays and Thaw Bar pages open on your main display instead of the one whose name comes first.**
+ - **The Thaw Bar preview's "Nothing to preview" message is readable on a dark bar in a light Settings window.**
+ - **Layout's notice about apps that may still be hidden points to Troubleshooting, not "Tools".**
 ```
 
-**File**: `Thaw/App/ThawApp.swift` (modified, +2/-0)
+**File**: `Thaw/App/Intents/ApplyProfileIntent.swift` (modified, +9/-2)
 ```diff
-@@ -24,6 +24,8 @@ enum ThawEntryPoint {
-             } else {
-                 // NSApp must be created as the subclass before SwiftUI first asks for it.
-                 _ = AppProcessApplication.shared
-+                // Before the first status item exists, or macOS seats Thaw's items with its own spacing.
-+                OwnStatusItemSpacing.install()
-                 ResidentBench.startAfterLaunchIfRequested()
-                 ThawApp.main()
-             }
-```
-
-**File**: `Thaw/Items/Spacers/GroupFolders.swift` (modified, +1/-1)
-```diff
-@@ -187,7 +187,7 @@ final class GroupFolders {
-         } else {
-             image?.isTemplate = true
-         }
--        button.image = image
-+        button.image = OwnStatusItemSpacing.padded(image)
-     }
+@@ -21,6 +21,8 @@ enum ThawIntentError: Swift.Error, CustomLocalizedStringResourceConvertible {
+     case profileNotFound
+     /// Profiles are turned off on the Profiles page.
+     case profilesOff
++    /// The profile's settings were applied, but Thaw has no layout engine running to arrange the items.
++    case layoutDidNotRun
  
-     private func reconcile() {
-```
-
-**File**: `Thaw/Items/Spacers/MenuBarSpacerManager.swift` (modified, +19/-9)
-```diff
-@@ -86,8 +86,8 @@ final class MenuBarSpacerManager {
-     @ObservationIgnored private var pendingWidthUndo: (id: UUID, undoManager: ObjectIdentifier, at: Date)?
- 
-     private var statusItems: [UUID: NSStatusItem] = [:]
--    /// The spacer state each live status item was last configured with.
--    private var applied: [UUID: MenuBarSpacer] = [:]
-+    /// The spacer state and spacing padding each live status item was last configured with.
-+    private var applied: [UUID: (spacer: MenuBarSpacer, padding: CGFloat)] = [:]
- 
-     func performSetup(with _: AppState) {
-         loadInitialState()
-@@ -237,6 +237,18 @@ final class MenuBarSpacerManager {
+     var localizedStringResource: LocalizedStringResource {
+         switch self {
+@@ -30,6 +32,8 @@ enum ThawIntentError: Swift.Error, CustomLocalizedStringResourceConvertible {
+             "That menu bar profile no longer exists."
+         case .profilesOff:
+             "Profiles are off. Turn them on in Thaw's Settings › Modules."
++        case .layoutDidNotRun:
++            "The profile's settings were applied, but its menu bar arrangement was not: Thaw isn't managing the menu bar yet. Apply it again once it is."
          }
      }
+ }
+@@ -62,15 +66,18 @@ struct ApplyProfileIntent: AppIntent {
+             throw ThawIntentError.profileNotFound
+         }
  
-+    /// Redraws the image only when the spacer changed, and resizes it when the spacer or the padding did.
-+    private func refresh(_ item: NSStatusItem, for spacer: MenuBarSpacer, padding: CGFloat) {
-+        let last = applied[spacer.id]
-+        if last?.spacer != spacer {
-+            item.button?.image = Self.spacerImage(width: spacer.width, color: spacer.color)
+-        let loaded = try await appState.profileManager.applyProfileAwaitingLayout(id: profileID, to: appState)
++        let applied = try await appState.profileManager.applyProfileAwaitingLayout(id: profileID, to: appState)
++        guard !applied.layoutDidNotRun else {
++            throw ThawIntentError.layoutDidNotRun
 +        }
-+        if last?.spacer != spacer || last?.padding != padding {
-+            item.length = OwnStatusItemSpacing.padded(length: spacer.width, by: padding)
-+        }
-+        applied[spacer.id] = (spacer, padding)
-+    }
-+
-     private func reconcileStatusItems() {
-         // Drop items whose spacer is gone, and clean up the autosave litter
-         // so removed spacers can't influence future layout.
-@@ -252,13 +264,11 @@ final class MenuBarSpacerManager {
-             diagLog.info("Removed spacer \(id)")
+ 
+         // Keyboard and Stream Deck workflows have no visible dialog, so acknowledge them with the HUD.
+         // Skip it when settings is key, since the Profiles pane already marks the active profile.
+         if !isSettingsWindowKey {
+             ThawHUD.show(symbol: "person.crop.rectangle.stack", text: "Profile applied")
          }
  
-+        // Thaw isn't relaunched when the menu bar spacing changes, so an item can carry an old padding.
-+        let padding = OwnStatusItemSpacing.padding
-         for spacer in spacers {
-             if let item = statusItems[spacer.id] {
--                if applied[spacer.id] != spacer {
--                    item.length = spacer.width
--                    item.button?.image = Self.spacerImage(width: spacer.width, color: spacer.color)
--                    applied[spacer.id] = spacer
--                }
-+                refresh(item, for: spacer, padding: padding)
-                 continue
-             }
- 
-@@ -283,7 +293,7 @@ final class MenuBarSpacerManager {
-             UserDefaults.standard.set(true, forKey: "NSStatusItem Visible \(name)")
-             UserDefaults.standard.set(true, forKey: "NSStatusItem VisibleCC \(name)")
- 
--            let item = NSStatusBar.system.statusItem(withLength: spacer.width)
-+            let item = NSStatusBar.system.statusItem(withLength: OwnStatusItemSpacing.padded(length: spacer.width, by: padding))
-             item.autosaveName = name
-             item.button?.image = Self.spacerImage(width: spacer.width, color: spacer.color)
-             item.button?.imageScaling = .scaleNone
-@@ -293,7 +303,7 @@ final class MenuBarSpacerManager {
-             statusItems[spacer.id] = item
-             // Retry delayed button-window creation; its title prevents generic "Item-0" cache identities.
-             assertWindowTitle(for: spacer.id, attempt: 0)
--            applied[spacer.id] = spacer
-+            applied[spacer.id] = (spacer, padding)
-             diagLog.info("Created spacer \(spacer.id), width=\(Int(spacer.width))pt")
-         }
-     }
-```
-
-**File**: `Thaw/Items/Spacers/OverflowSpacer.swift` (modified, +4/-3)
-```diff
-@@ -166,6 +166,7 @@ final class OverflowSpacer {
-         }
- 
-         let spacerImage = Self.spacerImage(width: width)
-+        let length = OwnStatusItemSpacing.padded(length: width)
- 
-         if statusItem == nil {
-             // Park it just left of the Thaw icon (larger position = further
-@@ -177,7 +178,7 @@ final class OverflowSpacer {
-             // there keeps the item off the bar, so assert both keys.
-             UserDefaults.standard.set(true, forKey: "NSStatusItem Visible \(Self.spacerAutosaveName)")
-             UserDefaults.standard.set(true, forKey: "NSStatusItem VisibleCC \(Self.spacerAutosaveName)")
--            let item = NSStatusBar.system.statusItem(withLength: width)
-+            let item = NSStatusBar.system.statusItem(withLength: length)
-             item.autosaveName = Self.spacerAutosaveName
-             // A contentless button composites as nothing on macOS 27.
-             item.button?.image = spacerImage
-@@ -188,8 +189,8 @@ final class OverflowSpacer {
-             diagLog.notice(
-                 "spacer created, width=\(Int(width))pt, parked left of Thaw icon (position \(Int(thawIconPosition + 1)))"
-             )
--        } else if statusItem?.length != width {
--            statusItem?.length = width
-+        } else if statusItem?.length != length {
-+            statusItem?.length = length
-             statusItem?.button?.image = spacerImage
-             diagLog.notice("spacer resized, width=\(Int(width))pt")
-         } else {
-```
-
-**File**: `Thaw/MenuBar/ControlItem/ControlItem.swift` (modified, +2/-2)
-```diff
-@@ -933,7 +933,7 @@ extension ControlItem {
-         button.isEnabled = true
-         button.alphaValue = 1
-         button.appearsDisabled = false
--        button.image = image
-+        button.image = OwnStatusItemSpacing.padded(image)
+-        return .result(dialog: IntentDialog("Applied \(loaded.name)."))
++        return .result(dialog: IntentDialog("Applied \(applied.profile.name)."))
      }
  
-     /// The icon image for the current hiding state.
-@@ -982,7 +982,7 @@ extension ControlItem {
-                 isDragging: appState.isDraggingMenuBarItem,
-                 revealedSection: revealed
-             )
--            collapseStatusItem(toWidth: keepsSliver ? 3 : 0)
-+            collapseStatusItem(toWidth: keepsSliver ? 3 : OwnStatusItemSpacing.collapsedDividerLength)
-             button.appearsDisabled = true
-             button.isHighlighted = false
+     /// A cheap key-window check; a false negative costs only a redundant HUD.
+```
+
+**File**: `Thaw/Items/Capture/MenuBarItemImageCache+Disk.swift` (modified, +20/-2)
+```diff
+@@ -83,6 +83,18 @@ extension MenuBarItemImageCache {
+         diskStore.waitForQueuedSaves()
+     }
  
-```
-
-**File**: `Thaw/MenuBar/ControlItem/OwnStatusItemSpacing.swift` (added, +97/-0)
-```diff
-@@ -0,0 +1,97 @@
-+//
-+//  OwnStatusItemSpacing.swift
-+//  Project: Thaw
-+//
-+//  Copyright (Thaw) © 2026 Toni Förster
-+//  Licensed under the GNU GPLv3
-+
-+import AppKit
-+
-+/// Keeps Thaw's collapsed dividers from leaving a blank: macOS adds its item spacing to every status item, a zero-length one too.
-+/// Thaw lays its own items out with no spacing and puts the room back around the ones it shows.
-+@MainActor
-+enum OwnStatusItemSpacing {
-+    static let spacingKey = "NSStatusItemSpacing"
-+
-+    /// What macOS uses when the spacing was never set.
-+    static let systemDefault = 16
-+
-+    /// Whether this process lays its status items out with no spacing.
-+    private(set) static var isInstalled = false
-+
-+    /// Sets the spacing to zero for this process alone. AppKit reads it once, when the first
-+    /// status item is made, so this runs before the app starts.
-+    static func install(defaults: UserDefaults = .standard) {
-+        let arguments = defaults.volatileDomain(forName: UserDefaults.argumentDomain)
-+        defaults.setVolatileDomain(withNoSpacing(arguments), forName: UserDefaults.argumentDomain)
-+        isInstalled = true
-+    }
-+
-+    /// The launch arguments with the spacing set to zero. They outrank the user's own setting,
-+    /// and nothing is written to disk.
-+    static func withNoSpacing(_ arguments: [String: Any]) -> [String: Any] {
-+        arguments.merging([spacingKey: 0]) { _, zero in zero }
-+    }
-+
-+    /// The room macOS would have added to an item: the user's menu bar spacing.
-+    static var padding: CGFloat {
-+        padding(isInstalled: isInstalled, systemSpacing: SystemSpacingStore.current.read(spacingKey))
-+    }
-+
-+    /// Nothing while macOS still adds the spacing itself; otherwise the spacing, or its default when it was never set.
-+    static func padding(isInstalled: Bool, systemSpacing: Int?) -> CGFloat {
-+        isInstalled ? CGFloat(systemSpacing ?? systemDefault) : 0
-+    }
-+
-+    /// The length of a collapsed divider. One point, not none: a window with no width reads as an
-+    /// item that never landed, and two dividers at one position have no order.
-+    static var collapsedDividerLength: CGFloat {
-+        collapsedDividerLength(isInstalled: isInstalled)
-+    }
-+
-+    static func collapsedDividerLength(isInstalled: Bool) -> CGFloat {
-+        isInstalled ? 1 : 0
-+    }
-+
-+    /// A fixed length with the missing spacing added, for an item that is not sized to an image.
-+    static func padded(length: CGFloat, by padding: CGFloat = padding) -> CGFloat {
-+        length + padding
-+    }
-+
-+    /// The image with the missing spacing as clear margins left and right, so an item sized to
-+    /// its image is as wide as macOS would have made it. The same image gives the same result.
-+    static func padded(_ image: NSImage?, by padding: CGFloat = padding) -> NSImage? {
-+        guard let image, padding > 0 else { return image }
-+        if let made = paddedImages.object(forKey: image), made.padding == padding {
-+            return made.image
++    /// Saves and returns once the file holds the pictures, for the settings process that reads it.
++    /// A load in flight would hold the save, so each load and the save it owes go first.
++    @MainActor
++    func saveToDiskAndLand() async {
++        while diskLoad.isInFlight, let load = diskLoadTask {
++            await load.value
++            finishDiskLoad(load)
 +        }
-+        let size = NSSize(width: image.size.width + padding, height: image.size.height)
-+        let wide = NSImage(size: size, flipped: false) { bounds in
-+            image.draw(in: NSRect(x: padding / 2, y: 0, width: image.size.width, height: bounds.height))
-+            return true
-+        }
-+        wide.isTemplate = image.isTemplate
-+        wide.accessibilityDescription = image.accessibilityDescription
-+        paddedImages.setObject(Padded(image: wide, padding: padding), forKey: image)
-+        return wide
++        saveToDisk()
++        await diskStore.queuedSavesLanded()
 +    }
 +
-+    /// A padded image and the padding it was made with.
-+    private final class Padded {
-+        let image: NSImage
-+        let padding: CGFloat
-+
-+        init(image: NSImage, padding: CGFloat) {
-+            self.image = image
-+            self.padding = padding
-+        }
-+    }
-+
-+    /// Each image's padded copy, so redrawing an item assigns the same object. Bounded rather than weak-keyed:
-+    /// a padded copy draws from its source image, so a weak key would never be released.
-+    private static let paddedImages: NSCache<NSImage, Padded> = {
-+        let cache = NSCache<NSImage, Padded>()
-+        cache.countLimit = 64
-+        return cache
-+    }()
-+}
-```
-
-**File**: `Thaw/System/ReducedMode/ReducedModeController+Live.swift` (modified, +2/-2)
-```diff
-@@ -49,9 +49,9 @@ extension ReducedModeController {
-         if case .custom = icon.name, let image {
-             // Settings are not loaded in this mode, so the template choice is read where it is saved.
-             image.isTemplate = Defaults.bool(forKey: .customThawIconIsTemplate)
--            button.image = ControlItemImage.scaledToFitMenuBar(image)
-+            button.image = OwnStatusItemSpacing.padded(ControlItemImage.scaledToFitMenuBar(image))
-         } else {
--            button.image = image
-+            button.image = OwnStatusItemSpacing.padded(image)
+     /// Reads and merges the file on the calling thread, for a save that is about to replace it.
+     @MainActor
+     private func loadFromDiskNow() {
+@@ -291,11 +303,17 @@ extension MenuBarItemImageCache {
+         diskLoad.began()
+         Task { [weak self] in
+             await load.value
+-            guard let self, self.diskLoadTask == load, self.diskLoad.finished() else { return }
+-            self.saveToDisk()
++            self?.finishDiskLoad(load)
          }
      }
  
++    /// Runs the save a finished load held, unless a newer load or a reset took its place. Only the first call does anything.
++    @MainActor
++    private func finishDiskLoad(_ load: Task<Void, Never>) {
++        guard diskLoadTask == load, diskLoad.finished() else { return }
++        saveToDisk()
++    }
++
+     /// Applies a decoded disk snapshot without replacing a live capture.
+     /// The loader checks its generation before calling this on the main actor.
+     @MainActor
 ```
 
----
+**File**: `Thaw/Items/Capture/MenuBarItemImageCache.swift` (modified, +5/-5)
+```diff
+@@ -47,13 +47,17 @@ final class MenuBarItemImageCache: @unchecked Sendable {
+     /// Whether a capture asked for now would run; false while no Thaw surface is open.
+     nonisolated let captureIsAllowed: @Sendable () -> Bool
+     nonisolated let boundsCropper: AXBoundsCropper
++    /// The disk half: the cache file, its format and the save queue. The cache owns the policy, this owns the file.
++    let diskStore: MenuBarItemImageCacheDiskStore
+ 
+     init(
+         screenIsLocked: @escaping @Sendable () -> Bool = { ScreenLock.isLocked },
+-        captureIsAllowed: @escaping @Sendable () -> Bool = { ScreenCapture.acceptsCaptures }
++        captureIsAllowed: @escaping @Sendable () -> Bool = { ScreenCapture.acceptsCaptures },
++        diskStore: MenuBarItemImageCacheDiskStore = MenuBarItemImageCacheDiskStore()
+     ) {
+         self.screenIsLocked = screenIsLocked
+         self.captureIsAllowed = captureIsAllowed
++        self.diskStore = diskStore
+         boundsCropper = AXBoundsCropper(screenIsLocked: screenIsLocked, captureIsAllowed: captureIsAllowed)
+     }
+ 
+@@ -136,10 +140,6 @@ final class MenuBarItemImageCache: @unchecked Sendable {
+     /// produces several blank captures cannot blacklist an item on its own.
+     static nonisolated let minimumFailureSpacingSeconds: TimeInterval = 0.5
+ 
+-    /// The disk half: the cache file, its format, and the save queue. The
+-    /// cache owns the policy, this owns the file.
+-    let diskStore = MenuBarItemImageCacheDiskStore()
+-
+     /// Weak so the cache never keeps the app alive; every method that needs it
+     /// bails out quietly when it has gone.
+     weak var appState: AppState?
+```
 
-### Incident Patch 2: `9ba2e162` (2026-11-22)
-**Commit Message**: fix(input): open Notification Center from the clock in fullscreen Spaces on notched displays (#1673)
+**File**: `Thaw/MenuBar/MenuBarLeadingEdgeWatcher.swift` (modified, +25/-7)
+```diff
+@@ -36,6 +36,10 @@ final class MenuBarLeadingEdgeWatcher {
+     @ObservationIgnored private let diagLog = DiagLog(category: "MenuBarLeadingEdgeWatcher")
+     @ObservationIgnored private let idleGate: IdleGate
+     @ObservationIgnored private var idleGateSubscription: AnyCancellable?
++    @ObservationIgnored private let findAnchor: AnchorFinder
++
++    /// Finds the element to poll among pid's status items: the one nearest x on screen.
++    typealias AnchorFinder = @MainActor (_ pid: pid_t, _ x: CGFloat, _ screen: CGRect) async -> LeadingEdgeAnchor?
+ 
+     /// Short enough that a follower is at most half a second behind the bar,
+     /// long enough that an idle bar costs two reads a second.
+@@ -58,8 +62,9 @@ final class MenuBarLeadingEdgeWatcher {
+         return fastPollInterval
+     }
+ 
+-    init(idleGate: IdleGate = .shared) {
++    init(idleGate: IdleGate = .shared, findAnchor: @escaping AnchorFinder = MenuBarLeadingEdgeWatcher.nearestAnchor) {
+         self.idleGate = idleGate
++        self.findAnchor = findAnchor
+         idleGateSubscription = idleGate.subscribe { [weak self] mayRun in
+             self?.idleGateChanged(mayRun: mayRun)
+         }
+@@ -166,7 +171,10 @@ final class MenuBarLeadingEdgeWatcher {
+ 
+     private func poll() async {
+         guard let anchor else {
+-            refindAnchor()
++            // A search in flight is left to finish: one slower than the poll interval would otherwise never land.
++            if anchorTask == nil {
++                refindAnchor()
++            }
+             return
+         }
+         let edge = anchor.isOwnProcess
+@@ -200,6 +208,11 @@ final class MenuBarLeadingEdgeWatcher {
+     private func refindAnchor() {
+         anchorTask?.cancel()
+         anchorTask = nil
++        // Only a poll reads the anchor, so without one it is dropped unsearched; the first poll finds it again.
++        guard isPolling else {
++            anchor = nil
++            return
++        }
+         guard let appState else { return }
+         let controller = appState.menuBarManager.sectionController
+         let visible = appState.itemManager.managedItems.filter { item in
+@@ -223,13 +236,11 @@ final class MenuBarLeadingEdgeWatcher {
+         let screen = first.screen
+         let pid = first.item.sourcePID ?? first.item.ownerPID
+         let expected = first.item.bounds.minX
+-        anchorTask = Task { [weak self] in
+-            // Thaw's own elements are answered in-process by AppKit, which is not thread-safe.
+-            let found = AXPrimitives.isOwnProcess(pid)
+-                ? Self.findNearestChild(of: pid, to: expected, within: screen)
+-                : await Self.nearestChild(of: pid, to: expected, within: screen)
++        anchorTask = Task { [weak self, findAnchor] in
++            let found = await findAnchor(pid, expected, screen)
+             guard !Task.isCancelled else { return }
+             self?.anchor = found
++            self?.anchorTask = nil
+         }
+     }
+ 
+@@ -242,6 +253,13 @@ final class MenuBarLeadingEdgeWatcher {
+ 
+     // MARK: Accessibility
+ 
++    static func nearestAnchor(of pid: pid_t, to x: CGFloat, within screen: CGRect) async -> LeadingEdgeAnchor? {
++        // Thaw's own elements are answered in-process by AppKit, which is not thread-safe.
++        AXPrimitives.isOwnProcess(pid)
++            ? findNearestChild(of: pid, to: x, within: screen)
++            : await nearestChild(of: pid, to: x, within: screen)
++    }
++
+     @concurrent
+     private static nonisolated func read(_ anchor: LeadingEdgeAnchor) async -> CGFloat? {
+         position(of: anchor.element, within: anchor.screen, timeout: 0.25)
+```
 
-With the Standard method, a display showing a fullscreen Space got no
-Clock band, so a click on the clock in the dropped-down menu bar went
-straight to macOS, which can't open Notification Center while the
-hiding restriction is held. On a notched display the fullscreen app sits
-below the camera housing, so the band can stay there. Displays without
-a notch keep the old behavior.
+**File**: `Thaw/Settings/Models/Displays/DisplaySettingsManager+SpacingDecisions.swift` (modified, +10/-1)
+```diff
+@@ -30,6 +30,15 @@ extension DisplaySettingsManager {
+     /// The reason a profile a display change switched to applies its spacing under.
+     static let displayProfileSwitchReason = "displayProfileSwitch"
+ 
++    /// The reason a profile apply that may restart apps applies its spacing under.
++    static let profileApplyReason = "profileApply"
++
++    /// A profile apply lays itself out after its own restart, since its spacing step waits for this wave.
++    /// Applying the profile again would run its settings and hooks twice and cancel the first apply.
++    static func reappliesActiveProfile(afterRelaunchFor reason: String) -> Bool {
++        reason != profileApplyReason
++    }
++
+     /// Seeding a new display and a display-driven profile switch both happen on a display change, so they only write.
+     static func configurationsChangeReason(writeOnlyReason: String?) -> String {
+         writeOnlyReason ?? "configurationsChanged"
+@@ -43,7 +52,7 @@ extension DisplaySettingsManager {
+     /// Takes a profile's configurations; write-only when a display change switched to the profile.
+     /// Also sets the spacing manager's offset to the active display's, which the profile apply writes next.
+     func assignConfigurations(_ newConfigurations: [String: DisplayThawBarConfiguration], writeOnly: Bool) {
+-        writeOnlyConfigurationsReason = writeOnly ? Self.displayProfileSwitchReason : nil
++        writeOnlyConfigurationsReason = writeOnly ? Self.displayProfileSwitchReason : Self.profileApplyReason
+         defer { writeOnlyConfigurationsReason = nil }
+         configurations = newConfigurations
+         // didSet skips configurations that match the loaded ones, and the offset is 0 until something
+```
 
-The decision is a pure function in ClockBridgeAvailability, tested in
-ClockActivationHitTests.
+**File**: `Thaw/Settings/Models/Displays/DisplaySettingsManager.swift` (modified, +2/-2)
+```diff
+@@ -128,7 +128,7 @@ final class DisplaySettingsManager {
+     /// Internal access so unit tests in ThawTests can seed and assert it.
+     var lastAppliedActiveDisplayUUID: String?
+ 
+-    /// Set while a configuration change must only write spacing: seeding a new display or a display-driven profile.
++    /// Set while a configuration change is not an edit: seeding a new display, a profile apply, or a link that only writes.
+     @ObservationIgnored
+     var writeOnlyConfigurationsReason: String?
+ 
+@@ -442,7 +442,7 @@ extension DisplaySettingsManager {
+                     // associated profile is unchanged, so without this call
+                     // the post-settle path would only run cross-section
+                     // restore and leave within-section ordering untouched.
+-                    host.reapplyActiveProfile()
++                    if Self.reappliesActiveProfile(afterRelaunchFor: reason) { host.reapplyActiveProfile() }
+                 } else {
+                     host.noteSettling(.spacingWaveEnded(cause: reason, outcome: .noOp))
+                 }
+```
 
-Refs: #1659
-
-Signed-off-by: dmisgano99 <[REDACTED_EMAIL]>
-
-**File**: `Thaw/Input/Events/ClockBridgeAvailability.swift` (modified, +10/-1)
+**File**: `Thaw/Settings/Models/Profiles/ProfileManager+ApplyByID.swift` (modified, +13/-4)
 ```diff
 @@ -8,14 +8,23 @@
- import Combine
- import Observation
+ import Foundation
  
--/// Whether the Clock and Notification Center bridge taps can ever be needed.
-+/// Whether the Clock and Notification Center bridge taps can ever be needed, and on which displays.
- enum ClockBridgeAvailability {
-     /// The bridge releases the restriction the Standard method holds. Native hiding holds none,
-     /// so with it the taps would sit on every left press and drag in the system for nothing.
-     nonisolated static func isPossible(engineIsOperational: Bool, nativeHidingActive: Bool) -> Bool {
-         engineIsOperational && !nativeHidingActive
-     }
- 
-+    /// Whether a display gets a Clock band. A fullscreen Space on a display without a notch
-+    /// gets none: the app owns the top of the screen there, and the clock's last frame would
-+    /// take its clicks. With a notch the app sits below the camera housing, so the strip beside
-+    /// it only ever holds the menu bar when it drops down. Without a band there, a Clock click on
-+    /// the dropped-down bar reaches macOS while the restriction is held and cannot open the panel.
-+    nonisolated static func hasClockBand(showsFullscreenSpace: Bool, hasNotch: Bool) -> Bool {
-+        !showsFullscreenSpace || hasNotch
+ extension ProfileManager {
+-    /// Applies the profile and waits for its layout task, for the Shortcuts intent, thaw://apply-profile and the Profiles page.
+-    /// Read layoutDidNotRun afterwards to learn whether the layout half ran.
++    /// Applies the profile and waits for its layout task, for the Shortcuts intent and thaw://apply-profile.
++    /// layoutDidNotRun is this apply's own answer; see layoutDidNotRun(since:).
+     /// Pass spacingRelaunchApproved only after the user agreed to restart apps for this apply.
+     @discardableResult
+-    func applyProfileAwaitingLayout(id: UUID, to appState: AppState, spacingRelaunchApproved: Bool = false) async throws -> Profile {
++    func applyProfileAwaitingLayout(
++        id: UUID, to appState: AppState, spacingRelaunchApproved: Bool = false
++    ) async throws -> (profile: Profile, layoutDidNotRun: Bool) {
+         let loaded = try switchToProfile(id: id, on: appState, spacingRelaunchApproved: spacingRelaunchApproved)
++        let generation = layoutGeneration
+         await layoutTask?.value
+-        return loaded
++        return (loaded, layoutDidNotRun(since: generation))
 +    }
 +
-     /// Whether the shortcut tap should be up. A key still held keeps it up, so its release is not lost.
-     nonisolated static func wantsHotkeyTap(canBridge: Bool, hasHotkeys: Bool, hasHeldKeys: Bool) -> Bool {
-         (canBridge && hasHotkeys) || hasHeldKeys
-```
-
-**File**: `Thaw/Input/Events/HIDEventManager+BoundsLookup.swift` (modified, +5/-3)
-```diff
-@@ -185,11 +185,13 @@ extension HIDEventManager {
-         return Bridging.isSpaceFullscreen(spaceID)
++    /// Whether the apply of that generation went without its layout, whatever later applies did.
++    /// A caller that waited for an apply reads this: layoutDidNotRun answers for the apply in force by the time it wakes.
++    func layoutDidNotRun(since generation: UInt) -> Bool {
++        layoutFailedGenerations.contains(generation)
      }
  
--    /// A display showing a fullscreen Space gets no band: the app owns the
--    /// top of the screen there, and the clock's last frame would take its clicks.
-+    /// ClockBridgeAvailability.hasClockBand decides which displays get a band.
-     func refreshClockMenuBarBands() {
-         clockMenuBarBands = NSScreen.screens.compactMap { screen in
--            guard !Self.isShowingFullscreenSpace(screen.displayID) else { return nil }
-+            guard ClockBridgeAvailability.hasClockBand(
-+                showsFullscreenSpace: Self.isShowingFullscreenSpace(screen.displayID),
-+                hasNotch: screen.hasNotch
-+            ) else { return nil }
-             let bounds = CGDisplayBounds(screen.displayID)
-             return CGRect(x: bounds.minX, y: bounds.minY, width: bounds.width, height: screen.getMenuBarHeightEstimate())
-         }
-```
-
-**File**: `ThawTests/Input/ClockActivationHitTests.swift` (modified, +8/-0)
-```diff
-@@ -36,6 +36,14 @@ struct ClockActivationHitTests {
-         #expect(!ClockBridgeAvailability.isPossible(engineIsOperational: false, nativeHidingActive: false))
-     }
- 
-+    @Test("A fullscreen Space keeps its Clock band only on a display with a notch")
-+    func fullscreenBandNeedsANotch() {
-+        #expect(ClockBridgeAvailability.hasClockBand(showsFullscreenSpace: false, hasNotch: false))
-+        #expect(ClockBridgeAvailability.hasClockBand(showsFullscreenSpace: false, hasNotch: true))
-+        #expect(ClockBridgeAvailability.hasClockBand(showsFullscreenSpace: true, hasNotch: true))
-+        #expect(!ClockBridgeAvailability.hasClockBand(showsFullscreenSpace: true, hasNotch: false))
-+    }
-+
-     @Test("The shortcut tap is up for a bridge with a shortcut, or while a key it swallowed is still held")
-     func hotkeyTapNeedsTheBridge() {
-         #expect(ClockBridgeAvailability.wantsHotkeyTap(canBridge: true, hasHotkeys: true, hasHeldKeys: false))
+     /// Loads the profile, makes it active and starts applying it. Nothing changes when the load fails.
 ```
 
 ---
 
-### Incident Patch 3: `5698d4c8` (2026-11-22)
-**Commit Message**: fix(settings): keep Settings in one place, and give Simple Mode its pictures (#1674)
+### Incident Patch 2: `205a0d02` (2026-12-13)
+**Commit Message**: fix: 3.0.1 fixes for Settings, shortcuts and the microphone alert (#1863)
 
-* fix(settings): read the settings again when the settings process ends
+* fix(settings): open the display pages on the main display
 
-Its last messages may not have arrived, so a change saved just before Settings closed could be missed. When the process is let go, the app now reads its settings, each page's settings and every store again, before each page undoes what only lasted while it ran.
-
-Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
-
-* fix(app): give AppKit no Window menu to fill in the app process
-
-The app process now runs on an NSApplication subclass that drops every
-windowsMenu assignment, so AppKit never treats SwiftUI's Window menu as
-the Windows menu and never fills it with window commands when Thaw reads
-its own menus through Accessibility. SwiftUI's Window menu stays as a
-plain menu with Close and Minimize. The Settings process keeps a plain
-NSApplication and its full menu.
-
-This replaces WindowMenuTrimmer, which detached and reattached the menu
-at runtime and left NSApp.windowsMenu pointing at the detached menu,
-since AppKit ignores setting it back to nil.
+Connected displays were listed by name, and the Displays and Thaw Bar
+pages open on the first one, so a display whose name sorts first was
+always shown. The main display now leads the list.
 
 Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
 
-* fix(settings): keep Settings in the
+* fix(settings): keep the Thaw Bar preview's empty message readable
 
-**File**: `.swiftlint.baseline` (modified, +3/-3)
+The message took the Settings window's text colour, so in a light window
+it was dark on a dark bar. It now takes the bar's own text colour, as the
+preview's icons do.
+
+Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
+
+* fix(layout): call the Troubleshooting page by its name
+
+Layout's notice about apps that may still be hidden after a failed
+recovery said "Open Tools to review their recovery records" and had an
+"Open Tools" button, but the page it opens has been called
+Troubleshooting for a while. It now says Open Troubleshooting.
+
+The notice moves into its own small view so a test can draw it without
+a failed recovery behind it, and checks that its button names the page
+it opens.
+
+Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
+
+* fix(settings): don
+
+**File**: `CHANGELOG.md` (modified, +11/-0)
 ```diff
-@@ -7,7 +7,7 @@
-     "file": "Thaw/App/AppDelegate.swift",
-     "line": 15
-    },
--   "reason": "Class body should span 350 lines or less excluding comments and whitespace: currently spans 397 lines",
-+   "reason": "Class body should span 350 lines or less excluding comments and whitespace: currently spans 396 lines",
-    "ruleDescription": "Type bodies should not span too many lines",
-    "ruleIdentifier": "type_body_length",
-    "ruleName": "Type Body Length",
-@@ -20,9 +20,9 @@
-    "location": {
-     "character": 1,
-     "file": "Thaw/App/AppDelegate.swift",
--    "line": 535
-+    "line": 534
-    },
--   "reason": "File should contain 400 lines or less: currently contains 535",
-+   "reason": "File should contain 400 lines or less: currently contains 534",
-    "ruleDescription": "Files should not span too many lines.",
-    "ruleIdentifier": "file_length",
-    "ruleName": "File Length",
+@@ -24,6 +24,17 @@ the items under New and Fixed.
+ 
+ ## [Unreleased]
+ 
++### Fixed
++
++- **The Displays and Thaw Bar pages open on your main display instead of the one whose name comes first.**
++- **The Thaw Bar preview's "Nothing to preview" message is readable on a dark bar in a light Settings window.**
++- **Layout's notice about apps that may still be hidden points to Troubleshooting, not "Tools".**
++- **Settings and the Layout window no longer repeat a section's heading in the line just under it.**
++- **Recording a shortcut takes the keys you press, even ones another Thaw shortcut uses, instead of running that shortcut.**
++- **The microphone and camera alerts, and Thaw's other confirmations, are no longer cut off at the bottom.** Reported by @pbayer8 in [#1861](https://github.com/thaw-app/Thaw/issues/1861).
++- **The microphone alert names the app, not its helper's identifier, when an app records through a helper.** Reported by @pbayer8 in [#1861](https://github.com/thaw-app/Thaw/issues/1861).
++- **Recording a shortcut such as ⌃F no longer says macOS already uses it when macOS only uses those keys together with the Globe key.**
++
+ ## [3.0.0] - 2026-12-11
+ 
+ **macOS 27 only · Build 132**
 ```
 
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `Thaw.xcodeproj/project.pbxproj` (modified, +1/-1)
 ```diff
-@@ -34,6 +34,8 @@ the items under New and Fixed.
- 
- - **With Show on scroll off, scrolling no longer keeps Thaw busy.** Thaw asked macOS which display had the active menu bar on every scroll, anywhere, before it looked at the setting. A drag without Command held no longer asks either.
- - **An item set to show when its icon changes no longer has pictures taken while Triggers is off.** Every Space switch or change in the menu bar took new pictures of hidden items for it, and nothing used them.
-+- **A setting you change just before closing Settings is no longer lost.** Thaw reads every setting again when Settings closes, so a change it hadn't heard about yet still takes effect.
-+- **Thaw keeps less in memory over time.** It no longer lets macOS fill a Window menu for it while it has no window open. Its own windows still close with ⌘W and minimize with ⌘M.
- 
- - `thawctl set` now rejects assignments with an empty setting name instead of interpreting them as a different setting change.
- - Asking `thawctl` for help with `--help` or `-h` now exits successfully and prints to standard output.
+@@ -1176,7 +1176,7 @@
+ 			repositoryURL = "https://github.com/thaw-app/ThawUI";
+ 			requirement = {
+ 				kind = exactVersion;
+-				version = 2.2.1;
++				version = 2.2.2;
+ 			};
+ 		};
+ 		170423D72B56DE78004A2549 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
 ```
 
-**File**: `Thaw/App/AppDelegate.swift` (modified, +0/-1)
+**File**: `Thaw.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved` (modified, +3/-3)
 ```diff
-@@ -85,7 +85,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
-         for item in NSApp.mainMenu?.items ?? [] {
-             item.isHidden = true
+@@ -1,5 +1,5 @@
+ {
+-  "originHash" : "c66a6891ef066c871c5b8850caf7d35898592f6ebb71f0b1030de8d722ec795b",
++  "originHash" : "b71b43d8adbf8c0f1d4c9ffb483c2e11a5aaae9d178b161cc0f69443a4334292",
+   "pins" : [
+     {
+       "identity" : "ifrit",
+@@ -87,8 +87,8 @@
+       "kind" : "remoteSourceControl",
+       "location" : "https://github.com/thaw-app/ThawUI",
+       "state" : {
+-        "revision" : "2dbd729cb6b579ab445fb155feb8bbf0a6cee740",
+-        "version" : "2.2.1"
++        "revision" : "fbb382f0d98d5d5786998eb98bf5f2dd290d2371",
++        "version" : "2.2.2"
+       }
+     }
+   ],
+```
+
+**File**: `Thaw/Input/Hotkeys/Hotkey.swift` (modified, +52/-4)
+```diff
+@@ -6,6 +6,7 @@
+ //  Licensed under the GNU GPLv3
+ 
+ import AppKit
++import Combine
+ import MenuBarModel
+ import Observation
+ import ThawUI
+@@ -42,8 +43,14 @@ final class Hotkey {
+     @ObservationIgnored
+     var recordingDidChange: ((Bool) -> Void)?
+ 
++    /// Released while a recorder listens. Settings keeps showing it as set.
++    private(set) var isStandingDown = false
++
++    @ObservationIgnored
++    private var windowCloseWatch: AnyCancellable?
++
+     var isEnabled: Bool {
+-        isEnabledInApp ?? (listener != nil)
++        isEnabledInApp ?? (listener != nil || isStandingDown)
+     }
+ 
+     init(action: HotkeyAction, keyCombination: KeyCombination? = nil) {
+@@ -59,22 +66,63 @@ final class Hotkey {
+     func enable() {
+         disable()
+         listener = Listener(hotkey: self, eventKind: .keyDown)
++        if listener != nil {
++            appState?.settings.hotkeys.standDown.didRegister(self)
++        }
+     }
+ 
+     func disable() {
+         listener?.invalidate()
+         listener = nil
++        if isStandingDown {
++            isStandingDown = false
++            appState?.settings.hotkeys.standDown.didDisable(self)
++        }
++    }
++
++    /// Releases a registered combination for a recorder, which enable() claims again.
++    func standDown() {
++        guard listener != nil else { return }
++        disable()
++        isStandingDown = true
+     }
+ 
+-    /// Stands the hotkey down while its recorder listens, so the combination being replaced can't fire.
+-    func setRecording(_ isRecording: Bool) {
+-        if isRecording {
++    /// Stands Thaw's hotkeys down while its recorder listens, so the keys being replaced, and keys another Thaw
++    /// shortcut uses, reach the recorder. With no app behind it, it is left to recordingDidChange.
++    func setRecording(_ isRecording: Bool, in window: NSWindow? = NSApp.keyWindow) {
++        endRecording(whenClosing: isRecording ? window : nil, isRecording)
++        if let appState {
++            appState.settings.hotkeys.standDown.recorder(.app(ObjectIdentifier(self)), isListening: isRecording)
++        } else if isRecording {
+             disable()
+         } else {
+             enable()
          }
--        WindowMenuTrimmer.shared.watch { [weak appState] in appState?.hasOpenWindow ?? false }
+         recordingDidChange?(isRecording)
+     }
++
++    /// A window can close without its views disappearing first, and then its recorder never says it stopped,
++    /// which would leave every hotkey standing down. The recorder's window is the key one as the recording starts;
++    /// with none, any titled window that isn't a panel counts, since panels, such as alerts, hold no recorder.
++    private func endRecording(whenClosing recorderWindow: NSWindow?, _ isRecording: Bool) {
++        guard isRecording else {
++            windowCloseWatch = nil
++            return
++        }
++        windowCloseWatch = NotificationCenter.default
++            .publisher(for: NSWindow.willCloseNotification)
++            .sink { [weak self, weak recorderWindow] notification in
++                guard let window = notification.object as? NSWindow else { return }
++                let holdsTheRecorder = if let recorderWindow {
++                    window === recorderWindow
++                } else {
++                    window.styleMask.contains(.titled) && !(window is NSPanel)
++                }
++                if holdsTheRecorder {
++                    self?.setRecording(false)
++                }
++            }
++    }
+ }
  
-         // Allow hiding the mouse while the app is in the background
-         // to make menu bar item movement less jarring.
+ // MARK: - Hotkey Listener
 ```
 
-**File**: `Thaw/App/AppProcessApplication.swift` (added, +22/-0)
+**File**: `Thaw/Input/Hotkeys/HotkeyStandDown.swift` (added, +94/-0)
 ```diff
-@@ -0,0 +1,22 @@
+@@ -0,0 +1,94 @@
 +//
-+//  AppProcessApplication.swift
++//  HotkeyStandDown.swift
 +//  Project: Thaw
 +//
 +//  Copyright (Thaw) © 2026 Toni Förster
 +//  Licensed under the GNU GPLv3
 +
-+import AppKit
++import Foundation
 +
-+/// The application object of the app process, which never takes a Windows menu.
-+///
-+/// AppKit fills the menu set as `windowsMenu` with its window commands when Accessibility reads it, and Thaw
-+/// reads its own menus on every scan. SwiftUI's Window menu stays in the main menu as a plain menu, so its
-+/// Close and Minimize items keep ⌘W and ⌘M. The Settings process uses a plain `NSApplication` and keeps its menu.
-+final class AppProcessApplication: NSApplication {
-+    override var windowsMenu: NSMenu? {
-+        get { super.windowsMenu }
-+        // SwiftUI sets it at launch and again as it updates its menus. Once set, AppKit ignores
-+        // a later nil, so the menu is never passed on.
-+        set {}
++/// Stands every Thaw hotkey down while a recorder listens and puts them back when the last one stops.
++/// A registered combination never reaches the window in front, so the recorder would not see those keys.
++@MainActor
++final class HotkeyStandDown {
++    /// A recorder that listens: one in the app, named by its hotkey, or one in the settings process, by its target.
++    enum Recorder: Hashable {
++        case app(ObjectIdentifier)
++        case settings(HotkeysSettingsLink.Target)
++    }
++
++    private let isRegistered: (Hotkey) -> Bool
++    private let setRegistered: (Hotkey, Bool) -> Void
++    /// Every hotkey that has claimed a combination: the app's own, each profile's and each item's.
++    private let hotkeys = NSHashTable<Hotkey>.weakObjects()
++    private var listening = Set<Recorder>()
++    /// The hotkeys released for the recorders. Settings keeps showing them as set.
++    private var standingDown = Set<ObjectIdentifier>()
++
++    init(
++        isRegistered: @escaping (Hotkey) -> Bool = { $0.isEnabled },
++        setRegistered: @escaping (Hotkey, Bool) -> Void = { hotkey, isRegistered in
++            if isRegistered {
++                hotkey.enable()
++            } else {
++                hotkey.standDown()
++            }
++        }
++    ) {
++        self.isRegistered = isRegistered
++        self.setRegistered = setRegistered
++    }
++
++    func isStandingDown(_ hotkey: Hotkey) -> Bool {
++        standingDown.contains(ObjectIdentifier(hotkey))
++    }
++
++    func recorder(_ recorder: Recorder, isListening: Bool) {
++        if isListening {
++            listening.insert(recorder)
++        } else {
++            listening.remove(recorder)
++        }
++        settle()
++    }
++
++    /// A settings process that ended can't say its recorders stopped. The app's own may still listen.
++    func settingsProcessEnded() {
++        listening = listening.filter {
++            if case .settings = $0 { false } else { true }
++        }
++        settle()
++    }
++
++    /// A hotkey that claims its combination while a recorder listens, such as one just recorded, is released like the rest.
++    func didRegister(_ hotkey: Hotkey) {
++        hotkeys.add(hotkey)
++        if !listening.isEmpty {
++            release(hotkey)
++        }
++    }
++
++    /// A hotkey switched off while it stood down stays off when the recorders stop.
++    func didDisable(_ hotkey: Hotkey) {
++        standingDown.remove(ObjectIdentifier(hotkey))
++    }
++
++    private func settle() {
++        guard listening.isEmpty else {
++            for hotkey in hotkeys.allObjects where isRegistered(hotkey) && !hotkey.isStandingDown {
++                release(hotkey)
++            }
++            return
++        }
++        let released = standingDown
++        standingDown = []
++        for hotkey in hotkeys.allObjects where released.contains(ObjectIdentifier(hotkey)) {
++            setRegistered(hotkey, true)
++        }
++    }
++
++    private func release(_ hotkey: Hotkey) {
++        standingDown.insert(ObjectIdentifier(hotkey))
++        setRegistered(hotkey, false)
 +    }
 +}
 ```
 
-**File**: `Thaw/App/ThawApp.swift` (modified, +2/-0)
+**File**: `Thaw/Panels/LayoutDashboard/LayoutItemEditor.swift` (modified, +1/-1)
 ```diff
-@@ -22,6 +22,8 @@ enum ThawEntryPoint {
-             if SettingsProcessApp.isRequested {
-                 SettingsProcessApp.main()
-             } else {
-+                // NSApp must be created as the subclass before SwiftUI first asks for it.
-+                _ = AppProcessApplication.shared
-                 ResidentBench.startAfterLaunchIfRequested()
-                 ThawApp.main()
-             }
+@@ -284,7 +284,7 @@ private struct LayoutItemAppSection: View {
+     var body: some View {
+         ThawSection("App") {
+             if details.isPartOfMacOS {
+-                LabeledContent("App", value: String(localized: "Part of macOS"))
++                Text("Part of macOS")
+             } else if details.isPartOfThaw {
+                 LabeledContent {
+                     Text(details.isRunning ? "Running" : "Not running")
 ```
 
-**File**: `Thaw/App/WindowMenuTrimmer.swift` (removed, +0/-98)
+**File**: `Thaw/RecordingWatch/RecordingActivity.swift` (modified, +15/-3)
 ```diff
-@@ -1,98 +0,0 @@
--//
--//  WindowMenuTrimmer.swift
--//  Project: Thaw
--//
--//  Copyright (Thaw) © 2026 Toni Förster
--//  Licensed under the GNU GPLv3
--
--import AppKit
--import MenuBarModel
--
--/// Takes the Window menu off the main menu while no Thaw window is open.
--/// When another app reads Thaw's menus through Accessibility, an attached Window
--/// menu makes AppKit build and keep its window commands, several MiB.
--@MainActor
--final class WindowMenuTrimmer {
--    static let shared = WindowMenuTrimmer()
--
--    private let diagLog = DiagLog(category: "WindowMenuTrimmer")
--    private var detached: (item: NSMenuItem, index: Int, menu: NSMenu)?
--    private var anyWindowOpen: () -> Bool = { false }
--    private var mainMenuObservation: NSKeyValueObservation?
--    private var activationTask: Task<Void, Never>?
--    private var windowsTask: Task<Void, Never>?
--
--    /// Starts trimming. The main menu can appear after launch, and SwiftUI can
--    /// replace it, so the trimmer acts whenever it or `anyWindowOpen` changes and when Thaw becomes active.
--    func watch(anyWindowOpen: @escaping @MainActor @Sendable () -> Bool) {
--        self.anyWindowOpen = anyWindowOpen
--        mainMenuObservation = NSApp.observe(\.mainMenu, options: [.initial, .new]) { [weak self] _, _ in
--            MainActor.assumeIsolated { self?.refresh() }
--        }
--        activationTask?.cancel()
--        activationTask = NotificationCenter.default.eventsTask(named: NSApplication.didBecomeActiveNotification) { [weak self] in
--            self?.refresh()
--        }
--        windowsTask?.cancel()
--        windowsTask = Task { [weak self] in
--            for await _ in Observations({ anyWindowOpen() }) {
--                self?.refresh()
--            }
--        }
--    }
--
--    private func refresh() {
--        update(anyWindowOpen: anyWindowOpen())
--    }
--
--    /// Detaches the Window menu while nothing is open and puts it back for a window,
--    /// so Minimize and the window list work whenever there is a window to act on.
--    func update(anyWindowOpen: Bool, mainMenu: NSMenu? = NSApp.mainMenu, windowsMenu: NSMenu? = NSApp.windowsMenu) {
--        guard let mainMenu else {
--            diagLog.debug("no main menu yet")
--            return
--        }
--        // A rebuilt main menu brings its own Window menu; the one taken from the old menu is gone.
--        if let detached, detached.menu !== mainMenu {
--            self.detached = nil
--        }
--        if anyWindowOpen {
--            reattach(to: mainMenu) { NSApp.windowsMenu = $0 }
--        } else {
--            detach(from: mainMenu, windowsMenu: windowsMenu ?? Self.windowsMenu(in: mainMenu))
--        }
--    }
--
--    /// The submenu holding Minimize, which is the Window menu in any language.
--    static func windowsMenu(in mainMenu: NSMenu) -> NSMenu? {
--        mainMenu.items.first { item in
--            item.submenu?.items.contains { $0.action == #selector(NSWindow.performMiniaturize(_:)) } == true
--        }?.submenu
--    }
--
--    private func detach(from mainMenu: NSMenu, windowsMenu: NSMenu?) {
--        guard detached == nil else { return }
--        guard let windowsMenu, let index = mainMenu.items.firstIndex(where: { $0.submenu === windowsMenu }) else {
--            diagLog.info("no Window menu on the main menu to detach")
--            return
--        }
--        let item = mainMenu.items[index]
--        mainMenu.removeItem(at: index)
--        detached = (item, index, mainMenu)
--        diagLog.info("detached the Window menu while no window is open")
--    }
--
--    private func reattach(to mainMenu: NSMenu, setWindowsMenu: (NSMenu?) -> Void) {
--        guard let detached else { return }
--        self.detached = nil
--        // SwiftUI may have rebuilt the menu with its own Window menu meanwhile.
--        guard !mainMenu.items.contains(where: { $0.submenu?.title == detached.item.submenu?.title }) else { return }
--        mainMenu.insertItem(detached.item, at: min(detached.index, mainMenu.items.count))
--        setWindowsMenu(detached.item.submenu)
--    }
--
--    /// Whether the Window menu is off the main menu right now.
--    var isDetached: Bool {
--        detached != nil
--    }
--}
-```
-
-**File**: `Thaw/Items/Capture/MenuBarItemImageCache+HiddenItemCapture.swift` (modified, +6/-0)
-```diff
-@@ -51,6 +51,12 @@ extension MenuBarItemImageCache {
-         return await concealedPrewarm().captureHiddenItems(retakingAll: retakingAll)
-     }
+@@ -22,10 +22,22 @@ nonisolated struct MicrophoneUser: Equatable, Identifiable, Sendable {
+     let processIdentifier: pid_t
+     let bundleIdentifier: String?
  
-+    /// Whether Capture Hidden Items would give a hidden item its first good picture.
-+    @MainActor
-+    var hiddenItemsNeedPictures: Bool {
-+        appState != nil && concealedPrewarm().hiddenItemsNeedPictures
-+    }
+-    /// The app's localized name, or a pid … stand-in for a process with no
+-    /// NSRunningApplication, a daemon, or one that exited between the list
+-    /// read and the lookup.
++    /// The app's localized name. A process with no NSRunningApplication is
++    /// named after the app it ships in, then by bundle identifier, and a
++    /// daemon, or one that exited between the list read and the lookup, by a
++    /// pid … stand-in.
+     let name: String
 +
-     /// Counts kept and attempted pictures using identities that survive a rebuilt menu bar.
-     /// Known pictures stay counted even when Native hiding makes their parked frames narrow.
-     static nonisolated func hiddenItemCaptureResult(
++    /// The name of the outermost app bundle an executable sits in, or nil
++    /// outside any app. macOS doesn't list the helpers many apps record
++    /// through as running apps, so a helper takes its app's name. A folder
++    /// that is only named like an app, with no Contents in it, is not one.
++    static func containingAppName(executablePath: String) -> String? {
++        let parts = executablePath.split(separator: "/")
++        return zip(parts, parts.dropFirst())
++            .first { $0.count > 4 && $0.lowercased().hasSuffix(".app") && $1 == "Contents" }
++            .map { String($0.0.dropLast(4)) }
++    }
+ }
+ 
+ // MARK: - RecordingActivity
 ```
 
-**File**: `Thaw/Items/Capture/RevealCapturePrewarm.swift` (modified, +13/-0)
+**File**: `Thaw/RecordingWatch/RecordingDeviceProbe.swift` (modified, +10/-0)
 ```diff
-@@ -158,6 +158,19 @@ struct RevealCapturePrewarm {
+@@ -67,6 +67,16 @@ nonisolated enum RecordingDeviceProbe {
          }
      }
  
-+    /// Whether a Hidden or Always Hidden item still draws its app icon for want of a picture that a capture
-+    /// would try to take. Items that keep failing are left out, so a capture that can't help isn't offered.
-+    var hiddenItemsNeedPictures: Bool {
-+        [MenuBarSection.Name.hidden, .alwaysHidden].contains { section in
-+            (sectionItems(section) ?? []).contains { item in
-+                !Self.skips(item) && MenuBarItemImageCache.prewarmNeedsCapture(
-+                    cachedImage: cachedImage(item.tag),
-+                    wouldAttemptCapture: wouldAttemptCapture(item)
-+                )
-+            }
++    /// The path of a process's executable, or nil once the process has exited.
++    static func executablePath(of pid: pid_t) -> String? {
++        var buffer = [UInt8](repeating: 0, count: 4 * Int(MAXPATHLEN))
++        let length = proc_pidpath(pid, &buffer, UInt32(buffer.count))
++        guard length > 0 else {
++            return nil
 +        }
++        return String(bytes: buffer.prefix(Int(length)), encoding: .utf8)
 +    }
 +
-     /// Whether a prewarm leaves this item out: a switched-off Control Center module never draws.
-     /// A blank item is kept, since Native hiding parks an app with no size until this capture reveals it.
-     static nonisolated func skips(_ item: MenuBarItem) -> Bool {
+     // MARK: Camera
+ 
+     /// Whether any video device reports itself as running.
+```
+
+---
+
+### Incident Patch 3: `615469ab` (2026-12-13)
+**Commit Message**: test(settings): render the Layout capture footer, loading states and group selection (#1857)
+
+* test(settings): render the Layout capture footer, loading states and group selection
+
+Covers HiddenItemCaptureFooter with and without a search anchor, each
+overlay LayoutBarsLoading draws over empty bars, the preload plan,
+CannotArrangeLayoutView and a group row selecting its members in the
+Layout window. The loading test holds the cached Screen Recording answer
+at false, so no preload reads or photographs the live bar.
+
+HiddenItemCaptureButton, LayoutBarsLoading, MenuBarLayoutGroupsSection
+and MenuBarLayoutSettingsPane leave the coverage exclusions.
+HidingMethodSection stays: its notices depend on the native hiding
+controller's record on disk, which has no test seam.
+
+captureInspector now checks that exactly one of its two permission
+texts shows, instead of reading the cached answer again, which the
+Layout suite changes while the suites run side by side.
+
+Signed-off-by: Patrick Ng <[REDACTED_EMAIL]>
+
+* test(settings): pass the Screen Recording grant to the Layout bars test
+
+barsLoadingStates pinned ScreenCapture's cached grant to false, but the
+AppState it then created read the real gra
+
+**File**: `Thaw/Settings/SettingsPanes/Layout/LayoutBarsLoading.swift` (modified, +10/-4)
+```diff
+@@ -25,13 +25,19 @@ struct LayoutBarsLoading: ViewModifier {
+     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+     @Environment(AppState.self) private var appState
+     let itemManager: MenuBarItemManager
++    /// Tests pass their own answer: the cached one is process-wide, and every AppState rewrites it.
++    private let hasScreenRecordingPermission: () -> Bool
+     @State private var loadDeadlineReached = false
+     @State private var placementBlock: ControlItem.PlacementBlock?
+ 
+     private let diagLog = DiagLog(category: "MenuBarLayoutPane")
+ 
+-    init(itemManager: MenuBarItemManager) {
++    init(
++        itemManager: MenuBarItemManager,
++        hasScreenRecordingPermission: @escaping () -> Bool = { ScreenCapture.hasCachedScreenRecordingPermission }
++    ) {
+         self.itemManager = itemManager
++        self.hasScreenRecordingPermission = hasScreenRecordingPermission
+     }
+ 
+     private var hasItems: Bool {
+@@ -85,7 +91,7 @@ struct LayoutBarsLoading: ViewModifier {
+                     )
+                 )
+                 .transition(layoutTransition)
+-            } else if !ScreenCapture.hasCachedScreenRecordingPermission {
++            } else if !hasScreenRecordingPermission() {
+                 ThawEmptyState(
+                     systemImage: "eye.slash",
+                     title: "Couldn’t load menu bar items",
+@@ -159,7 +165,7 @@ struct LayoutBarsLoading: ViewModifier {
+     private func loadItemsIfNeeded() async {
+         let plan = Self.preloadPlan(
+             hasItems: hasItems,
+-            hasScreenRecordingPermission: ScreenCapture.hasCachedScreenRecordingPermission
++            hasScreenRecordingPermission: hasScreenRecordingPermission()
+         )
+         loadDeadlineReached = plan.armsDeadlineImmediately
+         guard plan == .preload else {
+@@ -169,7 +175,7 @@ struct LayoutBarsLoading: ViewModifier {
+             return
+         }
+ 
+-        diagLog.debug("Preloading menu bar layout caches (hasItems=\(self.hasItems), screenRecording=\(ScreenCapture.hasCachedScreenRecordingPermission))")
++        diagLog.debug("Preloading menu bar layout caches (hasItems=\(self.hasItems), screenRecording=\(self.hasScreenRecordingPermission()))")
+         async let preloadCaches: Void = preloadLayoutCaches()
+         try? await Task.sleep(for: .seconds(3))
+ 
+```
+
+**File**: `ThawTests/Settings/SettingsPanes/LayoutSettingsPagesRenderTests.swift` (modified, +95/-0)
+```diff
+@@ -159,6 +159,81 @@ struct LayoutSettingsPagesRenderTests {
+         #expect(texts.contains("Undo host"))
+     }
+ 
++    // MARK: Capture and loading
++
++    @Test("The capture footer draws its line and Capture Hidden Items, with and without a search anchor")
++    func captureFooter() async {
++        let appState = AppState()
++        let page = page(
++            VStack {
++                HiddenItemCaptureFooter(text: Text(verbatim: "Plain footer"))
++                HiddenItemCaptureFooter(text: Text(verbatim: "Anchored footer"), searchAnchor: "layout.captureHiddenItems") {
++                    Text(verbatim: "Trailing")
++                }
++            },
++            appState: appState
++        )
++        let texts = await page.texts(once: "Trailing")
++        #expect(texts.contains("Plain footer"))
++        #expect(texts.contains("Anchored footer"))
++        // Holding Option retitles the buttons, so count either title.
++        let buttons = [false, true].flatMap { page.elements(role: .button, label: HiddenItemCaptureButton.title(retakingAll: $0)) }
++        #expect(buttons.count == 2, "one button per footer")
++    }
++
++    @Test("A cache with items leaves the plan nothing to load; without Screen Recording it resolves at once")
++    func preloadPlans() {
++        #expect(LayoutBarsLoading.preloadPlan(hasItems: true, hasScreenRecordingPermission: true) == .nothingToLoad)
++        #expect(LayoutBarsLoading.preloadPlan(hasItems: true, hasScreenRecordingPermission: false) == .nothingToLoad)
++        #expect(LayoutBarsLoading.preloadPlan(hasItems: false, hasScreenRecordingPermission: false) == .resolveWithoutLoading)
++        #expect(LayoutBarsLoading.preloadPlan(hasItems: false, hasScreenRecordingPermission: true) == .preload)
++        #expect(LayoutBarsLoading.PreloadPlan.resolveWithoutLoading.armsDeadlineImmediately)
++        #expect(!LayoutBarsLoading.PreloadPlan.preload.armsDeadlineImmediately)
++        #expect(!LayoutBarsLoading.PreloadPlan.nothingToLoad.armsDeadlineImmediately)
++    }
++
++    /// The grant starts false, so the empty bars resolve without a preload, which would read the
++    /// live bar and take pictures of it. It is passed in, so this Mac's real grant plays no part.
++    @Test("Empty bars explain missing dividers, a missing grant, or a failed load")
++    func barsLoadingStates() async {
++        var granted = false
++        let appState = AppState()
++        let manager = appState.itemManager
++        manager.areControlItemsMissing = true
++        let bars = Text(verbatim: "Bars").modifier(LayoutBarsLoading(itemManager: manager) { granted })
++        let page = page(bars, appState: appState)
++        let missing = await page.texts(once: "The section dividers are not on the menu bar yet")
++        #expect(missing.contains { $0.contains("is trying to place them") })
++
++        manager.areControlItemsMissing = false
++        let denied = await page.texts(once: "Screen Recording")
++        #expect(denied.contains { $0.contains("Couldn’t load menu bar items") })
++        #expect(denied.contains { $0.contains("Privacy & Security") })
++
++        // With the grant, the same deadline means the load failed. The dividers go and come back
++        // only so the overlay draws again and reads the grant, which nothing observes.
++        granted = true
++        manager.areControlItemsMissing = true
++        _ = await page.texts(once: "The section dividers are not on the menu bar yet")
++        manager.areControlItemsMissing = false
++        let failed = await page.texts(once: "Close and reopen this window to try again")
++        // texts(once:) returns what shows at its timeout, so the caption itself is the check.
++        #expect(failed.contains { $0.contains("Close and reopen this window to try again") })
++        #expect(!failed.contains { $0.contains("Privacy & Security") }, "the failed load, not the missing grant")
++
++        manager.itemCache[.visible] = [Self.visibleItem]
++        await page.settle { !page.texts().contains { $0.contains("Couldn’t load menu bar items") } }
++        #expect(!page.texts().contains { $0.contains("Couldn’t load menu bar items") }, "items in the cache take the overlay away")
++    }
++
++    @Test("While macOS hides the menu bar automatically, the page says it can't arrange the items")
++    func cannotArrange() async {
++        let appState = AppState()
++        let page = page(CannotArrangeLayoutView(), appState: appState)
++        let texts = await page.texts(once: "Control Center")
++        #expect(texts.contains { $0.contains("cannot arrange menu bar items in automatically hidden menu bars") })
++    }
++
+     // MARK: Groups
+ 
+     @Test("Item groups say how to make one when there is none")
+@@ -202,4 +277,24 @@ struct LayoutSettingsPagesRenderTests {
+         await page.settle { manager.groupSet.groups.isEmpty }
+         #expect(manager.groupSet.groups.isEmpty)
+     }
++
++    @Test("In the Layout window, a group row selects its members")
++    func groupSelectsMembers
+```
+
+**File**: `sonar-project.properties` (modified, +0/-4)
+```diff
+@@ -267,11 +267,7 @@ sonar.coverage.exclusions = \
+   Thaw/System/Permissions/PermissionsWindow.swift,\
+   Thaw/Settings/SettingsPanes/Displays/DisplayIdentifyOverlay.swift,\
+   Thaw/Settings/SettingsPanes/Displays/ThawBarPreviewParts.swift,\
+-  Thaw/Settings/SettingsPanes/Layout/HiddenItemCaptureButton.swift,\
+   Thaw/Settings/SettingsPanes/Layout/HidingMethodSection.swift,\
+-  Thaw/Settings/SettingsPanes/Layout/LayoutBarsLoading.swift,\
+-  Thaw/Settings/SettingsPanes/Layout/MenuBarLayoutGroupsSection.swift,\
+-  Thaw/Settings/SettingsPanes/Layout/MenuBarLayoutSettingsPane.swift,\
+   Thaw/Settings/SettingsPanes/Tools/MenuBarLayoutBackupsSection.swift,\
+   Thaw/Settings/SettingsPanes/ToolsSettingsPane.swift,\
+   Thaw/Settings/SettingsView.swift,\
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1679** (2026-11-22): fix(menubar): stop the closed section dividers from leaving a gap in the menu bar (@diazdesandi)
-- **PR #1676** (2026-11-22): chore(release): prepare 3.0.0-alpha.15 (127) (@diazdesandi)
-- **PR #1675** (2026-11-22): feat(onboarding): show the permissions as one list, with the app's buttons (@diazdesandi)
-- **PR #1674** (2026-11-22): fix(settings): keep Settings in one place, and give Simple Mode its pictures (@diazdesandi)
-- **PR #1673** (2026-11-22): fix(input): open Notification Center from the clock in fullscreen Spaces on notched displays (@dmisgano99)
-- **PR #1672** (2026-11-22): fix(icebar): prevent app icons flashing on first open (@onegaop)
+- **PR #1869** (2026-12-14): chore(l10n): update translations from Crowdin (@diazdesandi)
+- **PR #1867** (2026-12-14): fix(capture): capture in the app when code signing enforcement is off (@diazdesandi)
+- **PR #1866** (2026-12-13): fix: 3.0.1 fixes for clicks, profiles, Settings pictures and Shortcuts (@diazdesandi)
+- **PR #1863** (2026-12-13): fix: 3.0.1 fixes for Settings, shortcuts and the microphone alert (@diazdesandi)
+- **PR #1862** (2026-12-13): chore(l10n): update translations from Crowdin (@diazdesandi)
+- **PR #1860** (2026-12-13): docs: clarify where to switch hiding methods in Thaw 3 (@lirenchong)
 
 ---
 
@@ -1953,13 +2026,13 @@ Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. menubar): stop the closed section dividers from leaving a gap in the menu bar
+## X. 3.0.1 fixes for clicks, profiles, Settings pictures and Shortcuts
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in thaw-app/Thaw. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0328ac82`: menubar): stop the closed section dividers from leaving a gap in the menu bar. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dfe8138a`: 3.0.1 fixes for clicks, profiles, Settings pictures and Shortcuts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1967,7 +2040,10 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-- **The menu bar no longer has an empty gap where Thaw's section dividers sit while their sections are closed.** macOS gave each hidden divider the full spacing between items, so a gap could appear after a Space switch and stay until Thaw restarted. Reported by @void-AGT in [#1596](https://github.com/thaw-app/Thaw/issues/1596).
+- **Opening a menu bar item through Thaw no longer keeps timing out after one attempt was interrupted.**
+- **The Apply Menu Bar Profile action in Shortcuts no longer reports success when the profile's arrangement could not be applied.**
+- **Applying a profile that restarts apps to change spacing now applies it once, so its scripts no longer run twice.**
+- **Settings no longer shows outdated pictures of menu bar items, or app icons in their place, when you open it.**
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1977,7 +2053,7 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0328ac82` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dfe8138a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

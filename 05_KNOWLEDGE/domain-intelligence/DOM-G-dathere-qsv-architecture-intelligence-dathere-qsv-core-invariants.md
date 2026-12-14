@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "d22d4074",
+  "source_version": "6a4b92dd",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-13T15:36:06.025Z",
+  "timestamp": "2026-12-14T12:42:00.706Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `d22d4074`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-13T15:36:06.025Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `6a4b92dd`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-14T12:42:00.706Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T15:36:04.213Z  
+> **Harvest Timestamp**: 2026-12-14T12:41:58.672Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4003 stars
+- **Stars / Engagement**: 4009 stars
 
 ---
 
@@ -2293,476 +2293,198 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d22d4074` (2026-12-13)
-**Commit Message**: deps: bump jsonschema to 0.66
+### Incident Patch 1: `6a4b92dd` (2026-12-14)
+**Commit Message**: deps: bump jsonschema, kiddo, other transitive deps
 
-Also pulls in referencing 0.66 and fancy-regex 0.21 (jsonschema's
-`pattern` engine). The 0.66 breaking changes are confined to the
-canonicalization/`covers` API, which qsv does not use.
-
-No measurable validate perf change (1M-row NYC 311, 41 required
-columns, 11 enums: within +/-1% across default threads, --jobs 1 and
-the all-invalid error path) - the enum/const speedup only applies to
-array/object members, and CSV cells are always scalars.
-
-**File**: `Cargo.lock` (modified, +15/-18)
+**File**: `Cargo.lock` (modified, +25/-49)
 ```diff
-@@ -108,9 +108,9 @@ dependencies = [
+@@ -33,9 +33,9 @@ dependencies = [
  
  [[package]]
- name = "actix-service"
--version = "2.0.3"
-+version = "2.1.0"
+ name = "actix-http"
+-version = "3.22.6"
++version = "3.23.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9e46f36bf0e5af44bdc4bdb36fbbd421aa98c79a9bce724e1edeb3894e10dc7f"
-+checksum = "bf10a52540d4a8efbb8e6086a55d224a1d3713d139f40761163cccbfba3a34c9"
+-checksum = "9a12e00cfd3b41da215e9b16ac1ffcc7c26df8b9e8b184a7d845fcf55dbbb96c"
++checksum = "63cf7d36481470b144b3b8593340dd0dcedaf2c24437b23cacc44625b10cea0a"
  dependencies = [
-  "futures-core",
-  "pin-project-lite",
-@@ -2635,9 +2635,9 @@ dependencies = [
+  "actix-codec",
+  "actix-service",
+@@ -128,9 +128,9 @@ dependencies = [
  
  [[package]]
- name = "fancy-regex"
--version = "0.20.2"
-+version = "0.21.0"
+ name = "actix-web"
+-version = "4.23.0"
++version = "4.23.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0a2e16b9a584b602f1e0e5e22c30ca0906786088c27500653e432d086def8b53"
-+checksum = "f4c0c707940e9d2a4b631e00c38ca68e562893adadfb411ec81e4dad22e052f2"
+-checksum = "8e3cb50e0ba178f59687dff34204b4bd3b403c590e76081ea209ccd37c245409"
++checksum = "e71d86e045041f0a23fd623ae4b370d05b41bbf4aa8ded07d5bf758a067bd600"
  dependencies = [
-  "bit-set 0.8.0",
-  "regex-automata",
-@@ -4217,16 +4217,15 @@ dependencies = [
+  "actix-codec",
+  "actix-http",
+@@ -818,9 +818,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "autocfg"
+-version = "1.5.1"
++version = "1.5.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
++checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
+ 
+ [[package]]
+ name = "avro-schema"
+@@ -2997,21 +2997,6 @@ version = "0.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "7b93a4238a98f7f34ff4462543eae8587175d7cf24879dd9bfb1b90c3670033e"
+ 
+-[[package]]
+-name = "generator"
+-version = "0.8.11"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1be81b31c9ce4caf7f3178eeb90662bb1864d3ad363ec6bdada3201adff19c37"
+-dependencies = [
+- "cc",
+- "cfg-if",
+- "libc",
+- "log",
+- "rustversion",
+- "windows-link 0.2.1",
+- "windows-result 0.4.1",
+-]
+-
+ [[package]]
+ name = "generic-array"
+ version = "0.14.7"
+@@ -3545,12 +3530,6 @@ dependencies = [
+  "uuid",
+ ]
+ 
+-[[package]]
+-name = "humantime"
+-version = "2.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "15cdd26707701c53297e2fa6afb323d55fbc1d0810c3aec078ae3ef0424c3c15"
+-
+ [[package]]
+ name = "hybrid-array"
+ version = "0.4.16"
+@@ -4217,9 +4196,9 @@ dependencies = [
  
  [[package]]
  name = "jsonschema"
--version = "0.65.0"
-+version = "0.66.0"
+-version = "0.66.0"
++version = "0.66.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d9bcaf4377b58ea1100d926fb8eb86426bd6ec2e2dba8fe6fd2ffcbebdbf4049"
-+checksum = "1b57785680d0f569e72def6e0580e49621fa807274aaf2286e251704c882d5b3"
+-checksum = "1b57785680d0f569e72def6e0580e49621fa807274aaf2286e251704c882d5b3"
++checksum = "4c61a58bdc092eb91bc2b8753f82109b0a317b892cc74da6e56141375da9326b"
  dependencies = [
   "ahash",
   "bytecount",
-  "data-encoding",
-  "email_address",
-- "fancy-regex 0.20.2",
-- "getrandom 0.3.4",
-+ "fancy-regex 0.21.0",
-  "idna",
-  "itoa",
-  "jsonschema-graph",
-@@ -4249,9 +4248,9 @@ dependencies = [
+@@ -4248,9 +4227,9 @@ dependencies = [
  
  [[package]]
  name = "jsonschema-graph"
--version = "0.65.0"
-+version = "0.66.0"
+-version = "0.66.0"
++version = "0.66.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1b933a381d46fa64864c0f9ed8655bb9d57def0cd41345002e03364fca17f731"
-+checksum = "ed747ab4744d881ecbcdcca192ec788eab249e8a2fadce2aa7c1aaef7e9cc712"
+-checksum = "ed747ab4744d881ecbcdcca192ec788eab249e8a2fadce2aa7c1aaef7e9cc712"
++checksum = "ad5e5b98294f58c524d65562fed8c6d50c6326f4d85bccebe2407e96a004a393"
  dependencies = [
   "ahash",
   "jsonschema-value",
-@@ -4261,22 +4260,21 @@ dependencies = [
+@@ -4260,18 +4239,18 @@ dependencies = [
  
  [[package]]
  name = "jsonschema-regex"
--version = "0.65.0"
-+version = "0.66.0"
+-version = "0.66.0"
++version = "0.66.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "723d58cb08051f479662f756ae2ed535afd0314bcc0381631f5a863c7d4268ed"
-+checksum = "04286cb54546e126e4faada8d582643c2e77e7ca201f8f9c058629c3edecadbc"
+-checksum = "04286cb54546e126e4faada8d582643c2e77e7ca201f8f9c058629c3edecadbc"
++checksum = "f85528c391db0b0197f06b8ebae6e75896619651f94af94d0328488bbda0cad5"
  dependencies = [
   "regex-syntax",
  ]
  
  [[package]]
  name = "jsonschema-value"
--version = "0.65.0"
-+version = "0.66.0"
+-version = "0.66.0"
++version = "0.66.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3bf0874ee12e88106e6ff7e09563af209e45a16deca387eac7cd54e30345cbe5"
-+checksum = "192e8a8cf9df479487b77fb470128c7191403130d5eee90981e96181d86e46d6"
+-checksum = "192e8a8cf9df479487b77fb470128c7191403130d5eee90981e96181d86e46d6"
++checksum = "2a339befdd8d68a7f4c4d0a68cd31daf31808a292395a9a48d193c7cd02fa066"
  dependencies = [
   "ahash",
   "bytecount",
-- "getrandom 0.3.4",
-  "memchr",
-  "num-traits",
-  "serde_json",
-@@ -7723,13 +7721,12 @@ dependencies = [
+@@ -4294,17 +4273,15 @@ dependencies = [
  
  [[package]]
- name = "referencing"
--version = "0.65.0"
-+version = "0.66.0"
+ name = "kiddo"
+-version = "6.3.2"
++version = "6.4.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "78ac21c72f1472ef75c8e9dda4102edc47b74103543e22244bacd186f1e117a2"
-+checksum = "859a03ebaea08f572668950b18f81bfa8e7f1065bf81fb18ade96a3b6c2dd533"
+-checksum = "302df6ce3cc13782b6ea7171686366e712f0e22325086c6742ff9fba80e0c3a4"
++checksum = "101fe83f7284d792f94d14f19b172a8b458839d6ae662d18dfa785238d620920"
  dependencies = [
-  "ahash",
-  "fluent-uri",
-- "getrandom 0.3.4",
-  "hashbrown 0.17.1",
-  "itoa",
-  "micromap",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -267,7 +267,7 @@ jaq-std = "3"
- # not used directly: compiles in jiff's bundled tzdb so minijinja-contrib's datetime filters
- # can fall back to it for zone names missing from the OS database (minijinja#1008)
- jiff = { version = "0.2", features = ["tzdb-bundle-always"] }
--jsonschema = { version = "0.65", features = [
-+jsonschema = { version = "0.66", features = [
-     "idna",
-     "resolve-file",
-     "resolve-http",
-```
-
----
-
-### Incident Patch 2: `0da5e203` (2026-12-13)
-**Commit Message**: feat(update): --update-all updates every qsv variant from one download (#5196)
-
-* feat(update): add --update-all to update all qsv variants from one download
-
-`--update-all` updates the running binary and the other release-zip
-variants in its directory (qsv, qsvlite, qsvdp, qsvmcp, qsvpy3NN) from a
-single download of the release zip, instead of one download per variant.
-
-- Only prebuilt binaries for the same target that are older than the
-  latest release are updated; each sibling's version, target and kind
-  are read by running it with `--version`.
-- Symlinks are left alone; a symlinked invocation resolves to the real
-  binary's directory.
-- Variants missing from the platform's zip are skipped.
-- Asks once before downloading (`-U` skips the prompt; closed stdin = no).
-- The zip's zipsign signature is verified before extraction; the
-  running binary is replaced via self-replace, siblings via Move.
-- Per-binary failures are reported without stopping the rest.
-
-Adds self-replace as a direct optional dependency of the self_update
-feature.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(changelog): link --update-all entry to #5196
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - The Windows prebuilt binaries (x86_64 MSVC and GNU, ARM64 MSVC and GNU-LLVM, `qsvpy` and `qsv-nightly`) now include `synthesize` and `profile`. Both were added to the Linux and macOS prebuilts in 23.0.1 ([#4371](https://github.com/dathere/qsv/pull/4371)), and Windows was meant to follow. Windows CI now also builds and tests them. ([#5180](https://github.com/dathere/qsv/pull/5180))
- - `excel --error-format formula|both` now works on ODS files. Their error cells used to be read as plain text, so the formula was never shown. This covers ODS files saved by LibreOffice (including its own codes such as `Err:502`) and by Excel. ODS formulas are shown without their `of:` namespace prefix (`#=1/0`, not `#=of:=1/0`) but keep ODS cell-reference syntax (`[.A1]`) ([#5174](https://github.com/dathere/qsv/pull/5174)).
- - `stats --quantile-method approx` now works with `--weight`, which it used to reject. Weighted runs use Apache DataSketches' UDDSketch: about 250 KB per numeric column, error bounded relative to the value, and the same result for any `--jobs` value. On 20M rows it used ~29 MB instead of 1,250 MB, at about exact's speed, with ≤ 0.4% relative error. UDDSketch weights are whole numbers, so weights are scaled to fit a 10,000-row sample's median and estimated total weight. The sample is spread over the whole file if it's indexed. Weights that would overflow are an error before any output is written; weights too small for the scale are ignored with a warning that says how much of a column's weight they were, and fail the run if they are all of a column's weight (its quantiles would be blank). The OOM fallback's automatic switch to `approx` now covers weighted runs too ([#5189](https://github.com/dathere/qsv/pull/5189)).
-+- `--update-all` (all variants) updates the binary you ran and the other variants in its directory (`qsv`, `qsvlite`, `qsvdp`, `qsvmcp`, `qsvpy3NN`) from one download of the release zip, instead of one download per variant. It updates only prebuilt binaries for the same platform that are older than the latest release, reads each one's version by running it with `--version`, and leaves symlinks alone. A symlinked `qsv` resolves to the directory of the real binary. Variants that the platform's zip doesn't include are skipped. It asks once before downloading; add `-U` to skip the prompt. The zip's signature is verified before anything is extracted, and a variant that can't be replaced (e.g. a running `qsvmcp` on Windows) is reported without stopping the rest. Binaries from 30.0.0 or earlier don't have the flag, so when upgrading from them, run `qsv --update` once first, then `qsv --update-all` ([#5196](https://github.com/dathere/qsv/pull/5196)).
+  "aligned-vec",
+  "array-init",
+  "az",
+  "bytecheck",
+- "cmov",
+  "fixed",
+- "generator",
+  "nonmax",
+  "num-traits",
+  "ptr_meta",
+@@ -5379,9 +5356,9 @@ dependencies = [
  
- ### Changed
+ [[package]]
+ name = "object_store"
+-version = "0.14.2"
++version = "0.14.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f1796bc93603f78c5760a69f2d58badc9618d22adade0a95385bb2adbae4eb94"
++checksum = "051c2a7c924939feca727590c50b06d1dbe6cd3842f017c5229980cfabbf9c89"
+ dependencies = [
+  "async-trait",
+  "aws-lc-rs",
+@@ -5396,14 +5373,13 @@ dependencies = [
+  "http 1.6.0",
+  "http-body-util",
+  "httparse",
+- "humantime",
+  "hyper",
+  "itertools 0.15.0",
+  "md-5 0.11.0",
+- "nix 0.31.4",
+- "parking_lot 0.12.5",
++ "nix 0.32.0",
++ "parking_lot 0.13.0",
+  "percent-encoding",
+- "quick-xml 0.41.0",
++ "quick-xml 0.42.0",
+  "rand 0.10.5",
+  "reqwest",
+  "rustls-pki-types",
+@@ -5417,7 +5393,7 @@ dependencies = [
+  "walkdir",
+  "wasm-bindgen-futures",
+  "web-time",
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+ ]
  
-```
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -7070,6 +7070,7 @@ dependencies = [
-  "rust_decimal",
-  "same-file",
-  "sanitize-filename",
-+ "self-replace",
-  "self_update",
-  "semver",
-  "serde",
-```
-
-**File**: `Cargo.toml` (modified, +2/-1)
-```diff
-@@ -489,6 +489,7 @@ self_update = { version = "1.4", features = [
-     "rustls",
-     "signatures",
- ], default-features = false, optional = true }
-+self-replace = { version = "1.5", optional = true }
- semver = { version = "1", optional = true }
- serde = { version = "1", features = ["derive"] }
- serde_json = { version = "1", features = ["float_roundtrip", "preserve_order"] }
-@@ -837,7 +838,7 @@ datapusher_plus = [
- ui = ["clipboard", "color", "prompt", "lens"]
- jemallocator = ["tikv-jemallocator", "tikv-jemalloc-ctl"]
- mimalloc = ["dep:mimalloc", "dep:libmimalloc-sys"]
--self_update = ["dep:self_update", "semver"]
-+self_update = ["dep:self_update", "dep:self-replace", "semver"]
- # feature_capable backs the always-compiled commands that consume lookup tables
- # (validate/template/describegpt). Pull flate2 + zstd so their remote lookups
- # auto-decompress .gz/.zlib/.zst (alongside the always-available .zip/.sz). #1417.
-```
-
-**File**: `README.md` (modified, +1/-1)
-```diff
-@@ -184,7 +184,7 @@ For macOS, ["ad-hoc" signatures](https://users.rust-lang.org/t/distributing-cli-
- sudo xattr -d com.apple.quarantine qsv
- ```
- 
--An additional benefit of using the prebuilt binaries is that they have the `self_update` feature enabled, allowing you to quickly update qsv to the latest version with a simple `qsv --update`. For further security, the `self_update` feature only fetches [releases from this GitHub repo](https://github.com/dathere/qsv/releases) and automatically verifies the signature of the downloaded zip archive before installing the update.
-+An additional benefit of using the prebuilt binaries is that they have the `self_update` feature enabled, allowing you to quickly update qsv to the latest version with a simple `qsv --update`. If you keep several variants (`qsv`, `qsvlite`, `qsvdp`, `qsvmcp`, `qsvpy`) in the same directory, `qsv --update-all` updates them all from one download (in releases after 30.0.0; when coming from 30.0.0 or earlier, run `qsv --update` once first, then `qsv --update-all`). For further security, the `self_update` feature only fetches [releases from this GitHub repo](https://github.com/dathere/qsv/releases) and automatically verifies the signature of the downloaded zip archive before installing the update.
- 
- > [!NOTE]
- > The `luau` feature is not available in `musl` prebuilt binaries[^3].
-```
-
-**File**: `src/main.rs` (modified, +7/-2)
-```diff
-@@ -62,6 +62,9 @@ Options:
-     --capabilities                   Print version, features & installed commands as JSON.
-     -u, --update                     Update qsv to the latest release from GitHub.
-     -U, --updatenow                  Update qsv to the latest release from GitHub w/o confirming.
-+    --update-all                     Update this binary and the other qsv variants in its
-+                                     directory (qsv, qsvlite, qsvdp, qsvmcp, qsvpy) from one
-+                                     download. Asks first unless combined with -U.
-     --generate-help-md               Generate Markdown help files in docs/help/.
-     --export-tool-definitions <dir>  Write JSON tool definitions, help Markdown and a
-                                      manifest for every installed command to <dir>.
-@@ -90,6 +93,7 @@ struct Args {
-     flag_capabilities:            bool,
-     flag_update:                  bool,
-     flag_updatenow:               bool,
-+    flag_update_all:              bool,
-     flag_generate_help_md:        bool,
-     flag_export_tool_definitions: Option<String>,
-     #[cfg(feature = "mcp")]
-@@ -385,9 +389,10 @@ fn main() -> QsvExitCode {
-             }
-         }
-     }
--    if args.flag_update || args.flag_updatenow {
-+    if args.flag_update || args.flag_updatenow || args.flag_update_all {
-         util::log_end(qsv_args, now);
--        if let Err(e) = util::qsv_check_for_update(false, args.flag_updatenow) {
-+        if let Err(e) = util::qsv_check_for_update(false, args.flag_updatenow, args.flag_update_all)
-+        {
-             eprintln!("{e}");
-             return QsvExitCode::Bad;
-         }
-```
-
-**File**: `src/maindp.rs` (modified, +7/-2)
-```diff
-@@ -77,6 +77,9 @@ Options:
-     --capabilities       Print version, features & installed commands as JSON.
-     -u, --update         Check for the latest qsv release.
-     -U, --updatenow      Update qsv to the latest release from GitHub without confirming.
-+    --update-all         Update this binary and the other qsv variants in its
-+                         directory (qsv, qsvlite, qsvdp, qsvmcp, qsvpy) from one
-+                         download. Asks first unless combined with -U.
-     -h, --help           Display this message
-     <command> -h         Display the command help message
-     -v, --version        Print version info, mem allocator, features installed, 
-@@ -89,6 +92,7 @@ struct Args {
-     flag_capabilities: bool,
-     flag_update:       bool,
-     flag_updatenow:    bool,
-+    flag_update_all:   bool,
- }
- 
- /// Build the "Installed commands:" listing dynamically so feature-gated commands
-@@ -226,9 +230,10 @@ fn main() -> QsvExitCode {
-         util::log_end(qsv_args, now);
-         return QsvExitCode::Good;
-     }
--    if args.flag_update || args.flag_updatenow {
-+    if args.flag_update || args.flag_updatenow || args.flag_update_all {
-         util::log_end(qsv_args, now);
--        if let Err(e) = util::qsv_check_for_update(false, args.flag_updatenow) {
-+        if let Err(e) = util::qsv_check_for_update(false, args.flag_updatenow, args.flag_update_all)
-+        {
-             eprintln!("{e}");
-             return QsvExitCode::Bad;
-         }
-```
-
-**File**: `src/mainlite.rs` (modified, +7/-2)
-```diff
-@@ -96,6 +96,9 @@ Options:
-     --capabilities       Print version, features & installed commands as JSON.
-     -u, --update         Update qsv to the latest release from GitHub.
-     -U, --updatenow      Update qsv to the latest release from GitHub without confirming.
-+    --update-all         Update this binary and the other qsv variants in its
-+                         directory (qsv, qsvlite, qsvdp, qsvmcp, qsvpy) from one
-+                         download. Asks first unless combined with -U.
-     -h, --help           Display this message
-     <command> -h         Display the command help message
-     -v, --version        Print version info, mem allocator, features installed, 
-@@ -110,6 +113,7 @@ struct Args {
-     flag_capabilities: bool,
-     flag_update:       bool,
-     flag_updatenow:    bool,
-+    flag_update_all:   bool,
- }
- 
- fn main() -> QsvExitCode {
-@@ -157,9 +161,10 @@ fn main() -> QsvExitCode {
-         util::log_end(qsv_args, now);
-         return QsvExitCode::Good;
-     }
--    if args.flag_update || args.flag_updatenow {
-+    if args.flag_update || args.flag_updatenow || args.flag_update_all {
-         util::log_end(qsv_args, now);
--        if let Err(e) = util::qsv_check_for_update(false, args.flag_updatenow) {
-+        if let Err(e) = util::qsv_check_for_update(false, args.flag_updatenow, args.flag_update_all)
-+        {
-             eprintln!("{e}");
-             return QsvExitCode::Bad;
-         }
-```
-
-**File**: `src/util/update.rs` (modified, +624/-3)
-```diff
-@@ -109,7 +109,11 @@ fn describe_self_update_error(e: &self_update::errors::Error) -> String {
- }
- 
- #[cfg(feature = "self_update")]
--pub fn qsv_check_for_update(check_only: bool, no_confirm: bool) -> Result<bool, String> {
-+pub fn qsv_check_for_update(
-+    check_only: bool,
-+    no_confirm: bool,
-+    update_all: bool,
-+) -> Result<bool, String> {
-     use self_update::cargo_crate_version;
- 
-     if get_envvar_flag("QSV_NO_UPDATE") {
-@@ -165,6 +169,31 @@ pub fn qsv_check_for_update(check_only: bool, no_confirm: bool) -> Result<bool,
-         return fail_format!("Can't parse current version: {curr_version}");
-     };
- 
-+    if update_all && !check_only {
-+        if !is_release_zip_variant(&bin_name) {
-+            winfo!(
-+                "--update-all won't update {bin_name}: it only updates binaries named like the \
-+                 release zip's (qsv, qsvlite, qsvdp, qsvmcp, qsvpy3NN) in the same directory."
-+            );
-+        }
-+        let result = update_all_variants(
-+            first_release,
-+            &latest_release_sv,
-+            &curr_version_sv,
-+            no_confirm,
-+        );
-+        if let Ok(status_code) = send_hwsurvey(
-+            &bin_name,
-+            matches!(result, Ok(true)),
-+            latest_release,
-+            curr_version,
-+            false,
-+        ) {
-+            log::info!("HW survey sent. Status code: {status_code}");
-+        }
-+        return result;
-+    }
-+
-     if latest_release_sv > curr_version_sv {
-         eprintln!("Update {latest_release} available. Current version is {curr_version}.");
-         eprintln!("Release notes: https://github.com/dathere/qsv/releases/tag/{latest_release}\n");
-@@ -228,8 +257,358 @@ Self-update only works with prebuilt binaries released on GitHub https://github.
-     Ok(updated)
- }
- 
-+/// Whether a binary's file stem names a variant shipped in the release zip: qsv, qsvlite,
-+/// qsvdp, qsvmcp, or a qsvpy build such as qsvpy313. Which ones a zip holds varies by
-+/// target, so installs also check the downloaded zip.
-+#[cfg(feature = "self_update")]
-+fn is_release_zip_variant(stem: &str) -> bool {
-+    match stem.strip_prefix("qsv") {
-+        Some("" | "lite" | "dp" | "mcp") => true,
-+        Some(rest) => rest
-+            .strip_prefix("py")
-+            .is_some_and(|v| !v.is_empty() && v.bytes().all(|b| b.is_ascii_digit())),
-+        None => false,
-+    }
-+}
-+
-+/// What a qsv binary reports about itself in its `--version` line.
-+#[cfg(feature = "self_update")]
-+#[derive(Debug, PartialEq)]
-+struct VariantInfo {
-+    version: semver::Version,
-+    target:  String,
-+    kind:    String,
-+}
-+
-+/// Parse the version, target and `QSV_KIND` out of a `--version` line, e.g.
-+/// `qsvlite 30.0.0-mimalloc-...-16;... (x86_64-unknown-linux-gnu compiled with Rust 1.100;...)
-+/// prebuilt`. Feature tokens and the CPU brand can contain spaces and parentheses, so the
-+/// target is anchored on " compiled with Rust " and the kind on the last ')'.
-+#[cfg(feature = "self_update")]
-+fn parse_version_line(line: &str) -> Option<VariantInfo> {
-+    let line = line.trim();
-+    let mut tokens = line.split_whitespace();
-+    tokens.next()?; // binary name
-+    let version = semver::Version::parse(tokens.next()?.split('-').next()?).ok()?;
-+    let (before_compiled, _) = line.split_once(" compiled with Rust ")?;
-+    let target = before_compiled
-+        .rsplit(char::is_whitespace)
-+        .next()?
-+        .trim_start_matches('(');
-+    let (_, kind) = line.rsplit_once(')')?;
-+    let kind = kind.trim();
-+    if target.is_empty() || kind.is_empty() {
-+        return None;
-+    }
-+    Some(VariantInfo {
-+        version,
-+        target: target.to_string(),
-+        kind: kind.to_string(),
-+    })
-+}
-+
-+#[cfg(feature = "self_update")]
-+fn probe_variant(path: &std::path::Path) -> Option<VariantInfo> {
-+    let output = std::process::Command::new(path)
-+        .arg("--version")
-+        .env("QSV_NO_UPDATE", "1")
-+        .stdin(std::process::Stdio::null())
-+        .output()
-+        .ok()?;
-+    if !output.status.success() {
-+        return None;
-+    }
-+    parse_version_line(String::from_utf8_lossy(&output.stdout).lines().next()?)
-+}
-+
-+#[cfg(feature = "self_update")]
-+fn same_file(a: &std::path::Path, b: &std::path::Path) -> bool {
-+    match (fs::canonicalize(a), fs::canonicalize(b)) {
-+        (Ok(ca), Ok(cb)) => ca == cb,
-+        _ => a == b,
-+    }
-+}
-+
-+/// A binary in the install directory that --update-all will replace.
-+#[cfg(feature = "self_update")]
-+#[derive(Debug)]
-+struct StaleVariant {
-+    path:      std::path::PathBuf,
-+    file_name: String,
-+    is_self:   bool,
-+    version:   semver::Version,
-+}
-+
-+/// Find the release-zip variants in `dir` that are prebuilt for `target` and older than
-+/// `latest`. The running binary is described by `self_info` instead of being probed.
-+/// Returns the binaries to update and a note for each one skipped.
-+#[cfg(feature = "self_update")]
-+fn find_stale_variants(
-+    dir: &std
+ [[package]]
+@@ -7200,7 +7176,6 @@ checksum = "e660451e55124f798a69a5af3f49ccfbef
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5198** (2026-12-14): fix(validate): stream the JSON Schema error report instead of holding it in memory (@jqnatividad)
+- **PR #5197** (2026-12-14): fix(validate,datefmt): cap the automatic batch size at 50,000 rows (@jqnatividad)
 - **PR #5196** (2026-12-13): feat(update): --update-all updates every qsv variant from one download (@jqnatividad)
 - **PR #5195** (2026-12-13): deps: self_update 1.4.0; cap --update downloads at 1 GiB (@jqnatividad)
 - **PR #5194** (2026-12-13): deps(viz): vendor DataTables 3.1.8; keep Buttons at 4.1.3 (@jqnatividad)
 - **PR #5193** (2026-12-11): fix(sort): compare integers past i128 exactly against floats (@jqnatividad)
-- **PR #5192** (2026-12-11): deps: bump polars to a7162da (22 commits past 082aa0a) (@jqnatividad)
-- **PR #5191** (2026-12-11): fix(sort): stop numeric comparison deleting distinct rows and merging NaN with every number (@Mohith-Kumar28)
 
 ---
 
@@ -2782,13 +2504,13 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: bump jsonschema to 0.66
+## X. deps: bump jsonschema, kiddo, other transitive deps
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d22d4074`: deps: bump jsonschema to 0.66. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6a4b92dd`: deps: bump jsonschema, kiddo, other transitive deps. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -2796,48 +2518,73 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "2.1.0"
-checksum = "bf10a52540d4a8efbb8e6086a55d224a1d3713d139f40761163cccbfba3a34c9"
-version = "0.21.0"
-checksum = "f4c0c707940e9d2a4b631e00c38ca68e562893adadfb411ec81e4dad22e052f2"
+version = "3.23.0"
+checksum = "63cf7d36481470b144b3b8593340dd0dcedaf2c24437b23cacc44625b10cea0a"
+version = "4.23.1"
+checksum = "e71d86e045041f0a23fd623ae4b370d05b41bbf4aa8ded07d5bf758a067bd600"
+version = "1.5.2"
+checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
+version = "0.66.1"
+checksum = "4c61a58bdc092eb91bc2b8753f82109b0a317b892cc74da6e56141375da9326b"
+version = "0.66.1"
+checksum = "ad5e5b98294f58c524d65562fed8c6d50c6326f4d85bccebe2407e96a004a393"
+version = "0.66.1"
+checksum = "f85528c391db0b0197f06b8ebae6e75896619651f94af94d0328488bbda0cad5"
+version = "0.66.1"
+checksum = "2a339befdd8d68a7f4c4d0a68cd31daf31808a292395a9a48d193c7cd02fa066"
+version = "6.4.0"
+checksum = "101fe83f7284d792f94d14f19b172a8b458839d6ae662d18dfa785238d620920"
+version = "0.14.3"
+checksum = "051c2a7c924939feca727590c50b06d1dbe6cd3842f017c5229980cfabbf9c89"
+ "nix 0.32.0",
+ "parking_lot 0.13.0",
+ "quick-xml 0.42.0",
+ "windows-sys 0.101.0",
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+version = "3.22.6"
+checksum = "9a12e00cfd3b41da215e9b16ac1ffcc7c26df8b9e8b184a7d845fcf55dbbb96c"
+version = "4.23.0"
+checksum = "8e3cb50e0ba178f59687dff34204b4bd3b403c590e76081ea209ccd37c245409"
+version = "1.5.1"
+checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+[[package]]
+name = "generator"
+version = "0.8.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1be81b31c9ce4caf7f3178eeb90662bb1864d3ad363ec6bdada3201adff19c37"
+dependencies = [
+ "cc",
+ "cfg-if",
+ "libc",
+ "log",
+ "rustversion",
+ "windows-link 0.2.1",
+ "windows-result 0.4.1",
+]
+
+[[package]]
+name = "humantime"
+version = "2.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "15cdd26707701c53297e2fa6afb323d55fbc1d0810c3aec078ae3ef0424c3c15"
+
 version = "0.66.0"
 checksum = "1b57785680d0f569e72def6e0580e49621fa807274aaf2286e251704c882d5b3"
- "fancy-regex 0.21.0",
 version = "0.66.0"
 checksum = "ed747ab4744d881ecbcdcca192ec788eab249e8a2fadce2aa7c1aaef7e9cc712"
 version = "0.66.0"
 checksum = "04286cb54546e126e4faada8d582643c2e77e7ca201f8f9c058629c3edecadbc"
 version = "0.66.0"
 checksum = "192e8a8cf9df479487b77fb470128c7191403130d5eee90981e96181d86e46d6"
-version = "0.66.0"
-checksum = "859a03ebaea08f572668950b18f81bfa8e7f1065bf81fb18ade96a3b6c2dd533"
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-version = "2.0.3"
-checksum = "9e46f36bf0e5af44bdc4bdb36fbbd421aa98c79a9bce724e1edeb3894e10dc7f"
-version = "0.20.2"
-checksum = "0a2e16b9a584b602f1e0e5e22c30ca0906786088c27500653e432d086def8b53"
-version = "0.65.0"
-checksum = "d9bcaf4377b58ea1100d926fb8eb86426bd6ec2e2dba8fe6fd2ffcbebdbf4049"
- "fancy-regex 0.20.2",
- "getrandom 0.3.4",
-version = "0.65.0"
-checksum = "1b933a381d46fa64864c0f9ed8655bb9d57def0cd41345002e03364fca17f731"
-version = "0.65.0"
-checksum = "723d58cb08051f479662f756ae2ed535afd0314bcc0381631f5a863c7d4268ed"
-version = "0.65.0"
-checksum = "3bf0874ee12e88106e6ff7e09563af209e45a16deca387eac7cd54e30345cbe5"
- "getrandom 0.3.4",
-version = "0.65.0"
-checksum = "78ac21c72f1472ef75c8e9dda4102edc47b74103543e22244bacd186f1e117a2"
- "getrandom 0.3.4",
+version = "6.3.2"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d22d4074` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6a4b92dd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

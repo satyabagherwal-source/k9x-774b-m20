@@ -18895,3 +18895,6 @@
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T12:23:06.224Z` | `google-tcmalloc` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-A093821F` [Domain D] | Yes (`d948f565...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T12:23:57.635Z` | `hf-liquidai-lfm2.5-24b-a2b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-6FA3578E` [Domain H] | Yes (`b0c97097...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T12:25:04.807Z` | `meshtastic-meshtastic-android` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-8BD893A5` [Domain D] | Yes (`d7eb52e2...`) |
+| `CYCLE-20261214-HYMP` | `2026-12-14T12:41:43.825Z` | `fishaudio/drama-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fishaudio-drama-3-learnings.md` | Yes (`45b3171f...`) |
+| `CYCLE-20261214-I42Y` | `2026-12-14T12:41:50.890Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13991` | Yes (`6078543d...`) |
+| `CYCLE-20261214-IBDY` | `2026-12-14T12:42:00.358Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13992` | Yes (`ecc446f4...`) |
