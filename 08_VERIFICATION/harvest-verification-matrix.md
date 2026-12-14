@@ -18846,3 +18846,8 @@
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T08:43:32.524Z` | `hf-phocinae-phocinae-largha-150m-v1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-5FF28DF7` [Domain H] | Yes (`f4063139...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T08:44:15.047Z` | `hf-phocinae-phocinae-largha-150m-v1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-BCE2A11D` [Domain K] | Yes (`adc76a7c...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T08:45:07.747Z` | `kong-kubernetes-ingress-controller` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-A92A6482` [Domain H] | Yes (`e4fbc539...`) |
+| `CYCLE-20261214-PLMF` | `2026-12-14T09:03:43.287Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13945, Rule 13946, Rule 13947` | Yes (`1c47625c...`) |
+| `CYCLE-20261214-Q1XI` | `2026-12-14T09:04:04.422Z` | `CrossPaste/crosspaste-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13948, Rule 13949, Rule 13950` | Yes (`ef9e5051...`) |
+| `CYCLE-20261214-Q6IS` | `2026-12-14T09:04:10.372Z` | `microsoft/FrogNano-4B-2609` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13951, Rule 13952, Rule 13953` | Yes (`358570eb...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T09:04:48.162Z` | `codewhale-hq-codewhale` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-11F41C79` [Domain F] | Yes (`e607feb9...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T09:05:32.520Z` | `hf-microsoft-frognano-4b-2609` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-66DD749B` [Domain F] | Yes (`986675ee...`) |

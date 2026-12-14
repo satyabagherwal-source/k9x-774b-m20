@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T08:45:16.248Z",
+  "last_updated": "2026-12-14T09:05:36.469Z",
   "directives": [
     {
       "id": "CD-001",
@@ -145952,6 +145952,130 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-70C77A-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-R03I",
+      "directive_title": "State-Projection Decoupling from Atomic Persistence Actors",
+      "source_repo": "codewhale-hq-codewhale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-R03I-state-projection-decoupling-from-atomic-persistence-actors.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-R03J",
+      "directive_title": "Euclidean Color Quantization for Serialized Text Emulation Streams",
+      "source_repo": "codewhale-hq-codewhale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-R03J-euclidean-color-quantization-for-serialized-text-emulation-streams.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-S0C1",
+      "directive_title": "Off-Screen Composition Pre-Positioning Invariant",
+      "source_repo": "crosspaste-crosspaste-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-S0C1-off-screen-composition-pre-positioning-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-Q28F",
+      "directive_title": "Off-Screen Composition Pre-Positioning Invariant",
+      "source_repo": "CrossPaste/crosspaste-desktop",
+      "source_commit": "e5bdf252",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q28F-off-screen-composition-pre-positioning-invariant.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-S0C2",
+      "directive_title": "Absorbing Terminal State Cryptographic Graph Enforcement",
+      "source_repo": "crosspaste-crosspaste-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-S0C2-absorbing-terminal-state-cryptographic-graph-enforcement.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-C48F0E",
+      "directive_title": "Resumed Sessions Drop Saved Tool Cards Across Replay Projections (BUG-TUI-REPLAY-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "codewhale-hq-codewhale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C48F0E-resumed-sessions-drop-saved-tool-cards-a.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-REV-9C8024",
+      "directive_title": "DeltaNet Linear Attention State Divergence Under Multi-Turn Agent Conversations (BUG-FROGNANO-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-microsoft-frognano-4b-2609",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9C8024-deltanet-linear-attention-state-divergen.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-RYC4",
+      "directive_title": "Hybrid Linear-Recurrence SSM Numerical Precision Isolation",
+      "source_repo": "hf-microsoft-frognano-4b-2609-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RYC4-hybrid-linear-recurrence-ssm-numerical-precision-isolation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-RYC5",
+      "directive_title": "Multi-Turn Tool Interaction Strict Terminal Output Clamping",
+      "source_repo": "hf-microsoft-frognano-4b-2609-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RYC5-multi-turn-tool-interaction-strict-terminal-output-clamping.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-RYC6",
+      "directive_title": "Partial Rotary Embedding (RoPE) Invariant Preservation Under Multimodal Extension",
+      "source_repo": "hf-microsoft-frognano-4b-2609-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RYC6-partial-rotary-embedding-rope-invariant-preservation-under-multimodal-extension.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-C6E15F",
+      "directive_title": "Double-Click Paste Ignored Due to Stale Shortcut Modifier (BUG-CROSSPASTE-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crosspaste-crosspaste-desktop",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C6E15F-double-click-paste-ignored-due-to-stale-.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-REV-31E706",
+      "directive_title": "Double-Tap Gesture Dropped Due to AWT Multi-Click Interval Mismatch (BUG-CROSSPASTE-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crosspaste-crosspaste-desktop",
+      "domain_letter": "A",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-31E706-double-tap-gesture-dropped-due-to-awt-mu.md",
       "staged_date": "2026-12-14"
     }
   ]

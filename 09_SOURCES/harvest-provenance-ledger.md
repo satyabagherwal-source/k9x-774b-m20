@@ -18879,3 +18879,8 @@ Every entry in this ledger must capture:
 | `learn-dom-h-5ff28df7` | `project://hf-phocinae-phocinae-largha-150m-v1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md` | 2026-12-14T08:43:32.524Z |
 | `learn-dom-k-bce2a11d` | `project://hf-phocinae-phocinae-largha-150m-v1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md` | 2026-12-14T08:44:15.047Z |
 | `learn-dom-h-a92a6482` | `project://kong-kubernetes-ingress-controller` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md` | 2026-12-14T08:45:07.747Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `dd8238db` | Multi-dimensional audit evidence | 2026-12-14T09:03:43.292Z |
+| `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `e5bdf252` | Multi-dimensional audit evidence | 2026-12-14T09:04:04.427Z |
+| `learn-huggingface-microsoft-frognano-4b-2609` | `https://huggingface.co/microsoft/FrogNano-4B-2609` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-14T09:04:10.378Z |
+| `learn-dom-f-11f41c79` | `project://codewhale-hq-codewhale` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md` | 2026-12-14T09:04:48.162Z |
+| `learn-dom-f-66dd749b` | `project://hf-microsoft-frognano-4b-2609` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md` | 2026-12-14T09:05:32.520Z |

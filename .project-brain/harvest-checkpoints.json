@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T08:42:51.698Z",
+  "last_updated": "2026-12-14T09:04:10.388Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1850,14 +1850,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-microsoft-frognano-4b-2609",
-      "content_hash": "3ef6a9feb6dcaaf244460150c99024648c80174de4dbc1c77ec66c4f400000bc",
-      "verified_at": "2026-12-12T13:44:50.359Z",
+      "content_hash": "358570eb27b443503dac568666b357c9558aea4ffc5e9031a3bdde5b1f193442",
+      "verified_at": "2026-12-14T09:04:10.387Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T13:44:50.359Z"
+      "last_updated": "2026-12-14T09:04:10.387Z"
     },
     "FrancisRing/Prism": {
       "repository": "FrancisRing/Prism",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "ebd7c87525f1c1146e6471545bfd788844960208323032b0e0a4b954023eb2e1",
-      "verified_at": "2026-12-13T09:47:08.455Z",
+      "content_hash": "1c47625c5c3f31b498f8fea974720772e2c87a01710650ab959d464230912875",
+      "verified_at": "2026-12-14T09:03:43.301Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T09:47:08.455Z"
+      "last_updated": "2026-12-14T09:03:43.301Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -11451,14 +11451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crosspaste-crosspaste-desktop",
-      "content_hash": "6e9ef81c79c0c62667c93061a348544c1e4f89d1e3cfc46f9e72d17158e99f12",
-      "verified_at": "2026-12-12T13:32:34.064Z",
+      "content_hash": "ef9e5051a3c6aff117010ec3e81d985499fb588437f52a113bb60d9aab9148e1",
+      "verified_at": "2026-12-14T09:04:04.437Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T13:32:34.064Z"
+      "last_updated": "2026-12-14T09:04:04.437Z"
     },
     "infiniflow/infinity": {
       "repository": "infiniflow/infinity",

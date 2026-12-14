@@ -825,8 +825,8 @@
     "sourceUrl": "https://huggingface.co/microsoft/FrogNano-4B-2609",
     "sourceVersion": "hf-microsoft-frognano-4b-2609",
     "license": "Open-Source",
-    "contentHash": "3ef6a9feb6dcaaf244460150c99024648c80174de4dbc1c77ec66c4f400000bc",
-    "lastHarvestedAt": "2026-12-12T13:44:50.350Z",
+    "contentHash": "358570eb27b443503dac568666b357c9558aea4ffc5e9031a3bdde5b1f193442",
+    "lastHarvestedAt": "2026-12-14T09:04:10.378Z",
     "learningId": "learn-huggingface-microsoft-frognano-4b-2609"
   },
   "hf-hexgrad-kokoro-82m": {
@@ -7603,10 +7603,10 @@
     "repository": "CrossPaste/crosspaste-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/CrossPaste/crosspaste-desktop",
-    "sourceVersion": "797b2758",
+    "sourceVersion": "e5bdf252",
     "license": "AGPL-3.0",
-    "contentHash": "6e9ef81c79c0c62667c93061a348544c1e4f89d1e3cfc46f9e72d17158e99f12",
-    "lastHarvestedAt": "2026-12-12T13:32:34.052Z",
+    "contentHash": "ef9e5051a3c6aff117010ec3e81d985499fb588437f52a113bb60d9aab9148e1",
+    "lastHarvestedAt": "2026-12-14T09:04:04.427Z",
     "learningId": "learn-github-crosspaste-crosspaste-desktop"
   },
   "infiniflow-infinity": {
@@ -7803,10 +7803,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/codewhale-hq/Codewhale",
-    "sourceVersion": "de468159",
+    "sourceVersion": "dd8238db",
     "license": "MIT",
-    "contentHash": "45eefb9417f783d4b984d04a81a2c0cc5f8c604df20bd131ce47d159104651ed",
-    "lastHarvestedAt": "2026-12-12T14:40:54.313Z",
+    "contentHash": "1c47625c5c3f31b498f8fea974720772e2c87a01710650ab959d464230912875",
+    "lastHarvestedAt": "2026-12-14T09:03:43.292Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "meshtastic-meshtastic-android": {

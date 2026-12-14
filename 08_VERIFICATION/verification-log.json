@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-AN4E",
-    "timestamp": "2026-12-12T04:36:48.398Z",
-    "repository": "goss-org/goss",
-    "learningId": "learn-github-goss-org-goss",
-    "contentHash": "2a79989d6c3cd3ad4c38a86aa743baf197c4fd3173f6714e8f62f870655802b1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-AR5Q",
-    "timestamp": "2026-12-12T04:36:53.630Z",
-    "repository": "apple/foundationdb",
-    "learningId": "learn-github-apple-foundationdb",
-    "contentHash": "0a4a523c9bc08fac82752a75d4cff50b44cdf5d38f388186d00e2bfd17daccd9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-RXJO",
-    "timestamp": "2026-12-12T04:50:15.060Z",
-    "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-    "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-    "contentHash": "ebc2c9d2efc53c091efc3fdd846833baf2aea2398195ac6e11b7f4f60fc9ad31",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-S4V2",
     "timestamp": "2026-12-12T04:50:24.542Z",
     "repository": "diggerhq/digger",
@@ -7490,6 +7445,51 @@
     "repository": "Kong/kubernetes-ingress-controller",
     "learningId": "learn-github-kong-kubernetes-ingress-controller",
     "contentHash": "eea029033a3f3366ab033af434440b81d01f8f462deb94f57a5c5d223c1babd4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-PLMF",
+    "timestamp": "2026-12-14T09:03:43.287Z",
+    "repository": "codewhale-hq/Codewhale",
+    "learningId": "learn-github-codewhale-hq-codewhale",
+    "contentHash": "1c47625c5c3f31b498f8fea974720772e2c87a01710650ab959d464230912875",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-Q1XI",
+    "timestamp": "2026-12-14T09:04:04.422Z",
+    "repository": "CrossPaste/crosspaste-desktop",
+    "learningId": "learn-github-crosspaste-crosspaste-desktop",
+    "contentHash": "ef9e5051a3c6aff117010ec3e81d985499fb588437f52a113bb60d9aab9148e1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-Q6IS",
+    "timestamp": "2026-12-14T09:04:10.372Z",
+    "repository": "microsoft/FrogNano-4B-2609",
+    "learningId": "learn-huggingface-microsoft-frognano-4b-2609",
+    "contentHash": "358570eb27b443503dac568666b357c9558aea4ffc5e9031a3bdde5b1f193442",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {

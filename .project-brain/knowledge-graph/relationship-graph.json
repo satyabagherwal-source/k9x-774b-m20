@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-14T08:45:07.742Z",
+  "updated_at": "2026-12-14T09:05:32.516Z",
   "statistics": {
-    "total_nodes": 968,
+    "total_nodes": 970,
     "total_edges": 352,
     "domain_distribution": {
       "D": 496,
@@ -14,7 +14,7 @@
       "K": 82,
       "L": 22,
       "G": 1,
-      "F": 60,
+      "F": 62,
       "B": 11,
       "E": 3,
       "I": 21,
@@ -21576,6 +21576,50 @@
       ],
       "created_at": "2026-12-14T08:45:07.742Z",
       "updated_at": "2026-12-14T08:45:07.742Z"
+    },
+    "DOM-F-11F41C79": {
+      "id": "DOM-F-11F41C79",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Pending Work Projections Falsely Reported as Session Persistence Failures (BUG-TUI-WORKPROJ-02)",
+      "summary": "Error propagation failure. The persistence orchestrator treated stale in-memory projection synchronization rejections as fatal I/O persisten -> Never route UI projection cache invalidation failures through the storage engine's error channel. A storage write is either committed or fai",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://codewhale-hq-codewhale/codewhale-hq-codewhale-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T09:04:15.056Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (codewhale-hq-codewhale)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-14T09:04:48.157Z",
+      "updated_at": "2026-12-14T09:04:48.157Z"
+    },
+    "DOM-F-66DD749B": {
+      "id": "DOM-F-66DD749B",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Multimodal Rotary Section Offset Misalignment in Pure Text Modality (BUG-FROGNANO-02)",
+      "summary": "The M-RoPE kernel expected 3D coordinate grids $[T, H, W]$. In text-only execution, passing arbitrary or missing vision coordinate bounds ca -> Dual-modality rotary embedding engines must contain a strict text-only bypass invariant that locks spatial axes to temporal coordinates when",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-microsoft-frognano-4b-2609/hf-microsoft-frognano-4b-2609-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T09:04:52.193Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-microsoft-frognano-4b-2609)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-14T09:05:32.516Z",
+      "updated_at": "2026-12-14T09:05:32.516Z"
     }
   },
   "edges": [

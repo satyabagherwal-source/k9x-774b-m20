@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T08:45:16.684Z",
-  "total_records": 4052,
+  "last_updated": "2026-12-14T09:05:36.841Z",
+  "total_records": 4056,
   "domains": {
     "A": {
       "total": 40,
@@ -1488,7 +1488,7 @@
       ]
     },
     "F": {
-      "total": 186,
+      "total": 188,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1675,11 +1675,13 @@
         "domain_intelligence-design-intelligence-hf-xingchen-agi-teleocr-learnings-core-invariants",
         "DOM-F-8F513874",
         "domain_intelligence-design-intelligence-meshery-meshery-core-invariants",
-        "domain_intelligence-design-intelligence-meshery-meshery-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-meshery-meshery-learnings-core-invariants",
+        "DOM-F-11F41C79",
+        "DOM-F-66DD749B"
       ]
     },
     "G": {
-      "total": 628,
+      "total": 630,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2308,7 +2310,9 @@
         "domain_intelligence-architecture-intelligence-kaijuengine-kaiju-core-invariants",
         "domain_intelligence-architecture-intelligence-kaijuengine-kaiju-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-pamburus-hl-core-invariants",
-        "domain_intelligence-architecture-intelligence-pamburus-hl-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-pamburus-hl-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-microsoft-frognano-4b-2609-core-invariants",
+        "domain_intelligence-architecture-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-invariant"
       ]
     },
     "H": {
@@ -17891,10 +17895,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "1dc909246577f8736b0c4c2803ba31193751445a140e7a5c76c219fd3b0b644e",
-      "created_at": "2026-12-13T09:47:09.572Z"
+      "content_hash": "64c0c3802790a0ccf67fe85cbe85ff7de2250f552d73b29148c3c0d500c25636",
+      "created_at": "2026-12-14T09:03:44.860Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -17902,8 +17906,8 @@
       "title": "Architecture Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-learnings-architecture-intelligence-codewhale-hq-codewhal.md",
       "repository": "codewhale-hq-codewhale-learnings",
-      "content_hash": "b3e8296b33e784f609ca45579448a5db11b290ed271527baed2fbdc9997d147e",
-      "created_at": "2026-12-12T14:41:06.809Z"
+      "content_hash": "58e37145e68b86469888d9624d97a3bff711834ecb300f09545f53e23a7c4bda",
+      "created_at": "2026-12-14T09:04:51.186Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants",
@@ -32296,8 +32300,8 @@
       "title": "Architecture Intelligence: CrossPaste/crosspaste-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crosspaste-crosspaste-desktop-architecture-intelligence-crosspaste-crosspaste-de.md",
       "repository": "CrossPaste/crosspaste-desktop",
-      "content_hash": "99747f58309ec563668bbf0b721f5402892bdd27139e565ea7f792fc9a244574",
-      "created_at": "2026-12-10T09:43:43.296Z"
+      "content_hash": "361f92660e67be245810b6b2bf4f1013681c98cc420130e6cb46f137c726439f",
+      "created_at": "2026-12-14T09:04:05.895Z"
     },
     "domain_intelligence-design-intelligence-baai-bge-m3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-baai-bge-m3-core-invariants",
@@ -32459,8 +32463,8 @@
       "title": "Architecture Intelligence: crosspaste-crosspaste-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crosspaste-crosspaste-desktop-learnings-architecture-intelligence-crosspaste-cro.md",
       "repository": "crosspaste-crosspaste-desktop-learnings",
-      "content_hash": "a872645c0a3d39f8f071ee0e4ef19ac24496741b2c82aa3dccc15b9a377c7000",
-      "created_at": "2026-12-10T09:43:48.181Z"
+      "content_hash": "a22d761226de130c02d6f05ffa6553493a770f96d1d3c756559c2a078a04f699",
+      "created_at": "2026-12-14T09:05:36.841Z"
     },
     "domain_intelligence-design-intelligence-qwen-qwen3-0-6b-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-qwen-qwen3-0-6b-core-invariants",
@@ -71865,6 +71869,92 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-14T08:45:07.671Z"
+    },
+    "domain_intelligence-architecture-intelligence-microsoft-frognano-4b-2609-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-microsoft-frognano-4b-2609-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: microsoft/FrogNano-4B-2609 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-microsoft-frognano-4b-2609-architecture-intelligence-microsoft-frognano-4b-26.md",
+      "repository": "microsoft/FrogNano-4B-2609",
+      "content_hash": "0ab2852153e60bda5b6577f9839f536fa12eb1041d05ecf03439be3d0e0ba78e",
+      "created_at": "2026-12-14T09:04:11.195Z"
+    },
+    "DOM-F-11F41C79": {
+      "record_id": "DOM-F-11F41C79",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Pending Work Projections Falsely Reported as Session Persistence Failures (BUG-TUI-WORKPROJ-02)",
+      "content": "Never route UI projection cache invalidation failures through the storage engine's error channel. A storage write is either committed or failed; projection divergence is an eventual-consistency artifact.",
+      "content_hash": "e607feb971d9a680dee0460915b7fcdc7c67877b8b3d62bc7e0a03e36a44f61c",
+      "summary": "Error propagation failure. The persistence orchestrator treated stale in-memory projection synchronization rejections as fatal I/O persisten -> Never route UI projection cache invalidation failures through the storage engine's error channel. A storage write is either committed or fai",
+      "provenance": {
+        "source_uri": "project://codewhale-hq-codewhale/codewhale-hq-codewhale-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T09:04:15.056Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (codewhale-hq-codewhale)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Closed Issue #7752; observed in session `0ab39e59` (436 messages on disk, checkpoint had 440 messages)."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T09:04:48.093Z"
+    },
+    "DOM-F-66DD749B": {
+      "record_id": "DOM-F-66DD749B",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Multimodal Rotary Section Offset Misalignment in Pure Text Modality (BUG-FROGNANO-02)",
+      "content": "Dual-modality rotary embedding engines must contain a strict text-only bypass invariant that locks spatial axes to temporal coordinates when vision modalities are dormant.",
+      "content_hash": "986675eebfc9c0ca972ae4da1711d9179c3a4249c4b4c23ab3166fa53e833be9",
+      "summary": "The M-RoPE kernel expected 3D coordinate grids $[T, H, W]$. In text-only execution, passing arbitrary or missing vision coordinate bounds ca -> Dual-modality rotary embedding engines must contain a strict text-only bypass invariant that locks spatial axes to temporal coordinates when",
+      "provenance": {
+        "source_uri": "project://hf-microsoft-frognano-4b-2609/hf-microsoft-frognano-4b-2609-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T09:04:52.193Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-microsoft-frognano-4b-2609)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` exposes `mrope_interleaved: true`, `mrope_section: [11, 11, 10]`, alongside `README.md` explicit invariant: *\"Inputs: Text only for FrogNano's intended and evaluated use... upstream checkpoint contains image and video components, but FrogNano did not post-train or evaluate those modalities.\"*"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T09:05:32.454Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-invariant": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-invariant",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-microsoft-frognano-4b-2609-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-microsoft-frognano-4b-2609-learnings-architecture-intelligence-hf-microsoft-f.md",
+      "repository": "hf-microsoft-frognano-4b-2609-learnings",
+      "content_hash": "2ce83097b0bc8e8409c2e06b8ca18cf1d49a24d958bf923d0f87c593c4323498",
+      "created_at": "2026-12-14T09:05:34.264Z"
     }
   }
 }

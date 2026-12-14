@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T08:42:51.694Z",
-  "total_cycles_completed": 17758,
-  "total_learnings_persisted": 17758,
-  "total_rules_promoted": 15095,
+  "last_updated": "2026-12-14T09:04:10.384Z",
+  "total_cycles_completed": 17761,
+  "total_learnings_persisted": 17761,
+  "total_rules_promoted": 15104,
   "history": [
-    {
-      "timestamp": "2026-12-13T10:48:32.884Z",
-      "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
-      "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T10:48:33.846Z",
-      "repository": "watchexec/watchexec",
-      "learningId": "learn-github-watchexec-watchexec",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T10:48:39.700Z",
-      "repository": "react-navigation/react-navigation",
-      "learningId": "learn-github-react-navigation-react-navigation",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T10:48:41.857Z",
       "repository": "nats-io/nats-server",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-14T08:42:51.694Z",
       "repository": "Kong/kubernetes-ingress-controller",
       "learningId": "learn-github-kong-kubernetes-ingress-controller",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T09:03:43.298Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T09:04:04.434Z",
+      "repository": "CrossPaste/crosspaste-desktop",
+      "learningId": "learn-github-crosspaste-crosspaste-desktop",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T09:04:10.384Z",
+      "repository": "microsoft/FrogNano-4B-2609",
+      "learningId": "learn-huggingface-microsoft-frognano-4b-2609",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
