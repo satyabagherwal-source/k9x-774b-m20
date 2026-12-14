@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T00:24:58.477Z",
+  "last_updated": "2026-12-14T00:36:28.512Z",
   "total_records": 4028,
   "domains": {
     "A": {
@@ -16255,8 +16255,8 @@
       "title": "Research & Knowledge Intelligence: Venastine-Research/Xing4.0-29B-A4B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-venastine-research-xing4-0-29b-a4b-gguf-research-knowledge-intelligence-venas.md",
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-      "content_hash": "2b81857f8b8f678b4f8da2852865400a712b05fe6fa9af6fcf96c9248d532aa3",
-      "created_at": "2026-12-12T04:50:15.539Z"
+      "content_hash": "31885c73dcf8199e7d96d5dadf665797ae4e7c35517da7e24a01989f0da26fec",
+      "created_at": "2026-12-14T00:36:13.756Z"
     },
     "domain_intelligence-architecture-intelligence-helixdb-helix-db-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-helixdb-helix-db-core-invariants",
@@ -16315,8 +16315,8 @@
       "title": "Research & Knowledge Intelligence: hf-venastine-research-xing4.0-29b-a4b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-venastine-research-xing4-0-29b-a4b-gguf-learnings-research-knowledge-intellig.md",
       "repository": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
-      "content_hash": "37765f494a8334d105d55a5b971a3d1fb6712ce3a295af1baa6d8d1b3a1f9325",
-      "created_at": "2026-12-12T04:50:35.638Z"
+      "content_hash": "1762bec10dcd469e1a60de5d2be71c18c287b2f157d5046b1af70b0d6f410be7",
+      "created_at": "2026-12-14T00:36:26.350Z"
     },
     "domain_intelligence-architecture-intelligence-helixdb-helix-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-helixdb-helix-db-learnings-core-invariants",
@@ -19678,8 +19678,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "e3acb0371f887c3301fc676d3a106669a7bdf36c73d7ee049e3b78cc1cca7744",
-      "created_at": "2026-12-13T23:58:50.013Z"
+      "content_hash": "30f77352603961361d83e4ae3340d4ad14877f1386b12db9950b78b1a0333a81",
+      "created_at": "2026-12-14T00:36:28.512Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -34435,8 +34435,8 @@
       "title": "Architecture Intelligence: nezhahq/nezha Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nezhahq-nezha-architecture-intelligence-nezhahq-nezha-core-invariants.md",
       "repository": "nezhahq/nezha",
-      "content_hash": "4cba6d3f76980577f8debdfab5f9f1f7dfcefa8387f9cfa824fc49c75d4bca73",
-      "created_at": "2026-12-09T23:14:27.149Z"
+      "content_hash": "acd0ad9261fb4a84e1049fbcafb4fe1ce8a5a97db27e07c60f5639885d507e02",
+      "created_at": "2026-12-14T00:36:16.287Z"
     },
     "domain_intelligence-architecture-intelligence-nezhahq-nezha-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nezhahq-nezha-learnings-core-invariants",
@@ -34444,8 +34444,8 @@
       "title": "Architecture Intelligence: nezhahq-nezha-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nezhahq-nezha-learnings-architecture-intelligence-nezhahq-nezha-learnings-core-i.md",
       "repository": "nezhahq-nezha-learnings",
-      "content_hash": "a7608ee47cf137cc3578c507270b9ef9be102e1e7687cb8d80abd72b14bf90c4",
-      "created_at": "2026-12-09T23:14:37.951Z"
+      "content_hash": "88a9ce53f440dc6252fc1009b016444acf009bf9303768283a65b57bba217b04",
+      "created_at": "2026-12-14T00:36:25.435Z"
     },
     "DOM-L-03EC8831": {
       "record_id": "DOM-L-03EC8831",

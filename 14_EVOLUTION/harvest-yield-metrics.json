@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T00:24:49.211Z",
-  "total_cycles_completed": 17676,
-  "total_learnings_persisted": 17676,
-  "total_rules_promoted": 15050,
+  "last_updated": "2026-12-14T00:36:15.643Z",
+  "total_cycles_completed": 17678,
+  "total_learnings_persisted": 17678,
+  "total_rules_promoted": 15051,
   "history": [
-    {
-      "timestamp": "2026-12-12T23:04:17.007Z",
-      "repository": "modelcontextprotocol/kotlin-sdk",
-      "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T23:25:59.310Z",
-      "repository": "sharkdp/bat",
-      "learningId": "learn-github-sharkdp-bat",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T23:26:09.932Z",
       "repository": "tailscale/tailscale",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-14T00:24:49.211Z",
       "repository": "cilium/cilium",
       "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T00:36:13.432Z",
+      "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
+      "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T00:36:15.643Z",
+      "repository": "nezhahq/nezha",
+      "learningId": "learn-github-nezhahq-nezha",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

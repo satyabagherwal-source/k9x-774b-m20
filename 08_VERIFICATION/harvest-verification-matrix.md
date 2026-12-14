@@ -18754,3 +18754,5 @@
 | `CYCLE-20261214-QCYQ` | `2026-12-14T00:12:26.018Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13901` | Yes (`796e3a3c...`) |
 | `CYCLE-20261214-60JL` | `2026-12-14T00:24:36.417Z` | `pablodawson/MiniMax-H3-360-Orbit-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md` | Yes (`2c1866c9...`) |
 | `CYCLE-20261214-6AEN` | `2026-12-14T00:24:49.199Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13902` | Yes (`d6baee78...`) |
+| `CYCLE-20261214-KYCR` | `2026-12-14T00:36:13.419Z` | `Venastine-Research/Xing4.0-29B-A4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md` | Yes (`99b5776e...`) |
+| `CYCLE-20261214-L027` | `2026-12-14T00:36:15.631Z` | `nezhahq/nezha` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13903` | Yes (`2adfcd62...`) |

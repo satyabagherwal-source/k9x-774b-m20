@@ -18787,3 +18787,5 @@ Every entry in this ledger must capture:
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `355bc5b6` | Multi-dimensional audit evidence | 2026-12-14T00:12:26.025Z |
 | `learn-huggingface-pablodawson-minimax-h3-360-orbit-lora` | `https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA` | `hf-pabloda` | Multi-dimensional audit evidence | 2026-12-14T00:24:36.422Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `b9c52d87` | Multi-dimensional audit evidence | 2026-12-14T00:24:49.204Z |
+| `learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf` | `https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF` | `hf-venasti` | Multi-dimensional audit evidence | 2026-12-14T00:36:13.426Z |
+| `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `7c97c352` | Multi-dimensional audit evidence | 2026-12-14T00:36:15.637Z |

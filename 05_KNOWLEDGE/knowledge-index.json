@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T00:24:58.803Z",
+  "last_updated": "2026-12-14T00:36:28.512Z",
   "total_verified_learnings": 9311,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35263,
+  "total_items": 35265,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -233402,7 +233402,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF",
       "source_version": "hf-venastine-research-xing4.0-29b-a4b-gguf",
-      "content_hash": "ebc2c9d2efc53c091efc3fdd846833baf2aea2398195ac6e11b7f4f60fc9ad31",
+      "content_hash": "99b5776e237f7472c102bb1cd7c39455ea8db89afe0199adcc4abe30c28e2bce",
       "dossier_path": "07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md",
       "promoted_rules": [],
@@ -233411,7 +233411,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T04:50:14.637Z",
+      "verified_at": "2026-12-14T00:36:13.073Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233428,9 +233428,9 @@
       "title": "Research & Knowledge Intelligence: Venastine-Research/Xing4.0-29B-A4B-GGUF Core Invariants",
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
       "source_version": "hf-venastine-research-xing4.0-29b-a4b-gguf",
-      "content_hash": "2b81857f8b8f678b4f8da2852865400a712b05fe6fa9af6fcf96c9248d532aa3",
+      "content_hash": "31885c73dcf8199e7d96d5dadf665797ae4e7c35517da7e24a01989f0da26fec",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T04:50:15.539Z"
+      "persisted_at": "2026-12-14T00:36:13.756Z"
     },
     "learn-github-helixdb-helix-db": {
       "learning_id": "learn-github-helixdb-helix-db",
@@ -233613,9 +233613,9 @@
       "title": "Research & Knowledge Intelligence: hf-venastine-research-xing4.0-29b-a4b-gguf-learnings Core Invariants",
       "repository": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "37765f494a8334d105d55a5b971a3d1fb6712ce3a295af1baa6d8d1b3a1f9325",
+      "content_hash": "1762bec10dcd469e1a60de5d2be71c18c287b2f157d5046b1af70b0d6f410be7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T04:50:35.638Z"
+      "persisted_at": "2026-12-14T00:36:26.350Z"
     },
     "candidate_directive-docs-fix-audit-findings-across-helixdb-cloud-cli-and-foundry": {
       "item_id": "candidate_directive-docs-fix-audit-findings-across-helixdb-cloud-cli-and-foundry",
@@ -247239,9 +247239,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3acb0371f887c3301fc676d3a106669a7bdf36c73d7ee049e3b78cc1cca7744",
+      "content_hash": "30f77352603961361d83e4ae3340d4ad14877f1386b12db9950b78b1a0333a81",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T23:58:50.013Z"
+      "persisted_at": "2026-12-14T00:36:28.512Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -311707,8 +311707,8 @@
       "slug": "nezhahq-nezha",
       "platform": "github",
       "source_url": "https://github.com/nezhahq/nezha",
-      "source_version": "f96a2c2b",
-      "content_hash": "9cab08fe30ca1db60f44c6475785e4c6cffd34b3babb6626b36be1cd699e64a4",
+      "source_version": "7c97c352",
+      "content_hash": "2adfcd628475b00679ebce267db0a7a1b7f3d6eccde21f4e511982ed823c0234",
       "dossier_path": "07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
       "promoted_rules": [
@@ -311756,6 +311756,11 @@
           "number": 13236,
           "title": "stop server-limited API tokens from writing alert-trigger crons",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13903,
+          "title": "security(waf): count IPv6 failures per /64 and block /48 and /32 ranges / WAF 按",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -311763,7 +311768,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T23:14:26.181Z",
+      "verified_at": "2026-12-14T00:36:15.279Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -311805,10 +311810,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nezhahq-nezha-architecture-intelligence-nezhahq-nezha-core-invariants.md",
       "title": "Architecture Intelligence: nezhahq/nezha Core Invariants",
       "repository": "nezhahq/nezha",
-      "source_version": "f96a2c2b",
-      "content_hash": "4cba6d3f76980577f8debdfab5f9f1f7dfcefa8387f9cfa824fc49c75d4bca73",
+      "source_version": "7c97c352",
+      "content_hash": "acd0ad9261fb4a84e1049fbcafb4fe1ce8a5a97db27e07c60f5639885d507e02",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T23:14:27.149Z"
+      "persisted_at": "2026-12-14T00:36:16.287Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nezhahq-nezha": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nezhahq-nezha",
@@ -311817,10 +311822,10 @@
       "relative_path": "08_VERIFICATION/nezhahq-nezha-verification-protocol-empirical-defect-shield-for-nezhahq-nezha.md",
       "title": "Verification Protocol: Empirical Defect Shield for nezhahq/nezha",
       "repository": "nezhahq/nezha",
-      "source_version": "f96a2c2b",
-      "content_hash": "184ea7b8baaab155957860201b1f088b90f643c1b83ce80e40ea3ce78c0c0599",
+      "source_version": "7c97c352",
+      "content_hash": "85316f4c0df0e6e9389246e3899d589da8d384354ef49ece3a25c023f6bc5997",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T23:14:27.418Z"
+      "persisted_at": "2026-12-14T00:36:16.555Z"
     },
     "candidate_directive-security-bound-persisted-resource-reference-collections": {
       "item_id": "candidate_directive-security-bound-persisted-resource-reference-collections",
@@ -311842,9 +311847,9 @@
       "title": "Architecture Intelligence: nezhahq-nezha-learnings Core Invariants",
       "repository": "nezhahq-nezha-learnings",
       "source_version": "HEAD",
-      "content_hash": "a7608ee47cf137cc3578c507270b9ef9be102e1e7687cb8d80abd72b14bf90c4",
+      "content_hash": "88a9ce53f440dc6252fc1009b016444acf009bf9303768283a65b57bba217b04",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T23:14:37.951Z"
+      "persisted_at": "2026-12-14T00:36:25.435Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nezhahq-nezha-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nezhahq-nezha-learnings",
@@ -311854,9 +311859,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nezhahq-nezha-learnings",
       "repository": "nezhahq-nezha-learnings",
       "source_version": "HEAD",
-      "content_hash": "12ab2e82c5c5755f19246205b321e50b5c08149c5d35f0f3b55f0ba8e88e4961",
+      "content_hash": "5670eb750b8409bdabc0e9bef441cead20e66a2e0bfcc3a61b98831a5a5835d8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T23:14:38.232Z"
+      "persisted_at": "2026-12-14T00:36:25.722Z"
     },
     "rule-9316": {
       "learning_id": "rule-9316",
@@ -492779,6 +492784,32 @@
       "content_hash": "0d0920e92f61061f8bf9e53b5b98829c59f051b8ee3c1265c0a8241f2761771c",
       "domain_letter": "L",
       "persisted_at": "2026-12-14T00:24:56.367Z"
+    },
+    "rule-13903": {
+      "learning_id": "rule-13903",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13903,
+      "title": "security(waf): count IPv6 failures per /64 and block /48 and /32 ranges / WAF 按",
+      "source_url": "https://github.com/nezhahq/nezha",
+      "source_version": "7c97c352",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T00:36:15.279Z"
+    },
+    "candidate_directive-security-waf-count-ipv6-failures-per-64-and-block-48-and-32-ranges-waf": {
+      "item_id": "candidate_directive-security-waf-count-ipv6-failures-per-64-and-block-48-and-32-ranges-waf",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L7EG-security-waf-count-ipv6-failures-per-64-and-block-48-and-32-ranges-waf.md",
+      "title": "security(waf): count IPv6 failures per /64 and block /48 and /32 ranges / WAF 按",
+      "repository": "nezhahq-nezha-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cae40e83f49deef5bdb3b615d401f108d9a45486cba2499b0bf9817e586bbbfa",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T00:36:25.148Z"
     }
   },
   "ai-builder-brain": {

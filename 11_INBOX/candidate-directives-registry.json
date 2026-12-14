@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T00:24:58.160Z",
+  "last_updated": "2026-12-14T00:36:26.645Z",
   "directives": [
     {
       "id": "CD-001",
@@ -144740,6 +144740,35 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-DCD2E3-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-L7EG",
+      "directive_title": "security(waf): count IPv6 failures per /64 and block /48 and /32 ranges / WAF 按",
+      "source_repo": "nezhahq-nezha-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-L7EG-security-waf-count-ipv6-failures-per-64-and-block-48-and-32-ranges-waf.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-2F4D14",
+      "directive_title": "security(waf): count IPv6 failures per /64 and block /48 and /32 ranges / WAF 按",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nezhahq-nezha",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2F4D14-security-waf-count-ipv6-failures-per-64-.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-REV-E448BA",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E448BA-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-14"
     }
   ]

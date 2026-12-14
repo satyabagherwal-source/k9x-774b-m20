@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T00:24:53.163Z",
-    "lastVerified": "2026-12-14T00:24:53.163Z",
+    "lastChecked": "2026-12-14T00:36:24.318Z",
+    "lastVerified": "2026-12-14T00:36:24.318Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -170,9 +170,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-13T23:47:20.648Z",
+    "lastChecked": "2026-12-14T00:36:24.311Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-13T23:47:20.648Z"
+    "lastVerified": "2026-12-14T00:36:24.311Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1544,9 +1544,9 @@
   "projectdiscovery-nuclei": {
     "name": "nuclei",
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
-    "lastChecked": "2026-12-13T18:53:07.328Z",
+    "lastChecked": "2026-12-14T00:36:19.528Z",
     "revisionIdentifier": "556c98fc",
-    "lastVerified": "2026-12-13T18:53:07.328Z"
+    "lastVerified": "2026-12-14T00:36:19.529Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -4495,5 +4495,60 @@
     "lastChecked": "2026-12-14T00:24:44.939Z",
     "revisionIdentifier": "d602346b",
     "lastVerified": "2026-12-14T00:24:44.939Z"
+  },
+  "nezhahq-nezha": {
+    "name": "nezhahq/nezha",
+    "officialUrl": "https://github.com/nezhahq/nezha",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-14T00:36:13.973Z",
+    "lastVerified": "2026-12-14T00:36:13.973Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nezhahq-nezha",
+    "contentHash": "2adfcd628475b00679ebce267db0a7a1b7f3d6eccde21f4e511982ed823c0234",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-venastine-research-xing4.0-29b-a4b-gguf": {
+    "name": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
+    "officialUrl": "https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T00:36:12.506Z",
+    "lastVerified": "2026-12-14T00:36:12.506Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
+    "contentHash": "99b5776e237f7472c102bb1cd7c39455ea8db89afe0199adcc4abe30c28e2bce",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "react-native-webrtc-react-native-webrtc": {
+    "name": "react-native-webrtc",
+    "officialUrl": "https://github.com/react-native-webrtc/react-native-webrtc",
+    "lastChecked": "2026-12-14T00:36:14.746Z",
+    "revisionIdentifier": "bc3d2942",
+    "lastVerified": "2026-12-14T00:36:14.746Z"
+  },
+  "goss-org-goss": {
+    "name": "goss",
+    "officialUrl": "https://github.com/goss-org/goss",
+    "lastChecked": "2026-12-14T00:36:17.151Z",
+    "revisionIdentifier": "bd552484",
+    "lastVerified": "2026-12-14T00:36:17.151Z"
+  },
+  "apple-foundationdb": {
+    "name": "foundationdb",
+    "officialUrl": "https://github.com/apple/foundationdb",
+    "lastChecked": "2026-12-14T00:36:21.937Z",
+    "revisionIdentifier": "b054a49b",
+    "lastVerified": "2026-12-14T00:36:21.937Z"
   }
 }
