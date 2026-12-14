@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source**: github ([https://github.com/crate/crate](https://github.com/crate/crate))  
-> **Source Version**: `1616bdb6`  
+> **Source Version**: `8e043cc7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T03:53:04.259Z  
+> **Timestamp**: 2026-12-14T18:16:06.994Z  
 > **Learning ID**: `learn-github-crate-crate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crate/crate](https://github.com/crate/crate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T03:53:04.255Z  
+> **Harvest Timestamp**: 2026-12-14T18:16:06.988Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -534,11 +534,14 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #20845** (2026-12-14): **SELECT DISTINCT with OFFSET and no LIMIT returns 0 rows**
+  *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT (built 1616bdb/NA, Linux 7.0.0-44-generic amd64, OpenJDK 64-Bit Server VM 27.0.1.1+4) and 6.5.2 (built e53ca51/NA)  ### CrateDB setup information  ```text Number of nodes: 1 (-Cdiscovery.type=single-node via Docker crate/crate:nightly) CRATE_HEAP_SIZE: default (1G) CRATE_JAVA_OPTS: default crate.yml contents: default single-node container configuration ```  ### Problem description and reproduction steps  Running a `SELECT DISTINCT` query with `OFFSET 1` and no `LIMIT` clause returns `0` rows instead of skipping 1 row and returning the remaining distinct rows:  ```sql CREATE TABLE t1 (a INT); INSERT INTO t1 VALUES (1), (2), (3); REFRESH TABLE t1;  SELECT DISTINCT a FROM t1; SELECT DISTINCT a FROM t1 OFFSET 1; ```  ### Actual Result  `SELECT DISTINCT a FROM t1;` returns `3` rows (`1`, `2`, `3`), whereas `SELECT DISTINCT a FROM t1 OFFSET 1;` returns `0` rows:  ```text cr> SELECT DISTINCT a FROM t1; +---+ | a | +---+ | 1 | | 2 | | 3 | +---+ SELECT 3 rows in set (0.053 sec)  cr> SELECT DISTINCT a FROM t1 OFFSET 1; +---+ | a | +---+ +---+ SELECT 0 rows in set (0.012 sec)  cr> EXPLAIN SELECT DISTINCT a FROM t1 OFFSET 1; +-------------------------------------------------+ | QUERY PLAN                                      | +-------------------------------------------------+ | LimitDistinct[-1;1 | [a]] (rows=unknown)        | |   └ Collect[doc.t1 | [a] | true] (rows=unknown) | +-------------------------------------------------+ EXPLAIN 1 row in set 
+  **Post-Mortem & Fix Analysis**:
+  > Thank you for the report. This will be fixed in 6.5.4 via https://github.com/crate/crate/pull/20853 
+  > @mfussenegger  Thanks for the quick fixes on #20841 and #20845!  I'm Hongbo from UCSB PLSE, testing SQL engines against a formal SQL/Database spec. Among our open issues (#20842, #20846, #20847, #20849), if any look low-priority or not worth fixing, could you share how you separate high-value bugs from corner cases? We'd like to tune our filter and avoid noise.
+
 - **Issue #20805** (2026-12-09): **`WHERE _doc[...]` on a partitioned table raises NullPointerException**
   *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT, upstream master commit `dd83b1a0bd039e2854a67c12f12c356dac1322fb`.  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  The table is partitioned by `o['k']`. Projecting `_doc['o']['k']` returns the stored value, but `WHERE _doc['o']['k'] = 'x'` fails with a `NullPointerException`.  ### Steps to Reproduce  ```sql DROP TABLE IF EXISTS cj048; CREATE TABLE cj048 (id INT, o OBJECT AS (k TEXT)) PARTITIONED BY (o['k']); INSERT INTO cj048 (id, o) VALUES (1, '{"k": "x"}'); REFRESH TABLE cj048; SELECT id, _doc['o']['k'] AS k FROM cj048; SELECT id FROM cj048 WHERE _doc['o']['k'] = 'x'; ```  ### Actual Result  | id | k | | --- | --- | | 1 | x |  The filter fails:  ```text ERROR:  Cannot invoke "io.crate.expression.reference.doc.lucene.StoredRow.get(java.util.List)" because "this.source" is null CONTEXT:  io.crate.expression.reference.doc.lucene.DocCollectorExpression$ChildDocCollectorExpression.value(DocCollectorExpression.java:104) io.crate.expression.eval.EvaluatingNormalizer$BaseVisitor.visitReference(EvaluatingNormalizer.java:187) ```  ### Expected Result  The filter returns the row that the projection shows:  | id | | --- | | 1 | 
-
-- **Issue #20804** (2026-12-09): **`array_set()` changes the `OBJECT` child it is given**
-  *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT, upstream master commit `dd83b1a0bd039e2854a67c12f12c356dac1322fb`.  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  `o['ys']` stores `[1, 2]`. When `array_set(o['ys'], 1, 9)` comes before `o['ys']` in the select list, `o['ys']` returns `[9, 2]`; in the other order it returns `[1, 2]`. A top-level array column behaves the same.  ### Steps to Reproduce  ```sql DROP TABLE IF EXISTS cj165; CREATE TABLE cj165 (o OBJECT AS (ys ARRAY(INT))); INSERT INTO cj165 (o) VALUES ('{"ys": [1, 2]}'); REFRESH TABLE cj165; SELECT array_set(o['ys'], 1, 9) AS r, o['ys'] AS ys FROM cj165; SELECT o['ys'] AS ys, array_set(o['ys'], 1, 9) AS r FROM cj165; ```  ### Actual Result  | r | ys | | --- | --- | | `{"9","2"}` | `{"9","2"}` |  | ys | r | | --- | --- | | `{"1","2"}` | `{"9","2"}` |  ### Expected Result  `array_set` does not change its argument, so `ys` is `[1, 2]` in both queries:  | r | ys | | --- | --- | | `{"9","2"}` | `{"1","2"}` | 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -555,413 +558,163 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b4890a8` (2026-12-09)
-**Commit Message**: Fix handling of partition column access in WHERE via _doc
+### Incident Patch 1: `8e043cc7` (2026-12-14)
+**Commit Message**: Add release notes for CVE fixes
 
-It couldn't resolve the partitions because the partition expression
-lookup failed.
-Fixes https://github.com/crate/crate/issues/20805
-
-**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +3/-0)
+**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +21/-0)
 ```diff
-@@ -55,3 +55,6 @@ Fixes
+@@ -37,6 +37,27 @@ Released on 2026-12-09.
+ See the :ref:`version_6.5.0` release notes for a full list of changes in the 6.5
+ series.
  
-   returned rows where ``name`` was ``MÜLLER``, but with ``false`` for the
-   ``ILIKE`` expression in the select list.
++Security Fixes
++==============
 +
-+- Fixed an issue that caused filtering on a partitioned by column as part of a
-+  ``_doc[...]`` expression to result in a ``NullPointerException``.
-```
-
-**File**: `server/src/main/java/io/crate/metadata/PartitionReferenceResolver.java` (modified, +6/-1)
-```diff
-@@ -27,6 +27,7 @@
- 
- import io.crate.expression.reference.ReferenceResolver;
- import io.crate.expression.reference.partitioned.PartitionExpression;
-+import io.crate.metadata.doc.SysColumns;
- 
- public class PartitionReferenceResolver implements ReferenceResolver<PartitionExpression> {
- 
-@@ -43,7 +44,11 @@ public PartitionReferenceResolver(List<PartitionExpression> partitionExpressions
- 
-     @Override
-     public PartitionExpression getImplementation(Reference ref) {
--        PartitionExpression expression = expressionMap.get(ref.column());
-+        ColumnIdent column = ref.column();
-+        if (column.name().equals(SysColumns.Names.DOC)) {
-+            column = column.shiftRight();
-+        }
-+        PartitionExpression expression = expressionMap.get(column);
-         assert expression != null : "granularity < PARTITION should have been resolved already";
-         return expression;
-     }
-```
-
-**File**: `server/src/test/java/io/crate/analyze/SelectStatementAnalyzerTest.java` (modified, +28/-0)
-```diff
-@@ -49,6 +49,8 @@
- import org.joda.time.PeriodType;
- import org.junit.Test;
- 
-+import com.carrotsearch.hppc.IntIndexedContainer;
++- Fixed an issue in the :ref:`blob HTTP API <blob_support>` that caused
++  privileges granted or denied on a blob table, e.g.
++  ``DENY DQL ON TABLE blob.b1``, to be ignored when downloading or deleting
++  blobs; only privileges on the ``blob`` schema were considered. For more
++  details see the `security advisory
++  <https://github.com/crate/crate/security/advisories/GHSA-gpr8-w65q-f6xj>`__.
 +
- import io.crate.analyze.relations.AnalyzedRelation;
- import io.crate.analyze.relations.DocTableRelation;
- import io.crate.analyze.relations.TableFunctionRelation;
-@@ -61,6 +63,7 @@
- import io.crate.exceptions.SchemaUnknownException;
- import io.crate.exceptions.UnsupportedFeatureException;
- import io.crate.exceptions.UnsupportedFunctionException;
-+import io.crate.execution.dsl.phases.RoutedCollectPhase;
- import io.crate.execution.engine.aggregation.impl.average.AverageAggregation;
- import io.crate.expression.operator.EqOperator;
- import io.crate.expression.operator.GteOperator;
-@@ -87,7 +90,9 @@
- import io.crate.expression.symbol.Symbols;
- import io.crate.metadata.FunctionType;
- import io.crate.metadata.RelationName;
-+import io.crate.metadata.Routing;
- import io.crate.metadata.sys.SysNodesTableInfo;
-+import io.crate.planner.node.dql.Collect;
- import io.crate.sql.parser.ParsingException;
- import io.crate.sql.tree.BitString;
- import io.crate.sql.tree.ColumnPolicy;
-@@ -3254,4 +3259,27 @@ public void test_having_expression_must_have_bool_type() throws Exception {
-                 .hasMessage("Predicate must have type boolean. Got `count(*)` of type bigint");
-         }
-     }
++- Fixed an issue that allowed non-superusers to read entries of ZIP-format
++  files, e.g. JAR files, from the local file system of the CrateDB nodes with
++  :ref:`COPY FROM <sql-copy-from>`, using a ``jar:file:///`` URI, bypassing the
++  restriction which only allows superusers to read from the local file system.
++  Non-superusers can now only use URI schemes with a dedicated handler
++  (``http``, ``https``, ``s3`` and ``az``). Other schemes, which fall back to
++  the :ref:`JVM URL handlers <sql-copy-from-other-schemes>`, like ``ftp`` or
++  ``jar``, are restricted to superusers. For more details see the `security
++  advisory
++  <https://github.com/crate/crate/security/advisories/GHSA-4xw4-fh3h-v7rr>`__.
 +
-+    @Test
-+    public void test_can_access_partition_column_as_part_of_doc_in_where_clause() throws Exception {
-+        String createTable = "create table tbl (x int, o object as (p int)) partitioned by (o['p'])";
-+        try (var executor = SQLExecutor.of(clusterService)
-+                .addTable(createTable, List.of("1"), List.of("2"))) {
-+            Collect collect = executor.plan("select * from tbl where _doc['o']['p'] = 1");
-+            RoutedCollectPhase collectPhase = (RoutedCollectPhase) collect.collectPhase();
-+            Routing routing = collectPhase.routing();
-+            Map<String, IntIndexedContainer> indices = routing.locations().values().iterator().next();
-+            assertThat(indices).hasSize(1);
-+
-+            collect = executor.plan("select * from tbl where _doc['o']['p'] = 3");
-+            collectPhase = (RoutedCollectPhase) collect.collectPhase();
-+            assertThat(collectPhase.where()).isLiteral(false);
-+
-+            collect = executor.plan("select * from tbl");
-+            collectPhase = (RoutedCollectPhase) collect.collectPhase();
-+            routing = collectPhase.routing();
-+            indices = routing.locations().values().iterator().next();
-+            assertThat(indices).hasSize(2);
-+        }
-+    }
- }
+ Fixes
+ =====
+ 
 ```
 
 ---
 
-### Incident Patch 2: `1616bdb6` (2026-12-09)
-**Commit Message**: Fix `IS DISTINCT FROM` filters on array columns
+### Incident Patch 2: `ea0bf560` (2026-12-14)
+**Commit Message**: Fix handling of aliased references in update statements
 
-IS DISTINCT FROM cannot use the terms pre-filter because distinct arrays
-can share values or contain the same values in a different order.
+Closes https://github.com/crate/crate/issues/20841
 
 **File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +4/-0)
 ```diff
-@@ -53,6 +53,10 @@ Fixes
- - Fixed an issue that caused ``IS DISTINCT FROM`` filters on object columns to
-   miss rows if only some sub-columns are different.
+@@ -46,6 +46,10 @@ series.
+ Fixes
+ =====
  
-+- Fixed an issue that caused ``IS DISTINCT FROM`` filters on arrays to miss
-+  rows if the arrays had partially overlapping values or contained the same
-+  values in a different order.
++- Fixed handling of column references using a table alias within an ``UPDATE``
++  statement. These could lead to streaming errors - preventing an update from
++  working.
 +
- - Fixed an issue that caused :ref:`ILIKE <sql_dql_like>` to work correctly, by
-   ignoring the case of non-ASCII letters, e.g. ``'MÜLLER' ILIKE 'müller'``, only
-   in the ``WHERE`` clause on indexed ``TEXT`` columns, but not in the
-```
-
-**File**: `server/src/main/java/io/crate/expression/operator/EqOperator.java` (modified, +6/-0)
-```diff
-@@ -240,6 +240,12 @@ public static Query termsAndGenericFilter(Function function,
-             // There is no benefit of using array length queries for eqOperator on non-empty arrays,
-             // see https://github.com/crate/crate/pull/16479#issuecomment-2310825868
- 
-+            // IS DISTINCT FROM cannot use the terms query as a pre-filter because distinct arrays can
-+            // share values or contain the same values in a different order.
-+            if (termQueryOccur == Occur.MUST_NOT) {
-+                return genericFunctionFilter;
-+            }
-+
-             // wrap boolTermsFilter and genericFunction filter in an additional BooleanFilter to control the ordering of the filters
-             // termsFilter is applied first
-             // afterwards the more expensive genericFunctionFilter
-```
-
-**File**: `server/src/test/java/io/crate/expression/predicate/DistinctFromTest.java` (modified, +6/-4)
-```diff
-@@ -284,22 +284,24 @@ public void test_is_distinct_on_null_array_uses_field_exists() throws Exception
-     }
- 
-     @Test
--    public void test_is_distinct_on_array_uses_array_term_query() throws Exception {
-+    public void test_is_distinct_on_array_uses_generic_filter() throws Exception {
-         QueryTester.Builder builder = new QueryTester.Builder(
-             THREAD_POOL,
-             clusterService,
-             Version.CURRENT,
-             "create table tbl (arr array(integer))");
-         builder.indexValue("arr", List.of());
-         builder.indexValue("arr", List.of(1, 2));
-+        builder.indexValue("arr", List.of(1, 3));
-+        builder.indexValue("arr", List.of(2, 1));
-         builder.indexValue("arr", null);
-         try (QueryTester tester = builder.build()) {
--            Query query = tester.toQuery("arr IS DISTINCT FROM [1]");
-+            Query query = tester.toQuery("arr IS DISTINCT FROM [1, 2]");
-             assertThat(query)
--                .hasToString("-arr:{1} +(arr IS DISTINCT FROM [1])");
-+                .hasToString("(arr IS DISTINCT FROM [1, 2])");
- 
-             assertThat(tester.runQuery("arr", "arr IS DISTINCT FROM [1, 2]")).containsExactly(
--                List.of(), null
-+                List.of(), List.of(1, 3), List.of(2, 1), null
-             );
-         }
-     }
-```
-
-**File**: `server/src/test/java/io/crate/integrationtests/LuceneQueryBuilderIntegrationTest.java` (modified, +52/-0)
-```diff
-@@ -469,4 +469,56 @@ public void testAnyOnNestedArray() {
-             .as("query doesn't match")
-             .hasRowCount(0L);
-     }
-+
-+    @Test
-+    public void test_is_distinct_from_on_object_with_array_child() {
-+        execute("create table t (id int, obj object as (a array(integer), b integer)) " +
-+                "clustered into 1 shards with (number_of_replicas = 0)");
-+        execute("insert into t (id, obj) values " +
-+                "(1, {a=[1, 2], b=1}), " +
-+                "(2, {a=[1, 3], b=1}), " +
-+                "(3, {a=[2, 1], b=1}), " +
-+                "(4, {a=[1, 1, 2], b=1}), " +
-+                "(5, {a=[1, 2, null], b=1}), " +
-+                "(6, {a=[], b=1}), " +
-+                "(7, {a=null, b=1})");
-+        execute("refresh table t");
-+
-+        assertThat(execute("select id from t " +
-+                           "where obj is distinct from {a=[1, 2], b=1} " +
-+                           "order by id"))
-+            .hasRows("2", "3", "4", "5", "6", "7");
-+    }
-+
-+    @Test
-+    public void test_is_distinct_from_on_object_with_multidimensional_array_child() {
-+        execute("create table t (id int, obj object as (a array(array(integer)))) " +
-+                "clustered into 1 shards with (number_of_replicas = 0)");
-+        execute("insert into t (id, obj) values " +
-+                "(1, {a=[[1], [2]]}), " +
-+                "(2, {a=[[1, 2]]}), " +
-+                "(3, {a=[[2], [1]]})");
-+        execute("refresh table t");
-+
-+        assertThat(execute("select id from t " +
-+                           "where obj is distinct from {a=[[1], [2]]} " +
-+                           "order by id"))
-+            .hasRows("2", "3");
-+    }
-+
-+    @Test
-+    public void test_is_distinct_from_on_array_of_objects() {
-+        execute("create table t (id int, arr array(object as (x integer))) " +
-+                "clustered into 1 shards with (number_of_replicas = 0)");
-+        execute("insert into t (id, arr) values " +
-+                "(1, [{x=1}]), " +
-+                "(2, [{x=2}]), " +
-+                "(3, [{x=1}, null])");
-+        execute("refresh table t");
-+
-+        assertThat(execute("select id from t " +
-+                           "where arr is distinct from [{x=1}] " +
-+                           "order by id"))
-+            .hasRows("2", "3");
-+    }
- }
-```
-
----
-
-### Incident Patch 3: `c77ceb24` (2026-12-06)
-**Commit Message**: Fix `IS DISTINCT FROM` filters on object columns
-
-Object child inequality queries were combined with MUST, requiring every
-sub-column to be different. Combine them with SHOULD and require at least
-one match, so an object is distinct if at least one subcolumn is different.
-
-**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +3/-0)
-```diff
-@@ -50,6 +50,9 @@ Fixes
+ - Fixed an issue that allowed to update a clustered by value if it was an object
    and the child was updated.
    Note that in 6.6.0 clustering by full objects will be disallowed.
- 
-+- Fixed an issue that caused ``IS DISTINCT FROM`` filters on object columns to
-+  miss rows if only some sub-columns are different.
-+
- - Fixed an issue that caused :ref:`ILIKE <sql_dql_like>` to work correctly, by
-   ignoring the case of non-ASCII letters, e.g. ``'MÜLLER' ILIKE 'müller'``, only
-   in the ``WHERE`` clause on indexed ``TEXT`` columns, but not in the
 ```
 
-**File**: `server/src/main/java/io/crate/expression/operator/EqOperator.java` (modified, +46/-18)
+**File**: `server/src/main/java/io/crate/analyze/UpdateAnalyzer.java` (modified, +16/-6)
 ```diff
-@@ -308,27 +308,23 @@ public static Query refEqObject(Function eq,
-             if (context.tableInfo().partitionedBy().contains(childColumn)) {
-                 continue;
-             }
--            var childRef = context.getRef(childColumn);
--            var nestedStorageIdentifier = childRef != null ? childRef.storageIdent() : childColumn.fqn();
--            Query innerQuery;
--            if (DataTypes.isArray(innerType)) {
--                innerQuery = termsAndGenericFilter(
--                    eq, childRef, (Collection<?>) innerValue, context, termQueryOccur);
--            } else {
--                innerQuery = fromPrimitive(innerType, nestedStorageIdentifier, innerValue, childRef.hasDocValues(), childRef.indexType());
--                // instead of adding a MUST_NOT clause for the negation, we negate the innerQuery to also match null values
--                if (termQueryOccur == Occur.MUST_NOT) {
--                    innerQuery = Queries.not(innerQuery);
--                }
--            }
--            if (innerQuery == null) {
--                continue;
-+            boolean added = addObjectChildQuery(
-+                boolBuilder,
-+                eq,
-+                childColumn,
-+                innerType,
-+                innerValue,
-+                context,
-+                termQueryOccur
-+            );
-+            if (added) {
-+                preFilters++;
-             }
--
--            preFilters++;
--            boolBuilder.add(innerQuery, Occur.MUST);
-         }
-         if (preFilters > 0 && preFilters == value.size() && preFilters == type.innerTypes().size()) {
-+            if (termQueryOccur == Occur.MUST_NOT) {
-+                boolBuilder.setMinimumNumberShouldMatch(1);
-+            }
-             return boolBuilder.build();
-         } else {
-             Query genericEqFilter = genericFunctionFilter(eq, context);
-@@ -340,4 +336,36 @@ public static Query refEqObject(Function eq,
-             }
-         }
+@@ -126,7 +126,16 @@ public AnalyzedUpdateStatement analyze(Update update, ParamTypeHints typeHints,
+         ExpressionAnalysisContext exprCtx = new ExpressionAnalysisContext(txnCtx.sessionSettings());
+ 
+         LinkedHashMap<Reference, Symbol> assignmentByTargetCol = getAssignments(
+-            update.assignments(), typeHints, txnCtx, table, normalizer, subqueryAnalyzer, sourceExprAnalyzer, exprCtx);
++            update.assignments(),
++            typeHints,
++            txnCtx,
++            table,
++            normalizer,
++            subqueryAnalyzer,
++            sourceExprAnalyzer,
++            exprCtx,
++            maybeAliasedStatement::maybeMapFields
++        );
+ 
+         Symbol query = Objects.requireNonNullElse(
+             sourceExprAnalyzer.generateQuerySymbol(update.where(), exprCtx),
+@@ -157,7 +166,8 @@ private LinkedHashMap<Reference, Symbol> getAssignments(List<Assignment<Expressi
+                                                             EvaluatingNormalizer normalizer,
+                                                             SubqueryAnalyzer subqueryAnalyzer,
+                                                             ExpressionAnalyzer sourceExprAnalyzer,
+-                                                            ExpressionAnalysisContext exprCtx) {
++                                                            ExpressionAnalysisContext exprCtx,
++                                                            java.util.function.Function<Symbol, Symbol> mapSource) {
+         LinkedHashMap<Reference, Symbol> assignmentByTargetCol = new LinkedHashMap<>();
+         ExpressionAnalyzer targetExprAnalyzer = new ExpressionAnalyzer(
+             txnCtx,
+@@ -178,12 +188,12 @@ private LinkedHashMap<Reference, Symbol> getAssignments(List<Assignment<Expressi
+             if (target instanceof Reference targetCol) {
+                 rejectUpdatesToFieldsOfObjectArrays(tableInfo, targetCol, IS_OBJECT_ARRAY);
+ 
+-                Symbol source = ValueNormalizer.normalizeInputForReference(
++                Symbol source = mapSource.apply(ValueNormalizer.normalizeInputForReference(
+                     normalizer.normalize(sourceExprAnalyzer.convert(assignment.expression(), exprCtx), txnCtx),
+                     targetCol,
+                     tableInfo,
+                     s -> normalizer.normalize(s, txnCtx)
+-                );
++                ));
+ 
+                 if (assignmentByTargetCol.put(targetCol, source) != null) {
+                     throw new IllegalArgumentException("Target expression repeated: " + targetCol.column().sqlFqn());
+@@ -213,11 +223,11 @@ private LinkedHashMap<Reference, Symbol> getAssignments(List<Assignment<Expressi
+                             targetCol.defaultExpression()
+                         );
+ 
+-                    Symbol targetValue = ValueNormalizer.normalizeInputForReference(
++                    Symbol targetValue = mapSource.apply(ValueNormalizer.normalizeInputForReference(
+                         normalizer.normalize(sourceExprAnalyzer.convert(assignment.expression(), exprCtx), txnCtx),
+                         arrayElementRefForValueNormalization,
+                         tableInfo,
+-                        s -> normalizer.normalize(s, txnCtx));
++                        s -> normalizer.normalize(s, txnCtx)));
+ 
+                     arraySetFunctionAllocator.put(targetCol, indexToUpdate, targetValue);
+                     continue;
+```
+
+**File**: `server/src/test/java/io/crate/integrationtests/UpdateIntegrationTest.java` (modified, +16/-0)
+```diff
+@@ -28,6 +28,7 @@
+ import static io.crate.testing.Asserts.assertThat;
+ import static io.crate.testing.TestingHelpers.printedTable;
+ import static io.netty.handler.codec.http.HttpResponseStatus.BAD_REQUEST;
++import static org.assertj.core.api.Assertions.assertThat;
+ import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ import static org.assertj.core.api.Fail.fail;
+ 
+@@ -1695,4 +1696,19 @@ o OBJECT AS (a INTEGER, t TEXT GENERATED ALWAYS AS gen_random_text_uuid())
+             "3| 1| false| true"
+         );
      }
 +
-+    private static boolean addObjectChildQuery(BooleanQuery.Builder boolBuilder,
-+                                               Function eq,
-+                                               ColumnIdent childColumn,
-+                                               DataType<?> childType,
-+                                               Object value,
-+                                               Context context,
-+                                               Occur termQueryOccur) {
-+        var childRef = context.getRef(childColumn);
-+        var storageIdentifier = childRef != null ? childRef.storageIdent() : childColumn.fqn();
-+        Query query;
-+        if (DataTypes.isArray(childType)) {
-+            query = termsAndGenericFilter(
-+                eq,
-+                childRef,
-+                (Collection<?>) value,
-+                context,
-+                termQueryOccur
-+            );
-+        } else {
-+            query = fromPrimitive(childType, storageIdentifier, value, childRef.hasDocValues(), childRef.indexType());
-+            // instead of adding a MUST_NOT clause for the negation, we negate the query to also match null values
-+            if (termQueryOccur == Occur.MUST_NOT) {
-+                query = Queries.not(query);
-+            }
-+        }
-+        if (query == null) {
-+            return false;
-+        }
-+        boolBuilder.add(query, termQueryOccur == Occur.MUST_NOT ? Occur.SHOULD : Occur.MUST);
-+        return true;
++    @Test
++    public void test_can_use_aliased_table_and_scoped_references_in_update_statement() throws Exception {
++        execute("create table tbl (x int)");
++        execute("insert into tbl values (1), (null)");
++        execute("refresh table tbl");
++
++        execute("update tbl as t set x = coalesce(t.x, 0) + 5 where t.x is null");
++        execute("refresh table tbl");
++        execute("select * from tbl order by x");
++        assertThat(response).hasRows(
++            "1",
++            "5"
++        );
 +    }
  }
-```
-
-**File**: `server/src/test/java/io/crate/expression/predicate/DistinctFromTest.java` (modified, +24/-3)
-```diff
-@@ -210,14 +210,34 @@ public void test_is_distinct_on_object_with_known_childs() throws Exception {
-         try (QueryTester tester = builder.build()) {
-             Query query = tester.toQuery("obj IS DISTINCT FROM {a=1}");
-             assertThat(query)
--                .hasToString("+(+*:* -obj.a:[1 TO 1])");
-+                .hasToString("((+*:* -obj.a:[1 TO 1]))~1");
- 
-             assertThat(tester.runQuery("obj", "obj IS DISTINCT FROM {a=1}")).containsExactly(
-                 Map.of(), Map.of("a", 2, "b", 2), null
-             );
-         }
-     }
- 
-+    @Test
-+    public void test_is_distinct_on_object_matches_if_one_child_is_different() throws Exception {
-+        QueryTester.Builder builder = new QueryTester.Builder(
-+            THREAD_POOL,
-+            clusterService,
-+            Version.CURRENT,
-+            "create table tbl (obj object as (a integer, b integer))");
-+        builder.indexValue("obj", Map.of("a", 1, "b", 1));
-+        builder.indexValue("obj", Map.of("a", 1, "b", 2));
-+        try (QueryTester tester = builder.build()) {
-+            Query query = tester.toQuery("obj IS DISTINCT FROM {a=1, b=1}");
-+            assertThat(query)
-+                .hasToString("((+*:* -obj.a:[1 TO 1]) (+*:* -obj.b:[1 TO 1]))~1");
-+
-+            assertThat(tester.runQuery("obj", "obj IS DISTINCT FROM {a=1, b=1}")).containsExactly(
-+                Map.of("a", 1, "b", 2)
-+            );
-+        }
-+    }
-+
-     @Test
-     public void test_is_distinct_on_object_including_unknown_childs() throws Exception {
-         QueryTester.Builder builder = new QueryTester.Builder(
-@@ -228,14 +248,15 @@ public void test_is_distinct_on_object_including_unknown_childs() throws Excepti
-         builder.indexValue("obj", Map.of());
-         builder.indexValue("obj", Map.of("a", 1));
-         builder.indexValue("obj", Map.of("a", 2, "b", 2));
-+        builder.indexValue("obj", Map.of("a", 2, "b", 3));
-         builder.indexValue("obj", null);
-         try (QueryTester tester = builder.build()) {
-             var query = tester.toQuery("obj IS DISTINCT FROM {a=2, b=2}");
-             assertThat(query)
--                .hasToString("+(+*:* -obj.a:[2 TO 2]) #(obj IS DISTINCT FROM {\"a\"=2, \"b\"=2})");
-+                .hasToString("(+*:* -obj.a:[2 TO 2]) #(obj IS DISTINCT FROM {\"a\"=2, \"b\"=2})");
- 
-             assertThat(tester.runQuery("obj", "obj IS DISTINCT FROM {a=2, b=2}")).containsExactly(
--                Map.of(), Map.of("a", 1), null
-+                Map.of(), Map.of("a", 1), Map.of("a", 2, "b", 3), null
-             );
-         }
-     }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20840** (2026-12-10): Fix `IS DISTINCT FROM` filters on object columns (backport #20784) (@mergify[bot])
-- **PR #20838** (2026-12-10): Improve error message if the OpenDAL native library cannot be loaded (backport #20813) (@mergify[bot])
-- **PR #20836** (2026-12-10): Don't stop MetadataTracker on IncompatibleSchemaForRestoreException (backport #20778) (@mergify[bot])
-- **PR #20835** (2026-12-09): Reject updating children of clustered by object columns (backport #20816) (@mergify[bot])
-- **PR #20834** (2026-12-09): Fix handling of partition column access in WHERE via _doc (backport #20821) (@mergify[bot])
-- **PR #20827** (2026-12-09): Fix ILIKE for non-ascii chars (backport #20826) (@mergify[bot])
+- **PR #20859** (closed): Fix array reads from recovery source for PK lookups (@mfussenegger)
+- **PR #20856** (2026-12-14): Add release notes for CVE fixes (backport #20855) (@mergify[bot])
+- **PR #20855** (2026-12-14): Add release notes for CVE fixes (@matriv)
+- **PR #20854** (2026-12-14): Don't use `LimitDistinct` if statement has no limit (backport #20853) (@mergify[bot])
+- **PR #20853** (2026-12-14): Don't use `LimitDistinct` if statement has no limit (@mfussenegger)
+- **PR #20852** (2026-12-14): Fix handling of aliased references in update statements (backport #20851) (@mergify[bot])
 
 ---
 
@@ -981,23 +734,41 @@ one match, so an object is distinct if at least one subcolumn is different.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. handling of partition column access in WHERE via _doc
+## X. Add release notes for CVE fixes
 
 **RULE**:
-When implementing operations in `docs/appendices/release-notes/6.5.4.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/appendices/release-notes/6.5.3.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b4890a8`: handling of partition column access in WHERE via _doc. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8e043cc7`: Add release notes for CVE fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.4.rst`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.3.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
+Security Fixes
+==============
 
-- Fixed an issue that caused filtering on a partitioned by column as part of a
-  ``_doc[...]`` expression to result in a ``NullPointerException``.
+- Fixed an issue in the :ref:`blob HTTP API <blob_support>` that caused
+  privileges granted or denied on a blob table, e.g.
+  ``DENY DQL ON TABLE blob.b1``, to be ignored when downloading or deleting
+  blobs; only privileges on the ``blob`` schema were considered. For more
+  details see the `security advisory
+  <https://github.com/crate/crate/security/advisories/GHSA-gpr8-w65q-f6xj>`__.
+
+- Fixed an issue that allowed non-superusers to read entries of ZIP-format
+  files, e.g. JAR files, from the local file system of the CrateDB nodes with
+  :ref:`COPY FROM <sql-copy-from>`, using a ``jar:file:///`` URI, bypassing the
+  restriction which only allows superusers to read from the local file system.
+  Non-superusers can now only use URI schemes with a dedicated handler
+  (``http``, ``https``, ``s3`` and ``az``). Other schemes, which fall back to
+  the :ref:`JVM URL handlers <sql-copy-from-other-schemes>`, like ``ftp`` or
+  ``jar``, are restricted to superusers. For more details see the `security
+  advisory
+  <https://github.com/crate/crate/security/advisories/GHSA-4xw4-fh3h-v7rr>`__.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1007,4 +778,4 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b4890a8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8e043cc7` are properly handled with clean fallback behavior.

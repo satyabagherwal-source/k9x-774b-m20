@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-14T17:47:45.635Z",
+  "updated_at": "2026-12-14T18:16:16.924Z",
   "stats": {
-    "total_discovered": 18239,
-    "approved_pending_harvest": 17357,
+    "total_discovered": 18247,
+    "approved_pending_harvest": 17365,
     "harvested_count": 0,
     "rejected_count": 882,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17282,
+      "COMMUNITY_AND_EXPERT": 17290,
       "OFFICIAL_DOCUMENTATION": 544,
       "STANDARDS_AND_SPECIFICATIONS": 234,
       "ENGINEERING_BLOGS": 9,
@@ -395114,6 +395114,182 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mesamirh-moviebox-tui-learnings.md",
         "fileName": "mesamirh-moviebox-tui-learnings.md"
+      }
+    },
+    "SRC-08187E1BADA8": {
+      "id": "SRC-08187E1BADA8",
+      "url": "https://github.com/sxyazi/yazi/pull/4547",
+      "title": "https://github.com/sxyazi/yazi/pull/4547",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T18:16:12.792Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
+        "fileName": "sxyazi-yazi-learnings.md"
+      }
+    },
+    "SRC-1170FCE805E8": {
+      "id": "SRC-1170FCE805E8",
+      "url": "https://github.com/sxyazi/yazi/pull/4562",
+      "title": "https://github.com/sxyazi/yazi/pull/4562",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T18:16:12.954Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
+        "fileName": "sxyazi-yazi-learnings.md"
+      }
+    },
+    "SRC-C00E507D40D9": {
+      "id": "SRC-C00E507D40D9",
+      "url": "https://defguard.net/enterprise-w",
+      "title": "https://defguard.net/enterprise-w",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T18:16:16.099Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/defguard-defguard-learnings.md",
+        "fileName": "defguard-defguard-learnings.md"
+      }
+    },
+    "SRC-F12771B52D85": {
+      "id": "SRC-F12771B52D85",
+      "url": "https://play.google.com/store/apps/details?id=net.defguard.mobile",
+      "title": "https://play.google.com/store/apps/details?id=net.defguard.mobile",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T18:16:16.274Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/defguard-defguard-learnings.md",
+        "fileName": "defguard-defguard-learnings.md"
+      }
+    },
+    "SRC-6D0B7AB9A281": {
+      "id": "SRC-6D0B7AB9A281",
+      "url": "https://youtu.be/-UrD3f2p6Rg",
+      "title": "https://youtu.be/-UrD3f2p6Rg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T18:16:16.557Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/defguard-defguard-learnings.md",
+        "fileName": "defguard-defguard-learnings.md"
+      }
+    },
+    "SRC-A7E955CE3A32": {
+      "id": "SRC-A7E955CE3A32",
+      "url": "https://img.youtube.com/vi/-UrD3f2p6Rg/maxresdefault.jpg",
+      "title": "https://img.youtube.com/vi/-UrD3f2p6Rg/maxresdefault.jpg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T18:16:16.680Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/defguard-defguard-learnings.md",
+        "fileName": "defguard-defguard-learnings.md"
+      }
+    },
+    "SRC-C97B5B7E833F": {
+      "id": "SRC-C97B5B7E833F",
+      "url": "https://youtu.be/c2Vb8vfp4-Q",
+      "title": "https://youtu.be/c2Vb8vfp4-Q",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T18:16:16.801Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/defguard-defguard-learnings.md",
+        "fileName": "defguard-defguard-learnings.md"
+      }
+    },
+    "SRC-706D82D419FD": {
+      "id": "SRC-706D82D419FD",
+      "url": "https://img.youtube.com/vi/c2Vb8vfp4-Q/maxresdefault.jpg",
+      "title": "https://img.youtube.com/vi/c2Vb8vfp4-Q/maxresdefault.jpg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T18:16:16.924Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/defguard-defguard-learnings.md",
+        "fileName": "defguard-defguard-learnings.md"
       }
     }
   }

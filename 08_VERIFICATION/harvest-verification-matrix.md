@@ -18951,3 +18951,7 @@
 | `CYCLE-20261214-FBPS` | `2026-12-14T17:47:36.592Z` | `mesamirh/MovieBox-Tui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14022` | Yes (`7cd565b4...`) |
 | `CYCLE-20261214-ZKHD` | `2026-12-14T18:03:21.073Z` | `rtk-ai/rtk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14023` | Yes (`e54aa31f...`) |
 | `CYCLE-20261214-ZNWY` | `2026-12-14T18:03:25.522Z` | `TableProApp/TablePro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14024` | Yes (`1d4262bf...`) |
+| `CYCLE-20261214-FQSP` | `2026-12-14T18:15:55.753Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14025` | Yes (`4b4d8776...`) |
+| `CYCLE-20261214-FY1Y` | `2026-12-14T18:16:05.158Z` | `kumahq/kuma` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14026` | Yes (`7ccfdfe3...`) |
+| `CYCLE-20261214-FZK1` | `2026-12-14T18:16:07.105Z` | `DefGuard/defguard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`a417a54f...`) |
+| `CYCLE-20261214-G0MB` | `2026-12-14T18:16:08.483Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14027` | Yes (`f68c0348...`) |

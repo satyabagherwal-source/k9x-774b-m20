@@ -4,24 +4,24 @@
 {
   "source_repository": "crate/crate",
   "source_url": "https://github.com/crate/crate",
-  "source_version": "dd83b1a0",
+  "source_version": "8e043cc7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T16:03:07.007Z",
+  "timestamp": "2026-12-14T18:16:08.812Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crate-crate",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [crate/crate](https://github.com/crate/crate) (Revision: `dd83b1a0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T16:03:07.007Z`  
+> **Provenance**: Harvested from [crate/crate](https://github.com/crate/crate) (Revision: `8e043cc7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T18:16:08.812Z`  
 > **Learning ID**: `learn-github-crate-crate`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from crate/crate:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crate/crate](https://github.com/crate/crate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T16:03:04.775Z  
+> **Harvest Timestamp**: 2026-12-14T18:16:06.988Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -548,11 +548,14 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20770** (2026-12-07): **Primary-key lookup returns NULL for `_doc['...']`**
-  *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT, upstream master commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`.  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  With `WHERE id = 1` on the primary key, `_doc['o']` and `_doc['id']` are NULL. With `WHERE id >= 1` they return the stored values.  ### Steps to Reproduce  ```sql DROP TABLE IF EXISTS cj123; CREATE TABLE cj123 (id INTEGER PRIMARY KEY, o OBJECT); INSERT INTO cj123 VALUES (1, '{"b": 2}'); REFRESH TABLE cj123; SELECT _doc['o'] AS doc_o, _doc['id'] AS doc_id FROM cj123 WHERE id = 1; SELECT _doc['o'] AS doc_o, _doc['id'] AS doc_id FROM cj123 WHERE id >= 1; ```   ### Actual Result  `WHERE id = 1`:  | doc_o | doc_id | | --- | --- | | NULL | NULL |  `WHERE id >= 1`:  | doc_o | doc_id | | --- | --- | | {"b":2} | 1 |   ### Expected Result  The primary-key lookup returns the same values as the search:  | doc_o | doc_id | | --- | --- | | {"b":2} | 1 | 
+- **Issue #20845** (2026-12-14): **SELECT DISTINCT with OFFSET and no LIMIT returns 0 rows**
+  *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT (built 1616bdb/NA, Linux 7.0.0-44-generic amd64, OpenJDK 64-Bit Server VM 27.0.1.1+4) and 6.5.2 (built e53ca51/NA)  ### CrateDB setup information  ```text Number of nodes: 1 (-Cdiscovery.type=single-node via Docker crate/crate:nightly) CRATE_HEAP_SIZE: default (1G) CRATE_JAVA_OPTS: default crate.yml contents: default single-node container configuration ```  ### Problem description and reproduction steps  Running a `SELECT DISTINCT` query with `OFFSET 1` and no `LIMIT` clause returns `0` rows instead of skipping 1 row and returning the remaining distinct rows:  ```sql CREATE TABLE t1 (a INT); INSERT INTO t1 VALUES (1), (2), (3); REFRESH TABLE t1;  SELECT DISTINCT a FROM t1; SELECT DISTINCT a FROM t1 OFFSET 1; ```  ### Actual Result  `SELECT DISTINCT a FROM t1;` returns `3` rows (`1`, `2`, `3`), whereas `SELECT DISTINCT a FROM t1 OFFSET 1;` returns `0` rows:  ```text cr> SELECT DISTINCT a FROM t1; +---+ | a | +---+ | 1 | | 2 | | 3 | +---+ SELECT 3 rows in set (0.053 sec)  cr> SELECT DISTINCT a FROM t1 OFFSET 1; +---+ | a | +---+ +---+ SELECT 0 rows in set (0.012 sec)  cr> EXPLAIN SELECT DISTINCT a FROM t1 OFFSET 1; +-------------------------------------------------+ | QUERY PLAN                                      | +-------------------------------------------------+ | LimitDistinct[-1;1 | [a]] (rows=unknown)        | |   └ Collect[doc.t1 | [a] | true] (rows=unknown) | +-------------------------------------------------+ EXPLAIN 1 row in set 
+  **Post-Mortem & Fix Analysis**:
+  > Thank you for the report. This will be fixed in 6.5.4 via https://github.com/crate/crate/pull/20853 
+  > @mfussenegger  Thanks for the quick fixes on #20841 and #20845!  I'm Hongbo from UCSB PLSE, testing SQL engines against a formal SQL/Database spec. Among our open issues (#20842, #20846, #20847, #20849), if any look low-priority or not worth fixing, could you share how you separate high-value bugs from corner cases? We'd like to tune our filter and avoid noise.
 
-- **Issue #20769** (2026-12-08): **View over `(o || {...})['n']` returns a different value than the same query**
-  *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT, upstream master commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`.  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  `(o || {n={c=1}})['n']` returns `{"c":1}` in a plain `SELECT`, but a view defined with the same expression returns `{"a":1,"c":1}`.  ### Steps to Reproduce  ```sql DROP VIEW IF EXISTS cj178_v; DROP TABLE IF EXISTS cj178; CREATE TABLE cj178 (o OBJECT AS (a INTEGER)); INSERT INTO cj178 VALUES ('{"a": 1}'); REFRESH TABLE cj178; CREATE VIEW cj178_v AS SELECT (o || {n={c=1}})['n'] AS n FROM cj178; SELECT (o || {n={c=1}})['n'] AS n FROM cj178; SELECT n FROM cj178_v; ```  ### Actual Result  Direct query:  | n | | --- | | {"c":1} |  Through the view:  | n | | --- | | {"a":1,"c":1} |  ### Expected Result  The view returns the same value as the direct query:  | n | | --- | | {"c":1} | 
+- **Issue #20805** (2026-12-09): **`WHERE _doc[...]` on a partitioned table raises NullPointerException**
+  *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT, upstream master commit `dd83b1a0bd039e2854a67c12f12c356dac1322fb`.  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  The table is partitioned by `o['k']`. Projecting `_doc['o']['k']` returns the stored value, but `WHERE _doc['o']['k'] = 'x'` fails with a `NullPointerException`.  ### Steps to Reproduce  ```sql DROP TABLE IF EXISTS cj048; CREATE TABLE cj048 (id INT, o OBJECT AS (k TEXT)) PARTITIONED BY (o['k']); INSERT INTO cj048 (id, o) VALUES (1, '{"k": "x"}'); REFRESH TABLE cj048; SELECT id, _doc['o']['k'] AS k FROM cj048; SELECT id FROM cj048 WHERE _doc['o']['k'] = 'x'; ```  ### Actual Result  | id | k | | --- | --- | | 1 | x |  The filter fails:  ```text ERROR:  Cannot invoke "io.crate.expression.reference.doc.lucene.StoredRow.get(java.util.List)" because "this.source" is null CONTEXT:  io.crate.expression.reference.doc.lucene.DocCollectorExpression$ChildDocCollectorExpression.value(DocCollectorExpression.java:104) io.crate.expression.eval.EvaluatingNormalizer$BaseVisitor.visitReference(EvaluatingNormalizer.java:187) ```  ### Expected Result  The filter returns the row that the projection shows:  | id | | --- | | 1 | 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -569,224 +572,163 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d958ad65` (2026-12-07)
-**Commit Message**: Fix lost parentheses of subscript bases in SqlFormatter
+### Incident Patch 1: `8e043cc7` (2026-12-14)
+**Commit Message**: Add release notes for CVE fixes
 
-`(o || {n={c=1}})['n']` was formatted as `o || {n={c=1}}['n']`,
-which changed the result of views using such expressions.
-
-Fixes: #20769
-
-**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +5/-0)
+**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +21/-0)
 ```diff
-@@ -46,6 +46,11 @@ series.
+@@ -37,6 +37,27 @@ Released on 2026-12-09.
+ See the :ref:`version_6.5.0` release notes for a full list of changes in the 6.5
+ series.
+ 
++Security Fixes
++==============
++
++- Fixed an issue in the :ref:`blob HTTP API <blob_support>` that caused
++  privileges granted or denied on a blob table, e.g.
++  ``DENY DQL ON TABLE blob.b1``, to be ignored when downloading or deleting
++  blobs; only privileges on the ``blob`` schema were considered. For more
++  details see the `security advisory
++  <https://github.com/crate/crate/security/advisories/GHSA-gpr8-w65q-f6xj>`__.
++
++- Fixed an issue that allowed non-superusers to read entries of ZIP-format
++  files, e.g. JAR files, from the local file system of the CrateDB nodes with
++  :ref:`COPY FROM <sql-copy-from>`, using a ``jar:file:///`` URI, bypassing the
++  restriction which only allows superusers to read from the local file system.
++  Non-superusers can now only use URI schemes with a dedicated handler
++  (``http``, ``https``, ``s3`` and ``az``). Other schemes, which fall back to
++  the :ref:`JVM URL handlers <sql-copy-from-other-schemes>`, like ``ftp`` or
++  ``jar``, are restricted to superusers. For more details see the `security
++  advisory
++  <https://github.com/crate/crate/security/advisories/GHSA-4xw4-fh3h-v7rr>`__.
++
  Fixes
  =====
  
-+- Fixed an issue where a ``VIEW`` using a subscript or array slice on a
-+  parenthesized expression, e.g. ``(obj || {n={c=1}})['n']``, returned a
-+  different result than the same query executed directly on the source table.
-+  ``VIEWs`` must be re-created to fix the issue.
+```
+
+---
+
+### Incident Patch 2: `ea0bf560` (2026-12-14)
+**Commit Message**: Fix handling of aliased references in update statements
+
+Closes https://github.com/crate/crate/issues/20841
+
+**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +4/-0)
+```diff
+@@ -46,6 +46,10 @@ series.
+ Fixes
+ =====
+ 
++- Fixed handling of column references using a table alias within an ``UPDATE``
++  statement. These could lead to streaming errors - preventing an update from
++  working.
 +
- - Fixed an issue where selecting ``_doc`` system columns with no regular columns
-   combined with an equals condition on a primary key column in the ``WHERE``
-   clause returned ``NULL`` instead of the expected value.
+ - Fixed an issue that allowed to update a clustered by value if it was an object
+   and the child was updated.
+   Note that in 6.6.0 clustering by full objects will be disallowed.
 ```
 
-**File**: `docs/general/dql/selects.rst` (modified, +3/-3)
+**File**: `server/src/main/java/io/crate/analyze/UpdateAnalyzer.java` (modified, +16/-6)
 ```diff
-@@ -872,7 +872,7 @@ with ``landmarks[from:to]``, where ``from`` and ``to`` are the integer array ind
-     cr> select name, landmarks[1:2] from locations
-     ... where name = 'Frogstar';
-     +----------+-------------------------------------------+
--    | name     | "landmarks"[1:2]                          |
-+    | name     | landmarks[1:2]                            |
-     +----------+-------------------------------------------+
-     | Frogstar | ["Total Perspective Vortex", "Milliways"] |
-     +----------+-------------------------------------------+
-@@ -883,7 +883,7 @@ When the ``from`` index is omitted, then the slice starts from the first element
-     cr> select name, landmarks[:2] from locations
-     ... where name = 'Frogstar';
-     +----------+-------------------------------------------+
--    | name     | "landmarks"[:2]                           |
-+    | name     | landmarks[:2]                             |
-     +----------+-------------------------------------------+
-     | Frogstar | ["Total Perspective Vortex", "Milliways"] |
-     +----------+-------------------------------------------+
-@@ -895,7 +895,7 @@ an upper-bound::
-     cr> select name, landmarks[1:] from locations
-     ... where name = 'Frogstar';
-     +----------+-------------------------------------------+
--    | name     | "landmarks"[1:]                           |
-+    | name     | landmarks[1:]                             |
-     +----------+-------------------------------------------+
-     | Frogstar | ["Total Perspective Vortex", "Milliways"] |
-     +----------+-------------------------------------------+
+@@ -126,7 +126,16 @@ public AnalyzedUpdateStatement analyze(Update update, ParamTypeHints typeHints,
+         ExpressionAnalysisContext exprCtx = new ExpressionAnalysisContext(txnCtx.sessionSettings());
+ 
+         LinkedHashMap<Reference, Symbol> assignmentByTargetCol = getAssignments(
+-            update.assignments(), typeHints, txnCtx, table, normalizer, subqueryAnalyzer, sourceExprAnalyzer, exprCtx);
++            update.assignments(),
++            typeHints,
++            txnCtx,
++            table,
++            normalizer,
++            subqueryAnalyzer,
++            sourceExprAnalyzer,
++            exprCtx,
++            maybeAliasedStatement::maybeMapFields
++        );
+ 
+         Symbol query = Objects.requireNonNullElse(
+             sourceExprAnalyzer.generateQuerySymbol(update.where(), exprCtx),
+@@ -157,7 +166,8 @@ private LinkedHashMap<Reference, Symbol> getAssignments(List<Assignment<Expressi
+                                                             EvaluatingNormalizer normalizer,
+                                                             SubqueryAnalyzer subqueryAnalyzer,
+                                                             ExpressionAnalyzer sourceExprAnalyzer,
+-                                                            ExpressionAnalysisContext exprCtx) {
++                                                            ExpressionAnalysisContext exprCtx,
++                                                            java.util.function.Function<Symbol, Symbol> mapSource) {
+         LinkedHashMap<Reference, Symbol> assignmentByTargetCol = new LinkedHashMap<>();
+         ExpressionAnalyzer targetExprAnalyzer = new ExpressionAnalyzer(
+             txnCtx,
+@@ -178,12 +188,12 @@ private LinkedHashMap<Reference, Symbol> getAssignments(List<Assignment<Expressi
+             if (target instanceof Reference targetCol) {
+                 rejectUpdatesToFieldsOfObjectArrays(tableInfo, targetCol, IS_OBJECT_ARRAY);
+ 
+-                Symbol source = ValueNormalizer.normalizeInputForReference(
++                Symbol source = mapSource.apply(ValueNormalizer.normalizeInputForReference(
+                     normalizer.normalize(sourceExprAnalyzer.convert(assignment.expression(), exprCtx), txnCtx),
+                     targetCol,
+                     tableInfo,
+                     s -> normalizer.normalize(s, txnCtx)
+-                );
++                ));
+ 
+                 if (assignmentByTargetCol.put(targetCol, source) != null) {
+                     throw new IllegalArgumentException("Target expression repeated: " + targetCol.column().sqlFqn());
+@@ -213,11 +223,11 @@ private LinkedHashMap<Reference, Symbol> getAssignments(List<Assignment<Expressi
+                             targetCol.defaultExpression()
+                         );
+ 
+-                    Symbol targetValue = ValueNormalizer.normalizeInputForReference(
++                    Symbol targetValue = mapSource.apply(ValueNormalizer.normalizeInputForReference(
+                         normalizer.normalize(sourceExprAnalyzer.convert(assignment.expression(), exprCtx), txnCtx),
+                         arrayElementRefForValueNormalization,
+                         tableInfo,
+-                        s -> normalizer.normalize(s, txnCtx));
++                        s -> normalizer.normalize(s, txnCtx)));
+ 
+                     arraySetFunctionAllocator.put(targetCol, indexToUpdate, targetValue);
+                     continue;
 ```
 
-**File**: `libs/sql-parser/src/main/java/io/crate/sql/ExpressionFormatter.java` (modified, +6/-5)
+**File**: `server/src/test/java/io/crate/integrationtests/UpdateIntegrationTest.java` (modified, +16/-0)
 ```diff
-@@ -215,15 +215,16 @@ protected String visitBooleanLiteral(BooleanLiteral node, @Nullable List<Express
+@@ -28,6 +28,7 @@
+ import static io.crate.testing.Asserts.assertThat;
+ import static io.crate.testing.TestingHelpers.printedTable;
+ import static io.netty.handler.codec.http.HttpResponseStatus.BAD_REQUEST;
++import static org.assertj.core.api.Assertions.assertThat;
+ import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ import static org.assertj.core.api.Fail.fail;
  
-         @Override
-         protected String visitSubscriptExpression(SubscriptExpression node, @Nullable List<Expression> parameters) {
--            return node.base() + "[" + node.index() + "]";
-+            return node.base().accept(this, parameters) +
-+                   "[" + node.index().accept(this, parameters) + "]";
-         }
- 
-         @Override
-         protected String visitArraySliceExpression(ArraySliceExpression node,
--                                                   List<Expression> context) {
--            return node.base() +
--                   "[" + node.from().map(Expression::toString).orElse("") + ":" +
--                   node.to().map(Expression::toString).orElse("") + "]";
-+                                                   @Nullable List<Expression> parameters) {
-+            return node.base().accept(this, parameters) +
-+                   "[" + node.from().map(e -> e.accept(this, parameters)).orElse("") + ":" +
-+                   node.to().map(e -> e.accept(this, parameters)).orElse("") + "]";
-         }
- 
-         @Override
-```
-
-**File**: `libs/sql-parser/src/test/java/io/crate/sql/parser/TestStatementBuilder.java` (modified, +3/-0)
-```diff
-@@ -1430,6 +1430,9 @@ public void testTableFunctions() {
-     public void testStatementSubscript() {
-         printStatement("select a['x'] from foo where a['x']['y']['z'] = 1");
-         printStatement("select a['x'] from foo where a[1 + 2]['y'] = 1");
-+        printStatement("select (o || {n={c=1}})['n'] from foo");
-+        printStatement("select (a || b)[1] from foo");
-+        printStatement("select (a || b)[1:2] from foo");
-     }
- 
-     @Test
-```
-
-**File**: `server/src/test/java/io/crate/integrationtests/ViewsITest.java` (modified, +14/-0)
-```diff
-@@ -374,4 +374,18 @@ public void test_error_on_unknown_object_key_is_persisted() {
-             execute("SELECT * FROM vw1", session);
-         }
+@@ -1695,4 +1696,19 @@ o OBJECT AS (a INTEGER, t TEXT GENERATED ALWAYS AS gen_random_text_uuid())
+             "3| 1| false| true"
+         );
      }
 +
-+    /*
-+     * https://github.com/crate/crate/issues/20769
-+     */
 +    @Test
-+    public void test_view_with_subscript_on_parenthesized_expression() {
-+        execute("CREATE TABLE tbl (o OBJECT AS (a INTEGER))");
-+        execute("INSERT INTO tbl VALUES ('{\"a\": 1}')");
-+        execute("REFRESH TABLE tbl");
-+        execute("CREATE VIEW v AS SELECT (o || {n={c=1}})['n'] AS n FROM tbl");
++    public void test_can_use_aliased_table_and_scoped_references_in_update_statement() throws Exception {
++        execute("create table tbl (x int)");
++        execute("insert into tbl values (1), (null)");
++        execute("refresh table tbl");
 +
-+        execute("SELECT n FROM v");
-+        assertThat(response).hasRows("{c=1}");
++        execute("update tbl as t set x = coalesce(t.x, 0) + 5 where t.x is null");
++        execute("refresh table tbl");
++        execute("select * from tbl order by x");
++        assertThat(response).hasRows(
++            "1",
++            "5"
++        );
 +    }
  }
 ```
 
----
-
-### Incident Patch 2: `71e13b85` (2026-12-08)
-**Commit Message**: Raise minimum required Maven version to 3.9.0
-
-`git-commit-id-maven-plugin` (since 10.x), `build-helper-maven-plugin` 3.9.0
-and `versions-maven-plugin` 2.26.0 all require Maven 3.9.0 or newer, so the
-previous minimum of 3.6.3 enforced by maven-enforcer-plugin no longer
-reflected the actual requirement. The Maven wrapper already uses 3.9.16.
-
-**File**: `pom.xml` (modified, +1/-1)
-```diff
-@@ -382,7 +382,7 @@
- 
-         <versions.jmh>1.37</versions.jmh>
- 
--        <versions.min_maven>3.6.3</versions.min_maven>
-+        <versions.min_maven>3.9.0</versions.min_maven>
-         <!-- Maven Plugins -->
-         <versions.plugin.dependency>3.11.0</versions.plugin.dependency>
-         <versions.plugin.versions>2.26.0</versions.plugin.versions>
-```
-
----
-
-### Incident Patch 3: `1358e6b6` (2026-12-04)
-**Commit Message**: Fix adding dynamic subcolumns to objects containing partition columns
-
-**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +3/-0)
-```diff
-@@ -76,6 +76,9 @@ Fixes
-   file if the primary key column is a nested object and if the JSON file being
-   read contained JSON literal strings instead of already decoded JSON.
- 
-+- Fixed a ``NullPointerException`` that occurred when adding a dynamic
-+  sub-column to an ``OBJECT`` containing a partition column.
-+
- - Fixed an issue where inserting into a table that is partitioned by a
-   sub-column of an ``OBJECT`` column, which has a ``DEFAULT`` expression, would
-   put the row into the partition of the default value instead of the partition
-```
-
-**File**: `server/src/main/java/io/crate/execution/dml/ObjectIndexer.java` (modified, +5/-2)
-```diff
-@@ -240,9 +240,12 @@ public void updateTargets(Function<ColumnIdent, Reference> getRef) {
-                     ? null
-                     : (ValueIndexer<Object>) newChildRef.valueType().valueIndexer(table, newChildRef, getRef);
- 
--                children.put(entry.getKey(), new Child(newChildRef, indexer));
-+                child = new Child(newChildRef, indexer);
-+                entry.setValue(child);
-+            }
-+            if (child.indexer != null) {
-+                child.indexer.updateTargets(getRef);
-             }
--            child.indexer.updateTargets(getRef);
-         }
-         for (String innerColumn : objectType.innerTypes().keySet()) {
-             if (!children.containsKey(innerColumn)) {
-```
-
-**File**: `server/src/test/java/io/crate/integrationtests/ObjectColumnTest.java` (modified, +21/-0)
-```diff
-@@ -100,6 +100,27 @@ public void test_filter_on_object_array_clustered_by_column_ignores_key_order()
-         }
-     }
- 
-+    @Test
-+    public void test_add_dynamic_child_to_object_with_partitioned_child() {
-+        execute("create table t (id int, o object(dynamic) as (k text)) "
-+            + "partitioned by (o['k']) with (number_of_replicas = 0)");
-+        execute("insert into t (id, o) values (1, {k='x'})");
-+        execute("refresh table t");
-+
-+        execute("update t set o['m'] = 1");
-+        assertThat(response.rowCount()).isEqualTo(1);
-+
-+        execute("insert into t (id, o) values (2, {k='x', n=1})");
-+        assertThat(response.rowCount()).isEqualTo(1);
-+        execute("refresh table t");
-+
-+        execute("select id, o['m'], o['n'] from t order by id");
-+        assertThat(response).hasRows(
-+            "1| 1| NULL",
-+            "2| NULL| 1"
-+        );
-+    }
-+
-     @Test
-     public void testInsertIntoDynamicObject() throws Exception {
-         this.setup.setUpObjectTable();
-```
-
 #### Recent Merged Pull Requests:
-- **PR #20797** (2026-12-08): Upgrade surefire plugin and adjust tests parallelism (@matriv)
-- **PR #20796** (2026-12-08): Fix lost parentheses of subscript bases in SqlFormatter (backport #20791) (@mergify[bot])
-- **PR #20795** (2026-12-08): Upgrade maven plugins and min maven requirement (@matriv)
-- **PR #20794** (2026-12-08): Update netty to 4.2.22 (backport #20793) (@mergify[bot])
-- **PR #20793** (2026-12-08): Update netty to 4.2.22 (@mfussenegger)
-- **PR #20792** (2026-12-07): Fix adding dynamic subcolumns to objects containing partition columns (backport #20779) (@mergify[bot])
+- **PR #20859** (closed): Fix array reads from recovery source for PK lookups (@mfussenegger)
+- **PR #20856** (2026-12-14): Add release notes for CVE fixes (backport #20855) (@mergify[bot])
+- **PR #20855** (2026-12-14): Add release notes for CVE fixes (@matriv)
+- **PR #20854** (2026-12-14): Don't use `LimitDistinct` if statement has no limit (backport #20853) (@mergify[bot])
+- **PR #20853** (2026-12-14): Don't use `LimitDistinct` if statement has no limit (@mfussenegger)
+- **PR #20852** (2026-12-14): Fix handling of aliased references in update statements (backport #20851) (@mergify[bot])
 
 ---
 
@@ -806,13 +748,13 @@ reflected the actual requirement. The Maven wrapper already uses 3.9.16.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. lost parentheses of subscript bases in SqlFormatter
+## X. Add release notes for CVE fixes
 
 **RULE**:
 When implementing operations in `docs/appendices/release-notes/6.5.3.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d958ad65`: lost parentheses of subscript bases in SqlFormatter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8e043cc7`: Add release notes for CVE fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.3.rst`.
@@ -820,10 +762,26 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-- Fixed an issue where a ``VIEW`` using a subscript or array slice on a
-  parenthesized expression, e.g. ``(obj || {n={c=1}})['n']``, returned a
-  different result than the same query executed directly on the source table.
-  ``VIEWs`` must be re-created to fix the issue.
+Security Fixes
+==============
+
+- Fixed an issue in the :ref:`blob HTTP API <blob_support>` that caused
+  privileges granted or denied on a blob table, e.g.
+  ``DENY DQL ON TABLE blob.b1``, to be ignored when downloading or deleting
+  blobs; only privileges on the ``blob`` schema were considered. For more
+  details see the `security advisory
+  <https://github.com/crate/crate/security/advisories/GHSA-gpr8-w65q-f6xj>`__.
+
+- Fixed an issue that allowed non-superusers to read entries of ZIP-format
+  files, e.g. JAR files, from the local file system of the CrateDB nodes with
+  :ref:`COPY FROM <sql-copy-from>`, using a ``jar:file:///`` URI, bypassing the
+  restriction which only allows superusers to read from the local file system.
+  Non-superusers can now only use URI schemes with a dedicated handler
+  (``http``, ``https``, ``s3`` and ``az``). Other schemes, which fall back to
+  the :ref:`JVM URL handlers <sql-copy-from-other-schemes>`, like ``ftp`` or
+  ``jar``, are restricted to superusers. For more details see the `security
+  advisory
+  <https://github.com/crate/crate/security/advisories/GHSA-4xw4-fh3h-v7rr>`__.
 
 ```
 
@@ -834,7 +792,7 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d958ad65` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8e043cc7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

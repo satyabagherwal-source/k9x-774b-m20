@@ -18984,3 +18984,7 @@ Every entry in this ledger must capture:
 | `learn-github-mesamirh-moviebox-tui` | `https://github.com/mesamirh/MovieBox-Tui` | `bef41994` | Multi-dimensional audit evidence | 2026-12-14T17:47:36.598Z |
 | `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `15861050` | Multi-dimensional audit evidence | 2026-12-14T18:03:21.079Z |
 | `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `eab9885b` | Multi-dimensional audit evidence | 2026-12-14T18:03:25.528Z |
+| `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `289b5a17` | Multi-dimensional audit evidence | 2026-12-14T18:15:55.759Z |
+| `learn-github-kumahq-kuma` | `https://github.com/kumahq/kuma` | `bc6eb026` | Multi-dimensional audit evidence | 2026-12-14T18:16:05.162Z |
+| `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `d042184f` | Multi-dimensional audit evidence | 2026-12-14T18:16:07.110Z |
+| `learn-github-crate-crate` | `https://github.com/crate/crate` | `8e043cc7` | Multi-dimensional audit evidence | 2026-12-14T18:16:08.487Z |

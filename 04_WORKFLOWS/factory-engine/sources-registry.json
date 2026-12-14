@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T18:03:29.743Z",
-    "lastVerified": "2026-12-14T18:03:29.743Z",
+    "lastChecked": "2026-12-14T18:16:12.272Z",
+    "lastVerified": "2026-12-14T18:16:12.272Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -136,11 +136,21 @@
     "revisionIdentifier": "d8315e0f"
   },
   "sxyazi-yazi": {
-    "name": "yazi",
+    "name": "sxyazi/yazi",
     "officialUrl": "https://github.com/sxyazi/yazi",
-    "lastChecked": "2026-12-13T06:57:38.994Z",
-    "revisionIdentifier": "9d3e1b48",
-    "lastVerified": "2026-12-13T06:57:38.994Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-14T18:15:54.009Z",
+    "lastVerified": "2026-12-14T18:15:54.009Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-sxyazi-yazi",
+    "contentHash": "4b4d8776304099893668a5d8357fd98152474a5c1b258f8e50e1367b2c15902d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-edge0-audio8-asr-infinite": {
     "name": "Edge0/Audio8-ASR-Infinite",
@@ -261,8 +271,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T17:13:52.826Z",
-    "lastVerified": "2026-12-14T17:13:52.826Z",
+    "lastChecked": "2026-12-14T18:16:04.654Z",
+    "lastVerified": "2026-12-14T18:16:04.654Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -581,11 +591,21 @@
     "lastVerified": "2026-12-14T07:44:09.724Z"
   },
   "defguard-defguard": {
-    "name": "defguard",
+    "name": "DefGuard/defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-12-14T09:47:04.691Z",
-    "revisionIdentifier": "243ccbcf",
-    "lastVerified": "2026-12-14T09:47:04.691Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-14T18:16:06.054Z",
+    "lastVerified": "2026-12-14T18:16:06.054Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-defguard-defguard",
+    "contentHash": "a417a54f45ecfed449659433d4a7ee788bea3b5830320ae1e96c60ddb438a263",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "topoteretes-cognee": {
     "name": "topoteretes/cognee",
@@ -2226,11 +2246,21 @@
     "lastVerified": "2026-12-14T15:03:58.442Z"
   },
   "crate-crate": {
-    "name": "crate",
+    "name": "crate/crate",
     "officialUrl": "https://github.com/crate/crate",
-    "lastChecked": "2026-12-13T14:05:07.944Z",
-    "revisionIdentifier": "1616bdb6",
-    "lastVerified": "2026-12-13T14:05:07.944Z"
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-14T18:16:06.988Z",
+    "lastVerified": "2026-12-14T18:16:06.988Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-crate-crate",
+    "contentHash": "f68c034882e4b38a5029c820114a5dfbe63c8867a9fca4e317128fd5a1b98d72",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "rigellute-spotify-tui": {
     "name": "spotify-tui",
@@ -2804,11 +2834,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kumahq-kuma": {
-    "name": "kuma",
+    "name": "kumahq/kuma",
     "officialUrl": "https://github.com/kumahq/kuma",
-    "lastChecked": "2026-12-13T16:49:23.619Z",
-    "revisionIdentifier": "99d8b270",
-    "lastVerified": "2026-12-13T16:49:23.619Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-14T18:16:03.693Z",
+    "lastVerified": "2026-12-14T18:16:03.693Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kumahq-kuma",
+    "contentHash": "7ccfdfe3b7b8869c22f6a7c662ccf12c734c9ae144be9196323af8bbee2328f3",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "vasu-devs-justhireme": {
     "name": "JustHireMe",
@@ -7963,5 +8003,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "code-forge-io-seo-tools": {
+    "name": "seo-tools",
+    "officialUrl": "https://github.com/code-forge-io/seo-tools",
+    "lastChecked": "2026-12-14T18:15:52.129Z",
+    "revisionIdentifier": "e1e672b3",
+    "lastVerified": "2026-12-14T18:15:52.129Z"
+  },
+  "twostraws-controlroom": {
+    "name": "ControlRoom",
+    "officialUrl": "https://github.com/twostraws/ControlRoom",
+    "lastChecked": "2026-12-14T18:15:54.683Z",
+    "revisionIdentifier": "9f063621",
+    "lastVerified": "2026-12-14T18:15:54.683Z"
   }
 }

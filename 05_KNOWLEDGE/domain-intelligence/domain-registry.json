@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T18:03:35.052Z",
-  "total_records": 4087,
+  "last_updated": "2026-12-14T18:16:17.564Z",
+  "total_records": 4088,
   "domains": {
     "A": {
       "total": 40,
@@ -1687,7 +1687,7 @@
       ]
     },
     "G": {
-      "total": 638,
+      "total": 639,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2326,7 +2326,8 @@
         "domain_intelligence-architecture-intelligence-langchain4j-langchain4j-core-invariants",
         "domain_intelligence-architecture-intelligence-langchain4j-langchain4j-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-mesamirh-moviebox-tui-core-invariants",
-        "domain_intelligence-architecture-intelligence-mesamirh-moviebox-tui-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-mesamirh-moviebox-tui-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-defguard-defguard-learnings-core-invariants"
       ]
     },
     "H": {
@@ -13514,8 +13515,8 @@
       "title": "Architecture Intelligence: crate/crate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crate-crate-architecture-intelligence-crate-crate-core-invariants.md",
       "repository": "crate/crate",
-      "content_hash": "ce3aa570b0ea96b785aecb01ba48db1e7b8234d7b7924e11f5dab4c298550729",
-      "created_at": "2026-12-08T16:03:07.348Z"
+      "content_hash": "25439e0c3dc50b5357a3308597fb32d5bcab65f0a4476fd5993a7dcea8da08f2",
+      "created_at": "2026-12-14T18:16:09.095Z"
     },
     "domain_intelligence-technical-construction-intelligence-u-root-u-root-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-u-root-u-root-learnings-core-invariants",
@@ -26630,8 +26631,8 @@
       "title": "Human & Need Intelligence: DefGuard/defguard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-human-need-intelligence-defguard-defguard-core-invariants.md",
       "repository": "DefGuard/defguard",
-      "content_hash": "bca8a084a7ea987f0bc41aff3814fc95eac4b2b786f1e808e0554d5c1de84fcb",
-      "created_at": "2026-12-11T19:54:22.454Z"
+      "content_hash": "0dfa5f385c7afac12296dbebb55eae01cf4ddd6714e95aa0f930f2c3b2bd446b",
+      "created_at": "2026-12-14T18:16:07.785Z"
     },
     "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants",
@@ -27414,8 +27415,8 @@
       "title": "Technical Construction Intelligence: kumahq/kuma Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kumahq-kuma-technical-construction-intelligence-kumahq-kuma-core-invariants.md",
       "repository": "kumahq/kuma",
-      "content_hash": "8ae7e1c81b6de599713b4504e2c55c58cf8b5a47e9ef3bfb7f3f9195fe446e2a",
-      "created_at": "2026-11-20T22:30:59.087Z"
+      "content_hash": "921116f054fe5703c479fcb0f52aac169056ba55b15f269be2241474b73ee200",
+      "created_at": "2026-12-14T18:16:05.831Z"
     },
     "DOM-F-3EF61085": {
       "record_id": "DOM-F-3EF61085",
@@ -27457,8 +27458,8 @@
       "title": "Technical Construction Intelligence: kumahq-kuma-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kumahq-kuma-learnings-technical-construction-intelligence-kumahq-kuma-learnings-.md",
       "repository": "kumahq-kuma-learnings",
-      "content_hash": "30305c46b2948734f02186f01a1b100d838696b7f161d56b8795a36c561499a5",
-      "created_at": "2026-11-20T22:31:02.421Z"
+      "content_hash": "24a0645f785e788deaae062de19ec37efd566bee05868e7ee8ecaa2c5f729080",
+      "created_at": "2026-12-14T18:16:15.177Z"
     },
     "DOM-K-4B4C2E13": {
       "record_id": "DOM-K-4B4C2E13",
@@ -41570,8 +41571,8 @@
       "title": "Architecture Intelligence: sxyazi/yazi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-architecture-intelligence-sxyazi-yazi-core-invariants.md",
       "repository": "sxyazi/yazi",
-      "content_hash": "b0322f96fdb28203c70f4a7c1e8ebbd425acfb8e016ded6d88ee2445b2707cb1",
-      "created_at": "2026-12-10T12:31:27.026Z"
+      "content_hash": "9d5b164f3e9a29e2731acdcc127af07b9c58eb731c82ee948fc125a8de2c11f5",
+      "created_at": "2026-12-14T18:15:56.438Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants",
@@ -51801,8 +51802,8 @@
       "title": "Architecture Intelligence: sxyazi-yazi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-learnings-architecture-intelligence-sxyazi-yazi-learnings-core-invar.md",
       "repository": "sxyazi-yazi-learnings",
-      "content_hash": "4c2679037661ce9567086605c21a2bd9b64c8133c6a74b0ef6bf1404a318bb44",
-      "created_at": "2026-12-10T12:31:44.899Z"
+      "content_hash": "7c6cbb90516f231ef32ea82e5614d9348c186cdd0bb05e215e3fdc88b87dde54",
+      "created_at": "2026-12-14T18:16:13.675Z"
     },
     "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants",
@@ -72586,6 +72587,15 @@
       "repository": "mesamirh-moviebox-tui-learnings",
       "content_hash": "b230bbe30bf979bfcb82981dff2d8b77e25887bd552cecb57d9cea7ebd630f8f",
       "created_at": "2026-12-14T17:47:46.362Z"
+    },
+    "domain_intelligence-architecture-intelligence-defguard-defguard-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-defguard-defguard-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: defguard-defguard-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-defguard-defguard-learnings-architecture-intelligence-defguard-defguard-learning.md",
+      "repository": "defguard-defguard-learnings",
+      "content_hash": "d40d2f763cb8a635a84b0034a34ed7abba5f590dbef3c10e1495929f32e78ea5",
+      "created_at": "2026-12-14T18:16:17.564Z"
     }
   }
 }

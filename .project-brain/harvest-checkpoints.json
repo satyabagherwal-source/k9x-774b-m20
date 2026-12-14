@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T18:03:25.541Z",
+  "last_updated": "2026-12-14T18:16:08.497Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3471,14 +3471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crate-crate",
-      "content_hash": "6268722a0652db76e6905379f13bedf416d4c50f312079e2153a28a374d0cf52",
-      "verified_at": "2026-12-11T03:53:05.841Z",
+      "content_hash": "f68c034882e4b38a5029c820114a5dfbe63c8867a9fca4e317128fd5a1b98d72",
+      "verified_at": "2026-12-14T18:16:08.496Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T03:53:05.841Z"
+      "last_updated": "2026-12-14T18:16:08.496Z"
     },
     "NucleoidAI/Nucleoid": {
       "repository": "NucleoidAI/Nucleoid",
@@ -3801,14 +3801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-defguard-defguard",
-      "content_hash": "e32a5b104b8af343bdab4dab7a34a3221cecabd23d92cebbf09f3149b8746280",
-      "verified_at": "2026-12-11T19:54:21.569Z",
+      "content_hash": "a417a54f45ecfed449659433d4a7ee788bea3b5830320ae1e96c60ddb438a263",
+      "verified_at": "2026-12-14T18:16:07.122Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T19:54:21.569Z"
+      "last_updated": "2026-12-14T18:16:07.122Z"
     },
     "tamagui/tamagui": {
       "repository": "tamagui/tamagui",
@@ -5121,14 +5121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kumahq-kuma",
-      "content_hash": "2319e713d6bf74eb23328db3ab7a30a87f34ed720d463aa3eacdcbb4dc39202b",
-      "verified_at": "2026-12-11T21:02:24.661Z",
+      "content_hash": "7ccfdfe3b7b8869c22f6a7c662ccf12c734c9ae144be9196323af8bbee2328f3",
+      "verified_at": "2026-12-14T18:16:05.171Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T21:02:24.661Z"
+      "last_updated": "2026-12-14T18:16:05.171Z"
     },
     "cilium/cilium": {
       "repository": "cilium/cilium",
@@ -11826,14 +11826,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sxyazi-yazi",
-      "content_hash": "45f2b472e35f6fde810156b3f09f768e3a84a1bc50d99630fda2217b3b00d705",
-      "verified_at": "2026-12-11T12:45:55.008Z",
+      "content_hash": "4b4d8776304099893668a5d8357fd98152474a5c1b258f8e50e1367b2c15902d",
+      "verified_at": "2026-12-14T18:15:55.767Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T12:45:55.008Z"
+      "last_updated": "2026-12-14T18:15:55.767Z"
     },
     "ronitsingh10/FineTune": {
       "repository": "ronitsingh10/FineTune",

@@ -4,22 +4,22 @@
 {
   "source_repository": "DefGuard/defguard",
   "source_url": "https://github.com/DefGuard/defguard",
-  "source_version": "243ccbcf",
+  "source_version": "d042184f",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-11T19:54:22.020Z",
+  "timestamp": "2026-12-14T18:16:07.489Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-defguard-defguard",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [DefGuard/defguard](https://github.com/DefGuard/defguard) (Revision: `243ccbcf`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-11T19:54:22.020Z`  
+> **Provenance**: Harvested from [DefGuard/defguard](https://github.com/DefGuard/defguard) (Revision: `d042184f`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-14T18:16:07.489Z`  
 > **Learning ID**: `learn-github-defguard-defguard`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `DefGuard/defguard` (Commit: `243ccbcf`)
+- **Target Repository**: `DefGuard/defguard` (Commit: `d042184f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/defguard-defguard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DefGuard/defguard](https://github.com/DefGuard/defguard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T19:54:20.024Z  
+> **Harvest Timestamp**: 2026-12-14T18:16:06.054Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Zero-Trust access management with true WireGuard® 2FA/MFA
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2942 stars
+- **Stars / Engagement**: 2945 stars
 
 ---
 
@@ -2047,641 +2047,145 @@ impl Token {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9830b49b` (2026-11-19)
-**Commit Message**: fix(CI): improve PR job cancellation (#4071)
+### Incident Patch 1: `d042184f` (2026-12-14)
+**Commit Message**: Merge pull request #4201 from DefGuard/cherry-pick-readme
 
-* update nix flake
+Updated README with screenshots and videos (#4193)
 
-* fall back to default renovate base branch setup
-
-* add job cancellation
-
-* clippy & cve fixes
-
-**File**: `.github/workflows/ci.yml` (modified, +4/-0)
+**File**: `README.md` (modified, +35/-1)
 ```diff
-@@ -19,6 +19,10 @@ on:
-       - "LICENSE"
-   workflow_dispatch:
+@@ -6,6 +6,10 @@ Defguard is a self-hosted secure remote access platform that combines WireGuard
  
-+concurrency:
-+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-+
- permissions:
-   contents: read
-   packages: read
-```
-
-**File**: `.github/workflows/lint-e2e.yml` (modified, +4/-0)
-```diff
-@@ -14,6 +14,10 @@ on:
-     paths:
-       - "e2e/**"
+ Built with a security-first architecture, Defguard helps organizations securely manage access to infrastructure, applications, and private networks while maintaining full control over their environment.
  
-+concurrency:
-+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
++<p align="center">
++  <img src="docs/vpn-overview-specific-location.png" alt="Defguard admin panel – VPN overview of a location">
++</p>
 +
- jobs:
-   lint-e2e:
-     runs-on:
-```
-
-**File**: `.github/workflows/lint-web.yml` (modified, +4/-0)
-```diff
-@@ -16,6 +16,10 @@ on:
-       - "*.md"
-       - "LICENSE"
+ ## Why Defguard?
  
-+concurrency:
-+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-+
- jobs:
-   lint-web:
-     runs-on:
-```
-
-**File**: `.github/workflows/test-web.yml` (modified, +4/-0)
-```diff
-@@ -10,6 +10,10 @@ on:
-       - "release/**"
-       - "stable/**"
+ Modern organizations often rely on multiple disconnected tools to manage identity, VPN access, authentication, and network permissions. Defguard brings these capabilities together into a unified platform designed for security, transparency, and operational simplicity.
+@@ -58,6 +62,17 @@ Explore all features in the [Product overview](https://defguard.net/enterprise-w
+ - 🖥️ **Desktop** (Linux, macOS, Windows) — VPN management with MFA, multi-instance and multi-location support, and real-time connection statistics. [Download](https://defguard.net/download/)
+ - 📱 **Mobile** (Android, iOS) — VPN management with MFA, QR code onboarding. [Android](https://play.google.com/store/apps/details?id=net.defguard.mobile) · [iOS](https://apps.apple.com/us/app/defguard-vpn-client/id6748068630)
  
-+concurrency:
-+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
++<table>
++  <tr>
++    <td align="center">
++      <img src="docs/client-tray-window.png" alt="Defguard desktop client – tray window" height="400">
++    </td>
++    <td align="center">
++      <img src="docs/client-full-window.png" alt="Defguard desktop client – full window" height="400">
++    </td>
++  </tr>
++</table>
 +
- permissions:
-   contents: read
- jobs:
-```
-
-**File**: `Cargo.lock` (modified, +15/-15)
-```diff
-@@ -81,9 +81,9 @@ checksum = "683d7910e743518b0e34f1186f92494becacb047c7b6bf616c96772180fef923"
+ ## Architecture
  
- [[package]]
- name = "ammonia"
--version = "4.2.4"
-+version = "4.2.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1f45dfa685e1ec33b1bf1a3b93b8047cbdbef41b6040deebbe6bea7720a45574"
-+checksum = "b34ca49e407c06daac53f0c4debe8ff5df9cc2a4e9369d164a5d86ef8c219319"
- dependencies = [
-  "cssparser",
-  "html5ever",
-@@ -1278,7 +1278,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
- dependencies = [
-  "quote",
-- "syn 2.0.119",
-+ "syn 3.0.9",
- ]
+ Defguard follows a component-based architecture designed to reduce attack surface and support secure deployments.
+@@ -89,7 +104,26 @@ Comprehensive documentation is available at: https://docs.defguard.net
  
- [[package]]
-@@ -2310,9 +2310,9 @@ dependencies = [
+ ## Video guides
  
- [[package]]
- name = "email-encoding"
--version = "0.4.2"
-+version = "0.4.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "420b9da095f052ea597503e39073b5b3c522f7db933fbac202d91d24492693fd"
-+checksum = "9f690ae2169f2ceb3f45b28b6fcd8fa16839f2f5c8818546774b9425f5f71004"
- dependencies = [
-  "base64 0.23.1",
-  "memchr",
-@@ -2384,7 +2384,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
- dependencies = [
-  "libc",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.61.2",
- ]
+-Visit out YouTube channel to see our [video guides](https://www.youtube.com/@defguard
++<table>
++  <tr>
++    <td align="center" width="50%">
++      <a href="https://youtu.be/-UrD3f2p6Rg">
++        <img src="https://img.youtube.com/vi/-UrD3f2p6Rg/maxresdefault.jpg" alt="What is Defguard?">
++      </a>
++      <br>
++      <b><a href="https://youtu.be/-UrD3f2p6Rg">What is Defguard?</a></b>
++    </td>
++    <td align="center" width="50%">
++      <a href="https://youtu.be/c2Vb8vfp4-Q">
++        <img src="https://img.youtube.com/vi/c2Vb8vfp4-Q/maxresdefault.jpg" alt="How Defguard works?">
++      </a>
++      <br>
++      <b><a href="https://youtu.be/c2Vb8vfp4-Q">How Defguard works?</a></b>
++    </td>
++  </tr>
++</table>
++
++Visit our YouTube channel to see more [video guides](https://www.youtube.com/@defguard).
  
- [[package]]
-@@ -3655,9 +3655,9 @@ dependencies = [
- 
- [[package]]
- name = "lettre"
--version = "0.11.23"
-+version = "0.11.24"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f2c646bd5cc763b1087b15493e29a64be6147ba8f19342004fa52048ee596eae"
-+checksum = "f294f3d7cdb313e578acef7d7727d4e8d897e0fcd0d6d58c19959cec95073f19"
- dependencies = [
-  "async-trait",
-  "base64 0.23.1",
-@@ -3722,9 +3722,9 @@ dependencies = [
- 
- [[package]]
- name = "libz-sys"
--version = "1.1.31"
-+version = "1.1.33"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ff20308ecabd635a2dc1dd5834a86c462cca20efba1d5d3ddab1f8aea3455cb2"
-+checksum = "fee3f59f4321dab0c78d828942e7aa09d0bd8ad6e78a501977e6bf3d02938045"
- dependencies = [
-  "cc",
-  "libc",
-@@ -5246,7 +5246,7 @@ dependencies = [
-  "once_cell",
-  "socket2",
-  "tracing",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -5687,7 +5687,7 @@ dependencies = [
-  "errno",
-  "libc",
-  "linux-raw-sys",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -5746,7 +5746,7 @@ dependencies = [
-  "security-framework",
-  "security-framework-sys",
-  "webpki-root-certs",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -6804,7 +6804,7 @@ dependencies = [
-  "getrandom 0.3.4",
-  "once_cell",
-  "rustix",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -7833,7 +7833,7 @@ version = "0.1.11"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
- dependencies = [
-- "windows-sys 0.52.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-```
-
-**File**: `crates/defguard/Cargo.toml` (modified, +3/-0)
-```diff
-@@ -36,3 +36,6 @@ default = ["openapi"]
- # Serve the OpenAPI specification and the Swagger UI. See the `openapi` feature of
- # `defguard_core`. Build with `--no-default-features` to leave it out.
- openapi = ["defguard_core/openapi", "defguard_common/openapi"]
-+
-+[lints]
-+workspace = true
-```
-
-**File**: `crates/defguard_certs/Cargo.toml` (modified, +3/-0)
-```diff
-@@ -15,3 +15,6 @@ rustls-pki-types.workspace = true
- thiserror.workspace = true
- time.workspace = true
- x509-parser.workspace = true
-+
-+[lints]
-+workspace = true
-```
-
-**File**: `crates/defguard_common/Cargo.toml` (modified, +3/-0)
-```diff
-@@ -61,3 +61,6 @@ test-support = ["tokio/net", "tokio/io-util"]
- 
- [build-dependencies]
- vergen-git2 = "10.0"
-+
-+[lints]
-+workspace = true
-```
-
----
-
-### Incident Patch 2: `05bc57ba` (2026-11-20)
-**Commit Message**: fix: close idle HTTP connections (#4067)
-
-* enforce closing idle HTTP connections
-
-* clarify limitations
-
-* clippy fixes
-
-* update nix flake
-
-* update cargo deny config
-
-* move listener tests to separate module
-
-* update axum server
-
-* leverage updated axum to simplify setup
-
-* cleanup
-
-**File**: `Cargo.lock` (modified, +5/-4)
-```diff
-@@ -452,9 +452,9 @@ dependencies = [
- 
- [[package]]
- name = "axum-server"
--version = "0.8.0"
-+version = "0.9.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b1df331683d982a0b9492b38127151e6453639cd34926eb9c07d4cd8c6d22bfc"
-+checksum = "3766086d344b8f8d2a9cf6fb211b581de5b160e052d7bc75a92e58cc41909054"
- dependencies = [
-  "arc-swap",
-  "bytes",
-@@ -467,6 +467,7 @@ dependencies = [
-  "pin-project-lite",
-  "rustls",
-  "rustls-pki-types",
-+ "socket2",
-  "tokio",
-  "tokio-rustls",
-  "tower-service",
-@@ -5919,7 +5920,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "a253edfdea34032da21af84e16fcc94f4c7a6ba237f9f3bc2dbf43cea8535c44"
- dependencies = [
-  "annotate-snippets",
-- "base64 0.21.7",
-+ "base64 0.23.1",
-  "encoding_rs_io",
-  "granit-parser",
-  "nohash-hasher",
-@@ -6801,7 +6802,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
- dependencies = [
-  "fastrand",
-- "getrandom 0.3.4",
-+ "getrandom 0.4.3",
-  "once_cell",
-  "rustix",
-  "windows-sys 0.61.2",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -42,7 +42,7 @@ axum = "0.8"
- axum-client-ip = { version = "1.3", default-features = false, features = [
-     "forwarded-header",
- ] }
--axum-server = { version = "0.8", features = ["tls-rustls"] }
-+axum-server = { version = "0.9.2", features = ["tls-rustls"] }
- axum-extra = { version = "0.12", features = [
-     "cookie-private",
-     "cookie-key-expansion",
-```
-
-**File**: `crates/defguard_core/src/lib.rs` (modified, +32/-5)
-```diff
-@@ -19,7 +19,7 @@ use axum::{
-     routing::{delete, get, post, put},
- };
- use axum_extra::extract::cookie::Key;
--use axum_server::tls_rustls::RustlsConfig;
-+use axum_server::tls_rustls::{RustlsAcceptor, RustlsConfig};
- use defguard_certs::CertificateAuthority;
- use defguard_common::{
-     VERSION,
-@@ -200,6 +200,10 @@ use crate::{
-         },
-         worker::{create_job, create_worker_token, job_status, list_workers, remove_worker},
-     },
-+    listener::{
-+        HTTP1_HEADER_READ_TIMEOUT, HTTP2_KEEPALIVE_INTERVAL, HTTP2_KEEPALIVE_TIMEOUT,
-+        keepalive_acceptor,
-+    },
-     location_management::{
-         allowed_peers::get_location_allowed_peers, sync_location_allowed_devices,
-     },
-@@ -219,6 +223,7 @@ pub mod grpc;
- pub mod handlers;
- pub mod headers;
- pub mod letsencrypt;
-+mod listener;
- pub mod location_management;
- pub mod log_file;
- pub mod mail;
-@@ -953,14 +958,36 @@ pub async fn run_web_server(
-                     RustlsConfig::from_pem(cert_pem.into_bytes(), key_pem.into_bytes())
-                         .await
-                         .map_err(|err| anyhow!("Failed to load TLS config: {err}"))?;
--                axum_server::bind_rustls(addr, tls_config)
--                    .handle(handle_clone.clone())
-+                let mut server = axum_server::bind(addr)
-+                    .acceptor(RustlsAcceptor::new(tls_config).acceptor(keepalive_acceptor()))
-+                    .handle(handle_clone.clone());
-+                server
-+                    .http_builder()
-+                    .http1()
-+                    .header_read_timeout(HTTP1_HEADER_READ_TIMEOUT);
-+                server
-+                    .http_builder()
-+                    .http2()
-+                    .keep_alive_interval(HTTP2_KEEPALIVE_INTERVAL)
-+                    .keep_alive_timeout(HTTP2_KEEPALIVE_TIMEOUT);
-+                server
-                     .serve(app)
-                     .await
-                     .map_err(|err| anyhow!("Web server error: {err}"))
-             } else {
--                axum_server::bind(addr)
--                    .handle(handle_clone)
-+                let mut server = axum_server::bind(addr)
-+                    .acceptor(keepalive_acceptor())
-+                    .handle(handle_clone);
-+                server
-+                    .http_builder()
-+                    .http1()
-+                    .header_read_timeout(HTTP1_HEADER_READ_TIMEOUT);
-+                server
-+                    .http_builder()
-+                    .http2()
-+                    .keep_alive_interval(HTTP2_KEEPALIVE_INTERVAL)
-+                    .keep_alive_timeout(HTTP2_KEEPALIVE_TIMEOUT);
-+                server
-                     .serve(app)
-                     .await
-                     .map_err(|err| anyhow!("Web server error: {err}"))
-```
-
-**File**: `crates/defguard_core/src/listener.rs` (added, +25/-0)
-```diff
-@@ -0,0 +1,25 @@
-+//! Connection settings for the public HTTP(S) listener.
-+
-+use std::time::Duration;
-+
-+use axum_server::accept::{TcpConfigAcceptor, TcpKeepaliveConfig, TcpSocketConfig};
-+
-+pub(super) const HTTP1_HEADER_READ_TIMEOUT: Duration = Duration::from_secs(30);
-+pub(super) const HTTP2_KEEPALIVE_INTERVAL: Duration = Duration::from_secs(20);
-+/// Time to wait for a PING acknowledgement. This does not expire responsive idle connections.
-+pub(super) const HTTP2_KEEPALIVE_TIMEOUT: Duration = Duration::from_secs(20);
-+const TCP_KEEPALIVE_TIME: Duration = Duration::from_secs(60);
-+const TCP_KEEPALIVE_INTERVAL: Duration = Duration::from_secs(15);
-+
-+pub(crate) fn keepalive_acceptor() -> TcpConfigAcceptor {
-+    TcpConfigAcceptor::new(
-+        TcpSocketConfig::new().keepalive(
-+            TcpKeepaliveConfig::new()
-+                .time(TCP_KEEPALIVE_TIME)
-+                .interval(TCP_KEEPALIVE_INTERVAL),
-+        ),
-+    )
-+}
-+
-+#[cfg(test)]
-+mod tests;
-```
-
-**File**: `crates/defguard_core/src/listener/tests.rs` (added, +88/-0)
-```diff
-@@ -0,0 +1,88 @@
-+use std::{
-+    net::{Ipv4Addr, SocketAddr},
-+    time::Duration,
-+};
-+
-+use axum::{Router, routing::get};
-+use axum_server::{Handle, accept::Accept};
-+use tokio::{
-+    io::{AsyncReadExt, AsyncWriteExt},
-+    net::{TcpListener, TcpSocket, TcpStream},
-+    time::timeout,
-+};
-+
-+use super::keepalive_acceptor;
-+
-+const TEST_TIMEOUT: Duration = Duration::from_secs(1);
-+const CLOSE_DEADLINE: Duration = Duration::from_secs(5);
-+
-+async fn spawn_server() -> (SocketAddr, Handle<SocketAddr>) {
-+    let listener = std::net::TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
-+    listener.set_nonblocking(true).unwrap();
-+    let addr = listener.local_addr().unwrap();
-+    let handle = Handle::new();
-+    let mut server = axum_server::from_tcp(listener)
-+        .unwrap()
-+        .acceptor(keepalive_acceptor())
-+        .handle(handle.clone());
-+    server
-+        .http_builder()
-+        .http1()
-+        .header_read_timeout(TEST_TIMEOUT);
-+    let app = Router::new().route("/", get(|| async { "ok" }));
-+    tokio::spawn(server.serve(app.into_make_service()));
-+    handle.listening().await;
-+    (addr, handle)
-+}
-+
-+async fn read_until_closed(stream: &mut TcpStream) -> Vec<u8> {
-+    let mut received = Vec::new();
-+    timeout(CLOSE_DEADLINE, stream.read_to_end(&mut received))
-+        .await
-+        .expect("the core server should close the idle connection")
-+        .expect("reading from the connection should succeed");
-+    received
-+}
-+
-+#[tokio::test]
-+async fn test_idle_keepalive_connection_is_closed_after_response() {
-+    let (addr, _handle) = spawn_server().await;
-+    let mut stream = TcpStream::connect(addr).await.unwrap();
-+    stream
-+        .write_all(b"GET / HTTP/1.1\r\nHost: localhost\r\n\r\n")
-+        .await
-+        .unwrap();
-+
-+    let received = read_until_closed(&mut stream).await;
-+    assert!(received.starts_with(b"HTTP/1.1 200"));
-+}
-+
-+#[tokio::test]
-+async fn test_incomplete_request_headers_are_cut_off() {
-+    let (addr, _handle) = spawn_server().await;
-+    let mut stream = TcpStream::connect(addr).await.unwrap();
-+    stream
-+        .write_all(b"GET / HTTP/1.1\r\nHost: localhost\r\n")
-+        .await
-+        .unwrap();
-+
-+    read_until_closed(&mut stream).await;
-+}
-+
-+#[tokio::test]
-+async fn test_accepted_connections_have_tcp_keepalive() {
-+    let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).await.unwrap();
-+    let _client = TcpStream::connect(listener.local_addr().unwrap())
-+        .await
-+        .unwrap();
-+    let (stream, _) = listener.accept().await.unwrap();
-+    let stream = stream.into_std().unwrap();
-+    let socket = TcpSocket::from_std_stream(stream.try_clone().unwrap());
-+    assert!(!socket.keepalive().unwrap());
-+    let stream = TcpStream::from_std(stream).unwrap();
-+
-+    let (stream, ()) = keepalive_acceptor().accept(stream, ()).await.unwrap();
-+
-+    let socket = TcpSocket::from_std_stream(stream.into_std().unwrap());
-+    assert!(socket.keepalive().unwrap());
-+}
-```
-
-**File**: `crates/defguard_core/tests/integration/ldap_repair.rs` (modified, +1/-1)
-```diff
-@@ -163,7 +163,7 @@ async fn test_repair_rolls_back_updates_when_a_later_candidate_fails(
-     query("CREATE FUNCTION repair_update_guard() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF nextval('repair_update_sequence') = 2 THEN RAISE EXCEPTION 'expected repair failure'; END IF; RETURN NEW; END; $$").execute(&pool).await.unwrap();
-     query("CREATE TRIGGER repair_update_trigger BEFORE UPDATE OF ldap_rdn, ldap_user_path ON \"user\" FOR EACH ROW EXECUTE FUNCTION repair_update_guard()").execute(&pool).await.unwrap();
-     let Err(error) = repair(&pool).await else {
--        panic!("repair should fail on its second update");
-+        panic!("repair should fail on its second update")
-     };
-     assert!(error.to_string().contains("expected repair failure"));
-     let values: Vec<(String, String)> = query_as("SELECT ldap_rdn, ldap_user_path FROM \"user\" WHERE username IN ('rollback_first', 'rollback_second') ORDER BY username").fetch_all(&pool).await.unwrap();
-```
-
-**File**: `crates/defguard_session_manager/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -18,7 +18,7 @@ tracing.workspace = true
- strum.workspace = true
- 
- [dev-dependencies]
--# TODO: remove this dependency once gateway events are moved
-+# Integration tests use enterprise device posture models from core.
- defguard_core.workspace = true
- ipnetwork.workspace = true
+ ## Community
  
 ```
 
 ---
 
-### Incident Patch 3: `1c8babef` (2026-11-24)
-**Commit Message**: Pipeline fixes (#4102)
+### Incident Patch 2: `3fdd53eb` (2026-12-13)
+**Commit Message**: Updated README with screenshots and videos (#4193)
 
-* change the mailpit image
-
-* e2e image fallback
-
-**File**: `.github/scripts/e2e-image-tags.sh` (added, +26/-0)
+**File**: `README.md` (modified, +35/-1)
 ```diff
-@@ -0,0 +1,26 @@
-+#!/usr/bin/env bash
-+set -euo pipefail
+@@ -6,6 +6,10 @@ Defguard is a self-hosted secure remote access platform that combines WireGuard
+ 
+ Built with a security-first architecture, Defguard helps organizations securely manage access to infrastructure, applications, and private networks while maintaining full control over their environment.
+ 
++<p align="center">
++  <img src="docs/vpn-overview-specific-location.png" alt="Defguard admin panel – VPN overview of a location">
++</p>
 +
-+branch=${GITHUB_REF#refs/heads/}
-+image_tag=${branch//\//-}
-+if [[ $branch =~ ^(release|stable)/([0-9]+) ]]; then
-+  fallback_tag="stable-${BASH_REMATCH[2]}.x"
-+else
-+  fallback_tag=dev
-+fi
-+env_file=${GITHUB_ENV:-/dev/stdout}
+ ## Why Defguard?
+ 
+ Modern organizations often rely on multiple disconnected tools to manage identity, VPN access, authentication, and network permissions. Defguard brings these capabilities together into a unified platform designed for security, transparency, and operational simplicity.
+@@ -58,6 +62,17 @@ Explore all features in the [Product overview](https://defguard.net/enterprise-w
+ - 🖥️ **Desktop** (Linux, macOS, Windows) — VPN management with MFA, multi-instance and multi-location support, and real-time connection statistics. [Download](https://defguard.net/download/)
+ - 📱 **Mobile** (Android, iOS) — VPN management with MFA, QR code onboarding. [Android](https://play.google.com/store/apps/details?id=net.defguard.mobile) · [iOS](https://apps.apple.com/us/app/defguard-vpn-client/id6748068630)
+ 
++<table>
++  <tr>
++    <td align="center">
++      <img src="docs/client-tray-window.png" alt="Defguard desktop client – tray window" height="400">
++    </td>
++    <td align="center">
++      <img src="docs/client-full-window.png" alt="Defguard desktop client – full window" height="400">
++    </td>
++  </tr>
++</table>
 +
-+echo "IMAGE_TAG=$image_tag" >> "$env_file"
-+echo "E2E tests will run on IMAGE_TAG=$image_tag"
+ ## Architecture
+ 
+ Defguard follows a component-based architecture designed to reduce attack surface and support secure deployments.
+@@ -89,7 +104,26 @@ Comprehensive documentation is available at: https://docs.defguard.net
+ 
+ ## Video guides
+ 
+-Visit out YouTube channel to see our [video guides](https://www.youtube.com/@defguard
++<table>
++  <tr>
++    <td align="center" width="50%">
++      <a href="https://youtu.be/-UrD3f2p6Rg">
++        <img src="https://img.youtube.com/vi/-UrD3f2p6Rg/maxresdefault.jpg" alt="What is Defguard?">
++      </a>
++      <br>
++      <b><a href="https://youtu.be/-UrD3f2p6Rg">What is Defguard?</a></b>
++    </td>
++    <td align="center" width="50%">
++      <a href="https://youtu.be/c2Vb8vfp4-Q">
++        <img src="https://img.youtube.com/vi/c2Vb8vfp4-Q/maxresdefault.jpg" alt="How Defguard works?">
++      </a>
++      <br>
++      <b><a href="https://youtu.be/c2Vb8vfp4-Q">How Defguard works?</a></b>
++    </td>
++  </tr>
++</table>
 +
-+# Other repositories build proxy and gateway, so a missing tag falls back to stable or dev.
-+use_tag_or_fallback() {
-+  local env_var=$1 image=ghcr.io/defguard/$2
-+  if ! docker buildx imagetools inspect "$image:$image_tag" > /dev/null 2>&1; then
-+    echo "::warning::$image:$image_tag not found, E2E tests use $image:$fallback_tag"
-+    echo "$env_var=$fallback_tag" >> "$env_file"
-+  fi
-+}
-+
-+use_tag_or_fallback EDGE_IMAGE_TAG defguard-proxy
-+use_tag_or_fallback GATEWAY_IMAGE_TAG gateway
-```
-
-**File**: `.github/workflows/e2e.yml` (modified, +6/-28)
-```diff
-@@ -30,16 +30,8 @@ jobs:
-           username: ${{ github.actor }}
-           password: ${{ secrets.GITHUB_TOKEN }}
++Visit our YouTube channel to see more [video guides](https://www.youtube.com/@defguard).
  
--      - name: Export image tag
--        run: |
--          BRANCH=${GITHUB_REF#refs/heads/}
--          if [[ "$BRANCH" == release/* ]] || [[ "$BRANCH" == stable/* ]]; then
--            IMAGE_TAG=${BRANCH//\//-}
--          else
--            IMAGE_TAG=$BRANCH
--          fi
--          echo "IMAGE_TAG=$IMAGE_TAG" >> $GITHUB_ENV
--          echo "E2E tests will run on IMAGE_TAG=$IMAGE_TAG"
-+      - name: Export image tags
-+        run: bash .github/scripts/e2e-image-tags.sh
+ ## Community
  
-       - name: Set up Node
-         uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
-@@ -130,15 +122,8 @@ jobs:
-           username: ${{ github.actor }}
-           password: ${{ secrets.GITHUB_TOKEN }}
- 
--      - name: Export image tag
--        run: |
--          BRANCH=${GITHUB_REF#refs/heads/}
--          if [[ "$BRANCH" == release/* ]] || [[ "$BRANCH" == stable/* ]]; then
--            IMAGE_TAG=${BRANCH//\//-}
--          else
--            IMAGE_TAG=$BRANCH
--          fi
--          echo "IMAGE_TAG=$IMAGE_TAG" >> $GITHUB_ENV
-+      - name: Export image tags
-+        run: bash .github/scripts/e2e-image-tags.sh
- 
-       - name: Set up Node
-         uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
-@@ -225,15 +210,8 @@ jobs:
-           username: ${{ github.actor }}
-           password: ${{ secrets.GITHUB_TOKEN }}
- 
--      - name: Export image tag
--        run: |
--          BRANCH=${GITHUB_REF#refs/heads/}
--          if [[ "$BRANCH" == release/* ]] || [[ "$BRANCH" == stable/* ]]; then
--            IMAGE_TAG=${BRANCH//\//-}
--          else
--            IMAGE_TAG=$BRANCH
--          fi
--          echo "IMAGE_TAG=$IMAGE_TAG" >> $GITHUB_ENV
-+      - name: Export image tags
-+        run: bash .github/scripts/e2e-image-tags.sh
- 
-       - name: Set up Node
-         uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
-```
-
-**File**: `docker-compose.e2e.yaml` (modified, +1/-1)
-```diff
-@@ -57,4 +57,4 @@ services:
-       - NET_ADMIN
- 
-   mailpit:
--    image: axllent/mailpit:latest
-+    image: ghcr.io/axllent/mailpit:latest
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4205** (2026-12-14): Switch to aws-lc-rs, update rand (@moubctez)
+- **PR #4201** (2026-12-14): Updated README with screenshots and videos (#4193) (@t-aleksander)
+- **PR #4198** (closed): main -> stable (@t-aleksander)
+- **PR #4193** (2026-12-13): Updated README with screenshots and videos (@kchudy)
 - **PR #4191** (2026-12-11): ci: skip cleanup step for external PRs (@wojcik91)
 - **PR #4189** (2026-12-11): bump version to 2.3.0 (@t-aleksander)
-- **PR #4188** (2026-12-11): restrict forward auth redirect domain (@wojcik91)
-- **PR #4187** (2026-12-11): fix(web): show posture check security update period consistently (@pcbeingused33)
-- **PR #4186** (2026-12-10): Generate new Defguard CAs with ECDSA P-256 (@j-chmielewski)
-- **PR #4175** (2026-12-09): Connect apple app attest to mfa posture check flow (@j-chmielewski)
 
 ---
 
@@ -2701,34 +2205,65 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. CI): improve PR job cancellation
+## X. Empirical Invariant Guard in README.md
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DefGuard/defguard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DefGuard/defguard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9830b49b`: CI): improve PR job cancellation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d042184f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+<p align="center">
+  <img src="docs/vpn-overview-specific-location.png" alt="Defguard admin panel – VPN overview of a location">
+</p>
 
+<table>
+  <tr>
+    <td align="center">
+      <img src="docs/client-tray-window.png" alt="Defguard desktop client – tray window" height="400">
+    </td>
+    <td align="center">
+      <img src="docs/client-full-window.png" alt="Defguard desktop client – full window" height="400">
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://youtu.be/-UrD3f2p6Rg">
+        <img src="https://img.youtube.com/vi/-UrD3f2p6Rg/maxresdefault.jpg" alt="What is Defguard?">
+      </a>
+      <br>
+      <b><a href="https://youtu.be/-UrD3f2p6Rg">What is Defguard?</a></b>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://youtu.be/c2Vb8vfp4-Q">
+        <img src="https://img.youtube.com/vi/c2Vb8vfp4-Q/maxresdefault.jpg" alt="How Defguard works?">
+      </a>
+      <br>
+      <b><a href="https://youtu.be/c2Vb8vfp4-Q">How Defguard works?</a></b>
+    </td>
+  </tr>
+</table>
+
+Visit our YouTube channel to see more [video guides](https://www.youtube.com/@defguard).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Visit out YouTube channel to see our [video guides](https://www.youtube.com/@defguard
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9830b49b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d042184f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

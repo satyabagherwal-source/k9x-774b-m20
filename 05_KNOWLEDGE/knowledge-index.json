@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T18:03:35.409Z",
+  "last_updated": "2026-12-14T18:16:17.813Z",
   "total_verified_learnings": 9317,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35604,
+  "total_items": 35611,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222318,8 +222318,8 @@
       "slug": "crate-crate",
       "platform": "github",
       "source_url": "https://github.com/crate/crate",
-      "source_version": "1616bdb6",
-      "content_hash": "6268722a0652db76e6905379f13bedf416d4c50f312079e2153a28a374d0cf52",
+      "source_version": "8e043cc7",
+      "content_hash": "f68c034882e4b38a5029c820114a5dfbe63c8867a9fca4e317128fd5a1b98d72",
       "dossier_path": "07_PROJECT_LEARNING/crate-crate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crate-crate-learnings.md",
       "promoted_rules": [
@@ -222417,6 +222417,11 @@
           "number": 13387,
           "title": "handling of partition column access in WHERE via _doc",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14027,
+          "title": "Add release notes for CVE fixes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222424,7 +222429,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T03:53:05.489Z",
+      "verified_at": "2026-12-14T18:16:08.174Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222466,10 +222471,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crate-crate-architecture-intelligence-crate-crate-core-invariants.md",
       "title": "Architecture Intelligence: crate/crate Core Invariants",
       "repository": "crate/crate",
-      "source_version": "dd83b1a0",
-      "content_hash": "ce3aa570b0ea96b785aecb01ba48db1e7b8234d7b7924e11f5dab4c298550729",
+      "source_version": "8e043cc7",
+      "content_hash": "25439e0c3dc50b5357a3308597fb32d5bcab65f0a4476fd5993a7dcea8da08f2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T16:03:07.348Z"
+      "persisted_at": "2026-12-14T18:16:09.095Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crate-crate": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crate-crate",
@@ -222478,10 +222483,10 @@
       "relative_path": "08_VERIFICATION/crate-crate-verification-protocol-empirical-defect-shield-for-crate-crate.md",
       "title": "Verification Protocol: Empirical Defect Shield for crate/crate",
       "repository": "crate/crate",
-      "source_version": "1616bdb6",
-      "content_hash": "8bcab26e43aed663295e354dc9699b58e26172ce46a0614084ccf9277eb99175",
+      "source_version": "8e043cc7",
+      "content_hash": "0c1d24145dad67a80595076b086a1c552c56fe9163272b755cbe1cc73fd99e35",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T03:53:06.688Z"
+      "persisted_at": "2026-12-14T18:16:09.436Z"
     },
     "candidate_directive-ci-add-risc-v-64-kernel-and-ovmf-binaries-docker-push-action": {
       "item_id": "candidate_directive-ci-add-risc-v-64-kernel-and-ovmf-binaries-docker-push-action",
@@ -235538,8 +235543,8 @@
       "slug": "kumahq-kuma",
       "platform": "github",
       "source_url": "https://github.com/kumahq/kuma",
-      "source_version": "99d8b270",
-      "content_hash": "2319e713d6bf74eb23328db3ab7a30a87f34ed720d463aa3eacdcbb4dc39202b",
+      "source_version": "bc6eb026",
+      "content_hash": "7ccfdfe3b7b8869c22f6a7c662ccf12c734c9ae144be9196323af8bbee2328f3",
       "dossier_path": "07_PROJECT_LEARNING/kumahq-kuma-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kumahq-kuma-learnings.md",
       "promoted_rules": [
@@ -235597,6 +235602,11 @@
           "number": 13552,
           "title": "ci(e2e): read the Docker Hub pull credential from org secrets",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14026,
+          "title": "ci(e2e): pull docker.io-prefixed images through the Docker Hub mirror",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235604,7 +235614,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T21:02:24.201Z",
+      "verified_at": "2026-12-14T18:16:04.796Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235644,10 +235654,10 @@
       "relative_path": "08_VERIFICATION/kumahq-kuma-verification-protocol-empirical-defect-shield-for-kumahq-kuma.md",
       "title": "Verification Protocol: Empirical Defect Shield for kumahq/kuma",
       "repository": "kumahq/kuma",
-      "source_version": "99d8b270",
-      "content_hash": "b30e1832d65a0a7b59e2f77496dd32610fec186cb65dbc35ca44fd6db347ebed",
+      "source_version": "bc6eb026",
+      "content_hash": "ac1bbd30242f4518a40dea2efbf99ce7fbcc1daa72f9b47cc04a3c1b582159f0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T21:02:26.503Z"
+      "persisted_at": "2026-12-14T18:16:06.107Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-learnings-c": {
       "item_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-learnings-c",
@@ -257246,26 +257256,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 7277,
       "title": "Empirical Invariant Guard in README.md",
-      "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "76181568",
+      "source_url": "https://github.com/DefGuard/defguard",
+      "source_version": "d042184f",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-13T16:24:44.143Z"
+      "verified_at": "2026-12-14T18:16:06.780Z"
     },
     "candidate_directive-empirical-invariant-guard-in-readme-md": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-readme-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-11BY-empirical-invariant-guard-in-readme-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-G7FC-empirical-invariant-guard-in-readme-md.md",
       "title": "Empirical Invariant Guard in README.md",
-      "repository": "lioensky-vcptoolbox-learnings",
+      "repository": "defguard-defguard-learnings",
       "source_version": "HEAD",
-      "content_hash": "89944ac82540a867729cc6e21ddc5c9774e4b2492743b7e5d0498e16dc12b475",
+      "content_hash": "4fd699bb5e8570029c905a65302eabc21b592ee10f62dac9ffbbadbad8409d28",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T16:24:50.693Z"
+      "persisted_at": "2026-12-14T18:16:17.313Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning",
@@ -277637,11 +277647,16 @@
       "slug": "defguard-defguard",
       "platform": "github",
       "source_url": "https://github.com/DefGuard/defguard",
-      "source_version": "243ccbcf",
-      "content_hash": "e32a5b104b8af343bdab4dab7a34a3221cecabd23d92cebbf09f3149b8746280",
+      "source_version": "d042184f",
+      "content_hash": "a417a54f45ecfed449659433d4a7ee788bea3b5830320ae1e96c60ddb438a263",
       "dossier_path": "07_PROJECT_LEARNING/defguard-defguard-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/defguard-defguard-learnings.md",
       "promoted_rules": [
+        {
+          "number": 7277,
+          "title": "Empirical Invariant Guard in README.md",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
         {
           "number": 8012,
           "title": "Empirical Invariant Guard in Cargo.lock",
@@ -277693,7 +277708,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T19:54:21.065Z",
+      "verified_at": "2026-12-14T18:16:06.780Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -277735,10 +277750,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-human-need-intelligence-defguard-defguard-core-invariants.md",
       "title": "Human & Need Intelligence: DefGuard/defguard Core Invariants",
       "repository": "DefGuard/defguard",
-      "source_version": "243ccbcf",
-      "content_hash": "bca8a084a7ea987f0bc41aff3814fc95eac4b2b786f1e808e0554d5c1de84fcb",
+      "source_version": "d042184f",
+      "content_hash": "0dfa5f385c7afac12296dbebb55eae01cf4ddd6714e95aa0f930f2c3b2bd446b",
       "domain_letter": "A",
-      "persisted_at": "2026-12-11T19:54:22.454Z"
+      "persisted_at": "2026-12-14T18:16:07.785Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-defguard-defguard": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-defguard-defguard",
@@ -277796,9 +277811,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for defguard-defguard-learnings",
       "repository": "defguard-defguard-learnings",
       "source_version": "HEAD",
-      "content_hash": "47794ccafce66c9b4a30694f183e57e2aaa6c02d31ed405e45cec23cc2e5a0dd",
+      "content_hash": "e6b76f4f14fdf17fd94141cbf4fd078822326ba8a0888c8e8e15d222f05eb04e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T16:28:47.104Z"
+      "persisted_at": "2026-12-14T18:16:17.813Z"
     },
     "rule-8789": {
       "learning_id": "rule-8789",
@@ -282375,10 +282390,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kumahq-kuma-technical-construction-intelligence-kumahq-kuma-core-invariants.md",
       "title": "Technical Construction Intelligence: kumahq/kuma Core Invariants",
       "repository": "kumahq/kuma",
-      "source_version": "9de645f5",
-      "content_hash": "8ae7e1c81b6de599713b4504e2c55c58cf8b5a47e9ef3bfb7f3f9195fe446e2a",
+      "source_version": "bc6eb026",
+      "content_hash": "921116f054fe5703c479fcb0f52aac169056ba55b15f269be2241474b73ee200",
       "domain_letter": "H",
-      "persisted_at": "2026-11-20T22:30:59.087Z"
+      "persisted_at": "2026-12-14T18:16:05.831Z"
     },
     "rule-8846": {
       "learning_id": "rule-8846",
@@ -282466,9 +282481,9 @@
       "title": "Technical Construction Intelligence: kumahq-kuma-learnings Core Invariants",
       "repository": "kumahq-kuma-learnings",
       "source_version": "HEAD",
-      "content_hash": "30305c46b2948734f02186f01a1b100d838696b7f161d56b8795a36c561499a5",
+      "content_hash": "24a0645f785e788deaae062de19ec37efd566bee05868e7ee8ecaa2c5f729080",
       "domain_letter": "H",
-      "persisted_at": "2026-11-20T22:31:02.421Z"
+      "persisted_at": "2026-12-14T18:16:15.177Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kumahq-kuma-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kumahq-kuma-learnings",
@@ -282478,9 +282493,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kumahq-kuma-learnings",
       "repository": "kumahq-kuma-learnings",
       "source_version": "HEAD",
-      "content_hash": "cbedb5eb09eba0d6ac2666211a5863d3b27b97d426cc39fe4f897b9f4ed91b5e",
+      "content_hash": "4647fc94d8f702233c2603274a00613ba192340070c60e52216e449c874812e6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T21:02:35.223Z"
+      "persisted_at": "2026-12-14T18:16:15.430Z"
     },
     "learn-github-scrapinghub-dateparser": {
       "learning_id": "learn-github-scrapinghub-dateparser",
@@ -341652,8 +341667,8 @@
       "slug": "sxyazi-yazi",
       "platform": "github",
       "source_url": "https://github.com/sxyazi/yazi",
-      "source_version": "9d3e1b48",
-      "content_hash": "45f2b472e35f6fde810156b3f09f768e3a84a1bc50d99630fda2217b3b00d705",
+      "source_version": "289b5a17",
+      "content_hash": "4b4d8776304099893668a5d8357fd98152474a5c1b258f8e50e1367b2c15902d",
       "dossier_path": "07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
       "promoted_rules": [
@@ -341701,6 +341716,11 @@
           "number": 13352,
           "title": "sync tab preferences before previewing a cached directory",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14025,
+          "title": "per-directory sorting",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -341708,7 +341728,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T12:45:54.580Z",
+      "verified_at": "2026-12-14T18:15:55.359Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -341750,10 +341770,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-architecture-intelligence-sxyazi-yazi-core-invariants.md",
       "title": "Architecture Intelligence: sxyazi/yazi Core Invariants",
       "repository": "sxyazi/yazi",
-      "source_version": "e035fecf",
-      "content_hash": "b0322f96fdb28203c70f4a7c1e8ebbd425acfb8e016ded6d88ee2445b2707cb1",
+      "source_version": "289b5a17",
+      "content_hash": "9d5b164f3e9a29e2731acdcc127af07b9c58eb731c82ee948fc125a8de2c11f5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T12:31:27.026Z"
+      "persisted_at": "2026-12-14T18:15:56.438Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sxyazi-yazi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sxyazi-yazi",
@@ -341762,10 +341782,10 @@
       "relative_path": "08_VERIFICATION/sxyazi-yazi-verification-protocol-empirical-defect-shield-for-sxyazi-yazi.md",
       "title": "Verification Protocol: Empirical Defect Shield for sxyazi/yazi",
       "repository": "sxyazi/yazi",
-      "source_version": "9d3e1b48",
-      "content_hash": "a9e53cc6863cdeba3796d11812e4904d5a445ae11bd5b8f5961d3d504a9a1b55",
+      "source_version": "289b5a17",
+      "content_hash": "2984445b60d8744a13d8ecaf0289ded1bcd2c13003ee2a0bf8e054147b69c63e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T12:45:55.999Z"
+      "persisted_at": "2026-12-14T18:15:56.818Z"
     },
     "candidate_directive-add-issue-discovery-source-section-to-bug-report-template": {
       "item_id": "candidate_directive-add-issue-discovery-source-section-to-bug-report-template",
@@ -341825,9 +341845,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sxyazi-yazi-learnings",
       "repository": "sxyazi-yazi-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f4be54e4bd48c03fe6f4e3e384e3672152d5a586a66226d010f83d5a2b323d2",
+      "content_hash": "48690f34aa051bc34741a5f3deb36102eca59c7fd3f31409e384271a95322c85",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T12:49:54.389Z"
+      "persisted_at": "2026-12-14T18:16:13.990Z"
     },
     "rule-9979": {
       "learning_id": "rule-9979",
@@ -393364,9 +393384,9 @@
       "title": "Architecture Intelligence: sxyazi-yazi-learnings Core Invariants",
       "repository": "sxyazi-yazi-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c2679037661ce9567086605c21a2bd9b64c8133c6a74b0ef6bf1404a318bb44",
+      "content_hash": "7c6cbb90516f231ef32ea82e5614d9348c186cdd0bb05e215e3fdc88b87dde54",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T12:31:44.899Z"
+      "persisted_at": "2026-12-14T18:16:13.675Z"
     },
     "candidate_directive-server-require-client-identity-on-resumption-when-auth-is-mandatory": {
       "item_id": "candidate_directive-server-require-client-identity-on-resumption-when-auth-is-mandatory",
@@ -497826,6 +497846,96 @@
       "content_hash": "42af83906cb2e9b863115e70e64e1b1e1950bbccda8bb213b04ef12fcb2ed039",
       "domain_letter": "A",
       "persisted_at": "2026-12-14T18:03:30.637Z"
+    },
+    "rule-14025": {
+      "learning_id": "rule-14025",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14025,
+      "title": "per-directory sorting",
+      "source_url": "https://github.com/sxyazi/yazi",
+      "source_version": "289b5a17",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T18:15:55.359Z"
+    },
+    "candidate_directive-per-directory-sorting": {
+      "item_id": "candidate_directive-per-directory-sorting",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G4F7-per-directory-sorting.md",
+      "title": "per-directory sorting",
+      "repository": "sxyazi-yazi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f1beee6e49d6ce607d5f49ed812a3c0f112fae28f1cf29cfb85c41af02b855b8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T18:16:13.412Z"
+    },
+    "rule-14026": {
+      "learning_id": "rule-14026",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14026,
+      "title": "ci(e2e): pull docker.io-prefixed images through the Docker Hub mirror",
+      "source_url": "https://github.com/kumahq/kuma",
+      "source_version": "bc6eb026",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T18:16:04.796Z"
+    },
+    "candidate_directive-ci-e2e-pull-docker-io-prefixed-images-through-the-docker-hub-mirror": {
+      "item_id": "candidate_directive-ci-e2e-pull-docker-io-prefixed-images-through-the-docker-hub-mirror",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G5IU-ci-e2e-pull-docker-io-prefixed-images-through-the-docker-hub-mirror.md",
+      "title": "ci(e2e): pull docker.io-prefixed images through the Docker Hub mirror",
+      "repository": "kumahq-kuma-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c6a98c60ef7acc934df78dc43fdda638d15fb87909c334b21a1493d162e52582",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-14T18:16:14.838Z"
+    },
+    "rule-14027": {
+      "learning_id": "rule-14027",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14027,
+      "title": "Add release notes for CVE fixes",
+      "source_url": "https://github.com/crate/crate",
+      "source_version": "8e043cc7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T18:16:08.174Z"
+    },
+    "candidate_directive-add-release-notes-for-cve-fixes": {
+      "item_id": "candidate_directive-add-release-notes-for-cve-fixes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G0VG-add-release-notes-for-cve-fixes.md",
+      "title": "Add release notes for CVE fixes",
+      "repository": "crate/crate",
+      "source_version": "8e043cc7",
+      "content_hash": "9fcdcc163c25d5a9a96174065854ecc6cd959173f3434c5650e6c591e23860a0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T18:16:08.813Z"
+    },
+    "domain_intelligence-architecture-intelligence-defguard-defguard-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-defguard-defguard-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-defguard-defguard-learnings-architecture-intelligence-defguard-defguard-learning.md",
+      "title": "Architecture Intelligence: defguard-defguard-learnings Core Invariants",
+      "repository": "defguard-defguard-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d40d2f763cb8a635a84b0034a34ed7abba5f590dbef3c10e1495929f32e78ea5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T18:16:17.564Z"
     }
   },
   "ai-builder-brain": {

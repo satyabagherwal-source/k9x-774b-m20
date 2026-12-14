@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T16:28:46.497Z",
+  "timestamp": "2026-12-14T18:16:17.166Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-defguard-defguard-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [defguard-defguard-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T16:28:46.497Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T18:16:17.166Z`  
 > **Learning ID**: `LEARN-EVO-defguard-defguard-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/defguard-defguard-learnings.md`  
 > **Source**: github ([https://github.com/DefGuard/defguard](https://github.com/DefGuard/defguard))  
-> **Source Version**: `eb8bbd61`  
+> **Source Version**: `d042184f`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T16:28:40.449Z  
+> **Timestamp**: 2026-12-14T18:16:06.059Z  
 > **Learning ID**: `learn-github-defguard-defguard`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/defguard-defguard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DefGuard/defguard](https://github.com/DefGuard/defguard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T16:28:40.444Z  
+> **Harvest Timestamp**: 2026-12-14T18:16:06.054Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Zero-Trust access management with true WireGuard® 2FA/MFA
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2933 stars
+- **Stars / Engagement**: 2945 stars
 
 ---
 
@@ -2037,11 +2037,14 @@ impl Token {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #4184** (2026-12-10): **Missing defguard user/group when upgrading from 1.6.7  to 2.2 (Deb 13)**
+  *Symptoms*: In standalone setup, when upgrading from from 1.6.7  to 2.2, on core and proxy accounts are needed  for systemd services and not created. Services are failing to start repo:  trixie release-2.0  Needed to add defguard for services to start: useradd -r defguard -s /bin/false
+  **Post-Mortem & Fix Analysis**:
+  > @FoxMDX We were not able to reproduce this issue. Can you investigate a little bit further? Is there something in the log file, perhaps? Did you have core and proxy installed on the same machine?
+  > Core and proxy is running on separate systems  Here is how to replicate it on core, however 2/10 times I did not have to create the accounts. Even though I was restoring the same image. Just something to check.  ``` defguard11 ~ # cat /usr/lib/systemd/system/defguard.service ... [Service] ... User=defguard  defguard11 ~ # id defguard uid=63733(defguard) gid=63733(defguard) groups=63733(defguard)  # dpkg -l defguard ii  defguard       1.6.7        amd64        Defguard Core service  # apt-get install --only-upgrade defguard  # defguard11 ~ # dpkg -l defguard ii  defguard       2.2.1        amd64        Defguard Core service  defguard11 ~ # cat /usr/lib/systemd/system/defguard.service ... User=defguard Group=defguard  # systemctl restart defguard  # systemctl status defguard ● defguard.service - Defguard Core service      Loaded: loaded (/usr/lib/systemd/system/defguard.service; enabled; preset: enabled)      Active: activating (auto-restart) (Result: exit-code) since Thu 2026-12-10 11:2
+
 - **Issue #4105** (2026-11-26): **Source code release archive do not contain built web components**
   *Symptoms*: Because `tar` is launched with `--exclude-vcs-ignores` the `dist` folder is skipped, but required for the complete source code archive.
-
-- **Issue #4053** (2026-11-20): **Pasted comma-separated addresses aren’t split into chips**
-  *Symptoms*: Pasting a comma-separated list into "IPv4/IPv6 CIDR ranges or addresses" in Add new alias creates one long chip that overflows the form. After saving, the values are split correctly (Edit alias shows separate chips).  Steps 1. Firewall → Aliases → Add new alias 2. Paste `1.0.0.0-9.255.255.255,11.0.0.0-100.63.255.255,100.128.0.0-126.255.255.255,128.0.0.0-169.253.255.255,169.255.0.0-172.15.255.255,172.32.0.0-192.167.255.255,192.169.0.0-223.255.255.255,2000::/3` into the addresses field 3. Click outside the field  https://github.com/user-attachments/assets/9cb2dd70-3f2b-4b9d-a88b-270fb293514a   Fix this in:  - [x] Rules - [x] Destination - [x] Alias - [x] Location -> AllowedIPs
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2058,193 +2061,145 @@ impl Token {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eb8bbd61` (2026-12-04)
-**Commit Message**: Update Rust crate rsa to 0.10 [SECURITY] (#4136)
+### Incident Patch 1: `d042184f` (2026-12-14)
+**Commit Message**: Merge pull request #4201 from DefGuard/cherry-pick-readme
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Updated README with screenshots and videos (#4193)
 
-**File**: `Cargo.lock` (modified, +52/-8)
+**File**: `README.md` (modified, +35/-1)
 ```diff
-@@ -626,6 +626,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
- dependencies = [
-  "hybrid-array",
-+ "zeroize",
- ]
+@@ -6,6 +6,10 @@ Defguard is a self-hosted secure remote access platform that combines WireGuard
  
- [[package]]
-@@ -1245,6 +1246,7 @@ dependencies = [
-  "hybrid-array",
-  "num-traits",
-  "rand_core 0.10.1",
-+ "serdect 0.4.3",
-  "subtle",
-  "zeroize",
- ]
-@@ -1271,6 +1273,16 @@ dependencies = [
-  "rand_core 0.10.1",
- ]
+ Built with a security-first architecture, Defguard helps organizations securely manage access to infrastructure, applications, and private networks while maintaining full control over their environment.
  
-+[[package]]
-+name = "crypto-primes"
-+version = "0.7.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "3633a51a39c69ebbaa4feaa694bd83d241e4093901c84a0963b19d9bb3f0cf8f"
-+dependencies = [
-+ "crypto-bigint 0.7.11",
-+ "rand_core 0.10.1",
-+]
++<p align="center">
++  <img src="docs/vpn-overview-specific-location.png" alt="Defguard admin panel – VPN overview of a location">
++</p>
 +
- [[package]]
- name = "css-inline"
- version = "0.23.1"
-@@ -1593,7 +1605,7 @@ dependencies = [
-  "openidconnect",
-  "rand 0.8.8",
-  "reqwest 0.12.28",
-- "rsa",
-+ "rsa 0.10.0",
-  "secrecy",
-  "serde",
-  "serde_cbor_2",
-@@ -1663,7 +1675,7 @@ dependencies = [
-  "rcgen",
-  "regex",
-  "reqwest 0.12.28",
-- "rsa",
-+ "rsa 0.10.0",
-  "rust-ini",
-  "rustls",
-  "secrecy",
-@@ -1865,7 +1877,7 @@ dependencies = [
-  "openidconnect",
-  "rand 0.8.8",
-  "reqwest 0.12.28",
-- "rsa",
-+ "rsa 0.10.0",
-  "semver",
-  "serde",
-  "serde_json",
-@@ -2122,6 +2134,7 @@ dependencies = [
-  "const-oid 0.10.3",
-  "crypto-common 0.2.2",
-  "ctutils",
-+ "zeroize",
- ]
+ ## Why Defguard?
  
- [[package]]
-@@ -3707,7 +3720,7 @@ dependencies = [
-  "p384 0.13.1",
-  "pem 3.0.6",
-  "rand 0.8.8",
-- "rsa",
-+ "rsa 0.9.10",
-  "serde",
-  "serde_json",
-  "sha2 0.10.9",
-@@ -4587,7 +4600,7 @@ dependencies = [
-  "p256 0.14.0",
-  "p384 0.14.0",
-  "rand 0.8.8",
-- "rsa",
-+ "rsa 0.9.10",
-  "serde",
-  "serde-value",
-  "serde_json",
-@@ -4991,7 +5004,7 @@ dependencies = [
-  "rand 0.8.8",
-  "replace_with",
-  "ripemd",
-- "rsa",
-+ "rsa 0.9.10",
-  "sha1 0.10.7",
-  "sha1-checked",
-  "sha2 0.10.9",
-@@ -5144,6 +5157,16 @@ dependencies = [
-  "spki 0.7.3",
- ]
+ Modern organizations often rely on multiple disconnected tools to manage identity, VPN access, authentication, and network permissions. Defguard brings these capabilities together into a unified platform designed for security, transparency, and operational simplicity.
+@@ -58,6 +62,17 @@ Explore all features in the [Product overview](https://defguard.net/enterprise-w
+ - 🖥️ **Desktop** (Linux, macOS, Windows) — VPN management with MFA, multi-instance and multi-location support, and real-time connection statistics. [Download](https://defguard.net/download/)
+ - 📱 **Mobile** (Android, iOS) — VPN management with MFA, QR code onboarding. [Android](https://play.google.com/store/apps/details?id=net.defguard.mobile) · [iOS](https://apps.apple.com/us/app/defguard-vpn-client/id6748068630)
  
-+[[package]]
-+name = "pkcs1"
-+version = "0.8.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "6250dd7321adbe93d12b750aee0ced159fd13e77f625edcdf1cb6f83cd99f650"
-+dependencies = [
-+ "der 0.8.3",
-+ "spki 0.8.1",
-+]
++<table>
++  <tr>
++    <td align="center">
++      <img src="docs/client-tray-window.png" alt="Defguard desktop client – tray window" height="400">
++    </td>
++    <td align="center">
++      <img src="docs/client-full-window.png" alt="Defguard desktop client – full window" height="400">
++    </td>
++  </tr>
++</table>
 +
- [[package]]
- name = "pkcs8"
- version = "0.10.2"
-@@ -5856,7 +5879,7 @@ dependencies = [
-  "num-bigint-dig",
-  "num-integer",
-  "num-traits",
-- "pkcs1",
-+ "pkcs1 0.7.5",
-  "pkcs8 0.10.2",
-  "rand_core 0.6.4",
-  "sha2 0.10.9",
-@@ -5866,6 +5889,27 @@ dependencies = [
-  "zeroize",
- ]
+ ## Architecture
  
-+[[package]]
-+name = "rsa"
-+version = "0.10.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "23e77fd77e0dea28b3011fd62d15445b7de7959333b0276d930e03be0f755699"
-+dependencies = [
-+ "const-oid 0.10.3",
-+ "crypto-bigint 0.7.11",
-+ "crypto-common 0.2.2",
-+ "crypto-primes",
-+ "digest 0.11.3",
-+ "hmac 0.13.0",
-+ "pkcs1 0.8.0",
-+ "pkcs8 0.11.0",
-+ "rand_core 0.10.1",
-+ "sha2 0.11.2",
-+ "signature 3.0.0",
-+ "spki 0.8.1",
-+ "zeroize",
-+]
+ Defguard follows a component-based architecture designed to reduce attack surface and support secure deployments.
+@@ -89,7 +104,26 @@ Comprehensive documentation is available at: https://docs.defguard.net
+ 
+ ## Video guides
+ 
+-Visit out YouTube channel to see our [video guides](https://www.youtube.com/@defguard
++<table>
++  <tr>
++    <td align="center" width="50%">
++      <a href="https://youtu.be/-UrD3f2p6Rg">
++        <img src="https://img.youtube.com/vi/-UrD3f2p6Rg/maxresdefault.jpg" alt="What is Defguard?">
++      </a>
++      <br>
++      <b><a href="https://youtu.be/-UrD3f2p6Rg">What is Defguard?</a></b>
++    </td>
++    <td align="center" width="50%">
++      <a href="https://youtu.be/c2Vb8vfp4-Q">
++        <img src="https://img.youtube.com/vi/c2Vb8vfp4-Q/maxresdefault.jpg" alt="How Defguard works?">
++      </a>
++      <br>
++      <b><a href="https://youtu.be/c2Vb8vfp4-Q">How Defguard works?</a></b>
++    </td>
++  </tr>
++</table>
 +
- [[package]]
- name = "rust-embed"
- version = "8.14.0"
-@@ -6876,7 +6920,7 @@ dependencies = [
-  "p384 0.13.1",
-  "p521",
-  "rand_core 0.6.4",
-- "rsa",
-+ "rsa 0.9.10",
-  "sec1 0.7.3",
-  "sha2 0.10.9",
-  "signature 2.2.0",
++Visit our YouTube channel to see more [video guides](https://www.youtube.com/@defguard).
+ 
+ ## Community
+ 
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+---
+
+### Incident Patch 2: `3fdd53eb` (2026-12-13)
+**Commit Message**: Updated README with screenshots and videos (#4193)
+
+**File**: `README.md` (modified, +35/-1)
 ```diff
-@@ -91,7 +91,7 @@ rand = "0.8"
- rcgen = { version = "0.14", features = ["x509-parser", "pem"] }
- regex = "1.10"
- reqwest = { version = "0.12", features = ["json"] }
--rsa = "0.9"
-+rsa = "0.10"
- rust-ini = "0.21"
- rustls = { version = "0.23.46", features = ["ring"] }
- rustls-pki-types = "1.15"
+@@ -6,6 +6,10 @@ Defguard is a self-hosted secure remote access platform that combines WireGuard
+ 
+ Built with a security-first architecture, Defguard helps organizations securely manage access to infrastructure, applications, and private networks while maintaining full control over their environment.
+ 
++<p align="center">
++  <img src="docs/vpn-overview-specific-location.png" alt="Defguard admin panel – VPN overview of a location">
++</p>
++
+ ## Why Defguard?
+ 
+ Modern organizations often rely on multiple disconnected tools to manage identity, VPN access, authentication, and network permissions. Defguard brings these capabilities together into a unified platform designed for security, transparency, and operational simplicity.
+@@ -58,6 +62,17 @@ Explore all features in the [Product overview](https://defguard.net/enterprise-w
+ - 🖥️ **Desktop** (Linux, macOS, Windows) — VPN management with MFA, multi-instance and multi-location support, and real-time connection statistics. [Download](https://defguard.net/download/)
+ - 📱 **Mobile** (Android, iOS) — VPN management with MFA, QR code onboarding. [Android](https://play.google.com/store/apps/details?id=net.defguard.mobile) · [iOS](https://apps.apple.com/us/app/defguard-vpn-client/id6748068630)
+ 
++<table>
++  <tr>
++    <td align="center">
++      <img src="docs/client-tray-window.png" alt="Defguard desktop client – tray window" height="400">
++    </td>
++    <td align="center">
++      <img src="docs/client-full-window.png" alt="Defguard desktop client – full window" height="400">
++    </td>
++  </tr>
++</table>
++
+ ## Architecture
+ 
+ Defguard follows a component-based architecture designed to reduce attack surface and support secure deployments.
+@@ -89,7 +104,26 @@ Comprehensive documentation is available at: https://docs.defguard.net
+ 
+ ## Video guides
+ 
+-Visit out YouTube channel to see our [video guides](https://www.youtube.com/@defguard
++<table>
++  <tr>
++    <td align="center" width="50%">
++      <a href="https://youtu.be/-UrD3f2p6Rg">
++        <img src="https://img.youtube.com/vi/-UrD3f2p6Rg/maxresdefault.jpg" alt="What is Defguard?">
++      </a>
++      <br>
++      <b><a href="https://youtu.be/-UrD3f2p6Rg">What is Defguard?</a></b>
++    </td>
++    <td align="center" width="50%">
++      <a href="https://youtu.be/c2Vb8vfp4-Q">
++        <img src="https://img.youtube.com/vi/c2Vb8vfp4-Q/maxresdefault.jpg" alt="How Defguard works?">
++      </a>
++      <br>
++      <b><a href="https://youtu.be/c2Vb8vfp4-Q">How Defguard works?</a></b>
++    </td>
++  </tr>
++</table>
++
++Visit our YouTube channel to see more [video guides](https://www.youtube.com/@defguard).
+ 
+ ## Community
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4151** (2026-12-04): add missing connections monitoring filters (@filipslezaklab)
-- **PR #4147** (2026-12-04): Macos device attestation (@t-aleksander)
-- **PR #4146** (2026-12-03): Monitoring filtration (@filipslezaklab)
-- **PR #4143** (2026-12-03): add multiselect (@filipslezaklab)
-- **PR #4142** (2026-12-03): ui revisions prepwork for traffic monitoring changes (@filipslezaklab)
-- **PR #4141** (2026-12-02): Substitute chrono crate with time crate (@moubctez)
+- **PR #4205** (2026-12-14): Switch to aws-lc-rs, update rand (@moubctez)
+- **PR #4201** (2026-12-14): Updated README with screenshots and videos (#4193) (@t-aleksander)
+- **PR #4198** (closed): main -> stable (@t-aleksander)
+- **PR #4193** (2026-12-13): Updated README with screenshots and videos (@kchudy)
+- **PR #4191** (2026-12-11): ci: skip cleanup step for external PRs (@wojcik91)
+- **PR #4189** (2026-12-11): bump version to 2.3.0 (@t-aleksander)
 
 ---
 
@@ -2264,89 +2219,65 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update Rust crate rsa to 0.10 [SECURITY]
+## X. Empirical Invariant Guard in README.md
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DefGuard/defguard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DefGuard/defguard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eb8bbd61`: Update Rust crate rsa to 0.10 [SECURITY]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d042184f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "zeroize",
- "serdect 0.4.3",
-[[package]]
-name = "crypto-primes"
-version = "0.7.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3633a51a39c69ebbaa4feaa694bd83d241e4093901c84a0963b19d9bb3f0cf8f"
-dependencies = [
- "crypto-bigint 0.7.11",
- "rand_core 0.10.1",
-]
+<p align="center">
+  <img src="docs/vpn-overview-specific-location.png" alt="Defguard admin panel – VPN overview of a location">
+</p>
 
- "rsa 0.10.0",
- "rsa 0.10.0",
- "rsa 0.10.0",
- "zeroize",
- "rsa 0.9.10",
- "rsa 0.9.10",
- "rsa 0.9.10",
-[[package]]
-name = "pkcs1"
-version = "0.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6250dd7321adbe93d12b750aee0ced159fd13e77f625edcdf1cb6f83cd99f650"
-dependencies = [
- "der 0.8.3",
- "spki 0.8.1",
-]
+<table>
+  <tr>
+    <td align="center">
+      <img src="docs/client-tray-window.png" alt="Defguard desktop client – tray window" height="400">
+    </td>
+    <td align="center">
+      <img src="docs/client-full-window.png" alt="Defguard desktop client – full window" height="400">
+    </td>
+  </tr>
+</table>
 
- "pkcs1 0.7.5",
-[[package]]
-name = "rsa"
-version = "0.10.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "23e77fd77e0dea28b3011fd62d15445b7de7959333b0276d930e03be0f755699"
-dependencies = [
- "const-oid 0.10.3",
- "crypto-bigint 0.7.11",
- "crypto-common 0.2.2",
- "crypto-primes",
- "digest 0.11.3",
- "hmac 0.13.0",
- "pkcs1 0.8.0",
- "pkcs8 0.11.0",
- "rand_core 0.10.1",
- "sha2 0.11.2",
- "signature 3.0.0",
- "spki 0.8.1",
- "zeroize",
-]
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://youtu.be/-UrD3f2p6Rg">
+        <img src="https://img.youtube.com/vi/-UrD3f2p6Rg/maxresdefault.jpg" alt="What is Defguard?">
+      </a>
+      <br>
+      <b><a href="https://youtu.be/-UrD3f2p6Rg">What is Defguard?</a></b>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://youtu.be/c2Vb8vfp4-Q">
+        <img src="https://img.youtube.com/vi/c2Vb8vfp4-Q/maxresdefault.jpg" alt="How Defguard works?">
+      </a>
+      <br>
+      <b><a href="https://youtu.be/c2Vb8vfp4-Q">How Defguard works?</a></b>
+    </td>
+  </tr>
+</table>
 
- "rsa 0.9.10",
+Visit our YouTube channel to see more [video guides](https://www.youtube.com/@defguard).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "rsa",
- "rsa",
- "rsa",
- "rsa",
- "rsa",
- "rsa",
- "pkcs1",
- "rsa",
+Visit out YouTube channel to see our [video guides](https://www.youtube.com/@defguard
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eb8bbd61` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d042184f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
