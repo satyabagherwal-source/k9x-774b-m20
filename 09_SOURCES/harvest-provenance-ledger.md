@@ -18866,3 +18866,6 @@ Every entry in this ledger must capture:
 | `learn-github-pamburus-hl` | `https://github.com/pamburus/hl` | `c82c99b9` | Multi-dimensional audit evidence | 2026-12-14T07:44:07.690Z |
 | `learn-github-nativescript-nativescript` | `https://github.com/NativeScript/NativeScript` | `ba3edbab` | Multi-dimensional audit evidence | 2026-12-14T07:44:12.945Z |
 | `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `a95b99cd` | Multi-dimensional audit evidence | 2026-12-14T07:44:20.952Z |
+| `learn-huggingface-conwayresearch-underdog-saluki-27b-1-0` | `https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-14T07:57:24.753Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `3021c418` | Multi-dimensional audit evidence | 2026-12-14T07:57:35.426Z |
+| `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `735c982c` | Multi-dimensional audit evidence | 2026-12-14T07:57:38.748Z |

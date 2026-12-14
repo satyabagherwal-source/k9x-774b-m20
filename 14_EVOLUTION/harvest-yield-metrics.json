@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T07:44:20.961Z",
-  "total_cycles_completed": 17751,
-  "total_learnings_persisted": 17751,
-  "total_rules_promoted": 15083,
+  "last_updated": "2026-12-14T07:57:38.757Z",
+  "total_cycles_completed": 17754,
+  "total_learnings_persisted": 17754,
+  "total_rules_promoted": 15085,
   "history": [
-    {
-      "timestamp": "2026-12-13T10:05:22.702Z",
-      "repository": "maotoumao/MusicFree",
-      "learningId": "learn-github-maotoumao-musicfree",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T10:05:26.161Z",
-      "repository": "zeromicro/go-zero",
-      "learningId": "learn-github-zeromicro-go-zero",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T10:05:32.544Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T10:22:01.734Z",
       "repository": "nvidia/Nemotron-3-Diarization",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-14T07:44:20.961Z",
       "repository": "rerun-io/rerun",
       "learningId": "learn-github-rerun-io-rerun",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T07:57:24.761Z",
+      "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
+      "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T07:57:35.434Z",
+      "repository": "gardener/gardener",
+      "learningId": "learn-github-gardener-gardener",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T07:57:38.757Z",
+      "repository": "ShayanAbbas1/dbdelve",
+      "learningId": "learn-github-shayanabbas1-dbdelve",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

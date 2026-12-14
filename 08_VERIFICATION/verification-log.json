@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-D4W7",
-    "timestamp": "2026-12-12T04:10:45.127Z",
-    "repository": "gocd/gocd",
-    "learningId": "learn-github-gocd-gocd",
-    "contentHash": "cc0b931c72de073e247a8376f7ba34ae8152ad6d3ae82106cf3a07cf29ac8e06",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-D9IX",
-    "timestamp": "2026-12-12T04:10:51.129Z",
-    "repository": "apache/shardingsphere",
-    "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "d412187e00a76b18ab9d90f7bfb9986216dec9f8e4b65cba3e7b7e1bafabc6c9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-T6FU",
-    "timestamp": "2026-12-12T04:23:13.626Z",
-    "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
-    "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
-    "contentHash": "608f837af6f14923333f90f8de7263932a77f2f978f755eeace17f3b2747a36d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-TGMB",
     "timestamp": "2026-12-12T04:23:26.819Z",
     "repository": "cilium/cilium",
@@ -7490,6 +7445,51 @@
     "repository": "rerun-io/rerun",
     "learningId": "learn-github-rerun-io-rerun",
     "contentHash": "7ec073f4bddb8c292ea350cebf207778f14f9d3869bdfce05e63fcef00a5b2a6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-CBRF",
+    "timestamp": "2026-12-14T07:57:24.747Z",
+    "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
+    "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
+    "contentHash": "b6a8776505ed9740f96b36c9db89f2c536baf4ffa4dce436b441e8fec8994e61",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-CJZW",
+    "timestamp": "2026-12-14T07:57:35.420Z",
+    "repository": "gardener/gardener",
+    "learningId": "learn-github-gardener-gardener",
+    "contentHash": "d976fc342b68cddcafa2d4347dbbf499bdf230c12939420ca730a995beef7437",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-CMK6",
+    "timestamp": "2026-12-14T07:57:38.742Z",
+    "repository": "ShayanAbbas1/dbdelve",
+    "learningId": "learn-github-shayanabbas1-dbdelve",
+    "contentHash": "62ca7565f9a9836445bcbbed6712c731b7060f0f507dfcde0b5d874864e9bac9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

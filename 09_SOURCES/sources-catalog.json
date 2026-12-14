@@ -1175,8 +1175,8 @@
     "sourceUrl": "https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0",
     "sourceVersion": "hf-conwayresearch-underdog-saluki-27b-1.0",
     "license": "Open-Source",
-    "contentHash": "fe05cd6ae58e6449b0683437a7579caef51b7eba7e273b9311b769f721eaef2d",
-    "lastHarvestedAt": "2026-12-12T13:03:09.856Z",
+    "contentHash": "b6a8776505ed9740f96b36c9db89f2c536baf4ffa4dce436b441e8fec8994e61",
+    "lastHarvestedAt": "2026-12-14T07:57:24.753Z",
     "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0"
   },
   "hf-google-gemma-4-26b-a4b-it": {
@@ -6893,10 +6893,10 @@
     "repository": "gardener/gardener",
     "platform": "github",
     "sourceUrl": "https://github.com/gardener/gardener",
-    "sourceVersion": "7e2d8880",
+    "sourceVersion": "3021c418",
     "license": "Apache-2.0",
-    "contentHash": "aeb6d17257ffbfd51883b70d28dc168db9e206b7dd7b1337f8e7723a81497854",
-    "lastHarvestedAt": "2026-12-12T12:50:38.783Z",
+    "contentHash": "d976fc342b68cddcafa2d4347dbbf499bdf230c12939420ca730a995beef7437",
+    "lastHarvestedAt": "2026-12-14T07:57:35.426Z",
     "learningId": "learn-github-gardener-gardener"
   },
   "nirdiamant-rag_techniques": {
@@ -14773,10 +14773,10 @@
     "repository": "ShayanAbbas1/dbdelve",
     "platform": "github",
     "sourceUrl": "https://github.com/ShayanAbbas1/dbdelve",
-    "sourceVersion": "c67ed7f9",
+    "sourceVersion": "735c982c",
     "license": "GPL-3.0",
-    "contentHash": "1d3595671900736ebf111363ac996b6cff6b1a243726dba4e24e2280a5292997",
-    "lastHarvestedAt": "2026-12-12T18:40:14.655Z",
+    "contentHash": "62ca7565f9a9836445bcbbed6712c731b7060f0f507dfcde0b5d874864e9bac9",
+    "lastHarvestedAt": "2026-12-14T07:57:38.748Z",
     "learningId": "learn-github-shayanabbas1-dbdelve"
   },
   "hf-steelmanlabs-dexter-1-0.8b": {

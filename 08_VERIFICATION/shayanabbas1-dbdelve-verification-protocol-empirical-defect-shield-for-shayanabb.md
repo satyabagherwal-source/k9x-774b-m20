@@ -4,22 +4,22 @@
 {
   "source_repository": "ShayanAbbas1/dbdelve",
   "source_url": "https://github.com/ShayanAbbas1/dbdelve",
-  "source_version": "c67ed7f9",
+  "source_version": "735c982c",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-12T18:40:15.082Z",
+  "timestamp": "2026-12-14T07:57:39.230Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-shayanabbas1-dbdelve",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve) (Revision: `c67ed7f9`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-12T18:40:15.082Z`  
+> **Provenance**: Harvested from [ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve) (Revision: `735c982c`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-14T07:57:39.230Z`  
 > **Learning ID**: `learn-github-shayanabbas1-dbdelve`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ShayanAbbas1/dbdelve` (Commit: `c67ed7f9`)
+- **Target Repository**: `ShayanAbbas1/dbdelve` (Commit: `735c982c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T18:40:12.442Z  
+> **Harvest Timestamp**: 2026-12-14T07:57:36.634Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Fast and lightweight DB Client made in Rust and GPUI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2501 stars
+- **Stars / Engagement**: 2669 stars
 
 ---
 
@@ -722,7 +722,9 @@ db.conformance.insertMany([
 //!
 //! `graph` answers the dev seed's `accounts`, `orders` and `order_items`, with
 //! a key into `elsewhere`, for any schema but `fail`, which answers as that
-//! statement does, and `sleep`, which waits up to 60 s for a `cancel`.
+//! statement does, `sleep`, which waits up to 60 s for a `cancel`, and `late`,
+//! which waits as long for one and then answers anyway, as a driver that had
+//! finished before the `cancel` reached it.
 //!
 //! `write` runs its statements as one fake transaction: each changes one row,
 //! but one holding `'missing'` changes none, which fails the lot with nothing
@@ -882,12 +884,7 @@ type Table = (
 /// Every relation of the schemas `main` and `MAIN`, as `(schema, name, table)`.
 /// Folded the two ways a Generic SQL server may fold `main.items`, only one
 /// exists; `main.both` both ways, and `main.Cased` as written and folded up.
-const TABLES: [(&str, &str, Table); 9] = [
-    ("main", "accounts", (ACCOUNTS, &["id"])),
-    ("main", "keyless", (ACCOUNTS, &[])),
-    (
-        "main",
-        "inexact"
+const TABLES: [(&str, &str, Table); 9] =
 ```
 
 ### Core Architecture Module: `plugins/odbc/src/catalog.rs`
@@ -2824,11 +2821,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #371** (2026-12-10): **fix(keychain): save and delete connection secrets off the main thread**
-  *Symptoms*: ## What changed  Fixes #369. On macOS a build's saved secrets live in one keychain item, and `Vaults::read` holds its mutex across the keychain call so parallel reads raise one access prompt. Reads already ran in the background, but saves and deletes ran on the main thread and took the same mutex. So while a Connect waited on the keychain prompt (every new nightly asks again, as builds are signed ad hoc), saving a connection with a typed password or removing one froze the app until the prompt was answered. Reproduced on 0.8.1 nightly: removing a connection beachballed and recovered the moment the prompt was answered.  Every secret read, write and delete now runs in order on one keychain worker thread:  - Reads keep their blocking signature and wait on the worker. They are only called from background threads, and a `debug_assert` keeps them off the main thread. - Writes and deletes return at once with a `Pending<T>` (a tokio oneshot) that the UI awaits, noting any failure. A late failure names its connection and no longer lands on another connection's open form. - FIFO order means a read asked for after a save sees it, so Save followed straight away by Connect still uses the new password. The proxy-password delete is still queued after the setters. - Import waits for its password writes before it shows its summary, and blocks a second import until then. - The copy of passwords from the stable build is queued from the UI thread as one job, so a connect asked for meanwhile waits
+- **Issue #383** (2026-12-13): **fix(db): say which row holds text that is not UTF-8**
+  *Symptoms*: Fixes #382.  ## What changed and why  A TEXT value that is not valid UTF-8 failed the read with an error naming only its column. On SQLite this is common, since SQLite stores whatever bytes it was handed (a Windows-1252 accented letter, say), and finding the row meant bisecting the table by hand.  `non_utf8_error` now also names the row, counted from 1 among the rows the statement returned:  > The value in column note, row 2 of the rows this statement returned, is not valid UTF-8 text and cannot be displayed.  The error is shared, so SQLite, MySQL and Postgres all gain the row.  ## Considered and dropped  Showing the bytes as U+FFFD (as DBeaver does) was tried first. Review found it leaked into Export, Copy As and Copy DDL, which would quietly write U+FFFD over the stored bytes, so the value is still refused.  The row is counted per statement, so on page 3 of a preview it counts from that page's first row. The wording says so instead of passing the page offset through the shared run path.  ## Testing  - `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` - `cargo test`: 3491 passed, 0 failed; new `text_that_is_not_utf8_names_its_row` - The database-backed `live_` tests were not run locally.
 
-- **Issue #368** (2026-12-10): **Windows11 程序无法启动**
-  *Symptoms*: ### What happened  双击启动程序无响应。查看windows事件日志如下： 出错应用程序名称： dbdelve.exe，版本： 0.8.1.0，时间戳： 0x6b17d938 出错模块名称： MSVCP140.dll， 版本： 14.36.32532.0，时间戳： 0x04a30cf0 异常代码： 0xc0000005 错误偏移： 0x0000000000012f58 出错进程 ID： 0x6D24 出错应用程序开始时间： 0x1DD884ADECBAD25 Faulting 应用程序路径： C:\Program Files\DBDelve\dbdelve.exe Faulting 模块路径： C:\WINDOWS\SYSTEM32\MSVCP140.dll Report ID： f8272b35-5718-4902-a476-27e3519c8388 Faulting 包全名：  Faulting 程序包相对应用程序 ID：  个  ### Steps to reproduce  双击应用程序启动  ### Engine  Not specific to one  ### DBDelve version and OS  DBDelve 0.8.0 & 0.8.1 on Windows11, X86_64  ### Diagnostics  _No response_  ### Sensitive information  - [x] I've checked any diagnostics or logs I'm sharing for sensitive information
+- **Issue #382** (2026-12-13): **Not valid UTF-8 text**
+  *Symptoms*: INFO - DBdelve: 0.8.1 - database: SQLite - OS: Windows 10  When I run a query on the SPESE table, I get the following error: `A value in column note is not a valid UTF-8 text and cannot be displayed.`  I managed to identify the row containing the invalid character, but it was a long process of trial and error. It would be helpful if DBdelve also reported the rowid of the row that caused the error.  (PS: DBeaver has no trouble displaying that row.)  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2845,768 +2842,496 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fcb91ac1` (2026-12-10)
-**Commit Message**: fix(release): start on Windows machines with a pre-14.40 C++ runtime (#370)
+### Incident Patch 1: `02e27df7` (2026-12-13)
+**Commit Message**: fix(grid): open each new result as a table, and toggle Table / JSON from the keyboard (#384)
 
-Fixes #368.
+Follow-up to #356.
 
-On Windows machines whose `MSVCP140.dll` in System32 is older than 14.40
-(the reporter has 14.36), DBDelve 0.8.0 and 0.8.1 crash at launch with
-an access violation inside `MSVCP140.dll` at offset `0x12f58`, before
-any window opens.
+**Each new result opens as a table.** With JSON showing, running a
+statement drew the table while it ran and switched to JSON once the rows
+landed. A run that replaces the rows now resets the pane to Table.
+Explain → Data and a refresh that keeps the restored rows still stay in
+JSON, because the rows on screen haven't changed.
+`Session::json_results_mut` now takes the tab, so a run resets the tab
+it belongs to.
 
-## Cause
+**Toggle Table / JSON from the keyboard.** `secondary-shift-j` (beside
+Toggle Results' `secondary-j`) flips the result in front between Table
+and JSON. It's also in the command palette ("Show results as JSON" /
+"Show results as table", listed only when the result offers JSON) and in
+the View menu, and it can be rebound in Settings. With no result to
+show, or with edits that block JSON, it says why rather than doing
+nothing.
 
-Since Visual Studio 2022 17.10, MSVC's STL makes `std::mutex`'s
-constructor `constexpr`. Code built that way needs runtime 14.40 or
-newer, and on an older runtime the first lock faults. The release builds
-run on `windows-latest`, whose toolset is past 17.10. Bundled DuckDB is
-the only C++ in the build, and it links the system's `MSVCP140.dll`.
-Nothing installs or requires a current VC++ Redistributable, so any
-machine still on an older one crashes.
+**Tests**
+- `a_new_result_opens_as_a_table_after_json`: runs from JSON, with focus
+in the JSON editor and in the query editor. Checks that Table is showing
+and that a keybinding still lands. Fails without the fix.
+- `a_chord_toggles_between_
 
-## Change
-
-`.cargo/config.toml` sets `CXXFLAGS_<target>` for
-`x86_64-pc-windows-msvc` and `aarch64-pc-windows-msvc` to
-`/D_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR`, Microsoft's documented escape
-hatch. `libduckdb-sys` compiles DuckDB through the `cc` crate (the
-`bundled` feature, not `bundled-cmake`), which reads those variables.
-Other targets are untouched.
-
-I chose this over linking the runtime statically (`+crt
-
-**File**: `.cargo/config.toml` (added, +14/-0)
+**File**: `src/actions.rs` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,14 @@
-+# Bundled DuckDB is the only C++ in the build, and it links the system's
-+# MSVCP140.dll. MSVC's STL from Visual Studio 17.10 on makes `std::mutex`'s
-+# constructor constexpr, and a runtime older than 14.40 (still common in
-+# System32) faults on the first lock of a mutex built that way, so the app
-+# dies at launch (#368). Microsoft's escape hatch keeps the old constructor,
-+# which every 14.x runtime handles. Needed for as long as the installer
-+# relies on whatever runtime the machine already has.
-+#
-+# The hyphenated spelling, because `cc` joins it with the underscored one,
-+# `TARGET_CXXFLAGS` and `CXXFLAGS`: a builder's own flags in any of those add
-+# to the define instead of displacing it, as an `[env]` entry would.
-+[env]
-+"CXXFLAGS_x86_64-pc-windows-msvc" = "/D_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR"
-+"CXXFLAGS_aarch64-pc-windows-msvc" = "/D_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR"
+@@ -256,6 +256,7 @@ actions!(
+         ToggleResults,
+         ToggleRowPanel,
+         ToggleRowEdit,
++        ToggleJsonResults,
+         ToggleStructure,
+         ToggleResultsFocus,
+         FocusSidebar,
 ```
 
-**File**: `.github/workflows/ci.yml` (modified, +2/-0)
+**File**: `src/keybindings.rs` (modified, +6/-4)
 ```diff
-@@ -12,6 +12,7 @@ on:
-       - "vendor/**"
-       - "plugins/**"
-       - "build.rs"
-+      - ".cargo/**"
-       - "assets/windows/**"
-       - "compose.yaml"
-       - "dev/**"
-@@ -27,6 +28,7 @@ on:
-       - "vendor/**"
-       - "plugins/**"
-       - "build.rs"
-+      - ".cargo/**"
-       - "assets/windows/**"
-       - "compose.yaml"
-       - "dev/**"
+@@ -44,10 +44,10 @@ use crate::{
+         SaveQuery, SaveQueryAs, SearchEverything, SelectDatabase, SelectTheme, SetDefault,
+         SetEmpty, SetMode, SetNull, ShowAll, ShowAllColumns, ShowEditor, ShowMessages,
+         ShowReferences, SortActiveColumn, SubmitConnection, SwitchConnection, TickDialogBox,
+-        ToggleAutoCommit, ToggleComment, ToggleNextJoin, TogglePinColumn, ToggleResults,
+-        ToggleResultsFocus, ToggleRowEdit, ToggleRowPanel, ToggleSidebar, ToggleStructure,
+-        UsersListFirst, UsersListLast, UsersListNext, UsersListPrevious, ZoomEditorIn,
+-        ZoomEditorOut,
++        ToggleAutoCommit, ToggleComment, ToggleJsonResults, ToggleNextJoin, TogglePinColumn,
++        ToggleResults, ToggleResultsFocus, ToggleRowEdit, ToggleRowPanel, ToggleSidebar,
++        ToggleStructure, UsersListFirst, UsersListLast, UsersListNext, UsersListPrevious,
++        ZoomEditorIn, ZoomEditorOut,
+     },
+     db::ExplainMode,
+     export::FixedCopy,
+@@ -244,6 +244,8 @@ registry! {
+     ("toggle_results", "Toggle Results", None, ["secondary-j"], ToggleResults),
+     ("toggle_row_panel", "Toggle Row Panel", None, ["secondary-shift-i"], ToggleRowPanel),
+     ("toggle_row_edit", "Toggle Row Panel Edit Mode", None, ["secondary-shift-e"], ToggleRowEdit),
++    // Beside Toggle Results' `secondary-j`: both change what the results pane shows.
++    ("toggle_json_results", "Toggle Table / JSON", None, ["secondary-shift-j"], ToggleJsonResults),
+     ("toggle_structure", "Toggle Data / Structure", None, ["secondary-shift-d"], ToggleStructure),
+     ("toggle_results_focus", "Toggle Editor / Results Focus", None, ["secondary-k r"], ToggleResultsFocus),
+     ("focus_sidebar", "Focus Sidebar", None, ["secondary-k e"], FocusSidebar),
 ```
 
----
-
-### Incident Patch 2: `01563d73` (2026-12-10)
-**Commit Message**: fix(keychain): save and delete connection secrets off the main thread (#371)
-
-## What changed
-
-Fixes #369. On macOS a build's saved secrets live in one keychain item,
-and `Vaults::read` holds its mutex across the keychain call so parallel
-reads raise one access prompt. Reads already ran in the background, but
-saves and deletes ran on the main thread and took the same mutex. So
-while a Connect waited on the keychain prompt (every new nightly asks
-again, as builds are signed ad hoc), saving a connection with a typed
-password or removing one froze the app until the prompt was answered.
-Reproduced on 0.8.1 nightly: removing a connection beachballed and
-recovered the moment the prompt was answered.
-
-Every secret read, write and delete now runs in order on one keychain
-worker thread:
-
-- Reads keep their blocking signature and wait on the worker. They are
-only called from background threads, and a `debug_assert` keeps them off
-the main thread.
-- Writes and deletes return at once with a `Pending<T>` (a tokio
-oneshot) that the UI awaits, noting any failure. A late failure names
-its connection and no longer lands on another connection's open form.
-- FIFO order means a read asked for after a 
-
-**File**: `src/main.rs` (modified, +8/-0)
+**File**: `src/main.rs` (modified, +3/-2)
 ```diff
-@@ -360,6 +360,14 @@ fn main() {
-                 }
-             })
-             .detach();
-+            // On the app rather than the workspace, which closing the window
-+            // has already released by the time that quits. Keychain changes
-+            // still queued get GPUI's quit timeout to finish in; one behind a
-+            // prompt nobody answers is lost.
-+            cx.on_app_quit(|_| async {
-+                let _ = store::keychain_settled().await;
-+            })
-+            .detach();
- 
-             cx.activate(true);
-         });
-```
-
-**File**: `src/store.rs` (modified, +76/-29)
-```diff
-@@ -11,6 +11,7 @@ use crate::db::{
-     DbError, EditTarget, Engine, ExplainMode, Plugin, QueryResult, RelationKind, Row, SshTunnel,
-     Stopped, odbc_string,
+@@ -78,8 +78,8 @@ use actions::{
+     SetFilterColumn, SetFilterOperator, SetFilterRaw, SetMode, SetNull, SetQueryLimit, SetRowLimit,
+     ShowAll, ShowAllColumns, ShowEditor, ShowMessages, ShowReferences, SortActiveColumn,
+     SortColumn, SubmitConnection, SwitchConnection, ToggleAutoCommit, ToggleComment,
+-    ToggleFilterJoin, ToggleNextJoin, TogglePinColumn, ToggleResults, ToggleRowEdit,
+-    ToggleRowPanel, ToggleSidebar, ToggleStructure, ZoomEditorIn, ZoomEditorOut,
++    ToggleFilterJoin, ToggleJsonResults, ToggleNextJoin, TogglePinColumn, ToggleResults,
++    ToggleRowEdit, ToggleRowPanel, ToggleSidebar, ToggleStructure, ZoomEditorIn, ZoomEditorOut,
  };
-+pub(crate) use secrets::Pending;
- use secrets::{Secret, SystemKeychain};
- 
- pub(crate) mod secrets;
-@@ -1514,11 +1515,16 @@ pub fn profile_id(name: &str, existing: &[String]) -> String {
- /// prompt, a locked keychain and a secret that is not text are failures: a
- /// blank password is valid, so none of them can be inferred from the connect
- /// attempt that would follow.
-+///
-+/// Waits for every change to the keychain asked for before it, and for a
-+/// prompt: never call it on the UI thread.
- pub fn password(profile_id: &str) -> Result<Option<String>, String> {
-     secret(Secret::Password, profile_id)
- }
- 
--pub fn set_password(profile_id: &str, password: &str) -> Result<(), String> {
-+/// Queued behind every keychain read and change asked for before it,
-+/// returning at once.
-+pub fn set_password(profile_id: &str, password: &str) -> Pending<()> {
-     set_secret(Secret::Password, profile_id, password)
- }
- 
-@@ -1528,7 +1534,7 @@ pub fn ssh_passphrase(profile_id: &str) -> Result<Option<String>, String> {
-     secret(Secret::SshPassphrase, profile_id)
- }
- 
--pub fn set_ssh_passphrase(profile_id: &str, passphrase: &str) -> Result<(), String> {
-+pub fn set_ssh_passphrase(profile_id: &str, passphrase: &str) -> Pending<()> {
-     set_secret(Secret::SshPassphrase, profile_id, passphrase)
- }
- 
-@@ -1538,41 +1544,72 @@ pub fn proxy_password(profile_id: &str) -> Result<Option<String>, String> {
-     secret(Secret::ProxyPassword, profile_id)
- }
- 
--pub fn set_proxy_password(profile_id: &str, password: &str) -> Result<(), String> {
-+pub fn set_proxy_password(profile_id: &str, password: &str) -> Pending<()> {
-     set_secret(Secret::ProxyPassword, profile_id, password)
- }
- 
- /// A profile that no longer has a proxy login keeps no proxy password: on the
- /// macOS vault one left behind holds the vault at a version older builds
--/// cannot read.
--pub fn delete_proxy_password(profile_id: &str) -> Result<(), String> {
--    let variant = variant_name()?;
--    let failed = |error: String| format!("Could not delete the proxy password: {error}");
--    if secrets::ONE_ITEM {
--        return secrets::VAULTS
--            .delete(&SystemKeychain, &variant, Secret::ProxyPassword, profile_id)
--            .map_err(failed);
--    }
--    match keychain_entry(Secret::ProxyPassword, &variant, profile_id)?.delete_credential() {
--        Ok(()) | Err(keyring::Error::NoEntry) => Ok(()),
--        Err(error) => Err(failed(error.to_string())),
--    }
-+/// cannot read. Queued as [`set_password`] is.
-+pub fn delete_proxy_password(profile_id: &str) -> Pending<()> {
-+    let profile_id = profile_id.to_string();
-+    queued(move || {
-+        let variant = variant_name()?;
-+        let failed = |error: String| format!("Could not delete the proxy password: {error}");
-+        if secrets::ONE_ITEM {
-+            return secrets::VAULTS
-+                .delete(
-+                    &SystemKeychain,
-+                    &variant,
-+                    Secret::ProxyPassword,
-+                    &profile_id,
-+                )
-+                .map_err(failed);
-+        }
-+        match keychain_entry(Secret::ProxyPassword, &variant, &profile_id)?.delete_credential() {
-+            Ok(()) | Err(keyring::Error::NoEntry) => Ok(()),
-+            Err(error) => Err(failed(error.to_string())),
-+        }
-+    })
- }
- 
--/// Every one of a profile's secrets.
-+/// Every one of a profile's secrets, queued as [`set_password`] is.
- pub fn delete_secrets(profile_id: &str) {
--    let Ok(variant) = variant_name() else {
--        return;
--    };
--    if secrets::ONE_ITEM {
--        secrets::VAULTS.forget(&SystemKeychain, &variant, profile_id);
--        return;
--    }
--    for kind in Secret::ALL {
--        if let Ok(entry) = keychain_entry(kind, &variant, profile_id) {
--            let _ = entry.delete_credential();
-+    let profile_id = profile_id.to_string();
-+    drop(queued(move || {
-+        let variant = variant_name()?;
-+        if secrets::ONE_ITEM {
-+            secrets::VAULTS.forget(&SystemKeychain, &variant, &profile_id);
-+            return Ok(());
+ use completion::SchemaCompletions;
+ use connection_form::{ConnectionForm, default_profile_name};
+@@ -475,6 +475,7 @@ pub(crate) fn app_menus(imports_rows: bool) -> Vec<Menu> {
+                 MenuItem::action("Toggle Results", ToggleResults),
+                 MenuItem::action("Toggle Row Panel", ToggleRowPanel),
+                 MenuItem::action("Toggle Row Panel Edit Mode", ToggleRowEdit),
++                MenuItem::action("Toggle Table / JSON", ToggleJsonResults),
+                 MenuItem::action("Toggle Data / Structure", ToggleStructure),
+                 MenuItem::separator(),
+                 MenuItem::action("Zoom In", ZoomEditorIn),
+```
+
+**File**: `src/palette.rs` (modified, +15/-0)
+```diff
+@@ -472,6 +472,9 @@ pub enum Command {
+     ToggleResults,
+     ToggleRowPanel,
+     ToggleRowEdit,
++    /// Show the result in front as JSON (`true`) or as a table: the view
++    /// the row names, even if a chord flipped it while the palette was up.
++    ShowJsonResults(bool),
+     ResetEditorZoom,
+     OpenSettings,
+     /// Pick data files to open in DuckDB.
+@@ -4874,6 +4877,18 @@ fn command_items(workspace: &Workspace, profile: &Profile, cx: &App) -> Vec<Item
+         ),
+         "toggle_row_edit",
+     ));
++    if session.offers_json_results(cx) {
++        let json = !session.shows_json_results(cx);
++        let (label, icon) = if json {
++            ("Show results as JSON", icon::QUERIES_MONGO)
++        } else {
++            ("Show results as table", icon::TABLE)
++        };
++        items.push(bound(
++            command(label, icon, Command::ShowJsonResults(json), WINDOW),
++            "toggle_json_results",
++        ));
++    }
+     if matches!(session.active, Tab::Query(_)) {
+         items.push(bound(
+             command(
+```
+
+**File**: `src/session.rs` (modified, +5/-2)
+```diff
+@@ -2350,8 +2350,11 @@ impl Session {
          }
--    }
-+        for kind in Secret::ALL {
-+            if let Ok(entry) = keychain_entry(kind, &variant, &profile_id) {
-+                let _ = entry.delete_credential();
+     }
+ 
+-    pub(crate) fn json_results_mut(&mut self) -> Option<&mut Option<crate::views::JsonResults>> {
+-        match self.active {
++    pub(crate) fn json_results_mut(
++        &mut self,
++        tab: Tab,
++    ) -> Option<&mut Option<crate::views::JsonResults>> {
++        match tab {
+             Tab::Query(id) => Some(&mut self.query_tab_mut(id)?.json_results),
+             Tab::Object(id) => match &mut self.objects.iter_mut().find(|tab| tab.id == id)?.body {
+                 ObjectBody::Relation { json_results, .. } => Some(json_results),
+```
+
+**File**: `src/workspace/commands.rs` (modified, +2/-1)
+```diff
+@@ -269,7 +269,7 @@ impl Workspace {
+         // be left focused on nothing, with no path for the chord back.
+         if let Some(session) = self.profile_mut().map(|profile| &mut profile.session) {
+             session.reveal_results(session.active);
+-            if let Some(Some(json)) = session.json_results_mut() {
++            if let Some(Some(json)) = session.json_results_mut(session.active) {
+                 json.visible = false;
+             }
+         }
+@@ -1017,6 +1017,7 @@ impl Workspace {
+             Command::ToggleResults => self.toggle_results(&ToggleResults, window, cx),
+             Command::ToggleRowPanel => self.toggle_row_panel(&ToggleRowPanel, window, cx),
+             Command::ToggleRowEdit => self.toggle_row_edit(&ToggleRowEdit, window, cx),
++            Command::ShowJsonResults(json) => self.set_json_results(json, window, cx),
+             // Explicit, because the palette still holds focus here and would
+             // read as the chrome.
+             Command::ResetEditorZoom => self.set_zoom(FontSlot::Editor, 100, cx),
+```
+
+**File**: `src/workspace/e2e.rs` (modified, +136/-0)
+```diff
+@@ -7096,6 +7096,142 @@ fn running_from_copy_json_returns_focus_to_the_query_editor(cx: &mut TestAppCont
+     });
+ }
+ 
++#[gpui::test]
++fn a_new_result_opens_as_a_table_after_json(cx: &mut TestAppContext) {
++    store::tests::with_home(|| {
++        let (workspace, cx) = launch_on_sqlite_holding(cx, "create table birds (name text);");
++        cx.executor().allow_parking();
++        for json_has_keyboard in [false, true] {
++            run_in_front(&workspace, cx, "select 'wren' as bird");
++            click_selector(cx, "json-results");
++            assert!(cx.debug_bounds("json-result-pane").is_some());
++            if !json_has_keyboard {
++                let editor = query_tab(&workspace, cx, |tab, _, _| tab.editor.clone());
++                cx.update(|window, cx| editor.focus_handle(cx).focus(window, cx));
++                settle(cx);
 +            }
++            cx.simulate_keystrokes("secondary-enter");
++            settle(cx);
++            assert!(matches!(
++                front_state(&workspace, cx),
++                QueryState::Complete { .. }
++            ));
++            assert!(cx.debug_bounds("json-result-pane").is_none());
++            assert!(cx.debug_bounds("json-results").is_some());
++            cx.simulate_keystrokes("secondary-k e");
++            settle(cx);
++            assert!(sidebar_has_keyboard(&workspace, cx));
 +        }
-+        Ok(())
-+    }));
-+}
-+
-+/// Resolves once every keychain change asked for before it has run.
-+pub fn keychain_settled() -> Pending<()> {
-+    queued(|| Ok(()))
-+}
-+
-+/// `job` on the keychain worker, behind every read and change before it.
-+pub(crate) fn queued<T: Send + 'static>(
-+    job: impl FnOnce() -> Result<T, String> + Send + 'static,
-+) -> Pending<T> {
-+    let pending = secrets::WORKER.queue(job);
-+    // A job finds its lock file under HOME, which a test sets to its own only
-+    // until it returns, so a test waits for the job,
-```
-
-**File**: `src/store/secrets.rs` (modified, +190/-4)
-```diff
-@@ -14,10 +14,14 @@
- use std::collections::BTreeMap;
- use std::fs::{self, File};
- use std::io;
-+use std::panic::{self, AssertUnwindSafe};
- use std::path::{Path, PathBuf};
--use std::sync::{Mutex, MutexGuard};
-+use std::pin::Pin;
-+use std::sync::{LazyLock, Mutex, MutexGuard, mpsc};
-+use std::task::{Context, Poll};
- 
- use serde::{Deserialize, Serialize};
-+use tokio::sync::oneshot;
- 
- use super::{data_root, passphrase_service, proxy_password_service};
- 
-@@ -34,8 +38,8 @@ pub(crate) trait Keychain {
- }
- 
- /// Keychain Services, Secret Service or Credential Manager. On macOS a read
--/// can raise a prompt, for an item another build saved: run it off the UI
--/// thread.
-+/// can raise a prompt, for an item another build saved, and a change reads
-+/// before it writes: reach it only through [`WORKER`], never on the UI thread.
- pub(crate) struct SystemKeychain;
- 
- impl Keychain for SystemKeychain {
-@@ -61,6 +65,99 @@ impl Keychain for SystemKeychain {
-     }
- }
- 
-+type Job = Box<dyn FnOnce() + Send>;
-+
-+/// Every read, write and delete of this build's secrets, run one at a time on
-+/// a thread of its own, in the order they were asked for. A change returns
-+/// to its caller before it runs, so the UI thread never waits on the keychain
-+/// or on a prompt another read raised; a read asked for after it queues
-+/// behind it, so it still finds what the change wrote.
-+pub(crate) struct Worker {
-+    jobs: mpsc::Sender<Job>,
-+}
-+
-+pub(crate) static WORKER: LazyLock<Worker> = LazyLock::new(Worker::start);
-+
-+const STOPPED: &str = "The keychain stopped answering.";
-+
-+impl Worker {
-+    pub(crate) fn start() -> Self {
-+        let (jobs, queue) = mpsc::channel::<Job>();
-+        // One that doesn't start drops `queue`, which fails every job sent.
-+        let _ = std::thread::Builder::new()
-+            .name(THREAD.into())
-+            .spawn(move || {
-+                for job in queue {
-+                    // A job that panics fails its own caller by dropping the
-+                    // reply; the ones queued behind it still run.
-+                    let _ = panic::catch_unwind(AssertUnwindSafe(job));
-+                }
-+            });
-+        Self { jobs }
-+    }
-+
-+    /// `job`'s result, once every job queued before it has run. Blocks for as
-+    /// long as those and a prompt take: never call it on the UI thread.
-+    pub(crate) fn wait<T: Send + 'static>(
-+        &self,
-+        job: impl FnOnce() -> Result<T, String> + Send + 'static,
-+    ) -> Result<T, String> {
-+        self.queue(job).block()
-+    }
-+
-+    /// `job` queued behind every job before it, returning at once.
-+    pub(crate) fn queue<T: Send + 'static>(
-+        &self,
-+        job: impl FnOnce() -> Result<T, String> + Send + 'static,
-+    ) -> Pending<T> {
-+        let (reply, answer) = oneshot::channel();
-+        let _ = self.jobs.send(Box::new(move || {
-+            let _ = reply.send(job());
-+        }));
-+        Pending(answer)
-+    }
-+}
-+
-+const THREAD: &str = "keychain";
-+
-+/// A job [`Worker::queue`]d, resolving to its result once it has run.
-+#[must_use = "a failed job is only reported through this"]
-+pub struct Pending<T>(oneshot::Receiver<Result<T, String>>);
-+
-+impl<T> Pending<T> {
-+    /// The result, blocking until the job has run. Not inside a Tokio
-+    /// runtime, which refuses to block.
-+    pub(crate) fn block(self) -> Result<T, String> {
-+        // On the worker's own thread it would wait on itself for good.
-+        debug_assert!(
-+            !matches!(std::thread::current().name(), Some("main" | THREAD)),
-+            "a keychain job waited on the UI thread or on the worker"
-+        );
-+        self.0
-+            .blocking_recv()
-+            .unwrap_or_else(|_| Err(STOPPED.into()))
-+    }
-+
-+    #[cfg(test)]
-+    fn try_take(&mut self) -> Option<Result<T, String>> {
-+        match self.0.try_recv() {
-+            Ok(result) => Some(result),
-+            Err(oneshot::error::TryRecvError::Empty) => None,
-+            Err(oneshot::error::TryRecvError::Closed) => Some(Err(STOPPED.into())),
-+        }
-+    }
-+}
-+
-+impl<T> Future for Pending<T> {
-+    type Output = Result<T, String>;
-+
-+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-+        Pin::new(&mut self.0)
-+            .poll(cx)
-+            .map(|result| result.unwrap_or_else(|_| Err(STOPPED.into())))
-+    }
-+}
-+
- /// What went wrong, and nothing else: a keyring error's own text can carry
- /// the account, which is named after the connection, and the `Ambiguous` one
- /// the matching items themselves.
-@@ -368,7 +465,9 @@ impl Vaults {
-         profile_id: &str,
-     ) -> Result<Option<String>, String> {
-         // Held across the keychain calls, so reads waiting on the first one's
--        // prompt don't each raise their own.
-+        // prompt don't each raise their own. The keychain worker already runs
-+        // the app's reads one at a time; this is for a caller that reaches
-+        // `Vaults` directly, as the tests and 
-```
-
-**File**: `src/workspace/mod.rs` (modified, +18/-2)
-```diff
-@@ -1007,8 +1007,9 @@ impl Workspace {
-         })
-         .detach();
- 
--        // Finish writes synchronously: the process is going, and nothing
--        // would wait for background work to finish. The profiles only when a
-+        // Finish the buffers and profiles synchronously: the process is going,
-+        // and nothing would wait for background work to finish (the keychain's
-+        // queue alone is waited for, by `main`). The profiles only when a
-         // write is pending: written unasked, they would put this session's
-         // copy over one another instance saved since.
-         // Closing the one window quits, so it asks as Quit does.
-@@ -1125,6 +1126,21 @@ impl Workspace {
-         }
-     }
- 
-+    /// A note that may come long after it was asked for, about profile `id`
-+    /// or about none. On a form only when the form edits that profile: on
-+    /// another it would read as that one's error.
-+    pub(crate) fn note_later(&mut self, id: Option<&str>, message: String, cx: &mut Context<Self>) {
-+        if self.profile().is_none()
-+            && let Some(form) = &self.form
-+            && (id.is_none() || form.editing.as_deref() != id)
-+        {
-+            self.welcome_notice = Some(message);
-+            cx.notify();
-+            return;
-+        }
-+        self.note(message, cx);
-+    }
-+
-     pub(crate) fn note(&mut self, message: String, cx: &mut Context<Self>) {
-         if let Some(profile) = self.profile_mut() {
-             profile.session.notice = Some(message);
-```
-
-**File**: `src/workspace/profiles.rs` (modified, +80/-50)
-```diff
-@@ -633,21 +633,12 @@ impl Workspace {
-             recent_generation: 0,
-             session,
-         });
--        if let Some(password) = password
--            && let Err(message) = store::set_password(&id, &password)
--        {
--            self.note(message, cx);
--        }
--        if let Some(passphrase) = passphrase
--            && let Err(message) = store::set_ssh_passphrase(&id, &passphrase)
--        {
--            self.note(message, cx);
--        }
--        if let Some(password) = proxy_password
--            && let Err(message) = store::set_proxy_password(&id, &password)
--        {
--            self.note(message, cx);
--        }
-+        let saves = [
-+            password.map(|password| store::set_password(&id, &password)),
-+            passphrase.map(|passphrase| store::set_ssh_passphrase(&id, &passphrase)),
-+            proxy_password.map(|password| store::set_proxy_password(&id, &password)),
-+        ];
-+        self.note_keychain_failures(&id, saves.into_iter().flatten().collect(), cx);
-         self.remember_profiles(cx);
-         self.rebuild_connections(cx);
-         self.profiles.len() - 1
-@@ -1462,32 +1453,25 @@ impl Workspace {
- 
-         // Only what was typed. A blank field is not an instruction to forget the
-         // stored password.
--        if let Some(password) = password
--            && let Err(message) = store::set_password(id, &password)
--        {
--            self.note(message, cx);
--        }
--        if let Some(passphrase) = passphrase
--            && let Err(message) = store::set_ssh_passphrase(id, &passphrase)
--        {
--            self.note(message, cx);
--        }
--        if let Some(password) = proxy_password
--            && let Err(message) = store::set_proxy_password(id, &password)
--        {
--            self.note(message, cx);
--        }
-+        let mut saves: Vec<_> = [
-+            password.map(|password| store::set_password(id, &password)),
-+            passphrase.map(|passphrase| store::set_ssh_passphrase(id, &passphrase)),
-+            proxy_password.map(|password| store::set_proxy_password(id, &password)),
-+        ]
-+        .into_iter()
-+        .flatten()
-+        .collect();
-         // After the write: a delete cannot be undone, and a profiles.toml that
-         // failed to save, or was skipped as unreadable, still names the proxy
-         // user the password was for.
-         if self.remember_profiles(cx)
-             && !self.store_unreadable
-             && orphaned_proxy_password
-             && !held_by_unavailable(id, &self.unavailable)
--            && let Err(message) = store::delete_proxy_password(id)
-         {
--            self.note(message, cx);
-+            saves.push(store::delete_proxy_password(id));
-         }
-+        self.note_keychain_failures(id, saves, cx);
-         // The name is the row's label.
-         self.rebuild_connections(cx);
- 
-@@ -2393,8 +2377,7 @@ impl Workspace {
-                 // Nothing new to place, so nothing to ask: the summary says
-                 // what was skipped and why.
-                 if fresh == 0 {
--                    let summary = workspace.add_imported(source, report, None, window, cx);
--                    return workspace.note(summary, cx);
-+                    return workspace.add_imported(source, report, None, window, cx);
-                 }
-                 // The question takes the reading line's place, as a summary
-                 // would.
-@@ -2417,27 +2400,27 @@ impl Workspace {
-         let Some(pending) = self.pending_import.take() else {
-             return;
-         };
--        let summary =
--            self.add_imported(pending.source, pending.report, pending.project, window, cx);
--        self.note(summary, cx);
-+        self.add_imported(pending.source, pending.report, pending.project, window, cx);
-     }
- 
--    /// Returns the summary line.
-+    /// Notes the summary line once the keychain has answered for every
-+    /// password, so it can name one that never reached it.
-     fn add_imported(
-         &mut self,
-         source: Source,
-         report: import::Report,
-         project: Option<String>,
-         window: &mut Window,
-         cx: &mut Context<Self>,
--    ) -> String {
-+    ) {
-         let had_none = self.profiles.is_empty();
-         let mut ids = Vec::new();
-         let mut added = import::Report {
-             skipped: report.skipped,
-             notes: report.notes,
-             ..import::Report::default()
-         };
-+        let mut saves = Vec::new();
-         for mut imported in report.imported {
-             if import::already_have(
-                 self.profiles.iter().map(|profile| &profile.config),
-@@ -2480,22 +2463,20 @@ impl Workspace {
-             );
-             if let Some(password) = password {
-                 let profile = &mut self.profiles[index];
--                if let Err(message) = store::set_password(&profile.id, &password)
--                    && !added.notes.contains(&message)
--                {
--                    added.
-```
-
-**File**: `src/workspace/stable_import.rs` (modified, +29/-20)
-```diff
-@@ -109,7 +109,9 @@ impl Workspace {
- 
-     /// For the import this launch put in place, once its window is up: on
-     /// macOS each password can raise a Keychain prompt, which then has the
--    /// app behind it. Off this thread, as each read can wait on one.
-+    /// app behind it. On the keychain worker, as each read can wait on one,
-+    /// and queued from here, so a read asked for after this waits for what it
-+    /// copies.
-     ///
-     /// Then connects `then_connect`, the profile the launch held back from
-     /// connecting until its password was here, unless the user has taken it
-@@ -128,9 +130,7 @@ impl Workspace {
-                 .find(|profile| &profile.id == id)
-                 .map(|profile| profile.generation)
-         });
--        let failed = spawn_blocking(cx.background_executor(), move || {
--            copy_saved_passwords(secrets)
--        });
-+        let failed = copy_saved_passwords(secrets);
-         cx.spawn(async move |workspace, cx| {
-             let failed = failed.await;
-             _ = workspace.update(cx, |workspace, cx| {
-@@ -353,22 +353,31 @@ impl Workspace {
-     }
- }
- 
--/// The saved passwords the import brought, from stable's services
--/// into this build's. Returns the names of the connections one didn't come
--/// across for: every one, when the services can't even be named, which
--/// leaves them to try again at the next launch.
--fn copy_saved_passwords(secrets: SecretsClaim) -> Vec<String> {
--    match Services::stable().and_then(|stable| Ok((stable, Services::this_build()?))) {
--        Ok((stable, here)) => {
--            stable_import::copy_pending_secrets(secrets, &stable, &here, &SystemKeychain, &VAULTS)
--        }
--        Err(error) => {
-+/// The saved passwords the import brought, from stable's services into this
-+/// build's, queued on the keychain worker. Resolves to the names of the
-+/// connections one didn't come across for: every one, when the services
-+/// can't even be named, which leaves them to try again at the next launch.
-+fn copy_saved_passwords(secrets: SecretsClaim) -> impl Future<Output = Vec<String>> {
-+    let names: Vec<String> = secrets
-+        .connections
-+        .iter()
-+        .map(|connection| connection.name().to_string())
-+        .collect();
-+    let copied = store::queued(move || {
-+        let stable = Services::stable()?;
-+        let here = Services::this_build()?;
-+        Ok(stable_import::copy_pending_secrets(
-+            secrets,
-+            &stable,
-+            &here,
-+            &SystemKeychain,
-+            &VAULTS,
-+        ))
++        quit(workspace, cx);
 +    });
-+    async move {
-+        copied.await.unwrap_or_else(|error| {
-             tracing::warn!("saved passwords could not be imported: {error}");
--            secrets
--                .connections
--                .iter()
--                .map(|connection| connection.name().to_string())
--                .collect()
--        }
-+            names
-+        })
-     }
- }
++}
++
++#[gpui::test]
++fn a_batch_moving_on_leaves_an_earlier_result_in_json(cx: &mut TestAppContext) {
++    use crate::session::{Finished, Queue};
++
++    store::tests::with_home(|| {
++        let (workspace, cx) = launch_on_sqlite_holding(cx, "create table birds (name text);");
++        cx.executor().allow_parking();
++        run_in_front(&workspace, cx, "select 'wren' as bird");
++        // As `send_next_statement` leaves a reader parked on the first result:
++        // the queue's next statement runs into a spare grid, not that one.
++        let id = query_tab(&workspace, cx, |tab, _, _| tab.id);
++        workspace.update_in(cx, |workspace, window, cx| {
++            let session = &mut workspace.profile_mut().unwrap().session;
++            let tab = session.query_tab_mut(id).unwrap();
++            let first = tab.results.clone();
++            tab.queue = Some(Queue {
++                sql: "select 'wren' as bird; select 'tit' as bird".into(),
++                remaining: Vec::new(),
++                showing: 0,
++                done: vec![Finished {
++                    start: 0,
++                    sql: "select 'wren' as bird".into(),
++                    state: tab.query.clone(),
++                    grid: first,
++                }],
++                awaiting: true,
++                spare: Vec::new(),
++            });
++            tab.results = crate::result_grid::new_grid(window, cx);
++        });
++        settle(cx);
++        workspace.update_in(cx, |workspace, window, cx| {
++            workspace.show_json_results(true, window, cx)
++        });
++        settle(cx);
++        assert!(cx.debug_bounds("json-result-pane").is_some());
++
++        workspace.update(cx, |workspace, cx| {
++            workspace.execute_own("select 'tit' as bird".into(), Tab::Query(id), None, cx)
++        });
++        settle(cx);
++        assert!(cx.debug_bounds("json-result-pane").is_some());
++        quit(workspace, cx);
++    });
++}
++
++#[gpui::test]
++fn a_hidden_json_editor_does_not_keep_the_keyboard(cx: &mut TestAppContext) {
++    store::tests::with_home(|| {
++        let (workspace, cx) = launch_on_sqlite_holding(cx, "create table birds (name text);");
++        cx.executor().allow_parking();
++        run_in_front(&workspace, cx, "select 'wren' as bird");
++        click_selector(cx, "json-results");
++        let json = query_tab(&workspace, cx, |tab, _, _| {
++            tab.json_results.as_ref().unwrap().editor.clone()
++        });
++        cx.update(|window, cx| json.focus_handle(cx).focus(window, cx));
++        settle(cx);
++        // A result that lands before the next frame: no frame sees the run,
++        // only a finished result in Table with the JSON editor still focused.
++        let id = query_tab(&workspace, cx, |tab, _, _| tab.id);
++        workspace.update(cx, |workspace, cx| {
++            let session = &mut workspace.profile_mut().unwrap().session;
++            let tab = session.query_tab_mut(id).unwrap();
++            tab.json_results.as_mut().unwrap().visible = false;
++            cx.notify();
++        });
++        settle(cx);
++        assert!(cx.debug_bounds("json-result-pane").is_none());
++        cx.simulate_keystrokes("secondary-k e");
++        settle(cx);
++        assert!(sidebar_has_keyboard(&workspace, cx));
++        quit(workspace, cx);
++    });
++}
++
++#[gpui::test]
++fn a_chord_toggles_between_table_and_json(cx: &mut TestAppContext) {
++    store::tests::with_home(|| {
++        let (workspace, cx) = launch_on_sqlite_holding(cx, "create table birds (name text);");
++        cx.executor().allow_parking();
++        cx.simulate
+```
+
+**File**: `src/workspace/mod.rs` (modified, +11/-3)
+```diff
+@@ -1883,9 +1883,16 @@ impl Render for Workspace {
+             if form_open {
+                 return None;
+             }
+-            // A run can remove the switch from either Table or JSON.
+-            let json_unmounted = profile.session.json_focus.contains_focused(window, cx)
+-                && !profile.session.offers_json_results(cx);
++            // A run can remove the switch from either Table or JSON, and
++            // a new result hides the JSON editor even where it lands before
++            // a frame could see the switch go.
++            let session = &profile.session;
++            let json_unmounted = (session.json_focus.contains_focused(window, cx)
++                && !session.offers_json_results(cx))
++                || (session
++                    .json_results()
++                    .is_some_and(|json| json.editor.focus_handle(cx).contains_focused(window, cx))
++                    && !session.shows_json_results(cx));
+             if !profile.session.editor_needs_focus && !json_unmounted {
+                 return None;
+             }
+@@ -3003,6 +3010,7 @@ impl Render for Workspace {
+                     .on_action(cx.listener(Self::go_to_column))
+                     .on_action(cx.listener(Self::toggle_results))
+                     .on_action(cx.listener(Self::toggle_row_panel))
++                    .on_action(cx.listener(Self::toggle_json_results))
+                     .on_action(cx.listener(Self::toggle_row_edit))
+                     .on_action(cx.listener(Self::toggle_structure))
+                     .on_action(cx.listener(Self::toggle_results_focus))
 ```
 
 ---
 
-### Incident Patch 3: `0c714e48` (2026-11-27)
-**Commit Message**: fix(grid): preserve horizontal scroll when sorting streamed rows (#339)
+### Incident Patch 2: `0754ceb0` (2026-12-13)
+**Commit Message**: fix(db): say which row holds text that is not UTF-8 (#383)
 
-## Summary
+Fixes #382.
 
-Sorting a wide table in Data view keeps the same columns visible when
-rows arrive in batches. The grid restores the horizontal scroll position
-when the first result set has the same columns in the same order. Later
-batches keep the current position if the user scrolls while rows are
-loading.
+## What changed and why
 
-Fixes #338.
+A TEXT value that is not valid UTF-8 failed the read with an error
+naming only its column. On SQLite this is common, since SQLite stores
+whatever bytes it was handed (a Windows-1252 accented letter, say), and
+finding the row meant bisecting the table by hand.
 
-## Verification
+`non_utf8_error` now also names the row, counted from 1 among the rows
+the statement returned:
 
-- `cargo fmt --check` and `cargo clippy --locked --all-targets -- -D
-warnings` passed.
-- `cargo test --locked` passed with 2,972 tests and 608 ignored,
-including the new regression test among the passing tests.
-- On macOS with PostgreSQL 16.16, I scrolled a 36-column table to
-`metric_13` and clicked its header to sort ascending. In 0.8.0 the grid
-jumped back to `id`. With the fix, `metric_13` stayed visible while rows
-streamed in and after all 1,000 rows loaded.
-- The full database-backed `live_*` suite was outside this verification.
+> The value in column note, row 2 of the rows this statement returned,
+is not valid UTF-8 text and cannot be displayed.
 
-## Screenshots
+The error is shared, so SQLite, MySQL and Postgres all gain the row.
 
-Before the fix, the grid returns to the leftmost columns after sorting.
-<img width="1600" height="1118" alt="Data view showing id at the left
-edge after sorting by metric_13"
-src="https://github.com/user-attachments/assets/879c400a-93
+## Considered and dropped
 
-**File**: `src/workspace/queries.rs` (modified, +51/-2)
+Showing the bytes as U+FFFD (as DBeaver does) was tried first. Review
+found it leaked into Export, Copy As and Copy DDL, which would quietly
+write U+FFFD over the stored bytes, so the value is still refused.
+
+The row is counted per statement, so on page 3 of a preview it counts
+from that page's first row. The wording says so instead of passing the
+page offset through the shared run path.
+
+## Testing
+
+- `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`
+- `cargo test`: 3491 passed, 0 failed; new
+`text_that_is
+
+**File**: `src/db/mod.rs` (modified, +6/-2)
 ```diff
-@@ -2751,7 +2751,8 @@ impl Workspace {
-         let feed = (!keep_rows && !kept && streams && explaining.is_none()).then(Feed::default);
-         if let Some(feed) = feed.clone() {
-             let (id, results, lane) = (id.clone(), results.clone(), lane.clone());
--            let (names, widths, column_view) = (shown.0.clone(), shown.1.clone(), shown.4.clone());
-+            let (names, widths, horizontal, column_view) =
-+                (shown.0.clone(), shown.1.clone(), shown.3, shown.4.clone());
-             cx.spawn(async move |workspace, cx| {
-                 loop {
-                     cx.background_executor()
-@@ -2769,7 +2770,7 @@ impl Workspace {
-                         // draw, not the grid's. Only when something arrived:
-                         // the clock has a tick of its own.
-                         let began = results.read(cx).delegate().streamed_set();
--                        if running && pour(&feed, &results, mode, engine, (&names, &widths, &column_view), cx) {
-+                        if running && pour(&feed, &results, mode, engine, (&names, &widths, &column_view), horizontal, cx) {
-                             // The first arrival reveals the stream; a later
-                             // explicit hide lasts until the run completes.
-                             if began.is_none()
-@@ -3523,6 +3524,7 @@ impl Workspace {
-                                         mode,
-                                         engine,
-                                         (names, widths, column_view),
-+                                        shown.3,
-                                         cx,
-                                     );
-                                     let (mut rows, streamed_columns) =
-@@ -4571,6 +4573,7 @@ fn pour(
-     mode: Mode,
-     engine: Engine,
-     (names, widths, column_view): (&[String], &[ColumnWidth], &ColumnView),
-+    horizontal: gpui::Point<gpui::Pixels>,
-     cx: &mut App,
- ) -> bool {
-     let fed = feed.take();
-@@ -4597,6 +4600,10 @@ fn pour(
-                 .with_column_view(&column_view)
-                 .streaming(fed.set);
-             table.refresh(cx);
-+            // Later batches keep any scroll the user has made while fetching.
-+            if fed.set == 1 && table.delegate().layout().0 == names {
-+                table.horizontal_scroll_handle.set_offset(horizontal);
-+            }
-         } else if table.delegate().result().columns != fed.columns {
-             table.delegate_mut().set_column_types(fed.columns);
-             typed = true;
-@@ -5005,6 +5012,48 @@ pub(super) fn answered(
- mod tests {
-     use super::*;
+@@ -5413,14 +5413,18 @@ pub(super) fn unexpected_catalog_value(label: &str, value: &str) -> DbError {
+     plain_error(format!("Catalog query returned unknown {label} {value}."))
+ }
  
-+    #[gpui::test]
-+    fn the_first_streamed_set_restores_horizontal_scroll(cx: &mut gpui::TestAppContext) {
-+        cx.add_empty_window().update(|window, cx| {
-+            let results = cx.new(|cx| TableState::new(ResultGrid::empty(), window, cx));
-+            let names = ["metric".to_owned()];
-+            let column_view = ColumnView::default();
-+            let layout = (&names[..], &[][..], &column_view);
-+            let previous = gpui::point(gpui::px(-240.), gpui::px(0.));
-+            let scrolled = gpui::point(gpui::px(-120.), gpui::px(0.));
-+            let feed = Feed::default();
-+            let column = db::Column {
-+                name: names[0].clone(),
-+                data_type: None,
-+            };
-+            let pour_batch = |cx: &mut App| {
-+                pour(
-+                    &feed,
-+                    &results,
-+                    Mode::ReadOnly,
-+                    Engine::Postgres,
-+                    layout,
-+                    previous,
-+                    cx,
-+                );
-+            };
-+            feed.begin(vec![column.clone()]);
-+
-+            pour_batch(cx);
-+            let handle = results.read(cx).horizontal_scroll_handle.clone();
-+            assert_eq!(handle.offset(), previous);
-+
-+            handle.set_offset(scrolled);
-+            feed.push(Row::new([Some("1")]).unwrap());
-+            pour_batch(cx);
-+            assert_eq!(handle.offset(), scrolled);
-+
-+            feed.begin(vec![column]);
-+            pour_batch(cx);
-+            assert_eq!(handle.offset(), scrolled);
-+        });
+-pub(super) fn non_utf8_error(columns: &[Column], index: usize) -> DbError {
++/// `row` counts from 1 in the order the rows arrived, kept or not: a table's
++/// value is found again with the same statement, which a rowid would not be
++/// for a view or a join.
++pub(super) fn non_utf8_error(columns: &[Column], index: usize, row: usize) -> DbError {
+     let column = columns
+         .get(index)
+         .map(|column| format!("column {}", column.name))
+         .unwrap_or_else(|| format!("column {index}"));
+ 
+     plain_error(format!(
+-        "A value in {column} is not valid UTF-8 text and cannot be displayed."
++        "The value in {column}, row {row} of the rows this statement returned, is not \
++         valid UTF-8 text and cannot be displayed."
+     ))
+ }
+ 
+```
+
+**File**: `src/db/mysql.rs` (modified, +3/-2)
+```diff
+@@ -1485,7 +1485,7 @@ impl Connection {
+                     }
+                     for (index, column) in described.iter().enumerate() {
+                         let value = row.as_ref(index).unwrap_or(&Value::NULL);
+-                        let cell = render(value, column.binary, &columns, index)?;
++                        let cell = render(value, column.binary, &columns, index, returned)?;
+                         builder.push(cell.as_deref());
+                     }
+                     let cells = builder.finish()?;
+@@ -2014,6 +2014,7 @@ fn render<'a>(
+     binary: bool,
+     columns: &[Column],
+     index: usize,
++    row: usize,
+ ) -> Result<Option<Cow<'a, str>>, DbError> {
+     Ok(match value {
+         Value::NULL => None,
+@@ -2026,7 +2027,7 @@ fn render<'a>(
+             // stored can return bytes that are not text at all. Postgres raises
+             // the same error for the same reason, naming the column.
+             std::str::from_utf8(bytes)
+-                .map_err(|_| non_utf8_error(columns, index))?
++                .map_err(|_| non_utf8_error(columns, index, row))?
+                 .into(),
+         ),
+         // Unreachable through the text protocol, which sends everything as
+```
+
+**File**: `src/db/postgres.rs` (modified, +3/-3)
+```diff
+@@ -3152,9 +3152,9 @@ impl<'a> Assembly<'a> {
+                         _ => None,
+                     };
+                     for index in 0..row.len() {
+-                        let cell = row
+-                            .try_get(index)
+-                            .map_err(|_| non_utf8_error(&self.result.columns, index))?;
++                        let cell = row.try_get(index).map_err(|_| {
++                            non_utf8_error(&self.result.columns, index, self.returned)
++                        })?;
+                         self.result.bytes += cell.map_or(0, str::len);
+                         let wkt = cell
+                             .filter(|_| {
+```
+
+**File**: `src/db/sqlite.rs` (modified, +22/-3)
+```diff
+@@ -1619,17 +1619,18 @@ fn render<'a>(
+     value: ValueRef<'a>,
+     columns: &[Column],
+     index: usize,
++    row: usize,
+ ) -> Result<Option<Cow<'a, str>>, DbError> {
+     Ok(match value {
+         ValueRef::Null => None,
+         ValueRef::Integer(integer) => Some(integer.to_string().into()),
+         ValueRef::Real(real) => Some(render_real(real).into()),
+         // A database whose text was written as something other than UTF-8 can
+         // return bytes that are not text at all. Postgres raises the same error
+-        // for the same reason, naming the column rather than the row.
++        // for the same reason, naming the column.
+         ValueRef::Text(bytes) => Some(
+             std::str::from_utf8(bytes)
+-                .map_err(|_| non_utf8_error(columns, index))?
++                .map_err(|_| non_utf8_error(columns, index, row))?
+                 .into(),
+         ),
+         // SQLite's own literal syntax for a blob, rather than bare hex, so a
+@@ -1814,7 +1815,7 @@ fn ran(
+                             _ => {}
+                         }
+                     }
+-                    let cell = render(value, &columns, index)?;
++                    let cell = render(value, &columns, index, returned)?;
+                     builder.push(cell.as_deref());
+                 }
+                 let cells = builder.finish()?;
+@@ -3370,6 +3371,24 @@ CREATE TRIGGER accounts_touch AFTER INSERT ON Accounts BEGIN SELECT 1; END;"
+         assert!(text.edit.is_some(), "the text row is still edited");
+     }
+ 
++    /// SQLite stores text in whatever encoding it was handed, and the error
++    /// says which row holds the value that is not UTF-8, so it can be found.
++    #[test]
++    fn text_that_is_not_utf8_names_its_row() {
++        let connection = memory(
++            "create table notes (id integer primary key, note text);
++             insert into notes values (1, 'fine'), (2, CAST(x'636166E8' AS TEXT));",
++        );
++        let error = connection
++            .query("SELECT id, note FROM notes ORDER BY id", Fetch::default())
++            .expect_err("bytes that are not UTF-8");
++        assert_eq!(
++            error.message,
++            "The value in column note, row 2 of the rows this statement returned, is not \
++             valid UTF-8 text and cannot be displayed."
++        );
 +    }
 +
-     fn verification() -> Verification {
-         let step = |kind| db::VerifiedStep {
-             sql: String::new(),
+     /// An infinite REAL renders as `inf`, which is also a text a REAL column
+     /// can hold: the predicate spelled from it would name the text row, so a
+     /// result holding one is not edited by value.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #389** (2026-12-13): test(grid): isolate MongoDB result tests from PostgreSQL environment variables (@juhwanHeo)
+- **PR #384** (2026-12-13): fix(grid): open each new result as a table, and toggle Table / JSON from the keyboard (@ShayanAbbas1)
+- **PR #383** (2026-12-13): fix(db): say which row holds text that is not UTF-8 (@ShayanAbbas1)
+- **PR #378** (2026-12-13): feat(connections): open a SQLite or DuckDB file from the desktop (@thatguy7)
 - **PR #372** (2026-12-11): feat(help): About dialog and Check for Updates (@ShayanAbbas1)
 - **PR #371** (2026-12-10): fix(keychain): save and delete connection secrets off the main thread (@ShayanAbbas1)
-- **PR #370** (2026-12-10): fix(release): start on Windows machines with a pre-14.40 C++ runtime (@ShayanAbbas1)
-- **PR #367** (2026-12-08): feat(explorer): total size on category headers and counts beside the name (@ShayanAbbas1)
-- **PR #366** (2026-12-08): fix(mysql): open Structure on MySQL before 5.7.6 (@ShayanAbbas1)
-- **PR #362** (closed): refactor(ssm): move SSM forwarding into the ssm-tunnel crate (@enkhjile)
 
 ---
 
@@ -3626,34 +3351,21 @@ src="https://github.com/user-attachments/assets/879c400a-93
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release): start on Windows machines with a pre-14.40 C++ runtime
+## X. grid): open each new result as a table, and toggle Table / JSON from the keyboar
 
 **RULE**:
-When implementing operations in `.cargo/config.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/actions.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fcb91ac1`: release): start on Windows machines with a pre-14.40 C++ runtime. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `02e27df7`: grid): open each new result as a table, and toggle Table / JSON from the keyboard. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.cargo/config.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/actions.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Bundled DuckDB is the only C++ in the build, and it links the system's
-# MSVCP140.dll. MSVC's STL from Visual Studio 17.10 on makes `std::mutex`'s
-# constructor constexpr, and a runtime older than 14.40 (still common in
-# System32) faults on the first lock of a mutex built that way, so the app
-# dies at launch (#368). Microsoft's escape hatch keeps the old constructor,
-# which every 14.x runtime handles. Needed for as long as the installer
-# relies on whatever runtime the machine already has.
-#
-# The hyphenated spelling, because `cc` joins it with the underscored one,
-# `TARGET_CXXFLAGS` and `CXXFLAGS`: a builder's own flags in any of those add
-# to the define instead of displacing it, as an `[env]` entry would.
-[env]
-"CXXFLAGS_x86_64-pc-windows-msvc" = "/D_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR"
-"CXXFLAGS_aarch64-pc-windows-msvc" = "/D_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR"
+        ToggleJsonResults,
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3663,7 +3375,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fcb91ac1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `02e27df7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

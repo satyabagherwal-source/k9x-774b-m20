@@ -18833,3 +18833,6 @@
 | `CYCLE-20261214-V8QQ` | `2026-12-14T07:44:07.682Z` | `pamburus/hl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13930` | Yes (`bf5ebe37...`) |
 | `CYCLE-20261214-VCSR` | `2026-12-14T07:44:12.939Z` | `NativeScript/NativeScript` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13931` | Yes (`d192bb65...`) |
 | `CYCLE-20261214-VIZ6` | `2026-12-14T07:44:20.946Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13932` | Yes (`7ec073f4...`) |
+| `CYCLE-20261214-CBRF` | `2026-12-14T07:57:24.747Z` | `LoyalAI/Underdog-Saluki-27B-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-saluki-27b-1.0-learnings.md` | Yes (`b6a87765...`) |
+| `CYCLE-20261214-CJZW` | `2026-12-14T07:57:35.420Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13933` | Yes (`d976fc34...`) |
+| `CYCLE-20261214-CMK6` | `2026-12-14T07:57:38.742Z` | `ShayanAbbas1/dbdelve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13934` | Yes (`62ca7565...`) |

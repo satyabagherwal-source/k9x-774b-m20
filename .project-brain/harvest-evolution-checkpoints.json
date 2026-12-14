@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T07:44:33.015Z",
+  "last_updated": "2026-12-14T07:57:48.445Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-14T05:27:09.855Z",
@@ -358,7 +358,7 @@
       "staged_for_review": 1
     },
     "gardener-gardener-learnings.md": {
-      "processed_at": "2026-12-12T12:50:50.736Z",
+      "processed_at": "2026-12-14T07:57:44.173Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2733,7 +2733,7 @@
       "staged_for_review": 0
     },
     "hf-conwayresearch-underdog-saluki-27b-1.0-learnings.md": {
-      "processed_at": "2026-12-12T13:03:27.892Z",
+      "processed_at": "2026-12-14T07:57:43.181Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4788,7 +4788,7 @@
       "staged_for_review": 0
     },
     "shayanabbas1-dbdelve-learnings.md": {
-      "processed_at": "2026-12-12T18:40:23.974Z",
+      "processed_at": "2026-12-14T07:57:46.835Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4863,7 +4863,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10689,
+  "total_dossiers_evaluated": 10692,
   "total_canonical_promoted": 949,
-  "total_staged_for_review": 7913
+  "total_staged_for_review": 7915
 }

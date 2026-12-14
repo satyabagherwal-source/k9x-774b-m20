@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T07:44:32.322Z",
-  "total_records": 4042,
+  "last_updated": "2026-12-14T07:57:47.755Z",
+  "total_records": 4044,
   "domains": {
     "A": {
       "total": 40,
@@ -3373,7 +3373,7 @@
       ]
     },
     "I": {
-      "total": 241,
+      "total": 243,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3615,7 +3615,9 @@
         "DOM-I-86D10784",
         "domain_intelligence-content-information-intelligence-helixdb-helix-db-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-core-in",
-        "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-learnin"
+        "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-learnin",
+        "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-core-invariants",
+        "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants"
       ]
     },
     "J": {
@@ -13631,8 +13633,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "a9217a0e861fd480fa0344bdba2868418c41685734ec05461a4e54b6e9756b8d",
-      "created_at": "2026-12-12T12:50:39.636Z"
+      "content_hash": "caf065b625fc42cdb17114141e09a38352046fdd7e8ef9bd0a77d6c1ef50a18c",
+      "created_at": "2026-12-14T07:57:36.327Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -13726,8 +13728,8 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-learnings-deployment-operations-intelligence-gardener-gardener.md",
       "repository": "gardener-gardener-learnings",
-      "content_hash": "fe83046377ea580609e6337433c5a2467869d82a4b42e7fded46baf583ccffa5",
-      "created_at": "2026-12-12T12:50:52.893Z"
+      "content_hash": "75878393549d9fdce65a7b523874ca4f50c674a2e83cd4ca828ff5aa9d2f115e",
+      "created_at": "2026-12-14T07:57:46.080Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari",
@@ -19683,8 +19685,8 @@
       "title": "Research & Knowledge Intelligence: hf-conwayresearch-underdog-saluki-27b-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-saluki-27b-1-0-learnings-research-knowledge-intellige.md",
       "repository": "hf-conwayresearch-underdog-saluki-27b-1.0-learnings",
-      "content_hash": "9ceedc1a586ca0817a57b7edc27926522b7ca726a53dcf0366e7b944411e79b1",
-      "created_at": "2026-12-12T13:03:28.272Z"
+      "content_hash": "c18d1b18b7e749110c13abfc2076240553af45b17f5dc5f1686d2eb2550c8ae8",
+      "created_at": "2026-12-14T07:57:43.714Z"
     },
     "domain_intelligence-technical-construction-intelligence-zleap-ai-sag-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zleap-ai-sag-learnings-core-invariants",
@@ -48580,8 +48582,8 @@
       "title": "Research & Knowledge Intelligence: LoyalAI/Underdog-Saluki-27B-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-saluki-27b-1-0-research-knowledge-intelligence-loyala.md",
       "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
-      "content_hash": "4dd9b2fca2e900cc7183b187e2cfaa13e836f95ba43c45dfcaf7386e555845a3",
-      "created_at": "2026-12-12T13:03:10.155Z"
+      "content_hash": "64ec490853b2e015cb7289dec4ae70cd39b82c851fc0ccfbb7191ed175f648d7",
+      "created_at": "2026-12-14T07:57:25.236Z"
     },
     "domain_intelligence-quality-verification-intelligence-kividbio-kividb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kividbio-kividb-core-invariants",
@@ -71615,6 +71617,24 @@
       "repository": "pamburus-hl-learnings",
       "content_hash": "351de6a70b38ded61b65b0f0a9a2e967b6b087848dc1625befdec96aa6f6745e",
       "created_at": "2026-12-14T07:44:27.725Z"
+    },
+    "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: ShayanAbbas1/dbdelve Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-content-information-intelligence-shayanabbas1-dbdelve-core-.md",
+      "repository": "ShayanAbbas1/dbdelve",
+      "content_hash": "2015ab4c0b7267d51ca92d58920c7cc9f65ed0505d5d93f66a3e3971bb60815e",
+      "created_at": "2026-12-14T07:57:39.640Z"
+    },
+    "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: shayanabbas1-dbdelve-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-learnings-content-information-intelligence-shayanabbas1-dbd.md",
+      "repository": "shayanabbas1-dbdelve-learnings",
+      "content_hash": "f66a74386b5fbabdbcc84fc8fff201937bd66ea2669ac2aee2cf09afe0288c0c",
+      "created_at": "2026-12-14T07:57:47.755Z"
     }
   }
 }

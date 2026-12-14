@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T07:44:25.134Z",
-    "lastVerified": "2026-12-14T07:44:25.134Z",
+    "lastChecked": "2026-12-14T07:57:42.921Z",
+    "lastVerified": "2026-12-14T07:57:42.921Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -170,9 +170,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-14T07:09:30.914Z",
+    "lastChecked": "2026-12-14T07:57:36.191Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-14T07:09:30.914Z"
+    "lastVerified": "2026-12-14T07:57:36.191Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -225,9 +225,9 @@
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "lastChecked": "2026-12-14T02:13:59.672Z",
+    "lastChecked": "2026-12-14T07:57:30.968Z",
     "revisionIdentifier": "4545eb14",
-    "lastVerified": "2026-12-14T02:13:59.672Z"
+    "lastVerified": "2026-12-14T07:57:30.968Z"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -616,11 +616,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "gardener-gardener": {
-    "name": "gardener",
+    "name": "gardener/gardener",
     "officialUrl": "https://github.com/gardener/gardener",
-    "lastChecked": "2026-12-13T08:24:27.725Z",
-    "revisionIdentifier": "7e2d8880",
-    "lastVerified": "2026-12-13T08:24:27.725Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-14T07:57:33.302Z",
+    "lastVerified": "2026-12-14T07:57:33.302Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-gardener-gardener",
+    "contentHash": "d976fc342b68cddcafa2d4347dbbf499bdf230c12939420ca730a995beef7437",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "chrispybacon-dev-dockflare": {
     "name": "DockFlare",
@@ -6427,6 +6437,54 @@
     "contentHash": "7ec073f4bddb8c292ea350cebf207778f14f9d3869bdfce05e63fcef00a5b2a6",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "atanunq-viu": {
+    "name": "viu",
+    "officialUrl": "https://github.com/atanunq/viu",
+    "lastChecked": "2026-12-14T07:57:20.988Z",
+    "revisionIdentifier": "5733be5f",
+    "lastVerified": "2026-12-14T07:57:20.988Z"
+  },
+  "hf-conwayresearch-underdog-saluki-27b-1.0": {
+    "name": "LoyalAI/Underdog-Saluki-27B-1.0",
+    "officialUrl": "https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T07:57:23.642Z",
+    "lastVerified": "2026-12-14T07:57:23.642Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
+    "contentHash": "b6a8776505ed9740f96b36c9db89f2c536baf4ffa4dce436b441e8fec8994e61",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "linkwarden-linkwarden": {
+    "name": "linkwarden",
+    "officialUrl": "https://github.com/linkwarden/linkwarden",
+    "lastChecked": "2026-12-14T07:57:26.399Z",
+    "revisionIdentifier": "a244b74b",
+    "lastVerified": "2026-12-14T07:57:26.399Z"
+  },
+  "shayanabbas1-dbdelve": {
+    "name": "ShayanAbbas1/dbdelve",
+    "officialUrl": "https://github.com/ShayanAbbas1/dbdelve",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-14T07:57:36.634Z",
+    "lastVerified": "2026-12-14T07:57:36.634Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-shayanabbas1-dbdelve",
+    "contentHash": "62ca7565f9a9836445bcbbed6712c731b7060f0f507dfcde0b5d874864e9bac9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
