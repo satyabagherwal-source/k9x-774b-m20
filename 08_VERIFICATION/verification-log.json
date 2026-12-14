@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-VBY8",
-    "timestamp": "2026-12-12T10:56:48.704Z",
-    "repository": "unsloth/embeddinggemma-2-GGUF",
-    "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
-    "contentHash": "945cca6fd068fb44873196e991acaf57672fdbe7359a23a069bfc9f7ebebc3bf",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-VHNW",
-    "timestamp": "2026-12-12T10:56:56.108Z",
-    "repository": "joreilly/PeopleInSpace",
-    "learningId": "learn-github-joreilly-peopleinspace",
-    "contentHash": "bc4319b2ed1d21fc15093738f32daf61c9558bd82125a9ccfcdad6839a395c4f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-D324",
-    "timestamp": "2026-12-12T11:10:36.988Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "387c728feff6fca33f053c27dae30db9e5dc030148f6c1ddeaf171f308fd3bd3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-D5CT",
     "timestamp": "2026-12-12T11:10:39.965Z",
     "repository": "volcengine/OpenViking",
@@ -7490,6 +7445,51 @@
     "repository": "databendlabs/databend",
     "learningId": "learn-github-databendlabs-databend",
     "contentHash": "ec95336d64392967166921a1393311b14ea228c81892efe0374f371f55d63b4b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-7PHG",
+    "timestamp": "2026-12-14T17:13:41.572Z",
+    "repository": "tencent/Hy-Memory-30B-A3B",
+    "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b",
+    "contentHash": "04c31ab43b6329e7f5ddb2350d28e40e0484f0d41b8cbcc9b62bc330937eb291",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-7S69",
+    "timestamp": "2026-12-14T17:13:45.057Z",
+    "repository": "NeuralNomadsAI/CodeNomad",
+    "learningId": "learn-github-neuralnomadsai-codenomad",
+    "contentHash": "46812d497f4b1ba194cb89b1e1908b8ccea3d127612795f8e0c71a689b760411",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-822L",
+    "timestamp": "2026-12-14T17:13:57.885Z",
+    "repository": "paradedb/paradedb",
+    "learningId": "learn-github-paradedb-paradedb",
+    "contentHash": "a713c87040beb767bf61d0993183b7ebace5746588e4981826de3fd882248687",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

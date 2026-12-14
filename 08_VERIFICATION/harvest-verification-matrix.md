@@ -18945,3 +18945,6 @@
 | `CYCLE-20261214-EF8T` | `2026-12-14T16:50:55.277Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14018` | Yes (`cb845e5e...`) |
 | `CYCLE-20261214-EI07` | `2026-12-14T16:50:58.855Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14019` | Yes (`ec95336d...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T16:51:45.547Z` | `momenbasel-puremac` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E8DCE946` [Domain D] | Yes (`46e0d85e...`) |
+| `CYCLE-20261214-7PHG` | `2026-12-14T17:13:41.572Z` | `tencent/Hy-Memory-30B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy-memory-30b-a3b-learnings.md` | Yes (`04c31ab4...`) |
+| `CYCLE-20261214-7S69` | `2026-12-14T17:13:45.057Z` | `NeuralNomadsAI/CodeNomad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14020` | Yes (`46812d49...`) |
+| `CYCLE-20261214-822L` | `2026-12-14T17:13:57.885Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14021` | Yes (`a713c870...`) |

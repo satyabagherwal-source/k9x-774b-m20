@@ -1745,8 +1745,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Hy-Memory-30B-A3B",
     "sourceVersion": "hf-tencent-hy-memory-30b-a3b",
     "license": "Open-Source",
-    "contentHash": "58feb99be098cfe65e805b516bf21ef3c2787ed91b466741ff2ea190531a4052",
-    "lastHarvestedAt": "2026-12-12T19:26:44.400Z",
+    "contentHash": "04c31ab43b6329e7f5ddb2350d28e40e0484f0d41b8cbcc9b62bc330937eb291",
+    "lastHarvestedAt": "2026-12-14T17:13:41.577Z",
     "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b"
   },
   "addy0-com-free-open-technical-seo-crawler": {
@@ -7543,10 +7543,10 @@
     "repository": "paradedb/paradedb",
     "platform": "github",
     "sourceUrl": "https://github.com/paradedb/paradedb",
-    "sourceVersion": "59150485",
+    "sourceVersion": "f72a0cef",
     "license": "AGPL-3.0",
-    "contentHash": "41ee76ff4e679000b745b7ed37f668ba3dc11583f3dd99fa15303cb97afafb5d",
-    "lastHarvestedAt": "2026-12-12T19:02:49.154Z",
+    "contentHash": "a713c87040beb767bf61d0993183b7ebace5746588e4981826de3fd882248687",
+    "lastHarvestedAt": "2026-12-14T17:13:57.891Z",
     "learningId": "learn-github-paradedb-paradedb"
   },
   "imsnif-diskonaut": {
@@ -14203,10 +14203,10 @@
     "repository": "NeuralNomadsAI/CodeNomad",
     "platform": "github",
     "sourceUrl": "https://github.com/NeuralNomadsAI/CodeNomad",
-    "sourceVersion": "6ef5e1fb",
+    "sourceVersion": "44ec7422",
     "license": "MIT",
-    "contentHash": "2949c8af706ee5c876faa37b72320936f478db2eacd5baf7b0c478fa293661e5",
-    "lastHarvestedAt": "2026-12-12T20:33:58.337Z",
+    "contentHash": "46812d497f4b1ba194cb89b1e1908b8ccea3d127612795f8e0c71a689b760411",
+    "lastHarvestedAt": "2026-12-14T17:13:45.064Z",
     "learningId": "learn-github-neuralnomadsai-codenomad"
   },
   "hf-black-forest-labs-flung-8b": {

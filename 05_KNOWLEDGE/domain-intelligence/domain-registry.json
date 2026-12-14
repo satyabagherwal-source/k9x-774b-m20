@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T16:51:46.250Z",
+  "last_updated": "2026-12-14T17:14:04.887Z",
   "total_records": 4085,
   "domains": {
     "A": {
@@ -22181,8 +22181,8 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy-Memory-30B-A3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy-memory-30b-a3b-research-knowledge-intelligence-tencent-hy-memory-3.md",
       "repository": "tencent/Hy-Memory-30B-A3B",
-      "content_hash": "5ef20a6bb27d363b4a1ca7f19c87484694d786ec3d0f52a0a6329f9124dbb34f",
-      "created_at": "2026-12-12T19:26:44.773Z"
+      "content_hash": "227979991a60c4161f33167751db30e7683619e887c2ec35f18a58cfe146379d",
+      "created_at": "2026-12-14T17:13:41.923Z"
     },
     "DOM-H-8C16206C": {
       "record_id": "DOM-H-8C16206C",
@@ -22238,8 +22238,8 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy-memory-30b-a3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy-memory-30b-a3b-learnings-research-knowledge-intelligence-hf-tencen.md",
       "repository": "hf-tencent-hy-memory-30b-a3b-learnings",
-      "content_hash": "8d4bfb43eb3522a48242510349a479c629aa7ea884db7ceadddb2a08d52c7164",
-      "created_at": "2026-12-12T19:27:05.732Z"
+      "content_hash": "b6a68c2383f97cfd65aa2ad587831e9de2af07f8852f555c6c62a87b883591b6",
+      "created_at": "2026-12-14T17:14:03.512Z"
     },
     "domain_intelligence-architecture-intelligence-clementtsang-bottom-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clementtsang-bottom-core-invariants",
@@ -22901,8 +22901,8 @@
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "repository": "paradedb/paradedb",
-      "content_hash": "9b6e213193da836b525e7afc107e38bb11a717488a3145d7ae30f8baefde79f2",
-      "created_at": "2026-12-12T19:02:49.875Z"
+      "content_hash": "e35a2c6fb2e07b36bb093bb89db97304626967fde6993dc81284541f859e446e",
+      "created_at": "2026-12-14T17:13:58.499Z"
     },
     "DOM-D-53AB726C": {
       "record_id": "DOM-D-53AB726C",
@@ -26673,8 +26673,8 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-learnings-architecture-intelligence-paradedb-paradedb-learning.md",
       "repository": "paradedb-paradedb-learnings",
-      "content_hash": "5b85190335f849e43b28bd22dde5d1365d8155fbf0bc6f0298630b8a4742abcd",
-      "created_at": "2026-12-09T15:46:14.534Z"
+      "content_hash": "50fb9363e913134656cfd1759eda59ed737a8f95ac853d59cd98b77dc3aedbde",
+      "created_at": "2026-12-14T17:14:04.887Z"
     },
     "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants",
@@ -59111,8 +59111,8 @@
       "title": "Technical Construction Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-neuralnomadsai-codenomad-technical-construction-intelligence-neuralnomadsai-code.md",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "content_hash": "c2e24a72e173d9902ab53901602903082392ecaf572fe0c6a8a91447ecb896a5",
-      "created_at": "2026-12-12T20:33:59.000Z"
+      "content_hash": "cc33ee37da2cb494492fa410528a244b0a1711bcfe37d06e8209a0bc5c8a7ee7",
+      "created_at": "2026-12-14T17:13:45.750Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuralnomadsai-codenomad-learnings-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuralnomadsai-codenomad-learnings-core-inva",
@@ -59120,8 +59120,8 @@
       "title": "Technical Construction Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-neuralnomadsai-codenomad-learnings-technical-construction-intelligence-neuralnom.md",
       "repository": "neuralnomadsai-codenomad-learnings",
-      "content_hash": "e723a33e343eb1b8122bc60ac0b4831bedaa11ed59108983a62801caf5c372f7",
-      "created_at": "2026-12-12T20:34:07.754Z"
+      "content_hash": "eef40986dc0d6ef70ca512d3414b41268256853340e51d0a8f0c778266f371f0",
+      "created_at": "2026-12-14T17:14:02.645Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flung-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flung-8b-core-invariants",

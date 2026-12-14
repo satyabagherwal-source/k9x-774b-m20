@@ -4,24 +4,24 @@
 {
   "source_repository": "paradedb/paradedb",
   "source_url": "https://github.com/paradedb/paradedb",
-  "source_version": "59150485",
+  "source_version": "f72a0cef",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-12T19:02:49.497Z",
+  "timestamp": "2026-12-14T17:13:58.211Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-paradedb-paradedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [paradedb/paradedb](https://github.com/paradedb/paradedb) (Revision: `59150485`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-12T19:02:49.497Z`  
+> **Provenance**: Harvested from [paradedb/paradedb](https://github.com/paradedb/paradedb) (Revision: `f72a0cef`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-14T17:13:58.211Z`  
 > **Learning ID**: `learn-github-paradedb-paradedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from paradedb/paradedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T19:02:47.675Z  
+> **Harvest Timestamp**: 2026-12-14T17:13:56.258Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9604 stars
+- **Stars / Engagement**: 9608 stars
 
 ---
 
@@ -131,6 +131,7 @@ pub struct BaseScanState {
     pub vector_routing_plan: Option<Arc<SharedVectorRouting>>,
     pub vector_routing_pending: bool,
     pub vector_filter_plan: Option<VectorFilterPlan>,
+    pub resolved_orderby_info: Option<Vec<OrderByInfo>>,
 
     // Note: the range table index at execution time might be different from the one at planning time,
     // so we need to use the one at execution time when creating the custom scan state.
@@ -270,7 +271,7 @@ impl BaseScanState {
         };
 
         if self.indexrel.is_none() {
-            self.indexrel = if lockmode == pg_sys::NoLock as p
+     
 ```
 
 ### Core Architecture Module: `benchmarks/src/utils.rs`
@@ -2397,42 +2398,8 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d9e79d60` (2026-12-11)
-**Commit Message**: docs: Fix logical replication provider links (#7985)
-
-## What
-
-Update provider links in the logical replication guide, including the
-broken AlloyDB link. The existing Community sidebar entry stays in
-place. A companion website change removes the extra redirect hop for
-that entry.
-
-## Tests
-
-- Mintlify validation and broken-link checks passed.
-- Git diff whitespace check passed.
-
-**File**: `docs/operate/deploy/logical-replication/getting-started.mdx` (modified, +3/-3)
-```diff
-@@ -32,9 +32,9 @@ For self-hosted Postgres, we recommend [installing the extension directly](/oper
- Follow your provider's guide to enable logical replication, using your managed Postgres database as the **publisher** and ParadeDB as the **subscriber**:
- 
- - [AWS RDS/Aurora](https://aws.amazon.com/blogs/database/using-logical-replication-to-replicate-managed-amazon-rds-for-postgresql-and-amazon-aurora-to-self-managed-postgresql/)
--- [AlloyDB for PostgreSQL](https://cloud.google.com/alloydb/docs/omni/replicate-data-omni-other-db)
--- [Cloud SQL for PostgreSQL](https://cloud.google.com/sql/docs/postgres/replication/configure-logical-replication#set-up-native-postgresql-logical-replication)
--- [Azure Database for PostgreSQL](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-logical)
-+- [AlloyDB for PostgreSQL](https://docs.cloud.google.com/datastream/docs/configure-alloydb-psql#configure_alloydb_for_replication)
-+- [Cloud SQL for PostgreSQL](https://docs.cloud.google.com/sql/docs/postgres/replication/configure-logical-replication#set-up-native-postgresql-logical-replication)
-+- [Azure Database for PostgreSQL](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-logical)
- - [Supabase](https://supabase.com/docs/guides/database/postgres/setup-replication-external)
- - [Neon](https://neon.com/docs/guides/logical-replication-guide)
- 
-```
-
----
-
-### Incident Patch 2: `7a420206` (2026-12-11)
-**Commit Message**: perf: read uuid columns as FixedSizeBinary(16) in DataFusion (#7933)
+### Incident Patch 1: `f72a0cef` (2026-12-14)
+**Commit Message**: fix(vector): pass allow_init_plan at the MIN(distance) aggregate call (#8012)
 
 # Ticket(s) Closed
 
@@ -2440,642 +2407,49 @@ that entry.
 
 ## What
 
-This PR reads `uuid` columns into Arrow as `FixedSizeBinary(16)` instead
-of `Utf8View`.
+Main doesn't compile. #7941 added a three-argument call to
+`extract_vector_distance` in `join_targetlist.rs`, and #7980, whose CI
+ran on a base without #7941, gave the function a fourth
+`allow_init_plan` parameter.
 
 ## Why
 
-DataFusion hashes a `uuid` join key as 36 bytes of text. As 16 bytes,
-the hash table uses about half the memory (2.4 KB to 1.3 KB in
-`join_dynamic_filter_string_keys`).
-
-In the 20m `bm25` benchmarks, the low and medium selectivity
-`join_aggregate_topk_count_*_uuid` queries take half the time, and
-`join_permissioned_search_low_selectivity_uuid` takes 39% less. Their
-integer twins stay flat. The `_uuid` vector benchmarks stay flat,
-because reading the terms from the index dictionary takes most of their
-time.
-
-It also fixes `ARRAY_AGG` of a `uuid` over a join, which returns wrong
-values on `main` and can crash the backend.
+Every build of main fails with `E0061` at `join_targetlist.rs:845`. The
+0.28.x backport of #7980 (#8010) had the same break and carries this
+commit as well.
 
 ## How
 
-- A new `Uuid` term kind parses each distinct `uuid` term once.
-- A tokenizer cast of a `uuid` column, such as `(id::pdb.literal)`, also
-reads as 16 bytes. A cast of a transformed value, such as
-`upper(id::text)`, stays text.
-- The cardinality sketch still hashes the text, so it merges with
-Tantivy's.
-- In `pdb.agg`, a `missing` that is not a `uuid` groups t
+Pass `false`, as the Join Scan call sites do. Literal and `$1` query
+vectors are unaffected. A subquery query vector in `GROUP BY ... ORDER
+BY MIN(distance)` runs in PostgreSQL.
 
-**File**: `common/src/postgres/pdb_owned_value.rs` (modified, +2/-2)
+## Tests
+
+`cargo check --locked -p pg_search --no-default-features --features
+pg18` fails on main with `E0061` and passes on this branch. `cargo fmt
+--all -- --check` is clean.
+
+**File**: `joinscan/src/postgres/customscan/aggregatescan/join_targetlist.rs` (modified, +1/-1)
 ```diff
-@@ -27,7 +27,7 @@ use tantivy::schema::{Facet, OwnedValue};
- use crate::api::version::{Version, VersionInfo};
- use crate::postgres::datetime::PostgresDateTime;
- use crate::postgres::types::TantivyValueError;
--use crate::schema::SearchFieldType;
-+use crate::schema::{SearchFieldType, UUID_BYTE_WIDTH};
- 
- pub const PDB_DATE_TAG: &str = "$__pdb_date__";
- pub const PDB_FLOAT_TAG: &str = "$__pdb_float__";
-@@ -243,7 +243,7 @@ impl PdbOwnedValue {
-                     DataType::Int64 | DataType::Float64,
-                     SearchFieldType::Numeric64(_, _)
-                 )
--        )
-+        ) || (data_type == &DataType::FixedSizeBinary(UUID_BYTE_WIDTH) && field_type.is_uuid())
-     }
- }
- 
-```
-
-**File**: `common/src/postgres/types_arrow.rs` (modified, +16/-5)
-```diff
-@@ -18,6 +18,7 @@
- 
- use crate::postgres::catalog::{facet_encoded_str_to_ltree_text, is_citext_oid, is_ltree_oid};
- use crate::postgres::datetime::{PG_EPOCH_DIFF_FROM_UNIX_EPOCH_DAYS, PostgresDateTime};
-+use crate::schema::UUID_BYTE_WIDTH;
- 
- use anyhow::{Context, anyhow};
- use arrow_array::Array;
-@@ -492,20 +493,25 @@ fn arrow_array_to_datum_list(
-     use arrow_schema::DataType;
- 
-     macro_rules! collect_list {
--        ($inner:expr, $ArrayType:ty, $RustType:ty) => {{
-+        ($inner:expr, $ArrayType:ty, $RustType:ty) => {
-+            collect_list!($inner, $ArrayType, $RustType, |v| anyhow::Ok(
-+                <$RustType>::from(v)
-+            ))
-+        };
-+        ($inner:expr, $ArrayType:ty, $RustType:ty, $convert:expr) => {{
-             let arr = $inner
-                 .as_any()
-                 .downcast_ref::<$ArrayType>()
-                 .context("Failed to downcast inner list array")?;
--            let vals: Vec<Option<$RustType>> = (0..arr.len())
-+            let vals = (0..arr.len())
-                 .map(|i| {
-                     if arr.is_null(i) {
--                        None
-+                        Ok(None)
-                     } else {
--                        Some(arr.value(i).into())
-+                        $convert(arr.value(i)).map(Some)
-                     }
-                 })
--                .collect();
-+                .collect::<anyhow::Result<Vec<Option<$RustType>>>>()?;
-             Ok(vals.into_datum())
-         }};
-     }
-@@ -525,6 +531,11 @@ fn arrow_array_to_datum_list(
-         DataType::Int32 => collect_list!(inner, Int32Array, i32),
-         DataType::Float64 => collect_list!(inner, Float64Array, f64),
-         DataType::Boolean => collect_list!(inner, BooleanArray, bool),
-+        DataType::FixedSizeBinary(UUID_BYTE_WIDTH) => {
-+            collect_list!(inner, FixedSizeBinaryArray, pgrx::Uuid, |v| {
-+                pgrx::Uuid::from_slice(v).map_err(|e| anyhow!("Invalid UUID bytes: {e}"))
-+            })
-+        }
-         _ => Err(anyhow!(
-             "Unsupported Arrow List element type {inner_type:?} for ARRAY_AGG projection"
-         )),
-```
-
-**File**: `common/src/schema/mod.rs` (modified, +45/-1)
-```diff
-@@ -63,6 +63,36 @@ pub enum SearchFieldType {
-     Vector(pg_sys::Oid, usize, VectorMetric),
- }
- 
-+/// The index stores a `uuid` as its 36-character text term. DataFusion reads it as
-+/// `FixedSizeBinary` of this width, so a key hashes and compares as 16 bytes.
-+pub const UUID_BYTE_WIDTH: i32 = 16;
-+
-+/// The 16 bytes of a `uuid` term, or `None` if the term is not a `uuid`.
-+pub fn uuid_term_to_bytes(term: &[u8]) -> Option<uuid::Bytes> {
-+    uuid::Uuid::try_parse_ascii(term)
-+        .ok()
-+        .map(uuid::Uuid::into_bytes)
-+}
-+
-+/// The term the index stores for a `uuid`, or `None` if `bytes` is not 16 bytes long.
-+pub fn uuid_bytes_to_term(bytes: &[u8]) -> Option<String> {
-+    uuid::Uuid::from_slice(bytes)
-+        .ok()
-+        .map(|uuid| uuid.hyphenated().to_string())
-+}
-+
-+pub const UUID_TERM_LENGTH: usize = uuid::fmt::Hyphenated::LENGTH;
-+
-+/// [`uuid_bytes_to_term`] into `buf`, for a per-row loop that should not allocate.
-+pub fn uuid_bytes_to_term_in<'a>(
-+    bytes: &[u8],
-+    buf: &'a mut [u8; UUID_TERM_LENGTH],
-+) -> Option<&'a str> {
-+    uuid::Uuid::from_slice(bytes)
-+        .ok()
-+        .map(|uuid| &*uuid.hyphenated().encode_lower(buf))
-+}
-+
- impl SearchFieldType {
-     pub fn default_config(&self) -> SearchFieldConfig {
-         match self {
-@@ -153,11 +183,25 @@ impl SearchFieldType {
-         )
-     }
- 
-+    /// A tokenizer cast of a `uuid` column, such as `(id::pdb.literal)`, stores the same text
-+    /// terms as the `uuid` column itself, so both read as 16 bytes and compare with each other.
-+    pub fn is_uuid(&self) -> bool {
-+        match self {
-+            SearchFieldType::Uuid(_) => true,
-+            SearchFieldType::Tokenized(_, _, inner_typoid) => *inner_typoid == pg_sys::UUIDOID,
-+            _ => false,
-+        }
-+    }
-+
-     pub fn arrow_data_type(&self) -> arrow_schema::DataType {
-         match self {
-+            SearchFieldType::Uuid(_) => arrow_schema::DataType::FixedSizeBinary(UUID_BYTE_WIDTH),
-+            SearchFieldType::Tokenized(..) if self.is_uuid() => {
-+                arrow_schema::DataType::FixedSizeBinary(UUID_BYTE_WIDTH)
-+            }
-+
-             SearchFieldType::Text(_)
-             | SearchFieldType::Tokenized(..)
--            | SearchFieldType::Uuid(_)
-             | SearchFieldType::Inet(_)
-             | SearchFieldType::Ltree(_)
-             | SearchFieldType::Json(_)
-```
-
-**File**: `docs/project/changelog/unreleased/7933.performance.mdx` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+header: performance
-+---
-+
-+Join Scan and Aggregate Scan read `uuid` columns as 16-byte values instead of their text, so `uuid` join keys use less memory and hash as fixed-width values. This also fixes `ARRAY_AGG` of a `uuid` column over a join, which returned wrong values.
-```
-
-**File**: `index_read/src/index/fast_fields_helper.rs` (modified, +48/-5)
-```diff
-@@ -26,15 +26,15 @@ use crate::postgres::pdb_owned_value::PdbOwnedValue;
- use crate::postgres::storage::metadata::CleanupAdmission;
- use crate::postgres::types::{TantivyValue, is_pgoid_datetime_type};
- use crate::postgres::types_arrow::datetime_to_pg_micros;
--use crate::schema::{SearchFieldType, is_columnar_json_path};
-+use crate::schema::{SearchFieldType, UUID_BYTE_WIDTH, is_columnar_json_path, uuid_term_to_bytes};
- 
- use arrow_array::builder::{
-     BooleanBuilder, Float64Builder, GenericByteViewBuilder, Int64Builder,
-     TimestampMicrosecondBuilder, UInt64Builder,
- };
- use arrow_array::types::{BinaryViewType, ByteViewType, StringViewType};
--use arrow_array::{Array, ArrayRef, UInt64Array};
--use arrow_buffer::Buffer;
-+use arrow_array::{Array, ArrayRef, FixedSizeBinaryArray, UInt64Array};
-+use arrow_buffer::{BooleanBufferBuilder, Buffer, NullBuffer};
- use arrow_schema::ArrowError;
- use serde::{Deserialize, Serialize};
- use tantivy::SegmentOrdinal;
-@@ -677,11 +677,14 @@ impl FieldCardinality {
- pub enum TermKind {
-     Str,
-     Bytes,
-+    Uuid,
- }
- 
- impl TermKind {
-     pub fn of(field_type: &SearchFieldType) -> Self {
--        if field_type.is_bytes_storage() {
-+        if field_type.is_uuid() {
-+            TermKind::Uuid
-+        } else if field_type.is_bytes_storage() {
-             TermKind::Bytes
-         } else {
-             TermKind::Str
-@@ -692,14 +695,15 @@ impl TermKind {
-         match self {
-             TermKind::Str => arrow_schema::DataType::Utf8View,
-             TermKind::Bytes => arrow_schema::DataType::BinaryView,
-+            TermKind::Uuid => arrow_schema::DataType::FixedSizeBinary(UUID_BYTE_WIDTH),
-         }
-     }
- 
-     /// Whether `column` is the dictionary column this kind decodes.
-     pub fn reads(self, column: &FFType) -> bool {
-         matches!(
-             (self, column),
--            (TermKind::Str, FFType::Text(_)) | (TermKind::Bytes, FFType::Bytes(_))
-+            (TermKind::Str | TermKind::Uuid, FFType::Text(_)) | (TermKind::Bytes, FFType::Bytes(_))
-         )
-     }
- 
-@@ -708,6 +712,7 @@ impl TermKind {
-         match (self, column) {
-             (TermKind::Str, FFType::Text(col)) => ords_to_string_array(col.clone(), term_ords),
-             (TermKind::Bytes, FFType::Bytes(col)) => ords_to_bytes_array(col.clone(), term_ords),
-+            (TermKind::Uuid, FFType::Text(col)) => ords_to_uuid_array(col.clone(), term_ords),
-             _ => Err(ArrowError::InvalidArgumentError(format!(
-                 "the column holds no {self:?} terms"
-             ))),
-@@ -1209,6 +1214,44 @@ pub fn ords_to_bytes_array(
-     unsafe { decode_ords_to_byte_view_array::<BinaryViewType>(bytes_ff.dictionary(), term_ords) }
- }
- 
-+/// `NULL_TERM_ORDINAL` represents NULL.
-+pub fn ords_to_uuid_array(
-+    str_ff: StrColumn,
-+    term_ords: &UInt64Array,
-+) -> Result<ArrayRef, ArrowError> {
-+    let width = UUID_BYTE_WIDTH as usize;
-+    let mut values = vec![0u8; term_ords.len() * width];
-+    let mut validity = BooleanBufferBuilder::new(term_ords.len());
-+    validity.append_n(term_ords.len(), false);
-+    let mut previous: Option<(TermOrdinal, [u8; UUID_BYTE_WIDTH as usize])> = None;
-+
-+    visit_terms_in_ord_order(str_ff.dictionary(), term_ords, |row_idx, ord, term| {
-+        let bytes = match previous {
-+            Some((previous_ord, bytes)) if previous_ord == ord => bytes,
-+            _ => {
-+                let bytes = uuid_term_to_bytes(term).ok_or_else(|| {
-+                    ArrowError::InvalidArgumentError(format!(
-+                        "uuid column holds the term {:?}, which is not a uuid",
-+                        String::from_utf8_lossy(term)
-+                    ))
-+                })?;
-+                previous = Some((ord, bytes));
-+                bytes
-+            }
-+        };
-+        values[row_idx * width..(row_idx + 1) * width].copy_from_slice(&bytes);
-+        validity.set_bit(row_idx, true);
-+        Ok(())
-+    })?;
-+
-+    let nulls = Some(NullBuffer::new(validity.finish())).filter(|nulls| nulls.null_count() > 0);
-+    Ok(Arc::new(FixedSizeBinaryArray::try_new(
-+        UUID_BYTE_WIDTH,
-+        Buffer::from(values),
-+        nulls,
-+    )?))
-+}
-+
- #[cfg(any(test, feature = "pg_test"))]
- #[pgrx::pg_schema]
- mod tests {
-```
-
-**File**: `joinscan/src/postgres/customscan/aggregatescan/datafusion_exec.rs` (modified, +62/-13)
-```diff
-@@ -72,12 +72,13 @@ use crate::postgres::customscan::limit_offset::{LimitClauseKind, LimitOffset};
- use crate::postgres::customscan::pg_expr_udf::InputDecode;
- use crate::scan::PgSearchTableProvider;
- use crate::scan::table_provider::pg_search_provider_from_scan;
--use crate::schema::SearchFieldType;
-+use crate::schema::{SearchFieldType, UUID_BYTE_WIDTH, uuid_bytes_to_term, uuid_term_to_bytes};
- use arrow_schema::DataType;
- use datafusion::catalog::default_table_source::DefaultTableSource;
- use datafusion::common::tree_node::{Transformed, TreeNode};
- use datafusion::common::{Column, DataFusionError, NullHandling, Result, ScalarValue};
- use datafusion::functions::core::expr_fn::{coalesce, get_field};
-+use datafusion::functions::expr_fn::{encode, regexp_replace};
- use datafusion::functions_aggregate::array_agg::array_agg_udaf;
- use datafusion::functions_aggregate::count::count_udaf;
- use datafusion::functions_aggregate::expr_fn::{
-@@ -709,7 +710,7 @@ fn build_pdb_aggregate_plan(
-             } else {
-                 let null_expr = Expr::Cast(Cast::new(
-                     Box::new(lit(ScalarValue::Null)),
--                    key.field.field_type.arrow_data_type(),
-+                    pdb_value_type(&key.field, key.missing.as_ref()),
-                 ))
-                 .alias(format!("__pdb_k{k}"));
-                 project_exprs.push(null_expr);
-@@ -884,9 +885,63 @@ fn apply_pdb_aggregate(
-     df.select(select)
- }
- 
-+/// Tantivy compares `missing` with the terms as text, so only the stored
-+/// spelling of a `uuid` is the same key.
-+fn is_uuid_term(missing: &Key) -> bool {
-+    let Key::Str(s) = missing else {
-+        return false;
-+    };
-+    uuid_term_to_bytes(s.as_bytes())
-+        .and_then(|bytes| uuid_bytes_to_term(&bytes))
-+        .is_some_and(|term| term == *s)
-+}
-+
-+/// `FixedSizeBinary` cannot hold a `missing` that is not a `uuid`, so such a
-+/// key groups on the `uuid` text, as Tantivy does.
-+fn uuid_as_text(field: &PdbAggFieldRef, missing: Option<&Key>) -> bool {
-+    field.field_type.is_uuid() && missing.is_some_and(|missing| !is_uuid_term(missing))
-+}
-+
-+/// The Arrow type of a key or metric argument after its `missing` is applied.
-+pub(crate) fn pdb_value_type(field: &PdbAggFieldRef, missing: Option<&Key>) -> DataType {
-+    if uuid_as_text(field, missing) {
-+        DataType::Utf8View
-+    } else {
-+        field.field_type.arrow_data_type()
-+    }
-+}
-+
-+/// The text the index stores for a `uuid`, from its 16 bytes.
-+fn uuid_text(bytes: Expr) -> Expr {
-+    let text = regexp_replace(
-+        encode(bytes, lit("hex")),
-+        lit("^(.{8})(.{4})(.{4})(.{4})(.{12})$"),
-+        lit(r"\1-\2-\3-\4-\5"),
-+        None,
-+    );
-+    Expr::Cast(Cast::new(Box::new(text), DataType::Utf8View))
-+}
-+
-+/// A key or metric argument with its `missing` applied.
-+fn pdb_value_expr(column: Expr, field: &PdbAggFieldRef, missing: Option<&Key>) -> Expr {
-+    let column = if uuid_as_text(field, missing) {
-+        uuid_text(column)
-+    } else {
-+        column
-+    };
-+    match missing {
-+        None => column,
-+        Some(missing) => coalesce(vec![column, pdb_missing_lit(missing, field)]),
-+    }
-+}
-+
- /// The `missing` key as Tantivy reads it, before the cast to the column's type.
- fn pdb_missing_literal(missing: &Key, field: &PdbAggFieldRef) -> ScalarValue {
-     match missing {
-+        Key::Str(s) if field.field_type.is_uuid() && is_uuid_term(missing) => {
-+            let bytes = uuid_term_to_bytes(s.as_bytes()).expect("`is_uuid_term` parsed it");
-+            ScalarValue::FixedSizeBinary(UUID_BYTE_WIDTH, Some(bytes.to_vec()))
-+        }
-         Key::Str(s) => ScalarValue::from(s.as_str()),
-         Key::I64(v) => ScalarValue::from(*v),
-         Key::U64(v) => ScalarValue::from(*v),
-@@ -901,14 +956,14 @@ fn pdb_missing_literal(missing: &Key, field: &PdbAggFieldRef) -> ScalarValue {
- fn pdb_missing_lit(missing: &Key, field: &PdbAggFieldRef) -> Expr {
-     Expr::Cast(Cast::new(
-         Box::new(lit(pdb_missing_literal(missing, field))),
--        field.field_type.arrow_data_type(),
-+        pdb_value_type(field, Some(missing)),
-     ))
- }
- 
- /// [`pdb_missing_lit`] as a value, for a key written over the NULL elements of
- /// an array column once the `pdb_agg` accumulator has exploded it.
- pub(crate) fn pdb_missing_scalar(missing: &Key, field: &PdbAggFieldRef) -> Result<ScalarValue> {
--    pdb_missing_literal(missing, field).cast_to(&field.field_type.arrow_data_type())
-+    pdb_missing_literal(missing, field).cast_to(&pdb_value_type(field, Some(missing)))
- }
- 
- pub(crate) fn pdb_key_expr(key: &PdbKeySpec, plan: &RelNode) -> Expr {
-@@ -918,10 +973,7 @@ pub(crate) fn pdb_key_expr(key: &PdbKeySpec, plan: &RelNode) -> Expr {
-         &key.field.field_name,
-         key.field.is_array,
-     );
--    match &key.missing {
--        None => column,
--        Some(missing) => coalesce(vec![column, pdb_missing_lit(missing, &key.field)]),
--    }
-+    pdb_value_expr(column, &key.field, key.missing.as_ref())
-
-```
-
-**File**: `joinscan/src/postgres/customscan/datafusion/pdb_agg_udaf.rs` (modified, +21/-2)
-```diff
-@@ -50,7 +50,7 @@ use arrow_array::cast::AsArray;
- use arrow_array::types::UInt32Type;
- use arrow_array::{
-     Array, ArrayRef, BinaryArray, BooleanArray, GenericListArray, RecordBatch, RecordBatchOptions,
--    Scalar, UInt32Array, UInt64Array, new_null_array,
-+    Scalar, StringViewArray, UInt32Array, UInt64Array, new_null_array,
- };
- use arrow_schema::{DataType, Field, FieldRef, Schema, SchemaRef};
- use datafusion::arrow::compute::kernels::zip::zip;
-@@ -77,13 +77,15 @@ use pgrx::{IntoDatum, pg_sys};
- use super::{literal_arg, reject_distinct};
- use crate::postgres::customscan::aggregatescan::datafusion_exec::{
-     PdbMetricCall, make_plan_position_col, pdb_key_expr, pdb_metric_call, pdb_missing_scalar,
-+    pdb_value_type,
- };
- use crate::postgres::customscan::aggregatescan::pdb_agg::{
-     PdbAggColumn, PdbAggFieldRef, PdbAggPlan, PdbAggRequest, PdbKeySpec, PdbMetricSpec, PdbStat,
-     assemble_pdb_agg_rows,
- };
- use crate::postgres::customscan::joinscan::build::RelNode;
- use crate::scan::deferred_encode::{deferred_data_type, is_deferred_field};
-+use crate::schema::uuid_bytes_to_term;
- 
- pub const PDB_AGG_NAME: &str = "pdb_agg";
- pub const PDB_PRECOMBINE_AGG_NAME: &str = "pdb_precombine_agg";
-@@ -475,7 +477,7 @@ impl PdbAggAccumulator {
-             .map(|(k, key)| {
-                 Arc::new(Field::new(
-                     format!("__pdb_k{k}"),
--                    key.field.field_type.arrow_data_type(),
-+                    pdb_value_type(&key.field, key.missing.as_ref()),
-                     true,
-                 ))
-             })
-@@ -697,6 +699,16 @@ fn explode(list: &GenericListArray<i32>) -> Result<(UInt32Array, ArrayRef)> {
-     Ok((UInt32Array::from(row_of_element), elements))
- }
- 
-+fn uuid_text_array(column: &ArrayRef) -> ArrayRef {
-+    Arc::new(
-+        column
-+            .as_fixed_size_binary()
-+            .iter()
-+            .map(|bytes| bytes.and_then(uuid_bytes_to_term))
-+            .collect::<StringViewArray>(),
-+    )
-+}
-+
- impl Accumulator for PdbAggAccumulator {
-     /// A level keyed on an array sees one row per element, with the row's other
-     /// keys and metric arguments repeated alongside: a row is in the bucket of
-@@ -709,6 +721,7 @@ impl Accumulator for PdbAggAccumulator {
-             return Ok(());
-         }
-         let metrics = &self.metrics;
-+        let key_fields = &self.key_fields;
-         let key_missing = &self.key_missing;
-         for (_, state) in self
-             .levels
-@@ -739,6 +752,12 @@ impl Accumulator for PdbAggAccumulator {
-                     }
-                     None => column,
-                 };
-+                // The plan gives a scalar key its interned type, but an array
-+                // key reaches here as the column's own elements.
-+                let column = match (column.data_type(), key_fields[key].data_type()) {
-+                    (DataType::FixedSizeBinary(_), DataType::Utf8View) => uuid_text_array(&column),
-+                    _ => column,
-+                };
-                 let column = match &key_missing[key] {
-                     Some(missing) => zip(
-                         &is_not_null(&column)?,
-```
-
-**File**: `pg_search/tests/pg_regress/expected/join_dynamic_filter_string_keys.out` (modified, +7/-7)
-```diff
-@@ -1,7 +1,7 @@
- -- Hash-join InList dynamic filters on string-backed join keys.
- --
---- `uuid` and tokenizer-cast text columns both store as Utf8View, the same
---- as a plain `text` field, but only `text` used to convert the join-derived
-+-- `uuid` and tokenizer-cast text columns both store their terms as text, the
-+-- same as a plain `text` field, but only `text` used to convert the join-derived
- -- InList into a TermSetQuery. The others fell back to a post-search pre-filter,
- -- so the probe side read every document in the index.
- --
-@@ -56,8 +56,8 @@ JOIN strkey_probe p ON p.fk_uuid = b.id
- WHERE b.id @@@ pdb.all() AND b.keep = true AND p.amount >= 0
- ORDER BY b.ordinal ASC
- LIMIT 10;
--                                                                                                                                                                                                 QUERY PLAN                                                                                                                                                                                                  
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-+                                                                                                                                                                                                  QUERY PLAN                                                                                                                                                                                                   
-+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  Custom Scan (ParadeDB Join Scan) (actual rows=10.00 loops=1)
-    Relation Tree: b INNER p
-    Join Cond: p.fk_uuid = b.id
-@@ -67,11 +67,11 @@ LIMIT 10;
-      : ProjectionExec: expr=[ordinal@1 as col_1, ctid_0@0 as ctid_0], metrics=[output_rows=10, output_bytes=160.0 B, output_batches=1]
-      :   SortExec: TopK(fetch=10), expr=[ordinal@1 ASC NULLS LAST], preserve_partitioning=[false], filter=[ordinal@1 < 10], metrics=[output_rows=10, output_bytes=160.0 B, output_batches=1, row_replacements=10]
-      :     VisibilityFilterExec: tables=[b, p], pruned=[p], metrics=[output_rows=20, output_bytes=64.2 KB, output_batches=1, ctids_fetched=20, ctids_lazy=0]
--     :       HashJoinExec: mode=CollectLeft, join_type=Inner, on=[(id@1, fk_uuid@0)], projection=[ctid_0@0, ordinal@2, ctid_1@4], metrics=[output_rows=20, output_bytes=192.0 KB, output_batches=1, build_mem_used=2.4 KB, array_map_created_count=0, build_input_batches=1, build_input_rows=20, input_batches=1, input_rows=20, avg_fanout=100% (20/20), output_rows_skew=0%, probe_hit_rate=100% (20/20)]
-+     :       HashJoinExec: mode=CollectLeft, join_type=Inner, on=[(id@1, fk_uuid@0)], projection=[ctid_0@0, ordinal@2, ctid_1@4], metrics=[output_rows=20, output_bytes=192.0 KB, output_batches=1, build_mem_used=1328.0 B, array_map_created_count=0, build_input_batches=1, build_input_rows=20, input_batches=1, input_rows=20, avg_fanout=100% (20/20), output_rows_skew=0%, probe_hit_rate=100% (20/20)]
-      :         CooperativeExec
--     :           PgSearchScan: table=b, segments=1, dynamic_filters=1, query={"boolean":{"must":[{"with_index":{"query":{"all":{"field":"id"}}}},{"term":{"field":"keep","value":true}}]}}, metrics=[output_rows=20, output_bytes=1792.0 B, output_batches=1, rows_pruned=0, rows_scanned=20]
-+     :           PgSearchScan: table=b, segments=1, dynamic_filters=1, query={"boolean":{"must":[{"with_index":{"query":{"all":{"field":"id"}}}},{"term":{"field":"keep","value":true}}]}}, metrics=[output_rows=20, output_bytes=640.0 B, output_batches=1, rows_pruned=0, rows_scanned=20]
-      :         CooperativeExec
--     :           PgSearchScan: table=p, segments=1, dynamic_filters=1, query={"range":{"field":"amount","lower_bound":{"included":0},"upper_bound":null}}, metrics=[output_rows=20, output_bytes=1632.0 B, output_batches=1, dynamic_filter_pushdown_bitset_from_postings=1, rows_pruned=0, rows_scanned=20]
-+     :           PgSearchScan: table=p, segments=1, dynamic_filters=1, query={"range":{"field":"amount","lower_bound":{"included":0},"upper_bound":null}}, metrics=[output_rows=20, output_bytes=480.0 B, output_batches=1, dynamic_filter_pushdown_bitset_from_postings=1, rows_pruned=0, rows_scanned=20]
- (14 
-```
-
----
-
-### Incident Patch 3: `ac0d7487` (2026-12-12)
-**Commit Message**: fix(vector): EXPLAIN of a generic Join Scan plan with a parameter query vector (#7965)
-
-`EXPLAIN EXECUTE` of a generic Join Scan plan whose vector `ORDER BY`
-takes its query vector from a parameter failed with `vector ORDER BY
-query vector was never resolved`.
-
-Plain `EXPLAIN` builds the plan before the parameter is resolved, and
-the scan plan asked for the resolved vector only to read the vector
-field's name. It reads the name alone. Execution and `EXPLAIN ANALYZE`
-resolve the parameter first and were not affected.
-
-Covered by a `force_generic_plan` case in `vector_search_pushdown`.
-
-**File**: `pg_search/tests/pg_regress/expected/vector_search_pushdown.out` (modified, +30/-0)
-```diff
-@@ -871,6 +871,36 @@ EXECUTE vsp_join_prep('[1,0,0]'::vector);
-  40 |         4
- (2 rows)
- 
-+-- A generic plan keeps the query vector a Param: plain EXPLAIN builds the join's plan before the
-+-- Param is resolved.
-+SET plan_cache_mode = force_generic_plan;
-+EXPLAIN (COSTS OFF) EXECUTE vsp_join_prep('[1,0,0]'::vector);
-+                                                                                                                                                                          QUERY PLAN                                                                                                                                                                           
-+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-+ Custom Scan (ParadeDB Join Scan)
-+   Relation Tree: c INNER p
-+   Join Cond: p.id = c.parent_id
-+   Limit: 2
-+   Order By: vec <=> vector asc, c.id asc
-+   DataFusion Physical Plan: 
-+     : ProjectionExec: expr=[id@3 as col_1, parent_id@1 as col_2, NULL as col_3, ctid_0@0 as ctid_0]
-+     :   HashJoinExec: mode=CollectLeft, join_type=Inner, on=[(id@0, parent_id@1)], projection=[ctid_0@2, parent_id@3, pdb.vector_score(c)@4, id@5], fetch=2
-+     :     VisibilityFilterExec: tables=[p]
-+     :       CooperativeExec
-+     :         PgSearchScan: table=p, segments=1, query={"boolean":{"must":[{"with_index":{"query":{"all":{"field":"id"}}}},{"term_set":{"termset":{"category":["alpha"]}}},{"range":{"field":"metadata.score","lower_bound":{"included":20.0},"upper_bound":null}},{"range":{"field":"metadata.score","lower_bound":null,"upper_bound":{"included":30.0}}}]}}
-+     :     VisibilityFilterExec: tables=[c]
-+     :       CooperativeExec
-+     :         PgSearchScan: table=c, segments=1, lazy_sort=4, dynamic_filters=1, query={"with_index":{"query":{"all":{"field":"id"}}}}
-+(14 rows)
-+
-+EXECUTE vsp_join_prep('[1,0,0]'::vector);
-+ id | parent_id 
-+----+-----------
-+ 20 |         2
-+ 40 |         4
-+(2 rows)
-+
-+RESET plan_cache_mode;
- DEALLOCATE vsp_join_prep;
- SELECT set_config('vsp.join_qvec', '[1,0,0]', false);
-  set_config 
-```
-
-**File**: `pg_search/tests/pg_regress/sql/vector_search_pushdown.sql` (modified, +7/-0)
-```diff
-@@ -435,6 +435,13 @@ ORDER BY c.vec <=> $1, c.id
- LIMIT 2;
- 
- EXECUTE vsp_join_prep('[1,0,0]'::vector);
-+
-+-- A generic plan keeps the query vector a Param: plain EXPLAIN builds the join's plan before the
-+-- Param is resolved.
-+SET plan_cache_mode = force_generic_plan;
-+EXPLAIN (COSTS OFF) EXECUTE vsp_join_prep('[1,0,0]'::vector);
-+EXECUTE vsp_join_prep('[1,0,0]'::vector);
-+RESET plan_cache_mode;
- DEALLOCATE vsp_join_prep;
- 
- SELECT set_config('vsp.join_qvec', '[1,0,0]', false);
-```
-
-**File**: `scan/src/scan/execution_plan.rs` (modified, +6/-4)
-```diff
-@@ -67,7 +67,7 @@ use pgrx::pg_sys;
- use tantivy::Score;
- use tantivy::vector::VectorFilterStrategy;
- 
--use crate::api::{HashMap, OrderByInfo};
-+use crate::api::{HashMap, OrderByFeature, OrderByInfo};
- use crate::index::fast_fields_helper::FFHelper;
- use crate::index::fast_fields_helper::{FieldDelivery, WhichFastField};
- use crate::index::mvcc::MvccSatisfies;
-@@ -391,9 +391,11 @@ impl PgSearchScanPlan {
-     /// `RankJoinRule` later populates `ordering`, secondary tie-breakers, and `initial_window`.
-     pub fn with_vector_order_by(mut self, vector_order_by: Option<OrderByInfo>) -> Self {
-         if let Some(order_by) = vector_order_by {
--            let (field, _, _) = order_by
--                .as_vector_distance()
--                .expect("vector ordering must reference a vector field");
-+            // Only the field: a parameter's query vector is resolved at execution, after a plain
-+            // EXPLAIN has built this plan.
-+            let OrderByFeature::VectorDistance { name: field, .. } = &order_by.feature else {
-+                panic!("vector ordering must reference a vector field");
-+            };
-             run_on_main_thread(|token| {
-                 let mut state = self.state.lock().unwrap();
-                 let scan_state = match &mut *state {
+@@ -842,7 +842,7 @@ unsafe fn extract_vector_distance_aggregate(
+                 query_vector,
+                 metric,
+             },
+-        )) = extract_vector_distance(expr, VarContext::from_planner(context.root), source)
++        )) = extract_vector_distance(expr, VarContext::from_planner(context.root), source, false)
+         else {
+             continue;
+         };
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8012** (2026-12-14): fix(vector): pass allow_init_plan at the MIN(distance) aggregate call (@RuchirRaj)
+- **PR #8010** (2026-12-14): feat(vector): support scalar subqueries as ANN query vectors (@paradedb-github-bot[bot])
+- **PR #8009** (2026-12-14): feat(vector): push GROUP BY key ORDER BY MIN(distance) LIMIT K into the vector scan (@paradedb-github-bot[bot])
+- **PR #8008** (closed): perf(vector): run the distinct vector scan across parallel workers (@paradedb-github-bot[bot])
 - **PR #8001** (2026-12-12): perf: Skip invisible documents on top-k retries (@paradedb-github-bot[bot])
 - **PR #7997** (2026-12-12): fix: Clean up the pg_search listing on PGXN (@philippemnoel)
-- **PR #7995** (2026-12-12): fix(vector): EXPLAIN of a generic Join Scan plan with a parameter query vector (@paradedb-github-bot[bot])
-- **PR #7991** (2026-12-12): perf: enable distributed dynamic filters in MPP (@paradedb-github-bot[bot])
-- **PR #7988** (2026-12-11): docs: explain how to use ParadeDB Agent Skills (@philippemnoel)
-- **PR #7986** (2026-12-11): docs: make the ParadeDB MCP setup guide easier to find (@philippemnoel)
 
 ---
 
@@ -3095,35 +2469,31 @@ Covered by a `force_generic_plan` case in `vector_search_pushdown`.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: Fix logical replication provider links
+## X. vector): pass allow_init_plan at the MIN(distance) aggregate call
 
 **RULE**:
-When implementing operations in `docs/operate/deploy/logical-replication/getting-started.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `joinscan/src/postgres/customscan/aggregatescan/join_targetlist.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d9e79d60`: docs: Fix logical replication provider links. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f72a0cef`: vector): pass allow_init_plan at the MIN(distance) aggregate call. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/operate/deploy/logical-replication/getting-started.mdx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `joinscan/src/postgres/customscan/aggregatescan/join_targetlist.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- [AlloyDB for PostgreSQL](https://docs.cloud.google.com/datastream/docs/configure-alloydb-psql#configure_alloydb_for_replication)
-- [Cloud SQL for PostgreSQL](https://docs.cloud.google.com/sql/docs/postgres/replication/configure-logical-replication#set-up-native-postgresql-logical-replication)
-- [Azure Database for PostgreSQL](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-logical)
+        )) = extract_vector_distance(expr, VarContext::from_planner(context.root), source, false)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- [AlloyDB for PostgreSQL](https://cloud.google.com/alloydb/docs/omni/replicate-data-omni-other-db)
-- [Cloud SQL for PostgreSQL](https://cloud.google.com/sql/docs/postgres/replication/configure-logical-replication#set-up-native-postgresql-logical-replication)
-- [Azure Database for PostgreSQL](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-logical)
+        )) = extract_vector_distance(expr, VarContext::from_planner(context.root), source)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d9e79d60` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f72a0cef` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

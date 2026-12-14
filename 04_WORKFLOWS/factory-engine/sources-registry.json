@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T16:51:03.064Z",
-    "lastVerified": "2026-12-14T16:51:03.064Z",
+    "lastChecked": "2026-12-14T17:14:01.550Z",
+    "lastVerified": "2026-12-14T17:14:01.550Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -250,8 +250,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T15:49:26.700Z",
-    "lastVerified": "2026-12-14T15:49:26.700Z",
+    "lastChecked": "2026-12-14T17:13:52.826Z",
+    "lastVerified": "2026-12-14T17:13:52.826Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -304,9 +304,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-14T08:18:29.062Z",
+    "lastChecked": "2026-12-14T17:13:47.991Z",
     "revisionIdentifier": "e41bf4e1",
-    "lastVerified": "2026-12-14T08:18:29.062Z"
+    "lastVerified": "2026-12-14T17:13:47.992Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -1978,11 +1978,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "paradedb-paradedb": {
-    "name": "paradedb",
+    "name": "paradedb/paradedb",
     "officialUrl": "https://github.com/paradedb/paradedb",
-    "lastChecked": "2026-12-13T13:06:49.443Z",
-    "revisionIdentifier": "59150485",
-    "lastVerified": "2026-12-13T13:06:49.443Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-14T17:13:56.258Z",
+    "lastVerified": "2026-12-14T17:13:56.258Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-paradedb-paradedb",
+    "contentHash": "a713c87040beb767bf61d0993183b7ebace5746588e4981826de3fd882248687",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "zeronsh-zeron": {
     "name": "zeron",
@@ -2575,9 +2585,9 @@
   "taubyte-tau": {
     "name": "tau",
     "officialUrl": "https://github.com/taubyte/tau",
-    "lastChecked": "2026-12-13T15:49:38.057Z",
+    "lastChecked": "2026-12-14T17:13:45.622Z",
     "revisionIdentifier": "59816f6f",
-    "lastVerified": "2026-12-13T15:49:38.057Z"
+    "lastVerified": "2026-12-14T17:13:45.622Z"
   },
   "xerj-org-xerj": {
     "name": "xerj-org/xerj",
@@ -7825,5 +7835,46 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "neuralnomadsai-codenomad": {
+    "name": "NeuralNomadsAI/CodeNomad",
+    "officialUrl": "https://github.com/NeuralNomadsAI/CodeNomad",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-14T17:13:43.425Z",
+    "lastVerified": "2026-12-14T17:13:43.425Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-neuralnomadsai-codenomad",
+    "contentHash": "46812d497f4b1ba194cb89b1e1908b8ccea3d127612795f8e0c71a689b760411",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 26,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-tencent-hy-memory-30b-a3b": {
+    "name": "tencent/Hy-Memory-30B-A3B",
+    "officialUrl": "https://huggingface.co/tencent/Hy-Memory-30B-A3B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T17:13:40.684Z",
+    "lastVerified": "2026-12-14T17:13:40.684Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b",
+    "contentHash": "04c31ab43b6329e7f5ddb2350d28e40e0484f0d41b8cbcc9b62bc330937eb291",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nalexn-clean-architecture-swiftui": {
+    "name": "clean-architecture-swiftui",
+    "officialUrl": "https://github.com/nalexn/clean-architecture-swiftui",
+    "lastChecked": "2026-12-14T17:13:42.980Z",
+    "revisionIdentifier": "9eca97b8",
+    "lastVerified": "2026-12-14T17:13:42.980Z"
   }
 }

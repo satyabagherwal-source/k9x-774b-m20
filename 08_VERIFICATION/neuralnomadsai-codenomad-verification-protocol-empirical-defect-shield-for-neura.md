@@ -4,22 +4,22 @@
 {
   "source_repository": "NeuralNomadsAI/CodeNomad",
   "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
-  "source_version": "6ef5e1fb",
+  "source_version": "44ec7422",
   "license": "MIT",
-  "timestamp": "2026-12-12T20:33:58.687Z",
+  "timestamp": "2026-12-14T17:13:45.442Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-neuralnomadsai-codenomad",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad) (Revision: `6ef5e1fb`).  
-> **License**: MIT | **Timestamp**: `2026-12-12T20:33:58.687Z`  
+> **Provenance**: Harvested from [NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad) (Revision: `44ec7422`).  
+> **License**: MIT | **Timestamp**: `2026-12-14T17:13:45.442Z`  
 > **Learning ID**: `learn-github-neuralnomadsai-codenomad`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NeuralNomadsAI/CodeNomad` (Commit: `6ef5e1fb`)
+- **Target Repository**: `NeuralNomadsAI/CodeNomad` (Commit: `44ec7422`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T20:33:56.484Z  
+> **Harvest Timestamp**: 2026-12-14T17:13:43.425Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: CodeNomad: The command center that puts AI coding on steroids.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 2683 stars
+- **Stars / Engagement**: 2684 stars
 
 ---
 
@@ -153,7 +153,7 @@ impl ControlReceipt {
             && self.partial_descendants <= self.receipts
             && self
                 .completed_revision
-                .is_none_or(|r| (self.expected_revision..=revision).contains(&r))
+                .is_none_or(|r| self.expected_revision < r && r <= revision)
             && self
                 .graceful
                 .is_none_or(|graceful| graceful && self.action == LifecycleAction::Pause)
@@ -338,12 +338,13 @@ mod tests {
     }
 
     #[test]
-    fn lifecycle_ack_is_exact_and_only_revision_conflict_certifies_rejection() {
-        let request = LifecycleRequest::new(LifecycleAction::Pause, 7, true).unwrap();
-        assert_eq!(request.request_id.len(), 36);
-        assert_eq!(request.request_id.as_bytes()[14], b'4');
-        assert!(matches!(
-            reque
+    fn settled_resume_acknowledges_start_at_the_final_revision_on_post_and_readback() {
+        let target = LifecycleTarget {
+            mission: "msn_root".into(),
+            project: "proj_1".into(),
+            canonical: "/repo".into(),
+            coordinator: "ses_root".into(),
+            coordinator_location: Some(
 ```
 
 ### Core Architecture Module: `crates/rune-theme-codenomad/src/empty_state.rs`
@@ -1084,7 +1085,10 @@ export function needsOwnedWindowsWorker(argv, platform = process.platform) {
 use super::{CatalogJob, Job, PendingJob, Result};
 #[cfg(test)]
 use crate::agent_api::Snapshot;
-use crate::{agent_api::Action, backend::Backend};
+use crate::{
+    agent_api::{Action, FormOwner},
+    backend::Backend,
+};
 use codenomad_client::{Receiver, Sender, bounded};
 
 pub struct Handle {
@@ -1201,6 +1205,39 @@ pub fn start(backend: Backend, wake: rune::Waker) -> Handle {
     start_with_catalog(backend, wake, None)
 }
 
+async fn form_read(
+    backend: &Backend,
+    owner: &FormOwner,
+    generation: u64,
+    mutation: bool,
+) -> Result {
+    let snapshot = match backend.form_owner_read(owner).await {
+        Some(Ok(snapshot)) => Some(snapshot),
+        Some(Err(_)) => {
+            return Result::FormOwnerDeparture {
+                session: owner.session_id(&backend.session).into(),
+                generation,
+                mutation,
+            };
+        }
+        None => None,
+    };
+    if mutation {
+        Result::ActFormSnapshot(snapshot, generation)
+    } else {
+        Result::FormOwnerReconcile(snapshot, generation)
+    }
+}
+
+async fn after_form_failure(backend: &Backend, action: &Action, generation: u64) -> Result {
+    match action {
+        Action::Answer(_, _, _, owner) | Action::Cancel(_, owner) => {
+            form_read(backend, owner, generation, true).await
+        }
+        _ => Result::ActFormSnapshot(None, generation),
+    }
+}
+
 pub(super) fn start_with_catalog(
     backend: Backend,
     wake: rune::Waker,
@@ -1251,7 +1288,7 @@ pub(super) fn start_with_catalog(
                     });
                 }
                 PendingJob::Read(generation) => {
-                    if o.send(Result::Permissions(
+                    if o.send(Result::PermissionRead(
                         b.permissions_snapshot().await,
                         generation,
                     ))
@@ -1264,8 +1301,8 @@ pub(super) fn start_with_catalog(
                 }
                 PendingJob::ReadSession(target_session, generation) => {
                     let own_snapshot = b.permissions_snapshot().await;
-                    let target_snapshot = b.permissions_snapshot_for(&target_session).await;
-                    if o.send(Result::ExternalSessionPermissions(
+                    let target_snapshot = b.permission_owner_read(&target_session).await;
+                    if o.send(Result::PermissionOwnerRead(
                         target_session,
                         own_snapshot,
                         target_snapshot,
@@ -1297,12 +1334,12 @@ pub(super) fn start_with_catalog(
             let own_snapshot = b.permissions_snapshot().await;
             let external = match external_target {
                 Some((id, target_session)) => {
-                    let target_snapshot = b.permissions_snapshot_for(&target_session).await;
+                    let target_snapshot = b.permission_owner_read(&target_session).await;
                     Some((id, target_session, target_snapshot))
                 }
                 None => None,
             };
-            if o.send(Result::ActPermission(
+            if o.send(Result::PermissionReply(
                 ok,
                 external,
                 own_snapshot,
@@ -1346,33 +1383,7 @@ pub(super) fn start_with_catalog(
                         generation,
                     ))
                     .await
-                    .is_err()
-                    {
-                        break;
-                    }
-                    w();
-                }
-                PendingJob::ReconcileFormOwner(owner, generation) => {
-                    if o.send(Result::FormOwnerReconcile(
-                        b.reconcile_form_owner(&owner).await,
-                        generation,
-                    ))
-                    .await
-                    .is_err()
-                    {
-                        break;
-                    }
-                    w();
-                }
-                PendingJob::Act(action, generation) => {
-                    let outcome = b.agent_form_action(&action).await;
-                    let ok = matches!(outcome, crate::agent_api::FormReplyOutcome::Ok);
-                    if o.send(Result::ActFormOutcome(outcome, generation))
-                        .await
-                        .is_err()
-                    {
-                        break;
-   
+                
 ```
 
 ### Core Architecture Module: `packages/rune-app/src/chat/queue.rs`
@@ -1767,17 +1778,22 @@ impl Reader {
     }
 
     pub(in crate::chat) fn resume(&mut self, current: Bookmark) {
-        let target = match &current {
+        let target = Self::target(&current);
+        self.resume_at(current, target);
+    }
+
+    fn target(current: &Bookmark) -> Target {
+        match current {
             Bookmark::Latest => Target::Latest,
             Bookmark::Message { id, .. } => Target::Around(id.clone()),
-        };
-        self.resume_at(current, target);
+        }
     }
 
     pub(super) fn resume_at(&mut self, current: Bookmark, target: Target) {
         self.hidden = false;
         self.parked = false;
         self.resume_pending = true;
+        self.filter_target = None;
         self.resume_oldest = matches!(target, Target::Oldest);
         self.resume_latest = matches!(target, Target::JumpLatest);
         self.awaiting_anchor = matches!(target, Target::AwaitAnchor);
@@ -1835,10 +1851,56 @@ impl Reader {
         }
     }
 
-    pub(super) fn resume_watching(&mut self, current: Bookmark, reading: &Reading) {
+    pub(in crate::chat) fn resume_watching(&mut self, current: Bookmark, reading: &Reading) {
         let manual_seq = reading.manual_scroll_seq();
         self.resume(current);
         self.resume_manual_seq = Some(manual_seq);
+    }
+
+    pub(crate) fn reuse_search_resume(s: &mut State, message: &str) -> bool {
+        let Some(reader) = s.reader.as_ref().filter(|r| r.is_resuming()) else {
+            return false;
+        };
+        if reader.parked
+            || reader.awaiting_anchor
+            || reader.resuming_oldest()
+            || reader.resuming_latest()
+            || (reader.filter_target.is_none()
+                && !matches!(&reader.bookmark, Bookmark::Message { id, .. } if id == message))
+            || reader.requested_filter != crate::settings::window_filter_header(s)
+        {
+            return false;
+        }
+        // A filtered window may cover the new hit. Decide from its rows at admission.
+        if let Some(reader) = &mut s.reader {
+            reader.bookmark = Bookmark::Message {
+                id: message.into(),
+                offset: 0.0,
+            };
+            reader.resume_manual_seq = Some(s.transcript_display.reading().manual_scroll_seq());
+        }
+        true
+    }
+
+    pub(crate) fn keep_search_position(s: &mut State) {
+        if !s
+            .transcript_display
+            .search_highlight
+            .as_ref()
+            .is_some_and(|hit| s.transcript_display.timeline.resuming_search(hit.id))
+        {
+            return;
+        }
+        let reading = s.transcript_display.reading();
+        let top = s.tool_diff_preferences.history_bounds.get()[1];
+        if let Some(reader) = &mut s.reader
+            && reader.is_resuming()
+            && !reader.user_scrolled_while_resuming(reading)
+            && let Bookmark::Message { id, offset } = &mut reader.bookmark
+            && let Some(y) = reading.live_row_offset(id, top)
+        {
+            *offset = y;
+        }
     }
 
     pub(super) fn user_scrolled_while_resuming(&self, reading: &Reading) -> bool {
@@ -1864,6 +1926,7 @@ impl Reader {
         self.parked = false;
         self.pending_scroll |= self.resume_pending;
         self.resume_pending = false;
+        self.filter_target = None;
         self.offline_send = false;
         self.reconnect_sync_pending = false;
     }
@@ -1962,72 +2025,7 @@ pub(crate) fn reconnecting(s: &mut State, stream_lost: bool) {
         );
     }
 
-    pages::fail_pending_page(s);
-    s.paging = false;
-}
-
-pub(crate) fn invalidate(s: &mut State) {
-    s.transcript_display
-        .reading_mut()
-        .reset_to_latest(s.revision);
-    if let Some(reader) = &mut s.reader {
-        reader.offline_send = false;
-        reader.bookmark = Bookmark::Latest;
-        if !reader.hidden {
-            reader.resume(Bookmark::Latest);
-        }
-    }
-}
-
-pub(in crate::chat) fn refresh_after_message_action(s: &mut State) {
-    cancel_page(s);
-    s.history_error = false;
-    if let Some(reader) = &mut s.reader {
-        reader.resume(Bookmark::Latest);
-        s.paging = false;
-    } else if let Some(command) = &s.commands {
-        let _ = command.try_send(crate::transport::Command::Latest);
-    }
-}
-
-pub(crate) fn refresh_for_filter_change(s: &mut State) {
-    let filter = crate::settings::window_filter_header(s);
-    if let Some(reader) = &mut s.reader {
-        reader.set_requested_filter(filter);
-        reader.clear_prefetched();
-    }
-    if s.screen.is_launcher()
-        || s.transcript_display.messages.backend().is_none()
-        || !matches!(s.phase, crate::Phase::Ready | crate::Phase::Streaming)
-    {
-        return;
-    }
-    let history_bounds = s.tool_diff_preferences.history_bounds.get();
-    let Some(reader) = &mut s.reader else {
-        return;
-    };
-    if reader.hidden {
-        return;
-    }
-    let visible = reader.has_visible_window();
-    let bookmark = if visible {
-        reader.bookmark_at(s.transcript_display.reading(), history_bounds)
-    } else {
-        reader.bookmark.clone()
-    };
-    cancel_page(s);
-    s.history_error = false;
-    if let Some(reader) = &mut s.reader {
-        if visible {
-            reader.resume_watching(bookmark, s.transcript_display.reading());
-        } else {
-            reader.resume(bookmark);
-        }
-        s.paging = false;
-    }
-}
-
-pub(crate) fn suspend(s: &mut State) {
+    pages::fail_pe
 ```
 
 
@@ -2039,8 +2037,8 @@ pub(crate) fn suspend(s: &mut State) {
 - **Issue #2241** (2026-12-09): **[Bug]: v1.3.0 on Windows fails to start: AssertionError [ERR_ASSERTION]: Method 'QUERY' is not an http method**
   *Symptoms*: ### App Variant  Tauri  ### CodeNomad Version  1.3.0  ### OpenCode Version  2.4.6  ### Operating System & Version  Windows 11 x64  ### Issue Summary  CodeNomad v1.3.0 on Windows fails to start ("CLI exited early: exit code: 1") because the bundled Fastify server crashes on Node's QUERY HTTP method  ### Steps to Reproduce  1. Install CodeNomad 1.3.0 using the Windows .exe installer. 2. Launch CodeNomad. 3. The app fails with CLI exited early: exit code: 1  ### Expected Behavior  CodeNomad starts normally without crashing on Node's QUERY HTTP method, and all /api/* routes initialize properly.  ### Logs & Screenshots  2026-12-09T10:06:34.372Z [INFO] [app] Starting CodeNomad CLI server options={"host":"127.0.0.1","https":true,"http":true,"httpsPort":9898,"httpPort":9899,"rootDir":"C:\\Users\\User","configPath":"~/.config/codenomad/config.json","unrestrictedRoot":true,"uiStaticDir":"C:\\Users\\User\\AppData\\Local\\CodeNomad\\resources\\server\\public","uiAutoUpdate":true,"uiNoUpdate":false,"launch":false,"authUsername":"codenomad","authCookieName":"codenomad_session_11184_1796810768802","generateToken":true,"dangerouslySkipAuth":false,"hostLocked":false,"remoteControlDisabled":false} 2026-12-09T10:06:36.139Z [ERROR] [app] CLI server crashed err=AssertionError: Method 'QUERY' is not an http method. stack="AssertionError [ERR_ASSERTION]: Method 'QUERY' is not an http method.     at Router.on (C:\Users\User\AppData\Local\CodeNomad\resources\server\node_modules\fastify\node_modules\f
 
-- **Issue #2086** (2026-12-11): **CodeNomad fails under load while the OpenCode TUI keeps working**
-  *Symptoms*: ## Summary  When several subagents run at once (builds, tests, reviews), CodeNomad fails in many places at the same time, while the OpenCode TUI on the same service keeps working. The failures stop when the load stops. CodeNomad treats a slow or failed call to OpenCode as a real answer (send not confirmed, tools removed, memory conflict) instead of waiting or retrying.  ## Evidence (Windows, `codenomad-rs` desktop server, shared OpenCode service, 2026-12-08)  Errors in `server.log` per hour (UTC), against the work running at the time:  | Hour | Errors | Load (approximate, from the coordinating conversation) | |---|---|---| | 00 | 89 | 1–2 subagents | | 01 | 321 | 2 subagents | | 02 | 596 | 2–3 subagents (cargo builds and tests) | | 03 | 2,059 | 3–4 subagents (merges, cargo tests, reviews) | | 04 | 694 | 2–3 subagents | | 05 | 117 | 1–2 subagents | | 06–11 | 1–19 | 0–1 subagent |  Most frequent errors that day:  | Count | Status | Source | Message | |---|---|---|---| | 3,188 | 502 | `opencode/mod.rs` | Workspace instance proxy failed | | 138 | 502 | `opencode/proxy/active_sessions.rs` | Workspace instance proxy failed | | 227 | 502 | `worktrees/inventory.rs`, `worktrees/linked.rs` | Native worktree operation could not be verified | | 169 | 502 | `worktrees/inventory/cache/http.rs` | proxy failed / could not be verified | | 64 | 502 | `sessions/receipts/recovery.rs` | Workspace instance proxy failed | | 52 | 502 | `opencode/proxy/mutation.rs` | `opencode_unavailable_before_send
+- **Issue #2107** (2026-12-13): **Device revocation not seen by other codenomad-rs processes on the same configuration folder**
+  *Symptoms*: Several `codenomad-rs` processes may run on one configuration folder (desktop data profiles, Rune next to a standalone `serve`) and share the paired-device registry (`remote-control-devices.json`), but each keeps its own in-memory copy. A device revoked from one process (Settings, or `codenomad-rs pair --revoke-invite --with-devices`) is still admitted by another process until that process next reads the registry; its open streams and preview capabilities are not cancelled there, and its device list, status and approval checks stay stale.  Expected: a revocation, expiry or preview setting change made by any process on the folder takes effect in every other process within a few seconds, including closing that device's live connections and previews.  Found in the review of #2106 (round 1, B1). 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2057,1583 +2055,580 @@ pub(crate) fn suspend(s: &mut State) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f9346a25` (2026-12-12)
-**Commit Message**: fix(client,server): handle closed flights, full bounded channels, calendar pagination and allowlist duplicate (#2370)
+### Incident Patch 1: `83886c68` (2026-12-14)
+**Commit Message**: fix(ci): align Windows example stack size with app and stop composer mock exiting early (#2462)
 
-Fixes four client and server reliability issues in CodeNomad:
+Fixes the two remaining non-Missions Windows CI failures observed in
+`dev` run `49291577970` (job `151661809373`, in addition to `#2457`):
 
-- **Bounded channel backpressure in the agent controller**: preserve
-pending refreshes on `TrySendError::Full` instead of dropping them
-silently across `permissions_sync`, `poll` (session reads and
-`VerifyIdle` requeue via `Attention::requeue_verify_idle`),
-`forms_sync`, and `session` catalog dispatch.
-- **Closed async flights**: match `TryRecvError::Closed` explicitly
-instead of ignoring it with `try_recv().ok()` across
-`settings/integrations/state.rs` (read flight, detail flights, attach
-probe, mutation flight), `settings/opencode/logs.rs`,
-`settings/stats.rs`, `missions/calendars/coordinator.rs`,
-`missions/reader/body_cache.rs`, and `files/document/editor.rs`, so a
-dropped or panicked worker cannot leave spinners or busy locks stuck
-indefinitely.
-- **Mission calendar coordinator pagination**: append and deduplicate
-rows when loading subsequent pages in `CoordinatorChoice::poll` instead
-of overwriting `self.rows` with only the latest page.
-- **Server proxy allowlist duplicate**: remove the redundant `
+- **Windows example stack overflow
+(`crates/rune-theme-codenomad/build.rs`)**: Step 21
+(`scripts/rune/parity/workspace-tree-row-native.mjs:33`) crashed with
+`thread 'main' has overflowed its stack` (`exit 253`). While `#2415`
+raised `packages/rune-app/build.rs` to 8 MiB (`8388608`),
+`crates/rune-theme-codenomad/build.rs` still linked Windows examples
+with 2 MiB (`2097152`). Aligns both `msvc` (`/STACK:8388608`) and `gnu`
+(`-Wl,--stack,8388608`) example link args to 8 MiB to match the Windows
+app.
+- **Brittle `max_requests` race in composer mock server
+(`packages/rune-app/src/composer/mock_http.rs`, `mod.rs`,
+`aside_and_focus_tests.rs`)**: Step 14
+(`composer::aside_and_focus_tests::undo_uses_session_order_when_the_window_already_excludes_the_boundary`)
+panicked at `aside_and_focus_tests.rs:282` (`stage POST: Disconnected`).
+`crate::poll` starts background `speech` (`read_speech_capabilities`)
+and `live_voice` (`read_desktop_voice_conversation_engine`
 
-**File**: `packages/rune-app/src/agent/forms_sync.rs` (modified, +24/-12)
+**File**: `crates/rune-theme-codenomad/build.rs` (modified, +2/-2)
 ```diff
-@@ -110,13 +110,19 @@ impl Ui {
-             Some((_, owner)) => PendingJob::ReconcileFormOwner(owner.clone(), generation),
-             None => PendingJob::Read(generation),
-         };
--        if self.handle.forms.try_send(job).is_ok() {
--            self.forms_lane.reading = true;
--            if generation == self.forms_lane.generation {
--                self.forms_lane.trailing = false;
-+        match self.handle.forms.try_send(job) {
-+            Ok(()) => {
-+                self.forms_lane.reading = true;
-+                if generation == self.forms_lane.generation {
-+                    self.forms_lane.trailing = false;
-+                }
-+                self.forms_lane.started = started;
-+                self.forms_lane.hint_during_job = false;
-+            }
-+            Err(error) if error.is_full() => {
-+                self.forms_lane.trailing = true;
-             }
--            self.forms_lane.started = started;
--            self.forms_lane.hint_during_job = false;
-+            Err(_) => {}
+@@ -6,8 +6,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
+     // Debug galleries can exceed the default 1 MiB main stack. Match the Windows app.
+     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
+         match std::env::var("CARGO_CFG_TARGET_ENV").as_deref() {
+-            Ok("msvc") => println!("cargo::rustc-link-arg-examples=/STACK:2097152"),
+-            Ok("gnu") => println!("cargo::rustc-link-arg-examples=-Wl,--stack,2097152"),
++            Ok("msvc") => println!("cargo::rustc-link-arg-examples=/STACK:8388608"),
++            Ok("gnu") => println!("cargo::rustc-link-arg-examples=-Wl,--stack,8388608"),
+             _ => {}
          }
      }
-     pub(super) fn reset_forms_followup(&mut self) {
-@@ -136,13 +142,19 @@ impl Ui {
-             return;
-         }
-         let started = codenomad_client::stream::pending_observation();
--        if tx.try_send(generation).is_ok() {
--            self.session_forms_reading = true;
--            if generation == self.forms_lane.generation {
--                self.session_forms_trailing = false;
-+        match tx.try_send(generation) {
-+            Ok(()) => {
-+                self.session_forms_reading = true;
-+                if generation == self.forms_lane.generation {
-+                    self.session_forms_trailing = false;
-+                }
-+                self.session_forms_started = started;
-+                self.forms_lane.hint_during_job = false;
-+            }
-+            Err(error) if error.is_full() => {
-+                self.session_forms_trailing = true;
-             }
--            self.session_forms_started = started;
--            self.forms_lane.hint_during_job = false;
-+            Err(_) => {}
-         }
-     }
- 
 ```
 
-**File**: `packages/rune-app/src/agent/permissions_sync.rs` (modified, +13/-4)
+**File**: `packages/rune-app/src/composer/aside_and_focus_tests.rs` (modified, +6/-72)
 ```diff
-@@ -9,10 +9,19 @@ impl Ui {
-             Some(target_session) => PendingJob::ReadSession(target_session.clone(), generation),
-             None => PendingJob::Read(generation),
-         };
--        if self.handle.permissions.try_send(job).is_ok() {
--            self.permissions_lane.reading = true;
--            self.permissions_lane.started = started;
--            self.permissions_lane.hint_during_job = false;
-+        match self.handle.permissions.try_send(job) {
-+            Ok(()) => {
-+                self.permissions_lane.reading = true;
-+                if generation == self.permissions_lane.generation {
-+                    self.permissions_lane.trailing = false;
-+                }
-+                self.permissions_lane.started = started;
-+                self.permissions_lane.hint_during_job = false;
-+            }
-+            Err(error) if error.is_full() => {
-+                self.permissions_lane.trailing = true;
-+            }
-+            Err(_) => {}
-         }
-     }
- 
-```
-
-**File**: `packages/rune-app/src/agent/poll.rs` (modified, +12/-4)
-```diff
-@@ -17,13 +17,16 @@ impl Ui {
-             self.trailing = Some(self.trailing.unwrap_or(false) || catalog);
-             return;
-         }
--        if self
-+        match self
-             .handle
-             .jobs
-             .try_send(Job::Read(catalog, self.model_generation))
--            .is_ok()
-         {
--            self.reading = true
-+            Ok(()) => self.reading = true,
-+            Err(error) if error.is_full() => {
-+                self.trailing = Some(self.trailing.unwrap_or(false) || catalog);
-+            }
-+            Err(_) => {}
-         }
-     }
- 
-@@ -395,7 +398,12 @@ impl Ui {
-                 if let Some(catalog) = self.trailing.take() {
-                     self.refresh_session(catalog)
-                 } else if let Some((id, directory)) = self.attention.verify_idle() {
--                    let _ = self.handle.jobs.try_send(Job::VerifyIdle(id, directory));
-+                    if let Err(error) = self.handle.jobs.try_send(Job::VerifyIdle(id, directory))
-+                        && error.is_full()
-+                        && let Job::VerifyIdle(id, _) = error.into_inner()
-+                    {
-+                        self.attention.requeue_verify_idle(&id);
-+                    }
-                 }
-             }
-             if !self.permissions_lane.reading
-```
-
-**File**: `packages/rune-app/src/agent/session.rs` (modified, +8/-3)
-```diff
-@@ -512,13 +512,18 @@ impl Ui {
-     }
- 
-     pub(super) fn dispatch_catalog_read(&mut self, directory: String, generation: u64) {
--        if self
-+        match self
-             .handle
-             .catalog
-             .try_send(CatalogJob::Models(directory, generation))
--            .is_ok()
-         {
--            self.catalog_reading = true;
-+            Ok(()) => self.catalog_reading = true,
-+            Err(error) if error.is_full() => {
-+                if let CatalogJob::Models(directory, _) = error.into_inner() {
-+                    self.catalog_trailing = Some(directory);
-+                }
-+            }
-+            Err(_) => {}
-         }
-     }
-     pub(crate) fn request_agents_once(&mut self, now: f64, tx: &mut rune::Tx) {
-```
-
-**File**: `packages/rune-app/src/agent/tests.rs` (modified, +113/-0)
-```diff
-@@ -4825,3 +4825,116 @@ fn failed_own_permission_reply_invalidates_only_acted_loaded_detail() {
-         "failed own permission reply must not disturb unrelated external permission diff"
-     );
- }
-+
-+#[test]
-+fn bounded_one_full_channels_preserve_trailing_refreshes_and_verify_idle() {
-+    let (jobs, jobs_rx) = super::bounded(1);
-+    let (permissions, perm_rx) = super::bounded(1);
-+    let (forms, forms_rx) = super::bounded(1);
-+    let (catalog, catalog_rx) = super::bounded(2);
-+    let (stop, _stop_rx) = super::bounded(1);
-+    let (_out, results) = super::bounded(8);
-+    let mut ui = super::Ui::new(super::Handle {
-+        connection: None,
-+        workspace_id: None,
-+        session_id: "ses_active".into(),
-+        jobs,
-+        permissions,
-+        permission_mutations: None,
-+        form_mutations: None,
-+        session_forms: None,
-+        forms,
-+        catalog,
-+        stop,
-+        results,
-+    });
-+    ui.test_mark_ready();
-+    ui.reading = false;
-+    ui.permissions_lane.reading = false;
-+    ui.forms_lane.reading = false;
-+    ui.catalog_reading = false;
-+    while jobs_rx.try_recv().is_ok() {}
-+    while perm_rx.try_recv().is_ok() {}
-+    while forms_rx.try_recv().is_ok() {}
-+    while catalog_rx.try_recv().is_ok() {}
-+
-+    // Full `handle.permissions` (e.g. a queued PermissionDetail) marks trailing instead of dropping.
-+    ui.handle
-+        .permissions
-+        .try_send(super::PendingJob::PermissionDetail(
-+            None,
-+            "perm_1".into(),
-+            0,
-+        ))
-+        .unwrap();
-+    ui.refresh_permissions();
-+    assert!(!ui.permissions_lane.reading);
-+    assert!(ui.permissions_lane.trailing);
-+    assert!(matches!(
-+        perm_rx.try_recv(),
-+        Ok(super::PendingJob::PermissionDetail(..))
-+    ));
-+    ui.poll();
-+    assert!(ui.permissions_lane.reading);
-+    assert!(!ui.permissions_lane.trailing);
-+    assert!(matches!(
-+        perm_rx.try_recv(),
-+        Ok(super::PendingJob::Read(generation)) if generation == ui.permissions_lane.generation
-+    ));
-+
-+    // Full `handle.jobs` (e.g. a queued VerifyIdle) marks session trailing instead of dropping.
-+    ui.handle
-+        .jobs
-+        .try_send(super::Job::VerifyIdle("idle_1".into(), "/repo".into()))
-+        .unwrap();
-+    ui.refresh_session(true);
-+    assert!(!ui.reading);
-+    assert_eq!(ui.trailing, Some(true));
-+    assert!(matches!(jobs_rx.try_recv(), Ok(super::Job::VerifyIdle(..))));
-+    ui.poll();
-+    assert!(ui.reading);
-+    assert!(ui.trailing.is_none());
-+    assert!(matches!(jobs_rx.try_recv(), Ok(super::Job::Read(true, _))));
-+
-+    // Full `handle.jobs` while dispatching VerifyIdle requeues instead of losing the check.
-+    ui.reading = false;
-+    ui.busy = false;
-+    ui.trailing = None;
-+    ui.attention.observe_session(true, Some("/repo"));
-+    ui.attention.execution(Some("exec_2".into()));
-+    ui.handle
-+        .jobs
-+        .try_send(super::Job::VerifyIdle("exec_1".into(), "/repo".into()))
-+        .unwrap();
-+    ui.poll();
-+    assert!(matches!(
-+        jobs_rx.try_recv(),
-+        Ok(super::Job::VerifyIdle(id, _)) if id == "exec_1"
-+    ));
-+    ui.poll();
-+    assert!(matches!(
-+        jobs_rx.try_recv(),
-+        Ok(super::Job::VerifyIdle(id, dir)) if id == "exec_2" && dir == "/repo"
-+    ));
-+
-+    // Full `handle.catalog` marks catalog_trailing instead of dropping model refresh.
-+    ui.handle
-+        .catalog
-+        .try_send(super::CatalogJob::Agents("/repo".into(), 0))
-+        .unwrap();
-+    ui.handle
-+        .catalog
-+        .try_send(super::CatalogJob::Providers("/repo".into(), 0))
-+        .unwrap();
-+    ui.refresh_catalog("/repo".into());
-+    assert!(!ui.catalog_reading);
-+    assert_eq!(ui.catalog_trailing.as_deref(), Some("/repo"));
-+    while catalog_rx.try_recv().is_ok() {}
-+    ui.poll();
-+    assert!(ui.catalog_reading);
-+    assert!(ui.catalog_trailing.is_none());
-+    assert!(matches!(
-+        catalog_rx.try_recv(),
-+        Ok(super::CatalogJob::Models(dir, _)) if dir == "/repo"
-+    ));
-+}
-```
-
-**File**: `packages/rune-app/src/files/document/editor.rs` (modified, +26/-16)
-```diff
-@@ -5,7 +5,7 @@ use super::{
-     store::{Error, Key, Pending, SavedKey, Shared, Store, Writes, lock, version},
+@@ -1,12 +1,10 @@
+-use super::{btw, send};
++use super::{btw, mock_http::spawn_mock, send};
+ use crate::{Message, Phase, State, strings::t, transport::Command};
+ use codenomad_client::{agent_api, prompt_catalogue::Named};
+ use rune::{Env, Key, KeyEvent, Mods, Runtime, edit::TextEdit};
+ use rune_theme_codenomad::catalogue;
+ use serde_json::{Value, json};
+ use std::{
+-    io::{Read, Write},
+-    net::TcpListener,
+     thread,
+     time::{Duration, Instant},
  };
- use crate::{files::reader::Reader, platform};
--use codenomad_client::{Receiver, Wake, backend::Backend, bounded, catalog::Project};
-+use codenomad_client::{Receiver, TryRecvError, Wake, backend::Backend, bounded, catalog::Project};
- use rune::TextEdit;
- 
- mod position;
-@@ -702,34 +702,44 @@ impl Editor {
-         }
-     }
-     pub fn poll(&mut self, reader: &mut Reader) -> bool {
--        if let Some(Ok(result)) = self.project_read.as_ref().map(Receiver::try_recv) {
--            self.project_read = None;
--            self.project_error = result.is_err();
--            if let Ok(project) = result {
--                self.native_project = Some(project);
--                if let Some(key) = self.key.clone() {
--                    let pending_target = self.pending_target;
--                    self.close();
--                    self.pending_target = pending_target;
--                    self.attach(key.directory, key.path);
-+        let mut project_changed = false;
-+        match self.project_read.as_ref().map(Receiver::try_recv) {
-+            Some(Ok(result)) => {
-+                self.project_read = None;
-+                self.project_error = result.is_err();
-+                project_changed = true;
-+                if let Ok(project) = result {
-+                    self.native_project = Some(project);
-+                    if let Some(key) = self.key.clone() {
-+                        let pending_target = self.pending_target;
-+                        self.close();
-+                        self.pending_target = pending_target;
-+                        self.attach(key.directory, key.path);
-+                    }
-                 }
-             }
-+            Some(Err(TryRecvError::Closed)) => {
-+                self.project_read = None;
-+                self.project_error = true;
-+                project_changed = true;
-+            }
-+            Some(Err(TryRecvError::Empty)) | None => {}
-         }
-         if !self.ready(reader) {
-             if !self.active {
--                return false;
-+                return project_changed;
-             }
-             let Some(shared) = self.draft.clone() else {
--                return false;
-+                return project_changed;
-             };
-             let draft = lock(&shared);
--            return self.sync_edit_from_draft(&draft);
-+            return project_changed | self.sync_edit_from_draft(&draft);
-         }
-         let Some(shared) = self.draft.clone() else {
--            return false;
-+            return project_changed;
-         };
-         let receipt = reader.receipt();
--        let mut changed = false;
-+        let mut changed = project_changed;
-         if receipt.0 > self.receipt {
-             self.receipt = receipt.0;
-             changed = true;
-```
-
-**File**: `packages/rune-app/src/files/document/editor/tests.rs` (modified, +19/-0)
-```diff
-@@ -779,3 +779,22 @@ fn line_target_survives_when_preview_resolves_before_project_read() {
-         http.quiet().await;
-     });
- }
-+
-+#[test]
-+fn poll_clears_project_read_and_sets_error_when_channel_closes() {
-+    let backend = Backend::unauthenticated("http://127.0.0.1:9/").unwrap();
-+    let wake: Wake = Arc::new(|| {});
-+    let mut reader = Reader::new(backend.clone(), Reads::default(), wake.clone());
-+    let mut editor = Editor::new(backend, Store::default(), "test".into(), wake);
-+    let (out, rx) = bounded(1);
-+    editor.project_read = Some(rx);
-+
-+    assert!(!editor.poll(&mut reader));
-+    assert!(editor.project_read.is_some());
-+    assert!(!editor.project_error());
-+
-+    drop(out);
-+    assert!(editor.poll(&mut reader));
-+    assert!(editor.project_read.is_none());
-+    assert!(editor.project_error());
-+}
-```
-
-**File**: `packages/rune-app/src/missions/calendars/coordinator.rs` (modified, +106/-7)
-```diff
-@@ -1,6 +1,6 @@
- use crate::{missions::detail::CancelToken, platform, platform::reads::Reads};
- use codenomad_client::{
--    Receiver, Wake,
-+    Receiver, TryRecvError, Wake,
-     backend::Backend,
-     bounded,
-     catalog::{Project, Session, Sessions},
-@@ -106,19 +106,118 @@ impl CoordinatorChoice {
-     }
- 
-     pub fn poll(&mut self) -> bool {
--        let Some(result) = self.flight.as_ref().and_then(|(_, rx)| rx.try_recv().ok()) else {
--            return false;
-+        let result = match self.flight.as_ref().map(|(_, rx)| rx.try_recv()) {
-+            Some(Ok(result)) => Ok(result),
-+            Some(Err(TryRecvError::Closed)) => Err(()),
-+            Some(Err(TryRecvError::Empty)) | None => return false,
-         };
-         self.flight = None;
-         match result {
--            Ok((project, mut page)) => {
--                page.rows.retain(|row| !row.id.starts_with("ses_cn_goal_"));
--                self.rows = page.rows;
-+            Ok(Ok((project, page))) => {
-+                if self.cursor.is_none() {
-+                    self.rows.clear();
-+                }
-+                for row in page.rows {
-+                    if !row.id.starts_with("ses_cn_goal_")
-+                        && !self.rows.iter().any(|existing| existing.id == row.id)
-+                    {
-+                        self.rows.push(row);
-+                    }
-+                }
-                 self.cursor = page.next.filter(|next| Some(next) != self.cursor.as_ref());
-                 self.project = Some(project);
-             }
--            Err(_) => self.failed = true,
-+            Ok(Err(_)) | Err(()) => self.failed = true,
-         }
-         true
-     }
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    fn project() -> Project {
-+        Project {
-+            id: "ws_1".into(),
-+            path: "/repo".into(),
-+            temporary: false,
-+        }
-+    }
-+
-+    fn session(id: &str, title: &str) -> Session {
-+        Session {
-+            id: id.into(),
-+            title: title.into(),
-+        }
-+    }
-+
-+    #[test]
-+    fn poll_appends_and_deduplicates_paginated_rows() {
-+        let mut choice = CoordinatorChoice {
-+            existing: true,
-+            ..CoordinatorChoice::default()
-+        };
-+
-+        let (cancel, _signal) = CancelToken::new();
-+        let (out, rx) = bounded(1);
-+        choice.flight = Some((cancel, rx));
-+        out.try_send(Ok((
-+            project(),
-+            Sessions {
-+                rows: vec![
-+                    session("ses_1", "First"),
-+                    session("ses_cn_goal_1", "Goal"),
-+                    session("ses_2", "Second"),
-+                ],
-+                next: Some("cursor_2".into()),
-+            },
-+        )))
-+        .unwrap();
-+        assert!(choice.poll());
-+        assert!(!choice.busy());
-+        assert!(choice.has_more());
-+        let ids: Vec<_> = choice.rows.iter().map(|row| row.id.as_str()).collect();
-+        assert_eq!(ids, ["ses_1", "ses_2"]);
-+
-+        let (cancel, _signal) = CancelToken::new();
-+        let (out, rx) = bounded(1);
-+        choice.flight = Some((cancel, rx));
-+        out.try_send(Ok((
-+            project(),
-+            Sessions {
-+                rows: vec![
-+                    session("ses_2", "Second"),
-+                    session("ses_cn_goal_2", "Goal 2"),
-+                    session("ses_3", "Third"),
-+                ],
-+                next: None,
-+            },
-+        )))
-+        .unwrap();
-+        assert!(choice.poll());
-+        assert!(!choice.busy());
-+        assert!(!choice.has_more());
-+        let ids: Vec<_> = choice.rows.iter().map(|row| row.id.as_str()).collect();
-+        assert_eq!(ids, ["ses_1", "ses_2", "ses_3"]);
-+    }
-+
-+    #[test]
-+    fn poll_clears_flight_and_marks_failed_when_channel_closes() {
-+        let mut choice = CoordinatorChoice {
-+            existing: true,
-+            ..CoordinatorChoice::default()
-+        };
-+        let (cancel, _signal) = CancelToken::new();
-+        let (out, rx) = bounded(1);
-+        choice.flight = Some((cancel, rx));
-+        assert!(!choice.poll());
-+        assert!(choice.busy());
-+        assert!(!choice.failed);
-+
-+        drop(out);
-+        assert!(choice.poll());
-+        assert!(!choice.busy());
-+        assert!(choice.failed);
-+    }
-+}
-```
-
----
-
-### Incident Patch 2: `4a790bea` (2026-12-11)
-**Commit Message**: fix(recovery,rune): close tail catch-up gaps across settlement, reconnect, anchors and poll budgets (#2350)
-
-Closes five confirmed conversation tail catch-up gaps across client
-recovery and Rune event/anchor admission so completed turns,
-late-flushed tools and synthetics, compaction summaries, post-reconnect
-windows, post-anchor updates, and >64-event bursts reconcile
-automatically without manual intervention.
-
-### Changes
-- **Settlement backoff & mid-turn repair cooldown**
-(\crates/codenomad-client/src/recovery/reader.rs\, \ ransport.rs\):
-Replaced the 3-step settlement cap (~400-600 ms) for
-\xecution_settlement\, \owed_tools\, and \owed_synthetics\ with bounded
-exponential backoff (\[100, 200, 400, 800, 1600, 2500]\ ms, ~5.6 s
-total) while preserving immediate attempt-1 settlement and taking the
-earliest active delay across pending mechanisms. Replaced the hard
-3-repair per-turn ceiling with a 750 ms cooldown (\last_repair_at\)
-reset on idle, prompt, and reconnect. Updated \ equest_latest_resync\ so
-single-row resident windows still schedule reconciliation without
-trimming \ irst\, and checked fence validity at entry in \ ead_fenced\
-to avoid launching already-stale fenced HTTP 
-
-**File**: `crates/codenomad-client/src/recovery.rs` (modified, +2/-0)
-```diff
-@@ -3,6 +3,8 @@ mod authentication;
- pub mod demand;
- mod reader;
- pub(crate) mod receipts;
-+#[cfg(all(test, not(target_arch = "wasm32")))]
-+mod tail_catchup_tests;
- mod transport;
- #[cfg(all(test, not(target_arch = "wasm32")))]
- mod wake_tests;
-```
-
-**File**: `crates/codenomad-client/src/recovery/reader.rs` (modified, +80/-33)
-```diff
-@@ -20,6 +20,18 @@ use std::{
-     time::Duration,
- };
- 
-+pub(super) const SETTLEMENT_BACKOFF_MS: [u64; 6] = [100, 200, 400, 800, 1600, 2500];
-+pub(super) const EXECUTION_SETTLEMENT_ATTEMPTS: u8 = SETTLEMENT_BACKOFF_MS.len() as u8 + 1;
-+const READ_RETRY_BACKOFF_MS: [u64; 4] = [150, 300, 600, 1200];
-+pub(super) const REPAIR_COOLDOWN: Duration = Duration::from_millis(750);
-+
-+pub(super) fn settlement_delay(attempt: u8) -> Option<Duration> {
-+    attempt
-+        .checked_sub(1)
-+        .and_then(|idx| SETTLEMENT_BACKOFF_MS.get(usize::from(idx)))
-+        .map(|&ms| Duration::from_millis(ms))
-+}
-+
- pub(super) enum Turn {
-     Process,
-     Next,
-@@ -44,14 +56,14 @@ pub(super) struct Reader {
-     first: Option<String>,
-     older: Option<Value>,
-     newer: Option<Value>,
--    pub(super) repairs: u8,
-+    pub(super) last_repair_at: Option<Instant>,
-     pub(super) read_retries: u8,
-     pub(super) settlement_reads: u8,
-     pub(super) dirty: bool,
-     pub(super) parked: bool,
-     pub(super) quiet: Instant,
-     pub(super) generation: u64,
--    initial: bool,
-+    pub(super) initial: bool,
-     pub(super) initial_window: Option<InitialWindow>,
-     pub(super) cold_start: bool,
-     cold_preview_sent: bool,
-@@ -78,20 +90,33 @@ impl Reader {
-         self.anchored == Some(demand::Target::JumpLatest)
-     }
- 
--    pub(super) fn request_latest_resync(&mut self) {
--        if self.resident.len() <= 1 || self.repairs >= 3 {
--            return;
-+    pub(super) fn schedule_repair(&mut self) -> bool {
-+        self.schedule_repair_at(Instant::now(), false)
-+    }
-+
-+    pub(super) fn schedule_repair_at(&mut self, now: Instant, override_reconcile: bool) -> bool {
-+        let was_reconcile = override_reconcile && std::mem::take(&mut self.streaming_reconcile);
-+        if self.dirty && !was_reconcile {
-+            return false;
-         }
--        let soon = Instant::now() + Duration::from_millis(100);
--        let was_reconcile = std::mem::take(&mut self.streaming_reconcile);
--        self.first = None;
--        if !self.dirty || self.quiet > soon {
--            self.quiet = soon;
-+        let soon = now + Duration::from_millis(100);
-+        let target = match self.last_repair_at {
-+            Some(last) => (last + REPAIR_COOLDOWN).max(soon),
-+            None => soon,
-+        };
-+        self.last_repair_at = Some(target);
-+        if !self.dirty || self.quiet > target {
-+            self.quiet = target;
-         }
--        if !self.dirty || was_reconcile {
--            self.repairs += 1;
--            self.dirty = true;
-+        self.dirty = true;
-+        true
-+    }
-+
-+    pub(super) fn request_latest_resync(&mut self) {
-+        if self.resident.len() > 1 {
-+            self.first = None;
-         }
-+        self.schedule_repair_at(Instant::now(), true);
-     }
- 
-     pub(super) fn replace_resident(&mut self, rows: Vec<history::Row>) {
-@@ -135,7 +160,7 @@ impl Reader {
-             first: None,
-             older: None,
-             newer: None,
--            repairs: 0,
-+            last_repair_at: None,
-             read_retries: 0,
-             settlement_reads: 0,
-             dirty: true,
-@@ -169,11 +194,12 @@ impl Reader {
-         self.inbox_flight.is_some()
-     }
- 
--    pub(super) fn stream_opened(&mut self, first_connection: bool) {
-+    pub(super) fn stream_opened(&mut self, immediate: bool) {
-         self.dirty = true;
-         self.unpark();
-+        self.last_repair_at = None;
-         self.quiet = Instant::now()
--            + if first_connection && self.initial {
-+            + if immediate {
-                 Duration::ZERO
-             } else {
-                 Duration::from_millis(100)
-@@ -240,7 +266,7 @@ impl Reader {
-                 self.first = None;
-                 self.older = None;
-                 self.newer = None;
--                self.repairs = 0;
-+                self.last_repair_at = None;
-                 self.read_retries = 0;
-                 self.settlement_reads = 0;
-                 self.dirty = self.active_reader;
-@@ -653,48 +679,61 @@ impl Reader {
-                         self.owed_tools.retain(|(id, _), _| self.known.contains(id));
-                         self.owed_synthetics.clear();
-                     } else {
-+                        let mut retry_delay: Option<Duration> = None;
-+                        let mut schedule = |delay: Duration| {
-+                            retry_delay = Some(retry_delay.map_or(delay, |best| best.min(delay)));
-+                        };
-                         if self.execution_settlement > 0 && page.running {
-                             self.execution_settlement -= 1;
-                             if self.execution_settlement > 0 {
--                                self.dirty = true;
--                                let attempt = u64::from(3 - self.execution_settlement);
--                                self.quiet = Instant::now() + Duration::from_millis(100 * attempt);
-+                                let attempt = EXECUTION_SET
-```
-
-**File**: `crates/codenomad-client/src/recovery/tail_catchup_tests.rs` (added, +656/-0)
-```diff
-@@ -0,0 +1,656 @@
-+use super::{
-+    ReadingLane, demand,
-+    reader::{
-+        EXECUTION_SETTLEMENT_ATTEMPTS, Lane, REPAIR_COOLDOWN, Reader, SETTLEMENT_BACKOFF_MS,
-+        settlement_delay,
-+    },
-+    run_with_reading,
-+};
-+use crate::{
-+    backend::Backend,
-+    bounded, history,
-+    runtime::Instant,
-+    stream,
-+    transport::{Command, Event},
-+};
-+use serde_json::{Value, json};
-+use std::{
-+    sync::{
-+        Arc, Mutex,
-+        atomic::{AtomicUsize, Ordering::SeqCst},
-+    },
-+    time::Duration,
-+};
-+use tokio::{
-+    io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader},
-+    net::{TcpListener, TcpStream},
-+};
-+
-+fn run(test: impl std::future::Future<Output = ()>) {
-+    tokio::runtime::Builder::new_current_thread()
-+        .enable_all()
-+        .build()
-+        .unwrap()
-+        .block_on(test);
-+}
-+
-+fn sse_frame(kind: &str, data: Value) -> Vec<u8> {
-+    format!(
-+        "data: {}\n\n",
-+        json!({
-+            "instanceId": "workspace",
-+            "type": "instance.event",
-+            "event": { "type": kind, "data": data }
-+        })
-+    )
-+    .into_bytes()
-+}
-+
-+fn status_frame(status: &str) -> Vec<u8> {
-+    format!(
-+        "data: {}\n\n",
-+        json!({
-+            "instanceId": "workspace",
-+            "type": "instance.eventStatus",
-+            "status": status
-+        })
-+    )
-+    .into_bytes()
-+}
-+
-+async fn read_http_request(socket: &mut TcpStream) -> (String, Value) {
-+    let mut reader = BufReader::new(socket);
-+    let mut request_line = String::new();
-+    if reader.read_line(&mut request_line).await.unwrap_or(0) == 0 {
-+        return (String::new(), Value::Null);
-+    }
-+    let mut content_length = 0usize;
-+    loop {
-+        let mut line = String::new();
-+        if reader.read_line(&mut line).await.unwrap_or(0) == 0 || line == "\r\n" {
-+            break;
-+        }
-+        if let Some((k, v)) = line.split_once(':')
-+            && k.eq_ignore_ascii_case("content-length")
-+        {
-+            content_length = v.trim().parse().unwrap_or(0);
-+        }
-+    }
-+    let mut body = vec![0u8; content_length];
-+    if content_length > 0 {
-+        let _ = reader.read_exact(&mut body).await;
-+    }
-+    let json_body = serde_json::from_slice(&body).unwrap_or(Value::Null);
-+    (request_line, json_body)
-+}
-+
-+async fn write_http_response(socket: &mut TcpStream, status: u16, body: &str) {
-+    let reason = match status {
-+        200 => "OK",
-+        400 => "Bad Request",
-+        503 => "Service Unavailable",
-+        _ => "Error",
-+    };
-+    let response = format!(
-+        "HTTP/1.1 {status} {reason}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
-+        body.len()
-+    );
-+    let _ = socket.write_all(response.as_bytes()).await;
-+    let _ = socket.shutdown().await;
-+}
-+
-+fn window_body(messages: Value, running: bool) -> String {
-+    json!({
-+        "status": "window",
-+        "latest": true,
-+        "running": running,
-+        "older": null,
-+        "newer": null,
-+        "messages": messages,
-+    })
-+    .to_string()
-+}
-+
-+#[test]
-+fn settlement_backoff_spans_several_seconds_and_settles_late_running_tool_and_synthetic() {
-+    assert_eq!(SETTLEMENT_BACKOFF_MS, [100, 200, 400, 800, 1600, 2500]);
-+    let total_ms: u64 = SETTLEMENT_BACKOFF_MS.iter().sum();
-+    assert!(total_ms >= 5_000, "backoff must span several seconds");
-+    assert_eq!(settlement_delay(0), None);
-+    for (idx, &ms) in SETTLEMENT_BACKOFF_MS.iter().enumerate() {
-+        assert_eq!(
-+            settlement_delay((idx + 1) as u8),
-+            Some(Duration::from_millis(ms))
-+        );
-+    }
-+    assert_eq!(
-+        settlement_delay((SETTLEMENT_BACKOFF_MS.len() + 1) as u8),
-+        None
-+    );
-+
-+    run(async {
-+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
-+        let addr = listener.local_addr().unwrap();
-+        let window_calls = Arc::new(AtomicUsize::new(0));
-+        let window_calls_srv = window_calls.clone();
-+        let server = tokio::spawn(async move {
-+            while let Ok((mut socket, _)) = listener.accept().await {
-+                let window_calls_srv = window_calls_srv.clone();
-+                tokio::spawn(async move {
-+                    let (req, _) = read_http_request(&mut socket).await;
-+                    if req.contains("/session-history/window") {
-+                        let call = window_calls_srv.fetch_add(1, SeqCst) + 1;
-+                        // Calls 1..=4 stay running with an unsettled tool and missing synthetic;
-+                        // call 5 settles (beyond the old 3-retry cap).
-+                        let body = if call < 5 {
-+                            window_body(
-+                                json!([
-+                                    {"id": "u1", "type": "user", "text": "go"},
-+                                    {
-+                                        "id": "a1",
-+                                        "type": 
-```
-
-**File**: `crates/codenomad-client/src/recovery/transport.rs` (modified, +53/-29)
-```diff
-@@ -544,7 +544,7 @@ pub(crate) async fn run_with_reading_fenced(
-             reader.overlap_fence = None;
-             reader.overlap_snapshot_ids.clear();
-             reader.streaming_reconcile = false;
--            reader.repairs = 0;
-+            reader.last_repair_at = None;
-             reader.settlement_reads = 0;
-             wire = make_wire();
-             stream::start(backend.clone(), epoch, tx.clone(), wire.clone());
-@@ -709,7 +709,9 @@ pub(crate) async fn run_with_reading_fenced(
-                     return Err("session scope changed".into());
-                 }
-                 opened = true;
--                reader.stream_opened(!ever_opened && backend.client.supports("history-prefetch"));
-+                reader.stream_opened(
-+                    !ever_opened && backend.client.supports("history-prefetch") && reader.initial,
-+                );
-                 ever_opened = true;
-                 publish(&out, &wake, Event::AgentHint(true)).await;
-             }
-@@ -802,7 +804,9 @@ pub(crate) async fn run_with_reading_fenced(
-                 } else if !stream_gap && v > reader.fence && !reader.historical {
-                     publish(&out, &wake, Event::Reconnecting).await;
-                 }
--                if recovered_upstream || !backend.client.supports("history-prefetch") {
-+                if recovered_upstream || connection_lost || reader.parked {
-+                    reader.stream_opened(true);
-+                } else if !backend.client.supports("history-prefetch") {
-                     reader.stream_opened(false);
-                 }
-                 wire.inbox.advance_applied(mark);
-@@ -824,6 +828,7 @@ pub(crate) async fn run_with_reading_fenced(
-                 attempts = 0;
-                 reader.dirty = true;
-                 reader.unpark();
-+                reader.last_repair_at = None;
-                 reader.quiet = Instant::now();
-                 reader.invalidate_inbox_flight();
-                 wire.inbox.invalidate_published();
-@@ -1172,7 +1177,7 @@ pub(crate) async fn run_with_reading_fenced(
-                     && prompt.delivery != Some(crate::prompt::Delivery::Queue)
-                 {
-                     reader.busy = true;
--                    reader.repairs = 0;
-+                    reader.last_repair_at = None;
-                     reader.settlement_reads = 0;
-                 }
-                 if matches!(outcome, PromptOutcome::Unconfirmed) {
-@@ -1553,9 +1558,11 @@ pub(crate) async fn run_with_reading_fenced(
-                         "session.execution.succeeded"
-                         | "session.execution.failed"
-                         | "session.execution.interrupted" => {
--                            reader.execution_settlement = 3;
-+                            reader.execution_settlement =
-+                                super::reader::EXECUTION_SETTLEMENT_ATTEMPTS;
-                             reader.execution_ended_at =
-                                 native["created"].as_u64().filter(|&at| at > 0);
-+                            reader.last_repair_at = None;
-                             reader.busy = false;
-                             if waiting_for_tail {
-                                 reader.unpark();
-@@ -1589,7 +1596,20 @@ pub(crate) async fn run_with_reading_fenced(
-                                     .or_insert(0);
-                             }
-                         }
--                        "session.shell.started" | "session.shell.ended" if waiting_for_tail => {
-+                        "session.shell.started"
-+                        | "session.shell.ended"
-+                        | "session.compaction.started"
-+                            if waiting_for_tail =>
-+                        {
-+                            reader.dirty = true;
-+                            reader.quiet = Instant::now() + Duration::from_millis(100);
-+                        }
-+                        "session.compaction.ended"
-+                        | "session.compaction.failed"
-+                        | "session.step.failed"
-+                            if waiting_for_tail =>
-+                        {
-+                            reader.unpark();
-                             reader.dirty = true;
-                             reader.quiet = Instant::now() + Duration::from_millis(100);
-                         }
-@@ -1707,16 +1727,14 @@ pub(crate) async fn run_with_reading_fenced(
-                             }
-                             if let Some(prior) = reader.resident.iter().find(|row| row.id == id) {
-                                 if !can_restart(prior) {
--                                    if !in_overlap && !reader.dirty && reader.repairs < 3 {
--                                        reader.repairs += 1;
--                                        reader.dirty = true;
--                                        reader.quiet = Instant::now() + Duration::from_millis(100);
-+                                    if !in_overlap {
-+             
-```
-
-**File**: `packages/rune-app/src/chat/document/streaming_perf_tests.rs` (modified, +6/-6)
-```diff
-@@ -150,7 +150,7 @@ fn throttled_streaming_deltas_skip_view_rebuilds_and_frozen_truncated_prose_stop
-             .unwrap();
-         let clock = 1.01 + (i as f64) * 0.005; // 1.01..1.155 < 1.2
-         rt.update(|s, tx| {
--            let chat = events::poll_chat_for_window(s, 64, false, clock);
-+            let chat = events::poll_chat_for_window(s, 64, false, clock).changed;
-             let poll = Display::poll(s, chat, clock, tx);
-             if chat || poll {
-                 burst_changes += 1;
-@@ -181,7 +181,7 @@ fn throttled_streaming_deltas_skip_view_rebuilds_and_frozen_truncated_prose_stop
-         ))
-         .unwrap();
-     rt.update(|s, tx| {
--        let chat = events::poll_chat_for_window(s, 64, false, 1.5);
-+        let chat = events::poll_chat_for_window(s, 64, false, 1.5).changed;
-         Display::poll(s, chat, 1.5, tx);
-     });
-     rt.frame(0.016);
-@@ -219,7 +219,7 @@ fn throttled_streaming_deltas_skip_view_rebuilds_and_frozen_truncated_prose_stop
-             ))
-             .unwrap();
-         rt.update(|s, tx| {
--            let chat = events::poll_chat_for_window(s, 64, false, now);
-+            let chat = events::poll_chat_for_window(s, 64, false, now).changed;
-             let _ = Display::poll(s, chat, now, tx);
-         });
-         rt.frame(0.016);
-@@ -270,7 +270,7 @@ fn throttled_streaming_deltas_skip_view_rebuilds_and_frozen_truncated_prose_stop
-         .unwrap();
-     rt.update(|s, _| {
-         assert!(
--            events::poll_chat_for_window(s, 64, false, now - 0.15),
-+            events::poll_chat_for_window(s, 64, false, now - 0.15).changed,
-             "TextEvent::End must bypass throttle and trigger immediate rebuild"
-         );
-     });
-@@ -331,7 +331,7 @@ fn truncated_streaming_reasoning_stops_body_rebuilds_while_updating_hidden_count
-             .unwrap();
-         let clock = 1.02 + (i as f64) * 0.01;
-         rt.update(|s, tx| {
--            let chat = events::poll_chat_for_window(s, 64, false, clock);
-+            let chat = events::poll_chat_for_window(s, 64, false, clock).changed;
-             let poll = Display::poll(s, chat, clock, tx);
-             if chat || poll {
-                 burst_changes += 1;
-@@ -358,7 +358,7 @@ fn truncated_streaming_reasoning_stops_body_rebuilds_while_updating_hidden_count
-             ))
-             .unwrap();
-         rt.update(|s, tx| {
--            let chat = events::poll_chat_for_window(s, 64, false, now);
-+            let chat = events::poll_chat_for_window(s, 64, false, now).changed;
-             let _ = Display::poll(s, chat, now, tx);
-         });
-         rt.frame(0.016);
-```
-
-**File**: `packages/rune-app/src/chat/events/mod.rs` (modified, +98/-6)
-```diff
-@@ -64,8 +64,14 @@ pub(super) fn defer_prompt_receipt(
-         }
+@@ -77,70 +75,6 @@ fn wait_until(rt: &mut Runtime<State>, mut pred: impl FnMut(&State) -> bool) {
+     panic!("timed out waiting for state transition");
  }
  
-+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
-+pub(crate) struct ChatPoll {
-+    pub(crate) changed: bool,
-+    pub(crate) has_more: bool,
-+}
-+
- pub(crate) fn poll_chat(s: &mut State, limit: usize) -> bool {
--    let (changed, deleted) = drain_chat(s, limit, true, true, false, None);
-+    let (changed, deleted, _) = drain_chat(s, limit, true, true, false, None);
-     if deleted {
-         app_workspace::note_session_deleted(s);
-     }
-@@ -77,20 +83,22 @@ pub(crate) fn poll_hidden_chat(
-     limit: usize,
-     active_has_stream: bool,
- ) -> (bool, bool) {
--    drain_chat(s, limit, false, !active_has_stream, false, None)
-+    let (changed, deleted, _) = drain_chat(s, limit, false, !active_has_stream, false, None);
-+    (changed, deleted)
- }
- 
- pub(crate) fn poll_chat_for_window(
-     s: &mut State,
-     limit: usize,
-     defer_reader_sync: bool,
-     clock: f64,
--) -> bool {
--    let (changed, deleted) = drain_chat(s, limit, true, true, defer_reader_sync, Some(clock));
-+) -> ChatPoll {
-+    let (changed, deleted, has_more) =
-+        drain_chat(s, limit, true, true, defer_reader_sync, Some(clock));
-     if deleted {
-         app_workspace::note_session_deleted(s);
-     }
--    changed
-+    ChatPoll { changed, has_more }
- }
- 
- /// Applies all queued conversation events on the active tab during tab closure without discarding
-@@ -250,7 +258,7 @@ fn drain_chat(
-     affects_preferences: bool,
-     defer_reader_sync: bool,
-     clock: Option<f64>,
--) -> (bool, bool) {
-+) -> (bool, bool, bool) {
-     let mut changed = false;
-     if !crate::launcher::selection_pending(s) {
-         if let Some(reader) = &mut s.reader {
-@@ -742,6 +750,7 @@ fn drain_chat(
-     (
-         changed | super::usage::family::Totals::poll(s),
-         session_deleted,
-+        !drained,
-     )
- }
- 
-@@ -932,4 +941,87 @@ mod tests {
-             server.abort();
-         });
-     }
-+
-+    #[test]
-+    fn budget_exhausted_poll_schedules_immediate_wake_to_drain_remaining_tail() {
-+        use codenomad_client::content::TextEvent;
-+        use rune::{Env, Runtime};
-+
-+        let mut s = crate::init();
-+        s.show_chat();
-+        s.phase = crate::Phase::Streaming;
-+        let row: crate::history::Row = crate::history::decode_message(&json!({
-+            "id": "m_tail",
-+            "type": "assistant",
-+            "time": { "created": 1 },
-+            "content": [{ "type": "text", "text": "" }]
-+        }))
-+        .unwrap()
-+        .into();
-+        s.messages = vec![row];
-+        let (tx_in, rx_in) = codenomad_client::bounded(128);
-+        s.incoming = Some(rx_in);
-+
-+        // Queue 70 text deltas so the first 64-event window poll hits its budget.
-+        for i in 0..70 {
-+            tx_in
-+                .try_send(Event::Text(
-+                    "m_tail".into(),
-+                    TextEvent::Delta {
-+                        ordinal: Some(0),
-+                        text: format!("[{i}]"),
-+                    },
-+                ))
-+                .unwrap();
-+        }
-+
-+        // Direct poll_chat_for_window reports has_more == true on budget exhaustion.
-+        let mut s_direct = crate::init();
-+        s_direct.show_chat();
-+        s_direct.phase = crate::Phase::Streaming;
-+        s_direct.messages = s.messages.clone();
-+        let (tx_direct, rx_direct) = codenomad_client::bounded(128);
-+        s_direct.incoming = Some(rx_direct);
-+        for i in 0..70 {
-+            tx_direct
-+                .try_send(Event::Text(
-+                    "m_tail".into(),
-+                    TextEvent::Delta {
-+                        ordinal: Some(0),
-+                        text: format!("[{i}]"),
-+                    },
-+                ))
-+                .unwrap();
-+        }
-+        let first = super::poll_chat_for_window(&mut s_direct, 64, false, 1.0);
-+        assert!(
-+            first.has_more,
-+            "hitting the 64-event budget must set has_more"
-+        );
-+        let second = super::poll_chat_for_window(&mut s_direct, 64, false, 1.5);
-+        assert!(
-+            !second.has_more,
-+            "draining the remaining 6 events must clear has_more"
-+        );
-+        assert!(s_direct.messages[0].body.contains("[69]"));
-+
-+        // End-to-end via crate::poll: budget exhaustion schedules an immediate wake on Tx so
-+        // the remaining 6 tail deltas are not stranded until the next user interaction.
-+        let mut rt = Runtime::new(s, |_, _| rune::el(), (800.0, 600.0), Env::new(false, 1.0));
-+        rt.poll = Some(crate::poll);
-+        rt.frame(1.0);
-+        assert!(
-+            !rt.state.messages[0].body.contains("[69]"),
-+            "first 64-event poll stops before event 69"
-+        );
-+        assert!(
-+            rt.wake_deadline().is_some(),
-+            "budget-exhausted poll must schedule an immediate wake via tx.wake_after(Duration::ZERO)"
-+        );
-+        rt.frame(0.02);
-+        assert!(
-+     
-```
-
-**File**: `packages/rune-app/src/chat/reader/pages.rs` (modified, +1/-1)
-```diff
-@@ -243,7 +243,7 @@ pub(crate) fn install_anchor(s: &mut State, page: crate::history::Page) {
-     s.history_error = false;
-     if let Some(reader) = &mut s.reader {
-         reader.clear_sync_undo();
--        reader.drain();
-+        reader.discard_deferred_sync();
-         reader.clear_scroll_restore_state();
-         reader.resume_pending = false;
-         reader.pending_scroll = false;
-```
-
-**File**: `packages/rune-app/src/chat/reader/sync.rs` (modified, +1/-1)
-```diff
-@@ -80,7 +80,7 @@ impl Reader {
-         }
-     }
- 
--    pub(super) fn drain(&mut self) {
-+    pub(crate) fn drain(&mut self) {
-         while let Ok((_, _, event)) = self.events.try_recv() {
-             self.record_settled_inbox(&event);
-         }
-```
-
----
-
-### Incident Patch 3: `d8d52ec8` (2026-12-11)
-**Commit Message**: fix(launcher): keep recent folder writes per backend (#2353)
-
-Closes #2032. I keep pending edits across tab switches and record
-saved-server opens without blocking input. I reviewed the connection
-fences and formatted the Rust changes.
-
-**File**: `crates/codenomad-client/src/http/mod.rs` (modified, +5/-0)
-```diff
-@@ -189,6 +189,11 @@ impl Http {
-     pub fn relayed(&self) -> bool {
-         self.8.is_some()
-     }
-+
-+    /// Reopening a saved destination can create a fresh client for the same live relay.
-+    pub fn same_relay_generation(&self, other: &Self) -> bool {
-+        matches!((&self.8, &other.8), (Some(a), Some(b)) if a.base == b.base && a.proof == b.proof)
-+    }
- }
- 
- pub(crate) fn filter_hides_tool(filter: Option<&str>, name: &str) -> bool {
-```
-
-**File**: `dev-docs/PROJECTS.md` (modified, +2/-1)
-```diff
-@@ -50,7 +50,8 @@ Instance launcher exclude registered temporary folders
- (`packages/rune-app/src/workspace/state/strip.rs`,
- `packages/rune-app/src/shell/new_instance_launcher/`).
- 
--Eligible explicit local/direct opens update `ui.recentFolders` with timestamps;
-+Explicit non-temporary opens update the selected server's `ui.recentFolders` with timestamps.
-+Each connection serializes writes across tab switches without blocking input;
- the oldest access times are evicted above 200 entries. Restoring a saved tab
- preserves recency order. Saved-server Browse reads that server's recent folders.
- Keep history and live tab bindings scoped to the selected backend
-```
-
-**File**: `packages/rune-app/src/launcher/menus.rs` (modified, +263/-157)
-```diff
-@@ -166,10 +166,12 @@ pub(crate) fn dismiss_recent_menu(s: &mut State, tx: &mut Tx) {
- 
- pub(crate) fn current_recent_rows(s: &State) -> Option<Vec<serde_json::Value>> {
-     let l = s.screen.launcher()?;
--    l.last_patched_recents
--        .clone()
-+    l.connection
-+        .as_ref()
-+        .and_then(|b| l.recent_writes.iter().find(|q| q.matches(b)))
-+        .map(|q| q.rows.clone())
-         .or_else(|| match &l.saved_server {
--            Some(server) => server.recent_folders.clone(),
-+            Some(server) => server.recent_folders.lock().unwrap().clone(),
-             None => crate::settings::recent_folders_raw(s),
-         })
- }
-@@ -209,6 +211,23 @@ fn merge_recent_folders_diff(
-             .find(|row| row_path(row).is_some_and(|p| same_recent_path(p, next_path)));
-         match prev {
-             Some(old) => {
-+                if next["lastAccessed"] != old["lastAccessed"]
-+                    && let Some(time) = next["lastAccessed"].as_u64()
-+                {
-+                    let mut found = false;
-+                    for target in current
-+                        .iter_mut()
-+                        .filter(|row| row_path(row).is_some_and(|p| same_recent_path(p, next_path)))
-+                    {
-+                        found = true;
-+                        if time > target["lastAccessed"].as_u64().unwrap_or_default() {
-+                            target["lastAccessed"] = time.into();
-+                        }
-+                    }
-+                    if !found {
-+                        additions.push(next.clone());
-+                    }
-+                }
-                 if old.get("projectName") != next.get("projectName") {
-                     for target in current
-                         .iter_mut()
-@@ -258,65 +277,121 @@ fn merge_recent_folders_diff(
-     if !additions.is_empty() {
-         current.splice(0..0, additions);
-     }
--    current.truncate(MAX_RECENT_FOLDERS);
-+    trim_recents(&mut current);
-     current
- }
- 
--fn spawn_recent_folders_patch(s: &mut State, next_rows: Vec<serde_json::Value>) {
--    let Some(l) = s.screen.launcher_mut() else {
--        return;
--    };
--    let Some(backend) = l.connection.clone() else {
--        return;
--    };
--    let generation = l.connection_generation;
--    let remote_rows = l
--        .saved_server
--        .as_ref()
--        .and_then(|server| server.recent_folders.clone());
--    let wake = l.wake.clone();
--    let (tx, rx) = bounded(1);
--    l.recent_save_job = Some((generation, rx));
--    let patch = serde_json::json!({ "recentFolders": next_rows });
--    crate::platform::spawn(async move {
--        let owner = codenomad_client::settings::Owner::State;
--        let outcome = if let Some(expected) = remote_rows {
--            match owner.read(&backend).await {
--                Ok(current) => {
--                    let current_rows = current["recentFolders"]
--                        .as_array()
--                        .cloned()
--                        .unwrap_or_default();
--                    if current_rows != expected {
--                        let merged = merge_recent_folders_diff(&expected, &next_rows, current_rows);
--                        let merged_patch = serde_json::json!({ "recentFolders": merged });
--                        owner.patch(&backend, &merged_patch, false).await
--                    } else {
--                        owner.patch(&backend, &patch, false).await
-+type Rows = Vec<serde_json::Value>;
-+use crate::backend::Backend;
-+use codenomad_client::settings::PatchOutcome;
-+
-+pub(super) struct RecentWrite {
-+    backend: Backend,
-+    saved: Option<saved_server::RecentFolders>,
-+    base: Rows,
-+    sent: Rows,
-+    rows: Rows,
-+    rx: codenomad_client::Receiver<PatchOutcome>,
-+}
-+
-+impl RecentWrite {
-+    pub(super) fn saved_snapshot(&self, backend: &Backend) -> Option<saved_server::RecentFolders> {
-+        self.saved
-+            .as_ref()
-+            .filter(|_| self.matches(backend))
-+            .cloned()
-+    }
-+
-+    fn matches(&self, backend: &Backend) -> bool {
-+        self.backend.client.same_connection(&backend.client)
-+            || self.backend.client.same_relay_generation(&backend.client)
-+    }
-+
-+    fn start(
-+        backend: Backend,
-+        saved: Option<saved_server::RecentFolders>,
-+        base: Rows,
-+        rows: Rows,
-+        wake: rune::Waker,
-+    ) -> Self {
-+        let (tx, rx) = bounded(1);
-+        let remote = saved.is_some();
-+        let job = Self {
-+            backend: backend.clone(),
-+            saved,
-+            base: base.clone(),
-+            sent: rows.clone(),
-+            rows: rows.clone(),
-+            rx,
-+        };
-+        crate::platform::spawn(async move {
-+            let owner = codenomad_client::settings::Owner::State;
-+            let next = if remote {
-+                match owner.read(&backend).await {
-+                    Ok(value) => {
-+                        let current = value["recentFolders"]
-+                        
-```
-
-**File**: `packages/rune-app/src/launcher/mod.rs` (modified, +4/-6)
-```diff
-@@ -195,9 +195,8 @@ pub struct Launcher {
-     pub(crate) removed_sidecar_recents: HashSet<String>,
-     /// Filters the Recent tabs card by name or path.
-     pub(crate) recent_query: TextEdit,
--    recent_save_job: Option<(u64, Receiver<codenomad_client::settings::PatchOutcome>)>,
--    pending_recent_save: Option<Vec<serde_json::Value>>,
--    last_patched_recents: Option<Vec<serde_json::Value>>,
-+    recent_writes: Vec<menus::RecentWrite>,
-+    saved_histories: Vec<saved_server::SavedHistory>,
-     sidecar_recent_save_job: Option<(
-         String,
-         bool,
-@@ -524,9 +523,8 @@ impl Launcher {
-             local_sidecar_recents: Vec::new(),
-             removed_sidecar_recents: HashSet::new(),
-             recent_query: TextEdit::new(""),
--            recent_save_job: None,
--            pending_recent_save: None,
--            last_patched_recents: None,
-+            recent_writes: Vec::new(),
-+            saved_histories: Vec::new(),
-             sidecar_recent_save_job: None,
-             pending_sidecar_recent_patch: serde_json::Map::new(),
-             pending_sidecar_recent_notify: false,
-```
-
-**File**: `packages/rune-app/src/launcher/poll.rs` (modified, +0/-3)
-```diff
-@@ -300,9 +300,6 @@ pub(super) fn apply_connected(
-     if connection_changed {
-         l.custom_names.clear();
-         l.removed_recents.clear();
--        l.recent_save_job = None;
--        l.pending_recent_save = None;
--        l.last_patched_recents = None;
-         if l.saved_server.is_none() {
-             l.local_sidecar_recents.clear();
-             l.removed_sidecar_recents.clear();
-```
-
-**File**: `packages/rune-app/src/launcher/recent.rs` (modified, +2/-5)
-```diff
-@@ -289,11 +289,8 @@ pub(crate) fn collect_recent_entries(s: &State) -> Vec<RecentEntry> {
-     let Some(l) = s.screen.launcher() else {
-         return Vec::new();
-     };
--    let settings_recents = if l.saved_server.is_some() {
--        crate::settings::decode_recent_folders(super::current_recent_rows(s).unwrap_or_default())
--    } else {
--        crate::settings::recent_folders(s)
--    };
-+    let settings_recents =
-+        crate::settings::decode_recent_folders(super::current_recent_rows(s).unwrap_or_default());
-     let workspace_recents = crate::workspace::workspace_recent_folders(s);
- 
-     let removed_keys: std::collections::HashSet<(bool, String)> = l
-```
-
-**File**: `packages/rune-app/src/launcher/reply.rs` (modified, +5/-1)
-```diff
-@@ -69,7 +69,11 @@ pub(super) fn apply(s: &mut State, result: Result<Reply>, ctx: ReplyContext, tx:
-         }
-         Ok(Reply::SavedServerConnected(backend, projects, server_id, recents)) => {
-             if !stale_connection && let Some(server) = &mut l.saved_server {
--                server.recent_folders = recents;
-+                server.recent_folders = saved_server::SavedHistory::connected(
-+                    &mut l.saved_histories,
-+                    &backend,
-+                    recents,
-+                );
-                 server.profile.tls_pin = backend.client.relay_tls_pin().cloned();
-                 apply_connected(s, backend, Some(projects), server_id, selected, tx);
-             }
-```
-
-**File**: `packages/rune-app/src/launcher/saved_server.rs` (modified, +58/-18)
-```diff
-@@ -9,12 +9,49 @@ pub(crate) struct Selection {
-     connection: Option<Connection>,
-     allow_secrets: bool,
-     expected_server: Option<String>,
--    pub(super) recent_folders: Option<Vec<serde_json::Value>>,
-+    pub(super) recent_folders: RecentFolders,
-     pub(crate) username: TextEdit,
-     pub(crate) pairing: TextEdit,
-     pub(crate) info_open: bool,
- }
- 
-+// Tab captures of a connection share the result of writes completed while another tab is active.
-+pub(super) type RecentFolders = std::sync::Arc<std::sync::Mutex<Option<Vec<serde_json::Value>>>>;
-+
-+pub(super) struct SavedHistory {
-+    client: codenomad_client::http::Http,
-+    rows: RecentFolders,
-+    // A write overlapping a connect takes precedence over that connect's GET.
-+    pub(super) written: bool,
-+}
-+
-+impl SavedHistory {
-+    pub(super) fn matches(&self, backend: &Backend) -> bool {
-+        self.client.same_relay_generation(&backend.client)
-+            || self.client.same_connection(&backend.client)
-+    }
-+
-+    pub(super) fn connected(
-+        histories: &mut Vec<Self>,
-+        backend: &Backend,
-+        recents: Option<Vec<serde_json::Value>>,
-+    ) -> RecentFolders {
-+        if let Some(history) = histories.iter().find(|h| h.matches(backend)) {
-+            if !history.written && recents.is_some() {
-+                *history.rows.lock().unwrap() = recents;
-+            }
-+            return history.rows.clone();
-+        }
-+        let rows = std::sync::Arc::new(std::sync::Mutex::new(recents));
-+        histories.push(Self {
-+            client: backend.client.clone(),
-+            rows: rows.clone(),
-+            written: false,
-+        });
-+        rows
-+    }
-+}
-+
- #[cfg(test)]
- impl Selection {
-     pub(crate) fn allows_secrets(&self) -> bool {
-@@ -36,7 +73,7 @@ impl Selection {
-             }),
-             allow_secrets: false,
-             expected_server: Some(server),
--            recent_folders: None,
-+            recent_folders: Default::default(),
-             username: TextEdit::default(),
-             pairing: TextEdit::default(),
-             info_open: false,
-@@ -152,10 +189,6 @@ pub(crate) fn rebind_home_server(
-     home.backend = verified;
-     true
- }
--pub(crate) fn saving_recents(l: &Launcher) -> bool {
--    l.saved_server.is_some() && l.recent_save_job.is_some()
+-struct MockServer {
+-    base: String,
+-    _handle: thread::JoinHandle<()>,
 -}
 -
- pub(crate) fn capture(l: &Launcher) -> Option<Selection> {
-     let mut selected = l.saved_server.clone()?;
-     selected.connection = Connection::capture(l);
-@@ -198,11 +231,8 @@ pub(crate) fn activate(l: &mut Launcher, selected: Option<Selection>) -> bool {
-             {
-                 l.projects = conn.projects.clone();
-             }
--            if next.recent_folders.is_none() {
--                next.recent_folders = l
--                    .saved_server
--                    .as_ref()
--                    .and_then(|current| current.recent_folders.clone());
-+            if let Some(current) = &l.saved_server {
-+                next.recent_folders = current.recent_folders.clone();
-             }
-             connection::watch_catalogue(l);
-             next.connection = Connection::capture(l);
-@@ -229,6 +259,14 @@ pub(crate) fn activate(l: &mut Launcher, selected: Option<Selection>) -> bool {
-         l.access_request = Default::default();
-     }
-     l.connection = connection.as_ref().map(|c| c.backend.clone());
-+    if let (Some(server), Some(backend)) = (&mut l.saved_server, &l.connection)
-+        && let Some(snapshot) = l
-+            .recent_writes
-+            .iter()
-+            .find_map(|q| q.saved_snapshot(backend))
-+    {
-+        server.recent_folders = snapshot;
-+    }
-     l.server_id = connection.as_ref().map(|c| c.server.clone());
-     l.version_meta = connection.as_ref().and_then(|c| c.version_meta.clone());
-     l.projects = connection.map_or_else(Vec::new, |c| c.projects);
-@@ -250,9 +288,6 @@ pub(crate) fn activate(l: &mut Launcher, selected: Option<Selection>) -> bool {
-     l.projects_stale = false;
-     l.custom_names.clear();
-     l.removed_recents.clear();
--    l.recent_save_job = None;
--    l.pending_recent_save = None;
--    l.last_patched_recents = None;
-     l.clone.reset_for_connection_change();
-     l.server_add.reset();
-     l.disconnected.clear();
-@@ -301,7 +336,7 @@ pub(crate) fn select(
+-fn spawn_mock(
+-    max_requests: usize,
+-    handler: impl Fn(&str, &str) -> (u16, String) + Send + 'static,
+-) -> MockServer {
+-    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+-    let addr = listener.local_addr().unwrap();
+-    let handle = thread::spawn(move || {
+-        for _ in 0..max_requests {
+-            let Ok((mut stream, _)) = listener.accept() else {
+-                break;
+-            };
+-            let _ = stream.set_read_timeout(Some(Duration::from_secs(3)));
+-            let mut buf = Vec::new();
+-            let mut tmp = [0u8; 4096];
+-            let head_end = loop {
+-                match stream.read(&mut tmp) {
+-                    Ok(0) | Err(_) => break buf.len(),
+-                    Ok(n) => {
+-                        buf.extend_from_slice(&tmp[..n]);
+-                        if let Some(p) = buf.windows(4).position(|w| w == b"\r\n\r\n") {
+-                            break p + 4;
+-                        }
+-                    }
+-                }
+-            };
+-            let head = String::from_utf8_lossy(&buf[..head_end]).into_owned();
+-            let req_line = head.lines().next().unwrap_or("").to_owned();
+-            let len = head
+-                .lines()
+-                .find_map(|l| {
+-                    let (k, v) = l.split_once(':')?;
+-                    k.eq_ignore_ascii_case("content-length")
+-                        .then(|| v.trim().parse::<usize>().ok())
+-                        .flatten()
+-                })
+-                .unwrap_or(0);
+-            while buf.len() < head_end + len {
+-                match stream.read(&mut tmp) {
+-                    Ok(0) | Err(_) => break,
+-                    Ok(n) => buf.extend_from_slice(&tmp[..n]),
+-                }
+-            }
+-            let body =
+-                String::from_utf8_lossy(&buf[head_end..buf.len().min(head_end + len)]).into_owned();
+-            let (status, resp_body) = handler(&req_line, &body);
+-            let reason = if status < 300 { "OK" } else { "Error" };
+-            let resp = format!(
+-                "HTTP/1.1 {status} {reason}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{resp_body}",
+-                resp_body.len()
+-            );
+-            let _ = stream.write_all(resp.as_bytes());
+-        }
+-    });
+-    MockServer {
+-        base: format!("http://{addr}/"),
+-        _handle: handle,
+-    }
+-}
+-
+ fn chat_runtime_with_backend(
+     base: &str,
+     size: (f32, f32),
+@@ -215,7 +149,7 @@ fn user_prompt(id: &str, body: &str) -> crate::history::Row {
+ 
+ #[test]
+ fn pending_undo_blocks_a_new_prompt_until_settlement() {
+-    let mock = spawn_mock(2, |request, _| {
++    let mock = spawn_mock(|request, _| {
+         if request.starts_with("GET /workspaces/ws_1/instance/api/session/ses_1 ") {
+             return (409, "{}".into());
          }
-         cancel_connection(l, &intent);
-     }
--    if l.pending || l.managed_renewal.is_some() || saving_recents(l) {
-+    if l.pending || l.managed_renewal.is_some() {
-         return false;
-     }
-     l.browse_sidecars = false;
-@@ -313,7 +348,7 @@ pub(crate) fn select(
-             connection: None,
-             allow_secrets,
-             expected_server: None,
--            recent_folders: None,
-+            recent_folders: Default::default(),
-             username: TextEdit::default(),
-             pairing: TextEdit::default(),
-             info_open: false,
-@@ -348,7 +383,7 @@ pub(crate) fn back(s: &mut State, tx: &mut Tx) {
-     if cancelled_approval || l.project.is_none() {
-         cancel_
+@@ -255,7 +189,7 @@ fn undo_waits_for_invalidated_history_to_reload() {
+ #[test]
+ fn undo_uses_session_order_when_the_window_already_excludes_the_boundary() {
+     let (staged, target) = std::sync::mpsc::channel();
+-    let mock = spawn_mock(3, move |request, body| {
++    let mock = spawn_mock(move |request, body| {
+         if request.starts_with("GET /workspaces/ws_1/instance/api/session/ses_1 ") {
+             let record = json!({"id":"ses_1","revert":{"messageID":"msg_b"}});
+             return (200, json!({"data":record}).to_string());
+@@ -287,7 +221,7 @@ fn undo_uses_session_order_when_the_window_already_excludes_the_boundary() {
+ #[test]
+ fn compact_redirect_is_not_a_success_receipt() {
+     let (redirect, seen) = std::sync::mpsc::channel();
+-    let mock = spawn_mock(2, move |request, body| {
++    let mock = spawn_mock(move |request, body| {
+         if request.starts_with("POST /workspaces/ws_1/instance/api/session/ses_1/compact ") {
+             redirect.send(body.to_owned()).unwrap();
+             return (302, String::new());
+@@ -307,7 +241,7 @@ fn compact_redirect_is_not_a_success_receipt() {
+ 
+ #[test]
+ fn btw_floats_as_non_modal_overlay_with_links_code_blocks_description_and_error_states() {
+-    let mock = spawn_mock(5, |_, body| {
++    let mock = spawn_mock(|_, body| {
+         if body.contains("rate-limit-case") {
+             return (
+                 429,
+@@ -1080,7 +1014,7 
+```
+
+**File**: `packages/rune-app/src/composer/mock_http.rs` (added, +91/-0)
+```diff
+@@ -0,0 +1,91 @@
++use std::{
++    io::{Read, Write},
++    net::{SocketAddr, TcpListener, TcpStream},
++    sync::{
++        Arc,
++        atomic::{AtomicBool, Ordering},
++    },
++    thread,
++    time::Duration,
++};
++
++pub(super) struct MockServer {
++    pub(super) base: String,
++    addr: SocketAddr,
++    stop: Arc<AtomicBool>,
++    handle: Option<thread::JoinHandle<()>>,
++}
++
++impl Drop for MockServer {
++    fn drop(&mut self) {
++        self.stop.store(true, Ordering::Release);
++        let _ = TcpStream::connect(self.addr);
++        if let Some(handle) = self.handle.take() {
++            let _ = handle.join();
++        }
++    }
++}
++
++pub(super) fn spawn_mock(
++    handler: impl Fn(&str, &str) -> (u16, String) + Send + 'static,
++) -> MockServer {
++    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
++    let addr = listener.local_addr().unwrap();
++    let stop = Arc::new(AtomicBool::new(false));
++    let done = Arc::clone(&stop);
++    let handle = thread::spawn(move || {
++        while !done.load(Ordering::Acquire) {
++            let Ok((mut stream, _)) = listener.accept() else {
++                break;
++            };
++            if done.load(Ordering::Acquire) {
++                break;
++            }
++            let _ = stream.set_read_timeout(Some(Duration::from_secs(3)));
++            let (mut buf, mut tmp) = (Vec::new(), [0u8; 4096]);
++            let head_end = loop {
++                match stream.read(&mut tmp) {
++                    Ok(0) | Err(_) => break buf.len(),
++                    Ok(n) => {
++                        buf.extend_from_slice(&tmp[..n]);
++                        if let Some(p) = buf.windows(4).position(|w| w == b"\r\n\r\n") {
++                            break p + 4;
++                        }
++                    }
++                }
++            };
++            let head = String::from_utf8_lossy(&buf[..head_end]).into_owned();
++            let req_line = head.lines().next().unwrap_or("").to_owned();
++            if head_end == 0 || req_line.is_empty() {
++                continue;
++            }
++            let len = head
++                .lines()
++                .filter_map(|l| l.split_once(':'))
++                .find(|(k, _)| k.eq_ignore_ascii_case("content-length"))
++                .and_then(|(_, v)| v.trim().parse::<usize>().ok())
++                .unwrap_or(0);
++            while buf.len() < head_end + len {
++                match stream.read(&mut tmp) {
++                    Ok(0) | Err(_) => break,
++                    Ok(n) => buf.extend_from_slice(&tmp[..n]),
++                }
++            }
++            let body =
++                String::from_utf8_lossy(&buf[head_end..buf.len().min(head_end + len)]).into_owned();
++            let (status, resp_body) = handler(&req_line, &body);
++            let reason = if status < 300 { "OK" } else { "Error" };
++            let resp = format!(
++                "HTTP/1.1 {status} {reason}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{resp_body}",
++                resp_body.len()
++            );
++            let _ = stream.write_all(resp.as_bytes());
++        }
++    });
++    MockServer {
++        base: format!("http://{addr}/"),
++        addr,
++        stop,
++        handle: Some(handle),
++    }
++}
+```
+
+**File**: `packages/rune-app/src/composer/mod.rs` (modified, +2/-0)
+```diff
+@@ -20,6 +20,8 @@ pub(crate) mod live_voice;
+ mod live_voice_tests;
+ mod long_paste;
+ pub(crate) mod menu;
++#[cfg(all(test, not(target_arch = "wasm32")))]
++mod mock_http;
+ mod model_picker;
+ #[cfg(all(test, not(target_arch = "wasm32")))]
+ mod p95_composer_tests;
+```
+
+---
+
+### Incident Patch 2: `e7f9d8b4` (2026-12-14)
+**Commit Message**: fix(missions): record direct scheduled root clear without closing on pre-existing idle (#2459)
+
+I fixed the nine regressions in
+`missions-80a28f8c4a-clear-idle-reconcile.log` after #2455.
+
+1. Direct scheduled root clears in
+`packages/opencode-plugins/src/missions-v3/runtime-locks.ts` and
+`packages/opencode-plugins/src/missions-v3/runtime-reconcile.ts`:
+propagate `directClear` on the shared `CoordinatorObservation` binding
+and, when a direct `handleGoalChanged(null)` on an independent scheduled
+root (`!doc.parentID`) completes without a merged `idle` hook (`!idle &&
+!live`), record the cleared goal snapshot via `applyGoalChangeLocked`
+and mark `binding.cleared = true` without calling `settleIdlePass` or
+probing `session.time.idle`. Any concurrent `experimental.idle` arriving
+during `readClearGoal` or `recordClear` still merges into the same
+observation (`idle: true` with shared `binding`) and settles the pass;
+scheduled children with a `parentID`, deferred clears during tree
+control, report priority, personal-goal replacement checks, and
+`resume-events.test.ts` remain intact.
+2. One-shot fixture status in
+`packages/opencode-plugins/src/missions-v3/clear-idle-reconcile.test.ts`:
+alig
+
+**File**: `packages/opencode-plugins/src/missions-v3/clear-idle-reconcile.test.ts` (modified, +88/-3)
+```diff
+@@ -71,7 +71,10 @@ describe("scheduled root clear and deferred idle reconciliation", () => {
+         const saved = (await store.get(mission.id))!
+         assert.equal(injected, true)
+         assert.equal(saved.parentID, null)
+-        assert.equal(saved.status, kind === "recurring" ? "idle" : "completed")
++        // An enabled one-shot rule stays enabled after its pass (runtime-schedule.ts:200),
++        // so the Mission returns to idle while the run itself is completed.
++        assert.equal(saved.status, "idle")
++        assert.equal(saved.schedules[0]!.enabled, true)
+         assert.equal(saved.runs[0]!.id, runID)
+         assert.equal(saved.runs[0]!.status, "completed")
+         assert.equal(saved.goal?.goalID, undefined)
+@@ -96,14 +99,24 @@ describe("scheduled root clear and deferred idle reconciliation", () => {
+           }, sid)
+ 
+           if (phase === "readClearGoal" || phase === "confirmClear") {
+-            const targetRead = phase === "readClearGoal" ? 1 : 2
++            const targetRead = phase === "readClearGoal" ? 1 : 3
+             onGoalRead = async sessionID => {
+-              if (injected || sessionID !== sid || ++reads !== targetRead) return
++              if (sessionID !== sid) return
++              const count = ++reads
++              if (phase === "confirmClear" && count === 1) {
++                await runtime.handleSessionIdle(sid, 0)
++                return
++              }
++              if (injected || count !== targetRead) return
+               injected = true
+               await submit()
+               if (phase === "readClearGoal") await runtime.handleSessionIdle(sid, 0)
+             }
+           } else {
++            onGoalRead = async sessionID => {
++              if (sessionID !== sid || ++reads !== 1) return
++              await runtime.handleSessionIdle(sid, 0)
++            }
+             const withRetry = store.withReadRetry.bind(store)
+             store.withReadRetry = (retries?: 1 | 2) => {
+               const retried = withRetry(retries)
+@@ -151,6 +164,7 @@ describe("scheduled root clear and deferred idle reconciliation", () => {
+       try {
+         const personal = manualGoal(now())
+         let injected = false
++        let idleQueued = false
+         if (stage === "readClearGoal") {
+           onGoalRead = async sessionID => {
+             if (injected || sessionID !== sid) return
+@@ -159,6 +173,11 @@ describe("scheduled root clear and deferred idle reconciliation", () => {
+             await runtime.handleSessionIdle(sid, 0)
+           }
+         } else {
++          onGoalRead = async sessionID => {
++            if (idleQueued || sessionID !== sid) return
++            idleQueued = true
++            await runtime.handleSessionIdle(sid, 0)
++          }
+           const get = h.ctx.session.get
+           Object.assign(h.ctx.session, {
+             get: (input: Parameters<typeof get>[0]) => get(input).pipe(Effect.tap(() => Effect.sync(() => {
+@@ -185,6 +204,72 @@ describe("scheduled root clear and deferred idle reconciliation", () => {
+     })
+   }
+ 
++  for (const reentry of ["none", "duplicate clear", "idle during recordClear"] as const) {
++    it(`does not close a scheduled root on pre-existing time.idle during direct clear (${reentry})`, async () => {
++      let onGoalRead: ((sessionID: string) => Promise<void>) | undefined
++      const { h, sid, store, runtime, mission, now } = await setupRoot("recurring", {
++        beforeGoalRead: async sessionID => { await onGoalRead?.(sessionID) },
++      })
++      try {
++        let reads = 0
++        let injected = false
++        const get = h.ctx.session.get
++        Object.assign(h.ctx.session, {
++          get: (input: Parameters<typeof get>[0]) => {
++            if (input.sessionID === sid) reads++
++            return get(input)
++          },
++        })
++        if (reentry === "duplicate clear") {
++          onGoalRead = async sessionID => {
++            if (injected || sessionID !== sid) return
++            injected = true
++            await runtime.handleGoalChanged(sid, null)
++          }
++        } else if (reentry === "idle during recordClear") {
++          const withRetry = store.withReadRetry.bind(store)
++          store.withReadRetry = (retries?: 1 | 2) => {
++            const retried = withRetry(retries)
++            const update = retried.update.bind(retried)
++            retried.update = async (missionID, expected, mutate, mode, worker) => {
++              const updated = await update(missionID, expected, mutate, mode, worker)
++              if (!injected && missionID === mission.id && updated.status === "running" && updated.goal && !updated.goal.goalID) {
++                injected = true
++                await runtime.handleSessionIdle(sid, 0)
++              }
++              return updated
++            }
++            return retried
++          }
++        }
++
++        h.goals.set(sid, null)
++        h.sessions.get(sid)!.time = { idle: DateTime.makeUnsafe(now()) }
++        await runtime.handleGoa
+```
+
+**File**: `packages/opencode-plugins/src/missions-v3/runtime-locks.ts` (modified, +1/-1)
+```diff
+@@ -64,7 +64,7 @@ export type OpeningRead = {
+ type CoordinatorObservation = {
+   // Shared only by observations of the same activation. An overlapping idle
+   // can outlive the write that removes the native ID from the document.
+-  binding: { goalID?: string; activation?: Goal.State; event?: Goal.State; cleared?: boolean }
++  binding: { goalID?: string; activation?: Goal.State; event?: Goal.State; cleared?: boolean; directClear?: boolean }
+   change?: string
+   idle: boolean
+ }
+```
+
+**File**: `packages/opencode-plugins/src/missions-v3/runtime-reconcile.ts` (modified, +9/-0)
+```diff
+@@ -160,6 +160,7 @@ export class MissionReconciler {
+     deferCoordinatorSignal(this.host.store.projectToken, observed, goal,
+       async ({ idle, binding, change }, command, current, dispatch) => {
+         if (this.host.isAborted()) return
++        if (directClear) binding.directClear = true
+         // Bind the first authentic activation before an unavailable or newer
+         // live observation can consume the signal. Cleanup verifies live state.
+         if (binding.event && pendingActivation(observed)) {
+@@ -214,6 +215,14 @@ export class MissionReconciler {
+           if (change) await this.applyGoalChangeLocked(doc, live, { activation: binding.event })
+           return
+         }
++        // A direct clear on an independent scheduled root records the cleared
++        // snapshot without probing session.time.idle unless an idle hook merged.
++        if (binding.directClear && !doc.parentID && !idle && !live) {
++          if (!cleared && current("clear") && await this.applyGoalChangeLocked(doc, null, { activation: binding.event }) !== "unavailable") {
++            binding.cleared = true
++          }
++          return
++        }
+         await this.publishGoalSignal(doc, live, {
+           idle, current, binding,
+           // A replacement during the session read must neither supply the
+```
+
+---
+
+### Incident Patch 3: `9df5ce81` (2026-12-14)
+**Commit Message**: fix(missions): fence provisional opening background writes and align crossing probes (#2458)
+
+I fixed the five regressions in
+`missions-56ba69f5cc-opening-control.log` after #2447.
+
+1. Product fix in
+`packages/opencode-plugins/src/missions-v3/opening-tracker.ts`
+(`verifiedOpeningStart`): guard both entry into the provisional
+`dispatch.background` path and the post-`assertCoordinator` write with
+`!fencedByOpeningDispatch(...)`, removing the `target === dispatch`
+bypass. Monotonically fenced pre-dispatch idles no longer contend on
+`store.lock` before falling back to `openingMessage` (resolving
+`autonomy.test.ts:3368` without changing that test) and cannot write
+unproved provisional background state.
+2. Probe and barrier alignment in
+`packages/opencode-plugins/src/missions-v3/opening-control.test.ts`
+(`delivery: idle crossing opening confirmation`): preserving
+`initialDispatch.created` across `assertCoordinator` removes a redundant
+`session.context()` read for `owned: false` and goes directly to
+`verifiedOpeningStart` (`session.get()`). I kept all variants, business
+assertions and timeouts unchanged, updated `confirmed` on
+`session.get()` for both `owned` modes, and moved the crossing
+
+**File**: `packages/opencode-plugins/src/missions-v3/opening-control.test.ts` (modified, +11/-11)
+```diff
+@@ -2964,7 +2964,7 @@ function delayOwnerScan(h: MockHarness) {
+ 
+ for (const owned of [true, false]) for (const overlap of owned ? [true, false] : [true, false, "graceful", "renewal", "stale renewal"]) {
+   it(`delivery: idle crossing opening confirmation (owned: ${owned}, overlap: ${overlap})`, async () => {
+-    let time = Date.now(), onGoal: (() => Promise<void>) | undefined
++    let time = Date.now(), onGoal: (() => Promise<void>) | undefined, finish: (() => void) | undefined
+     const now = () => ++time
+     const h = await createMockPluginHarness({ autonomous: true, skipStartupReconcile: true, now,
+       beforeGoalRead: async () => { await onGoal?.() } })
+@@ -2974,21 +2974,21 @@ for (const owned of [true, false]) for (const overlap of owned ? [true, false] :
+       if (overlap === "graceful") await h.callRpc("control", { missionID: current().id, action: "pause", graceful: true })
+       const session = h.sessions.get(sid)!
+       session.time = { busy: session.time?.busy ?? DateTime.makeUnsafe(now()), idle: DateTime.makeUnsafe(now()) }
+-      let hook: Promise<void> | undefined, hookActive = false, confirmed = false
++      let hook: Promise<void> | undefined, hookActive = false, confirmed = false, held = false
+       const crossing = overlap === "renewal" || overlap === "stale renewal"
+-      let release!: () => void, checking = false, finish!: () => void
++      let release!: () => void, checking = false
+       const gate = new Promise<void>(resolve => { release = resolve })
+       const hold = new Promise<void>(resolve => { finish = resolve })
+       const baseGet = h.ctx.session.get
+       Object.assign(h.ctx.session, {
+         get: (input: Parameters<typeof baseGet>[0]) => {
+-          if (owned && hookActive) confirmed = !current().pendingInstruction
++          if (hookActive) confirmed ||= !current().pendingInstruction
++          if (crossing && hookActive && confirmed && !held) { held = true; return Effect.promise(() => hold).pipe(Effect.andThen(baseGet(input))) }
+           return baseGet(input)
+         },
+         context: () => {
+-          if (hookActive) confirmed = !current().pendingInstruction
+-          const messages = Effect.succeed([{ type: "user", id: saved.messageID, time: { created: DateTime.makeUnsafe(created) } }])
+-          return crossing && hookActive ? Effect.promise(() => hold).pipe(Effect.andThen(messages)) : messages
++          if (hookActive) confirmed ||= !current().pendingInstruction
++          return Effect.succeed([{ type: "user", id: saved.messageID, time: { created: DateTime.makeUnsafe(created) } }])
+         },
+       })
+       onGoal = async () => {
+@@ -2999,7 +2999,7 @@ for (const owned of [true, false]) for (const overlap of owned ? [true, false] :
+         if (!overlap) await hook
+       }
+       await resume()
+-      await waitUntil(() => !current().pendingInstruction, 600)
++      await waitUntil(() => !current().pendingInstruction && (!crossing || held), 600)
+       if (crossing) {
+         const { get } = h.ctx.session
+         Object.assign(h.ctx.session, { get: (input: Parameters<typeof get>[0]) => {
+@@ -3011,11 +3011,11 @@ for (const owned of [true, false]) for (const overlap of owned ? [true, false] :
+         const renewal = Effect.runPromise(h.idleHooks[0]!({ sessionID: sid, background: [{ sessionID: sid }] }))
+         try {
+           await waitUntil(() => checking)
+-          finish()
++          finish?.()
+           await hook
+           await nextTurn()
+           assert.deepEqual([current().autonomy.turns, h.prompts.length], [0, 1])
+-        } finally { finish(); release() }
++        } finally { finish?.(); release() }
+         await renewal
+       }
+       await hook
+@@ -3029,7 +3029,7 @@ for (const owned of [true, false]) for (const overlap of owned ? [true, false] :
+         [waiting, Number(!waiting), waiting ? 1 : 2])
+       if (waiting) await peer.handleSessionIdle(sid, 0)
+       assert.deepEqual([current().autonomy.turns, h.prompts.length], [1, 2])
+-    } finally { await h.dispose() }
++    } finally { finish?.(); await h.dispose() }
+   })
+ }
+ 
+```
+
+**File**: `packages/opencode-plugins/src/missions-v3/opening-tracker.ts` (modified, +2/-1)
+```diff
+@@ -605,13 +605,14 @@ export class MissionOpeningTracker {
+     if (saved && activity !== undefined && activity < boundary) {
+       const dispatch = openingDispatches.get(saved.messageID)
+       if (read?.idle && dispatch && busyAt !== undefined &&
++        !fencedByOpeningDispatch(read.idle.observed, dispatch, provedAt) &&
+         (read.idle.owned || doc.autonomy?.backgroundAt !== undefined || dispatch.background)) {
+         const owner = await this.store.assertCoordinator(doc).catch(() => undefined)
+         if (!owner || this.signal?.aborted || !this.sameOpeningTurn(doc, owner.current)) return false
+         if (read.idle !== verifying) return false
+         const target = openingDispatches.get(saved.messageID)
+         const targetProof = target?.created ?? current?.proof?.created ?? this.openingAck(doc)?.created ?? provedAt
+-        if (target && (target === dispatch || !fencedByOpeningDispatch(read.idle.observed, target, targetProof))) {
++        if (target && !fencedByOpeningDispatch(read.idle.observed, target, targetProof)) {
+           target.background = { busyAt, at: read.idle.owned ? read.idle.at : undefined }
+         }
+       }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2374** (2026-12-12): fix(missions): load large directories and task lists without manual paging (@pascalandr)
-- **PR #2373** (2026-12-12): feat(rune): add zoom controls to image previews (@pascalandr)
-- **PR #2372** (2026-12-12): refactor(rune): use Rune Kit controls and code layouts (@pascalandr)
-- **PR #2371** (2026-12-12): fix(server-rs): widen config_watch module visibility and keep layout helpers private to inventory (@pascalandr)
-- **PR #2370** (2026-12-12): fix(client,server): handle closed flights, full bounded channels, calendar pagination and allowlist duplicate (@pascalandr)
-- **PR #2369** (2026-12-12): perf(client): parallelize boot handshakes, reactive fenced reads, and stabilize sidebar/composer caches (@pascalandr)
+- **PR #2469** (2026-12-14): test(theme): remove dynamic color checks from surface frames (@pascalandr)
+- **PR #2467** (2026-12-14): fix(missions): preserve pausedWait identity on ack retention and fix #2461 post-merge failures (@pascalandr)
+- **PR #2466** (2026-12-14): test(theme): assert theme glyph text colors on session badges (@pascalandr)
+- **PR #2465** (2026-12-14): test(missions): measure incremental parent startup reads and isolate per-phase resume counts (@pascalandr)
+- **PR #2463** (2026-12-14): fix(launcher): use one full-width highlight in the + menu (@pascalandr)
+- **PR #2462** (2026-12-14): fix(ci): align Windows example stack size with app and stop composer mock exiting early (@pascalandr)
 
 ---
 
@@ -3653,65 +2648,33 @@ fences and formatted the Rust changes.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. client,server): handle closed flights, full bounded channels, calendar paginatio
+## X. ci): align Windows example stack size with app and stop composer mock exiting ea
 
 **RULE**:
-When implementing operations in `packages/rune-app/src/agent/forms_sync.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/rune-theme-codenomad/build.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f9346a25`: client,server): handle closed flights, full bounded channels, calendar pagination and allowlist duplicate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `83886c68`: ci): align Windows example stack size with app and stop composer mock exiting early. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/rune-app/src/agent/forms_sync.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/rune-theme-codenomad/build.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        match self.handle.forms.try_send(job) {
-            Ok(()) => {
-                self.forms_lane.reading = true;
-                if generation == self.forms_lane.generation {
-                    self.forms_lane.trailing = false;
-                }
-                self.forms_lane.started = started;
-                self.forms_lane.hint_during_job = false;
-            }
-            Err(error) if error.is_full() => {
-                self.forms_lane.trailing = true;
-            Err(_) => {}
-        match tx.try_send(generation) {
-            Ok(()) => {
-                self.session_forms_reading = true;
-                if generation == self.forms_lane.generation {
-                    self.session_forms_trailing = false;
-                }
-                self.session_forms_started = started;
-                self.forms_lane.hint_during_job = false;
-            }
-            Err(error) if error.is_full() => {
-                self.session_forms_trailing = true;
-            Err(_) => {}
+            Ok("msvc") => println!("cargo::rustc-link-arg-examples=/STACK:8388608"),
+            Ok("gnu") => println!("cargo::rustc-link-arg-examples=-Wl,--stack,8388608"),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        if self.handle.forms.try_send(job).is_ok() {
-            self.forms_lane.reading = true;
-            if generation == self.forms_lane.generation {
-                self.forms_lane.trailing = false;
-            self.forms_lane.started = started;
-            self.forms_lane.hint_during_job = false;
-        if tx.try_send(generation).is_ok() {
-            self.session_forms_reading = true;
-            if generation == self.forms_lane.generation {
-                self.session_forms_trailing = false;
-            self.session_forms_started = started;
-            self.forms_lane.hint_during_job = false;
+            Ok("msvc") => println!("cargo::rustc-link-arg-examples=/STACK:2097152"),
+            Ok("gnu") => println!("cargo::rustc-link-arg-examples=-Wl,--stack,2097152"),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f9346a25` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `83886c68` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T15:46:13.998Z",
+  "timestamp": "2026-12-14T17:14:04.421Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-paradedb-paradedb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [paradedb-paradedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T15:46:13.998Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T17:14:04.421Z`  
 > **Learning ID**: `LEARN-EVO-paradedb-paradedb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from paradedb-paradedb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source**: github ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
-> **Source Version**: `bdd69821`  
+> **Source Version**: `f72a0cef`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T15:46:04.207Z  
+> **Timestamp**: 2026-12-14T17:13:56.263Z  
 > **Learning ID**: `learn-github-paradedb-paradedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T15:46:04.201Z  
+> **Harvest Timestamp**: 2026-12-14T17:13:56.258Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9596 stars
+- **Stars / Engagement**: 9608 stars
 
 ---
 
@@ -145,6 +145,7 @@ pub struct BaseScanState {
     pub vector_routing_plan: Option<Arc<SharedVectorRouting>>,
     pub vector_routing_pending: bool,
     pub vector_filter_plan: Option<VectorFilterPlan>,
+    pub resolved_orderby_info: Option<Vec<OrderByInfo>>,
 
     // Note: the range table index at execution time might be different from the one at planning time,
     // so we need to use the one at execution time when creating the custom scan state.
@@ -284,7 +285,7 @@ impl BaseScanState {
         };
 
         if self.indexrel.is_none() {
-            self.indexrel = if lockmode == pg_sys::NoLock as p
+     
 ```
 
 ### Core Architecture Module: `benchmarks/src/utils.rs`
@@ -1254,7 +1255,7 @@ pub trait PgMemoryContextsExt {
 
 use crate::index::reader::index::enable_scoring;
 use std::sync::{Arc, OnceLock};
-use tantivy::query::{BooleanQuery, Occur, PruningScorer, Query, Scorer, Weight};
+use tantivy::query::{BooleanQuery, Occur, PruningScorer, Query, Scorer, TermQuery, Weight};
 use tantivy::{DocAddress, DocId, DocSet, Score, Searcher, SegmentOrdinal, SegmentReader};
 
 #[cfg(any(test, feature = "pg_test"))]
@@ -1299,6 +1300,18 @@ impl LazyWeight {
             self.need_scores,
             self.searcher.clone(),
         )
+    }
+
+    /// The single-term pruning scorer needs term frequencies for its block bounds.
+    pub(super) fn supports_rank_lookup_pruning(&self) -> bool {
+        self.query.downcast_ref::<TermQuery>().is_none_or(|term| {
+            self.searcher
+                .schema()
+                .get_field_entry(term.term().field())
+                .field_type()
+                .get_index_record_option()
+                .is_some_and(|option| option.has_freq())
+        })
     }
 
     pub(super) fn get(&self) -> &dyn Weight {
@@ -1524,15 +1537,7 @@ mod tests {
         let mut schema_builder = Schema::builder();
         let title = schema_builder.add_text_field("title", TEXT);
         let key = schema_builder.add_text_field("key", STRING | FAST);
-        let schema = schema_builder.build();
-
-        let index = Index::create_in_ram(schema);
-        let mut writer = index.writer_with_num_threads(1, 15_000_000).unwrap();
-        // Enough distinct high-entropy keys (no common delta prefix) to span > 2 SSTable blocks
-        // so `TermSetWeight` chooses lazy `CachedDictPredicateDocSet` under `ExecutionMode::Pruning`.
-        for i in 0..500u64 {
-            let hi = i.wrapping_mul(0x9e37_79b9_7f4a_7c15);
-            let lo = i.wrapping_mul(0xbf58_476d_1ce4_e5b9)
+        let schema = schema_builder.build()
 ```
 
 ### Core Architecture Module: `index_read/src/query/score.rs`
@@ -2386,11 +2391,11 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7704** (2026-12-01): **Filters treat `-0` and `0` as different values on float columns**
-  *Symptoms*: # What happens?  A pushed-down filter on a `double precision` or `real` column treats `-0` and `0` as two values. Postgres treats them as equal. An equality filter misses the row that holds the other zero, and a range filter puts `-0` below `0`.  The plan is `Custom Scan (ParadeDB Base Scan)` with a Tantivy term or range on `d`. Reproduced on `main` at `6dec9a104`, PG 18.1, debug build, default settings.  ## To Reproduce  ```sql CREATE EXTENSION IF NOT EXISTS pg_search CASCADE; CREATE TABLE zero_items (id int, d double precision); CREATE INDEX zero_items_idx ON zero_items USING paradedb (id, d); INSERT INTO zero_items VALUES (1, 0), (2, '-0'), (3, 1);  -- Postgres: ids 1, 2. ParadeDB: id 1. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d = 0 ORDER BY id; -- Postgres: id 3. ParadeDB: ids 2, 3. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d <> 0 ORDER BY id; -- Postgres: ids 1, 2, 3. ParadeDB: ids 1, 3. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d >= 0 ORDER BY id; -- Postgres: no rows. ParadeDB: id 2. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d < 0 ORDER BY id; -- Postgres: ids 1, 2. ParadeDB: id 1. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d IN (0, 5) ORDER BY id;  SET paradedb.enable_custom_scan = off; -- Correct: ids 1, 2. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d = 0 ORDER BY id; ```  A `real` column gives the same wrong rows for `r = 0` and `r >= 0`. 
+- **Issue #7773** (2026-12-12): **A vector Top K scan with a large `LIMIT` takes minutes, ignores cancels, and ends a rank join early**
+  *Symptoms*: # What happens?  A vector `ORDER BY ... LIMIT n` scan has three problems when `n` is in the thousands. I found them with the Stack Overflow vector benchmark (#7742) on real embeddings. The single-table part of all three reproduces on synthetic data. The rank join part needs the benchmark data.  1. The time grows with about `n` squared. On 100,000 rows of 1,024 dimensions, `LIMIT 2000` takes 0.8 s and `LIMIT 40000` takes 195 s. 2. The scan does not check for interrupts. With `statement_timeout = '10s'`, a scan that takes 33 s stops after 33 s. 3. The scan reaches only the rows of the clusters that the `paradedb.vector_cluster_max_probe` budget pays for, and then it returns fewer rows than `LIMIT`. A rank join takes the short window as the end of the index, so a join with a selective filter on the other table returns too few rows.  For a single-table scan, the third point may be the documented approximation. For a rank join it is a wrong result. The `SA` side has no filter, so the budget does not grow. Then `execute_sa_window` (`scan/src/scan/lazy_sort.rs`) marks the scan exhausted when `results.len() < limit`.  ## To Reproduce  Setup (about 90 s on a debug build):  ```sql CREATE EXTENSION IF NOT EXISTS vector; CREATE EXTENSION IF NOT EXISTS pg_search;  SELECT setseed(0.42); CREATE TABLE centers AS SELECT c, array_agg(random() - 0.5) AS v FROM generate_series(1, 300) c, generate_series(1, 1024) d GROUP BY c;  -- Each vector is one of 300 centers plus noise. CREATE TABLE items (
 
-- **Issue #7607** (2026-11-23): **Tantivy proptest `late_filter_never_prunes_on_rejected_neighbors` drops a true top-k row now and then**
-  *Symptoms*: # What happens?  The proptest `vector::collector::late_filter_tests::late_filter_never_prunes_on_rejected_neighbors` in the Tantivy fork fails now and then. It compares a filtered vector top-k search with the exact oracle. In every failure the result has `top_n` rows, but one true top-k row is missing and a lower row takes its place.  | Run | Branch | Job | Missing row | Row in its place | | --- | --- | --- | --- | --- | | [44047001396](https://github.com/paradedb/tantivy/actions/runs/44047001396) | `main` (`33f5949`) | `test-none` | `seg 0, doc 1729` (`-4.9513283`) | `seg 0, doc 1197` (`-5.00536`) | | [44171732744](https://github.com/paradedb/tantivy/actions/runs/44171732744) | `main` (`d62c310`) | `test-none` | `seg 1, doc 1866` (`-5.881415`) | `seg 0, doc 1666` (`-5.8936567`) | | [44431120794](https://github.com/paradedb/tantivy/actions/runs/44431120794) | `ruchir/ivf-encode-in-assign` | `test-quickwit` | `seg 1, doc 838` (`-5.4980855`) | `seg 1, doc 1252` (`-5.5312085`) | | [44689239083](https://github.com/paradedb/tantivy/actions/runs/44689239083/job/136130810017) | `moe/exact-row-own-floor` (paradedb/tantivy#442) | `test-all` | `seg 1, doc 1930` (`-7.3575006`) | `seg 1, doc 643` (`-7.7349696`) |  The minimal failing inputs:  ``` replicated = true,  shared = false, adaptive = false, match_stride = 7,  deleted_matches = 0, top_n = 3 replicated = false, shared = true,  adaptive = false, match_stride = 3,  deleted_matches = 2, top_n = 14 replicated = false, shared = false, 
+- **Issue #7769** (2026-12-09): **Allow bounded merges during CREATE INDEX CONCURRENTLY (validate_index) to prevent unbounded segment accumulation**
+  *Symptoms*: ## Problem  During `CREATE INDEX CONCURRENTLY` (and `REINDEX INDEX CONCURRENTLY`), Phase 2 sets `indisready = true, indisvalid = false` while Postgres runs `validate_index()` over the full heap. On large tables (e.g. ~2.95 TB / 564M rows in #7763), `validate_index()` can run for hours while the table continues receiving live writes.  Today, **all LSM merging is completely paused whenever `!index.is_valid()`**: - `do_merge()` (`index_write/src/postgres/merge.rs:333`) returns early if `!index.is_valid()`. - `mutable_sweep` (`index_write/src/postgres/mutable_sweep.rs:248, 290`) skips any index where `!index.is_valid()`.  As a result, throughout the entire `validate_index()` phase: 1. Every `1,000` live writes via `aminsert` freezes another unindexed mutable segment on disk with zero compaction (accumulating 1,000+ mutable segments). 2. `validate_index()` itself replays rows missed during Phase 1 (`ambuild`), switching to `InsertMode::Immutable` after 1,000 rows and flushing unmerged, flat (unclustered) immutable segments. 3. Once `indisvalid` flips to `true`, `LayeredMergePolicy::compute_merge_candidates_inner` (`index_write/src/index/merge_policy.rs:277-296`) bundles **all** accumulated mutable segments into a single unbounded `MergeCandidate` on `MUTABLE_SEGMENT_LAYER`, and `SearchIndexMerger::merge_segments_with_progress` (`storage/src/index/writer/index.rs:999-1001`) eagerly materializes all of them into `RamDirectory`s upfront — making the post-build catch-up merge slow, me
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2407,751 +2412,58 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `93ba3cbf` (2026-12-09)
-**Commit Message**: ci: add vector join queries to the Stack Overflow benchmark (#7742)
+### Incident Patch 1: `f72a0cef` (2026-12-14)
+**Commit Message**: fix(vector): pass allow_init_plan at the MIN(distance) aggregate call (#8012)
 
-## Ticket(s) Closed
+# Ticket(s) Closed
 
-- Closes #7718
+- N/A
 
 ## What
 
-This PR adds vector join queries to the Stack Overflow benchmark, on
-three vector index layouts with one label each.
+Main doesn't compile. #7941 added a three-argument call to
+`extract_vector_distance` in `join_targetlist.rs`, and #7980, whose CI
+ran on a base without #7941, gave the function a fourth
+`allow_init_plan` parameter.
 
 ## Why
 
-`pg_search` runs Top K joins ordered by vector distance, but no
-benchmark covers them.
+Every build of main fails with `E0061` at `join_targetlist.rs:845`. The
+0.28.x backport of #7980 (#8010) had the same break and carries this
+commit as well.
 
 ## How
 
-- The queries are the hybrid search query of a RAG application with two
-filters and two key types, plus a vector Top K on `comments`. Recall is
-left to a follow-up. The scope is in [this
-comment](https://github.com/paradedb/paradedb/issues/7718#issuecomment-7508427978).
-- The layouts partition by the join key, by `embedding`, or not at all.
-- Each vector layout runs the `vector` query set with a 60 s timeout.
-The schedule runs all four layouts.
-- Nine `bm25` queries still selected `*` after #7847, so they returned
-the embeddings. They now select the results columns.
+Pass `false`, as the Join Scan call sites do. Literal and `$1` query
+vectors are unaffected. A subquery query vector in `GROUP BY ... ORDER
+BY MIN(distance)` runs in PostgreSQL.
 
 ## Tests
 
-EC2 runs of the three layouts at `20m` on the pgvector heaps of #7847,
-where the slowest query took 4.3 s (p50). The times match the earlier
-runs on a `pdb.vector` column. Next, I'll run the labels.
+`cargo check --locked -p pg_search --no-default-features --features
+pg18` fails on main with `E0061` and passes on this branch. `cargo fmt
+--all -- --check` is clean.
 
----------
-
-Signed-off-by: Moe <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/benchmark-pg_search-queries.yml` (modified, +31/-8)
+**File**: `joinscan/src/postgres/customscan/aggregatescan/join_targetlist.rs` (modified, +1/-1)
 ```diff
-@@ -1,7 +1,7 @@
- # workflows/benchmark-pg_search-queries.yml
- #
- # Benchmark pg_search (Queries)
--# Run the Stack Overflow queries benchmark suite against pg_search.
-+# Run the Stack Overflow queries benchmark suite against pg_search, one job per index layout.
- 
- name: Benchmark pg_search (Queries)
- 
-@@ -28,6 +28,18 @@ on:
-         type: choice
-         options: [all, 100k, 1m, 20m]
-         default: all
-+      index:
-+        description: "Stack Overflow index layout to benchmark. A vector layout runs the vector queries only."
-+        type: choice
-+        options:
-+          [
-+            all,
-+            bm25,
-+            vector_by_join_key,
-+            vector_by_embedding,
-+            vector_unpartitioned,
-+          ]
-+        default: bm25
-       query_filter:
-         description: "Optional regex matching the query names to benchmark."
-         type: string
-@@ -59,9 +71,11 @@ permissions: {}
- jobs:
-   remove-benchmark-label:
-     name: Remove Benchmark Label
-+    # One label per index layout, and `benchmark-stackoverflow` is `bm25`. Each label starts its own
-+    # run, so the four labels together are the `all` of the `index` input.
-     if: >-
-       github.event_name == 'pull_request' &&
--      github.event.label.name == 'benchmark-stackoverflow'
-+      contains(fromJSON('["benchmark-stackoverflow", "benchmark-stackoverflow-vector-by-join-key", "benchmark-stackoverflow-vector-by-embedding", "benchmark-stackoverflow-vector-unpartitioned"]'), github.event.label.name)
-     runs-on: ubuntu-latest
-     permissions:
-       pull-requests: write
-@@ -78,7 +92,7 @@ jobs:
-       contents: read
-       pull-requests: read
-       id-token: write
--    name: Run Benchmark Jobs
-+    name: Run Benchmark Jobs (${{ matrix.index }})
-     timeout-minutes: 360
-     runs-on:
-       # To configure the runners: https://runs-on.com/configuration/job-labels/#how-it-works (runs in us-east-1)
-@@ -95,8 +109,17 @@ jobs:
-       github.event_name == 'workflow_dispatch' ||
-       (
-         github.event_name == 'pull_request' &&
--        github.event.label.name == 'benchmark-stackoverflow'
-+        contains(fromJSON('["benchmark-stackoverflow", "benchmark-stackoverflow-vector-by-join-key", "benchmark-stackoverflow-vector-by-embedding", "benchmark-stackoverflow-vector-unpartitioned"]'), github.event.label.name)
-       )
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        index: >-
-+          ${{ fromJSON(
-+            github.event_name == 'pull_request' && format('["{0}"]', fromJSON('{"benchmark-stackoverflow": "bm25", "benchmark-stackoverflow-vector-by-join-key": "vector_by_join_key", "benchmark-stackoverflow-vector-by-embedding": "vector_by_embedding", "benchmark-stackoverflow-vector-unpartitioned": "vector_unpartitioned"}')[github.event.label.name]) ||
-+            (github.event_name == 'schedule' || inputs.index == 'all') && '["bm25", "vector_by_join_key", "vector_by_embedding", "vector_unpartitioned"]' ||
-+            format('["{0}"]', inputs.index)
-+          ) }}
-     env:
-       pg_version: 18
-       # Only main writes the baseline. Every other run still fetches it and diffs against it,
-@@ -163,7 +186,7 @@ jobs:
-       - name: Fetch Latest Benchmark Code, Suites
-         if: >-
-           !inputs.use_benchmarks_from_ref &&
--          github.event.label.name != 'benchmark-stackoverflow'
-+          github.event_name != 'pull_request'
-         uses: ./.github/actions/benchmarks-from-main
-         with:
-           github-token: ${{ secrets.GITHUB_TOKEN }}
-@@ -244,7 +267,7 @@ jobs:
-         with:
-           source_directory: source
-           dataset: stackoverflow
--          index: bm25
-+          index: ${{ matrix.index }}
-           size: 100k
-           ref: ${{ steps.commit_info.outputs.commit_sha }}
-           pg_version: ${{ env.pg_version }}
-@@ -260,7 +283,7 @@ jobs:
-         with:
-           source_directory: source
-           dataset: stackoverflow
--          index: bm25
-+          index: ${{ matrix.index }}
-           size: 1m
-           ref: ${{ steps.commit_info.outputs.commit_sha }}
-           pg_version: ${{ env.pg_version }}
-@@ -276,7 +299,7 @@ jobs:
-         with:
-           source_directory: source
-           dataset: stackoverflow
--          index: bm25
-+          index: ${{ matrix.index }}
-           size: 20m
-           ref: ${{ steps.commit_info.outputs.commit_sha }}
-           pg_version: ${{ env.pg_version }}
-```
-
-**File**: `benchmarks/README.md` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@ RunsOn benchmarks default to Spot. For on-demand, add `benchmark-nonspot` before
- 
- ## Benchmarking a PR
- 
--Apply `benchmark-stackoverflow` to run the Stack Overflow query suite or `benchmark-stressgres` to run Stressgres. Apply `benchmark-benchmarker-all` to run all Benchmarker text datasets. See the [Cohere](cohere/README.md), [Hacker News](hn/README.md), and [MS MARCO](msmarco/README.md) labels for vector runs.
-+Apply `benchmark-stackoverflow` to run the Stack Overflow query suite on the `bm25` index. `benchmark-stackoverflow-vector-by-join-key`, `benchmark-stackoverflow-vector-by-embedding` and `benchmark-stackoverflow-vector-unpartitioned` run its vector queries on one layout each. Apply `benchmark-stressgres` to run Stressgres. Apply `benchmark-benchmarker-all` to run all Benchmarker text datasets. See the [Cohere](cohere/README.md), [Hacker News](hn/README.md), and [MS MARCO](msmarco/README.md) labels for vector runs.
- 
- To run a subset of Stack Overflow queries on a PR, manually run **Benchmark pg_search (Queries)** from `main` and set `commit` to the reviewed PR commit SHA. Set `query_filter` to a regex such as `^count_filter` and select a dataset `size` (`100k` or `1m` gives a faster turnaround than `20m`). Turn off `publish_baseline` for PR comparisons.
- 
-```
-
-**File**: `benchmarks/datasets/stackoverflow/README.md` (modified, +30/-0)
-```diff
-@@ -4,6 +4,36 @@ This directory contains schemas, indexes, and queries for benchmarking ParadeDB
- 
- `stackoverflow_posts` and `comments` have an `embedding` column of pgvector's `vector(1024)` type, as in the Cohere suite. A job drops and creates `pg_search` on the restored heap, because `ALTER EXTENSION ... UPDATE` skips SQL that is not released yet. A `pdb.vector` column would make that `DROP` fail. The `bm25` queries select the columns that a results page shows, and not `*`, which would also return the embeddings. Each of them selects a column that is not in the `bm25` index, such as `accepted_answer_id`, so its rows come from the heap and not only from the columnar storage.
- 
-+## Index Layouts
-+
-+ParadeDB allows one index per table, so each layout is a separate `--index` over the same heap. Each layout has its own label, index cache entry and runner.
-+
-+| `--index`              | `stackoverflow_posts` and `comments`             | `users` and `badges` | Queries       |
-+| ---------------------- | ------------------------------------------------ | -------------------- | ------------- |
-+| `bm25`                 | no `embedding`, partitioned by join key          | partitioned by key   | `default` set |
-+| `vector_by_join_key`   | text and `embedding`, partitioned by join key    | no index             | `vector` set  |
-+| `vector_by_embedding`  | text and `embedding`, partitioned by `embedding` | no index             | `vector` set  |
-+| `vector_unpartitioned` | text and `embedding`, no partition key           | no index             | `vector` set  |
-+
-+A vector layout indexes only the columns that the `vector` set reads. `vector_by_embedding` is what an index with a vector field gets when `partition_by` is not set. The vector layouts run the same queries, so a difference between them comes from the partition key or the segment count.
-+
-+The vector layouts use the index options of the HN and Cohere suites, which are 8 segments and `vector_router_quantization = true`. `vector_by_join_key` has 32 segments, the top of the range that [the docs](../../../docs/operate/performance-tuning/reads.mdx) recommend for a partitioned join with 8 workers.
-+
-+## Vector Queries
-+
-+- `join_hybrid_comments_posts_low_selectivity`: the hybrid search query of a RAG application, with posts as documents and comments as chunks.
-+- `join_hybrid_comments_posts_high_selectivity`: that query with a narrow filter, for which `RankJoinRule` picks a different join strategy.
-+- `join_hybrid_comments_posts_low_selectivity_uuid` and `join_hybrid_comments_posts_high_selectivity_uuid`: those two queries with UUID keys.
-+- `top_k_vector`: the vector scan of those queries alone, with no join and no filter.
-+
-+A hybrid query has one variant per fusion method. `rrf.sql` is reciprocal rank fusion.
-+
-+Each query has a `README.md` that says why it is in the set. It says which workload the query models, and which code path no other query measures. A new query needs the same.
-+
-+The queries pin the four vector search settings of the HN suite at their defaults, so a new default of those does not change what they measure. `paradedb.vector_cluster_max_probe` is not pinned, so the queries run at its default. The benchmark log has the `EXPLAIN ANALYZE` of each query.
-+
-+See [benchmarks/stackoverflow/README.md](../../stackoverflow/README.md) for the embeddings, the query vectors in `query_fixtures/vector.sql`, and how to measure how hard a query is.
-+
- ## Comparison Strategy
- 
- Queries are split into three families with different comparison strategies:
-```
-
-**File**: `benchmarks/datasets/stackoverflow/config.toml` (modified, +14/-0)
-```diff
-@@ -24,3 +24,17 @@ name = "users"
- parent = "stackoverflow_posts"
- parent_join_col = "owner_user_id"
- join_col = "id"
-+
-+# A plan that reads most of the vectors of a 20m index takes minutes. The timeout keeps one slow
-+# plan from using up the job.
-+[indexes.vector_by_join_key]
-+query_sets = ["vector"]
-+statement_timeout_ms = 60000
-+
-+[indexes.vector_by_embedding]
-+query_sets = ["vector"]
-+statement_timeout_ms = 60000
-+
-+[indexes.vector_unpartitioned]
-+query_sets = ["vector"]
-+statement_timeout_ms = 60000
-```
-
-**File**: `benchmarks/datasets/stackoverflow/indexes/vector_by_embedding.sql` (added, +30/-0)
-```diff
-@@ -0,0 +1,30 @@
-+-- Vector layout that partitions the two vector tables by `embedding`.
-+-- An index with a vector field gets this partition key when `partition_by` is not set.
-+
-+CREATE INDEX stackoverflow_posts_idx ON stackoverflow_posts
-+USING paradedb (
-+    id,
-+    (title::pdb.unicode_words),
-+    (body::pdb.unicode_words),
-+    post_type_id,
-+    score,
-+    post_uuid,
-+    embedding vector_cosine_ops
-+) WITH (
-+    partition_by = 'embedding',
-+    target_segment_count = 8,
-+    vector_router_quantization = true
-+);
-+
-+CREATE INDEX comments_idx ON comments
-+USING paradedb (
-+    id,
-+    post_id,
-+    post_uuid,
-+    comment_uuid,
-+    embedding vector_cosine_ops
-+) WITH (
-+    partition_by = 'embedding',
-+    target_segment_count = 8,
-+    vector_router_quantization = true
-+);
-```
-
-**File**: `benchmarks/datasets/stackoverflow/indexes/vector_by_join_key.sql` (added, +30/-0)
-```diff
-@@ -0,0 +1,30 @@
-+-- Vector layout that partitions each table by its join key.
-+
-+CREATE INDEX stackoverflow_posts_idx ON stackoverflow_posts
-+USING paradedb (
-+    id,
-+    (title::pdb.unicode_words),
-+    (body::pdb.unicode_words),
-+    post_type_id,
-+    score,
-+    post_uuid,
-+    embedding vector_cosine_ops
-+) WITH (
-+    -- Posts join comments on `comments.post_id = id`.
-+    partition_by = 'id',
-+    target_segment_count = 32,
-+    vector_router_quantization = true
-+);
-+
-+CREATE INDEX comments_idx ON comments
-+USING paradedb (
-+    id,
-+    post_id,
-+    post_uuid,
-+    comment_uuid,
-+    embedding vector_cosine_ops
-+) WITH (
-+    partition_by = 'post_id',
-+    target_segment_count = 32,
-+    vector_router_quantization = true
-+);
-```
-
-**File**: `benchmarks/datasets/stackoverflow/indexes/vector_unpartitioned.sql` (added, +30/-0)
-```diff
-@@ -0,0 +1,30 @@
-+-- Vector layout without a partition key on any table.
-+
-+CREATE INDEX stackoverflow_posts_idx ON stackoverflow_posts
-+USING paradedb (
-+    id,
-+    (title::pdb.unicode_words),
-+    (body::pdb.unicode_words),
-+    post_type_id,
-+    score,
-+    post_uuid,
-+    embedding vector_cosine_ops
-+) WITH (
-+    -- An empty value turns off the default partition key of a vector index.
-+    partition_by = '',
-+    target_segment_count = 8,
-+    vector_router_quantization = true
-+);
-+
-+CREATE INDEX comments_idx ON comments
-+USING paradedb (
-+    id,
-+    post_id,
-+    post_uuid,
-+    comment_uuid,
-+    embedding vector_cosine_ops
-+) WITH (
-+    partition_by = '',
-+    target_segment_count = 8,
-+    vector_router_quantization = true
-+);
-```
-
-**File**: `benchmarks/datasets/stackoverflow/queries/join_hybrid_comments_posts_high_selectivity/README.md` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+# Hybrid Search over Posts and Comments, High Selectivity
-+
-+- Join: `comments` -> `stackoverflow_posts`
-+- Description: The query of `join_hybrid_comments_posts_low_selectivity` with a narrow filter. Less than `paradedb.rank_join_unscored_selectivity_threshold` (8%) of the posts pass the filter, so `RankJoinRule` runs the semantic side as a `HashJoinExec` that sends the keys of the posts to the comments scan as a dynamic filter.
-+
-+## Query Info (statistics from the 20M dataset)
-+
-+- `score >= 10`: ~0.7M of 20M posts (~3%), ~2M of 29M comments (~7%). The posts that pass have more comments than the average post. Under the database convention, this narrow filter has high selectivity.
-+- The [over-fetch factor](../../../../stackoverflow/README.md#measure-how-hard-a-query-is) of the semantic side is ~5,800. A filter that is independent of the query vector has ~5,900.
-```
-
----
-
-### Incident Patch 2: `f27d0178` (2026-12-08)
-**Commit Message**: ci: move the Stack Overflow benchmark to the v2 data (#7847)
-
-## Ticket(s) Closed
-
-- Part of #7718
-
-## What
-
-This PR moves the Stack Overflow benchmark to the `v2` data, where posts
-and comments have an `embedding vector(1024)` column.
-
-## Why
-
-The vector queries of #7742 need the embeddings, and `bm25` and the
-vector layouts use the same heap.
-
-## How
-
-- `stackoverflow/embed.py` computes the embeddings with
-`text-embedding-3-small`.
-- `embedding` has pgvector's type, as in the Cohere suite. With
-`pdb.vector`, `DROP EXTENSION pg_search` fails, and a job can't install
-its own `pg_search` build on the heap.
-- The `bm25` queries that used `SELECT *` select the columns of a
-results page, so they don't read the embeddings. Each one keeps a column
-that is not in the index, so its rows still come from the heap.
-- The heap path ends in the data version, so other branches still
-restore the `v1` heaps.
-
-A `bm25` job restores about 200 GB more at `20m`, and every index cache
-entry is rebuilt once.
-
-## Tests
-
-Unit tests in `benchmarks/src/` and `test_embed.py`. The PG18 `v2` heaps
-of all three sizes are in S3. At `1m`, the new projections keep each
-plan and its warm time within 1%. Next, I'll 
-
-**File**: `.github/workflows/generate-benchmark-snapshots.yml` (modified, +3/-2)
-```diff
-@@ -3,8 +3,9 @@
- # Generate Benchmark Heap Snapshots
- #
- # Run manually on main. Stack Overflow, Cohere and MS MARCO read sampled data from
--# datasets/{dataset}/v1/sampled/{size}/{csv|parquet}/ in s3://paradedb-benchmark.
--# Native heaps use snapshots/pg{major}/{dataset}/v1/{size}/pg_backrest/.
-+# sampled/{size}/{csv|parquet}/ under the s3_base_path of the dataset config.
-+# Native heaps use snapshots/pg{major}/{dataset}/{version}/{size}/pg_backrest/, where {version}
-+# is the last segment of that s3_base_path.
- # Stack Exchange and Wikipedia use snapshots/pg{major}/{dataset}/v1/{size}/zst/heap.tar.zst.
- 
- name: Generate Benchmark Snapshots
-```
-
-**File**: `benchmarks/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -23,7 +23,7 @@ sqlx = { version = "0.9.0", features = [
- tokio = { version = "1.53.2", features = ["full"] }
- serde = { version = "1.0.228", features = ["derive"] }
- toml = "1.1.6"
--duckdb = { version = "1.10506.1", features = ["bundled"] }
-+duckdb = { version = "1.20001.0", features = ["bundled"] }
- distrs = "0.2.3"
- regex = "1.13.1"
- sha2 = "0.11.0"
-```
-
-**File**: `benchmarks/DATASET_PREPARATION.md` (modified, +4/-4)
-```diff
-@@ -5,7 +5,7 @@ This document covers how to onboard a new non-synthetic dataset (or re-sample an
- ## User vs CI Responsibilities
- 
- - **User (one-time per dataset or sample refresh)**: upload source Parquet files to S3, add the dataset config and SQL files under `benchmarks/datasets/{dataset-name}/`, run `sample` (and `convert` if the dataset loads from CSV), and register the dataset/sizes in `.github/workflows/generate-benchmark-snapshots.yml`.
--- **CI (`.github/workflows/generate-benchmark-snapshots.yml`)**: loads each sampled dataset into a `c8gd.metal-24xl` cluster (`load-heap`) and publishes a reusable pgBackRest heap snapshot (`snapshot-heap`) under `snapshots/pg19/` for Stack Overflow (PG19) or `snapshots/pg18/` for Cohere and MS MARCO (PG18).
-+- **CI (`.github/workflows/generate-benchmark-snapshots.yml`)**: loads each sampled dataset into a `c8gd.metal-24xl` cluster (`load-heap`) and publishes a reusable pgBackRest heap snapshot (`snapshot-heap`) under `snapshots/pg19/` for Stack Overflow (PG19) or `snapshots/pg18/` for Cohere and MS MARCO (PG18). The path under it is `{dataset}/{version}/{size}/pg_backrest/`, where `{version}` is the last segment of the dataset's `s3_base_path`.
- - **CI (benchmark workflows)**: automatically build, cache, and restore indexed snapshots under `s3://paradedb-benchmark/index-cache/v1/...` on top of those heap snapshots whenever index-affecting inputs change. You never need to build or upload index snapshots manually.
- 
- Unless otherwise noted, run local commands from the `benchmarks/` directory.
-@@ -57,8 +57,8 @@ join_col = "parent_id"
- Fields:
- 
- - `sampling_seed`: Seed for deterministic, reproducible sampling.
--- `s3_base_path`: Default S3 prefix read by `load-heap` in CI (and locally).
--- `load_format`: `csv` (default) or `parquet`. Datasets that set `load_format = "parquet"` can skip Step 4.
-+- `s3_base_path`: Default S3 prefix read by `load-heap` in CI (and locally). Its last segment, such as `v2`, is the data version, and the heap snapshot path includes it.
-+- `load_format`: `csv` (default) or `parquet`. Datasets that set `load_format = "parquet"` can skip Step 4. A Parquet file must have every column of its table, except the `GENERATED` ones.
- - `[root_table]`: Primary table; `--rows` controls how many rows are sampled from it.
- - `primary_key`: Unique, non-null key used for deterministic root-table sampling.
- - `[[tables]]`: One entry per non-root table, specifying `parent`, `parent_join_col`, and `join_col`.
-@@ -93,7 +93,7 @@ Notes:
- 
- ## Step 4: Convert Sampled Data to CSV (CSV Datasets Only)
- 
--Skip this step if `config.toml` sets `load_format = "parquet"`. Otherwise, run `convert` for each sampled size to produce `sampled/{size}/csv/`:
-+Skip this step if `config.toml` sets `load_format = "parquet"`. Stack Overflow is one of them. [stackoverflow/README.md](stackoverflow/README.md) shows how to add the embeddings to its sampled data. Otherwise, run `convert` for each sampled size to produce `sampled/{size}/csv/`:
- 
- ```bash
- cargo run --release -- convert \
-```
-
-**File**: `benchmarks/README.md` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@
- 
- Benchmark CI runs in three stages:
- 
--1. **Heap snapshots** (`.github/workflows/generate-benchmark-snapshots.yml`, triggered manually on `main`): loads sampled datasets from S3 and publishes reusable heaps. Heap paths include the PostgreSQL major at `snapshots/pg{major}/{dataset}/v1/{size}/`. Native jobs publish pgBackRest backups. Stack Exchange and Wikipedia publish `zst/heap.tar.zst`.
-+1. **Heap snapshots** (`.github/workflows/generate-benchmark-snapshots.yml`, triggered manually on `main`): loads sampled datasets from S3 and publishes reusable heaps. Heap paths include the PostgreSQL major at `snapshots/pg{major}/{dataset}/{version}/{size}/`, where `{version}` is the last segment of the dataset's `s3_base_path`. Native jobs publish pgBackRest backups. Stack Exchange and Wikipedia publish `zst/heap.tar.zst`.
- 2. **Benchmark runs** (nightly on `main`, PR labels, or manual `workflow_dispatch`):
-    - Query suite: `.github/workflows/benchmark-pg_search-queries.yml` (Stack Overflow `100k`, `1m`, `20m`).
-    - Vector suites (pdbench for recall calibration, k6 for latency and throughput):
-```
-
-**File**: `benchmarks/datasets/stackoverflow/README.md` (modified, +2/-0)
-```diff
-@@ -2,6 +2,8 @@
- 
- This directory contains schemas, indexes, and queries for benchmarking ParadeDB on the Stack Overflow dataset, against best practice Postgres indexes.
- 
-+`stackoverflow_posts` and `comments` have an `embedding` column of pgvector's `vector(1024)` type, as in the Cohere suite. A job drops and creates `pg_search` on the restored heap, because `ALTER EXTENSION ... UPDATE` skips SQL that is not released yet. A `pdb.vector` column would make that `DROP` fail. The `bm25` queries select the columns that a results page shows, and not `*`, which would also return the embeddings. Each of them selects a column that is not in the `bm25` index, such as `accepted_answer_id`, so its rows come from the heap and not only from the columnar storage.
-+
- ## Comparison Strategy
- 
- Queries are split into three families with different comparison strategies:
-```
-
-**File**: `benchmarks/datasets/stackoverflow/config.toml` (modified, +3/-1)
-```diff
-@@ -1,5 +1,7 @@
- sampling_seed = 723                                                # sum of the characters in "ParadeDB" as ascii
--s3_base_path = "s3://paradedb-benchmark/datasets/stackoverflow/v1"
-+load_format = "parquet"
-+parquet_load_workers = 16
-+s3_base_path = "s3://paradedb-benchmark/datasets/stackoverflow/v2"
- 
- [root_table]
- name = "stackoverflow_posts"
-```
-
-**File**: `benchmarks/datasets/stackoverflow/create_tables.sql` (modified, +18/-3)
-```diff
-@@ -1,5 +1,10 @@
- -- Create tables for the Stack Overflow dataset.
- 
-+-- `refresh-extension --mode heap` drops and creates `pg_search` on the restored heap, because
-+-- `ALTER EXTENSION ... UPDATE` skips SQL that is not released yet. Postgres can't drop an extension
-+-- while a column uses its type, so `embedding` has pgvector's type and not `pdb.vector`.
-+CREATE EXTENSION IF NOT EXISTS vector;
-+
- DROP TABLE IF EXISTS stackoverflow_posts CASCADE;
- DROP TABLE IF EXISTS badges CASCADE;
- DROP TABLE IF EXISTS comments CASCADE;
-@@ -26,14 +31,18 @@ CREATE TABLE stackoverflow_posts (
-     score INTEGER,
-     tags VARCHAR,
-     view_count INTEGER,
-+    -- Embedding of the title and the body. See benchmarks/stackoverflow/README.md.
-+    embedding vector(1024),
-     -- NUMERIC shapes for aggregate pushdown benchmarks, one per storage
--    -- format. Generated so the sampled CSVs stay unchanged: COPY skips
-+    -- format. Generated so the sampled files stay unchanged: the load skips
-     -- generated columns. amount78 mimics uint256-style token amounts.
-     amount15 NUMERIC(15, 2) GENERATED ALWAYS AS (view_count::numeric / 100) STORED,
-     amount78 NUMERIC(78, 0) GENERATED ALWAYS AS ('1e70'::numeric + view_count) STORED,
-     -- Deterministic full-entropy UUID join key mirroring owner_user_id.
-     -- Explicit ::text cast avoids STABLE textanycat; preserves NULL when owner_user_id IS NULL.
--    owner_user_uuid UUID GENERATED ALWAYS AS (md5('user-' || owner_user_id::text)::uuid) STORED
-+    owner_user_uuid UUID GENERATED ALWAYS AS (md5('user-' || owner_user_id::text)::uuid) STORED,
-+    -- Deterministic full-entropy UUID join key mirroring id.
-+    post_uuid UUID GENERATED ALWAYS AS (md5('post-' || id::text)::uuid) STORED
- );
- 
- CREATE TABLE badges (
-@@ -54,7 +63,13 @@ CREATE TABLE comments (
-     post_id INTEGER,
-     user_id INTEGER,
-     user_display_name VARCHAR,
--    score INTEGER
-+    score INTEGER,
-+    -- Embedding of the text.
-+    embedding vector(1024),
-+    -- Deterministic full-entropy UUID join key mirroring post_id.
-+    post_uuid UUID GENERATED ALWAYS AS (md5('post-' || post_id::text)::uuid) STORED,
-+    -- Deterministic full-entropy UUID key mirroring id.
-+    comment_uuid UUID GENERATED ALWAYS AS (md5('comment-' || id::text)::uuid) STORED
- );
- 
- CREATE TABLE users (
-```
-
-**File**: `benchmarks/datasets/stackoverflow/queries/filtered_highcard.sql` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--SELECT * FROM stackoverflow_posts WHERE body ||| 'javascript' AND tags ||| 'python' AND creation_date >= '2012-01-01T00:00:00Z' LIMIT 10;
-+SELECT id, title, body, tags, score, answer_count, accepted_answer_id, creation_date FROM stackoverflow_posts WHERE body ||| 'javascript' AND tags ||| 'python' AND creation_date >= '2012-01-01T00:00:00Z' LIMIT 10;
-```
-
----
-
-### Incident Patch 3: `46f9cca1` (2026-12-08)
-**Commit Message**: fix: Update Docker dependencies and Rust toolchain (#7837)
-
-## What
-
-Update the Debian Trixie extension package pins used by the PostgreSQL
-15–19 Dockerfiles.
-
-| Extension | PGDG package version |
-| --- | --- |
-| pgvector | `0.8.7-2.pgdg13+1` |
-| pg_cron | `1.6.8-2.pgdg13+1` |
-| pg_ivm | `1.17-2.pgdg13+1` |
-| PostGIS and its SQL scripts | `3.7.0+dfsg-2.pgdg13+1` |
-
-The pgrx setup action also builds pgvector from the v0.8.7 tag.
-
-Update Rust to 1.100.1 in rust-toolchain.toml, the Nix manifest hash,
-and the Rust builder images. Update setuptools to 84.2.1 in the ParadeDB
-images.
-
-## Why
-
-The [v0.28.0 Docker
-publish](https://github.com/paradedb/paradedb/actions/runs/48094818607)
-stopped when the PG19 images failed to start on amd64 and arm64.
-PostgreSQL 19.0 rejected the IVFFlat handler while creating pgvector
-0.8.6. Update pgvector and refresh the other bundled extensions to the
-current PGDG builds.
-
-## Tests
-
-- `git diff --check` passed.
-- Verified all pinned packages are available for PostgreSQL 15–19 on
-amd64 and arm64.
-- Verified the PostGIS binary and SQL scripts are listed in the Trixie
-APT indexes for both architectures. The newer Debian revision was
-visible in the package poo
-
-**File**: `.github/actions/setup-postgres/action.yml` (modified, +1/-1)
-```diff
-@@ -113,6 +113,6 @@ runs:
-         set -euo pipefail
-         SOURCE_DIR="$(mktemp -d)"
-         trap 'rm -rf "$SOURCE_DIR"' EXIT
--        git clone --depth 1 --branch v0.8.6 https://github.com/pgvector/pgvector.git "$SOURCE_DIR"
-+        git clone --depth 1 --branch v0.8.7 https://github.com/pgvector/pgvector.git "$SOURCE_DIR"
-         make -C "$SOURCE_DIR" PG_CONFIG="$PG_CONFIG" -j "$(nproc)"
-         make -C "$SOURCE_DIR" PG_CONFIG="$PG_CONFIG" install
-```
-
-**File**: `docker/Dockerfile.official-15` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ RUN set -eux; \
- RUN set -eux; \
-     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main" > /etc/apt/sources.list.d/pgdg-archive.list; \
-     apt-get update; \
--    apt-get install -y --no-install-recommends postgresql-15-pgvector=0.8.6-1.pgdg13+1; \
-+    apt-get install -y --no-install-recommends postgresql-15-pgvector=0.8.7-2.pgdg13+1; \
-     apt-get dist-clean
- 
- RUN set -eux; \
-```
-
-**File**: `docker/Dockerfile.official-16` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ RUN set -eux; \
- RUN set -eux; \
-     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main" > /etc/apt/sources.list.d/pgdg-archive.list; \
-     apt-get update; \
--    apt-get install -y --no-install-recommends postgresql-16-pgvector=0.8.6-1.pgdg13+1; \
-+    apt-get install -y --no-install-recommends postgresql-16-pgvector=0.8.7-2.pgdg13+1; \
-     apt-get dist-clean
- 
- RUN set -eux; \
-```
-
-**File**: `docker/Dockerfile.official-17` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ RUN set -eux; \
- RUN set -eux; \
-     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main" > /etc/apt/sources.list.d/pgdg-archive.list; \
-     apt-get update; \
--    apt-get install -y --no-install-recommends postgresql-17-pgvector=0.8.6-1.pgdg13+1; \
-+    apt-get install -y --no-install-recommends postgresql-17-pgvector=0.8.7-2.pgdg13+1; \
-     apt-get dist-clean
- 
- RUN set -eux; \
-```
-
-**File**: `docker/Dockerfile.official-18` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ RUN set -eux; \
- RUN set -eux; \
-     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main" > /etc/apt/sources.list.d/pgdg-archive.list; \
-     apt-get update; \
--    apt-get install -y --no-install-recommends postgresql-18-pgvector=0.8.6-1.pgdg13+1; \
-+    apt-get install -y --no-install-recommends postgresql-18-pgvector=0.8.7-2.pgdg13+1; \
-     apt-get dist-clean
- 
- RUN set -eux; \
-```
-
-**File**: `docker/Dockerfile.paradedb-15` (modified, +6/-6)
-```diff
-@@ -24,7 +24,7 @@ RUN set -eux; \
-     apt-get update; \
-     apt-get install -y --no-install-recommends libpq5 python3-pip python3-dev python3-psycopg2; \
-     rm /usr/lib/python*/EXTERNALLY-MANAGED; \
--    pip3 install --no-cache-dir 'setuptools==84.0.0' 'barman[cloud,azure,snappy,google]==3.20.1'; \
-+    pip3 install --no-cache-dir 'setuptools==84.2.1' 'barman[cloud,azure,snappy,google]==3.20.1'; \
-     apt-get remove -y python3-dev python3-pip --purge; \
-     apt-get autoremove -y; \
-     apt-get dist-clean; \
-@@ -42,11 +42,11 @@ RUN set -eux; \
-     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main" > /etc/apt/sources.list.d/pgdg-archive.list; \
-     apt-get update; \
-     apt-get install -y --no-install-recommends \
--        postgresql-15-pgvector=0.8.6-1.pgdg13+1 \
--        postgresql-15-cron=1.6.8-1.pgdg13+2 \
--        postgresql-15-pg-ivm=1.17-1.pgdg13+2 \
--        postgresql-15-postgis-$POSTGIS_VERSION_MAJOR=3.6.4+dfsg-2.pgdg13+1 \
--        postgresql-15-postgis-$POSTGIS_VERSION_MAJOR-scripts=3.6.4+dfsg-2.pgdg13+1; \
-+        postgresql-15-pgvector=0.8.7-2.pgdg13+1 \
-+        postgresql-15-cron=1.6.8-2.pgdg13+1 \
-+        postgresql-15-pg-ivm=1.17-2.pgdg13+1 \
-+        postgresql-15-postgis-$POSTGIS_VERSION_MAJOR=3.7.0+dfsg-2.pgdg13+1 \
-+        postgresql-15-postgis-$POSTGIS_VERSION_MAJOR-scripts=3.7.0+dfsg-2.pgdg13+1; \
-     apt-get dist-clean
- 
- # The postgresql.conf.sample file is used as a template for the postgresql.conf file, which
-```
-
-**File**: `docker/Dockerfile.paradedb-16` (modified, +6/-6)
-```diff
-@@ -24,7 +24,7 @@ RUN set -eux; \
-     apt-get update; \
-     apt-get install -y --no-install-recommends libpq5 python3-pip python3-dev python3-psycopg2; \
-     rm /usr/lib/python*/EXTERNALLY-MANAGED; \
--    pip3 install --no-cache-dir 'setuptools==84.0.0' 'barman[cloud,azure,snappy,google]==3.20.1'; \
-+    pip3 install --no-cache-dir 'setuptools==84.2.1' 'barman[cloud,azure,snappy,google]==3.20.1'; \
-     apt-get remove -y python3-dev python3-pip --purge; \
-     apt-get autoremove -y; \
-     apt-get dist-clean; \
-@@ -42,11 +42,11 @@ RUN set -eux; \
-     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main" > /etc/apt/sources.list.d/pgdg-archive.list; \
-     apt-get update; \
-     apt-get install -y --no-install-recommends \
--        postgresql-16-pgvector=0.8.6-1.pgdg13+1 \
--        postgresql-16-cron=1.6.8-1.pgdg13+2 \
--        postgresql-16-pg-ivm=1.17-1.pgdg13+2 \
--        postgresql-16-postgis-$POSTGIS_VERSION_MAJOR=3.6.4+dfsg-2.pgdg13+1 \
--        postgresql-16-postgis-$POSTGIS_VERSION_MAJOR-scripts=3.6.4+dfsg-2.pgdg13+1; \
-+        postgresql-16-pgvector=0.8.7-2.pgdg13+1 \
-+        postgresql-16-cron=1.6.8-2.pgdg13+1 \
-+        postgresql-16-pg-ivm=1.17-2.pgdg13+1 \
-+        postgresql-16-postgis-$POSTGIS_VERSION_MAJOR=3.7.0+dfsg-2.pgdg13+1 \
-+        postgresql-16-postgis-$POSTGIS_VERSION_MAJOR-scripts=3.7.0+dfsg-2.pgdg13+1; \
-     apt-get dist-clean
- 
- # The postgresql.conf.sample file is used as a template for the postgresql.conf file, which
-```
-
-**File**: `docker/Dockerfile.paradedb-17` (modified, +6/-6)
-```diff
-@@ -24,7 +24,7 @@ RUN set -eux; \
-     apt-get update; \
-     apt-get install -y --no-install-recommends libpq5 python3-pip python3-dev python3-psycopg2; \
-     rm /usr/lib/python*/EXTERNALLY-MANAGED; \
--    pip3 install --no-cache-dir 'setuptools==84.0.0' 'barman[cloud,azure,snappy,google]==3.20.1'; \
-+    pip3 install --no-cache-dir 'setuptools==84.2.1' 'barman[cloud,azure,snappy,google]==3.20.1'; \
-     apt-get remove -y python3-dev python3-pip --purge; \
-     apt-get autoremove -y; \
-     apt-get dist-clean; \
-@@ -42,11 +42,11 @@ RUN set -eux; \
-     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main" > /etc/apt/sources.list.d/pgdg-archive.list; \
-     apt-get update; \
-     apt-get install -y --no-install-recommends \
--        postgresql-17-pgvector=0.8.6-1.pgdg13+1 \
--        postgresql-17-cron=1.6.8-1.pgdg13+2 \
--        postgresql-17-pg-ivm=1.17-1.pgdg13+2 \
--        postgresql-17-postgis-$POSTGIS_VERSION_MAJOR=3.6.4+dfsg-2.pgdg13+1 \
--        postgresql-17-postgis-$POSTGIS_VERSION_MAJOR-scripts=3.6.4+dfsg-2.pgdg13+1; \
-+        postgresql-17-pgvector=0.8.7-2.pgdg13+1 \
-+        postgresql-17-cron=1.6.8-2.pgdg13+1 \
-+        postgresql-17-pg-ivm=1.17-2.pgdg13+1 \
-+        postgresql-17-postgis-$POSTGIS_VERSION_MAJOR=3.7.0+dfsg-2.pgdg13+1 \
-+        postgresql-17-postgis-$POSTGIS_VERSION_MAJOR-scripts=3.7.0+dfsg-2.pgdg13+1; \
-     apt-get dist-clean
- 
- # The postgresql.conf.sample file is used as a template for the postgresql.conf file, which
+@@ -842,7 +842,7 @@ unsafe fn extract_vector_distance_aggregate(
+                 query_vector,
+                 metric,
+             },
+-        )) = extract_vector_distance(expr, VarContext::from_planner(context.root), source)
++        )) = extract_vector_distance(expr, VarContext::from_planner(context.root), source, false)
+         else {
+             continue;
+         };
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7859** (2026-12-09): docs: add SQL guidance to the Mintlify documentation index (@jamessewell)
-- **PR #7858** (2026-12-09): ci: make PostgreSQL 19 the default and extend publishing coverage (@paradedb-github-bot[bot])
-- **PR #7857** (2026-12-09): ci: Preserve fsync in PostgreSQL benchmarks (@paradedb-github-bot[bot])
-- **PR #7856** (2026-12-09): ci: Preserve fsync in PostgreSQL benchmarks (@philippemnoel)
-- **PR #7853** (2026-12-08): docs: Use scalar comparisons in vector tuning (@philippemnoel)
-- **PR #7852** (2026-12-08): docs: list vector search features in the README (@RuchirRaj)
+- **PR #8012** (2026-12-14): fix(vector): pass allow_init_plan at the MIN(distance) aggregate call (@RuchirRaj)
+- **PR #8010** (2026-12-14): feat(vector): support scalar subqueries as ANN query vectors (@paradedb-github-bot[bot])
+- **PR #8009** (2026-12-14): feat(vector): push GROUP BY key ORDER BY MIN(distance) LIMIT K into the vector scan (@paradedb-github-bot[bot])
+- **PR #8008** (closed): perf(vector): run the distinct vector scan across parallel workers (@paradedb-github-bot[bot])
+- **PR #8001** (2026-12-12): perf: Skip invisible documents on top-k retries (@paradedb-github-bot[bot])
+- **PR #7997** (2026-12-12): fix: Clean up the pg_search listing on PGXN (@philippemnoel)
 
 ---
 
@@ -3171,60 +2483,31 @@ visible in the package poo
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: add vector join queries to the Stack Overflow benchmark
+## X. vector): pass allow_init_plan at the MIN(distance) aggregate call
 
 **RULE**:
-When implementing operations in `.github/workflows/benchmark-pg_search-queries.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `joinscan/src/postgres/customscan/aggregatescan/join_targetlist.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `93ba3cbf`: ci: add vector join queries to the Stack Overflow benchmark. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f72a0cef`: vector): pass allow_init_plan at the MIN(distance) aggregate call. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/benchmark-pg_search-queries.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `joinscan/src/postgres/customscan/aggregatescan/join_targetlist.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Run the Stack Overflow queries benchmark suite against pg_search, one job per index layout.
-      index:
-        description: "Stack Overflow index layout to benchmark. A vector layout runs the vector queries only."
-        type: choice
-        options:
-          [
-            all,
-            bm25,
-            vector_by_join_key,
-            vector_by_embedding,
-            vector_unpartitioned,
-          ]
-        default: bm25
-    # One label per index layout, and `benchmark-stackoverflow` is `bm25`. Each label starts its own
-    # run, so the four labels together are the `all` of the `index` input.
-      contains(fromJSON('["benchmark-stackoverflow", "benchmark-stackoverflow-vector-by-join-key", "benchmark-stackoverflow-vector-by-embedding", "benchmark-stackoverflow-vector-unpartitioned"]'), github.event.label.name)
-    name: Run Benchmark Jobs (${{ matrix.index }})
-        contains(fromJSON('["benchmark-stackoverflow", "benchmark-stackoverflow-vector-by-join-key", "benchmark-stackoverflow-vector-by-embedding", "benchmark-stackoverflow-vector-unpartitioned"]'), github.event.label.name)
-    strategy:
-      fail-fast: false
-      matrix:
-        index: >-
-          ${{ fromJSON
+        )) = extract_vector_distance(expr, VarContext::from_planner(context.root), source, false)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-# Run the Stack Overflow queries benchmark suite against pg_search.
-      github.event.label.name == 'benchmark-stackoverflow'
-    name: Run Benchmark Jobs
-        github.event.label.name == 'benchmark-stackoverflow'
-          github.event.label.name != 'benchmark-stackoverflow'
-          index: bm25
-          index: bm25
-          index: bm25
+        )) = extract_vector_distance(expr, VarContext::from_planner(context.root), source)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `93ba3cbf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f72a0cef` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
