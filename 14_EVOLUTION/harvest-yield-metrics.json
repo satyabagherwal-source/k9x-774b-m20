@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T02:37:47.111Z",
-  "total_cycles_completed": 17697,
-  "total_learnings_persisted": 17697,
+  "last_updated": "2026-12-14T02:49:20.742Z",
+  "total_cycles_completed": 17698,
+  "total_learnings_persisted": 17698,
   "total_rules_promoted": 15058,
   "history": [
-    {
-      "timestamp": "2026-12-13T02:52:05.765Z",
-      "repository": "Kuddev/pebrel",
-      "learningId": "learn-github-kuddev-pebrel",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T02:52:08.652Z",
       "repository": "melbahja/seo",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-14T02:37:47.111Z",
       "repository": "google/gemma-4-26B-A4B-it",
       "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T02:49:20.742Z",
+      "repository": "intfloat/multilingual-e5-small",
+      "learningId": "learn-huggingface-intfloat-multilingual-e5-small",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

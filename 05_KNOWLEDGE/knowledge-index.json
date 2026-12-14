@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T02:38:01.882Z",
+  "last_updated": "2026-12-14T02:49:36.581Z",
   "total_verified_learnings": 9311,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "55b92c047402d53c60a8accefbbfde6e98594b19a21918c3e0688904142bcaf6",
+      "content_hash": "6384a67dbcb234153f6741a31d45f2129f6753a5baf6ce25f53fc62b0241f4f4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T02:26:10.300Z"
+      "persisted_at": "2026-12-14T02:49:35.978Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b2847a80e58608b2d9a9ed8f9cb490698f6df4096cd6f6bb957852d5d9d8d6eb",
+      "content_hash": "e7f65ea911817aae3277a122febe1441f577258907f7e3f599e74c3adcc06521",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T02:26:10.787Z"
+      "persisted_at": "2026-12-14T02:49:36.581Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "35c39df27a581c68e3f04f813fd33d52c69053dbb4c18a78e98b3c321902029f",
+      "content_hash": "63d649f74f7743653a07cf9146b292af5031c07680e8eb5baa9226c4b97a9023",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T02:26:08.915Z"
+      "persisted_at": "2026-12-14T02:49:34.306Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf91ffa967ba1dc0f047463c9354ddfbc3b5a796679ec346fbe8258aaab09778",
+      "content_hash": "b7ad80464f8ad13da244cc2f897020a613a3b2805fd5e42d4154789227834cb5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T02:26:09.180Z"
+      "persisted_at": "2026-12-14T02:49:34.627Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -237709,7 +237709,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/intfloat/multilingual-e5-small",
       "source_version": "hf-intfloat-multilingual-e5-small",
-      "content_hash": "752c46513a4ebce5d3a699a3143e1e12d7a3da5a6a447363ab160652045be311",
+      "content_hash": "7224921062ba2bd28d555f9e69bf043bce903dcea2454f8f025707a9ae73a010",
       "dossier_path": "07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md",
       "promoted_rules": [],
@@ -237718,7 +237718,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T06:55:44.255Z",
+      "verified_at": "2026-12-14T02:49:20.285Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237735,9 +237735,9 @@
       "title": "Research & Knowledge Intelligence: intfloat/multilingual-e5-small Core Invariants",
       "repository": "intfloat/multilingual-e5-small",
       "source_version": "hf-intfloat-multilingual-e5-small",
-      "content_hash": "4d492d47ac4f0eff222caa3b38113eb02d0e0b1fcd684cc71a15c3f26dbf4708",
+      "content_hash": "2144f61ca843948042736ebc7e35365942160951ba0649a380d70de7cb12b67a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T06:55:44.932Z"
+      "persisted_at": "2026-12-14T02:49:21.145Z"
     },
     "learn-github-agent-of-empires-agent-of-empires": {
       "learning_id": "learn-github-agent-of-empires-agent-of-empires",
@@ -238397,9 +238397,9 @@
       "title": "Research & Knowledge Intelligence: hf-intfloat-multilingual-e5-small-learnings Core Invariants",
       "repository": "hf-intfloat-multilingual-e5-small-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3b23497cd229b5edeec94d17bc9183dfc374b64d945b4a40fb82144c167ab58",
+      "content_hash": "cc6c76aae2125182e60b11795bb059591e10661f9f184a3e71f9294d88c05e6b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T06:55:56.744Z"
+      "persisted_at": "2026-12-14T02:49:32.667Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants",
@@ -463957,9 +463957,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3a6a8fd9844fcf1b26b32b8af4482bdb2fa9cf5189ecc69e4369b27608a49dc",
+      "content_hash": "ffc896dbcd888f52af044a1a15406fd3b7820dc5a1d8ca9c5792f82d4b372bad",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T02:26:10.569Z"
+      "persisted_at": "2026-12-14T02:49:36.313Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -490722,13 +490722,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ICBY-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CGX8-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "99618c7b6c4eb91928d1262dfb0ee9faadb544ebce715b66d7f0e9f979b59741",
+      "content_hash": "df67c2044bc7c273ec9afa57d49baef81b4eead8bc83310540a7569f226157d2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T02:26:10.030Z"
+      "persisted_at": "2026-12-14T02:49:35.660Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
@@ -492259,13 +492259,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-IB9P-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CFKG-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e9c776b0713129efa11bba50f985b3d60cd11de8dfd13c35b16871af44834d51",
+      "content_hash": "fc5156541f7fa84e3a7ae955a42abf67827dd9cf108e9e254da73ab4e3e144ca",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T02:26:08.657Z"
+      "persisted_at": "2026-12-14T02:49:33.911Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T02:38:01.605Z",
+  "last_updated": "2026-12-14T02:49:35.978Z",
   "total_records": 4029,
   "domains": {
     "A": {
@@ -9844,8 +9844,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "55b92c047402d53c60a8accefbbfde6e98594b19a21918c3e0688904142bcaf6",
-      "created_at": "2026-12-14T02:26:10.300Z"
+      "content_hash": "6384a67dbcb234153f6741a31d45f2129f6753a5baf6ce25f53fc62b0241f4f4",
+      "created_at": "2026-12-14T02:49:35.978Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10762,8 +10762,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "35c39df27a581c68e3f04f813fd33d52c69053dbb4c18a78e98b3c321902029f",
-      "created_at": "2026-12-14T02:26:08.915Z"
+      "content_hash": "63d649f74f7743653a07cf9146b292af5031c07680e8eb5baa9226c4b97a9023",
+      "created_at": "2026-12-14T02:49:34.306Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -17351,8 +17351,8 @@
       "title": "Research & Knowledge Intelligence: intfloat/multilingual-e5-small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-intfloat-multilingual-e5-small-research-knowledge-intelligence-intfloat-multi.md",
       "repository": "intfloat/multilingual-e5-small",
-      "content_hash": "4d492d47ac4f0eff222caa3b38113eb02d0e0b1fcd684cc71a15c3f26dbf4708",
-      "created_at": "2026-12-12T06:55:44.932Z"
+      "content_hash": "2144f61ca843948042736ebc7e35365942160951ba0649a380d70de7cb12b67a",
+      "created_at": "2026-12-14T02:49:21.145Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-core-invariants",
@@ -17438,8 +17438,8 @@
       "title": "Research & Knowledge Intelligence: hf-intfloat-multilingual-e5-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-intfloat-multilingual-e5-small-learnings-research-knowledge-intelligence-hf-i.md",
       "repository": "hf-intfloat-multilingual-e5-small-learnings",
-      "content_hash": "a3b23497cd229b5edeec94d17bc9183dfc374b64d945b4a40fb82144c167ab58",
-      "created_at": "2026-12-12T06:55:56.744Z"
+      "content_hash": "cc6c76aae2125182e60b11795bb059591e10661f9f184a3e71f9294d88c05e6b",
+      "created_at": "2026-12-14T02:49:32.667Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants",

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-WPAW",
-    "timestamp": "2026-12-11T23:46:01.880Z",
-    "repository": "CompVis/stable-diffusion-v1-4",
-    "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
-    "contentHash": "93069390cfa00641347eee4ff915298ccc9445c74072b715309b3ebedf55d88a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-WUUZ",
     "timestamp": "2026-12-11T23:46:09.083Z",
     "repository": "DylanVann/react-native-fast-image",
@@ -7490,6 +7475,21 @@
     "repository": "google/gemma-4-26B-A4B-it",
     "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it",
     "contentHash": "948f7afe784eb357bda2a49de5e9f406de9aeb09044300decc2fbc4f2a31eae3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-C5EJ",
+    "timestamp": "2026-12-14T02:49:20.731Z",
+    "repository": "intfloat/multilingual-e5-small",
+    "learningId": "learn-huggingface-intfloat-multilingual-e5-small",
+    "contentHash": "7224921062ba2bd28d555f9e69bf043bce903dcea2454f8f025707a9ae73a010",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

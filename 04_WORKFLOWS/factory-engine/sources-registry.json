@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T02:37:58.384Z",
-    "lastVerified": "2026-12-14T02:37:58.384Z",
+    "lastChecked": "2026-12-14T02:49:32.014Z",
+    "lastVerified": "2026-12-14T02:49:32.014Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -98,12 +98,12 @@
     "lastVerified": "2026-12-13T06:46:49.980Z"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T02:00:42.684Z",
-    "lastVerified": "2026-12-14T02:00:42.684Z",
+    "lastChecked": "2026-12-14T02:49:32.005Z",
+    "lastVerified": "2026-12-14T02:49:32.005Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -112,7 +112,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "2e30688d"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -428,9 +429,9 @@
   "nolabs-ai-nono": {
     "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
-    "lastChecked": "2026-12-13T21:07:57.659Z",
+    "lastChecked": "2026-12-14T02:49:26.950Z",
     "revisionIdentifier": "4ce8e522",
-    "lastVerified": "2026-12-13T21:07:57.659Z"
+    "lastVerified": "2026-12-14T02:49:26.950Z"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -5080,5 +5081,50 @@
     "lastChecked": "2026-12-14T02:37:55.899Z",
     "revisionIdentifier": "f70c1572",
     "lastVerified": "2026-12-14T02:37:55.899Z"
+  },
+  "vercel-labs-opensrc": {
+    "name": "opensrc",
+    "officialUrl": "https://github.com/vercel-labs/opensrc",
+    "lastChecked": "2026-12-14T02:49:16.880Z",
+    "revisionIdentifier": "b51de608",
+    "lastVerified": "2026-12-14T02:49:16.880Z"
+  },
+  "hf-intfloat-multilingual-e5-small": {
+    "name": "intfloat/multilingual-e5-small",
+    "officialUrl": "https://huggingface.co/intfloat/multilingual-e5-small",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T02:49:19.712Z",
+    "lastVerified": "2026-12-14T02:49:19.712Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-intfloat-multilingual-e5-small",
+    "contentHash": "7224921062ba2bd28d555f9e69bf043bce903dcea2454f8f025707a9ae73a010",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "resocoder-flutter-tdd-clean-architecture-course": {
+    "name": "flutter-tdd-clean-architecture-course",
+    "officialUrl": "https://github.com/ResoCoder/flutter-tdd-clean-architecture-course",
+    "lastChecked": "2026-12-14T02:49:22.228Z",
+    "revisionIdentifier": "6c515614",
+    "lastVerified": "2026-12-14T02:49:22.228Z"
+  },
+  "someengineering-fixinventory": {
+    "name": "fixinventory",
+    "officialUrl": "https://github.com/someengineering/fixinventory",
+    "lastChecked": "2026-12-14T02:49:24.497Z",
+    "revisionIdentifier": "298d940a",
+    "lastVerified": "2026-12-14T02:49:24.497Z"
+  },
+  "lindb-lindb": {
+    "name": "lindb",
+    "officialUrl": "https://github.com/lindb/lindb",
+    "lastChecked": "2026-12-14T02:49:29.457Z",
+    "revisionIdentifier": "612070e1",
+    "lastVerified": "2026-12-14T02:49:29.457Z"
   }
 }
