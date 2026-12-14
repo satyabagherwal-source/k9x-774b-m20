@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T05:55:17.948Z",
+  "last_updated": "2026-12-14T06:08:24.793Z",
   "directives": [
     {
       "id": "CD-001",
@@ -140459,14 +140459,14 @@
       "staged_date": "2026-12-12"
     },
     {
-      "id": "CD-3HO9",
+      "id": "CD-G5HU",
       "directive_title": "test(eval): watch-disable case drops \"in production\" and requires the watch chan",
-      "source_repo": "dosco-graphjin-learnings",
+      "source_repo": "dosco-deeporg-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-3HO9-test-eval-watch-disable-case-drops-in-production-and-requires-the-watch-chan.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-G5HU-test-eval-watch-disable-case-drops-in-production-and-requires-the-watch-chan.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-12",
+      "date_staged": "2026-12-14",
       "domain_letter": "K"
     },
     {
@@ -145495,6 +145495,15 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C0C73D-deps-pin-vendor-jian-8430e18-for-large-d.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-REV-2D3B36",
+      "directive_title": "test(eval): watch-disable case drops \"in production\" and requires the watch chan",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dosco-deeporg",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2D3B36-test-eval-watch-disable-case-drops-in-pr.md",
       "staged_date": "2026-12-14"
     }
   ]

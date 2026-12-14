@@ -655,8 +655,8 @@
     "sourceUrl": "https://huggingface.co/canberkkkkkk/ema-lightning",
     "sourceVersion": "hf-canberkkkkkk-ema-lightning",
     "license": "Open-Source",
-    "contentHash": "03015ccce70b94d3feacd0e9ce6b0691237bc08dcb88d7ddf970afb52c82d27b",
-    "lastHarvestedAt": "2026-12-12T10:45:04.738Z",
+    "contentHash": "ae23c0db3553a2e66426acd89cfa3eb3a4b1f0026b62d6beb13d19fdad5caa16",
+    "lastHarvestedAt": "2026-12-14T06:08:06.167Z",
     "learningId": "learn-huggingface-canberkkkkkk-ema-lightning"
   },
   "hf-google-embeddinggemma-2": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "b9c52d87",
+    "sourceVersion": "a726e010",
     "license": "Apache-2.0",
-    "contentHash": "d6baee78ad90568b2823ed34c79a9717f58d9875f46fd55aa4d2ae3e95fbad3e",
-    "lastHarvestedAt": "2026-12-14T00:24:49.204Z",
+    "contentHash": "a01bab7c401785eddb4c3fb7c3faad6ffc43398018835f3ea7d4b941c9110259",
+    "lastHarvestedAt": "2026-12-14T06:08:19.566Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -13123,10 +13123,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/deeporg",
-    "sourceVersion": "03665261",
+    "sourceVersion": "1684e70d",
     "license": "Apache-2.0",
-    "contentHash": "d093b7f2ffa7d6f5bc91bd4431f32cc306a09b2ea6110f42d5a5990b93d7cc30",
-    "lastHarvestedAt": "2026-12-12T10:30:34.744Z",
+    "contentHash": "94cc6aa9dce08c1c42ebd7d619e8c27c21904899f9786f46b363bf91a1dc25a0",
+    "lastHarvestedAt": "2026-12-14T06:08:15.836Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "hf-openai-clip-vit-large-patch14": {

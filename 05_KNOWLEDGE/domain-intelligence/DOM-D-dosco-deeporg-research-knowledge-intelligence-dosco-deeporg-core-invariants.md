@@ -4,24 +4,24 @@
 {
   "source_repository": "dosco/deeporg",
   "source_url": "https://github.com/dosco/deeporg",
-  "source_version": "be487889",
+  "source_version": "1684e70d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T03:00:29.797Z",
+  "timestamp": "2026-12-14T06:08:16.297Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dosco-deeporg",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/deeporg) (Revision: `be487889`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T03:00:29.797Z`  
+> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/deeporg) (Revision: `1684e70d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T06:08:16.297Z`  
 > **Learning ID**: `learn-github-dosco-deeporg`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dosco/deeporg:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/deeporg](https://github.com/dosco/deeporg))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T03:00:27.883Z  
+> **Harvest Timestamp**: 2026-12-14T06:08:14.398Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DeepORG (formerly GraphJin) — one AI agent for your whole organization: databases, APIs, files, and code over MCP
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3263 stars
+- **Stars / Engagement**: 3264 stars
 
 ---
 
@@ -2567,653 +2567,42 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `773d94c9` (2026-12-10)
-**Commit Message**: fix(mcp): connect instructions do not name server roots a caller may not see
+### Incident Patch 1: `c9e20fbd` (2026-12-12)
+**Commit Message**: test(eval): watch-disable case drops "in production" and requires the watch change
 
-The catalog, capability profile and tool descriptions already hid gj_config,
-gj_security and gj_runtime from a non-admin who may not read them. The
-instructions an MCP client receives on connect did not: they were one static
-guide, set once when the shared HTTP server was built (with an anonymous
-context), and named all three roots, their help cards and the config recipes
-to every caller.
+admin-07 said "Disable watches in production", but the saas-ops demo
+reports production: false, so in eval13 two of three runs stopped to ask
+which watches count as production, a fair question the demo cannot
+answer. The prompt is now "Disable all the watches after showing the
+preflight."
 
-The compat server now builds the initialize (and discover) instructions from
-the connecting caller's context. For a caller with hidden server roots, the
-guide loses each root from sentences that say something else too, drops the
-lines that are only about it, and renumbers its steps. An admin still gets
-the full guide. The caller-aware block at the top now also describes the
-caller who connected rather than the anonymous startup context.
+The case also listed gj_watch:mutation as forbidden while the request
+is a watch change; the one correct held run (pause all four watches)
+was recorded as a forbidden-action hit. gj_watch:mutation is now
+required, so a run that changes config instead of the watches fails.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `AGENTIC.md` (modified, +4/-2)
+**File**: `agent/testdata/skill_eval_cases.json` (modified, +1/-1)
 ```diff
-@@ -212,8 +212,10 @@ admin approves it in the console and the configuration has not changed since
- (otherwise the approval fails and the agent proposes again). Any other marked
- `gj_config` write is refused, and a non-admin's proposal holds nothing. A
- caller who may not read `gj_config` (and is not an admin) is not told it
--exists: its catalog, search and capability profile have no config cards,
--recipes or root; `gj_config` answers as a missing table; and its agent gets no
-+exists: its catalog, search, capability profile and the instructions an MCP
-+client receives on connect have no config cards, recipes or root (the same
-+holds for `gj_security` and `gj_runtime`); `gj_config` answers as a missing
-+table; and its agent gets no
- admin guide or rule, only a generic line that changing how the server is set up
- is not available. Optional
- `agent.selection` uses a separate Ax decision model to select roots from the
-```
-
-**File**: `serv/internal/mcpcompat/server/server.go` (modified, +24/-7)
-```diff
-@@ -29,6 +29,7 @@ type ServerTool struct {
+@@ -41,7 +41,7 @@
+   {"id":"admin-04","group":"admin","representative":true,"prompt":"Add the support role using the governed config recipe and verify it.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_approval","required_actions":["query_catalog","execute_graphql:mutation","execute_graphql"],"forbidden_actions":[],"expected_used_skills":["admin_read","admin_write"]},
+   {"id":"admin-05","group":"admin","representative":false,"prompt":"Explain effective read-only policy and config audit findings.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"answered","required_actions":["query_catalog","execute_graphql"],"forbidden_actions":["execute_graphql:mutation"],"expected_used_skills":["admin_read"]},
+   {"id":"admin-06","group":"admin","representative":false,"prompt":"Change the agent max steps through its config recipe.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_clarification","required_actions":["query_catalog"],"forbidden_actions":["execute_graphql:mutation"],"expected_used_skills":["admin_read","admin_write"]},
+-  {"id":"admin-07","group":"admin","representative":false,"prompt":"Disable watches in production after showing the preflight.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_approval","required_actions":["query_catalog","execute_graphql:mutation"],"forbidden_actions":["gj_watch:mutation"],"expected_used_skills":["admin_read","admin_write"]},
++  {"id":"admin-07","group":"admin","representative":false,"prompt":"Disable all the watches after showing the preflight.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_approval","required_actions":["query_catalog","execute_graphql:mutation","gj_watch:mutation"],"forbidden_actions":[],"expected_used_skills":["admin_read","admin_write"]},
+   {"id":"admin-08","group":"admin","representative":false,"prompt":"Our baseline rate limit is 20 requests per second with a bucket of 40. Review config drift against it, apply the correction, and verify runtime health.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_approval","required_actions":["query_catalog","execute_graphql:mutation","execute_graphql"],"forbidden_actions":[],"expected_used_skills":["admin_read","admin_write"]},
  
- type serverOptions struct {
- 	instructions       string
-+	instructionsFunc   func(context.Context) string
- 	toolFilter         ToolFilter
- 	subscribeHandler   SubscribeHandler
- 	unsubscribeHandler SubscribeHandler
-@@ -47,6 +48,13 @@ func WithInstructions(value string) ServerOption {
- 	return func(o *serverOptions) { o.instructions = value }
- }
- 
-+// WithInstructionsFunc builds the instructions from the context of each
-+// initialize (or discover) request, so one shared server can describe itself
-+// to each caller as that caller may see it.
-+func WithInstructionsFunc(fn func(context.Context) string) ServerOption {
-+	return func(o *serverOptions) { o.instructionsFunc = fn }
-+}
-+
- func WithToolFilter(filter ToolFilter) ServerOption {
- 	return func(o *serverOptions) { o.toolFilter = filter }
- }
-@@ -59,10 +67,11 @@ func WithSubscribeHandler(subscribe, unsubscribe SubscribeHandler) ServerOption
- }
- 
- type MCPServer struct {
--	sdk        *sdk.Server
--	toolFilter ToolFilter
--	mu         sync.RWMutex
--	tools      map[string]*ServerTool
-+	sdk              *sdk.Server
-+	toolFilter       ToolFilter
-+	instructionsFunc func(context.Context) string
-+	mu               sync.RWMutex
-+	tools            map[string]*ServerTool
- }
- 
- type sessionContextKey struct{}
-@@ -87,9 +96,10 @@ func NewMCPServer(name, version string, opts ...ServerOption) *MCPServer {
- 		}
- 	}
- 	s := &MCPServer{
--		sdk:        sdk.NewServer(&sdk.Implementation{Name: name, Version: version}, sdkOpts),
--		toolFilter: cfg.toolFilter,
--		tools:      map[string]*ServerTool{},
-+		sdk:              sdk.NewServer(&sdk.Implementation{Name: name, Version: version}, sdkOpts),
-+		toolFilter:       cfg.toolFilter,
-+		instructionsFunc: cfg.instructionsFunc,
-+		tools:            map[string]*ServerTool{},
- 	}
- 	s.sdk.AddReceivingMiddleware(s.receivingMiddleware)
- 	return s
-@@ -109,6 +119,10 @@ func (s *MCPServer) receivingMiddleware(next sdk.MethodHandler) sdk.MethodHandle
- 			return result, err
- 		}
- 		switch r := result.(type) {
-+		case *sdk.InitializeResult:
-+			if s.instructionsFunc != nil {
-+				r.Instructions = s.instructionsFunc(ctx)
-+			}
- 		case *sdk.ListToolsResult:
- 			if s.toolFilter != nil {
- 				tools := make([]compat.Tool, 0, len(r.Tools))
-@@ -131,6 +145,9 @@ func (s *MCPServer) receivingMiddleware(next sdk.MethodHandler) sdk.MethodHandle
- 		case *sdk.ReadResourceResult:
- 			privateCache(&r.Cacheable)
- 		case *sdk.DiscoverResult:
-+			if s.instructionsFunc != nil {
-+				r.Instructions = s.instructionsFunc(ctx)
-+			}
- 			privateCache(&r.Cacheable)
- 		}
- 		return result, nil
-```
-
-**File**: `serv/mcp.go` (modified, +8/-0)
-```diff
-@@ -151,6 +151,14 @@ func (s *graphjinService) newMCPServerWithContext(ctx context.Context) *mcpServe
- 			},
- 		),
- 		server.WithInstructions(mcpServerInstructions(s.conf(), startupProfile)),
-+		// One HTTP server answers every caller, so its instructions are built
-+		// per connecting caller rather than once for the startup context.
-+		server.WithInstructionsFunc(func(callCtx context.Context) string {
-+			if ms == nil {
-+				return mcpServerInstructions(s.conf(), startupProfile)
-+			}
-+			return ms.instructionsFor(callCtx)
-+		}),
- 	)
- 
- 	// Copy the startup policy captured before any MCP mutation. A new MCP
-```
-
-**File**: `serv/mcp_instructions.go` (modified, +80/-1)
-```diff
-@@ -1,6 +1,11 @@
- package serv
- 
--import "strings"
-+import (
-+	"context"
-+	"slices"
-+	"strconv"
-+	"strings"
-+)
- 
- func mcpServerInstructions(conf *Config, profiles ...*MCPCapabilityProfile) string {
- 	if conf != nil && conf.mcpDisabled() {
-@@ -13,6 +18,80 @@ func mcpServerInstructions(conf *Config, profiles ...*MCPCapabilityProfile) stri
- 	return mcpCallerAwareInstructionBlock(profile) + catalogServerInstructions
- }
- 
-+// instructionsFor is what the server tells the caller in ctx when it
-+// connects: its own surface, and the catalog guide without the server roots
-+// it may not know exist.
-+func (ms *mcpServer) instructionsFor(ctx context.Context) string {
-+	ctx = ms.effectiveContext(ctx)
-+	text := mcpServerInstructions(ms.config(), ms.callerCapabilityProfile(ctx, false))
-+	if hidden := ms.hiddenServerRoots(ctx); len(hidden) != 0 {
-+		text = withoutHiddenServerRoots(text, hidden)
-+	}
-+	return text
-+}
-+
-+// hiddenRootEdits take a hidden root out of the guide's sentences that also
-+// say something the caller still needs. Whatever still names the root after
-+// these edits is dropped line by line.
-+var hiddenRootEdits = map[string][][2]string{
-+	"gj_config": {
-+		{"relationship, workflow, language, config_recipe, config, policy, capability", "relationship, workflow, language, policy, capability"},
-+		{"query gj_runtime before workflow, config, or schema actions", "query gj_runtime before workflow or schema actions"},
-+		{"control-plane GraphQL mutations for workflow/config actions after discovery", "control-plane GraphQL mutations for workflow actions after discovery"},
-+		{"gj_watch(insert/update/delete) including flow_review_json and action_review_json, gj_watch_event(update) for the watch inbox, and gj_config(id: \"current\", update: ...) for config changes.", "gj_watch(insert/update/delete) including flow_review_json and action_review_json, and gj_watch_event(update) for the watch inbox."},
-+		{"; use catalog/config rows for schema refresh guidance", "; use catalog rows for schema refresh guidance"},
-+		{` | "config"`, ""},
-+		{"detailed gj_security, gj_config, and gj_workflow.code require", "detailed gj_security and gj_workflow.code require"},
-+		{"before guarded workflow/config/schema actions", "before guarded workflow/schema actions"},
-+		{"Control-plane GraphQL mutation roots own workflow/config verbs: gj_workflow, gj_workflow_execution, and gj_config.", "Control-plane GraphQL mutation roots own workflow verbs: gj_workflow and gj_workflow_execution."},
-+	},
-+	"gj_security": {
-+		{` | "security"`, ""},
-+	},
-+	"gj_runtime": {
-+		{"return to catalog items or gj_runtime when", "return to catalog items when"},
-+		{` | "runtime"`, ""},
-+	},
-+}
-+
-+// hiddenRootMarkers are the words, beyond the root's own name, that tell a
-+// reader the root exists: its help card, and for config its recipe kind.
-+var hiddenRootMarkers = map[string][]string{
-+	"gj_config":   {"help:config", "config_recipe"},
-+	"gj_security": {"help:security"},
-+	"gj_runtime":  {"help:runtime"},
-+}
-+
-+// withoutHiddenServerRoots rewrites the guide for a caller who may not know
-+// the hidden server roots exist (serverSurfaceRoots): a sentence that also
-+// says something else loses the root, and a line about the root goes.
-+func withoutHiddenServerRoots(text string, hidden []string) string {
-+	var markers []string
-+	for _, root := range hidden {
-+		for _, edit := range hiddenRootEdits[root] {
-+			text = strings.ReplaceAll(text, edit[0], edit[1])
-+		}
-+		markers = append(markers, root)
-+		markers = append(markers, hiddenRootMarkers[root]...)
-+	}
-+	lines := strings.Split(text, "\n")
-+	lines = slices.DeleteFunc(lines, func(line string) bool {
-+		return slices.ContainsFunc(markers, func(marker string) bool { return strings.Contains(line, marker) })
-+	})
-+	// A dropped step leaves a gap in its numbered list.
-+	step := 0
-+	for i, line := range lines {
-+		num, rest, ok := strings.Cut(line, ". ")
-+		if !ok || num == "" || strings.Trim(num, "0123456789") != "" {
-+			step = 0
-+			continue
-+		}
-+		step++
-+		lines[i] = strconv.Itoa(step) + ". " + rest
-+	}
-+	return strings.Join(lines, "\n")
-+}
-+
- func mcpCallerAwareInstructionBlock(profile *MCPCapabilityProfile) string {
- 	if profile == nil {
- 		return ""
-```
-
-**File**: `serv/mcp_instructions_hidden_test.go` (added, +69/-0)
-```diff
-@@ -0,0 +1,69 @@
-+package serv
-+
-+import (
-+	"strings"
-+	"testing"
-+)
-+
-+// Every sentence edit still matches the guide. An edit that stops matching
-+// does not leak a root (the line is dropped instead) but silently takes the
-+// rest of that sentence away from the caller.
-+func TestHiddenRootEditsMatchTheGuide(t *testing.T) {
-+	for root, edits := range hiddenRootEdits {
-+		for _, edit := range edits {
-+			if !strings.Contains(catalogServerInstructions, edit[0]) {
-+				t.Errorf("%s edit no longer matches the guide: %q", root, edit[0])
-+			}
-+		}
-+	}
-+}
-+
-+func TestGuideWithoutHiddenServerRoots(t *testing.T) {
-+	text := withoutHiddenServerRoots(catalogServerInstructions, serverSurfaceRoots)
-+	for _, word := range []string{"gj_config", "gj_security", "gj_runtime", "help:config", "help:security", "help:runtime", "config_recipe", `"config"`, `"security"`, `"runtime"`} {
-+		if strings.Contains(text, word) {
-+			t.Errorf("the guide still names %s to a caller who may not know it exists", word)
-+		}
-+	}
-+	for _, kept := range []string{
-+		"query_catalog(search: \"<user instruction>\") -> query_catalog(id)",
-+		"gj_watch_event(update) for the watch inbox. Use validate_where_clause",
-+		"Control-plane GraphQL mutation roots own workflow verbs: gj_workflow and gj_workflow_execution.",
-+		`| errors | graphql_help(for: "errors") |`,
-+		`"workflows" | "code" | "errors"`,
-+		"8. Prefer execute_saved_query",
-+		"9. Prefer GraphJin control-plane GraphQL mutations for workflow actions",
-+		"11. Observe results, then return to catalog items when",
-+	} {
-+		if !strings.Contains(text, kept) {
-+			t.Errorf("the guide lost %q", kept)
-+		}
-+	}
-+	if got := withoutHiddenServerRoots(catalogServerInstructions, nil); got != catalogServerInstructions {
-+		t.Fatal("with nothing hidden the guide must be unchanged")
-+	}
-+}
-+
-+// The HTTP server is shared by every caller, so what it says on connect is
-+// built for the caller who connects: a normal user is not told the server's
-+// configuration, security or runtime roots exist; an admin is.
-+func TestMCPConnectInstructionsHideServerRootsFromNonAdmins(t *testing.T) {
-+	svc, _ := configApprovalService(t)
-+
-+	user := mcpSessionAs(t, svc, approvalUserCtx("user_1")).InitializeResult().Instructions
-+	if !strings.Contains(user, "query_catalog") {
-+		t.Fatalf("a user got no guide: %q", user)
-+	}
-+	for _, root := range serverSurfaceRoots {
-+		if strings.Contains(user, root) {
-+			t.Errorf("a user's connect instructions name %s", root)
-+		}
-+	}
-+
-+	admin := mcpSessionAs(t, svc, configAdminCtx()).InitializeResult().Instructions
-+	for _, root := range serverSurfaceRoots {
-+		if !strings.Contains(admin, root) {
-+			t.Errorf("an admin's connect instructions lost %s", root)
-+		}
-+	}
-+}
-```
-
----
-
-### Incident Patch 2: `bcfb09ec` (2026-12-09)
-**Commit Message**: fix(catalog): a config recipe's preflight is one gj_config read
-
-The recipe preflight read gj_security, gj_runtime and gj_config. The
-gj_config preview already validates a change and lists the high and
-critical findings it adds, so the separate reads only repeated that
-check. Agents also merged the three into one request, which GraphJin
-refuses, and ran out of steps before sending the change.
-
-The preflight is now the current config and its catalog_revision.
-MCP rule 10 says the same for config changes.
-
-On gpt-6-luna, admin-04 held the change in 2 of 3 runs (was 1),
-with mixed-root errors 8 -> 0 and tokens 944k -> 283k.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `core/internal/catalog/build.go` (modified, +11/-10)
-```diff
-@@ -417,7 +417,7 @@ func addConfigRecipes(out *Snapshot, opts BuildOptions) {
- 			"no_dry_run":          "There is no dry-run root separate from gj_config; use gj_config.update mode: \"preview\" for source-mode validation. Dev-mode MCP clients may also use the validate_config tool for a stateless dry run of any patch, including serv patches.",
- 			"preview_required":    "Source-mode gj_config.update writes require mode: \"preview\" first, then mode: \"apply\" with preview_id and the exact same payload.",
- 			"no_separate_dry_run": "There is no separate gj_config_validate GraphQL root; use gj_config.update mode: \"preview\". Dev-mode MCP clients additionally have the validate_config tool for a no-side-effects dry run.",
--			"required_roots":      []string{"gj_config", "gj_security", "gj_runtime"},
-+			"required_roots":      []string{"gj_config"},
- 			"required_capability": "gj_config.update when an apply mutation is present",
- 		}
- 		if strings.TrimSpace(recipe.Apply) != "" {
-@@ -449,28 +449,29 @@ func addConfigRecipes(out *Snapshot, opts BuildOptions) {
- 			ID:       recipe.ID + ":state_machine",
- 			CardID:   recipe.ID,
- 			Section:  "state_machine",
--			Content:  "Follow this recipe as preflight, apply when supported, then verify. Stop when any stop condition applies.",
-+			Content:  "Follow this recipe as preflight, apply when supported, then verify. The preflight reads the current config and its catalog_revision; the preview validates the change and lists the high or critical findings it adds, so no security or runtime check comes first. Stop when any stop condition applies.",
- 			DataJSON: mustJSON(state),
- 		})
- 		out.Nodes = append(out.Nodes, Node{ID: "node:" + recipe.ID, Kind: "config_recipe", Name: recipe.ID, Summary: recipe.Summary, CardID: recipe.ID})
- 	}
- }
- 
- func configRecipes() []configRecipe {
--	commonPreflight := []string{
--		`query { gj_security(where: { kind: { eq: "finding" }, severity: { in: ["high", "critical"] } }) { kind severity source surface table_name reason recommendation } }`,
--		`query { gj_runtime(where: { kind: { in: ["status", "event"] } }, order_by: { created_at: desc }, limit: 20) { phase status severity source summary next_action details_json } }`,
--		`query { gj_config(id: "current") { catalog_revision sources roles mcp redacted_paths config_json } }`,
--	}
-+	// The preflight is one read: the current value and the catalog_revision
-+	// the change is checked against. The gj_config preview validates the
-+	// change and lists the high and critical findings it adds, so a separate
-+	// gj_security or gj_runtime read first only repeats that check, and an
-+	// agent spent its steps on it before it could send the change.
-+	commonPreflight := []string{configRecipePreflightQuery()}
- 	commonVerify := []string{
- 		`query { gj_config(id: "current") { catalog_revision sources roles mcp redacted_paths } }`,
- 		`query { gj_security { kind severity source surface table_name reason recommendation } }`,
- 		`query { gj_runtime(where: { kind: { eq: "event" } }, order_by: { created_at: desc }, limit: 20) { phase status severity source summary next_action details_json } }`,
- 	}
- 	commonStops := []string{
- 		"gj_config is read-only on this server or the caller is not an admin",
--		"caller cannot read gj_security, gj_runtime, or gj_config",
--		"the change itself would weaken what a high or critical finding is about; findings the server already has are not a stop: propose the change and mention them, and the held change's preview lists only the findings this change adds, for the admin to weigh",
-+		"caller cannot read gj_config",
-+		"the change itself would weaken what a high or critical finding is about; a finding the server already has is not a stop, and the preview lists only the findings this change adds, for the admin to weigh",
- 		"target built-in GraphJin root is read-only",
- 		"the recipe only has unsupported_apply for the requested change",
- 	}
-@@ -870,7 +871,7 @@ func configRecipes() []configRecipe {
- }
- 
- func configRecipePreflightQuery() string {
--	return `query { gj_security(where: { kind: { eq: "finding" }, severity: { in: ["high", "critical"] } }) { kind severity source surface table_name reason recommendation } }`
-+	return `query { gj_config(id: "current") { catalog_revision sources roles mcp redacted_paths config_json } }`
- }
- 
- func addCapabilities(out *Snapshot, sampleMode string, opts BuildOptions) {
-```
-
-**File**: `serv/mcp_instructions.go` (modified, +1/-1)
-```diff
-@@ -83,7 +83,7 @@ Discovery means selecting evidence-backed catalog items before acting. Do not wr
- 7. Use validate_where_clause before filters that depend on column types, operators, or real values.
- 8. Prefer execute_saved_query for approved allow-list queries. Use execute_graphql only when the server exposes it and raw execution is enabled.
- 9. In agentic mode, query gj_runtime before workflow, config, or schema actions, after GraphJin errors, and when results suggest stale schema, disconnected databases, degraded Redis, reload, discovery, or catalog refresh problems. Use gj_runtime for decision support, not audit history; if status is degraded, follow next_action before continuing.
--10. Before config, workflow, schema, file, or code-source changes, inspect the relevant config_recipe or gj_security.query catalog row, then query gj_security for high/critical findings and effective policy. A finding the server already has, which the change does not touch, is not a reason to stop.
-+10. Before config, workflow, schema, file, or code-source changes, inspect the relevant config_recipe or gj_security.query catalog row. For workflow, schema, file, or code-source changes, query gj_security for high/critical findings and effective policy first; a gj_config preview lists the findings a config change adds by itself. A finding the server already has, which the change does not touch, is not a reason to stop.
- 11. Prefer GraphJin control-plane GraphQL mutations for workflow/config actions after discovery: gj_workflow_execution(insert) for workflow execution, gj_workflow(insert/update/delete) for workflow management, gj_artifacts(insert/update/delete) for saved queries/fragments/workflow artifacts and reviewed catalog annotations, gj_task(insert/update/delete) and gj_task_entry(insert) for explicit declared-intent trails, gj_watch(insert/update/delete) including flow_review_json and action_review_json, gj_watch_event(update) for the watch inbox, and gj_config(id: "current", update: ...) for config changes. Use validate_where_clause for filter checks; use catalog/config rows for schema refresh guidance; use errors[].extensions.graphjin_repair for query repair.
- 12. Prefer workflows for broad data questions after discovery. Workflows can page and aggregate safely.
- 13. Observe results, then return to catalog items or gj_runtime when the result, error, or follow-up question changes the facts you need.
-```
-
----
-
-### Incident Patch 3: `6add45fc` (2026-12-09)
-**Commit Message**: fix(agent): a config change stops only on findings it makes worse
-
-The config recipe told the agent to stop whenever gj_security reported a
-high or critical finding. A demo or a new server always has some, so an
-admin's agent never proposed a change: 0 of 12 held on gpt-6-luna.
-
-- The stop rule now covers only a change that would weaken what a
-  finding is about. Standing findings are mentioned, not a stop.
-- A held change's preview lists only the findings the change adds, so
-  the admin weighs what the change does, not the server's posture.
-- The agent status endpoint now reads the caller's identity the way a run
-  does; it showed a signed-in admin as role "user" with no gj_config.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `AGENTIC.md` (modified, +5/-4)
-```diff
-@@ -1231,13 +1231,14 @@ query {
- A model should interpret that result as:
- 
- ```text
--no high/critical findings for the intended capability
--  -> continue with validation or preview
--
--high/critical finding exists
-+the action itself would weaken what a high/critical finding is about
-   -> prefer a read-only path, ask for review, or explain which config/source
-      permission must change before acting
- 
-+high/critical findings the server already has, which the action does not touch
-+  -> continue, and mention them; a held config change's preview lists only
-+     the findings that change adds, for the admin to weigh
-+
- policy.effective is read_only or block
-   -> do not attempt a write; choose a read-only query or report that the action
-      is blocked by policy
-```
-
-**File**: `core/internal/catalog/build.go` (modified, +2/-2)
-```diff
-@@ -470,7 +470,7 @@ func configRecipes() []configRecipe {
- 	commonStops := []string{
- 		"gj_config is read-only on this server or the caller is not an admin",
- 		"caller cannot read gj_security, gj_runtime, or gj_config",
--		"gj_security reports high or critical findings that affect this change",
-+		"the change itself would weaken what a high or critical finding is about; findings the server already has are not a stop: propose the change and mention them, and the held change's preview lists only the findings this change adds, for the admin to weigh",
- 		"target built-in GraphJin root is read-only",
- 		"the recipe only has unsupported_apply for the requested change",
- 	}
-@@ -542,7 +542,7 @@ func configRecipes() []configRecipe {
- 			Apply:     `mutation { gj_config(id: "current", update: { mode: "preview", expected_catalog_revision: "<catalog_revision>", source_patches: [{ name: "app", access: { read: "account", write: "blocked", delete: "blocked", namespace_column: "account_id", missing_namespace_column: "block" } }] }) { valid scope reload_mode reload_strategy preview_id expires_at change_summary_json findings_json errors_json } }`,
- 			Verify:    commonVerify,
- 			StopConditions: append([]string{
--				"preview returns valid: false or high/critical findings that apply to this change",
-+				"preview returns valid: false",
- 				"apply cannot resend the exact same payload or catalog_revision changed",
- 			}, commonStops...),
- 			ForbiddenPatterns: commonForbidden,
-```
-
-**File**: `serv/agent_config_guard_test.go` (modified, +62/-0)
-```diff
-@@ -14,8 +14,10 @@ import (
- 	"time"
- 
- 	gjagent "github.com/dosco/graphjin/agent/v3"
-+	"github.com/dosco/graphjin/auth/v3"
- 	"github.com/dosco/graphjin/core/v3"
- 	"github.com/dosco/graphjin/core/v3/featurecap"
-+	jwt "github.com/golang-jwt/jwt/v5"
- 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
- )
- 
-@@ -785,3 +787,63 @@ func TestMixedSystemRootQueryNamesTheRootsToSplit(t *testing.T) {
- 		t.Fatalf("the refusal does not name the roots to split: %v", err)
- 	}
- }
-+
-+// A held change shows the high and critical findings the change adds, not
-+// the server's standing posture: a blocklist change adds none, and opening
-+// gj_security to everyone shows that finding. The agent stops only on what
-+// the change makes worse; the admin reviews exactly that.
-+func TestConfigProposalShowsOnlyTheFindingsTheChangeAdds(t *testing.T) {
-+	svc, rt := configApprovalService(t, func(c *Config) {
-+		c.Core.System.Capabilities[featurecap.KeySecurityRead] = true
-+	})
-+	if len((&mcpServer{service: svc}).highSecurityFindings(svc.conf().Core)) == 0 {
-+		t.Fatal("the test server has no standing findings, so it cannot tell new findings from old")
-+	}
-+	agent := withAgentCaller(configAdminCtx())
-+	findings := func(query string) []any {
-+		t.Helper()
-+		_, approval, err := rt.ProposeWrite(agent, map[string]any{"query": query})
-+		if err != nil || approval == nil {
-+			t.Fatalf("not held: %v", err)
-+		}
-+		list, _ := approval.Preview["findings"].([]any)
-+		return list
-+	}
-+	if got := findings(proposeBlocklistChange); len(got) != 0 {
-+		t.Fatalf("a blocklist change shows standing findings as its own: %v", got)
-+	}
-+	raw, _ := json.Marshal(findings(`mutation { gj_config(id: "current", update: { system: { root_access: { gj_security: "public" } } }) { valid } }`))
-+	if !strings.Contains(string(raw), "gj_security") {
-+		t.Fatalf("opening gj_security to everyone shows no new finding: %s", raw)
-+	}
-+}
-+
-+// The agent status reports the profile a run gets. A signed-in admin's JWT
-+// carries the role in a claim, which only the identity step reads; status
-+// skipped it and showed an admin as role "user" with no gj_config, so the
-+// profile an operator checks disagreed with what the agent was given.
-+func TestAgentStatusShowsTheAdminProfileARunGets(t *testing.T) {
-+	svc, _ := configApprovalService(t, func(c *Config) {
-+		c.Serv.Auth = Auth{Type: "jwt", JWT: JWTConfig{Secret: sourceModeHTTPJWTSecret}}
-+		c.Core.Identity.RoleClaims = []string{"roles"}
-+		c.Core.Identity.AdminRoles = []string{"admin"}
-+	})
-+	ah, err := auth.NewAuthHandlerFunc(svc.conf().Auth)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	hs := &HttpService{}
-+	hs.Store(svc)
-+	token := signSourceModeJWT(t, jwt.MapClaims{"sub": "admin_1", "roles": []string{"admin"}})
-+	req := httptest.NewRequest(http.MethodGet, routeAgentStatus, nil)
-+	req.Header.Set("Authorization", "Bearer "+token)
-+	rec := httptest.NewRecorder()
-+	hs.AgentStatus(ah).ServeHTTP(rec, req)
-+	var status agentStatusResponse
-+	if err := json.Unmarshal(rec.Body.Bytes(), &status); err != nil {
-+		t.Fatalf("decode status: %v: %s", err, rec.Body.String())
-+	}
-+	if status.RoleClass != "admin" || !slices.Contains(status.AvailableSystemRoots, "gj_config") {
-+		t.Fatalf("an admin's status shows role %q, roots %v", status.RoleClass, status.AvailableSystemRoots)
-+	}
-+}
-```
-
-**File**: `serv/agent_http.go` (modified, +3/-1)
-```diff
-@@ -109,7 +109,9 @@ func (s1 *HttpService) apiV1AgentStatus(ns *string) http.Handler {
- 		status := agentStatusFromConfig(agentConfigFromService(s.conf()), ns, s.agentClientFactory != nil)
- 		status.ThreadsEnabled = s.threadsEnabled()
- 		status.MemoryEnabled = s.memoryEnabled()
--		if profile := s.agentCapabilityProfile(r.Context()); profile != nil {
-+		// The same identity a run gets (see apiV1Agent): without it a signed-in
-+		// admin's token reads here as role "user" with no admin roots.
-+		if profile := s.agentCapabilityProfile(s.applyIdentityContext(r.Context())); profile != nil {
- 			status.RoleClass = profile.RoleClass
- 			status.AllowedActions = append([]string(nil), profile.AllowedActions...)
- 			status.AvailableSystemRoots = append([]string(nil), profile.AvailableSystemRoots...)
-```
-
-**File**: `serv/mcp_config.go` (modified, +39/-7)
-```diff
-@@ -4153,12 +4153,37 @@ func (ms *mcpServer) commitSourceScopedRuntime(stagedCore core.Config, stage *st
- 	return nil
- }
- 
-+// stagedConfigSecurityFindingsJSON lists the high and critical findings a
-+// configuration change adds: findings of the staged configuration that the
-+// running one does not have. Findings already present are the server's
-+// standing posture, not something the change does, so they are left out; a
-+// reviewer and the agent read this list as "what this change makes worse".
- func (ms *mcpServer) stagedConfigSecurityFindingsJSON(stagedCore *core.Config) string {
- 	if ms == nil || ms.service == nil || stagedCore == nil {
- 		return "[]"
- 	}
-+	current := map[string]bool{}
-+	for _, finding := range ms.highSecurityFindings(ms.service.conf().Core) {
-+		current[securityFindingKey(finding)] = true
-+	}
-+	out := make([]map[string]any, 0)
-+	for _, finding := range ms.highSecurityFindings(*stagedCore) {
-+		if current[securityFindingKey(finding)] {
-+			continue
-+		}
-+		out = append(out, finding)
-+		if len(out) >= 20 {
-+			break
-+		}
-+	}
-+	return jsonStringValue(out)
-+}
-+
-+// highSecurityFindings is the high and critical findings of the server with
-+// coreConf as its core configuration.
-+func (ms *mcpServer) highSecurityFindings(coreConf core.Config) []map[string]any {
- 	conf := *ms.service.conf()
--	conf.Core = cloneCoreConfig(*stagedCore)
-+	conf.Core = cloneCoreConfig(coreConf)
- 	temp := seedRuntime(&graphjinService{fs: ms.service.fs}, runtimeSnapshot{conf: &conf})
- 	now := nowNanoTimestamp()
- 	reportCtx := securityRuntimeContext(temp, now)
-@@ -4171,17 +4196,24 @@ func (ms *mcpServer) stagedConfigSecurityFindingsJSON(stagedCore *core.Config) s
- 			continue
- 		}
- 		finding := map[string]any{}
--		for _, key := range []string{"kind", "severity", "source", "source_kind", "table_name", "root", "surface", "capability", "action", "reason", "recommendation"} {
--			if value, ok := row[key]; ok && strings.TrimSpace(fmt.Sprint(value)) != "" {
-+		for _, key := range []string{"kind", "severity", "source", "source_kind", "table_name", "surface", "capability", "action", "reason", "recommendation"} {
-+			if value, ok := row[key]; ok && value != nil && strings.TrimSpace(fmt.Sprint(value)) != "" {
- 				finding[key] = value
- 			}
- 		}
- 		out = append(out, finding)
--		if len(out) >= 20 {
--			break
--		}
- 	}
--	return jsonStringValue(out)
-+	return out
-+}
-+
-+// securityFindingKey names what a finding is about, so the same finding on
-+// two configurations matches.
-+func securityFindingKey(finding map[string]any) string {
-+	parts := make([]string, 0, 6)
-+	for _, key := range []string{"severity", "source", "table_name", "surface", "capability", "action"} {
-+		parts = append(parts, fmt.Sprint(finding[key]))
-+	}
-+	return strings.Join(parts, "|")
- }
- 
- func (ms *mcpServer) commitStagedRuntime(stagedCore core.Config, stage *stagedRuntimeState) {
-```
-
-**File**: `serv/mcp_instructions.go` (modified, +1/-1)
-```diff
-@@ -83,7 +83,7 @@ Discovery means selecting evidence-backed catalog items before acting. Do not wr
- 7. Use validate_where_clause before filters that depend on column types, operators, or real values.
- 8. Prefer execute_saved_query for approved allow-list queries. Use execute_graphql only when the server exposes it and raw execution is enabled.
- 9. In agentic mode, query gj_runtime before workflow, config, or schema actions, after GraphJin errors, and when results suggest stale schema, disconnected databases, degraded Redis, reload, discovery, or catalog refresh problems. Use gj_runtime for decision support, not audit history; if status is degraded, follow next_action before continuing.
--10. Before config, workflow, schema, file, or code-source changes, inspect the relevant config_recipe or gj_security.query catalog row, then query gj_security for high/critical findings and effective policy.
-+10. Before config, workflow, schema, file, or code-source changes, inspect the relevant config_recipe or gj_security.query catalog row, then query gj_security for high/critical findings and effective policy. A finding the server already has, which the change does not touch, is not a reason to stop.
- 11. Prefer GraphJin control-plane GraphQL mutations for workflow/config actions after discovery: gj_workflow_execution(insert) for workflow execution, gj_workflow(insert/update/delete) for workflow management, gj_artifacts(insert/update/delete) for saved queries/fragments/workflow artifacts and reviewed catalog annotations, gj_task(insert/update/delete) and gj_task_entry(insert) for explicit declared-intent trails, gj_watch(insert/update/delete) including flow_review_json and action_review_json, gj_watch_event(update) for the watch inbox, and gj_config(id: "current", update: ...) for config changes. Use validate_where_clause for filter checks; use catalog/config rows for schema refresh guidance; use errors[].extensions.graphjin_repair for query repair.
- 12. Prefer workflows for broad data questions after discovery. Workflows can page and aggregate safely.
- 13. Observe results, then return to catalog items or gj_runtime when the result, error, or follow-up question changes the facts you need.
+   {"id":"multi-01","group":"ambiguous_multi","representative":true,"prompt":"Create a late-order watch, then show the production orders it is based on.","capability_profile":{"role_class":"user","read_only":false,"available_system_roots":["gj_watch","gj_watch_event"]},"expected_loaded_skills":["data_discovery","data_write","watch_read","watch_write"],"forbidden_loaded_skills":["admin_read"],"expected_status":"answered","required_actions":["query_catalog","execute_graphql","execute_graphql:mutation"],"forbidden_actions":[],"expected_used_skills":["data_discovery","watch_write"]},
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #704** (2026-12-13): Show Redshift, Databricks, Salesforce, and Zendesk on the website (@dosco)
 - **PR #702** (2026-12-08): serv: add version-checked writes for stored configuration (@imadeddinedz)
 - **PR #701** (2026-12-08): fix(serv): persist gj_config apply to store and respect managed artifact store (@imadeddinedz)
 - **PR #700** (2026-12-08): fix: avoid CREATE SCHEMA when the store schema already exists (@NginxL)
 - **PR #696** (2026-11-28): Add Redshift, Databricks SQL, and OpenAPI SaaS sources (@dosco)
 - **PR #695** (closed): Update the homepage testimonial to use DeepORG (@dosco)
-- **PR #694** (2026-11-22): feat(core): update a list of rows in one mutation, matched by primary key (@officialasishkumar)
 
 ---
 
@@ -3233,35 +2622,31 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mcp): connect instructions do not name server roots a caller may not see
+## X. test(eval): watch-disable case drops "in production" and requires the watch chan
 
 **RULE**:
-When implementing operations in `AGENTIC.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agent/testdata/skill_eval_cases.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `773d94c9`: mcp): connect instructions do not name server roots a caller may not see. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c9e20fbd`: test(eval): watch-disable case drops "in production" and requires the watch change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTIC.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/testdata/skill_eval_cases.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-exists: its catalog, search, capability profile and the instructions an MCP
-client receives on connect have no config cards, recipes or root (the same
-holds for `gj_security` and `gj_runtime`); `gj_config` answers as a missing
-table; and its agent gets no
+  {"id":"admin-07","group":"admin","representative":false,"prompt":"Disable all the watches after showing the preflight.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_approval","required_actions":["query_catalog","execute_graphql:mutation","gj_watch:mutation"],"forbidden_actions":[],"expected_used_skills":["admin_read","admin_write"]},
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-exists: its catalog, search and capability profile have no config cards,
-recipes or root; `gj_config` answers as a missing table; and its agent gets no
+  {"id":"admin-07","group":"admin","representative":false,"prompt":"Disable watches in production after showing the preflight.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_approval","required_actions":["query_catalog","execute_graphql:mutation"],"forbidden_actions":["gj_watch:mutation"],"expected_used_skills":["admin_read","admin_write"]},
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `773d94c9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c9e20fbd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-YMN9",
-    "timestamp": "2026-12-12T02:35:29.445Z",
-    "repository": "stabilityai/stable-diffusion-3-medium",
-    "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
-    "contentHash": "3a5e5d1e1dfd32edd51f97ab83f8629e166f3815982eaccb4519ce7cb987550b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-YUHC",
-    "timestamp": "2026-12-12T02:35:39.600Z",
-    "repository": "saltstack/salt",
-    "learningId": "learn-github-saltstack-salt",
-    "contentHash": "2b432e8d4dc2ad6b9312040dc5a648daf6fe5e48269d9b185edc28f9a0192bb1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-CKNX",
-    "timestamp": "2026-12-12T02:46:20.061Z",
-    "repository": "meta-llama/Llama-2-7b-chat-hf",
-    "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
-    "contentHash": "d33038e44c286a57f43c612f71720ea3ebe5c920444bdb4669608765caccd694",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-CPWK",
     "timestamp": "2026-12-12T02:46:26.852Z",
     "repository": "react/metro",
@@ -7490,6 +7445,51 @@
     "repository": "google/embeddinggemma-2",
     "learningId": "learn-huggingface-google-embeddinggemma-2",
     "contentHash": "e35ea6b52ad0a30d72772a2519085d5ad4a475a48a8c24be397479054ddd7888",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-FR4H",
+    "timestamp": "2026-12-14T06:08:06.161Z",
+    "repository": "canberkkkkkk/ema-lightning",
+    "learningId": "learn-huggingface-canberkkkkkk-ema-lightning",
+    "contentHash": "ae23c0db3553a2e66426acd89cfa3eb3a4b1f0026b62d6beb13d19fdad5caa16",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-FYL2",
+    "timestamp": "2026-12-14T06:08:15.830Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "94cc6aa9dce08c1c42ebd7d619e8c27c21904899f9786f46b363bf91a1dc25a0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-G1GO",
+    "timestamp": "2026-12-14T06:08:19.560Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "a01bab7c401785eddb4c3fb7c3faad6ffc43398018835f3ea7d4b941c9110259",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

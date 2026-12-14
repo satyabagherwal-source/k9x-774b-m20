@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T05:55:18.793Z",
+  "last_updated": "2026-12-14T06:09:06.904Z",
   "total_verified_learnings": 9312,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "b9c52d87",
-      "content_hash": "d3e6ed1b556b004b9f5dea2205d4320ee2e4865ca71a937974a95d055b5f30ed",
+      "source_version": "a726e010",
+      "content_hash": "66794ff10ea164a3d97f70af3c16b96cc5a8044e70dc01932f7250572e0cef4f",
       "domain_letter": "B",
-      "persisted_at": "2026-12-14T00:24:50.027Z"
+      "persisted_at": "2026-12-14T06:08:20.073Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "41c988ca1d519f211e95b3c56631ee4e8b609a80b26b685d7c0e8ccce3c86c53",
+      "content_hash": "560de838004aa22af4e911bd344715c9cfecb372274a8cbbb4eddee0ff6021f6",
       "domain_letter": "B",
-      "persisted_at": "2026-12-14T00:24:56.737Z"
+      "persisted_at": "2026-12-14T06:09:06.904Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -215204,8 +215204,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "b9c52d87",
-      "content_hash": "d6baee78ad90568b2823ed34c79a9717f58d9875f46fd55aa4d2ae3e95fbad3e",
+      "source_version": "a726e010",
+      "content_hash": "a01bab7c401785eddb4c3fb7c3faad6ffc43398018835f3ea7d4b941c9110259",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215565,7 +215565,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T00:24:48.734Z",
+      "verified_at": "2026-12-14T06:08:19.129Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243645,7 +243645,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/canberkkkkkk/ema-lightning",
       "source_version": "hf-canberkkkkkk-ema-lightning",
-      "content_hash": "03015ccce70b94d3feacd0e9ce6b0691237bc08dcb88d7ddf970afb52c82d27b",
+      "content_hash": "ae23c0db3553a2e66426acd89cfa3eb3a4b1f0026b62d6beb13d19fdad5caa16",
       "dossier_path": "07_PROJECT_LEARNING/hf-canberkkkkkk-ema-lightning-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-canberkkkkkk-ema-lightning-learnings.md",
       "promoted_rules": [
@@ -243665,7 +243665,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T10:45:04.328Z",
+      "verified_at": "2026-12-14T06:08:05.745Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243682,9 +243682,9 @@
       "title": "Research & Knowledge Intelligence: canberkkkkkk/ema-lightning Core Invariants",
       "repository": "canberkkkkkk/ema-lightning",
       "source_version": "hf-canberkkkkkk-ema-lightning",
-      "content_hash": "a85bc666192601a0cd64186e10e9cb638799bb049fff5c34c093596eee7904ef",
+      "content_hash": "8d89c9cade986fee2d96d329b8dc7c2e098aea6ea815ad0ca86d707f93ec0ef1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T10:45:05.189Z"
+      "persisted_at": "2026-12-14T06:08:06.613Z"
     },
     "learn-github-pola-rs-polars": {
       "learning_id": "learn-github-pola-rs-polars",
@@ -244101,9 +244101,9 @@
       "title": "Research & Knowledge Intelligence: hf-canberkkkkkk-ema-lightning-learnings Core Invariants",
       "repository": "hf-canberkkkkkk-ema-lightning-learnings",
       "source_version": "HEAD",
-      "content_hash": "d767c096ce5339653e3ef3d0e77f5437285f819165a6410ab13a8647b01051ab",
+      "content_hash": "a0241377cfb148f513760be3191dc24928c6613243f89b5861e00d6dd8784a6e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T10:45:26.497Z"
+      "persisted_at": "2026-12-14T06:08:23.749Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -328917,13 +328917,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-graphjin",
+      "slug": "dosco-deeporg",
       "platform": "github",
-      "source_url": "https://github.com/dosco/graphjin",
-      "source_version": "988fe3e4",
-      "content_hash": "15026f9b66e2f98e19ff79a2675849cfb16baadff6aafd976eca7211d8315d00",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "1684e70d",
+      "content_hash": "94cc6aa9dce08c1c42ebd7d619e8c27c21904899f9786f46b363bf91a1dc25a0",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -329063,7 +329063,7 @@
         {
           "number": 13758,
           "title": "test(eval): watch-disable case drops \"in production\" and requires the watch chan",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -329071,7 +329071,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T21:18:19.460Z",
+      "verified_at": "2026-12-14T06:08:15.401Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -329096,13 +329096,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "988fe3e4",
-      "content_hash": "8adadc3b4bbbcd5b02cf69db3a56f6a6aac7ea1a12384506913bbe83f233d8c2",
+      "source_version": "1684e70d",
+      "content_hash": "c3afc3167e7f7277c5e4fc996c260e349051efbddce2023217f42c3c20f34281",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T21:18:20.710Z"
+      "persisted_at": "2026-12-14T06:08:17.092Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -329176,9 +329176,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-deeporg-learnings",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ed30f63c57304e755cabfb5c02a45341768ef924441dd305c133a3d2aa5f1f5",
+      "content_hash": "ceb11e5fc89439639b8b7f642428d81411083fe5b91e9eb9331c81180e59a977",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T10:30:48.349Z"
+      "persisted_at": "2026-12-14T06:08:25.548Z"
     },
     "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo": {
       "item_id": "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo",
@@ -337052,13 +337052,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "988fe3e4",
-      "content_hash": "2d6e967d036dc0b1db0ce45c42c3cf19928394fe744a970dd7239c65f7bcb06c",
+      "source_version": "1684e70d",
+      "content_hash": "2c8ba99e17b176c1267c620c603352f96f2e748351a2ae302c0f0bddf082099c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T21:18:20.439Z"
+      "persisted_at": "2026-12-14T06:08:16.719Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -337827,9 +337827,9 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "12ac6512c58f6878bcf087cfdda3d3c6dc75a5bd56a1a224fbf95c8855b01d2c",
+      "content_hash": "0d6910de26fbc8d4da87021dc1daf2bea2afdb52ff1ad3159283fb74c3c6f154",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T03:00:41.632Z"
+      "persisted_at": "2026-12-14T06:08:25.190Z"
     },
     "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci": {
       "item_id": "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci",
@@ -487119,26 +487119,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 13758,
       "title": "test(eval): watch-disable case drops \"in production\" and requires the watch chan",
-      "source_url": "https://github.com/dosco/graphjin",
-      "source_version": "988fe3e4",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "1684e70d",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-12T21:18:19.460Z"
+      "verified_at": "2026-12-14T06:08:15.401Z"
     },
     "candidate_directive-test-eval-watch-disable-case-drops-in-production-and-requires-the-watch-chan": {
       "item_id": "candidate_directive-test-eval-watch-disable-case-drops-in-production-and-requires-the-watch-chan",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3HO9-test-eval-watch-disable-case-drops-in-production-and-requires-the-watch-chan.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-G5HU-test-eval-watch-disable-case-drops-in-production-and-requires-the-watch-chan.md",
       "title": "test(eval): watch-disable case drops \"in production\" and requires the watch chan",
-      "repository": "dosco-graphjin-learnings",
+      "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "92c0a2ef4eebba79b4939da4b077d5fea35ff2be2ef2cb7cfff7173301f6e8cc",
+      "content_hash": "9137557c8ebe1e9e5f3adbd03a8246d38fe17e9454263d389ddc26a1a78950a7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T21:19:00.933Z"
+      "persisted_at": "2026-12-14T06:08:24.793Z"
     },
     "rule-13759": {
       "learning_id": "rule-13759",

@@ -18809,3 +18809,7 @@
 | `CYCLE-20261214-GKF4` | `2026-12-14T05:40:44.512Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13837` | Yes (`c311e0cc...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T05:41:33.803Z` | `fabio-rovai-open-ontologies` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-13C6CDD0` [Domain D] | Yes (`09ede3b9...`) |
 | `CYCLE-20261214-YYDT` | `2026-12-14T05:55:02.417Z` | `google/embeddinggemma-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-embeddinggemma-2-learnings.md` | Yes (`e35ea6b5...`) |
+| `CYCLE-20261214-FR4H` | `2026-12-14T06:08:06.161Z` | `canberkkkkkk/ema-lightning` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-canberkkkkkk-ema-lightning-learnings.md` | Yes (`ae23c0db...`) |
+| `CYCLE-20261214-FYL2` | `2026-12-14T06:08:15.830Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13758` | Yes (`94cc6aa9...`) |
+| `CYCLE-20261214-G1GO` | `2026-12-14T06:08:19.560Z` | `cilium/cilium` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/cilium-cilium-learnings.md` | Yes (`a01bab7c...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T06:09:03.675Z` | `cilium-cilium` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-D7231362` [Domain D] | Yes (`cb63ff27...`) |

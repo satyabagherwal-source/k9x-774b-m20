@@ -18842,3 +18842,7 @@ Every entry in this ledger must capture:
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `9b33dd79` | Multi-dimensional audit evidence | 2026-12-14T05:40:44.519Z |
 | `learn-dom-d-13c6cdd0` | `project://fabio-rovai-open-ontologies` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md` | 2026-12-14T05:41:33.803Z |
 | `learn-huggingface-google-embeddinggemma-2` | `https://huggingface.co/google/embeddinggemma-2` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-14T05:55:02.424Z |
+| `learn-huggingface-canberkkkkkk-ema-lightning` | `https://huggingface.co/canberkkkkkk/ema-lightning` | `hf-canberk` | Multi-dimensional audit evidence | 2026-12-14T06:08:06.167Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `1684e70d` | Multi-dimensional audit evidence | 2026-12-14T06:08:15.836Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `a726e010` | Multi-dimensional audit evidence | 2026-12-14T06:08:19.566Z |
+| `learn-dom-d-d7231362` | `project://cilium-cilium` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md` | 2026-12-14T06:09:03.675Z |

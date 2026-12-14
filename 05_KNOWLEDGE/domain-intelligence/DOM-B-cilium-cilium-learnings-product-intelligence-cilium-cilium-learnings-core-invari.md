@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T00:24:56.206Z",
+  "timestamp": "2026-12-14T06:09:06.711Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T00:24:56.206Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T06:09:06.711Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `b9c52d87`  
+> **Source Version**: `a726e010`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T00:24:47.457Z  
+> **Timestamp**: 2026-12-14T06:08:18.614Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T00:24:47.453Z  
+> **Harvest Timestamp**: 2026-12-14T06:08:18.608Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1308,35 +1308,436 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b9c52d87` (2026-12-13)
-**Commit Message**: chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.32.3
+### Incident Patch 1: `a726e010` (2026-12-09)
+**Commit Message**: egressgw: test: port TestPrivilegedMultigatewayPolicy to script test
 
-Signed-off-by: cilium-renovate[bot] <134692979+cilium-renovate[bot]@users.noreply.github.com>
+This means that we lose the code-driven way of computing the expected
+gateway selection. But I think that's acceptable.
 
-**File**: `.github/workflows/renovate-config-validator.yaml` (modified, +1/-1)
+Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
+
+**File**: `pkg/egressgateway/manager_privileged_test.go` (modified, +0/-196)
 ```diff
-@@ -22,7 +22,7 @@ jobs:
-       - name: Validate configuration
-         run: |
-           # renovate: datasource=docker
--          export RENOVATE_IMAGE=ghcr.io/renovatebot/renovate:45.32.2@sha256:4947fcc4524d19633a8ba8f83429e9afa174b15b572b316b819900b645e41e69
-+          export RENOVATE_IMAGE=ghcr.io/renovatebot/renovate:45.32.3@sha256:22c1b4f995aca643881a5ddb4cbd211fbe104fc25dcfadb8f6449387871902b6
-           docker run --rm --entrypoint "renovate-config-validator" \
-             -v "${{ github.workspace }}/.github/renovate.json5":"/renovate.json5" \
-             ${RENOVATE_IMAGE} --strict "/renovate.json5"
+@@ -7,7 +7,6 @@ import (
+ 	"context"
+ 	"fmt"
+ 	"net/netip"
+-	"slices"
+ 	"testing"
+ 	"time"
+ 
+@@ -112,7 +111,6 @@ var (
+ 	nodeGroupNotFoundLabels = map[string]string{"label1": "notfound"}
+ 	nodeGroup1Labels        = map[string]string{"label1": "1"}
+ 	nodeGroup2Labels        = map[string]string{"label2": "2"}
+-	nodeGroup3Labels        = map[string]string{"label3": "3"}
+ )
+ 
+ type egressRule struct {
+@@ -914,200 +912,6 @@ func TestPrivilegedEndpointDataStore(t *testing.T) {
+ 	})
+ }
+ 
+-func TestPrivilegedMultigatewayPolicy(t *testing.T) {
+-	k := setupEgressGatewayTestSuite(t)
+-	createTestInterface(t, k.sysctl, testInterface1, []string{egressCIDR1, egressCIDR1v6})
+-
+-	link, err := safenetlink.LinkByName(testInterface1)
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	ifIndex1 := uint32(link.Attrs().Index)
+-
+-	policyMap4 := k.manager.policyMap4V2
+-	policyMap6 := k.manager.policyMap6
+-
+-	egressGatewayManager := k.manager
+-	reconciliationEventsCount := egressGatewayManager.reconciliationEventsCount.Load()
+-
+-	k.policies.sync(t)
+-	k.nodes.sync(t)
+-	k.endpoints.sync(t)
+-
+-	_ = waitForReconciliationRun(t, egressGatewayManager, reconciliationEventsCount)
+-
+-	// Create a couple gateway nodes with different labels
+-	type testNodes struct {
+-		name   string
+-		ip     string
+-		labels map[string]string
+-		node   *cilium_api_v2.CiliumNode
+-	}
+-	// List of nodes is already organized by the node IP.
+-	nodes := []testNodes{
+-		{node1, node1IP, nodeGroup1Labels, nil},
+-		{node2, node2IP, nodeGroup2Labels, nil},
+-	}
+-	for i, node := range nodes {
+-		newNode := newCiliumNode(node.name, node.ip, node.labels)
+-		addNodeAndReconcile(t, k, egressGatewayManager, &newNode)
+-		nodes[i].node = &newNode
+-	}
+-	// Sort the list of nodes by node IP
+-	slices.SortFunc(nodes, func(a, b testNodes) int {
+-		return netip.MustParseAddr(a.ip).Compare(netip.MustParseAddr(b.ip))
+-	})
+-
+-	// Create endpoints with the same set of labels.
+-	type testEndpoints struct {
+-		name string
+-		ipv4 string
+-		ipv6 string
+-		ep   *k8sTypes.CiliumEndpoint
+-		id   *identity.Identity
+-	}
+-	eps := []testEndpoints{
+-		{"ep-1", ep1IP, ep1IPv6, nil, nil},
+-		{"ep-2", ep2IP, ep2IPv6, nil, nil},
+-		{"ep-3", ep3IP, ep3IPv6, nil, nil},
+-		{"ep-4", ep4IP, ep4IPv6, nil, nil},
+-	}
+-	for i, ep := range eps {
+-		newEP, newID := newEndpointAndIdentity(ep.name, ep.ipv4, ep.ipv6, ep1Labels)
+-		addEndpointAndReconcile(t, egressGatewayManager, k.endpoints, &newEP)
+-		eps[i].ep = &newEP
+-		eps[i].id = newID
+-	}
+-
+-	// Function to generate the correct assignments for endpoints.
+-	// List of nodes is expected to be sorted.
+-	assignEndpoints := func(endpoints []testEndpoints, gateways []testNodes, egressIfindex uint32, ipv4 bool) []egressRule {
+-		var rules []egressRule
+-
+-		for _, endpoint := range endpoints {
+-			h := computeEndpointHash(endpoint.ep.UID)
+-			gw := gateways[h%uint32(len(gateways))]
+-			ifindex := egressIfindex
+-
+-			if gw.name != node1 {
+-				ifindex = 0
+-			}
+-
+-			var sourceIP, cidr, egressIP string
+-			if ipv4 {
+-				sourceIP = endpoint.ipv4
+-				cidr = destCIDR
+-				// Egress IP is zero for nodes that are not the current node.
+-				if gw.name == node1 {
+-					egressIP = egressIP1
+-				} else {
+-					egressIP = zeroIP4
+-				}
+-			} else {
+-				sourceIP = endpoint.ipv6
+-				cidr = destCIDRv6
+-				// Egress IP is zero for nodes that are not the current node.
+-				if gw.name == node1 {
+-					egressIP = egressIP1v6
+-				} else {
+-					egressIP = zeroIP6
+-				}
+-			}
+-
+-			rules = append(rules, egressRule{
+-				sourceIP:      sourceIP,
+-				destCIDR:      cidr,
+-				egressIP:      egressIP,
+-				gatewayIP:     gw.ip,
+-				egressIfindex: ifindex,
+-			})
+-		}
+-		return rules
+-	}
+-
+-	// Create a new policy
+-	policy1 := policyParams{
+-		name:             "policy-1",
+-		endpointLabels:   ep1Labels,
+-		destinationCIDRs: []string{destCIDR, destCIDRv6},
+-		policyGwParams: []policyGatewayParams{
+-			{
+-				nodeLabels: nodeGroup1Labels,
+-				iface:      testInterface1,
+-			},
+-			{
+-				nodeLabels: nodeGroup2Labels,
+-				iface:      testInterface2,
+-			},
+-		},
+-	}
+-
+-	addPolicyAndReconcile(t, egressGatewayManager, k.policies, &policy1)
+-
+-	// Check that the Egress rules are correctly created. Endpoints should have been assigned to
+-	// gateways in round-robin way.
+-	// Note that this is evaluated from the node1 perspective, so the entries for other nodes will
+-	// have a zeroIP as EgressIP.
+-	ipV4ExpectedpolicyMap := assignEndpoints(eps, nodes, ifIndex1, true)
+-	ipV6ExpectedpolicyMap := assignEndpoints(eps, nodes, ifIndex1, false)
+-	assertEgressRules4(t, policyMap4, ipV4ExpectedpolicyMap)
+-	assertEgressRules6(t, policyMap6, ipV6ExpectedpolicyMap)
+-
+-	// Remove one endpoint and check that the remaining endpoints have not changed gateways.
+-	deleteEndpointAndReconcile(t, egressGatewayManager, k.endpoints, eps[0].ep)
+-	assertEgressRules4(t, policyMap4, ipV4ExpectedpolicyMap[1:])
+-	assertEgressRules6(t, policyMap6, ipV6ExpectedpolicyMap[1:])
+-
+-	// Add one endpoint and check the configuration w
 ```
 
-**File**: `.github/workflows/renovate.yaml` (modified, +1/-1)
+**File**: `pkg/egressgateway/testdata/test_multigateway.txtar` (added, +384/-0)
 ```diff
-@@ -48,7 +48,7 @@ jobs:
-           RENOVATE_BASE_DIR: /var/tmp/renovate
-         with:
-           # renovate: datasource=github-releases depName=renovatebot/renovate
--          renovate-version: 45.32.2
-+          renovate-version: 45.32.3
-           docker-user: root
-           docker-cmd-file: .github/actions/renovate/entrypoint.sh
-           configurationFile: .github/renovate.json5
+@@ -0,0 +1,384 @@
++hive start
++
++db/initialized
++
++db/insert devices device-eth0.yaml
++
++# Add initial k8s resources.
++k8s/add node1.yaml node2.yaml ciliumnode1.yaml ciliumnode2.yaml
++
++db/cmp --timeout=10s devices devices.expected
++db/cmp --timeout=10s node-addresses nodeaddrs.expected
++
++k8s/add policy1.yaml
++k8s/add ciliumendpoint1.yaml ciliumendpoint2.yaml ciliumendpoint3.yaml ciliumendpoint4.yaml
++
++# Check that manager realizes expected bpf map state.
++retry {
++  egress/policy-maps-dump policymap.actual
++  cmp policymap.actual policymap.expected.1
++}
++db/show sysctl --columns Name,Value
++db/cmp --timeout=10s sysctl sysctl.expected.1
++
++# Remove one endpoint and check that the remaining endpoints have not changed gateways.
++ k8s/delete ciliumendpoint1.yaml
++
++# Check map state
++retry {
++  egress/policy-maps-dump policymap.actual
++  cmp policymap.actual policymap.expected.ep-delete
++}
++
++# Add one endpoint and check the configuration went back to the previous state.
++ k8s/add ciliumendpoint1.yaml
++
++# Check map state
++retry {
++  egress/policy-maps-dump policymap.actual
++  cmp policymap.actual policymap.expected.1
++}
++
++# Add a new gateway and check that the endpoints get redistributed.
++ k8s/add node3.yaml ciliumnode3.yaml
++ k8s/update policy1-node3.yaml
++
++# Check map state
++retry {
++  egress/policy-maps-dump policymap.actual
++  cmp policymap.actual policymap.expected.node3
++}
++
++# Update one gateway so it no longer matches the policy and check that the endpoints get
++# redistributed across the remaining gateways.
++ cp ciliumnode2.yaml ciliumnode2_2.yaml
++ sed '    egw: group2' '    egw: group-none' ciliumnode2_2.yaml
++ k8s/update ciliumnode2_2.yaml
++
++# Check map state
++retry {
++  egress/policy-maps-dump policymap.actual
++  cmp policymap.actual policymap.expected.change-node2
++}
++
++# Remove two gateway selectors from policy to ensure the endpoints are migrated to the single gateway left.
++ k8s/update policy1-node1-only.yaml
++
++# Check map state
++retry {
++  egress/policy-maps-dump policymap.actual
++  cmp policymap.actual policymap.expected.node1-only
++}
++
++-- devices.expected --
++Name             Index Selected Type VRFTable MTU HWAddr Flags Addresses                                            OperStatus
++eth0             1     true     veth 0        0          up    10.10.0.1, fd00::10:10:0:1, fe80::42:bdff:ec52:ab11  up
++-- nodeaddrs.expected --
++Address                   NodePort Primary DeviceName
++10.10.0.1                 false    true    *
++10.10.0.1                 true     true    eth0
++fd00::10:10:0:1           false    true    *
++fd00::10:10:0:1           true     true    eth0
++-- policymap.expected.1 --
++source_ip=10.0.0.1 dest_cidr=0.0.0.0 egress_ip=0.0.0.0 egress_ifindex=0 gateway_ip=172.18.0.4
++source_ip=10.0.0.2 dest_cidr=0.0.0.0 egress_ip=10.10.0.1 egress_ifindex=1 gateway_ip=172.18.0.3
++source_ip=10.0.0.3 dest_cidr=0.0.0.0 egress_ip=0.0.0.0 egress_ifindex=0 gateway_ip=172.18.0.4
++source_ip=10.0.0.4 dest_cidr=0.0.0.0 egress_ip=10.10.0.1 egress_ifindex=1 gateway_ip=172.18.0.3
++source_ip=fd00::1 dest_cidr=:: egress_ip=:: egress_ifindex=0 gateway_ip=172.18.0.4
++source_ip=fd00::2 dest_cidr=:: egress_ip=fd00::10:10:0:1 egress_ifindex=1 gateway_ip=172.18.0.3
++source_ip=fd00::3 dest_cidr=:: egress_ip=:: egress_ifindex=0 gateway_ip=172.18.0.4
++source_ip=fd00::4 dest_cidr=:: egress_ip=fd00::10:10:0:1 egress_ifindex=1 gateway_ip=172.18.0.3
++-- policymap.expected.ep-delete --
++source_ip=10.0.0.2 dest_cidr=0.0.0.0 egress_ip=10.10.0.1 egress_ifindex=1 gateway_ip=172.18.0.3
++source_ip=10.0.0.3 dest_cidr=0.0.0.0 egress_ip=0.0.0.0 egress_ifindex=0 gateway_ip=172.18.0.4
++source_ip=10.0.0.4 dest_cidr=0.0.0.0 egress_ip=10.10.0.1 egress_ifindex=1 gateway_ip=172.18.0.3
++source_ip=fd00::2 dest_cidr=:: egress_ip=fd00::10:10:0:1 egress_ifindex=1 gateway_ip=172.18.0.3
++source_ip=fd00::3 dest_cidr=:: egress_ip=:: egress_ifindex=0 gateway_ip=172.18.0.4
++source_ip=fd00::4 dest_cidr=:: egress_ip=fd00::10:10:0:1 egress_ifindex=1 gateway_ip=172.18.0.3
++-- policymap.expected.node3 --
++source_ip=10.0.0.1 dest_cidr=0.0.0.0 egress_ip=0.0.0.0 egress_ifindex=0 gateway_ip=172.18.0.5
++source_ip=10.0.0.2 dest_cidr=0.0.0.0 egress_ip=10.10.0.1 egress_ifindex=1 gateway_ip=172.18.0.3
++source_ip=10.0.0.3 dest_cidr=0.0.0.0 egress_ip=10.10.0.1 egress_ifindex=1 gateway_ip=172.18.0.3
++source_ip=10.0.0.4 dest_cidr=0.0.0.0 egress_ip=0.0.0.0 egress_ifindex=0 gateway_ip=172.18.0.4
++source_ip=fd00::1 dest_cidr=:: egress_ip=:: egress_ifindex=0 gateway_ip=172.18.0.5
++source_ip=fd00::2 dest_cidr=:: egress_ip=fd00::10:10:0:1 egress_ifindex=1 gateway_ip=172.18.0.3
++source_ip=fd00::3 dest_cidr=:: egress_ip=fd00::10:10:0:1 egress_ifindex=1 gateway_ip=172.18.0.3
++source_ip=fd00::4 dest_cidr=:: egress_ip=:: egress_ifindex=0 gateway_ip=172.18.0.4
++-- policymap.expected.change-node2 --
++source_ip=10.0.0.1 dest_cidr=0.0.0.0 egress_ip=0.0.0.0 egress_ifindex=0 gateway_ip=172.18.0.5
++source_ip=10.0.0.2 dest_cidr=0.0.0.0 egress_ip=10.10.0.1 egress_ifinde
+```
+
+---
+
+### Incident Patch 2: `1e1a26ee` (2026-12-07)
+**Commit Message**: cli: egressgw: enable IPv6 conn-disrupt testing
+
+For both IP families, roll out client deployments for each server pod. And
+establish permanent connections from those clients to the server pods,
+which then later get checked for interruptions.
+
+In practice we currently have *one* NodeWithoutCilium, so this adds *one*
+additional deployment (for IPv6).
+
+Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
+
+**File**: `cilium-cli/connectivity/check/context.go` (modified, +3/-2)
+```diff
+@@ -108,8 +108,9 @@ type ConnectivityTest struct {
+ 	nodesWithoutCilium map[string]struct{}
+ 	ciliumNodes        map[NodeIdentity]*ciliumv2.CiliumNode
+ 
+-	testConnDisruptClientNSTrafficDeploymentNames []string
+-	testConnDisruptClientL7TrafficDeploymentNames []string
++	testConnDisruptClientNSTrafficDeploymentNames     []string
++	testConnDisruptClientL7TrafficDeploymentNames     []string
++	testConnDisruptClientEgressGatewayDeploymentNames []string
+ }
+ 
+ // NodeIdentity uniquely identifies a Node by Cluster and Name.
+```
+
+**File**: `cilium-cli/connectivity/check/deployment.go` (modified, +76/-20)
+```diff
+@@ -1182,22 +1182,9 @@ func (ct *ConnectivityTest) deploy(ctx context.Context) error {
+ 				return err
+ 			}
+ 
+-			if err := ct.createTestConnDisruptClientDeployment(ctx, testConnDisruptClientEgressGatewayOnGatewayNodeDeploymentName, KindTestConnDisruptEgressGateway,
+-				testConnDisruptClientEgressGatewayOnGatewayNodeAppLabel, fmt.Sprintf("test-conn-disrupt-egw.%s.svc.cluster.local.:8000", ct.params.TestNamespace),
+-				1, false, map[string]string{"kubernetes.io/hostname": gatewayNode}, ""); err != nil {
++			if err := ct.createTestConnDisruptClientDeploymentForEGWTraffic(ctx, ipv6Enabled, gatewayNode, nonGatewayNode); err != nil {
+ 				return err
+ 			}
+-			if err := ct.createTestConnDisruptClientDeployment(ctx, testConnDisruptClientEgressGatewayOnNonGatewayNodeDeploymentName, KindTestConnDisruptEgressGateway,
+-				testConnDisruptClientEgressGatewayOnNonGatewayNodeAppLabel, fmt.Sprintf("test-conn-disrupt-egw.%s.svc.cluster.local.:8000", ct.params.TestNamespace),
+-				1, false, map[string]string{"kubernetes.io/hostname": nonGatewayNode}, ""); err != nil {
+-				return err
+-			}
+-			for _, clientDeploy := range []string{testConnDisruptClientEgressGatewayOnGatewayNodeDeploymentName, testConnDisruptClientEgressGatewayOnNonGatewayNodeDeploymentName} {
+-				err := WaitForDeployment(ctx, ct, ct.clients.dst, ct.params.TestNamespace, clientDeploy)
+-				if err != nil {
+-					ct.Failf("%s deployment is not ready: %s", clientDeploy, err)
+-				}
+-			}
+ 
+ 			testPods := append(
+ 				slices.Collect(maps.Values(ct.ClientPods())),
+@@ -2178,6 +2165,71 @@ func (ct *ConnectivityTest) createTestConnDisruptClientDeployment(ctx context.Co
+ 	return err
+ }
+ 
++func (ct *ConnectivityTest) createTestConnDisruptClientDeploymentForEGWTraffic(ctx context.Context, ipv6Enabled bool, gatewayNode, nonGatewayNode string) error {
++	serverPods, err := listLivePods(ctx, ct.clients.src, ct.params.TestNamespace, metav1.ListOptions{LabelSelector: fmt.Sprintf("app=%s", testConnDisruptServerEgressGatewayAppLabel)})
++	if err != nil {
++		return err
++	}
++
++	targets := make(map[features.IPFamily][]string)
++	for _, serverPod := range serverPods {
++		for _, podIPAddr := range serverPod.Status.PodIPs {
++			podIP, err := netip.ParseAddr(podIPAddr.IP)
++			if err != nil {
++				continue
++			}
++
++			family := features.IPFamilyV4
++			if podIP.Unmap().Is6() {
++				family = features.IPFamilyV6
++			}
++
++			targets[family] = append(targets[family], podIPAddr.IP)
++		}
++	}
++
++	var deployErr error
++	ct.ForEachIPFamily(func(family features.IPFamily) {
++		if family == features.IPFamilyV6 && !ipv6Enabled {
++			return
++		}
++
++		for i, target := range targets[family] {
++			targetAddress := net.JoinHostPort(target, "8000")
++
++			clientDeploymentName := fmt.Sprintf("%s-%s-%d", testConnDisruptClientEgressGatewayOnGatewayNodeDeploymentName, family, i)
++			if err := ct.createTestConnDisruptClientDeployment(ctx, clientDeploymentName, KindTestConnDisruptEgressGateway,
++				testConnDisruptClientEgressGatewayOnGatewayNodeAppLabel, targetAddress, 1, false, map[string]string{"kubernetes.io/hostname": gatewayNode}, ""); err != nil {
++				deployErr = errors.Join(deployErr, err)
++				return
++			}
++
++			ct.testConnDisruptClientEgressGatewayDeploymentNames = append(ct.testConnDisruptClientEgressGatewayDeploymentNames, clientDeploymentName)
++
++			clientDeploymentName = fmt.Sprintf("%s-%s-%d", testConnDisruptClientEgressGatewayOnNonGatewayNodeDeploymentName, family, i)
++			if err := ct.createTestConnDisruptClientDeployment(ctx, clientDeploymentName, KindTestConnDisruptEgressGateway,
++				testConnDisruptClientEgressGatewayOnNonGatewayNodeAppLabel, targetAddress, 1, false, map[string]string{"kubernetes.io/hostname": nonGatewayNode}, ""); err != nil {
++				deployErr = errors.Join(deployErr, err)
++				return
++			}
++
++			ct.testConnDisruptClientEgressGatewayDeploymentNames = append(ct.testConnDisruptClientEgressGatewayDeploymentNames, clientDeploymentName)
++		}
++	})
++	if deployErr != nil {
++		return deployErr
++	}
++
++	for _, deployment := range ct.testConnDisruptClientEgressGatewayDeploymentNames {
++		err := WaitForDeployment(ctx, ct, ct.clients.dst, ct.params.TestNamespace, deployment)
++		if err != nil {
++			ct.Failf("%s deployment is not ready: %s", deployment, err)
++		}
++	}
++
++	return nil
++}
++
+ func (ct *ConnectivityTest) createTestConnDisruptClientDeploymentForNSTraffic(ctx context.Context) error {
+ 	nodes, err := ct.getBackendNodeAndNonBackendNode(ctx)
+ 	if err != nil {
+@@ -2742,8 +2794,7 @@ func (ct *ConnectivityTest) deploymentList() (srcList []string, dstList []string
+ 		}
+ 		if ct.ShouldRunConnDisruptEgressGateway() {
+ 			srcList = append(srcList, testConnDisruptServerEgressGatewayDeploymentName)
+-			dstList = append(dstList, testConnDisruptClientEgressGatewayOnGatewayNodeDeploymentName,
+-				testConnDisruptClientEgressGatewayOnNonGatewayNodeDeploymentName)
++			dstList = append(dstList, ct.testConnDisruptClientEgressGatewayDeploymentNames...)
+ 		}
+ 	}
+ 
+@@ -2843,18 +2894,23 @@ func (ct *Con
 ```
 
 #### Recent Merged Pull Requests:
@@ -1359,37 +1760,6 @@ Signed-off-by: cilium-renovate[bot] <134692979+cilium-renovate[bot]@users.norepl
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. deps): update ghcr.io/renovatebot/renovate docker tag to v45.32.3
-
-**RULE**:
-When implementing operations in `.github/workflows/renovate-config-validator.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `b9c52d87`: deps): update ghcr.io/renovatebot/renovate docker tag to v45.32.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/renovate-config-validator.yaml`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-          export RENOVATE_IMAGE=ghcr.io/renovatebot/renovate:45.32.3@sha256:22c1b4f995aca643881a5ddb4cbd211fbe104fc25dcfadb8f6449387871902b6
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-          export RENOVATE_IMAGE=ghcr.io/renovatebot/renovate:45.32.2@sha256:4947fcc4524d19633a8ba8f83429e9afa174b15b572b316b819900b645e41e69
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b9c52d87` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

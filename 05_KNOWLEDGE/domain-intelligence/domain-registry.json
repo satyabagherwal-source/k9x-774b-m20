@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T05:55:18.363Z",
-  "total_records": 4036,
+  "last_updated": "2026-12-14T06:09:06.904Z",
+  "total_records": 4037,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1356,
+      "total": 1357,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1471,7 +1471,8 @@
         "DOM-D-37E10F32",
         "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-2-learnings-core-invariants",
         "DOM-D-06669E68",
-        "DOM-D-13C6CDD0"
+        "DOM-D-13C6CDD0",
+        "DOM-D-D7231362"
       ]
     },
     "E": {
@@ -9779,8 +9780,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "d3e6ed1b556b004b9f5dea2205d4320ee2e4865ca71a937974a95d055b5f30ed",
-      "created_at": "2026-12-14T00:24:50.027Z"
+      "content_hash": "66794ff10ea164a3d97f70af3c16b96cc5a8044e70dc01932f7250572e0cef4f",
+      "created_at": "2026-12-14T06:08:20.073Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9797,8 +9798,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "41c988ca1d519f211e95b3c56631ee4e8b609a80b26b685d7c0e8ccce3c86c53",
-      "created_at": "2026-12-14T00:24:56.737Z"
+      "content_hash": "560de838004aa22af4e911bd344715c9cfecb372274a8cbbb4eddee0ff6021f6",
+      "created_at": "2026-12-14T06:09:06.904Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -18909,8 +18910,8 @@
       "title": "Research & Knowledge Intelligence: canberkkkkkk/ema-lightning Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-canberkkkkkk-ema-lightning-research-knowledge-intelligence-canberkkkkkk-ema-l.md",
       "repository": "canberkkkkkk/ema-lightning",
-      "content_hash": "a85bc666192601a0cd64186e10e9cb638799bb049fff5c34c093596eee7904ef",
-      "created_at": "2026-12-12T10:45:05.189Z"
+      "content_hash": "8d89c9cade986fee2d96d329b8dc7c2e098aea6ea815ad0ca86d707f93ec0ef1",
+      "created_at": "2026-12-14T06:08:06.613Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-core-invariants",
@@ -18987,8 +18988,8 @@
       "title": "Research & Knowledge Intelligence: hf-canberkkkkkk-ema-lightning-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-canberkkkkkk-ema-lightning-learnings-research-knowledge-intelligence-hf-canbe.md",
       "repository": "hf-canberkkkkkk-ema-lightning-learnings",
-      "content_hash": "d767c096ce5339653e3ef3d0e77f5437285f819165a6410ab13a8647b01051ab",
-      "created_at": "2026-12-12T10:45:26.497Z"
+      "content_hash": "a0241377cfb148f513760be3191dc24928c6613243f89b5861e00d6dd8784a6e",
+      "created_at": "2026-12-14T06:08:23.749Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -40738,10 +40739,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "2d6e967d036dc0b1db0ce45c42c3cf19928394fe744a970dd7239c65f7bcb06c",
-      "created_at": "2026-12-12T21:18:20.439Z"
+      "content_hash": "2c8ba99e17b176c1267c620c603352f96f2e748351a2ae302c0f0bddf082099c",
+      "created_at": "2026-12-14T06:08:16.719Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -40966,8 +40967,8 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-learnings-research-knowledge-intelligence-dosco-deeporg-learnings-.md",
       "repository": "dosco-deeporg-learnings",
-      "content_hash": "12ac6512c58f6878bcf087cfdda3d3c6dc75a5bd56a1a224fbf95c8855b01d2c",
-      "created_at": "2026-12-11T03:00:41.632Z"
+      "content_hash": "0d6910de26fbc8d4da87021dc1daf2bea2afdb52ff1ad3159283fb74c3c6f154",
+      "created_at": "2026-12-14T06:08:25.190Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -71489,6 +71490,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-14T05:41:33.703Z"
+    },
+    "DOM-D-D7231362": {
+      "record_id": "DOM-D-D7231362",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): cilium/cilium",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  \n> **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  \n> **Source Version**: `a726e010`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synthesizer",
+      "content_hash": "cb63ff27c54dec3870637f6d881abbdc7d1fafaf0aa9ab8d0ec72edfa6a92b10",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  \n> **Source**: github ([https://github.com/cilium/ciliu -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  \n> **Source**: github ([https://github.com/cilium/ciliu",
+      "provenance": {
+        "source_uri": "project://cilium-cilium/cilium-cilium-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T06:08:25.865Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (cilium-cilium)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of cilium-cilium"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T06:09:03.592Z"
     }
   }
 }
