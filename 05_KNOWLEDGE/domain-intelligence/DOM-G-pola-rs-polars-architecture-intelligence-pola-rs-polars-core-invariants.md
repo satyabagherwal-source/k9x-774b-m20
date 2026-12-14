@@ -4,24 +4,24 @@
 {
   "source_repository": "pola-rs/polars",
   "source_url": "https://github.com/pola-rs/polars",
-  "source_version": "7622d31a",
+  "source_version": "9ed782a8",
   "license": "MIT",
-  "timestamp": "2026-12-12T16:31:17.582Z",
+  "timestamp": "2026-12-14T11:33:00.436Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pola-rs-polars",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pola-rs/polars](https://github.com/pola-rs/polars) (Revision: `7622d31a`).  
-> **License**: MIT | **Timestamp**: `2026-12-12T16:31:17.582Z`  
+> **Provenance**: Harvested from [pola-rs/polars](https://github.com/pola-rs/polars) (Revision: `9ed782a8`).  
+> **License**: MIT | **Timestamp**: `2026-12-14T11:33:00.436Z`  
 > **Learning ID**: `learn-github-pola-rs-polars`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pola-rs/polars:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T16:31:15.718Z  
+> **Harvest Timestamp**: 2026-12-14T11:32:58.369Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Extremely fast Query Engine for DataFrames, written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 40823 stars
+- **Stars / Engagement**: 40845 stars
 
 ---
 
@@ -1732,415 +1732,770 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d306c3a2` (2026-12-11)
-**Commit Message**: fix: Don't panic in streaming `top_k` when its input finishes before a computed `k` (#31559)
+### Incident Patch 1: `70e52037` (2026-12-14)
+**Commit Message**: fix: Raise instead of panicking on writes to `hf://` paths (#31611)
 
-**File**: `crates/polars-stream/src/nodes/top_k.rs` (modified, +58/-59)
+**File**: `crates/polars-io/src/cloud/object_store_setup.rs` (modified, +3/-1)
 ```diff
-@@ -849,66 +849,65 @@ impl ComputeNode for TopKNode {
-     ) -> PolarsResult<()> {
-         assert!(recv.len() == 2 && send.len() == 1);
+@@ -367,7 +367,9 @@ impl PolarsObjectStoreBuilder {
+                 #[cfg(not(feature = "http"))]
+                 return err_missing_feature("http", &cloud_location.scheme);
+             },
+-            CloudType::Hf => panic!("impl error: unresolved hf:// path"),
++            CloudType::Hf => polars_bail!(
++                InvalidOperation: "unresolved Hugging Face path: {}", self.path
++            ),
+             CloudType::Ext(scheme) => {
+                 let prefix = &self.path.as_str()[..self.path.authority_end_position()];
  
--        // State transitions.
--        match &mut self.state {
--            // If the output doesn't want any more data, transition to being done.
--            _ if send[0] == PortState::Done => {
--                self.state = TopKState::Done;
--            },
--            // We've received k, transition to being a sink.
--            TopKState::WaitingForK(inner) if recv[1] == PortState::Done => {
--                let k_frame = inner.get_output()?.unwrap();
--                polars_ensure!(k_frame.height() == 1, ComputeError: "got more than one value for 'k' in top_k");
--                let k_item = k_frame.columns()[0].get(0)?;
--                let k = k_item.extract::<usize>().ok_or_else(
--                    || polars_err!(ComputeError: "invalid value of 'k' in top_k: {:?}", k_item),
--                )?;
--
--                if k > 0 {
--                    let reducer = new_top_k_reducer(
--                        k,
--                        state.num_pipelines,
--                        &self.reverse,
--                        &self.nulls_last,
--                        &self.key_schema,
--                    );
--                    if let Some(dyn_pred) = &self.dyn_pred {
--                        dyn_pred.set(reducer.new_pred());
--                    }
--                    let reducers = (0..state.num_pipelines)
--                        .map(|_| reducer.new_empty())
--                        .collect();
--                    self.state = TopKState::Sink {
--                        key_selectors: core::mem::take(&mut self.key_selectors),
--                        reducers,
--                    };
--                } else {
--                    self.state = TopKState::Done;
--                }
--            },
--            // Input is done, transition to being a source.
--            TopKState::Sink { reducers, .. } if recv[0] == PortState::Done => {
--                let reducer = RAYON.install(|| {
--                    core::mem::take(reducers)
--                        .into_par_iter()
--                        .with_max_len(1)
--                        .reduce_with(|mut l, r| {
--                            l.combine(&*r);
--                            l
--                        })
--                        .unwrap()
--                });
--                if let Some(df) = reducer.finalize() {
--                    self.state = TopKState::Source(InMemorySourceNode::new(
--                        Arc::new(df),
--                        MorselSeq::default(),
--                    ));
--                } else {
--                    self.state = TopKState::Done;
-+        // If the output doesn't want any more data, transition to being done.
-+        if send[0] == PortState::Done {
-+            self.state = TopKState::Done;
-+        }
-+
-+        // We've received k, transition to being a sink.
-+        if let TopKState::WaitingForK(inner) = &mut self.state
-+            && recv[1] == PortState::Done
-+        {
-+            let k_frame = inner.get_output()?.unwrap();
-+            polars_ensure!(k_frame.height() == 1, ComputeError: "got more than one value for 'k' in top_k");
-+            let k_item = k_frame.columns()[0].get(0)?;
-+            let k = k_item.extract::<usize>().ok_or_else(
-+                || polars_err!(ComputeError: "invalid value of 'k' in top_k: {:?}", k_item),
-+            )?;
-+
-+            if k > 0 {
-+                let reducer = new_top_k_reducer(
-+                    k,
-+                    state.num_pipelines,
-+                    &self.reverse,
-+                    &self.nulls_last,
-+                    &self.key_schema,
-+                );
-+                if let Some(dyn_pred) = &self.dyn_pred {
-+                    dyn_pred.set(reducer.new_pred());
-                 }
--            },
--            // Nothing to change.
--            _ => {},
-+                let reducers = (0..state.num_pipelines)
-+                    .map(|_| reducer.new_empty())
-+                    .collect();
-+                self.state = TopKState::Sink {
-+                    key_selectors: core::mem::take(&mut self.key_selectors),
-+                    reducers,
-+                };
-+            } else {
-+                self.state = TopKState::Done;
+```
+
+**File**: `crates/polars-plan/src/plans/conversion/dsl_to_ir/mod.rs` (modified, +24/-1)
+```diff
+@@ -15,7 +15,7 @@ use polars_error::{ErrorAttachment, SqlLocation, feature_gated};
+ use polars_io::ExternalCompression;
+ use polars_utils::format_pl_smallstr;
+ use polars_utils::itertools::Itertools;
+-use polars_utils::pl_path::PlRefPath;
++use polars_utils::pl_path::{CloudScheme, PlRefPath};
+ use polars_utils::unique_id::UniqueId;
+ use polars_utils::with_drop::WithDrop;
+ 
+@@ -1535,6 +1535,29 @@ pub fn to_alp_impl(lp: DslPlan, ctxt: &mut DslConversionContext) -> PolarsResult
+                 })
+             }
+ 
++            // Writes to `hf://` are not supported: raise before the sink runs. A provider function
++            // may return a writable instead of a path under the base path.
++            let sink_path = match &payload {
++                SinkType::File(FileSinkOptions {
++                    target: SinkTarget::Path(path),
++                    ..
++                }) => Some(path),
++                SinkType::Partitioned(options)
++                    if !matches!(
++                        options.file_path_provider,
++                        Some(FileProviderType::Function(_))
++                    ) =>
++                {
++                    Some(&options.base_path)
++                },
++                _ => None,
++            };
++            if let Some(path) = sink_path
++                && matches!(path.scheme(), Some(CloudScheme::Hf))
++            {
++                polars_bail!(InvalidOperation: "writing to Hugging Face is not supported: {}", path);
 +            }
-+        }
 +
-+        // Input is done, transition to being a source.
-+        if let TopKState::Sink { reducers, .. } = &mut self.state
-+            && recv[0] == PortState::Done
-+        {
-+            let reducer = RAYON.install(|| {
-+                core::mem::take(reducers)
-+                    .into_par_iter()
-+                    .with_max_len(1)
-+                    .reduce_with(|mut l, r| {
-+                        l.combine(&*r);
-+                        l
-+                    })
-+                    .unwrap()
-+            });
-+            if let Some(df) = reducer.finalize() {
-+                self.state =
-+                    Top
+             let input = to_alp_impl(owned(input), &mut ctxt).context(failed_here!(sink))?;
+             let input_schema = ctxt.lp_arena.get(input).schema(ctxt.lp_arena).into_owned();
+ 
 ```
 
-**File**: `py-polars/tests/unit/operations/test_top_k.py` (modified, +7/-0)
+**File**: `py-polars/tests/unit/io/cloud/test_cloud.py` (modified, +37/-0)
 ```diff
-@@ -649,6 +649,13 @@ def test_top_k_union_null() -> None:
-     )
+@@ -216,6 +216,43 @@ def test_huggingface_token_env_var() -> None:
+     assert b"Bearer of news" in capture
  
  
-+def test_top_k_dynamic_k_input_done_first() -> None:
-+    lf = pl.LazyFrame({"x": [1, 2, 3]})
-+    empty = pl.LazyFrame({"x": []}, schema={"x": pl.Int64})
-+    out = lf.join(empty, on="x").select(pl.col.x.top_k(pl.len() + 1)).collect()
-+    assert_frame_equal(out, pl.DataFrame({"x": []}, schema={"x": pl.Int64}))
++@pytest.mark.parametrize(
++    "write",
++    [
++        lambda lf, path: lf.sink_parquet(f"{path}.parquet"),
++        lambda lf, path: lf.filter(False).sink_csv(pl.PartitionBy(path, key="a")),
++        lambda lf, path: lf.collect().write_parquet(f"{path}.parquet"),
++        lambda lf, path: lf.collect().write_csv(f"{path}.csv"),
++    ],
++    ids=["sink", "partitioned_empty", "write_parquet", "write_csv"],
++)
++def test_write_hf_raises(write: Any) -> None:
++    lf = pl.LazyFrame({"a": [1]})
++    with pytest.raises(
++        pl.exceptions.InvalidOperationError,
++        match="writing to Hugging Face is not supported",
++    ):
++        write(lf, "hf://datasets/ns/name/out")
 +
 +
- def test_top_k_dyn_pred_pushdown() -> None:
-     df = pl.DataFrame({"x": [1], "y": [1]})
-     plan = df.lazy().with_columns(pl.col.x * pl.col.x).sort("y").head(3).explain()
++def test_partitioned_sink_hf_base_to_writable() -> None:
++    buf = io.BytesIO()
++    pl.LazyFrame({"a": [1]}).sink_csv(
++        pl.PartitionBy(
++            "hf://datasets/ns/name/out", key="a", file_path_provider=lambda _: buf
++        )
++    )
++    assert buf.getvalue() == b"a\n1\n"
++
++
++def test_read_parquet_metadata_hf_raises() -> None:
++    with pytest.raises(
++        pl.exceptions.InvalidOperationError,
++        match="unresolved Hugging Face path",
++    ):
++        pl.read_parquet_metadata("hf://datasets/ns/name/x.parquet")
++
++
+ @pytest.mark.parametrize(
+     "func",
+     [
 ```
 
 ---
 
-### Incident Patch 2: `bda5f801` (2026-12-11)
-**Commit Message**: perf: Build the SQL `MERGE` rewrite's anti join on the changed rows (#31391)
+### Incident Patch 2: `9ed782a8` (2026-12-14)
+**Commit Message**: fix: Match Parquet sorting columns to their leaf column (#31420)
 
-**File**: `py-polars/src/polars/sql/context.py` (modified, +3/-1)
-```diff
-@@ -2564,7 +2564,9 @@ def _merge_rewritten_rows(
-     position = [_MERGE_FILE, _MERGE_POS]
-     modifying = [k for k, (kind, _, _) in enumerate(matched) if kind != "nothing"]
-     changed = pairs.filter(col(_MERGE_ACTION).is_in(modifying)).select(position)
--    parts = [files.join(changed, on=position, how="anti").drop(position)]
-+    # Build on the changed rows, a subset of the target.
-+    kept = files.join(changed, on=position, how="anti", build_side="force_right")
-+    parts = [kept.drop(position)]
-     parts.extend(_merge_updated_rows(pairs, matched, table, target, name))
-     return concat(parts)
- 
-```
-
----
-
-### Incident Patch 3: `fd7347ed` (2026-12-11)
-**Commit Message**: fix: Order categoricals in nested and extension dtypes by their strings in `search_sorted` and `is_sorted` (#31576)
-
+Co-authored-by: Simon Lin <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `crates/polars-ops/src/series/ops/search_sorted.rs` (modified, +22/-18)
+**File**: `crates/polars-io/src/parquet/read/mod.rs` (modified, +1/-1)
 ```diff
-@@ -19,6 +19,9 @@ pub fn search_sorted(
-         search_values.dtype()
-     );
+@@ -35,7 +35,7 @@ pub use options::{ParallelStrategy, ParquetOptions};
+ use polars_error::{ErrString, PolarsError};
+ pub use polars_parquet::arrow::read::infer_schema;
+ pub use polars_parquet::read::FileMetadata;
+-pub use read_impl::{create_sorting_map, try_set_sorted_flag};
++pub use read_impl::try_set_sorted_flag;
+ pub use reader::ParquetReader;
+ pub use utils::materialize_empty_df;
  
-+    let s = s.to_storage();
-+    let search_values = search_values.to_storage();
-+
-     if s.dtype().is_categorical() {
-         return search_sorted(
-             &s.cast(&DataType::String).unwrap(),
-@@ -28,6 +31,25 @@ pub fn search_sorted(
+```
+
+**File**: `crates/polars-io/src/parquet/read/read_impl.rs` (modified, +16/-30)
+```diff
+@@ -60,41 +60,31 @@ fn should_copy_sortedness(dtype: &DataType) -> bool {
+     )
+ }
+ 
+-pub fn try_set_sorted_flag(series: &mut Series, col_idx: usize, sorting_map: &[(usize, IsSorted)]) {
+-    let Some((sorted_col, is_sorted)) = sorting_map.first() else {
++pub fn try_set_sorted_flag(series: &mut Series, md: &RowGroupMetadata) {
++    let Some(sorting) = md.sorting_columns().and_then(|s| s.first()) else {
+         return;
+     };
+-    if *sorted_col != col_idx || !should_copy_sortedness(series.dtype()) {
++    if !should_copy_sortedness(series.dtype()) {
+         return;
+     }
++    // A sorting column indexes one leaf, so it only sorts a field made of just that leaf.
++    let leaf_idxs = md.columns_idxs_under_root_iter(series.name());
++    if !matches!(leaf_idxs, Some(&[leaf]) if leaf == sorting.column_idx as usize) {
++        return;
++    }
++    let is_sorted = if sorting.descending {
++        IsSorted::Descending
++    } else {
++        IsSorted::Ascending
++    };
+     if config::verbose() {
+         eprintln!(
+             "Parquet conserved SortingColumn for column chunk of '{}' to {is_sorted:?}",
+             series.name()
          );
      }
  
-+    if original_dtype.is_nested() {
-+        let ca = _get_rows_encoded_ca(
-+            "".into(),
-+            &[s.clone().into_column()],
-+            &[descending],
-+            &[false],
-+            true,
-+        )?;
-+        let search_values = _get_rows_encoded_ca(
-+            "".into(),
-+            &[search_values.clone().into_column()],
-+            &[descending],
-+            &[false],
-+            true,
-+        )?;
-+        let idx = binary_search_ca(&ca, search_values.iter(), side, false);
-+        return Ok(IdxCa::new_vec(s.name().clone(), idx));
-+    }
-+
-     let s = s.to_physical_repr();
-     let search_values = search_values.to_physical_repr();
-     let phys_dtype = s.dtype();
-@@ -94,24 +116,6 @@ pub fn search_sorted(
-             });
-             Ok(IdxCa::new_vec(s.name().clone(), idx))
-         },
--        dt if dt.is_nested() => {
--            let ca = _get_rows_encoded_ca(
--                "".into(),
--                &[s.as_ref().clone().into_column()],
--                &[descending],
--                &[false],
--                true,
--            )?;
--            let search_values = _get_rows_encoded_ca(
--                "".into(),
--                &[search_values.as_ref().clone().into_column()],
--                &[descending],
--                &[false],
--                true,
--            )?;
--            let idx = binary_search_ca(&ca, search_values.iter(), side, false);
--            Ok(IdxCa::new_vec(s.name().clone(), idx))
--        },
-         _ => polars_bail!(opq = search_sorted, original_dtype),
-     }
- }
-```
-
-**File**: `crates/polars-ops/src/series/ops/various.rs` (modified, +9/-5)
-```diff
-@@ -138,6 +138,14 @@ fn is_sorted_impl(s: &Series, options: SortOptions) -> PolarsResult<bool> {
-         return Ok(true);
-     }
- 
-+    let s_len = s.len();
-+    if null_count == s_len {
-+        // All nulls are equal.
-+        return Ok(true);
-+    }
-+
-+    let s = s.to_storage();
-+
-     if let Some(encoded) = row_encode_nested(s, options.descending, options.nulls_last)? {
-         let options = SortOptions {
-             descending: false,
-@@ -147,11 +155,6 @@ fn is_sorted_impl(s: &Series, options: SortOptions) -> PolarsResult<bool> {
-         return is_sorted_impl(&encoded, options);
-     }
- 
--    let s_len = s.len();
--    if null_count == s_len {
--        // All nulls are equal.
--        return Ok(true);
+-    series.set_sorted_flag(*is_sorted);
+-}
+-
+-pub fn create_sorting_map(md: &RowGroupMetadata) -> Vec<(usize, IsSorted)> {
+-    let capacity = md.sorting_columns().map_or(0, |s| s.len());
+-    let mut sorting_map = Vec::with_capacity(capacity);
+-
+-    if let Some(sorting_columns) = md.sorting_columns() {
+-        for sorting in sorting_columns {
+-            sorting_map.push((
+-                sorting.column_idx as usize,
+-                if sorting.descending {
+-                    IsSorted::Descending
+-                } else {
+-                    IsSorted::Ascending
+-                },
+-            ))
+-        }
 -    }
-     // Check if nulls are in the right location.
-     if null_count > 0 {
-         if options.nulls_last {
-@@ -384,6 +387,7 @@ fn infer_nulls_last(s: &Series) -> Option<bool> {
+-
+-    sorting_map
++    series.set_sorted_flag(is_sorted);
  }
  
- fn infer_descending(s: &Series, nulls_last: bool) -> PolarsResult<Option<bool>> {
-+    let s = s.to_storage();
-     let null_count = s.null_count();
-     let non_null_len = s.len() - null_count;
-     if non_null_len < 2 {
+ fn column_idx_to_series(
+@@ -211,8 +201,6 @@ fn rg_to_dfs_optionally_par_over_columns(
+             split_slice_at_file(&mut n_rows_processed, md.num_rows(), slice.0, slice_end);
+         let current_row_count = md.num_rows() as IdxSize;
+ 
+-        let sorting_map = create_sorting_map(md);
+-
+         let f = |column_i: &usize| {
+             let (name, field) = schema.get_at_index(*column_i).unwrap();
+ 
+@@ -234,7 +222,7 @@ fn rg_to_dfs_optionally_par_over_columns(
+                 store,
+             )?;
+ 
+-            try_set_sorted_flag(&mut series, *column_i, &sorting_map);
++            try_set_sorted_flag(&mut series, md);
+             Ok(series.into_column())
+         };
+ 
+@@ -351,8 +339,6 @@ fn rg_to_dfs_par_over_rg(
+                     assert!(std::env::var("POLARS_PANIC_IF_PARQUET_PARSED").is_err())
+                 }
+ 
+-                let sorting_map = create_sorting_map(md);
+-
+                 let columns = projection
+                     .iter()
+                     .map(|column_i| {
+@@ -376,7 +362,7 @@ fn rg_to_dfs_par_over_rg(
+                             store,
+                         )?;
+ 
+-                        try_set_sorted_flag(&mut series, *column_i, &sorting_map);
++                        try_set_sorted_flag(&mut series, md);
+                         Ok(series.into_column())
+                     })
+                     .collect::<PolarsResult<Vec<_>>>()?;
 ```
 
-**File**: `py-polars/tests/unit/operations/test_is_sorted.py` (modified, +38/-1)
+**File**: `crates/polars-parquet/src/parquet/metadata/file_metadata.rs` (modified, +37/-4)
 ```diff
 @@ -1,6 +1,8 @@
-+from __future__ import annotations
-+
- import math
- from datetime import date
--from typing import Any
-+from typing import TYPE_CHECKING, Any
++use std::cell::LazyCell;
+ use std::sync::Arc;
  
- import hypothesis.strategies as st
- import numpy as np
-@@ -12,6 +14,9 @@
- from polars.testing import assert_series_equal
- from polars.testing.parametric.strategies import dataframes, series
+ use polars_buffer::Buffer;
++use polars_parquet_format::SortingColumn;
+ use polars_utils::aliases::{InitHashMaps, PlHashMap};
  
-+if TYPE_CHECKING:
-+    from collections.abc import Callable
-+
+ use super::RowGroupMetadata;
+@@ -96,7 +98,8 @@ impl FileMetadata {
+     /// `predicate_top_level_names` is treated as a subset of
+     /// `keep_top_level_names`; pass `&[]` to drop all stats. `created_by` and
+     /// `key_value_metadata` are also dropped (not needed by the read hot
+-    /// path); `column_orders` is kept for the remaining leaves.
++    /// path); `column_orders` is kept for the remaining leaves. Sorting columns
++    /// are renumbered to the remaining leaves and cut at the first pruned one.
+     ///
+     /// Metadata for encrypted files is returned unpruned, as decrypting column
+     /// chunks relies on each column's position in the full file schema.
+@@ -154,8 +157,25 @@ impl FileMetadata {
+                 .is_none_or(|o| o.len() == pruned_schema.columns().len())
+         );
  
- def is_sorted_any(s: pl.Series) -> bool:
-     return s.flags["SORTED_ASC"] or s.flags["SORTED_DESC"]
-@@ -596,6 +601,38 @@ def test_is_sorted_nested_streaming_across_chunks(
-         assert q.collect(engine="streaming").item() is expected
+-        // 3. Per row group: pick chunks whose top-level field is in `keep`,
+-        //    drop stats from non-predicate columns.
++        // Sorting columns index the source leaves: map each to its index among the
++        // kept leaves, or `None` if pruned. Built only if a row group has any.
++        let kept_leaf_idx = LazyCell::new(|| {
++            let mut num_kept = 0;
++            self.schema_descr
++                .columns()
++                .iter()
++                .map(|column| {
++                    keep.contains_key(column.path_in_schema[0].as_str())
++                        .then(|| {
++                            num_kept += 1;
++                            num_kept - 1
++                        })
++                })
++                .collect::<Vec<Option<i32>>>()
++        });
++
++        // 3. Per row group: pick chunks whose top-level field is in `keep`, drop
++        //    stats from non-predicate columns, and renumber the sorting columns.
+         let mut max_row_group_height = 0;
+         let row_groups: Vec<RowGroupMetadata> = self
+             .row_groups
+@@ -178,7 +198,20 @@ impl FileMetadata {
+                     columns: kept_chunks,
+                     total_byte_size: rg.total_byte_size() as i64,
+                     num_rows: rg.num_rows() as i64,
+-                    sorting_columns: rg.sorting_columns().map(|sc| sc.to_vec()),
++                    // Later sorting columns only order the ties of earlier ones, so the
++                    // list stops before the first pruned (or out-of-range) one.
++                    sorting_columns: rg.sorting_columns().map(|sorting_columns| {
++                        sorting_columns
++                            .iter()
++                            .map_while(|s| {
++                                let column_idx = (*kept_leaf_idx.get(s.column_idx as usize)?)?;
++                                Some(SortingColumn {
++                                    column_idx,
++                                    ..s.clone()
++                                })
++                            })
++                            .collect()
++                    }),
+                 };
  
- 
-+pl.register_extension_type("testing.is_sorted", pl.Extension)
-+
-+
-+@pytest.mark.parametrize(
-+    ("wrap", "row"),
-+    [
-+        (lambda dt: pl.Extension("testing.is_sorted", dt), lambda v: v),
-+        (lambda dt: pl.Extension("testing.is_sorted", pl.List(dt)), lambda v: [v]),
-+        (
-+            lambda dt: pl.Extension("testing.is_sorted", pl.Struct({"x": dt})),
-+            lambda v: {"x": v},
-+        ),
-+        (lambda dt: pl.List(pl.Extension("testing.is_sorted", dt)), lambda v: [v]),
-+    ],
-+    ids=["ext", "ext_list", "ext_struct", "list_ext"],
-+)
-+def test_is_sorted_extension_categorical(
-+    wrap: Callable[[pl.DataType], pl.DataType], row: Callable[[str], Any]
-+) -> None:
-+    cat = pl.Categorical(pl.Categories.random())
-+    # Assign the physical codes in reverse string order.
-+    codes = pl.Series(["c", "b", "a"], dtype=cat)
-+    assert codes.to_physical().to_list() == [0, 1, 2]
-+
-+    s = pl.Series([row(v) for v in ["a", "b", "b", "c"]], dtype=wrap(cat))
-+    for values, descending in [(s, False), (s.reverse(), True)]:
-+        assert values.is_sorted(descending=descending)
-+        assert not values.is_sorted(descending=not descending)
-+        q = pl.LazyFrame({"a": values}).select(pl.col("a").is_sorted(descending=None))
-+        assert q.collect().item()
-+
-+
- @pytest.mark.parametrize("dtype", [pl.Float32, pl.Float64])
- @pytest.mark.parametrize(
-     ("values", "descending"),
+                 let md = RowGroupMetadata::from_compact(&pruned_schema, compact_rg, None)?;
 ```
 
-**File**: `py-polars/tests/unit/operations/test_search_sorted.py` (modified, +49/-0)
+**File**: `crates/polars-stream/src/nodes/io_sources/parquet/row_group_data_fetch.rs` (modified, +1/-5)
 ```diff
-@@ -9,6 +9,8 @@
- from polars.testing import assert_frame_equal, assert_series_equal
+@@ -6,12 +6,11 @@ use std::sync::atomic::{AtomicUsize, Ordering};
+ use polars_buffer::Buffer;
+ use polars_core::prelude::PlHashMap;
+ use polars_core::runtime::ASYNC;
+-use polars_core::series::IsSorted;
+ use polars_core::utils::polars_arrow::bitmap::Bitmap;
+ use polars_error::{PolarsResult, polars_ensure};
+ use polars_io::cloud::concurrency::in_issue_order;
+ use polars_io::predicates::ScanIOPredicate;
+-use polars_io::prelude::{FileMetadata, create_sorting_map};
++use polars_io::prelude::FileMetadata;
+ use polars_io::utils::byte_source::{ByteSource, DynByteSource};
+ use polars_parquet::parquet::error::ParquetResult;
+ use polars_parquet::read::RowGroupMetadata;
+@@ -27,7 +26,6 @@ pub(super) struct RowGroupData {
+     pub(super) row_offset: usize,
+     pub(super) slice: Option<(usize, usize)>,
+     pub(super) row_group_metadata: RowGroupMetadata,
+-    pub(super) sorting_map: Vec<(usize, IsSorted)>,
+ }
  
- if TYPE_CHECKING:
-+    from collections.abc import Callable
+ pub(super) struct RowGroupDataFetcher {
+@@ -200,7 +198,6 @@ impl RowGroupDataFetcher {
+             row_offset: current_row_offset,
+             slice,
+         } = self.row_groups.pop_front()?;
+-        let sorting_map = create_sorting_map(&self.metadata.row_groups[idx]);
+ 
+         let metadata = self.metadata.clone();
+         let current_byte_source = self.byte_source.clone();
+@@ -300,7 +297,6 @@ impl RowGroupDataFetcher {
+                 slice,
+                 // @TODO: Remove clone
+                 row_group_metadata: row_group_metadata.clone(),
+-                sorting_map,
+             })
+         }));
+ 
+```
+
+**File**: `crates/polars-stream/src/nodes/io_sources/parquet/row_group_decode.rs` (modified, +2/-16)
+```diff
+@@ -516,14 +516,7 @@ fn decode_column(
+     let mut series = Series::try_from((arrow_field, arrays))?;
+     canonicalize_parquet_maps(&mut series)?;
+ 
+-    if let Some(col_idxs) = row_group_data
+-        .row_group_metadata
+-        .columns_idxs_under_root_iter(&arrow_field.name)
+-    {
+-        if col_idxs.len() == 1 {
+-            try_set_sorted_flag(&mut series, col_idxs[0], &row_group_data.sorting_map);
+-        }
+-    }
++    try_set_sorted_flag(&mut series, &row_group_data.row_group_metadata);
+ 
+     // TODO: Also load in the metadata.
+ 
+@@ -1264,14 +1257,7 @@ fn decode_column_prefiltered(
+ 
+     let mut series = Series::try_from((arrow_field, array))?;
+ 
+-    if let Some(col_idxs) = row_group_data
+-        .row_group_metadata
+-        .columns_idxs_under_root_iter(&arrow_field.name)
+-    {
+-        if col_idxs.len() == 1 {
+-            try_set_sorted_flag(&mut series, col_idxs[0], &row_group_data.sorting_map);
+-        }
+-    }
++    try_set_sorted_flag(&mut series, &row_group_data.row_group_metadata);
+ 
+     canonicalize_parquet_maps(&mut series)?;
+ 
+```
+
+**File**: `py-polars/tests/unit/io/test_parquet.py` (modified, +28/-0)
+```diff
+@@ -7882,6 +7882,34 @@ def test_read_parquet_unrecognized_type_ignores_sorting_columns_28627() -> None:
+     assert not df["y"].flags["SORTED_ASC"]
+ 
+ 
++@pytest.mark.may_fail_cloud  # reason: sortedness flag
++@pytest.mark.parametrize("descending", [False, True])
++@pytest.mark.parametrize("prune_metadata", [False, True])
++def test_read_parquet_sorting_column_leaf(
++    prune_metadata: bool, descending: bool, plmonkeypatch: PlMonkeyPatch
++) -> None:
++    # sorting columns are leaf indices: "x" is leaf 2 (field 1) after the two leaves
++    # of "s". pruned metadata must renumber x's sorting column when "x" is selected,
++    # and drop it (and y's, which only orders x's ties) when "x" is not
++    plmonkeypatch.setenv("POLARS_PRUNE_PARQUET_METADATA", str(int(prune_metadata)))
++    s = [{"a": 1, "b": 3}, {"a": 2, "b": 1}, {"a": 3, "b": 2}]
++    x = [3, 2, 1] if descending else [1, 2, 3]
++    tbl = pa.table({"s": s, "x": x, "y": [3, 1, 2]})
++    f = io.BytesIO()
++    sorting_columns = [pq.SortingColumn(2, descending), pq.SortingColumn(3)]
++    pq.write_table(tbl, f, sorting_columns=sorting_columns)
++    f.seek(0)
++    lf = pl.scan_parquet(f)
++    flag = "SORTED_DESC" if descending else "SORTED_ASC"
 +
-     from polars._typing import SearchSortedSide
++    assert lf.select("x").collect()["x"].flags[flag]
++    assert lf.select("s", "x").collect()["x"].flags[flag]
++
++    # dropping a row on "y" decodes "x" prefiltered
++    assert lf.filter(pl.col("y") > 1).select("x").collect()["x"].flags[flag]
++    assert not lf.select("s", "y").collect()["y"].flags["SORTED_ASC"]
++
++
+ @pytest.mark.parametrize(
+     "field",
+     [
+```
+
+---
+
+### Incident Patch 3: `529b0a13` (2026-12-14)
+**Commit Message**: fix: Skip bool collections, sets and maps (including nested) in Parquet Thrift metadata (#31409)
+
+**File**: `crates/polars-parquet/src/parquet/handwritten_thrift/file_metadata_thrift.rs` (modified, +29/-25)
+```diff
+@@ -47,21 +47,42 @@ fn bool_field(f: &FieldIdentifier, name: &str) -> ParquetResult<bool> {
+         .ok_or_else(|| ParquetError::oos(format!("{name} is not a boolean field")))
+ }
+ 
+-/// Decode a Thrift list by reading the prefix and invoking `read_one` for
+-/// each element. Pre-sizes the `Vec` from the list header.
++/// Decode a Thrift list, calling `read_one` per element. Every element takes
++/// at least one byte, so the count can't exceed the remaining input.
+ #[inline]
+ fn read_list<T>(
+     prot: &mut ThriftSliceInputProtocol<'_>,
+     mut read_one: impl FnMut(&mut ThriftSliceInputProtocol<'_>) -> ParquetResult<T>,
+ ) -> ParquetResult<Vec<T>> {
+-    let list = prot.read_list_begin()?;
+-    let mut v = Vec::with_capacity(list.size.max(0) as usize);
+-    for _ in 0..list.size {
++    let size = prot.read_list_begin()?.size as usize;
++    let remaining = prot.as_slice().len();
++    if size > remaining {
++        return Err(ParquetError::oos(format!(
++            "list count {size} exceeds remaining input of {remaining} bytes"
++        )));
++    }
++    let mut v = Vec::new();
++    v.try_reserve_exact(size)?;
++    for _ in 0..size {
+         v.push(read_one(prot)?);
+     }
+     Ok(v)
+ }
+ 
++/// Read a Thrift `binary` as an uncopied [`ByteRange`] relative to `origin_ptr`.
++#[inline]
++fn read_byte_range(
++    prot: &mut ThriftSliceInputProtocol<'_>,
++    origin_ptr: *const u8,
++) -> ParquetResult<ByteRange> {
++    let len = prot.read_vlq()?;
++    let len = u32::try_from(len)
++        .map_err(|_| ParquetError::oos(format!("binary length {len} exceeds u32::MAX")))?;
++    let offset = prot.offset_from(origin_ptr);
++    prot.skip_bytes(len as usize)?;
++    Ok(ByteRange { offset, len })
++}
++
+ /// Walk a Thrift struct's fields, dispatching on id; unmatched ids skip.
+ /// `$f` exposes `f.id`, `f.field_type`, `f.bool_val` inside each arm.
+ /// Evaluates to whether the struct had any field (for a union: a variant).
+@@ -360,12 +381,7 @@ fn read_column_chunk(
+         6 => column_index_offset = Some(prot.read_i64()?),
+         7 => column_index_length = Some(prot.read_i32()?),
+         8 => crypto_metadata = Some(read_column_crypto_metadata(prot)?),
+-        9 => {
+-            let len = prot.read_vlq()? as u32;
+-            let offset = prot.offset_from(origin_ptr);
+-            prot.skip_bytes(len as usize)?;
+-            encrypted_column_metadata = Some(ByteRange { offset, len });
+-        },
++        9 => encrypted_column_metadata = Some(read_byte_range(prot, origin_ptr)?),
+     });
+ 
+     // Encrypted column metadata without crypto metadata is out of spec, and is ignored.
+@@ -566,25 +582,13 @@ fn read_statistics(
+     let mut is_min_value_exact: Option<bool> = None;
+ 
+     // Ids 1/2 (deprecated max/min from pre-2019 writers): skip without alloc.
+-    // Ids 5/6 (max_value/min_value): record (offset, len) into the shared
+-    // footer; skip the bytes themselves.
+     read_struct_fields!(prot, |f| {
+         1 => prot.skip_binary()?,
+         2 => prot.skip_binary()?,
+         3 => null_count = Some(prot.read_i64()?),
+         4 => distinct_count = Some(prot.read_i64()?),
+-        5 => {
+-            let len = prot.read_vlq()? as u32;
+-            let offset = prot.offset_from(origin_ptr);
+-            prot.skip_bytes(len as usize)?;
+-            max_value = Some(ByteRange { offset, len });
+-        },
+-        6 => {
+-            let len = prot.read_vlq()? as u32;
+-            let offset = prot.offset_from(origin_ptr);
+-            prot.skip_bytes(len as usize)?;
+-            min_value = Some(ByteRange { offset, len });
+-        },
++        5 => max_value = Some(read_byte_range(prot, origin_ptr)?),
++        6 => min_value = Some(read_byte_range(prot, origin_ptr)?),
+         7 => is_max_value_exact = Some(bool_field(&f, "is_max_value_exact")?),
+         8 => is_min_value_exact = Some(bool_field(&f, "is_min_value_exact")?),
+     });
+```
+
+**File**: `crates/polars-parquet/src/parquet/handwritten_thrift/parquet_thrift.rs` (modified, +66/-37)
+```diff
+@@ -15,12 +15,11 @@
+ // specific language governing permissions and limitations
+ // under the License.
+ 
+-// Verbatim arrow-rs 57.0 port (see module docs in `mod.rs`). Polars wires only
+-// the read-side primitives into the file-metadata decoder; the write-side
+-// primitives + `ThriftReadInputProtocol` + `ReadThrift` macros stay byte-identical
+-// to arrow-rs for future re-ports but are unused in this build. Allow the
+-// resulting dead-code / private-interfaces lints at the module boundary so the
+-// source body itself remains an unmodified copy of arrow-rs.
++// Ported from arrow-rs 57.0 (see `mod.rs`). Only the read side is wired into
++// the footer decoder; the write side, `ThriftReadInputProtocol` and `ReadThrift`
++// macros are kept for re-ports but unused, hence the allow below. Re-ports must
++// keep the Polars read-side fixes: fastparquet's bare `0x00` empty list,
++// one-byte bool elements, set/map skipping, and the varint/size limits.
+ #![allow(dead_code, private_interfaces)]
+ 
+ //! Structs used for encoding and decoding Parquet Thrift objects.
+@@ -63,6 +62,8 @@ pub(crate) enum ThriftProtocolError {
+     IO(Error),
+     InvalidFieldType(u8),
+     InvalidElementType(u8),
++    InvalidCollectionSize(u64),
++    InvalidVarint,
+     FieldDeltaOverflow { field_delta: u8, last_field_id: i16 },
+     InvalidBoolean(u8),
+     Utf8Error,
+@@ -80,7 +81,13 @@ impl From<ThriftProtocolError> for ParquetError {
+                 general_err!("Unexpected struct field type {}", value)
+             },
+             ThriftProtocolError::InvalidElementType(value) => {
+-                general_err!("Unexpected list/set element type {}", value)
++                general_err!("Unexpected list/set/map element type {}", value)
++            },
++            ThriftProtocolError::InvalidCollectionSize(value) => {
++                general_err!("Collection size {} exceeds i32::MAX", value)
++            },
++            ThriftProtocolError::InvalidVarint => {
++                general_err!("Invalid varint (longer than 10 bytes or wider than 64 bits)")
+             },
+             ThriftProtocolError::FieldDeltaOverflow {
+                 field_delta,
+@@ -190,25 +197,26 @@ impl TryFrom<u8> for FieldType {
+     }
+ }
+ 
+-impl TryFrom<ElementType> for FieldType {
+-    type Error = ThriftProtocolError;
+-    fn try_from(value: ElementType) -> std::result::Result<Self, Self::Error> {
++/// The type to skip a collection element as (a bool element is one byte).
++impl From<ElementType> for FieldType {
++    fn from(value: ElementType) -> Self {
+         match value {
+-            ElementType::Bool => Ok(Self::BooleanTrue),
+-            ElementType::Byte => Ok(Self::Byte),
+-            ElementType::I16 => Ok(Self::I16),
+-            ElementType::I32 => Ok(Self::I32),
+-            ElementType::I64 => Ok(Self::I64),
+-            ElementType::Double => Ok(Self::Double),
+-            ElementType::Binary => Ok(Self::Binary),
+-            ElementType::List => Ok(Self::List),
+-            ElementType::Struct => Ok(Self::Struct),
+-            _ => Err(ThriftProtocolError::InvalidFieldType(value as u8)),
++            ElementType::Bool => Self::Byte,
++            ElementType::Byte => Self::Byte,
++            ElementType::I16 => Self::I16,
++            ElementType::I32 => Self::I32,
++            ElementType::I64 => Self::I64,
++            ElementType::Double => Self::Double,
++            ElementType::Binary => Self::Binary,
++            ElementType::List => Self::List,
++            ElementType::Set => Self::Set,
++            ElementType::Map => Self::Map,
++            ElementType::Struct => Self::Struct,
+         }
+     }
+ }
+ 
+-// Thrift compact protocol types for list elements
++// Thrift compact protocol collection element types
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+ pub(crate) enum ElementType {
+     Bool = 2,
+@@ -264,14 +272,14 @@ pub(crate) struct FieldIdentifier {
+     pub(crate) bool_val: Option<bool>,
+ }
+ 
+-/// Struct used to describe a [thrift list].
++/// Struct used to describe a [thrift list] or set.
+ ///
+ /// [thrift list]: https://github.com/apache/thrift/blob/master/doc/specs/thrift-compact-protocol.md#list-and-set
+ #[derive(Clone, Debug, Eq, PartialEq)]
+ pub(crate) struct ListIdentifier {
+     /// The type for each element in the list.
+     pub(crate) element_type: ElementType,
+-    /// Number of elements contained in the list.
++    /// Number of elements in the list; `read_list_begin` ensures it's non-negative.
+     pub(crate) size: i32,
+ }
+ 
+@@ -319,7 +327,11 @@ pub(crate) trait ThriftCompactInputProtocol<'a> {
+         let mut shift = 7;
+         loop {
+             let byte = self.read_byte()?;
+-            in_progress |= ((byte & 0x7F) as u64).wrapping_shl(shift);
++            // the 10th byte holds only bit 63 and must end the varint
++            if shift == 63 && byte > 1 {
++                return Err(ThriftProtocolError::InvalidVarint);
++            }
++            in_progress |= ((byte & 0x7F) as u64) << shift;
+             if byt
+```
+
+**File**: `py-polars/tests/unit/io/test_parquet.py` (modified, +107/-3)
+```diff
+@@ -7445,11 +7445,11 @@ def _write_patched_parquet(
+     return io.BytesIO(body + footer + len(footer).to_bytes(4, "little") + b"PAR1")
  
  
-@@ -246,3 +248,50 @@ def test_search_sorted_extension(storage: pl.DataType, values: list[Any]) -> Non
-     q = pl.LazyFrame({"a": s, "b": [0, 1, 2, 3]}).set_sorted("a")
-     out = q.group_by("a", maintain_order=True).agg(pl.col.b.last()).collect()
-     assert_frame_equal(out, pl.DataFrame({"a": s.gather([1, 3]), "b": [1, 3]}))
+-def _unrecognized_type(prev_field_id: int) -> bytes:
++def _unrecognized_type(prev_field_id: int, payload: bytes = b"") -> bytes:
+     # `logical_type` (id 10) following field `prev_field_id` of a `SchemaElement`,
+-    # set to an (empty) union variant (id 100) this reader doesn't know
++    # set to a union variant (id 100) this reader doesn't know, with fields `payload`
+     header = (10 - prev_field_id) << 4 | 0x0C  # struct field
+-    return bytes([header, 0x0C, 0xC8, 0x01, 0x00, 0x00])
++    return bytes([header, 0x0C, 0xC8, 0x01]) + payload + b"\x00\x00"
+ 
+ 
+ UINT64_TYPE, STRING_TYPE = b"\x4c\xac\x13\x40\x12\x00\x00", b"\x4c\x1c\x00\x00"
+@@ -7579,3 +7579,107 @@ def test_read_parquet_unrecognized_type_ignores_sorting_columns_28627() -> None:
+     df = pl.read_parquet(f)
+     assert not df["x"].flags["SORTED_ASC"]
+     assert not df["y"].flags["SORTED_ASC"]
 +
 +
 +@pytest.mark.parametrize(
-+    ("wrap", "row"),
++    "field",
 +    [
-+        (pl.List, lambda v: [v]),
-+        (lambda dt: pl.Array(dt, 1), lambda v: [v]),
-+        (lambda dt: pl.Struct({"x": dt}), lambda v: {"x": v}),
-+        (lambda dt: pl.List(pl.List(dt)), lambda v: [[v]]),
-+        (lambda dt: pl.List(pl.Struct({"x": dt})), lambda v: [{"x": v}]),
-+        (lambda dt: pl.Extension("testing.search_sorted", dt), lambda v: v),
-+        (
-+            lambda dt: pl.Extension("testing.search_sorted", pl.List(dt)),
-+            lambda v: [v],
-+        ),
-+        (
-+            lambda dt: pl.List(pl.Extension("testing.search_sorted", dt)),
-+            lambda v: [v],
-+        ),
-+    ],
-+    ids=[
-+        "list",
-+        "array",
-+        "struct",
-+        "list_list",
-+        "list_struct",
-+        "ext",
-+        "ext_list",
-+        "list_ext",
++        # list<bool> of one out-of-spec byte (3), skipped as a raw byte
++        pytest.param(b"\xb9\x11\x03", id="bool-list"),
++        pytest.param(b"\xbb\x00", id="empty-map"),
++        # list<map<i32, set<i32>>> of [{1: {1}}]
++        pytest.param(b"\xb9\x1b\x01\x5a\x02\x15\x02", id="nested-collections"),
 +    ],
 +)
-+@pytest.mark.parametrize("descending", [False, True])
-+def test_search_sorted_wrapped_categorical_31552(
-+    wrap: Callable[[pl.DataType], pl.DataType],
-+    row: Callable[[str], Any],
-+    descending: bool,
++@pytest.mark.parametrize("in_logical_type", [False, True])
++def test_read_parquet_skips_unknown_collection_field(
++    field: bytes, in_logical_type: bool
 +) -> None:
-+    cat = pl.Categorical(pl.Categories.random())
-+    # Assign the physical codes in reverse string order.
-+    codes = pl.Series(["c", "b", "a"], dtype=cat)
-+    assert codes.to_physical().to_list() == [0, 1, 2]
++    # insert an unknown field into the leaf's `SchemaElement` (id 15, delta 0xb from
++    # its `name`), or into a logical type variant polars doesn't know (id 11)
++    if in_logical_type:
++        field = _unrecognized_type(4, payload=field)
++    tbl = pa.table({"x": [2.5]})
++    f = _write_patched_parquet(tbl, {UNTYPED_X: b"\x18\x01x" + field + b"\x00"})
++    assert pq.read_table(f)["x"].to_pylist() == [2.5]  # the bytes are valid Thrift
++    f.seek(0)
++    assert pl.read_parquet(f)["x"].to_list() == [2.5]
 +
-+    values = sorted(["a", "b", "b", "c"], reverse=descending)
-+    s = pl.Series([row(v) for v in values], dtype=wrap(cat))
-+    assert s.is_sorted(descending=descending)
-+    out = s.search_sorted(s.reverse(), side="left", descending=descending)
-+    assert out.to_list() == [3, 1, 1, 0]
++
++@pytest.mark.parametrize(
++    ("field", "match"),
++    [
++        # 64 nested lists or maps, the innermost holding values past the skip depth
++        pytest.param(
++            b"\xb9" + b"\x19" * 63 + b"\x11\x01",
++            "cannot parse past Byte",
++            id="bool-too-deep",
++        ),
++        pytest.param(
++            b"\xbb" + b"\x01\x5b\x02" * 63 + b"\x01\x51\x02\x01",
++            "cannot parse past I32",
++            id="map-too-deep",
++        ),
++        # a set or map of 2^31 elements (collection sizes are i32)
++        pytest.param(
++            b"\xba\xf5\x80\x80\x80\x80\x08",
++            "Collection size 2147483648",
++            id="set-too-large",
++        ),
++        pytest.param(
++            b"\xbb\x80\x80\x80\x80\x08",
++            "Collection size 2147483648",
++            id="map-too-large",
++        ),
++        # a map whose key type is 0
++        pytest.param(b"\xbb\x01\x05", "map element type 0", id="map-key-type"),
++        # a list<i32> count padded to 11 bytes, or with bit 64 set
++        pytest.param(
++            b"\xb9\xf5\x81" + b"\x80" * 9 + b"\x00\x02",
++            "Invalid varint",
++            id="varint-too-long",
++        ),
++        pytest.param(
++            b"\xb9\xf5\x81" + b"\x80" * 8 + b"\x02\x02",
++            "Invalid varint",
++            id="varint-overflow",
++        ),
++        # bit 63 set: a valid varint, but too large a count
++        pytest.param(
++            b"\xb9\xf5\x81" + b"\x80" * 8 + b"\x01",
++            "Collection size 9223372036854775809",
++            id="varint-bit-63",
++        ),
++    ],
++)
++def test_read_parquet_rejects_malformed_unknown_field(field: bytes, match: str) -> None:
++    tbl = pa.table({"x": [2.5]})
++    f = _write_patched_parquet(tbl, {UNTYPED_X: b"\x18\x01x" + field + b"\x00"})
++    with pytest.raises(pl.exceptions.ComputeError, match=match):
++        pl.read_parquet(f)
++
++
++@pytest.mark.parametrize(
++    ("old", "new", "match"),
++    [
++        # more schema elements than remaining footer bytes
++        pytest.param(
++            b"\x15\x04\x19\x2c",
++            b"\x15\x04\x19\xfc\xff\xff\xff\xff\x07",
++            "list count 2147483647 exceeds remaining input",
++            id="schema-count",
++        ),
++        # a `max_value` length of 2^32 + 8 (must not be truncated to 8)
++        pytest.param(
++            b"\x28\x08",
++            b"\x28\x88\x80\x80\x80\x10",
++            "binary length 4294967304 exceeds u32::MAX",
++            id="statistics-length",
++        ),
++    ],
++)
++def test_read_parquet_rejects_oversized_footer_length(
++    old: bytes, new: bytes, match: str
++) -> None:
++    with pytest.raises(pl.exceptions.ComputeError, match=match):
++        pl.read_parquet(_write_patched_parquet(pa.table({"x": [2.5]}), {old: new}))
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #31615** (closed): fix: Preserve fractional scalars in integer Series arithmetic and comparisons (@Marchematics)
+- **PR #31611** (2026-12-14): fix: Raise instead of panicking on writes to `hf://` paths (@kdn36)
 - **PR #31595** (closed): fix(python): Allow re-entering a Config context manager (@wangentong50-cmyk)
 - **PR #31578** (2026-12-11): feat: Better OOC disk space limits (@orlp)
 - **PR #31576** (2026-12-11): fix: Order categoricals in nested and extension dtypes by their strings in `search_sorted` and `is_sorted` (@dancsi)
 - **PR #31571** (2026-12-11): perf: Fuse simple projections into InMemorySource nodes (@orlp)
-- **PR #31568** (2026-12-11): feat: Implement `merge_sorted()` for `BinaryOffset` (@dsprenkels)
-- **PR #31567** (closed): fix(python): handle NumPy scalars in DataFrame.fill_null instead of filling every column (@mia03ther)
 
 ---
 
@@ -2160,82 +2515,33 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Don't panic in streaming `top_k` when its input finishes before a computed `k`
+## X. Raise instead of panicking on writes to `hf://` paths
 
 **RULE**:
-When implementing operations in `crates/polars-stream/src/nodes/top_k.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/polars-io/src/cloud/object_store_setup.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d306c3a2`: Don't panic in streaming `top_k` when its input finishes before a computed `k`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `70e52037`: Raise instead of panicking on writes to `hf://` paths. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-stream/src/nodes/top_k.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-io/src/cloud/object_store_setup.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // If the output doesn't want any more data, transition to being done.
-        if send[0] == PortState::Done {
-            self.state = TopKState::Done;
-        }
-
-        // We've received k, transition to being a sink.
-        if let TopKState::WaitingForK(inner) = &mut self.state
-            && recv[1] == PortState::Done
-        {
-            let k_frame = inner.get_output()?.unwrap();
-            polars_ensure!(k_frame.height() == 1, ComputeError: "got more than one value for 'k' in top_k");
-            let k_item = k_frame.columns()[0].get(0)?;
-            let k = k_item.extract::<usize>().ok_or_else(
-                || polars_err!(ComputeError: "invalid value of 'k' in top_k: {:?}", k_item),
-            )?;
-
-            if k > 0 {
-                let reducer = new_top_k_reducer(
-                    k,
-                    state.num_pipelines,
-                    &self.reverse,
-                    &self.nulls_last,
-                    &self.key_schema,
-                );
-                if let Some(dyn_pred) = &self.dyn_pred {
-                    dyn_pred.set(reducer.new_pred());
-                let reducers = (0..state.num_pipelines)
-                    .map(|_| reduce
+            CloudType::Hf => polars_bail!(
+                InvalidOperation: "unresolved Hugging Face path: {}", self.path
+            ),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        // State transitions.
-        match &mut self.state {
-            // If the output doesn't want any more data, transition to being done.
-            _ if send[0] == PortState::Done => {
-                self.state = TopKState::Done;
-            },
-            // We've received k, transition to being a sink.
-            TopKState::WaitingForK(inner) if recv[1] == PortState::Done => {
-                let k_frame = inner.get_output()?.unwrap();
-                polars_ensure!(k_frame.height() == 1, ComputeError: "got more than one value for 'k' in top_k");
-                let k_item = k_frame.columns()[0].get(0)?;
-                let k = k_item.extract::<usize>().ok_or_else(
-                    || polars_err!(ComputeError: "invalid value of 'k' in top_k: {:?}", k_item),
-                )?;
-
-                if k > 0 {
-                    let reducer = new_top_k_reducer(
-                        k,
-                        state.num_pipelines,
-                        &self.reverse,
-                        &self.nulls_last,
-                        &self.key_schema,
-                    );
-                    if let Some(dyn_pred) = &self.dyn_pred {
-                        dyn_pred.set
+            CloudType::Hf => panic!("impl error: unresolved hf:// path"),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d306c3a2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `70e52037` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

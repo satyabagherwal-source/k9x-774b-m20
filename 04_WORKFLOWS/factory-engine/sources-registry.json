@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T11:21:01.131Z",
-    "lastVerified": "2026-12-14T11:21:01.131Z",
+    "lastChecked": "2026-12-14T11:33:11.965Z",
+    "lastVerified": "2026-12-14T11:33:11.965Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T10:18:17.263Z",
-    "lastVerified": "2026-12-14T10:18:17.263Z",
+    "lastChecked": "2026-12-14T11:33:09.997Z",
+    "lastVerified": "2026-12-14T11:33:09.997Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -672,9 +672,9 @@
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
     "officialUrl": "https://github.com/NirDiamant/RAG_Techniques",
-    "lastChecked": "2026-12-13T08:24:32.676Z",
+    "lastChecked": "2026-12-14T11:33:07.134Z",
     "revisionIdentifier": "2fd7bd0f",
-    "lastVerified": "2026-12-13T08:24:32.676Z"
+    "lastVerified": "2026-12-14T11:33:07.134Z"
   },
   "ducaale-xh": {
     "name": "xh",
@@ -915,8 +915,8 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T04:12:29.556Z",
-    "lastVerified": "2026-12-14T04:12:29.556Z",
+    "lastChecked": "2026-12-14T11:33:04.688Z",
+    "lastVerified": "2026-12-14T11:33:04.688Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -1410,11 +1410,21 @@
     "lastVerified": "2026-12-13T11:22:56.093Z"
   },
   "loft-sh-vcluster": {
-    "name": "vcluster",
+    "name": "loft-sh/vcluster",
     "officialUrl": "https://github.com/loft-sh/vcluster",
-    "lastChecked": "2026-12-13T11:22:58.605Z",
-    "revisionIdentifier": "8c7471de",
-    "lastVerified": "2026-12-13T11:22:58.605Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-14T11:33:06.323Z",
+    "lastVerified": "2026-12-14T11:33:06.323Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-loft-sh-vcluster",
+    "contentHash": "4d95a88e8f0a717b169b4ad4d95f3175b81fc21b7dbe815c0344df42a9ae492d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "zama-ai-tfhe-rs": {
     "name": "tfhe-rs",
@@ -6959,5 +6969,46 @@
     "lastChecked": "2026-12-14T11:20:44.759Z",
     "revisionIdentifier": "bf66bd83",
     "lastVerified": "2026-12-14T11:20:44.759Z"
+  },
+  "pola-rs-polars": {
+    "name": "pola-rs/polars",
+    "officialUrl": "https://github.com/pola-rs/polars",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-14T11:32:58.369Z",
+    "lastVerified": "2026-12-14T11:32:58.369Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-pola-rs-polars",
+    "contentHash": "1defcd98a3205754e9632d16eb45da70371cbe4e7899b805cb054371a8e904ce",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-openbmb-minicpm-v-4.7-35b-a3b": {
+    "name": "openbmb/MiniCPM-V-4.7-35B-A3B",
+    "officialUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T11:32:57.171Z",
+    "lastVerified": "2026-12-14T11:32:57.171Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b",
+    "contentHash": "c0f74bd15677368ef1ef0e496c4ac8dd67d1c7b42ad288c35569b4240cbe4903",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mrkai77-loop": {
+    "name": "Loop",
+    "officialUrl": "https://github.com/mrkai77/Loop",
+    "lastChecked": "2026-12-14T11:32:59.812Z",
+    "revisionIdentifier": "5d72ca42",
+    "lastVerified": "2026-12-14T11:32:59.812Z"
   }
 }

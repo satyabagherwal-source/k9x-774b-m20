@@ -18877,3 +18877,6 @@
 | `CYCLE-20261214-LS31` | `2026-12-14T11:20:43.117Z` | `autotrust/AutoTrust-Decider-Pro-35B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-35b-learnings.md` | Yes (`cf7215b0...`) |
 | `CYCLE-20261214-LTBY` | `2026-12-14T11:20:44.734Z` | `astral-sh/uv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13978` | Yes (`d0c12c29...`) |
 | `CYCLE-20261214-M35G` | `2026-12-14T11:20:57.460Z` | `topoteretes/cognee` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13979` | Yes (`f7e243cf...`) |
+| `CYCLE-20261214-1J7C` | `2026-12-14T11:32:58.104Z` | `openbmb/MiniCPM-V-4.7-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-learnings.md` | Yes (`c0f74bd1...`) |
+| `CYCLE-20261214-1KQA` | `2026-12-14T11:33:00.082Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13980` | Yes (`1defcd98...`) |
+| `CYCLE-20261214-1QTN` | `2026-12-14T11:33:07.979Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13981` | Yes (`4d95a88e...`) |

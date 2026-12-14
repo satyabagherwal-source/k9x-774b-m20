@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-K1EO",
-    "timestamp": "2026-12-12T06:08:05.664Z",
-    "repository": "GreptimeTeam/greptimedb",
-    "learningId": "learn-github-greptimeteam-greptimedb",
-    "contentHash": "09e8d6881e12e73b92c99e994e4a94dcd6491145de688601ae3155de945716fd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-ZE5T",
-    "timestamp": "2026-12-12T06:20:02.033Z",
-    "repository": "Qwen/Qwen3-VL-8B-Instruct",
-    "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
-    "contentHash": "700786cfafafce6f8c049ce665e5b016e788931dcea3e0f80a14845c704a17a4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-ZRMW",
-    "timestamp": "2026-12-12T06:20:19.496Z",
-    "repository": "ydb-platform/ydb",
-    "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "e350a5ad16959cf9091524fd36757190d2e345e3f5e2f7f80b4ae35a7e65c0ba",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-E2MC",
     "timestamp": "2026-12-12T06:31:26.916Z",
     "repository": "nomic-ai/nomic-embed-text-v1.5",
@@ -7490,6 +7445,51 @@
     "repository": "topoteretes/cognee",
     "learningId": "learn-github-topoteretes-cognee",
     "contentHash": "f7e243cfec97dcd557d3bccf43eeb457cc7ab129108de2f0f884ae7f2bee976e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-1J7C",
+    "timestamp": "2026-12-14T11:32:58.104Z",
+    "repository": "openbmb/MiniCPM-V-4.7-35B-A3B",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b",
+    "contentHash": "c0f74bd15677368ef1ef0e496c4ac8dd67d1c7b42ad288c35569b4240cbe4903",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-1KQA",
+    "timestamp": "2026-12-14T11:33:00.082Z",
+    "repository": "pola-rs/polars",
+    "learningId": "learn-github-pola-rs-polars",
+    "contentHash": "1defcd98a3205754e9632d16eb45da70371cbe4e7899b805cb054371a8e904ce",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-1QTN",
+    "timestamp": "2026-12-14T11:33:07.979Z",
+    "repository": "loft-sh/vcluster",
+    "learningId": "learn-github-loft-sh-vcluster",
+    "contentHash": "4d95a88e8f0a717b169b4ad4d95f3175b81fc21b7dbe815c0344df42a9ae492d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

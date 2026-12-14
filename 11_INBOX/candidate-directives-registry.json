@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T11:21:04.424Z",
+  "last_updated": "2026-12-14T11:33:15.374Z",
   "directives": [
     {
       "id": "CD-001",
@@ -146539,6 +146539,48 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-14",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-1UKO",
+      "directive_title": "Raise instead of panicking on writes to `hf://` paths",
+      "source_repo": "pola-rs-polars-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1UKO-raise-instead-of-panicking-on-writes-to-hf-paths.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-1R31",
+      "directive_title": "update module go.opentelemetry.io/otel/sdk to v1.47.0 [security]",
+      "source_repo": "loft-sh/vcluster",
+      "source_commit": "af39310d",
+      "staged_file": "11_INBOX/candidate-directives/CD-1R31-update-module-go-opentelemetry-io-otel-sdk-to-v1-47-0-security.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-REV-3732A0",
+      "directive_title": "Raise instead of panicking on writes to `hf://` paths",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pola-rs-polars",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3732A0-raise-instead-of-panicking-on-writes-to-.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-1WJ1",
+      "directive_title": "deps): update module go.opentelemetry.io/otel/sdk to v1.47.0 [security]",
+      "source_repo": "loft-sh-vcluster-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1WJ1-deps-update-module-go-opentelemetry-io-otel-sdk-to-v1-47-0-security.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "L"
     }
   ]
 }

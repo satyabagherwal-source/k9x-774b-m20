@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T11:21:04.720Z",
+  "last_updated": "2026-12-14T11:33:15.701Z",
   "total_records": 4068,
   "domains": {
     "A": {
@@ -14677,8 +14677,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "repository": "loft-sh/vcluster",
-      "content_hash": "bd3f96a5700922accbf21e88247e7cda6a7506415ac429c637178c40f058796d",
-      "created_at": "2026-12-12T15:17:28.985Z"
+      "content_hash": "8e0f446cd63da6beddafa1a00be6bf1818030fc8ab695d62785c0fa2a311edce",
+      "created_at": "2026-12-14T11:33:08.624Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants",
@@ -14746,8 +14746,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-learnings-deployment-operations-intelligence-loft-sh-vcluster-l.md",
       "repository": "loft-sh-vcluster-learnings",
-      "content_hash": "8f3224f8f0d54a3687db18307bf0766281d15faa94063bd25366e8da43698451",
-      "created_at": "2026-12-12T15:17:41.062Z"
+      "content_hash": "fb5720b1e02d4c48773d8bc0dbf7d036250bc72c9cf9480d8ad09c7670cff1b2",
+      "created_at": "2026-12-14T11:33:15.701Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -18950,8 +18950,8 @@
       "title": "Architecture Intelligence: pola-rs/polars Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-architecture-intelligence-pola-rs-polars-core-invariants.md",
       "repository": "pola-rs/polars",
-      "content_hash": "ca01b9afd55f5455f170b861083669d61b18c31e66931ad24906842c593b1d89",
-      "created_at": "2026-12-12T16:31:17.852Z"
+      "content_hash": "423d69dad5049358ca00081145c94ea0e3a5442a7451141ca720a54f18e83e8e",
+      "created_at": "2026-12-14T11:33:00.738Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -18968,8 +18968,8 @@
       "title": "Architecture Intelligence: pola-rs-polars-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-learnings-architecture-intelligence-pola-rs-polars-learnings-core.md",
       "repository": "pola-rs-polars-learnings",
-      "content_hash": "77f9e90374cc4807228622f30b771955776363ece0f16285b06602b6b08c34ac",
-      "created_at": "2026-12-12T16:31:35.745Z"
+      "content_hash": "94ed77d33705fb2ba5040e6bab92f918c3ce94c116c9bdce579018c1fed958ae",
+      "created_at": "2026-12-14T11:33:13.136Z"
     },
     "DOM-D-A6170DB1": {
       "record_id": "DOM-D-A6170DB1",
@@ -20640,8 +20640,8 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-35B-A3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-35b-a3b-research-knowledge-intelligence-openbmb-minicpm.md",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B",
-      "content_hash": "204b19f10b031a80ece1ea70234c99f11569a8f8fefd619a848d1f7d3286f2c3",
-      "created_at": "2026-12-12T15:31:48.830Z"
+      "content_hash": "22449e964f9c69664639bc23e3d5a7199026d8f8d35f77779eb51f9f8a58bead",
+      "created_at": "2026-12-14T11:32:58.445Z"
     },
     "DOM-D-C5F6E511": {
       "record_id": "DOM-D-C5F6E511",
@@ -20691,8 +20691,8 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-35b-a3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-35b-a3b-learnings-research-knowledge-intelligence-hf-op.md",
       "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-learnings",
-      "content_hash": "13da910a05fffa4a3c412c8b5155a1f530b2c9f028f87267ebbcb5f5fe646328",
-      "created_at": "2026-12-12T15:32:11.427Z"
+      "content_hash": "de52b15363a61821ebc10417423fcfb63b344458a2d56eaecf6f64df1ca1cce5",
+      "created_at": "2026-12-14T11:33:14.038Z"
     },
     "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-learnings-core-invariants",

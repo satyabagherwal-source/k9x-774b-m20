@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T11:20:57.476Z",
+  "last_updated": "2026-12-14T11:33:07.995Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2126,14 +2126,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b",
-      "content_hash": "0891f5e25366eca0b17d244805f47f59333b48fe91eab2e69fcc6e8cfd3cb598",
-      "verified_at": "2026-12-12T15:31:48.385Z",
+      "content_hash": "c0f74bd15677368ef1ef0e496c4ac8dd67d1c7b42ad288c35569b4240cbe4903",
+      "verified_at": "2026-12-14T11:32:58.118Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T15:31:48.385Z"
+      "last_updated": "2026-12-14T11:32:58.118Z"
     },
     "openbmb/MiniCPM-V-4.7-1B": {
       "repository": "openbmb/MiniCPM-V-4.7-1B",
@@ -11046,14 +11046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-loft-sh-vcluster",
-      "content_hash": "6f0690089d3bdb3442eb04ab348176e5d709a30a5d4634e18bce5b58044b0c8e",
-      "verified_at": "2026-12-12T15:17:28.334Z",
+      "content_hash": "4d95a88e8f0a717b169b4ad4d95f3175b81fc21b7dbe815c0344df42a9ae492d",
+      "verified_at": "2026-12-14T11:33:07.994Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T15:17:28.334Z"
+      "last_updated": "2026-12-14T11:33:07.994Z"
     },
     "arkivanov/Decompose": {
       "repository": "arkivanov/Decompose",
@@ -11661,14 +11661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pola-rs-polars",
-      "content_hash": "bb6e4f0eaa2802b46960d5b486e346f6385471a937f4e45fb50332652209e669",
-      "verified_at": "2026-12-12T16:31:17.251Z",
+      "content_hash": "1defcd98a3205754e9632d16eb45da70371cbe4e7899b805cb054371a8e904ce",
+      "verified_at": "2026-12-14T11:33:00.097Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T16:31:17.251Z"
+      "last_updated": "2026-12-14T11:33:00.097Z"
     },
     "mrkai77/Loop": {
       "repository": "mrkai77/Loop",

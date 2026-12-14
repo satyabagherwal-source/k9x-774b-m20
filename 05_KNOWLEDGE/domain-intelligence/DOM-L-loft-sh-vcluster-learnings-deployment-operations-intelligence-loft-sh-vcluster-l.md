@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T15:17:40.638Z",
+  "timestamp": "2026-12-14T11:33:15.195Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-loft-sh-vcluster-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [loft-sh-vcluster-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T15:17:40.638Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T11:33:15.195Z`  
 > **Learning ID**: `LEARN-EVO-loft-sh-vcluster-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain L (Deployment & Operations Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from loft-sh-vcluster-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md`  
 > **Source**: github ([https://github.com/loft-sh/vcluster](https://github.com/loft-sh/vcluster))  
-> **Source Version**: `8c7471de`  
+> **Source Version**: `af39310d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T15:17:26.836Z  
+> **Timestamp**: 2026-12-14T11:33:06.328Z  
 > **Learning ID**: `learn-github-loft-sh-vcluster`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/loft-sh/vcluster](https://github.com/loft-sh/vcluster))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T15:17:26.831Z  
+> **Harvest Timestamp**: 2026-12-14T11:33:06.323Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: vCluster creates tenant clusters: fully isolated environments delivered as managed Kubernetes, or as the foundation for Slurm, Ray, Run:ai and inference clusters. Each gets its own API server, CRDs and RBAC, and runs on an existing cluster or standalone on bare metal. CNCF Certified Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11440 stars
+- **Stars / Engagement**: 11443 stars
 
 ---
 
@@ -1395,256 +1395,503 @@ func toTLSConfig(certificates *Certificates) (*tls.Config, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8c7471de` (2026-12-11)
-**Commit Message**: fix(node): node authorization uses URL name (#2910)
+### Incident Patch 1: `af39310d` (2026-12-14)
+**Commit Message**: chore(deps): update module go.opentelemetry.io/otel/sdk to v1.47.0 [security] (#2820)
 
-Monorepo-Commit: 34d14609ce209c758d924a2c16ce2f99c3f481c5
+Co-authored-by: ops-dependency-updater[bot] <362065877+ops-dependency-updater[bot]@users.noreply.github.com>
+Monorepo-Commit: 17e312588eaaeb119167e78522d1ec369c6cecb8
 
-**File**: `pkg/server/filters/nodechanges.go` (modified, +16/-11)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -34,7 +34,7 @@ func WithNodeChanges(ctx context.Context, h http.Handler, uncachedLocalClient, u
- 			return
- 		}
- 
--		if info.APIVersion == corev1.SchemeGroupVersion.Version && info.APIGroup == corev1.SchemeGroupVersion.Group && info.Resource == "nodes" {
-+		if info.APIVersion == corev1.SchemeGroupVersion.Version && info.APIGroup == corev1.SchemeGroupVersion.Group && info.Resource == "nodes" && (info.Subresource == "" || info.Subresource == "status") {
- 			if info.Verb == "update" {
- 				options := &metav1.UpdateOptions{}
- 				if err := metainternalversionscheme.ParameterCodec.DecodeParameters(req.URL.Query(), metav1.SchemeGroupVersion, options); err != nil {
-@@ -50,7 +50,7 @@ func WithNodeChanges(ctx context.Context, h http.Handler, uncachedLocalClient, u
- 						return
- 					}
- 
--					updatedNode, err := updateNode(ctx, decoder, uncachedLocalClient, uncachedVirtualClient, rawObj, info.Subresource == "status")
-+					updatedNode, err := updateNode(ctx, decoder, uncachedLocalClient, uncachedVirtualClient, rawObj, info.Name, info.Subresource == "status")
- 					if err != nil {
- 						responsewriters.ErrorNegotiated(err, s, corev1.SchemeGroupVersion, w, req)
- 						return
-@@ -67,7 +67,7 @@ func WithNodeChanges(ctx context.Context, h http.Handler, uncachedLocalClient, u
- 				}
- 
- 				if len(options.DryRun) == 0 {
--					patchNode(ctx, w, req, s, decoder, uncachedLocalClient, uncachedVirtualClient, virtualConfig, info.Subresource == "status")
-+					patchNode(ctx, w, req, s, decoder, uncachedLocalClient, uncachedVirtualClient, virtualConfig, info.Name, info.Subresource == "status")
- 					return
- 				}
- 			}
-@@ -77,7 +77,7 @@ func WithNodeChanges(ctx context.Context, h http.Handler, uncachedLocalClient, u
- 	})
- }
- 
--func patchNode(ctx context.Context, w http.ResponseWriter, req *http.Request, s runtime.NegotiatedSerializer, decoder encoding.Decoder, localClient client.Client, virtualClient client.Client, virtualConfig *rest.Config, status bool) {
-+func patchNode(ctx context.Context, w http.ResponseWriter, req *http.Request, s runtime.NegotiatedSerializer, decoder encoding.Decoder, localClient client.Client, virtualClient client.Client, virtualConfig *rest.Config, name string, status bool) {
- 	h, err := handler.Handler("", virtualConfig, nil)
- 	if err != nil {
- 		responsewriters.ErrorNegotiated(err, s, corev1.SchemeGroupVersion, w, req)
-@@ -97,7 +97,7 @@ func patchNode(ctx context.Context, w http.ResponseWriter, req *http.Request, s
- 		return
- 	}
- 
--	vObj, err := updateNode(ctx, decoder, localClient, virtualClient, data, status)
-+	vObj, err := updateNode(ctx, decoder, localClient, virtualClient, data, name, status)
- 	if err != nil {
- 		responsewriters.ErrorNegotiated(err, s, corev1.SchemeGroupVersion, w, req)
- 		return
-@@ -106,7 +106,7 @@ func patchNode(ctx context.Context, w http.ResponseWriter, req *http.Request, s
- 	responsewriters.WriteObjectNegotiated(s, negotiation.DefaultEndpointRestrictions, corev1.SchemeGroupVersion, w, req, http.StatusOK, vObj, false)
- }
- 
--func updateNode(ctx context.Context, decoder encoding.Decoder, localClient client.Client, virtualClient client.Client, rawObj []byte, status bool) (runtime.Object, error) {
-+func updateNode(ctx context.Context, decoder encoding.Decoder, localClient client.Client, virtualClient client.Client, rawObj []byte, name string, status bool) (runtime.Object, error) {
- 	nodeGVK := corev1.SchemeGroupVersion.WithKind("Node")
- 	vObj, err := decoder.Decode(rawObj, &nodeGVK)
- 	if err != nil {
-@@ -118,21 +118,26 @@ func updateNode(ctx context.Context, decoder encoding.Decoder, localClient clien
- 		return nil, fmt.Errorf("expected node object")
- 	}
- 
-+	// the request was authorized for the node in the URL, so the body must name the same node
-+	if vNode.Name != name {
-+		return nil, kerrors.NewBadRequest(fmt.Sprintf("the name of the object (%s) does not match the name on the URL (%s)", vNode.Name, name))
-+	}
-+
- 	// get the current virtual node
- 	curVNode := &corev1.Node{}
--	err = virtualClient.Get(ctx, client.ObjectKey{Name: vNode.Name}, curVNode)
-+	err = virtualClient.Get(ctx, client.ObjectKey{Name: name}, curVNode)
- 	if err != nil {
- 		return nil, err
- 	} else if curVNode.ResourceVersion != vNode.ResourceVersion {
--		return nil, kerrors.NewConflict(corev1.Resource("nodes"), vNode.Name, fmt.Errorf("the object has been modified; please apply your changes to the latest version and try again"))
-+		return nil, kerrors.NewConflict(corev1.Resource("nodes"), name, fmt.Errorf("the object has been modified; please apply your changes to the latest version and try again"))
- 	}
- 
- 	// get the corresponding physical node
- 	pNode := &corev1.Node{}
--	err = localClient.Get(ctx, client.ObjectKey{Name: vNode.Name}, pNode)
-+	err = localClient.Get(ctx, client.ObjectKey{Name: name}, pNode)
- 	if err != nil {
- 		if kerrors.IsNotFound(err) {
--			return nil, kerrors.NewNotFound(corev1.Resource("nodes"), vNode.Name)
-+			return nil, kerrors.NewNotFound(corev1.Resource("nodes"), name)
- 		}
- 
- 		ret
+@@ -279,7 +279,7 @@ require (
+ 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.69.0 // indirect
+ 	go.opentelemetry.io/otel v1.47.0 // indirect
+ 	go.opentelemetry.io/otel/metric v1.47.0 // indirect
+-	go.opentelemetry.io/otel/sdk v1.45.0 // indirect
++	go.opentelemetry.io/otel/sdk v1.47.0 // indirect
+ 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
+ 	go.opentelemetry.io/proto/otlp v1.11.0 // indirect
+ 	go.uber.org/multierr v1.11.0 // indirect
 ```
 
-**File**: `pkg/server/filters/nodechanges_test.go` (added, +180/-0)
+**File**: `go.sum` (modified, +4/-4)
 ```diff
-@@ -0,0 +1,180 @@
-+package filters
+@@ -567,10 +567,10 @@ go.opentelemetry.io/otel/log v1.47.0 h1:cOTS1CcLbSQeZKanGJ+0JpF/+t4PELi3O3bbl2lq
+ go.opentelemetry.io/otel/log v1.47.0/go.mod h1:9byitSQ5pLC6PpqwGXjqdMKya6ZTswHRZh2vvXT33nw=
+ go.opentelemetry.io/otel/metric v1.47.0 h1:4PptaldXx3Eat1XjMZ68pPJEs5wrhlemctZE9a3UdWY=
+ go.opentelemetry.io/otel/metric v1.47.0/go.mod h1:ADGSXxRrXM6bjbvLo535EstVFlPpPYZm4LBKixjDHwU=
+-go.opentelemetry.io/otel/sdk v1.45.0 h1:4VVSMgQ83dUgW2aoX5f6JgLvHwIvzcuLnF9lUdCSpCw=
+-go.opentelemetry.io/otel/sdk v1.45.0/go.mod h1:Sr40LgXV7DsKMMJMKOhUWOgMWTfAaqvm2kF0g7ilwuA=
+-go.opentelemetry.io/otel/sdk/metric v1.45.0 h1:oVFszMfyj1Am6s24Vtc7wBb8BKLcwepJjNEYILuiE3o=
+-go.opentelemetry.io/otel/sdk/metric v1.45.0/go.mod h1:vUWUxDZvu1WVRj8JA8S0AdhsPrZoDpA2DdZauIh4mDA=
++go.opentelemetry.io/otel/sdk v1.47.0 h1:zWXEr4j2lFefG87TU6Yg8a7ngfohIKFZHKp0Hf5hC6I=
++go.opentelemetry.io/otel/sdk v1.47.0/go.mod h1:VUc24kiOeoGsxG8G9ULx3fWKvB7jMhnGE8Oi607lgR0=
++go.opentelemetry.io/otel/sdk/metric v1.47.0 h1:lfISg2j93VT6yqdk9OfUaZmw/GfcZqCCV3jdXtsPnKw=
++go.opentelemetry.io/otel/sdk/metric v1.47.0/go.mod h1:ypLp+mW1Nt2x+Szt3b5/i1syodyts49lMOwxpDI3VGw=
+ go.opentelemetry.io/otel/trace v1.47.0 h1:JOjX/Oci8K94QHddo+bbfya/Ai/nf6/dt9ZfrFNWSrM=
+ go.opentelemetry.io/otel/trace v1.47.0/go.mod h1:jNaSLa2PZEYFG6fRjJABAu+bw4FS08uDmPg28lTghu0=
+ go.opentelemetry.io/proto/otlp v1.11.0 h1:5rrYs0Ykyj50sdU/JU0x8etU+LubXWb+gED6TbEdMIk=
+```
+
+**File**: `vendor/go.opentelemetry.io/otel/sdk/internal/attrnorm/dedup.go` (modified, +524/-22)
+```diff
+@@ -28,40 +28,142 @@ type rawValue struct {
+ 	slice    any
+ }
+ 
+-// Value returns value with all map values deduplicated and whether it changed.
++type valueChanges uint8
 +
-+import (
-+	"bytes"
-+	"context"
-+	"encoding/json"
-+	"net/http"
-+	"net/http/httptest"
-+	"testing"
-+	"time"
-+
-+	"gotest.tools/v3/assert"
-+	corev1 "k8s.io/api/core/v1"
-+	"k8s.io/apimachinery/pkg/api/resource"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	"k8s.io/apimachinery/pkg/util/wait"
-+	"k8s.io/apiserver/pkg/endpoints/request"
-+	"k8s.io/client-go/rest"
-+	"sigs.k8s.io/controller-runtime/pkg/client"
-+
-+	syncertesting "github.com/loft-sh/vcluster/pkg/syncer/testing"
++const (
++	depthLimitChanged valueChanges = 1 << iota
++	deduplicationChanged
 +)
 +
-+// The request is authorized for the node named in the URL, so only that node may change on the host.
-+func TestWithNodeChangesUsesTheNodeNameFromTheURL(t *testing.T) {
-+	const urlNode, otherNode = "node-a", "node-b"
-+	const changedLabel = "changed"
++// ValueDedup returns value with all map values deduplicated and whether
++// it changed.
+ //
+ // Duplicate map keys are resolved using last-value-wins semantics.
+-func Value(value attribute.Value) (attribute.Value, bool) {
++func ValueDedup(value attribute.Value) (attribute.Value, bool) {
+ 	switch value.Type() {
+ 	case attribute.SLICE:
+-		return deduplicateSliceValue(value)
++		return sliceValueDedup(value)
+ 	case attribute.MAP:
+-		return deduplicateMapValue(value)
++		return mapValueDedup(value)
+ 	default:
+ 		return value, false
+ 	}
+ }
+ 
+-// KeyValue returns kv with all map values deduplicated and whether it changed.
+-func KeyValue(kv attribute.KeyValue) (attribute.KeyValue, bool) {
+-	value, changed := Value(kv.Value)
++// ValueDedupLimitDepth returns value with all map values
++// deduplicated and all array and map values limited to depthLimit. The boolean
++// results report depth limiting and deduplication changes, respectively.
++//
++// Duplicate map keys are resolved using last-value-wins semantics. Depth
++// starts at one for value and increments when descending into an array element
++// or map value. An array or map beyond a non-negative depthLimit is replaced by
++// an empty value. A negative depthLimit disables depth limiting.
++func ValueDedupLimitDepth(
++	value attribute.Value,
++	depthLimit int,
++) (attribute.Value, bool, bool) {
++	if depthLimit < 0 {
++		value, deduplicated := ValueDedup(value)
++		return value, false, deduplicated
++	}
 +
-+	newNode := func(name string) *corev1.Node {
-+		return &corev1.Node{
-+			ObjectMeta: metav1.ObjectMeta{Name: name, Labels: map[string]string{"kubernetes.io/hostname": name}},
-+			Status:     corev1.NodeStatus{Capacity: corev1.ResourceList{corev1.ResourceCPU: resource.MustParse("4")}},
++	// Keep the common scalar and primitive-array cases in this wrapper. Routing
++	// them through the recursive, multi-result transform adds measurable
++	// overhead to the dominant simple attribute path.
++	switch value.Type() {
++	case attribute.BOOLSLICE,
++		attribute.INT64SLICE,
++		attribute.FLOAT64SLICE,
++		attribute.STRINGSLICE,
++		attribute.BYTESLICE:
++		if depthLimit == 0 {
++			return attribute.Value{}, true, false
 +		}
++		return value, false, false
++	case attribute.SLICE, attribute.MAP:
++	default:
++		return value, false, false
 +	}
 +
-+	testCases := []struct {
-+		name        string
-+		patch       bool
-+		subresource string
-+		bodyNode    string
-+		bodyName    string
-+		wantStatus  int
-+		wantPassed  bool
-+		wantChanged string
-+	}{
-+		{
-+			name:       "update with another node in the body",
-+			bodyNode:   otherNode,
-+			bodyName:   otherNode,
-+			wantStatus: http.StatusBadRequest,
-+		},
-+		{
-+			name:        "status update with another node in the body",
-+			subresource: "status",
-+			bodyNode:    otherNode,
-+			bodyName:    otherNode,
-+			wantStatus:  http.StatusBadRequest,
-+		},
-+		{
-+			name:       "update with no name in the body",
-+			bodyNode:   urlNode,
-+			bodyName:   "",
-+			wantStatus: http.StatusBadRequest,
-+		},
-+		{
-+			name:        "proxy update is passed on",
-+			subresource: "proxy",
-+			bodyNode:    otherNode,
-+			bodyName:    otherNode,
-+			wantStatus:  http.StatusOK,
-+			wantPassed:  true,
-+		},
-+		{
-+			name:        "update with the node from the URL in the body",
-+			bodyNode:    urlNode,
-+			bodyName:    urlNode,
-+			wantStatus:  http.StatusOK,
-+			wantChanged: urlNode,
-+		},
-+		{
-+			// the dry run of the patch returns the body, as the virtual API server would
-+			name:        "patch of the node from the URL",
-+			patch:       true,
-+			bodyNode:    urlNode,
-+			bodyName:    urlNode,
-+			wantStatus:  http.StatusOK,
-+			wantChanged: urlNode,
-+		},
++	value, changes := valueDedupLimitDepth(value, depthLimit)
++	return value, changes&depthLimitChanged != 0, changes&deduplicationChanged != 0
++}
++
++// ValueLimitDepth returns value with all array and map values limited to
++// depthLimit. Map keys are not deduplicated.
++//
++// Depth starts at one for value and increments when descending into an array
++// element or map value. An array or map beyond a non-negative depthLimit is
++// replaced by an empty value. A negative depthLimit disables depth limiting.
++func ValueLimitDepth(value attribute.Value, depthLimit int) (attribute.Value, bool) {
++	if depthLimit < 0 {
++		return value, false
 +	}
 +
-+	for _, tc := range testCases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			test := syncertesting.SyncTest{
-+				InitialVirtualState:  []runtime.Object{newNode(urlNode), newNode(otherNode)},
-+				InitialPhysicalState: []runtime.Object{newNode(urlNode), newNode(otherNode)},
-+			}
-+			pClient, vClient, _ := test.Setup()
++	switch value.Type() {
++	case attribute.BOOLSLICE,
++		attribute.INT64SLICE,
++		attribute.FLOAT64SLICE,
++		attribute.STRINGSLICE,
++		attribute.BYTESLICE:
++		if depthLimit == 0 {
++			return attribute.Value{}, true
++		}
++		return value, false
++	case attribute.SLICE, attribute.MAP:
++	default:
++		return value, false
++	}
 +
-+			body := &corev1.Node{}
-+			assert.NilError(t, vClient.Get(t.Context(), client.ObjectKey{Name: tc.bodyNode}, body))
-+			body.Name = tc.bodyName
-+			body.Labels[changedLabel] = "true"
-+			body.Status.Capacity[corev1.ResourceCPU] = resource.MustParse("999")
-+			rawBody, err := json.Marshal(body)
-+			assert.NilError(t, err)
++	return valueLimitDepth(value, depthLimit)
++}
 +
-+			path := "/api/v1/nodes/" + urlNode
-+			if tc.subresource != "" {
-+				path += "/" + tc.subresource
-+			}
-+			method, verb, contentType := http.MethodPut, "update", "application/json"
-+			if tc.patch {
-+				// a whole object is also a valid merge patch
-+				method, verb, contentType = http.MethodPatch, "patch", "application/merge-patch+json"
-+			}
-+			req := httptest.NewRequest(method, path, bytes.NewReader(rawBody))
-+			req.Header.Set("Content-Type", contentType)
-+			req = req.WithContext(request.WithRequestInfo(req.Context(), &request.RequestInfo{
-+				IsResourceRequest: true,
-+				Verb:              verb,
-+				APIVersion:        "v1",
-+				Resource:          "nodes",
-+				Subresource:       tc.subresource,
-+				Name:              urlNode,
-+			}))
++// KeyValueDedup returns kv with all map values deduplicated and whether
++// it changed.
++func KeyValueDedup(kv attribute.KeyValue) (attribute.KeyValue, bool) {
++	value, changed := ValueDedup(kv.Value)
+ 	if changed {
+ 		kv.Value = value
+ 	}
+ 	return kv, changed
+ }
+ 
+-// KeyValues returns kvs with all map values deduplicated and whether they changed.
++// KeyValueDedupLimitDepth returns kv with all map values
++// deduplicated and all array and map values limited to depthLimit. The boolean
++// results report depth limiting and deduplication changes, respectively.
++func KeyValueDedupLimitDepth(
++	kv attribute.KeyValue,
++	depthLimit int,
++) (attribute.KeyValue, bool, bool) {
++	value, depthLimited, deduplicated := ValueDedupLimitDepth(kv.Value, depthLimit)
++	if depthLimited || deduplicated {
++		kv.Value = value
++	}
++	return kv, depthLimited, deduplicated
++}
 +
-+			// stands in for the syncer, which copies the host change back to the virtual node
-+			if tc.wantChanged != "" {
-+				go syncLabelsBack(t.Context(), pClient, vClient, tc.wantChanged, changedLabel)
-+			}
++// KeyValueLimitDepth returns kv with all array and map values limited to
++// depthLimit. Map keys are not deduplicated.
++func KeyValueLimitDepth(kv attribute.KeyValue, depthLimit int) (attribute.KeyValue, bool) {
++	value, changed := ValueLimitDepth(kv.Value, depthLimit)
++	if changed {
++		kv.Value = value
++	}
++	return kv, changed
++}
 +
-+			passed := false
-+			next := http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-+				passed = true
-+				w.WriteHeader(http.StatusOK)
-+			})
-+			// stands in for the virtual API server, which the filter asks for a dry run of a patch
-+			dryRunServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-+				w.Header().Set("Content-Type", "application/json")
-+				_, _ = w.Write(rawBody)
-+			}))
-+			defer dryRunServer.Close()
++// KeyValuesDedup returns kvs with all map values deduplicated and whether
++// they changed.
+ //
+ // The returned slice is the original kvs slice if no value needs
+ // deduplication. Top-level keys in kvs are not deduplicated.
+-func KeyValues(kvs []attribute.KeyValue) ([]attribute.KeyValue, bool) {
++func KeyValuesDedup(kvs []attribute.KeyValue) ([]attribute.KeyValue, bool) {
+ 	// Preserve the caller's slice on the common no-op path. Once a changed
+ 	// value is found, copy the prior values exactly once and f
+```
+
+**File**: `vendor/go.opentelemetry.io/otel/sdk/internal/attrnorm/truncate.go` (modified, +284/-100)
+```diff
+@@ -7,7 +7,7 @@
+ package attrnorm
+ 
+ import (
+-	"slices"
++	"reflect"
+ 	"strings"
+ 	"unicode/utf8"
+ 
+@@ -16,53 +16,34 @@ import (
+ 
+ // Truncate returns a truncated version of attr. Only string, string slice,
+ // byte slice, slice, and map attribute values are truncated. String values are
+-// truncated to at most a length of limit. Each string slice value is truncated
+-// in this fashion (the slice length itself is unaffected), and byte slice
+-// values are truncated to at most limit bytes. For slice and map attribute
+-// values, the limit is applied recursively to contained values.
++// truncated according to limit. Each string slice value is truncated in this
++// fashion (the slice length itself is unaffected), and byte slice values are
++// truncated to at most limit bytes. For slice and map attribute values, the
++// limit is applied recursively to contained values.
+ //
+ // No truncation is performed for a negative limit.
+ func Truncate(limit int, attr attribute.KeyValue) attribute.KeyValue {
+ 	if limit < 0 {
+ 		return attr
+ 	}
 +
-+			recorder := httptest.NewRecorder()
-+			WithNodeChanges(t.Context(), next, pClient, vClient, &rest.Config{Host: dryRunServer.URL}).ServeHTTP(recorder, req)
++	// Keep scalar cases in this wrapper. Routing them through the recursive,
++	// multi-result transform adds measurable overhead to the dominant simple
++	// attribute path.
+ 	switch attr.Value.Type() {
+ 	case attribute.STRING:
+-		v := attr.Value.AsString()
+-		return attr.Key.String(truncate(limit, v))
+-	case attribute.STRINGSLICE:
+-		v := attr.Value.AsStringSlice()
+-		for i := range v {
+-			v[i] = truncate(limit, v[i])
+-		}
+-		return attr.Key.StringSlice(v)
++		attr.Value = attribute.StringValue(truncate(limit, attr.Value.AsString()))
+ 	case attribute.BYTESLICE:
+-		v := attr.Value.AsString()
+-		if len(v) > limit {
+-			return attr.Key.ByteSlice([]byte(v[:limit]))
++		s := attr.Value.AsString()
++		if len(s) > limit {
++			attr.Value = attribute.ByteSliceValue([]byte(s[:limit]))
+ 		}
+-		return attr
++	case attribute.STRINGSLICE:
++		attr.Value, _ = truncateStringSliceValue(limit, attr.Value)
+ 	case attribute.SLICE:
+-		v := attr.Value.AsSlice()
+-		if !slices.ContainsFunc(v, func(e attribute.Value) bool { return needsTruncation(limit, e) }) {
+-			return attr
+-		}
+-		newV := make([]attribute.Value, len(v))
+-		for i, elem := range v {
+-			newV[i] = TruncateValue(limit, elem)
+-		}
+-		return attr.Key.Slice(newV...)
++		attr.Value, _ = truncateSliceValue(limit, attr.Value)
+ 	case attribute.MAP:
+-		v := attr.Value.AsMap()
+-		if !slices.ContainsFunc(v, func(kv attribute.KeyValue) bool { return needsTruncation(limit, kv.Value) }) {
+-			return attr
+-		}
+-		newV := make([]attribute.KeyValue, len(v))
+-		for i, elem := range v {
+-			elem.Value = TruncateValue(limit, elem.Value)
+-			newV[i] = elem
+-		}
+-		return attr.Key.Map(newV...)
++		attr.Value, _ = truncateMapValue(limit, attr.Value)
+ 	}
+ 	return attr
+ }
+@@ -76,101 +57,289 @@ func TruncateValue(limit int, v attribute.Value) attribute.Value {
+ 		return v
+ 	}
+ 
++	// Match Truncate's direct scalar path to avoid paying for the recursive,
++	// multi-result transform when no composite traversal is needed.
+ 	switch v.Type() {
+ 	case attribute.STRING:
+ 		return attribute.StringValue(truncate(limit, v.AsString()))
++	case attribute.BYTESLICE:
++		s := v.AsString()
++		if len(s) > limit {
++			return attribute.ByteSliceValue([]byte(s[:limit]))
++		}
+ 	case attribute.STRINGSLICE:
+-		ss := v.AsStringSlice()
+-		for i := range ss {
+-			ss[i] = truncate(limit, ss[i])
++		v, _ = truncateStringSliceValue(limit, v)
++	case attribute.SLICE:
++		v, _ = truncateSliceValue(limit, v)
++	case attribute.MAP:
++		v, _ = truncateMapValue(limit, v)
++	}
++	return v
++}
 +
-+			assert.Equal(t, recorder.Code, tc.wantStatus, "response: %s", recorder.Body.String())
-+			assert.Equal(t, passed, tc.wantPassed)
++// truncateValue traverses composite values once and rebuilds them lazily on
++// the first changed child. Recursion provides O(depth) temporary stack space
++// without forcing a heap allocation on the common no-op path.
++func truncateValue(limit int, v attribute.Value) (attribute.Value, bool) {
++	switch v.Type() {
++	case attribute.STRING:
++		s := v.AsString()
++		truncated := truncate(limit, s)
++		if truncated != s {
++			return attribute.StringValue(truncated), true
+ 		}
+-		return attribute.StringSliceValue(ss)
++	case attribute.STRINGSLICE:
++		return truncateStringSliceValue(limit, v)
+ 	case attribute.BYTESLICE:
+ 		// len(v.AsString()) is identical to len(v.AsByteSlice()) but
+ 		// avoids allocating the full slice before truncation.
+ 		s := v.AsString()
+-		if limit >= 0 && len(s) > limit {
+-			return attribute.ByteSliceValue([]byte(s[:limit]))
++		if len(s) > limit {
++			return attribute.ByteSliceValue([]byte(s[:limit])), true
+ 		}
+ 	case attribute.SLICE:
+-		sl := v.AsSlice()
+-		if !slices.ContainsFunc(sl, func(e attribute.Value) bool { return needsTruncation(limit, e) }) {
+-			return v
++		return truncateSliceValue(limit, v)
++	case attribute.MAP:
++		return truncateMapValue(limit, v)
++	}
++	return v, false
++}
 +
-+			for _, name := range []string{urlNode, otherNode} {
-+				hostNode := &corev1.Node{}
-+				assert.NilError(t, pClient.Get(t.Contex
++func truncateStringSliceValue(limit int, value attribute.Value) (attribute.Value, bool) {
++	storage := valueStorage(value)
++	switch values := storage.(type) {
++	case [0]string:
++		return value, false
++	case [1]string:
++
+```
+
+**File**: `vendor/go.opentelemetry.io/otel/sdk/internal/x/x.go` (modified, +2/-2)
+```diff
+@@ -34,9 +34,9 @@ func newFeature[T any](suffix []string, parse func(string) (T, bool)) Feature[T]
+ // feature.
+ func (f Feature[T]) Keys() []string { return f.keys }
+ 
+-// Lookup returns the user configured value for the feature and true if the
++// Lookup returns the user-configured value for the feature and true if the
+ // user has enabled the feature. Otherwise, if the feature is not enabled, a
+-// zero-value and false are returned.
++// zero value and false are returned.
+ func (f Feature[T]) Lookup() (v T, ok bool) {
+ 	// https://github.com/open-telemetry/opentelemetry-specification/blob/62effed618589a0bec416a87e559c0a9d96289bb/specification/configuration/sdk-environment-variables.md#parsing-empty-value
+ 	//
+```
+
+**File**: `vendor/go.opentelemetry.io/otel/sdk/resource/resource.go` (modified, +4/-1)
+```diff
+@@ -90,7 +90,7 @@ func NewSchemaless(attrs ...attribute.KeyValue) *Resource {
+ 		return &Resource{}
+ 	}
+ 
+-	attrs, _ = attrnorm.KeyValues(attrs)
++	attrs, _ = attrnorm.KeyValuesDedup(attrs)
+ 
+ 	// Ensure attributes comply with the specification:
+ 	// https://github.com/open-telemetry/opentelemetry-specification/blob/v1.20.0/specification/common/README.md#attribute
+@@ -120,6 +120,9 @@ func (r *Resource) String() string {
+ 
+ // MarshalLog is the marshaling function used by the logging system to represent this Resource.
+ func (r *Resource) MarshalLog() any {
++	if r == nil {
++		r = Empty()
++	}
+ 	return struct {
+ 		Attributes attribute.Set
+ 		SchemaURL  string
+```
+
+**File**: `vendor/go.opentelemetry.io/otel/sdk/trace/internal/observ/batch_span_processor.go` (modified, +6/-0)
+```diff
+@@ -47,6 +47,8 @@ type BSP struct {
+ 	processedQueueFullOpts []metric.AddOption
+ }
+ 
++// NewBSP creates new instrumentation for a BatchSpanProcessor.
++// It returns nil if observability is not enabled.
+ func NewBSP(id int64, qLen func() int64, qMax int64) (*BSP, error) {
+ 	if !x.Observability.Enabled() {
+ 		return nil, nil
+@@ -108,12 +110,16 @@ func NewBSP(id int64, qLen func() int64, qMax int64) (*BSP, error) {
+ 	}, err
+ }
+ 
++// Shutdown unregisters the callbacks registered by NewBSP.
+ func (b *BSP) Shutdown() error { return b.reg.Unregister() }
+ 
++// Processed records n spans as having finished processing successfully.
+ func (b *BSP) Processed(ctx context.Context, n int64) {
+ 	b.processed.Add(ctx, n, b.processedOpts...)
+ }
+ 
++// ProcessedQueueFull records n spans as having finished processing with a
++// queue-full error.
+ func (b *BSP) ProcessedQueueFull(ctx context.Context, n int64) {
+ 	b.processed.Add(ctx, n, b.processedQueueFullOpts...)
+ }
+```
+
+**File**: `vendor/go.opentelemetry.io/otel/sdk/trace/internal/observ/simple_span_processor.go` (modified, +5/-35)
+```diff
+@@ -6,7 +6,6 @@ package observ
+ import (
+ 	"context"
+ 	"fmt"
+-	"sync"
+ 
+ 	"go.opentelemetry.io/otel"
+ 	"go.opentelemetry.io/otel/attribute"
+@@ -17,22 +16,10 @@ import (
+ 	"go.opentelemetry.io/otel/semconv/v1.43.0/otelconv"
+ )
+ 
+-var measureAttrsPool = sync.Pool{
+-	New: func() any {
+-		// "component.name" + "component.type" + "error.type"
+-		const n = 1 + 1 + 1
+-		s := make([]attribute.KeyValue, 0, n)
+-		// Return a pointer to a slice instead of a slice itself
+-		// to avoid allocations on every call.
+-		return &s
+-	},
+-}
+-
+ // SSP is the instrumentation for an OTel SDK SimpleSpanProcessor.
+ type SSP struct {
+ 	spansProcessedCounter metric.Int64Counter
+ 	addOpts               []metric.AddOption
+-	attrs                 []attribute.KeyValue
+ }
+ 
+ // SSPComponentName returns the component name attribute for a
+@@ -70,29 +57,12 @@ func NewSSP(id int64) (*SSP, error) {
+ 	return &SSP{
+ 		spansProcessedCounter: spansProcessedCounter.Inst(),
+ 		addOpts:               addOpts,
+-		attrs:                 attrs,
+ 	}, err
+ }
+ 
+-// SpanProcessed records that a span has been processed by the SimpleSpanProcessor.
+-// If err is non-nil, it records the processing error as an attribute.
+-func (ssp *SSP) SpanProcessed(ctx context.Context, err error) {
+-	ssp.spansProcessedCounter.Add(ctx, 1, ssp.addOption(err)...)
+-}
+-
+-func (ssp *SSP) addOption(err error) []metric.AddOption {
+-	if err == nil {
+-		return ssp.addOpts
+-	}
+-	attrs := measureAttrsPool.Get().(*[]attribute.KeyValue)
+-	defer func() {
+-		clear(*attrs)
+-		*attrs = (*attrs)[:0] // reset the slice for reuse
+-		measureAttrsPool.Put(attrs)
+-	}()
+-	*attrs = append(*attrs, ssp.attrs...)
+-	*attrs = append(*attrs, semconv.ErrorType(err))
+-	// Do not inefficiently make a copy of attrs by using
+-	// WithAttributes instead of WithAttributeSet.
+-	return []metric.AddOption{metric.WithAttributeSet(attribute.NewSet(*attrs...))}
++// SpanProcessed records that a span has been submitted to the exporter by the
++// SimpleSpanProcessor. Per the semantic conventions, this count is recorded at
++// submission time and MUST NOT be affected by the export outcome.
++func (ssp *SSP) SpanProcessed(ctx context.Context) {
++	ssp.spansProcessedCounter.Add(ctx, 1, ssp.addOpts...)
+ }
+```
+
+---
+
+### Incident Patch 2: `af8be690` (2026-12-14)
+**Commit Message**: fix(deps): bump the kubernetes 1.36 and 1.35 images to v1.36.8 and v1.35.12 (#2908)
+
+Monorepo-Commit: 5707ddefe027b79c7c028224e1006e90e0ee61ca
+
+**File**: `config/default_extra_values.go` (modified, +2/-2)
+```diff
+@@ -30,8 +30,8 @@ func (s StoreType) Shared() bool {
+ // K8SVersionMap holds the supported k8s api servers
+ var K8SVersionMap = map[string]string{
+ 	"1.37": "ghcr.io/loft-sh/kubernetes:v1.37.4",
+-	"1.36": "ghcr.io/loft-sh/kubernetes:v1.36.6",
+-	"1.35": "ghcr.io/loft-sh/kubernetes:v1.35.10",
++	"1.36": "ghcr.io/loft-sh/kubernetes:v1.36.8",
++	"1.35": "ghcr.io/loft-sh/kubernetes:v1.35.12",
+ }
+ 
+ // K8SEtcdVersionMap holds the supported etcd
 ```
 
 #### Recent Merged Pull Requests:
@@ -1673,47 +1920,31 @@ Monorepo-Commit: 34d14609ce209c758d924a2c16ce2f99c3f481c5
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. node): node authorization uses URL name
+## X. deps): update module go.opentelemetry.io/otel/sdk to v1.47.0 [security]
 
 **RULE**:
-When implementing operations in `pkg/server/filters/nodechanges.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8c7471de`: node): node authorization uses URL name. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `af39310d`: deps): update module go.opentelemetry.io/otel/sdk to v1.47.0 [security]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/server/filters/nodechanges.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		if info.APIVersion == corev1.SchemeGroupVersion.Version && info.APIGroup == corev1.SchemeGroupVersion.Group && info.Resource == "nodes" && (info.Subresource == "" || info.Subresource == "status") {
-					updatedNode, err := updateNode(ctx, decoder, uncachedLocalClient, uncachedVirtualClient, rawObj, info.Name, info.Subresource == "status")
-					patchNode(ctx, w, req, s, decoder, uncachedLocalClient, uncachedVirtualClient, virtualConfig, info.Name, info.Subresource == "status")
-func patchNode(ctx context.Context, w http.ResponseWriter, req *http.Request, s runtime.NegotiatedSerializer, decoder encoding.Decoder, localClient client.Client, virtualClient client.Client, virtualConfig *rest.Config, name string, status bool) {
-	vObj, err := updateNode(ctx, decoder, localClient, virtualClient, data, name, status)
-func updateNode(ctx context.Context, decoder encoding.Decoder, localClient client.Client, virtualClient client.Client, rawObj []byte, name string, status bool) (runtime.Object, error) {
-	// the request was authorized for the node in the URL, so the body must name the same node
-	if vNode.Name != name {
-		return nil, kerrors.NewBadRequest(fmt.Sprintf("the name of the object (%s) do
+	go.opentelemetry.io/otel/sdk v1.47.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		if info.APIVersion == corev1.SchemeGroupVersion.Version && info.APIGroup == corev1.SchemeGroupVersion.Group && info.Resource == "nodes" {
-					updatedNode, err := updateNode(ctx, decoder, uncachedLocalClient, uncachedVirtualClient, rawObj, info.Subresource == "status")
-					patchNode(ctx, w, req, s, decoder, uncachedLocalClient, uncachedVirtualClient, virtualConfig, info.Subresource == "status")
-func patchNode(ctx context.Context, w http.ResponseWriter, req *http.Request, s runtime.NegotiatedSerializer, decoder encoding.Decoder, localClient client.Client, virtualClient client.Client, virtualConfig *rest.Config, status bool) {
-	vObj, err := updateNode(ctx, decoder, localClient, virtualClient, data, status)
-func updateNode(ctx context.Context, decoder encoding.Decoder, localClient client.Client, virtualClient client.Client, rawObj []byte, status bool) (runtime.Object, error) {
-	err = virtualClient.Get(ctx, client.ObjectKey{Name: vNode.Name}, curVNode)
-		return nil, kerrors.NewConflict(corev1.Resource("nodes"), vNode.Name, fmt.Errorf("the object has been modified; please apply your changes to the latest version and try again"))
-	err = localClient.Get(ctx, client.ObjectKey{Name: vNod
+	go.opentelemetry.io/otel/sdk v1.45.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8c7471de` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `af39310d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

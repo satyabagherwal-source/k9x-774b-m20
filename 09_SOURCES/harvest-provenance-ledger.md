@@ -18910,3 +18910,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-autotrust-jev-35b` | `https://huggingface.co/autotrust/JEV-35B` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-14T11:20:43.124Z |
 | `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `1650d94a` | Multi-dimensional audit evidence | 2026-12-14T11:20:44.740Z |
 | `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `e05a87be` | Multi-dimensional audit evidence | 2026-12-14T11:20:57.466Z |
+| `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-14T11:32:58.110Z |
+| `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `9ed782a8` | Multi-dimensional audit evidence | 2026-12-14T11:33:00.088Z |
+| `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `af39310d` | Multi-dimensional audit evidence | 2026-12-14T11:33:07.985Z |

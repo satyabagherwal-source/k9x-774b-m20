@@ -1365,8 +1365,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
     "sourceVersion": "hf-openbmb-minicpm-v-4.7-35b-a3b",
     "license": "Open-Source",
-    "contentHash": "0891f5e25366eca0b17d244805f47f59333b48fe91eab2e69fcc6e8cfd3cb598",
-    "lastHarvestedAt": "2026-12-12T15:31:48.373Z",
+    "contentHash": "c0f74bd15677368ef1ef0e496c4ac8dd67d1c7b42ad288c35569b4240cbe4903",
+    "lastHarvestedAt": "2026-12-14T11:32:58.110Z",
     "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b"
   },
   "hf-openbmb-minicpm-v-4.7-1b": {
@@ -7333,10 +7333,10 @@
     "repository": "loft-sh/vcluster",
     "platform": "github",
     "sourceUrl": "https://github.com/loft-sh/vcluster",
-    "sourceVersion": "8c7471de",
+    "sourceVersion": "af39310d",
     "license": "Apache-2.0",
-    "contentHash": "6f0690089d3bdb3442eb04ab348176e5d709a30a5d4634e18bce5b58044b0c8e",
-    "lastHarvestedAt": "2026-12-12T15:17:28.325Z",
+    "contentHash": "4d95a88e8f0a717b169b4ad4d95f3175b81fc21b7dbe815c0344df42a9ae492d",
+    "lastHarvestedAt": "2026-12-14T11:33:07.985Z",
     "learningId": "learn-github-loft-sh-vcluster"
   },
   "arkivanov-decompose": {
@@ -7743,10 +7743,10 @@
     "repository": "pola-rs/polars",
     "platform": "github",
     "sourceUrl": "https://github.com/pola-rs/polars",
-    "sourceVersion": "7622d31a",
+    "sourceVersion": "9ed782a8",
     "license": "MIT",
-    "contentHash": "bb6e4f0eaa2802b46960d5b486e346f6385471a937f4e45fb50332652209e669",
-    "lastHarvestedAt": "2026-12-12T16:31:17.242Z",
+    "contentHash": "1defcd98a3205754e9632d16eb45da70371cbe4e7899b805cb054371a8e904ce",
+    "lastHarvestedAt": "2026-12-14T11:33:00.088Z",
     "learningId": "learn-github-pola-rs-polars"
   },
   "mrkai77-loop": {

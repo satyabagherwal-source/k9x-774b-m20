@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T11:21:04.988Z",
+  "last_updated": "2026-12-14T11:33:16.222Z",
   "total_verified_learnings": 9314,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35477,
+  "total_items": 35482,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -226789,8 +226789,8 @@
       "slug": "loft-sh-vcluster",
       "platform": "github",
       "source_url": "https://github.com/loft-sh/vcluster",
-      "source_version": "8c7471de",
-      "content_hash": "6f0690089d3bdb3442eb04ab348176e5d709a30a5d4634e18bce5b58044b0c8e",
+      "source_version": "af39310d",
+      "content_hash": "4d95a88e8f0a717b169b4ad4d95f3175b81fc21b7dbe815c0344df42a9ae492d",
       "dossier_path": "07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
       "promoted_rules": [
@@ -226878,6 +226878,11 @@
           "number": 13710,
           "title": "node authorization uses URL name",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13981,
+          "title": "update module go.opentelemetry.io/otel/sdk to v1.47.0 [security]",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226885,7 +226890,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T15:17:27.963Z",
+      "verified_at": "2026-12-14T11:33:07.627Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226927,10 +226932,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "repository": "loft-sh/vcluster",
-      "source_version": "8c7471de",
-      "content_hash": "bd3f96a5700922accbf21e88247e7cda6a7506415ac429c637178c40f058796d",
+      "source_version": "af39310d",
+      "content_hash": "8e0f446cd63da6beddafa1a00be6bf1818030fc8ab695d62785c0fa2a311edce",
       "domain_letter": "L",
-      "persisted_at": "2026-12-12T15:17:28.985Z"
+      "persisted_at": "2026-12-14T11:33:08.624Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster",
@@ -226939,10 +226944,10 @@
       "relative_path": "08_VERIFICATION/loft-sh-vcluster-verification-protocol-empirical-defect-shield-for-loft-sh-vclus.md",
       "title": "Verification Protocol: Empirical Defect Shield for loft-sh/vcluster",
       "repository": "loft-sh/vcluster",
-      "source_version": "8c7471de",
-      "content_hash": "4cd538b80644672c97e9e626dd24f397f69f76747e2c0a5dd7ecc58755b17f4a",
+      "source_version": "af39310d",
+      "content_hash": "aa09ed2accd9dc85c72f7f469b270c55ae7d8a18dd870b4a70fe046d580c9743",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T15:17:29.593Z"
+      "persisted_at": "2026-12-14T11:33:09.160Z"
     },
     "learn-github-neuron-core-neuron-ai": {
       "learning_id": "learn-github-neuron-core-neuron-ai",
@@ -227104,9 +227109,9 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f3224f8f0d54a3687db18307bf0766281d15faa94063bd25366e8da43698451",
+      "content_hash": "fb5720b1e02d4c48773d8bc0dbf7d036250bc72c9cf9480d8ad09c7670cff1b2",
       "domain_letter": "L",
-      "persisted_at": "2026-12-12T15:17:41.062Z"
+      "persisted_at": "2026-12-14T11:33:15.701Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster-learnings",
@@ -227116,9 +227121,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for loft-sh-vcluster-learnings",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "6fc8da97745df93debe0283c145f8539a241292855c83ad50075cde3db07b951",
+      "content_hash": "1b5dc3f29fbd8c83be9bcf1d1373bd41dfe23ebb1a2de0d17e40a80937ce12cf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T15:17:41.552Z"
+      "persisted_at": "2026-12-14T11:33:16.222Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -243824,8 +243829,8 @@
       "slug": "pola-rs-polars",
       "platform": "github",
       "source_url": "https://github.com/pola-rs/polars",
-      "source_version": "7622d31a",
-      "content_hash": "bb6e4f0eaa2802b46960d5b486e346f6385471a937f4e45fb50332652209e669",
+      "source_version": "9ed782a8",
+      "content_hash": "1defcd98a3205754e9632d16eb45da70371cbe4e7899b805cb054371a8e904ce",
       "dossier_path": "07_PROJECT_LEARNING/pola-rs-polars-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pola-rs-polars-learnings.md",
       "promoted_rules": [
@@ -243923,6 +243928,11 @@
           "number": 13723,
           "title": "Don't panic in streaming `top_k` when its input finishes before a computed `k`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13980,
+          "title": "Raise instead of panicking on writes to `hf://` paths",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243930,7 +243940,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T16:31:16.916Z",
+      "verified_at": "2026-12-14T11:32:59.719Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243972,10 +243982,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-architecture-intelligence-pola-rs-polars-core-invariants.md",
       "title": "Architecture Intelligence: pola-rs/polars Core Invariants",
       "repository": "pola-rs/polars",
-      "source_version": "7622d31a",
-      "content_hash": "ca01b9afd55f5455f170b861083669d61b18c31e66931ad24906842c593b1d89",
+      "source_version": "9ed782a8",
+      "content_hash": "423d69dad5049358ca00081145c94ea0e3a5442a7451141ca720a54f18e83e8e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T16:31:17.852Z"
+      "persisted_at": "2026-12-14T11:33:00.738Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pola-rs-polars": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pola-rs-polars",
@@ -243984,10 +243994,10 @@
       "relative_path": "08_VERIFICATION/pola-rs-polars-verification-protocol-empirical-defect-shield-for-pola-rs-polars.md",
       "title": "Verification Protocol: Empirical Defect Shield for pola-rs/polars",
       "repository": "pola-rs/polars",
-      "source_version": "7622d31a",
-      "content_hash": "3e11f29e48ab9fb7d860a1f19efcd45ddf46fe227a7316b3d8197a86837d0cee",
+      "source_version": "9ed782a8",
+      "content_hash": "f9ae68dff5d5c475c6a875ce89938af488e0daa4af5a1e4694ba6dd6d778191f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T16:31:18.127Z"
+      "persisted_at": "2026-12-14T11:33:01.078Z"
     },
     "learn-github-yugabyte-yugabyte-db": {
       "learning_id": "learn-github-yugabyte-yugabyte-db",
@@ -244207,9 +244217,9 @@
       "title": "Architecture Intelligence: pola-rs-polars-learnings Core Invariants",
       "repository": "pola-rs-polars-learnings",
       "source_version": "HEAD",
-      "content_hash": "77f9e90374cc4807228622f30b771955776363ece0f16285b06602b6b08c34ac",
+      "content_hash": "94ed77d33705fb2ba5040e6bab92f918c3ce94c116c9bdce579018c1fed958ae",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T16:31:35.745Z"
+      "persisted_at": "2026-12-14T11:33:13.136Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pola-rs-polars-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pola-rs-polars-learnings",
@@ -244219,9 +244229,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pola-rs-polars-learnings",
       "repository": "pola-rs-polars-learnings",
       "source_version": "HEAD",
-      "content_hash": "8df440ff0d09864bdf5d3713675bb957c7732bf561e8f7c61d14d8dcd11e2c60",
+      "content_hash": "9bcbfe590680e2f493eaa55c411cafc8cc08064a10b844fd0db08883d1cdde01",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T16:31:36.021Z"
+      "persisted_at": "2026-12-14T11:33:13.413Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-canberkkkkkk-ema-lightning-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-canberkkkkkk-ema-lightning-learnings-core-inv",
@@ -251968,7 +251978,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
       "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b",
-      "content_hash": "0891f5e25366eca0b17d244805f47f59333b48fe91eab2e69fcc6e8cfd3cb598",
+      "content_hash": "c0f74bd15677368ef1ef0e496c4ac8dd67d1c7b42ad288c35569b4240cbe4903",
       "dossier_path": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-learnings.md",
       "promoted_rules": [],
@@ -251977,7 +251987,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T15:31:47.928Z",
+      "verified_at": "2026-12-14T11:32:57.756Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251994,9 +252004,9 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-35B-A3B Core Invariants",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B",
       "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b",
-      "content_hash": "204b19f10b031a80ece1ea70234c99f11569a8f8fefd619a848d1f7d3286f2c3",
+      "content_hash": "22449e964f9c69664639bc23e3d5a7199026d8f8d35f77779eb51f9f8a58bead",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T15:31:48.830Z"
+      "persisted_at": "2026-12-14T11:32:58.445Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-35b-a3b-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-35b-a3b-learnings-core-",
@@ -252006,9 +252016,9 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-35b-a3b-learnings Core Invariants",
       "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-learnings",
       "source_version": "HEAD",
-      "content_hash": "13da910a05fffa4a3c412c8b5155a1f530b2c9f028f87267ebbcb5f5fe646328",
+      "content_hash": "de52b15363a61821ebc10417423fcfb63b344458a2d56eaecf6f64df1ca1cce5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T15:32:11.427Z"
+      "persisted_at": "2026-12-14T11:33:14.038Z"
     },
     "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-learnings-core-invariants",
@@ -382091,10 +382101,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/loft-sh-vcluster-agent-contract-loft-sh-vcluster-autonomous-specialist-persona.md",
       "title": "Agent Contract: loft-sh/vcluster Autonomous Specialist Persona",
       "repository": "loft-sh/vcluster",
-      "source_version": "8c7471de",
-      "content_hash": "6547ff8de91c89a498c5269d91d2c7f1395ef49fcd3d0fb7aa44aeed674949b3",
+      "source_version": "af39310d",
+      "content_hash": "ebed9060d3ccdb34a40e68889bb2416d1248b24c6f61f7ed507e0cb45e42f8af",
       "domain_letter": "L",
-      "persisted_at": "2026-12-12T15:17:29.277Z"
+      "persisted_at": "2026-12-14T11:33:08.910Z"
     },
     "rule-10972": {
       "learning_id": "rule-10972",
@@ -382142,9 +382152,9 @@
       "title": "Agent Contract: loft-sh-vcluster-learnings Autonomous Specialist Persona",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "da1c34f7b8fb6cd56b575d3cfa53ff776fa5e5f32ea9a0f8e81aa976ff4fd8bf",
+      "content_hash": "b31d39deceb9001e070175483acd2e50aab67bc534b098bea92945f623311c1c",
       "domain_letter": "L",
-      "persisted_at": "2026-12-12T15:17:41.327Z"
+      "persisted_at": "2026-12-14T11:33:15.984Z"
     },
     "rule-10973": {
       "learning_id": "rule-10973",
@@ -495945,6 +495955,70 @@
       "content_hash": "af6808bdfaed114f316eba54a1b474d4130c1571c4527786edacd221398366ea",
       "domain_letter": "H",
       "persisted_at": "2026-12-14T11:21:04.424Z"
+    },
+    "rule-13980": {
+      "learning_id": "rule-13980",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13980,
+      "title": "Raise instead of panicking on writes to `hf://` paths",
+      "source_url": "https://github.com/pola-rs/polars",
+      "source_version": "9ed782a8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T11:32:59.719Z"
+    },
+    "candidate_directive-raise-instead-of-panicking-on-writes-to-hf-paths": {
+      "item_id": "candidate_directive-raise-instead-of-panicking-on-writes-to-hf-paths",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1UKO-raise-instead-of-panicking-on-writes-to-hf-paths.md",
+      "title": "Raise instead of panicking on writes to `hf://` paths",
+      "repository": "pola-rs-polars-learnings",
+      "source_version": "HEAD",
+      "content_hash": "11b9b2136ac4b4e7553f16f58ebdeeb1f132d358946c70b185c76116402b1891",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T11:33:12.841Z"
+    },
+    "rule-13981": {
+      "learning_id": "rule-13981",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13981,
+      "title": "update module go.opentelemetry.io/otel/sdk to v1.47.0 [security]",
+      "source_url": "https://github.com/loft-sh/vcluster",
+      "source_version": "af39310d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T11:33:07.627Z"
+    },
+    "candidate_directive-update-module-go-opentelemetry-io-otel-sdk-to-v1-47-0-security": {
+      "item_id": "candidate_directive-update-module-go-opentelemetry-io-otel-sdk-to-v1-47-0-security",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1R31-update-module-go-opentelemetry-io-otel-sdk-to-v1-47-0-security.md",
+      "title": "update module go.opentelemetry.io/otel/sdk to v1.47.0 [security]",
+      "repository": "loft-sh/vcluster",
+      "source_version": "af39310d",
+      "content_hash": "573585aa52ae995ca2dc784f25868ac066109e8d4efcfaaec6aad26eda5d3921",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-14T11:33:08.319Z"
+    },
+    "candidate_directive-deps-update-module-go-opentelemetry-io-otel-sdk-to-v1-47-0-security": {
+      "item_id": "candidate_directive-deps-update-module-go-opentelemetry-io-otel-sdk-to-v1-47-0-security",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1WJ1-deps-update-module-go-opentelemetry-io-otel-sdk-to-v1-47-0-security.md",
+      "title": "deps): update module go.opentelemetry.io/otel/sdk to v1.47.0 [security]",
+      "repository": "loft-sh-vcluster-learnings",
+      "source_version": "HEAD",
+      "content_hash": "95ecf64044773541c83989cde3f7aa3a0f77cb390eb4862d2b0216b58d1e567a",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-14T11:33:15.374Z"
     }
   },
   "ai-builder-brain": {
