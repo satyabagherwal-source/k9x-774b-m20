@@ -105,8 +105,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/GEV-26B-Decide",
     "sourceVersion": "hf-autotrust-gev-26b-decide",
     "license": "Open-Source",
-    "contentHash": "1e73ee6c88b00f1ed03c07eb69194e5d69b533d8fdd95366cd51ff9102478a2a",
-    "lastHarvestedAt": "2026-12-12T10:15:10.150Z",
+    "contentHash": "50da0d8be0aa2fd380c7f415ccd863590514e0499ddb3f8223454b8d758ae781",
+    "lastHarvestedAt": "2026-12-14T05:40:29.021Z",
     "learningId": "learn-huggingface-autotrust-gev-26b-decide"
   },
   "hf-convaiinnovations-laya": {
@@ -6263,10 +6263,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/limbo",
-    "sourceVersion": "66a4f01b",
+    "sourceVersion": "9b33dd79",
     "license": "MIT",
-    "contentHash": "c784f9e964a068e6f4b96a7ff63962c7750ac1d45902cf46a7fc2a8c217ad7f2",
-    "lastHarvestedAt": "2026-12-12T10:10:26.440Z",
+    "contentHash": "c311e0ccb367708238b152dab1727202896e72ea7b4caa425356d691461b92c7",
+    "lastHarvestedAt": "2026-12-14T05:40:44.519Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "carbon-design-system-carbon": {
@@ -11443,10 +11443,10 @@
     "repository": "fabio-rovai/open-ontologies",
     "platform": "github",
     "sourceUrl": "https://github.com/fabio-rovai/open-ontologies",
-    "sourceVersion": "fefed342",
+    "sourceVersion": "c5add7ed",
     "license": "MIT",
-    "contentHash": "558b935eb740863a65d746329dcefcebaee0d2d838510e806051b2fb91617b86",
-    "lastHarvestedAt": "2026-12-07T15:02:00.874Z",
+    "contentHash": "153cf7a29e64d4357a3cb397cd0368bef4ef72e6dc464b12c05d649b1f3ef1f7",
+    "lastHarvestedAt": "2026-12-14T05:40:37.947Z",
     "learningId": "learn-github-fabio-rovai-open-ontologies"
   },
   "hf-liquidai-lfm3-vl-2b": {
@@ -14828,5 +14828,15 @@
     "contentHash": "562c3ede1ccc7d3bdb0a9e2e9c2ab3a82e81b7eac259439dfb417bcaf718f25a",
     "lastHarvestedAt": "2026-12-13T21:07:48.826Z",
     "learningId": "learn-huggingface-cloudflare-clef-2"
+  },
+  "kaijuengine-kaiju": {
+    "repository": "KaijuEngine/kaiju",
+    "platform": "github",
+    "sourceUrl": "https://github.com/KaijuEngine/kaiju",
+    "sourceVersion": "413478cd",
+    "license": "NOASSERTION",
+    "contentHash": "6163814456e8b58a756efbb1ff3f12c2cf64933d0370395a86e3e943320e2e85",
+    "lastHarvestedAt": "2026-12-14T05:40:27.117Z",
+    "learningId": "learn-github-kaijuengine-kaiju"
   }
 }

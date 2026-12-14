@@ -24127,5 +24127,20 @@
     "downloads": 853,
     "qualityScore": 2873,
     "discoveredAt": "2026-12-13T21:05:34.179Z"
+  },
+  {
+    "name": "kaiju",
+    "fullName": "KaijuEngine/kaiju",
+    "url": "https://github.com/KaijuEngine/kaiju",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Open source 2D and 3D game engine built with Go and Vulkan. Visual tools for artists, AI-assisted game development, built-in MCP server and Lua automation.",
+    "stars": 4769,
+    "forks": 216,
+    "openIssues": 62,
+    "language": "Go",
+    "qualityScore": 2823,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-14T05:36:47.085Z"
   }
 ]

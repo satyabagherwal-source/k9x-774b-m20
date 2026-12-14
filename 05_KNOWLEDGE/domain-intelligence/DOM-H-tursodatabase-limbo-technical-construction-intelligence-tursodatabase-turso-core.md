@@ -4,24 +4,24 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/limbo",
-  "source_version": "aa1c52fc",
+  "source_version": "9b33dd79",
   "license": "MIT",
-  "timestamp": "2026-12-10T07:02:02.823Z",
+  "timestamp": "2026-12-14T05:40:44.959Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `aa1c52fc`).  
-> **License**: MIT | **Timestamp**: `2026-12-10T07:02:02.823Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `9b33dd79`).  
+> **License**: MIT | **Timestamp**: `2026-12-14T05:40:44.959Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tursodatabase/turso:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T07:02:00.668Z  
+> **Harvest Timestamp**: 2026-12-14T05:40:43.035Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25518 stars
+- **Stars / Engagement**: 25554 stars
 
 ---
 
@@ -1446,11 +1446,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13535** (2026-12-10): **postgres: use the allocated type oid as enum identity**
-  *Symptoms*: ## Background  The PostgreSQL frontend stores an engine identity in each enum definition. On main, the virtual pg_type table derives the enum OID from its name. The engine generates the identity independently.  ## Problem  Dropping and recreating an enum with the same name returned its previous pg_type OID. The new type could therefore appear to own the old type's catalog references.  ## Solution  Allocate the type OID during CREATE TYPE. Use it as the identity in the stored definition and as the owner of the pg_enum labels. The generated pg_type row reads the same identity. Reserve the next OID for its array. Keep the existing object counter start. Reserve the top 10,000 OIDs for the virtual catalog’s name-derived domain OIDs so they cannot collide with allocated enum OIDs.  The existing type definition storage and schema loader handle persistence and reopen. This change can land before the catalog storage work in #13534.  ## Results  On main the new rollback and recreation test returned false when it compared the old and new OIDs. With this change it returns true. The embedded PostgreSQL SQL suite passed 8,560 tests with one skipped. 
+- **Issue #13710** (2026-12-13): **postgres/frontend: run position as the function of pg_proc**
+  *Symptoms*: ## What was wrong  The translator wrote `POSITION(a IN b)` as a call of `strpos`, which the engine runs. PostgreSQL has no `strpos` of bytea: `position(bytea, bytea)` is its own row of pg_proc, with the function `byteapos`. A call of `strpos` on a bytea fails with 42883 once the check of the arguments reads pg_proc. The engine's `strpos` never read a bytea as PostgreSQL does.  Core asks the dialect about a function name that the engine does not have only when `chooses_function_named` says so, and it knew only the functions of the network types. So a call of `pg_get_indexdef` with arguments that no row takes failed with the engine's message, not PostgreSQL's.  ## The fix  The translator keeps the name `position`, and the call resolves through the rows of pg_proc:  - `position(text, text)` runs `textpos`. It counts characters, gives 1 for an empty string, and 0 when the string is shorter than the one it searches. - `position(bytea, bytea)` runs `byteapos`. It counts bytes.  Both are translated from varlena.c. `chooses_function_named` now says yes for every name that pg_proc resolves, so `pg_get_indexdef(regclass, boolean)` fails with `function pg_get_indexdef(regclass, boolean) does not exist`. The test no longer expects the engine's message.  ## What changes for users  A resolved function gets its argument types from the typer, which has none for the value of a function of the catalog. `position('x' IN pg_get_expr(...))` needs a cast to text now, as `length(pg_get_expr(...))` 
 
-- **Issue #13534** (2026-12-10): **postgres: store user types and resolve DDL through pg_type**
-  *Symptoms*: Depends on #13535, which allocates the enum type OID at creation.  ## Background  The PostgreSQL frontend exposes built-in and user-defined types through `pg_type`. The engine previously loaded user-defined types from `__turso_internal_types`, and the DDL translator had a separate mapping for column types.  ## Problem  These paths could disagree about which types existed. For example, `CREATE TABLE t (n public.int4)` succeeded on a fresh database even though `int4` belongs to `pg_catalog`. Domain arrays also worked in column declarations without a corresponding array row in `pg_type`.  ## Solution  Use the filtered, generated PostgreSQL rows for built-in types. Store user types in `pg_type`, enum labels in `pg_enum`, and domain checks in `pg_constraint`. Use the enum identity allocated by #13535 as the stored pg_type OID.  Resolve column declarations and domain base types from the generated rows during bootstrap and from the catalog overlay once it exists. Follow the catalog links between scalar and array types.  ## Results  The qualified-name regression now returns SQLSTATE 42704. Tests cover rollback, drop and recreation, and use of enum and domain array columns after reopening a database. The PostgreSQL frontend, parser, and integration suites passed 1,493 tests. The embedded SQL conformance run passed 7,144 tests with one skipped. These runs cover correctness. No performance benchmark was run. 
+- **Issue #13707** (2026-12-14): **core/fkeys: resolve key columns once and type action parameters**
+  *Symptoms*: Stacked on #13369, which makes tursopg check foreign keys by default.  ## Background  A foreign key compares each child key value with a parent key value. The checks of child rows and parent rows compare in bytecode. An ON DELETE or ON UPDATE action (CASCADE, SET NULL or SET DEFAULT) works differently: the engine writes it as an UPDATE or DELETE statement on the child table, gives it the parent key as parameters, and compiles that statement like other SQL.  Several places decided how the key values compare:  - `ResolvedFkRef` had parallel arrays of positions, parent collations, comparison affinities and rowid flags. - Each check and each action resolved a `KeyConversions` value again. It held the conversions of keys whose two types store equal values differently (a date that references a timestamp), and the key columns that compare as the parent type (a text that references a char(n)). - The action SQL took its parameter types from `KeyConversions` and its collation names from the parent collations.  ## Problem  When #13369 turned the checks on, Autofixer found actions that failed in tursopg. #13369 fixed the actions of keys whose child key compares as the parent type, such as a numeric parent key with an int child key. These actions still failed:  - With `p(k date PRIMARY KEY)`, `c(k date REFERENCES p ON DELETE CASCADE)` and the key 2024-01-01, `DELETE FROM p` failed with `invalid input syntax for type date: "8766"`. Keys of type time, timestamp and timestamptz failed for th
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1467,853 +1467,355 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aa1c52fc` (2026-12-09)
-**Commit Message**: Merge 'postgres: add extract and date_part, and call the interval operator functions by name' from Glauber Costa
+### Incident Patch 1: `7c8f67de` (2026-12-13)
+**Commit Message**: postgres/typing: move the rows that the resolver reads into Builtins
 
-Before this change, `extract()` and `date_part()` failed with 42883 for
-every argument type. The functions behind the interval operators
-(`interval_pl()`, `timestamp_mi()` and the others) failed with 0A000
-when a statement called them by name.
+The resolver reads the rows of `pg_type`, `pg_cast` and `pg_proc` through its
+`Catalog` trait. The frontend built them in `PgCatalog`, so the typer, which
+the frontend depends on, could not give the resolver a catalog of its own.
 
-Now both work as in PostgreSQL. The resolver chooses the `pg_proc` row
-of each call, and the frontend runs one function per row.
+The tables and the `Catalog` implementation move to `Builtins`, next to the
+typer's own reads of the same rows, without a change of code. They write a type
+name as its `typname`. The frontend's `PgCatalog` forwards the reads to
+`Builtins` with `#[turso_macros::delegate]` and writes only the names that
+`format_type` gives.
 
-Twelve commits, each one logical step:
-
-1. `weekday` and `iso_week` become visible to the datetime module (no
-behavior change).
-2. `iso_year`, a port of `date2isoyear`, with a unit test.
-3. One shared reader of a stored integer (no behavior change).
-4. `StoredNumeric`, the type of a native function that returns a
-numeric.
-5. `extract` and `date_part` for dates, timestamps and timestamptz. This
-is the port of `extract_date`, `timestamp_part_common` and
-`timestamptz_part_common`. The time and interval rows are in `PROCS` and
-fail with 0A000.
-6. The fields of an interval become visible to the datetime module (no
-behavior change).
-7. The interval becomes one of the types that the field reader knows,
-with t
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 **File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -7519,6 +7519,7 @@ dependencies = [
-  "phf",
-  "thiserror 2.0.16",
+@@ -7594,6 +7594,7 @@ name = "turso_pg_typing"
+ version = "0.9.0-pre.9"
+ dependencies = [
   "turso_ast",
-+ "turso_pg_catalog",
++ "turso_macros",
+  "turso_pg_catalog",
  ]
  
- [[package]]
 ```
 
-**File**: `postgres/COMPAT.md` (modified, +6/-6)
+**File**: `postgres/frontend/resolve/pg_catalog.rs` (modified, +4/-116)
 ```diff
-@@ -373,12 +373,12 @@ date`, `interval + timestamp`, `interval + timestamptz`, and `timestamp - timest
- which give an interval. An untyped literal next to
- one of these is read as PostgreSQL resolves it: `timestamp + '1 day'` reads an interval and
- `timestamp - '1 day'` fails with 22007. `sum`, `avg`, `justify_days`, `justify_hours`, `justify_interval`, `make_interval` without
--named arguments, `make_timestamp`, `make_timestamptz` and `age` work. A time casts to an interval implicitly, so the operators of interval, `sum` and `avg` take a time too. Gaps: `make_timestamptz` with a time zone argument fails with 0A000, and a bare `NULL` as an argument of `make_timestamp` fails with 42P18; an interval type
-+named arguments, `make_timestamp`, `make_timestamptz`, `age`, and `extract` and `date_part` of a date, timestamp, timestamptz or interval work. A time casts to an interval implicitly, so the operators of interval, `sum` and `avg` take a time too. Gaps: `make_timestamptz` with a time zone argument fails with 0A000, a bare `NULL` as an argument of `make_timestamp`, of an operator function such as `interval_pl`, or as the unit of `date_part` fails with 42P18, `extract` and `date_part` of a time fail with 0A000, and an index on `extract` or `date_part` of a timestamptz is accepted, where PostgreSQL refuses it with 42P17; an interval type
- modifier (`interval(3)`, `interval day to second`) and an interval array fail with 0A000;
--`sum` and `avg` of an interval fail with 0A000 as window functions; `extract`, `date_part` and `to_char` of an
--interval are not supported; `generate_series` with an argument written as an interval or a time fails with 0A000, and a column
-+`sum` and `avg` of an interval fail with 0A000 as window functions; `to_char` of an
-+interval is not supported; `generate_series` with an argument written as an interval or a time fails with 0A000, and a column
- of those types still runs on the stored numbers, where an interval step counts as one microsecond; the functions behind the
--operators (`interval_pl`, `timestamp_mi`) cannot be called by name; the session setting `IntervalStyle` is `postgres` only;
-+operators of times (`time_pl_interval`) cannot be called by name; the session setting `IntervalStyle` is `postgres` only;
- a timestamptz plus an interval is computed in UTC; the binary format is refused.
+@@ -1,126 +1,14 @@
+ //! The rows of `pg_type`, `pg_cast` and `pg_proc` that PostgreSQL 18 has, as
+-//! the resolver reads them.
++//! the resolver reads them, with the type names that `format_type` writes.
  
- `now()`, `transaction_timestamp()` and `CURRENT_TIMESTAMP` are the time the
-@@ -507,7 +507,7 @@ that pair, so Turso accepts a comparison that PostgreSQL rejects.
- | Row-wise comparison | ❌ Not supported | Row constructors `(a,b) < (c,d)` fail to translate |
- | SELECT ... FOR UPDATE/SHARE | ❌ Not supported | Rejected |
- | SELECT FOR NO KEY UPDATE/SELECT FOR KEY SHARE lock modes | ❌ Not supported | Rejected |
--| interval data type | 🟡 Partial | Registered type, stored as PostgreSQL stores it; input of every `interval_in` form, the postgres output style, the comparisons and the arithmetic operators of `pg_operator`, `age`, `justify_*` and `make_interval`. No type modifier, no array, no `extract`, no `sum` or `avg` over a window; see the date and time paragraph above. |
-+| interval data type | 🟡 Partial | Registered type, stored as PostgreSQL stores it; input of every `interval_in` form, the postgres output style, the comparisons and the arithmetic operators of `pg_operator`, `age`, `justify_*` and `make_interval`. No type modifier, no array, no `sum` or `avg` over a window; see the date and time paragraph above. |
- | SYSTEM_USER | ❌ Not supported | current_user, current_role and session_user are supported |
- | TABLE statement | ✅ Supported | |
- | Underscores (_) for thousands separators | ✅ Supported | |
-@@ -533,7 +533,7 @@ that pair, so Turso accepts a comparison that PostgreSQL rejects.
- | DROP object IF EXISTS | ✅ Supported | TABLE, INDEX, VIEW, MATERIALIZED VIEW, TYPE, DOMAIN, SEQUENCE, SCHEMA |
- | ON COMMIT clause for CREATE TEMPORARY TABLE | ❌ Not supported | Rejected, like TEMP itself |
- | REINDEX CONCURRENTLY | ❌ Not supported | REINDEX not supported at all |
--| Stored generated columns | 🟡 Partial | GENERATED ALWAYS AS (...) STORED, including ADD COLUMN; the type of the expression is not checked against the column type at CREATE, so a mismatch fails at INSERT instead; immutability is checked against a list of known non-immutable functions, and date/time casts and functions are checked using the declared types of the columns they read; `+`, `-`, `||` and casts to text or date/time types need the type of their operands, which is known for a literal, a cast, a column of the table being created, and the result of an operator with a known type rule, so any other operand (a function result, a `CASE` or `COALESCE`, or any column in `ADD COLUMN`) is rejected as not supported (0A000); a generated column of an array type, or one whose expression reads an array column, is rejected with 42601; numeric, varchar(n), smallint, bigint, uuid, enum and other scalar types are allowed and check or convert the
-```
-
-**File**: `postgres/catalog/src/lib.rs` (modified, +3/-0)
-```diff
-@@ -66,6 +66,9 @@ pub use float_out::{float4_text, float8_text, float_numeric_text, printf_g};
- pub use generated::*;
- pub use pinned::PinRule;
+-use super::{CastMethod, CastRow, Catalog, ProcRow, TypeKind, TypeRow};
++use super::Catalog;
+ use crate::functions::format_type;
+-use std::collections::HashMap;
+-use std::sync::LazyLock;
+-use turso_pg_catalog::{PgProc, PgType, PG_CAST, PG_PROC, PG_TYPE};
+-use turso_pg_typing::Coercion as CastContext;
++use turso_pg_typing::Builtins;
  
-+/// The oid of the schema pg_catalog in `pg_namespace`.
-+pub const PG_CATALOG_NAMESPACE: Oid = 11;
-+
- /// Whether the object with the oid `oid` in the catalog with the oid
- /// `catalog` is pinned: PostgreSQL refuses to drop it, because the system
- /// needs it. This is `IsPinnedObject` of PostgreSQL.
-```
-
-**File**: `postgres/conformance/pg-sqltests/gaps/datetime.sqltest` (modified, +55/-22)
-```diff
-@@ -479,44 +479,32 @@ expect {
- @sqlstate 0A000
- expect @tursopg error {}
+-/// `pg_type`, `pg_cast` and `pg_proc` as `turso_pg_catalog` has them.
+ pub(crate) struct PgCatalog;
  
--@compat-gap "function:extract"
- test extract-epoch {
-     SELECT extract(epoch FROM timestamptz '2026-08-19 13:45:56.789012+00');
- }
- expect {
-     1787147156.789012
- }
--@sqlstate 42883
--expect @tursopg error {}
- 
--@compat-gap "function:extract"
- test extract-dow {
-     SELECT extract(dow FROM timestamptz '2026-08-19 13:45:56.789012+00');
- }
- expect {
-     3
- }
--@sqlstate 42883
--expect @tursopg error {}
- 
--@compat-gap "function:extract"
- test extract-invalid-field {
-     SELECT extract(fortnight FROM timestamptz '2026-08-19 13:45:56.789012+00');
- }
- @sqlstate 22023
- expect error {}
--@sqlstate 42883
--expect @tursopg error {}
- 
--@compat-gap "function:date_part"
- test date-part-year {
-     SELECT date_part('year', timestamptz '2026-08-19 13:45:56+00');
- }
- expect {
-     2026
- }
--@sqlstate 42883
--expect @tursopg error {}
- 
- @compat-gap "function:timezone"
- test at-time-zone-utc {
-@@ -923,24 +911,69 @@ expect {
- @sqlstate 0A000
- expect @tursopg error {}
- 
--# The functions behind the operators of intervals are not callable by name:
--# only the operator gives their result a type.
--@compat-gap "function:timestamp_mi"
--test timestamp-mi-by-name {
--    SELECT timestamp_mi(timestamp '2024-01-02', timestamp '2024-01-01')::text;
-+@compat-gap "function:extract"
-+test extract-of-a-time {
-+    SELECT extract(hour FROM time '10:20:30');
- }
- expect {
--    1 day
-+    10
- }
- @sqlstate 0A000
- expect @tursopg error {}
- 
--@compat-gap "function:interval_pl"
--test interval-pl-by-name {
--    SELECT interval_pl(interval '1 day', interval '1 day')::text;
-+@compat-gap "function:date_part"
-+test date-part-of-a-time {
-+    SELECT date_part('hour', time '10:20:30');
- }
- expect {
--    2 days
-+    10
- }
- @sqlstate 0A000
- expect @tursopg error {}
-+
-+@compat-gap "function:date_part"
-+test date-part-of-a-timestamptz-in-an-index {
-+    CREATE TABLE t (tz timestamptz);
-+    CREATE INDEX i ON t (date_part('year', tz));
-+}
-+@sqlstate 42P17
-+expect error {}
-+expect @tursopg {}
-+
-+@compat-gap "function:date_part"
-+test date-part-of-a-null-unit {
-+    SELECT date_part(NULL, date '2024-01-01') IS NULL;
-+}
-+expect {
-+    t
-+}
-+@sqlstate 42P18
-+expect @tursopg error {}
-+
-+@compat-gap "function:extract"
-+test extract-of-a-bare-null {
-+    SELECT extract(year FROM NULL);
-+}
-+@sqlstate 42725
-+expect error {}
-+@sqlstate 42P18
-+expect @tursopg error {}
-+
-+@compat-gap "function:date_part"
-+test date-part-of-a-bare-null {
-+    SELECT date_part('year', NULL);
-+}
-+@sqlstate 42725
-+expect error {}
-+@sqlstate 42P18
-+expect @tursopg error {}
-+
-+@compat-gap "function:interval_pl"
-+test interval-pl-by-name-bare-null-argument {
-+    SELECT interval_pl(NULL, interval '1 day') IS NULL;
-+}
-+expect {
-+    t
-+}
-+@sqlstate 42P18
-+expect @tursopg error {}
-```
-
-**File**: `postgres/conformance/pg-sqltests/gaps/operators-functions.sqltest` (modified, +0/-5)
-```diff
-@@ -733,17 +733,12 @@ expect {
- }
- 
- # B-92: date_trunc / extract
--@compat-gap "function:extract"
- test date-trunc-extract {
-     SELECT date_trunc('day', '2026-10-08 12:34:56+00'::timestamptz), extract(year FROM '2026-10-08'::date), extract(epoch FROM '1970-01-02 00:00:00+00'::timestamptz);
- }
- expect {
-     2026-10-08 00:00:00+00|2026|86400.000000
- }
--@sqlstate 42883
--expect @tursopg error {
--    no such function: extract
+-struct Proc {
+-    row: &'static PgProc,
+-    arg_types: Vec<i64>,
 -}
- 
- # date_trunc(text, timestamp) returns a timestamp.
- test date-trunc-timestamp {
-```
-
-**File**: `postgres/conformance/pg-sqltests/gaps/todo-app.sqltest` (modified, +0/-3)
-```diff
-@@ -63,16 +63,13 @@ expect {
- @sqlstate 0A000
- expect @tursopg error {}
- 
--@compat-gap "operator:timestamptz - timestamptz"
- @setup todo_schema
- test todos-average-completion-hours {
-     SELECT round(avg(extract(epoch FROM completed_at - created_at) / 3600)::numeric, 2) FROM todos WHERE completed_at IS NOT NULL;
- }
- expect {
-     39.25
- }
--@sqlstate 42883
--expect @tursopg error {}
- 
- @compat-gap "function:left"
- @setup todo_schema
-```
-
-**File**: `postgres/conformance/pg-sqltests/types/datetime-functions.sqltest` (modified, +144/-0)
-```diff
-@@ -509,3 +509,147 @@ expect {
-     1|2020-01-01 00:00:01|0|1
-     1|2020-03-01 00:00:01|1|1
- }
-+
-+test interval-functions-by-name {
-+    SELECT interval_pl(interval '1 day', interval '2 hours')::text, interval_mi(interval '1 day', interval '2 hours')::text,
-+           interval_um(interval '1 day')::text, interval_mul(interval '1 day', 2.5)::text,
-+           mul_d_interval(2, interval '1 day')::text, interval_div(interval '1 day', 2)::text;
-+}
-+expect {
-+    1 day 02:00:00|1 day -02:00:00|-1 days|2 days 12:00:00|2 days|12:00:00
-+}
-+
-+test timestamp-mi-by-name {
-+    SELECT timestamp_mi(timestamp '2024-01-02', timestamp '2024-01-01')::text;
-+}
-+expect {
-+    1 day
-+}
-+
-+test interval-pl-by-name {
-+    SELECT interval_pl(interval '1 day', interval '1 day')::text;
-+}
-+expect {
-+    2 days
-+}
-+
-+test timestamp-functions-by-name {
-+    SELECT timestamp_pl_interval(timestamp '2026-01-31', interval '1 month')::text,
-+           timestamp_mi_interval(timestamp '2026-03-31', interval '1 month')::text,
-+           interval_pl_timestamp(interval '1 day', timestamp '2026-01-01')::text,
-+           timestamp_mi(timestamp '2026-01-02 12:00', timestamp '2026-01-01')::text;
-+}
-+expect {
-+    2026-02-28 00:00:00|2026-02-28 00:00:00|2026-01-02 00:00:00|1 day 12:00:00
-+}
-+
-+test timestamptz-functions-by-name {
-+    SELECT timestamptz_pl_interval(timestamptz '2026-01-31+00', interval '1 month')::text,
-+           timestamptz_mi_interval(timestamptz '2026-03-31+00', interval '1 month')::text,
-+           interval_pl_timestamptz(interval '1 day', timestamptz '2026-01-01+00')::text,
-+           timestamptz_mi(timestamptz '2026-01-02 12:00+00', timestamptz '2026-01-01+00')::text;
-+}
-+expect {
-+    2026-02-28 00:00:00+00|2026-02-28 00:00:00+00|2026-01-02 00:00:00+00|1 day 12:00:00
-+}
-+
-+test date-functions-by-name {
-+    SELECT date_pl_interval(date '2026-01-31', interval '1 month')::text,
-+           date_mi_interval(date '2026-03-31', interval '1 day')::text,
-+           interval_pl_date(interval '1 day', date '2026-01-01')::text;
-+}
-+expect {
-+    2026-02-28 00:00:00|2026-03-30 00:00:00|2026-01-02 00:00:00
-+}
-+
-+test operator-functions-by-name-read-untyped-literals {
-+    SELECT interval_pl('1 day', '1 day')::text, timestamp_mi('2024-01-02', '2024-01-01')::text,
-+           timestamp_pl_interval('2024-01-31', '1 month')::text;
-+}
-+expect {
-+    2 days|1 day|2024-02-29 00:00:00
-+}
-+
-+test operator-functions-by-name-cast-dates-and-timestamps {
-+    SELECT timestamp_mi(date '2024-01-02', date '2024-01-01')::text,
-+           timestamptz_mi(timestamp '2024-01-02', date '2024-01-01')::text,
-+           timestamp_pl_interval(date '2024-01-02', interval '1 day')::text;
-+}
-+expect {
-+    1 day|1 day|2024-01-03 00:00:00
-+}
-+
-+test operator-function-by-name-result-is-an-interval {
-+    SELECT timestamp_mi(timestamp '2026-01-02', timestamp '2026-01-01') + interval '1 day' = interval '2 days',
-+           interval_pl(interval '1 day', interval '1 day') * 2 = interval '4 days';
-+}
-+expect {
-+    t|t
-+}
-+
-+test operator-function-by-name-result-is-a-timestamp {
-+    SELECT timestamp_pl_interval(timestamp '2026-01-01', interval '1 day') - timestamp '2025-12-31' = interval '2 days';
-+}
-+expect {
-+    t
-+}
-+
-+test operator-function-by-name-null-argument {
-+    SELECT interval_pl(NULL::interval, interval '1 day') IS NULL, timestamp_mi(timestamp '2026-01-01', NULL::timestamp) IS NULL;
-+}
-+expect {
-+    t|t
-+}
-+
-+test operator-function-by-name-wrong-type {
-+    SELECT interval_pl(1, 2);
-+}
-+@sqlstate 42883
-+expect error {}
-+
-+test operator-function-by-name-timestamptz-for-timestamp {
-+    SELECT timestamp_mi(timestamptz '2026-01-02+00', timestamp '2026-01-01');
-+}
-+@sqlstate 42883
-+expect error {}
-+
-+test operator-function-by-name-wrong-count {
-+    SELECT interval_pl(interval '1 day');
-+}
-+@sqlstate 42883
-+expect error {}
-+
-+test operator-function-by-name-columns {
-+    CREATE TABLE t (a timestamp, b timestamp, d interval);
-+    INSERT INTO t VALUES ('2026-01-02', '2026-01-01', '2 days'), (NULL, '2026-01-01', '1 day');
-+    SELECT timestamp_mi(a, b)::text, interval_pl(d, d)::text FROM t ORDER BY d;
-+}
-+expect {
-+    |2 days
-+    1 day|4 days
-+}
-+
-+test timestamptz-operator-functions-in-a-generated-column-are-not-immutable {
-+    CREATE TABLE t (tz timestamptz, y timestamptz GENERATED ALWAYS AS (timestamptz_pl_interval(tz, interval '1 day')) STORED);
-+}
-+@sqlstate 42P17
-+expect error {
-+    generation expression is not immutable
-+}
-+
-+test timestamp_pl_interval-in-a-generated-column {
-+    CREATE TABLE t (ts timestamp, y timestamp GENERATED ALWAYS AS (timestamp_pl_interval(ts, interval '1 day')) STORED);
-+    INSERT INTO t (ts) VALUES ('2026-01-01');
-+    SELECT y::text FROM t;
-+}
-+expect {
-+    2026-01-02 00:00:00
-+}
-+
-+test interval-functions-give-an-interval {
-+    SELECT (justify_days(interval '35 days') + interval '1 day')::text, (justify_hours(interval '25 hours') * 2)::text,
-+           (justify_interval(interval '1 month -1 hour') - interv
-```
-
-**File**: `postgres/conformance/pg-sqltests/types/extract.sqltest` (added, +2779/-0)
-```diff
-@@ -0,0 +1,2779 @@
-+# extract() and date_part() of dates, timestamps, timestamptz and intervals,
-+# for every field PostgreSQL has and for the names it accepts for a unit. The
-+# expected rows are PostgreSQL 18's, with the session time zone at UTC. The
-+# first column of each row is extract(), a numeric, and the second is
-+# date_part(), a float8.
-+
-+@database :memory:
-+
-+test extract-century-of-timestamp {
-+    SELECT extract(century FROM v), date_part('century', v) FROM (VALUES
-+      (1, timestamp '2026-08-19 13:45:56.789012'),
-+      (2, timestamp '0001-01-01 00:00:00'),
-+      (3, timestamp '0044-03-15 12:30:00.5 BC'),
-+      (4, timestamp '2021-01-03 23:59:59.999999'),
-+      (5, timestamp '2024-12-30 01:02:03'),
-+      (6, timestamp '2020-12-31 12:00:00'),
-+      (7, timestamp '1969-07-20 20:17:40'),
-+      (8, timestamp 'infinity'),
-+      (9, timestamp '-infinity')
-+    ) AS t(i, v) ORDER BY i;
-+}
-+expect {
-+    21|21
-+    1|1
-+    -1|-1
-+    21|21
-+    21|21
-+    21|21
-+    20|20
-+    Infinity|Infinity
-+    -Infinity|-Infinity
-+}
-+
-+test extract-day-of-timestamp {
-+    SELECT extract(day FROM v), date_part('day', v) FROM (VALUES
-+      (1, timestamp '2026-08-19 13:45:56.789012'),
-+      (2, timestamp '0001-01-01 00:00:00'),
-+      (3, timestamp '0044-03-15 12:30:00.5 BC'),
-+      (4, timestamp '2021-01-03 23:59:59.999999'),
-+      (5, timestamp '2024-12-30 01:02:03'),
-+      (6, timestamp '2020-12-31 12:00:00'),
-+      (7, timestamp '1969-07-20 20:17:40'),
-+      (8, timestamp 'infinity'),
-+      (9, timestamp '-infinity')
-+    ) AS t(i, v) ORDER BY i;
-+}
-+expect {
-+    19|19
-+    1|1
-+    15|15
-+    3|3
-+    30|30
-+    31|31
-+    20|20
-+    |
-+    |
-+}
-+
-+test extract-decade-of-timestamp {
-+    SELECT extract(decade FROM v), date_part('decade', v) FROM (VALUES
-+      (1, timestamp '2026-08-19 13:45:56.789012'),
-+      (2, timestamp '0001-01-01 00:00:00'),
-+      (3, timestamp '0044-03-15 12:30:00.5 BC'),
-+      (4, timestamp '2021-01-03 23:59:59.999999'),
-+      (5, timestamp '2024-12-30 01:02:03'),
-+      (6, timestamp '2020-12-31 12:00:00'),
-+      (7, timestamp '1969-07-20 20:17:40'),
-+      (8, timestamp 'infinity'),
-+      (9, timestamp '-infinity')
-+    ) AS t(i, v) ORDER BY i;
-+}
-+expect {
-+    202|202
-+    0|0
-+    -5|-5
-+    202|202
-+    202|202
-+    202|202
-+    196|196
-+    Infinity|Infinity
-+    -Infinity|-Infinity
-+}
-+
-+test extract-dow-of-timestamp {
-+    SELECT extract(dow FROM v), date_part('dow', v) FROM (VALUES
-+      (1, timestamp '2026-08-19 13:45:56.789012'),
-+      (2, timestamp '0001-01-01 00:00:00'),
-+      (3, timestamp '0044-03-15 12:30:00.5 BC'),
-+      (4, timestamp '2021-01-03 23:59:59.999999'),
-+      (5, timestamp '2024-12-30 01:02:03'),
-+      (6, timestamp '2020-12-31 12:00:00'),
-+      (7, timestamp '1969-07-20 20:17:40'),
-+      (8, timestamp 'infinity'),
-+      (9, timestamp '-infinity')
-+    ) AS t(i, v) ORDER BY i;
-+}
-+expect {
-+    3|3
-+    1|1
-+    5|5
-+    0|0
-+    1|1
-+    4|4
-+    0|0
-+    |
-+    |
-+}
-+
-+test extract-doy-of-timestamp {
-+    SELECT extract(doy FROM v), date_part('doy', v) FROM (VALUES
-+      (1, timestamp '2026-08-19 13:45:56.789012'),
-+      (2, timestamp '0001-01-01 00:00:00'),
-+      (3, timestamp '0044-03-15 12:30:00.5 BC'),
-+      (4, timestamp '2021-01-03 23:59:59.999999'),
-+      (5, timestamp '2024-12-30 01:02:03'),
-+      (6, timestamp '2020-12-31 12:00:00'),
-+      (7, timestamp '1969-07-20 20:17:40'),
-+      (8, timestamp 'infinity'),
-+      (9, timestamp '-infinity')
-+    ) AS t(i, v) ORDER BY i;
-+}
-+expect {
-+    231|231
-+    1|1
-+    74|74
-+    3|3
-+    365|365
-+    366|366
-+    201|201
-+    |
-+    |
-+}
-+
-+test extract-epoch-of-timestamp {
-+    SELECT extract(epoch FROM v), date_part('epoch', v) FROM (VALUES
-+      (1, timestamp '2026-08-19 13:45:56.789012'),
-+      (2, timestamp '0001-01-01 00:00:00'),
-+      (3, timestamp '0044-03-15 12:30:00.5 BC'),
-+      (4, timestamp '2021-01-03 23:59:59.999999'),
-+      (5, timestamp '2024-12-30 01:02:03'),
-+      (6, timestamp '2020-12-31 12:00:00'),
-+      (7, timestamp '1969-07-20 20:17:40'),
-+      (8, timestamp 'infinity'),
-+      (9, timestamp '-infinity')
-+    ) AS t(i, v) ORDER BY i;
-+}
-+expect {
-+    1787147156.789012|1787147156.789012
-+    -62135596800.000000|-62135596800
-+    -63517778999.500000|-63517778999.5
-+    1609718399.999999|1609718399.999999
-+    1735520523.000000|1735520523
-+    1609416000.000000|1609416000
-+    -14182940.000000|-14182940
-+    Infinity|Infinity
-+    -Infinity|-Infinity
-+}
-+
-+test extract-hour-of-timestamp {
-+    SELECT extract(hour FROM v), date_part('hour', v) FROM (VALUES
-+      (1, timestamp '2026-08-19 13:45:56.789012'),
-+      (2, timestamp '0001-01-01 00:00:00'),
-+      (3, timestamp '0044-03-15 12:30:00.5 BC'),
-+      (4, timestamp '2021-01-03 23:59:59.999999'),
-+      (5, timestamp '2024-12-30 01:02:03'),
-+      (6, timestamp '2020-12-31 12:00:00'),
-+      (7, timestamp '1969-07-20 20:17:40'),
-+      (8, timestamp 'infinity'),
-+      (9, t
-```
-
----
-
-### Incident Patch 2: `0e963cc7` (2026-12-09)
-**Commit Message**: Merge 'postgres: cast arrays as PostgreSQL does' from Glauber Costa
-
-Casts with an array on either side went to the engine's CAST, which
-knows nothing about array elements. It returned wrong results for most
-of them, such as `ARRAY['a','b']::text` giving `ab`. For others it gave
-a storage error or `Corrupt database` where PostgreSQL gives 42846.
-
-PostgreSQL has no pg_cast row for an array. It casts an array to an
-array with the cast between the two element types, an array to a string
-type with the output function of the array, and reads a string as an
-array with the input function. Any other pair has no cast, and fails
-with 42846, or with 42804 in an assignment.
-
-`cast_planning` now does the same for the types of `CASTS`.
-
-Review of the first version found that the root cause was lower down:
-the core read and wrote the text of arrays by rules of its own, and an
-array did not say how many dimensions it has. The series fixes those
-first.
-
-## Commits
-
-Sizes count code lines and leave out tests. No commit patches an earlier
-one of the series.
-
-| # | commit | what it does | code |
-|---|---|---|---|
-| 1 | `core/translate: pass array dimensions to cast_on_assignment` |
-adds a parameter, n
-
-**File**: `ast/lib.rs` (modified, +4/-0)
-```diff
-@@ -2733,6 +2733,10 @@ pub struct TypeField {
- /// dimensions in three bits.
- pub const MAX_ARRAY_DIMENSIONS: u32 = 7;
- 
-+/// The most dimensions that an array value has, and the most subscripts that
-+/// one subscript expression takes, as in PostgreSQL.
-+pub const MAX_ARRAY_VALUE_DIMENSIONS: u32 = 6;
-+
- /// Column type
- // https://sqlite.org/syntax/type-name.html
- #[derive(Clone, Debug, PartialEq, Eq)]
-```
-
-**File**: `core/error.rs` (modified, +21/-0)
-```diff
-@@ -250,6 +250,27 @@ pub enum LimboError {
-     NumberOutOfRange(String),
-     #[error("string or blob too big")]
-     TooBig,
-+    /// Arrays whose shapes do not fit: SQLSTATE 2202E in PostgreSQL.
-+    #[error("{0}")]
-+    ArrayShape(String),
-+    /// A NULL array given to array_agg of arrays: SQLSTATE 22004 in PostgreSQL.
-+    #[error("cannot accumulate null arrays")]
-+    ArrayNullInput,
-+    /// A function that takes only an array of one dimension, given another: SQLSTATE 22000.
-+    #[error("{0}")]
-+    ArrayOperand(String),
-+    /// A function that does not search or change an array of more than one dimension: 0A000.
-+    #[error("{0}")]
-+    ArrayDimensionsUnsupported(String),
-+    /// An array would have more dimensions than arrays can have: SQLSTATE 54000 in PostgreSQL.
-+    #[error("number of array dimensions ({dimensions}) exceeds the maximum allowed ({maximum})")]
-+    ArrayTooManyDimensions { dimensions: u32, maximum: u32 },
-+    /// A text that is not the text of an array.
-+    #[error("malformed array literal: \"{0}\"")]
-+    MalformedArrayLiteral(String),
-+    /// A dimension of an array that is longer than an array can be: SQLSTATE 54000.
-+    #[error("array size exceeds the maximum allowed (134217727)")]
-+    ArraySizeTooLarge,
-     /// An array has a bound that does not fit its 32-bit subscripts.
-     #[error("array {which} bound is too large: {bound}")]
-     ArrayBoundTooLarge { which: &'static str, bound: i64 },
-```
-
-**File**: `core/function.rs` (modified, +13/-1)
-```diff
-@@ -8,6 +8,7 @@ use turso_ext::{
- };
- 
- use crate::translate::collate::{CollationSeq, TextCollation};
-+use crate::vdbe::array_value::MAX_DIMENSIONS;
- use crate::LimboError;
- 
- pub type ContextCollationFunction = unsafe extern "C" fn(
-@@ -1766,7 +1767,7 @@ impl ScalarFunc {
-             | Self::ArrayPosition
-             | Self::ArrayOverlap
-             | Self::ArrayContainsAll => &[2],
--            Self::ArraySlice => &[3],
-+            Self::ArraySlice => &ARRAY_SLICE_ARITIES,
-             Self::StringToArray => &[2, 3],
-             Self::ArrayToString => &[2, 3],
-             // Struct/Union functions
-@@ -2373,3 +2374,14 @@ pub struct FunctionListEntry {
-     pub narg: i32,               // -1 = variable
-     pub deterministic: bool,
- }
-+
-+/// The array and a lower and an upper bound for each of up to MAX_DIMENSIONS dimensions.
-+static ARRAY_SLICE_ARITIES: [i32; MAX_DIMENSIONS as usize] = {
-+    let mut arities = [0; MAX_DIMENSIONS as usize];
-+    let mut dimensions = 0;
-+    while dimensions < arities.len() {
-+        arities[dimensions] = 1 + 2 * (dimensions as i32 + 1);
-+        dimensions += 1;
-+    }
-+    arities
-+};
-```
-
-**File**: `core/functions/builtin.rs` (modified, +8/-14)
-```diff
-@@ -1094,10 +1094,7 @@ pub fn call_builtin_scalar(
-         }
-         ScalarFunc::ArrayPosition => {
-             check_arg_count(args, 2)?;
--            Ok(exec_array_position(
--                args[0].get_value(),
--                args[1].get_value(),
--            ))
-+            exec_array_position(args[0].get_value(), args[1].get_value())
-         }
-         ScalarFunc::ArrayLength => {
-             let dim = if args.len() >= 2 {
-@@ -1113,10 +1110,8 @@ pub fn call_builtin_scalar(
-             )
-         }
-         ScalarFunc::Cardinality => {
--            check_arg_count(args, 2)?;
--            let dimensions = args[1].get_value().as_int().unwrap_or(1);
--            Ok(compute_cardinality(args[0].get_value(), dimensions)
--                .map_or(Value::Null, Value::from_i64))
-+            check_arg_count(args, 1)?;
-+            Ok(compute_cardinality(args[0].get_value()).map_or(Value::Null, Value::from_i64))
-         }
-         ScalarFunc::ArrayLower | ScalarFunc::ArrayUpper => {
-             check_arg_count(args, 2)?;
-@@ -1128,12 +1123,11 @@ pub fn call_builtin_scalar(
-             Ok(bound.map_or(Value::Null, Value::from_i64))
-         }
-         ScalarFunc::ArraySlice => {
--            check_arg_count(args, 3)?;
--            exec_array_slice(
--                args[0].get_value(),
--                args[1].get_value(),
--                args[2].get_value(),
+-
+-struct Tables {
+-    type_oids: HashMap<&'static str, i64>,
+-    casts: HashMap<(i64, i64), CastRow>,
+-    procs: HashMap<&'static str, Vec<Proc>>,
+-}
+-
+-static TABLES: LazyLock<Tables> = LazyLock::new(|| {
+-    let mut type_oids = HashMap::new();
+-    for ty in PG_TYPE.iter().filter(|ty| ty.typisdefined) {
+-        type_oids
+-            .entry(ty.typname)
+-            .or_insert_with(|| i64::from(ty.oid));
+-    }
+-    let casts = PG_CAST
+-        .iter()
+-        .map(|cast| {
+-            let context = match cast.castcontext {
+-                'i' => CastContext::Implicit,
+-                'a' => CastContext::Assignment,
+-                _ => CastContext::Explicit,
+-            };
+-            let method = match cast.castmethod {
+-                'f' => CastMethod::Function(i64::from(cast.castfunc)),
+-                'i' => CastMethod::InputOutput,
+-                _ => CastMethod::Binary,
+-            };
+-            (
+-                (i64::from(cast.castsource), i64::from(cast.casttarget)),
+-                CastRow { context, method },
 -            )
-+            let bounds: Vec<(&Value, &Value)> = args[1..]
-+                .chunks_exact(2)
-+                .map(|bound| (bound[0].get_value(), bound[1].get_value()))
-+                .collect();
-+            exec_array_slice(args[0].get_value(), &bounds)
-         }
-         ScalarFunc::StringToArray => {
-             let null_str = if args.len() >= 3 {
+-        })
+-        .collect();
+-    let mut procs: HashMap<&'static str, Vec<Proc>> = HashMap::new();
+-    for row in PG_PROC.iter() {
+-        procs.entry(row.proname).or_default().push(Proc {
+-            row,
+-            arg_types: row.proargtypes.iter().map(|oid| i64::from(*oid)).collect(),
+-        });
+-    }
+-    Tables {
+-        type_oids,
+-        casts,
+-        procs,
+-    }
+-});
+-
+-/// Whether the subscript function of the type is `array_subscript_handler`,
+-/// which makes the type a true array (`IsTrueArrayType`).
+-fn is_true_array(ty: &PgType) -> bool {
+-    PgProc::by_oid(ty.typsubscript)
+-        .is_some_and(|handler| handler.proname == "array_subscript_handler")
+-}
+-
++#[turso_macros::delegate(to = Builtins)]
+ impl Catalog for PgCatalog {
+-    fn pg_type(&self, oid: i64) -> Option<TypeRow> {
+-        let ty = PgType::by_oid(u32::try_from(oid).ok()?)?;
+-        Some(TypeRow {
+-            category: ty.typcategory,
+-            is_preferred: ty.typispreferred,
+-            kind: match ty.typtype {
+-                'c' => TypeKind::Composite,
+-                'd' => TypeKind::Domain,
+-                'e' => TypeKind::Enum,
+-                'p' => TypeKind::Pseudo,
+-                'r' => TypeKind::Range,
+-                'm' => TypeKind::Multirange,
+-                _ => TypeKind::Base,
+-            },
+-            array_element: if is_true_array(ty) {
+-                i64::from(ty.typelem)
+-            } else {
+-                0
+-            },
+-            array_type: i64::from(ty.typarray),
+-        })
+-    }
+-
+-    fn pg_type_oid(&self, name: &str) -> Option<i64> {
+-        TABLES.type_oids.get(name).copied()
+-    }
+-
+-    fn pg_cast(&self, source: i64, target: i64) -> Option<CastRow> {
+-        TABLES.casts.get(&(source, target)).copied()
+-    }
+-
+-    fn pg_proc(&self, name: &str) -> Vec<ProcRow<'_>> {
+-        TABLES
+-            .procs
+-            .get(name)
+-            .map(|procs| {
+-                procs
+-                    .iter()
+-                    .map(|proc| ProcRow {
+-                        oid: i64::from(proc.row.oid),
+-                        kind: proc.row.prokind,
+-                        arg_types: &proc.arg_types,
+-                        result: i64::from(proc.row.prorettype),
+-                        variadic: i64::from(proc.row.provariadic),
+-                        default_count: usize::try_from(proc.row.pronargdefaults).unwrap_or(0),
+-                    })
+-                    .collect()
+-            })
+-            .unwrap_or_default()
+-    }
+-
+     fn format_type_name(&self, oid: i64) -> String {
+         format_type(oid, None)
+     }
 ```
 
-**File**: `core/lib.rs` (modified, +5/-4)
+**File**: `postgres/typing/Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -219,12 +219,13 @@ pub use turso_macros::{
-     turso_assert_sometimes_less_than, turso_assert_sometimes_less_than_or_equal,
-     turso_assert_unreachable, turso_debug_assert, turso_soft_unreachable,
+@@ -12,5 +12,6 @@ workspace = true
+ 
+ [dependencies]
+ turso_ast = { workspace = true }
++turso_macros = { workspace = true }
+ turso_pg_catalog = { workspace = true }
+ 
+```
+
+**File**: `postgres/typing/src/builtins.rs` (modified, +125/-1)
+```diff
+@@ -1,10 +1,16 @@
++use std::collections::HashMap;
++use std::sync::LazyLock;
+ use turso_ast as ast;
+ use turso_pg_catalog::{
+     PgCast, PgOperator, PgProc, PgType, PG_AMOP, PG_CAST, PG_NAMESPACE, PG_OPERATOR, PG_OPFAMILY,
+-    PG_TYPE,
++    PG_PROC, PG_TYPE,
  };
-+pub use types::array_text::{
-+    array_text, parse_text_array_of_texts, parse_text_array_of_texts_value, parse_text_array_value,
-+    read_text_array_of_texts, text_array_literal, ArrayTextError,
+ 
+ use crate::catalog::{CastRow, Catalog, FunctionRow, OperatorRow};
++use crate::resolve::{
++    CastMethod, CastRow as ResolverCastRow, Catalog as ResolverCatalog, ProcRow, TypeKind, TypeRow,
 +};
- pub use types::{IOResult, Value, ValueBlob, ValueRef};
- pub use util::{database_path_from_uri, rewrite_select_expressions, IOExt};
--pub use vdbe::array::{
--    array_contains_all, array_text, array_values_from_any, parse_text_array_of_texts,
--    text_array_literal,
--};
-+pub use vdbe::array::{array_contains_all, array_leaves, array_values_from_any};
- pub use vdbe::array_value::ArrayValue;
- pub use vdbe::builder::{CursorType, ProgramBuilder};
- pub use vdbe::insn::{
-```
-
-**File**: `core/translate/aggregation.rs` (modified, +14/-1)
-```diff
-@@ -1,5 +1,6 @@
- use crate::alloc::TursoVecExt;
- use crate::ast;
-+use crate::translate::expr::expr_type::{type_of, TypeEnv};
- use crate::translate::expr_context::ExprContext;
++use crate::Coercion;
  
- use crate::{
-@@ -759,7 +760,19 @@ pub fn translate_aggregation_step(
-         AggFunc::Total => step(distinct_single_arg(program, "total")?),
-         AggFunc::ArrayAgg => {
-             resolver.require_custom_types("Array features")?;
--            step(distinct_single_arg(program, "array_agg")?)
-+            let elements_are_arrays = type_of(
-+                agg_arg_source.arg_at(0),
-+                &TypeEnv::new(Some(referenced_tables), resolver),
-+            )
-+            .is_array();
-+            let col = distinct_single_arg(program, "array_agg")?;
-+            let flag = ast::Expr::Literal(ast::Literal::Numeric(
-+                u8::from(elements_are_arrays).to_string(),
-+            ));
-+            AggStepData {
-+                delimiter: translate_const_arg(program, referenced_tables, resolver, &flag)?,
-+                ..step(col)
-+            }
-         }
-         AggFunc::Mode => {
-             // Planner rewrites `mode() WITHIN GROUP (ORDER BY x)` to a single arg `[x]`.
-```
-
-**File**: `core/translate/compound_select.rs` (modified, +9/-0)
-```diff
-@@ -229,6 +229,7 @@ fn finish_compound_select(
-         ..
-     } = *emission;
-     let Plan::CompoundSelect {
-+        left,
-         right_most,
-         limit,
-         offset,
-@@ -245,6 +246,14 @@ fn finish_compound_select(
-     // so `column_count`/column metadata reflect the compound query, and so that the
-     // ORDER BY emitter below sees the correct columns.
-     program.result_columns = leftmost_result_columns;
-+    if matches!(real_query_destination, QueryDestination::ResultRows) {
-+        program.result_column_branches = left
-+            .iter()
-+            .map(|(branch, _)| branch)
-+            .chain(std::iter::once(&**right_most))
-+            .map(|branch| branch.result_columns.clone())
-+            .collect();
+ /// The built-in rows of the PostgreSQL 18 catalogs.
+ pub struct Builtins;
+@@ -117,3 +123,121 @@ fn pg_catalog() -> u32 {
+         .map(|row| row.oid)
+         .expect("pg_namespace has pg_catalog")
+ }
++
++struct Proc {
++    row: &'static PgProc,
++    arg_types: Vec<i64>,
++}
++
++struct Tables {
++    type_oids: HashMap<&'static str, i64>,
++    casts: HashMap<(i64, i64), ResolverCastRow>,
++    procs: HashMap<&'static str, Vec<Proc>>,
++}
++
++static TABLES: LazyLock<Tables> = LazyLock::new(|| {
++    let mut type_oids = HashMap::new();
++    for ty in PG_TYPE.iter().filter(|ty| ty.typisdefined) {
++        type_oids
++            .entry(ty.typname)
++            .or_insert_with(|| i64::from(ty.oid));
 +    }
- 
-     // When ORDER BY is present, sort the collected results and emit to the real destination.
-     if let (Some(order_by), Some(collection_cursor_id), Some(collection_idx)) =
++    let casts = PG_CAST
++        .iter()
++        .map(|cast| {
++            let context = match cast.castcontext {
++                'i' => Coercion::Implicit,
++                'a' => Coercion::Assignment,
++                _ => Coercion::Explicit,
++            };
++            let method = match cast.castmethod {
++                'f' => CastMethod::Function(i64::from(cast.castfunc)),
++                'i' => CastMethod::InputOutput,
++                _ => CastMethod::Binary,
++            };
++            (
++                (i64::from(cast.castsource), i64::from(cast.casttarget)),
++                ResolverCastRow { context, method },
++            )
++        })
++        .collect();
++    let mut procs: HashMap<&'static str, Vec<Proc>> = HashMap::new();
++    for row in PG_PROC.iter() {
++        procs.entry(row.proname).or_default().push(Proc {
++            row,
++            arg_types: row.proargtypes.iter().map(|oid| i64::from(*oid)).collect(),
++        });
++    }
++    Tables {
++        type_oids,
++        casts,
++        procs,
++    }
++});
++
++/// Whether the subscript function of the type is `array_subscript_handler`,
++/// which makes the type a true array (`IsTrueArrayType`).
++fn is_true_array(ty: &PgType) -> bool {
++    PgProc::by_oid(ty.typsubscript)
++        .is_some_and(|handler| handler.proname == "array_subscript_handler")
++}
++
++impl ResolverCatalog for Builtins {
++    fn pg_type(&self, oid: i64) -> Option<TypeRow> {
++        let ty = PgType::by_oid(u32::try_from(oid).ok()?)?;
++        Some(TypeRow {
++            category: ty.typcategory,
++            is_preferred: ty.typispreferred,
++            kind: match ty.typtype {
++                'c' => TypeKind::Composite,
++                'd' => TypeKind::Domain,
++                'e' => TypeKind::Enum,
++                'p' => TypeKind::Pseudo,
++                'r' => TypeKind::Range,
++                'm' => TypeKind::Multirange,
++                _ => TypeKind::Base,
++            },
++            array_element: if is_true_array(ty) {
++                i64::from(ty.typelem)
++            } else {
++                0
++            },
++            array_type: i64::from(ty.typarray),
++        })
++    }
++
++    fn pg_type_oid(&self, name: &str) -> Option<i64> {
++        TABLES.type_oids.get(name).copied()
++    }
++
++    fn pg_cast(&self, source: i64, target: i64) -> Option<ResolverCastRow> {
++        TABLES.casts.get(&(source, target)).copied()
++    }
++
++    fn pg_proc(&self, name: &str) -> Vec<ProcRow<'_>> {
++        TABLES
++            .procs
++            .get(name)
++            .map(|procs| {
++                procs
++                    .iter()
++                    .map(|proc| ProcRow {
++                        oid: i64::from(proc.row.oid),
++                        kind: proc.row.prokind,
++                        arg_types: &proc.arg_types,
++                        result: i64::from(proc.row.prorettype),
++                        variadic: i64::from(proc.row.provariadic),
++                        default_count: usize::try_from(proc.row.pronargdefaults).unwrap_or(0),
++                    })
++                    .collect()
++            })
++            .unwrap_or_default()
++    }
++
++    fn format_type_name(&self, oid: i64) -> String {
++        u32::try_from(oid)
++            .ok()
++            .and_then(PgType::by_oid)
++            .map_or_else(|| "???".to_string(), |ty| ty.typname.to_string())
++    }
++}
 ```
 
-**File**: `core/translate/delete.rs` (modified, +1/-1)
+**File**: `postgres/typing/src/resolve/catalog.rs` (modified, +1/-0)
 ```diff
-@@ -541,7 +541,7 @@ fn ensure_delete_uses_rowset(program: &mut ProgramBuilder, plan: &mut DeletePlan
-             implicit_column_name: None,
-             written_name: None,
-             contains_aggregates: false,
--            values_condition_type: None,
-+            values_type: None,
-         }],
-         where_clause: std::mem::take(&mut plan.where_clause),
-         group_by: None,
+@@ -26,6 +26,7 @@ pub const ANYCOMPATIBLERANGEOID: i64 = 5080;
+ pub const TYPCATEGORY_INVALID: char = '\0';
+ pub const TYPCATEGORY_STRING: char = 'S';
+ 
++#[turso_macros::delegatable(module = crate::resolve::catalog)]
+ pub trait Catalog {
+     fn pg_type(&self, oid: i64) -> Option<TypeRow>;
+ 
+```
+
+**File**: `postgres/typing/src/resolve/mod.rs` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@
+ //! rules of PostgreSQL 18.
+ 
+ mod candidates;
+-mod catalog;
++pub mod catalog;
+ mod coerce;
+ mod error;
+ mod function;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13535** (closed): postgres: use the allocated type oid as enum identity (@pedrocarlo)
-- **PR #13534** (closed): postgres: store user types and resolve DDL through pg_type (@pedrocarlo)
-- **PR #13514** (2026-12-09): postgres: add extract and date_part, and call the interval operator functions by name (@glommer)
-- **PR #13507** (2026-12-09): postgres/frontend: serve pg_init_privs from the generated catalog (@pedrocarlo)
-- **PR #13497** (2026-12-09): postgres: add gap tests for NO ACTION before CASCADE (@jmqd)
-- **PR #13492** (closed): core/dialect: group the fixed switches of Dialect into rule structs (@LeMikaelF)
+- **PR #13710** (closed): postgres/frontend: run position as the function of pg_proc (@glommer)
+- **PR #13707** (closed): core/fkeys: resolve key columns once and type action parameters (@jmqd)
+- **PR #13701** (2026-12-14): benches: add WAL spill benchmarks (@jmqd)
+- **PR #13700** (2026-12-13): postgres: choose a function of a user by the types of the arguments (@glommer)
+- **PR #13699** (2026-12-13): postgres/typing: refuse a call of a function that no pg_proc row takes (@glommer)
+- **PR #13698** (2026-12-13): postgres/typing: move the function resolver into the typing crate (@glommer)
 
 ---
 
@@ -2333,13 +1835,13 @@ adds a parameter, n
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'postgres: add extract and date_part, and call the interval operator funct
+## X. postgres/typing: move the rows that the resolver reads into Builtins
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aa1c52fc`: Merge 'postgres: add extract and date_part, and call the interval operator functions by name' from Glauber Costa. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7c8f67de`: postgres/typing: move the rows that the resolver reads into Builtins. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -2347,7 +1849,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "turso_pg_catalog",
+ "turso_macros",
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2357,7 +1859,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aa1c52fc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7c8f67de` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

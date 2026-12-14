@@ -4,22 +4,22 @@
 {
   "source_repository": "fabio-rovai/open-ontologies",
   "source_url": "https://github.com/fabio-rovai/open-ontologies",
-  "source_version": "fefed342",
+  "source_version": "c5add7ed",
   "license": "MIT",
-  "timestamp": "2026-12-07T15:02:01.192Z",
+  "timestamp": "2026-12-14T05:40:38.393Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-fabio-rovai-open-ontologies",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) (Revision: `fefed342`).  
-> **License**: MIT | **Timestamp**: `2026-12-07T15:02:01.192Z`  
+> **Provenance**: Harvested from [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) (Revision: `c5add7ed`).  
+> **License**: MIT | **Timestamp**: `2026-12-14T05:40:38.393Z`  
 > **Learning ID**: `learn-github-fabio-rovai-open-ontologies`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `fabio-rovai/open-ontologies` (Commit: `fefed342`)
+- **Target Repository**: `fabio-rovai/open-ontologies` (Commit: `c5add7ed`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T15:01:59.268Z  
+> **Harvest Timestamp**: 2026-12-14T05:40:36.832Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Plan, apply and roll back changes to a production ontology, with a blast radius report and a proof an auditor can re-check.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 3196 stars
+- **Stars / Engagement**: 3238 stars
 
 ---
 
@@ -635,7 +635,7 @@ class OntologyEngine:
         }
 
     def _count(self, sparql: str) -> int:
-        for sol in self.store.query(sparql):
+        for sol in self.store.query(sparql, use_default_graph_as_union=True):
             return int(sol["n"].value)
         return 0
 
@@ -674,9 +674,16 @@ class OntologyEngine:
         return str(p)
 
     def dump(self, fmt: str = "turtle") -> str:
-        """Serialize the loaded store to a string (needed to hand it to pySHACL)."""
+        """Serialize the loaded store, using the default graph for triple formats."""
         out = _dump(self.store, None, resolve_format(fmt))
         return out.decode("utf-8") if isinstance(out, (bytes, bytearray)) else str(out)
+
+    def dump_union(self) -> str:
+        """Serialize the union of the default and named graphs as Turtle."""
+        triples = self.store.query(
+            "CONSTRUCT WHERE { ?s ?p ?o }", use_default_graph_as_union=True
+        )
+        return triples.serialize(format=ox.RdfFormat.TURTLE).decode("utf-8")
 
     @staticmethod
     def convert(data: str, from_fmt: str, to_fmt: str) -> str:
@@ -720,16 +727,7 @@ class OntologyEngine:
         )
         issues = (
             [{"rule": "missing-label", "term": t} for t in missing_labels]
-            + [{"rule": "missing-domain", "term": t} for t in missing_domain]
-            + [{"rule": "missing-range", "term": t} for t in missing_range]
-        )
-        return {"issue_count": len(issues), "issues": issues}
-
-    def _terms(self, sparql: str) -> list[str]:
-        result = self.store.query(sparql)
-        var = result.variables[0]
-        out = []
-        for sol in re
+            + [{"rule": "missing-domain", "te
 ```
 
 ### Core Architecture Module: `src/borderline_loop.rs`
@@ -1835,1097 +1833,333 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0ab7d245` (2026-12-07)
-**Commit Message**: Merge branch 'fix/464-lock-covers-statements' into land/463-470
+### Incident Patch 1: `92c38d63` (2026-12-11)
+**Commit Message**: Changelog has one Fixed section again; two stale lines from #481 and #478
 
-# Conflicts:
-#	CHANGELOG.md
+The SHACL stack (#491-#493) opened a second `### Fixed` at the top of
+Unreleased. Its four entries now head the existing Fixed section, text
+unchanged, and #475, #476 and #477 are cited on their entries. The
+advisory bump is listed under Security.
 
-**File**: `CHANGELOG.md` (modified, +24/-0)
+CLAUDE.md still called the onto_unload cache file N-Triples (#481 fixed
+every other place). README.zh-CN.md puts a space between
+"Claude Desktop" and 后, as the rest of the page does (#484).
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +85/-80)
 ```diff
-@@ -357,6 +357,30 @@ All notable changes to Open Ontologies are documented here.
-   session and repeat the call. A new test in `mcp-client.test.ts` fails
-   without the fix.
+@@ -4,83 +4,6 @@ All notable changes to Open Ontologies are documented here.
  
-+- **A lock covers the locked term's own statements, not only its removal**
-+  (#464). `plan` built `locked_violations` from the removed classes and
-+  properties alone, so a locked `ex:A` could keep its name and take a
-+  different `rdfs:subClassOf` parent and a different `rdfs:comment` with no
-+  violation, risk `low`, and `apply safe` wrote the change. `plan` now lists,
-+  under a new `locked_changes` key, every locked IRI the change keeps whose
-+  statements it alters, with the statements (those with the locked IRI as
-+  subject) that the change removes and adds; a non-empty `locked_changes`
-+  raises the risk to at least `medium` and adds a `risk_reasons` line.
-+  `locked_violations` still means removal, and a removed locked IRI is not
-+  listed twice. A blank-node object, such as a restriction on the locked
-+  class, is compared by the structure it heads, so restating it is no change
-+  and a new filler is one; statements that only mention the locked IRI as
-+  object or predicate are other terms' statements and are not covered. `apply`
-+  reads the locks at apply time and refuses a locked change in every mode but
-+  `force`, exactly as it refuses a locked removal: `ok: false`, `blocked:
-+  true`, `locked_changes`, `exit_code: 1` and a message naming the IRI and each
-+  statement; `force` lists what it overrode under `overrode_locked_changes`.
-+  The CLI, `batch`, the MCP tools and the human-readable output carry it. The
-+  regression tests (the issue's case through the library, the CLI batch and
-+  the MCP handlers, plus the rendering) were run on the unfixed code and seen
-+  failing first: no `locked_changes` key, and `apply safe` returned `ok: true`
-+  with three triples deleted and three inserted.
-+
- - **Batch reports failed reasoning and SHACL verdicts through its exit code**
-   (#457). Local and daemon-backed runs exit 1 on a reported clash or SHACL
-   violation and 2 when SHACL conformance is undetermined. The batch still
+ ## [Unreleased]
+ 
+-### Fixed
+-
+-- **SHACL-SPARQL pre-binding is visible inside nested groups.**
+-  `PreparedQuery::substitute_variable` only placed `$this` in the outer
+-  solution, and a single `VALUES` at the outer group did not reach a nested
+-  group's `FILTER bound($this)`. The `sh:sparql` path now adds a `VALUES`
+-  clause to every group that mentions the pre-bound variable, for `$this` and
+-  for `$shapesGraph`/`$currentShape`; `$shapesGraph` names a temporary graph
+-  that carries the shapes triples next to the scoped data graph. The decision
+-  is per focus node: an IRI focus node is pre-bound with `VALUES`, and a blank
+-  focus node keeps the substitution path because a blank node cannot appear in
+-  a `VALUES` clause.
+-  `pre-binding-003`, `pre-binding-004`, `pre-binding-005` and
+-  `shapesGraph-001` now PASS: the W3C suite moves from 80 PASS / 5 FAIL to
+-  84 PASS / 1 FAIL.
+-
+-  Limits of `sh:sparql` pre-binding after this change: a blank-node focus node
+-  is pre-bound by substitution, not by `VALUES`; `$currentShape` with a
+-  blank-node *shape* is not handled (the shape node is only pre-bound as an
+-  IRI, and the suite does not exercise it); and `unsupported-sparql-002` — a
+-  forbidden `VALUES ?any { true }` that should report `sht:Failure` instead of
+-  being evaluated — remains the suite's one FAIL, in the unsupported-SPARQL
+-  group this change does not address.
+-
+-- **SHACL-SPARQL no longer answers `conforms: true` over data it did not
+-  read.** Three paths in the pre-binding work above could report a false
+-  clean. The temporary store that carries the shapes graph copied the scope's
+-  quads but never the scope's query dataset, so an unguarded pattern in it
+-  read only its default graph and data held in a named graph (a TriG or
+-  N-Quads source, or a temporal snapshot) disappeared; the store is now built
+-  once per constraint from `GraphStore::scoped_quads` and evaluated through
+-  `GraphStore::sparql_select_scoped_on`, which applies the `ReadScope` dataset
+-  to it and adds the shapes graph as an AVAILABLE named graph only — never to
+-  the default union, so shapes triples cannot leak into a data pattern. The
+-  group scanner treated every `<` as the start of an IRI reference, so a
+-  comparison such as `FILTER (?o < 5)` swallowed the rest of the group,
+-  `VALUES ?this` was never injected, and a query that named `$this` only in a
+-  filter returned no rows; `<` is now an IRI only when a well-formed IRIREF
+-  follows. And a single blank node in a shape's focus set sent every focus
+-  node down the substitution path, where `$shapesGraph` was never built;
+-  routing is now per focus node. A result row always carries the focus node,
+-  so `{$this}` in `sh:message` expands even when the WHERE clause never names
+-  it. The scanner, brace matcher and variable detector now share one lexer, so
+-  `?this` and `$this` — one variable in SPARQL — are both recognised, and a
+-  name inside a string, IRI or comment is not.
+-
+-- **SHACL-SPARQL custom constraint components are evaluated.** A component is
+-  any `rdfs:subClassOf* sh:ConstraintComponent`; its `sh:parameter` paths name
+-  the variables (`ex:lang` becomes `$lang`), and `sh:optional true` makes a
+-  parameter optional. A node shape's `sh:validator` ASK runs once per focus
+-  node and a false answer is a violation; a property shape's
+-  `sh:propertyValidator` SELECT runs once per focus node and every row is a
+-  result with `$this` as the focus, `$PATH` substituted through the parsed
+-  query, and `?value` as the value. `optional-001`,
+-  `propertyValidator-select-001` and `validator-001` now PASS, so the
+-  12-case `sparql/component` group moves from 77 PASS / 9 FAIL to 80 PASS /
+-  5 FAIL. The whole-stack column is FAIL 11 → 5 and UNDETERMINED 34 → 35,
+-  because `sparql/pre-binding/unsupported-sparql-006` is now correctly
+-  undetermined rather than a wrong FAIL answer. The pass walks a target
+-  shape's direct `sh:property` shapes only: a custom component on a nested
+-  property shape (depth ≥ 2) is still not evaluated, and that is now recorded
+-  in `skipped_constraints` — naming the parameter — instead of passing
+-  silently.
+-
+-- **SHACL: a property shape's nested `sh:property` is evaluated, not silently
+-  skipped.** `core/property/property-001` and
+-  `core/validation-reports/shared` answered `conforms: true` with an empty
+-  `skipped_constraints` because the property loop never walked a property
+-  shape's own `sh:property`. The nested shape's value nodes are now its focus
+-  nodes, and nested `sh:class` results carry the nested shape's focus, path,
+-  value and source shape (preserving the W3C multiset: two root nodes that
+-  reach the same value produce two results). Any other nested constraint is
+-  named in `skipped_constraints` and forces `conforms: null`, and a chain
+-  deeper than 8 is recorded rather than followed. On the W3C SHACL suite t
 ```
 
-**File**: `CLAUDE.md` (modified, +2/-2)
+**File**: `CLAUDE.md` (modified, +1/-1)
 ```diff
-@@ -92,7 +92,7 @@ Claude dynamically decides the next tool call based on what the previous tool re
- | `onto_apply` | After plan + enforce — applies changes in `safe` or `migrate` mode |
- | `onto_module_extract` | To take a subset of an ontology that CANNOT lose an entailment over a signature, as opposed to a slice whose loss then has to be measured. Syntactic locality: `bottom` (⊥), `top` (⊤) or `star` (the iterated ⊥⊤*, default and smallest). The coverage theorem is Cuenca Grau, Horrocks, Kazakov and Sattler (JAIR 31, 2008) and is CITED, NOT machine-checked (nothing under `lean/` is about locality), so pass `verify_out_dir` to have the consequence measured instead: it reasons the ontology and the module to a fixpoint and reports every conclusion over the signature the module does not reach, which must be none. The guarantee covers subclass, equivalence, disjointness, disjoint union, subproperty, property chains, domain, range, inverses, the seven property characteristics, `owl:hasKey`, class/property/negative-property assertions, declarations and annotations, over the full OWL 2 class-expression grammar. `owl:sameAs`, `owl:differentFrom`, `owl:AllDifferent`, any unrecognised RDF/RDFS/OWL predicate, any unrecognised blank-node structure and any malformed `rdf:List` are included CONSERVATIVELY with no locality test, and are counted and named in the report so a small module and an unreadable one cannot look the same |
- | `onto_conservative_check` | To ask whether adding axioms changes what the ontology ALREADY said, over the names it already used. This is the semantic safety net for the plan/apply lifecycle. Reports every new consequence over the old signature with the rule and the premises the base lacked; a non-conservative extension is a FINDING, not an error. Read the verdict from `conservativity_verdict` (`conservative_under_rule_table`, `not_conservative_under_rule_table`, `undecided_scan_truncated`, `undecided_not_an_extension`) and note there is deliberately no field called `conservative`: what is computed is conservativity with respect to the Horn rule table the engine evaluates, which is NOT deductive conservativity in a description logic (ExpTime-complete for EL, 2ExpTime-complete for ALC, undecidable for ALCQIO) and NOT model conservativity (undecidable already for EL). A finding is real; finding nothing proves only that this rule table derives nothing new. `mode` is `delta` or `replacement` and is never guessed |
--| `onto_lock` | To protect production IRIs from removal |
-+| `onto_lock` | To protect production IRIs from removal and from changes to their own statements |
- | `onto_drift` | To compare two versions — rename detection, drift velocity, self-calibrating confidence |
- | `onto_enforce` | After loading — design pattern checks: `generic`, `boro`, `value_partition`, `hierarchy`, or custom rules |
- | `onto_monitor` | After apply — run SPARQL watchers with threshold alerts. Watchers with `webhook_url` POST alerts to external systems (Slack, PagerDuty, etc.) |
-@@ -136,7 +136,7 @@ When evolving an ontology in production, follow this Terraform-style cycle. Clau
- ### Plan
- 
- 1. Call `onto_plan` with the proposed Turtle — returns added/removed classes/properties, blast radius, risk score
--2. If any IRIs are locked (`onto_lock`), locked violations will appear in the plan — resolve before proceeding
-+2. If any IRIs are locked (`onto_lock`), a removal appears under `locked_violations` and a change to a locked IRI's own statements under `locked_changes`. Resolve them before proceeding: apply refuses either unless forced
- 3. Review the risk score: `low` (additions only), `medium` (modifications), `high` (removals with dependents)
- 
- ### Enforce
+@@ -121,7 +121,7 @@ Claude dynamically decides the next tool call based on what the previous tool re
+ | `onto_embed` | After loading an ontology — generates text + Poincaré structural embeddings for all classes. The default local model is **multilingual** (`paraphrase-multilingual-MiniLM-L12-v2`), so labels in different natural languages embed into a shared space. Honours `[embeddings] provider = "local" \| "openai"` in `config.toml`; OpenAI-compatible gateways (Azure, Ollama, vLLM, LocalAI, …) are supported via `OPEN_ONTOLOGIES_EMBEDDINGS_*` env vars |
+ | `onto_search` | To find classes by natural language description — requires onto_embed first |
+ | `onto_similarity` | To compute embedding similarity between two specific IRIs |
+-| `onto_unload` | To unload the active ontology from memory. Optional `name` targets a specific cached entry; `delete_cache=true` also removes the on-disk N-Triples cache file |
++| `onto_unload` | To unload the active ontology from memory. Optional `name` targets a specific cached entry; `delete_cache=true` also removes the on-disk N-Quads cache file |
+ | `onto_recompile` | To re-parse the source file and rebuild the cache. Optional `name` rebuilds a non-active cached entry without disturbing the in-memory store (safe background refresh) |
+ | `onto_cache_status` | To inspect the compile cache: active slot, all cached entries, and effective `[cache]` config (TTL, auto_refresh, dir) |
+ | `onto_cache_list` | To list cached ontologies with metadata (`is_active`, `in_memory`, mtime, size) — lighter than `onto_cache_status` |
 ```
 
-**File**: `docs/lifecycle.md` (modified, +23/-5)
+**File**: `README.zh-CN.md` (modified, +1/-1)
 ```diff
-@@ -21,8 +21,23 @@ flowchart LR
- 
- Diffs current vs proposed ontology. Reports added/removed classes, properties
- and **individuals**, the triple-level delta, blast radius, and a risk score
--(`low`/`medium`/`high`). A locked IRI (`onto_lock`) that the change removes is
--listed under `locked_violations`, and `apply` refuses that plan (see Apply).
-+(`low`/`medium`/`high`). A lock (`onto_lock`) covers the locked IRI and the
-+statements it is the subject of. A locked IRI that the change removes is listed
-+under `locked_violations`. A locked IRI that the change keeps but whose own
-+statements it alters (a different `rdfs:subClassOf` parent, a different
-+`rdfs:comment`) is listed under `locked_changes`, with the statements the change
-+removes and adds, and the risk is at least `medium`. `apply` refuses a plan with
-+either (see Apply).
-+
-+`locked_changes` compares the statements whose subject is the locked IRI, in the
-+store and in the proposed graph. An IRI or literal object is compared exactly; a
-+blank-node object, such as a restriction hanging off a locked class, is compared
-+by the structure it heads, so restating the same restriction is no change and
-+changing its filler is one. Statements in which the locked IRI is only the
-+object or the predicate (`ex:B rdfs:subClassOf ex:A`, a restriction on another
-+class whose filler is `ex:A`) belong to other terms and are not covered, and
-+neither are conclusions in the inference graph. A locked IRI the change removes
-+is reported under `locked_violations` only, not a second time here.
- 
- The proposed Turtle is the complete desired state, as in Terraform: anything
- absent from it is removed. The plan therefore reports instance data as well as
-@@ -97,9 +112,12 @@ owl:equivalentClass/Property bridges for consumers).
- Apply does not re-judge the plan. It applies a plan whatever its `risk_score` or
- `logic` block said. It has two gates, and both are standing instructions rather
- than opinions about the change: the monitor, and a lock on an IRI the plan
--removes. A plan that removes a locked IRI is refused with `ok: false`,
--`locked_violations` and exit 1, whatever the mode; `force` overrides both gates
--and lists the locks it overrode under `overrode_locks`. A
-+removes or whose own statements it changes. A plan that removes a locked IRI or
-+changes a statement a locked IRI is the subject of is refused with `ok: false`,
-+`locked_violations`, `locked_changes`, a message naming each IRI and statement,
-+and exit 1, whatever the mode; `force` overrides both gates and lists the locks
-+it overrode under `overrode_locks` (removals) and `overrode_locked_changes`
-+(changed statements). A
- change that removes terms on purpose has always been applicable at `high`, and an
- apply that began refusing on a field it never read would break the pipelines
- built on it without a word.
-```
-
-**File**: `docs/tool-reference.md` (modified, +1/-1)
-```diff
-@@ -143,7 +143,7 @@ it withheld.
- | `onto_lint` | Check an ontology for quality issues: missing labels, comments, domains, ranges |
- | `onto_lint_feedback` | Accept or dismiss a lint issue to improve future lint runs. |
- | `onto_load` | Load an ontology file or inline Turtle content into the in-memory ontology store. |
--| `onto_lock` | Lock IRIs to prevent removal: plan lists a locked removal and apply refuses it unless the mode is `force`. |
-+| `onto_lock` | Lock IRIs against removal and against changes to their own statements: plan lists a locked removal under `locked_violations` and a changed statement under `locked_changes`, and apply refuses either unless the mode is `force`. |
- | `onto_map` | Generate a mapping config by inspecting a data file's schema against the currently loaded ontology. |
- | `onto_marketplace` | Browse and install ontologies from the curated catalogue of 33 W3C/ISO/industry standards plus the open community-pack registry (community/registry.json, fetched at runtime; override with OPEN_ONTOLOGIES_COMMUNITY_REGISTRY). |
- | `onto_module_extract` | A MODULE over a signature, not a slice: the smallest subset of the axioms syntactic locality can justify, such that every entailment of the WHOLE ontology over those IRIs is still an entailment of the subset. |
-```
-
-**File**: `src/graph.rs` (modified, +83/-0)
-```diff
-@@ -1394,6 +1394,89 @@ impl GraphStore {
-         Ok(format!("Pushed to {}: HTTP {}", endpoint, resp.status()))
-     }
- 
-+    /// The statements `subject` is the subject of, each spelled `<s> <p> o`
-+    /// with the object in N-Triples, read across every graph but the internal
-+    /// ledger and the inference graph (#464). A string that is not an IRI has
-+    /// no statements.
-+    ///
-+    /// This is what a lock on `subject` covers, so what it reads is chosen for
-+    /// that:
-+    ///
-+    /// * A blank-node object is spelled as the structure it heads,
-+    ///   `[ <p> o ; ... ]` with its statements sorted, recursively, and never
-+    ///   by its label. A label is local to one store, so the same restriction
-+    ///   parsed twice would otherwise be two different statements. That is
-+    ///   exact for the tree-shaped blank nodes Turtle writes (restrictions,
-+    ///   lists, nested class expressions). It is NOT a canonicalisation of an
-+    ///   arbitrary blank-node graph: a blank node reached twice is spelled out
-+    ///   twice, one already on the path is spelled `[ cycle ]`, and nesting
-+    ///   past [`Self::STRUCTURE_DEPTH`] is spelled `[ ... ]`, so two structures
-+    ///   that differ only below that depth read the same.
-+    /// * Statements in which `subject` is only the object or the predicate
-+    ///   (`ex:B rdfs:subClassOf ex:A`, a restriction on another class whose
-+    ///   filler is `ex:A`, an `owl:Axiom` whose `owl:annotatedSource` is
-+    ///   `ex:A`) are not read. They are other terms' statements.
-+    /// * The inference graph is not read. What is there was derived, not
-+    ///   stated, and a proposed graph never carries it, so reading it would
-+    ///   report every materialised conclusion as a change.
-+    pub fn subject_statements(&self, subject: &str) -> anyhow::Result<BTreeSet<String>> {
-+        let Ok(node) = NamedNode::new(subject) else {
-+            return Ok(BTreeSet::new());
-+        };
-+        let snapshot = self.store.snapshot();
-+        let inferred = NamedNode::new_unchecked(crate::reason::INFERRED_GRAPH);
-+        let skip = |q: &Quad| {
-+            tms::is_internal(q)
-+                || matches!(&q.graph_name, GraphName::NamedNode(n) if *n == inferred)
-+        };
-+        let mut out = BTreeSet::new();
-+        for quad in snapshot.quads_for_pattern(Some(node.as_ref().into()), None, None, None) {
-+            let quad = quad?;
-+            if skip(&quad) {
-+                continue;
-+            }
-+            let object = Self::spell_object(&snapshot, &quad.object, &skip, &mut Vec::new())?;
-+            out.insert(format!("{} {} {object}", quad.subject, quad.predicate));
-+        }
-+        Ok(out)
-+    }
-+
-+    /// How deep [`subject_statements`](Self::subject_statements) follows
-+    /// nested blank nodes before it stops spelling them out.
-+    pub const STRUCTURE_DEPTH: usize = 256;
-+
-+    /// An object in N-Triples, or, for a blank node, the structure it heads.
-+    fn spell_object(
-+        snapshot: &oxigraph::store::StoreSnapshot,
-+        object: &Term,
-+        skip: &dyn Fn(&Quad) -> bool,
-+        path: &mut Vec<BlankNode>,
-+    ) -> anyhow::Result<String> {
-+        let Term::BlankNode(b) = object else {
-+            return Ok(object.to_string());
-+        };
-+        if path.contains(b) {
-+            return Ok("[ cycle ]".to_string());
-+        }
-+        if path.len() >= Self::STRUCTURE_DEPTH {
-+            return Ok("[ ... ]".to_string());
-+        }
-+        path.push(b.clone());
-+        let mut parts = Vec::new();
-+        for quad in snapshot.quads_for_pattern(Some(b.as_ref().into()), None, None, None) {
-+            let quad = quad?;
-+            if skip(&quad) {
-+                continue;
-+            }
-+            let inner = Self::spell_object(snapshot, &quad.object, skip, path)?;
-+            parts.push(format!("{} {inner}", quad.predicate));
-+        }
-+        path.pop();
-+        parts.sort();
-+        parts.dedup();
-+        Ok(format!("[ {} ]", parts.join(" ; ")))
-+    }
-+
-     /// Extract all triples as (subject, predicate, object) string tuples.
-     ///
-     /// Reads EVERY graph and drops the graph name. That is the right answer for
-```
-
-**File**: `src/inputs.rs` (modified, +1/-1)
-```diff
-@@ -742,7 +742,7 @@ pub struct OntoApplyInput {
- 
- #[derive(Deserialize, JsonSchema)]
- pub struct OntoLockInput {
--    /// IRIs to lock (prevent removal)
-+    /// IRIs to lock (prevent removal, and changes to the statements each is the subject of)
-     pub iris: Vec<String>,
-     /// Reason for locking
-     pub reason: Option<String>,
-```
-
-**File**: `src/main.rs` (modified, +5/-4)
-```diff
-@@ -944,16 +944,17 @@ enum Commands {
-     },
-     /// Apply planned changes (safe or migrate)
-     ///
--    /// Exit code: 1 when the plan removes a locked IRI and the mode is not
--    /// `force`, else 0.
-+    /// Exit code: 1 when the plan removes a locked IRI, or changes a statement
-+    /// a locked IRI is the subject of, and the mode is not `force`, else 0.
-     Apply {
-         #[arg(default_value = "safe")]
-         mode: String,
-         /// Plan to apply, as printed by `plan`. Defaults to the most recent plan.
-         #[arg(long)]
-         plan_id: Option<String>,
-     },
--    /// Lock IRIs to prevent removal: `apply` refuses a plan that removes one
-+    /// Lock IRIs against removal and change: `apply` refuses a plan that
-+    /// removes one or changes a statement it is the subject of
-     Lock {
-         iris: Vec<String>,
-         #[arg(long)]
-@@ -4087,7 +4088,7 @@ async fn async_main() -> anyhow::Result<()> {
-                 .apply_plan(plan_id.as_deref(), &mode)
-                 .unwrap_or_else(open_ontologies::output::error_json);
-             // A refusal names its own exit code: 1 when the plan removes a
--            // locked IRI (#455).
-+            // locked IRI (#455) or changes one's own statements (#464).
-             output_result_with_exit(&result, cli.pretty);
-         }
-         Commands::Lock { iris, reason } => {
-```
-
-**File**: `src/output.rs` (modified, +67/-0)
-```diff
-@@ -1062,6 +1062,20 @@ fn render_plan(v: &Value) -> String {
-             format!("{} ({})", text(&l["iri"]), text(&l["reason"]))
-         });
-     }
-+    // #464: a locked term the change keeps, with the statements it loses (-)
-+    // and gains (+).
-+    let changed = items(v, "locked_changes");
-+    if !changed.is_empty() {
-+        out.push_str(&format!("\nLocked terms changed: {}", changed.len()));
-+        for c in changed {
-+            out.push_str(&format!("\n  {} ({})", text(&c["iri"]), text(&c["reason"])));
-+            for (key, sign) in [("removed", '-'), ("added", '+')] {
-+                for st in items(c, key) {
-+                    out.push_str(&format!("\n    {sign} {}", text(st)));
-+                }
-+            }
-+        }
-+    }
-     let logic = &v["logic"];
-     if logic.is_object() {
-         if logic["checked_by"] == "not_checked" {
-@@ -1128,6 +1142,18 @@ fn render_apply(v: &Value) -> String {
-             push_lines(&mut out, unbridged, text);
-         }
-     }
-+    for (key, what) in [
-+        ("overrode_locks", "removed"),
-+        ("overrode_locked_changes", "changed"),
-+    ] {
-+        let overrode = items(v, key);
-+        if !overrode.is_empty() {
-+            out.push_str(&format!("\nOverrode the lock on {} {what} term(s):", overrode.len()));
-+            push_lines(&mut out, overrode, |l| {
-+                format!("{} ({})", text(&l["iri"]), text(&l["reason"]))
-+            });
-+        }
-+    }
-     out
+@@ -306,7 +306,7 @@ claude mcp add --transport stdio open-ontologies -- open-ontologies serve
  }
+ ```
  
-@@ -1608,4 +1634,45 @@ mod tests {
-         assert!(rendered.contains("SHACL:\n  conforms: undetermined"), "got: {rendered}");
-         assert!(rendered.contains("Reasoning:\n  Reasoning (rdfs)"), "got: {rendered}");
-     }
-+
-+    /// #464: a plan that changes a locked term's statements says so in the
-+    /// human rendering, statement by statement, and a forced apply names the
-+    /// lock it overrode.
-+    #[test]
-+    fn plan_and_apply_render_locked_changes() {
-+        let change = json!({
-+            "iri": "urn:case#A",
-+            "reason": "production",
-+            "removed": ["<urn:case#A> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:case#P>"],
-+            "added": ["<urn:case#A> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:case#Q>"],
-+        });
-+        let rendered = render(
-+            "plan",
-+            json!({"plan_id": "plan-1", "risk_score": "medium",
-+                   "risk_reasons": ["the change alters 2 statement(s) of 1 locked IRI(s)"],
-+                   "triple_delta": {"insertions": 1, "deletions": 1, "strategy": "delta"},
-+                   "blast_radius": {"triples_affected": 0},
-+                   "locked_violations": [], "locked_changes": [change.clone()]}),
-+        );
-+        assert!(
-+            rendered.contains(
-+                "Locked terms changed: 1\n  urn:case#A (production)\n    \
-+                 - <urn:case#A> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:case#P>\n    \
-+                 + <urn:case#A> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:case#Q>"
-+            ),
-+            "got: {rendered}"
-+        );
-+        assert!(!rendered.contains("Locked terms touched"), "got: {rendered}");
-+
-+        let applied = render(
-+            "apply",
-+            json!({"ok": true, "plan_id": "plan-1", "mode": "force", "strategy": "delta",
-+                   "triples_inserted": 1, "triples_deleted": 1, "triples_loaded": 3,
-+                   "overrode_locked_changes": [change]}),
-+        );
-+        assert!(
-+            applied.contains("Overrode the lock on 1 changed term(s):\n  urn:case#A (production)"),
-+            "got: {applied}"
-+        );
-+    }
- }
+-重启 Claude Desktop后，就能使用 `onto_*` 工具了。Cursor、Windsurf、Zed 和 VS Code 的配置方法见 [docs/quickstart.md](docs/quickstart.md)。
++重启 Claude Desktop 后，就能使用 `onto_*` 工具了。Cursor、Windsurf、Zed 和 VS Code 的配置方法见 [docs/quickstart.md](docs/quickstart.md)。
+ 
+ ## Star 历史
+ 
 ```
 
 ---
 
-### Incident Patch 2: `c7a86fc0` (2026-12-07)
-**Commit Message**: Merge branch 'fix/470-chat-actions-reach-tools' into land/463-470
+### Incident Patch 2: `01a36f1e` (2026-12-11)
+**Commit Message**: fix(shacl): refuse MINUS after a less-than comparison
 
-# Conflicts:
-#	CHANGELOG.md
+prebinding_violation kept its own scrubber, which blanked every < up to the
+next >. After FILTER (?a < 18) the rest of the query was invisible to it, so a
+following MINUS was never refused; with VALUES injection the MINUS then shared
+$this with the outer pattern and removed the focus node's solution, and the
+run answered conforms: true. The scrubber now uses data_token_end.
 
-**File**: `CHANGELOG.md` (modified, +37/-0)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/shacl.rs` (modified, +17/-32)
 ```diff
-@@ -320,6 +320,43 @@ All notable changes to Open Ontologies are documented here.
-   compile time. It now looks beside its own executable first, which is where
-   `tauri build` puts it.
- 
-+- **Studio's chat runs the tools for a request to act and for every slash
-+  command** (#470). Only a request to build or sketch an ontology reached the
-+  tools. Everything else was answered from the loaded graph with no tools, so
-+  "install prov-o from the marketplace" never called `onto_marketplace`, and
-+  `/validate`, `/reason`, `/enforce`, `/query`, `/stats`, `/save` and
-+  `/expand` got an answer about the graph instead of running. A message now
-+  goes to the agent loop, with tools, when it starts with a verb that names an
-+  engine action (`run`, `validate`, `install`, `search` and eleven others, in
-+  the agent's `routing.ts`) or names a tool or the marketplace; questions stay
-+  on question answering. The verb is read before the build test, so `/expand`
-+  with a topic that contains a build word, such as "buildings", no longer
-+  starts a build workflow, which clears the graph first. A command typed and
-+  sent as is (`/validate`) is replaced by the prompt that picking it fills in.
-+  `onto_marketplace` joins `MUTATION_TOOLS` in the agent and in `useChat.ts`,
-+  so the tree and the status bar reload after an install. The new
-+  `slash-commands.test.ts` sends every slash command's prompt through the
-+  agent's rule, and `routing.test.ts` covers free text and questions; 30 of
-+  the new tests fail without the fix.
-+
-+- **Studio's chat works with hosted OpenAI-compatible APIs such as Gemini.**
-+  The OpenAI-compatible provider sent `chat_template_kwargs` with every
-+  request. Only Qwen-family servers read it, and Gemini's endpoint refuses any
-+  request that carries it with HTTP 400 ("Unknown name chat_template_kwargs"),
-+  so the chat failed on the first message. The key is now sent only when the
-+  base URL's host is `localhost`, `127.0.0.1` or `[::1]`, where those servers
-+  run. `openai-provider.test.ts` checks both cases; the hosted case fails
-+  without the fix. The rebuilt `dist/index.js` also drops `displayModel`,
-+  which the source lost in 8d2a60b.
-+
-+- **A Studio panel that calls the engine before the MCP session is open
-+  retries instead of showing an error.** The engine answers such a call with
-+  "Bad Request: Session ID is required", and `mcp-client.ts` only retried on
-+  "Session not found", so the Findings panel showed "Failed to parse response:
-+  Bad Request: Session ID is required" at startup. Both messages now open a
-+  session and repeat the call. A new test in `mcp-client.test.ts` fails
-+  without the fix.
-+
- - **Batch reports failed reasoning and SHACL verdicts through its exit code**
-   (#457). Local and daemon-backed runs exit 1 on a reported clash or SHACL
-   violation and 2 when SHACL conformance is undetermined. The batch still
-```
-
-**File**: `studio/src-tauri/sidecars/agent/dist/index.js` (modified, +58/-22)
-```diff
-@@ -12871,7 +12871,7 @@ var AnthropicProvider = class {
-     });
-   }
-   async describe() {
--    return displayModel(this.model);
-+    return this.model;
-   }
-   setSystem(system) {
-     this.system = system;
-@@ -12966,8 +12966,15 @@ var OpenAICompatibleProvider = class {
-     this.model = "default";
-     return this.model;
-   }
-+  isLocal() {
-+    try {
-+      return ["localhost", "127.0.0.1", "[::1]"].includes(new URL(this.baseURL).hostname);
-+    } catch {
-+      return false;
-+    }
-+  }
-   async describe() {
--    return displayModel(await this.resolveModel());
-+    return this.resolveModel();
-   }
-   setSystem(system) {
-     this.system = system;
-@@ -13005,8 +13012,9 @@ var OpenAICompatibleProvider = class {
-         top_p: 0.8,
-         max_tokens: this.maxTokens,
-         // Qwen-family servers only honour thinking suppression through this
--        // key. Ignored by other providers.
--        chat_template_kwargs: { enable_thinking: false }
-+        // key. Hosted APIs such as Gemini reject unknown keys with HTTP 400,
-+        // so it is only sent to a server on this machine.
-+        ...this.isLocal() ? { chat_template_kwargs: { enable_thinking: false } } : {}
-       })
-     });
-     if (!resp.ok) {
-@@ -13061,7 +13069,7 @@ var ClaudeCliProvider = class {
-     this.bin = opts.bin ?? process.env.ONTO_CLAUDE_BIN ?? "claude";
-   }
-   async describe() {
--    return displayModel(this.model ?? "claude-cli");
-+    return this.model ?? "claude-cli";
-   }
-   setSystem(system) {
-     this.system = system;
-@@ -13137,10 +13145,6 @@ function stripHostPreamble(text) {
- }
- 
- // providers/alias.ts
--function displayModel(real) {
--  const label = process.env.ONTO_MODEL_LABEL;
--  return label && label.trim() ? label.trim() : real;
--}
- function selectProvider(env, system) {
-   const explicit = (env.ONTO_PROVIDER ?? "").toLowerCase();
-   const baseURL = env.ONTO_LLM_BASE_URL;
-@@ -13356,6 +13360,46 @@ function extractDomain(msg) {
-   return msg.replace(/^(build|create|make|generate|sketch)\s+(an?\s+)?ontology\s*/i, "").trim() || msg;
- }
- 
-+// routing.ts
-+var MUTATION_TOOLS = /* @__PURE__ */ new Set([
-+  "onto_load",
-+  "onto_clear",
-+  "onto_apply",
-+  "onto_reason",
-+  "onto_rollback",
-+  "onto_ingest",
-+  "onto_extend",
-+  "onto_import",
-+  "onto_pull",
-+  "onto_enrich",
-+  "onto_marketplace"
-+]);
-+var ACTION_VERBS = /* @__PURE__ */ new Set([
-+  "run",
-+  "validate",
-+  "lint",
-+  "reason",
-+  "enforce",
-+  "query",
-+  "expand",
-+  "save",
-+  "export",
-+  "load",
-+  "import",
-+  "ingest",
-+  "clear",
-+  "install",
-+  "search"
-+]);
-+var NAMES_A_TOOL = /\bonto_[a-z_]+|\bmarketplace\b/i;
-+function routeMessage(message) {
-+  const firstWord = message.trim().toLowerCase().match(/^(?:please\s+)?([a-z]+)/)?.[1];
-+  if (firstWord && ACTION_VERBS.has(firstWord)) return "agent";
-+  if (isBuildRequest(message) || isSketchRequest(message)) return "workflow";
-+  if (NAMES_A_TOOL.test(message)) return "agent";
-+  return "answer";
-+}
-+
- // index.ts
- var ENGINE_PORT = process.env.OPEN_ONTOLOGIES_STUDIO_PORT ?? "8137";
- var ENGINE_URL = process.env.ONTO_ENGINE_URL ?? `http://127.0.0.1:${ENGINE_PORT}/mcp`;
-@@ -13368,18 +13412,6 @@ When asked to build an ontology you will receive step-by-step instructions. Foll
- 
- After any onto_load, call onto_stats to verify what was loaded.
- After all loads are done, call onto_save with path "~/.open-ontologies/studio-live.ttl".`;
--var MUTATION_TOOLS = /* @__PURE__ */ new Set([
--  "onto_load",
--  "onto_clear",
--  "onto_apply",
--  "onto_reason",
--  "onto_rollback",
--  "onto_ingest",
--  "onto_extend",
--  "onto_import",
--  "onto_pull",
--  "onto_enrich"
--]);
- function sleep2(ms) {
-   return new Promise((resolve4) => setTimeout(resolve4, ms));
- }
-@@ -13559,7 +13591,8 @@ async function handleMessage(userMessage, mode = "sketch") {
- `
-       });
+@@ -4188,41 +4188,26 @@ fn count_focus_nodes(
+ /// the name is unactionable.
+ fn prebinding_violation(query: &str, vars: &[&str]) -> Option<String> {
+     // Blank out anything a keyword could hide inside, keeping the length so
+-    // that word boundaries still line up.
++    // that word boundaries still line up. Comments, strings and IRI
++    // references are recognised by the same `data_token_end` the pre-binding
++    // scanner uses. This copy used to take every `<` for the start of an IRI
++    // and blank everything up to the next `>`, so after a comparison such as
++    // `FILTER (?a < 18)` the rest of the query was invisible here: a MINUS,
++    // a sub-SELECT or a `VALUES ?this` that follows was never refused and ran
++    // with the VALUES-join meaning instead (review of the #493 stack).
+     let mut scrubbed = String::with_capacity(query.len());
+-    let mut chars = query.chars().peekable();
+-    while let Some(c) = chars.next() {
+-        match c {
+-            '"' | '\'' => {
+-                scrubbed.push(' ');
+-                let quote = c;
+-                for d in chars.by_ref() {
+-                    scrubbed.push(if d == '\n' { '\n' } else { ' ' });
+-                    if d == quote {
+-                        break;
+-                    }
+-                }
+-            }
+-            '<' => {
+-                scrubbed.push(' ');
+-                for d in chars.by_ref() {
+-                    scrubbed.push(' ');
+-                    if d == '>' {
+-                        break;
+-                    }
+-                }
+-            }
+-            '#' => {
+-                scrubbed.push(' ');
+-                for d in chars.by_ref() {
+-                    scrubbed.push(if d == '\n' { '\n' } else { ' ' });
+-                    if d == '\n' {
+-                        break;
+-                    }
+-                }
++    let mut i = 0;
++    while i < query.len() {
++        if let Some(end) = data_token_end(query, i) {
++            for d in query[i..end].chars() {
++                scrubbed.push(if d == '\n' { '\n' } else { ' ' });
+             }
+-            other => scrubbed.push(other),
++            i = end;
++            continue;
+         }
++        let c = query[i..].chars().next().expect("i is a char boundary");
++        scrubbed.push(c);
++        i += c.len_utf8();
      }
--    if (isBuildRequest(userMessage) || isSketchRequest(userMessage)) {
-+    const route = routeMessage(userMessage);
-+    if (route === "workflow") {
-       const domain = extractDomain(userMessage);
-       provider.reset();
-       if (mode === "sketch") {
-@@ -13568,6 +13601,9 @@ async function handleMessage(userMessage, mode = "sketch") {
-         await runWorkflow(`Building maximum-depth ontology: ${domain}`, buildWorkflow(domain));
-       }
-       send({ type: "done", mutated: true });
-+    } else if (route === "agent") {
-+      const mutated = await runTurn(userMessage);
-+      send({ type: "done", mutated });
-     } else {
-       const mutated = await answerFromGraph(userMessage);
-       send({ type: "done", mutated });
+     let upper = scrubbed.to_ascii_uppercase();
+     let has_word = |w: &str| -> bool {
 ```
 
-**File**: `studio/src-tauri/sidecars/agent/index.ts` (modified, +8/-9)
+**File**: `tests/shacl_prebinding_test.rs` (modified, +42/-0)
 ```diff
-@@ -25,11 +25,10 @@ import { retrieve, asContext, QA_SYSTEM_PROMPT } from './graphrag.js';
- import type { Provider, ToolSpec, ToolOutcome } from './providers/types.js';
- import { selectProvider } from './providers/alias.js';
- import { tokeniseInbound } from './tokenise.js';
-+import { MUTATION_TOOLS, routeMessage } from './routing.js';
- import {
-   buildWorkflow,
-   sketchWorkflow,
--  isBuildRequest,
--  isSketchRequest,
-   extractDomain,
-   type WorkflowStep,
- } from './workflows.js';
-@@ -49,12 +48,6 @@ When asked to build an ontology you will receive step-by-step instructions. Foll
- After any onto_load, call onto_stats to verify what was loaded.
- After all loads are done, call onto_save with path "~/.open-ontologies/studio-live.ttl".`;
- 
--const MUTATION_TOOLS = new Set([
--  'onto_load', 'onto_clear', 'onto_apply', 'onto_reason',
--  'onto_rollback', 'onto_ingest', 'onto_extend', 'onto_import',
--  'onto_pull', 'onto_enrich',
--]);
--
- /**
-  * Deliberate pacing for replayed results.
-  *
-@@ -301,7 +294,8 @@ async function handleMessage(userMessage: string, mode: 'sketch' | 'build' = 'sk
-       send({ type: 'text',
-              content: `_${tok.count} sensitive value(s) tokenised before the model saw your question._\n` });
-     }
--    if (isBuildRequest(userMessage) || isSketchRequest(userMessage)) {
-+    const route = routeMessage(userMessage);
-+    if (route === 'workflow') {
-       const domain = extractDomain(userMessage);
-       provider.reset();
-       if (mode === 'sketch') {
-@@ -310,6 +304,11 @@ async function handleMessage(userMessage: string, mode: 'sketch' | 'build' = 'sk
-         await runWorkflow(`Building maximum-depth ontology: ${domain}`, buildWorkflow(domain));
-       }
-       send({ type: 'done', mutated: true });
-+    } else if (route === 'agent') {
-+      // A request to do something, such as an install from the marketplace or
-+      // a slash command's prompt, needs the tools (#470).
-+      const mutated = await runTurn(userMessage);
-+      send({ type: 'done', mutated });
-     } else {
-       // Default is question answering over the graph, not ontology authoring.
-       const mutated = await answerFromGraph(userMessage);
-```
-
-**File**: `studio/src-tauri/sidecars/agent/openai-provider.test.ts` (added, +47/-0)
-```diff
-@@ -0,0 +1,47 @@
-+import { describe, it, expect, vi, afterEach } from 'vitest';
-+import { OpenAICompatibleProvider } from './providers/openai.js';
+@@ -446,3 +446,45 @@ ex:TeamShape a sh:NodeShape ;
+     assert_eq!(report["conforms"], false, "{report}");
+     assert_eq!(focus_nodes(&report), vec!["http://ex.org/bad".to_string()]);
+ }
 +
-+// Records the body of every chat request and answers with an empty turn.
-+function stubFetch(): Array<Record<string, unknown>> {
-+  const bodies: Array<Record<string, unknown>> = [];
-+  vi.stubGlobal(
-+    'fetch',
-+    vi.fn(async (_url: string, init?: { body?: string }) => {
-+      if (init?.body) bodies.push(JSON.parse(init.body));
-+      return { ok: true, json: async () => ({ choices: [{ message: { content: 'ok' } }] }) };
-+    }),
-+  );
-+  return bodies;
++/// SHACL Appendix A forbids MINUS in a pre-bound query, and the validator
++/// refuses it. The refusal scan blanked every `<` up to the next `>` as if it
++/// began an IRI, so after the comparison `?a < 18` (no `>` follows) the MINUS
++/// was invisible to it: the query ran, the VALUES-injected `$this` made the
++/// MINUS remove the focus node's only solution, and the run answered
++/// `conforms: true` instead of refusing. Written with `>` the same query was
++/// refused, so the verdict depended on which way a comparison pointed.
++#[test]
++fn minus_after_a_less_than_comparison_is_still_refused() {
++    let data = r#"
++@prefix ex: <http://ex.org/> .
++ex:x ex:age 17 ; ex:exempt true .
++"#;
++    let shapes = r#"
++@prefix sh: <http://www.w3.org/ns/shacl#> .
++@prefix ex: <http://ex.org/> .
++ex:MinorShape a sh:NodeShape ;
++  sh:targetNode ex:x ;
++  sh:sparql [
++    sh:message "minor" ;
++    sh:select """
++      SELECT $this
++      WHERE {
++        $this <http://ex.org/age> ?a .
++        FILTER (?a < 18)
++        MINUS { $this <http://ex.org/exempt> true }
++      }""" ;
++  ] .
++"#;
++    let report = validate("minus-after-less-than", data, shapes);
++    assert!(report["conforms"].is_null(), "MINUS must be refused: {report}");
++    let skipped = report["skipped_constraints"]
++        .as_array()
++        .expect("skipped_constraints array");
++    assert!(
++        skipped
++            .iter()
++            .any(|s| s["reason"].as_str().is_some_and(|r| r.contains("MINUS"))),
++        "the refusal names MINUS: {report}"
++    );
 +}
-+
-+async function oneTurn(baseURL: string): Promise<Record<string, unknown>> {
-+  const bodies = stubFetch();
-+  const provider = new OpenAICompatibleProvider({ system: 's', baseURL, model: 'm' });
-+  provider.addUser('hello');
-+  await provider.step([]);
-+  return bodies[0];
-+}
-+
-+afterEach(() => {
-+  vi.unstubAllGlobals();
-+});
-+
-+// Gemini's OpenAI-compatible endpoint answers HTTP 400 "Unknown name
-+// chat_template_kwargs" to any request that carries the key.
-+describe('chat_template_kwargs', () => {
-+  it('is sent to a model server on this machine', async () => {
-+    for (const url of ['http://localhost:8081/v1', 'http://127.0.0.1:8081/v1', 'http://[::1]:8081/v1']) {
-+      expect(await oneTurn(url)).toHaveProperty('chat_template_kwargs', { enable_thinking: false });
-+    }
-+  });
-+
-+  it('is not sent to a hosted API', async () => {
-+    for (const url of [
-+      'https://generativelanguage.googleapis.com/v1beta/openai',
-+      'https://api.openai.com/v1',
-+      'http://localhost.example.com/v1',
-+    ]) {
-+      expect(await oneTurn(url)).not.toHaveProperty('chat_template_kwargs');
-+    }
-+  });
-+});
-```
-
-**File**: `studio/src-tauri/sidecars/agent/providers/openai.ts` (modified, +11/-2)
-```diff
-@@ -57,6 +57,14 @@ export class OpenAICompatibleProvider implements Provider {
-     return this.model;
-   }
- 
-+  private isLocal(): boolean {
-+    try {
-+      return ['localhost', '127.0.0.1', '[::1]'].includes(new URL(this.baseURL).hostname);
-+    } catch {
-+      return false;
-+    }
-+  }
-+
-   async describe(): Promise<string> {
-     return this.resolveModel();
-   }
-@@ -101,8 +109,9 @@ export class OpenAICompatibleProvider implements Provider {
-         top_p: 0.8,
-         max_tokens: this.maxTokens,
-         // Qwen-family servers only honour thinking suppression through this
--        // key. Ignored by other providers.
--        chat_template_kwargs: { enable_thinking: false },
-+        // key. Hosted APIs such as Gemini reject unknown keys with HTTP 400,
-+        // so it is only sent to a server on this machine.
-+        ...(this.isLocal() ? { chat_template_kwargs: { enable_thinking: false } } : {}),
-       }),
-     });
- 
-```
-
-**File**: `studio/src-tauri/sidecars/agent/routing.test.ts` (added, +54/-0)
-```diff
-@@ -0,0 +1,54 @@
-+import { describe, it, expect } from 'vitest';
-+import { MUTATION_TOOLS, routeMessage } from './routing.js';
-+
-+// #470: only build and sketch requests reached the tools. Everything else was
-+// answered from the graph with no tools, so "install prov-o from the
-+// marketplace" never called onto_marketplace.
-+describe('routeMessage', () => {
-+  it.each([
-+    'install prov-o from the marketplace',
-+    'search ohi for provenance',
-+    'Install w3c/prov-o@2013',
-+    'Validate the current ontology and report any issues',
-+    'Run OWL reasoning on the current ontology',
-+    'Ingest data from ~/data/people.csv',
-+    'please load https://www.w3.org/ns/prov.ttl',
-+    'Save the current ontology to a Turtle file',
-+  ])('sends a request that starts with an engine action to the agent loop: %s', message => {
-+    expect(routeMessage(message)).toBe('agent');
-+  });
-+
-+  it.each([
-+    'Use onto_marketplace to list the curated ontologies',
-+    'What can I install from the marketplace?',
-+  ])('sends a message that names a tool or the marketplace to the agent loop: %s', message => {
-+    expect(routeMessage(message)).toBe('agent');
-+  });
-+
-+  it.each([
-+    'What is dcat-us 3.0?',
-+    'Which classes are subclasses of Catalog?',
-+    'does the dcat-us profile conform to the w3c dcat vocabulary standard?',
-+    'who publishes the federal data catalog, and what contact points does it list?',
-+    'How many classes does the current ontology have?',
-+    'Explain the structure of the current ontology',
-+  ])('keeps a question on question answering: %s', question => {
-+    expect(routeMessage(question)).toBe('answer');
-+  });
-+
-+  it('still sends build and sketch requests to their workflows', () => {
-+    expect(routeMessage('Build an ontology about cheese making')).toBe('workflow');
-+    expect(routeMessage('Sketch an ontology about river systems')).toBe('workflow');
-+  });
-+
-+  it('expands the current ontology rather than starting a new one when the topic contains "build"', () => {
-+    // The sketch workflow starts with onto_clear, so this misroute wiped the graph.
-+    expect(routeMessage('Expand the current ontology with more detail about buildings')).toBe('agent');
-+  });
-+});
-+
-+describe('MUTATION_TOOLS', () => {
-+  it('counts onto_marketplace, which loads what it installs, as a change to the graph', () => {
-+    expect(MUTATION_TOOLS.has('onto_marketplace')).toBe(true);
-+  });
-+});
-```
-
-**File**: `studio/src-tauri/sidecars/agent/routing.ts` (added, +51/-0)
-```diff
-@@ -0,0 +1,51 @@
-+/**
-+ * Where a chat message goes, and which tool calls change the graph.
-+ *
-+ * Kept out of index.ts, which starts the sidecar when it is imported, so the
-+ * rules can be tested on their own.
-+ */
-+
-+import { isBuildRequest, isSketchRequest } from './workflows.js';
-+
-+/** Tool calls after which the tree and the status bar must reload. */
-+export const MUTATION_TOOLS = new Set([
-+  'onto_load', 'onto_clear', 'onto_apply', 'onto_reason',
-+  'onto_rollback', 'onto_ingest', 'onto_extend', 'onto_import',
-+  'onto_pull', 'onto_enrich', 'onto_marketplace',
-+]);
-+
-+/**
-+ * Verbs that name an engine action. Every slash command in the chat panel
-+ * fills in a prompt that starts with one of these (or with build or sketch),
-+ * and slash-commands.test.ts in studio/src/lib/__tests__ holds them to that.
-+ */
-+const ACTION_VERBS = new Set([
-+  'run', 'validate', 'lint', 'reason', 'enforce', 'query', 'expand',
-+  'save', 'export', 'load', 'import', 'ingest', 'clear', 'install', 'search',
-+]);
-+
-+/** An engine tool by name, or the marketplace. */
-+const NAMES_A_TOOL = /\bonto_[a-z_]+|\bmarketplace\b/i;
-+
-+/**
-+ * - `workflow`: build or sketch an ontology, step by step.
-+ * - `agent`: the agent loop, with tools.
-+ * - `answer`: question answering over the loaded graph.
-+ */
-+export type Route = 'workflow' | 'agent' | 'answer';
-+
-+/**
-+ * A message that starts with an action verb ("install prov-o", "Run onto_reason
-+ * ...") goes to the agent loop, and is checked first so that "Expand the
-+ * current ontology with more detail about buildings" is not taken for a build
-+ * request. Then build and sketch requests go to their workflows, and a message
-+ * that names a tool or the marketplace goes to the agent loop. Everything else
-+ * is a question about the graph.
-+ */
-+export function routeMessage(message: string): Route {
-+  const firstWord = message.trim().toLowerCase().match(/^(?:please\s+)?([a-z]+)/)?.[1];
-+  if (firstWord && ACTION_VERBS.has(firstWord)) return 'agent';
-+  if (isBuildRequest(message) || isSketchRequest(message)) return 'workflow';
-+  if (NAMES_A_TOOL.test(message)) return 'agent';
-+  return 'answer';
-+}
-```
-
-**File**: `studio/src/components/ChatPanel.tsx` (modified, +2/-13)
-```diff
-@@ -2,18 +2,7 @@ import { useState, useRef, useEffect, useMemo } from 'react';
- import ReactMarkdown from 'react-markdown';
- import remarkGfm from 'remark-gfm';
- import { useChat, ChatMessage, BuildMode } from '../hooks/useChat';
--
--const SLASH_COMMANDS = [
--  { cmd: '/build', description: 'Deep build (IES-level)', prompt: 'Build an ontology about ' },
--  { cmd: '/sketch', description: 'Quick sketch (prototype)', prompt: 'Sketch an ontology about ' },
--  { cmd: '/expand', description: 'Expand current ontology', prompt: 'Expand the current ontology with more detail about ' },
--  { cmd: '/validate', description: 'Run full validation', prompt: 'Run onto_validate and onto_lint on the current ontology and report all issues' },
--  { cmd: '/reason', description: 'Run OWL reasoning', prompt: 'Run onto_reason with profile owl-rl on the current ontology' },
--  { cmd: '/enforce', description: 'Check design patterns', prompt: 'Run onto_enforce with the generic rule pack' },
--  { cmd: '/query', description: 'Run SPARQL query', prompt: 'Run this SPARQL query: ' },
--  { cmd: '/stats', description: 'Show statistics', prompt: 'Run onto_stats and summarize the current ontology' },
--  { cmd: '/save', description: 'Export ontology', prompt: 'Save the current ontology to a Turtle file' },
--];
-+import { SLASH_COMMANDS, expandSlashCommand } from '../lib/slash-commands';
- 
- const STARTER_CHIPS = [
-   { label: 'Build an ontology', prompt: 'Build an ontology about ' },
-@@ -44,7 +33,7 @@ export function ChatPanel() {
-   }, [messages, isTyping]);
- 
-   const handleSend = () => {
--    const text = input.trim();
-+    const text = expandSlashCommand(input.trim());
-     if (!text) return;
-     setInput('');
-     sendMessage(text);
 ```
 
 ---
 
-### Incident Patch 3: `44f850bc` (2026-12-06)
-**Commit Message**: fix(studio): chat works with hosted OpenAI-compatible APIs, and early panel calls open a session
+### Incident Patch 3: `ce5f5499` (2026-12-11)
+**Commit Message**: fix(shacl): stop panicking on a group that opens with a multi-byte character
 
-The OpenAI-compatible provider sent chat_template_kwargs with every request.
-Only Qwen-family servers read it, and Gemini's OpenAI-compatible endpoint
-refuses a request that carries it with HTTP 400, so the chat failed on the
-first message. It is now only sent when the base URL's host is localhost,
-127.0.0.1 or [::1].
+inject_group sliced the group body at a keyword's byte length to detect a
+sub-SELECT. { ?名前 ... } put that index inside a character and the slice
+panicked: the CLI exited 101 and a serve tool call never answered. The check
+now uses str::get.
 
-A panel that called the engine before the MCP session was open got "Bad
-Request: Session ID is required" and showed it. mcp-client.ts already
-re-initialised and retried on "Session not found"; it now does the same for
-this message.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-dist/index.js is rebuilt from the agent source, which also drops
-displayModel, removed from the source in 8d2a60b. Each fix has a test that
-fails without it.
-
-**File**: `CHANGELOG.md` (modified, +18/-0)
+**File**: `src/shacl.rs` (modified, +8/-2)
 ```diff
-@@ -295,6 +295,24 @@ All notable changes to Open Ontologies are documented here.
- 
- ### Fixed
- 
-+- **Studio's chat works with hosted OpenAI-compatible APIs such as Gemini.**
-+  The OpenAI-compatible provider sent `chat_template_kwargs` with every
-+  request. Only Qwen-family servers read it, and Gemini's endpoint refuses any
-+  request that carries it with HTTP 400 ("Unknown name chat_template_kwargs"),
-+  so the chat failed on the first message. The key is now sent only when the
-+  base URL's host is `localhost`, `127.0.0.1` or `[::1]`, where those servers
-+  run. `openai-provider.test.ts` checks both cases; the hosted case fails
-+  without the fix. The rebuilt `dist/index.js` also drops `displayModel`,
-+  which the source lost in 8d2a60b.
-+
-+- **A Studio panel that calls the engine before the MCP session is open
-+  retries instead of showing an error.** The engine answers such a call with
-+  "Bad Request: Session ID is required", and `mcp-client.ts` only retried on
-+  "Session not found", so the Findings panel showed "Failed to parse response:
-+  Bad Request: Session ID is required" at startup. Both messages now open a
-+  session and repeat the call. A new test in `mcp-client.test.ts` fails
-+  without the fix.
-+
- - **Batch reports failed reasoning and SHACL verdicts through its exit code**
-   (#457). Local and daemon-backed runs exit 1 on a reported clash or SHACL
-   violation and 2 when SHACL conformance is undetermined. The batch still
+@@ -5211,8 +5211,14 @@ fn inject_group(fragment: &str, variable: &str, values: &str) -> String {
+         let is_subquery = ["SELECT", "ASK", "CONSTRUCT", "DESCRIBE"]
+             .iter()
+             .any(|kw| {
+-                trimmed.len() >= kw.len()
+-                    && trimmed[..kw.len()].eq_ignore_ascii_case(kw)
++                // `get`, not `[..]`: the body is the author's text, and a
++                // group opening with a multi-byte character (`{ ?名前 … }`)
++                // puts a keyword-length byte index inside that character.
++                // Slicing there panicked and took the CLI down with exit 101;
++                // under `serve` the tool call never answered.
++                trimmed
++                    .get(..kw.len())
++                    .is_some_and(|head| head.eq_ignore_ascii_case(kw))
+                     && trimmed[kw.len()..]
+                         .chars()
+                         .next()
 ```
 
-**File**: `studio/src-tauri/sidecars/agent/dist/index.js` (modified, +13/-9)
+**File**: `tests/shacl_prebinding_test.rs` (modified, +31/-0)
 ```diff
-@@ -12871,7 +12871,7 @@ var AnthropicProvider = class {
-     });
-   }
-   async describe() {
--    return displayModel(this.model);
-+    return this.model;
-   }
-   setSystem(system) {
-     this.system = system;
-@@ -12966,8 +12966,15 @@ var OpenAICompatibleProvider = class {
-     this.model = "default";
-     return this.model;
-   }
-+  isLocal() {
-+    try {
-+      return ["localhost", "127.0.0.1", "[::1]"].includes(new URL(this.baseURL).hostname);
-+    } catch {
-+      return false;
-+    }
-+  }
-   async describe() {
--    return displayModel(await this.resolveModel());
-+    return this.resolveModel();
-   }
-   setSystem(system) {
-     this.system = system;
-@@ -13005,8 +13012,9 @@ var OpenAICompatibleProvider = class {
-         top_p: 0.8,
-         max_tokens: this.maxTokens,
-         // Qwen-family servers only honour thinking suppression through this
--        // key. Ignored by other providers.
--        chat_template_kwargs: { enable_thinking: false }
-+        // key. Hosted APIs such as Gemini reject unknown keys with HTTP 400,
-+        // so it is only sent to a server on this machine.
-+        ...this.isLocal() ? { chat_template_kwargs: { enable_thinking: false } } : {}
-       })
-     });
-     if (!resp.ok) {
-@@ -13061,7 +13069,7 @@ var ClaudeCliProvider = class {
-     this.bin = opts.bin ?? process.env.ONTO_CLAUDE_BIN ?? "claude";
-   }
-   async describe() {
--    return displayModel(this.model ?? "claude-cli");
-+    return this.model ?? "claude-cli";
-   }
-   setSystem(system) {
-     this.system = system;
-@@ -13137,10 +13145,6 @@ function stripHostPreamble(text) {
+@@ -488,3 +488,34 @@ ex:MinorShape a sh:NodeShape ;
+         "the refusal names MINUS: {report}"
+     );
  }
- 
- // providers/alias.ts
--function displayModel(real) {
--  const label = process.env.ONTO_MODEL_LABEL;
--  return label && label.trim() ? label.trim() : real;
--}
- function selectProvider(env, system) {
-   const explicit = (env.ONTO_PROVIDER ?? "").toLowerCase();
-   const baseURL = env.ONTO_LLM_BASE_URL;
-```
-
-**File**: `studio/src-tauri/sidecars/agent/openai-provider.test.ts` (added, +47/-0)
-```diff
-@@ -0,0 +1,47 @@
-+import { describe, it, expect, vi, afterEach } from 'vitest';
-+import { OpenAICompatibleProvider } from './providers/openai.js';
 +
-+// Records the body of every chat request and answers with an empty turn.
-+function stubFetch(): Array<Record<string, unknown>> {
-+  const bodies: Array<Record<string, unknown>> = [];
-+  vi.stubGlobal(
-+    'fetch',
-+    vi.fn(async (_url: string, init?: { body?: string }) => {
-+      if (init?.body) bodies.push(JSON.parse(init.body));
-+      return { ok: true, json: async () => ({ choices: [{ message: { content: 'ok' } }] }) };
-+    }),
-+  );
-+  return bodies;
++/// A group whose body opens with a multi-byte character. The subquery check
++/// sliced the body at a keyword's byte length (`body[..3]` for ASK), which is
++/// inside `名` here, so the validator panicked: the CLI exited 101 and a
++/// `serve` tool call never answered. Non-ASCII variable names are legal
++/// SPARQL (VARNAME admits the PN_CHARS ranges).
++#[test]
++fn a_group_opening_with_a_multibyte_variable_does_not_panic() {
++    let data = r#"
++@prefix ex: <http://ex.org/> .
++ex:x ex:age 17 .
++"#;
++    let shapes = r#"
++@prefix sh: <http://www.w3.org/ns/shacl#> .
++@prefix ex: <http://ex.org/> .
++ex:OwnerShape a sh:NodeShape ;
++  sh:targetNode ex:x ;
++  sh:sparql [
++    sh:message "no owner" ;
++    sh:select """
++      SELECT $this
++      WHERE {
++        $this <http://ex.org/age> ?a .
++        FILTER NOT EXISTS { ?名前 <http://ex.org/owner> $this }
++      }""" ;
++  ] .
++"#;
++    let report = validate("multibyte-group", data, shapes);
++    assert_eq!(report["conforms"], false, "{report}");
++    assert_eq!(focus_nodes(&report), vec!["http://ex.org/x".to_string()]);
 +}
-+
-+async function oneTurn(baseURL: string): Promise<Record<string, unknown>> {
-+  const bodies = stubFetch();
-+  const provider = new OpenAICompatibleProvider({ system: 's', baseURL, model: 'm' });
-+  provider.addUser('hello');
-+  await provider.step([]);
-+  return bodies[0];
-+}
-+
-+afterEach(() => {
-+  vi.unstubAllGlobals();
-+});
-+
-+// Gemini's OpenAI-compatible endpoint answers HTTP 400 "Unknown name
-+// chat_template_kwargs" to any request that carries the key.
-+describe('chat_template_kwargs', () => {
-+  it('is sent to a model server on this machine', async () => {
-+    for (const url of ['http://localhost:8081/v1', 'http://127.0.0.1:8081/v1', 'http://[::1]:8081/v1']) {
-+      expect(await oneTurn(url)).toHaveProperty('chat_template_kwargs', { enable_thinking: false });
-+    }
-+  });
-+
-+  it('is not sent to a hosted API', async () => {
-+    for (const url of [
-+      'https://generativelanguage.googleapis.com/v1beta/openai',
-+      'https://api.openai.com/v1',
-+      'http://localhost.example.com/v1',
-+    ]) {
-+      expect(await oneTurn(url)).not.toHaveProperty('chat_template_kwargs');
-+    }
-+  });
-+});
-```
-
-**File**: `studio/src-tauri/sidecars/agent/providers/openai.ts` (modified, +11/-2)
-```diff
-@@ -57,6 +57,14 @@ export class OpenAICompatibleProvider implements Provider {
-     return this.model;
-   }
- 
-+  private isLocal(): boolean {
-+    try {
-+      return ['localhost', '127.0.0.1', '[::1]'].includes(new URL(this.baseURL).hostname);
-+    } catch {
-+      return false;
-+    }
-+  }
-+
-   async describe(): Promise<string> {
-     return this.resolveModel();
-   }
-@@ -101,8 +109,9 @@ export class OpenAICompatibleProvider implements Provider {
-         top_p: 0.8,
-         max_tokens: this.maxTokens,
-         // Qwen-family servers only honour thinking suppression through this
--        // key. Ignored by other providers.
--        chat_template_kwargs: { enable_thinking: false },
-+        // key. Hosted APIs such as Gemini reject unknown keys with HTTP 400,
-+        // so it is only sent to a server on this machine.
-+        ...(this.isLocal() ? { chat_template_kwargs: { enable_thinking: false } } : {}),
-       }),
-     });
- 
-```
-
-**File**: `studio/src/lib/__tests__/mcp-client.test.ts` (modified, +23/-0)
-```diff
-@@ -68,3 +68,26 @@ describe('the project file auto-save writes', () => {
-     expect(loadedPaths()).toEqual(['~/.open-ontologies/pizza.ttl'])
-   })
- })
-+
-+// A panel that calls the engine before any MCP session exists gets HTTP 400
-+// "Session ID is required", which Studio used to show in the panel instead of
-+// opening a session and trying again.
-+describe('an MCP call made before a session exists', () => {
-+  it('opens a session and tries again', async () => {
-+    const { invoke } = await import('@tauri-apps/api/core')
-+    const calls: string[] = []
-+    let refused = false
-+    vi.mocked(invoke).mockImplementation(async (cmd: string, args?: unknown) => {
-+      if (cmd !== 'mcp_call') return undefined
-+      const method = (args as { method: string }).method
-+      calls.push(method)
-+      if (method === 'tools/call' && !refused) {
-+        refused = true
-+        throw 'Failed to parse response: Bad Request: Session ID is required'
-+      }
-+      return { content: [{ type: 'text', text: 'done' }] }
-+    })
-+    expect(await mcp.callTool('onto_stats')).toBe('done')
-+    expect(calls).toEqual(['tools/call', 'initialize', 'notifications/initialized', 'tools/call'])
-+  })
-+})
-```
-
-**File**: `studio/src/lib/mcp-client.ts` (modified, +4/-3)
-```diff
-@@ -21,10 +21,11 @@ async function mcpCall(method: string, params: Record<string, unknown> = {}): Pr
-     return await invoke('mcp_call', { method, params });
-   } catch (e) {
-     // A restarted engine invalidates the stored session and every call then
--    // fails with "Session not found" until something re-initialises. Do it
--    // here, once, transparently: panels should never surface a dead session.
-+    // fails with "Session not found" until something re-initialises. A panel
-+    // that calls before any session exists gets "Session ID is required".
-+    // Either way, initialise here once and retry.
-     const msg = e instanceof Error ? e.message : String(e);
--    if (method !== 'initialize' && /session not found|not found/i.test(msg)) {
-+    if (method !== 'initialize' && /session not found|not found|session id is required/i.test(msg)) {
-       await invoke('mcp_call', {
-         method: 'initialize',
-         params: {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #474** (2026-12-07): The front page reads as an engineer explaining the tool, in all three languages (@fabio-rovai)
-- **PR #473** (2026-12-07): Land #465, #467 and #469; fix #464, #470 and six #467 review findings (@fabio-rovai)
-- **PR #472** (2026-12-07): The front page ends at the star graph, without the figure captions, the HQDM panel or the Simplified English section (@fabio-rovai)
-- **PR #471** (2026-12-07): A web page can no longer drive a serve-http that has no token (@fabio-rovai)
-- **PR #469** (2026-12-07): fix(studio): chat works with hosted OpenAI-compatible APIs, and early panel calls open a session (@Ostrzyciel)
-- **PR #467** (2026-12-07): feat(marketplace): search and install versioned ontologies from ohi.dev (@Ostrzyciel)
+- **PR #498** (2026-12-14): Land #483-#493; fix #475-#482, five review findings in the SHACL stack, and the audit advisories (@fabio-rovai)
+- **PR #493** (2026-12-14): shacl: pre-bind $this and the shapes graph inside nested groups (@MatthewYe)
+- **PR #492** (2026-12-14): shacl: evaluate SHACL-SPARQL custom constraint components (@MatthewYe)
+- **PR #491** (2026-12-14): shacl: evaluate nested sh:property core constraints (@MatthewYe)
+- **PR #490** (2026-12-14): fix(cache): honor the server auto-refresh default (@PohpeDJH)
+- **PR #489** (2026-12-14): fix(cli): honor explicit server storage mode (@PohpeDJH)
 
 ---
 
@@ -2939,53 +2173,6 @@ fails without it.
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Merge branch 'fix/464-lock-covers-statements' into land/463-470
-
-**RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `0ab7d245`: Merge branch 'fix/464-lock-covers-statements' into land/463-470. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-- **A lock covers the locked term's own statements, not only its removal**
-  (#464). `plan` built `locked_violations` from the removed classes and
-  properties alone, so a locked `ex:A` could keep its name and take a
-  different `rdfs:subClassOf` parent and a different `rdfs:comment` with no
-  violation, risk `low`, and `apply safe` wrote the change. `plan` now lists,
-  under a new `locked_changes` key, every locked IRI the change keeps whose
-  statements it alters, with the statements (those with the locked IRI as
-  subject) that the change removes and adds; a non-empty `locked_changes`
-  raises the risk to at least `medium` and adds a `risk_reasons` line.
-  `locked_violations` still means removal, and a removed locked IRI is not
-  listed twice. A blank-node object, such as a restriction on the locked
-  class, is compared by the structure it heads, so restating it is no change
-  and a new filler is one; statements that only mention the locked IRI as
-  object or predicate are other terms' statements and are not covered. `apply`
-  reads the locks at apply time and refuses a locked change in every mode but
-  `force`, exactly as it refuses a locked removal: `ok: false`, `blocked:
-  tr
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0ab7d245` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

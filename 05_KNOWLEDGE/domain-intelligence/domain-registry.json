@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T05:27:10.745Z",
-  "total_records": 4033,
+  "last_updated": "2026-12-14T05:41:36.262Z",
+  "total_records": 4036,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1355,
+      "total": 1356,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1470,7 +1470,8 @@
         "domain_intelligence-research-knowledge-intelligence-cloudflare-clef-2-core-invariants",
         "DOM-D-37E10F32",
         "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-2-learnings-core-invariants",
-        "DOM-D-06669E68"
+        "DOM-D-06669E68",
+        "DOM-D-13C6CDD0"
       ]
     },
     "E": {
@@ -1674,7 +1675,7 @@
       ]
     },
     "G": {
-      "total": 624,
+      "total": 626,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2299,7 +2300,9 @@
         "domain_intelligence-architecture-intelligence-moonshotai-kimi-k3-core-invariants",
         "domain_intelligence-architecture-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invariants",
-        "domain_intelligence-architecture-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learnings-core"
+        "domain_intelligence-architecture-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learnings-core",
+        "domain_intelligence-architecture-intelligence-kaijuengine-kaiju-core-invariants",
+        "domain_intelligence-architecture-intelligence-kaijuengine-kaiju-learnings-core-invariants"
       ]
     },
     "H": {
@@ -10242,10 +10245,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "986c8727190892214d6c2427cf1cb7ea17bf8f71b4c31c85ca874d1520794033",
-      "created_at": "2026-12-13T09:45:44.265Z"
+      "content_hash": "c5b4b089c6440d9e075c7f60bf6a4b4126f9ed7aa9a3d3867da92e5cb8201299",
+      "created_at": "2026-12-14T05:40:45.381Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -18690,8 +18693,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/GEV-26B-Decide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-gev-26b-decide-research-knowledge-intelligence-autotrust-gev-26b-de.md",
       "repository": "autotrust/GEV-26B-Decide",
-      "content_hash": "20ad7eeb60da3a0b20802d1146d5f5b8169d9416362bc6866d6825c33f9640e5",
-      "created_at": "2026-12-12T10:15:10.606Z"
+      "content_hash": "3b4b2e9276cdd0bc47ae9167a5296c3ee1f5caaa3a9a3f520b091e412873f5d3",
+      "created_at": "2026-12-14T05:40:29.454Z"
     },
     "DOM-D-23D3BE33": {
       "record_id": "DOM-D-23D3BE33",
@@ -18792,8 +18795,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-gev-26b-decide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-gev-26b-decide-learnings-research-knowledge-intelligence-hf-autotru.md",
       "repository": "hf-autotrust-gev-26b-decide-learnings",
-      "content_hash": "717428849326a4b1f9c32a020456636fb595b11e5482e75d34c26cc3b44a22f0",
-      "created_at": "2026-12-12T10:15:56.281Z"
+      "content_hash": "f004577d56004a52996ff90f536f0c03bbb09b7d2d4b6681a8ffc770899db137",
+      "created_at": "2026-12-14T05:40:51.711Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-embeddinggemma-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-embeddinggemma-2-core-invariants",
@@ -37580,8 +37583,8 @@
       "title": "Quality & Verification Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fabio-rovai-open-ontologies-quality-verification-intelligence-fabio-rovai-open-o.md",
       "repository": "fabio-rovai/open-ontologies",
-      "content_hash": "0a7ce8323eba4412826cd0c9b4a40c90c4646f6557aa2d3fb6cac02e9a85ddf0",
-      "created_at": "2026-11-24T13:21:08.519Z"
+      "content_hash": "aa2fce3cfe2097d3ac65b7b06ff31ea75736a7b58babdc41af2d63731b47e461",
+      "created_at": "2026-12-14T05:40:38.395Z"
     },
     "domain_intelligence-research-knowledge-intelligence-harness-hub-qwen3-8-27b-opencode-adapted-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-harness-hub-qwen3-8-27b-opencode-adapted-core-in",
@@ -43875,8 +43878,8 @@
       "title": "Quality & Verification Intelligence: fabio-rovai-open-ontologies-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fabio-rovai-open-ontologies-learnings-quality-verification-intelligence-fabio-ro.md",
       "repository": "fabio-rovai-open-ontologies-learnings",
-      "content_hash": "f7e7fd93bbee313a5662cc6179b307a6a6128e9e25b1debc8a06e80f2376a14e",
-      "created_at": "2026-11-24T13:21:17.915Z"
+      "content_hash": "d9d480b1dfa7905246c614c4c4794fb010c5038012f0cef58d7b37099d5d7715",
+      "created_at": "2026-12-14T05:41:36.262Z"
     },
     "DOM-H-23B9B1A9": {
       "record_id": "DOM-H-23B9B1A9",
@@ -71426,6 +71429,66 @@
       "repository": "redisearch-redisearch-learnings",
       "content_hash": "b7355519a57ac9fd84359381e537cf91fb1c861fe9bc7df8438bc04ea2221e12",
       "created_at": "2026-12-14T04:37:50.348Z"
+    },
+    "domain_intelligence-architecture-intelligence-kaijuengine-kaiju-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-kaijuengine-kaiju-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: KaijuEngine/kaiju Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kaijuengine-kaiju-architecture-intelligence-kaijuengine-kaiju-core-invariants.md",
+      "repository": "KaijuEngine/kaiju",
+      "content_hash": "faeee8b6ece7e76c82d1322474438c5dfe3c943454f9a67eb23d29024369153a",
+      "created_at": "2026-12-14T05:40:28.109Z"
+    },
+    "domain_intelligence-architecture-intelligence-kaijuengine-kaiju-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-kaijuengine-kaiju-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: kaijuengine-kaiju-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kaijuengine-kaiju-learnings-architecture-intelligence-kaijuengine-kaiju-learning.md",
+      "repository": "kaijuengine-kaiju-learnings",
+      "content_hash": "ef4e4b4a0628a0a319aad3720bbc93097044d884f224ee46d8af5004fa860e3d",
+      "created_at": "2026-12-14T05:40:50.381Z"
+    },
+    "DOM-D-13C6CDD0": {
+      "record_id": "DOM-D-13C6CDD0",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): fabio-rovai/open-ontologies",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  \n> **Source**: github ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  \n> **Source Version**: `c5add7ed`  \n> **License**: MIT  \n> **Synthesized By**:",
+      "content_hash": "09ede3b9e3208720a41f767a86979830f509c3e91de4acf0ab238f251a4a389c",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  \n> **Source**: github ([https://github.co -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  \n> **Source**: github ([https://github.co",
+      "provenance": {
+        "source_uri": "project://fabio-rovai-open-ontologies/fabio-rovai-open-ontologies-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T05:40:52.113Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (fabio-rovai-open-ontologies)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of fabio-rovai-open-ontologies"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T05:41:33.703Z"
     }
   }
 }

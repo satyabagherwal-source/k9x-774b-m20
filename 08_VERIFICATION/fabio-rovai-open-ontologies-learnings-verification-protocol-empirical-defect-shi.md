@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T19:16:56.115Z",
+  "timestamp": "2026-12-14T05:41:36.020Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fabio-rovai-open-ontologies-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fabio-rovai-open-ontologies-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T19:16:56.115Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T05:41:36.020Z`  
 > **Learning ID**: `LEARN-EVO-fabio-rovai-open-ontologies-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source**: github ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
-> **Source Version**: `f955d267`  
+> **Source Version**: `c5add7ed`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T19:16:49.125Z  
+> **Timestamp**: 2026-12-14T05:40:36.838Z  
 > **Learning ID**: `learn-github-fabio-rovai-open-ontologies`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T19:16:49.121Z  
+> **Harvest Timestamp**: 2026-12-14T05:40:36.832Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Plan, apply and roll back changes to a production ontology, with a blast radius report and a proof an auditor can re-check.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 3192 stars
+- **Stars / Engagement**: 3238 stars
 
 ---
 
@@ -649,7 +649,7 @@ class OntologyEngine:
         }
 
     def _count(self, sparql: str) -> int:
-        for sol in self.store.query(sparql):
+        for sol in self.store.query(sparql, use_default_graph_as_union=True):
             return int(sol["n"].value)
         return 0
 
@@ -688,9 +688,16 @@ class OntologyEngine:
         return str(p)
 
     def dump(self, fmt: str = "turtle") -> str:
-        """Serialize the loaded store to a string (needed to hand it to pySHACL)."""
+        """Serialize the loaded store, using the default graph for triple formats."""
         out = _dump(self.store, None, resolve_format(fmt))
         return out.decode("utf-8") if isinstance(out, (bytes, bytearray)) else str(out)
+
+    def dump_union(self) -> str:
+        """Serialize the union of the default and named graphs as Turtle."""
+        triples = self.store.query(
+            "CONSTRUCT WHERE { ?s ?p ?o }", use_default_graph_as_union=True
+        )
+        return triples.serialize(format=ox.RdfFormat.TURTLE).decode("utf-8")
 
     @staticmethod
     def convert(data: str, from_fmt: str, to_fmt: str) -> str:
@@ -734,16 +741,7 @@ class OntologyEngine:
         )
         issues = (
             [{"rule": "missing-label", "term": t} for t in missing_labels]
-            + [{"rule": "missing-domain", "term": t} for t in missing_domain]
-            + [{"rule": "missing-range", "term": t} for t in missing_range]
-        )
-        return {"issue_count": len(issues), "issues": issues}
-
-    def _terms(self, sparql: str) -> list[str]:
-        result = self.store.query(sparql)
-        var = result.variables[0]
-        out = []
-        for sol in re
+            + [{"rule": "missing-domain", "te
 ```
 
 ### Core Architecture Module: `src/borderline_loop.rs`
@@ -1579,8 +1577,27 @@ fn find_existing_binary(dir: &Path) -> Option<PathBuf> {
         .find(|path| path.exists())
 }
 
-fn resolve_engine_binary() -> Result<PathBuf, String> {
-    let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+/// The name `tauri build` gives the `externalBin` engine: no target triple.
+const PACKAGED_ENGINE_NAME: &str = if cfg!(target_os = "windows") {
+    "open-ontologies.exe"
+} else {
+    "open-ontologies"
+};
+
+/// `exe_dir` is the running app's own directory, where `tauri build` puts the
+/// engine. Only the packaged name counts there, so another engine download kept
+/// in that directory is not picked over it. The paths under `manifest_dir` exist
+/// only on the machine that built the app. Parameterised so tests can use temp
+/// directories.
+fn resolve_engine_binary_in(
+    exe_dir: Option<&Path>,
+    manifest_dir: &Path,
+) -> Result<PathBuf, String> {
+    let packaged = exe_dir.map(|dir| dir.join(PACKAGED_ENGINE_NAME));
+    if let Some(path) = packaged.filter(|path| path.is_file()) {
+        return Ok(path);
+    }
+
     let bundled_dir = manifest_dir.join("binaries");
     if let Some(path) = find_existing_binary(&bundled_dir) {
         return Ok(path);
@@ -1597,10 +1614,23 @@ fn resolve_engine_binary() -> Result<PathBuf, String> {
         }
     }
 
+    let beside_app = exe_dir
+        .map(|dir| dir.display().to_string())
+        .unwrap_or_else(|| "<app directory unknown>".to_string());
     Err(format!(
-        "No open-ontologies binary found. Checked {} and workspace target/{{release,debug}}.",
+        "No open-ontologies binary found. Checked {beside_app}, {} and workspace target/{{release,debug}}.",
         bundled_dir.display()
     ))
+}
+
+fn resolve_engine_binary() -> Result<PathBuf, String> {
+    // Tauri's lookup, not `std::env::current_exe`: it returns the resolved path
+    // and refuses a launch through a symlink on macOS.
+    let exe = tauri::utils::platform::current_exe().ok();
+    resolve_engine_binary_in(
+        exe.as_deref().and_then(Path::parent),
+        Path::new(env!("CARGO_MANIFEST_DIR")),
+    )
 }
 
 fn stale_pids_on_port(port: u16) -> Vec<u32> {
@@ -1735,6 +1765,51 @@ pub fn spawn_engine(app: &tauri::AppHandle) -> Result<(), String> {
 mod tests {
     use super::*;
 
+    /// Creates `<dir>/<PACKAGED_ENGINE_NAME>`.
+    fn write_engine(dir: &Path) -> PathBuf {
+        std::fs::create_dir_all(dir).unwrap();
+        let path = dir.join(PACKAGED_ENGINE_NAME);
+        std::fs::write(&path, "").unwrap();
+        path
+    }
+
+    #[test]
+    fn engine_beside_the_app_is_found_without_a_source_checkout() {
+        let app = tempfile::tempdir().unwrap();
+        let engine = write_engine(app.path());
+        let found = resolve_engine_binary_in(Some(app.path()), Path::new("/no/such/checkout/a/b"));
+        assert_eq!(found, Ok(engine));
+    }
+
+    #[test]
+    fn engine_beside_the_app_wins_over_the_source_checkout() {
+        let app = tempfile::tempdir().unwrap();
+        let checkout = tempfile::tempdir().unwrap();
+        let engine = write_engine(app.path());
+        write_engine(&checkout.path().join("binaries"));
+        let found = resolve_engine_binary_in(Some(app.path()), checkout.path());
+        assert_eq!(found, Ok(engine));
+    }
+
+    #[test]
+    fn a_target_suffixed_download_beside_the_app_is_not_picked() {
+        let app = tempfile::tempdir().unwrap();
+        // The first name in the list carries a target triple.
+        std::fs::write(app.path().join(engine_binary_names()[0]), "").unwrap();
+        let engine = write_engine(app.path());
+        let found = resolve_engine_binary_in(Some(app.path()), Path::new("/no/such/checkout/a/b"));
+        assert_eq!(found, Ok(engine));
+    }
+
+    #[test]
+    fn source_checkout_is_used_when_nothing_is_beside_the_app() {
+        let app = tempfile::tempdir().unwrap();
+        let checkout = tempfile::tempdir().unwrap();
+        let engine = write_engine(&checkout.path().join("binaries"));
+        let found = resolve_engine_binary_in(Some(app.path()), checkout.path());
+        assert_eq!(found, Ok(engine));
+    }
+
     #[test]
     fn port_defaults_to_8137_and_never_to_8080() {
         assert_eq!(parse_port(None), 8137);
@@ -1772,47 +1847,333 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c1ce107c` (2026-12-03)
-**Commit Message**: Merge pull request #450 from MatthewYe/fix-shacl-prebinding-citation
+### Incident Patch 1: `92c38d63` (2026-12-11)
+**Commit Message**: Changelog has one Fixed section again; two stale lines from #481 and #478
 
-**File**: `src/shacl.rs` (modified, +1/-1)
+The SHACL stack (#491-#493) opened a second `### Fixed` at the top of
+Unreleased. Its four entries now head the existing Fixed section, text
+unchanged, and #475, #476 and #477 are cited on their entries. The
+advisory bump is listed under Security.
+
+CLAUDE.md still called the onto_unload cache file N-Triples (#481 fixed
+every other place). README.zh-CN.md puts a space between
+"Claude Desktop" and 后, as the rest of the page does (#484).
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +85/-80)
 ```diff
-@@ -2356,7 +2356,7 @@ impl ShaclValidator {
-                         "shape": strip_angle_brackets(&shape_iri),
-                         "constraint": "sparql",
-                         "reason": format!(
--                            "SHACL 5.2.1 forbids {construct} in a query that is pre-bound, so this \
-+                            "SHACL Appendix A forbids {construct} in a query that is pre-bound, so this \
-                              constraint cannot be evaluated and the validator must refuse rather \
-                              than substitute into it"
-                         ),
+@@ -4,83 +4,6 @@ All notable changes to Open Ontologies are documented here.
+ 
+ ## [Unreleased]
+ 
+-### Fixed
+-
+-- **SHACL-SPARQL pre-binding is visible inside nested groups.**
+-  `PreparedQuery::substitute_variable` only placed `$this` in the outer
+-  solution, and a single `VALUES` at the outer group did not reach a nested
+-  group's `FILTER bound($this)`. The `sh:sparql` path now adds a `VALUES`
+-  clause to every group that mentions the pre-bound variable, for `$this` and
+-  for `$shapesGraph`/`$currentShape`; `$shapesGraph` names a temporary graph
+-  that carries the shapes triples next to the scoped data graph. The decision
+-  is per focus node: an IRI focus node is pre-bound with `VALUES`, and a blank
+-  focus node keeps the substitution path because a blank node cannot appear in
+-  a `VALUES` clause.
+-  `pre-binding-003`, `pre-binding-004`, `pre-binding-005` and
+-  `shapesGraph-001` now PASS: the W3C suite moves from 80 PASS / 5 FAIL to
+-  84 PASS / 1 FAIL.
+-
+-  Limits of `sh:sparql` pre-binding after this change: a blank-node focus node
+-  is pre-bound by substitution, not by `VALUES`; `$currentShape` with a
+-  blank-node *shape* is not handled (the shape node is only pre-bound as an
+-  IRI, and the suite does not exercise it); and `unsupported-sparql-002` — a
+-  forbidden `VALUES ?any { true }` that should report `sht:Failure` instead of
+-  being evaluated — remains the suite's one FAIL, in the unsupported-SPARQL
+-  group this change does not address.
+-
+-- **SHACL-SPARQL no longer answers `conforms: true` over data it did not
+-  read.** Three paths in the pre-binding work above could report a false
+-  clean. The temporary store that carries the shapes graph copied the scope's
+-  quads but never the scope's query dataset, so an unguarded pattern in it
+-  read only its default graph and data held in a named graph (a TriG or
+-  N-Quads source, or a temporal snapshot) disappeared; the store is now built
+-  once per constraint from `GraphStore::scoped_quads` and evaluated through
+-  `GraphStore::sparql_select_scoped_on`, which applies the `ReadScope` dataset
+-  to it and adds the shapes graph as an AVAILABLE named graph only — never to
+-  the default union, so shapes triples cannot leak into a data pattern. The
+-  group scanner treated every `<` as the start of an IRI reference, so a
+-  comparison such as `FILTER (?o < 5)` swallowed the rest of the group,
+-  `VALUES ?this` was never injected, and a query that named `$this` only in a
+-  filter returned no rows; `<` is now an IRI only when a well-formed IRIREF
+-  follows. And a single blank node in a shape's focus set sent every focus
+-  node down the substitution path, where `$shapesGraph` was never built;
+-  routing is now per focus node. A result row always carries the focus node,
+-  so `{$this}` in `sh:message` expands even when the WHERE clause never names
+-  it. The scanner, brace matcher and variable detector now share one lexer, so
+-  `?this` and `$this` — one variable in SPARQL — are both recognised, and a
+-  name inside a string, IRI or comment is not.
+-
+-- **SHACL-SPARQL custom constraint components are evaluated.** A component is
+-  any `rdfs:subClassOf* sh:ConstraintComponent`; its `sh:parameter` paths name
+-  the variables (`ex:lang` becomes `$lang`), and `sh:optional true` makes a
+-  parameter optional. A node shape's `sh:validator` ASK runs once per focus
+-  node and a false answer is a violation; a property shape's
+-  `sh:propertyValidator` SELECT runs once per focus node and every row is a
+-  result with `$this` as the focus, `$PATH` substituted through the parsed
+-  query, and `?value` as the value. `optional-001`,
+-  `propertyValidator-select-001` and `validator-001` now PASS, so the
+-  12-case `sparql/component` group moves from 77 PASS / 9 FAIL to 80 PASS /
+-  5 FAIL. The whole-stack column is FAIL 11 → 5 and UNDETERMINED 34 → 35,
+-  because `sparql/pre-binding/unsupported-sparql-006` is now correctly
+-  undetermined rather than a wrong FAIL answer. The pass walks a target
+-  shape's direct `sh:property` shapes only: a custom component on a nested
+-  property shape (depth ≥ 2) is still not evaluated, and that is now recorded
+-  in `skipped_constraints` — naming the parameter — instead of passing
+-  silently.
+-
+-- **SHACL: a property shape's nested `sh:property` is evaluated, not silently
+-  skipped.** `core/property/property-001` and
+-  `core/validation-reports/shared` answered `conforms: true` with an empty
+-  `skipped_constraints` because the property loop never walked a property
+-  shape's own `sh:property`. The nested shape's value nodes are now its focus
+-  nodes, and nested `sh:class` results carry the nested shape's focus, path,
+-  value and source shape (preserving the W3C multiset: two root nodes that
+-  reach the same value produce two results). Any other nested constraint is
+-  named in `skipped_constraints` and forces `conforms: null`, and a chain
+-  deeper than 8 is recorded rather than followed. On the W3C SHACL suite t
+```
+
+**File**: `CLAUDE.md` (modified, +1/-1)
+```diff
+@@ -121,7 +121,7 @@ Claude dynamically decides the next tool call based on what the previous tool re
+ | `onto_embed` | After loading an ontology — generates text + Poincaré structural embeddings for all classes. The default local model is **multilingual** (`paraphrase-multilingual-MiniLM-L12-v2`), so labels in different natural languages embed into a shared space. Honours `[embeddings] provider = "local" \| "openai"` in `config.toml`; OpenAI-compatible gateways (Azure, Ollama, vLLM, LocalAI, …) are supported via `OPEN_ONTOLOGIES_EMBEDDINGS_*` env vars |
+ | `onto_search` | To find classes by natural language description — requires onto_embed first |
+ | `onto_similarity` | To compute embedding similarity between two specific IRIs |
+-| `onto_unload` | To unload the active ontology from memory. Optional `name` targets a specific cached entry; `delete_cache=true` also removes the on-disk N-Triples cache file |
++| `onto_unload` | To unload the active ontology from memory. Optional `name` targets a specific cached entry; `delete_cache=true` also removes the on-disk N-Quads cache file |
+ | `onto_recompile` | To re-parse the source file and rebuild the cache. Optional `name` rebuilds a non-active cached entry without disturbing the in-memory store (safe background refresh) |
+ | `onto_cache_status` | To inspect the compile cache: active slot, all cached entries, and effective `[cache]` config (TTL, auto_refresh, dir) |
+ | `onto_cache_list` | To list cached ontologies with metadata (`is_active`, `in_memory`, mtime, size) — lighter than `onto_cache_status` |
+```
+
+**File**: `README.zh-CN.md` (modified, +1/-1)
+```diff
+@@ -306,7 +306,7 @@ claude mcp add --transport stdio open-ontologies -- open-ontologies serve
+ }
+ ```
+ 
+-重启 Claude Desktop后，就能使用 `onto_*` 工具了。Cursor、Windsurf、Zed 和 VS Code 的配置方法见 [docs/quickstart.md](docs/quickstart.md)。
++重启 Claude Desktop 后，就能使用 `onto_*` 工具了。Cursor、Windsurf、Zed 和 VS Code 的配置方法见 [docs/quickstart.md](docs/quickstart.md)。
+ 
+ ## Star 历史
+ 
 ```
 
 ---
 
-### Incident Patch 2: `20ea996f` (2026-12-02)
-**Commit Message**: fix: cite SHACL Appendix A for the pre-binding restrictions
+### Incident Patch 2: `01a36f1e` (2026-12-11)
+**Commit Message**: fix(shacl): refuse MINUS after a less-than comparison
 
-**File**: `src/shacl.rs` (modified, +1/-1)
+prebinding_violation kept its own scrubber, which blanked every < up to the
+next >. After FILTER (?a < 18) the rest of the query was invisible to it, so a
+following MINUS was never refused; with VALUES injection the MINUS then shared
+$this with the outer pattern and removed the focus node's solution, and the
+run answered conforms: true. The scrubber now uses data_token_end.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/shacl.rs` (modified, +17/-32)
 ```diff
-@@ -2329,7 +2329,7 @@ impl ShaclValidator {
-                         "shape": strip_angle_brackets(&shape_iri),
-                         "constraint": "sparql",
-                         "reason": format!(
--                            "SHACL 5.2.1 forbids {construct} in a query that is pre-bound, so this \
-+                            "SHACL Appendix A forbids {construct} in a query that is pre-bound, so this \
-                              constraint cannot be evaluated and the validator must refuse rather \
-                              than substitute into it"
-                         ),
+@@ -4188,41 +4188,26 @@ fn count_focus_nodes(
+ /// the name is unactionable.
+ fn prebinding_violation(query: &str, vars: &[&str]) -> Option<String> {
+     // Blank out anything a keyword could hide inside, keeping the length so
+-    // that word boundaries still line up.
++    // that word boundaries still line up. Comments, strings and IRI
++    // references are recognised by the same `data_token_end` the pre-binding
++    // scanner uses. This copy used to take every `<` for the start of an IRI
++    // and blank everything up to the next `>`, so after a comparison such as
++    // `FILTER (?a < 18)` the rest of the query was invisible here: a MINUS,
++    // a sub-SELECT or a `VALUES ?this` that follows was never refused and ran
++    // with the VALUES-join meaning instead (review of the #493 stack).
+     let mut scrubbed = String::with_capacity(query.len());
+-    let mut chars = query.chars().peekable();
+-    while let Some(c) = chars.next() {
+-        match c {
+-            '"' | '\'' => {
+-                scrubbed.push(' ');
+-                let quote = c;
+-                for d in chars.by_ref() {
+-                    scrubbed.push(if d == '\n' { '\n' } else { ' ' });
+-                    if d == quote {
+-                        break;
+-                    }
+-                }
+-            }
+-            '<' => {
+-                scrubbed.push(' ');
+-                for d in chars.by_ref() {
+-                    scrubbed.push(' ');
+-                    if d == '>' {
+-                        break;
+-                    }
+-                }
+-            }
+-            '#' => {
+-                scrubbed.push(' ');
+-                for d in chars.by_ref() {
+-                    scrubbed.push(if d == '\n' { '\n' } else { ' ' });
+-                    if d == '\n' {
+-                        break;
+-                    }
+-                }
++    let mut i = 0;
++    while i < query.len() {
++        if let Some(end) = data_token_end(query, i) {
++            for d in query[i..end].chars() {
++                scrubbed.push(if d == '\n' { '\n' } else { ' ' });
+             }
+-            other => scrubbed.push(other),
++            i = end;
++            continue;
+         }
++        let c = query[i..].chars().next().expect("i is a char boundary");
++        scrubbed.push(c);
++        i += c.len_utf8();
+     }
+     let upper = scrubbed.to_ascii_uppercase();
+     let has_word = |w: &str| -> bool {
+```
+
+**File**: `tests/shacl_prebinding_test.rs` (modified, +42/-0)
+```diff
+@@ -446,3 +446,45 @@ ex:TeamShape a sh:NodeShape ;
+     assert_eq!(report["conforms"], false, "{report}");
+     assert_eq!(focus_nodes(&report), vec!["http://ex.org/bad".to_string()]);
+ }
++
++/// SHACL Appendix A forbids MINUS in a pre-bound query, and the validator
++/// refuses it. The refusal scan blanked every `<` up to the next `>` as if it
++/// began an IRI, so after the comparison `?a < 18` (no `>` follows) the MINUS
++/// was invisible to it: the query ran, the VALUES-injected `$this` made the
++/// MINUS remove the focus node's only solution, and the run answered
++/// `conforms: true` instead of refusing. Written with `>` the same query was
++/// refused, so the verdict depended on which way a comparison pointed.
++#[test]
++fn minus_after_a_less_than_comparison_is_still_refused() {
++    let data = r#"
++@prefix ex: <http://ex.org/> .
++ex:x ex:age 17 ; ex:exempt true .
++"#;
++    let shapes = r#"
++@prefix sh: <http://www.w3.org/ns/shacl#> .
++@prefix ex: <http://ex.org/> .
++ex:MinorShape a sh:NodeShape ;
++  sh:targetNode ex:x ;
++  sh:sparql [
++    sh:message "minor" ;
++    sh:select """
++      SELECT $this
++      WHERE {
++        $this <http://ex.org/age> ?a .
++        FILTER (?a < 18)
++        MINUS { $this <http://ex.org/exempt> true }
++      }""" ;
++  ] .
++"#;
++    let report = validate("minus-after-less-than", data, shapes);
++    assert!(report["conforms"].is_null(), "MINUS must be refused: {report}");
++    let skipped = report["skipped_constraints"]
++        .as_array()
++        .expect("skipped_constraints array");
++    assert!(
++        skipped
++            .iter()
++            .any(|s| s["reason"].as_str().is_some_and(|r| r.contains("MINUS"))),
++        "the refusal names MINUS: {report}"
++    );
++}
+```
+
+---
+
+### Incident Patch 3: `ce5f5499` (2026-12-11)
+**Commit Message**: fix(shacl): stop panicking on a group that opens with a multi-byte character
+
+inject_group sliced the group body at a keyword's byte length to detect a
+sub-SELECT. { ?名前 ... } put that index inside a character and the slice
+panicked: the CLI exited 101 and a serve tool call never answered. The check
+now uses str::get.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/shacl.rs` (modified, +8/-2)
+```diff
+@@ -5211,8 +5211,14 @@ fn inject_group(fragment: &str, variable: &str, values: &str) -> String {
+         let is_subquery = ["SELECT", "ASK", "CONSTRUCT", "DESCRIBE"]
+             .iter()
+             .any(|kw| {
+-                trimmed.len() >= kw.len()
+-                    && trimmed[..kw.len()].eq_ignore_ascii_case(kw)
++                // `get`, not `[..]`: the body is the author's text, and a
++                // group opening with a multi-byte character (`{ ?名前 … }`)
++                // puts a keyword-length byte index inside that character.
++                // Slicing there panicked and took the CLI down with exit 101;
++                // under `serve` the tool call never answered.
++                trimmed
++                    .get(..kw.len())
++                    .is_some_and(|head| head.eq_ignore_ascii_case(kw))
+                     && trimmed[kw.len()..]
+                         .chars()
+                         .next()
+```
+
+**File**: `tests/shacl_prebinding_test.rs` (modified, +31/-0)
+```diff
+@@ -488,3 +488,34 @@ ex:MinorShape a sh:NodeShape ;
+         "the refusal names MINUS: {report}"
+     );
+ }
++
++/// A group whose body opens with a multi-byte character. The subquery check
++/// sliced the body at a keyword's byte length (`body[..3]` for ASK), which is
++/// inside `名` here, so the validator panicked: the CLI exited 101 and a
++/// `serve` tool call never answered. Non-ASCII variable names are legal
++/// SPARQL (VARNAME admits the PN_CHARS ranges).
++#[test]
++fn a_group_opening_with_a_multibyte_variable_does_not_panic() {
++    let data = r#"
++@prefix ex: <http://ex.org/> .
++ex:x ex:age 17 .
++"#;
++    let shapes = r#"
++@prefix sh: <http://www.w3.org/ns/shacl#> .
++@prefix ex: <http://ex.org/> .
++ex:OwnerShape a sh:NodeShape ;
++  sh:targetNode ex:x ;
++  sh:sparql [
++    sh:message "no owner" ;
++    sh:select """
++      SELECT $this
++      WHERE {
++        $this <http://ex.org/age> ?a .
++        FILTER NOT EXISTS { ?名前 <http://ex.org/owner> $this }
++      }""" ;
++  ] .
++"#;
++    let report = validate("multibyte-group", data, shapes);
++    assert_eq!(report["conforms"], false, "{report}");
++    assert_eq!(focus_nodes(&report), vec!["http://ex.org/x".to_string()]);
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #453** (2026-12-03): Land #450 and #451, fix #452 and four #451 review findings (@fabio-rovai)
-- **PR #451** (2026-12-03): trust: pin every hand-written theorem, audit the library axiom footprint, and replay the checker in CI (@MatthewYe)
-- **PR #450** (2026-12-03): shacl: cite the pre-binding restrictions where the specification puts them (@MatthewYe)
-- **PR #449** (2026-12-01): Land #439 and #445; fix #440, #442, #443, #444, #446, #447, #448 (@fabio-rovai)
-- **PR #445** (2026-12-01): fix(benchmark): replace retired Claude model in the OAEI hybrid benchmark (@leninworld)
-- **PR #441** (closed): fix(studio): read rdfs:Class and rdf:Property in the Graph view (@AyhamJo7)
+- **PR #498** (2026-12-14): Land #483-#493; fix #475-#482, five review findings in the SHACL stack, and the audit advisories (@fabio-rovai)
+- **PR #493** (2026-12-14): shacl: pre-bind $this and the shapes graph inside nested groups (@MatthewYe)
+- **PR #492** (2026-12-14): shacl: evaluate SHACL-SPARQL custom constraint components (@MatthewYe)
+- **PR #491** (2026-12-14): shacl: evaluate nested sh:property core constraints (@MatthewYe)
+- **PR #490** (2026-12-14): fix(cache): honor the server auto-refresh default (@PohpeDJH)
+- **PR #489** (2026-12-14): fix(cli): honor explicit server storage mode (@PohpeDJH)
 
 ---
 
@@ -1826,37 +2187,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Empirical Invariant Guard in shacl.rs
-
-**RULE**:
-When implementing operations in `src/shacl.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `c1ce107c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/shacl.rs`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-                            "SHACL Appendix A forbids {construct} in a query that is pre-bound, so this \
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-                            "SHACL 5.2.1 forbids {construct} in a query that is pre-bound, so this \
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c1ce107c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -18836,3 +18836,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-jialinyyzz-humanizer` | `https://huggingface.co/jialinyyzz/humanizer` | `hf-jialiny` | Multi-dimensional audit evidence | 2026-12-14T05:15:24.663Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `5719ab85` | Multi-dimensional audit evidence | 2026-12-14T05:15:40.394Z |
 | `learn-huggingface-autotrust-jev-27b-vl` | `https://huggingface.co/autotrust/JEV-27B-VL` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-14T05:26:56.048Z |
+| `learn-github-kaijuengine-kaiju` | `https://github.com/KaijuEngine/kaiju` | `413478cd` | Multi-dimensional audit evidence | 2026-12-14T05:40:27.117Z |
+| `learn-huggingface-autotrust-gev-26b-decide` | `https://huggingface.co/autotrust/GEV-26B-Decide` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-14T05:40:29.021Z |
+| `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `c5add7ed` | Multi-dimensional audit evidence | 2026-12-14T05:40:37.947Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `9b33dd79` | Multi-dimensional audit evidence | 2026-12-14T05:40:44.519Z |
+| `learn-dom-d-13c6cdd0` | `project://fabio-rovai-open-ontologies` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md` | 2026-12-14T05:41:33.803Z |

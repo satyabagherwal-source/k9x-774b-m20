@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T05:26:56.057Z",
+  "last_updated": "2026-12-14T05:40:44.532Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1790,14 +1790,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide",
-      "content_hash": "1e73ee6c88b00f1ed03c07eb69194e5d69b533d8fdd95366cd51ff9102478a2a",
-      "verified_at": "2026-12-12T10:15:10.161Z",
+      "content_hash": "50da0d8be0aa2fd380c7f415ccd863590514e0499ddb3f8223454b8d758ae781",
+      "verified_at": "2026-12-14T05:40:29.033Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T10:15:10.161Z"
+      "last_updated": "2026-12-14T05:40:29.033Z"
     },
     "ConwayResearch/Underdog-Saluki-27B-1.0": {
       "repository": "ConwayResearch/Underdog-Saluki-27B-1.0",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "a5d7a752f2bc36c9d0ca620df3fe1f54902ad659fe15f9e0c1beab3c7a536b1e",
-      "verified_at": "2026-12-13T09:45:43.683Z",
+      "content_hash": "c311e0ccb367708238b152dab1727202896e72ea7b4caa425356d691461b92c7",
+      "verified_at": "2026-12-14T05:40:44.531Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T09:45:43.683Z"
+      "last_updated": "2026-12-14T05:40:44.531Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -17211,14 +17211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fabio-rovai-open-ontologies",
-      "content_hash": "558b935eb740863a65d746329dcefcebaee0d2d838510e806051b2fb91617b86",
-      "verified_at": "2026-12-07T15:02:00.883Z",
+      "content_hash": "153cf7a29e64d4357a3cb397cd0368bef4ef72e6dc464b12c05d649b1f3ef1f7",
+      "verified_at": "2026-12-14T05:40:37.959Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T15:02:00.883Z"
+      "last_updated": "2026-12-14T05:40:37.959Z"
     },
     "LiquidAI/LFM3-VL-2B": {
       "repository": "LiquidAI/LFM3-VL-2B",
@@ -22454,6 +22454,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-13T21:07:48.837Z"
+    },
+    "KaijuEngine/kaiju": {
+      "repository": "KaijuEngine/kaiju",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-kaijuengine-kaiju",
+      "content_hash": "6163814456e8b58a756efbb1ff3f12c2cf64933d0370395a86e3e943320e2e85",
+      "verified_at": "2026-12-14T05:40:27.130Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-14T05:40:27.130Z"
     }
   },
   "repos": {

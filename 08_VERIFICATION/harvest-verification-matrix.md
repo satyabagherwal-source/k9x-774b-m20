@@ -18803,3 +18803,8 @@
 | `CYCLE-20261214-JZOX` | `2026-12-14T05:15:24.657Z` | `jialinyyzz/humanizer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md` | Yes (`1749f5f5...`) |
 | `CYCLE-20261214-KBTX` | `2026-12-14T05:15:40.389Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13922` | Yes (`b5f91b48...`) |
 | `CYCLE-20261214-YT62` | `2026-12-14T05:26:56.042Z` | `autotrust/AutoTrust-Decider-Pro-Vision-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-27b-vl-learnings.md` | Yes (`bc623b19...`) |
+| `CYCLE-20261214-G6ZQ` | `2026-12-14T05:40:27.110Z` | `KaijuEngine/kaiju` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13923` | Yes (`61638144...`) |
+| `CYCLE-20261214-G8GM` | `2026-12-14T05:40:29.014Z` | `autotrust/GEV-26B-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md` | Yes (`50da0d8b...`) |
+| `CYCLE-20261214-GFCK` | `2026-12-14T05:40:37.940Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md` | Yes (`153cf7a2...`) |
+| `CYCLE-20261214-GKF4` | `2026-12-14T05:40:44.512Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13837` | Yes (`c311e0cc...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T05:41:33.803Z` | `fabio-rovai-open-ontologies` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-13C6CDD0` [Domain D] | Yes (`09ede3b9...`) |

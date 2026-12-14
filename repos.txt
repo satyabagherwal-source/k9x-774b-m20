@@ -5944,3 +5944,7 @@ https://github.com/wrong-nebula/sculta
 # --- Automatically Discovered by AI Scout Engine [2026-12-13T21:07:42.061Z] ---
 # [HUGGINGFACE-AI-MODELS] Cloudflare/clef-2 (2873 score) - Verified Hugging Face Model: Cloudflare/clef-2 (202 likes, 853 downloads)
 https://huggingface.co/Cloudflare/clef-2
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-14T05:40:19.192Z] ---
+# [AI-AGENTS] KaijuEngine/kaiju (2823 score) - Open source 2D and 3D game engine built with Go and Vulkan. Visual tools for art
+https://github.com/KaijuEngine/kaiju
