@@ -18764,3 +18764,5 @@
 | `CYCLE-20261214-TLEU` | `2026-12-14T01:10:56.166Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13906` | Yes (`95483763...`) |
 | `CYCLE-20261214-B3CI` | `2026-12-14T01:24:32.562Z` | `BAAI/bge-reranker-v2-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-reranker-v2-m3-learnings.md` | Yes (`852d3fa2...`) |
 | `CYCLE-20261214-BAME` | `2026-12-14T01:24:41.990Z` | `octodns/octodns` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13907` | Yes (`815816dc...`) |
+| `CYCLE-20261214-RUIN` | `2026-12-14T01:37:34.271Z` | `jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md` | Yes (`36a27337...`) |
+| `CYCLE-20261214-RVRU` | `2026-12-14T01:37:35.898Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md` | Yes (`335abf32...`) |

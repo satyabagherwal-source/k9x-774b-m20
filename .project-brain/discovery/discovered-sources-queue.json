@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-14T01:24:48.044Z",
+  "updated_at": "2026-12-14T01:37:46.294Z",
   "stats": {
-    "total_discovered": 18090,
-    "approved_pending_harvest": 17216,
+    "total_discovered": 18092,
+    "approved_pending_harvest": 17218,
     "harvested_count": 0,
     "rejected_count": 874,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17145,
+      "COMMUNITY_AND_EXPERT": 17147,
       "OFFICIAL_DOCUMENTATION": 542,
       "STANDARDS_AND_SPECIFICATIONS": 227,
       "ENGINEERING_BLOGS": 9,
@@ -391892,6 +391892,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/octodns-octodns-learnings.md",
         "fileName": "octodns-octodns-learnings.md"
+      }
+    },
+    "SRC-533307B28FAC": {
+      "id": "SRC-533307B28FAC",
+      "url": "https://github.com/yvgude/lean-ctx/releases/download/v3.12.17/lean-ctx-3.12.17-source.tar.gz",
+      "title": "https://github.com/yvgude/lean-ctx/releases/download/v3.12.17/lean-ctx-3.12.17-source.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T01:37:46.094Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
+        "fileName": "yvgude-lean-ctx-learnings.md"
+      }
+    },
+    "SRC-82758E27DF8E": {
+      "id": "SRC-82758E27DF8E",
+      "url": "https://github.com/yvgude/lean-ctx/releases/download/v3.12.18/lean-ctx-3.12.18-source.tar.gz",
+      "title": "https://github.com/yvgude/lean-ctx/releases/download/v3.12.18/lean-ctx-3.12.18-source.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T01:37:46.294Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
+        "fileName": "yvgude-lean-ctx-learnings.md"
       }
     }
   }

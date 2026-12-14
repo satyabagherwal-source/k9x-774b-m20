@@ -1125,8 +1125,8 @@
     "sourceUrl": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
     "sourceVersion": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
     "license": "Open-Source",
-    "contentHash": "4645c877862cf4817963a604a4dc79a71b301732fcd2cd2745cd2360e254cec6",
-    "lastHarvestedAt": "2026-12-12T05:47:54.401Z",
+    "contentHash": "36a273379b531d0543b28b2ec07ba853c1129cfd323031ad1ba855b2f7bd25ec",
+    "lastHarvestedAt": "2026-12-14T01:37:34.277Z",
     "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese"
   },
   "hf-facebookai-xlm-roberta-base": {
@@ -6233,10 +6233,10 @@
     "repository": "yvgude/lean-ctx",
     "platform": "github",
     "sourceUrl": "https://github.com/yvgude/lean-ctx",
-    "sourceVersion": "0c60f094",
+    "sourceVersion": "6ba07141",
     "license": "Apache-2.0",
-    "contentHash": "c1207b2a535b51c7d81f11bc99ff03eda77d66445ac5d4e13a2e6ce5d48c773e",
-    "lastHarvestedAt": "2026-12-10T00:10:03.024Z",
+    "contentHash": "335abf32e1f1f3c00ae2e8a630750195a7788d4b7d40636814d8d7bac7864d61",
+    "lastHarvestedAt": "2026-12-14T01:37:35.904Z",
     "learningId": "learn-github-yvgude-lean-ctx"
   },
   "gkd-kit-gkd": {

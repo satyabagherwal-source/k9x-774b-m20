@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T01:24:51.896Z",
+  "last_updated": "2026-12-14T01:37:50.840Z",
   "total_verified_learnings": 9311,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3098f57b67d75887044cc3c25f3655ec5c233b82b7a37e243da542ba6f7ab54",
+      "content_hash": "918af58e4e564f7cca0313401d8e1e91e9eca20052361250bdb290119a01c146",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T01:24:51.489Z"
+      "persisted_at": "2026-12-14T01:37:50.473Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a6990ba0bf0a71a81abf1d2ffd85fdf81d72ace3bc3814d93bd9cde94cd65420",
+      "content_hash": "b53056b362fa981f3b2f8105f5e317190c676a6c88acd0780006b13b2bccfa98",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T01:24:51.896Z"
+      "persisted_at": "2026-12-14T01:37:50.840Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -223839,8 +223839,8 @@
       "slug": "yvgude-lean-ctx",
       "platform": "github",
       "source_url": "https://github.com/yvgude/lean-ctx",
-      "source_version": "0c60f094",
-      "content_hash": "c1207b2a535b51c7d81f11bc99ff03eda77d66445ac5d4e13a2e6ce5d48c773e",
+      "source_version": "6ba07141",
+      "content_hash": "335abf32e1f1f3c00ae2e8a630750195a7788d4b7d40636814d8d7bac7864d61",
       "dossier_path": "07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
       "promoted_rules": [
@@ -223890,7 +223890,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T00:10:02.711Z",
+      "verified_at": "2026-12-14T01:37:35.475Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223903,13 +223903,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-N3LX-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-S4AW-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "sharkdp-bat-learnings",
+      "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "aca8a8aa3ecf4ad61a05071135aed3ae1b7e81101f6003b0316da1f19883128c",
+      "content_hash": "ef32ece2ad056604661bbba96c8114507cce76bd643a7f152fea0376f9f672b5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T23:26:14.278Z"
+      "persisted_at": "2026-12-14T01:37:46.961Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -223942,10 +223942,10 @@
       "relative_path": "08_VERIFICATION/yvgude-lean-ctx-verification-protocol-empirical-defect-shield-for-yvgude-lean-ct.md",
       "title": "Verification Protocol: Empirical Defect Shield for yvgude/lean-ctx",
       "repository": "yvgude/lean-ctx",
-      "source_version": "0c60f094",
-      "content_hash": "3dc9ff85efa30548bae2869cea5c7dad53ffbdd257189356a8d0b7ebbdf6b8bb",
+      "source_version": "6ba07141",
+      "content_hash": "25512716e3a386a86b64628c82e985c4c03a35e53da51d6c4c5507ad54e0ddf2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T00:10:03.944Z"
+      "persisted_at": "2026-12-14T01:37:37.250Z"
     },
     "learn-github-invertase-react-native-firebase": {
       "learning_id": "learn-github-invertase-react-native-firebase",
@@ -224656,9 +224656,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yvgude-lean-ctx-learnings",
       "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "bab7617554b99f5082900524ca534ad5c197b7c6c9c5775eb9dfb74b524db5cf",
+      "content_hash": "41407d8a4725e4f3f27ef8b16d4582a2d2f252e7bf80d7789a0d3a51f8c0993e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T00:10:18.453Z"
+      "persisted_at": "2026-12-14T01:37:47.730Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ricursiveai-ripple-65b-preview-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ricursiveai-ripple-65b-preview-learnings-core",
@@ -234981,7 +234981,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
       "source_version": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "4645c877862cf4817963a604a4dc79a71b301732fcd2cd2745cd2360e254cec6",
+      "content_hash": "36a273379b531d0543b28b2ec07ba853c1129cfd323031ad1ba855b2f7bd25ec",
       "dossier_path": "07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md",
       "promoted_rules": [],
@@ -234990,7 +234990,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T05:47:54.073Z",
+      "verified_at": "2026-12-14T01:37:33.853Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235007,9 +235007,9 @@
       "title": "Research & Knowledge Intelligence: jonatasgrosman/wav2vec2-large-xlsr-53-japanese Core Invariants",
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
       "source_version": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "d037c5a09467cf2fdfc7b4e27ff958702279a7cbeb53ba9dddb4b5227fedbca8",
+      "content_hash": "d4c732573318b9054407209851c18cd3dec015400c57bc718217c0017858ede8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T05:47:54.755Z"
+      "persisted_at": "2026-12-14T01:37:34.738Z"
     },
     "learn-huggingface-laion-clap-htsat-fused": {
       "learning_id": "learn-huggingface-laion-clap-htsat-fused",
@@ -235070,9 +235070,9 @@
       "title": "Research & Knowledge Intelligence: hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings Core Invariants",
       "repository": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings",
       "source_version": "HEAD",
-      "content_hash": "cfe259f09fccf1726f71d736a7e3e69021c191f3302c2a7aa90f32cf1308d3eb",
+      "content_hash": "9e69a8649ae6e82344d60dc34dd7e8a2fcd18355a5c9a0d68a83c1d69a584b2a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T05:48:06.653Z"
+      "persisted_at": "2026-12-14T01:37:48.632Z"
     },
     "learn-huggingface-facebookai-xlm-roberta-base": {
       "learning_id": "learn-huggingface-facebookai-xlm-roberta-base",
@@ -346018,10 +346018,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "repository": "yvgude/lean-ctx",
-      "source_version": "0c60f094",
-      "content_hash": "0c9416f57246159da40cbebfd1fd500f8a30c4157b7dfad03aea7120f7c8096d",
+      "source_version": "6ba07141",
+      "content_hash": "342a5164a09c1b6d99e5b6c4e7bc254d76df1f14a33146728018b96fc1a73bde",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T00:10:03.711Z"
+      "persisted_at": "2026-12-14T01:37:36.896Z"
     },
     "candidate_directive-release-prep-windows-and-linux-0-6-0-android-0-6-0": {
       "item_id": "candidate_directive-release-prep-windows-and-linux-0-6-0-android-0-6-0",
@@ -346081,9 +346081,9 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4a01bd4e0741058ece02f812b6cacf88a1d44f100a2290a753f309bc741d159",
+      "content_hash": "e154d728b2ffc4105a93b5ace6d8754aabea4af1ec8491f173aff2d616888efe",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T00:10:18.202Z"
+      "persisted_at": "2026-12-14T01:37:47.334Z"
     },
     "rule-10084": {
       "learning_id": "rule-10084",
@@ -492244,13 +492244,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BHLN-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-S6OS-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b3f610525e536cda663fd0647af6da5952a99ea5e888271fb0dacc81ff61c90",
+      "content_hash": "e092544db0247b0caf8db54438ec83918a6826462c9560e964520a26e7c7f025",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T01:24:51.039Z"
+      "persisted_at": "2026-12-14T01:37:50.052Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",

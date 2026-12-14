@@ -18797,3 +18797,5 @@ Every entry in this ledger must capture:
 | `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `405b2385` | Multi-dimensional audit evidence | 2026-12-14T01:10:56.172Z |
 | `learn-huggingface-baai-bge-reranker-v2-m3` | `https://huggingface.co/BAAI/bge-reranker-v2-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-14T01:24:32.569Z |
 | `learn-github-octodns-octodns` | `https://github.com/octodns/octodns` | `91e819b7` | Multi-dimensional audit evidence | 2026-12-14T01:24:41.997Z |
+| `learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese` | `https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | `hf-jonatas` | Multi-dimensional audit evidence | 2026-12-14T01:37:34.277Z |
+| `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `6ba07141` | Multi-dimensional audit evidence | 2026-12-14T01:37:35.904Z |
