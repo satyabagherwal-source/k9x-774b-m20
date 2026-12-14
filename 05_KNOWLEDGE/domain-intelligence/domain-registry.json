@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T21:08:49.196Z",
+  "last_updated": "2026-12-14T21:26:01.065Z",
   "total_records": 4092,
   "domains": {
     "A": {
@@ -11941,8 +11941,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "3720e7770944ee4597059727888acb4535257260ed99618d35c942664d2ed516",
-      "created_at": "2026-12-11T16:35:28.562Z"
+      "content_hash": "0fcaffd83303c3b4e162d5d725e44127e5acf62c57bbb03ebbc930b2f8d40771",
+      "created_at": "2026-12-14T21:25:42.983Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -14710,8 +14710,8 @@
       "title": "Technical Construction Intelligence: neuron-core/neuron-ai Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-neuron-core-neuron-ai-technical-construction-intelligence-neuron-core-neuron-ai-.md",
       "repository": "neuron-core/neuron-ai",
-      "content_hash": "dc141e678096f56d28153841cd6f0d5ea018501bb34387c04747b02b2778efda",
-      "created_at": "2026-12-11T21:28:52.727Z"
+      "content_hash": "2aceea01878dc263e3976c1e1c24c8b3c1d9c400bae961c3bad22c9f5a06dc5a",
+      "created_at": "2026-12-14T21:25:45.714Z"
     },
     "DOM-D-78E4F99B": {
       "record_id": "DOM-D-78E4F99B",
@@ -14779,8 +14779,8 @@
       "title": "Technical Construction Intelligence: neuron-core-neuron-ai-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-neuron-core-neuron-ai-learnings-technical-construction-intelligence-neuron-core-.md",
       "repository": "neuron-core-neuron-ai-learnings",
-      "content_hash": "bd5fb8c30b14fb038485996be86da1c985bf10f17cd5c982e62e6fe4c7b9cb11",
-      "created_at": "2026-12-08T18:47:33.838Z"
+      "content_hash": "8a171434dc15ab0219adcf902ffbf8109dcd1f878c8ee1813e676acbb654ec6b",
+      "created_at": "2026-12-14T21:25:56.271Z"
     },
     "domain_intelligence-technical-construction-intelligence-i18next-react-i18next-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-i18next-react-i18next-core-invariants",
@@ -20370,8 +20370,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "2358e4a32a74dd3183ee6384ea5da1ff46f474e2b1d8efa2fbd50cf4796ac165",
-      "created_at": "2026-12-14T20:21:17.219Z"
+      "content_hash": "2096539fb90b89587ac97f70324ce6333401207c61caf528b589a0d93ef0ed3e",
+      "created_at": "2026-12-14T21:25:48.220Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -29088,8 +29088,8 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-learnings-technical-construction-intelligence-zama-ai-tfhe-rs-le.md",
       "repository": "zama-ai-tfhe-rs-learnings",
-      "content_hash": "a2e17cfa20c6fdfd3f97341a5f925b29d79a7d72ff17d3a0b04425820bda6569",
-      "created_at": "2026-12-11T16:36:09.258Z"
+      "content_hash": "f4980f8a0ad690b6e299f3649a391499ed4a26548e23d255d74a78ab84d7e7bc",
+      "created_at": "2026-12-14T21:25:54.187Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in",
@@ -29982,8 +29982,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "70d3016151b68eaf2d6b36765df36e2b286e78d3335356dd4f1041085830d3cc",
-      "created_at": "2026-12-10T02:02:01.075Z"
+      "content_hash": "4a23c7ce4d4e32c816bf7a983993dd04c5a0ebae0e39e5eb04d7c69508f8113d",
+      "created_at": "2026-12-14T21:26:01.065Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",

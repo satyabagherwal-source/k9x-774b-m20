@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-AXNA",
-    "timestamp": "2026-12-12T13:56:54.358Z",
-    "repository": "FrancisRing/Prism",
-    "learningId": "learn-huggingface-francisring-prism",
-    "contentHash": "8785c616a4e944731cc6ddd2cedb5ffce04accc3b79a3ecf1c88c7571927821d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-TPA8",
-    "timestamp": "2026-12-12T14:11:29.984Z",
-    "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
-    "learningId": "learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2",
-    "contentHash": "92bc419de927c4ae1a7467c5720649cb6aebb18bb436ad302351618e42e816eb",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-TV8B",
-    "timestamp": "2026-12-12T14:11:37.691Z",
-    "repository": "msasikanth/twine",
-    "learningId": "learn-github-msasikanth-twine",
-    "contentHash": "baee38acd998dc6111069ae5da5bb69ef2a71fc03d3a506265725dd0860617a7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-CGYQ",
     "timestamp": "2026-12-12T14:26:05.666Z",
     "repository": "facebook/sam3",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "962f0866058e9a09612a2ee4aed482dceb617662caf1e346bf34664481f2cde8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-7SIE",
+    "timestamp": "2026-12-14T21:25:42.038Z",
+    "repository": "zama-ai/tfhe-rs",
+    "learningId": "learn-github-zama-ai-tfhe-rs",
+    "contentHash": "34e0cbc8573e1453b92ef90e47605e850f3c1fd57242b822dec44363f6c43b26",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-7UMR",
+    "timestamp": "2026-12-14T21:25:44.787Z",
+    "repository": "neuron-core/neuron-ai",
+    "learningId": "learn-github-neuron-core-neuron-ai",
+    "contentHash": "77b460bf6eee44677103951fbd79c75f6847ddb39194e6324b6c80482562032f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-7WKM",
+    "timestamp": "2026-12-14T21:25:47.302Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "ec89d6e310317e7baaa8ee8cfd70bf682766a816ff06084a46aa4489e5d3230d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

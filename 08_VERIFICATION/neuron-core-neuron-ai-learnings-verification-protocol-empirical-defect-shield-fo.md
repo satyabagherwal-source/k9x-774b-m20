@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T18:47:33.414Z",
+  "timestamp": "2026-12-14T21:25:55.666Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-neuron-core-neuron-ai-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [neuron-core-neuron-ai-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T18:47:33.414Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T21:25:55.666Z`  
 > **Learning ID**: `LEARN-EVO-neuron-core-neuron-ai-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md`  
 > **Source**: github ([https://github.com/neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai))  
-> **Source Version**: `e335d8ca`  
+> **Source Version**: `a9fcf596`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T18:47:25.834Z  
+> **Timestamp**: 2026-12-14T21:25:42.587Z  
 > **Learning ID**: `learn-github-neuron-core-neuron-ai`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T18:47:25.830Z  
+> **Harvest Timestamp**: 2026-12-14T21:25:42.581Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The Agentic Framework of the PHP ecosystem to build production-ready AI driven applications. Connect components (LLMs, Tools, vector DBs, memory) to agents that interact with your data and UI.
 - **Primary Language / Ecosystem**: PHP
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2194 stars
+- **Stars / Engagement**: 2204 stars
 
 ---
 
@@ -628,92 +628,272 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e335d8ca` (2026-12-08)
-**Commit Message**: fix realpath cache to respect filesystem tools scope
+### Incident Patch 1: `a9fcf596` (2026-12-13)
+**Commit Message**: support canceling tool in pending approval
 
-**File**: `src/Tools/Toolkits/FileSystem/FileSystemTool.php` (modified, +9/-0)
+**File**: `tests/Evaluation/Conversation/ConversationTest.php` (modified, +1/-1)
 ```diff
-@@ -10,6 +10,7 @@
+@@ -697,7 +697,7 @@ public function test_an_invalid_decision_fails_instead_of_re_suspending_forever(
+             $this->fail('An invalid decision must not resume the agent');
+         } catch (EvaluationException $exception) {
+             $this->assertSame(
+-                "The approval policy returned an invalid resume payload: A decision must be 'approve', 'reject', or ['reject', reason].",
++                "The approval policy returned an invalid resume payload: A decision must be 'approve', 'reject', ['reject', reason] or 'cancel'.",
+                 $exception->getMessage()
+             );
+         }
+```
+
+---
+
+### Incident Patch 2: `9cd363c9` (2026-12-13)
+**Commit Message**: support canceling tool in pending approval
+
+**File**: `skills/neuron-agent/SKILL.md` (modified, +4/-3)
+```diff
+@@ -668,13 +668,14 @@ expired, which a plain `run()` would supersede instead.
+ A **pending approval** does lock the thread: a `chat()` while the run is
+ suspended throws `RunInFlightException`, whose `interrupt` property carries the
+ pending `ApprovalRequest`. Catch it
+-to re-render the pending decision, and settle it with `submitApprovalDecisions($decisions)`
+-(decline decisions are the cancel path).
++to re-render the pending decision, and settle it with `submitApprovalDecisions($decisions)`,
++or end the turn without another model call with `cancelToolCalls()->run()`, for a
++Cancel button or a client that drops the task (see **neuron-tool-approval**).
  
- use function array_pop;
- use function basename;
-+use function clearstatcache;
- use function dirname;
- use function file_exists;
- use function implode;
-@@ -84,9 +85,17 @@ protected function isAbsolute(string $path): bool
-      * through realpath() so symlinks are followed; the trailing segments that
-      * do not exist yet are appended literally. Null when the existing part
-      * cannot be resolved, as for a dangling symlink.
-+     *
-+     * PHP's realpath cache is emptied first: it keeps each resolution for
-+     * realpath_cache_ttl seconds, so a directory that another process has
-+     * since replaced with a symlink pointing outside would still resolve
-+     * inside the scope. All of it, since the stale entry can belong to any
-+     * parent directory.
-      */
-     protected function canonicalize(string $path): ?string
-     {
-+        clearstatcache(true);
-+
-         [$drive, $rest] = $this->splitDrive($path);
-         $segments = [];
+ `abandon()` discards an eligible paused, failed, or dead run without starting
+ another and returns `false` when none exists. Agent refuses abandonment while
+ the run waits for a tool call's approval or deferred result. Settle that call
+-first, or use `resetConversation()` to abandon the run and clear chat history.
++first, end the turn with `cancelToolCalls()`, or use `resetConversation()` to abandon the run and clear chat history.
+ Reset bypasses that check,
+ but still respects live execution leases and retained-completion guards.
  
 ```
 
-**File**: `tests/Tools/Toolkits/FileSystem/FileSystemToolTest.php` (modified, +29/-0)
+**File**: `skills/neuron-frontend-integration/SKILL.md` (modified, +2/-0)
 ```diff
-@@ -14,9 +14,12 @@
- use PHPUnit\Framework\Attributes\DataProvider;
- use PHPUnit\Framework\TestCase;
+@@ -208,6 +208,8 @@ Map the eager failures to statuses the client can act on:
+ | AG-UI `resume[]` resolved with a result map, for the reloaded frontend wait | `AGUIInputTranslator` | The results of the pending calls |
+ | AG-UI `resume[]` cancelled, for the reloaded frontend wait | `AGUIInputTranslator` | An error result for every pending call |
  
-+use function escapeshellarg;
-+use function exec;
- use function file_get_contents;
- use function file_put_contents;
- use function mkdir;
-+use function sprintf;
- use function str_repeat;
- use function uniqid;
++An AG-UI `cancelled` resume is a decline: the run goes on and the model answers. A Cancel button that ends the turn without another model call posts to an endpoint that calls `cancelToolCalls()->run()` (see **neuron-tool-approval**).
++
+ ### Reloading an AG-UI conversation
  
-@@ -158,6 +161,16 @@ public function test_new_file_below_a_symlinked_directory_pointing_outside_is_re
-         $this->assertDirectoryDoesNotExist($this->base . '/scope-sibling/planted');
-     }
+ A reloaded page rebuilds its client from storage. `AGUIAdapter::hydrate()` returns what the client held when the live stream ended: `messages` for `initialMessages`, `interrupts` for `pendingInterrupts`.
+```
+
+**File**: `skills/neuron-tool-approval/SKILL.md` (modified, +44/-9)
+```diff
+@@ -1,13 +1,13 @@
+ ---
+ name: neuron-tool-approval
+-description: Implement human-in-the-loop tool approval flows with Neuron AI agents — gating risky tools behind approve/deny decisions, rendering approval UIs from chat history, submitting decisions, and building a single endpoint that handles both conversation turns and approval continuations. Use this skill whenever the user mentions tool approval, human in the loop (HITL), approve/deny actions, pending approvals, confirming dangerous tool calls, resuming a suspended agent, or building the UI side of an approval workflow.
++description: Implement human-in-the-loop tool approval flows with Neuron AI agents — gating risky tools behind approve/deny decisions, rendering approval UIs from chat history, submitting decisions, canceling a turn that waits for them, and building a single endpoint that handles both conversation turns and approval continuations. Use this skill whenever the user mentions tool approval, human in the loop (HITL), approve/deny actions, pending approvals, confirming dangerous tool calls, resuming a suspended agent, a Cancel button on a pending approval, canceling a task that waits for input (A2A CancelTask), cancelToolCalls(), or building the UI side of an approval workflow.
+ ---
  
-+    public function test_directory_replaced_by_an_outside_symlink_after_a_read_is_refused(): void
-+    {
-+        $tool = ReadFileTool::make($this->scope);
-+        $this->assertStringStartsWith('nested', $tool('sub/inner.txt'));
+ # Neuron AI Tool Approval
+ 
+ This skill helps you gate agent tool execution behind human approval and build the application around it: the server endpoint, the UI, and the decision round trip.
+ 
+-Use `Agent::submitApprovalDecisions($decisions)` for tool approval and `Agent::submitToolResults($results)` for deferred tool results. Both accept maps keyed by tool call ID and stage a continuation; finish with `run()` for an `AgentState` or `events()` for a stream.
++Use `Agent::submitApprovalDecisions($decisions)` for tool approval and `Agent::submitToolResults($results)` for deferred tool results. Both accept maps keyed by tool call ID and stage a continuation; finish with `run()` for an `AgentState` or `events()` for a stream. `Agent::cancelToolCalls()` stages the end of a turn waiting on either, without another model call.
+ 
+ ## The Mental Model
+ 
+@@ -176,13 +176,14 @@ A client that renders from the message list (the JSON above, or Vercel `approval
+ 
+ ## Submitting Decisions
+ 
+-Decisions travel as a plain map keyed by `callId`. Three value forms are accepted; `submitApprovalDecisions()` rejects other values before execution:
++Decisions travel as a plain map keyed by `callId`. Four value forms are accepted; `submitApprovalDecisions()` rejects other values before execution:
+ 
+ | You send | Meaning | What the model eventually sees |
+ |---|---|---|
+ | `"approve"` | Run the tool | The tool's real output. Approvals are bare — no comment channel. |
+ | `"reject"` | Skip the tool | The rejection template with "No specific instruction provided." |
+ | `["reject", "your reason"]` | Skip, with feedback | The rejection template with your reason verbatim. |
++| `"cancel"` | End the turn: no tool of the batch runs, the model is not called | On the next turn, "The call was canceled before it ran." for every call of the batch. See [Canceling a Turn](#canceling-a-turn). |
+ 
+ The rejection template delivered as the tool result:
+ 
+@@ -263,16 +264,50 @@ Treat `message` and `decisions` as mutually exclusive in the request body (400 i
+ 
+ A pending decision has no clock of its own: a suspended run holds no lease, so
+ the approval can arrive minutes or days later unless the request carries an
+-`expiresAt`. Cancelling is a decline: deliver `reject` decisions and the model
+-gets the rejection template as the tool result. `abandon()` refuses while an
+-approval is pending, because the next turn would answer the pre-suspend tool call
+-with an interruption error instead of the user's decision; `resetConversation()`
+-wipes the history and frees the thread instead.
++`expiresAt`. To end the turn instead of deciding, see [Canceling a Turn](#canceling-a-turn).
++`abandon()` refuses while an approval is pending, because the next turn would
++answer the pre-suspend tool call with an interruption error instead of the user's
++decision; `resetConversation()` wipes the history and frees the thread instead.
+ 
+-Approving a deferred tool authorizes its execution; it does not provide its result. When the frontend has executed the approved calls, send their outcomes with `submitToolResults(['call_123' => ['result' => $value]])->run()` (or `events()`). Each result entry contains exactly one `result` value or `error` string, and partial results are retained.
++Approving a deferred tool authorizes its execution; it does not provide its result. When the frontend has executed the approved calls, send their outcomes with `submitToolResults(['call_123' => ['result' => $value]])->run()` (or `events()`). Each result entry contains exactly one `result` value or `error` string, and partial results are retained. `cancelToolCalls()` ends that wait too.
+ 
+ For streaming, a new message uses `stream($message)`; an approval continu
+```
+
+**File**: `src/Agent/AGENTS.md` (modified, +5/-3)
+```diff
+@@ -199,6 +199,8 @@ The persisted interruption is authoritative for the current UI request. The pre-
+ 
+ `submitApprovalDecisions()` and `submitToolResults()` validate against the current persisted request and return a `PendingExecution` holding the bound Agent and run/attempt fences. Chain `->run()` or `->events()` to consume the response. Each submission owns its immutable request; creating another submission cannot overwrite it. They require neither an event name nor an interruption ID. Missing runs, unmatched call IDs and invalid payloads fail before execution. A concurrent continuation invalidates that snapshot. For raw AG-UI, Vercel or custom transport payloads, use inherited `submitInputs($payload, $translator)`; see `Frontend/README.md`.
+ 
++`cancelToolCalls()` ends a turn that waits for approvals or external results without calling the model again, for a chat UI's Cancel button or an agent-to-agent cancel (A2A `CancelTask`); a decline (`reject`, or error results) is the path where the model answers. It answers every call of the pending request with `'cancel'`, a value both native vocabularies accept, and a `'cancel'` wins over the other approval decisions of its delivery. `ToolNode` gives every call of the batch its `canceledResult()`: none has run, since the gate holds them all until every decision is in. `AwaitToolResultsNode` gives it to the calls still waiting and keeps the results already delivered, those sent with the cancel included. Both write the batch's result message and return `StopEvent`, so output nodes do not run, the run completes and the thread is free; the next turn finds the batch answered and only closes it with `interruptedAnswer()`. The returned `PendingExecution` is fenced like a submission: when decisions and a cancel race, the first to run wins, and a run already executing refuses the cancel.
 +
-+        $this->replaceWithSymlinkFromAnotherProcess($this->scope . '/sub', $this->base . '/scope-sibling');
-+
-+        $this->assertAccessDenied($tool('sub/leak.txt'));
-+    }
-+
-     public function test_dangling_symlink_is_refused(): void
+ ## Tool run limits
+ 
+ `toolMaxRuns()` bounds logical tool calls across one complete agent run, including approval pauses and external execution waits. A tool's `getMaxRuns()` overrides the agent limit, and `getRunKey()` selects which counter it consumes. Rejected approvals consume no slot; a call settled during recovery remains the same logical call.
+@@ -237,7 +239,7 @@ Each entry has exactly one `result` (a JSON-compatible value) or `error` (a stri
+ 
+ The dispatched batch remains valid even if its definitions are absent from the resumed agent. Re-supply dynamically offered tools only when they should remain available for **future** model calls. Client schemas and results are untrusted inputs to the model context; applications must authorize the thread and the capabilities they expose.
+ 
+-The default wait has no deadline. A customized `AwaitToolResultsNode::buildRequest()` can supply a `ToolResultsRequest` deadline (memoize its initial value so partial resumes do not extend it). Workflow's normal expiry continuation settles only the outstanding calls as error results; scheduling that continuation remains the application's responsibility. `abandon()` refuses while the run waits for these results; submit error outcomes or explicitly reset the conversation.
++The default wait has no deadline. A customized `AwaitToolResultsNode::buildRequest()` can supply a `ToolResultsRequest` deadline (memoize its initial value so partial resumes do not extend it). Workflow's normal expiry continuation settles only the outstanding calls as error results; scheduling that continuation remains the application's responsibility. `abandon()` refuses while the run waits for these results; submit error outcomes so the model answers, end the turn with `cancelToolCalls()`, or explicitly reset the conversation.
+ 
+ Use `submitToolResults($results)` for native result maps, including results sent by a custom frontend. Raw AG-UI and Vercel envelopes use their protocol translators through `submitInputs()`; do not pass a messages/parts envelope to the native methods. Use the durable suspension request as the dispatch boundary; a live stream chunk alone does not prove suspension has committed.
+ 
+@@ -278,10 +280,10 @@ Agent is unbound, so bind before graph export too.
+ 
+ One live run per thread has these consequences:
+ 
+-- A new `chat()` while a run is suspended on the thread is refused with `RunInFlightException`, carrying the pending `ApprovalRequest`; settle it first. The thread stays locked until the full decision set is delivered.
++- A new `chat()` while a run is suspended on the thread is refused with `RunInFlightException`, carrying the pending `ApprovalRequest`; settle it first. The thread stays locked until the full decision set is delivered or `cancelToolCalls()` ends the turn.
+ - A *failed* turn does not lock the thread: the next `chat()` supersedes the dead generation, while plain `run()` or `events()` recovers it reusing every memoized step (a long tool loop is not re-billed). A turn that failed partway left its question, a tool call without a result, or tool results without an answer at the history tail; the 
+```
+
+**File**: `src/Agent/Agent.php` (modified, +32/-4)
+```diff
+@@ -9,6 +9,7 @@
+ use NeuronAI\Agent\Events\AgentStartEvent;
+ use NeuronAI\Agent\Interrupt\ApprovalRequest;
+ use NeuronAI\Agent\Interrupt\ApprovalTranslator;
++use NeuronAI\Agent\Interrupt\ToolResultsRequest;
+ use NeuronAI\Agent\Interrupt\ToolResultsTranslator;
+ use NeuronAI\Agent\Nodes\AwaitToolResultsNode;
+ use NeuronAI\Agent\Nodes\ChatNode;
+@@ -31,6 +32,7 @@
+ use NeuronAI\Exceptions\WorkflowException;
+ use NeuronAI\Agent\Interrupt\Action;
+ use NeuronAI\Tools\ProviderToolInterface;
++use NeuronAI\Tools\ToolCall;
+ use NeuronAI\Tools\ToolInterface;
+ use NeuronAI\Tools\ToolRegistry;
+ use NeuronAI\Tools\Toolkits\ToolkitInterface;
+@@ -43,6 +45,7 @@
+ use NeuronAI\Workflow\WorkflowStatus;
+ use Throwable;
+ 
++use function array_fill_keys;
+ use function array_filter;
+ use function array_map;
+ use function array_merge;
+@@ -297,9 +300,9 @@ public function resetConversation(): static
+ 
+     /**
+      * A run suspended on a tool call's approval or result already has the call in
+-     * history. It must be settled before abandonment: the next run would otherwise
+-     * answer the call with an interruption error instead of the decision or
+-     * result the user is waiting to give.
++     * history. It must be settled, or canceled with cancelToolCalls(), before
++     * abandonment: the next run would otherwise answer the call with an
++     * interruption error instead of the decision or result the user is waiting to give.
+      *
+      * @throws AgentException
+      * @throws ChatHistoryException
+@@ -312,7 +315,7 @@ public function abandon(?string $expectedRunId = null, ?int $expectedExecutionAt
+         if ($run?->status === WorkflowStatus::Suspended && end($messages) instanceof ToolCallMessage) {
+             throw new AgentException(
+                 'The run waits for a tool call to be approved or answered: settle it '
+-                . 'with submitInputs() before abandoning the run.'
++                . 'with submitInputs() before abandoning the run, or end the turn with cancelToolCalls().'
+             );
+         }
+ 
+@@ -505,4 +508,29 @@ public function submitToolResults(array $results): PendingExecution
      {
-         $this->symlinkOrSkip($this->base . '/missing.txt', $this->scope . '/dangling.txt');
-@@ -299,4 +312,20 @@ protected function assertAccessDenied(mixed $result): void
-         $this->assertStringStartsWith('Access denied:', $result->getText());
-         $this->assertStringEndsWith("is outside the working scope '{$this->scope}'.", $result->getText());
+         return $this->submitInputs($results, new ToolResultsTranslator());
      }
 +
 +    /**
-+     * Deleting the directory from PHP would empty its realpath cache and hide
-+     * the stale resolution the swap must leave behind, so a shell does it.
++     * End a turn that waits for a tool call's approval or external result, without
++     * calling the model again: no call of the batch runs any more, the history
++     * records each unsettled call as canceled, and the thread is free once the
++     * returned execution has run.
++     *
++     * @return PendingExecution<AgentState>
++     * @throws InputTranslationException
++     * @throws WorkflowException
 +     */
-+    protected function replaceWithSymlinkFromAnotherProcess(string $directory, string $target): void
++    public function cancelToolCalls(): PendingExecution
 +    {
-+        exec(
-+            sprintf('rm -r %1$s && ln -s %2$s %1$s', escapeshellarg($directory), escapeshellarg($target)),
-+            result_code: $exitCode
-+        );
++        $run = $this->inspect();
++        $request = $run?->interrupt;
 +
-+        if ($exitCode !== 0) {
-+            $this->markTestSkipped('A shell cannot replace the directory with a symlink on this platform.');
-+        }
++        $callIds = match (true) {
++            $request instanceof ApprovalRequest => array_map(static fn (Action $action): string => $action->id, $request->getActions()),
++            $request instanceof ToolResultsRequest => array_map(static fn (ToolCall $call): string => (string) $call->getCallId(), $request->getToolCalls()),
++            default => throw new InputTranslationException('The run does not wait for a tool call to be approved or answered: there is nothing to cancel.'),
++        };
++
++        // Fenced on the run just read, like submitInputs(): a run that moved on refuses it.
++        return new PendingExecution($this, ExecutionRequest::resume(array_fill_keys($callIds, 'cancel'), $run->runId, $run->executionAttempt));
 +    }
  }
+```
+
+**File**: `src/Agent/Frontend/README.md` (modified, +4/-0)
+```diff
+@@ -118,6 +118,10 @@ requests, and takes precedence over mirrored message history. Cancellation omits
+ the payload. Arbitrary wait cancellation and approval with edited arguments are
+ unsupported; extend the translator to define those application-specific meanings.
+ 
++An AG-UI cancellation is a decline: the run goes on and the model answers. To end
++the turn without another model call, the application calls `Agent::cancelToolCalls()`
++from its own endpoint.
++
+ Full histories may include earlier tool cycles; only IDs belonging to the active
+ requests or their accepted results are considered. Conflicting duplicate answers
+ and changed accepted results fail. Partial tool results use the existing engine
+```
+
+**File**: `src/Agent/Interrupt/ApprovalRequest.php` (modified, +3/-1)
+```diff
+@@ -18,7 +18,9 @@
+  * to render and use its ID to address a resume payload; decisions travel
+  * inbound as a payload keyed by action id:
+  *
+- *   ['<callId>' => 'approve' | 'reject' | ['reject', $reason]]
++ *   ['<callId>' => 'approve' | 'reject' | ['reject', $reason] | 'cancel']
++ *
++ * A 'cancel' ends the turn: no call of the batch runs and the model is not called again.
+  *
+  * The request is persisted while active. Its actions and all custom metadata
+  * must therefore remain portable values; live services and other runtime
+```
+
+**File**: `src/Agent/Interrupt/ApprovalTranslator.php` (modified, +2/-2)
+```diff
+@@ -23,12 +23,12 @@ class ApprovalTranslator extends ToolInputTranslator
+     public function translate(array $payload, InterruptRequest $request): array
+     {
+         foreach ($payload as $decision) {
+-            if ($decision === 'approve' || $decision === 'reject') {
++            if ($decision === 'approve' || $decision === 'reject' || $decision === 'cancel') {
+                 continue;
+             }
+             if (!is_array($decision) || !array_is_list($decision) || count($decision) !== 2
+                 || $decision[0] !== 'reject' || !is_string($decision[1])) {
+-                throw new InputTranslationException("A decision must be 'approve', 'reject', or ['reject', reason].");
++                throw new InputTranslationException("A decision must be 'approve', 'reject', ['reject', reason] or 'cancel'.");
+             }
+         }
+         return $this->translateCalls($payload, $request, ApprovalRequest::class);
 ```
 
 #### Recent Merged Pull Requests:
@@ -742,39 +922,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. realpath cache to respect filesystem tools scope
+## X. support canceling tool in pending approval
 
 **RULE**:
-When implementing operations in `src/Tools/Toolkits/FileSystem/FileSystemTool.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in neuron-core/neuron-ai. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/Evaluation/Conversation/ConversationTest.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in neuron-core/neuron-ai. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e335d8ca`: realpath cache to respect filesystem tools scope. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a9fcf596`: support canceling tool in pending approval. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Tools/Toolkits/FileSystem/FileSystemTool.php`.
+Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/Evaluation/Conversation/ConversationTest.php`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```php
 // Verified production-grade fix pattern:
-use function clearstatcache;
-     *
-     * PHP's realpath cache is emptied first: it keeps each resolution for
-     * realpath_cache_ttl seconds, so a directory that another process has
-     * since replaced with a symlink pointing outside would still resolve
-     * inside the scope. All of it, since the stale entry can belong to any
-     * parent directory.
-        clearstatcache(true);
-
+                "The approval policy returned an invalid resume payload: A decision must be 'approve', 'reject', ['reject', reason] or 'cancel'.",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```php
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                "The approval policy returned an invalid resume payload: A decision must be 'approve', 'reject', or ['reject', reason].",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e335d8ca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a9fcf596` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

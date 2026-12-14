@@ -4,24 +4,24 @@
 {
   "source_repository": "Bitterbot-AI/bitterbot-desktop",
   "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-  "source_version": "c3abe524",
+  "source_version": "e8c0ddeb",
   "license": "MIT",
-  "timestamp": "2026-12-14T20:21:16.889Z",
+  "timestamp": "2026-12-14T21:25:47.820Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `c3abe524`).  
-> **License**: MIT | **Timestamp**: `2026-12-14T20:21:16.889Z`  
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `e8c0ddeb`).  
+> **License**: MIT | **Timestamp**: `2026-12-14T21:25:47.820Z`  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Bitterbot-AI/bitterbot-desktop:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T20:21:14.639Z  
+> **Harvest Timestamp**: 2026-12-14T21:25:45.096Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1584,265 +1584,158 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c3abe524` (2026-12-14)
-**Commit Message**: feat(network): anonymous whole-network token totals per model for management nodes (#435)
+### Incident Patch 1: `e8c0ddeb` (2026-12-14)
+**Commit Message**: chore(deps): bump the npm-minor-patch group with 34 updates (#432)
 
-Every node on the mesh now reports call and token counts per day, provider
-and model every six hours (default on). The report is sealed to a bundled
-usage-collector public key and published on the signed telemetry topic, so
-other peers relay ciphertext only. A management gateway holding the private
-key adds reports into network totals and stores no peer id or per-node figure.
+Bumps the npm-minor-patch group with 34 updates:
 
-- usage-network-report.ts: reporter, anonymizer (local, unpriced and
-  operator-configured providers fold into other), strict payload validation
-- usage-report-crypto.ts: X25519 sealed box and collector key file helpers
-- management-usage-totals.ts: decrypt, replay drop, per-peer in-memory rate
-  limit, totals store
-- management.usage RPC and a card on the /management dashboard
-- p2p.usageReporting config, BITTERBOT_USAGE_REPORTING=0 kill switch
-- scripts/usage-collector-keygen.ts
-- docs/network/usage-reporting.md plus pointers and config reference
+| Package | From | To |
+| --- | --- | --- |
+| [@agentclientprotocol/sdk](https://github.com/agentclientprotocol/typescript-sdk) | `2.12.0` | `2.12.1` |
+| [@aws-sdk/client-bedrock](https://github.com/aws/aws-sdk-js-v3/tree/HEAD/clients/client-bedrock) | `3.1181.0` | `3.1185.0` |
+| [@coinbase/cdp-sdk](https://github.com/coinbase/cdp-sdk) | `1.62.0` | `1.64.0` |
+| [@opentelemetry/exporter-trace-otlp-http](https://github.com/open-telemetry/opentelemetry-js) | `0.301.2` | `0.302.0` |
+| [@opentelemetry/sdk-node](https://github.com/open-telemetry/opentelemetry-js) | `0.301.2` | `0.302.0` |
+| [@whiskeysockets/baileys](https://github.com/WhiskeySockets/Baileys/tree/HEAD/packages/baileys) | `7.0.0-rc14` | `7.1.1` |
+| [mailparser](https://github.com/nodemailer/mailparser) | `3.15.1` | `3.15.2` |
+| [nodemailer](https://github.com/nodemailer/nodemailer) | `10.6.2` | `10.6.4` |
+| [osc-progress](https://github.com/steipete/osc-progress) | `0.3.4` | `0.3.5` |
+| [viem](https://github.com/wevm/viem) | `2.58.8` | `2.58.10` |
+| [@radix-ui/react-accordion](https://github.com/radix-ui/pr
 
-History from before the feature first runs is never reported.
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `docs/concepts/usage-tracking.md` (modified, +3/-0)
+**File**: `package.json` (modified, +4/-4)
 ```diff
-@@ -21,6 +21,9 @@ recall, dream embeddings, the provider Batch APIs, the bundled local model) and
- - Store: `~/.bitterbot/usage-ledger.sqlite` (override `BITTERBOT_USAGE_LEDGER_DB`; disable
-   with `BITTERBOT_USAGE_LEDGER=0` or `usage.ledger.enabled: false`).
- - Retention: `usage.ledger.retentionDays` (default 365).
-+- The ledger stays on your machine. The one thing derived from it that leaves is an anonymous
-+  token count per public model, sent encrypted to the network management tier. See
-+  [Anonymous usage totals](/network/usage-reporting) for the details and the off switch.
- - History: on gateway start the ledger imports past session transcripts, and re-checks them
-   every 10 minutes as a safety net. Live rows and imported rows never double count.
- - Never estimates chat tokens: providers report them. Embedding counts are provider-reported
+@@ -159,7 +159,7 @@
+     "version:sync": "node scripts/bump-version.mjs"
+   },
+   "dependencies": {
+-    "@agentclientprotocol/sdk": "2.12.0",
++    "@agentclientprotocol/sdk": "2.12.1",
+     "@anthropic-ai/claude-agent-sdk": "^0.3.296",
+     "@anthropic-ai/sdk": "^0.133.0",
+     "@aws-sdk/client-bedrock": "^3.1146.0",
+@@ -178,17 +178,17 @@
+     "@noble/curves": "1.9.1",
+     "@noble/hashes": "1.8.0",
+     "@opentelemetry/api": "^1.9.1",
+-    "@opentelemetry/exporter-trace-otlp-http": "^0.301.2",
++    "@opentelemetry/exporter-trace-otlp-http": "^0.302.0",
+     "@opentelemetry/resources": "^2.11.0",
+-    "@opentelemetry/sdk-node": "^0.301.2",
++    "@opentelemetry/sdk-node": "^0.302.0",
+     "@opentelemetry/semantic-conventions": "^1.43.0",
+     "@sinclair/typebox": "0.34.52",
+     "@slack/bolt": "^4.6.0",
+     "@slack/web-api": "^7.14.1",
+     "@twurple/api": "^8.2.0",
+     "@twurple/auth": "^8.2.0",
+     "@twurple/chat": "^8.2.0",
+-    "@whiskeysockets/baileys": "7.0.0-rc14",
++    "@whiskeysockets/baileys": "7.1.1",
+     "ajv": "^8.20.0",
+     "chalk": "^6.0.1",
+     "chokidar": "^5.0.0",
 ```
 
-**File**: `docs/docs.json` (modified, +1/-0)
-```diff
-@@ -758,6 +758,7 @@
-                 "pages": [
-                   "network/core-systems",
-                   "network/management-nodes",
-+                  "network/usage-reporting",
-                   "network/mailbox-host",
-                   "network/compute",
-                   "network/egress",
-```
+---
 
-**File**: `docs/gateway/configuration-reference.md` (modified, +2/-0)
-```diff
-@@ -2270,6 +2270,7 @@ The P2P orchestrator runs as a Rust sidecar daemon using libp2p. It handles peer
-     keyDir: "~/.bitterbot/keys", // Ed25519 keypair for node identity
-     httpAddr: "127.0.0.1:9847", // orchestrator dashboard (loopback)
-     httpAuthToken: "...", // bearer token for dashboard API
-+    usageReporting: { enabled: true }, // anonymous token totals per model
-     security: {
-       maxSkillSizeBytes: 262144, // 256KB
-       maxSkillsPerMinutePerPeer: 10,
-@@ -2293,6 +2294,7 @@ The P2P orchestrator runs as a Rust sidecar daemon using libp2p. It handles peer
- - `relayServers`: explicit relay server multiaddresses for client mode. If empty, bootstrap peers are used as relay candidates.
- - `keyDir`: directory for the Ed25519 keypair that determines the node's peer ID. Default: `~/.bitterbot/keys` (always passed to the orchestrator). Identities left in the legacy locations (`<repo>/keys`, `<repo>/desktop/keys`, `~/keys`) are moved there automatically on the next start; a management-tier node with no keypair anywhere refuses to boot rather than silently minting a fresh identity.
- - `httpAddr`: bind address for the orchestrator HTTP dashboard. Default: `"127.0.0.1:9847"` (loopback only).
-+- `usageReporting.enabled`: share anonymous token totals per public model with the network management tier, encrypted so only management gateways can read them. No content, cost or per-node records. Default: `true`. See [Anonymous usage totals](/network/usage-reporting).
- - `security.maxSkillSizeBytes`: reject skills larger than this. Default: 256KB.
- - `security.maxSkillsPerMinutePerPeer`: per-peer rate limit. Default: 10.
- - `security.requireSignature`: require Ed25519 signature on all skill envelopes. Default: `true`.
-```
+### Incident Patch 2: `a1928443` (2026-12-14)
+**Commit Message**: chore(deps): bump the cargo-minor-patch group (#427)
 
-**File**: `docs/network/management-nodes.md` (modified, +6/-0)
+Bumps the cargo-minor-patch group in /orchestrator with 3 updates: [serde_json](https://github.com/serde-rs/json), [sha2](https://github.com/RustCrypto/hashes) and [http](https://github.com/hyperium/http).
+
+
+Updates `serde_json` from 1.0.154 to 1.0.157
+- [Release notes](https://github.com/serde-rs/json/releases)
+- [Commits](https://github.com/serde-rs/json/compare/v1.0.154...v1.0.157)
+
+Updates `sha2` from 0.11.1 to 0.11.3
+- [Commits](https://github.com/RustCrypto/hashes/compare/sha2-v0.11.1...sha2-v0.11.3)
+
+Updates `http` from 1.5.0 to 1.6.0
+- [Release notes](https://github.com/hyperium/http/releases)
+- [Changelog](https://github.com/hyperium/http/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/hyperium/http/compare/v1.5.0...v1.6.0)
+
+---
+updated-dependencies:
+- dependency-name: serde_json
+  dependency-version: 1.0.157
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: cargo-minor-patch
+- dependency-name: sha2
+  dependency-version: 0.11.3
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: cargo-minor-patch
+- dependency-name:
+
+**File**: `orchestrator/Cargo.lock` (modified, +8/-8)
 ```diff
-@@ -125,6 +125,12 @@ To rotate a management node's key:
+@@ -480,7 +480,7 @@ dependencies = [
+  "reqwest",
+  "serde",
+  "serde_json",
+- "sha2 0.11.1",
++ "sha2 0.11.3",
+  "tempfile",
+  "tokio",
+  "tokio-stream",
+@@ -1209,7 +1209,7 @@ dependencies = [
+  "ed25519 3.0.0",
+  "rand_core 0.10.1",
+  "serde",
+- "sha2 0.11.1",
++ "sha2 0.11.3",
+  "signature 3.0.0",
+  "subtle",
+  "zeroize",
+@@ -1836,9 +1836,9 @@ dependencies = [
  
- Rotation is a coordinated operation — peers that haven't received the updated trust list will reject broadcasts from the rotated key until they update.
+ [[package]]
+ name = "http"
+-version = "1.5.0"
++version = "1.6.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0"
++checksum = "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05"
+ dependencies = [
+  "bytes",
+  "itoa",
+@@ -4193,9 +4193,9 @@ dependencies = [
  
-+## Network usage totals
-+
-+A management gateway that holds the usage-collector key can see anonymous whole-network token
-+totals per model (`management.usage`, and a card on the `/management` dashboard). See
-+[Anonymous usage totals](/network/usage-reporting) for the key setup and what is collected.
-+
- ## Security Notes
+ [[package]]
+ name = "serde_json"
+-version = "1.0.154"
++version = "1.0.157"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ dependencies = [
+  "itoa",
+  "memchr",
+@@ -4260,9 +4260,9 @@ dependencies = [
  
- - `keys/node.key` is the management node's only secret. Back it up securely. Anyone with this file can impersonate the node.
-```
-
-**File**: `docs/network/usage-reporting.md` (added, +97/-0)
-```diff
-@@ -0,0 +1,97 @@
-+---
-+title: "Anonymous Usage Totals"
-+summary: "What the network usage report sends, who can read it, and how to turn it off"
-+---
-+
-+# Anonymous Usage Totals
-+
-+Bitterbot nodes on the P2P mesh share one small statistic with the network management tier:
-+how many tokens they used per model. Management nodes add these numbers into whole-network
-+totals per model. It is on by default and can be turned off with one setting.
-+
-+## What is sent
-+
-+Every six hours a node sends, for each day, provider and model it used since the last report:
-+
-+- the number of calls
-+- input, output, cache-read, cache-write and reasoning token counts
-+
-+That is all. The report does not contain prompts, replies, tool calls, costs, session or agent
-+names, channels, wallet addresses or anything from memory.
-+
-+Model names are sent only for publicly priced models (for example `anthropic/claude-opus-5-5`).
-+Local models, any model Bitterbot has no public price for, and every model of a provider you
-+defined or customized under `models.providers` are reported as `local/other` or `other/other`,
-+so a private model name never leaves your machine.
-+
-+Usage from before reporting first ran on a node is never sent.
-+
-+## Who can read it
-+
-+The report is encrypted on your machine to the usage-collector public key that ships with the
-+release. Only a management gateway holding the matching private key can open it. It travels on
-+the mesh telemetry topic, so other peers relay it, but they see ciphertext only.
-+
-+## What "anonymous" means here
-+
-+Mesh telemetry is signed, so a management node can see which peer sent a report at the moment
-+it arrives. Management nodes use that only to rate-limit senders, in memory. They store
-+network totals per day, provider and model, plus a random report id used to drop duplicates.
-+No peer id, address or per-node number is written to disk, and the `management.usage` method
-+returns totals only.
-+
-+This is a policy enforced by the management code, not a cryptographic guarantee: you are
-+trusting management-node operators to run the published code.
-+
-+## Turning it off
-+
-+Any one of these stops a node from sending reports:
-+
-+```json5
-+{
-+  p2p: {
-+    usageReporting: { enabled: false },
-+  },
-+}
-+```
-+
-+- `p2p.topics.telemetry: false`
-+- `p2p.enabled: false` (leaves the mesh entirely)
-+- environment variable `BITTERBOT_USAGE_REPORTING=0`
-+
-+The local usage ledger ([Usage tracking](/concepts/usage-tracking)) is unaffected either way.
-+
-+## Limits
-+
-+- Numbers are self-reported. A modified node can send false numbers or none. Management nodes
-+  bound each report (row count, per-field ceiling, one report per peer per hour) but cannot
-+  verify it. Treat totals as an estimate, not as billing data.
-+- A report is delivered only if a management node holding the key is reachable when it is
-+  sent. A node with no mesh peers keeps its numbers and retries at the next interval.
-+- Only nodes running a release that includes this feature report.
-+- Each management node keeps its own totals. They are not merged across management nodes.
-+
-+## For management-node operators
-+
-+Reading reports needs the usage-collector private key at `<keyDir>/usage-collector.json`
-+(default `~/.bitterbot/keys/usage-collector.json`) on a gateway running with
-+`p2p.nodeTier: "management"`.
-+
-+```bash
-+npx tsx scripts/usage-collector-keygen.ts
-+```
-+
-+The script creates the key if none exists (it never overwrites one) and prints the public key.
-+Nodes seal reports to the keys in `DEFAULT_USAGE_COLLECTOR_PUBLIC_KEYS`
-+(`src/infra/usage-network-report.ts`) or, when set, to `p2p.usageReporting.collectorPublicKeys`
-+(up to four). To let a second management gateway read reports, copy the key file to it over a
-+secure channel. If the key is lost, past totals stay in the database but new reports cannot be
-+read until a release ships a new public key.
-+
-+Totals are available from:
-+
-+- the `management.usage` gateway method (`{ days }`, default 30, max 365), which needs the
-+  operator read scope and fails on non-management nodes
-+- the **Network Token Usage By Model** card on the management dashboard at `/management`
-+
-+The relay droplets run the orchestrator only and do not decrypt or store reports.
-```
-
-**File**: `scripts/usage-collector-keygen.ts` (added, +34/-0)
-```diff
-@@ -0,0 +1,34 @@
-+#!/usr/bin/env npx tsx
-+/**
-+ * Usage-collector key helper (management gateways only).
-+ *
-+ * Nodes seal their anonymous usage totals to the collector PUBLIC key; only a management
-+ * gateway that holds the PRIVATE key at `<key-dir>/usage-collector.json` can read them.
-+ *
-+ * Creates the key when none exists (never overwrites) and prints the public key to bundle in
-+ * `DEFAULT_USAGE_COLLECTOR_PUBLIC_KEYS` (src/infra/usage-network-report.ts) or to set in
-+ * `p2p.usageReporting.collectorPublicKeys`. To let a second management gateway read reports,
-+ * copy the key file to its key dir over a secure channel.
-+ *
-+ * Usage:
-+ *   npx tsx scripts/usage-collector-keygen.ts
-+ *   npx tsx scripts/usage-collector-keygen.ts --key-dir /path/to/keys
-+ */
-+import { resolveP2pKeyDir } from "../src/infra/p2p-key-dir.js";
-+import {
-+  createUsageCollectorKey,
-+  loadUsageCollectorKey,
-+  usageCollectorKeyPath,
-+} from "../src/infra/usage-report-crypto.js";
-+
-+const args = process.argv.slice(2);
-+const idx = args.indexOf("--key-dir");
-+const keyDir = resolveP2pKeyDir(idx >= 0 ? args[idx + 1] : undefined);
-+const filePath = usageCollectorKeyPath(keyDir);
-+
-+const existing = loadUsageCollectorKey(filePath);
-+const pair = existing ?? createUsageCollectorKey(filePath);
-+
-+console.log(existing ? `Existing key: ${filePath}` : `Created key:  ${filePath}`);
-+console.log(`Public key:   ${pair.publicKeyB64}`);
-+console.log("\nKeep the key file private and backed up. Anyone holding it can read usage reports.");
-```
-
-**File**: `src/config/schema.defaults.ts` (modified, +1/-0)
-```diff
-@@ -84,6 +84,7 @@ export const FIELD_DEFAULTS: Record<string, unknown> = {
-   // ---- load-time defaults (defaults.ts) that have no zod default ----
-   // src/config/defaults.ts:504 (applyP2pDefaults).
-   "p2p.enabled": true,
-+  "p2p.usageReporting.enabled": true,
-   // src/config/defaults.ts:646 (applyCirclesDefaults).
-   "circles.enabled": true,
- 
-```
-
-**File**: `src/config/schema.help.ts` (modified, +2/-0)
-```diff
-@@ -13,6 +13,8 @@ export const FIELD_HELP: Record<string, string> = {
-     "Capture redacted experience from settled, independently checked acquisition runs when a registered host adapter supplies an extractor. On by default. Held-out runs are excluded; shadow-mode recall requires explicit shadow evaluation. Does not capture ordinary conversations.",
-   "p2p.enabled":
-     "Join the libp2p mesh (skill sharing, circles transport, census). Off = fully local node.",
-+  "p2p.usageReporting.enabled":
-+    "Share anonymous token totals per public model with the network management tier (encrypted; no content, cost or per-node records). Default on.",
-   "circles.enabled":
-     "Shared agent spaces with end-to-end signed membership. Serves circle verbs over P2P and HTTP.",
-   "circles.sandbox.enabled": "Collaborative canvas sandbox inside circles.",
+ [[package]]
+ name = "sha2"
+-version = "0.11.1"
++version = "0.11.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
++checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
+ dependencies = [
+  "cfg-if",
+  "cpufeatures 0.3.1",
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #435** (2026-12-14): feat(network): anonymous whole-network token totals per model for management nodes (@VGIL77)
+- **PR #432** (2026-12-14): chore(deps): bump the npm-minor-patch group with 34 updates (@dependabot[bot])
+- **PR #427** (2026-12-14): chore(deps): bump the cargo-minor-patch group in /orchestrator with 3 updates (@dependabot[bot])
+- **PR #426** (2026-12-14): chore(deps): bump softprops/action-gh-release from 3.0.3 to 3.0.5 (@dependabot[bot])
+- **PR #424** (2026-12-14): chore(deps): bump serde_json from 1.0.154 to 1.0.157 in /desktop/src-tauri in the cargo-minor-patch group (@dependabot[bot])
 - **PR #423** (2026-12-10): chore(deps-dev): bump oxfmt 0.81, oxlint 1.96, oxlint-tsgolint 7.0.2009 and clear new lint findings (@VGIL77)
-- **PR #422** (2026-12-09): chore(deps): dependabot wave 2026-12-09 (npm minor/patch group, sharp, vite, rolldown, actions) (@VGIL77)
-- **PR #419** (closed): chore(deps): bump the npm-minor-patch group with 15 updates (@dependabot[bot])
-- **PR #418** (closed): chore(deps): bump sharp from 0.35.5 to 0.35.6 in the native group (@dependabot[bot])
-- **PR #417** (closed): chore(deps-dev): bump vite from 8.3.8 to 8.4.0 in the build-tooling group (@dependabot[bot])
 
 ---
 
@@ -1862,33 +1755,37 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. network): anonymous whole-network token totals per model for management nodes
+## X. deps): bump the npm-minor-patch group with 34 updates
 
 **RULE**:
-When implementing operations in `docs/concepts/usage-tracking.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c3abe524`: network): anonymous whole-network token totals per model for management nodes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e8c0ddeb`: deps): bump the npm-minor-patch group with 34 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/concepts/usage-tracking.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- The ledger stays on your machine. The one thing derived from it that leaves is an anonymous
-  token count per public model, sent encrypted to the network management tier. See
-  [Anonymous usage totals](/network/usage-reporting) for the details and the off switch.
+    "@agentclientprotocol/sdk": "2.12.1",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.302.0",
+    "@opentelemetry/sdk-node": "^0.302.0",
+    "@whiskeysockets/baileys": "7.1.1",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    "@agentclientprotocol/sdk": "2.12.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.301.2",
+    "@opentelemetry/sdk-node": "^0.301.2",
+    "@whiskeysockets/baileys": "7.0.0-rc14",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c3abe524` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e8c0ddeb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -19011,3 +19011,6 @@ Every entry in this ledger must capture:
 | `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `59cd07d9` | Multi-dimensional audit evidence | 2026-12-14T20:51:59.764Z |
 | `learn-github-krakend-krakend-ce` | `https://github.com/krakend/krakend-ce` | `d03eb880` | Multi-dimensional audit evidence | 2026-12-14T21:08:33.326Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a19961b3` | Multi-dimensional audit evidence | 2026-12-14T21:08:41.248Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `1c32b6a5` | Multi-dimensional audit evidence | 2026-12-14T21:25:42.044Z |
+| `learn-github-neuron-core-neuron-ai` | `https://github.com/neuron-core/neuron-ai` | `a9fcf596` | Multi-dimensional audit evidence | 2026-12-14T21:25:44.793Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `e8c0ddeb` | Multi-dimensional audit evidence | 2026-12-14T21:25:47.308Z |

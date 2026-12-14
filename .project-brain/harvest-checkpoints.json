@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T21:08:41.260Z",
+  "last_updated": "2026-12-14T21:25:47.321Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "fb2dd4631479666c623b0a53ca3366e7df674349c12e40a28bb449c6c48268f6",
-      "verified_at": "2026-12-14T20:21:16.474Z",
+      "content_hash": "ec89d6e310317e7baaa8ee8cfd70bf682766a816ff06084a46aa4489e5d3230d",
+      "verified_at": "2026-12-14T21:25:47.320Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T20:21:16.474Z"
+      "last_updated": "2026-12-14T21:25:47.320Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -4791,14 +4791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-neuron-core-neuron-ai",
-      "content_hash": "aa280dc7af32ad354e26bdf4fb4649befa8a50edb94b173873dfe8f7eafb780c",
-      "verified_at": "2026-12-11T21:28:51.909Z",
+      "content_hash": "77b460bf6eee44677103951fbd79c75f6847ddb39194e6324b6c80482562032f",
+      "verified_at": "2026-12-14T21:25:44.805Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T21:28:51.909Z"
+      "last_updated": "2026-12-14T21:25:44.805Z"
     },
     "GeekyAnts/NativeBase": {
       "repository": "GeekyAnts/NativeBase",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "6ad10b55571fcff216690460f5538cd739b23e9c0b542420a44ec56a6ad6f755",
-      "verified_at": "2026-12-11T16:35:27.926Z",
+      "content_hash": "34e0cbc8573e1453b92ef90e47605e850f3c1fd57242b822dec44363f6c43b26",
+      "verified_at": "2026-12-14T21:25:42.057Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T16:35:27.926Z"
+      "last_updated": "2026-12-14T21:25:42.057Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
