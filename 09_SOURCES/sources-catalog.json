@@ -245,8 +245,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4",
     "sourceVersion": "hf-autotrust-gev-26b-decide-nvfp4",
     "license": "Open-Source",
-    "contentHash": "de90b2e561c2178b57589a368835c6698e6b9d1b920d0514596a3d63521ae21c",
-    "lastHarvestedAt": "2026-12-12T12:18:54.012Z",
+    "contentHash": "cbd9809558dab15f3c49c520b8757278e927b32e540b75dab54ac95908e0ef2a",
+    "lastHarvestedAt": "2026-12-14T07:20:31.471Z",
     "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4"
   },
   "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf": {
@@ -7373,10 +7373,10 @@
     "repository": "tw93/Mole",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Mole",
-    "sourceVersion": "c7c8a842",
+    "sourceVersion": "1b414c50",
     "license": "GPL-3.0",
-    "contentHash": "d0be16276cc3f8cb97024da4f31d47c0ebc02a74ef77cfd3308c58fdbb5ee476",
-    "lastHarvestedAt": "2026-12-12T12:03:40.753Z",
+    "contentHash": "6d28bcc174096ed28f65725b9ace6c2868bc01446b23d2bef57110f81491aed7",
+    "lastHarvestedAt": "2026-12-14T07:20:38.817Z",
     "learningId": "learn-github-tw93-mole"
   },
   "siderolabs-talos": {
@@ -7443,10 +7443,10 @@
     "repository": "agent-of-empires/agent-of-empires",
     "platform": "github",
     "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires",
-    "sourceVersion": "4d535fb5",
+    "sourceVersion": "0ea1a192",
     "license": "MIT",
-    "contentHash": "b537c6d60661b0079ea1228f07ad8d73d8df30ab619c9c091d8ce7c2ba58209b",
-    "lastHarvestedAt": "2026-12-12T13:32:29.437Z",
+    "contentHash": "a6101d395522e0b2c95499abee3ad73fc4d744429c75233faf855caa361365a3",
+    "lastHarvestedAt": "2026-12-14T07:20:34.194Z",
     "learningId": "learn-github-agent-of-empires-agent-of-empires"
   },
   "nativescript-nativescript": {

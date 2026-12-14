@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T07:09:19.708Z",
+  "last_updated": "2026-12-14T07:20:38.826Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -260,14 +260,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
-      "content_hash": "de90b2e561c2178b57589a368835c6698e6b9d1b920d0514596a3d63521ae21c",
-      "verified_at": "2026-12-12T12:18:54.020Z",
+      "content_hash": "cbd9809558dab15f3c49c520b8757278e927b32e540b75dab54ac95908e0ef2a",
+      "verified_at": "2026-12-14T07:20:31.480Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T12:18:54.020Z"
+      "last_updated": "2026-12-14T07:20:31.480Z"
     },
     "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF": {
       "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
@@ -11106,14 +11106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tw93-mole",
-      "content_hash": "d0be16276cc3f8cb97024da4f31d47c0ebc02a74ef77cfd3308c58fdbb5ee476",
-      "verified_at": "2026-12-12T12:03:40.766Z",
+      "content_hash": "6d28bcc174096ed28f65725b9ace6c2868bc01446b23d2bef57110f81491aed7",
+      "verified_at": "2026-12-14T07:20:38.825Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T12:03:40.766Z"
+      "last_updated": "2026-12-14T07:20:38.825Z"
     },
     "siderolabs/talos": {
       "repository": "siderolabs/talos",
@@ -11211,14 +11211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-agent-of-empires-agent-of-empires",
-      "content_hash": "b537c6d60661b0079ea1228f07ad8d73d8df30ab619c9c091d8ce7c2ba58209b",
-      "verified_at": "2026-12-12T13:32:29.449Z",
+      "content_hash": "a6101d395522e0b2c95499abee3ad73fc4d744429c75233faf855caa361365a3",
+      "verified_at": "2026-12-14T07:20:34.203Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T13:32:29.449Z"
+      "last_updated": "2026-12-14T07:20:34.203Z"
     },
     "NativeScript/NativeScript": {
       "repository": "NativeScript/NativeScript",

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-14T06:46:10.168Z",
+  "updated_at": "2026-12-14T07:20:45.283Z",
   "stats": {
-    "total_discovered": 18137,
-    "approved_pending_harvest": 17258,
+    "total_discovered": 18138,
+    "approved_pending_harvest": 17259,
     "harvested_count": 0,
     "rejected_count": 879,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17184,
+      "COMMUNITY_AND_EXPERT": 17185,
       "OFFICIAL_DOCUMENTATION": 543,
       "STANDARDS_AND_SPECIFICATIONS": 234,
       "ENGINEERING_BLOGS": 9,
@@ -392891,6 +392891,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md",
         "fileName": "apache-pinot-learnings.md"
+      }
+    },
+    "SRC-9E6B252EFB89": {
+      "id": "SRC-9E6B252EFB89",
+      "url": "https://github.com/user-attachments/assets/f72c7b33-022c-4207-9adc-6af061f45ba8",
+      "title": "https://github.com/user-attachments/assets/f72c7b33-022c-4207-9adc-6af061f45ba8",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T07:20:45.283Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-mole-learnings.md",
+        "fileName": "tw93-mole-learnings.md"
       }
     }
   }

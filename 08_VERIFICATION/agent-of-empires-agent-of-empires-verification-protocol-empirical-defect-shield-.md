@@ -4,22 +4,22 @@
 {
   "source_repository": "agent-of-empires/agent-of-empires",
   "source_url": "https://github.com/agent-of-empires/agent-of-empires",
-  "source_version": "4d535fb5",
+  "source_version": "0ea1a192",
   "license": "MIT",
-  "timestamp": "2026-12-12T13:32:29.937Z",
+  "timestamp": "2026-12-14T07:20:34.539Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-agent-of-empires-agent-of-empires",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) (Revision: `4d535fb5`).  
-> **License**: MIT | **Timestamp**: `2026-12-12T13:32:29.937Z`  
+> **Provenance**: Harvested from [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) (Revision: `0ea1a192`).  
+> **License**: MIT | **Timestamp**: `2026-12-14T07:20:34.539Z`  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `agent-of-empires/agent-of-empires` (Commit: `4d535fb5`)
+- **Target Repository**: `agent-of-empires/agent-of-empires` (Commit: `0ea1a192`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T13:32:27.409Z  
+> **Harvest Timestamp**: 2026-12-14T07:20:32.597Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5503 stars
+- **Stars / Engagement**: 5501 stars
 
 ---
 
@@ -860,7 +860,7 @@ use crate::acp::acp_client::rate_limit::take_rate_limit_from_captured_rejection;
 use crate::acp::acp_client::reset::{
     await_reset_request, ResetRequestError, ResetSessionOutcome, SESSION_RESET_IN_TASK_TIMEOUT,
 };
-use crate::acp::acp_client::session_identity::ordered_session_request;
+use crate::acp::acp_client::session_identity::{ordered_session_request, SessionRequestError};
 use crate::acp::acp_client::turns::CancelOutcome;
 
 pub(super) struct Session {
@@ -1052,8 +1052,7 @@ impl Session {
                         }
                         continue;
                     }
-                },
-     
+ 
 ```
 
 ### Core Architecture Module: `src/acp/acp_client/lifecycle.rs`
@@ -1331,13 +1330,11 @@ pub(super) fn detect_off_protocol_work_completed(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6845** (2026-12-11): **The "Profile override" hooks badge reads below 7:1 on five builtin themes**
-  *Symptoms*: Drafted with Claude Opus 5.5 via a conversation with klubrake.  ## What happens  The hooks panel labels each lifecycle hook with where its commands come from. The "Profile override" badge uses `bg-brand-600/15 text-brand-400` (`web/src/components/profiles/HooksReadOnlyPanel.tsx:4`). #6823 moved the panel's other three badges ("Overridden: none", "Inherited from global", "None") to `text-text-secondary`, which the theme projection lifts to 7:1, but left this one on `text-brand-400`. DESIGN.md now asks for 7:1 on text people read; the badge reaches it on four of the nine builtin themes.  The badge is 11px on phones and 13px on desktop (`text-[11px] md:text-meta`), so it is normal-size text for WCAG.  ## Where it shows  - Settings, Profiles: the "Lifecycle hooks" panel under the picked Profile (`ProfilesSection.tsx:287`), for every hook the Profile overrides. - The read-only Settings, Hooks page in progress for #6421 reuses the same panel and badge.  ## Measurements  Computed from main 870efc0cb's theme projection (`src/tui/styles/resolved.rs:197-218`; light themes invert the brand ramp, so `brand-400` is the accent mixed 35% toward black there and 20% toward white on dark themes). The chip colour is `brand-600` at 15% over the panel's `surface-900`. WCAG AA for normal text is 4.5:1; DESIGN.md's reading-text floor is 7:1.  | Theme | Appearance | brand-400 | Chip | Ratio | AA 4.5 | 7:1 | | --- | --- | --- | --- | --- | --- | --- | | catppuccin-latte | light | #a54107 | #f1e0d9 | 
+- **Issue #6945** (2026-12-14): **ACP: subagent route cap of 256 hides new subagents from the Background tab**
+  *Symptoms*: **Note:** Claude handled the investigation and prose via back-and-forth. Idea, decisions, and everything else are mine. — @Seluj78  ## Problem  A long-lived ACP session reports "3 running subagents" in the agent's own messages, but the web UI Background tab shows none. The session also stops launching new subagents from the user's point of view: they never appear and never report back.  ## Evidence from the affected session  Session `df0ea5e0523a4553`, `~/.agent-of-empires/acp_events.db`:  - 380,819 events, 325 distinct subagent ids across all `SubagentUpdated` events. - The last `SubagentUpdated` is seq 379139, state `idle`. After the user's "go 1 2 3" at seq 380650, the agent launched three implementers, but the DB has no `SubagentUpdated` for the new ids. - Worker log `~/.agent-of-empires/acp-workers/df0ea5e0523a4553.log` right after the launch (17:51:22Z):  ``` WARN acp.protocol: subagent route limit reached; ignoring announcement child=a645515cb6eb33bbc limit=256 ```  The warning appears 1858 times in the current log and 8 times in `.log.1`, for 177 distinct child ids.  ## Root cause  - `src/acp/acp_client/session_identity.rs:33`: `const MAX_CHILDREN: usize = 256;` - `register_child` (`session_identity.rs:232-239`) returns early with a `tracing::warn` when a new child would exceed the cap. Nothing is registered. - The ingress filter (`session_identity.rs:430-437`) drops every frame whose session id is neither the current root nor a registered child. The child's `subagent
 
-- **Issue #6794** (2026-12-10): **Clear the stale Project registry error after a successful picker retry**
-  *Symptoms*: ### What happened?  Follow-up to #6753. In the TUI New Session dialog, press Ctrl+P on Path while the Project registry is unreadable. Close the picker, restore the registry, then press Ctrl+P again in the same dialog. The picker now lists Projects, but the previous “Could not load registered Projects” error can still appear after closing it.  Clear the registry error on a successful retry and preserve unrelated errors. Cover a failed read followed by a successful read in the same dialog.  [Picker code](https://github.com/agent-of-empires/agent-of-empires/blob/616e3d67f5fc1c773f6a048347ee279d55bcfc3b/src/tui/dialogs/new_session/mod.rs#L2519-L2534)  ### aoe version and OS  `main` at `616e3d67`. TUI, OS-independent code path. Confirmed by source inspection. No runtime reproduction was run.  ### AI usage  AI-assisted source review and issue drafting. 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#6753 - feat(tui): pick a project from the new session path row [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`: ```yaml issue_enrichment:   auto_enrich:     enabled: false ``` </dd> </dl> </details>  💬 Ha
+- **Issue #6940** (2026-12-13): **Opening a session in its own window briefly turns off the "plugin sort on web" note in the TUI**
+  *Symptoms*: As someone who uses the web dashboard and the TUI together, I want opening a session in its own window to leave the plugin sort note alone, so that the TUI keeps telling me the web list is sorted differently.  ## Acceptance criteria  - [ ] With a plugin sort picked on the dashboard, "Open in its own window" doesn't clear `web_plugin_sort` on the Daemon. - [ ] Closing that window doesn't clear it either. - [ ] Reloading the dashboard after the plugin is gone still clears a leftover `web_plugin_sort`. - [ ] A test covers a focus window that starts with a copy of the dashboard's `sessionStorage`.  ## Steps  1. Pick a plugin sort in the dashboard's View menu. The TUI list title shows `(plugin sort on web)`. 2. Open a session's menu and choose "Open in its own window". 3. Expected: the TUI title doesn't change. Actual: the note can disappear until the dashboard's next read sets it again.  I found this by reading the code on `main` (6b35052bd). I haven't reproduced it in a browser.  ## Technical notes  - `openFocusWindow` in `web/src/lib/sessionRoute.ts` calls `window.open` without `noopener`, so the new window gets a copy of `sessionStorage`, including `aoe-web-plugin-sort-marker`. `openSessionTab` in the same file passes `noopener`. - A focus window restores no plugin sort, so `clearStaleMarker` in `web/src/hooks/app/useSidebarModel.ts` treats the copied marker as left over and clears it on the Daemon. - The current focus window test starts with empty storage, so it misses this. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1354,1598 +1351,1842 @@ pub(super) fn detect_off_protocol_work_completed(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fddb33d6` (2026-12-10)
-**Commit Message**: fix(web): redial dead sockets when a suspended page resumes (#6649)
+### Incident Patch 1: `afa048c4` (2026-12-13)
+**Commit Message**: feat(tui): sandbox image pull line with progress, hide, cancel and lasting outcomes (#5942)
 
-* fix(web): redial dead sockets when a suspended page resumes
+* feat(containers): let a client read a pull's state back
 
-A suspended page can come back with its WebSocket still reporting OPEN or
-CONNECTING while it is dead, so returning to the app left the live terminal
-and the status stream down until a reload. A resume now redials regardless of
-the reported state, once per resume across visibilitychange, pageshow and
-online.
-
-🤖 Generated with Codebuff
-Co-Authored-By: Codebuff <[REDACTED_EMAIL]>
-
-* fix(web): hold the resume grace across the events of one resume
-
-The grace covered only a CONNECTING redial, so a replacement that opened
-between the resume's pageshow and visibilitychange was closed again.
-
-🤖 Generated with Codebuff
-Co-Authored-By: Codebuff <[REDACTED_EMAIL]>
-
-* fix(web): keep the resume grace open through the delayed redial
-
-A stalled close redials on its 2 s deadline, after the grace set by the
-resume event had expired, so the next event closed that replacement too.
-
-🤖 Generated with Codebuff
-Co-Authored-By: Codebuff <[REDACTED_EMAIL]>
-
-* fix(web): give each hide and show its own resume redial
-
-The comfort window of an earlier resume otherwise swallowed
-
-**File**: `web/src/hooks/domEvents.ts` (modified, +10/-0)
-```diff
-@@ -1,3 +1,13 @@
-+// A resume fires visibilitychange, pageshow and online together; only the first may redial.
-+export const RESUME_DIAL_GRACE_MS = 2000;
-+// A shorter hide leaves a socket intact, so replacing it would cost a resync and its pane claim.
-+export const RESUME_HIDDEN_MIN_MS = 5000;
-+
-+/** Whether a page hidden at `hiddenAt` (0 while visible) stayed hidden long enough to be suspended. */
-+export function hiddenLongEnough(hiddenAt: number): boolean {
-+  return hiddenAt !== 0 && Date.now() - hiddenAt >= RESUME_HIDDEN_MIN_MS;
-+}
-+
- /** Register `handler` for every [target, type] pair and return a remover for all of them. */
- export function listen(handler: EventListener, ...events: [EventTarget, string][]): () => void {
-   for (const [target, type] of events) target.addEventListener(type, handler);
-```
-
-**File**: `web/src/hooks/useLiveTerminal.test.ts` (modified, +471/-6)
-```diff
-@@ -1,7 +1,7 @@
- // @vitest-environment jsdom
- 
- import { act, renderHook } from "@testing-library/react";
--import { beforeEach, describe, expect, it, vi } from "vitest";
-+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
- import { MAX_RETRIES, retryDelayMs } from "../lib/wsBackoff";
- import { applyPatch, frameLines, useLiveTerminal } from "./useLiveTerminal";
- 
-@@ -32,7 +32,10 @@ class FakeWS {
-     this.sent.push(typeof data === "string" ? data : new Uint8Array(data as ArrayBuffer));
-   }
-   close() {
-+    const connecting = this.readyState === FakeWS.CONNECTING;
-     this.readyState = FakeWS.CLOSED;
-+    // A browser fails a close during CONNECTING, so the handler still hears about it.
-+    if (connecting) act(() => this.onclose?.(new CloseEvent("close", { code: 1006 })));
-   }
-   open() {
-     this.readyState = FakeWS.OPEN;
-@@ -51,12 +54,26 @@ class FakeWS {
-   }
- }
- 
-+/** The claim frames `ws` sent, in order. */
-+const claims = (ws: FakeWS) =>
-+  ws
-+    .json()
-+    .filter(({ type }) => type === "claim" || type === "claim_if_vacant")
-+    .map(({ type }) => type);
-+
- beforeEach(() => {
-   auth.token = null;
-   FakeWS.sockets.length = 0;
-   vi.stubGlobal("WebSocket", FakeWS);
- });
- 
-+afterEach(() => Reflect.deleteProperty(document, "visibilityState"));
-+
-+/** jsdom reports the page visible; a resume test drives its own hide and show. */
-+function setVisibility(state: "visible" | "hidden") {
-+  Object.defineProperty(document, "visibilityState", { configurable: true, value: state });
-+}
-+
- /** Render the hook and return it with its (optionally opened) socket. */
- function mount(openSocket = true) {
-   const hook = renderHook(() => useLiveTerminal("s1", false, "live-ws"));
-@@ -203,6 +220,21 @@ describe("socket protocols", () => {
- });
- 
- describe("reconnect", () => {
-+  const hide = () => {
-+    setVisibility("hidden");
-+    act(() => document.dispatchEvent(new Event("visibilitychange")));
-+  };
-+  const show = () => {
-+    setVisibility("visible");
-+    act(() => document.dispatchEvent(new Event("visibilitychange")));
-+  };
-+  /** A hide long enough that the page may have been suspended, then the return. */
-+  const suspendAndReturn = () => {
-+    hide();
-+    act(() => vi.advanceTimersByTime(5_000));
-+    show();
-+  };
-+
-   const closeAbnormally = (ws: FakeWS) => {
-     ws.readyState = FakeWS.CLOSED;
-     act(() => ws.onclose?.(new CloseEvent("close", { code: 1006 })));
-@@ -255,6 +287,260 @@ describe("reconnect", () => {
-     }
-   });
- 
-+  it("asks a socket a resume leaves OPEN for a frame, and keeps it when it answers", () => {
-+    vi.useFakeTimers();
-+    try {
-+      const { result, ws } = mount();
-+      ws.deliver({ type: "size_owner", is_owner: true });
-+      suspendAndReturn();
-+      // The probe is a resync: a live socket answers, so it keeps the pane and the resync costs no redial.
-+      expect(ws.json()).toContainEqual(expect.objectContaining({ type: "resync" }));
-+      ws.deliver(frame(2, "a\nb\nc\n"));
-+
-+      act(() => vi.advanceTimersByTime(5_000));
-+      expect(FakeWS.sockets).toHaveLength(1);
-+      expect(ws.readyState).toBe(FakeWS.OPEN);
-+      expect(result.current.state).toMatchObject({ connected: true, isOwner: true });
-+    } finally {
-+      vi.clearAllTimers();
-+      vi.useRealTimers();
-+    }
-+  });
-+
-+  it("holds the resume grace for a probed socket, so a pageshow sends no second probe", () => {
-+    vi.useFakeTimers();
-+    try {
-+      const { ws } = mount();
-+      suspendAndReturn();
-+      // The socket answered the probe, so its transport, grid and claim stand.
-+      ws.deliver(frame(2, "a\nb\nc\n"));
-+      expect(ws.json().filter(({ type }) => type === "resync")).toHaveLength(1);
-+
-+      act(() => vi.advanceTimersByTime(1_000));
-+      act(() => window.dispatchEvent(new Event("pageshow")));
-+      expect(ws.json().filter(({ type }) => type === "resync")).toHaveLength(1);
-+    } finally {
-+      vi.clearAllTimers();
-+      vi.useRealTimers();
-+    }
-+  });
-+
-+  it("redials a resumed socket that stays silent, and its replacement waits for a vacant claim", () => {
-+    vi.useFakeTimers();
-+    try {
-+      const { result, ws } = mount();
-+      ws.deliver({ type: "size_owner", is_owner: true });
-+      suspendAndReturn();
-+      // Nothing answered the probe, so the browser's OPEN was stale.
-+      expect(FakeWS.sockets).toHaveLength(1);
-+      act(() => vi.advanceTimersByTime(3_001));
-+      expect(ws.readyState).toBe(FakeWS.CLOSED);
-+
-+      // The redial waits for this socket's close so the server releases its size claim first.
-+      expect(FakeWS.sockets).toHaveLength(1);
-+      act(() => ws.onclose?.(new CloseEvent("close")));
-+      expect(FakeWS.sockets).toHaveLength(2);
-+      FakeWS.sockets[1]!.open();
-+      // The dead socket never said the pane was free, so the replacement may only take it if vacant.
-+      expect(FakeWS.sockets[1]!.json()).toContainEqual(expect.objectContaining({ type: "claim_if_vacant" }));
-+      expect(Fa
-```
-
-**File**: `web/src/hooks/useLiveTerminal.ts` (modified, +150/-41)
-```diff
-@@ -1,6 +1,6 @@
- import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef } from "react";
- import { useSnapshotStore } from "./useSnapshotStore";
--import { listen } from "./domEvents";
-+import { hiddenLongEnough, listen, RESUME_DIAL_GRACE_MS } from "./domEvents";
- import { getOrCreateDeviceBindingSecret } from "../lib/deviceBinding";
- import { getToken } from "../lib/token";
- import { buttonMouseBytes, wheelMouseBytes } from "../lib/liveMouse";
-@@ -18,6 +18,8 @@ const CLOSE_CODE_PTY_DEAD = 4001;
- const MAX_PENDING_INPUT_BYTES = 64 * 1024;
- // A close handshake can stall for a minute on a dead network, so a redial stops waiting for it.
- const REDIAL_CLOSE_TIMEOUT_MS = 2000;
-+// A resumed socket silent for this long is dead, whatever its readyState claims.
-+const RESUME_PROBE_MS = 3000;
- 
- export interface LiveStats {
-   frames: number;
-@@ -91,7 +93,7 @@ export function useLiveTerminal(
-   const retryCountRef = useRef(0);
-   // The live socket a user redial closed; its onclose reconnects instead of backing off.
-   const redialRef = useRef<WebSocket | null>(null);
--  // The next socket takes control outright instead of waiting for a vacant lock.
-+  // A tap arms the next socket to open to take control outright; only spent retries drop it.
-   const claimOnOpenRef = useRef(false);
-   const connectRef = useRef<(() => void) | null>(null);
-   const desiredRef = useRef<{
-@@ -128,6 +130,31 @@ export function useLiveTerminal(
-     [sendIfOpen],
-   );
- 
-+  /** Waits for `ws` to close so the server releases its size claim, then redials; a stalled close still
-+   *  redials on the deadline. The next socket's claim is whatever a tap armed. */
-+  const closeAndRedial = useCallback(
-+    (ws: WebSocket, reconnecting: boolean) => {
-+      redialRef.current = ws;
-+      setState((prev) => ({ ...prev, retryCount: 0 }));
-+      retryTimerRef.current = setTimeout(() => {
-+        if (redialRef.current !== ws) return;
-+        redialRef.current = null;
-+        setState((prev) => ({
-+          ...prev,
-+          connected: false,
-+          isOwner: false,
-+          ownerKnown: false,
-+          ownerKind: null,
-+          retryCount: 0,
-+          ...(reconnecting ? { reconnecting: true } : {}),
-+        }));
-+        connectRef.current?.();
-+      }, REDIAL_CLOSE_TIMEOUT_MS);
-+      ws.close();
-+    },
-+    [setState],
-+  );
-+
-   const setWindowInternal = useCallback(
-     (lines: number) => {
-       if (desiredRef.current.window === lines) return;
-@@ -153,6 +180,42 @@ export function useLiveTerminal(
-     setState(() => INITIAL_STATE);
- 
-     let disposed = false;
-+    let resumeWindowEnd = 0;
-+    // Bumped on every hide, so a hide voids the redial an earlier resume asked for.
-+    let resumeEpoch = 0;
-+    // Epoch of the resume redial still waiting for its socket's close, -1 when none is pending.
-+    let resumeRedial = -1;
-+    // When the page was hidden, 0 while it is visible.
-+    let hiddenAt = 0;
-+    let dialedAt = 0;
-+    // The socket a resume is waiting on: a frame proves it alive, silence replaces it.
-+    let probedSocket: WebSocket | null = null;
-+    let probeTimer: ReturnType<typeof setTimeout> | null = null;
-+    const stopProbe = () => {
-+      if (probeTimer) clearTimeout(probeTimer);
-+      probeTimer = null;
-+      probedSocket = null;
-+    };
-+    const probeAlive = (ws: WebSocket) => {
-+      if (probedSocket === ws) return;
-+      stopProbe();
-+      probedSocket = ws;
-+      probeTimer = setTimeout(() => {
-+        probeTimer = null;
-+        probedSocket = null;
-+        if (disposed || wsRef.current !== ws) return;
-+        // A redial already waited for this socket's close and settled its claim; the verdict is moot.
-+        if (redialRef.current === ws) return;
-+        if (retryTimerRef.current) clearTimeout(retryTimerRef.current);
-+        retryCountRef.current = 0;
-+        resumeRedial = resumeEpoch;
-+        // The socket never confirmed the ownership it last reported, so its replacement may not take
-+        // the pane from a viewer that holds it now.
-+        closeAndRedial(ws, true);
-+      }, RESUME_PROBE_MS);
-+      // A resync republishes even when the frame is unchanged, so any frame proves the socket alive.
-+      ws.send(encodeControl({ type: "resync" }));
-+    };
-     const stats: LiveStats = { frames: 0, patches: 0, wireBytes: 0, resyncs: 0 };
-     let inflater: FrameInflater | null = null;
-     const disposeInflater = () => {
-@@ -162,6 +225,10 @@ export function useLiveTerminal(
- 
-     function connect() {
-       if (disposed) return;
-+      dialedAt = Date.now();
-+      // A dial that answers this resume keeps its grace open for the resume's later events.
-+      if (resumeRedial === resumeEpoch) resumeWindowEnd = Date.now() + RESUME_DIAL_GRACE_MS;
-+      resumeRedial = -1;
-       disposeInflater();
-       ownerKnownRef.current = false;
-       // A replaced socket's onclose returns early, so its ownership must not outlive it here.
-@@ -318,6 +385,7 @@ export fun
-```
-
-**File**: `web/src/hooks/useSessionStatusStream.test.ts` (modified, +93/-0)
-```diff
-@@ -33,6 +33,7 @@ describe("useSessionStatusStream", () => {
- 
-   afterEach(() => {
-     setServerDown(false);
-+    Reflect.deleteProperty(document, "visibilityState");
-     vi.useRealTimers();
-     vi.unstubAllGlobals();
-   });
-@@ -151,6 +152,98 @@ describe("useSessionStatusStream", () => {
-     expect(result.current.delayed).toBe(false);
-   });
- 
-+  it("keeps a stream the browser never closed through a short hide", () => {
-+    mount();
-+    const ws = FakeSocket.all[0]!;
-+    act(() => ws.onopen?.());
-+
-+    Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
-+    act(() => document.dispatchEvent(new Event("visibilitychange")));
-+    act(() => void vi.advanceTimersByTime(1_000));
-+    Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
-+    act(() => document.dispatchEvent(new Event("visibilitychange")));
-+
-+    expect(ws.close).not.toHaveBeenCalled();
-+    expect(FakeSocket.all).toHaveLength(1);
-+  });
-+
-+  it("redials a stream the browser never closed once the page is resumed, and only once per resume", () => {
-+    const { handlers } = mount();
-+    const ws = FakeSocket.all[0]!;
-+    act(() => ws.onopen?.());
-+
-+    Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
-+    act(() => document.dispatchEvent(new Event("visibilitychange")));
-+    act(() => void vi.advanceTimersByTime(5_000));
-+    Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
-+    act(() => document.dispatchEvent(new Event("visibilitychange")));
-+    expect(ws.close).toHaveBeenCalled();
-+    expect(FakeSocket.all).toHaveLength(2);
-+
-+    // The pageshow that accompanies the same resume must not close the fresh socket.
-+    act(() => window.dispatchEvent(new Event("pageshow")));
-+    expect(FakeSocket.all).toHaveLength(2);
-+    expect(FakeSocket.all[1]!.close).not.toHaveBeenCalled();
-+    expect(handlers.onResync).not.toHaveBeenCalled();
-+  });
-+
-+  it("redials a suspend-length hide's stream on a pageshow or an online alone", () => {
-+    for (const event of ["pageshow", "online"]) {
-+      FakeSocket.all = [];
-+      const { unmount } = mount();
-+      const ws = FakeSocket.all[0]!;
-+      act(() => ws.onopen?.());
-+
-+      Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
-+      act(() => document.dispatchEvent(new Event("visibilitychange")));
-+      act(() => void vi.advanceTimersByTime(5_000));
-+      // The page is back, but only the network event announces it.
-+      Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
-+      act(() => window.dispatchEvent(new Event(event)));
-+
-+      expect(ws.close).toHaveBeenCalled();
-+      expect(FakeSocket.all, event).toHaveLength(2);
-+      unmount();
-+    }
-+  });
-+
-+  it("does not answer a later network event with the resume a fresh dial absorbed", () => {
-+    const { handlers } = mount();
-+    const ws = FakeSocket.all[0]!;
-+    act(() => ws.onopen?.());
-+
-+    Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
-+    act(() => document.dispatchEvent(new Event("visibilitychange")));
-+    act(() => void vi.advanceTimersByTime(5_000));
-+    // The stream drops while hidden and its backoff dial comes up inside the resume's grace.
-+    act(() => ws.onclose?.());
-+    act(() => void vi.advanceTimersByTime(200));
-+    expect(FakeSocket.all).toHaveLength(2);
-+    Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
-+    act(() => document.dispatchEvent(new Event("visibilitychange")));
-+    expect(FakeSocket.all).toHaveLength(2);
-+
-+    // An hour later a Wi-Fi flap must not inherit that absorbed resume.
-+    act(() => void vi.advanceTimersByTime(3_600_000));
-+    act(() => window.dispatchEvent(new Event("online")));
-+    expect(FakeSocket.all).toHaveLength(2);
-+    expect(handlers.onResync).not.toHaveBeenCalled();
-+  });
-+
-+  it("leaves a live stream alone when the network returns without a suspend", () => {
-+    const { handlers } = mount();
-+    const ws = FakeSocket.all[0]!;
-+    act(() => ws.onopen?.());
-+
-+    // A Wi-Fi flap on a page that never hid says nothing about the stream, and a redial refetches the list.
-+    act(() => window.dispatchEvent(new Event("online")));
-+    act(() => window.dispatchEvent(new Event("pageshow")));
-+
-+    expect(ws.close).not.toHaveBeenCalled();
-+    expect(FakeSocket.all).toHaveLength(1);
-+    expect(handlers.onResync).not.toHaveBeenCalled();
-+  });
-+
-   it("redials at once when the Daemon answers again instead of waiting out the backoff", () => {
-     const loaded = Date.now();
-     const { result } = mount();
-```
-
-**File**: `web/src/hooks/useSessionStatusStream.ts` (modified, +31/-0)
-```diff
-@@ -5,6 +5,7 @@ import type { StatusSoundEvent } from "../lib/statusSounds";
- import { useServerDown } from "../lib/connectionState";
- import { retryDelayMs } from "../lib/wsBackoff";
- import { acpSocketProtocols } from "./acpSession/useAcpConnection";
-+import { hiddenLongEnough, listen, RESUME_DIAL_GRACE_MS } from "./domEvents";
- import { useLatestRef } from "./useLatestRef";
- import { useSnapshotStore } from "./useSnapshotStore";
- 
-@@ -48,9 +49,11 @@ export function useSessionStatusStream(handlers: SessionStatusStreamHandlers): S
-     let timer: ReturnType<typeof setTimeout> | undefined;
-     let attempt = 0;
-     let stopped = false;
-+    let dialedAt = 0;
- 
-     const connect = () => {
-       timer = undefined;
-+      dialedAt = Date.now();
-       const protocol = window.location.protocol === "https:" ? "wss" : "ws";
-       const socket = new WebSocket(
-         `${protocol}://${window.location.host}/api/sessions/status/ws`,
-@@ -119,9 +122,37 @@ export function useSessionStatusStream(handlers: SessionStatusStreamHandlers): S
-       if (timer !== undefined) redial();
-     };
- 
-+    let hiddenAt = 0;
-+    // A socket the browser still reports open can be dead after a suspend, so a suspend-length resume
-+    // redials it. The events of one wake arrive together, so the redial they cause is the only one.
-+    const resume = () => {
-+      if (document.visibilityState !== "visible") return;
-+      if (hiddenAt === 0) return;
-+      const suspended = hiddenLongEnough(hiddenAt);
-+      // Consume the hide even when the grace absorbs this resume, so a later network event cannot answer it.
-+      hiddenAt = 0;
-+      if (!suspended) return;
-+      if (Date.now() - dialedAt < RESUME_DIAL_GRACE_MS) return;
-+      redial();
-+    };
-+    const onVisibility = () => {
-+      if (document.visibilityState === "hidden") {
-+        hiddenAt = Date.now();
-+        return;
-+      }
-+      if (document.visibilityState !== "visible") return;
-+      resume();
-+    };
-+    const stopVisibility = listen(onVisibility, [document, "visibilitychange"]);
-+    // A page back from the bfcache can show a pageshow or an online without a visibilitychange, so both
-+    // reach the same resume decision.
-+    const stopNetwork = listen(resume, [window, "pageshow"], [window, "online"]);
-+
-     connect();
-     return () => {
-       stopped = true;
-+      stopVisibility();
-+      stopNetwork();
-       clearTimeout(timer);
-       ws?.close();
-     };
-```
-
-**File**: `web/tests/coverage-matrix.json` (modified, +2/-2)
-```diff
-@@ -770,7 +770,7 @@
-         "web/src/hooks/useCommandActions.ts",
-         "web/src/lib/liveControl.ts"
-       ],
--      "notes": "A view-only tab docks one strip above where you type (above the key bar on phones): \"Open in the TUI.\", \"Open in another Web dashboard window.\" or, without the Daemon's owner kind (#5543), \"Open in another window.\", then \"Take control to type.\"; Take control and the command palette's Take control send claim. × collapses it to a View only button, remembered per Session, surface and pane. A blocked key holds \"Not sent. Take control to type.\" for 2 s, restarted per key, and only then does a plain Tab from the terminal's input or App's keyboard proxy reach Take control; otherwise Tab stays terminal input. Take control from that escape gives focus back to the input or proxy it came from (a fine-pointer click falls back to the terminal's input; a touch tap moves nothing), and the claim follows the grid without the strip even when a fit was already queued at the click. A read-only Daemon shows a steady strip; disconnects keep the connection banner. The live ping-pong cases take control through the strip; at 375px the owner's taller grid crops from the top so its input line stays visible."
-+      "notes": "A view-only tab docks one strip above where you type (above the key bar on phones): \"Open in the TUI.\", \"Open in another Web dashboard window.\" or, without the Daemon's owner kind (#5543), \"Open in another window.\", then \"Take control to type.\"; Take control and the command palette's Take control send claim. × collapses it to a View only button, remembered per Session, surface and pane. A blocked key holds \"Not sent. Take control to type.\" for 2 s, restarted per key, and only then does a plain Tab from the terminal's input or App's keyboard proxy reach Take control; otherwise Tab stays terminal input. Take control from that escape gives focus back to the input or proxy it came from (a fine-pointer click falls back to the terminal's input; a touch tap moves nothing), and the claim follows the grid without the strip even when a fit was already queued at the click. A read-only Daemon shows a steady strip; disconnects keep the connection banner. A return from a hide of 5 s or more, long enough for the page to have been suspended, asks a socket the browser still reports OPEN for a frame and keeps it when it answers, so only a silent one is replaced; the replacement waits for a vacant claim instead of taking the pane the dead socket last reported, and its redial waits for the old socket's close so the size claim is released first. A Take control claim stays armed across a redial still waiting for its socket's close and across a replacement dial that fails before opening and across a plain Reconnect press, and a Session change drops it. A dial left CONNECTING is replaced without waiting, and a shorter tab switch leaves an OPEN socket alone. A network event that never hid the page probes the OPEN socket and keeps it when it answers. The live ping-pong cases take control through the strip; at 375px the owner's taller grid crops from the top so its input line stays visible."
-     },
-     {
-       "id": "terminal.mobile-live-wheel-forward",
-@@ -4070,7 +4070,7 @@
-         "web/src/components/TopBar.tsx",
-         "web/src/App.tsx"
-       ],
--      "notes": "#6426: with the status stream closed for 10 s while the sessions poll answers, the header says Live updates are delayed with Reconnect and Dismiss (a dot opening them on a phone). Reconnect redials at once with the backoff reset and refetches the list; Dismiss holds until the stream's next drop. An unreachable Daemon stays the red banner's, and its return redials the stream at once. The phone popover owns its Escape and returns focus to the dot; a notice removed with focus inside hands focus to the next header control."
-+      "notes": "#6426: with the status stream closed for 10 s while the sessions poll answers, the header says Live updates are delayed with Reconnect and Dismiss (a dot opening them on a phone). Reconnect redials at once with the backoff reset and refetches the list; Dismiss holds until the stream's next drop. An unreachable Daemon stays the red banner's, and its return redials the stream at once. A page resume after a hide of 5 s or more redials a stream the browser never closed, once per resume even when visibilitychange, pageshow and online arrive together, and a resume that only a pageshow or an online announces after such a hide still redials once, while a shorter tab switch leaves it alone and an online or pageshow on a page that never hid does not redial the stream or refetch the list. The phone popover owns its Escape and returns focus to the dot; a notice removed with focus inside hands focus to the next header control."
-     },
-     {
-       "id": "connectivity.live-updates-delayed-browser",
-```
-
----
-
-### Incident Patch 2: `4d535fb5` (2026-12-11)
-**Commit Message**: feat(tui): draw New Session's pickers inside its own frame (#6747)
-
-* feat(tui): draw New Session's pickers inside its own frame
-
-Recent projects, Browse, the group, branch and registered-project pickers
-each drew a second centred box over New Session. While one is open it now
-takes the form's place inside New Session's frame, titled
-"New Session › <picker>" (or "Worktree Configuration › ..."), at the
-form's width and top edge, grown down to the picker's usual rows. Esc
-steps back from Browse to Recent projects to the form in that one box, and
-Browse's help replaces its entries instead of opening a third box.
-
-ListPicker gains render_in(rect), the body without a border; its render()
-is that body in its own centred box, as before, for the rename and
-project-session pickers. DirPicker, used only here, draws only in place.
+The TUI reads image-status and the cancel reply as PullState. The
+handler test now decodes each body it checks, plus a failed pull's.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(tui): size Browse help to its own lines and pin the cut Browse title
+* feat(tui): bind Ctrl+E to cancel a sandbox image download
 
-The ? help replaces the entries in Browse but the box was sized for the
-entries alone, so with an empty folder or a filter with no match only
-six of its ten lines fit and Ctrl+H, Esc and the closing hint were cut
-off. The box now takes the
+Its own App-owned action, the same chord under strict hotkeys, so it
+never resolves in the home view or reaches it. Nothing else claims
+Ctrl+E in either mode.
 
-**File**: `src/tui/components/dir_picker.rs` (modified, +62/-70)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* feat(tui): lay out the sandbox image pull line
+
+The line for each pull state the TUI shows, at the widest form that fits:
+a running pull drops its meter and reassurance before its keys, and an
+outcome shortens its message, never its keys. Key labels come from the
+bindings, so strict hotkeys read right. A hidden pull keeps a short
+badge.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* feat(tui): give the update bar a slot for a sandbox image pull
+
+A pull line ranks after a toast and before the live line, and is drawn
+in its tone. The image update line stays away while a pul
+
+**File**: `aoe-daemon-client/src/error.rs` (modified, +40/-1)
 ```diff
-@@ -10,6 +10,7 @@ use tui_input::Input;
- 
- use super::hint_buttons::{Hint, HintButtons};
- use super::scroll::calculate_scroll;
-+use super::text::{rendered_width, suffix_within_width};
- use super::text_input::set_prefixed_input_cursor_position;
- use crate::tui::dialogs::{contains, hover_select, row_index};
- use crate::tui::styles::Theme;
-@@ -311,51 +312,52 @@ impl DirPicker {
-         }
-     }
- 
--    /// Truncate a path display string from the left to fit within max_len characters,
--    /// prefixing with "..." when truncated.
--    fn truncate_path(path: &str, max_len: usize) -> String {
--        let char_count = path.chars().count();
--        if char_count <= max_len {
-+    /// Cut a path from the left to fit `max_width` display cells, prefixing "..." when cut.
-+    fn truncate_path(path: &str, max_width: usize) -> String {
-+        if rendered_width(path) <= max_width {
-             return path.to_string();
-         }
--        let ellipsis = "...";
--        let ellipsis_len = ellipsis.len(); // 3, all ASCII
--        let available = max_len.saturating_sub(ellipsis_len);
--        if available == 0 {
--            return ellipsis.chars().take(max_len).collect();
-+        if max_width <= 3 {
-+            return ".".repeat(max_width);
-         }
--        // Take `available` characters from the right end of the path
--        let skip = char_count - available;
--        let tail: String = path.chars().skip(skip).collect();
--        format!("{}{}", ellipsis, tail)
-+        format!("...{}", suffix_within_width(path, max_width - 3))
-     }
- 
--    pub fn render(&mut self, frame: &mut Frame, area: Rect, theme: &Theme) {
-+    /// "Browse: <path>", the path cut from the left to fit `max_len` cells in all.
-+    pub fn browse_title(&self, max_len: usize) -> String {
-+        let path_budget = max_len.saturating_sub("Browse: ".len());
-+        format!(
-+            "Browse: {}",
-+            Self::truncate_path(&self.cwd.to_string_lossy(), path_budget)
-+        )
-+    }
-+
-+    /// Rows a frame needs inside its border: up to 10 entries with the filter, spacer, hint and margins, or,
-+    /// while `?` is open, every help line with its margins, whatever the entries.
-+    pub fn body_height(&self) -> u16 {
-+        if self.show_help {
-+            return self.help_bindings().len() as u16 + 5;
-+        }
-+        self.filtered_dirs().len().min(10) as u16 + 5
-+    }
-+
-+    /// The filter, entries and hints inside `area`, with no border: the parent frames it and titles it
-+    /// with [`Self::browse_title`]. The `?` help replaces them in the same place.
-+    pub fn render_in(&mut self, frame: &mut Frame, area: Rect, theme: &Theme) {
-+        self.dialog_area = area;
-+        if self.show_help {
-+            self.rows_area = Rect::default();
-+            self.more_above_area = Rect::default();
-+            self.more_below_area = Rect::default();
-+            let help = Layout::default()
-+                .margin(1)
-+                .constraints([Constraint::Min(1)])
-+                .split(area)[0];
-+            frame.render_widget(Paragraph::new(self.help_lines(theme)), help);
-+            return;
-+        }
-         let filtered = self.filtered_dirs();
--        let max_visible: usize = 10;
--        let list_height = filtered.len().min(max_visible) as u16;
--        // filter input (1) + spacer (1) + list + hint (1) + borders (2) + margin (2)
--        let dialog_height = (list_height + 7).min(area.height);
--        let dialog_width: u16 = 60.min(area.width.saturating_sub(4));
--
--        let dialog_area = crate::tui::dialogs::centered_rect(area, dialog_width, dialog_height);
--        self.dialog_area = dialog_area;
--        frame.render_widget(Clear, dialog_area);
--
--        // " Browse: <path> " with border chars leaves dialog_width - 2 for content,
--        // and the "Browse: " prefix + spaces take 10 chars.
--        let max_path_len = (dialog_width as usize).saturating_sub(12);
--        let path_display = Self::truncate_path(&self.cwd.to_string_lossy(), max_path_len);
--        let title = format!(" Browse: {} ", path_display);
--        let block = Block::default()
--            .borders(Borders::ALL)
--            .border_type(BorderType::Rounded)
--            .border_style(Style::default().fg(theme.accent))
--            .title(title)
--            .title_style(Style::default().fg(theme.title).bold());
--
--        let inner = block.inner(dialog_area);
--        frame.render_widget(block, dialog_area);
-+        let inner = area;
- 
-         let chunks = Layout::default()
-             .direction(Direction::Vertical)
-@@ -466,30 +468,10 @@ impl DirPicker {
- 
-         self.footer
-             .render(frame, chunks[3], theme, &HINTS, Alignment::Left);
--
--        if self.show_help {
--            self.render_help_overlay(frame, area, theme);
--        }
-     }
- 
--    fn render_help_overlay(&self, frame: &mut Frame, area: Rect, theme: &Theme) {
--        let dialog_width: u16 = 50;
--        let dialog_height: u16 = 16;
--
--        let dialog_area 
-```
-
-**File**: `src/tui/components/list_picker.rs` (modified, +34/-22)
-```diff
-@@ -8,7 +8,7 @@ use tui_input::Input;
- 
- use unicode_width::UnicodeWidthChar;
- 
--use super::hint_buttons::HintButtons;
-+use super::hint_buttons::{Hint, HintButtons};
- use super::text_input::set_prefixed_input_cursor_position;
- use crate::tui::styles::Theme;
- 
-@@ -237,24 +237,33 @@ impl ListPicker {
-         }
-     }
- 
--    pub fn render(&mut self, frame: &mut Frame, area: Rect, theme: &Theme) {
--        // Compute the dialog rect first (only needs the filtered count)
--        // and stash it before calling `filtered_items()` again below.
--        // The cached `filtered_items()` borrow holds self immutably for
--        // its whole lifetime, which conflicts with the `&mut self`
--        // assignment to `dialog_area` if we keep one Vec around.
--        let max_visible: usize = 8;
--        let filtered_count = self.filtered_items().len();
--        let list_height = filtered_count.min(max_visible) as u16;
--        // filter input (1) + border gap (1) + list + hint (1) + borders (2) + margin (2)
--        let dialog_height = (list_height + 7).min(area.height);
-+    /// The picker's title, for a parent that frames [`Self::render_in`] itself.
-+    pub fn title(&self) -> &str {
-+        &self.title
-+    }
-+
-+    /// The footer hints, which also set the narrowest width that fits them.
-+    fn hints(&self) -> Vec<Hint<'static>> {
-         let mut hints = vec![
-             ("Type", "filter", KeyCode::Null),
-             ("Enter", "select", KeyCode::Null),
-         ];
-         hints.extend(self.action);
-         hints.push(("Esc", "cancel", KeyCode::Esc));
-+        hints
-+    }
-+
-+    /// Rows a frame needs around the body to show up to 8 items: filter, spacer, list, hint, margins.
-+    pub fn body_height(&self) -> u16 {
-+        self.filtered_items().len().min(8) as u16 + 5
-+    }
-+
-+    /// A centred box of its own, titled, over `area`.
-+    pub fn render(&mut self, frame: &mut Frame, area: Rect, theme: &Theme) {
-+        // borders (2) around the body
-+        let dialog_height = (self.body_height() + 2).min(area.height);
-         // Wide enough for every hint: borders and margins take 4 columns.
-+        let hints = self.hints();
-         let hints_width: usize = hints
-             .iter()
-             .map(|(key, label, _)| key.chars().count() + 1 + label.chars().count())
-@@ -263,23 +272,26 @@ impl ListPicker {
-         let dialog_width = 50.max(hints_width as u16 + 4);
- 
-         let dialog_area = crate::tui::dialogs::centered_rect(area, dialog_width, dialog_height);
--        self.dialog_area = dialog_area;
--        // Own the filtered list (Vec<String>) instead of borrowing
--        // (Vec<&String>) so subsequent `&mut self` writes below don't
--        // conflict with the borrow.
--        let filtered: Vec<String> = self.filtered_items().into_iter().cloned().collect();
-         frame.render_widget(Clear, dialog_area);
--
--        let title = format!(" {} ", self.title);
-         let block = Block::default()
-             .borders(Borders::ALL)
-             .border_type(BorderType::Rounded)
-             .border_style(Style::default().fg(theme.accent))
--            .title(title)
-+            .title(format!(" {} ", self.title))
-             .title_style(Style::default().fg(theme.title).bold());
--
-         let inner = block.inner(dialog_area);
-         frame.render_widget(block, dialog_area);
-+        self.render_in(frame, inner, theme);
-+        // A click on the border keeps the picker open; one outside it cancels.
-+        self.dialog_area = dialog_area;
-+    }
-+
-+    /// The filter, list and hints inside `area`, with no border: the parent frames and titles it.
-+    pub fn render_in(&mut self, frame: &mut Frame, area: Rect, theme: &Theme) {
-+        self.dialog_area = area;
-+        let hints = self.hints();
-+        // Owned, so the `&mut self` writes below don't conflict with the borrow.
-+        let filtered: Vec<String> = self.filtered_items().into_iter().cloned().collect();
- 
-         let chunks = Layout::default()
-             .direction(Direction::Vertical)
-@@ -290,7 +302,7 @@ impl ListPicker {
-                 Constraint::Min(1),    // list
-                 Constraint::Length(1), // hint
-             ])
--            .split(inner);
-+            .split(area);
- 
-         // Filter input
-         let filter_value = self.filter.value();
-```
-
-**File**: `src/tui/components/text.rs` (modified, +19/-0)
-```diff
-@@ -150,6 +150,25 @@ pub fn prefix_within_width(text: &str, max_width: usize) -> &str {
-     &text[..end]
- }
- 
-+/// The longest suffix of `text` that fits in `max_width` display cells, cut at a cluster boundary
-+/// and measured like [`prefix_within_width`].
-+pub fn suffix_within_width(text: &str, max_width: usize) -> &str {
-+    use ratatui::buffer::CellWidth;
-+    use unicode_segmentation::UnicodeSegmentation;
-+    let mut cells = 0usize;
-+    let mut start = text.len();
-+    for (at, g) in text.grapheme_indices(true).rev() {
-+        if !g.contains(char::is_control) {
-+            cells += g.cell_width() as usize;
-+            if cells > max_width {
-+                break;
-+            }
-+        }
-+        start = at;
-+    }
-+    &text[start..]
-+}
-+
- /// `text` fitted to a `max_width` column of a multi-span
- /// [`ratatui::text::Line`].
- ///
-```
-
-**File**: `src/tui/dialogs/new_session/render.rs` (modified, +99/-29)
-```diff
-@@ -8,8 +8,9 @@ use unicode_width::UnicodeWidthChar;
- use super::{NewSessionDialog, FIELD_HELP, HELP_DIALOG_WIDTH, WT_WORKSPACE_FIELD};
- use crate::tui::components::{
-     focused_input_spans, input_scroll, profile_cycler_spans, render_text_field,
--    render_text_field_with_ghost, render_tool_config_overlay, set_prefixed_input_cursor_position,
--    tool_cycler_spans, tool_row_suffix_spans, visible_slice,
-+    render_text_field_with_ghost, render_tool_config_overlay, rendered_width,
-+    set_prefixed_input_cursor_position, tool_cycler_spans, tool_row_suffix_spans,
-+    truncate_to_width, visible_slice, ListPicker,
- };
- use crate::tui::styles::Theme;
- 
-@@ -248,6 +249,16 @@ impl NewSessionDialog {
-             .sum();
-         let dialog_height = fields_height + 4; // +2 border, +2 margin
- 
-+        if self.render_open_picker(
-+            frame,
-+            area,
-+            dialog_width,
-+            dialog_height,
-+            "New Session",
-+            theme,
-+        ) {
-+            return;
-+        }
-         let block = crate::tui::dialogs::dialog_block(" New Session ", theme);
-         let (_, inner) = crate::tui::dialogs::render_dialog_frame(
-             frame,
-@@ -658,26 +669,87 @@ impl NewSessionDialog {
-         if self.prompt_editor {
-             self.render_prompt_editor(frame, full_area, theme);
-         }
-+    }
- 
--        if self.group_picker.is_active() {
--            self.group_picker.render(frame, full_area, theme);
--        }
--
--        if self.branch_picker.is_active() {
--            self.branch_picker.render(frame, full_area, theme);
-+    /// While a picker is open it takes the form's place inside the dialog's own frame, titled
-+    /// "<dialog> › <picker>" (just "<picker>" when the frame is too narrow for both): the form's
-+    /// width and top edge, grown down to fit the picker's rows.
-+    /// Returns whether one was drawn.
-+    fn render_open_picker(
-+        &mut self,
-+        frame: &mut Frame,
-+        area: Rect,
-+        width: u16,
-+        form_height: u16,
-+        dialog: &str,
-+        theme: &Theme,
-+    ) -> bool {
-+        let form = crate::tui::dialogs::centered_rect(area, width, form_height);
-+        // The frame takes the form's width, which a narrow terminal cuts below `width`; the border
-+        // and the title's padding take 4 columns.
-+        let room = (form.width as usize).saturating_sub(4);
-+        let own = if self.dir_picker.is_active() {
-+            "Browse: ...".len()
-+        } else if let Some(picker) = self.open_list_picker() {
-+            rendered_width(picker.title())
-+        } else {
-+            return false;
-+        };
-+        let mut prefix = format!("{dialog} \u{203a} ");
-+        if rendered_width(&prefix) + own > room {
-+            prefix.clear();
-         }
--
--        if self.projects_picker.is_active() {
--            self.projects_picker.render(frame, full_area, theme);
-+        let title_room = room.saturating_sub(rendered_width(&prefix));
-+        let (title, body_height) = if self.dir_picker.is_active() {
+@@ -53,6 +53,8 @@ pub enum ApiErrorCode {
+     WorkingDirMissing,
+     /// A worktree checkout named a branch that exists neither locally nor on a remote.
+     BranchNotFound,
++    /// A sandbox image request named an image no profile configures.
++    UnknownImage,
+     AgentHooksNotApproved,
+     SmartRenameSkipped,
+     SmartRenameFailed,
+@@ -84,6 +86,10 @@ pub enum ApiErrorCode {
+     HostOnlyAgentWorkerStopped,
+     ModelPinned,
+     UnknownAgent,
++    /// A sandbox image cancel named a pull that has ended; another pull of the image runs.
++    PullReplaced,
++    /// `sandbox.allow_image_pull` is off, so the Daemon won't pull a sandbox image for a client.
++    PullDisabled,
+     ProviderPluginInactive,
+     ProviderCallUndeclared,
+     ProviderRequestTooLarge,
+@@ -156,6 +162,7 @@ impl ApiErrorCode {
+             Self::OutcomeUnconfirmed => "outcome_unconfirmed",
+             Self::WorkingDirMissing => "working_dir_missing",
+             Self::BranchNotFound => "branch_not_found",
++            Self::UnknownImage => "unknown_image",
+             Self::AgentHooksNotApproved => "agent_hooks_not_approved",
+             Self::SmartRenameSkipped => "smart_rename_skipped",
+             Self::SmartRenameFailed => "smart_rename_failed",
+@@ -181,6 +188,8 @@ impl ApiErrorCode {
+             Self::HostOnlyAgentWorkerStopped => "host_only_agent_worker_stopped",
+             Self::ModelPinned => "model_pinned",
+             Self::UnknownAgent => "unknown_agent",
++            Self::PullReplaced => "pull_replaced",
++            Self::PullDisabled => "pull_disabled",
+             Self::ProviderPluginInactive => "provider_plugin_inactive",
+             Self::ProviderCallUndeclared => "provider_call_undeclared",
+             Self::ProviderRequestTooLarge => "provider_request_too_large",
+@@ -218,7 +227,8 @@ impl ApiErrorCode {
+             | Self::ElevationRequired
+             | Self::AccessPolicyDenied
+             | Self::LocalPluginSourceRequired
+-            | Self::CityhallMode => StatusCode::FORBIDDEN,
++            | Self::CityhallMode
++            | Self::PullDisabled => StatusCode::FORBIDDEN,
+             Self::LifecycleLocked
+             | Self::TrashIncomplete
+             | Self::LifecycleSuperseded
+@@ -253,6 +263,7 @@ impl ApiErrorCode {
+             | Self::HostOnlyAgentInSandbox
+             | Self::HostOnlyAgentWorkerStopped
+             | Self::ModelPinned
++            | Self::PullReplaced
+             | Self::WorktreeRestoreFailed => StatusCode::CONFLICT,
+             Self::PendingTargetGone => StatusCode::NOT_FOUND,
+             Self::ProviderPluginInactive | Self::ProviderCallUndeclared => StatusCode::NOT_FOUND,
+@@ -268,6 +279,7 @@ impl ApiErrorCode {
+             Self::CreateHookFailed
+             | Self::WorkingDirMissing
+             | Self::BranchNotFound
++            | Self::UnknownImage
+             | Self::WorktreeNotManaged
+             | Self::WorktreeNameUnchanged
+             | Self::SetBaseRepoRefused
+@@ -372,6 +384,7 @@ impl ApiErrorCode {
+             b"create_hook_failed" => Self::CreateHookFailed,
+             b"working_dir_missing" => Self::WorkingDirMissing,
+             b"branch_not_found" => Self::BranchNotFound,
++            b"unknown_image" => Self::UnknownImage,
+             b"smart_rename_skipped" => Self::SmartRenameSkipped,
+             b"smart_rename_failed" => Self::SmartRenameFailed,
+             b"smart_rename_timeout" => Self::SmartRenameTimeout,
+@@ -396,6 +409,8 @@ impl ApiErrorCode {
+             b"host_only_agent_worker_stopped" => Self::HostOnlyAgentWorkerStopped,
+             b"model_pinned" => Self::ModelPinned,
+             b"unknown_agent" => Self::UnknownAgent,
++            b"pull_replaced" => Self::PullReplaced,
++            b"pull_disabled" => Self::PullDisabled,
+             b"provider_plugin_inactive" => Self::ProviderPluginInactive,
+             b"provider_call_undeclared" => Self::ProviderCallUndeclared,
+             b"provider_request_too_large" => Self::ProviderRequestTooLarge,
+@@ -771,6 +786,13 @@ mod tests {
+                 Some(ApiErrorCode::BranchNotFound),
+             ),
+             (StatusCode::CONFLICT, "branch_not_found", false, None),
 +            (
-+                self.dir_picker.browse_title(title_room),
-+                self.dir_picker.body_height(),
-+            )
-+        } else if let Some(picker) = self.open_list_picker() {
++                StatusCode::BAD_REQUEST,
++                "unknown_image",
++                false,
++                Some(ApiErrorCode::UnknownImage),
++            ),
++            (StatusCode::NOT_FOUND, "unknown_image", false, None),
+             (
+                 StatusCode::CONFLICT,
+                 "group_not_empty",
+@@ -842,6 +864,20 @@ mod tests {
+                 Some(ApiErrorCode::ModelPinned),
+             ),
+             (StatusCode::BAD_REQUEST, "model_pinned", false, None),
 +            (
-+                truncate_to_width(picker.title(), title_room),
-+                picker.body_height(),
-+            )
-+        } else {
-+            return false;
-+        };
-+        let height = form_height.max(body_height + 2).min(area.height);
-+        // Down from the form's top edge, moved up only as far as the screen's bottom needs.
-+        let y = form.y.min(area.bottom().saturating_sub(height));
-+        let rect = Rect::new(form.x, y, form.width, height);
-+        frame.render_widget(Clear, rect);
-+        let block = crate::tui::dialogs::dialog_block(format!(" {prefix}{title} "), theme);
-+        let inner = block.inner(rect);
-+        frame.render_widget(block, rect);
-+        if self.dir_picker.is_active() {
-+            self.dir_picker.render_in(frame, inner, theme);
-+        } else if let Some(picker) = self.open_list_picker_mut() {
-+            picker.render_in(frame, inner, theme);
-         }
-+        true
-+    }
- 
--        if self.recent_picker.is_active() {
--            self.recent_picker.render(frame, full_area, theme);
--        }
-+    /// The list picker on top when several are open, in the order they used to stack.
-+    fn open_list_picker(&self) -> Option<&ListPicker> {
-+        [
-+            &self.recent_picker,
-+            &self.projects_picker,
-+            &self.branch_picker,
-+            &self.group_picker,
-+        ]
-+        .into_iter()
-+        .find(|picker| picker.is_active())
-+    }
- 
--        if self.dir_picker.is_active() {
--            self.dir_picker.render(frame, full_area, theme);
--        }
-+    fn open_list_picker_mut(&mut self) -> Option<&mut ListPicker> {
-+        [
-+            &mut self.recent_picker,
-+            &mut self.projects_picker,
-+            &mu
++                StatusCode::CONFLICT,
++                "pull_replaced",
++                false,
++                Some(ApiErrorCode::PullReplaced),
++            ),
++            (StatusCode::BAD_REQUEST, "pull_replaced", false, None),
++            (
++                StatusCode::FORBIDDEN,
++            
 ```
 
-**File**: `src/tui/dialogs/new_session/tests.rs` (modified, +265/-0)
+**File**: `docs/api.md` (modified, +28/-11)
 ```diff
-@@ -3693,3 +3693,268 @@ fn ctrl_p_clears_only_the_registry_error_once_it_reads_again() {
-     dialog.handle_key(ctrl_key(KeyCode::Char('p')));
-     assert_eq!(dialog.error_message, Some(unrelated));
- }
+@@ -1118,11 +1118,13 @@ When `profile` is omitted, creation uses the server's selected profile or the co
+ 
+ ## Sandbox image
+ 
+-These endpoints back the dashboard's sandbox image banner (see
+-[Available images](guides/sandbox.md#available-images)). They act only on a
+-configured image: the global or a profile's `sandbox.default_image`. Any other
+-image is refused with `400 unknown_image`, and an omitted one means the global
+-`sandbox.default_image`. Images are checked and pulled with the configured
++These endpoints back the dashboard's sandbox image banner and the TUI's pull
++line (see [Available images](guides/sandbox.md#available-images)). They act only
++on a configured image: the global or a profile's `sandbox.default_image`. Any
++other image is refused with `400 unknown_image`, and an omitted one means the
++global `sandbox.default_image`. `unknown_image`, `pull_replaced` and the pull
++gate's three refusals set `AoE-Error-Code` to their code, so a client tells them
++apart without reading the body. Images are checked and pulled with the configured
+ `container_runtime`. When the configuration can't be read, every endpoint except
+ `image-dismiss` answers `500 config_unreadable` rather than fall back to defaults.
+ 
+@@ -1134,8 +1136,9 @@ body. `POST /api/sessions` applies the same gate to
+ [`pull_latest_image`](#post-apisessions).
+ 
+ Both take an optional body: none for the global default image, or JSON
+-`{"image": "<configured image>"}` sent as `application/json`. Any other body,
+-including `{}`, gets `400 invalid_body`. A JSON body naming an image that isn't
++`{"image": "<configured image>"}` sent as `application/json`. A cancel may also
++send `flight`, with or without `image`. Any other body, including `{}`, gets
++`400 invalid_body`. A JSON body naming an image that isn't
+ configured gets `400 unknown_image`.
+ 
+ ### GET /api/sandbox/image-status
+@@ -1157,6 +1160,7 @@ expires.
+   "checks_enabled": true,
+   "sandbox_in_use": true,
+   "pull": { "state": "running", "phase": "downloading", "layers_done": 2, "layers_known": 5 },
++  "flight": 1764006000000000,
+   "pull_blocked": null,
+   "pull_command": "docker pull ghcr.io/acme/sandbox:latest",
+   "runtime": "Docker"
+@@ -1171,6 +1175,8 @@ expires.
+ | `checks_enabled` | `false` when `[updates] update_check_mode` is `off`. `state` is then `unknown` with `checks_off`, and no registry is asked |
+ | `sandbox_in_use` | `sandbox.enabled_by_default` is on, or a sandboxed session exists |
+ | `pull` | The image's pull, below |
++| `flight` | Only while `pull` is `running`: that pull's id, read with `pull`, for a cancel to name. A Daemon restart doesn't reuse an id |
++| `outcome_flight` | Only while `pull` is `done`, `cancelled` or `failed`: the id of the pull that outcome is of, the one its `flight` was while it ran, so a client can tell its pull's outcome from a later pull's |
+ | `pull_blocked` | `read_only`, `cityhall` or `disabled` when the pull gate refuses, otherwise `null` |
+ | `pull_command` | Always present: the runtime's pull command for the image, to run on the host when `pull_blocked` is set |
+ | `runtime` | `Docker`, `Podman` or `Apple Container` |
+@@ -1183,7 +1189,9 @@ expires.
+   (`downloading`, then `unpacking`), `layers_done` and `layers_known`. Only
+   Docker reports them; Podman and Apple Container report a bare
+   `{"state": "running"}`.
+-- `done`.
++- `done`, with `digest` when the runtime reports one: the image's repo digest
++  after the pull, comparable with `remote_digest`, so a client can tell which
++  update it installed. Apple Container reports none.
+ - `cancelled`: ended by `image-pull/cancel`.
+ - `failed`, with `reason` (`timeout`, `network`, `disk_space`, `auth` or
+   `other`), `message` (the wording both clients show) and `error` (the
+@@ -1201,9 +1209,11 @@ pull runs per image. It answers `202` straight away, and progress is read from
+ `image-status`:
+ 
+ ```json
+-{ "image": "ghcr.io/acme/sandbox:latest", "pull": { "state": "running" } }
++{ "image": "ghcr.io/acme/sandbox:latest", "pull": { "state": "running" }, "flight": 1764006000000000 }
+ ```
+ 
++`flight` is the id of the pull it started or joined, as in `image-status`.
 +
-+/// Where the dialog's frame sits: its top and bottom rows, by its rounded corners, and how many
-+/// boxes are drawn at all.
-+fn frame_rows(buf: &ratatui::buffer::Buffer) -> (usize, usize, usize) {
-+    let text = crate::tui::dialogs::test_render::text(buf);
-+    let rows: Vec<&str> = text.lines().collect();
-+    let tops: Vec<usize> = (0..rows.len()).filter(|&y| rows[y].contains('╭')).collect();
-+    let bottoms: Vec<usize> = (0..rows.len()).filter(|&y| rows[y].contains('╰')).collect();
-+    let boxes = text.matches('╭').count();
-+    (
-+        tops.first().copied().unwrap_or(usize::MAX),
-+        bottoms.last().copied().unwrap_or(usize::MAX),
-+        boxes,
-+    )
+ A pull started here keeps running when the page closes or a create waiting on it
+ leaves. It ends when it finishes, is cancelled, or reaches the runtime's
+ 10-minute timeout (`failed` with `reason: timeout`).
+@@ -1214,13 +1224,20 @@ Same body and gate as `image-pull`. Cancels the image's running pull for every
+ waiter, waits up to 5 s for it to end, then answers `200`:
+ 
+ ```json
+-{ "image": "ghcr.io/acme/sandbox:latest", "pull": { "state": "cancelled" } }
++{ "image": "ghcr.io/acme/sandbox:latest", "pull": { "state": "cancelled" }, "outcome_flight": 1764006000000000 }
+ ```
+ 
+ `pull` is normally `cancelled`; it is `done` or `failed`
+ if the pull ended another way first, and `running` if it hasn't ended within
+ 5 s. With no pull running it answers the current state, so a repeat is
+-harmless.
++harmless. The pull it answers for i
+```
+
+**File**: `docs/guides/configuration.md` (modified, +1/-1)
+```diff
+@@ -602,7 +602,7 @@ activate = ["C-Enter"]
+ 
+ `activate` (Enter) opens the selected session the way `default_attach_mode` says, and `activate-alt` (Tab) does the other of live mode and tmux attach. Ctrl+Enter reaches AoE only in terminals with the kitty keyboard protocol enabled; elsewhere it arrives as Enter.
+ 
+-**Settings > Global > Keybinds** lists every action name with its current keys, read-only, checked against the hotkey mode, leader and exit chord the TUI uses for the current profile. An entry is ignored, with a warning on that page and when the TUI loads config, if it names an unknown action, has a key that does not parse, or adds a key already in use: another action's key in the current hotkey mode, a tool hotkey, `Ctrl+C`, `Ctrl+L`, or the navigation keys (arrows, `j` `k` `h` `l`, `G`, `{` `}`, `<` `>`, Home, End, Page Up/Down, Esc). Keeping one of the action's own default keys is always allowed. `quit` takes its key under every modifier, so no other action or tool hotkey can use that key with Ctrl or Alt, and `quit` itself cannot use Ctrl or Alt, or Shift on a key other than a letter, such as `S-F10` or `S-Space`. The actions live mode keeps from the Agent (`previous-finished`, `next-finished`, `preview-scroll-up`, `preview-scroll-down`) also cannot use the live-send leader or exit chord, or a character key, Enter, Tab, Backspace, Delete or Shift+Tab without Ctrl or Alt. An ignored entry leaves its action on the default keys. Dialog keys are not configurable. Global only: a `[keybinds]` table in a profile's `config.toml` is ignored.
++**Settings > Global > Keybinds** lists every action name with its current keys, read-only, checked against the hotkey mode, leader and exit chord the TUI uses for the current profile. An entry is ignored, with a warning on that page and when the TUI loads config, if it names an unknown action, has a key that does not parse, or adds a key already in use: another action's key in the current hotkey mode, a tool hotkey, `Ctrl+C`, `Ctrl+L`, or the navigation keys (arrows, `j` `k` `h` `l`, `G`, `{` `}`, `<` `>`, Home, End, Page Up/Down, Esc). Keeping one of the action's own default keys is always allowed. `cancel-image-pull` cannot use a bare `y`, which confirms the cancel. `quit` takes its key under every modifier, so no other action or tool hotkey can use that key with Ctrl or Alt, and `quit` itself cannot use Ctrl or Alt, or Shift on a key other than a letter, such as `S-F10` or `S-Space`. The actions live mode keeps from the Agent (`previous-finished`, `next-finished`, `preview-scroll-up`, `preview-scroll-down`) also cannot use the live-send leader or exit chord, or a character key, Enter, Tab, Backspace, Delete or Shift+Tab without Ctrl or Alt. An ignored entry leaves its action on the default keys. Dialog keys are not configurable. Global only: a `[keybinds]` table in a profile's `config.toml` is ignored.
+ 
+ ## Profiles
+ 
+```
+
+**File**: `docs/guides/sandbox.md` (modified, +3/-1)
+```diff
+@@ -44,7 +44,7 @@ environment = ["ANTHROPIC_API_KEY"]
+ |--------|---------|-------------|
+ | `enabled_by_default` | `false` | Auto-enable the sandbox for new sessions. Overridable per project. |
+ | `default_image` | (unset) | Image to run. Unset runs the [`aoe-sandbox` image](#available-images) tagged with your AoE version |
+-| `allow_image_pull` | `true` | Let the web dashboard pull a newer sandbox image on the host, as the daemon user. Off, the dashboard shows the pull command to run instead. Global only, and the dashboard can't turn it on; pulling is always blocked in read-only and CityHall mode |
++| `allow_image_pull` | `true` | Let the web dashboard and the TUI pull a newer sandbox image on the host through the Daemon, as the daemon user. Off, they show the pull command to run instead. Global only, and the dashboard can't turn it on; pulling is always blocked in read-only and CityHall mode |
+ | `container_runtime` | `docker` | `docker`, `podman`, or `apple_container`. Global only; a profile or repo override is ignored |
+ | `auto_cleanup` | `true` | Remove the container when the session is deleted |
+ | `cpu_limit` / `memory_limit` | (none) | Per-container limits, e.g. `"4"` and `"8g"` |
+@@ -155,6 +155,8 @@ Use the dev image per session with `aoe add --sandbox-image ghcr.io/agent-of-emp
+ 
+ When a newer version of the image a Sandbox uses is published, the web dashboard shows a **Sandbox image update available** banner at the top (while update checks are on, `[updates] update_check_mode`). **Update now** pulls it on the host with your `container_runtime`, as the daemon user. While it downloads, the banner shows its progress as layers done of layers known, and **Cancel** stops the pull; if the Daemon refuses the Cancel or can't be reached, the banner says it couldn't cancel, with the reason under **Details**. Hiding the banner with × leaves an **Image** chip in the top bar that shows the progress and brings the banner back. The chip also shows the progress while a more urgent banner covers this one. When the pull ends, the banner returns with its outcome: the image updated (new Sessions use it), the update cancelled (Sessions keep the current image, with **Update now** to start again), or the pull failed, with its output under **Details**. When the dashboard can't pull (`allow_image_pull = false`, read-only or CityHall mode), the banner shows the pull command to run instead. The check is cached, so the banner can take up to an hour to appear after a release.
+ 
++While a sandbox is in use (`enabled_by_default` is on, or a session is sandboxed), the TUI shows the Daemon's offer on its update bar, as the dashboard shows its banner. It pulls under the same rules as the dashboard (`allow_image_pull`, read-only and CityHall mode). Press `u` (`Ctrl+U` with strict hotkeys) and confirm to pull it, and the bar follows the pull's progress. `Ctrl+X` hides a running pull, whose progress stays on the shortcut bar, or clears its outcome; to cancel it, press `Ctrl+E`, then `y` within 3 seconds. A Daemon from an earlier aoe doesn't name its pulls, so the TUI shows its pull but can't cancel it. The TUI and the dashboard see the same offer and the same pull. The TUI shows a dashboard pull of the Daemon's default sandbox image while it runs and a sandbox is in use, and an outcome only for a pull it started or saw running. While the TUI still shows an earlier outcome, a dashboard pull waits until you clear that outcome: any key clears a finished update, and `Ctrl+X` clears a failed or cancelled one. Dismissing the update in either clears it in both, since the Daemon keeps the dismissal: a TUI on a remote Daemon dismisses it on that Daemon, and that Daemon's dashboard shares it. If the Daemon can't save it, the TUI hides it for that session only and says so.
++
+ A create can also pull the latest image first, under the same rules: the New Session dialog offers **Pull latest image first** for a Structured view Sandbox with an update available, and the API takes `pull_latest_image` (see [POST /api/sessions](../api.md#post-apisessions)). While the image is already downloading, the dialog offers **Wait for the update** (the Session starts on the new image when the download finishes) or **Start now on the current image** instead.
+ 
+ A session keeps the container it was created with, so pulling a newer image only affects new sessions. To move an existing sandboxed session onto the current local image, open its context menu in the web dashboard and choose **More > Recreate container**, or use **Recreate container** on the structured view's [adapter error screen](../structured-view/troubleshooting.md#an-adapter-is-missing-or-too-old). The container is removed and the session restarts on a new one: anything outside the working directory and the mounted folders is lost, including tools installed inside the container, and a running turn stops. Recreate container is also the recovery when a structured-view launch is refused because the projec
+```
+
+**File**: `src/acp/client/http.rs` (modified, +326/-0)
+```diff
+@@ -165,6 +165,58 @@ pub enum HttpError {
+     Daemon(#[from] crate::daemon::DaemonClientError),
+ }
+ 
++/// `GET /api/sandbox/image-status`, the fields a client reads.
++#[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize)]
++pub struct SandboxImageStatus {
++    pub image: String,
++    #[serde(flatten)]
++    pub state: SandboxImageAvailability,
++    pub dismissed: bool,
++    pub checks_enabled: bool,
++    pub sandbox_in_use: bool,
++    pub pull: crate::containers::image_pull::PullState,
++    /// The running pull's id, which a cancel names; absent from a Daemon that has none.
++    #[serde(default)]
++    pub flight: Option<u64>,
++    /// The id of the pull an outcome in `pull` is of; absent from a Daemon that has none.
++    #[serde(default)]
++    pub outcome_flight: Option<u64>,
++    /// Why this Daemon won't pull; `pull_command` is then what to run instead.
++    pub pull_blocked: Option<String>,
++    pub pull_command: String,
 +}
 +
-+#[test]
-+fn each_picker_draws_inside_the_dialogs_own_frame() {
-+    let tree = tempfile::tempdir().expect("tree");
-+    // Longer than either frame leaves for the path on any host, so both Browse titles show it cut from the left.
-+    let leaf = "a-folder-name-long-enough-to-be-cut-from-the-left";
-+    let browsed = tree.path().join(leaf);
-+    for name in ["alpha", "beta", "gamma"] {
-+        fs::create_dir_all(browsed.join(name)).expect("subdir");
-+    }
-+    let root = browsed.display().to_string();
-+    let cut = (
-+        "Browse: ...".to_string(),
-+        leaf[leaf.len() - 20..].to_string(),
-+    );
-+    let whole = |title: &str| (title.to_string(), title.to_string());
-+    let many: Vec<String> = (1..=9).map(|n| format!("/projects/p{n}")).collect();
-+    // (case, worktree view, how the title after "›" starts and ends, open)
-+    type Open = Box<dyn Fn(&mut NewSessionDialog)>;
-+    let cases: Vec<(&str, bool, (String, String), Open)> = vec![
-+        ("recent", false, whole("Recent projects"), {
-+            let many = many.clone();
-+            Box::new(move |d| d.recent_picker.activate(many.clone()))
-+        }),
-+        ("browse", false, cut.clone(), {
-+            let root = root.clone();
-+            Box::new(move |d| d.dir_picker.activate(&root))
-+        }),
-+        (
-+            "group",
-+            false,
-+            whole("Select Group"),
-+            Box::new(|d| d.group_picker.activate(vec!["work".into(), "home".into()])),
-+        ),
-+        (
-+            "branch",
-+            true,
-+            whole("Select Branch"),
-+            Box::new(|d| d.branch_picker.activate(vec!["main".into(), "dev".into()])),
-+        ),
-+        (
-+            "projects",
-+            true,
-+            whole("Add registered project"),
-+            Box::new(|d| d.projects_picker.activate(vec!["aoe".into()])),
-+        ),
-+        ("worktree browse", true, cut.clone(), {
-+            let root = root.clone();
-+            Box::new(move |d| d.dir_picker.activate(&root))
-+        }),
-+    ];
-+    let mut failures = Vec::new();
-+    for (case, worktree, title, open) in &cases {
-+        let mut dialog = single_tool_dialog();
-+        dialog.worktree_config_mode = *worktree;
-+        let (form_top, form_bottom, _) = frame_rows(&draw(&mut dialog));
-+        open(&mut dialog);
-+        let buf = draw(&mut dialog);
-+        let text = crate::tui::dialogs::test_render::text(&buf);
-+        let (top, bottom, boxes) = frame_rows(&buf);
-+        let dialog_name = if *worktree {
-+            "Worktree Configuration"
-+        } else {
-+            "New Session"
-+        };
-+        let (starts, ends) = (
-+            format!(" {dialog_name} \u{203a} {}", title.0),
-+            format!("{} ", title.1),
-+        );
-+        let form_row = if *worktree {
-+            "Base Branch"
-+        } else {
-+            "More options"
-+        };
-+        let mut wrong = Vec::new();
-+        if boxes != 1 {
-+            wrong.push(format!("{boxes} boxes drawn"));
-+        }
-+        let row = text.lines().nth(top).unwrap_or_default();
-+        let titled = row
-+            .find(&starts)
-+            .is_some_and(|at| row[at + starts.len() - title.0.len()..].contains(&ends));
-+        if !titled {
-+            wrong.push(format!("top border lacks {starts:?} ... {ends:?}: {row}"));
-+        }
-+        if top != form_top {
-+            wrong.push(format!("top edge moved from row {form_top} to {top}"));
-+        }
-+        if bottom < form_bottom {
-+            wrong.push(format!("shorter than the form ({bottom} < {form_bottom})"));
-+        }
-+        if text.contains(form_row) {
-+            wrong.push(format!(
-+                "the form's {form_row:?} row shows behind the picker"
-+            ));
-+        }
-+        if !wrong.is_empty() {
-+            failures.push(format!("{case}: {}", wrong.join("; ")));
-+        }
-+    }
-+    assert!(failures.is_empty(), "{}", failures.join("\n"));
++#[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize)]
++#[serde(tag = "state", rename_all = "snake_case")]
++pub enum SandboxImageAvailability {
++    Available {
++        remote_digest: String,
++    },
++    Current,
++    Unknown {
++        reason: String,
++    },
++    CheckFailed {
++        error: String,
++    },
++    /// A state a newer Daemon reports that this client doesn't know. Not `Unknown`, which is
++    /// the Daemon's own "no answer from the check".
++    #[serde(other)]
++    Unrecognized,
++}
 +
-+    // Nine recent projects grow the short form downward to the picker's usual eight rows.
-+    let mut dialog = single_tool_dialog();
-+    let (form_top, form_bottom,
++/// What `image-pull` and `image-pull/cancel` answer.
++#[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize)]
++pub struct SandboxPullReply {
++    pub pull: crate::containers::image_pull::PullState,
++    /// The pull this request started or joined, or a cancel's pull while it still runs.
++    #[serde(default)]
++    pub flight: Option<u64>,
++    /// A cancel's pull once it ended, as in [`SandboxImageStatus::outcome_flight`].
++    #[serde(default)]
++    pub outcome_flight: Option<u64>,
++}
++
+ #[derive(Debug, thiserror::Error)]
+ pub enum CodedError {
+     #[error("daemon returned HTTP {status}")]
+@@ -523,6 +575,77 @@ impl HttpClient {
+         Ok(crate::daemon::decode_json::<UiSnapshot>(res).await?)
+     }
+ 
++    /// `GET /api/sandbox/image-status` for the configured image. `fresh` skips the cached
++    /// registry check.
++    /// `image` empty: the Daemon's configured default.
++    pub async fn sandbox_image_status(
++        &self,
++        fresh: bool,
++        image: &str,
++    ) -> Result<SandboxImageStatus, HttpError> {
++        let url = format!("{}/api/sandbox/image-status", self.endpoint.base_url);
++        let mut request = self.http.get(&url).query(&[("fresh", fresh)]);
++        if !image.is_empty() {
++            request = request.query(&[("image", image)]);
++        }
++        let res = self.execute(request).await?;
++        let res = check_global_status(res)?;
++        Ok(crate::daemon::decode_json(res).await?)
++    }
++
++    /// `POST /api/sandbox/image-pull`: starts `image`'s pull, or joins it; empty is the
++    /// Daemon's configured default.
++    pub async fn sandbox_image_pull(&self, image: &str) -> Result<SandboxPullReply, HttpError> {
++        self.sandbox_pull_request("/api/sandbox/image-pull", image, None)
++            .await
++    }
++
++    /// `POST /api/sandbox/image-pull/cancel`: the state `image`'s cancelled pull ended in. With
++    /// `flight`, the Daemon refuses (`409 pull_replaced`) if another pull has replaced it.
++    pub async fn sandbox_image_cancel(
++        &self,
++        image: &str,
++        flight: Option<u64>,
++    ) -> Result<SandboxPullReply, HttpError> {
++        self.sandbox_pull_request("/api/sandbox/image-pull/cancel", image, flight)
++            .await
++    }
++
++    /// `POST /api/sandbox/image-dismiss`: the Daemon keeps the dismissal, and its image status
++    /// then reports the update as dismissed.
++    pub async fn sandbox_image_dismiss(&self, digest: &str) -> Result<(), HttpError> {
++        let url = format!("{}/api/sandbox/image-dismiss", self.endpoint.base_url);
++        let request = self
++            .http
++            .post(&url)
++            .json(&serde_json::json!({ "digest": digest }));
++        check_global_status(self.execute(request).await?)?;
++        Ok(())
++    }
++
++    async fn sandbox_pull_request(
++        &self,
++        path: &str,
++        image: &str,
++        flight: Option<u64>,
++    ) -> Result<SandboxPullReply, HttpError> {
++        let url = format!("{}{path}", self.endpoint.base_url);
++        let mut request = self.http.post(&url);
++        let mut body = serde_json::Map::new();
++        if !image.is_empty() {
++            body.insert("image".into(), image.into());
++        }
++        if let Some(flight) = flight {
++            body.insert("flight".into(), flight.into());
++        }
++        if !body.is_empty() {
++            request = request.json(&body);
++        }
++        let res = self.execute(request).await?;
++        let res = check_global_status(res)?;
++        Ok(crate::daemon::decode_
 ```
 
----
-
-### Incident Patch 3: `e31fa118` (2026-12-10)
-**Commit Message**: fix(omp): capture a positional startup prompt and stop replaying it (#6229)
-
-* fix(omp): capture a positional startup prompt and stop replaying it
-
-An `omp` launch that carried a positional prompt in `--extra-args` failed
-managed-argument attestation, so native execution resolution fell back
-without a capture plan: AoE minted a tombstone capture generation,
-captured no session id, and a restart started a new conversation that
-re-sent the prompt. A bare OMP word is a turn, not a store selector, so
-attest it, and drop the startup turns when a launch resumes the
-conversation that already received them.
-
-Closes #5487
-
-🤖 Generated with Codebuff
-Co-Authored-By: Codebuff <[REDACTED_EMAIL]>
-
-* fix(omp): classify every documented OMP switch when stripping prompts
-
-The strip step fails open on unknown switches so a new value-taking flag
-still keeps its value, which left a prompt after a valueless switch the
-tables lacked. Checked against `omp --help` 18.16.0, add the four
-valueless switches and the six value-taking flags that were missing.
-
-🤖 Generated with Codebuff
-Co-Authored-By: Codebuff <[REDACTED_EMAIL]>
-
-* test(e2e): assert the resumed OMP generation after a restart
-
-The fake OMP pub
-
-**File**: `docs/guides/session-resume.md` (modified, +1/-1)
+**File**: `src/containers/image_pull.rs` (modified, +149/-34)
 ```diff
-@@ -44,7 +44,7 @@ Literal leading `NAME=value` assignments and a shell-quoted executable are suppo
- - **Claude:** on a host launch, the store its conversation recorded, a declared `agent_config_dir`, the resolved `CLAUDE_CONFIG_DIR`, or the default Claude store; a sandboxed session takes a per-session child of the entry instead. A recorded conversation store outranks a conflicting configuration-directory setting; see [Swapping the engine on a restart](#swapping-the-engine-on-a-restart). Managed arguments allow namespace-neutral `--mcp-config` with one or more files or JSON strings, and zero-arity `--strict-mcp-config`, per the [Claude CLI reference](https://code.claude.com/docs/en/cli-reference). Extra native session selectors and unsupported configuration-routing options remain refused.
- - **Codex:** a local host-readable `CODEX_HOME`, file-backed API-key authentication, and local SQLite/thread storage. Cloud, keyring, profile, project-routing, managed-policy, and host macOS contexts are not currently proven. On a host whose only gap is macOS managed preferences or its credentials (ChatGPT login, keyring, no `auth.json`), a Default restart still runs `codex resume <uuid>` when every rollout of that exact ID found under the store's `sessions/YYYY/MM/DD` directories is a root thread (not a subagent) that records the session's working directory. A sandbox with those credentials gets the same check against its private store and container workdir; legacy shared stores and wrappers refuse. A store with more than 1,048,576 entries under `sessions/` cannot be checked and refuses. A `config_toml_base64` or `requirements_toml_base64` value in the `com.openai.codex` preference domain, forced or not, can route the store, so it refuses, as do a profile, project routing, a remote thread store, and, on a host, `session.agent_config_dir`.
- - **OpenCode:** an explicit `OPENCODE_DB`, or the common database when `OPENCODE_DISABLE_CHANNEL_DB` is already enabled. Sandboxed explicit resume requires a host-readable database mount; the target working directory is still validated inside the container. Target routing is read only from the session table selected by the prepared executable's verified release/build identity. An inactive table cannot supply a missing target or override its working directory or workspace. A workspace-routed target or different stored working directory is refused. Managed current-generation launches and resumes use `--standalone` so an existing background service cannot redirect them to another database.
--- **Pi and OMP:** the verified transcript and exact store. Recovery uses `--store` with the transcript file. A Pi row that has an id but no recorded transcript path looks for `<timestamp>_<id>.jsonl` in the store, then resumes it with `--session <path>`. OMP also verifies its stored working directory and pins the resolved profile.
-+- **Pi and OMP:** the verified transcript and exact store. Recovery uses `--store` with the transcript file. A Pi row that has an id but no recorded transcript path looks for `<timestamp>_<id>.jsonl` in the store, then resumes it with `--session <path>`. OMP also verifies its stored working directory and pins the resolved profile. A positional OMP word is a startup turn, not a store selector, so `--extra-args '"start on the parser bug"'` still attests the launch. A relaunch of the conversation that already received that turn drops it rather than sending it again; an id supplied with `aoe session set-session-id` and a `--fork-from` child have not received it, so their first launch keeps the turn. A restart sends a turn only when its edit supplies a new one: adding or rewording a positional word in the session's arguments or stored command does, and so does an edit that leaves a word unchanged but makes it positional (here `omp --model` with arguments `haiku` becomes `omp --model sonnet` with the same arguments). Clearing the Command field runs the agent's default command and changes no turn. An edit that leaves the turn alone and changes only flags (`--model haiku 'fix it'` to `--model sonnet 'fix it'`) still drops it.
- - **Gemini, Cursor, Kimi, and Copilot:** their native config/share/home store inputs. AoE does not combine unrelated environment roots.
- - **Prime:** the resolved agent root and session directory, including a verified `--cwd`. A declared wrapper can resume an explicitly bound conversation but does not gain capture or fork capability.
- - **Hermes:** an explicitly declared configuration root and local `state.db`. Stored lineage and working directory must match the launch context.
-```
-
-**File**: `src/server/api/sessions/lifecycle.rs` (modified, +445/-6)
-```diff
-@@ -2609,6 +2609,164 @@ pub(super) fn account_swap_refusal(
+@@ -6,7 +6,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
+ use std::sync::{Arc, Condvar, LazyLock, Mutex, MutexGuard};
+ use std::time::{Duration, Instant};
+ 
+-use serde::Serialize;
++use serde::{Deserialize, Serialize};
+ use tokio_util::sync::CancellationToken;
+ 
+ use super::error::{DockerError, Result};
+@@ -17,13 +17,15 @@ const CANCEL_POLL: Duration = Duration::from_millis(50);
+ 
+ /// Why a pull failed, read from the runtime's stderr. Only Docker's stderr has been captured
+ /// (`tests/fixtures/pull-stderr`), so other runtimes' failures read as `Other` until they are.
+-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+ #[serde(rename_all = "snake_case")]
+ pub enum PullFailureReason {
+     Timeout,
+     Network,
+     DiskSpace,
+     Auth,
++    /// Also a reason a newer Daemon reports that this client doesn't know.
++    #[serde(other)]
+     Other,
+ }
+ 
+@@ -59,12 +61,17 @@ impl PullFailureReason {
      }
  }
  
-+/// One argument string a restart replaced, as the value the restart admitted and the one
-+/// it superseded.
-+struct ReplacedArgument {
-+    admitted: String,
-+    previous: String,
-+}
+-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
++#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+ #[serde(tag = "state", rename_all = "snake_case")]
+ pub enum PullState {
+     Idle,
+     Running(ProgressSnapshot),
+-    Done,
++    /// `digest` is the repo digest the runtime reports for the image just pulled, so a client can
++    /// tell which update it installed; None where the runtime has none (Apple's) or can't say.
++    Done {
++        #[serde(default, skip_serializing_if = "Option::is_none")]
++        digest: Option<String>,
++    },
+     /// Ended by an explicit `cancel`; a pull its last waiter left ends `Idle`.
+     Cancelled,
+     /// `message` is `reason`'s shared wording; `error` is the runtime's output, for Details.
+@@ -73,6 +80,9 @@ pub enum PullState {
+         message: String,
+         error: String,
+     },
++    /// A state a newer Daemon reports that this client doesn't know; never sent.
++    #[serde(other)]
++    Unknown,
+ }
+ 
+ #[derive(Debug, Clone, PartialEq, Eq, Hash)]
+@@ -89,18 +99,26 @@ struct Flight {
+     state: Mutex<FlightState>,
+     finished: Condvar,
+     progress: Mutex<Progress>,
++    installed: Mutex<Option<String>>,
+ }
+ 
+-/// What a running pull is handed: the token that kills it, and where its progress goes.
++/// What a running pull is handed: the token that kills it, where its progress goes, and where
++/// it says what it installed.
+ pub(crate) struct PullContext<'a> {
+     pub kill: &'a CancellationToken,
+     pub(crate) progress: &'a Mutex<Progress>,
++    pub(crate) installed: &'a Mutex<Option<String>>,
+ }
+ 
+ impl PullContext<'_> {
+     pub(crate) fn report(&self, update: LayerUpdate) {
+         lock(self.progress).apply(update);
+     }
 +
-+/// The startup turn a restart substitutes for the one its conversation received.
-+#[derive(Default)]
-+struct ReplacedLaunch {
-+    /// The halves whose text the launch must keep because they contribute a new turn.
-+    keep_extra_args: bool,
-+    keep_command: bool,
-+    /// The values to put back if the launch never creates a pane, for the supplied halves
-+    /// that changed. A command edit can make an unchanged argument positional, and only
-+    /// restoring the edit lets a retry owe that turn again.
-+    previous_extra_args: Option<String>,
-+    previous_command: Option<String>,
-+}
-+
-+/// Which of a restart's supplied fields carry a startup turn its conversation has not
-+/// received, and what to restore if that launch stops before its pane.
-+///
-+/// The two launches are compared whole, so moving the same turn between the command and the
-+/// extra arguments is not a replacement, and an option one half leaves pending still owns the
-+/// first word of the other. `outgoing.0` is the effective command, so a row that stores none
-+/// is read as the agent's default one rather than as unreadable text, and a cleared override
-+/// reads as `default_command`, the launch it actually runs. `stored_command` is what a
-+/// rollback puts back, so a row that stored no override does not adopt the default one.
-+fn replaced_launch_fields(
-+    outgoing: (&str, &str),
-+    stored_command: &str,
-+    default_command: &str,
-+    body: &crate::daemon::RestartSessionBody,
-+) -> ReplacedLaunch {
-+    if body.command_override.is_none() && body.extra_args.is_none() {
-+        return ReplacedLaunch::default();
++    /// The digest a successful pull installed, for its `Done`.
++    pub(crate) fn installed(&self, digest: Option<String>) {
++        *lock(self.installed) = digest;
 +    }
-+    let command = match body.command_override.as_deref() {
-+        None => outgoing.0,
-+        Some("") => default_command,
-+        Some(command) => command,
-+    };
-+    let candidate = (command, body.extra_args.as_deref().unwrap_or(outgoing.1));
-+    if !crate::session::capture::replaces_startup_turn(outgoing, candidate) {
-+        return ReplacedLaunch::default();
-+    }
-+    let (keep_extra_args, keep_command) =
-+        crate::session::capture::changed_startup_fields(outgoing, candidate);
-+    ReplacedLaunch {
-+        keep_extra_args,
-+        keep_command,
-+        previous_extra_args: body.extra_args.is_some().then(|| outgoing.1.to_owned()),
-+        previous_command: body
-+            .command_override
-+            .is_some()
-+            .then(|| stored_command.to_owned()),
-+    }
-+}
-+
-+/// Record that a launch substitutes a startup turn its row had not delivered, so
-+/// `launch_extra_args` and `launch_base_command` keep it, and remember the superseded values
-+/// for a launch that stops before it creates its pane.
-+fn record_replaced_arguments(
-+    started: &mut Instance,
-+    keep: (bool, bool),
-+    previous: (Option<String>, Option<String>),
-+) {
-+    started.extra_args_replaced = keep.0;
-+    started.replaced_extra_args = previous.0;
-+    started.command_replaced = keep.1;
-+    started.replaced_command = previous.1;
-+}
-+
-+/// Put back the arguments a restart replaced when that restart's launch fails before it
-+/// creates a pane, taking the admitted values from the row as the restart left it.
-+fn restore_replaced_arguments(
-+    started: &mut Instance,
-+    generation: u64,
-+    store: &dyn crate::session::SessionStore,
-+) {
-+    let replaced_extra_args = started
-+        .replaced_extra_args
-+        .take()
-+        .map(|previous| ReplacedArgument {
-+            admitted: started.extra_args.clone(),
-+            previous,
-+        });
-+    let replaced_command = started
-+        .replaced_command
-+        .take()
-+        .map(|previous| ReplacedArgument {
-+            admitted: started.command.clone(),
-+            previous,
-+        });
-+    restore_undelivered_arguments(
-+        started,
-+        replaced_extra_args,
-+        replaced_command,
-+        generation,
-+        store,
-+    );
-+}
-+
-+/// Put back the arguments a restart replaced when the launch it admitted never created a pane.
-+///
-+/// Nothing delivered that prompt, so the row keeps describing the launch its conversation
-+/// last ran with and a retry of the same restart still owes it. The writes are conditional on
-+/// `generation` owning the row and the row still carrying `admitted`, because hooks run
-+/// without the lifecycle lock: a superseded launch must not overwrite a newer restart's
-+/// arguments.
-+fn restore_undelivered_arguments(
-+    started: &mut Instance,
-+    replaced_extra_args: Option<ReplacedArgument>,
-+    replaced_command: Option<ReplacedArgument>,
-+    generation: u64,
-+    store: &dyn crate::session::SessionStore,
-+) {
-+    if replaced_extra_args.is_none() && replaced_command.is_none() {
-+        return;
-+    }
-+    if let Some(replaced) = &rep
+ }
+ 
+ struct FlightState {
+@@ -110,7 +128,15 @@ struct FlightState {
+     cancel_requested: bool,
+ }
+ 
+-static NEXT_FLIGHT: AtomicU64 = AtomicU64::new(0);
++/// Flight ids start from this process's start time in microseconds, so a restarted Daemon
++/// doesn't hand out an id a client still holds. They stay below 2^53, so the dashboard's numbers
++/// keep them exact.
++static NEXT_FLIGHT: LazyLock<AtomicU64> = LazyLock::new(|| {
++    let started = std::time::SystemTime::now()
++        .duration_since(std::time::UNIX_EPOCH)
++        .unwrap_or_default();
++    AtomicU64::new(u64::try_from(started.as_micros()).unwrap_or(0))
++});
+ 
+ impl Flight {
+     /// Gives up one waiter's place; the last one out kills the pull. Returns whether it was last.
+@@ -126,7 +152,11 @@ impl Flight {
+ 
+ enum Entry {
+     Running(Arc<Flight>),
+-    Finished(PullState),
++    /// The last flight's outcome, with its id, so a client can tell it from another's.
++    Finished {
++        state: PullState,
++        flight: u64,
++    },
+ }
+ 
+ static FLIGHTS: LazyLock<Mutex<HashMap<PullKey, Entry>>> = LazyLock::new(Mutex::default);
+@@ -171,6 +201,7 @@ where
+         }),
+         finished: Condvar::new(),
+         progress: Mutex::default(),
++        installed: Mutex::default(),
+     });
+     flights.insert(key.clone(), Entry::Running(flight.clone()));
+     drop(flights);
+@@ -181,6 +212,7 @@ where
+         let context = PullContext {
+             kill: &runner.kill,
+             progress: &runner.progress,
++            installed: &runner.installed,
+         };
+         // A panic still finishes the flight; otherwise its waiters and every later joiner hang.
+         let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| pull(&context)))
+@@ -205,8 +237,14 @@ where
+         // A pull started after this one was killed owns the entry now.
+         if matches!(flights.get(&key), Some(Entry::Running(f)) if Arc::ptr_eq(f, &runner)) {
+             let cancel_requested = lock(&runner.state).cancel_requested;
+-            match finished_state(&outcome, cancel_requested) {
+-                Some(state) => 
 ```
 
-**File**: `src/server/api/sessions/tests.rs` (modified, +352/-0)
+**File**: `src/containers/pull_progress.rs` (modified, +6/-3)
 ```diff
-@@ -20435,3 +20435,355 @@ async fn a_structured_row_shelved_after_the_early_check_gets_the_shelved_refusal
- async fn a_terminal_row_shelved_after_the_early_check_gets_the_shelved_refusal() {
-     shelved_after_the_early_check_gets_the_shelved_refusal(false).await;
+@@ -2,13 +2,16 @@
+ 
+ use std::collections::HashSet;
+ 
+-use serde::Serialize;
++use serde::{Deserialize, Serialize};
+ 
+-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize)]
++#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+ #[serde(rename_all = "snake_case")]
+ pub enum PullPhase {
+     Downloading,
+     Unpacking,
++    /// A phase a newer Daemon reports that this client doesn't know.
++    #[serde(other)]
++    Unknown,
  }
-+
-+/// A restart that replaces the arguments supplies a startup prompt only its launch can
-+/// deliver. When the pre-launch hook fails the launch never starts, so the replacement is
-+/// not recorded as delivered: the row keeps the arguments its conversation last ran with and
-+/// retrying the same body still owes the prompt.
-+#[cfg(unix)]
-+#[tokio::test]
-+#[serial_test::serial]
-+async fn a_restart_that_fails_before_its_launch_keeps_a_replaced_command_owed() -> anyhow::Result<()>
-+{
-+    let _home = crate::session::test_support::isolate_app_dir();
-+    let _shell = crate::session::test_support::EnvGuard::set(&[("SHELL", which::which("sh")?)]);
-+    crate::session::config::update_config(|c| {
-+        c.host_hooks.before_session = vec!["exit 7".into()];
-+    })?;
-+    let project = tempfile::tempdir()?;
-+    let profile = crate::session::config::effective_profile("");
-+    let bin = tempfile::tempdir()?;
-+    let _path = crate::session::test_support::install_login_shell_path_command(
-+        bin.path(),
-+        "omp",
-+        "#!/bin/sh\nexit 0\n",
-+    );
-+    let mut row = Instance::new("owed command", project.path().to_str().unwrap());
-+    row.id = "owed-command".into();
-+    row.source_profile = profile.clone();
-+    row.tool = "omp".into();
-+    row.command = "omp --model haiku".into();
-+    row.status = Status::Stopped;
-+    crate::server::test_support::seed_instances_on_disk_for_test(&profile, vec![row.clone()]);
-+    let state = crate::server::test_support::build_test_app_state(vec![row.clone()]);
-+    crate::server::test_support::refresh_canonical_metadata_for_test(&state).await;
-+
-+    for attempt in 1..=2 {
-+        let body = crate::daemon::RestartSessionBody {
-+            command_override: Some("omp --model haiku fix-the-parser".into()),
-+            ..Default::default()
+ 
+ /// One layer's status line from a runtime's pull output.
+@@ -58,7 +61,7 @@ pub(crate) struct Progress {
+ }
+ 
+ /// What `image-status` reports for a running pull; counts are absent until a layer line parses.
+-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize)]
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+ pub struct ProgressSnapshot {
+     #[serde(skip_serializing_if = "Option::is_none")]
+     pub phase: Option<PullPhase>,
+```
+
+**File**: `src/containers/runtime.rs` (modified, +66/-5)
+```diff
+@@ -150,28 +150,48 @@ impl ContainerRuntime {
+ 
+     /// Joins this process's running pull of `image`, or starts one.
+     pub(crate) fn join_pull(&self, image: &str) -> image_pull::Waiter {
+-        let base = self.base;
++        let runtime = ContainerRuntime {
++            base: self.base,
++            kind: self.kind,
 +        };
-+        let response = restart_session(
-+            State(state.clone()),
-+            Path(row.id.clone()),
-+            Ok(Some(Json(body))),
-+        )
-+        .await
-+        .into_response();
-+        let status = response.status();
-+        let body = axum::body::to_bytes(response.into_body(), usize::MAX).await?;
-+        let body: serde_json::Value = serde_json::from_slice(&body).unwrap_or_default();
-+        assert_eq!(
-+            status,
-+            StatusCode::INTERNAL_SERVER_ERROR,
-+            "attempt {attempt}: the failing pre-launch hook fails the launch: {body}"
-+        );
-+        assert_eq!(body["error"], "start_failed", "attempt {attempt}: {body}");
-+        let stored = crate::session::Storage::open_unwatched(&profile)?.load()?;
-+        let stored = stored.iter().find(|row| row.id == "owed-command").unwrap();
-+        assert_eq!(
-+            stored.command, "omp --model haiku",
-+            "attempt {attempt} recorded a prompt no launch delivered"
-+        );
-+    }
-+    Ok(())
-+}
-+
-+#[cfg(unix)]
-+#[tokio::test]
-+#[serial_test::serial]
-+async fn a_restart_that_fails_before_its_launch_keeps_the_prompt_owed() -> anyhow::Result<()> {
-+    let _home = crate::session::test_support::isolate_app_dir();
-+    let _shell = crate::session::test_support::EnvGuard::set(&[("SHELL", which::which("sh")?)]);
-+    crate::session::config::update_config(|c| {
-+        c.host_hooks.before_session = vec!["exit 7".into()];
-+    })?;
-+    let project = tempfile::tempdir()?;
-+    let profile = crate::session::config::effective_profile("");
-+    let bin = tempfile::tempdir()?;
-+    let _path = crate::session::test_support::install_login_shell_path_command(
-+        bin.path(),
-+        "omp",
-+        "#!/bin/sh\nexit 0\n",
-+    );
-+    let mut row = Instance::new("owed prompt", project.path().to_str().unwrap());
-+    row.id = "owed-prompt".into();
-+    row.source_profile = profile.clone();
-+    row.tool = "omp".into();
-+    row.extra_args = "--model haiku".into();
-+    row.status = Status::Stopped;
-+    crate::server::test_support::seed_instances_on_disk_for_test(&profile, vec![row.clone()]);
-+    let state = crate::server::test_support::build_test_app_state(vec![row.clone()]);
-+    crate::server::test_support::refresh_canonical_metadata_for_test(&state).await;
-+
-+    for attempt in 1..=2 {
-+        let body = crate::daemon::RestartSessionBody {
-+            extra_args: Some("--model haiku fix-the-parser".into()),
-+            ..Default::default()
-+        };
-+        let response = restart_session(
-+            State(state.clone()),
-+            Path(row.id.clone()),
-+            Ok(Some(Json(body))),
-+        )
-+        .await
-+        .into_response();
-+        let status = response.status();
-+        let body = axum::body::to_bytes(response.into_body(), usize::MAX).await?;
-+        let body: serde_json::Value = serde_json::from_slice(&body)
-```
-
-**File**: `src/server/session_service.rs` (modified, +5/-1)
-```diff
-@@ -7551,12 +7551,16 @@ ready_markers = ["ask anything"]
-         assert_eq!(inst.ready_markers(), ["ask anything"]);
- 
-         let pane = start_terminal_pane(&inst, "echo 'ask anything'; exec sh", false);
-+        // Both conditions, because the fixture's own `sh -c` reports as a shell before it
-+        // prints the marker or execs the shell the pane settles on.
-+        let pane_id = crate::tmux::test_helpers::only_pane_id(pane.name());
-+        let shell = crate::tmux::test_helpers::wait_for_pane_shell(&pane_id);
-         wait_for_pane(&pane, |screen| screen.contains("ask anything"));
-         assert!(
-             crate::server::api::sessions::ready_agent_session_for_automatic_input(&inst)
-                 .unwrap()
-                 .is_none(),
--            "a shell is not the agent, even with its marker on screen"
-+            "a shell ({shell}) is not the agent, even with its marker on screen"
-         );
+         let pulled = image.to_string();
+         image_pull::join_with(self.pull_key(image), move |pull| {
+-            base.pull_until_cancelled(&pulled, pull)
++            runtime.base.pull_until_cancelled(&pulled, pull)?;
++            // The update check's local side, so a client compares it with an offer's digest.
++            pull.installed(match runtime.local_image_digest(&pulled) {
++                LocalDigest::Digest(digest) => Some(digest),
++                _ => None,
++            });
++            Ok(())
+         })
      }
  
-```
-
-**File**: `src/session/capture/omp/mod.rs` (modified, +4/-1)
-```diff
-@@ -23,7 +23,10 @@ pub(crate) use layout::{
-     omp_host_routing_environment, resolve_omp_store_layout_in_container_with_environment,
-     resolve_omp_store_layout_with_environment,
- };
--pub(crate) use options::{reject_omp_secret_args, OmpCliCaptureOptions};
-+pub(crate) use options::{
-+    changed_startup_fields, reject_omp_secret_args, replaces_startup_turn, strip_startup_messages,
-+    strip_startup_prompt, OmpCliCaptureOptions,
-+};
- 
- const COMMAND_TIMEOUT: Duration = Duration::from_secs(5);
- const MAX_DOTENV_BYTES: usize = 1024 * 1024;
-```
-
-**File**: `src/session/capture/omp/options.rs` (modified, +566/-58)
-```diff
-@@ -89,6 +89,276 @@ impl OmpCliCaptureOptions {
++    #[cfg(test)]
+     pub(crate) fn pull_state(&self, image: &str) -> image_pull::PullState {
+         image_pull::state(&self.pull_key(image))
      }
- }
  
-+/// Drops the positional messages OMP sends as turns. A relaunch of a conversation
-+/// that already received them would deliver the prompt again.
-+///
-+/// `command` is the stored launch command these arguments extend, so both sides
-+/// are parsed as one argument list: a trailing option takes the first word here
-+/// as its value (`omp --model` + `haiku 'hi'`), unless that word is flag-shaped
-+/// and the option does not accept one (`omp --plan` + `--model haiku 'hi'`, where
-+/// `--model` keeps its own value).
-+///
-+/// `None` means the argv could not be read, so the caller keeps it verbatim.
-+/// Everything after `--` is a message, matching `OmpCliCaptureOptions::parse`.
-+pub(crate) fn strip_startup_messages(command: &[String], extra_args: &str) -> Option<String> {
-+    let words = inspect_shell_syntax(extra_args).ok()?;
-+    let argv = shell_words::split(extra_args).ok()?;
-+    if words.len() != argv.len() {
-+        return None;
++    /// [`Self::pull_state`], with the id of the pull it describes, from the same lookup.
++    pub(crate) fn pull_state_and_flight(
++        &self,
++        image: &str,
++    ) -> (image_pull::PullState, Option<u64>) {
++        image_pull::state_and_flight(&self.pull_key(image))
 +    }
-+    let boundary = command.len();
-+    let mut kept: Vec<&str> = Vec::new();
-+    let mut pending: Option<&str> = None;
-+    let mut index = 0;
-+    while index < boundary + argv.len() {
-+        let (word, raw) = boundary_word(command, extra_args, &argv, &words, index);
-+        if let Some(flag) = pending {
-+            pending = None;
-+            if omp_flag_takes_value(flag, Some(word)) {
-+                if index >= boundary {
-+                    kept.push(raw);
-+                }
-+                index += 1;
-+                continue;
-+            }
-+        }
-+        if word == "--" {
-+            break;
-+        }
-+        if !word.starts_with('-') || word == "-" {
-+            index += 1;
-+            continue;
-+        }
-+        if index >= boundary {
-+            kept.push(raw);
-+        }
-+        pending = Some(word);
-+        index += 1;
-+    }
-+    Some(kept.join(" "))
-+}
 +
-+/// `command` with the positional messages `program` reads as turns removed, keeping the
-+/// assignment prefix, the program word, every option and every option value with its
-+/// original quoting.
-+///
-+/// A stored command can carry the prompt itself (`omp --model haiku 'review this'`), which
-+/// `strip_startup_messages` never sees because it only rewrites the appended arguments.
-+/// Positional words are dropped wherever they sit after the program, so
-+/// `omp 'hello' --thinking high` keeps its flag and loses the turn.
-+///
-+/// The program word matches by file name, so a declaration with a path-valued command
-+/// (`/opt/bin/omp`) is the same agent as `omp`.
-+///
-+/// `None` means the argv could not be read, or the program word is not `program`: a wrapper
-+/// (`env FOO=1 omp 'hi'`) hides the agent's own argv, so the caller keeps it verbatim rather
-+/// than guess which of the wrapper's words are messages.
-+pub(crate) fn strip_startup_prompt(command: &str, program: &str) -> Option<String> {
-+    let words = inspect_shell_syntax(command).ok()?;
-+    let argv = shell_words::split(command).ok()?;
-+    if words.len() != argv.len() || argv.is_empty() {
-+        return None;
-+    }
-+    let raw = |index: usize| &command[words[index].start..words[index].end];
-+    let mut program_word = 0;
-+    while argv
-+        .get(program_word)
-+        .is_some_and(|word| is_assignment(word))
-+    {
-+        program_word += 1;
-+    }
-+    let word = argv.get(program_word)?;
-+    if program_name(word) != program_name(program) {
-+        return None;
-+    }
-+    let mut kept: Vec<&str> = (0..=program_word).map(raw).collect();
-+    let mut pending: Option<&str> = None;
-+    let mut index = program_word + 1;
-+    while index < argv.len() {
-+        let word = argv[index].as_str();
-+        if let Some(flag) = pending {
-+            pending = None;
-+            if omp_flag_takes_value(flag, Some(word)) {
-+                kept.push(raw(index));
-+                index += 1;
-+                continue;
-+            }
-+        }
-+        if word == "--" {
-+            break;
-+        }
-+        // Positional words are turns this relaunch must not send again; only the
-+        // option that owns them keeps them.
-+        if word.starts_with('-') && word != "-" {
-+            kept.push(raw(index));
-+            pending = Some(word);
-+        }
-+        index += 1;
-+    }
-+    Some(kept.join(" "))
-+}
-+
-+/// The two halves that make up a launch's argv: the stored command and the arguments appended
-+/// to it.
-+pub(crate) type LaunchText<'a> = (&'a str, &'a str);
-+
-+/// Whether `candidate` supplies a startup turn `previous` did not, which only the new launch
-+/// can deliver.
-+///
-+/// Each half is read against its launch's other half, so an option the command leaves pending
-+/// still owns the first appended word. A restart that only edits how the launch runs
-+/// (`--model haiku 'fix it'` to `--model sonnet 'fix it'`) keeps the same turn, so the
-+/// relaunch still drops the one the conversation already received. An unreadable launch falls
-+/
-```
-
-**File**: `src/session/instance/accessors.rs` (modified, +5/-0)
-```diff
-@@ -78,6 +78,11 @@ impl Instance {
-             resume_probe_failed_sid: None,
-             resume_intent: ResumeIntent::Default,
-             force_fresh_next_launch: false,
-+            extra_args_replaced: false,
-+            replaced_extra_args: None,
-+            command_replaced: false,
-+            replaced_command: None,
-+            launch_created_pane: false,
-             recovered_fork_child: None,
-             source_profile: String::new(),
-             notify_on_waiting: None,
-```
-
-**File**: `src/session/instance/execution.rs` (modified, +44/-0)
-```diff
-@@ -3075,6 +3075,14 @@ fn managed_argument_policy(agent: &AgentDef<'_>) -> ManagedArgumentPolicy {
+     pub(crate) fn running_pull_id(&self, image: &str) -> Option<u64> {
+         image_pull::running_flight_id(&self.pull_key(image))
      }
- }
  
-+/// Whether a managed agent reads a bare word as a turn, by the same rule
-+/// `managed_argument_policy` applies: its declared capture backend first, then its name.
-+/// Session launch filtering and managed validation share this so a launch is validated under
-+/// one grammar and rewritten under the same one.
-+pub(super) fn follows_omp_argv_contract(agent: &AgentDef<'_>) -> bool {
-+    managed_argument_policy(agent) == ManagedArgumentPolicy::Omp
-+}
-+
- /// The resume contract a recorded binding answers to: whether its identity
- /// declares resume, and the capture backend that identity names.
- fn resume_contract(
-@@ -3117,6 +3125,12 @@ pub(super) fn validate_managed_arguments(
-     let mut session_dir = None;
-     while index < words.len() {
-         let word = &words[index];
-+        // OMP sends a bare word as a turn and selects no store with it, so a
-+        // positional startup prompt stays attestable.
-+        if policy == ManagedArgumentPolicy::Omp && !word.starts_with('-') {
-+            index += 1;
-+            continue;
-+        }
-         let (key, inline) = word
-             .split_once('=')
-             .map_or((word.as_str(), None), |(key, value)| (key, Some(value)));
-@@ -3475,6 +3489,13 @@ impl ConversationState {
-             ResumeIntent::Default => self.session_id.is_some(),
-         }
+-    /// Cancels this process's running pull of `image` for every waiter; see [`image_pull::cancel`].
++    /// Cancels this process's running pull of `image`, or only flight `expected`, for every
++    /// waiter; see [`image_pull::cancel`].
+     pub(crate) fn cancel_pull(
+         &self,
+         image: &str,
++        expected: Option<u64>,
+         backstop: std::time::Duration,
+-    ) -> image_pull::PullState {
+-        image_pull::cancel(&self.pull_key(image), backstop)
++    ) -> std::result::Result<(image_pull::PullState, Option<u64>), image_pull::Replaced> {
++        image_pull::cancel(&self.pull_key(image), expected, backstop)
      }
-+
-+    /// Whether this launch re-delivers a startup prompt that a conversation
-+    /// already received. An explicit `Use` or `Fork` target has not been launched
-+    /// with it yet, so its positional word is a new turn, not a replay.
-+    pub(crate) fn replays_startup_prompt(&self) -> bool {
-+        matches!(self.intent, ResumeIntent::Default) && self.session_id.is_some()
-+    }
- }
  
- impl Instance {
-@@ -5861,6 +5882,29 @@ sandbox = "unsupported"
+     fn pull_key(&self, image: &str) -> image_pull::PullKey {
+@@ -1112,6 +1132,47 @@ mod tests {
          }
      }
  
++    /// A pull's Done names what it installed: the image's repo digest after the pull, which is
++    /// what the update check compares an offer with.
++    #[cfg(unix)]
 +    #[test]
-+    fn managed_omp_startup_message_is_attested() {
-+        let agent = crate::agents::get_agent("omp").unwrap();
-+        for (arguments, allowed) in [
-+            ("--model haiku 'Reply with exactly: ok'", true),
-+            ("hello there", true),
-+            // A delimiter is not a managed argument, so a stored command or argument list
-+            // that carries one is refused before launch filtering can read a word after it
-+            // as a turn.
-+            ("-- 'Reply with exactly: ok'", false),
-+            ("--resume abc123", false),
-+            ("--no-session", false),
-+            ("--settings foreign.json", false),
++    fn a_finished_pull_reports_the_digest_it_installed() {
++        use std::os::unix::fs::PermissionsExt;
++        let dir = tempfile::tempdir().unwrap();
++        for (image, inspect, want) in [
++            (
++                "ghcr.io/x/installed:1",
++                r#"echo "ghcr.io/x/installed@sha256:abc""#,
++                Some("sha256:abc"),
++            ),
++            ("ghcr.io/x/uninspectable:1", "exit 1", None),
 +        ] {
-+            let words = shell_words::split(arguments).unwrap();
++            let path = dir.path().join(image.replace(['/', ':'], "_"));
++            let script =
++                format!("#!/bin/sh\ncase \"$1\" in image) {inspect} ;; *) exit 0 ;; esac\n");
++            std::fs::write(&path, script).unwrap();
++            std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).unwrap();
++            let runtime = ContainerRuntime {
++                base: RuntimeBase {
++                    binary: Box::leak(path.to_string_lossy().into_owned().into_boxed_str()),
++                    ..RuntimeBase::DOCKER
++                },
++                kind: RuntimeKind::Docker,
++            };
++            runtime
++                .join_pull(image)
++                .wait(&tokio_util::sync::CancellationToken::new())
++                .unwrap();
 +            assert_eq!(
-+                validate_managed_arguments(agent, &words).is_ok(),
-+                allowed,
-+                "{arguments}"
++                runtime.pull_state(image),
++                image_pull::PullState::Done {
++                    digest: want.map(str::to_string)
++                },
++                "{image}: the Done didn't name what the pull installed"
 +            );
 +        }
 +    }
 +
+     #[cfg(unix)]
      #[test]
-     fn managed_thinking_option_is_accepted_for_pi_only() {
-         for (name, arguments, allowed) in [
+     fn a_failed_inspect_is_not_pulled_only_when_the_runtime_answers() {
+```
+
+---
+
+### Incident Patch 2: `e69645eb` (2026-12-13)
+**Commit Message**: fix(server): show Starting for a Structured view Retry from Stopped (#6085)
+
+* fix(server): show Starting for a Structured view Retry from Stopped
+
+Both Retry handlers resume a Stopped row to Idle before the Retry begins, so
+the Starting guard never saw it and a failed launch left the row Idle with
+no Agent. The handler now passes the row's origin: a resumed stop moves
+from Idle to Starting under the same launch admission, and its failed
+launch is published as the Agent's startup error, so the row ends Error,
+boot's fold says so, and it notifies once. A cancelled launch, or one
+another worker won, publishes nothing and puts back the Idle.
+
+The resume's Stopped to Idle is no longer an idle push or sound cue: no
+turn ended, and a Retry sits there while its launch prepares, so a
+sandbox container that took longer than the 2 s dwell sent a push.
+
+Closes #5977
+
+Also, from review:
+- keep a resumed stop's origin when a Retry takes over its Starting
+- store a resumed stop's startup error outside the rows lock
+- an Idle entered from Stopped or Starting is no idle cue
+- show Starting while a resumed stop's Retry prepares its sandbox
+- leave a rate-limited Retry's park to the supervisor
+- que
+
+**File**: `docs/push-notifications.md` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@ The web dashboard can push browser notifications when an agent wants your attent
+ 
+ ## What triggers one
+ 
+-Three status events, each independently toggleable in Settings and overridable per session: **Waiting** (the session holds that status for five seconds), **Idle** (a long job settles), and **Error**. A 60-second per-session cooldown prevents re-buzzing when a session flickers.
++Three status events, each independently toggleable in Settings and overridable per session: **Waiting** (the session holds that status for five seconds), **Idle** (a long job settles), and **Error**. An Idle that follows Stopped or Starting (a resume, a launch reaching its prompt, or a cancelled retry) ended no turn and sends nothing. A 60-second per-session cooldown prevents re-buzzing when a session flickers.
+ 
+ Two more, **approval** and **question** ([AskUserQuestion](structured-view/controls.md#questions-askuserquestion)), fire immediately and bypass the suppression rules below: with the dashboard or TUI foregrounded you still get an in-app toast, plus the browser chime described in [Sound effects](sounds.md).
+ 
+```
+
+**File**: `docs/sounds.md` (modified, +1/-1)
+```diff
+@@ -28,7 +28,7 @@ Status sounds play in two places, each with its own switch under the master `ena
+ - **Server** (`server_enabled`): the aoe daemon plays them on its own machine, through `afplay` on macOS and `aplay` or `paplay` on Linux (`apt install alsa-utils pulseaudio-utils`). They play whether you use the TUI, the dashboard, or neither, and use the `[sound]` settings of each session's profile. A TUI connected to a daemon on another machine plays nothing locally; the sounds play on that machine, so use a dashboard tab to hear them where you sit. Audio does not work over SSH.
+ - **Browser** (`browser_enabled`): any open dashboard tab plays the waiting, idle and error sounds for every session, terminal or structured. Use this when `aoe serve` runs on a remote box. Start and running stay server-only. A tab ignores statuses that were already there when it loaded.
+ 
+-A waiting, idle or error status has to hold for a moment (5s for waiting, 2s for idle and error) before it sounds, on both targets, so a flapping session stays quiet. Sessions that are archived, snoozed, ignored or trashed stay silent, and so do sessions you have muted for push notifications (`notify_on_*` set to false). Waiting, idle or error sounds that come due together play once per profile. A waiting sound in the browser is skipped right after the approval chime for the same session.
++A waiting, idle or error status has to hold for a moment (5s for waiting, 2s for idle and error) before it sounds, on both targets, so a flapping session stays quiet. An idle that follows a stopped or starting status (a resume, a launch reaching its prompt, or a cancelled retry) ended no turn, so it is silent on both targets. Sessions that are archived, snoozed, ignored or trashed stay silent, and so do sessions you have muted for push notifications (`notify_on_*` set to false). Waiting, idle or error sounds that come due together play once per profile. A waiting sound in the browser is skipped right after the approval chime for the same session.
+ 
+ Each event has an on/off switch per target (under Advanced in settings), all on by default. `browser_scope` limits which sessions sound in the browser: `other_sessions` stays silent for the session open in that tab, and `hidden_tab` sounds only while the tab is hidden. Both apply to the approval chime too. The browser uses the settings of the profile `aoe serve` runs under.
+ 
+```
+
+**File**: `src/acp/sandbox.rs` (modified, +132/-128)
+```diff
+@@ -245,7 +245,7 @@ fn record_built_sandbox(store: &NativeSessionStore, instance: &Instance) -> Resu
+         .storage()
+         .acquire_instance_lifecycle_lock(&instance.id)?;
+     validate_launch(store, instance)?;
+-    store.commit(&mut |rows, _| {
++    store.commit_metadata(&mut |rows, _| {
+         let row = rows
+             .iter_mut()
+             .find(|row| row.id == instance.id)
+@@ -319,7 +319,7 @@ fn reconcile_provider_container_with(
+         );
+     }
+     store
+-        .commit(&mut |rows, _| {
++        .commit_metadata(&mut |rows, _| {
+             let row = rows
+                 .iter_mut()
+                 .find(|row| row.id == instance.id)
+@@ -342,139 +342,19 @@ fn reconcile_provider_container_with(
+     Ok(true)
+ }
+ 
+-#[cfg(test)]
+-mod tests {
+-
+-    #[test]
+-    fn admission_env_follows_the_launched_adapter() {
+-        let dir = tempfile::tempdir().unwrap();
+-        std::fs::create_dir_all(dir.path().join("bin")).unwrap();
+-        std::fs::write(dir.path().join("bin/proxy"), "").unwrap();
+-        let manifest = "id = \"zeta-plugin\"\nname = \"Zeta\"\nversion = \"1.0.0\"\n\
+-             api_version = 37\ncapabilities = [\"acp.agent.provide\"]\n\
+-             [[agent_integrations]]\ntool = \"zeta\"\n\
+-             [agent_integrations.acp]\nid = \"zeta\"\ndisplay_name = \"Zeta\"\n\
+-             failure_policy = \"refuse\"\n\
+-             [agent_integrations.acp.env.defaults]\nZZ_ZETA_KEY = \"k\"\n\
+-             [agent_integrations.acp.proxy]\ncommand = \"bin/proxy\"\n\
+-             protocol_version = 1\nprimitive_schema_version = 3\n";
+-        let plugin = crate::plugin::LoadedPlugin {
+-            manifest: toml::from_str(manifest).unwrap(),
+-            enabled: true,
+-            trust: aoe_plugin_api::TrustLevel::Community,
+-            validation: crate::plugin::registry::ValidationState::Local,
+-            source: None,
+-            dir: Some(dir.path().to_path_buf()),
+-            manifest_hash: String::new(),
+-            granted: true,
+-        };
+-        let registry = crate::acp::AgentRegistry::with_snapshot(
+-            &crate::plugin::PluginRegistry::from_test_plugins(vec![plugin]),
+-        );
+-        let keys = |session: &crate::session::config::SessionConfig| -> Vec<String> {
+-            effective_launch_env_in(&registry, "zeta", session, &[], &[])
+-                .iter()
+-                .map(|e| e.key().to_string())
+-                .collect()
+-        };
+-        let mut session = crate::session::config::SessionConfig::default();
+-        assert_eq!(keys(&session), vec!["ZZ_ZETA_KEY"]);
+-
+-        session
+-            .agent_acp_cmd
+-            .insert("zeta".into(), "my-adapter".into());
+-        assert!(
+-            keys(&session).is_empty(),
+-            "a user command carries no plugin defaults"
+-        );
+-    }
+-    use super::*;
+-    use crate::containers::Teardown;
+-    use crate::session::SandboxInfo;
+-    use std::sync::atomic::Ordering;
+-
+-    fn sandboxed(built_for: Option<&str>) -> Instance {
+-        let mut instance = Instance::new("claude", "/tmp/aoe-provider-stamp");
+-        instance.source_profile = "default".into();
+-        instance.view = crate::session::View::Structured;
+-        instance.agent_provider = Some("vertex".into());
+-        instance.sandbox_info = Some(SandboxInfo {
+-            provider: built_for.map(str::to_owned),
+-            enabled: true,
+-            container_id: Some("old-container".into()),
+-            image: "alpine:latest".into(),
+-            container_name: "aoe-sandbox-stamp".into(),
+-            extra_env: None,
+-            custom_instruction: None,
+-            before_start_env: Vec::new(),
+-            before_start_hook_env: Vec::new(),
+-            container_workdir: Some("/old-workdir".into()),
+-            workspace_root_identity: None,
+-        });
+-        instance
+-    }
+-
+-    async fn native(
+-        instance: &Instance,
+-    ) -> (Arc<crate::server::AppState>, Arc<NativeSessionStore>) {
+-        crate::server::test_support::seed_instances_on_disk_for_test(
+-            "default",
+-            vec![instance.clone()],
+-        );
+-        let state = crate::server::test_support::build_test_app_state(vec![instance.clone()]);
+-        crate::server::test_support::refresh_canonical_metadata_for_test(&state).await;
+-        let (store, ()) = NativeSessionStore::open_for_launch(state.clone(), instance, ())
+-            .await
+-            .unwrap();
+-        (state, store)
+-    }
+-
+-    #[cfg(unix)]
+-    fn construction_instance(project: &std::path::Path) -> Instance {
+-        let mut instance = sandboxed(None);
+-        instance.project_path = project.to_string_lossy().into_owned();
+-        instance.tool = "bash".into();
+-        instance.agent_provider = None;
+-        instance.sandbox_store_generation =
+-            crate::session::config::container_config::CURRENT_SANDBOX_STORE_GENERATION;
+-        let sandbox = instance.sandbox_info.as_mut().unwrap();
+-        sandbox.container_id 
+```
+
+**File**: `src/acp/supervisor/mod.rs` (modified, +34/-2)
+```diff
+@@ -67,18 +67,30 @@ type Workers = Arc<Mutex<HashMap<String, WorkerHandle>>>;
+ type SeqMap = std::sync::Mutex<HashMap<String, Arc<SeqCounter>>>;
+ 
+ /// A session's seq counter. Allocation and publication are serialised by `next`, held through
+-/// store I/O; `last` mirrors the last allocated seq so a reader never waits on that I/O.
+-#[derive(Default, Debug)]
++/// store I/O; `last` mirrors the last allocated seq so a reader never waits on that I/O. `life`
++/// is unique per counter, so a purge can retire the life it removed without refusing a later
++/// row that reuses the id.
++#[derive(Debug)]
+ struct SeqCounter {
+     next: std::sync::Mutex<u64>,
+     last: std::sync::atomic::AtomicU64,
++    life: u64,
++}
++
++static NEXT_SEQ_LIFE: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
++
++impl Default for SeqCounter {
++    fn default() -> Self {
++        Self::starting_at(0)
++    }
+ }
+ 
+ impl SeqCounter {
+     fn starting_at(seq: u64) -> Self {
+         Self {
+             next: std::sync::Mutex::new(seq),
+             last: std::sync::atomic::AtomicU64::new(seq),
++            life: NEXT_SEQ_LIFE.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
+         }
+     }
+ 
+@@ -760,6 +772,17 @@ impl<S: BroadcastSink> Supervisor<S> {
+         Ok(())
+     }
+ 
++    /// Forget a session whose Structured history is going away and delete its events behind every
++    /// queued write. The writer then refuses any publication still carrying the removed counter's
++    /// life. `checked` reports a failed delete.
++    pub(crate) fn purge_session(&self, session_id: &str, checked: bool) -> anyhow::Result<()> {
++        let life = lock_recover(&self.next_seqs)
++            .get(session_id)
++            .map(|counter| counter.life);
++        self.forget_session(session_id)?;
++        self.sink.delete_session_events(session_id, life, checked)
++    }
++
+     /// Seed seq counters from the event store's stored maxima.
+     pub fn hydrate_seqs(&self, pairs: impl IntoIterator<Item = (String, u64)>) {
+         if let Ok(mut guard) = self.next_seqs.lock() {
+@@ -777,6 +800,15 @@ impl<S: BroadcastSink> Supervisor<S> {
+         latest_seq_in(&self.next_seqs, session_id)
+     }
+ 
++    /// Whether a publish holds the session's seq counter.
++    #[cfg(test)]
++    pub(crate) fn test_seq_counter_held(&self, session_id: &str) -> bool {
++        matches!(
++            session_seq(&self.next_seqs, session_id).next.try_lock(),
++            Err(std::sync::TryLockError::WouldBlock)
++        )
++    }
++
+     /// The `(epoch, seq)` the session's last install published through for the worker it
+     /// replaced. Takes only its own lock, so it is safe under other locks.
+     pub(crate) fn retired_through(&self, session_id: &str) -> Option<(u64, u64)> {
+```
+
+**File**: `src/acp/supervisor/publish.rs` (modified, +44/-1)
+```diff
+@@ -3,7 +3,7 @@
+ use tracing::info;
+ 
+ use super::{
+-    publish_next_persisted, publish_with_next_seq, BroadcastSink, PromptDisposition,
++    publish_next_persisted, publish_with_next_seq, BroadcastSink, Persisted, PromptDisposition,
+     PublishedPrompt, SeqMap, Supervisor, WorkerKind,
+ };
+ use crate::acp::approvals::ApprovalDecision;
+@@ -48,6 +48,49 @@ impl<S: BroadcastSink> Supervisor<S> {
+         self.publish_next(session_id, &Event::AgentStartupError { message, cause });
+     }
+ 
++    /// Allocate a startup error's seq and queue it while `claim` holds, checked under the
++    /// session's counter lock; `None` if it no longer does. The claim is released once the seq is
++    /// allocated, and queueing can wait on a full write queue. The receipt waits for the store,
++    /// which refuses the error if a purge retired this counter's life meanwhile.
++    pub(crate) fn queue_startup_error_for(
++        &self,
++        session_id: &str,
++        message: String,
++        cause: Option<StartupCause>,
++        claim: crate::server::acp_events::StartupErrorClaim<'_>,
++    ) -> Option<Persisted> {
++        let event = Event::AgentStartupError { message, cause };
++        #[cfg(test)]
++        super::sink::blocking_io(|| {
++            crate::server::acp_events::retry_test_gate::BlockingGate::wait(&format!(
++                "{session_id}#fetch"
++            ))
++        });
++        let counter = super::session_seq(&self.next_seqs, session_id);
++        super::sink::blocking_io(|| {
++            #[cfg(test)]
++            crate::server::acp_events::retry_test_gate::BlockingGate::wait(&format!(
++                "{session_id}#counter"
++            ));
++            let mut last = super::lock_recover(&counter.next);
++            let owned = claim.owned()?;
++            #[cfg(test)]
++            crate::server::acp_events::retry_test_gate::BlockingGate::wait(&format!(
++                "{session_id}#allocate"
++            ));
++            let seq = counter.allocate(&mut last);
++            drop(owned);
++            #[cfg(test)]
++            crate::server::acp_events::retry_test_gate::BlockingGate::wait(&format!(
++                "{session_id}#queue"
++            ));
++            Some(
++                self.sink
++                    .queue_persisted_in_life(session_id, seq, &event, counter.life),
++            )
++        })
++    }
++
+     /// The startup error of a launch held for the sandbox login: the instruction, and the
+     /// `command` and `profile` the recovery needs, as the 409 body carries them.
+     pub fn publish_login_required(
+```
+
+**File**: `src/acp/supervisor/sink.rs` (modified, +193/-0)
+```diff
+@@ -60,6 +60,26 @@ pub trait BroadcastSink: Send + Sync + 'static {
+     }
+     /// Drop all stored events for a session (import retry).
+     fn clear_session_events(&self, _session_id: &str) {}
++    /// Delete a removed session's events after every earlier write; with `retired_life`, refuse
++    /// later publications from that counter life. `checked` reports a failed delete.
++    fn delete_session_events(
++        &self,
++        _session_id: &str,
++        _retired_life: Option<u64>,
++        _checked: bool,
++    ) -> anyhow::Result<()> {
++        Ok(())
++    }
++    /// [`Self::queue_persisted`] from counter `life`, which a purge can retire.
++    fn queue_persisted_in_life(
++        &self,
++        session_id: &str,
++        seq: u64,
++        event: &Event,
++        _life: u64,
++    ) -> Persisted {
++        self.queue_persisted(session_id, seq, event)
++    }
+     /// Nonces of approvals requested on disk but never resolved.
+     fn unresolved_approval_nonces(&self, _session_id: &str) -> Vec<Nonce> {
+         Vec::new()
+@@ -142,13 +162,19 @@ pub struct ChannelSink {
+     writer: Option<std::thread::JoinHandle<()>>,
+     #[cfg(test)]
+     flushes: std::sync::atomic::AtomicUsize,
++    #[cfg(test)]
++    topic_deletes: std::sync::atomic::AtomicUsize,
+ }
+ 
+ struct Persister {
+     tx: broadcast::Sender<crate::server::AcpBroadcastFrame>,
+     event_store: Arc<EventStore>,
+     /// Live control-state projection read by prompt dispatch.
+     control_cache: Arc<crate::acp::control_cache::ControlStateCache>,
++    /// The highest counter life each purged session retired. Also the fence: a publication from a
++    /// counter life holds it from its check through its store, and a topic delete from the delete
++    /// through retiring the life, so the two never interleave, on the writer or inline.
++    retired_lives: std::sync::Mutex<std::collections::HashMap<String, u64>>,
+     /// Runs transcript rung builds off the writer thread; none outside a runtime.
+     runtime: Option<tokio::runtime::Handle>,
+ }
+@@ -160,11 +186,19 @@ struct Publication {
+     attachments: Vec<AttachmentBlob>,
+     worker_generation: Option<u64>,
+     persisted: Option<std::sync::mpsc::SyncSender<bool>>,
++    /// The counter life the seq came from, when a purge must be able to refuse it.
++    life: Option<u64>,
+ }
+ 
+ enum Job {
+     Publish(Box<Publication>),
+     Flush(std::sync::mpsc::SyncSender<()>),
++    DeleteTopic {
++        session_id: String,
++        retired_life: Option<u64>,
++        checked: bool,
++        done: std::sync::mpsc::SyncSender<anyhow::Result<()>>,
++    },
+     #[cfg(test)]
+     Test(Box<dyn FnOnce() + Send>),
+ }
+@@ -179,6 +213,7 @@ impl ChannelSink {
+             tx,
+             event_store,
+             control_cache,
++            retired_lives: Default::default(),
+             runtime: tokio::runtime::Handle::try_current().ok(),
+         });
+         let (jobs, queue) = std::sync::mpsc::sync_channel(WRITE_QUEUE_CAPACITY);
+@@ -210,6 +245,8 @@ impl ChannelSink {
+             writer,
+             #[cfg(test)]
+             flushes: Default::default(),
++            #[cfg(test)]
++            topic_deletes: Default::default(),
+         }
+     }
+ 
+@@ -272,6 +309,22 @@ impl super::Supervisor<ChannelSink> {
+         self.sink.submit(Job::Test(Box::new(run)));
+     }
+ 
++    /// Fill the write queue behind a held writer, so the next submit waits for a slot.
++    #[cfg(test)]
++    pub(crate) fn test_fill_write_queue(&self) {
++        for _ in 0..WRITE_QUEUE_CAPACITY {
++            self.test_run_on_writer(|| {});
++        }
++    }
++
++    /// Topic deletes queued so far, so a test can tell a purge is waiting on the writer.
++    #[cfg(test)]
++    pub(crate) fn test_topic_deletes(&self) -> usize {
++        self.sink
++            .topic_deletes
++            .load(std::sync::atomic::Ordering::SeqCst)
++    }
++
+     /// Flushes requested so far, so a test can tell a reader is waiting on the writer.
+     #[cfg(test)]
+     pub(crate) fn test_flushes(&self) -> usize {
+@@ -289,6 +342,20 @@ impl Drop for ChannelSink {
+     }
+ }
+ 
++fn lock_retired(
++    retired: &std::sync::Mutex<std::collections::HashMap<String, u64>>,
++) -> std::sync::MutexGuard<'_, std::collections::HashMap<String, u64>> {
++    #[cfg(test)]
++    if matches!(retired.try_lock(), Err(std::sync::TryLockError::WouldBlock)) {
++        FENCE_CONTENDED.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
++    }
++    retired.lock().unwrap_or_else(|e| e.into_inner())
++}
++
++/// Times a caller found the fence held, so a test can tell an inline delete is waiting on it.
++#[cfg(test)]
++static FENCE_CONTENDED: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
++
+ impl BroadcastSink for ChannelSink {
+     fn publish(&self, session_id: &str, seq: u64, event: &Event) {
+         let _ = self.publish_persisted(session_id, seq, event);
+@@ -304,6 +371,7 @@ impl BroadcastSink for ChannelSink {
+             attachments: Vec::new(),
+             worker_generation: Some(generatio
+```
+
+**File**: `src/server/acp_events.rs` (modified, +1025/-50)
+```diff
+@@ -1036,18 +1036,50 @@ fn revival_pending_clears_on(status: Status) -> bool {
+     )
+ }
+ 
+-/// The Retry attempt that owns a row's `Starting`, by session id. Never held across an await.
+-/// Order: `instances`, then the supervisor's `workers`, then this map; `retired_through` is read
+-/// before this map is locked.
++/// The Retry attempt that owns a row's `Starting`, by session id; a frame that settles the row
++/// removes its entry. Never held across an await. Order: `instances`, then the supervisor's
++/// `workers`, then this map; a session's seq counter may be held when this map is taken
++/// ([`StartupErrorClaim`]), so nothing takes a counter while holding it. `retired_through` is
++/// read before this map is locked.
+ pub(crate) type RetryStarting = std::sync::Mutex<std::collections::HashMap<String, RetryAttempt>>;
+ 
++/// A failed attempt's right to publish its startup error, re-checked when its seq is allocated.
++/// Watermarks are read under the owner lock, so the error is either allocated below a later
++/// attempt's watermark or not at all.
++pub(crate) struct StartupErrorClaim<'a> {
++    owners: &'a RetryStarting,
++    id: &'a str,
++    attempt: u64,
++}
++
++impl StartupErrorClaim<'_> {
++    /// The owner lock, while this attempt still owns an unsettled row.
++    pub(crate) fn owned(
++        &self,
++    ) -> Option<std::sync::MutexGuard<'_, std::collections::HashMap<String, RetryAttempt>>> {
++        #[cfg(test)]
++        retry_test_gate::BlockingGate::wait(&format!("{}#claim", self.id));
++        let owners = self.owners.lock().unwrap_or_else(|e| e.into_inner());
++        if !owners
++            .get(self.id)
++            .is_some_and(|owner| owner.attempt == self.attempt && !owner.rolled_back)
++        {
++            return None;
++        }
++        Some(owners)
++    }
++}
++
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub(crate) struct RetryAttempt {
+     attempt: u64,
+     /// The latest event seq when the attempt began: frames at or below it are a retired worker's.
+     watermark: u64,
+-    /// The launch's epoch: once its worker is installed, the attempt can no longer roll back.
+-    epoch: u64,
++    /// The launch's epoch, once admitted: once its worker is installed, the attempt can no
++    /// longer roll back. `None` while a resumed stop's sandbox is still being prepared.
++    epoch: Option<u64>,
++    /// The status the first attempt started from; a takeover keeps it.
++    origin: RetryOrigin,
+     /// The attempt's launch failed and its rollback restored the Error. Kept until the new worker
+     /// reports past its cutoff, since its startup error can arrive after the rollback.
+     rolled_back: bool,
+@@ -1073,7 +1105,8 @@ impl RetryAttempt {
+         Self {
+             attempt: 0,
+             watermark: 0,
+-            epoch: 0,
++            epoch: None,
++            origin: RetryOrigin::Error,
+             rolled_back: true,
+         }
+     }
+@@ -1102,7 +1135,7 @@ impl RetryAttempt {
+     /// background work). `retired` is the supervisor's `retired_through` for the session.
+     fn retired_through(&self, retired: Option<(u64, u64)>) -> u64 {
+         match retired {
+-            Some((epoch, seq)) if epoch == self.epoch => self.watermark.max(seq),
++            Some((epoch, seq)) if Some(epoch) == self.epoch => self.watermark.max(seq),
+             _ => self.watermark,
+         }
+     }
+@@ -1186,56 +1219,118 @@ fn report_failure_after_rollback(inst: &mut Instance, status_tx: &broadcast::Sen
+     apply_status_intent(inst, StatusPolicy::Authoritative, Status::Error, status_tx);
+ }
+ 
++/// The status a Retry starts from, which decides what a failed launch leaves.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(crate) enum RetryOrigin {
++    Error,
++    /// A `Stopped` row that `resume_structured_stop` saved `Idle`.
++    ResumedStop,
++}
++
++impl RetryOrigin {
++    fn policy(self) -> StatusPolicy {
++        match self {
++            Self::Error => StatusPolicy::Launch,
++            Self::ResumedStop => StatusPolicy::ResumedLaunch,
++        }
++    }
++
++    fn prior(self) -> Status {
++        match self {
++            Self::Error => Status::Error,
++            Self::ResumedStop => Status::Idle,
++        }
++    }
++}
++
+ /// A Retry's `Starting`, held until the launch succeeds. Dropped armed (an error return, a
+-/// panic or a cancelled handler), it restores the Error unless a newer frame moved the row
+-/// or a later attempt owns it.
++/// panic or a cancelled handler), it restores the prior status unless a newer frame moved the
++/// row or a later attempt owns it. A resumed stop's launch failure is new instead: it is
++/// published as the Agent's startup error.
+ pub(crate) struct RetryStartingGuard {
+     state: Arc<AppState>,
+     id: String,
+     attempt: u64,
+-    epoch: u64,
++    epoch: Option<u64>,
++    origin: RetryOrigin,
++    failure: Option<RetryFailure>,
+     armed: bool,
+ }
+ 
++/// A resumed stop's launch failure, published as the Agent's startup error.
++struct RetryFailure {
++    me
+```
+
+**File**: `src/server/acp_reconciler/resume.rs` (modified, +9/-4)
+```diff
+@@ -778,10 +778,15 @@ mod tests {
+         };
+         state.acp_event_store.record(&id, 1, &stopped()).unwrap();
+         state.acp_supervisor.hydrate_seqs([(id.clone(), 1)]);
+-        crate::server::acp_events::RetryStartingGuard::begin(&state, &id, 0)
+-            .await
+-            .expect("an Error row starts")
+-            .disarm();
++        crate::server::acp_events::RetryStartingGuard::begin(
++            &state,
++            &id,
++            crate::server::acp_events::RetryOrigin::Error,
++            0,
++        )
++        .await
++        .expect("an Error row starts")
++        .disarm();
+         state.acp_event_store.record(&id, 2, &stopped()).unwrap();
+         seed_in_flight_status(&state, &id).await;
+         assert_ne!(
+```
+
+---
+
+### Incident Patch 3: `b95df033` (2026-12-13)
+**Commit Message**: fix(web): preserve ACP prompts queued after clear (#6658)
+
+* fix(web): preserve ACP prompts queued after clear
+
+* fix(web): retain ACP drafts deferred by queue clear
+
+* fix(web): bound ACP queue clear waits
+
+* fix(web): hide earlier ACP queue rows until clear settles
+
+* fix(web): keep ACP clear and queue edits safe on older browsers
+
+* fix(web): keep saved ACP drafts separate and reuse queue ids
+
+* fix(web): clear submitted ACP drafts after unmount
+
+* fix(web): keep ACP queue moving after draft write failure
+
+* fix(web): keep drafts editable during ACP queue clear
+
+Use the existing draft while Clear runs and send through the normal path after a known result. Cancel the waiting send when the user edits the draft or leaves the view. Keep the original draft when leaving a recalled queue edit.
+
+Keep fallback POSTs in order if Clear times out before DELETE. Retire cached retries before issuing DELETE so a reload cannot replay old rows.
+
+* fix(web): let ACP sending resume after an unconfirmed clear
+
+Let users resume once the browser request ends without a clear result. Re-list the queue and keep the draft for manual send. Show feedback for blocked sends and keep focus in the active contr
+
+**File**: `docs/structured-view/interface.md` (modified, +4/-0)
+```diff
+@@ -101,6 +101,10 @@ The composer keeps messages the session cannot accept yet:
+ 
+ The daemon owns the queue, so any client reads the same entries and they survive a page reload, a reconnect, and leaving the view. Queued attachment bytes become eligible for periodic cleanup 24 hours after queueing; a drain batch is dropped unsent only when it has neither text nor remaining attachments, otherwise it is sent without the cleaned-up ones.
+ 
++In the dashboard, **Clear all** waits for earlier sends. If you press Send while Clear is pending, the composer keeps the draft and its files. An unchanged draft sends when the result is known while you stay in the session. If you leave the session or reload during the wait, you can send the draft yourself once that Clear has finished.
++
++If the dashboard cannot confirm a Clear it already sent, it pauses sending in that session and keeps the draft. A later confirmation or refusal lets you send again. If the browser's request ends without a clear result, click **Resume sending** to refresh the queue, then send the draft yourself. An earlier Clear can still finish after you resume or reload and remove a later queued message.
++
+ Click a queued row to edit it inline (on a touch-only device, tap it and tap ✓ to save), or, with the composer empty and the caret at the start, press `↑` to pull the most recent queued prompt back in; `↑` and `↓` walk the queue and restore your draft once you step past the newest. A banner (TUI: the composer border title) reads **Editing queued message N of M** while you recall, `Esc` abandons the edit, and sending updates that entry in place rather than queueing a duplicate.
+ 
+ ## Stopping a turn
+```
+
+**File**: `web/src/components/acp/AcpRuntime.tsx` (modified, +4/-0)
+```diff
+@@ -64,6 +64,8 @@ export interface AcpContext {
+   resolveApproval: (nonce: string, decision: ApprovalDecision, optionId?: string) => Promise<void>;
+   resolveElicitation: (nonce: string, resolution: ElicitationResolution) => Promise<void>;
+   sendPrompt: (text: string, attachments?: PromptAttachmentInput[]) => Promise<void>;
++  queueClearState: Session["queueClearState"];
++  resumeAfterClear: () => void;
+   retryRejectedPrompt: (prompt: RejectedPrompt) => Promise<void>;
+   /** The composer's Stop, escalating a cancel the Agent ignores. */
+   stopTurn: () => void;
+@@ -250,6 +252,8 @@ export function AcpRuntime({
+         resolveApproval: acp.resolveApproval,
+         resolveElicitation: acp.resolveElicitation,
+         sendPrompt: acp.sendPrompt,
++        queueClearState: acp.queueClearState,
++        resumeAfterClear: acp.resumeAfterClear,
+         retryRejectedPrompt: acp.retryRejectedPrompt,
+         stopTurn: () => void onCancel(),
+         pendingAttachments,
+```
+
+**File**: `web/src/components/acp/Composer.test.tsx` (modified, +87/-0)
+```diff
+@@ -56,6 +56,8 @@ function Harness({
+         connected
+         turnActive={isRunning}
+         enqueuePrompt={() => {}}
++        queueClearState={null}
++        resumeAfterClear={() => {}}
+         promptCapabilities={null}
+         pendingAttachments={[]}
+         setPendingAttachments={() => {}}
+@@ -137,6 +139,71 @@ describe("toolbar and send", () => {
+     expect(enqueuePrompt).not.toHaveBeenCalled();
+   });
+ 
++  it.each(["text edited", "text restored", "file replaced", "view covered", "page left", "Clear unconfirmed"] as const)(
++    "keeps a waiting draft when the %s",
++    (changed) => {
++      const enqueuePrompt = vi.fn();
++      const file = { kind: "image" as const, mimeType: "image/png", name: "draft.png", dataB64: "AQID" };
++      const props = {
++        enqueuePrompt,
++        pendingAttachments: [file],
++        setPendingAttachments: vi.fn(),
++        queueClearState: "pending" as const,
++      };
++      const { textarea, rerender } = mount(props);
++      fireEvent.change(textarea(), { target: { value: "waiting draft" } });
++      fireEvent.click(screen.getByRole("button", { name: "Send message" }));
++      expect(textarea().value).toBe("waiting draft");
++
++      if (changed === "text edited" || changed === "text restored") {
++        fireEvent.change(textarea(), { target: { value: "new draft" } });
++        if (changed === "text restored") fireEvent.change(textarea(), { target: { value: "waiting draft" } });
++      } else if (changed === "file replaced") {
++        props.pendingAttachments = [{ ...file }];
++        rerender(<Harness {...props} />);
++      } else if (changed === "view covered") {
++        rerender(<Harness {...props} active={false} />);
++      } else if (changed === "page left") {
++        fireEvent(window, new Event("pagehide"));
++      } else {
++        rerender(<Harness {...props} queueClearState="unconfirmed" />);
++        expect(screen.getByRole("status").textContent).toMatch(/Clear all is unconfirmed/);
++        fireEvent.submit(textarea().form!);
++      }
++
++      rerender(<Harness {...props} active queueClearState={null} />);
++      expect(textarea().value).toBe(changed === "text edited" ? "new draft" : "waiting draft");
++      expect(enqueuePrompt).not.toHaveBeenCalled();
++      expect(props.setPendingAttachments).not.toHaveBeenCalled();
++    },
++  );
++
++  it("keeps a waiting draft when Clear settles while a selected file still loads", async () => {
++    const readAsDataURL = FileReader.prototype.readAsDataURL;
++    let finishReading!: () => void;
++    vi.spyOn(FileReader.prototype, "readAsDataURL").mockImplementation(function (this: FileReader, file) {
++      finishReading = () => readAsDataURL.call(this, file);
++    });
++    const props = {
++      enqueuePrompt: vi.fn(),
++      setPendingAttachments: vi.fn(),
++      promptCapabilities: { image: true, audio: false, embeddedContext: false },
++    };
++    const { textarea, container, rerender } = mount({ ...props, queueClearState: "pending" });
++    fireEvent.change(textarea(), { target: { value: "waiting draft" } });
++    fireEvent.click(screen.getByRole("button", { name: "Send message" }));
++    fireEvent.change(container.querySelector('input[type="file"]')!, {
++      target: { files: [new File([new Uint8Array([1, 2, 3])], "shot.png", { type: "image/png" })] },
++    });
++    expect(finishReading).toBeTypeOf("function");
++
++    rerender(<Harness {...props} />);
++    finishReading();
++    await waitFor(() => expect(props.setPendingAttachments).toHaveBeenCalledWith(expect.any(Function)));
++    expect(props.enqueuePrompt).not.toHaveBeenCalled();
++    expect(textarea().value).toBe("waiting draft");
++  });
++
+   it.each([
+     [{ amount: 0.42, currency: "USD" }, 120_000, "60%"],
+     [null, 50_000, "25%"],
+@@ -479,6 +546,26 @@ describe("draft persistence", () => {
+     unmount();
+     expect(stored("sess-a")).toBe("typed then switched");
+   });
++
++  it("restores the original draft after leaving a recalled edit during Clear", async () => {
++    const sessionId = "sess-clear-recall";
++    const { textarea, rerender, unmount } = mount({
++      sessionId,
++      queuedPrompts: [{ id: "old", text: "old queued prompt", queuedAt: "2026-01-01T00:00:00Z" }],
++    });
++    fireEvent.change(textarea(), { target: { value: "original draft" } });
++    textarea().setSelectionRange(0, 0);
++    fireEvent.keyDown(textarea(), { key: "ArrowUp" });
++    await act(async () => vi.advanceTimersByTime(50));
++    expect(textarea().value).toBe("old queued prompt");
++
++    rerender(<Harness sessionId={sessionId} queueClearState="pending" />);
++    fireEvent.change(textarea(), { target: { value: "edited queued prompt" } });
++    advance(250);
++    expect(stored(sessionId)).toBe("original draft");
++    unmount();
++    expect((await mountSession(sessionId)).textarea().value).toBe("original draft");
++  });
+ });
+ 
+ describe("file-edit notification", () => {
+```
+
+**File**: `web/src/components/acp/Composer.tsx` (modified, +96/-12)
+```diff
+@@ -2,9 +2,9 @@
+ // `/` command trigger popovers, attachments, queue recall, and draft persistence.
+ 
+ import { ComposerPrimitive } from "@assistant-ui/react";
+-import { MENU } from "../../lib/surfaces";
++import { BUTTON_INLINE, MENU } from "../../lib/surfaces";
+ import { unstable_defaultDirectiveFormatter as defaultDirectiveFormatter } from "@assistant-ui/core";
+-import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
++import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useSyncExternalStore } from "react";
+ import { AtSign, Paperclip, Pencil, Slash } from "lucide-react";
+ 
+ import { useFocusTerminalTarget } from "../../hooks/useFocusTerminalTarget";
+@@ -64,6 +64,7 @@ import {
+ import { useDictationBurstGuard } from "./useDictationBurstGuard";
+ import { useProviderSwitch } from "./useProviderSwitch";
+ import { TRANSCRIPT_COLUMN } from "./transcriptColumn";
++import type { AcpContext } from "./AcpRuntime";
+ 
+ interface Props {
+   /** False for a hidden or covered retained view: it takes no focus requests. */
+@@ -98,6 +99,8 @@ interface Props {
+   turnActive: boolean;
+   /** Queue path used by the custom send buttons and mid-turn Enter, which the primitive blocks. */
+   enqueuePrompt: (text: string, attachments?: PromptAttachmentInput[]) => void | Promise<void>;
++  queueClearState: AcpContext["queueClearState"];
++  resumeAfterClear: () => void;
+   promptCapabilities: PromptCapabilities | null;
+   /** Owned by AcpRuntime so the idle Enter path can read them on submit. */
+   pendingAttachments: PromptAttachmentInput[];
+@@ -124,13 +127,31 @@ export function Composer(props: Props) {
+   const { keyboardOpen } = useMobileKeyboard();
+   // Regular iOS Safari already lifts the composer by keyboardHeight; only the PWA needs this.
+   const iosPwa = useMemo(() => isIOS() && isStandalone(), []);
+-  const recall = useQueueRecall(queuedPrompts, client, loadText);
+-  const canSend = !props.blockedReason && (composerText.trim().length > 0 || attachments.supported.length > 0);
++  const clearing = props.queueClearState !== null;
++  const clearUnconfirmed = clearing && props.queueClearState !== "pending";
++  const canResumeAfterClear = props.queueClearState === "resumable";
++  const recall = useQueueRecall(queuedPrompts, client, loadText, clearing);
++  const { recallRef } = recall;
++  const pendingSend = useRef<{ text: string; files: PromptAttachmentInput[] } | null>(null);
++  const cancelPendingSend = useCallback(() => {
++    pendingSend.current = null;
++  }, []);
++  const addFiles = (files: FileList | File[]) => {
++    cancelPendingSend();
++    void attachments.addFiles(files);
++  };
++  const canSend =
++    !props.blockedReason &&
++    !clearUnconfirmed &&
++    !(clearing && recall.recallInfo) &&
++    (composerText.trim().length > 0 || attachments.supported.length > 0);
+   const provider = useProviderSwitch(sessionId, props.currentAgent, props.currentProvider);
+ 
+   const submitComposer = useCallback(() => {
++    if (props.blockedReason || clearUnconfirmed) return;
+     const cur = recall.recallRef.current;
+     if (cur) {
++      if (clearing) return;
+       recall.applyRecall(null);
+       const text = client.getState().text.trim();
+       // Submitting while browsing edits in place; if the entry drained, send normally so nothing is lost.
+@@ -141,14 +162,46 @@ export function Composer(props: Props) {
+         return;
+       }
+     }
++    if (clearing) {
++      const text = client.getState().text;
++      const files = attachments.supported;
++      if (text.trim() || files.length) pendingSend.current = { text, files };
++      return;
++    }
++    pendingSend.current = null;
+     sendFromTextarea(taRef, client, props.enqueuePrompt, sessionId, attachments.supported, () =>
+       props.setPendingAttachments([]),
+     );
+-  }, [client, props, sessionId, attachments.supported, queuedPrompts, recall]);
++  }, [client, props, sessionId, attachments.supported, queuedPrompts, recall, clearing, clearUnconfirmed]);
++
++  const completePendingSend = useEffectEvent(() => {
++    if (props.active === false || clearUnconfirmed || props.blockedReason) {
++      pendingSend.current = null;
++      return;
++    }
++    if (clearing) return;
++    const pending = pendingSend.current;
++    pendingSend.current = null;
++    if (
++      pending &&
++      pending.text === client.getState().text &&
++      pending.files.length === attachments.supported.length &&
++      pending.files.every((file, index) => file === attachments.supported[index])
++    ) {
++      submitComposer();
++    }
++  });
++  useEffect(() => {
++    completePendingSend();
++  }, [props.active, props.blockedReason, props.queueClearState]);
+ 
+   usePluginDraftOperations(sessionId, client, taRef);
+   usePrimerPrefill(props.primerPrefill, loadText);
+-  useDraftPersistence(sessionId, client, composerText, draftTextRef, taRef);
++  const readDraftText = useCallback(
++    () => recallRef.current?.stashedDraft ?? draftTextRef.current,
++    [draftTextRef, recal
+```
+
+**File**: `web/src/components/acp/StructuredView.tsx` (modified, +2/-0)
+```diff
+@@ -618,6 +618,8 @@ function ComposerDock({
+           connected={status === "open" && !state.workerStopped && !state.workerRestarting}
+           turnActive={state.turnActive}
+           enqueuePrompt={ctx.sendPrompt}
++          queueClearState={ctx.queueClearState}
++          resumeAfterClear={ctx.resumeAfterClear}
+           promptCapabilities={state.promptCapabilities}
+           pendingAttachments={ctx.pendingAttachments}
+           setPendingAttachments={ctx.setPendingAttachments}
+```
+
+**File**: `web/src/components/acp/useComposerHooks.ts` (modified, +37/-17)
+```diff
+@@ -1,7 +1,7 @@
+ // State hooks behind the Composer: the stable composer client, queue recall,
+ // draft persistence, touch-input detection, trigger adapters, and attachments.
+ 
+-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
++import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
+ import { useAui, useAuiState } from "@assistant-ui/react";
+ import type { Unstable_TriggerAdapter, Unstable_TriggerItem } from "@assistant-ui/core";
+ 
+@@ -45,15 +45,15 @@ export function useComposerClient() {
+   return { client, composerText, draftTextRef };
+ }
+ 
+-/** Set the text, then focus with the caret at the end and resize (setText fires no input event). */
++/** Set the text, move the caret to the end, and resize (setText fires no input event). */
+ export function useLoadText(client: ComposerClient, taRef: TextareaRef) {
+   return useCallback(
+-    (text: string) => {
++    (text: string, focus = true) => {
+       client.setText(text);
+       requestAnimationFrame(() => {
+         const el = taRef.current;
+         if (!el) return;
+-        el.focus();
++        if (focus) el.focus();
+         const len = el.value.length;
+         try {
+           el.setSelectionRange(len, len);
+@@ -73,8 +73,9 @@ export function useDraftPersistence(
+   sessionId: string,
+   client: ComposerClient,
+   composerText: string,
+-  draftTextRef: React.RefObject<string>,
++  readDraftText: () => string,
+   taRef: TextareaRef,
++  onLeave: () => void,
+ ) {
+   useEffect(() => {
+     const saved = getDraft(sessionId);
+@@ -84,7 +85,10 @@ export function useDraftPersistence(
+         if (taRef.current) fitTextareaFallback(taRef.current);
+       });
+     }
+-    const flush = () => setDraft(sessionId, draftTextRef.current);
++    const flush = () => {
++      setDraft(sessionId, readDraftText());
++      onLeave();
++    };
+     // iOS Safari fires pagehide only on real unload, not on app switch.
+     const onHidden = () => {
+       if (document.visibilityState === "hidden") flush();
+@@ -98,13 +102,13 @@ export function useDraftPersistence(
+       document.removeEventListener("visibilitychange", onHidden);
+       flush();
+     };
+-  }, [client, sessionId, draftTextRef, taRef]);
++  }, [client, sessionId, readDraftText, taRef, onLeave]);
+ 
+-  // Reads the ref at fire time so a write scheduled before a send persists the cleared text.
++  // Read at fire time so a write scheduled before a send persists the cleared text.
+   useEffect(() => {
+-    const writeTimer = window.setTimeout(() => setDraft(sessionId, draftTextRef.current), 250);
++    const writeTimer = window.setTimeout(() => setDraft(sessionId, readDraftText()), 250);
+     return () => window.clearTimeout(writeTimer);
+-  }, [composerText, sessionId, draftTextRef]);
++  }, [composerText, sessionId, readDraftText]);
+ }
+ 
+ /** Touch-primary with no precise pointer. An iPad with a trackpad counts as desktop
+@@ -186,7 +190,8 @@ export function useTriggerAdapters(sessionId: string, availableCommands: AcpStat
+ export function useQueueRecall(
+   queuedPrompts: QueuedPrompt[],
+   client: ComposerClient,
+-  loadText: (text: string) => void,
++  loadText: ReturnType<typeof useLoadText>,
++  clearing: boolean,
+ ) {
+   const recallRef = useRef<RecallCursor | null>(null);
+   const [recallInfo, setRecallInfo] = useState<{ pos: number; total: number } | null>(null);
+@@ -223,12 +228,27 @@ export function useQueueRecall(
+       ),
+     [queuedPrompts, client, applyNav],
+   );
+-  const cancelToDraft = useCallback(() => {
+-    const cur = recallRef.current;
+-    if (!cur) return;
+-    loadText(cur.stashedDraft);
+-    applyRecall(null);
+-  }, [loadText, applyRecall]);
++  const cancelToDraft = useCallback(
++    (focus = true) => {
++      const cur = recallRef.current;
++      if (!cur) return;
++      loadText(cur.stashedDraft, focus);
++      applyRecall(null);
++    },
++    [loadText, applyRecall],
++  );
++  const restoreClearedRecall = useEffectEvent(() => {
++    const cursor = recallRef.current;
++    if (cursor && !queuedPrompts.some((row) => row.id === cursor.id)) cancelToDraft(false);
++  });
++  const wasClearing = useRef(false);
++  useEffect(() => {
++    const settled = wasClearing.current && !clearing;
++    wasClearing.current = clearing;
++    // The Clear receipt can settle after the click handler or the original view is gone.
++    // eslint-disable-next-line react-you-might-not-need-an-effect/no-event-handler
++    if (settled) restoreClearedRecall();
++  }, [clearing]);
+   return { recallRef, recallInfo, applyRecall, recall, cancelToDraft };
+ }
+ 
+```
+
+**File**: `web/src/hooks/acpSession/reducer.ts` (modified, +2/-2)
+```diff
+@@ -83,7 +83,7 @@ export type Action =
+     }
+   | { kind: "dequeue_prompt"; id: string }
+   | { kind: "edit_queued_prompt"; id: string; text: string }
+-  | { kind: "clear_queue" }
++  | { kind: "clear_queue"; pendingOnly?: boolean }
+   | { kind: "hydrate_server_queue"; rows: ServerQueuedPrompt[] }
+   | { kind: "confirm_queued_prompt"; id: string }
+   | { kind: "dismiss_primer" }
+@@ -384,7 +384,7 @@ export function reducer(state: AcpState, action: Action): AcpState {
+     case "edit_queued_prompt":
+       return mapQueued(state, action.id, (q) => ({ ...q, text: action.text }));
+     case "clear_queue":
+-      return { ...state, queuedPrompts: [] };
++      return { ...state, queuedPrompts: action.pendingOnly ? state.queuedPrompts.filter((q) => !q.pending) : [] };
+     case "hydrate_server_queue":
+       return hydrateServerQueue(state, action.rows);
+     case "confirm_queued_prompt":
+```
+
+**File**: `web/src/hooks/useAcpSession.test.ts` (modified, +363/-73)
+```diff
+@@ -5,10 +5,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+ 
+ import { emptyAcpState } from "../lib/acpTypes";
+ import { STATE_TTL_MS, STORAGE_KEY_PREFIX, getLiveQueueCount } from "../lib/acpStateStorage";
+-import { listServerQueue, reportAcpInteraction, type ServerQueuedPrompt } from "../lib/api";
++import { listServerQueue, reportAcpInteraction, WRITE_RECEIPT_DEADLINE_MS, type ServerQueuedPrompt } from "../lib/api";
+ import { RUNTIME_PROTOCOL_VERSION } from "../lib/generated/runtimeProtocol";
++import { reportError } from "../lib/toastBus";
+ import type { SessionResponse } from "../lib/types";
+-import { cacheGet, cacheSet } from "./acpSession/stateCache";
++import { cacheGet, cacheSet, loadPersistedState } from "./acpSession/stateCache";
+ import { ACP_DIAL_TIMEOUT_MS, ACP_MAX_RETRIES, ACP_WS_STALE_MS, acpRetryDelayMs } from "./acpSession/useAcpConnection";
+ import {
+   FakeWebSocket,
+@@ -28,6 +29,7 @@ vi.mock("../lib/api", async (importActual) => {
+   const actual = await importActual<typeof import("../lib/api")>();
+   return { ...actual, reportAcpInteraction: vi.fn(), listServerQueue: vi.fn(actual.listServerQueue) };
+ });
++vi.mock("../lib/toastBus", { spy: true });
+ 
+ type HookArgs = Parameters<typeof useAcpSession>;
+ 
+@@ -1715,8 +1717,10 @@ describe("sendPrompt outcomes", () => {
+ 
+ describe("server queue", () => {
+   let serverQueue: Map<string, ServerQueuedPrompt>;
++  let otherQueues: Map<string, Map<string, ServerQueuedPrompt>>;
+   let serverBusy: boolean;
+   let workerDown: boolean;
++  let promptPostHeld: Promise<void> | null;
+   // Set to hold the queue list's response until it resolves.
+   let queueListHeld: Promise<void> | null;
+   let queueListStarted: (() => void) | null;
+@@ -1730,6 +1734,7 @@ describe("server queue", () => {
+   let queuePostUncommitted: Promise<void> | null;
+   // Holds a DELETE before it is applied.
+   let queueDeleteHeld: Promise<void> | null;
++  let queueClearError: number | "network" | null;
+   // Holds a PATCH before it is applied.
+   let queuePatchHeld: Promise<void> | null;
+   const row = (id: string, text: string, extra: Partial<ServerQueuedPrompt> = {}): ServerQueuedPrompt => ({
+@@ -1742,8 +1747,10 @@ describe("server queue", () => {
+ 
+   beforeEach(() => {
+     serverQueue = new Map();
++    otherQueues = new Map();
+     serverBusy = false;
+     workerDown = false;
++    promptPostHeld = null;
+     queueListHeld = null;
+     queueListStarted = null;
+     queueListFails = false;
+@@ -1752,80 +1759,348 @@ describe("server queue", () => {
+     deliveredOnPost = new Set();
+     queuePostUncommitted = null;
+     queueDeleteHeld = null;
++    queueClearError = null;
+     queuePatchHeld = null;
+     vi.mocked(reportAcpInteraction).mockClear();
+     vi.mocked(listServerQueue).mockClear();
++    vi.mocked(reportError).mockClear();
+     calls = installAcpFakes(({ url, method, body }) => {
++      const sessionId = url.split("/")[3] ?? "";
++      const queue = otherQueues.get(sessionId) ?? serverQueue;
+       if (url.includes("/queue")) {
+         const item = url.match(/\/queue\/([^/?]+)/)?.[1];
+         if (method === "GET") {
+           queueListStarted?.();
+           if (queueListFails) return new Response("unavailable", { status: 503 });
+-          const list = () => json([...serverQueue.values()].sort((a, b) => a.seq - b.seq));
++          const list = () => json([...queue.values()].sort((a, b) => a.seq - b.seq));
+           return queueListHeld ? queueListHeld.then(list) : list();
+         }
+         if (method === "POST" && queuePostUncommitted) {
+           const parsed = JSON.parse(body!) as { id: string; text: string };
+           const held = queuePostUncommitted;
+           queuePostStarted?.();
+           return held.then(() => {
+-            serverQueue.set(parsed.id, row(parsed.id, parsed.text));
+-            return json(serverQueue.get(parsed.id));
++            queue.set(parsed.id, row(parsed.id, parsed.text));
++            return json(queue.get(parsed.id));
+           });
+         }
+         if (method === "POST") {
+           const parsed = JSON.parse(body!) as { id: string; text: string };
+-          serverQueue.set(parsed.id, row(parsed.id, parsed.text));
++          queue.set(parsed.id, row(parsed.id, parsed.text));
+           queuePostStarted?.();
+-          const saved = serverQueue.get(parsed.id);
+-          if (deliveredOnPost.delete(parsed.id)) serverQueue.delete(parsed.id);
++          const saved = queue.get(parsed.id);
++          if (deliveredOnPost.delete(parsed.id)) queue.delete(parsed.id);
+           return queuePostHeld ? queuePostHeld.then(() => json(saved)) : json(saved);
+         }
+         if (method === "PATCH" && item) {
+           const apply = () => {
+-            const existing = serverQueue.get(decodeURIComponent(item));
++            const existing = queue.get(decodeURIComponent(item));
+             if (!existing) return new Response("queued prompt not found", { status: 404 });
+             existing.text = (JSON.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6878** (closed): probe: does the core-rest stack headroom fix #6818 (@athal7)
-- **PR #6862** (2026-12-11): feat(web): open the New Session form with More options folded (@njbrake)
-- **PR #6861** (2026-12-11): feat(tui): show Title on the New Session dialog without unfolding More options (@njbrake)
-- **PR #6860** (2026-12-11): fix(tui): draw the sidebar's web link as a quiet hint, not a highlight (@njbrake)
-- **PR #6849** (2026-12-11): fix(web): raise the Profile override hooks badge to 7:1 contrast (@klubrake)
-- **PR #6846** (2026-12-11): feat(tui): link to the web dashboard from the sidebar header, title the preview by session (@njbrake)
+- **PR #6965** (2026-12-14): feat(aoe-agent): read the Agent Skills catalog (@athal7)
+- **PR #6958** (2026-12-14): feat(cli): create one host session in a default-sandbox profile with aoe add --no-sandbox (@JoaoAnt42)
+- **PR #6950** (2026-12-14): fix(acp): evict idle subagent routes and surface refusals (@Seluj78)
+- **PR #6949** (2026-12-13): refactor: remove the settl agent (@njbrake)
+- **PR #6941** (2026-12-13): fix(web): keep the plugin sort note when a session opens in its own window (@JoaoAnt42)
+- **PR #6937** (2026-12-13): fix(web): add Trash to a Profile's Edit configuration buttons (@klubrake)
 
 ---
 
@@ -2965,40 +3206,60 @@ The fake OMP pub
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. web): redial dead sockets when a suspended page resumes
+## X. tui): sandbox image pull line with progress, hide, cancel and lasting outcomes
 
 **RULE**:
-When implementing operations in `web/src/hooks/domEvents.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `aoe-daemon-client/src/error.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fddb33d6`: web): redial dead sockets when a suspended page resumes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `afa048c4`: tui): sandbox image pull line with progress, hide, cancel and lasting outcomes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/src/hooks/domEvents.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `aoe-daemon-client/src/error.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// A resume fires visibilitychange, pageshow and online together; only the first may redial.
-export const RESUME_DIAL_GRACE_MS = 2000;
-// A shorter hide leaves a socket intact, so replacing it would cost a resync and its pane claim.
-export const RESUME_HIDDEN_MIN_MS = 5000;
-
-/** Whether a page hidden at `hiddenAt` (0 while visible) stayed hidden long enough to be suspended. */
-export function hiddenLongEnough(hiddenAt: number): boolean {
-  return hiddenAt !== 0 && Date.now() - hiddenAt >= RESUME_HIDDEN_MIN_MS;
-}
-
+    /// A sandbox image request named an image no profile configures.
+    UnknownImage,
+    /// A sandbox image cancel named a pull that has ended; another pull of the image runs.
+    PullReplaced,
+    /// `sandbox.allow_image_pull` is off, so the Daemon won't pull a sandbox image for a client.
+    PullDisabled,
+            Self::UnknownImage => "unknown_image",
+            Self::PullReplaced => "pull_replaced",
+            Self::PullDisabled => "pull_disabled",
+            | Self::CityhallMode
+            | Self::PullDisabled => StatusCode::FORBIDDEN,
+            | Self::PullReplaced
+            | Self::UnknownImage
+            b"unknown_image" => Self::UnknownImage,
+            b"pull_replaced" => Self::PullReplaced,
+            b"pull_disabled" => Self::PullDisabled,
+            (
+                StatusCode::BAD_REQUEST,
+                "unknown_image",
+                false,
+                Some(ApiErrorCode::UnknownImage),
+            ),
+            (StatusCode::NOT_FOUND, "unknown_image", false, None),
+            (
+                StatusCode::CONFLICT,
+                "pull_replaced",
+                false,
+                Some(ApiErrorCode::PullReplaced),
+            ),
+   
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            | Self::CityhallMode => StatusCode::FORBIDDEN,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fddb33d6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `afa048c4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T09:40:59.901Z",
+  "timestamp": "2026-12-14T07:20:43.273Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-agent-of-empires-agent-of-empires-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [agent-of-empires-agent-of-empires-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T09:40:59.901Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T07:20:43.273Z`  
 > **Learning ID**: `LEARN-EVO-agent-of-empires-agent-of-empires-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of agent-of-empires-agent-of-empires-learnings, modular b
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source**: github ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
-> **Source Version**: `92f5506f`  
+> **Source Version**: `0ea1a192`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T09:40:42.932Z  
+> **Timestamp**: 2026-12-14T07:20:32.603Z  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of agent-of-empires-agent-of-empires-learnings, modular b
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T09:40:42.758Z  
+> **Harvest Timestamp**: 2026-12-14T07:20:32.597Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of agent-of-empires-agent-of-empires-learnings, modular b
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5289 stars
+- **Stars / Engagement**: 5501 stars
 
 ---
 
@@ -67,7 +67,7 @@ During deep inspection of agent-of-empires-agent-of-empires-learnings, modular b
 ### Core Architecture Module: `acp-worker/aoe-agent/src/aoeMeta.ts`
 ```
 /**
- * `_meta.aoe` v2 for outgoing updates, see
+ * `_meta.aoe` v3 for outgoing updates, see
  * docs/development/internals/acp-primitive-contract.md. Its own module so it
  * is testable without connecting to stdio.
  */
@@ -76,7 +76,7 @@ During deep inspection of agent-of-empires-agent-of-empires-learnings, modular b
 export function toolCallMeta(toolCallId: string, label: string) {
   return {
     aoe: {
-      v: 2,
+      v: 3,
       key: `tool-call:${toolCallId}`,
       tool_presentation: { label },
     },
@@ -106,16 +106,13 @@ export function toolCallMeta(toolCallId: string, label: string) {
 import * as acp from "@agentclientprotocol/sdk";
 import { Readable, Writable } from "node:stream";
 import { streamText, tool, stepCountIs, type ModelMessage } from "ai";
-import { anthropic } from "@ai-sdk/anthropic";
-import { openai } from "@ai-sdk/openai";
-import { google } from "@ai-sdk/google";
 import { z } from "zod";
 import { appendTurn, createTranscript, loadTranscript } from "./transcript.ts";
 import { toolCallMeta } from "./aoeMeta.ts";
 import { classifyKind } from "./toolKind.ts";
 import { createAgentStream } from "./transport.ts";
-
-const DEFAULT_MODEL = "claude-opus-4-7";
+import { DEFAULT_MODEL, pickModel } from "./model.ts";
+import { shellInvocation } from "./shell.ts";
 
 interface SessionState {
   pendingPrompt: AbortController | null;
@@ -307,19 +304,24 @@ function buildTools(sessionId: string, client: acp.AgentContext) {
     }),
     Bash: tool({
       description:
-        "Run a shell command and capture its output. Used for one-shot tasks; long-running processes are not supported.",
+        "Run a shell command and capture its output. Used for one-shot tasks; long-running processes are not supported. Do not background work with `&`, which holds the output and stalls the call until the process exits.",
       inputSchema: z.object({
-        command: z.string().describe("Shell command to run."),
+        command: z
+          .string()
+          .describe(
+            "Shell line to run under `/bin/sh -c`, so pipes, `&&` and globs work. When `args` is present, this is instead the path of the program to run.",
+          ),
         args: z
           .array(z.string())
           .optional()
-          .describe("Arguments passed to the command."),
+          .describe(
+            "Arguments for the program in `command`, each passed as one word. Any `args`, even an empty array, runs `command` as a program path; omit `args` to run `command` as a shell line.",
+          ),
       }),
       execute: async ({ command, args }) => {
         const { terminalId } = await client.request("terminal/create", {
           sessionId,
-          command,
-          args: args ?? [],
+          ...shellInvocation(command, args),
         });
         try {
           const exit = await client.request("terminal/wait_for_exit", {
@@ -351,25 +353,6 @@ function serialiseToolOutput(output: unknown): Record<string, unknown> {
   return { value: output };
 }
 
-/**
- * Map an `AOE_AGENT_MODEL` id onto a provider by bare prefix or an explicit
- * `provider:` prefix. Anything else hits the Anthropic fallback, so
- * local-model ids are not a valid configuration until an openai-compatible
- * branch exists.
- */
-function pickModel(modelId: string) {
-  const providers = [
-    { bare: "claude-", tag: "anthropic:", make: anthropic },
-    { bare: "gpt-", tag: "openai:", make: openai },
-    { bare: "gemini-", tag: "google:", make: google },
-  ];
-  for (const { bare, tag, make } of providers) {
-    if (modelId.startsWith(tag)) return make(modelId.slice(tag.length));
-    if (modelId.startsWith(bare)) return make(modelId);
-  }
-  return anthropic(modelId);
-}
-
 function startSession(sessionId: string, messages: ModelMessage[]): void {
   sessions.set(sessionId, {
     pendingPrompt: null,
@@ -392,7 +375,193 @@ function main() {
   acp
     .agent({ name: "aoe-agent" })
     .onRequest("initialize", ({ params }) => ({
-      protocolVersion: pa
+      protocolVersion: params.protocolVersion ?? acp.PROTOCOL_VERSION,
+      agentCapabilities: {
+        loadSession: Boolean(process.env.AOE_ARTIFACT_DIR),
+        promptCapabilities: {
+          image: false,
+          audio: false,
+        },
+      },
+    }))
+    .onRequest("authenticate", () => ({}))
+    .onRequest("session/new", async () => {
+    
+```
+
+### Core Architecture Module: `acp-worker/aoe-agent/src/model.ts`
+```
+/**
+ * Provider selection for `AOE_AGENT_MODEL`.
+ *
+ * `openai-compatible:<vendor>/<model>` addresses an OpenAI-compatible
+ * gateway: the part after the prefix is the request's `model`, unchanged.
+ * Every other id keeps the mapping it had before extraction (bare
+ * `claude-`/`gpt-`/`gemini-` prefixes, `anthropic:`/`openai:`/`google:`
+ * tags, and Anthropic for anything unrecognised), so no existing id starts
+ * routing somewhere new.
+ */
+
+import { anthropic } from "@ai-sdk/anthropic";
+import { google } from "@ai-sdk/google";
+import { openai } from "@ai-sdk/openai";
+import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
+
+export const DEFAULT_MODEL = "claude-opus-4-7";
+
+/** `AOE_AGENT_MODEL` prefix that selects an OpenAI-compatible gateway. */
+export const GATEWAY_PREFIX = "openai-compatible:";
+
+/** Otari is the gateway AoE ships a default for; `OTARI_BASE_URL` overrides it. */
+export const DEFAULT_GATEWAY_BASE_URL = "https://api.otari.ai/api/v1";
+
+export type ModelRoute = {
+  provider: "anthropic" | "openai" | "google" | "openai-compatible";
+  modelId: string;
+};
+
+type Env = Record<string, string | undefined>;
+
+const PREFIXED_PROVIDERS = [
+  { bare: "claude-", tag: "anthropic:", provider: "anthropic" },
+  { bare: "gpt-", tag: "openai:", provider: "openai" },
+  { bare: "gemini-", tag: "google:", provider: "google" },
+] as const;
+
+export function resolveModelRoute(modelId: string): ModelRoute {
+  if (modelId.startsWith(GATEWAY_PREFIX)) {
+    const gatewayModelId = modelId.slice(GATEWAY_PREFIX.length);
+    if (!gatewayModelId) {
+      throw new Error(
+        `AOE_AGENT_MODEL=${GATEWAY_PREFIX} needs a gateway model id, ` +
+          `for example ${GATEWAY_PREFIX}anthropic/claude-fable-5`,
+      );
+    }
+    return { provider: "openai-compatible", modelId: gatewayModelId };
+  }
+  for (const { bare, tag, provider } of PREFIXED_PROVIDERS) {
+    if (modelId.startsWith(tag)) {
+      return { provider, modelId: modelId.slice(tag.length) };
+    }
+    if (modelId.startsWith(bare)) {
+      return { provider, modelId };
+    }
+  }
+  return { provider: "anthropic", modelId };
+}
+
+/** A gateway endpoint and the key that authenticates it. */
+export type Gateway = {
+  baseUrl: string;
+  apiKey: string | undefined;
+  /** The variable a missing key is reported against. */
+  keyVar: string;
+};
+
+function trimmed(value: string | undefined): string | undefined {
+  return value?.trim() || undefined;
+}
+
+/**
+ * The gateway this host configured, endpoint and key from the same pair. A pair
+ * counts only when its key is set, which is the rule `aoe setup` detects by: an
+ * `OTARI_BASE_URL` beside a complete OpenAI pair belongs to the pair, not to
+ * Otari. With no key at all, the Otari endpoint stays whatever `OTARI_BASE_URL`
+ * says and the missing key is reported.
+ */
+export function gateway(env: Env = process.env): Gateway {
+  const otariBase = trimmed(env.OTARI_BASE_URL)?.replace(/\/+$/, "");
+  const otariKey = trimmed(env.OTARI_API_KEY);
+  if (otariKey) {
+    return {
+      baseUrl: otariBase ?? DEFAULT_GATEWAY_BASE_URL,
+      apiKey: otariKey,
+      keyVar: "OTARI_API_KEY",
+    };
+  }
+  const openaiBase = trimmed(env.OPENAI_BASE_URL)?.replace(/\/+$/, "");
+  const openaiKey = trimmed(env.OPENAI_API_KEY);
+  if (openaiBase && openaiKey) {
+    return {
+      baseUrl: openaiBase,
+      apiKey: openaiKey,
+      keyVar: "OPENAI_API_KEY",
+    };
+  }
+  return {
+    baseUrl: otariBase ?? DEFAULT_GATEWAY_BASE_URL,
+    apiKey: undefined,
+    keyVar: "OTARI_API_KEY",
+  };
+}
+
+/** Gateway endpoint alone, for messages. */
+export function gatewayBaseUrl(env: Env = process.env): string {
+  return gateway(env).baseUrl;
+}
+
+export function pickModel(modelId: string, env: Env = process.env) {
+  const route = resolveModelRoute(modelId);
+  switch (route.provider) {
+    case "anthropic":
+      return anthropic(route.modelId);
+    case "openai":
+      return openai(route.modelId);
+    case "google":
+      return google(route.modelId);
+    case "openai-compatible": {
+      const { baseUrl, apiKey, keyVar } = gateway(env);
+      if (!apiKey) {
+        process.stderr.write(
+          `[aoe-agent] ${keyVar} is not set; requests to ${baseUrl} will be unauthenticated\n`,
+        );
+      }
+      return createOpenAICompatible({
+        name: "openai-compatible",
+        baseURL: baseUrl,
+        apiKey,
+      })(route.modelId);
+    }
+  }
+}
+
+```
+
+### Core Architecture Module: `acp-worker/aoe-agent/src/shell.ts`
+```
+/**
+ * ACP `terminal/create` takes a program plus argv and runs it without a shell,
+ * so a model-written script such as `pwd && ls -la` needs an explicit shell.
+ *
+ * Its own module so it is testable: `index.ts` calls `main()` at module scope.
+ */
+
+const SHELL = "/bin/sh";
+
+/** The `terminal/create` payload: a program and the argv it runs with. */
+export interface ShellInvocation {
+  command: string;
+  args: string[];
+}
+
+/**
+ * With no `args`, `command` is a shell line: it runs verbatim under `sh -c`,
+ * so the shell syntax the model wrote survives.
+ *
+ * With `args`, even an empty array, `command` is the program: program and argv
+ * go to ACP unchanged, so a path with spaces or quotes stays one executable and
+ * no shell can reinterpret it as a builtin or alias.
+ */
+export function shellInvocation(
+  command: string,
+  args?: readonly string[],
+): ShellInvocation {
+  if (args === undefined) {
+    return { command: SHELL, args: ["-c", command] };
+  }
+  return { command, args: [...args] };
+}
+
 ```
 
 ### Core Architecture Module: `acp-worker/aoe-agent/src/toolKind.ts`
@@ -672,7 +841,7 @@ if __name__ == "__main__":
 //! The between-prompt command loop over an established session, including
 //! the driven conversation reset.
 
-use crate::acp::state::Event;
+use crate::acp::state::{Event, TurnIdentity};
 use agent_client_protocol::v1::schema::{
     CancelNotification, McpServer, NewSessionRequest, NewSessionResponse, SessionConfigId,
     SessionConfigOption, SessionConfigValueId, SessionId, SetSessionConfigOptionRequest,
@@ -700,12 +869,15 @@ use crate::acp::acp_client::control::DaemonControlClient;
 use crate::acp::acp_client::control::{control_outcome_reason, prompt_outcome_to_response};
 use crate::acp::acp_client::delete::handle_delete_session_cmd;
 use crate::acp::acp_client::errors::acp_internal_error;
+use crate::acp::acp_client::errors::AcpError;
 use crate::acp::acp_client::lifecycle::LifecycleEnvelope;
+use crate::acp::acp_client::pre_assignment::CarriedPrompts;
 use crate::acp::acp_client::rate_limit::take_rate_limit_from_captured_rejection;
 use crate::acp::acp_client::reset::{
     await_reset_request, ResetRequestError, ResetSessionOutcome, SESSION_RESET_IN_TASK_TIMEOUT,
 };
-use crate::acp::acp_client::session_identity::ordered_session_request;
+use crate::acp::acp_client::session_identity::{ordered_session_request, SessionRequestError};
+use crate::acp::acp_client::turns::CancelOutcome;
 
 pub(super) struct Session {
     pub(super) connection: ConnectionTo<Agent>,
@@ -733,17 +905,41 @@ pub(super) struct Session {
     /// Steers the adapter handed back unconsumed, run as ordinary turns.
     /// Kept here rather than re-sent on the bounded channel this task drains.
     pub(super) pending_prompts: VecDeque<PromptInput>,
+    /// Accepted before `cmd_rx`; stays shared until popped so a stop or a
+    /// second restart still sees what has not run.
+    pub(super) carried_prompts: CarriedPrompts,
+}
+
+/// A named cancel whose control write failed: the turn is still live, so the
+/// caller is told the worker is not ready, never that the turn is gone.
+pub(super) fn control_write_failed(error: &agent_client_protocol::Error) -> AcpError {
+    warn!(target: "acp.protocol", %error, "named session/cancel was not written to the runner");
+    AcpError::NotRunning
 }
 
 impl Session {
     pub(super) async fn send_cancel(&self) -> Result<(), agent_client_protocol::Error> {
+        self.send_cancel_checked(false).await
+    }
+
+    /// A cancel naming a turn must not report `Requested` for a frame the
+    /// runner never got, so its failed control write is an error. An
+    /// unconditional cancel ignores it.
+    pub(super) async fn send_cancel_for(
+        &self,
+        expect: Option<TurnIdentity>,
+    ) -> Result<(), agent_client_protocol::Error> {
+        self.send_cancel_checked(expect.is_some()).await
+    }
+
+    async fn send_cancel_checked(&self, strict: bool) -> Result<(), agent_client_protocol::Error> {
         #[cfg(test)]
         let _gate = self.shared.cancel_send_gate.read().await;
         match self.control.as_ref() {
-            Some(control) => {
-                control.cancel().await;
-                Ok(())
-            }
+            Some(control) => match control.cancel().await {
+                Err(e) if strict => Err(acp_internal_error(e.to_string())),
+                _ => Ok(()),
+            },
             None => self
                 .connection
                 .send_notification(CancelNotification::new(self.acp_session_id.clone())),
@@ -825,8 +1021,16 @@ impl Session {
                     acp_internal_error("native session is not established".into())
                 })?;
             let cancel_deadline = *shared.cancel_deadline.lock().unwrap();
-            // Fallback prompts go first so later messages cannot overtake them.
-            let cmd = match self.pending_prompts.pop_front() {
+            // Carried and fallback prompts go first. They wait while an adopted turn is
+            // outstanding, since sending now would supersede it; new prompts queue behind them.
+            let queued = if shared.adopted_turn_active.load(Ordering::Relaxed) {
+                None
+            } else {
+                self.carried_prompts
+                    .pop_front()
+                    .or_else(|| self.pending_prompts.pop_front())
+            };
+            let cmd = match queued {
                 Some(prompt) => Some(ClientCmd::Prompt(prompt)),
                 None => tokio::select! {
                     biased;
@@ -846,12 +1050,13 @@ impl Session {
                             None => std::future::pending().await,
                         }
                     } => {
+                        let owner = shared.turns.current();
                         if shared.prompt_in_flight.swap(false, Ordering::Relaxed)
                             && shared.terminal_claim.claim()
                         {
                             self.stand_down_idle_completion();
                             *shared.cancel_deadline.lock().unwrap() = None;
-                            shared.publish_terminal("agent_unresponsive".into(), vec![]).await;
+                            shared.publish_terminal(owner, "agent_unresponsive".into(), vec![]).await;
                             break;
                         }
                         *shared.cancel_deadline.lock().unwrap() = None;
@@ -863,43 +1068,7 @@ impl Session {
                         }
                         continue;
                     }
-                },
-            };
-            match cmd {
-                Some(ClientCmd::Prompt(prompt)) => {
-                    if self.run_prompt(prompt).await? {
-                        break;
-                    }
-                }
-                Some(ClientCmd::CancelChild {
-                    session_id,
-                    respond_to,
-                }) => {
-                    let _ = respond_to.send(self.cancel_child(session_id).await);
-                }
-                Some(ClientCmd::Cancel) => {
-                    if shared.adopted_turn_active.load(Ordering::Relaxed)
-                        && shared.prompt_in_flight.load(Ordering::Relaxed)
-                        && !shared.terminal_claim.claimed()
-                    {
-                        // Arm first: a control loss during the send keeps the deadline.
-                        self.request_cancel().await;
-                        self.send_cancel().await?;
-                        continue;
-                    }
-                    info!(target: "acp.protocol", "sending session/cancel (no prompt in flight)");
-                    // Not `?`: a dead connection is when the UI most needs
-                    // the synthetic Stopped below.
-                    if let Err(e) = self.send_cancel().await {
-                        warn!(
-                            target: "acp.protocol",
-                            error = %e,
-                            "session/cancel (no prompt in flight) notification failed; still emitting Stopped"
-                        );
-                    }
-                    // The UI thinks a turn is running but none is owned here;
-                    // a spurious Stopped while idle is a reducer no-op (#2237).
-                    self.stand_down_idle_comp
+ 
 ```
 
 ### Core Architecture Module: `src/acp/acp_client/lifecycle.rs`
@@ -1171,618 +1340,17 @@ pub(super) fn detect_off_protocol_work_completed(
 /// `ToolCall` is excluded because the tool may stil
 ```
 
-### Core Architecture Module: `src/acp/runner_lifecycle.rs`
-```
-//! Per-session ownership of a structured-view runner.
-
-use crate::time::Timestamp;
-use std::collections::HashMap;
-use std::sync::{Arc, Mutex};
-use std::time::{Duration, Instant};
-use tokio_util::sync::CancellationToken;
-
-/// Registry generation and kernel birth identity of one runner.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub struct RunnerIdentity {
-    pub pid: u32,
-    pub generation: u64,
-    pub birth_fingerprint: Option<crate::process::ProcessBirthFingerprint>,
-}
-
-impl RunnerIdentity {
-    pub fn unattested(pid: u32, generation: u64) -> Self {
-        Self {
-            pid,
-            generation,
-            birth_fingerprint: None,
-        }
-    }
-
-    pub fn from_record(record: &crate::process::worker_registry::WorkerRecord) -> Self {
-        Self {
-            pid: record.pid,
-            generation: record.generation,
-            birth_fingerprint: record
-                .runner_identity
-                .as_ref()
-                .map(crate::process::process_birth_fingerprint),
-        }
-    }
-
-    pub fn owns_record(&self, record: &crate::process::worker_registry::WorkerRecord) -> bool {
-        self.pid == record.pid
-            && self.generation == record.generation
-            && self.birth_fingerprint
-                == record
-                    .runner_identity
-                    .as_ref()
-                    .map(crate::process::process_birth_fingerprint)
-    }
-    pub fn disowns_record(&self, record: &crate::process::worker_registry::WorkerRecord) -> bool {
-        !self.matches_record(record.pid, record.generation)
-            || self
-                .birth_fingerprint
-                .zip(
-                    record
-                        .runner_identity
-                        .as_ref()
-                        .map(crate::process::process_birth_fingerprint),
-                )
-                .is_some_and(|(expected, current)| expected != current)
-    }
-
-    /// Legacy zero generations do not establish destructive authority.
-    pub fn matches_record(&self, pid: u32, generation: u64) -> bool {
-        self.pid == pid
-            && (self.generation == 0 || generation == 0 || self.generation == generation)
-    }
-}
-
-/// Frozen authority for native processes outside the runner's process group.
-#[derive(Debug, Clone, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-#[serde(tag = "state", rename_all = "snake_case")]
-pub(crate) enum PrimeOwnership {
-    #[default]
-    Unresolved,
-    NotPrime,
-    Owned {
-        runtime: Box<crate::process::prime::PrimeRuntime>,
-    },
-}
-
-impl PrimeOwnership {
-    pub(crate) fn from_record(record: &crate::process::worker_registry::WorkerRecord) -> Self {
-        match &record.prime_runtime {
-            Some(runtime) => Self::Owned {
-                runtime: Box::new(runtime.clone()),
-            },
-            None if record.agent_key != "prime-agent" => Self::NotPrime,
-            None => Self::Unresolved,
-        }
-    }
-
-    pub(crate) fn ensure_stopped(&self) -> anyhow::Result<()> {
-        match self {
-            Self::NotPrime => Ok(()),
-            Self::Owned { runtime } => runtime.verify_stopped(),
-            Self::Unresolved => anyhow::bail!("Native runner ownership is unresolved"),
-        }
-    }
-
-    pub(crate) fn retire(&self) -> anyhow::Result<()> {
-        match self {
-            Self::NotPrime => Ok(()),
-            Self::Owned { runtime } => runtime.cleanup(),
-            Self::Unresolved => anyhow::bail!("Native runner ownership is unresolved"),
-        }
-    }
-}
-
-/// Which code path is bringing a worker up.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum ResumeKind {
-    Attach,
-    /// A spawn for a session with a stored ACP session id.
-    Spawn,
-    /// A spawn for a session that has no stored ACP session id yet.
-    SpawnFirst,
-}
-
-/// When the current start was admitted, and whether it is a session's first.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct WorkerStart {
-    pub first_start: bool,
-    pub started_at: Timestamp,
-}
-
-fn report_exit(
-    status: std::io::Result<std::process::ExitStatus>,
-    exited: &tokio::sync::watch::Sender<Option<String>>,
-) {
-    let _ = exited.send(Some(match status {
-        Ok(status) => status.to_string(),
-        Err(error) => format!("wait failed: {error}"),
-    }));
-}
-
-/// Authority token for one epoch of one session.
-#[derive(Debug, Clone)]
-pub struct Lease {
-    session_id: String,
-    epoch: u64,
-    construction: Arc<Construction>,
-}
-
-#[derive(Debug, Clone)]
-pub(crate) struct StopCompletion {
-    pub(crate) reason: Option<String>,
-    pub(crate) done: bool,
-}
-
-struct Construction {
-    id: uuid::Uuid,
-    cancellation: CancellationToken,
-    retirement_authorized: std::sync::atomic::AtomicBool,
-    runner: Mutex<Option<RunnerIdentity>>,
-    scopes: Mutex<Vec<crate::process::worker_registry::ScopeOwnership>>,
-    admission: Mutex<Option<crate::acp::supervisor::LaunchAdmission>>,
-    prime: Mutex<PrimeOwnership>,
-    cancelled_before_birth: std::sync::atomic::AtomicBool,
-    adapter_route: Mutex<Option<Arc<AdapterRetirementRoute>>>,
-    adapter_delete_handled: std::sync::atomic::AtomicBool,
-    stop_completion: Mutex<Option<StopCompletion>>,
-    retirement: crate::acp::supervisor::RetirementResources,
-    previous_runner: Mutex<Option<RunnerIdentity>>,
-    retire_previous: std::sync::atomic::AtomicBool,
-    spawn_attestor:
-        Mutex<Option<tokio::sync::mpsc::UnboundedSender<tokio::sync::oneshot::Sender<bool>>>>,
-    /// Wall-clock ms of admission, refreshed on install so a slow start
-    /// does not read as idle; atomic only so tests can backdate it.
-    idle_baseline_ms: std::sync::atomic::AtomicI64,
-    /// Prompts admitted to this epoch; an idle stop observed before one is void.
-    admissions: std::sync::atomic::AtomicU64,
-    /// Admitted prompts whose publication has not settled yet.
-    unsettled_admissions: std::sync::atomic::AtomicU64,
-    /// A rate limit rejecting this launch belongs to its caller, which reads it from the error.
-    defers_rate_limit_rejection: std::sync::atomic::AtomicBool,
-}
-
-impl Default for Construction {
-    fn default() -> Self {
-        Self {
-            id: uuid::Uuid::new_v4(),
-            cancellation: CancellationToken::new(),
-            retirement_authorized: std::sync::atomic::AtomicBool::new(true),
-            runner: Mutex::default(),
-            scopes: Mutex::default(),
-            admission: Mutex::default(),
-            prime: Mutex::default(),
-            cancelled_before_birth: std::sync::atomic::AtomicBool::new(false),
-            adapter_route: Mutex::default(),
-            adapter_delete_handled: std::sync::atomic::AtomicBool::new(false),
-            stop_completion: Mutex::default(),
-            retirement: crate::acp::supervisor::RetirementResources::default(),
-            previous_runner: Mutex::default(),
-            retire_previous: std::sync::atomic::AtomicBool::new(false),
-            spawn_attestor: Mutex::default(),
-            idle_baseline_ms: std::sync::atomic::AtomicI64::new(
-                crate::time::Timestamp::now().as_millis(),
-            ),
-            admissions: std::sync::atomic::AtomicU64::new(0),
-            unsettled_admissions: std::sync::atomic::AtomicU64::new(0),
-            defers_rate_limit_rejection: std::sync::atomic::AtomicBool::new(false),
-        }
-    }
-}
-
-impl std::fmt::Debug for Construction {
-    fn fmt(&self, fmt: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        fmt.debug_struct("Construction").finish_non_exhaustive()
-    }
-}
-
-impl PartialEq for Lease {
-    fn eq(&self, other: &Self) -> bool {
-        self.session_id == other.session_id
-            && self.epoch == other.epoch
-            && self.producer_id() == other.producer_id()
-    }
-}
-
-impl Eq for Lease {}
-pub(crate) struct AdapterRetirementRoute {
-    pub(crate) client: Arc<crate::acp::acp_client::AcpClient>,
-    pub(crate) identity: RunnerIdentity,
-    pub(crate) acp_id: String,
-    pub(crate) adapter: String,
-    pub(crate) gate: tokio::sync::Mutex<()>,
-    pub(crate) retired: std::sync::atomic::AtomicBool,
-}
-
-/// Holds an admission unsettled until its prompt's publication ends.
-pub(crate) struct AdmissionGuard(Arc<Construction>);
-
-impl Drop for AdmissionGuard {
-    fn drop(&mut self) {
-        self.0
-            .unsettled_admissions
-            .fetch_sub(1, std::sync::atomic::Ordering::AcqRel);
-    }
-}
-
-impl Lease {
-    /// When this epoch was admitted or last became running, in ms since the Unix epoch.
-    pub(crate) fn idle_baseline_ms(&self) -> i64 {
-        self.construction
-            .idle_baseline_ms
-            .load(std::sync::atomic::Ordering::Relaxed)
-    }
-
-    pub(crate) fn admissions(&self) -> u64 {
-        self.construction
-            .admissions
-            .load(std::sync::atomic::Ordering::Acquire)
-    }
-
-    /// Whether an admitted prompt is still being published. Read after
-    /// [`Self::admissions`]: an admission that count missed fails a stop
-    /// observed with it, and one it saw is either settled or reported here.
-    pub(crate) fn has_unsettled_admission(&self) -> bool {
-        self.construction
-            .unsettled_admissions
-            .load(std::sync::atomic::Ordering::Acquire)
-            > 0
-    }
-
-    #[cfg(test)]
-    pub(crate) fn test_backdate_idle_baseline(&self, ms: i64) {
-        self.construction
-            .idle_baseline_ms
-            .store(ms, std::sync::atomic::Ordering::Relaxed);
-    }
-
-    /// The closing `Stopped` reason a stop asked for, published or not.
-    #[cfg(test)]
-    pub(crate) fn test_stop_reason(&self) -> Option<String> {
-        self.construction
-            .stop_completion
-            .lock()
-            .unwrap()
-            .as_ref()
-            .and_then(|debt| debt.reason.clone())
-    }
-
-    /// An attach observes the original runner until installation or an explicit stop.
-    pub(crate) fn is_borrowed_attach(&self) -> bool {
-        !self
-            .construction
-            .retirement_authorized
-  
-```
-
-### Core Architecture Module: `src/acp/state.rs`
-```
-//! `AcpState`: the structured view session state, folded from `Event`s by a single writer.
-
-use crate::daemon::PromptAttachmentRef;
-use crate::session::Status;
-use crate::time::Timestamp;
-use serde::{Deserialize, Serialize};
-use thiserror::Error;
-
-use super::approvals::{Approval, ApprovalDecision, Nonce};
-use super::elicitations::{Elicitation, ElicitationAnswer, ElicitationOutcome};
-
-#[derive(Debug, Clone, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
-pub struct AcpSessionId(pub String);
-
-/// Which backend agent is running this session.
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
-pub struct AgentName(pub String);
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct PlanStep {
-    pub id: String,
-    pub title: String,
-    pub detail: Option<String>,
-    pub status: PlanStepStatus,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub enum PlanStepStatus {
-    Pending,
-    InProgress,
-    Done,
-    Cancelled,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Plan {
-    pub plan_id: String,
-    pub version: u32,
-    pub steps: Vec<PlanStep>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Todo {
-    pub id: String,
-    pub text: String,
-    pub completed: bool,
-}
-
-/// Ends an `args_preview` that was cut at the ingest cap.
-pub(crate) const ARGS_CUT_MARKER: &str = "\u{2026}[truncated]";
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct ToolCall {
-    pub id: String,
-    pub name: String,
-    /// ACP `ToolKind`, lowercased.
-    #[serde(default)]
-    pub kind: String,
-    /// Capped at 16 KB at ingest, control chars stripped.
-    pub args_preview: String,
-    /// The `prompt` argument in full, set only when `args_preview` was cut.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub prompt: Option<String>,
-    pub started_at: Timestamp,
-    /// The sub-agent `Task` call this call runs under, from `_meta.claudeCode.parentToolUseId`.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub parent_tool_call_id: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub memory_recall: Option<MemoryRecall>,
-    /// File diffs attached via ACP `ToolCallContent::Diff`.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub diffs: Vec<DiffPreview>,
-}
-
-/// Structured payload for a `memory_recall` tool call.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct MemoryRecall {
-    pub mode: String,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub paths: Vec<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub synthesized_text: Option<String>,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct DiffPreview {
-    pub path: String,
-    pub old_text: Option<String>,
-    pub new_text: Option<String>,
-    pub created_at: Timestamp,
-}
-
-/// One renderable block of a tool call's completion, bridged from ACP `ToolCallContent`.
-/// Binary `data` fields carry base64.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "kind", rename_all = "snake_case")]
-pub enum ToolOutputBlock {
-    Text {
-        text: String,
-    },
-    Image {
-        mime_type: String,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        data: Option<String>,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        uri: Option<String>,
-    },
-    Audio {
-        mime_type: String,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        data: Option<String>,
-    },
-    ResourceLink {
-        uri: String,
-        name: String,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        mime_type: Option<String>,
-    },
-    Resource {
-        uri: String,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        mime_type: Option<String>,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        text: Option<String>,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        data: Option<String>,
-    },
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ThinkingSignal {
-    pub started_at: Timestamp,
-}
-
-pub use aoe_daemon_client::RateLimitInfo;
-/// Maximum length of a standalone quota notice.
-pub(super) const AGENT_TEXT_MAX_CHARS: usize = 200;
-
-/// Recognize a provider quota notice without interpreting its reset time.
-pub(crate) fn rate_limit_from_agent_text(text: &str) -> Option<RateLimitInfo> {
-    let text = text.trim();
-    if text.is_empty() || text.contains('\n') || text.chars().count() > AGENT_TEXT_MAX_CHARS {
-        return None;
-    }
-    let lower = text.to_lowercase().replace('\u{2019}', "'");
-    let clause = lower
-        .split(['·', '∙', '|'])
-        .next()
-        .unwrap_or_default()
-        .trim();
-    const WINDOWS: [&str; 8] = [
-        "5-hour",
-        "five-hour",
-        "session",
-        "daily",
-        "weekly",
-        "monthly",
-        "usage",
-        "opus",
-    ];
-    let named_window = clause
-        .strip_prefix("you've hit your")
-        .and_then(|rest| rest.strip_suffix("limit"))
-        .is_some_and(|name| name.split_whitespace().all(|word| WINDOWS.contains(&word)));
-    let matched = named_window
-        || matches!(
-            clause,
-            "usage limit reached" | "claude usage limit reached" | "claude ai usage limit reached"
-        );
-    matched.then(|| RateLimitInfo {
-        status: text.to_string(),
-        resets_at: None,
-        kind: "rate_limit".into(),
-    })
-}
-
-/// A live advisory the agent pushed outside the turn flow (approaching a rate
-/// limit, a model fallback), per the ACP session-notices extension. Each
-/// surface derives its own tone from the raw `severity` string.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct SessionNotice {
-    /// Minted from the event seq, so a client keys its local dismissal on it.
-    pub id: String,
-    pub severity: String,
-    pub title: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub description: Option<String>,
-}
-
-/// Key of the notice a `neutral_boot` fallback posts; it lasts as long as the degraded session.
-pub const PROXY_DEGRADED_NOTICE_KEY: &str = "proxy-degraded";
-
-/// A keyed notice keeps one id across updates; others are minted from the seq.
-pub fn notice_id(key: Option<&str>, seq: u64) -> String {
-    match key {
-        Some(key) => format!("notice-{key}"),
-        None => format!("notice-{seq}"),
-    }
-}
-
-/// Snapshot of the most recent ACP agent handoff.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct AgentSwitchInfo {
-    pub from: String,
-    pub to: String,
-    pub reason: String,
-    pub switched_at: Timestamp,
-}
-
-/// The agent's last-reported context-window usage and cumulative cost.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct SessionUsage {
-    pub used: u64,
-    pub size: u64,
-    #[serde(default)]
-    pub cost: Option<UsageCost>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct UsageCost {
-    pub amount: f64,
-    /// ISO 4217 code.
-    pub currency: String,
-}
-
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
-pub enum SessionMode {
-    #[default]
-    Default,
-    Plan,
-    AcceptEdits,
-    BypassPermissions,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ModeInfo {
-    pub id: String,
-    pub name: String,
-    #[serde(default)]
-    pub description: Option<String>,
-}
-
-/// Title of the tool call the adapter opens for `/compact`; newer adapters emit
-/// it instead of the `Compacting...` text chunk.
-const COMPACT_TOOL_NAME: &str = "Compact conversation";
-
-/// Agent-to-client notification carrying the agent's own auth identity.
-pub const AUTH_STATUS_UPDATE_METHOD: &str = "_auth/status_update";
-
-/// Which auth identity the agent process resolved for itself. An interim
-/// `_meta` extension, so an unrecognised kind still renders from `label`
-/// rather than dropping the whole report.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum AuthStatusKind {
-    Account,
-    ApiKey,
-    Gateway,
-    External,
-    /// The agent knows it is logged out. Distinct from never reporting.
-    None,
-    #[serde(other)]
-    Unknown,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-pub struct AuthStatusAccount {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub email: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub organization: Option<String>,
-    /// Vendor plan string, not normalised.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub plan: Option<String>,
-}
-
-/// The agent's own `_auth/status_update` payload. The upstream `vendor` bag is
-/// deliberately not kept: nothing reads it, and it would persist unbounded
-/// third-party data into the session log.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct AuthStatus {
-    pub kind: AuthStatusKind,
-    /// Usable as a UI string on its own ("Claude Max", "Anthropic API key").
-    pub label: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub detail: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub account: Option<AuthStatusAccount>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct AvailableCommand {
-    pub name: String,
-    pub description: String,
-    #[serde(default)]
-    pub accepts_input: bool,
-    /// Argument hint the agent advertises, e.g. `[reconnect|enable|disable]`.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub input_hint: Option<String>,
-}
-
-/// The `Other` category claude-agent-acp uses for Fast mode and Ultracode.
-pub const MODEL_CONFIG_CATEGORY: &str = "model_config";
-
-/// Semantic category of an ACP `SessionConfigOption`; unknown values round-trip as `Other`.
-#[derive(Debug, Clone, 
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6441** (2026-12-02): **Cleartext passphrase exposure through command-line arguments**
-  *Symptoms*: ### What happened?  ### Description  The --passphrase option allows users to provide the authentication passphrase for the remote web dashboard directly through command-line arguments.  However, providing sensitive information through command-line arguments may expose the passphrase in cleartext through shell history and process inspection mechanisms.  ### Steps to reproduce  Start the remote daemon with a passphrase:  `aoe serve --remote --daemon --passphrase 'ExamplePassword123!'`  Inspect the Bash history:  `history | grep -- '--passphrase'`  When shell history is enabled, the command may be retrieved with the passphrase in cleartext.  Depending on the operating system, process lifetime and permissions, the passphrase may also be exposed through process inspection mechanisms such as ps or /proc/<PID>/cmdline.  ### Security impact  An attacker with sufficient access to the shell history or process information could potentially recover the authentication passphrase used to protect the remote AoE dashboard. If the other required authentication material is also obtained, this could allow unauthorized access to agent sessions and their associated terminals, source code and execution environments.  ### Existing alternative  AoE already supports the AOE_SERVE_PASSPHRASE environment variable. While this avoids passing the secret directly as a command-line argument, environment variables are not inherently secure and may still be exposed through shell history or process environment
+- **Issue #6945** (2026-12-14): **ACP: subagent route cap of 256 hides new subagents from the Background tab**
+  *Symptoms*: **Note:** Claude handled the investigation and prose via back-and-forth. Idea, decisions, and everything else are mine. — @Seluj78  ## Problem  A long-lived ACP session reports "3 running subagents" in the agent's own messages, but the web UI Background tab shows none. The session also stops launching new subagents from the user's point of view: they never appear and never report back.  ## Evidence from the affected session  Session `df0ea5e0523a4553`, `~/.agent-of-empires/acp_events.db`:  - 380,819 events, 325 distinct subagent ids across all `SubagentUpdated` events. - The last `SubagentUpdated` is seq 379139, state `idle`. After the user's "go 1 2 3" at seq 380650, the agent launched three implementers, but the DB has no `SubagentUpdated` for the new ids. - Worker log `~/.agent-of-empires/acp-workers/df0ea5e0523a4553.log` right after the launch (17:51:22Z):  ``` WARN acp.protocol: subagent route limit reached; ignoring announcement child=a645515cb6eb33bbc limit=256 ```  The warning appears 1858 times in the current log and 8 times in `.log.1`, for 177 distinct child ids.  ## Root cause  - `src/acp/acp_client/session_identity.rs:33`: `const MAX_CHILDREN: usize = 256;` - `register_child` (`session_identity.rs:232-239`) returns early with a `tracing::warn` when a new child would exceed the cap. Nothing is registered. - The ingress filter (`session_identity.rs:430-437`) drops every frame whose session id is neither the current root nor a registered child. The child's `subagent
 
-- **Issue #6358** (2026-12-02): **TUI: project agent selection can re-enable Yolo after opt-out**
-  *Symptoms*: ### What happened?  The TUI new-session dialog can turn Yolo back on after the user explicitly turns it off.  1. Set `[session] yolo_mode_default = true` and launch the new-session dialog without a path. Use two agents whose Yolo option is editable, for example Claude and Codex in terminal view. 2. Turn Yolo off, then select a registered project whose default agent differs from the current agent. 3. Confirm the new session. The form has reverted Yolo to on.  Expected: automatic agent selection preserves the explicit opt-out. Agents that require Always-Yolo should still enforce it; switching back to an agent with an editable Yolo option should restore the opt-out.  #6170 introduced the path from `seed_defaults_for_path` to `select_tool_index`, which calls `reset_yolo` and reapplies the configured default. The submitted `yolo_mode` is then true despite the opt-out.  ### aoe version and OS  `3cb011f0919b444c5aa47e6ae9659aa06442f221`, x86_64 Linux. Traced in the pinned source.  ### AI usage  AI-assisted source analysis and report drafting. 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#5538 - feat(plugin): consume agent declarations in host [closed] agent-of-empires/agent-of-empires#6170 - feat(projects): make a project's agent the default for new sessions [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.
+- **Issue #6940** (2026-12-13): **Opening a session in its own window briefly turns off the "plugin sort on web" note in the TUI**
+  *Symptoms*: As someone who uses the web dashboard and the TUI together, I want opening a session in its own window to leave the plugin sort note alone, so that the TUI keeps telling me the web list is sorted differently.  ## Acceptance criteria  - [ ] With a plugin sort picked on the dashboard, "Open in its own window" doesn't clear `web_plugin_sort` on the Daemon. - [ ] Closing that window doesn't clear it either. - [ ] Reloading the dashboard after the plugin is gone still clears a leftover `web_plugin_sort`. - [ ] A test covers a focus window that starts with a copy of the dashboard's `sessionStorage`.  ## Steps  1. Pick a plugin sort in the dashboard's View menu. The TUI list title shows `(plugin sort on web)`. 2. Open a session's menu and choose "Open in its own window". 3. Expected: the TUI title doesn't change. Actual: the note can disappear until the dashboard's next read sets it again.  I found this by reading the code on `main` (6b35052bd). I haven't reproduced it in a browser.  ## Technical notes  - `openFocusWindow` in `web/src/lib/sessionRoute.ts` calls `window.open` without `noopener`, so the new window gets a copy of `sessionStorage`, including `aoe-web-plugin-sort-marker`. `openSessionTab` in the same file passes `noopener`. - A focus window restores no plugin sort, so `clearStaleMarker` in `web/src/hooks/app/useSidebarModel.ts` treats the copied marker as left over and clears it on the Daemon. - The current focus window test starts with empty storage, so it misses this. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1799,855 +1367,1842 @@ pub const MODEL_CONFIG_CATEGORY: &str = "model_config";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4e3210d2` (2026-12-02)
-**Commit Message**: fix(ci): keep the self-merge guard current and pass it outside the self-merge lane (#6455)
+### Incident Patch 1: `afa048c4` (2026-12-13)
+**Commit Message**: feat(tui): sandbox image pull line with progress, hide, cancel and lasting outcomes (#5942)
 
-* fix(ci): re-run the self-merge guard when an approval or CI result lands
+* feat(containers): let a client read a pull's state back
 
-Review events run workflows from the PR's test merge commit, so PRs whose
-merge commit predates the relay fired no relay run and kept no current guard
-result. The rerun workflow now also wakes on CI completion and on a 20-minute
-sweep of open PRs, re-runs the trusted guard job when a review is newer than
-it, posts a trusted result for heads with no guard job, and waits out a newer
-attempt instead of failing on it.
+The TUI reads image-status and the cancel reply as PullState. The
+handler test now decodes each body it checks, plus a failed pull's.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(ci): serialize self-merge guard reruns and stamp posted start time
+* feat(tui): bind Ctrl+E to cancel a sandbox image download
 
-Addresses review on #6455.
+Its own App-owned action, the same chord under strict hotkeys, so it
+never resolves in the home view or reaches it. Nothing else claims
+Ctrl+E in either mode.
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(ci): count only trusted guard results as current
+* feat(tui): lay out the sandbox image pull line
 
-Addresses review on #6455.
+The line for each pull state the TUI shows, at the widest form that fits:
+a running pull drops its meter and reassurance before its keys, and an
+outcome shortens its message, never its keys. Key labels come from the
+bindings, so strict hotkeys read right. A hidden pull keeps a short
+badge.
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(ci): post a guard result when GitHub refuses a re-run for good
+* feat(tui): give the update bar a slot for a sandbox image pull
 
-Addresses review on #6455.
+A pull line ranks after a toast and before the live line, and is drawn
+in its tone. The image update line stays away while a pul
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(ci): skip posting a guard result when the head moved during the reads
-
-Addresses review on #6455.
-
-Co-Authore
-
-**File**: `.github/scripts/self-merge-guard.cjs` (modified, +232/-44)
+**File**: `aoe-daemon-client/src/error.rs` (modified, +40/-1)
 ```diff
-@@ -1,6 +1,11 @@
- // Required check for every PR. The `main: review` ruleset lets SELF_MERGER
--// skip approval as the merging user, whoever wrote the PR, so this check
--// demands a code-owner approval unless the PR qualifies for the lane.
-+// skip approval as the merging user, so the self-merge lane (a SELF_MERGER PR
-+// with a fix, test or docs title) needs this check to stand in for review.
-+// Outside the lane the check passes and the ordinary code-owner review rule
-+// applies, except when SELF_MERGER enqueues the PR, the PR changes CI or the
-+// guard, or its file list is truncated: the merge_group run executes the PR's
-+// own workflow files and the bypass would let it merge unapproved, so the
-+// approval is required. Inside the lane, the check lists what is missing.
- const fs = require('node:fs');
- 
- const SELF_MERGER = 'Seluj78';
-@@ -14,6 +19,10 @@ const LANE_EXCLUDED_TEAMS = ['@agent-of-empires/protected', '@agent-of-empires/r
- // configs decide what the required bot reviews look at.
- const GUARDED_PATHS = ['.github/workflows/self-merge-guard', '.github/scripts/self-merge-guard',
-   '.github/rulesets/', '.github/CODEOWNERS', '.coderabbit.yaml', '.tessl-code-review.yml'];
-+const RELAY_NAME = 'Self-merge guard relay';
-+const ACTIONS_APP_ID = 15368;
-+// Marks results the rerun workflow posts for heads without a guard job.
-+const POSTED_ID = 'self-merge-guard-posted';
- const RERUN_DEADLINE_MS = 4 * 60 * 1000;
- const RERUN_POLL_MS = 10 * 1000;
- const DECISIONS = ['APPROVED', 'CHANGES_REQUESTED', 'DISMISSED'];
-@@ -50,9 +59,17 @@ function ownersOf(codeowners, path) {
-   return owners;
- }
- 
-+const inLane = (author, title) => author === SELF_MERGER && LANE_TITLE.test(title);
-+
- // Pure decision over gathered facts; returns the failed conditions.
- function evaluate({ author, title, headSha, reviews, writers, reviewDecision, unresolvedThreads, files, listedFiles,
--  changedFiles, codeowners }) {
-+  changedFiles, codeowners, enqueuer }) {
-+  const lane = inLane(author, title);
-+  // The files API stops at 3000 entries; an unseen path could be protected.
-+  const truncated = listedFiles < changedFiles;
-+  const gatePath = lane ? undefined : files.find(p =>
-+    p.startsWith('.github/workflows/') || GUARDED_PATHS.some(g => p.startsWith(g)));
-+  if (!lane && enqueuer !== SELF_MERGER && !gatePath && !truncated) return [];
-   const decisions = latestBy(reviews, r => DECISIONS.includes(r.state) && r.user?.type === 'User');
-   const failures = decisions
-     .filter(r => r.state === 'CHANGES_REQUESTED')
-@@ -61,13 +78,13 @@ function evaluate({ author, title, headSha, reviews, writers, reviewDecision, un
-     r.state === 'APPROVED' && r.commit_id === headSha && r.user.login !== author &&
-     writers.has(r.user.login));
-   if (approved) return failures;
--
--  if (author !== SELF_MERGER) {
--    return [...failures, `needs a code-owner approval from a writer on head ${headSha}`];
--  }
--  if (!LANE_TITLE.test(title)) {
--    failures.push(`title "${title}" is not a fix, test or docs conventional title`);
-+  if (!lane) {
-+    return [...failures,
-+      ...gatePath ? [`${gatePath} changes CI or the guard and needs a code-owner approval`] : [],
-+      ...truncated ? [`only ${listedFiles} of ${changedFiles} changed files could be listed`] : [],
-+      `needs a code-owner approval from a writer on head ${headSha}`];
-   }
-+
-   for (const bot of BOT_REVIEWERS) {
-     const [latest] = latestBy(reviews, r => r.user?.login === bot && r.commit_id === headSha);
-     if (!['COMMENTED', 'APPROVED'].includes(latest?.state)) {
-@@ -77,8 +94,7 @@ function evaluate({ author, title, headSha, reviews, writers, reviewDecision, un
-   if (unresolvedThreads > 0) {
-     failures.push(`${unresolvedThreads} review thread(s) unresolved`);
-   }
--  // The files API stops at 3000 entries; an unseen path could be protected.
--  if (listedFiles < changedFiles) {
-+  if (truncated) {
-     failures.push(`only ${listedFiles} of ${changedFiles} changed files could be listed`);
-   }
-   for (const path of files) {
-@@ -121,16 +137,8 @@ async function reviewState(github, context, number) {
-   return { reviewDecision, unresolvedThreads };
- }
- 
--// `codeowners` defaults to the trusted base checkout's copy.
--async function run({ github, context, core, codeowners = fs.readFileSync('.github/CODEOWNERS', 'utf8') }) {
--  const number = context.eventName === 'merge_group'
--    ? queuedPr(context.payload.merge_group.head_ref)
--    : context.payload.pull_request.number;
--  if (number === null) {
--    core.setFailed(`Unrecognized merge group ref ${context.payload.merge_group.head_ref}`);
--    return;
--  }
--  // Read live state: a re-run reuses the original event payload.
-+// Evaluates PR `number` from live state; a re-run reuses the original payload.
-+async function check(github, context, number, codeowners, enqueuer) {
-   const params = { ...context.repo, pull_number: number, per_page: 100 };
-   const { data: pr } = await github.rest.pulls.get({ ...context.repo, pull_numbe
+@@ -53,6 +53,8 @@ pub enum ApiErrorCode {
+     WorkingDirMissing,
+     /// A worktree checkout named a branch that exists neither locally nor on a remote.
+     BranchNotFound,
++    /// A sandbox image request named an image no profile configures.
++    UnknownImage,
+     AgentHooksNotApproved,
+     SmartRenameSkipped,
+     SmartRenameFailed,
+@@ -84,6 +86,10 @@ pub enum ApiErrorCode {
+     HostOnlyAgentWorkerStopped,
+     ModelPinned,
+     UnknownAgent,
++    /// A sandbox image cancel named a pull that has ended; another pull of the image runs.
++    PullReplaced,
++    /// `sandbox.allow_image_pull` is off, so the Daemon won't pull a sandbox image for a client.
++    PullDisabled,
+     ProviderPluginInactive,
+     ProviderCallUndeclared,
+     ProviderRequestTooLarge,
+@@ -156,6 +162,7 @@ impl ApiErrorCode {
+             Self::OutcomeUnconfirmed => "outcome_unconfirmed",
+             Self::WorkingDirMissing => "working_dir_missing",
+             Self::BranchNotFound => "branch_not_found",
++            Self::UnknownImage => "unknown_image",
+             Self::AgentHooksNotApproved => "agent_hooks_not_approved",
+             Self::SmartRenameSkipped => "smart_rename_skipped",
+             Self::SmartRenameFailed => "smart_rename_failed",
+@@ -181,6 +188,8 @@ impl ApiErrorCode {
+             Self::HostOnlyAgentWorkerStopped => "host_only_agent_worker_stopped",
+             Self::ModelPinned => "model_pinned",
+             Self::UnknownAgent => "unknown_agent",
++            Self::PullReplaced => "pull_replaced",
++            Self::PullDisabled => "pull_disabled",
+             Self::ProviderPluginInactive => "provider_plugin_inactive",
+             Self::ProviderCallUndeclared => "provider_call_undeclared",
+             Self::ProviderRequestTooLarge => "provider_request_too_large",
+@@ -218,7 +227,8 @@ impl ApiErrorCode {
+             | Self::ElevationRequired
+             | Self::AccessPolicyDenied
+             | Self::LocalPluginSourceRequired
+-            | Self::CityhallMode => StatusCode::FORBIDDEN,
++            | Self::CityhallMode
++            | Self::PullDisabled => StatusCode::FORBIDDEN,
+             Self::LifecycleLocked
+             | Self::TrashIncomplete
+             | Self::LifecycleSuperseded
+@@ -253,6 +263,7 @@ impl ApiErrorCode {
+             | Self::HostOnlyAgentInSandbox
+             | Self::HostOnlyAgentWorkerStopped
+             | Self::ModelPinned
++            | Self::PullReplaced
+             | Self::WorktreeRestoreFailed => StatusCode::CONFLICT,
+             Self::PendingTargetGone => StatusCode::NOT_FOUND,
+             Self::ProviderPluginInactive | Self::ProviderCallUndeclared => StatusCode::NOT_FOUND,
+@@ -268,6 +279,7 @@ impl ApiErrorCode {
+             Self::CreateHookFailed
+             | Self::WorkingDirMissing
+             | Self::BranchNotFound
++            | Self::UnknownImage
+             | Self::WorktreeNotManaged
+             | Self::WorktreeNameUnchanged
+             | Self::SetBaseRepoRefused
+@@ -372,6 +384,7 @@ impl ApiErrorCode {
+             b"create_hook_failed" => Self::CreateHookFailed,
+             b"working_dir_missing" => Self::WorkingDirMissing,
+             b"branch_not_found" => Self::BranchNotFound,
++            b"unknown_image" => Self::UnknownImage,
+             b"smart_rename_skipped" => Self::SmartRenameSkipped,
+             b"smart_rename_failed" => Self::SmartRenameFailed,
+             b"smart_rename_timeout" => Self::SmartRenameTimeout,
+@@ -396,6 +409,8 @@ impl ApiErrorCode {
+             b"host_only_agent_worker_stopped" => Self::HostOnlyAgentWorkerStopped,
+             b"model_pinned" => Self::ModelPinned,
+             b"unknown_agent" => Self::UnknownAgent,
++            b"pull_replaced" => Self::PullReplaced,
++            b"pull_disabled" => Self::PullDisabled,
+             b"provider_plugin_inactive" => Self::ProviderPluginInactive,
+             b"provider_call_undeclared" => Self::ProviderCallUndeclared,
+             b"provider_request_too_large" => Self::ProviderRequestTooLarge,
+@@ -771,6 +786,13 @@ mod tests {
+                 Some(ApiErrorCode::BranchNotFound),
+             ),
+             (StatusCode::CONFLICT, "branch_not_found", false, None),
++            (
++                StatusCode::BAD_REQUEST,
++                "unknown_image",
++                false,
++                Some(ApiErrorCode::UnknownImage),
++            ),
++            (StatusCode::NOT_FOUND, "unknown_image", false, None),
+             (
+                 StatusCode::CONFLICT,
+                 "group_not_empty",
+@@ -842,6 +864,20 @@ mod tests {
+                 Some(ApiErrorCode::ModelPinned),
+             ),
+             (StatusCode::BAD_REQUEST, "model_pinned", false, None),
++            (
++                StatusCode::CONFLICT,
++                "pull_replaced",
++                false,
++                Some(ApiErrorCode::PullReplaced),
++            ),
++            (StatusCode::BAD_REQUEST, "pull_replaced", false, None),
++            (
++                StatusCode::FORBIDDEN,
++            
 ```
 
-**File**: `.github/scripts/self-merge-guard.test.cjs` (modified, +206/-49)
+**File**: `docs/api.md` (modified, +28/-11)
 ```diff
-@@ -43,12 +43,17 @@ test('evaluate', () => {
-     { name: 'scoped test passes', facts: { title: 'test(e2e): x' }, failures: 0 },
-     { name: 'docs passes', facts: { title: 'docs: x' }, failures: 0 },
-     { name: 'scoped docs passes', facts: { title: 'docs(cli): x' }, failures: 0 },
--    { name: 'breaking fix fails', facts: { title: 'fix!: x' }, failures: 1 },
--    { name: 'breaking scoped test fails', facts: { title: 'test(e2e)!: x' }, failures: 1 },
--    { name: 'breaking docs fails', facts: { title: 'docs!: x' }, failures: 1 },
--    { name: 'non-lane type fails', facts: { title: 'feat: x' }, failures: 1 },
--    { name: 'prefix lookalike fails', facts: { title: 'fixup: x' }, failures: 1 },
--    { name: 'other lookalikes fail', facts: { title: 'tests: x' }, failures: 1 },
-+    { name: 'breaking fix is outside the lane', facts: { title: 'fix!: x', reviews: [] }, failures: 0 },
-+    { name: 'breaking scoped test is outside the lane', facts: { title: 'test(e2e)!: x', reviews: [] }, failures: 0 },
-+    { name: 'breaking docs is outside the lane', facts: { title: 'docs!: x', reviews: [] }, failures: 0 },
-+    { name: 'non-lane type passes', facts: { title: 'feat: x', reviews: [] }, failures: 0 },
-+    { name: 'prefix lookalike passes', facts: { title: 'fixup: x', reviews: [] }, failures: 0 },
-+    { name: 'other lookalikes pass', facts: { title: 'tests: x', reviews: [] }, failures: 0 },
-+    { name: 'non-lane with changes requested and no approval passes',
-+      facts: { title: 'feat: x', reviews: [review('carol', 'CHANGES_REQUESTED')], unresolvedThreads: 2, files: ['Cargo.toml'] },
-+      failures: 0 },
-+    { name: 'lane PR missing a bot review fails with the bot named',
-+      facts: { reviews: [bots[0]] }, failures: 1, message: /tessl-reviewer\[bot\] has no standing review/ },
-     { name: 'stale bot review fails', facts: { reviews: [bots[0], review('tessl-reviewer[bot]', 'COMMENTED', old)] }, failures: 1 },
-     { name: 'dismissed bot review fails', facts: { reviews: [bots[0], review('tessl-reviewer[bot]', 'DISMISSED')] }, failures: 1 },
-     { name: 'bot changes requested fails', facts: { reviews: [bots[0], bots[1], review('tessl-reviewer[bot]', 'CHANGES_REQUESTED')] }, failures: 1 },
-@@ -63,29 +68,54 @@ test('evaluate', () => {
-     { name: 'truncated file list fails', facts: { listedFiles: 3000, changedFiles: 3001 }, failures: 1 },
-     { name: 'approval passes a truncated file list',
-       facts: { ...approval, listedFiles: 3000, changedFiles: 3001 }, failures: 0 },
--    { name: 'approval passes non-lane title, threads and protected paths',
--      facts: { ...approval, title: 'feat: x', unresolvedThreads: 3, files: ['Cargo.toml'] }, failures: 0 },
--    { name: 'approval needs the ruleset decision', facts: { ...approval, title: 'feat: x', reviewDecision: 'REVIEW_REQUIRED' }, failures: 3 },
-+    { name: 'approval passes threads and protected paths',
-+      facts: { ...approval, unresolvedThreads: 3, files: ['Cargo.toml'] }, failures: 0 },
-+    { name: 'approval needs the ruleset decision', facts: { ...approval, reviewDecision: 'REVIEW_REQUIRED' }, failures: 2 },
-     { name: 'approval on old head does not count',
--      facts: { title: 'feat: x', reviewDecision: 'APPROVED', reviews: [...bots, review('alice', 'APPROVED', old)] }, failures: 1 },
-+      facts: { reviewDecision: 'APPROVED', reviews: [review('alice', 'APPROVED', old)] }, failures: 2 },
-     { name: 'approval without write does not count',
--      facts: { title: 'feat: x', reviewDecision: 'APPROVED', reviews: [...bots, review('bob', 'APPROVED')] }, failures: 1 },
-+      facts: { reviewDecision: 'APPROVED', reviews: [review('bob', 'APPROVED')] }, failures: 2 },
-     { name: 'later changes requested overrides approval',
--      facts: { title: 'feat: x', reviews: [...bots, review('alice', 'APPROVED'), review('alice', 'CHANGES_REQUESTED')] }, failures: 2 },
-+      facts: { reviews: [...bots, review('alice', 'APPROVED'), review('alice', 'CHANGES_REQUESTED')] }, failures: 1 },
-     { name: 'later comment keeps approval',
--      facts: { ...approval, title: 'feat: x', reviews: [review('alice', 'APPROVED'), review('alice', 'COMMENTED')] }, failures: 0 },
-+      facts: { ...approval, reviews: [review('alice', 'APPROVED'), review('alice', 'COMMENTED')] }, failures: 0 },
-     { name: 'approval still fails on another changes request',
-       facts: { ...approval, reviews: [review('alice', 'APPROVED'), review('carol', 'CHANGES_REQUESTED')] }, failures: 1 },
--    { name: 'other author needs approval even on a lane PR', facts: { author: 'dave' }, failures: 1 },
-+    { name: 'other author passes without approval', facts: { author: 'dave', reviews: [] }, failures: 0 },
-     { name: 'other author passes with approval', facts: { ...approval, author: 'dave' }, failures: 0 },
-+    { name: 'self-merger enqueuing a non-lane PR needs approval',
-+      facts: { author: 'dave', reviews: [], enqueuer: 'Seluj78' }, failures: 1, message: /code-owner approval/ },
-+    {
-```
-
-**File**: `.github/workflows/self-merge-guard-relay.yml` (modified, +4/-2)
-```diff
-@@ -1,7 +1,9 @@
- name: Self-merge guard relay
+@@ -1118,11 +1118,13 @@ When `profile` is omitted, creation uses the server's selected profile or the co
  
--# Review events run the PR's own workflow files, so this job does nothing.
--# Its completion wakes self-merge-guard-rerun.yml on the default branch.
-+# Review events run the workflow files of the PR's test merge commit, so this
-+# job does nothing. Its completion wakes self-merge-guard-rerun.yml on the
-+# default branch. A merge commit older than this file fires no relay; the
-+# rerun workflow's sweep covers that.
+ ## Sandbox image
  
- on:
-   pull_request_review:
-```
-
-**File**: `.github/workflows/self-merge-guard-rerun.yml` (modified, +25/-4)
-```diff
-@@ -1,26 +1,47 @@
- name: Self-merge guard rerun
+-These endpoints back the dashboard's sandbox image banner (see
+-[Available images](guides/sandbox.md#available-images)). They act only on a
+-configured image: the global or a profile's `sandbox.default_image`. Any other
+-image is refused with `400 unknown_image`, and an omitted one means the global
+-`sandbox.default_image`. Images are checked and pulled with the configured
++These endpoints back the dashboard's sandbox image banner and the TUI's pull
++line (see [Available images](guides/sandbox.md#available-images)). They act only
++on a configured image: the global or a profile's `sandbox.default_image`. Any
++other image is refused with `400 unknown_image`, and an omitted one means the
++global `sandbox.default_image`. `unknown_image`, `pull_replaced` and the pull
++gate's three refusals set `AoE-Error-Code` to their code, so a client tells them
++apart without reading the body. Images are checked and pulled with the configured
+ `container_runtime`. When the configuration can't be read, every endpoint except
+ `image-dismiss` answers `500 config_unreadable` rather than fall back to defaults.
  
-+# Keeps a current Self-merge guard result on every open PR head; see rerun()
-+# in .github/scripts/self-merge-guard.cjs. The sweep covers events that never
-+# reach the relay, such as reviews on a PR whose test merge commit predates
-+# the relay workflow.
-+
- on:
-   # Default-branch code only; reads no artifacts or PR code.
-   workflow_run: # zizmor: ignore[dangerous-triggers]
--    workflows: [Self-merge guard relay]
-+    workflows: [Self-merge guard relay, CI]
-     types: [completed]
-+  schedule:
-+    - cron: '*/20 * * * *'
+@@ -1134,8 +1136,9 @@ body. `POST /api/sessions` applies the same gate to
+ [`pull_latest_image`](#post-apisessions).
  
- permissions:
-   contents: read
-   actions: write
--  checks: read
-+  checks: write
-+  pull-requests: read
+ Both take an optional body: none for the global default image, or JSON
+-`{"image": "<configured image>"}` sent as `application/json`. Any other body,
+-including `{}`, gets `400 invalid_body`. A JSON body naming an image that isn't
++`{"image": "<configured image>"}` sent as `application/json`. A cancel may also
++send `flight`, with or without `image`. Any other body, including `{}`, gets
++`400 invalid_body`. A JSON body naming an image that isn't
+ configured gets `400 unknown_image`.
  
- jobs:
-   rerun:
-     name: Re-run self-merge guard
-+    if: >-
-+      github.event_name == 'schedule' ||
-+      github.event.workflow_run.event == 'pull_request' ||
-+      github.event.workflow_run.event == 'pull_request_review'
-+    # One run at a time, so two posts or re-runs cannot race. Job level, so
-+    # runs that skip the job never cancel a pending one. The queue keeps one
-+    # pending run; the next sweep recovers a dropped one's head.
-+    concurrency:
-+      group: self-merge-guard-rerun
-+      cancel-in-progress: false
-     runs-on: ubuntu-latest
--    timeout-minutes: 5
-+    timeout-minutes: 10
-     steps:
-       - uses: actions/checkout@v7.0.1
-         with:
-           persist-credentials: false
--          sparse-checkout: .github/scripts
-+          sparse-checkout-cone-mode: false
-+          sparse-checkout: |
-+            /.github/scripts/
-+            /.github/CODEOWNERS
-       - uses: actions/github-script@v9.0.0
-         with:
-           script: |
-```
-
-**File**: `.github/workflows/self-merge-guard.yml` (modified, +6/-10)
-```diff
-@@ -1,14 +1,8 @@
- name: Self-merge guard
+ ### GET /api/sandbox/image-status
+@@ -1157,6 +1160,7 @@ expires.
+   "checks_enabled": true,
+   "sandbox_in_use": true,
+   "pull": { "state": "running", "phase": "downloading", "layers_done": 2, "layers_known": 5 },
++  "flight": 1764006000000000,
+   "pull_blocked": null,
+   "pull_command": "docker pull ghcr.io/acme/sandbox:latest",
+   "runtime": "Docker"
+@@ -1171,6 +1175,8 @@ expires.
+ | `checks_enabled` | `false` when `[updates] update_check_mode` is `off`. `state` is then `unknown` with `checks_off`, and no registry is asked |
+ | `sandbox_in_use` | `sandbox.enabled_by_default` is on, or a sandboxed session exists |
+ | `pull` | The image's pull, below |
++| `flight` | Only while `pull` is `running`: that pull's id, read with `pull`, for a cancel to name. A Daemon restart doesn't reuse an id |
++| `outcome_flight` | Only while `pull` is `done`, `cancelled` or `failed`: the id of the pull that outcome is of, the one its `flight` was while it ran, so a client can tell its pull's outcome from a later pull's |
+ | `pull_blocked` | `read_only`, `cityhall` or `disabled` when the pull gate refuses, otherwise `null` |
+ | `pull_command` | Always present: the runtime's pull command for the image, to run on the host when `pull_blocked` is set |
+ | `runtime` | `Docker`, `Podman` or `Apple Container` |
+@@ -1183,7 +1189,9 @@ expires.
+   (`downloading`, then `unpacking`), `layers_done` and `layers_known`. Only
+   Docker reports them; Podman and Apple Container report a bare
+   `{"state": "running"}`.
+-- `done`.
++- `done`, with `digest` when the runtime reports one: the image's repo digest
++  after the pull, comparable with `remote_digest`, so a client can tell which
++  update it installed. Apple Container reports none.
+ - `cancelled`: ended by `image-pull/cancel`.
+ - `failed`, with `reason` (`timeout`, `network`, `disk_space`, `auth` or
+   `other`), `message` (the wording both clients show) and `error` (the
+@@ -1201,9 +1209,11 @@ pull runs per image. It answers `202` straight away, and progress is read from
+ `image-status`:
  
--# Required check; see .github/scripts/self-merge-guard.cjs. Review changes reach
--# it through self-merge-guard-relay.yml and self-merge-guard-rerun.yml.
--# Resolving or reopening a review thread fires no event: re-run this check
--# after resolving the last one. A queued entry keeps its pass if a thread is
--# reopened after it entered the queue.
--#
--# pull_request_target runs base-branch code, which reads the PR only through
--# the API. merge_group runs the queued workflow file but loads the script and
--# CODEOWNERS from the base; a PR touching either already fails at PR level.
-+# Required check; rules are in .github/scripts/self-merge-guard.cjs. merge_group
-+# runs the queued workflow file but loads the script and CODEOWNERS from the base.
-+# Resolving a review thread fires no event: edit the PR or submit a review.
- 
- on:
-   pull_request_target: # zizmor: ignore[dangerous-triggers]
-@@ -19,9 +13,11 @@ permissions:
-   contents: read
-   pull-requests: read
- 
-+# A re-run joins this group, so only a first attempt may cancel others;
-+# otherwise re-runs of two runs on one head cancel each other.
- concurrency:
-   group: self-merge-guard-${{ github.event.pull_request.number || github.ref }}-${{ github.event.pull_request.head.sha }}
--  cancel-in-progress: true
-+  cancel-in-progress: ${{ github.run_attempt == 1 }}
- 
- jobs:
-   guard:
-```
-
-**File**: `MAINTAINERS.md` (modified, +8/-2)
-```diff
-@@ -26,8 +26,14 @@ code-owner review. The author or the approver squash-merges it. No PR needs
- never with `!`) without approval once the `Self-merge guard` check passes:
- CodeRabbit and Tessl have reviewed the head, no review thread is open, no human
- has requested changes, and no changed path belongs to the `protected` or
--`release` team or configures CodeRabbit. Every other PR needs a code-owner approval on its head,
--whoever merges it. Re-run the check after resolving the last thread. The
-+`release` team or configures CodeRabbit. For a PR in that lane the check lists
-+what is missing. For every other PR the check passes and says nothing about
-+review: the code-owner rule above applies, whoever merges it. Two exceptions
-+fail the check at PR level until a code owner approves: a PR that changes
-+workflows or the guard (the merge queue runs the PR's own workflow files), and
-+a PR whose changed-file list is truncated. A non-lane PR that @Seluj78 enqueues
-+passes at PR level, and the merge queue rejects it without that approval. Resolving a thread fires no event, so after resolving the
-+last one, edit the PR or submit a review to refresh the check. The
- rulesets are versioned in [`.github/rulesets/`](.github/rulesets/). Required
- checks live in `main-ci-and-queue.json` because @Seluj78 bypasses
- `main-review.json`, so checks there would be bypassed too.
-```
-
----
-
-### Incident Patch 2: `27630916` (2026-12-02)
-**Commit Message**: fix(web): keep streaming code blocks out of highlight cache and document pending-prompt persistence (#6079)
-
-* fix(web): keep streaming code blocks out of highlight cache and document pending-prompt persistence
-
-Partial code blocks streamed through Markdown previously inserted every chunk into the 64-entry highlightSnippet LRU, evicting cached history blocks.
-
-- Add an opt-out cache flag to highlightSnippet and pass cache: false from ShikiSyntaxHighlighter while Markdown is streaming (smooth=true), caching once complete.
-- Keep ShikiSyntaxHighlighter and HighlightedBlock fallback state in sync with cache hits so switching A (hit) -> B (hit) -> C (miss) renders B rather than stale A while C loads.
-- Call clearAcpCache() on logout and document the aoe:acp-pending:v1 / aoe:acp-pending-done:v1 localStorage persistence and cross-tab adoption in docs/development/internals/structured-view.md.
-
-Change-Id: Ib65b8f2b40eb2b0391775a97641013e4d11a678d
-
-* test(web): keep code unchanged across smooth=true->false transition
-
-Change-Id: I48cf63b5cad92f2773ac8b5f828a256b708daeec
-
-* test(web): cover cached tool themes and sign-out cleanup
-
-Exercise the last cached theme while a third theme is loading
-
-**File**: `docs/development/internals/structured-view.md` (modified, +3/-1)
-```diff
-@@ -155,7 +155,9 @@ cursor includes the maximum stored signed sequence rather than dropping it.
- 
- ## Persistence and the context primer
- 
--Transcripts persist in a SQLite event log. The web client mirrors each session's reduced state into `localStorage` (7-day expiry, full replay past the origin quota) so a reload hydrates instantly and fetches only the seq delta.
-+Transcripts persist in a SQLite event log. The web client mirrors each session's reduced state into `localStorage` (`aoe:acp-state:v1:<sessionId>`, 7-day expiry, full replay past the origin quota) so a reload hydrates instantly and fetches only the seq delta.
-+
-+Unconfirmed queued prompts without attachments are persisted separately per row under `aoe:acp-pending:v1:<sessionId>:<rowId>` (7-day expiry; attachment rows are excluded to protect origin quota), while confirmed or removed rows write a terminal tombstone under `aoe:acp-pending-done:v1:<sessionId>:<rowId>` before deleting the pending entry. When a tab reloads or opens a session, `withStoredPendingRows` and `adoptPendingRows` merge active pending entries from other tabs and drop any legacy transcript copy that another tab already marked done, so edits never resurrect a confirmed or cancelled prompt. `clearAcpCache` removes all three key families (per session on session delete, and globally on logout).
- 
- Native ACP HTTP history decodes each existing JSON replay page incrementally, with a fixed-size read buffer and no copy of the entire encoded body. Replay pages and individual events or rows may exceed 16 MiB; the generic daemon response decoder remains size-bounded. The native history decoder retains the 15-second body-read deadline, requires a complete valid document through EOF, and cancels a pending body read if its caller is dropped. Count-based paging and raw/rows cursor metadata are unchanged. This does not change the pre-existing WebSocket message limits.
- 
-```
-
-**File**: `web/src/App.tsx` (modified, +1/-0)
-```diff
-@@ -437,6 +437,7 @@ export default function App() {
- 
-   const handleLogout = async () => {
-     await logout();
-+    clearAcpCache();
-     setLoginAuthenticated(false);
-   };
- 
-```
-
-**File**: `web/src/components/acp/Markdown.test.tsx` (modified, +67/-4)
-```diff
-@@ -11,8 +11,9 @@ import remarkGfm from "remark-gfm";
- 
- import type { FileRefSession } from "../../lib/fileRef";
- 
--const { shikiThemeRef } = vi.hoisted(() => ({
-+const { shikiThemeRef, renderCodeInPrimitive } = vi.hoisted(() => ({
-   shikiThemeRef: { current: { theme: "vitesse-dark", appearance: "dark" } },
-+  renderCodeInPrimitive: { current: null as { language: string; code: string } | null },
- }));
- 
- vi.mock("../../hooks/useShikiTheme", () => ({
-@@ -48,11 +49,16 @@ vi.mock("@assistant-ui/react-markdown", () => ({
-       remarkPlugins: props.remarkPlugins ?? [],
-       components: props.components ?? {},
-     });
-+    const SyntaxHighlighter = props.components?.SyntaxHighlighter;
-     return (
-       <div data-testid="markdown-primitive" className={props.className}>
--        <ReactMarkdown remarkPlugins={props.remarkPlugins as never} components={props.components as never}>
--          {text}
--        </ReactMarkdown>
-+        {renderCodeInPrimitive.current && SyntaxHighlighter ? (
-+          <SyntaxHighlighter {...renderCodeInPrimitive.current} />
-+        ) : (
-+          <ReactMarkdown remarkPlugins={props.remarkPlugins as never} components={props.components as never}>
-+            {text}
-+          </ReactMarkdown>
-+        )}
-       </div>
-     );
-   },
-@@ -319,6 +325,7 @@ describe("ShikiSyntaxHighlighter stale-content transitions (#3974)", () => {
-     vi.mocked(peekHighlight).mockReset();
-     vi.mocked(peekHighlight).mockReturnValue(undefined);
-     shikiThemeRef.current = { theme: "vitesse-dark", appearance: "dark" };
-+    renderCodeInPrimitive.current = null;
-   });
- 
-   it("keeps a mount-time cache hit while an uncached theme is pending", async () => {
-@@ -348,6 +355,62 @@ describe("ShikiSyntaxHighlighter stale-content transitions (#3974)", () => {
-     expect(container.textContent).not.toContain("theme A");
-   });
- 
-+  it("keeps the most recent cached theme (not an older mount-time theme) while a third theme is pending", async () => {
-+    vi.mocked(peekHighlight).mockImplementation((_code, opts) => {
-+      if (opts?.theme === "vitesse-dark") return '<pre class="shiki">theme A</pre>';
-+      if (opts?.theme === "github-dark") return '<pre class="shiki">theme B</pre>';
-+      return undefined;
-+    });
-+    const pending = Promise.withResolvers<string | null>();
-+    const started = Promise.withResolvers<void>();
-+    vi.mocked(highlightSnippet).mockImplementationOnce(() => {
-+      started.resolve();
-+      return pending.promise;
-+    });
-+    const Comp = getSyntaxHighlighter();
-+
-+    const { container, rerender } = render(<Comp language="rust" code="fn main() {}" />);
-+    expect(container.textContent).toContain("theme A");
-+
-+    shikiThemeRef.current = { theme: "github-dark", appearance: "dark" };
-+    rerender(<Comp language="rust" code="fn main() {}" />);
-+    expect(container.textContent).toContain("theme B");
-+
-+    shikiThemeRef.current = { theme: "vitesse-light", appearance: "light" };
-+    rerender(<Comp language="rust" code="fn main() {}" />);
-+    await started.promise;
-+    expect(container.textContent).toContain("theme B");
-+    expect(container.textContent).not.toContain("theme A");
-+
-+    pending.resolve('<pre class="shiki">theme C</pre>');
-+    await waitFor(() => {
-+      expect(container.textContent).toContain("theme C");
-+    });
-+  });
-+
-+  it("skips cache insertion while streaming (smooth=true) and caches once complete", async () => {
-+    renderCodeInPrimitive.current = { language: "rust", code: "fn main() {}" };
-+    const { rerender } = render(<Markdown text="streaming" smooth />);
-+    await waitFor(() => {
-+      expect(highlightSnippet).toHaveBeenCalledWith("fn main() {}", {
-+        langHint: "rust",
-+        theme: "vitesse-dark",
-+        appearance: "dark",
-+        cache: false,
-+      });
-+    });
-+
-+    vi.mocked(highlightSnippet).mockClear();
-+    rerender(<Markdown text="done" smooth={false} />);
-+    await waitFor(() => {
-+      expect(highlightSnippet).toHaveBeenCalledWith("fn main() {}", {
-+        langHint: "rust",
-+        theme: "vitesse-dark",
-+        appearance: "dark",
-+      });
-+    });
-+  });
-+
-   it("clears highlighted output when a reused block transitions to unfenced text", async () => {
-     vi.mocked(highlightSnippet).mockResolvedValueOnce('<pre class="shiki">highlighted rust</pre>');
-     const Comp = getSyntaxHighlighter();
-```
-
-**File**: `web/src/components/acp/Markdown.tsx` (modified, +7/-2)
-```diff
-@@ -171,6 +171,7 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
-   // git treat the file as binary) so field concatenations cannot collide.
-   const inputKey = `${language ?? ""}\u0000${code}`;
-   const shiki = useShikiTheme();
-+  const complete = useContext(TableSourceContext)?.complete ?? true;
-   // A cache hit renders highlighted on first paint, so a remounted block never flashes plain text.
-   const cached = useMemo(
-     () =>
-@@ -179,10 +180,13 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
-         : undefined,
-     [language, code, shiki.theme, shiki.appearance],
-   );
--  // Seeded from a mount-time cache hit so a later theme switch keeps that palette.
-+  // Kept in sync with cache hits so a later theme switch shows the latest rendered palette.
-   const [result, setResult] = useState<{ key: string; html: string } | null>(() =>
-     cached !== undefined ? { key: inputKey, html: cached } : null,
-   );
-+  if (cached !== undefined && (result?.key !== inputKey || result.html !== cached)) {
-+    setResult({ key: inputKey, html: cached });
-+  }
-   const [wrapped, toggleWrap] = useWrapState();
- 
-   useEffect(() => {
-@@ -195,6 +199,7 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
-           langHint: language,
-           theme: shiki.theme,
-           appearance: shiki.appearance,
-+          ...(complete ? {} : { cache: false }),
-         });
-         if (cancelled || !out) return;
-         setResult({ key: inputKey, html: out });
-@@ -205,7 +210,7 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
-     return () => {
-       cancelled = true;
-     };
--  }, [language, code, inputKey, shiki.theme, shiki.appearance, cached]);
-+  }, [language, code, inputKey, shiki.theme, shiki.appearance, cached, complete]);
- 
-   const html = cached ?? (result && result.key === inputKey ? result.html : null);
- 
-```
-
-**File**: `web/src/components/acp/ToolCardChrome.tsx` (modified, +4/-1)
-```diff
-@@ -346,10 +346,13 @@ export function HighlightedBlock({
-         : undefined,
-     [ansi, effectiveLang, shown, shiki.theme, shiki.appearance],
-   );
--  // Seeded from a mount-time cache hit so a later theme switch keeps that palette.
-+  // Kept in sync with cache hits so a later theme switch shows the latest rendered palette.
-   const [result, setResult] = useState<{ key: string; html: string } | null>(() =>
-     cached !== undefined ? { key: inputKey, html: cached } : null,
-   );
-+  if (cached !== undefined && (result?.key !== inputKey || result.html !== cached)) {
-+    setResult({ key: inputKey, html: cached });
-+  }
- 
-   useEffect(() => {
-     if (ansi) return;
-```
-
-**File**: `web/src/components/acp/ToolCards.render.test.tsx` (modified, +38/-0)
-```diff
-@@ -1387,6 +1387,44 @@ describe("HighlightedBlock stale-content transitions (#3974)", () => {
-     expect(container.textContent).not.toContain("theme A");
-   });
- 
-+  it("keeps the second cached highlight while a third theme is pending", async () => {
-+    const code = "fn main() {}";
-+    const highlighted = (theme: string) => `<pre class="shiki" data-theme="${theme}">${code}</pre>`;
-+    const cached = new Map([
-+      ["dark-plus", highlighted("dark-plus")],
-+      ["light-plus", highlighted("light-plus")],
-+    ]);
-+    vi.mocked(peekHighlight).mockImplementation((_code, { theme }) => cached.get(theme));
-+
-+    const { container, rerender } = render(readCard("/tmp/a.rs", code));
-+    fireEvent.click(container.querySelector("button")!);
-+    const renderedTheme = () => container.querySelector("pre.shiki")?.getAttribute("data-theme");
-+    expect(renderedTheme()).toBe("dark-plus");
-+
-+    shikiThemeRef.current = { theme: "light-plus", appearance: "light" };
-+    rerender(readCard("/tmp/a.rs", code));
-+    expect(renderedTheme()).toBe("light-plus");
-+
-+    const pending = Promise.withResolvers<string | null>();
-+    const started = Promise.withResolvers<void>();
-+    vi.mocked(highlightSnippet).mockImplementationOnce(() => {
-+      started.resolve();
-+      return pending.promise;
-+    });
-+    shikiThemeRef.current = { theme: "github-dark", appearance: "dark" };
-+    rerender(readCard("/tmp/a.rs", code));
-+    await started.promise;
-+    expect(highlightSnippet).toHaveBeenLastCalledWith(code, {
-+      langHint: "rs",
-+      theme: "github-dark",
-+      appearance: "dark",
-+    });
-+    expect(renderedTheme()).toBe("light-plus");
-+
-+    pending.resolve(highlighted("github-dark"));
-+    await waitFor(() => expect(renderedTheme()).toBe("github-dark"));
-+  });
-+
-   it("clears highlighted output when a reused read card's file becomes extensionless", async () => {
-     vi.mocked(highlightSnippet).mockResolvedValueOnce('<pre class="shiki">highlighted rust</pre>');
- 
-```
-
-**File**: `web/src/lib/snippetHighlighter.test.ts` (modified, +11/-0)
-```diff
-@@ -167,4 +167,15 @@ describe("highlight cache", () => {
-     expect(peekHighlight("fill0", opts)).toBeUndefined();
-     expect(peekHighlight("overflow", opts)).toBeDefined();
-   });
-+
-+  it("does not insert or evict entries when cache is false (streaming chunks)", async () => {
-+    await highlightSnippet("history-block", opts);
-+    for (let i = 0; i < 80; i++) {
-+      const partial = `const chunk = ${i};`;
-+      const html = await highlightSnippet(partial, { ...opts, cache: false });
-+      expect(html).toContain(partial);
-+      expect(peekHighlight(partial, opts)).toBeUndefined();
-+    }
-+    expect(peekHighlight("history-block", opts)).toBeDefined();
-+  });
- });
-```
-
-**File**: `web/src/lib/snippetHighlighter.ts` (modified, +6/-2)
-```diff
-@@ -92,6 +92,8 @@ interface SnippetHighlightOpts {
-   langHint: string;
-   theme: string;
-   appearance?: "dark" | "light";
-+  /** Insert the result into the shared LRU cache (default true). Pass false for partial streaming chunks. */
-+  cache?: boolean;
- }
- 
- interface ResolvedSnippetHighlighter {
-@@ -144,8 +146,10 @@ export async function highlightSnippet(code: string, opts: SnippetHighlightOpts)
-   if (hit !== undefined) return hit;
-   const highlighter = await getSharedHighlighter({ themes: [resolved.theme], langs: [resolved.langId] });
-   const html = highlighter.codeToHtml(code, { lang: resolved.langId, theme: resolved.theme });
--  highlightCache.set(resolved.key, html);
--  if (highlightCache.size > HIGHLIGHT_CACHE_CAP) highlightCache.delete(highlightCache.keys().next().value!);
-+  if (opts.cache !== false) {
-+    highlightCache.set(resolved.key, html);
-+    if (highlightCache.size > HIGHLIGHT_CACHE_CAP) highlightCache.delete(highlightCache.keys().next().value!);
-+  }
-   return html;
- }
- 
-```
-
----
-
-### Incident Patch 3: `59fc4bd9` (2026-12-02)
-**Commit Message**: security(serve): read the serve passphrase from stdin (#6461)
-
-* fix(serve): add --passphrase-stdin and warn on argv passphrase
-
-Fixes #6441
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* docs(serve): regenerate CLI reference for --passphrase-stdin
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(serve): read passphrase stdin and warn at the CLI edge, before the lifecycle lock
-
-resolve_launch ran under the daemon lifecycle lock, so an idle stdin blocked
-every lifecycle transition, and it is also reached by the TUI, where the argv
-warning was false. Move both into ServeArgs::take_cli_secrets, called once
-from main before lock_for_startup.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(serve): refuse a terminal stdin for --passphrase-stdin and strip one line ending
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* docs(serve): regenerate CLI reference for piped-only --passphrase-stdin
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(serve): keep a bare trailing CR in the stdin passphrase
-
-Only strip CR when it follows the LF line terminator, so a passphrase that
-ends in CR with no newline is read as given.
-
-Co-Authored-By: Claude
-
-**File**: `docs/cli/reference.md` (modified, +2/-1)
-```diff
-@@ -1861,8 +1861,9 @@ Start the aoe daemon: REST/WebSocket API, plus the web dashboard in builds that
- * `--stop` — Stop a running daemon
- * `--status` — Print the local daemon's PID, mode, URLs, and log path. With `AOE_DAEMON_URL` set, report the remote daemon's reachability and token state instead. Exits non-zero when no daemon is running. Useful for shell scripts that want to know whether a daemon is up without parsing `ps`.
- 
--   `--status` is read-only and incompatible with every flag that would change daemon state (`--stop`, `--daemon`, `--remote`, `--tailnet`) or the bind config of a fresh daemon (`--no-auth`, `--auth`, `--behind-proxy`, `--read-only`, `--passphrase`, `--port`, `--tunnel-name`, `--no-tailscale`, `--tunnel-url`, `--funnel-port`, `--open`, `--allowed-host`, `--allowed-origin`). Clap reports the misuse instead of silently ignoring the extras.
-+   `--status` is read-only and incompatible with every flag that would change daemon state (`--stop`, `--daemon`, `--remote`, `--tailnet`) or the bind config of a fresh daemon (`--no-auth`, `--auth`, `--behind-proxy`, `--read-only`, `--passphrase`, `--passphrase-stdin`, `--port`, `--tunnel-name`, `--no-tailscale`, `--tunnel-url`, `--funnel-port`, `--open`, `--allowed-host`, `--allowed-origin`). Clap reports the misuse instead of silently ignoring the extras.
- * `--passphrase <PASSPHRASE>` — Require a passphrase for login (second-factor auth). Can also be set via AOE_SERVE_PASSPHRASE environment variable
-+* `--passphrase-stdin` — Read the passphrase from one line of piped stdin; a terminal is refused. Recommended over --passphrase, which is visible in shell history and process listings
- * `--open` — Open the dashboard URL in the default browser during Daemon startup. Ignored in a build with no dashboard bundle, under --daemon or --remote, and whenever no browser the user could see is reachable: over SSH without a forwarded display, or on Linux/BSD with no display server. `BROWSER` overrides the check on platforms whose launcher reads it, which excludes macOS
- * `--restart` — Restart the running managed daemon with its recorded policy. Missing credentials are rejected before stopping it
- * `--rollback` — Restore the retained managed launch, including a core replaced by the dashboard
-```
-
-**File**: `docs/guides/web-dashboard.md` (modified, +5/-4)
-```diff
-@@ -121,7 +121,8 @@ In `--remote` and `--tailnet` modes the token rotates every four hours. Use `aoe
- | `--port` | 8080 | Port to listen on |
- | `--host` | 127.0.0.1 | Bind address; `0.0.0.0` for LAN/VPN access |
- | `--auth` | `token` | `token` (URL token), `passphrase` (login wall only), `none` (requires `--behind-proxy` or `--tailnet`). `--no-auth` is an alias for `none` |
--| `--passphrase` | | Passphrase for the login wall, also read from `AOE_SERVE_PASSPHRASE`. Valid with `--auth=token` and `--auth=passphrase` |
-+| `--passphrase` | | Passphrase for the login wall, also read from `AOE_SERVE_PASSPHRASE`. Valid with `--auth=token` and `--auth=passphrase`. Visible in shell history and process listings; prefer `--passphrase-stdin` |
-+| `--passphrase-stdin` | | Read the passphrase from one line of piped stdin; a terminal is refused. Conflicts with `--passphrase` |
- | `--behind-proxy` | off | An external proxy terminates TLS: sets `; Secure` cookies and trusts `X-Forwarded-For` and `X-Forwarded-Proto` only from loopback peers. Spawns no tunnel and requires at least one `--allowed-host` |
- | `--dangerously-allow-plaintext-remote` | off | Accept plain HTTP from non-loopback peers instead of answering `426`; see [Security](#security) |
- | `--allowed-host` | | Extra `Host` the [DNS-rebinding gate](#dns-rebinding) accepts (repeatable) |
-@@ -133,7 +134,7 @@ In `--remote` and `--tailnet` modes the token rotates every four hours. Use `aoe
- | `--read-only` | off | View terminals but send no keystrokes |
- | `--daemon` / `--stop` | off | Fork to the background, or stop a running daemon |
- 
--`--auth=none` always requires `--behind-proxy` or `--tailnet`: a loopback TCP peer can be a sandbox container (Docker Desktop, OrbStack and Podman machine forward `host.docker.internal` to host `127.0.0.1`) or another local user, so it cannot be trusted as the owner. `--auth=passphrase` on a non-loopback bind requires `--behind-proxy` or `--tailnet`. Passphrase mode requires `--passphrase` or `AOE_SERVE_PASSPHRASE`; combining a passphrase with `--auth=none` is refused. Public `--remote` tunnels require both token auth and a passphrase and refuse reduced-auth modes. See [Authentication](#authentication).
-+`--auth=none` always requires `--behind-proxy` or `--tailnet`: a loopback TCP peer can be a sandbox container (Docker Desktop, OrbStack and Podman machine forward `host.docker.internal` to host `127.0.0.1`) or another local user, so it cannot be trusted as the owner. `--auth=passphrase` on a non-loopback bind requires `--behind-proxy` or `--tailnet`. Passphrase mode requires `--passphrase`, `--passphrase-stdin`, or `AOE_SERVE_PASSPHRASE`; combining a passphrase with `--auth=none` is refused. Public `--remote` tunnels require both token auth and a passphrase and refuse reduced-auth modes. See [Authentication](#authentication).
- 
- ### CityHall client mode
- 
-@@ -185,9 +186,9 @@ AoE refuses to start when port 443 has any Serve or Funnel config, or `tailscale
- When TLS is terminated by an external proxy (Traefik, nginx, Caddy) forwarding to `aoe serve` on loopback (often through an SSH reverse tunnel), use `--behind-proxy` so cookies carry `; Secure` and the rate limiter keys by the real client IP:
- 
- ```bash
--aoe serve \
-+printf '%s\n' "$AOE_PASSPHRASE" | aoe serve \
-   --host 127.0.0.1 --port 42041 \
--  --auth=passphrase --passphrase "$AOE_PASSPHRASE" \
-+  --auth=passphrase --passphrase-stdin \
-   --behind-proxy \
-   --allowed-host aoe.example.com
+ ```json
+-{ "image": "ghcr.io/acme/sandbox:latest", "pull": { "state": "running" } }
++{ "image": "ghcr.io/acme/sandbox:latest", "pull": { "state": "running" }, "flight": 1764006000000000 }
  ```
+ 
++`flight` is the id of the pull it started or joined, as in `image-status`.
++
+ A pull started here keeps running when the page closes or a create waiting on it
+ leaves. It ends when it finishes, is cancelled, or reaches the runtime's
+ 10-minute timeout (`failed` with `reason: timeout`).
+@@ -1214,13 +1224,20 @@ Same body and gate as `image-pull`. Cancels the image's running pull for every
+ waiter, waits up to 5 s for it to end, then answers `200`:
+ 
+ ```json
+-{ "image": "ghcr.io/acme/sandbox:latest", "pull": { "state": "cancelled" } }
++{ "image": "ghcr.io/acme/sandbox:latest", "pull": { "state": "cancelled" }, "outcome_flight": 1764006000000000 }
+ ```
+ 
+ `pull` is normally `cancelled`; it is `done` or `failed`
+ if the pull ended another way first, and `running` if it hasn't ended within
+ 5 s. With no pull running it answers the current state, so a repeat is
+-harmless.
++harmless. The pull it answers for i
 ```
 
-**File**: `src/cli/serve.rs` (modified, +125/-7)
+**File**: `docs/guides/configuration.md` (modified, +1/-1)
 ```diff
-@@ -3,6 +3,7 @@
- use anyhow::{bail, Context, Result};
- use clap::{Args, ValueEnum};
- use std::future::Future;
-+use std::io::IsTerminal;
- use std::path::PathBuf;
- use std::sync::Mutex;
+@@ -602,7 +602,7 @@ activate = ["C-Enter"]
  
-@@ -39,7 +40,7 @@ impl AuthMode {
- #[derive(Args)]
- pub struct ServeArgs {
-     /// Serve the private local API without opening TCP or a dashboard.
--    #[arg(long, conflicts_with_all = ["remote", "tailnet", "behind_proxy", "port", "host", "auth", "no_auth", "open", "passphrase", "allowed_host", "allowed_origin"])]
-+    #[arg(long, conflicts_with_all = ["remote", "tailnet", "behind_proxy", "port", "host", "auth", "no_auth", "open", "passphrase", "passphrase_stdin", "allowed_host", "allowed_origin"])]
-     pub core_only: bool,
+ `activate` (Enter) opens the selected session the way `default_attach_mode` says, and `activate-alt` (Tab) does the other of live mode and tmux attach. Ctrl+Enter reaches AoE only in terminals with the kitty keyboard protocol enabled; elsewhere it arrives as Enter.
  
-     /// Port to listen on. Falls back to the `AOE_SERVE_PORT` environment
-@@ -173,7 +174,7 @@ pub struct ServeArgs {
-     /// `--status` is read-only and incompatible with every flag that
-     /// would change daemon state (`--stop`, `--daemon`, `--remote`, `--tailnet`) or
-     /// the bind config of a fresh daemon (`--no-auth`, `--auth`,
--    /// `--behind-proxy`, `--read-only`, `--passphrase`, `--port`,
-+    /// `--behind-proxy`, `--read-only`, `--passphrase`, `--passphrase-stdin`, `--port`,
-     /// `--tunnel-name`, `--no-tailscale`, `--tunnel-url`, `--funnel-port`, `--open`,
-     /// `--allowed-host`, `--allowed-origin`).
-     /// Clap reports the misuse instead of silently ignoring the extras.
-@@ -182,7 +183,7 @@ pub struct ServeArgs {
-         conflicts_with_all = [
-             "stop", "daemon", "remote", "tailnet", "restart",
-             "no_auth", "auth", "behind_proxy", "dangerously_allow_plaintext_remote",
--            "read_only", "cityhall", "passphrase", "port",
-+            "read_only", "cityhall", "passphrase", "passphrase_stdin", "port",
-             "tunnel_name", "no_tailscale", "tunnel_url", "funnel_port", "open",
-             "allowed_host", "allowed_origin",
-         ],
-@@ -194,6 +195,12 @@ pub struct ServeArgs {
-     #[arg(long)]
-     pub passphrase: Option<String>,
+-**Settings > Global > Keybinds** lists every action name with its current keys, read-only, checked against the hotkey mode, leader and exit chord the TUI uses for the current profile. An entry is ignored, with a warning on that page and when the TUI loads config, if it names an unknown action, has a key that does not parse, or adds a key already in use: another action's key in the current hotkey mode, a tool hotkey, `Ctrl+C`, `Ctrl+L`, or the navigation keys (arrows, `j` `k` `h` `l`, `G`, `{` `}`, `<` `>`, Home, End, Page Up/Down, Esc). Keeping one of the action's own default keys is always allowed. `quit` takes its key under every modifier, so no other action or tool hotkey can use that key with Ctrl or Alt, and `quit` itself cannot use Ctrl or Alt, or Shift on a key other than a letter, such as `S-F10` or `S-Space`. The actions live mode keeps from the Agent (`previous-finished`, `next-finished`, `preview-scroll-up`, `preview-scroll-down`) also cannot use the live-send leader or exit chord, or a character key, Enter, Tab, Backspace, Delete or Shift+Tab without Ctrl or Alt. An ignored entry leaves its action on the default keys. Dialog keys are not configurable. Global only: a `[keybinds]` table in a profile's `config.toml` is ignored.
++**Settings > Global > Keybinds** lists every action name with its current keys, read-only, checked against the hotkey mode, leader and exit chord the TUI uses for the current profile. An entry is ignored, with a warning on that page and when the TUI loads config, if it names an unknown action, has a key that does not parse, or adds a key already in use: another action's key in the current hotkey mode, a tool hotkey, `Ctrl+C`, `Ctrl+L`, or the navigation keys (arrows, `j` `k` `h` `l`, `G`, `{` `}`, `<` `>`, Home, End, Page Up/Down, Esc). Keeping one of the action's own default keys is always allowed. `cancel-image-pull` cannot use a bare `y`, which confirms the cancel. `quit` takes its key under every modifier, so no other action or tool hotkey can use that key with Ctrl or Alt, and `quit` itself cannot use Ctrl or Alt, or Shift on a key other than a letter, such as `S-F10` or `S-Space`. The actions live mode keeps from the Agent (`previous-finished`, `next-finished`, `preview-scroll-up`, `preview-scroll-down`) also cannot use the live-send leader or exit chord, or a character key, Enter, Tab, Backspace, Delete or Shift+Tab without Ctrl or Alt. An ignored entry leaves its action on the default keys. Dialog keys are not configurable. Global only: a `[keybinds]` table in a profile's `config.toml` is ignored.
  
-+    /// Read the passphrase from one line of piped stdin; a terminal is refused.
-+    /// Recommended over --passphrase, which is visible in shell history and
-+    /// process listings.
-+    #[arg(long, conflicts_with = "passphrase")]
-+    pub passphrase_stdin: bool,
+ ## Profiles
+ 
+```
+
+**File**: `docs/guides/sandbox.md` (modified, +3/-1)
+```diff
+@@ -44,7 +44,7 @@ environment = ["ANTHROPIC_API_KEY"]
+ |--------|---------|-------------|
+ | `enabled_by_default` | `false` | Auto-enable the sandbox for new sessions. Overridable per project. |
+ | `default_image` | (unset) | Image to run. Unset runs the [`aoe-sandbox` image](#available-images) tagged with your AoE version |
+-| `allow_image_pull` | `true` | Let the web dashboard pull a newer sandbox image on the host, as the daemon user. Off, the dashboard shows the pull command to run instead. Global only, and the dashboard can't turn it on; pulling is always blocked in read-only and CityHall mode |
++| `allow_image_pull` | `true` | Let the web dashboard and the TUI pull a newer sandbox image on the host through the Daemon, as the daemon user. Off, they show the pull command to run instead. Global only, and the dashboard can't turn it on; pulling is always blocked in read-only and CityHall mode |
+ | `container_runtime` | `docker` | `docker`, `podman`, or `apple_container`. Global only; a profile or repo override is ignored |
+ | `auto_cleanup` | `true` | Remove the container when the session is deleted |
+ | `cpu_limit` / `memory_limit` | (none) | Per-container limits, e.g. `"4"` and `"8g"` |
+@@ -155,6 +155,8 @@ Use the dev image per session with `aoe add --sandbox-image ghcr.io/agent-of-emp
+ 
+ When a newer version of the image a Sandbox uses is published, the web dashboard shows a **Sandbox image update available** banner at the top (while update checks are on, `[updates] update_check_mode`). **Update now** pulls it on the host with your `container_runtime`, as the daemon user. While it downloads, the banner shows its progress as layers done of layers known, and **Cancel** stops the pull; if the Daemon refuses the Cancel or can't be reached, the banner says it couldn't cancel, with the reason under **Details**. Hiding the banner with × leaves an **Image** chip in the top bar that shows the progress and brings the banner back. The chip also shows the progress while a more urgent banner covers this one. When the pull ends, the banner returns with its outcome: the image updated (new Sessions use it), the update cancelled (Sessions keep the current image, with **Update now** to start again), or the pull failed, with its output under **Details**. When the dashboard can't pull (`allow_image_pull = false`, read-only or CityHall mode), the banner shows the pull command to run instead. The check is cached, so the banner can take up to an hour to appear after a release.
+ 
++While a sandbox is in use (`enabled_by_default` is on, or a session is sandboxed), the TUI shows the Daemon's offer on its update bar, as the dashboard shows its banner. It pulls under the same rules as the dashboard (`allow_image_pull`, read-only and CityHall mode). Press `u` (`Ctrl+U` with strict hotkeys) and confirm to pull it, and the bar follows the pull's progress. `Ctrl+X` hides a running pull, whose progress stays on the shortcut bar, or clears its outcome; to cancel it, press `Ctrl+E`, then `y` within 3 seconds. A Daemon from an earlier aoe doesn't name its pulls, so the TUI shows its pull but can't cancel it. The TUI and the dashboard see the same offer and the same pull. The TUI shows a dashboard pull of the Daemon's default sandbox image while it runs and a sandbox is in use, and an outcome only for a pull it started or saw running. While the TUI still shows an earlier outcome, a dashboard pull waits until you clear that outcome: any key clears a finished update, and `Ctrl+X` clears a failed or cancelled one. Dismissing the update in either clears it in both, since the Daemon keeps the dismissal: a TUI on a remote Daemon dismisses it on that Daemon, and that Daemon's dashboard shares it. If the Daemon can't save it, the TUI hides it for that session only and says so.
 +
-     /// Open the dashboard URL in the default browser during Daemon startup.
-     /// Ignored in a build with no dashboard bundle, under --daemon or --remote,
-     /// and whenever no browser the user could see is reachable: over SSH
-@@ -218,7 +225,7 @@ pub struct ServeArgs {
-         conflicts_with_all = [
-             "stop", "status", "daemon", "daemon_child", "core_only", "remote", "tailnet", "rollback",
-             "no_auth", "auth", "behind_proxy", "dangerously_allow_plaintext_remote",
--            "read_only", "cityhall", "passphrase", "port", "host",
-+            "read_only", "cityhall", "passphrase", "passphrase_stdin", "port", "host",
-             "tunnel_name", "no_tailscale", "tunnel_url", "funnel_port", "open",
-             "allowed_host", "allowed_origin",
-         ],
-@@ -229,7 +236,7 @@ pub struct ServeArgs {
-     #[arg(long, conflicts_with_all = [
-         "stop", "status", "restart", "daemon", "daemon_child", "core_only",
-         "remote", "tailnet", "no_auth", "auth", "behind_proxy", "read_only", "cityhall",
--        "passphrase", "port", "host", "tunnel_name", "no_tailscale",
-+        "passphrase", "passphrase_stdin", "port", "host", "tunnel_name", "no_tailscale",
-         "tunnel_url", "funnel_port", "open", "allowed_host", "allowed_origin",
-     ])]
-     pub rollback: bool,
-@@ -242,6 +249,33 @@ enum LaunchMode {
+ A create can also pull the latest image first, under the same rules: the New Session dialog offers **Pull latest image first** for a Structured view Sandbox with an update available, and the API takes `pull_latest_image` (see [POST /api/sessions](../api.md#post-apisessions)). While the image is already downloading, the dialog offers **Wait for the update** (the Session starts on the new image when the download finishes) or **Start now on the current image** instead.
+ 
+ A session keeps the container it was created with, so pulling a newer image only affects new sessions. To move an existing sandboxed session onto the current local image, open its context menu in the web dashboard and choose **More > Recreate container**, or use **Recreate container** on the structured view's [adapter error screen](../structured-view/troubleshooting.md#an-adapter-is-missing-or-too-old). The container is removed and the session restarts on a new one: anything outside the working directory and the mounted folders is lost, including tools installed inside the container, and a running turn stops. Recreate container is also the recovery when a structured-view launch is refused because the projec
+```
+
+**File**: `src/acp/client/http.rs` (modified, +326/-0)
+```diff
+@@ -165,6 +165,58 @@ pub enum HttpError {
+     Daemon(#[from] crate::daemon::DaemonClientError),
  }
  
- impl ServeArgs {
-+    /// Consume CLI-only secret inputs before any daemon lock is taken.
-+    pub fn take_cli_secrets(&mut self) -> Result<()> {
-+        if self.passphrase_stdin && std::io::stdin().is_terminal() {
-+            bail!(
-+                "--passphrase-stdin needs piped input (stdin is a terminal, so the passphrase \
-+                 would be echoed); pipe it, e.g. `pass show aoe | aoe serve --passphrase-stdin`, \
-+                 or set AOE_SERVE_PASSPHRASE"
-+            );
++/// `GET /api/sandbox/image-status`, the fields a client reads.
++#[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize)]
++pub struct SandboxImageStatus {
++    pub image: String,
++    #[serde(flatten)]
++    pub state: SandboxImageAvailability,
++    pub dismissed: bool,
++    pub checks_enabled: bool,
++    pub sandbox_in_use: bool,
++    pub pull: crate::containers::image_pull::PullState,
++    /// The running pull's id, which a cancel names; absent from a Daemon that has none.
++    #[serde(default)]
++    pub flight: Option<u64>,
++    /// The id of the pull an outcome in `pull` is of; absent from a Daemon that has none.
++    #[serde(default)]
++    pub outcome_flight: Option<u64>,
++    /// Why this Daemon won't pull; `pull_command` is then what to run instead.
++    pub pull_blocked: Option<String>,
++    pub pull_command: String,
++}
++
++#[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize)]
++#[serde(tag = "state", rename_all = "snake_case")]
++pub enum SandboxImageAvailability {
++    Available {
++        remote_digest: String,
++    },
++    Current,
++    Unknown {
++        reason: String,
++    },
++    CheckFailed {
++        error: String,
++    },
++    /// A state a newer Daemon reports that this client doesn't know. Not `Unknown`, which is
++    /// the Daemon's own "no answer from the check".
++    #[serde(other)]
++    Unrecognized,
++}
++
++/// What `image-pull` and `image-pull/cancel` answer.
++#[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize)]
++pub struct SandboxPullReply {
++    pub pull: crate::containers::image_pull::PullState,
++    /// The pull this request started or joined, or a cancel's pull while it still runs.
++    #[serde(default)]
++    pub flight: Option<u64>,
++    /// A cancel's pull once it ended, as in [`SandboxImageStatus::outcome_flight`].
++    #[serde(default)]
++    pub outcome_flight: Option<u64>,
++}
++
+ #[derive(Debug, thiserror::Error)]
+ pub enum CodedError {
+     #[error("daemon returned HTTP {status}")]
+@@ -523,6 +575,77 @@ impl HttpClient {
+         Ok(crate::daemon::decode_json::<UiSnapshot>(res).await?)
+     }
+ 
++    /// `GET /api/sandbox/image-status` for the configured image. `fresh` skips the cached
++    /// registry check.
++    /// `image` empty: the Daemon's configured default.
++    pub async fn sandbox_image_status(
++        &self,
++        fresh: bool,
++        image: &str,
++    ) -> Result<SandboxImageStatus, HttpError> {
++        let url = format!("{}/api/sandbox/image-status", self.endpoint.base_url);
++        let mut request = self.http.get(&url).query(&[("fresh", fresh)]);
++        if !image.is_empty() {
++            request = request.query(&[("image", image)]);
 +        }
-+        if self.take_cli_secrets_from(std::io::stdin().lock())? {
-+            eprintln!(
-+                "Warning: --passphrase is visible in shell history and process listings. \
-+                 Use --passphrase-stdin or AOE_SERVE_PASSPHRASE instead."
-+            );
-+        }
++        let res = self.execute(request).await?;
++        let res = check_global_status(res)?;
++        Ok(crate::daemon::decode_json(res).await?)
++    }
++
++    /// `POST /api/sandbox/image-pull`: starts `image`'s pull, or joins it; empty is the
++    /// Daemon's configured default.
++    pub async fn sandbox_image_pull(&self, image: &str) -> Result<SandboxPullReply, HttpError> {
++        self.sandbox_pull_request("/api/sandbox/image-pull", image, None)
++            .await
++    }
++
++    /// `POST /api/sandbox/image-pull/cancel`: the state `image`'s cancelled pull ended in. With
++    /// `flight`, the Daemon refuses (`409 pull_replaced`) if another pull has replaced it.
++    pub async fn sandbox_image_cancel(
++        &self,
++        image: &str,
++        flight: Option<u64>,
++    ) -> Result<SandboxPullReply, HttpError> {
++        self.sandbox_pull_request("/api/sandbox/image-pull/cancel", image, flight)
++            .await
++    }
++
++    /// `POST /api/sandbox/image-dismiss`: the Daemon keeps the dismissal, and its image status
++    /// then reports the update as dismissed.
++    pub async fn sandbox_image_dismiss(&self, digest: &str) -> Result<(), HttpError> {
++        let url = format!("{}/api/sandbox/image-dismiss", self.endpoint.base_url);
++        let request = self
++            .http
++            .post(&url)
++            .json(&serde_json::json!({ "digest": digest }));
++        check_global_status(self.execute(request).await?)?;
 +        Ok(())
 +    }
 +
-+    /// Returns whether the passphrase came from argv and deserves a warning.
-+    fn take_cli_secrets_from(&mut self, input: impl std::io::BufRead) -> Result<bool> {
-+        let from_argv = self.passphrase.is_some();
-+        if std::mem::take(&mut self.passphrase_stdin) {
-+            self.passphrase = Some(read_passphrase_line(input)?);
++    async fn sandbox_pull_request(
++        &self,
++        path: &str,
++        image: &str,
++        flight: Option<u64>,
++    ) -> Result<SandboxPullReply, HttpError> {
++        let url = format!("{}{path}", self.endpoint.base_url);
++        let mut request = self.http.post(&url);
++        let mut body = serde_json::Map::new();
++        if !image.is_empty() {
++            body.insert("image".into(), image.into());
 +        }
-+        Ok(from_argv)
-+    }
-+
-     /// Fresh acquisition uses global service opt-ins; explicit serve and replay retain their mode.
-     fn resolve_launch(&mu
++        if let Some(flight) = flight {
++            body.insert("flight".into(), flight.into());
++        }
++        if !body.is_empty() {
++            request = request.json(&body);
++        }
++        let res = self.execute(request).await?;
++        let res = check_global_status(res)?;
++        Ok(crate::daemon::decode_
 ```
 
-**File**: `src/main.rs` (modified, +4/-1)
+**File**: `src/containers/image_pull.rs` (modified, +149/-34)
 ```diff
-@@ -425,7 +425,10 @@ async fn run(
-     let profile = cli.profile.unwrap_or_default();
+@@ -6,7 +6,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
+ use std::sync::{Arc, Condvar, LazyLock, Mutex, MutexGuard};
+ use std::time::{Duration, Instant};
  
-     let serve_lock = match &mut cli.command {
--        Some(Commands::Serve(args)) => cli::serve::lock_for_startup(&profile, args, true).await?,
-+        Some(Commands::Serve(args)) => {
-+            args.take_cli_secrets()?;
-+            cli::serve::lock_for_startup(&profile, args, true).await?
+-use serde::Serialize;
++use serde::{Deserialize, Serialize};
+ use tokio_util::sync::CancellationToken;
+ 
+ use super::error::{DockerError, Result};
+@@ -17,13 +17,15 @@ const CANCEL_POLL: Duration = Duration::from_millis(50);
+ 
+ /// Why a pull failed, read from the runtime's stderr. Only Docker's stderr has been captured
+ /// (`tests/fixtures/pull-stderr`), so other runtimes' failures read as `Other` until they are.
+-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+ #[serde(rename_all = "snake_case")]
+ pub enum PullFailureReason {
+     Timeout,
+     Network,
+     DiskSpace,
+     Auth,
++    /// Also a reason a newer Daemon reports that this client doesn't know.
++    #[serde(other)]
+     Other,
+ }
+ 
+@@ -59,12 +61,17 @@ impl PullFailureReason {
+     }
+ }
+ 
+-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
++#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+ #[serde(tag = "state", rename_all = "snake_case")]
+ pub enum PullState {
+     Idle,
+     Running(ProgressSnapshot),
+-    Done,
++    /// `digest` is the repo digest the runtime reports for the image just pulled, so a client can
++    /// tell which update it installed; None where the runtime has none (Apple's) or can't say.
++    Done {
++        #[serde(default, skip_serializing_if = "Option::is_none")]
++        digest: Option<String>,
++    },
+     /// Ended by an explicit `cancel`; a pull its last waiter left ends `Idle`.
+     Cancelled,
+     /// `message` is `reason`'s shared wording; `error` is the runtime's output, for Details.
+@@ -73,6 +80,9 @@ pub enum PullState {
+         message: String,
+         error: String,
+     },
++    /// A state a newer Daemon reports that this client doesn't know; never sent.
++    #[serde(other)]
++    Unknown,
+ }
+ 
+ #[derive(Debug, Clone, PartialEq, Eq, Hash)]
+@@ -89,18 +99,26 @@ struct Flight {
+     state: Mutex<FlightState>,
+     finished: Condvar,
+     progress: Mutex<Progress>,
++    installed: Mutex<Option<String>>,
+ }
+ 
+-/// What a running pull is handed: the token that kills it, and where its progress goes.
++/// What a running pull is handed: the token that kills it, where its progress goes, and where
++/// it says what it installed.
+ pub(crate) struct PullContext<'a> {
+     pub kill: &'a CancellationToken,
+     pub(crate) progress: &'a Mutex<Progress>,
++    pub(crate) installed: &'a Mutex<Option<String>>,
+ }
+ 
+ impl PullContext<'_> {
+     pub(crate) fn report(&self, update: LayerUpdate) {
+         lock(self.progress).apply(update);
+     }
++
++    /// The digest a successful pull installed, for its `Done`.
++    pub(crate) fn installed(&self, digest: Option<String>) {
++        *lock(self.installed) = digest;
++    }
+ }
+ 
+ struct FlightState {
+@@ -110,7 +128,15 @@ struct FlightState {
+     cancel_requested: bool,
+ }
+ 
+-static NEXT_FLIGHT: AtomicU64 = AtomicU64::new(0);
++/// Flight ids start from this process's start time in microseconds, so a restarted Daemon
++/// doesn't hand out an id a client still holds. They stay below 2^53, so the dashboard's numbers
++/// keep them exact.
++static NEXT_FLIGHT: LazyLock<AtomicU64> = LazyLock::new(|| {
++    let started = std::time::SystemTime::now()
++        .duration_since(std::time::UNIX_EPOCH)
++        .unwrap_or_default();
++    AtomicU64::new(u64::try_from(started.as_micros()).unwrap_or(0))
++});
+ 
+ impl Flight {
+     /// Gives up one waiter's place; the last one out kills the pull. Returns whether it was last.
+@@ -126,7 +152,11 @@ impl Flight {
+ 
+ enum Entry {
+     Running(Arc<Flight>),
+-    Finished(PullState),
++    /// The last flight's outcome, with its id, so a client can tell it from another's.
++    Finished {
++        state: PullState,
++        flight: u64,
++    },
+ }
+ 
+ static FLIGHTS: LazyLock<Mutex<HashMap<PullKey, Entry>>> = LazyLock::new(Mutex::default);
+@@ -171,6 +201,7 @@ where
+         }),
+         finished: Condvar::new(),
+         progress: Mutex::default(),
++        installed: Mutex::default(),
+     });
+     flights.insert(key.clone(), Entry::Running(flight.clone()));
+     drop(flights);
+@@ -181,6 +212,7 @@ where
+         let context = PullContext {
+             kill: &runner.kill,
+             progress: &runner.progress,
++            installed: &runner.installed,
+         };
+         // A panic still finishes the flight; otherwise its waiters and every later joiner hang.
+         let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| pull(&context)))
+@@ -205,8 +237,14 @@ where
+         // A pull started after this one was killed owns the entry now.
+         if matches!(flights.get(&key), Some(Entry::Running(f)) if Arc::ptr_eq(f, &runner)) {
+             let cancel_requested = lock(&runner.state).cancel_requested;
+-            match finished_state(&outcome, cancel_requested) {
+-                Some(state) => 
+```
+
+**File**: `src/containers/pull_progress.rs` (modified, +6/-3)
+```diff
+@@ -2,13 +2,16 @@
+ 
+ use std::collections::HashSet;
+ 
+-use serde::Serialize;
++use serde::{Deserialize, Serialize};
+ 
+-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize)]
++#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+ #[serde(rename_all = "snake_case")]
+ pub enum PullPhase {
+     Downloading,
+     Unpacking,
++    /// A phase a newer Daemon reports that this client doesn't know.
++    #[serde(other)]
++    Unknown,
+ }
+ 
+ /// One layer's status line from a runtime's pull output.
+@@ -58,7 +61,7 @@ pub(crate) struct Progress {
+ }
+ 
+ /// What `image-status` reports for a running pull; counts are absent until a layer line parses.
+-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize)]
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+ pub struct ProgressSnapshot {
+     #[serde(skip_serializing_if = "Option::is_none")]
+     pub phase: Option<PullPhase>,
+```
+
+**File**: `src/containers/runtime.rs` (modified, +66/-5)
+```diff
+@@ -150,28 +150,48 @@ impl ContainerRuntime {
+ 
+     /// Joins this process's running pull of `image`, or starts one.
+     pub(crate) fn join_pull(&self, image: &str) -> image_pull::Waiter {
+-        let base = self.base;
++        let runtime = ContainerRuntime {
++            base: self.base,
++            kind: self.kind,
++        };
+         let pulled = image.to_string();
+         image_pull::join_with(self.pull_key(image), move |pull| {
+-            base.pull_until_cancelled(&pulled, pull)
++            runtime.base.pull_until_cancelled(&pulled, pull)?;
++            // The update check's local side, so a client compares it with an offer's digest.
++            pull.installed(match runtime.local_image_digest(&pulled) {
++                LocalDigest::Digest(digest) => Some(digest),
++                _ => None,
++            });
++            Ok(())
+         })
+     }
+ 
++    #[cfg(test)]
+     pub(crate) fn pull_state(&self, image: &str) -> image_pull::PullState {
+         image_pull::state(&self.pull_key(image))
+     }
+ 
++    /// [`Self::pull_state`], with the id of the pull it describes, from the same lookup.
++    pub(crate) fn pull_state_and_flight(
++        &self,
++        image: &str,
++    ) -> (image_pull::PullState, Option<u64>) {
++        image_pull::state_and_flight(&self.pull_key(image))
++    }
++
+     pub(crate) fn running_pull_id(&self, image: &str) -> Option<u64> {
+         image_pull::running_flight_id(&self.pull_key(image))
+     }
+ 
+-    /// Cancels this process's running pull of `image` for every waiter; see [`image_pull::cancel`].
++    /// Cancels this process's running pull of `image`, or only flight `expected`, for every
++    /// waiter; see [`image_pull::cancel`].
+     pub(crate) fn cancel_pull(
+         &self,
+         image: &str,
++        expected: Option<u64>,
+         backstop: std::time::Duration,
+-    ) -> image_pull::PullState {
+-        image_pull::cancel(&self.pull_key(image), backstop)
++    ) -> std::result::Result<(image_pull::PullState, Option<u64>), image_pull::Replaced> {
++        image_pull::cancel(&self.pull_key(image), expected, backstop)
+     }
+ 
+     fn pull_key(&self, image: &str) -> image_pull::PullKey {
+@@ -1112,6 +1132,47 @@ mod tests {
+         }
+     }
+ 
++    /// A pull's Done names what it installed: the image's repo digest after the pull, which is
++    /// what the update check compares an offer with.
++    #[cfg(unix)]
++    #[test]
++    fn a_finished_pull_reports_the_digest_it_installed() {
++        use std::os::unix::fs::PermissionsExt;
++        let dir = tempfile::tempdir().unwrap();
++        for (image, inspect, want) in [
++            (
++                "ghcr.io/x/installed:1",
++                r#"echo "ghcr.io/x/installed@sha256:abc""#,
++                Some("sha256:abc"),
++            ),
++            ("ghcr.io/x/uninspectable:1", "exit 1", None),
++        ] {
++            let path = dir.path().join(image.replace(['/', ':'], "_"));
++            let script =
++                format!("#!/bin/sh\ncase \"$1\" in image) {inspect} ;; *) exit 0 ;; esac\n");
++            std::fs::write(&path, script).unwrap();
++            std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).unwrap();
++            let runtime = ContainerRuntime {
++                base: RuntimeBase {
++                    binary: Box::leak(path.to_string_lossy().into_owned().into_boxed_str()),
++                    ..RuntimeBase::DOCKER
++                },
++                kind: RuntimeKind::Docker,
++            };
++            runtime
++                .join_pull(image)
++                .wait(&tokio_util::sync::CancellationToken::new())
++                .unwrap();
++            assert_eq!(
++                runtime.pull_state(image),
++                image_pull::PullState::Done {
++                    digest: want.map(str::to_string)
++                },
++                "{image}: the Done didn't name what the pull installed"
++            );
 +        }
-         _ => None,
-     };
++    }
++
+     #[cfg(unix)]
+     #[test]
+     fn a_failed_inspect_is_not_pulled_only_when_the_runtime_answers() {
+```
+
+---
+
+### Incident Patch 2: `e69645eb` (2026-12-13)
+**Commit Message**: fix(server): show Starting for a Structured view Retry from Stopped (#6085)
+
+* fix(server): show Starting for a Structured view Retry from Stopped
+
+Both Retry handlers resume a Stopped row to Idle before the Retry begins, so
+the Starting guard never saw it and a failed launch left the row Idle with
+no Agent. The handler now passes the row's origin: a resumed stop moves
+from Idle to Starting under the same launch admission, and its failed
+launch is published as the Agent's startup error, so the row ends Error,
+boot's fold says so, and it notifies once. A cancelled launch, or one
+another worker won, publishes nothing and puts back the Idle.
+
+The resume's Stopped to Idle is no longer an idle push or sound cue: no
+turn ended, and a Retry sits there while its launch prepares, so a
+sandbox container that took longer than the 2 s dwell sent a push.
+
+Closes #5977
+
+Also, from review:
+- keep a resumed stop's origin when a Retry takes over its Starting
+- store a resumed stop's startup error outside the rows lock
+- an Idle entered from Stopped or Starting is no idle cue
+- show Starting while a resumed stop's Retry prepares its sandbox
+- leave a rate-limited Retry's park to the supervisor
+- que
+
+**File**: `docs/push-notifications.md` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@ The web dashboard can push browser notifications when an agent wants your attent
  
+ ## What triggers one
+ 
+-Three status events, each independently toggleable in Settings and overridable per session: **Waiting** (the session holds that status for five seconds), **Idle** (a long job settles), and **Error**. A 60-second per-session cooldown prevents re-buzzing when a session flickers.
++Three status events, each independently toggleable in Settings and overridable per session: **Waiting** (the session holds that status for five seconds), **Idle** (a long job settles), and **Error**. An Idle that follows Stopped or Starting (a resume, a launch reaching its prompt, or a cancelled retry) ended no turn and sends nothing. A 60-second per-session cooldown prevents re-buzzing when a session flickers.
+ 
+ Two more, **approval** and **question** ([AskUserQuestion](structured-view/controls.md#questions-askuserquestion)), fire immediately and bypass the suppression rules below: with the dashboard or TUI foregrounded you still get an in-app toast, plus the browser chime described in [Sound effects](sounds.md).
+ 
+```
+
+**File**: `docs/sounds.md` (modified, +1/-1)
+```diff
+@@ -28,7 +28,7 @@ Status sounds play in two places, each with its own switch under the master `ena
+ - **Server** (`server_enabled`): the aoe daemon plays them on its own machine, through `afplay` on macOS and `aplay` or `paplay` on Linux (`apt install alsa-utils pulseaudio-utils`). They play whether you use the TUI, the dashboard, or neither, and use the `[sound]` settings of each session's profile. A TUI connected to a daemon on another machine plays nothing locally; the sounds play on that machine, so use a dashboard tab to hear them where you sit. Audio does not work over SSH.
+ - **Browser** (`browser_enabled`): any open dashboard tab plays the waiting, idle and error sounds for every session, terminal or structured. Use this when `aoe serve` runs on a remote box. Start and running stay server-only. A tab ignores statuses that were already there when it loaded.
+ 
+-A waiting, idle or error status has to hold for a moment (5s for waiting, 2s for idle and error) before it sounds, on both targets, so a flapping session stays quiet. Sessions that are archived, snoozed, ignored or trashed stay silent, and so do sessions you have muted for push notifications (`notify_on_*` set to false). Waiting, idle or error sounds that come due together play once per profile. A waiting sound in the browser is skipped right after the approval chime for the same session.
++A waiting, idle or error status has to hold for a moment (5s for waiting, 2s for idle and error) before it sounds, on both targets, so a flapping session stays quiet. An idle that follows a stopped or starting status (a resume, a launch reaching its prompt, or a cancelled retry) ended no turn, so it is silent on both targets. Sessions that are archived, snoozed, ignored or trashed stay silent, and so do sessions you have muted for push notifications (`notify_on_*` set to false). Waiting, idle or error sounds that come due together play once per profile. A waiting sound in the browser is skipped right after the approval chime for the same session.
+ 
+ Each event has an on/off switch per target (under Advanced in settings), all on by default. `browser_scope` limits which sessions sound in the browser: `other_sessions` stays silent for the session open in that tab, and `hidden_tab` sounds only while the tab is hidden. Both apply to the approval chime too. The browser uses the settings of the profile `aoe serve` runs under.
+ 
+```
+
+**File**: `src/acp/sandbox.rs` (modified, +132/-128)
+```diff
+@@ -245,7 +245,7 @@ fn record_built_sandbox(store: &NativeSessionStore, instance: &Instance) -> Resu
+         .storage()
+         .acquire_instance_lifecycle_lock(&instance.id)?;
+     validate_launch(store, instance)?;
+-    store.commit(&mut |rows, _| {
++    store.commit_metadata(&mut |rows, _| {
+         let row = rows
+             .iter_mut()
+             .find(|row| row.id == instance.id)
+@@ -319,7 +319,7 @@ fn reconcile_provider_container_with(
+         );
+     }
+     store
+-        .commit(&mut |rows, _| {
++        .commit_metadata(&mut |rows, _| {
+             let row = rows
+                 .iter_mut()
+                 .find(|row| row.id == instance.id)
+@@ -342,139 +342,19 @@ fn reconcile_provider_container_with(
+     Ok(true)
+ }
+ 
+-#[cfg(test)]
+-mod tests {
+-
+-    #[test]
+-    fn admission_env_follows_the_launched_adapter() {
+-        let dir = tempfile::tempdir().unwrap();
+-        std::fs::create_dir_all(dir.path().join("bin")).unwrap();
+-        std::fs::write(dir.path().join("bin/proxy"), "").unwrap();
+-        let manifest = "id = \"zeta-plugin\"\nname = \"Zeta\"\nversion = \"1.0.0\"\n\
+-             api_version = 37\ncapabilities = [\"acp.agent.provide\"]\n\
+-             [[agent_integrations]]\ntool = \"zeta\"\n\
+-             [agent_integrations.acp]\nid = \"zeta\"\ndisplay_name = \"Zeta\"\n\
+-             failure_policy = \"refuse\"\n\
+-             [agent_integrations.acp.env.defaults]\nZZ_ZETA_KEY = \"k\"\n\
+-             [agent_integrations.acp.proxy]\ncommand = \"bin/proxy\"\n\
+-             protocol_version = 1\nprimitive_schema_version = 3\n";
+-        let plugin = crate::plugin::LoadedPlugin {
+-            manifest: toml::from_str(manifest).unwrap(),
+-            enabled: true,
+-            trust: aoe_plugin_api::TrustLevel::Community,
+-            validation: crate::plugin::registry::ValidationState::Local,
+-            source: None,
+-            dir: Some(dir.path().to_path_buf()),
+-            manifest_hash: String::new(),
+-            granted: true,
+-        };
+-        let registry = crate::acp::AgentRegistry::with_snapshot(
+-            &crate::plugin::PluginRegistry::from_test_plugins(vec![plugin]),
+-        );
+-        let keys = |session: &crate::session::config::SessionConfig| -> Vec<String> {
+-            effective_launch_env_in(&registry, "zeta", session, &[], &[])
+-                .iter()
+-                .map(|e| e.key().to_string())
+-                .collect()
+-        };
+-        let mut session = crate::session::config::SessionConfig::default();
+-        assert_eq!(keys(&session), vec!["ZZ_ZETA_KEY"]);
+-
+-        session
+-            .agent_acp_cmd
+-            .insert("zeta".into(), "my-adapter".into());
+-        assert!(
+-            keys(&session).is_empty(),
+-            "a user command carries no plugin defaults"
+-        );
+-    }
+-    use super::*;
+-    use crate::containers::Teardown;
+-    use crate::session::SandboxInfo;
+-    use std::sync::atomic::Ordering;
+-
+-    fn sandboxed(built_for: Option<&str>) -> Instance {
+-        let mut instance = Instance::new("claude", "/tmp/aoe-provider-stamp");
+-        instance.source_profile = "default".into();
+-        instance.view = crate::session::View::Structured;
+-        instance.agent_provider = Some("vertex".into());
+-        instance.sandbox_info = Some(SandboxInfo {
+-            provider: built_for.map(str::to_owned),
+-            enabled: true,
+-            container_id: Some("old-container".into()),
+-            image: "alpine:latest".into(),
+-            container_name: "aoe-sandbox-stamp".into(),
+-            extra_env: None,
+-            custom_instruction: None,
+-            before_start_env: Vec::new(),
+-            before_start_hook_env: Vec::new(),
+-            container_workdir: Some("/old-workdir".into()),
+-            workspace_root_identity: None,
+-        });
+-        instance
+-    }
+-
+-    async fn native(
+-        instance: &Instance,
+-    ) -> (Arc<crate::server::AppState>, Arc<NativeSessionStore>) {
+-        crate::server::test_support::seed_instances_on_disk_for_test(
+-            "default",
+-            vec![instance.clone()],
+-        );
+-        let state = crate::server::test_support::build_test_app_state(vec![instance.clone()]);
+-        crate::server::test_support::refresh_canonical_metadata_for_test(&state).await;
+-        let (store, ()) = NativeSessionStore::open_for_launch(state.clone(), instance, ())
+-            .await
+-            .unwrap();
+-        (state, store)
+-    }
+-
+-    #[cfg(unix)]
+-    fn construction_instance(project: &std::path::Path) -> Instance {
+-        let mut instance = sandboxed(None);
+-        instance.project_path = project.to_string_lossy().into_owned();
+-        instance.tool = "bash".into();
+-        instance.agent_provider = None;
+-        instance.sandbox_store_generation =
+-            crate::session::config::container_config::CURRENT_SANDBOX_STORE_GENERATION;
+-        let sandbox = instance.sandbox_info.as_mut().unwrap();
+-        sandbox.container_id 
+```
+
+**File**: `src/acp/supervisor/mod.rs` (modified, +34/-2)
+```diff
+@@ -67,18 +67,30 @@ type Workers = Arc<Mutex<HashMap<String, WorkerHandle>>>;
+ type SeqMap = std::sync::Mutex<HashMap<String, Arc<SeqCounter>>>;
+ 
+ /// A session's seq counter. Allocation and publication are serialised by `next`, held through
+-/// store I/O; `last` mirrors the last allocated seq so a reader never waits on that I/O.
+-#[derive(Default, Debug)]
++/// store I/O; `last` mirrors the last allocated seq so a reader never waits on that I/O. `life`
++/// is unique per counter, so a purge can retire the life it removed without refusing a later
++/// row that reuses the id.
++#[derive(Debug)]
+ struct SeqCounter {
+     next: std::sync::Mutex<u64>,
+     last: std::sync::atomic::AtomicU64,
++    life: u64,
++}
++
++static NEXT_SEQ_LIFE: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
++
++impl Default for SeqCounter {
++    fn default() -> Self {
++        Self::starting_at(0)
++    }
+ }
+ 
+ impl SeqCounter {
+     fn starting_at(seq: u64) -> Self {
+         Self {
+             next: std::sync::Mutex::new(seq),
+             last: std::sync::atomic::AtomicU64::new(seq),
++            life: NEXT_SEQ_LIFE.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
+         }
+     }
+ 
+@@ -760,6 +772,17 @@ impl<S: BroadcastSink> Supervisor<S> {
+         Ok(())
+     }
+ 
++    /// Forget a session whose Structured history is going away and delete its events behind every
++    /// queued write. The writer then refuses any publication still carrying the removed counter's
++    /// life. `checked` reports a failed delete.
++    pub(crate) fn purge_session(&self, session_id: &str, checked: bool) -> anyhow::Result<()> {
++        let life = lock_recover(&self.next_seqs)
++            .get(session_id)
++            .map(|counter| counter.life);
++        self.forget_session(session_id)?;
++        self.sink.delete_session_events(session_id, life, checked)
++    }
++
+     /// Seed seq counters from the event store's stored maxima.
+     pub fn hydrate_seqs(&self, pairs: impl IntoIterator<Item = (String, u64)>) {
+         if let Ok(mut guard) = self.next_seqs.lock() {
+@@ -777,6 +800,15 @@ impl<S: BroadcastSink> Supervisor<S> {
+         latest_seq_in(&self.next_seqs, session_id)
+     }
+ 
++    /// Whether a publish holds the session's seq counter.
++    #[cfg(test)]
++    pub(crate) fn test_seq_counter_held(&self, session_id: &str) -> bool {
++        matches!(
++            session_seq(&self.next_seqs, session_id).next.try_lock(),
++            Err(std::sync::TryLockError::WouldBlock)
++        )
++    }
++
+     /// The `(epoch, seq)` the session's last install published through for the worker it
+     /// replaced. Takes only its own lock, so it is safe under other locks.
+     pub(crate) fn retired_through(&self, session_id: &str) -> Option<(u64, u64)> {
+```
+
+**File**: `src/acp/supervisor/publish.rs` (modified, +44/-1)
+```diff
+@@ -3,7 +3,7 @@
+ use tracing::info;
+ 
+ use super::{
+-    publish_next_persisted, publish_with_next_seq, BroadcastSink, PromptDisposition,
++    publish_next_persisted, publish_with_next_seq, BroadcastSink, Persisted, PromptDisposition,
+     PublishedPrompt, SeqMap, Supervisor, WorkerKind,
+ };
+ use crate::acp::approvals::ApprovalDecision;
+@@ -48,6 +48,49 @@ impl<S: BroadcastSink> Supervisor<S> {
+         self.publish_next(session_id, &Event::AgentStartupError { message, cause });
+     }
+ 
++    /// Allocate a startup error's seq and queue it while `claim` holds, checked under the
++    /// session's counter lock; `None` if it no longer does. The claim is released once the seq is
++    /// allocated, and queueing can wait on a full write queue. The receipt waits for the store,
++    /// which refuses the error if a purge retired this counter's life meanwhile.
++    pub(crate) fn queue_startup_error_for(
++        &self,
++        session_id: &str,
++        message: String,
++        cause: Option<StartupCause>,
++        claim: crate::server::acp_events::StartupErrorClaim<'_>,
++    ) -> Option<Persisted> {
++        let event = Event::AgentStartupError { message, cause };
++        #[cfg(test)]
++        super::sink::blocking_io(|| {
++            crate::server::acp_events::retry_test_gate::BlockingGate::wait(&format!(
++                "{session_id}#fetch"
++            ))
++        });
++        let counter = super::session_seq(&self.next_seqs, session_id);
++        super::sink::blocking_io(|| {
++            #[cfg(test)]
++            crate::server::acp_events::retry_test_gate::BlockingGate::wait(&format!(
++                "{session_id}#counter"
++            ));
++            let mut last = super::lock_recover(&counter.next);
++            let owned = claim.owned()?;
++            #[cfg(test)]
++            crate::server::acp_events::retry_test_gate::BlockingGate::wait(&format!(
++                "{session_id}#allocate"
++            ));
++            let seq = counter.allocate(&mut last);
++            drop(owned);
++            #[cfg(test)]
++            crate::server::acp_events::retry_test_gate::BlockingGate::wait(&format!(
++                "{session_id}#queue"
++            ));
++            Some(
++                self.sink
++                    .queue_persisted_in_life(session_id, seq, &event, counter.life),
++            )
++        })
++    }
++
+     /// The startup error of a launch held for the sandbox login: the instruction, and the
+     /// `command` and `profile` the recovery needs, as the 409 body carries them.
+     pub fn publish_login_required(
+```
+
+**File**: `src/acp/supervisor/sink.rs` (modified, +193/-0)
+```diff
+@@ -60,6 +60,26 @@ pub trait BroadcastSink: Send + Sync + 'static {
+     }
+     /// Drop all stored events for a session (import retry).
+     fn clear_session_events(&self, _session_id: &str) {}
++    /// Delete a removed session's events after every earlier write; with `retired_life`, refuse
++    /// later publications from that counter life. `checked` reports a failed delete.
++    fn delete_session_events(
++        &self,
++        _session_id: &str,
++        _retired_life: Option<u64>,
++        _checked: bool,
++    ) -> anyhow::Result<()> {
++        Ok(())
++    }
++    /// [`Self::queue_persisted`] from counter `life`, which a purge can retire.
++    fn queue_persisted_in_life(
++        &self,
++        session_id: &str,
++        seq: u64,
++        event: &Event,
++        _life: u64,
++    ) -> Persisted {
++        self.queue_persisted(session_id, seq, event)
++    }
+     /// Nonces of approvals requested on disk but never resolved.
+     fn unresolved_approval_nonces(&self, _session_id: &str) -> Vec<Nonce> {
+         Vec::new()
+@@ -142,13 +162,19 @@ pub struct ChannelSink {
+     writer: Option<std::thread::JoinHandle<()>>,
+     #[cfg(test)]
+     flushes: std::sync::atomic::AtomicUsize,
++    #[cfg(test)]
++    topic_deletes: std::sync::atomic::AtomicUsize,
+ }
+ 
+ struct Persister {
+     tx: broadcast::Sender<crate::server::AcpBroadcastFrame>,
+     event_store: Arc<EventStore>,
+     /// Live control-state projection read by prompt dispatch.
+     control_cache: Arc<crate::acp::control_cache::ControlStateCache>,
++    /// The highest counter life each purged session retired. Also the fence: a publication from a
++    /// counter life holds it from its check through its store, and a topic delete from the delete
++    /// through retiring the life, so the two never interleave, on the writer or inline.
++    retired_lives: std::sync::Mutex<std::collections::HashMap<String, u64>>,
+     /// Runs transcript rung builds off the writer thread; none outside a runtime.
+     runtime: Option<tokio::runtime::Handle>,
+ }
+@@ -160,11 +186,19 @@ struct Publication {
+     attachments: Vec<AttachmentBlob>,
+     worker_generation: Option<u64>,
+     persisted: Option<std::sync::mpsc::SyncSender<bool>>,
++    /// The counter life the seq came from, when a purge must be able to refuse it.
++    life: Option<u64>,
+ }
+ 
+ enum Job {
+     Publish(Box<Publication>),
+     Flush(std::sync::mpsc::SyncSender<()>),
++    DeleteTopic {
++        session_id: String,
++        retired_life: Option<u64>,
++        checked: bool,
++        done: std::sync::mpsc::SyncSender<anyhow::Result<()>>,
++    },
+     #[cfg(test)]
+     Test(Box<dyn FnOnce() + Send>),
+ }
+@@ -179,6 +213,7 @@ impl ChannelSink {
+             tx,
+             event_store,
+             control_cache,
++            retired_lives: Default::default(),
+             runtime: tokio::runtime::Handle::try_current().ok(),
+         });
+         let (jobs, queue) = std::sync::mpsc::sync_channel(WRITE_QUEUE_CAPACITY);
+@@ -210,6 +245,8 @@ impl ChannelSink {
+             writer,
+             #[cfg(test)]
+             flushes: Default::default(),
++            #[cfg(test)]
++            topic_deletes: Default::default(),
+         }
+     }
+ 
+@@ -272,6 +309,22 @@ impl super::Supervisor<ChannelSink> {
+         self.sink.submit(Job::Test(Box::new(run)));
+     }
+ 
++    /// Fill the write queue behind a held writer, so the next submit waits for a slot.
++    #[cfg(test)]
++    pub(crate) fn test_fill_write_queue(&self) {
++        for _ in 0..WRITE_QUEUE_CAPACITY {
++            self.test_run_on_writer(|| {});
++        }
++    }
++
++    /// Topic deletes queued so far, so a test can tell a purge is waiting on the writer.
++    #[cfg(test)]
++    pub(crate) fn test_topic_deletes(&self) -> usize {
++        self.sink
++            .topic_deletes
++            .load(std::sync::atomic::Ordering::SeqCst)
++    }
++
+     /// Flushes requested so far, so a test can tell a reader is waiting on the writer.
+     #[cfg(test)]
+     pub(crate) fn test_flushes(&self) -> usize {
+@@ -289,6 +342,20 @@ impl Drop for ChannelSink {
+     }
+ }
+ 
++fn lock_retired(
++    retired: &std::sync::Mutex<std::collections::HashMap<String, u64>>,
++) -> std::sync::MutexGuard<'_, std::collections::HashMap<String, u64>> {
++    #[cfg(test)]
++    if matches!(retired.try_lock(), Err(std::sync::TryLockError::WouldBlock)) {
++        FENCE_CONTENDED.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
++    }
++    retired.lock().unwrap_or_else(|e| e.into_inner())
++}
++
++/// Times a caller found the fence held, so a test can tell an inline delete is waiting on it.
++#[cfg(test)]
++static FENCE_CONTENDED: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
++
+ impl BroadcastSink for ChannelSink {
+     fn publish(&self, session_id: &str, seq: u64, event: &Event) {
+         let _ = self.publish_persisted(session_id, seq, event);
+@@ -304,6 +371,7 @@ impl BroadcastSink for ChannelSink {
+             attachments: Vec::new(),
+             worker_generation: Some(generatio
+```
+
+**File**: `src/server/acp_events.rs` (modified, +1025/-50)
+```diff
+@@ -1036,18 +1036,50 @@ fn revival_pending_clears_on(status: Status) -> bool {
+     )
+ }
+ 
+-/// The Retry attempt that owns a row's `Starting`, by session id. Never held across an await.
+-/// Order: `instances`, then the supervisor's `workers`, then this map; `retired_through` is read
+-/// before this map is locked.
++/// The Retry attempt that owns a row's `Starting`, by session id; a frame that settles the row
++/// removes its entry. Never held across an await. Order: `instances`, then the supervisor's
++/// `workers`, then this map; a session's seq counter may be held when this map is taken
++/// ([`StartupErrorClaim`]), so nothing takes a counter while holding it. `retired_through` is
++/// read before this map is locked.
+ pub(crate) type RetryStarting = std::sync::Mutex<std::collections::HashMap<String, RetryAttempt>>;
+ 
++/// A failed attempt's right to publish its startup error, re-checked when its seq is allocated.
++/// Watermarks are read under the owner lock, so the error is either allocated below a later
++/// attempt's watermark or not at all.
++pub(crate) struct StartupErrorClaim<'a> {
++    owners: &'a RetryStarting,
++    id: &'a str,
++    attempt: u64,
++}
++
++impl StartupErrorClaim<'_> {
++    /// The owner lock, while this attempt still owns an unsettled row.
++    pub(crate) fn owned(
++        &self,
++    ) -> Option<std::sync::MutexGuard<'_, std::collections::HashMap<String, RetryAttempt>>> {
++        #[cfg(test)]
++        retry_test_gate::BlockingGate::wait(&format!("{}#claim", self.id));
++        let owners = self.owners.lock().unwrap_or_else(|e| e.into_inner());
++        if !owners
++            .get(self.id)
++            .is_some_and(|owner| owner.attempt == self.attempt && !owner.rolled_back)
++        {
++            return None;
++        }
++        Some(owners)
++    }
++}
++
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub(crate) struct RetryAttempt {
+     attempt: u64,
+     /// The latest event seq when the attempt began: frames at or below it are a retired worker's.
+     watermark: u64,
+-    /// The launch's epoch: once its worker is installed, the attempt can no longer roll back.
+-    epoch: u64,
++    /// The launch's epoch, once admitted: once its worker is installed, the attempt can no
++    /// longer roll back. `None` while a resumed stop's sandbox is still being prepared.
++    epoch: Option<u64>,
++    /// The status the first attempt started from; a takeover keeps it.
++    origin: RetryOrigin,
+     /// The attempt's launch failed and its rollback restored the Error. Kept until the new worker
+     /// reports past its cutoff, since its startup error can arrive after the rollback.
+     rolled_back: bool,
+@@ -1073,7 +1105,8 @@ impl RetryAttempt {
+         Self {
+             attempt: 0,
+             watermark: 0,
+-            epoch: 0,
++            epoch: None,
++            origin: RetryOrigin::Error,
+             rolled_back: true,
+         }
+     }
+@@ -1102,7 +1135,7 @@ impl RetryAttempt {
+     /// background work). `retired` is the supervisor's `retired_through` for the session.
+     fn retired_through(&self, retired: Option<(u64, u64)>) -> u64 {
+         match retired {
+-            Some((epoch, seq)) if epoch == self.epoch => self.watermark.max(seq),
++            Some((epoch, seq)) if Some(epoch) == self.epoch => self.watermark.max(seq),
+             _ => self.watermark,
+         }
+     }
+@@ -1186,56 +1219,118 @@ fn report_failure_after_rollback(inst: &mut Instance, status_tx: &broadcast::Sen
+     apply_status_intent(inst, StatusPolicy::Authoritative, Status::Error, status_tx);
+ }
+ 
++/// The status a Retry starts from, which decides what a failed launch leaves.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(crate) enum RetryOrigin {
++    Error,
++    /// A `Stopped` row that `resume_structured_stop` saved `Idle`.
++    ResumedStop,
++}
++
++impl RetryOrigin {
++    fn policy(self) -> StatusPolicy {
++        match self {
++            Self::Error => StatusPolicy::Launch,
++            Self::ResumedStop => StatusPolicy::ResumedLaunch,
++        }
++    }
++
++    fn prior(self) -> Status {
++        match self {
++            Self::Error => Status::Error,
++            Self::ResumedStop => Status::Idle,
++        }
++    }
++}
++
+ /// A Retry's `Starting`, held until the launch succeeds. Dropped armed (an error return, a
+-/// panic or a cancelled handler), it restores the Error unless a newer frame moved the row
+-/// or a later attempt owns it.
++/// panic or a cancelled handler), it restores the prior status unless a newer frame moved the
++/// row or a later attempt owns it. A resumed stop's launch failure is new instead: it is
++/// published as the Agent's startup error.
+ pub(crate) struct RetryStartingGuard {
+     state: Arc<AppState>,
+     id: String,
+     attempt: u64,
+-    epoch: u64,
++    epoch: Option<u64>,
++    origin: RetryOrigin,
++    failure: Option<RetryFailure>,
+     armed: bool,
+ }
+ 
++/// A resumed stop's launch failure, published as the Agent's startup error.
++struct RetryFailure {
++    me
+```
+
+**File**: `src/server/acp_reconciler/resume.rs` (modified, +9/-4)
+```diff
+@@ -778,10 +778,15 @@ mod tests {
+         };
+         state.acp_event_store.record(&id, 1, &stopped()).unwrap();
+         state.acp_supervisor.hydrate_seqs([(id.clone(), 1)]);
+-        crate::server::acp_events::RetryStartingGuard::begin(&state, &id, 0)
+-            .await
+-            .expect("an Error row starts")
+-            .disarm();
++        crate::server::acp_events::RetryStartingGuard::begin(
++            &state,
++            &id,
++            crate::server::acp_events::RetryOrigin::Error,
++            0,
++        )
++        .await
++        .expect("an Error row starts")
++        .disarm();
+         state.acp_event_store.record(&id, 2, &stopped()).unwrap();
+         seed_in_flight_status(&state, &id).await;
+         assert_ne!(
+```
+
+---
+
+### Incident Patch 3: `b95df033` (2026-12-13)
+**Commit Message**: fix(web): preserve ACP prompts queued after clear (#6658)
+
+* fix(web): preserve ACP prompts queued after clear
+
+* fix(web): retain ACP drafts deferred by queue clear
+
+* fix(web): bound ACP queue clear waits
+
+* fix(web): hide earlier ACP queue rows until clear settles
+
+* fix(web): keep ACP clear and queue edits safe on older browsers
+
+* fix(web): keep saved ACP drafts separate and reuse queue ids
+
+* fix(web): clear submitted ACP drafts after unmount
+
+* fix(web): keep ACP queue moving after draft write failure
+
+* fix(web): keep drafts editable during ACP queue clear
+
+Use the existing draft while Clear runs and send through the normal path after a known result. Cancel the waiting send when the user edits the draft or leaves the view. Keep the original draft when leaving a recalled queue edit.
+
+Keep fallback POSTs in order if Clear times out before DELETE. Retire cached retries before issuing DELETE so a reload cannot replay old rows.
+
+* fix(web): let ACP sending resume after an unconfirmed clear
+
+Let users resume once the browser request ends without a clear result. Re-list the queue and keep the draft for manual send. Show feedback for blocked sends and keep focus in the active contr
+
+**File**: `docs/structured-view/interface.md` (modified, +4/-0)
+```diff
+@@ -101,6 +101,10 @@ The composer keeps messages the session cannot accept yet:
+ 
+ The daemon owns the queue, so any client reads the same entries and they survive a page reload, a reconnect, and leaving the view. Queued attachment bytes become eligible for periodic cleanup 24 hours after queueing; a drain batch is dropped unsent only when it has neither text nor remaining attachments, otherwise it is sent without the cleaned-up ones.
+ 
++In the dashboard, **Clear all** waits for earlier sends. If you press Send while Clear is pending, the composer keeps the draft and its files. An unchanged draft sends when the result is known while you stay in the session. If you leave the session or reload during the wait, you can send the draft yourself once that Clear has finished.
++
++If the dashboard cannot confirm a Clear it already sent, it pauses sending in that session and keeps the draft. A later confirmation or refusal lets you send again. If the browser's request ends without a clear result, click **Resume sending** to refresh the queue, then send the draft yourself. An earlier Clear can still finish after you resume or reload and remove a later queued message.
++
+ Click a queued row to edit it inline (on a touch-only device, tap it and tap ✓ to save), or, with the composer empty and the caret at the start, press `↑` to pull the most recent queued prompt back in; `↑` and `↓` walk the queue and restore your draft once you step past the newest. A banner (TUI: the composer border title) reads **Editing queued message N of M** while you recall, `Esc` abandons the edit, and sending updates that entry in place rather than queueing a duplicate.
+ 
+ ## Stopping a turn
+```
+
+**File**: `web/src/components/acp/AcpRuntime.tsx` (modified, +4/-0)
+```diff
+@@ -64,6 +64,8 @@ export interface AcpContext {
+   resolveApproval: (nonce: string, decision: ApprovalDecision, optionId?: string) => Promise<void>;
+   resolveElicitation: (nonce: string, resolution: ElicitationResolution) => Promise<void>;
+   sendPrompt: (text: string, attachments?: PromptAttachmentInput[]) => Promise<void>;
++  queueClearState: Session["queueClearState"];
++  resumeAfterClear: () => void;
+   retryRejectedPrompt: (prompt: RejectedPrompt) => Promise<void>;
+   /** The composer's Stop, escalating a cancel the Agent ignores. */
+   stopTurn: () => void;
+@@ -250,6 +252,8 @@ export function AcpRuntime({
+         resolveApproval: acp.resolveApproval,
+         resolveElicitation: acp.resolveElicitation,
+         sendPrompt: acp.sendPrompt,
++        queueClearState: acp.queueClearState,
++        resumeAfterClear: acp.resumeAfterClear,
+         retryRejectedPrompt: acp.retryRejectedPrompt,
+         stopTurn: () => void onCancel(),
+         pendingAttachments,
+```
+
+**File**: `web/src/components/acp/Composer.test.tsx` (modified, +87/-0)
+```diff
+@@ -56,6 +56,8 @@ function Harness({
+         connected
+         turnActive={isRunning}
+         enqueuePrompt={() => {}}
++        queueClearState={null}
++        resumeAfterClear={() => {}}
+         promptCapabilities={null}
+         pendingAttachments={[]}
+         setPendingAttachments={() => {}}
+@@ -137,6 +139,71 @@ describe("toolbar and send", () => {
+     expect(enqueuePrompt).not.toHaveBeenCalled();
+   });
+ 
++  it.each(["text edited", "text restored", "file replaced", "view covered", "page left", "Clear unconfirmed"] as const)(
++    "keeps a waiting draft when the %s",
++    (changed) => {
++      const enqueuePrompt = vi.fn();
++      const file = { kind: "image" as const, mimeType: "image/png", name: "draft.png", dataB64: "AQID" };
++      const props = {
++        enqueuePrompt,
++        pendingAttachments: [file],
++        setPendingAttachments: vi.fn(),
++        queueClearState: "pending" as const,
++      };
++      const { textarea, rerender } = mount(props);
++      fireEvent.change(textarea(), { target: { value: "waiting draft" } });
++      fireEvent.click(screen.getByRole("button", { name: "Send message" }));
++      expect(textarea().value).toBe("waiting draft");
++
++      if (changed === "text edited" || changed === "text restored") {
++        fireEvent.change(textarea(), { target: { value: "new draft" } });
++        if (changed === "text restored") fireEvent.change(textarea(), { target: { value: "waiting draft" } });
++      } else if (changed === "file replaced") {
++        props.pendingAttachments = [{ ...file }];
++        rerender(<Harness {...props} />);
++      } else if (changed === "view covered") {
++        rerender(<Harness {...props} active={false} />);
++      } else if (changed === "page left") {
++        fireEvent(window, new Event("pagehide"));
++      } else {
++        rerender(<Harness {...props} queueClearState="unconfirmed" />);
++        expect(screen.getByRole("status").textContent).toMatch(/Clear all is unconfirmed/);
++        fireEvent.submit(textarea().form!);
++      }
++
++      rerender(<Harness {...props} active queueClearState={null} />);
++      expect(textarea().value).toBe(changed === "text edited" ? "new draft" : "waiting draft");
++      expect(enqueuePrompt).not.toHaveBeenCalled();
++      expect(props.setPendingAttachments).not.toHaveBeenCalled();
++    },
++  );
++
++  it("keeps a waiting draft when Clear settles while a selected file still loads", async () => {
++    const readAsDataURL = FileReader.prototype.readAsDataURL;
++    let finishReading!: () => void;
++    vi.spyOn(FileReader.prototype, "readAsDataURL").mockImplementation(function (this: FileReader, file) {
++      finishReading = () => readAsDataURL.call(this, file);
++    });
++    const props = {
++      enqueuePrompt: vi.fn(),
++      setPendingAttachments: vi.fn(),
++      promptCapabilities: { image: true, audio: false, embeddedContext: false },
++    };
++    const { textarea, container, rerender } = mount({ ...props, queueClearState: "pending" });
++    fireEvent.change(textarea(), { target: { value: "waiting draft" } });
++    fireEvent.click(screen.getByRole("button", { name: "Send message" }));
++    fireEvent.change(container.querySelector('input[type="file"]')!, {
++      target: { files: [new File([new Uint8Array([1, 2, 3])], "shot.png", { type: "image/png" })] },
++    });
++    expect(finishReading).toBeTypeOf("function");
++
++    rerender(<Harness {...props} />);
++    finishReading();
++    await waitFor(() => expect(props.setPendingAttachments).toHaveBeenCalledWith(expect.any(Function)));
++    expect(props.enqueuePrompt).not.toHaveBeenCalled();
++    expect(textarea().value).toBe("waiting draft");
++  });
++
+   it.each([
+     [{ amount: 0.42, currency: "USD" }, 120_000, "60%"],
+     [null, 50_000, "25%"],
+@@ -479,6 +546,26 @@ describe("draft persistence", () => {
+     unmount();
+     expect(stored("sess-a")).toBe("typed then switched");
+   });
++
++  it("restores the original draft after leaving a recalled edit during Clear", async () => {
++    const sessionId = "sess-clear-recall";
++    const { textarea, rerender, unmount } = mount({
++      sessionId,
++      queuedPrompts: [{ id: "old", text: "old queued prompt", queuedAt: "2026-01-01T00:00:00Z" }],
++    });
++    fireEvent.change(textarea(), { target: { value: "original draft" } });
++    textarea().setSelectionRange(0, 0);
++    fireEvent.keyDown(textarea(), { key: "ArrowUp" });
++    await act(async () => vi.advanceTimersByTime(50));
++    expect(textarea().value).toBe("old queued prompt");
++
++    rerender(<Harness sessionId={sessionId} queueClearState="pending" />);
++    fireEvent.change(textarea(), { target: { value: "edited queued prompt" } });
++    advance(250);
++    expect(stored(sessionId)).toBe("original draft");
++    unmount();
++    expect((await mountSession(sessionId)).textarea().value).toBe("original draft");
++  });
+ });
+ 
+ describe("file-edit notification", () => {
+```
+
+**File**: `web/src/components/acp/Composer.tsx` (modified, +96/-12)
+```diff
+@@ -2,9 +2,9 @@
+ // `/` command trigger popovers, attachments, queue recall, and draft persistence.
+ 
+ import { ComposerPrimitive } from "@assistant-ui/react";
+-import { MENU } from "../../lib/surfaces";
++import { BUTTON_INLINE, MENU } from "../../lib/surfaces";
+ import { unstable_defaultDirectiveFormatter as defaultDirectiveFormatter } from "@assistant-ui/core";
+-import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
++import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useSyncExternalStore } from "react";
+ import { AtSign, Paperclip, Pencil, Slash } from "lucide-react";
+ 
+ import { useFocusTerminalTarget } from "../../hooks/useFocusTerminalTarget";
+@@ -64,6 +64,7 @@ import {
+ import { useDictationBurstGuard } from "./useDictationBurstGuard";
+ import { useProviderSwitch } from "./useProviderSwitch";
+ import { TRANSCRIPT_COLUMN } from "./transcriptColumn";
++import type { AcpContext } from "./AcpRuntime";
+ 
+ interface Props {
+   /** False for a hidden or covered retained view: it takes no focus requests. */
+@@ -98,6 +99,8 @@ interface Props {
+   turnActive: boolean;
+   /** Queue path used by the custom send buttons and mid-turn Enter, which the primitive blocks. */
+   enqueuePrompt: (text: string, attachments?: PromptAttachmentInput[]) => void | Promise<void>;
++  queueClearState: AcpContext["queueClearState"];
++  resumeAfterClear: () => void;
+   promptCapabilities: PromptCapabilities | null;
+   /** Owned by AcpRuntime so the idle Enter path can read them on submit. */
+   pendingAttachments: PromptAttachmentInput[];
+@@ -124,13 +127,31 @@ export function Composer(props: Props) {
+   const { keyboardOpen } = useMobileKeyboard();
+   // Regular iOS Safari already lifts the composer by keyboardHeight; only the PWA needs this.
+   const iosPwa = useMemo(() => isIOS() && isStandalone(), []);
+-  const recall = useQueueRecall(queuedPrompts, client, loadText);
+-  const canSend = !props.blockedReason && (composerText.trim().length > 0 || attachments.supported.length > 0);
++  const clearing = props.queueClearState !== null;
++  const clearUnconfirmed = clearing && props.queueClearState !== "pending";
++  const canResumeAfterClear = props.queueClearState === "resumable";
++  const recall = useQueueRecall(queuedPrompts, client, loadText, clearing);
++  const { recallRef } = recall;
++  const pendingSend = useRef<{ text: string; files: PromptAttachmentInput[] } | null>(null);
++  const cancelPendingSend = useCallback(() => {
++    pendingSend.current = null;
++  }, []);
++  const addFiles = (files: FileList | File[]) => {
++    cancelPendingSend();
++    void attachments.addFiles(files);
++  };
++  const canSend =
++    !props.blockedReason &&
++    !clearUnconfirmed &&
++    !(clearing && recall.recallInfo) &&
++    (composerText.trim().length > 0 || attachments.supported.length > 0);
+   const provider = useProviderSwitch(sessionId, props.currentAgent, props.currentProvider);
+ 
+   const submitComposer = useCallback(() => {
++    if (props.blockedReason || clearUnconfirmed) return;
+     const cur = recall.recallRef.current;
+     if (cur) {
++      if (clearing) return;
+       recall.applyRecall(null);
+       const text = client.getState().text.trim();
+       // Submitting while browsing edits in place; if the entry drained, send normally so nothing is lost.
+@@ -141,14 +162,46 @@ export function Composer(props: Props) {
+         return;
+       }
+     }
++    if (clearing) {
++      const text = client.getState().text;
++      const files = attachments.supported;
++      if (text.trim() || files.length) pendingSend.current = { text, files };
++      return;
++    }
++    pendingSend.current = null;
+     sendFromTextarea(taRef, client, props.enqueuePrompt, sessionId, attachments.supported, () =>
+       props.setPendingAttachments([]),
+     );
+-  }, [client, props, sessionId, attachments.supported, queuedPrompts, recall]);
++  }, [client, props, sessionId, attachments.supported, queuedPrompts, recall, clearing, clearUnconfirmed]);
++
++  const completePendingSend = useEffectEvent(() => {
++    if (props.active === false || clearUnconfirmed || props.blockedReason) {
++      pendingSend.current = null;
++      return;
++    }
++    if (clearing) return;
++    const pending = pendingSend.current;
++    pendingSend.current = null;
++    if (
++      pending &&
++      pending.text === client.getState().text &&
++      pending.files.length === attachments.supported.length &&
++      pending.files.every((file, index) => file === attachments.supported[index])
++    ) {
++      submitComposer();
++    }
++  });
++  useEffect(() => {
++    completePendingSend();
++  }, [props.active, props.blockedReason, props.queueClearState]);
+ 
+   usePluginDraftOperations(sessionId, client, taRef);
+   usePrimerPrefill(props.primerPrefill, loadText);
+-  useDraftPersistence(sessionId, client, composerText, draftTextRef, taRef);
++  const readDraftText = useCallback(
++    () => recallRef.current?.stashedDraft ?? draftTextRef.current,
++    [draftTextRef, recal
+```
+
+**File**: `web/src/components/acp/StructuredView.tsx` (modified, +2/-0)
+```diff
+@@ -618,6 +618,8 @@ function ComposerDock({
+           connected={status === "open" && !state.workerStopped && !state.workerRestarting}
+           turnActive={state.turnActive}
+           enqueuePrompt={ctx.sendPrompt}
++          queueClearState={ctx.queueClearState}
++          resumeAfterClear={ctx.resumeAfterClear}
+           promptCapabilities={state.promptCapabilities}
+           pendingAttachments={ctx.pendingAttachments}
+           setPendingAttachments={ctx.setPendingAttachments}
+```
+
+**File**: `web/src/components/acp/useComposerHooks.ts` (modified, +37/-17)
+```diff
+@@ -1,7 +1,7 @@
+ // State hooks behind the Composer: the stable composer client, queue recall,
+ // draft persistence, touch-input detection, trigger adapters, and attachments.
+ 
+-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
++import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
+ import { useAui, useAuiState } from "@assistant-ui/react";
+ import type { Unstable_TriggerAdapter, Unstable_TriggerItem } from "@assistant-ui/core";
+ 
+@@ -45,15 +45,15 @@ export function useComposerClient() {
+   return { client, composerText, draftTextRef };
+ }
+ 
+-/** Set the text, then focus with the caret at the end and resize (setText fires no input event). */
++/** Set the text, move the caret to the end, and resize (setText fires no input event). */
+ export function useLoadText(client: ComposerClient, taRef: TextareaRef) {
+   return useCallback(
+-    (text: string) => {
++    (text: string, focus = true) => {
+       client.setText(text);
+       requestAnimationFrame(() => {
+         const el = taRef.current;
+         if (!el) return;
+-        el.focus();
++        if (focus) el.focus();
+         const len = el.value.length;
+         try {
+           el.setSelectionRange(len, len);
+@@ -73,8 +73,9 @@ export function useDraftPersistence(
+   sessionId: string,
+   client: ComposerClient,
+   composerText: string,
+-  draftTextRef: React.RefObject<string>,
++  readDraftText: () => string,
+   taRef: TextareaRef,
++  onLeave: () => void,
+ ) {
+   useEffect(() => {
+     const saved = getDraft(sessionId);
+@@ -84,7 +85,10 @@ export function useDraftPersistence(
+         if (taRef.current) fitTextareaFallback(taRef.current);
+       });
+     }
+-    const flush = () => setDraft(sessionId, draftTextRef.current);
++    const flush = () => {
++      setDraft(sessionId, readDraftText());
++      onLeave();
++    };
+     // iOS Safari fires pagehide only on real unload, not on app switch.
+     const onHidden = () => {
+       if (document.visibilityState === "hidden") flush();
+@@ -98,13 +102,13 @@ export function useDraftPersistence(
+       document.removeEventListener("visibilitychange", onHidden);
+       flush();
+     };
+-  }, [client, sessionId, draftTextRef, taRef]);
++  }, [client, sessionId, readDraftText, taRef, onLeave]);
+ 
+-  // Reads the ref at fire time so a write scheduled before a send persists the cleared text.
++  // Read at fire time so a write scheduled before a send persists the cleared text.
+   useEffect(() => {
+-    const writeTimer = window.setTimeout(() => setDraft(sessionId, draftTextRef.current), 250);
++    const writeTimer = window.setTimeout(() => setDraft(sessionId, readDraftText()), 250);
+     return () => window.clearTimeout(writeTimer);
+-  }, [composerText, sessionId, draftTextRef]);
++  }, [composerText, sessionId, readDraftText]);
+ }
+ 
+ /** Touch-primary with no precise pointer. An iPad with a trackpad counts as desktop
+@@ -186,7 +190,8 @@ export function useTriggerAdapters(sessionId: string, availableCommands: AcpStat
+ export function useQueueRecall(
+   queuedPrompts: QueuedPrompt[],
+   client: ComposerClient,
+-  loadText: (text: string) => void,
++  loadText: ReturnType<typeof useLoadText>,
++  clearing: boolean,
+ ) {
+   const recallRef = useRef<RecallCursor | null>(null);
+   const [recallInfo, setRecallInfo] = useState<{ pos: number; total: number } | null>(null);
+@@ -223,12 +228,27 @@ export function useQueueRecall(
+       ),
+     [queuedPrompts, client, applyNav],
+   );
+-  const cancelToDraft = useCallback(() => {
+-    const cur = recallRef.current;
+-    if (!cur) return;
+-    loadText(cur.stashedDraft);
+-    applyRecall(null);
+-  }, [loadText, applyRecall]);
++  const cancelToDraft = useCallback(
++    (focus = true) => {
++      const cur = recallRef.current;
++      if (!cur) return;
++      loadText(cur.stashedDraft, focus);
++      applyRecall(null);
++    },
++    [loadText, applyRecall],
++  );
++  const restoreClearedRecall = useEffectEvent(() => {
++    const cursor = recallRef.current;
++    if (cursor && !queuedPrompts.some((row) => row.id === cursor.id)) cancelToDraft(false);
++  });
++  const wasClearing = useRef(false);
++  useEffect(() => {
++    const settled = wasClearing.current && !clearing;
++    wasClearing.current = clearing;
++    // The Clear receipt can settle after the click handler or the original view is gone.
++    // eslint-disable-next-line react-you-might-not-need-an-effect/no-event-handler
++    if (settled) restoreClearedRecall();
++  }, [clearing]);
+   return { recallRef, recallInfo, applyRecall, recall, cancelToDraft };
+ }
+ 
+```
+
+**File**: `web/src/hooks/acpSession/reducer.ts` (modified, +2/-2)
+```diff
+@@ -83,7 +83,7 @@ export type Action =
+     }
+   | { kind: "dequeue_prompt"; id: string }
+   | { kind: "edit_queued_prompt"; id: string; text: string }
+-  | { kind: "clear_queue" }
++  | { kind: "clear_queue"; pendingOnly?: boolean }
+   | { kind: "hydrate_server_queue"; rows: ServerQueuedPrompt[] }
+   | { kind: "confirm_queued_prompt"; id: string }
+   | { kind: "dismiss_primer" }
+@@ -384,7 +384,7 @@ export function reducer(state: AcpState, action: Action): AcpState {
+     case "edit_queued_prompt":
+       return mapQueued(state, action.id, (q) => ({ ...q, text: action.text }));
+     case "clear_queue":
+-      return { ...state, queuedPrompts: [] };
++      return { ...state, queuedPrompts: action.pendingOnly ? state.queuedPrompts.filter((q) => !q.pending) : [] };
+     case "hydrate_server_queue":
+       return hydrateServerQueue(state, action.rows);
+     case "confirm_queued_prompt":
+```
+
+**File**: `web/src/hooks/useAcpSession.test.ts` (modified, +363/-73)
+```diff
+@@ -5,10 +5,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+ 
+ import { emptyAcpState } from "../lib/acpTypes";
+ import { STATE_TTL_MS, STORAGE_KEY_PREFIX, getLiveQueueCount } from "../lib/acpStateStorage";
+-import { listServerQueue, reportAcpInteraction, type ServerQueuedPrompt } from "../lib/api";
++import { listServerQueue, reportAcpInteraction, WRITE_RECEIPT_DEADLINE_MS, type ServerQueuedPrompt } from "../lib/api";
+ import { RUNTIME_PROTOCOL_VERSION } from "../lib/generated/runtimeProtocol";
++import { reportError } from "../lib/toastBus";
+ import type { SessionResponse } from "../lib/types";
+-import { cacheGet, cacheSet } from "./acpSession/stateCache";
++import { cacheGet, cacheSet, loadPersistedState } from "./acpSession/stateCache";
+ import { ACP_DIAL_TIMEOUT_MS, ACP_MAX_RETRIES, ACP_WS_STALE_MS, acpRetryDelayMs } from "./acpSession/useAcpConnection";
+ import {
+   FakeWebSocket,
+@@ -28,6 +29,7 @@ vi.mock("../lib/api", async (importActual) => {
+   const actual = await importActual<typeof import("../lib/api")>();
+   return { ...actual, reportAcpInteraction: vi.fn(), listServerQueue: vi.fn(actual.listServerQueue) };
+ });
++vi.mock("../lib/toastBus", { spy: true });
+ 
+ type HookArgs = Parameters<typeof useAcpSession>;
+ 
+@@ -1715,8 +1717,10 @@ describe("sendPrompt outcomes", () => {
+ 
+ describe("server queue", () => {
+   let serverQueue: Map<string, ServerQueuedPrompt>;
++  let otherQueues: Map<string, Map<string, ServerQueuedPrompt>>;
+   let serverBusy: boolean;
+   let workerDown: boolean;
++  let promptPostHeld: Promise<void> | null;
+   // Set to hold the queue list's response until it resolves.
+   let queueListHeld: Promise<void> | null;
+   let queueListStarted: (() => void) | null;
+@@ -1730,6 +1734,7 @@ describe("server queue", () => {
+   let queuePostUncommitted: Promise<void> | null;
+   // Holds a DELETE before it is applied.
+   let queueDeleteHeld: Promise<void> | null;
++  let queueClearError: number | "network" | null;
+   // Holds a PATCH before it is applied.
+   let queuePatchHeld: Promise<void> | null;
+   const row = (id: string, text: string, extra: Partial<ServerQueuedPrompt> = {}): ServerQueuedPrompt => ({
+@@ -1742,8 +1747,10 @@ describe("server queue", () => {
+ 
+   beforeEach(() => {
+     serverQueue = new Map();
++    otherQueues = new Map();
+     serverBusy = false;
+     workerDown = false;
++    promptPostHeld = null;
+     queueListHeld = null;
+     queueListStarted = null;
+     queueListFails = false;
+@@ -1752,80 +1759,348 @@ describe("server queue", () => {
+     deliveredOnPost = new Set();
+     queuePostUncommitted = null;
+     queueDeleteHeld = null;
++    queueClearError = null;
+     queuePatchHeld = null;
+     vi.mocked(reportAcpInteraction).mockClear();
+     vi.mocked(listServerQueue).mockClear();
++    vi.mocked(reportError).mockClear();
+     calls = installAcpFakes(({ url, method, body }) => {
++      const sessionId = url.split("/")[3] ?? "";
++      const queue = otherQueues.get(sessionId) ?? serverQueue;
+       if (url.includes("/queue")) {
+         const item = url.match(/\/queue\/([^/?]+)/)?.[1];
+         if (method === "GET") {
+           queueListStarted?.();
+           if (queueListFails) return new Response("unavailable", { status: 503 });
+-          const list = () => json([...serverQueue.values()].sort((a, b) => a.seq - b.seq));
++          const list = () => json([...queue.values()].sort((a, b) => a.seq - b.seq));
+           return queueListHeld ? queueListHeld.then(list) : list();
+         }
+         if (method === "POST" && queuePostUncommitted) {
+           const parsed = JSON.parse(body!) as { id: string; text: string };
+           const held = queuePostUncommitted;
+           queuePostStarted?.();
+           return held.then(() => {
+-            serverQueue.set(parsed.id, row(parsed.id, parsed.text));
+-            return json(serverQueue.get(parsed.id));
++            queue.set(parsed.id, row(parsed.id, parsed.text));
++            return json(queue.get(parsed.id));
+           });
+         }
+         if (method === "POST") {
+           const parsed = JSON.parse(body!) as { id: string; text: string };
+-          serverQueue.set(parsed.id, row(parsed.id, parsed.text));
++          queue.set(parsed.id, row(parsed.id, parsed.text));
+           queuePostStarted?.();
+-          const saved = serverQueue.get(parsed.id);
+-          if (deliveredOnPost.delete(parsed.id)) serverQueue.delete(parsed.id);
++          const saved = queue.get(parsed.id);
++          if (deliveredOnPost.delete(parsed.id)) queue.delete(parsed.id);
+           return queuePostHeld ? queuePostHeld.then(() => json(saved)) : json(saved);
+         }
+         if (method === "PATCH" && item) {
+           const apply = () => {
+-            const existing = serverQueue.get(decodeURIComponent(item));
++            const existing = queue.get(decodeURIComponent(item));
+             if (!existing) return new Response("queued prompt not found", { status: 404 });
+             existing.text = (JSON.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6513** (closed): feat: add full ssh remote interface with local clipboard support (@tidley)
-- **PR #6509** (closed): fix(nix): include linux clipboard runtime helpers (@tidley)
-- **PR #6506** (2026-12-02): fix(web): say how to edit a queued message; 32px queued-row controls (@klubrake)
-- **PR #6503** (2026-12-02): test(server): bound sandboxed create test by events, not a 30 s timeout (@njbrake)
-- **PR #6492** (2026-12-02): test(tmux): compare readiness capture deadlines by instant, not wall clock (@njbrake)
-- **PR #6491** (closed): feat(acp): add Antigravity CLI structured view via native agy acp (@AngerHuman)
+- **PR #6965** (2026-12-14): feat(aoe-agent): read the Agent Skills catalog (@athal7)
+- **PR #6958** (2026-12-14): feat(cli): create one host session in a default-sandbox profile with aoe add --no-sandbox (@JoaoAnt42)
+- **PR #6950** (2026-12-14): fix(acp): evict idle subagent routes and surface refusals (@Seluj78)
+- **PR #6949** (2026-12-13): refactor: remove the settl agent (@njbrake)
+- **PR #6941** (2026-12-13): fix(web): keep the plugin sort note when a session opens in its own window (@JoaoAnt42)
+- **PR #6937** (2026-12-13): fix(web): add Trash to a Profile's Edit configuration buttons (@klubrake)
 
 ---
 
@@ -2667,70 +3222,60 @@ Co-Authored-By: Claude
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci): keep the self-merge guard current and pass it outside the self-merge lane
+## X. tui): sandbox image pull line with progress, hide, cancel and lasting outcomes
 
 **RULE**:
-When implementing operations in `.github/scripts/self-merge-guard.cjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `aoe-daemon-client/src/error.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4e3210d2`: ci): keep the self-merge guard current and pass it outside the self-merge lane. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `afa048c4`: tui): sandbox image pull line with progress, hide, cancel and lasting outcomes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/self-merge-guard.cjs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `aoe-daemon-client/src/error.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// skip approval as the merging user, so the self-merge lane (a SELF_MERGER PR
-// with a fix, test or docs title) needs this check to stand in for review.
-// Outside the lane the check passes and the ordinary code-owner review rule
-// applies, except when SELF_MERGER enqueues the PR, the PR changes CI or the
-// guard, or its file list is truncated: the merge_group run executes the PR's
-// own workflow files and the bypass would let it merge unapproved, so the
-// approval is required. Inside the lane, the check lists what is missing.
-const RELAY_NAME = 'Self-merge guard relay';
-const ACTIONS_APP_ID = 15368;
-// Marks results the rerun workflow posts for heads without a guard job.
-const POSTED_ID = 'self-merge-guard-posted';
-const inLane = (author, title) => author === SELF_MERGER && LANE_TITLE.test(title);
-
-  changedFiles, codeowners, enqueuer }) {
-  const lane = inLane(author, title);
-  // The files API stops at 3000 entries; an unseen path could be protected.
-  const truncated = listedFiles < changedFiles;
-  const gatePath = lane ? undefined : files.find(p =>
-    p.startsWith('.github/workflows/') || GUARDED_PATHS.some(g => p.startsWith(g)));
-  if (!lane && enqueuer !== SELF_MERGER
+    /// A sandbox image request named an image no profile configures.
+    UnknownImage,
+    /// A sandbox image cancel named a pull that has ended; another pull of the image runs.
+    PullReplaced,
+    /// `sandbox.allow_image_pull` is off, so the Daemon won't pull a sandbox image for a client.
+    PullDisabled,
+            Self::UnknownImage => "unknown_image",
+            Self::PullReplaced => "pull_replaced",
+            Self::PullDisabled => "pull_disabled",
+            | Self::CityhallMode
+            | Self::PullDisabled => StatusCode::FORBIDDEN,
+            | Self::PullReplaced
+            | Self::UnknownImage
+            b"unknown_image" => Self::UnknownImage,
+            b"pull_replaced" => Self::PullReplaced,
+            b"pull_disabled" => Self::PullDisabled,
+            (
+                StatusCode::BAD_REQUEST,
+                "unknown_image",
+                false,
+                Some(ApiErrorCode::UnknownImage),
+            ),
+            (StatusCode::NOT_FOUND, "unknown_image", false, None),
+            (
+                StatusCode::CONFLICT,
+                "pull_replaced",
+                false,
+                Some(ApiErrorCode::PullReplaced),
+            ),
+   
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// skip approval as the merging user, whoever wrote the PR, so this check
-// demands a code-owner approval unless the PR qualifies for the lane.
-  changedFiles, codeowners }) {
-
-  if (author !== SELF_MERGER) {
-    return [...failures, `needs a code-owner approval from a writer on head ${headSha}`];
-  }
-  if (!LANE_TITLE.test(title)) {
-    failures.push(`title "${title}" is not a fix, test or docs conventional title`);
-  // The files API stops at 3000 entries; an unseen path could be protected.
-  if (listedFiles < changedFiles) {
-// `codeowners` defaults to the trusted base checkout's copy.
-async function run({ github, context, core, codeowners = fs.readFileSync('.github/CODEOWNERS', 'utf8') }) {
-  const number = context.eventName === 'merge_group'
-    ? queuedPr(context.payload.merge_group.head_ref)
-    : context.payload.pull_request.number;
-  if (number === null) {
-    core.setFailed(`Unrecognized merge group ref ${context.payload.merge_group.head_ref}`);
-    return;
-  }
-  // Read live state: a re-run reuses the original event payload.
+            | Self::CityhallMode => StatusCode::FORBIDDEN,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4e3210d2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `afa048c4` are properly handled with clean fallback behavior.
 
 
 ## Consequences

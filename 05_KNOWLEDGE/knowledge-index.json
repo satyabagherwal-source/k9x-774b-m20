@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T07:09:35.492Z",
+  "last_updated": "2026-12-14T07:20:46.540Z",
   "total_verified_learnings": 9312,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35331,
+  "total_items": 35336,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -237777,8 +237777,8 @@
       "slug": "agent-of-empires-agent-of-empires",
       "platform": "github",
       "source_url": "https://github.com/agent-of-empires/agent-of-empires",
-      "source_version": "4d535fb5",
-      "content_hash": "b537c6d60661b0079ea1228f07ad8d73d8df30ab619c9c091d8ce7c2ba58209b",
+      "source_version": "0ea1a192",
+      "content_hash": "a6101d395522e0b2c95499abee3ad73fc4d744429c75233faf855caa361365a3",
       "dossier_path": "07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
       "promoted_rules": [
@@ -237881,6 +237881,11 @@
           "number": 13698,
           "title": "redial dead sockets when a suspended page resumes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13928,
+          "title": "sandbox image pull line with progress, hide, cancel and lasting outcomes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237888,7 +237893,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T13:32:28.999Z",
+      "verified_at": "2026-12-14T07:20:33.861Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237930,10 +237935,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-architecture-intelligence-agent-of-empires-age.md",
       "title": "Architecture Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "repository": "agent-of-empires/agent-of-empires",
-      "source_version": "99c31b19",
-      "content_hash": "a942c879dceccad6c1892f86c8af6683f9840bea17cc28ce334b61fc02e57e8f",
+      "source_version": "0ea1a192",
+      "content_hash": "3ca57260f59ea0c8cbe99200ca966a1468171fb07eb0d572b0bc88ed16c7d872",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T05:26:53.632Z"
+      "persisted_at": "2026-12-14T07:20:34.849Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-agent-of-empires-agent-of-empi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-agent-of-empires-agent-of-empi",
@@ -237943,9 +237948,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for agent-of-empires-agent-of-empires-learnings",
       "repository": "agent-of-empires-agent-of-empires-learnings",
       "source_version": "HEAD",
-      "content_hash": "60f96399e740dec9547ca61894584cf19abdfb5d1b8c7824e2bb54663d04e04e",
+      "content_hash": "185c73c3d38b1e6143117650f47cc04f133ca825301ea0ebea126dffa64fa272",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T13:32:40.202Z"
+      "persisted_at": "2026-12-14T07:20:44.242Z"
     },
     "learn-github-koderover-zadig": {
       "learning_id": "learn-github-koderover-zadig",
@@ -238415,9 +238420,9 @@
       "title": "Architecture Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "repository": "agent-of-empires-agent-of-empires-learnings",
       "source_version": "HEAD",
-      "content_hash": "f19ccf55f8591d4c7a48f52ed24d342cf7bd24eae25357e9e6d5959d05e6348d",
+      "content_hash": "7cf9081cf2973e0edf917f5c3513481a8560ae31bb040bd62b0b8b70ad39a28b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T05:27:11.842Z"
+      "persisted_at": "2026-12-14T07:20:43.743Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-intfloat-multilingual-e5-small-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-intfloat-multilingual-e5-small-learnings-core",
@@ -246381,7 +246386,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4",
       "source_version": "hf-autotrust-gev-26b-decide-nvfp4",
-      "content_hash": "de90b2e561c2178b57589a368835c6698e6b9d1b920d0514596a3d63521ae21c",
+      "content_hash": "cbd9809558dab15f3c49c520b8757278e927b32e540b75dab54ac95908e0ef2a",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-nvfp4-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-nvfp4-learnings.md",
       "promoted_rules": [
@@ -246406,7 +246411,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T12:18:53.651Z",
+      "verified_at": "2026-12-14T07:20:31.143Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246423,9 +246428,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/GEV-26B-Decide-NVFP4 Core Invariants",
       "repository": "autotrust/GEV-26B-Decide-NVFP4",
       "source_version": "hf-autotrust-gev-26b-decide-nvfp4",
-      "content_hash": "bd05e7faf3e12e232ef785c8206b965d0ef8a6a1ba4e6c53324e7a97250a1d51",
+      "content_hash": "1fb92fb727e8941d23a2d9885cccc7d07a5c818993ed2e5eacfadfc3ec7fac23",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T10:14:50.003Z"
+      "persisted_at": "2026-12-14T07:20:31.786Z"
     },
     "learn-github-pulumi-pulumi": {
       "learning_id": "learn-github-pulumi-pulumi",
@@ -246841,9 +246846,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-gev-26b-decide-nvfp4-learnings Core Invariants",
       "repository": "hf-autotrust-gev-26b-decide-nvfp4-learnings",
       "source_version": "HEAD",
-      "content_hash": "19ebfe1509c1e791d415aafd882cbee279a642a369383ecf908f0aad79f745e7",
+      "content_hash": "a4de2c2e6d62747dbc2deb6110dea98ab104b8879053fcb31c44c5f40c9debf9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T10:15:11.455Z"
+      "persisted_at": "2026-12-14T07:20:44.862Z"
     },
     "domain_intelligence-content-information-intelligence-pulumi-pulumi-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-pulumi-pulumi-learnings-core-invariants",
@@ -254353,8 +254358,8 @@
       "slug": "tw93-mole",
       "platform": "github",
       "source_url": "https://github.com/tw93/Mole",
-      "source_version": "c7c8a842",
-      "content_hash": "d0be16276cc3f8cb97024da4f31d47c0ebc02a74ef77cfd3308c58fdbb5ee476",
+      "source_version": "1b414c50",
+      "content_hash": "6d28bcc174096ed28f65725b9ace6c2868bc01446b23d2bef57110f81491aed7",
       "dossier_path": "07_PROJECT_LEARNING/tw93-mole-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tw93-mole-learnings.md",
       "promoted_rules": [
@@ -254422,6 +254427,11 @@
           "number": 13685,
           "title": "log a SKIPPED row when sudo removal refuses a symlink",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13929,
+          "title": "docs(sync): mark #2418 Linux lock order and #2419 Windows Analyze guards impleme",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254429,7 +254439,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T12:03:40.209Z",
+      "verified_at": "2026-12-14T07:20:38.484Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254471,10 +254481,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tw93-mole-architecture-intelligence-tw93-mole-core-invariants.md",
       "title": "Architecture Intelligence: tw93/Mole Core Invariants",
       "repository": "tw93/Mole",
-      "source_version": "c7c8a842",
-      "content_hash": "2097b06f84dea94bde0a495542e1e2b41269155f6e73a50611350399af6ac235",
+      "source_version": "1b414c50",
+      "content_hash": "643458947b48c716319c260b76c4ff88b16fa302c39dbbc0386edbed7a0ce8b6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T12:03:41.683Z"
+      "persisted_at": "2026-12-14T07:20:39.445Z"
     },
     "agent_contract-agent-contract-tw93-mole-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-tw93-mole-autonomous-specialist-persona",
@@ -254483,10 +254493,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/tw93-mole-agent-contract-tw93-mole-autonomous-specialist-persona.md",
       "title": "Agent Contract: tw93/Mole Autonomous Specialist Persona",
       "repository": "tw93/Mole",
-      "source_version": "c7c8a842",
-      "content_hash": "62df2bdbe534cd3d2cdf27ff1240e73722b28252cdd3886b473faa4ed1ffb4d8",
+      "source_version": "1b414c50",
+      "content_hash": "8af27721a090c27d9294d5c39299bead991ba517ce526a7db476d888f5f35f41",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T12:03:42.104Z"
+      "persisted_at": "2026-12-14T07:20:39.774Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-mole": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-mole",
@@ -254495,10 +254505,10 @@
       "relative_path": "08_VERIFICATION/tw93-mole-verification-protocol-empirical-defect-shield-for-tw93-mole.md",
       "title": "Verification Protocol: Empirical Defect Shield for tw93/Mole",
       "repository": "tw93/Mole",
-      "source_version": "c7c8a842",
-      "content_hash": "195a3886264ca49a52eb2017575a4bb2cc78c0886ecd88d8fac29819fb70432c",
+      "source_version": "1b414c50",
+      "content_hash": "72c7e9859fa9bd6ec6ae1411b57b7f67befc7bae73ec46c5fc55954c0bb51b4a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T12:03:42.495Z"
+      "persisted_at": "2026-12-14T07:20:40.025Z"
     },
     "rule-8569": {
       "learning_id": "rule-8569",
@@ -254726,9 +254736,9 @@
       "title": "Architecture Intelligence: tw93-mole-learnings Core Invariants",
       "repository": "tw93-mole-learnings",
       "source_version": "HEAD",
-      "content_hash": "d75ddfa222b3d04dc344125731d480f8d95b7391df76d133c843722462ca5b14",
+      "content_hash": "1f248c141e0ab86c6f02454fe1019357da101376fe0492dae796a65470d9d508",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T12:03:55.033Z"
+      "persisted_at": "2026-12-14T07:20:46.016Z"
     },
     "agent_contract-agent-contract-tw93-mole-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-tw93-mole-learnings-autonomous-specialist-persona",
@@ -254738,9 +254748,9 @@
       "title": "Agent Contract: tw93-mole-learnings Autonomous Specialist Persona",
       "repository": "tw93-mole-learnings",
       "source_version": "HEAD",
-      "content_hash": "86bd8133fb9ed5e36f8e9c5cb48552fdc5609247763b26331e7c2e0000dae88e",
+      "content_hash": "897c3f59ad76ba38ef1fd51d7bf63479bbbbc9ea27cf0893b891f3c51c434bd6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T12:03:55.443Z"
+      "persisted_at": "2026-12-14T07:20:46.280Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-mole-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-mole-learnings",
@@ -254750,9 +254760,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tw93-mole-learnings",
       "repository": "tw93-mole-learnings",
       "source_version": "HEAD",
-      "content_hash": "b749e9429c8a1decd27b03ad3460ca681d14d3c077fafc67e8dde4ab786b34fc",
+      "content_hash": "0d790cd9916b75d2bcd40700862b62bcbadf49fc60836fbda60dbc43a516198a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T12:03:55.813Z"
+      "persisted_at": "2026-12-14T07:20:46.540Z"
     },
     "candidate_directive-ci-retry-transient-package-download-failures": {
       "item_id": "candidate_directive-ci-retry-transient-package-download-failures",
@@ -359403,10 +359413,10 @@
       "relative_path": "12_DECISIONS/ADR-agent-of-empires-agent-of-empires-adr-subsystem-boundary-modular-decoupling-in-a.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in agent-of-empires/agent-of-empires",
       "repository": "agent-of-empires/agent-of-empires",
-      "source_version": "92f5506f",
-      "content_hash": "2e52a9ba0b3610e9ae4f7fc48d525f3542a7bca8928c35fd8bdf84df441f0ffb",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-03T09:40:45.414Z"
+      "source_version": "0ea1a192",
+      "content_hash": "d4f549e3f259e433e43318e0e1b9015b54459d8204481ee4b4e0f4c656927a9e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T07:20:35.190Z"
     },
     "rule-10409": {
       "learning_id": "rule-10409",
@@ -359454,9 +359464,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in agent-of-empires-agent-of-empires-learnings",
       "repository": "agent-of-empires-agent-of-empires-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb3be9858b636f7d0736d1dc0ce43f745299b0e13bfdd4f55f2543ab68e676b7",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-03T09:41:00.738Z"
+      "content_hash": "434f5bdb78de895ce1d90e547b62ea3acbfadd02fe5cd752070736e355133f41",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T07:20:44.011Z"
     },
     "rule-10410": {
       "learning_id": "rule-10410",
@@ -493791,6 +493801,70 @@
       "content_hash": "3ad9ba9ab9b5744437ca1b76bcc9d4a88c0d830d31536cf31eb34eb32654b20e",
       "domain_letter": "I",
       "persisted_at": "2026-12-14T06:46:07.883Z"
+    },
+    "rule-13928": {
+      "learning_id": "rule-13928",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13928,
+      "title": "sandbox image pull line with progress, hide, cancel and lasting outcomes",
+      "source_url": "https://github.com/agent-of-empires/agent-of-empires",
+      "source_version": "0ea1a192",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T07:20:33.861Z"
+    },
+    "candidate_directive-sandbox-image-pull-line-with-progress-hide-cancel-and-lasting-outcomes": {
+      "item_id": "candidate_directive-sandbox-image-pull-line-with-progress-hide-cancel-and-lasting-outcomes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0YCQ-sandbox-image-pull-line-with-progress-hide-cancel-and-lasting-outcomes.md",
+      "title": "sandbox image pull line with progress, hide, cancel and lasting outcomes",
+      "repository": "agent-of-empires/agent-of-empires",
+      "source_version": "0ea1a192",
+      "content_hash": "de91e883aa3107e089ab5c69baf4f7568a111e83dfb84f332c5aa9800be0138f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T07:20:34.539Z"
+    },
+    "rule-13929": {
+      "learning_id": "rule-13929",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13929,
+      "title": "docs(sync): mark #2418 Linux lock order and #2419 Windows Analyze guards impleme",
+      "source_url": "https://github.com/tw93/Mole",
+      "source_version": "1b414c50",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T07:20:38.484Z"
+    },
+    "candidate_directive-docs-sync-mark-2418-linux-lock-order-and-2419-windows-analyze-guards-impleme": {
+      "item_id": "candidate_directive-docs-sync-mark-2418-linux-lock-order-and-2419-windows-analyze-guards-impleme",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-16ZE-docs-sync-mark-2418-linux-lock-order-and-2419-windows-analyze-guards-impleme.md",
+      "title": "docs(sync): mark #2418 Linux lock order and #2419 Windows Analyze guards impleme",
+      "repository": "tw93-mole-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3a24082114e86d71b1fe5b98c93f338654df5b6c5fe87eacccd79e36892e2db5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T07:20:45.723Z"
+    },
+    "candidate_directive-tui-sandbox-image-pull-line-with-progress-hide-cancel-and-lasting-outcomes": {
+      "item_id": "candidate_directive-tui-sandbox-image-pull-line-with-progress-hide-cancel-and-lasting-outcomes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-158M-tui-sandbox-image-pull-line-with-progress-hide-cancel-and-lasting-outcomes.md",
+      "title": "tui): sandbox image pull line with progress, hide, cancel and lasting outcomes",
+      "repository": "agent-of-empires-agent-of-empires-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d66a187404806a5b67dabf815181593750978351479e8c8e66b39be196423cbb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T07:20:43.464Z"
     }
   },
   "ai-builder-brain": {

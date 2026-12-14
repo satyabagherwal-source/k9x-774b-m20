@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T12:03:54.397Z",
+  "timestamp": "2026-12-14T07:20:45.553Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tw93-mole-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tw93-mole-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T12:03:54.397Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T07:20:45.553Z`  
 > **Learning ID**: `LEARN-EVO-tw93-mole-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tw93-mole-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  
 > **Source**: github ([https://github.com/tw93/Mole](https://github.com/tw93/Mole))  
-> **Source Version**: `c7c8a842`  
+> **Source Version**: `1b414c50`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T12:03:38.651Z  
+> **Timestamp**: 2026-12-14T07:20:37.194Z  
 > **Learning ID**: `learn-github-tw93-mole`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Mole](https://github.com/tw93/Mole))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T12:03:38.644Z  
+> **Harvest Timestamp**: 2026-12-14T07:20:37.187Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🐹 Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps.
 - **Primary Language / Ecosystem**: Shell
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 77913 stars
+- **Stars / Engagement**: 78092 stars
 
 ---
 
@@ -90,6 +90,7 @@ import (
 	"time"
 
 	"github.com/cespare/xxhash/v2"
+	"golang.org/x/sys/unix"
 )
 
 // cacheSchemaVersion is bumped whenever directory-size semantics change so
@@ -112,7 +113,8 @@ import (
 // v16: full Home and ~/Library browse totals no longer populate overview caches.
 // v17: folded directories include their file counts in TotalFiles.
 // v18: other overview rows also keep filtered sizes separate from full browses.
-const cacheSchemaVersion = 18
+// v19: full Home scans use directory results instead of size-only overview snapshots.
+const cacheSchemaVersion = 19
 
 type overviewSizeSnapshot struct {
 	Size          int64     `json:"size"`
@@ -123,9 +125,9 @@ type overviewSizeSnapshot struct {
 }
 
 var (
-	overviewSnapshotMu     sync.Mutex
-	overviewSnapshotCache  map[string]overviewSizeSnapshot
-	overviewSnapshotLoaded bool
+	overviewSnapshotMu    sync.Mutex
+	overviewSnapshotCache map[string]overviewSizeSnapshot
+	overviewSnapshotFile  os.FileInfo
 )
 
 func snapshotFromModel(m model) historyEntry {
@@ -176,34 +178,48 @@ func historyEntryFromScanResult(path string, result scanResult, previous history
 }
 
 func ensureOverviewSnapshotCacheLocked() error {
-	if overviewSnapshotLoaded {
-		return nil
-	}
 	storePath, err := getOverviewSizeStorePath()
 	if err != nil {
 		return err
 	}
-	data, err := os.ReadFile(storePath)
+	return refreshOverviewSnapshotCacheLocked(storePath)
+}
+
+// Atomic replacement gives each published file a new identity. Reuse the
+// decoded map until another writer updates the file.
+func refreshOverviewSnapshotCacheLocked(storePath string) error {
+	info, err := os.Stat(storePath)
+	if errors.Is(err, os.ErrNotExist) {
+		overviewSnapshotCache = make(map[string]overviewSizeSnapshot)
+		overviewSnapshotFile = nil
+		return nil
+	}
 	if err != nil {
-		if os.IsNotExist(err) {
-			overviewSnapshotCache = make(map[string]overviewSizeSnapshot)
-			overviewSnapshotLoaded = true
-			return nil
-		}
 		return err
 	}
-	if len(data) == 0 {
-		overviewSnapshotCache = make(map[string]overviewSizeSnapshot)
-		overviewSnapshotLoaded = true
+	if old := overviewSnapshotFile; old != nil && os.SameFile(old, info) &&
+		old.ModTime().Equal(info.ModTime()) && old.Size() == info.Size() {
 		return nil
+	}
+
+	file, err := os.Open(storePath)
+	if err != nil {
+		return err
+	}
+	defer file.Close() //nolint:errcheck
+	info, err = file.Stat()
+	if err != nil {
+		return err
+	}
+	data, err := io.ReadAll(file)
+	if err != nil {
+		return err
 	}
 	var snapshots map[string]overviewSizeSnapshot
 	if err := json.Unmarshal(data, &snapshots); err != nil || snapshots == nil {
-		backupPath := storePath + ".corrupt"
-		_ = os.Rename(storePath, backupPath)
-		overviewSnapshotCache = make(map[string]overviewSizeSnapshot)
-		overviewSnapshotLoaded = true
-		return nil
+		// A cache miss is safe. Readers never rename the file, since a writer
+		// may have already replaced the bad data with a valid snapshot.
+		snapshots = make(map[string]overviewSizeSnapshot)
 	}
 	// Drop what the loader would refuse anyway. Snapshots were only ever added,
 	// so without this every directory ever browsed stayed in the file forever,
@@ -215,7 +231,7 @@ func ensureOverviewSnapshotCacheLocked() error {
 		}
 	}
 	overviewSnapshotCache = snapshots
-	overviewSnapshotLoaded = true
+	overviewSnapshotFile = info
 	return nil
 }
 
@@ -242,53 +258,29 @@ func loadStoredOverviewSize(path string) (int64, error) {
 }
 
 func loadStoredOverviewMeasurement(path string) (int64, scanState, error) {
-	size, state, _, err := loadStoredOverviewSnapshot(path)
-	return size, state, err
-}
 
-// loadUnfilteredOverviewMeasurement returns a stored overview snapshot only
-// when it was measured without overview exclusions and the directory currently
-// has no overview-ignored subtrees. Full-browse scanners use this guard so a
-// filtered overview snapshot (e.g. ~/Library without CloudStorage) is never
-// reused for full-directory accounting, even if the excluded folder was later
-// renamed or moved.
-func loadUnfilteredOverviewMeasurement(path string) (int64, scanState, error) {
-	if overviewMeasurementExcludesSubtrees(path) {
-		return 0, scanComplete, os.ErrNotExist
-	}
-	size, state, filtered, err := loadStoredOverviewSnapshot(path)
-	if err != nil {
-		return 0, scanComplete, err
-	}
-	if filtered {
-		return 0, scanComplete, os.ErrNotExist
-	}
-	return size, state, nil
-}
-
-func loadStoredOverviewSnapshot(path string) (int64, scanState, bool, error) {
 	if path == "" {
-		return 0, scanComplete, false, fmt.Errorf("empty path")
+		return 0, scanComplete, fmt.Errorf("empty path")
 	}
 	path = filepath.Clean(path)
 	overviewSnapshotMu.Lock()
 	defer overviewSnapshotMu.Unlock()
 	if err := ensureOverviewSnapshotCacheLocked(); err != nil {
-		return 0, scanComplete, false, err
+		return 0, scanComplete, err
 	}
 	if overviewSnapshotCache == nil {
-		return 0, scanComplete, false, fmt.Errorf("snapshot cache unavailable")
+		return 0, scanComplete, fmt.Errorf("snapshot cache unavailable")
 	}
 	if snapshot, ok := overviewSnapshotCache[path]; ok && snapshot.Size > 0 {
 		if stampWithin(time.Now(), snapshot.Updated, overviewCacheTTL) {
 			if snapshot.Partial {
-				return snapshot.Size, scanPartial, snapshot.Filtered, nil
+				return snapshot.Size, scanPartial, nil
 			}
-			return snapshot.Size, scanComplete, snapshot.Filtered, nil
+			return snapshot.Size, scanComplete, nil
 		}
-		return 0, scanComplete, false, fmt.Errorf("snapshot expired")
+		return 0, scanComplete, fmt.Errorf("snapshot expired")
 	}
-	return 0, scanComplete, false, fmt.Errorf("snapshot not found")
+	return 0, scanComplete, fmt.Errorf("snapshot not found")
 }
 
 func storeOverviewSize(path string, size int64) error {
@@ -309,32 +301,26 @@ func storeOverviewSnapshot(path string, size int64, partial, filtered bool) erro
 		return fmt.Errorf("invalid overview size")
 	}
 	path = filepath.Clean(path)
-	overviewSnapshotMu.Lock()
-	defer overviewSnapshotMu.Unlock()
-	if err := ensureOverviewSnapshotCacheLocked(); err != nil {
-		return err
-	}
-	if overviewSnapshotCache == nil {
-		overviewSnapshotCache = make(map[string]overviewSizeSnapshot)
-	}
-	// Re-measuring a directory usually returns the size already on record, and
-	// every save re-serializes and rewrites the entire store. Skip the write
-	// while the recorded value still stands; the timestamp is only refreshed
-	// often enough to keep a live entry from aging out.
-	if existing, ok := overviewSnapshotCache[path]; ok && existing.Size == size && existing.Partial == partial &&
-		existing.Filtered == filtered &&
-		stampWithin(time.Now(), existing.Updated, overviewCacheTTL/overviewRefreshDivisor) {
-		return nil
-	}
-	overviewSnapshotCache[path] = overviewSizeSnapshot{
-		Size:          size,
-		Partial:       partial,
-		Filtered:      filtered,
-		Updated:       time.Now(),
-		SchemaVersion: cacheSchemaVersion,
-	}
-	evictOverviewSnapshotsLocked()
-	return persistOverviewSnapshotLocked()
+	return updateOverviewSnapshots(func() bool {
+		// Re-measuring a directory usually returns the size already on record, and
+		// every save re-serializes and rewrites the entire store. Skip the write
+		// while the recorded value still stands; the timestamp is only refreshed
+		// often enough to keep a live entry from aging out.
+		if existing, ok := overviewSnapshotCache[path]; ok && existing.Size == size && existing.Partial == partial &&
+			existing.Filtered == filtered &&
+			stampWithin(time.Now(), existing.Updated, overviewCacheTTL/overviewRefreshDivisor) {
+			return false
+		}
+		overviewSnapshotCache[path] = overviewSizeSnapshot{
+			Size:          size,
+			Partial:       partial,
+			Filtered:      filtered,
+			Updated:       time.Now(),
+			SchemaVersion: cacheSchemaVersion,
+		}
+		evictOverviewSnapshotsLocked()
+		return true
+	})
 }
 
 // evictOverviewSnapshotsLocked keeps the store bounded by dropping the oldest
@@ -351,7 +337,23 @@ func evictOverviewSnapshotsLocked() {
 	}
 	aged := make([]agedSnapshot, 0, len(overviewSnapshotCache))
 	for path, snapshot := range overviewSnapshotCache {
-		aged = append(aged, agedSnapshot{path: path, updated: sna
+		aged = append(aged, agedSnapshot{path: path, updated: snapshot.Updated})
+	}
+	slices.SortFunc(aged, func(a, b agedSnapshot) int { return a.updated.Compare(b.updated) })
+	for _, entry := range aged[:len(aged)-overviewCacheKeepEntries] {
+		delete(overviewSnapshotCache, entry.path)
+	}
+}
+
+// Use a separate lock file so atomic replacement of the snapshot cannot
+// change the inode that writers lock. Hold it only for the read/edit/write
+// transaction; directory scans never run while it is held.
+func updateOverviewSnapshots(update func() bool) error {
+	storePath, err := getOverviewSizeStorePath()
+	if err != nil {
+		return err
+	}
+	lock, err := os.OpenFile(storePath+".lock", os.O_CREATE|os.O_RDWR, 0
 ```
 
 ### Core Architecture Module: `cmd/analyze/cleanable.go`
@@ -2089,11 +2091,11 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2390** (2026-12-12): **[BUG] Uninstall list: `|` separator shifts one column from the 10th app**
-  *Symptoms*: ## Before submitting  Run `mo update` to install the latest stable version, then check `mo --version`. Reproduce the problem with that version. If updating itself fails, report that failure and your installed version.  - [x] I updated and reproduced the problem, or this report explains why I cannot update.  ## Describe the bug  In `mo uninstall`, the app list under `Selected N apps:` has a `|` separator. The row prefix is printed with `%d. ` and not padded to the width of the largest index, so from the 10th row on the whole row, the `|` included, sits one column further right than the rows above it.  ```text 8. App8                 1.0MB  |  Last: 1m ago 9. App9                 1.0MB  |  Last: 1m ago 10. App10                1.0MB  |  Last: 1m ago ```  The matched list from `mo uninstall <name>` uses the same unpadded prefix and shows the same shift.  ## Steps to reproduce  1. `mo uninstall` 2. Select 10 or more apps with Space, press Enter. 3. Look at the `Selected N apps:` list: rows 1 to 9 line up, rows 10 and up have the `|` one column further right.  ## Expected behavior  Something like:  ```text 8. App8                  1.0MB  |  Last: 1m ago 9. App9                  1.0MB  |  Last: 1m ago 10. App10                1.0MB  |  Last: 1m ago ```  or the order number with right align, which makes the App names aligned too:  ```text  8. App8                 1.0MB  |  Last: 1m ago  9. App9                 1.0MB  |  Last: 1m ago 10. App10                1.0MB  |  Last: 1m ago ``
+- **Issue #2417** (2026-12-13): **mo clean causes Gmail sessions to be logged out in Brave Browser**
+  *Symptoms*: ## Before submitting  - [ ] I updated and reproduced the problem, or this report explains why I cannot update.  ## Describe the bug  After running `mo clean` on macOS, I am logged out of my Gmail accounts in Brave Browser.  It appears that the cleaning process may be removing cookies or other session-related data required to maintain Google authentication.  This behavior is unexpected because routine cache cleaning should not invalidate active browser login sessions.  ## Steps to reproduce  1. Open Brave Browser. 2. Sign in to one or more Gmail accounts. 3. Verify that the Gmail sessions are active. 4. Run `mo clean` in Terminal. 5. Open Brave Browser and navigate to Gmail. 6. Observe that the Gmail accounts have been logged out and require authentication again.  ## Expected behavior  Mole should clean unnecessary browser cache and temporary files without removing authentication cookies or invalidating active login sessions.  Browser authentication data should be preserved by default unless the user explicitly chooses to remove it.  ## Debug logs  Pending collection.  ## Environment  - Operating system: macOS - Architecture: Apple Silicon (M4) - Browser: Brave Browser - Mole version: Pending verification  ## Additional context  The issue affects multiple Gmail accounts. Interestingly, my YouTube session remains active while my Gmail sessions are invalidated.  I have not yet identified which specific files or browser data are responsible for this behavior.  Could you investiga
 
-- **Issue #2359** (2026-12-10): **[Mac App Bug] doesn't see your need to update mole**
-  *Symptoms*: ### Mole Mac app version  1.24.0 (425)  ### macOS version  27.2.1  ### Mac model  Mac17,8 (Apple M5 Pro)  ### Affected area  Analyze  ### What happened?  I used updatest but i prefer mole - which I love.  However both apps listed the same apps that needed updating but Updatest listed mole and mole didn't list it.  When I clicked check for updates - there was one.  Might make sense to check yourself as part of the scan.  ### Steps to reproduce  just use it  ### Expected behavior  notifiy that it needed to be updated along with the other apps to be updated  ### Screenshots or safe logs  no need  ### Before submitting  - [x] I updated to the latest stable Mole Mac app, reopened it, and reproduced this problem (or this report explains why I cannot update). - [x] I did not include license keys, order numbers, or private data.
+- **Issue #2408** (2026-12-13): **[Mac App Bug] 占用分析里查不到 Mole 本体；空闲内存占用 300-500MB 过高**
+  *Symptoms*: ### Mole Mac app version  1.25.0 (432)  ### macOS version  27.2.1  ### Mac model  Mac14,10 (Apple M2 Pro)  ### Affected area  Analyze  ### What happened?  两个问题，均已在本机复现（macOS 27.2.1, Mac14,10 / Apple M2 Pro）：  ## 1. 占用分析查不到 Mole 自己 在 Mole 的「查询每个系统占用」列表里，看不到 Mole 本体这个进程，但在 macOS 自带的活动监视器里可以正常看到（见截图，Mole 进程实际占用 300MB+）。怀疑进程枚举时把自身过滤掉了，或者统计口径有问题，请检查一下这块的实现。  ## 2. 空闲内存占用过高（300-500MB） Mole 对我来说是一个极轻量化的清理工具。就算只是打开软件、界面停着不做任何清理操作，内存也稳定占用 300MB 以上，有时会飙到 400-500MB。因为这个面板好看，我几乎常驻运行，结果一个常驻清理工具吃掉 400MB 左右，非常离谱。  想确认一下技术栈：是不是用了 Electron、里面塞了 Chrome？一个简单的清理软件不应该有这个体量。建议： - 加入内存自清理 / 缓存回收机制，空闲时把内存压到几十 MB 级别； - 或提供设置项，让用户可以关掉不需要的自动运行模块，而不是所有东西都自己跑。  ### Steps to reproduce  1. 打开 Mole 1.25.0 (432)，不做任何清理操作，仅保持主界面打开 2. 打开 Mole 的占用分析 / 进程列表，查找列表中是否有 Mole 自身进程 —— 结果没有 3. 同时打开 macOS 活动监视器对比，可以看到 Mole 进程存在，内存占用约 300MB+ 4. 让 Mole 保持空闲运行一段时间，观察活动监视器中内存从 300MB 逐渐涨到 400-500MB  ### Expected behavior  1. 占用分析列表应如实列出包括 Mole 自身在内的所有进程，和活动监视器一致； 2. 空闲状态下内存占用应显著降低（几十 MB 级别），或提供设置项关闭后台自动运行模块 / 增加内存自清理。  ### Screenshots or safe logs  <img width="589" height="319" alt="clipboard-2026-12-13T05-59-27-303Z-9886d3bc" src="https://github.com/user-attachments/assets/f72c7b33-022c-4207-9adc-6af061f45ba8" />  ### Before submitting  - [x] I updated to the latest stable Mole Mac app, reopened it, and reproduced this problem (or this report explains why I cannot update). - [x] I did not include license keys, order numbers, or private data.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2110,264 +2112,556 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `64ca28f3` (2026-12-12)
-**Commit Message**: fix(core): log a SKIPPED row when sudo removal refuses a symlink
+### Incident Patch 1: `af03228c` (2026-12-14)
+**Commit Message**: docs(sync): mark #2418 Linux lock order and #2419 Windows Analyze guards implemented
 
-safe_sudo_remove refused a symlink with an error line only, and since 7b0e91a1 a dangling one reaches that refusal on every run, so the refusal left no operations.log row, against the operation-log contract in AGENTS.md. The refusal, its message and its status are unchanged; it now also logs SKIPPED with the fixed reason 'symlink'.
+Update tw93/Mole SYNC.md to record Linux PR #2418 (08b0dd74, lock order alignment) and Windows PR #2419 (59b609d8, CLI-SYNC-40, I-37/I-38 616189a1 for selection clearing, visible-target confirmation, failed-scan cleanup, and resize scroll clamping), keeping d84167c0 notice rendering pending on Windows.
 
-bin/touchid.sh: the two direct rm -f calls on mktemp staging files get the # SAFE: annotation the contract asks for.
+Verified with ./scripts/check.sh --no-format.
 
-Verified: the dangling-symlink case in tests/file_ops_safe_remove_symlink.bats asserts the row and fails on a copy of the previous tree; tests/manage_sudo.bats; scripts/audit_destructive_sinks.py; full scripts/test.sh (2910 tests, 0 failures). An independent diff-only review found no second writer of that row.
-
-Rollback: git revert of this commit; it adds one log call and two comments and changes no removal decision.
-
-**File**: `bin/touchid.sh` (modified, +2/-2)
+**File**: `SYNC.md` (modified, +3/-3)
 ```diff
-@@ -33,7 +33,7 @@ readonly PAM_TID_LINE="auth       sufficient     pam_tid.so"
- 
- secure_install_pam() {
-     local src="$1" dst="$2"
--    sudo install -m 444 -o root -g wheel "$src" "$dst" && rm -f "$src"
-+    sudo install -m 444 -o root -g wheel "$src" "$dst" && rm -f "$src" # SAFE: mktemp staging file the caller created
- }
- 
- # Strip pam_tid.so into an existing mktemp staging file; grep exits 1 when no
-@@ -179,7 +179,7 @@ enable_touchid() {
-             if $staged && secure_install_pam "$temp_file" "$PAM_SUDO_LOCAL_FILE"; then
-                 write_success=true
-             else
--                rm -f "$temp_file"
-+                rm -f "$temp_file" # SAFE: mktemp staging file created above
-             fi
-         fi
- 
-```
-
-**File**: `lib/core/file_ops.sh` (modified, +1/-0)
-```diff
-@@ -2288,6 +2288,7 @@ safe_sudo_remove() {
- 
-     if [[ -L "$path" ]]; then
-         log_error "Refusing to sudo remove symlink: $path"
-+        log_operation "${MOLE_CURRENT_COMMAND:-clean}" "SKIPPED" "$path" "symlink"
-         return 1
-     fi
- 
-```
-
-**File**: `tests/file_ops_safe_remove_symlink.bats` (modified, +2/-0)
-```diff
-@@ -230,11 +230,13 @@ EOF
-     run /bin/bash --noprofile --norc <<EOF
- $(prelude)
- sudo() { return 0; }
-+log_operation() { echo "OPLOG:\$2:\$4"; }
- safe_sudo_remove "$link" 2>&1
- EOF
- 
-     [ "$status" -eq 1 ] || { echo "expected status 1, got $status: $output"; return 1; }
-     [[ "$output" == *"Refusing to sudo remove symlink"* ]] || { echo "$output"; return 1; }
-+    [[ "$output" == *"OPLOG:SKIPPED:symlink"* ]] || { echo "no SKIPPED row: $output"; return 1; }
-     [[ -L "$link" ]] || { echo "dangling symlink was deleted"; return 1; }
- }
- 
+@@ -294,7 +294,7 @@ Source: `git log V1.76.0..f7588c89` on `main`, read against `origin/linux` at `6
+ | Rows logged after a run's end marker count in that run (`7f2e0a83`, I-182) and an aborted or signaled `mo clean` writes its end marker (`5ff46085`) | Not applicable (Mole CLI (Linux): `lib/core/log.sh` writes no session markers and `bin/history.sh` groups rows by command and run id only; Mole CLI (Windows): `Write-MoleOperation` writes only a start marker and `Read-MoleHistory` groups by command and run id, so a late row joins its run either way) | `mo history adds rows logged after a run's end marker to that run` in `tests/history.bats`, `clean writes session end marker on early abort and signal without duplicating normal exit` in `tests/clean_summary_cancel.bats`. No next check. |
+ | `mo analyze` sizes a loose file in the 90-day Old Downloads row by allocated blocks, so a sparse file no longer counts at its logical length (`7cf82968`) | Implemented in Mole CLI (Linux) source (`e1a0f9fc`, released in V0.10.0-linux); Implemented already (Mole CLI (Windows): `measureOldDownloads` in `cmd/analyze/overview.go` counts loose files through `limiter.countFile`, which returns `diskSize`) | `TestMeasureOldDownloadsCountsAllocatedBytesOfSparseFiles`; Linux `TestOldDownloadsOverviewCountsAllocatedBytesOfSparseFiles`. No next check. |
+ | `mo analyze --json` `total_files` counts the files inside folded directories (`8394de6c`) | Implemented in Mole CLI (Linux) source (`fd0c19e2`, released in V0.10.0-linux: `du` keeps the allocated bytes and the same folded subtree counts the eligible names; extended in `34f0b3e3`, PR `#2411`, falling back to a stat walk and `foldedChildDirs` estimates when folded `du` fails or returns zero); Implemented in Mole CLI (Windows) source (`41a0376c`, PR `#2416`, `I-36` `5633e124`: `walkDirSizeWithDedup` returns the subtree file count via `scanFoldedDir` for `scanResult.TotalFiles`) | `TestPerformScanForJSONCountsFilesInsideFoldedDirectories` on `main` and `windows` (`5/5` PR CI + `Check` `49163520537` green); Linux `TestFoldedDirectoryFileCountKeepsDUSize` and fallback test `cmd/analyze/folded_fallback_test.go` (`3/3` PR CI green). No next check. |
+-| `mo analyze` clears a multi-selection on going back and on leaving a view, and Delete acts only on visible rows (`7bb20848`); a failed scan leaves no row of another listing actionable (`55aa7776`); a refused or partial Trash move and a log warning wrap in directory views (`d84167c0`) | Mole CLI (macOS): released in V1.77.0. Implemented in Mole CLI (Linux) source, released in V0.10.0-linux: `7bb20848` as `2a6da462` (PR #2365), `55aa7776` as `baff4dfb`, `d84167c0` as `899e88ef`. Pending (Mole CLI (Windows): `cmd/analyze/update.go` still collects deletions with `for path := range m.multiSelected`, `goBack` keeps the selection, and a scan failure only sets `m.status` to `Scan failed`, the pre-fix shape) | `TestGoBackClearsSelectionAndPreventsSilentChildDelete`, `TestDeleteConfirmPrunesStaleSelectionAndRequiresVisibleTarget` (`cmd/analyze/selection_navigation_test.go`, Linux PR #2365 3/3 CI green), `TestEnterUncachedDirClearsParentRowsAndScanFailureCannotDeleteParent`, `TestDeleteFailurePartialAndAuditWarningRenderInViews`; Linux `TestFailedDirectoryScanDropsStaleRows`, `TestFailedRescanInvalidatesListing` and `TestDeleteFailurePartialAndAuditWarningRenderInViews`. Next check: port all three to Windows. |
++| `mo analyze` clears a multi-selection on going back and on leaving a view, and Delete acts only on visible rows (`7bb20848`); a failed scan leaves no row of another listing actionable (`55aa7776`); a refused or partial Trash move and a log warning wrap in directory views (`d84167c0`) | Mole CLI (macOS): released in V1.77.0. Implemented in Mole CLI (Linux) source, released in V0.10.0-linux: `7bb20848` as `2a6da462` (PR #2365), `55aa7776` as `baff4dfb`, `d84167c0` as `899e88ef`. Partially implemented in Mole CLI (Windows) source (`59b609d8`, PR `#2419`, `CLI-SYNC-40`, `I-37`/`I-38` `616189a1` covers `7bb20848` selection clearing + visible-row confirmation and `55aa7776` failed-scan listing clearing); Pending on Windows: wrapped partial Recycle Bin results and log warnings in directory views (`d84167c0`) | `TestGoBackClearsSelectionAndPreventsSilentChildDelete`, `TestDeleteConfirmPrunesStaleSelectionAndRequiresVisibleTarget`, `TestEnterUncachedDirClearsParentRowsAndScanFailureCannotDeleteParent`, `TestDeleteFailurePartialAndAuditWarningRenderInViews`; Linux PR #2365 (`TestFailedDirectoryScanDropsStaleRows`, `TestFailedRescanInvalidatesListing`, `TestDeleteFailurePartialAndAuditWarningRenderInViews`); Windows PR #2419 (`TestBackDropsChildSelectionBeforeDelete`, `TestTopFilesRoundTripClearsBothSelections`, `TestDeleteRequiresCurrentRows`, `TestConfirmRequiresSameVisibleSelection`, `TestFailedScanDropsPreviousListing`, 5/5 PR CI). Next check: evaluate `d84167c0` wrapped Recycle Bin failure/audit notice rendering for Windows. |
+ | A full browse of Hom
 ```
 
 ---
 
-### Incident Patch 2: `30d10f8e` (2026-12-12)
-**Commit Message**: fix(analyze): keep rows on Back when only the directory mtime moved
+### Incident Patch 2: `e458cb0b` (2026-12-12)
+**Commit Message**: fix(analyze): preserve overview snapshots across processes (#2398)
 
-d6bb624b made goBack drop the saved listing whenever the directory version changed, so an mtime-only change (any direct child created or removed while browsing a child) came back as an empty list with the selection at 0 and a status that claimed cached data was loaded. Only a replaced or unreadable directory now comes back empty; the same directory keeps its rows, selection and offsets while the fresh scan runs, as go-tuis.md already required.
+Guard overview snapshot read/modify/write transactions with a separate lock file in cmd/analyze/cache.go and reuse cached snapshots while the underlying file identity stays unchanged, adding TestOverviewSnapshotAcrossProcesses and SYNC/incident coverage. Verified with go test -race, ./scripts/check.sh --no-format, and 12/12 PR CI.
 
-readDirectoryVersion also reported 'directory identity unavailable' for a regular file, replacing V1.76.0's 'open <path>: not a directory'. It now returns that same error.
-
-Verified: TestGoBackKeepsRowsWhenOnlySameDirectoryMtimeChanged fails on the old condition through a go test overlay (rows=0 selected=0) and passes now; TestReadDirectoryVersionNamesAFileAsNotADirectory; go test ./cmd/... and -race; a built binary prints the V1.76.0 text for /etc/hosts.
-
-**File**: `cmd/analyze/cache.go` (modified, +5/-1)
+**File**: `SYNC.md` (modified, +6/-0)
 ```diff
-@@ -717,8 +717,12 @@ func readDirectoryVersion(path string) (directoryVersion, error) {
- 	if err != nil {
- 		return directoryVersion{}, err
- 	}
-+	if !info.IsDir() {
-+		// The same error the listing itself reports, so a file path is named as the cause.
-+		return directoryVersion{}, &os.PathError{Op: "open", Path: path, Err: syscall.ENOTDIR}
-+	}
- 	stat, ok := info.Sys().(*syscall.Stat_t)
--	if !ok || !info.IsDir() || stat.Ino == 0 {
-+	if !ok || stat.Ino == 0 {
- 		return directoryVersion{}, fmt.Errorf("directory identity unavailable")
- 	}
- 	return directoryVersion{directoryIdentity: directoryIdentity{Device: uint64(stat.Dev), Inode: uint64(stat.Ino)}, ModTime: info.ModTime()}, nil
+@@ -311,3 +311,9 @@ Source: `git log f7588c89..afafcd2b` on `main`, read against `origin/linux` at `
+ | Old Downloads counts two visible names for one aged hardlinked file once ([I-213](docs/incidents.md#incidents), `232163fe`) | Implemented in Mole CLI (Linux) source (`db42a495`, released in V0.10.0-linux); Pending (Mole CLI (Windows): `measureOldDownloads` counts through `limiter.countFile`, which skips a repeated NTFS file ID, so it likely holds already) | `TestOldDownloadsCountsHardlinksOnce` on `main` and `linux`. Next check: a hardlinked pair in Downloads on NTFS before marking Implemented. |
+ | `deletions.log` rotates at 5 MB like `operations.log`, `mo history` reads `deletions.log.old`, audit logs stay `0600`, and a symlinked audit log is refused (`3adae42c`, PR `#2305`) | Pending (Mole CLI (Linux): no `deletions.log`, and `lib/core/log.sh` appends to `operations.log` without a mode or symlink check); Pending (Mole CLI (Windows): no `deletions.log`; `Write-MoleOperation` in `lib/core/log.ps1` writes without a reparse-point check) | `rotate_log_once rotates deletions.log over 5MB without eagerly creating it`, `audit log writers refuse symlinked deletions.log and operations.log`, `mo history keeps deletions the log rotation moved to deletions.log.old`. Next check: on each sibling, whether its operations log can be a symlink planted by another account; the rotation half is Not applicable where no deletions log exists. |
+ | `mo analyze` Back to a directory whose mtime alone moved keeps its rows and selection while it rescans, and a file path is named as not a directory (`30d10f8e`) | Implemented in Mole CLI (Linux) source (`c4983c6a`, released in V0.10.0-linux); Not applicable (Mole CLI (Windows): its in-session history is keyed by path with no directory version, so Back never drops rows) | `TestGoBackKeepsRowsWhenOnlySameDirectoryMtimeChanged` and `TestReadDirectoryVersionNamesAFileAsNotADirectory` on `main` and `linux`. |
++
++## 2026-12-12 Analyze overview snapshot publication
++
++| Contract | Destinations | Evidence and next check |
++| --- | --- | --- |
++| Independent Analyze processes update and invalidate overview measurements without republishing an older copy of the shared snapshot | Implemented in Mole CLI (macOS) source in `cmd/analyze/cache.go`. Pending in Mole CLI (Linux): `cmd/analyze/cache.go` still memoizes and rewrites the whole `overview_sizes.json` per process. Mole CLI (Windows) has no equivalent shared overview JSON store. | `TestOverviewSnapshotAcrossProcesses` warms two readers, then checks interleaved updates and invalidation from a third process and the existing readers. Next check for Linux: run the same process-level regression against its own cache implementation. |
 ```
 
-**File**: `cmd/analyze/cache_identity_test.go` (modified, +50/-0)
+**File**: `cmd/analyze/analyze_test.go` (modified, +26/-11)
 ```diff
-@@ -1,8 +1,11 @@
- package main
- 
- import (
-+	"errors"
- 	"os"
- 	"path/filepath"
-+	"strings"
-+	"syscall"
- 	"testing"
- 	"time"
- )
-@@ -94,3 +97,50 @@ func TestDirectoryCacheRejectsReplacement(t *testing.T) {
- 		})
- 	}
+@@ -31,7 +31,7 @@ const liveScanCancellationBudget = 250 * time.Millisecond
+ func resetOverviewSnapshotForTest() {
+ 	overviewSnapshotMu.Lock()
+ 	overviewSnapshotCache = nil
+-	overviewSnapshotLoaded = false
++	overviewSnapshotFile = nil
+ 	overviewSnapshotMu.Unlock()
  }
-+
-+func TestGoBackKeepsRowsWhenOnlySameDirectoryMtimeChanged(t *testing.T) {
-+	home := scanHome(t)
-+	t.Setenv("HOME", home)
-+	t.Setenv("XDG_CACHE_HOME", filepath.Join(home, "cache"))
-+	root := filepath.Join(home, "root")
-+	if err := os.MkdirAll(filepath.Join(root, "child"), 0700); err != nil {
+ 
+@@ -1287,15 +1287,16 @@ func TestStoreOverviewSizeSkipsWriteWhenValueUnchanged(t *testing.T) {
+ 	if err != nil {
+ 		t.Fatalf("getOverviewSizeStorePath: %v", err)
+ 	}
+-	if err := os.Remove(storePath); err != nil {
+-		t.Fatalf("remove store: %v", err)
++	before, err := os.Stat(storePath)
++	if err != nil {
++		t.Fatal(err)
+ 	}
+-
+ 	if err := storeOverviewSize(target, 4096); err != nil {
+ 		t.Fatalf("storeOverviewSize(repeat): %v", err)
+ 	}
+-	if _, err := os.Stat(storePath); !os.IsNotExist(err) {
+-		t.Fatalf("expected repeat save of an unchanged size to skip the write, stat err: %v", err)
++	after, err := os.Stat(storePath)
++	if err != nil || !os.SameFile(before, after) {
++		t.Fatalf("unchanged save replaced the stored snapshot, stat err: %v", err)
+ 	}
+ 
+ 	if err := storeOverviewSize(target, 8192); err != nil {
+@@ -1356,7 +1357,6 @@ func TestEvictOverviewSnapshotsKeepsNewest(t *testing.T) {
+ 	base := time.Now().Add(-time.Duration(overviewCacheMaxEntries+1) * time.Minute)
+ 	overviewSnapshotMu.Lock()
+ 	overviewSnapshotCache = make(map[string]overviewSizeSnapshot, overviewCacheMaxEntries+1)
+-	overviewSnapshotLoaded = true
+ 	for i := range overviewCacheMaxEntries + 1 {
+ 		overviewSnapshotCache[fmt.Sprintf("/dir-%04d", i)] = overviewSizeSnapshot{
+ 			Size:          int64(i + 1),
+@@ -1405,17 +1405,29 @@ func TestInvalidateCacheTreeDropsChildSnapshotsInOneSave(t *testing.T) {
+ 		}
+ 	}
+ 
++	unrelated := filepath.Join(home, "unrelated")
++	if err := storeOverviewSize(unrelated, 2048); err != nil {
 +		t.Fatal(err)
 +	}
-+	version, err := readDirectoryVersion(root)
+ 	storePath, err := getOverviewSizeStorePath()
+ 	if err != nil {
+ 		t.Fatalf("getOverviewSizeStorePath: %v", err)
+ 	}
+-	if err := os.Remove(storePath); err != nil {
+-		t.Fatalf("remove store: %v", err)
++	before, err := os.Stat(storePath)
 +	if err != nil {
 +		t.Fatal(err)
 +	}
-+	rows := []dirEntry{
-+		{Name: "a", Path: filepath.Join(root, "a"), Size: 3},
-+		{Name: "b", Path: filepath.Join(root, "b"), Size: 2},
-+		{Name: "child", Path: filepath.Join(root, "child"), IsDir: true, Size: 1},
++	invalidateCacheTree(parent)
++	after, err := os.Stat(storePath)
++	if err != nil || os.SameFile(before, after) {
++		t.Fatalf("the invalidation did not replace the store: %v", err)
+ 	}
+-
+ 	invalidateCacheTree(parent)
++	repeated, err := os.Stat(storePath)
++	if err != nil || !os.SameFile(after, repeated) {
++		t.Fatalf("repeating the invalidation rewrote the store: %v", err)
 +	}
-+	m := newModel(root, false)
-+	m.path = filepath.Join(root, "child")
-+	m.history = []historyEntry{{directory: version, Path: root, Entries: rows, TotalSize: 6, TotalFiles: 2, Selected: 2, State: scanComplete}}
+ 
+-	// Exactly one save recreated the file, and it holds none of the tree.
+ 	data, err := os.ReadFile(storePath)
+ 	if err != nil {
+ 		t.Fatalf("expected the invalidation to persist once: %v", err)
+@@ -1424,6 +1436,9 @@ func TestInvalidateCacheTreeDropsChildSnapshotsInOneSave(t *testing.T) {
+ 	if err := json.Unmarshal(data, &persisted); err != nil {
+ 		t.Fatalf("unmarshal store: %v", err)
+ 	}
++	if persisted[unrelated].Size != 2048 {
++		t.Fatalf("unrelated snapshot was dropped: %+v", persisted)
++	}
+ 	for _, dir := range []string{parent, childA, childB} {
+ 		if _, ok := persisted[dir]; ok {
+ 			t.Fatalf("expected %s snapshot to be dropped", dir)
+```
+
+**File**: `cmd/analyze/cache.go` (modified, +95/-69)
+```diff
+@@ -21,6 +21,7 @@ import (
+ 	"time"
+ 
+ 	"github.com/cespare/xxhash/v2"
++	"golang.org/x/sys/unix"
+ )
+ 
+ // cacheSchemaVersion is bumped whenever directory-size semantics change so
+@@ -54,9 +55,9 @@ type overviewSizeSnapshot struct {
+ }
+ 
+ var (
+-	overviewSnapshotMu     sync.Mutex
+-	overviewSnapshotCache  map[string]overviewSizeSnapshot
+-	overviewSnapshotLoaded bool
++	overviewSnapshotMu    sync.Mutex
++	overviewSnapshotCache map[string]overviewSizeSnapshot
++	overviewSnapshotFile  os.FileInfo
+ )
+ 
+ func snapshotFromModel(m model) historyEntry {
+@@ -107,34 +108,48 @@ func historyEntryFromScanResult(path string, result scanResult, previous history
+ }
+ 
+ func ensureOverviewSnapshotCacheLocked() error {
+-	if overviewSnapshotLoaded {
+-		return nil
+-	}
+ 	storePath, err := getOverviewSizeStorePath()
+ 	if err != nil {
+ 		return err
+ 	}
+-	data, err := os.ReadFile(storePath)
++	return refreshOverviewSnapshotCacheLocked(storePath)
++}
 +
-+	stamp := version.ModTime.Add(time.Minute)
-+	if err := os.Chtimes(root, stamp, stamp); err != nil {
++// Atomic replacement gives each published file a new identity. Reuse the
++// decoded map until another writer updates the file.
++func refreshOverviewSnapshotCacheLocked(storePath string) error {
++	info, err := os.Stat(storePath)
++	if errors.Is(err, os.ErrNotExist) {
++		overviewSnapshotCache = make(map[string]overviewSizeSnapshot)
++		overviewSnapshotFile = nil
++		return nil
++	}
+ 	if err != nil {
+-		if os.IsNotExist(err) {
+-			overviewSnapshotCache = make(map[string]overviewSizeSnapshot)
+-			overviewSnapshotLoaded = true
+-			return nil
+-		}
+ 		return err
+ 	}
+-	if len(data) == 0 {
+-		overviewSnapshotCache = make(map[string]overviewSizeSnapshot)
+-		overviewSnapshotLoaded = true
++	if old := overviewSnapshotFile; old != nil && os.SameFile(old, info) &&
++		old.ModTime().Equal(info.ModTime()) && old.Size() == info.Size() {
+ 		return nil
+ 	}
++
++	file, err := os.Open(storePath)
++	if err != nil {
++		return err
++	}
++	defer file.Close() //nolint:errcheck
++	info, err = file.Stat()
++	if err != nil {
++		return err
++	}
++	data, err := io.ReadAll(file)
++	if err != nil {
++		return err
++	}
+ 	var snapshots map[string]overviewSizeSnapshot
+ 	if err := json.Unmarshal(data, &snapshots); err != nil || snapshots == nil {
+-		backupPath := storePath + ".corrupt"
+-		_ = os.Rename(storePath, backupPath)
+-		overviewSnapshotCache = make(map[string]overviewSizeSnapshot)
+-		overviewSnapshotLoaded = true
+-		return nil
++		// A cache miss is safe. Readers never rename the file, since a writer
++		// may have already replaced the bad data with a valid snapshot.
++		snapshots = make(map[string]overviewSizeSnapshot)
+ 	}
+ 	// Drop what the loader would refuse anyway. Snapshots were only ever added,
+ 	// so without this every directory ever browsed stayed in the file forever,
+@@ -146,7 +161,7 @@ func ensureOverviewSnapshotCacheLocked() error {
+ 		}
+ 	}
+ 	overviewSnapshotCache = snapshots
+-	overviewSnapshotLoaded = true
++	overviewSnapshotFile = info
+ 	return nil
+ }
+ 
+@@ -240,32 +255,26 @@ func storeOverviewSnapshot(path string, size int64, partial, filtered bool) erro
+ 		return fmt.Errorf("invalid overview size")
+ 	}
+ 	path = filepath.Clean(path)
+-	overviewSnapshotMu.Lock()
+-	defer overviewSnapshotMu.Unlock()
+-	if err := ensureOverviewSnapshotCacheLocked(); err != nil {
+-		return err
+-	}
+-	if overviewSnapshotCache == nil {
+-		overviewSnapshotCache = make(map[string]overviewSizeSnapshot)
+-	}
+-	// Re-measuring a directory usually returns the size already on record, and
+-	// every save re-serializes and rewrites the entire store. Skip the write
+-	// while the recorded value still stands; the timestamp is only refreshed
+-	// often enough to keep a live entry from aging out.
+-	if existing, ok := overviewSnapshotCache[path]; ok && existing.Size == size && existing.Partial == partial &&
+-		existing.Filtered == filtered &&
+-		stampWithin(time.Now(), existing.Updated, overviewCacheTTL/overviewRefreshDivisor) {
+-		return nil
+-	}
+-	overviewSnapshotCache[path] = overviewSizeSnapshot{
+-		Size:          size,
+-		Partial:       partial,
+-		Filtered:      filtered,
+-		Updated:       time.Now(),
+-		SchemaVersion: cacheSchemaVersion,
+-	}
+-	evictOverviewSnapshotsLocked()
+-	return persistOverviewSnapshotLocked()
++	return updateOverviewSnapshots(func() bool {
++		// Re-measuring a directory usually returns the size already on record, and
++		// every save re-serializes and rewrites the entire store. Skip the write
++		// while the recorded value still stands; the timestamp is only refreshed
++		// often enough to keep a live entry from aging out.
++		if existing, ok := overviewSnapshotCache[path]; ok && existing.Size == size && existing.Partial == partial &&
++			existing.Filtered == filtered &&
++			stampWithin(time.Now(), existing.Updated, overviewCacheTTL/overviewRefreshDivisor) {
++			return false
++		}
++		overviewSnapshotCache[path] = overviewSizeSnapshot{
++			Size:          size,
++			Partial:       partial,
++			Filtered:      filtered,
++			Updated:       time.Now(),
++			SchemaVersion: cacheSchemaVersion,
++		}
++		evictOverviewSnapshotsLocked()
++		return true
++
+```
+
+**File**: `cmd/analyze/overview_cache_process_test.go` (added, +117/-0)
+```diff
+@@ -0,0 +1,117 @@
++//go:build darwin
++
++package main
++
++import (
++	"bufio"
++	"context"
++	"fmt"
++	"os"
++	"os/exec"
++	"path/filepath"
++	"testing"
++	"time"
++)
++
++// Warm two process-local views before either saves, then verify the readers'
++// changes and invalidations against the same on-disk snapshot.
++func TestOverviewSnapshotAcrossProcesses(t *testing.T) {
++	home := t.TempDir()
++	t.Setenv("HOME", home)
++	resetOverviewSnapshotForTest()
++	t.Cleanup(resetOverviewSnapshotForTest)
++	first, second := filepath.Join(home, "first"), filepath.Join(home, "second")
++	if err := storeOverviewSize(first, 100); err != nil {
 +		t.Fatal(err)
 +	}
-+	next, cmd := m.goBack()
-+	returned := next.(model)
-+	defer returned.cancelLiveScan()
-+	if len(returned.entries) != len(rows) || returned.selected != 2 {
-+		t.Fatalf("mtime-only change dropped the listing: rows=%d selected=%d", len(returned.entries), returned.selected)
++	a := startOverviewCacheProcess(t, first, second)
++	b := startOverviewCacheProcess(t, first, second)
++	a("read", "100 0")
++	b("read", "100 0")
++	a("refresh", "ok")
++	b("store", "ok")
++	c := startOverviewCacheProcess(t, first, second)
++	c("read", "200 300")
++	a("read", "200 300")
++	b("read", "200 300")
++	a("invalidate", "ok")
++	b("refresh-second", "ok")
++	a("read", "0 400")
++	b("read", "0 400")
++	c("read", "0 400")
++}
++
++func startOverviewCacheProcess(t *testing.T, first, second string) func(string, string) {
++	t.Helper()
++	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
++	t.Cleanup(cancel)
++	cmd := exec.CommandContext(ctx, os.Args[0], "-test.run=^TestOverviewCacheChildProcess$")
++	cmd.Env = append(os.Environ(), "MOLE_OVERVIEW_TEST_FIRST="+first, "MOLE_OVERVIEW_TEST_SECOND="+second)
++	cmd.Stderr = os.Stderr
++	input, err := cmd.StdinPipe()
++	if err != nil {
++		t.Fatal(err)
 +	}
-+	if cmd == nil || !returned.scanning {
-+		t.Fatal("mtime-only change did not schedule a fresh scan")
++	output, err := cmd.StdoutPipe()
++	if err != nil {
++		t.Fatal(err)
++	}
++	if err := cmd.Start(); err != nil {
++		t.Fatal(err)
++	}
++	t.Cleanup(func() {
++		_ = input.Close()
++		if err := cmd.Wait(); err != nil {
++			t.Errorf("overview fixture child: %v", err)
++		}
++	})
++	scanner := bufio.NewScanner(output)
++	return func(command, expected string) {
++		t.Helper()
++		if _, err := fmt.Fprintln(input, command); err != nil {
++			t.Fatal(err)
++		}
++		if !scanner.Scan() {
++			t.Fatalf("%s: no reply (%v)", command, scanner.Err())
++		}
++		if got := scanner.Text(); got != expected {
++			t.Fatalf("%s: got %q, want %q", command, got, expected)
++		}
 +	}
 +}
 +
-+func TestReadDirectoryVersionNamesAFileAsNotADirectory(t *testing.T) {
-+	file := filepath.Join(t.TempDir(), "notes.txt")
-+	if err := os.WriteFile(file, []byte("x"), 0600); err != nil {
-+		t.Fatal(err)
++func TestOverviewCacheChildProcess(t *testing.T) {
++	first := os.Getenv("MOLE_OVERVIEW_TEST_FIRST")
++	if first == "" {
++		return
 +	}
-+	_, err := readDirectoryVersion(file)
-+	if !errors.Is(err, syscall.ENOTDIR) || !strings.Contains(err.Error(), file) {
-+		t.Fatalf("file path error = %v, want not a directory naming %s", err, file)
++	second := os.Getenv("MOLE_OVERVIEW_TEST_SECOND")
++	scanner := bufio.NewScanner(os.Stdin)
++	for scanner.Scan() {
++		var err error
++		switch scanner.Text() {
++		case "read":
++			a, _ := loadStoredOverviewSize(first)
++			b, _ := loadStoredOverviewSize(second)
++			fmt.Println(a, b)
++			continue
++		case "refresh":
++			err = storeOverviewSize(first, 200)
++		case "store":
++			err = storeOverviewSize(second, 300)
++		case "invalidate":
++			removeOverviewSnapshots(first)
++		case "refresh-second":
++			err = storeOverviewSize(second, 400)
++		default:
++			t.Fatalf("unknown fixture command %q", scanner.Text())
++		}
++		if err != nil {
++			t.Fatal(err)
++		}
++		fmt.Println("ok")
++	}
++	if err := scanner.Err(); err != nil {
++		t.Fatal(err)
 +	}
 +}
 ```
 
-**File**: `cmd/analyze/update.go` (modified, +12/-3)
+**File**: `docs/incidents.md` (modified, +1/-0)
 ```diff
-@@ -1370,9 +1370,18 @@ func (m model) goBack() (tea.Model, tea.Cmd) {
- 	}
- 
- 	last := m.history[len(m.history)-1]
--	if !last.IsOverview && last.directory.changed(last.Path) {
--		delete(m.cache, last.Path)
--		last = historyEntry{Path: last.Path, NeedsRefresh: true, State: scanUnavailable}
-+	if !last.IsOverview && last.directory.Inode != 0 {
-+		// A replaced directory supplies no rows; the same directory with a newer
-+		// mtime keeps its rows and selection on screen while a fresh scan runs.
-+		current, err := readDirectoryVersion(last.Path)
-+		switch {
-+		case err != nil || !last.directory.sameDirectory(current):
-+			delete(m.cache, last.Path)
-+			last = historyEntry{Path: last.Path, NeedsRefresh: true, State: scanUnavailable}
-+		case !last.directory.matches(current):
-+			delete(m.cache, last.Path)
-+			last.NeedsRefresh = true
-+		}
- 	}
- 	m.history = m.history[:len(m.history)-1]
- 	m.path = last.Path
+@@ -266,3 +266,4 @@ when it was confirmed by reading the history, otherwise `unknown`.
+ | I-229 | 2026-12-12 | Shell completion and `mo uninstall` kept scanning options past a literal `--`, and the interactive dispatch status check did too, so an operand after the separator could be read as a flag; the I-209 fix covered only the router | unknown | 32e50eba | review | `bash analyze completion suggests literal paths after the terminator`, `uninstall passes option-shaped names after the terminator to the matcher` |
+ | I-230 | 2026-12-12 | `mo analyze` disk and navigation caches matched a directory by path and mtime only, so a directory replaced at the same path could reuse the old listing or progress estimate | unknown | d6bb624b | review | `TestDirectoryCacheRejectsReplacement` |
+ | I-233 | 2026-12-12 | When an interface skipped a successful counter poll, Status used its older byte count but the most recent global interval. A steady 1 MiB/s appeared as 2 MiB/s when the interface returned. | unknown | f651fa5d | unit | `TestNetworkRatesUseEachInterfacesLastSample` |
++| I-234 | 2026-12-12 | Two Analyze processes could each load the same overview snapshot, then publish separate changes. The second write could restore the first process's old size or lose its new entry. | unknown | cc3dc835 | unit | `TestOverviewSnapshotAcrossProcesses` |
 ```
 
 ---
 
-### Incident Patch 3: `8a3de38e` (2026-12-12)
-**Commit Message**: docs: record I-216..I-230, correct Linux sync rows and codify two repeated fixes
+### Incident Patch 3: `0f73b626` (2026-12-13)
+**Commit Message**: fix(analyze): acquire overview file lock before mutex in updateOverviewSnapshots (#2406)
 
-Fifteen fixes since V1.76.0 repaired defects that release shipped and had no incident row. Three SYNC rows still read Pending for work that landed on linux, and five shared-contract changes had no owner row. The rules gain the two classes this window fixed twice: every argument scanner stops at --, and a filtered overview measurement is never replaced by an unfiltered browse.
+Acquire the cross-process overview_sizes.json flock before locking overviewSnapshotMu so concurrent readers of the last completed snapshot do not stall behind another process holding the file lock.
 
-Verified: scripts/audit_incidents.py (rows=230), scripts/release_ledger_check.py and scripts/check_guidance_budget.py exit 0.
+Verified locally with go test -race -count=1 ./cmd/... and ./scripts/check.sh --no-format, plus 12/12 PR CI passing.
 
-**File**: `.claude/rules/go-tuis.md` (modified, +1/-1)
+**File**: `cmd/analyze/cache.go` (modified, +4/-2)
 ```diff
-@@ -16,7 +16,7 @@ paths:
- - `cmd/analyze/cache.go` owns analyze cache schema, expiry, load/save, invalidation, and cacheability decisions. Computation changes must invalidate stale persisted data in the same change. TUI cache writers register a `scanPublication` before dispatch. Cancel affected live, overview, and background publications before delete or refresh invalidation, and validate overview message identity before clearing its active request. Keep registry mutations on the model event loop; prefetch workers receive a separate immutable jobs map. Preserve unaffected paths. Run `go test ./cmd/analyze`.
- - Analyzers before 1.48.0 wrote one flat `<hash>.cache` per directory into `~/.cache/mole` with no cap (1.88M files and 7.82GB on one Mac; on 2026-10-26 a user's copy froze Mole Mac's Analyze and `ls`). Two entry points sweep them with one predicate, top-level regular `*.cache` files plus `overview_sizes.json`, never the shell's state files or subdirectories: `sweepLegacyAnalyzerCache` on analyzer start and `start_legacy_analyzer_cache_sweep` in `mo clean` (background, skipped in dry runs and for a symlinked root), because users who stop running `mo analyze` never reach the first. Keep the two predicates identical. Locked by the `legacy analyzer cache` cases in `tests/clean_app_caches.bats`.
- - Reserve each directory scan identity and cancellation handle on the model before dispatch, including cache hits, fresh scans and cache-bypassing refreshes. Reject a superseded or canceled start/result even for the same path; canceling before dispatch must prevent enumeration. `TestLiveScanRejectsOlderSamePathStart`, `TestLiveScanRejectsStartAfterCancel`, `TestLiveScanRejectsDelayedStartedRequest`, `TestLiveScanVariantsRejectSupersededStart` and `TestCachedScanRejectsSupersededResult` pin these boundaries; `TestLiveScanCurrentRequestCompletes` keeps the valid path working.
--- Directory listing cache hits require the same device and inode and an exact directory mtime match, including changes within a minute of scanning. Stale data from the same directory may render only while a fresh scan is scheduled. Replaced directories must not supply a cached listing or a progress estimate. Cache tests must include recent mutations, not only old timestamps that bypass a grace interval. Locked by `TestLoadCacheRefusesRecentEntryAfterDirectoryChanges` and `TestScanPathConcurrentRescansChangedChildCache`.
-+- Directory listing cache hits require the same device and inode and an exact directory mtime match, including changes within a minute of scanning. Stale data from the same directory may render only while a fresh scan is scheduled. Replaced directories must not supply a cached listing or a progress estimate. Cache tests must include recent mutations, not only old timestamps that bypass a grace interval. Locked by `TestLoadCacheRefusesRecentEntryAfterDirectoryChanges` and `TestScanPathConcurrentRescansChangedChildCache`; Back to a directory whose mtime alone moved keeps its rows and selection while the fresh scan runs, and only a replaced one comes back empty (`TestGoBackKeepsRowsWhenOnlySameDirectoryMtimeChanged`, `TestDirectoryCacheRejectsReplacement`). An overview row measured with a filter is never overwritten by an unfiltered browse of the same path (fixed in cca0bc21 and 861230e8; `TestFilteredInsightOverviewSizeSurvivesFullBrowse`).
- - Keep every direct child browsable after a live scan and an in-memory revisit. Recursive summaries and disk snapshots stay bounded, but shortened listings must refresh before browsing; changing persisted completeness requires cache invalidation. Preserve the selected path and its viewport when rows reorder. `directory_browsing_test.go` covers full listings, warmed summaries and multi-digit row widths.
- - Apply live child accounting immediately through a scan-local path index, then sort and rebuild filtered rows on the existing display tick. Invalidate that index after sorting, row removal, cancellation and completion; never coalesce away a completion or cache result. `TestLiveUpdatesSortOnceAtTick`, `TestLiveUpdateTickKeepsFilteredSelection` and `BenchmarkLiveChildUpdates` cover event bursts and selection across the tick.
- - `cmd/analyze/scanner.go` owns disk traversal, Spotlight integration, cancellation, and all scan concurrency budgets. Treat its semaphores as independent resource limits and measure before changing them. Top-level and nested folded directories use the native `getattrlistbulk` walker (`measureFoldedDirWithLimiter`), gated by `duSem` and sharing `fastSem` and `limiter.seen` (hardlink and APFS clone dedup) without shelling out to `du`; keep `duSem` separate from traversal, entry-info, and overview budgets. Overview dispatch subtracts already-active publications from its budget, and both direct and history returns restart loading ticks while those publications remain active. Run `go test ./cmd/analyze`.
+@@ -280,8 +280,6 @@ func evictOverviewSnapshotsLocked() {
+ // change the inode that writers lock. Hold it only for the read/edit/write
+ // transaction; directory scans never run while it is held.
+ func updateOverviewSnapshots(update func() bool) error {
+-	overviewSnapshotMu.Lock()
+-	defer overviewSnapshotMu.Unlock()
+ 	storePath, err := getOverviewSizeStorePath()
+ 	if err != nil {
+ 		return err
+@@ -294,6 +292,10 @@ func updateOverviewSnapshots(update func() bool) error {
+ 	if err := unix.Flock(int(lock.Fd()), unix.LOCK_EX); err != nil {
+ 		return err
+ 	}
++	// Wait for other processes without blocking reads of the last complete
++	// snapshot. The in-process mutex still protects all edits and publication.
++	overviewSnapshotMu.Lock()
++	defer overviewSnapshotMu.Unlock()
+ 	if err := refreshOverviewSnapshotCacheLocked(storePath); err != nil {
+ 		return err
+ 	}
 ```
 
-**File**: `.claude/rules/install-update.md` (modified, +1/-0)
+**File**: `cmd/analyze/plan_overview_lock_test.go` (added, +98/-0)
 ```diff
-@@ -16,6 +16,7 @@ paths:
- ## The `mole` router
- 
- - `mole` is a **router only**: it parses args, renders the menu, and dispatches. Self-update lives in `lib/manage/update.sh` and self-removal in `lib/manage/remove.sh`; both are `source`d (not `exec`d) because the interactive menu and the update banner call them in-process.
-+- **Every argument scanner stops at `--`** (fixed in a09130e5 for the router, again in 32e50eba for completion and uninstall): the router's `--debug` and dispatch scans, completion and any command that takes operands treat everything after the separator as literal. Locked by `mole preserves --debug and flag names passed after --` in `tests/cli.bats`, `completion accepts its shell operand after the terminator and rejects a flag-shaped operand` in `tests/completion.bats` and `uninstall passes option-shaped names after the terminator to the matcher` in `tests/uninstall_extended.bats`.
- - `VERSION=` stays in `mole` because `install.sh` reads it out of this file with `sed`. `SCRIPT_DIR=` must stay a single line-initial assignment in `mole`, with the resolver above it: `install.sh` and the test harness (`tests/update.bats`) rewrite that anchored assignment, so a second occurrence is silently rewritten too and anything resolving below it overwrites the pin.
- - The installer serializes the config path as a literal Bash word under `LC_ALL=C` before escaping the sed replacement, so the pinned line is pure ASCII: bash 3.2 `printf %q` in a UTF-8 locale leaves lead bytes raw and escapes only some continuation bytes, which is not valid UTF-8, and the `VERSION=` fallback read in `install.sh` runs `sed` under `LC_ALL=C` for the same reason. Never interpolate raw path text into shell source.
- - The symlink cases in `tests/cli.bats` lock the resolver, not this invariant; `install_files preserves literal shell and sed characters in config paths` and `get_installed_version fallback reads VERSION past a pinned line that is not UTF-8` in `tests/install_checksum.bats` and `remove_mole lists a launcher installed under a non-ASCII config path (UTF-8 locale)` in `tests/uninstall_extended.bats` lock the serialization.
-```
-
-**File**: `SYNC.md` (modified, +15/-3)
-```diff
-@@ -292,9 +292,21 @@ Source: `git log V1.76.0..f7588c89` on `main`, read against `origin/linux` at `6
- | --- | --- | --- |
- | `mo history` also reads the operations log the size rotation moved aside (`5c2b5a74`, I-181) | Implemented in Mole CLI (Linux) source (`5e6f758f`, PR #2367, not released); Pending (Mole CLI (Windows): `lib/core/log.ps1` rotates to `operations.log.old` and `bin/history.ps1` passes only `$script:MoleOperationsLogFile` to `Read-MoleHistory`) | `mo history keeps sessions the log rotation moved to operations.log.old`, `mo history reads each rotated log file on its own` in `tests/history.bats`; Linux `history reads the rows the 5 MB rotation moved to operations.log.1` and `history names an unreadable operations.log.1 instead of skipping it` in `tests/history.bats` (PR #2367, 3/3 CI green). Next check: read `operations.log.old` first in Mole CLI (Windows) with a failing regression test. |
- | Rows logged after a run's end marker count in that run (`7f2e0a83`, I-182) and an aborted or signaled `mo clean` writes its end marker (`5ff46085`) | Not applicable (Mole CLI (Linux): `lib/core/log.sh` writes no session markers and `bin/history.sh` groups rows by command and run id only; Mole CLI (Windows): `Write-MoleOperation` writes only a start marker and `Read-MoleHistory` groups by command and run id, so a late row joins its run either way) | `mo history adds rows logged after a run's end marker to that run` in `tests/history.bats`, `clean writes session end marker on early abort and signal without duplicating normal exit` in `tests/clean_summary_cancel.bats`. No next check. |
--| `mo analyze` sizes a loose file in the 90-day Old Downloads row by allocated blocks, so a sparse file no longer counts at its logical length (`7cf82968`) | Pending (Mole CLI (Linux): `measureOldDownloads` in `cmd/analyze/insights.go` adds `info.Size()` for each loose file); Implemented already (Mole CLI (Windows): `measureOldDownloads` in `cmd/analyze/overview.go` counts loose files through `limiter.countFile`, which returns `diskSize`) | `TestMeasureOldDownloadsCountsAllocatedBytesOfSparseFiles`. Next check: the same allocated-size helper the Linux walk uses, with a sparse-file case. |
--| `mo analyze --json` `total_files` counts the files inside folded directories (`8394de6c`) | Pending (Mole CLI (Linux): the folded branch of `cmd/analyze/scanner.go` sizes with `du` and returns no file count; Mole CLI (Windows): the folded branch builds its `scanResult` from `calculateDirSizeFastWithDedup` with no `TotalFiles`) | `TestPerformScanForJSONCountsFilesInsideFoldedDirectories`. Next check: whether a folded walk on each sibling can return its file count without the per-file cost `du` avoids on Linux. |
--| `mo analyze` clears a multi-selection on going back and on leaving a view, and Delete acts only on visible rows (`7bb20848`); a failed scan leaves no row of another listing actionable (`55aa7776`); a refused or partial Trash move and a log warning wrap in directory views (`d84167c0`) | Partial on Mole CLI (Linux): `7bb20848` implemented in source (`2a6da462`, PR #2365, not released); `55aa7776` and `d84167c0` pending. Pending (Mole CLI (Windows): `cmd/analyze/update.go` still collects deletions with `for path := range m.multiSelected`, `goBack` keeps the selection, and a scan failure only sets `m.status` to `Scan failed`, the pre-fix shape) | `TestGoBackClearsSelectionAndPreventsSilentChildDelete`, `TestDeleteConfirmPrunesStaleSelectionAndRequiresVisibleTarget` (`cmd/analyze/selection_navigation_test.go`, Linux PR #2365 3/3 CI green), `TestEnterUncachedDirClearsParentRowsAndScanFailureCannotDeleteParent`, `TestDeleteFailurePartialAndAuditWarningRenderInViews`. Next check: port `55aa7776` and `d84167c0` to Linux and all three to Windows. |
-+| `mo analyze` sizes a loose file in the 90-day Old Downloads row by allocated blocks, so a sparse file no longer counts at its logical length (`7cf82968`) | Implemented in Mole CLI (Linux) source (`e1a0f9fc`, not released); Implemented already (Mole CLI (Windows): `measureOldDownloads` in `cmd/analyze/overview.go` counts loose files through `limiter.countFile`, which returns `diskSize`) | `TestMeasureOldDownloadsCountsAllocatedBytesOfSparseFiles`; Linux `TestOldDownloadsOverviewCountsAllocatedBytesOfSparseFiles`. No next check. |
-+| `mo analyze --json` `total_files` counts the files inside folded directories (`8394de6c`) | Implemented in Mole CLI (Linux) source (`fd0c19e2`, not released: `du` keeps the allocated bytes and the same folded subtree counts the eligible names); Pending (Mole CLI (Windows): the folded branch builds its `scanResult` from `calculateDirSizeFastWithDedup` with no `TotalFiles`) | `TestPerformScanForJSONCountsFilesInsideFoldedDirectories`; Linux `TestFoldedDirectoryFileCountKeepsDUSize`. Next check: whether the Windows folded walk can return its file count without a second pass over the subtree. |
-+| `mo analyze` clears a multi-selection on going back and on leaving a 
-```
-
-**File**: `docs/incidents.md` (modified, +15/-0)
-```diff
-@@ -250,3 +250,18 @@ when it was confirmed by reading the history, otherwise `unknown`.
- | I-213 | 2026-12-12 | Old Downloads counted two visible names for the same aged hardlinked file as two copies of its bytes in the overview | unknown | 232163fe | unit | `TestOldDownloadsCountsHardlinksOnce` |
- | I-214 | 2026-12-11 | `is_path_whitelisted` compared whitelist entries case-sensitively, so on APFS a project root scanned under Mole's default spelling (an on-disk `~/code` reached as `~/Code`) let `mo clean` remove a project cache the user had whitelisted with the folder's real spelling (#2374) | unknown | a0bb3d73 | review | `is_path_whitelisted matches an entry spelled in a different letter case`, `clean_project_caches keeps a whitelisted cache found under a differently cased root` |
- | I-215 | 2026-12-12 | In `mo uninstall` confirmation lists (`Selected N apps:` and `Matched N app(s):`), unpadded `%d. ` index prefixes shifted the app name, size, and pipe separator columns right from the 10th row on (#2390) | unknown | 45891f56 | review | `uninstall Selected and Matched lists keep separator aligned across 10+ rows and omit leading pad below 10` |
-+| I-216 | 2026-12-08 | In V1.76.0, `rotate_log_once` rotated `operations.log` but never `deletions.log`, so the deletions log grew without a bound, and audit logs could be written through a symlink with the default mode (#2305) | unknown | 3adae42c | review | `rotate_log_once rotates deletions.log over 5MB without eagerly creating it`, `audit log writers refuse symlinked deletions.log and operations.log` |
-+| I-217 | 2026-12-08 | In V1.76.0, `mo analyze <path> --json` silently ignored the `--json`, and any other flag after the path, because flag parsing stopped at the first path | unknown | c5bfac27 | review | `TestParseArgsAcceptsFlagsAfterPaths` |
-+| I-218 | 2026-12-09 | After a failed `r`/`R` refresh or post-delete rescan, `mo analyze` kept the previous rows, totals and cache on screen, and a terminal resize left the selection or scroll offset outside the list (#2340) | unknown | bcc19c65 | review | `TestManualRefreshFailureClearsStaleRowsAndCache`, `TestPostDeleteRescanFailureClearsStaleRows`, `TestWindowResizeReclampsEntryAndLargeScrollOffsets` |
-+| I-219 | 2026-12-09 | `mo touchid` appended `pam_tid.so` onto the last line of a `sudo_local` that lacked a trailing newline, and created a new `sudo_local` through `tee` instead of the staged PAM install (#2341) | unknown | 1eeb0d30 | review | `enable_touchid appends cleanly when existing sudo_local PAM rule lacks a trailing newline`, `enable_touchid creates sudo_local via secure_install_pam without tee` |
-+| I-220 | 2026-12-09 | A manual reinstall through `install.sh` beside a Homebrew Mole whose link came first in PATH exited 1 with "Mole is installed via Homebrew", even when the install directory held the manual launcher pinned to its config (#2342) | unknown | 9243f4f5 | review | `installer allows manual reinstall beside a Homebrew keg when install dir holds the pinned launcher` |
-+| I-221 | 2026-12-09 | An INT or TERM during the `mo slim` swap was re-raised before the REBUILT row was logged, so an app already thinned and swapped left no operations.log row (#2343) | unknown | 099ddcdb | review | `INT during swap logs REBUILT, closes the operations.log session, and exits 130`, `TERM during swap logs REBUILT, closes the operations.log session, and exits 143` |
-+| I-222 | 2026-12-09 | `mo installer` passed a personal ZIP's basename to `zipinfo` and `unzip -Z` unescaped, so a name holding `*`, `?`, `[` or `]` was read as a wildcard and the archive misclassified (#2345) | unknown | 4dfb7935 | review | `is_installer_zip: escapes Info-ZIP wildcards in basename only across zipinfo and unzip`, `scan_installers_in_path: does not misclassify wildcard-named personal ZIPs alongside installers` |
-+| I-223 | 2026-12-09 | Installing into a shared custom `--config` directory ran `chmod +x` over every file in its `bin/`, changing the modes of unrelated user files and following symlinks out of it (#2346) | unknown | 10099512 | review | `install_files chmods only Mole-installed bin scripts in a shared config dir`, `install_files does not follow a pre-existing symlink at a Mole bin target` |
-+| I-224 | 2026-12-09 | `safe_remove` returned success for a dangling symlink without unlinking it, so `mo clean` reported `Trash · emptied, 1 item` on every run and left the link behind (#2347) | unknown | 7b0e91a1 | review | `clean_trash previews and removes dangling symlinks without leaving them behind`, `safe_remove unlinks dangling symlinks including missing relative dirs` |
-+| I-225 | 2026-12-09 | `mo uninstall` ran `mdls` display-name lookups and non-ASCII name matching under the exported `LC_ALL=C`, so localized display names were not resolved and non-ASCII app names did not match case-insensitively (#2348) | unknown | ce0b06cb | review | `uninstall_resolve_display_name runs mdls with user locale instead of LC_ALL=C`, `match_apps_by_nam
+@@ -0,0 +1,98 @@
++//go:build darwin
++
++package main
++
++import (
++	"os"
++	"path/filepath"
++	"runtime"
++	"strings"
++	"testing"
++	"time"
++
++	"golang.org/x/sys/unix"
++)
++
++func TestPlanOverviewReadDuringWriterContention(t *testing.T) {
++	home := t.TempDir()
++	t.Setenv("HOME", home)
++	resetOverviewSnapshotForTest()
++	t.Cleanup(resetOverviewSnapshotForTest)
++	path := filepath.Join(home, "fixture")
++	if err := storeOverviewSize(path, 100); err != nil {
++		t.Fatal(err)
++	}
++	store, err := getOverviewSizeStorePath()
++	if err != nil {
++		t.Fatal(err)
++	}
++	lock, err := os.OpenFile(store+".lock", os.O_RDWR, 0600)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if err = unix.Flock(int(lock.Fd()), unix.LOCK_EX); err != nil {
++		lock.Close()
++		t.Fatal(err)
++	}
++	defer lock.Close()
++
++	writeDone := make(chan error, 1)
++	go func() { writeDone <- storeOverviewSize(path, 200) }()
++	deadline := time.Now().Add(2 * time.Second)
++	sawWriter := false
++	for time.Now().Before(deadline) {
++		var buf [65536]byte
++		n := runtime.Stack(buf[:], true)
++		for g := range strings.SplitSeq(string(buf[:n]), "\n\n") {
++			if strings.Contains(g, "[syscall]") && strings.Contains(g, ".updateOverviewSnapshots(") {
++				sawWriter = true
++				break
++			}
++		}
++		if sawWriter {
++			break
++		}
++		time.Sleep(time.Millisecond)
++	}
++	if !sawWriter {
++		if err = unix.Flock(int(lock.Fd()), unix.LOCK_UN); err != nil {
++			t.Fatal(err)
++		}
++		<-writeDone
++		t.Fatal("did not observe the writer waiting on the fixture lock")
++	}
++	type readResult struct {
++		size int64
++		err  error
++	}
++	readDone := make(chan readResult, 1)
++	go func() { size, err := loadStoredOverviewSize(path); readDone <- readResult{size, err} }()
++	blocked := false
++	select {
++	case r := <-readDone:
++		if r.err != nil || r.size != 100 {
++			t.Errorf("read while locked: %d, %v", r.size, r.err)
++		}
++	case <-time.After(350 * time.Millisecond):
++		blocked = true
++	}
++
++	if err = unix.Flock(int(lock.Fd()), unix.LOCK_UN); err != nil {
++		t.Fatal(err)
++	}
++	select {
++	case err = <-writeDone:
++		if err != nil {
++			t.Fatal(err)
++		}
++	case <-time.After(3 * time.Second):
++		t.Fatal("writer did not recover")
++	}
++	if blocked {
++		<-readDone
++		t.Error("reader stalled behind a writer waiting for the external lock")
++	}
++	if final, err := loadStoredOverviewSize(path); err != nil || final != 200 {
++		t.Fatalf("after unlock: %d, %v", final, err)
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2395** (2026-12-12): fix(analyze): reject extra path arguments on Linux (@Yuxin-Qiao)
-- **PR #2389** (2026-12-12): docs(incidents): record I-212 for the whitelist case fix (#2374) (@raenAnand)
-- **PR #2388** (2026-12-12): fix(analyze): reject cached listings after directory replacement (@Yuxin-Qiao)
-- **PR #2387** (2026-12-12): fix(analyze): reject Linux cached listings after directory replacement (@Yuxin-Qiao)
-- **PR #2386** (2026-12-12): fix(status): reject unexpected positional arguments on Linux (@Yuxin-Qiao)
-- **PR #2385** (2026-12-12): fix(analyze): keep selected Linux rows visible after resizing (@Yuxin-Qiao)
+- **PR #2422** (2026-12-14): fix(analyze): keep counting Linux Home entries after a symlinked .cache when du fails (@r266-tech)
+- **PR #2421** (2026-12-14): perf(uninstall): reuse a per-token brew info answer within one pass (@Yuxin-Qiao)
+- **PR #2420** (2026-12-14): fix(windows): discard cached Analyze listings when a folder is replaced (@r266-tech)
+- **PR #2419** (2026-12-14): fix(windows): keep Analyze selections and confirmations on the current listing (@r266-tech)
+- **PR #2418** (2026-12-14): fix(analyze): keep Linux overview reads responsive while a writer waits for flock (@r266-tech)
+- **PR #2416** (2026-12-13): fix(windows): count files in folded directories in Analyze JSON (@r266-tech)
 
 ---
 
@@ -2387,33 +2681,31 @@ Verified: scripts/audit_incidents.py (rows=230), scripts/release_ledger_check.py
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): log a SKIPPED row when sudo removal refuses a symlink
+## X. docs(sync): mark #2418 Linux lock order and #2419 Windows Analyze guards impleme
 
 **RULE**:
-When implementing operations in `bin/touchid.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `SYNC.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `64ca28f3`: core): log a SKIPPED row when sudo removal refuses a symlink. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `af03228c`: docs(sync): mark #2418 Linux lock order and #2419 Windows Analyze guards implemented. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `bin/touchid.sh`.
+Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `SYNC.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```shell
 // Verified production-grade fix pattern:
-    sudo install -m 444 -o root -g wheel "$src" "$dst" && rm -f "$src" # SAFE: mktemp staging file the caller created
-                rm -f "$temp_file" # SAFE: mktemp staging file created above
+| `mo analyze` clears a multi-selection on going back and on leaving a view, and Delete acts only on visible rows (`7bb20848`); a failed scan leaves no row of another listing actionable (`55aa7776`); a refused or partial Trash move and a log warning wrap in directory views (`d84167c0`) | Mole CLI (macOS): released in V1.77.0. Implemented in Mole CLI (Linux) source, released in V0.10.0-linux: `7bb20848` as `2a6da462` (PR #2365), `55aa7776` as `baff4dfb`, `d84167c0` as `899e88ef`. Partially implemented in Mole CLI (Windows) source (`59b609d8`, PR `#2419`, `CLI-SYNC-40`, `I-37`/`I-38` `616189a1` covers `7bb20848` selection clearing + visible-row confirmation and `55aa7776` failed-scan listing clearing); Pending on Windows: wrapped partial Recycle Bin results and log warnings in directory views (`d84167c0`) | `TestGoBackClearsSelectionAndPreventsSilentChildDelete`, `TestDeleteConfirmPrunesStaleSelectionAndRequiresVisibleTarget`, `TestEnterUncachedDirClearsParentRowsAndScanFailureCannotDeleteParent`, `TestDeleteFailurePartialAndAuditWarningRenderInViews`; Linux PR #2365 (`TestFailedDirectoryScanDropsStaleRows`, `TestFailedRescanInvalidatesListing`, `TestDeleteFailurePartialAndAuditWarni
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```shell
 // Induced defect failure mode:
-    sudo install -m 444 -o root -g wheel "$src" "$dst" && rm -f "$src"
-                rm -f "$temp_file"
+| `mo analyze` clears a multi-selection on going back and on leaving a view, and Delete acts only on visible rows (`7bb20848`); a failed scan leaves no row of another listing actionable (`55aa7776`); a refused or partial Trash move and a log warning wrap in directory views (`d84167c0`) | Mole CLI (macOS): released in V1.77.0. Implemented in Mole CLI (Linux) source, released in V0.10.0-linux: `7bb20848` as `2a6da462` (PR #2365), `55aa7776` as `baff4dfb`, `d84167c0` as `899e88ef`. Pending (Mole CLI (Windows): `cmd/analyze/update.go` still collects deletions with `for path := range m.multiSelected`, `goBack` keeps the selection, and a scan failure only sets `m.status` to `Scan failed`, the pre-fix shape) | `TestGoBackClearsSelectionAndPreventsSilentChildDelete`, `TestDeleteConfirmPrunesStaleSelectionAndRequiresVisibleTarget` (`cmd/analyze/selection_navigation_test.go`, Linux PR #2365 3/3 CI green), `TestEnterUncachedDirClearsParentRowsAndScanFailureCannotDeleteParent`, `TestDeleteFailurePartialAndAuditWarningRenderInViews`; Linux `TestFailedDirectoryScanDropsStaleRows`, `TestFailedRescanInvalidatesListing` and `TestDeleteFailurePartialAndAuditWarningRenderInViews`. Next check: port al
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `64ca28f3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `af03228c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

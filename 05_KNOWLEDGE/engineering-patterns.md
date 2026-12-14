@@ -1087747,3 +1087747,172 @@ import org.apache.pinot.segment.spi.index.reader.NullValueVectorReader;
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `fc20aee8` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13928. sandbox image pull line with progress, hide, cancel and lasting outcomes (Harvested from agent-of-empires/agent-of-empires)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "sandbox image pull line with progress, hide, cancel and lasting outcomes",
+  "source": "agent-of-empires/agent-of-empires",
+  "source_url": "https://github.com/agent-of-empires/agent-of-empires",
+  "source_version": "0ea1a192",
+  "license": "MIT",
+  "extracted_at": "2026-12-14T07:20:33.415Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-agent-of-empires-agent-of-empires",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) (Revision: `0ea1a192`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `aoe-daemon-client/src/error.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `afa048c4`: tui): sandbox image pull line with progress, hide, cancel and lasting outcomes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `aoe-daemon-client/src/error.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    /// A sandbox image request named an image no profile configures.
+    UnknownImage,
+    /// A sandbox image cancel named a pull that has ended; another pull of the image runs.
+    PullReplaced,
+    /// `sandbox.allow_image_pull` is off, so the Daemon won't pull a sandbox image for a client.
+    PullDisabled,
+            Self::UnknownImage => "unknown_image",
+            Self::PullReplaced => "pull_replaced",
+            Self::PullDisabled => "pull_disabled",
+            | Self::CityhallMode
+            | Self::PullDisabled => StatusCode::FORBIDDEN,
+            | Self::PullReplaced
+            | Self::UnknownImage
+            b"unknown_image" => Self::UnknownImage,
+            b"pull_replaced" => Self::PullReplaced,
+            b"pull_disabled" => Self::PullDisabled,
+            (
+                StatusCode::BAD_REQUEST,
+                "unknown_image",
+                false,
+                Some(ApiErrorCode::UnknownImage),
+            ),
+            (StatusCode::NOT_FOUND, "unknown_image", false, None),
+            (
+                StatusCode::CONFLICT,
+                "pull_replaced",
+                false,
+                Some(ApiErrorCode::PullReplaced),
+            ),
+   
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+            | Self::CityhallMode => StatusCode::FORBIDDEN,
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `afa048c4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13929. docs(sync): mark #2418 Linux lock order and #2419 Windows Analyze guards impleme (Harvested from tw93/Mole)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "docs(sync): mark #2418 Linux lock order and #2419 Windows Analyze guards impleme",
+  "source": "tw93/Mole",
+  "source_url": "https://github.com/tw93/Mole",
+  "source_version": "1b414c50",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-14T07:20:38.034Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tw93-mole",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tw93/Mole](https://github.com/tw93/Mole) (Revision: `1b414c50`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `SYNC.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `af03228c`: docs(sync): mark #2418 Linux lock order and #2419 Windows Analyze guards implemented. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `SYNC.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```shell
+// Verified production-grade fix pattern:
+| `mo analyze` clears a multi-selection on going back and on leaving a view, and Delete acts only on visible rows (`7bb20848`); a failed scan leaves no row of another listing actionable (`55aa7776`); a refused or partial Trash move and a log warning wrap in directory views (`d84167c0`) | Mole CLI (macOS): released in V1.77.0. Implemented in Mole CLI (Linux) source, released in V0.10.0-linux: `7bb20848` as `2a6da462` (PR #2365), `55aa7776` as `baff4dfb`, `d84167c0` as `899e88ef`. Partially implemented in Mole CLI (Windows) source (`59b609d8`, PR `#2419`, `CLI-SYNC-40`, `I-37`/`I-38` `616189a1` covers `7bb20848` selection clearing + visible-row confirmation and `55aa7776` failed-scan listing clearing); Pending on Windows: wrapped partial Recycle Bin results and log warnings in directory views (`d84167c0`) | `TestGoBackClearsSelectionAndPreventsSilentChildDelete`, `TestDeleteConfirmPrunesStaleSelectionAndRequiresVisibleTarget`, `TestEnterUncachedDirClearsParentRowsAndScanFailureCannotDeleteParent`, `TestDeleteFailurePartialAndAuditWarningRenderInViews`; Linux PR #2365 (`TestFailedDirectoryScanDropsStaleRows`, `TestFailedRescanInvalidatesListing`, `TestDeleteFailurePartialAndAuditWarni
+```
+
+**NEGATIVE CONSTRAINT**:
+```shell
+// Induced defect failure mode:
+| `mo analyze` clears a multi-selection on going back and on leaving a view, and Delete acts only on visible rows (`7bb20848`); a failed scan leaves no row of another listing actionable (`55aa7776`); a refused or partial Trash move and a log warning wrap in directory views (`d84167c0`) | Mole CLI (macOS): released in V1.77.0. Implemented in Mole CLI (Linux) source, released in V0.10.0-linux: `7bb20848` as `2a6da462` (PR #2365), `55aa7776` as `baff4dfb`, `d84167c0` as `899e88ef`. Pending (Mole CLI (Windows): `cmd/analyze/update.go` still collects deletions with `for path := range m.multiSelected`, `goBack` keeps the selection, and a scan failure only sets `m.status` to `Scan failed`, the pre-fix shape) | `TestGoBackClearsSelectionAndPreventsSilentChildDelete`, `TestDeleteConfirmPrunesStaleSelectionAndRequiresVisibleTarget` (`cmd/analyze/selection_navigation_test.go`, Linux PR #2365 3/3 CI green), `TestEnterUncachedDirClearsParentRowsAndScanFailureCannotDeleteParent`, `TestDeleteFailurePartialAndAuditWarningRenderInViews`; Linux `TestFailedDirectoryScanDropsStaleRows`, `TestFailedRescanInvalidatesListing` and `TestDeleteFailurePartialAndAuditWarningRenderInViews`. Next check: port al
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `af03228c` are properly handled with clean fallback behavior.

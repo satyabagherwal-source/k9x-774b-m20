@@ -18856,3 +18856,6 @@ Every entry in this ledger must capture:
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `dcfe4dba` | Multi-dimensional audit evidence | 2026-12-14T06:46:03.351Z |
 | `learn-huggingface-cactus-compute-whistle` | `https://huggingface.co/Cactus-Compute/whistle` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-14T06:58:30.674Z |
 | `learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf` | `https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-14T07:09:19.697Z |
+| `learn-huggingface-autotrust-gev-26b-decide-nvfp4` | `https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-14T07:20:31.471Z |
+| `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `0ea1a192` | Multi-dimensional audit evidence | 2026-12-14T07:20:34.194Z |
+| `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `1b414c50` | Multi-dimensional audit evidence | 2026-12-14T07:20:38.817Z |

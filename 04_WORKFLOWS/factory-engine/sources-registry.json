@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T07:09:30.922Z",
-    "lastVerified": "2026-12-14T07:09:30.922Z",
+    "lastChecked": "2026-12-14T07:20:42.804Z",
+    "lastVerified": "2026-12-14T07:20:42.804Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -241,8 +241,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T06:34:45.473Z",
-    "lastVerified": "2026-12-14T06:34:45.473Z",
+    "lastChecked": "2026-12-14T07:20:42.725Z",
+    "lastVerified": "2026-12-14T07:20:42.725Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -422,9 +422,9 @@
   "open-policy-agent-gatekeeper": {
     "name": "gatekeeper",
     "officialUrl": "https://github.com/open-policy-agent/gatekeeper",
-    "lastChecked": "2026-12-13T07:45:34.777Z",
+    "lastChecked": "2026-12-14T07:20:35.446Z",
     "revisionIdentifier": "134f98ca",
-    "lastVerified": "2026-12-13T07:45:34.777Z"
+    "lastVerified": "2026-12-14T07:20:35.446Z"
   },
   "nolabs-ai-nono": {
     "name": "nono",
@@ -1866,9 +1866,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-14T01:37:40.468Z",
+    "lastChecked": "2026-12-14T07:20:37.872Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-14T01:37:40.468Z"
+    "lastVerified": "2026-12-14T07:20:37.872Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -6256,5 +6256,63 @@
     "lastChecked": "2026-12-14T07:09:28.533Z",
     "revisionIdentifier": "957b0f11",
     "lastVerified": "2026-12-14T07:09:28.533Z"
+  },
+  "agent-of-empires-agent-of-empires": {
+    "name": "agent-of-empires/agent-of-empires",
+    "officialUrl": "https://github.com/agent-of-empires/agent-of-empires",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-14T07:20:32.597Z",
+    "lastVerified": "2026-12-14T07:20:32.597Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-agent-of-empires-agent-of-empires",
+    "contentHash": "a6101d395522e0b2c95499abee3ad73fc4d744429c75233faf855caa361365a3",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 21,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-autotrust-gev-26b-decide-nvfp4": {
+    "name": "autotrust/GEV-26B-Decide-NVFP4",
+    "officialUrl": "https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T07:20:30.552Z",
+    "lastVerified": "2026-12-14T07:20:30.552Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
+    "contentHash": "cbd9809558dab15f3c49c520b8757278e927b32e540b75dab54ac95908e0ef2a",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tw93-mole": {
+    "name": "tw93/Mole",
+    "officialUrl": "https://github.com/tw93/Mole",
+    "sourceType": "github",
+    "technology": "Shell",
+    "lastChecked": "2026-12-14T07:20:37.187Z",
+    "lastVerified": "2026-12-14T07:20:37.187Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tw93-mole",
+    "contentHash": "6d28bcc174096ed28f65725b9ace6c2868bc01446b23d2bef57110f81491aed7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 16,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "oracle-devrel-oracle-ai-developer-hub": {
+    "name": "oracle-ai-developer-hub",
+    "officialUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
+    "lastChecked": "2026-12-14T07:20:40.677Z",
+    "revisionIdentifier": "5ea8ccdc",
+    "lastVerified": "2026-12-14T07:20:40.677Z"
   }
 }

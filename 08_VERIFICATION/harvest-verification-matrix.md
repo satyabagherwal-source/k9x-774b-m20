@@ -18823,3 +18823,6 @@
 | `CYCLE-20261214-SK7M` | `2026-12-14T06:46:03.346Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13927` | Yes (`3a07edd3...`) |
 | `CYCLE-20261214-8KUK` | `2026-12-14T06:58:30.668Z` | `Cactus-Compute/whistle` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md` | Yes (`218aba4a...`) |
 | `CYCLE-20261214-MHMY` | `2026-12-14T07:09:19.690Z` | `orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md` | Yes (`b0a0b376...`) |
+| `CYCLE-20261214-0VZE` | `2026-12-14T07:20:31.466Z` | `autotrust/GEV-26B-Decide-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-nvfp4-learnings.md` | Yes (`cbd98095...`) |
+| `CYCLE-20261214-0Y31` | `2026-12-14T07:20:34.189Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13928` | Yes (`a6101d39...`) |
+| `CYCLE-20261214-11NF` | `2026-12-14T07:20:38.811Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13929` | Yes (`6d28bcc1...`) |
