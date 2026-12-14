@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source**: github ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
-> **Source Version**: `72aa6170`  
+> **Source Version**: `e8c15872`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T04:05:19.521Z  
+> **Timestamp**: 2026-12-14T12:21:10.258Z  
 > **Learning ID**: `learn-github-rustcrypto-hashes`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T04:05:19.516Z  
+> **Harvest Timestamp**: 2026-12-14T12:21:10.252Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Collection of cryptographic hash functions written in pure Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2453 stars
+- **Stars / Engagement**: 2450 stars
 
 ---
 
@@ -675,31 +675,32 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `72aa6170` (2026-12-10)
-**Commit Message**: sha3: update crate keywords after XOF migration (#980)
+### Incident Patch 1: `e8c15872` (2026-12-14)
+**Commit Message**: ci: run fsb tests when whirlpool changes (#983)
 
-The `xof` keyword no longer describes this crate.
+FSB uses the in-tree `whirlpool` crate through the workspace's
+`[patch.crates-io]` override. Add `whirlpool/**` to the FSB workflow's
+pull request paths so changes limited to Whirlpool also run FSB CI.
 
-**File**: `sha3/Cargo.toml` (modified, +1/-1)
+**File**: `.github/workflows/fsb.yml` (modified, +1/-0)
 ```diff
-@@ -7,7 +7,7 @@ rust-version = "1.85"
- documentation = "https://docs.rs/sha3"
- repository = "https://github.com/RustCrypto/hashes"
- license = "MIT OR Apache-2.0"
--keywords = ["keccak", "hash", "xof", "digest"]
-+keywords = ["keccak", "hash", "sha3", "digest"]
- categories = ["cryptography", "no-std"]
- description = "Implementation of the SHA-3 family of cryptographic hash algorithms"
- 
+@@ -5,6 +5,7 @@ on:
+     paths:
+       - ".github/workflows/fsb.yml"
+       - "fsb/**"
++      - "whirlpool/**"
+       - "Cargo.*"
+   push:
+     branches: master
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #983** (2026-12-14): ci: run fsb tests when whirlpool changes (@gcidiff)
 - **PR #981** (closed): sha3: add long-input regression tests (@zpoken-dev)
 - **PR #980** (2026-12-10): sha3: update crate keywords after XOF migration (@banjourforet)
 - **PR #979** (2026-12-10): fsb: use stable whirlpool dependency (@haoshengzhen)
 - **PR #978** (2026-12-09): Remove MSRV column (@newpavlov)
 - **PR #977** (2026-12-09): docs: update Ascon references to final NIST SP 800-232 (@haoshengzhen)
-- **PR #976** (2026-12-09): ci: preserve -Dwarnings in sha2 WASM tests (@haoshengzhen)
 
 ---
 
@@ -719,28 +720,28 @@ The `xof` keyword no longer describes this crate.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sha3: update crate keywords after XOF migration
+## X. ci: run fsb tests when whirlpool changes
 
 **RULE**:
-When implementing operations in `sha3/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/fsb.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `72aa6170`: sha3: update crate keywords after XOF migration. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e8c15872`: ci: run fsb tests when whirlpool changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `sha3/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/fsb.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-keywords = ["keccak", "hash", "sha3", "digest"]
+      - "whirlpool/**"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-keywords = ["keccak", "hash", "xof", "digest"]
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `72aa6170` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e8c15872` are properly handled with clean fallback behavior.

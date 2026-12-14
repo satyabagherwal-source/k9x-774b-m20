@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-14T10:48:49.485Z",
+  "updated_at": "2026-12-14T12:25:04.801Z",
   "statistics": {
-    "total_nodes": 974,
+    "total_nodes": 977,
     "total_edges": 352,
     "domain_distribution": {
-      "D": 496,
+      "D": 498,
       "M": 1,
-      "H": 241,
+      "H": 242,
       "J": 30,
       "K": 83,
       "L": 23,
@@ -21708,6 +21708,72 @@
       ],
       "created_at": "2026-12-14T10:48:49.485Z",
       "updated_at": "2026-12-14T10:48:49.485Z"
+    },
+    "DOM-D-A093821F": {
+      "id": "DOM-D-A093821F",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): google/tcmalloc",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  \n> **Source**: github ([https://github.com/google/tcm -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  \n> **Source**: github ([https://github.com/google/tcm",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://google-tcmalloc/google-tcmalloc-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T12:22:24.730Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (google-tcmalloc)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-14T12:23:06.218Z",
+      "updated_at": "2026-12-14T12:23:06.218Z"
+    },
+    "DOM-H-6FA3578E": {
+      "id": "DOM-H-6FA3578E",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Conv1D Cache Corruption on Variable Batch Prefill",
+      "summary": "Missing modulo/sliding slice invariant in the prefill cache update logic. -> Convolutional cache states in autoregressive architectures must strictly clamp sequence dimension via trailing window slicing `[-conv_L_cach",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-liquidai-lfm2.5-24b-a2b/hf-liquidai-lfm2.5-24b-a2b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T12:23:08.963Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-liquidai-lfm2.5-24b-a2b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-14T12:23:57.629Z",
+      "updated_at": "2026-12-14T12:23:57.629Z"
+    },
+    "DOM-D-8BD893A5": {
+      "id": "DOM-D-8BD893A5",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): meshtastic/Meshtastic-Android",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  \n> **Source**: github ([https://github. -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  \n> **Source**: github ([https://github.",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://meshtastic-meshtastic-android/meshtastic-meshtastic-android-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T12:24:00.543Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (meshtastic-meshtastic-android)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-14T12:25:04.801Z",
+      "updated_at": "2026-12-14T12:25:04.801Z"
     }
   },
   "edges": [

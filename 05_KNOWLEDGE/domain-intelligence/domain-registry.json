@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T12:06:50.882Z",
-  "total_records": 4068,
+  "last_updated": "2026-12-14T12:25:11.721Z",
+  "total_records": 4073,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1360,
+      "total": 1362,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1475,7 +1475,9 @@
         "DOM-D-D7231362",
         "domain_intelligence-research-knowledge-intelligence-nokeepai-qwen4-35b-a3b-unbound-gguf-core-invaria",
         "DOM-D-72D0B4C0",
-        "domain_intelligence-research-knowledge-intelligence-hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings"
+        "domain_intelligence-research-knowledge-intelligence-hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings",
+        "DOM-D-A093821F",
+        "DOM-D-8BD893A5"
       ]
     },
     "E": {
@@ -2318,7 +2320,7 @@
       ]
     },
     "H": {
-      "total": 1068,
+      "total": 1071,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3387,7 +3389,10 @@
         "domain_intelligence-technical-construction-intelligence-atomicchat-qwen-image-2-1-turbo-uncensored-g",
         "DOM-H-1C481CDD",
         "domain_intelligence-technical-construction-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensore",
-        "DOM-H-BDC71955"
+        "DOM-H-BDC71955",
+        "domain_intelligence-technical-construction-intelligence-liquidai-lfm2-5-24b-a2b-core-invariants",
+        "DOM-H-6FA3578E",
+        "domain_intelligence-technical-construction-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-in"
       ]
     },
     "I": {
@@ -19247,8 +19252,8 @@
       "title": "Technical Construction Intelligence: google/tcmalloc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-technical-construction-intelligence-google-tcmalloc-core-invaria.md",
       "repository": "google/tcmalloc",
-      "content_hash": "ca9d357824b35099618a3818c43ca1a2d756fcc0dd9098c0350fd5db8afb1048",
-      "created_at": "2026-12-12T17:09:05.207Z"
+      "content_hash": "31cfd7cb53909297c67c1c6874c37458aac7876cf3d6935edf0e109937835850",
+      "created_at": "2026-12-14T12:21:02.892Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-ani-animeko-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-ani-animeko-core-invariants",
@@ -19265,8 +19270,8 @@
       "title": "Technical Construction Intelligence: google-tcmalloc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-learnings-technical-construction-intelligence-google-tcmalloc-le.md",
       "repository": "google-tcmalloc-learnings",
-      "content_hash": "e665b6d6441212032474496cb7054d8507fa4cf72265b49fd1b77cb541298c8c",
-      "created_at": "2026-12-12T17:09:20.688Z"
+      "content_hash": "adef232026eb34781536a59bd8b7985be4feeed7f46df0fb1ad9a2b85deb41f1",
+      "created_at": "2026-12-14T12:23:07.382Z"
     },
     "DOM-D-301C83AD": {
       "record_id": "DOM-D-301C83AD",
@@ -33632,8 +33637,8 @@
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "repository": "RustCrypto/hashes",
-      "content_hash": "c002a1e5dc859445a4f719f0c56734abeae060dd6009437778fa2e25806e3b21",
-      "created_at": "2026-12-11T04:05:22.052Z"
+      "content_hash": "b600dda8b0b2042710a74a5edfdb8b5a2170aff988d9caf2c2b06821f9c01d32",
+      "created_at": "2026-12-14T12:21:13.433Z"
     },
     "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants",
@@ -41488,8 +41493,8 @@
       "title": "Product Intelligence: meshtastic/Meshtastic-Android Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-meshtastic-meshtastic-android-product-intelligence-meshtastic-meshtastic-android.md",
       "repository": "meshtastic/Meshtastic-Android",
-      "content_hash": "40d3133b241ddf22a569922dcfd4d047e4dadad5cd05767cab3b92e3f58eee8e",
-      "created_at": "2026-12-10T12:31:33.618Z"
+      "content_hash": "40950e08c65c36c6b4ebd59539fa4d2f51f365dbc0180072fa220af15e527909",
+      "created_at": "2026-12-14T12:21:08.813Z"
     },
     "domain_intelligence-architecture-intelligence-google-tcmalloc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-google-tcmalloc-learnings-core-invariants",
@@ -41506,8 +41511,8 @@
       "title": "Product Intelligence: meshtastic-meshtastic-android-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-meshtastic-meshtastic-android-learnings-product-intelligence-meshtastic-meshtast.md",
       "repository": "meshtastic-meshtastic-android-learnings",
-      "content_hash": "e3a50794156bd161a4fd58f6cf8c3ca36b11b819649afa0a5c0403331c1863d7",
-      "created_at": "2026-12-10T12:31:47.226Z"
+      "content_hash": "7e27e6749dac14a28352d1fb8778acabe0cd41371061f3ca4bf2719be0fb4f7b",
+      "created_at": "2026-12-14T12:25:11.721Z"
     },
     "domain_intelligence-design-intelligence-thaw-app-thaw-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-thaw-app-thaw-core-invariants",
@@ -72175,6 +72180,142 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-14T10:48:49.445Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-liquidai-lfm2-5-24b-a2b-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-liquidai-lfm2-5-24b-a2b-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: LiquidAI/LFM2.5-24B-A2B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-liquidai-lfm2-5-24b-a2b-technical-construction-intelligence-liquidai-lfm2-5-2.md",
+      "repository": "LiquidAI/LFM2.5-24B-A2B",
+      "content_hash": "3db0598617bf7d7c8cbd9b4d0d73f1944b985cccb1a1525e206510e40d0b61e4",
+      "created_at": "2026-12-14T12:22:20.603Z"
+    },
+    "DOM-D-A093821F": {
+      "record_id": "DOM-D-A093821F",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): google/tcmalloc",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  \n> **Source**: github ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  \n> **Source Version**: `efa4ec6f`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synthes",
+      "content_hash": "d948f5658ccf7d5d9ce7d15d5c5b4daaff974b3a7596c76946e74c6656765503",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  \n> **Source**: github ([https://github.com/google/tcm -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  \n> **Source**: github ([https://github.com/google/tcm",
+      "provenance": {
+        "source_uri": "project://google-tcmalloc/google-tcmalloc-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T12:22:24.730Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (google-tcmalloc)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of google-tcmalloc"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T12:23:06.140Z"
+    },
+    "DOM-H-6FA3578E": {
+      "record_id": "DOM-H-6FA3578E",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Conv1D Cache Corruption on Variable Batch Prefill",
+      "content": "Convolutional cache states in autoregressive architectures must strictly clamp sequence dimension via trailing window slicing `[-conv_L_cache:]` to avoid buffer leaks.",
+      "content_hash": "b0c970974148a285dffde20b77f0849cce9c5a4c09017c19179c619a0c086fb3",
+      "summary": "Missing modulo/sliding slice invariant in the prefill cache update logic. -> Convolutional cache states in autoregressive architectures must strictly clamp sequence dimension via trailing window slicing `[-conv_L_cach",
+      "provenance": {
+        "source_uri": "project://hf-liquidai-lfm2.5-24b-a2b/hf-liquidai-lfm2.5-24b-a2b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T12:23:08.963Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-liquidai-lfm2.5-24b-a2b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`conv_L_cache: 3` and `conv_bias: false` configurations in `config.json`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T12:23:57.555Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-in": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-in",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-liquidai-lfm2.5-24b-a2b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-liquidai-lfm2-5-24b-a2b-learnings-technical-construction-intelligence-hf-liqu.md",
+      "repository": "hf-liquidai-lfm2.5-24b-a2b-learnings",
+      "content_hash": "6f683518f7dbab82334c704a3836b654792e41724a4c7ad0b65d3bfc6d5ed8e3",
+      "created_at": "2026-12-14T12:23:59.714Z"
+    },
+    "DOM-D-8BD893A5": {
+      "record_id": "DOM-D-8BD893A5",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): meshtastic/Meshtastic-Android",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  \n> **Source**: github ([https://github.com/meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android))  \n> **Source Version**: `a91bc0fd`  \n> **License**: GPL-3.0  \n> **Synthesi",
+      "content_hash": "d7eb52e24efc5c43bf645cddcd59f26c92d37a9adb786cc61378e74ee33aa951",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  \n> **Source**: github ([https://github. -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  \n> **Source**: github ([https://github.",
+      "provenance": {
+        "source_uri": "project://meshtastic-meshtastic-android/meshtastic-meshtastic-android-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T12:24:00.543Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (meshtastic-meshtastic-android)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of meshtastic-meshtastic-android"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T12:25:04.723Z"
     }
   }
 }

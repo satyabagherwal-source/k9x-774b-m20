@@ -18921,3 +18921,10 @@ Every entry in this ledger must capture:
 | `learn-huggingface-autotrust-jev-35b-nvfp4` | `https://huggingface.co/autotrust/JEV-35B-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-14T12:06:26.624Z |
 | `learn-github-meta-folly` | `https://github.com/facebook/folly` | `7ec5ce52` | Multi-dimensional audit evidence | 2026-12-14T12:06:30.453Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d97d5481` | Multi-dimensional audit evidence | 2026-12-14T12:06:44.175Z |
+| `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `efa4ec6f` | Multi-dimensional audit evidence | 2026-12-14T12:21:02.342Z |
+| `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `a91bc0fd` | Multi-dimensional audit evidence | 2026-12-14T12:21:08.306Z |
+| `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `e8c15872` | Multi-dimensional audit evidence | 2026-12-14T12:21:12.503Z |
+| `learn-huggingface-liquidai-lfm2-5-24b-a2b` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-14T12:22:19.566Z |
+| `learn-dom-d-a093821f` | `project://google-tcmalloc` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/google-tcmalloc-learnings.md` | 2026-12-14T12:23:06.224Z |
+| `learn-dom-h-6fa3578e` | `project://hf-liquidai-lfm2.5-24b-a2b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-learnings.md` | 2026-12-14T12:23:57.635Z |
+| `learn-dom-d-8bd893a5` | `project://meshtastic-meshtastic-android` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md` | 2026-12-14T12:25:04.807Z |

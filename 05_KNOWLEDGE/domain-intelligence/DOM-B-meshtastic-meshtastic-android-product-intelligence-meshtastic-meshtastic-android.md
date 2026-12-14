@@ -4,24 +4,24 @@
 {
   "source_repository": "meshtastic/Meshtastic-Android",
   "source_url": "https://github.com/meshtastic/Meshtastic-Android",
-  "source_version": "01e4ec6d",
+  "source_version": "a91bc0fd",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-10T12:31:33.305Z",
+  "timestamp": "2026-12-14T12:21:08.811Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshtastic-meshtastic-android",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android) (Revision: `01e4ec6d`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-10T12:31:33.305Z`  
+> **Provenance**: Harvested from [meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android) (Revision: `a91bc0fd`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-14T12:21:08.811Z`  
 > **Learning ID**: `learn-github-meshtastic-meshtastic-android`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshtastic/Meshtastic-Android:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T12:31:31.203Z  
+> **Harvest Timestamp**: 2026-12-14T12:21:07.206Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Android application for Meshtastic
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1969 stars
+- **Stars / Engagement**: 1980 stars
 
 ---
 
@@ -1372,509 +1372,770 @@ class AndroidBluetoothRepository(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `01e4ec6d` (2026-12-10)
-**Commit Message**: fix(settings): reset the frequency slot when the region, preset or bandwidth changes (#8483)
+### Incident Patch 1: `fc62f8ff` (2026-12-13)
+**Commit Message**: fix(l10n): unfreeze French and give every Chinese region a translation (#8539)
 
-**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/component/LoRaConfigItemList.kt` (modified, +11/-2)
+**File**: `core/resources/src/commonMain/composeResources/values-fr-rCA/schema_strings.xml` (removed, +0/-275)
 ```diff
-@@ -278,6 +278,7 @@ fun LoRaConfigScreen(
-                                 }
-                                 .build()
-                                 .withCodingRateOverrideFor(capabilities)
-+                                .withSlotAfter(before = formState.value, radio = loraConfig)
-                     },
-                 )
-                 HorizontalDivider()
-@@ -288,7 +289,12 @@ fun LoRaConfigScreen(
-                     checked = formState.value.use_preset,
-                     enabled = state.connected,
-                     onCheckedChange = {
--                        formState.value = formState.value.newBuilder().also { wb -> wb.use_preset = it }.build()
-+                        formState.value =
-+                            formState.value
-+                                .newBuilder()
-+                                .also { wb -> wb.use_preset = it }
-+                                .build()
-+                                .withSlotAfter(before = formState.value, radio = loraConfig)
-                     },
-                     containerColor = CardDefaults.cardColors().containerColor,
-                 )
-@@ -337,6 +343,7 @@ fun LoRaConfigScreen(
-                                     .also { wb -> wb.modem_preset = it }
-                                     .build()
-                                     .withCodingRateOverrideFor(capabilities)
-+                                    .withSlotAfter(before = formState.value, radio = loraConfig)
-                         },
-                     )
-                     if (capabilities.supportsCodingRateOverride) {
-@@ -353,7 +360,9 @@ fun LoRaConfigScreen(
-                         bandwidthSelection = bandwidthSelection,
-                         enabled = state.connected,
-                         focusManager = focusManager,
--                        onConfigChange = { formState.value = it },
-+                        onConfigChange = {
-+                            formState.value = it.withSlotAfter(before = formState.value, radio = loraConfig)
-+                        },
-                     )
-                 }
-             }
+@@ -1,275 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<!--
+-  ~ Copyright (c) 2025 Meshtastic LLC
+-  ~
+-  ~ This program is free software: you can redistribute it and/or modify
+-  ~ it under the terms of the GNU General Public License as published by
+-  ~ the Free Software Foundation, either version 3 of the License, or
+-  ~ (at your option) any later version.
+-  ~
+-  ~ This program is distributed in the hope that it will be useful,
+-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+-  ~ GNU General Public License for more details.
+-  ~
+-  ~ You should have received a copy of the GNU General Public License
+-  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-  -->
+-<resources>
+-    <!-- Generated by ./gradlew :schema-strings:sync from org.meshtastic:protobufs 2.8.3. Do not edit: change the schema, then run sync. -->
+-    <string name="schema_ambientlighting_blue">Bleu</string>
+-    <string name="schema_ambientlighting_current">Actif</string>
+-    <string name="schema_ambientlighting_green">Vert</string>
+-    <string name="schema_ambientlighting_led_state">État de la LED</string>
+-    <string name="schema_ambientlighting_red">Rouge</string>
+-    <string name="schema_audio_audio_baud_codec2_default">Par défaut</string>
+-    <string name="schema_audio_bitrate">Taux d'échantillonnage CODEC2</string>
+-    <string name="schema_audio_codec2_enabled">CODEC 2 activé</string>
+-    <string name="schema_audio_ptt_pin">Broche PTT</string>
+-    <string name="schema_bluetooth_enabled">Bluetooth activé</string>
+-    <string name="schema_bluetooth_fixed_pin">Code PIN fixe</string>
+-    <string name="schema_bluetooth_mode">Mode d'appariement</string>
+-    <string name="schema_bluetooth_pairingmode_fixed_pin">Code PIN fixe</string>
+-    <string name="schema_bluetooth_pairingmode_no_pin">Sans code PIN (connexion directe)</string>
+-    <string name="schema_cannedmessage_inputbroker_event_cw">Générer un événement d'entrée sur CW</string>
+-    <string name="schema_cannedmessage_inputbroker_event_press">Générer un événement d'entrée sur Appui</string>
+-    <string name="schema_cannedmessage_inputbroker_pin_a">Broche GPIO pour un encodeur rotatif port A</string>
+-    <string name="schema_cannedmessage_inputbroker_pin_b">Broche GPIO pour un encodeur rotatif port B</string>
+-    <string name="schema_cannedmessage_inputbroker_pin_press">Broche GPIO pour un encodeur rotatif port Appui</string>
+-    <string name="schema_cannedmessage_inputeventchar_back">Retour</string>
+-    <string name="schema_cannedmessage_inputeventchar_cancel">Annuler</string>
+-    <string name="schema_cannedmessage_inputeventchar_down">Bas</string>
+-    <string name="schema_cannedmessage_inputeventchar_left">Gauche</string>
+-    <string name="schema_cannedmessage_inputeventchar_none">Aucun</string>
+-    <string name="schema_cannedmessage_inputeventchar_right">Droite</string>
+-    <string name="schema_cannedmessage_inputeventchar_select">Sélectionner</string>
+-    <string name="schema_cannedmessage_inputeventchar_up">Haut</string>
+-    <string name="schema_cannedmessage_send_bell">Envoyer une sonnerie</string>
+-    <string name="schema_clientnotification_notificationtype_low_entropy_key_regenerated_description">Les clés compromises ont été détectées et régénérées.</string>
+-    <string name="schema_detectionsensor_enabled">Capteur de détection activé</string>
+-    <string name="schema_detectionsensor_monitor_pin">Broche GPIO à surveiller</string>
+-    <string name="schema_detectionsensor_name">Nom convivial</string>
+-    <string name="schema_detectionsensor_send_bell">Envoyer une sonnerie avec un message d'alerte</string>
+-    <string name="schema_detectionsensor_triggertype_logic_high">Haut</string>
+-    <string name="schema_device_button_gpio">GPIO du bouton</string>
+-    <string name="schema_device_buzzer_gpio">GPIO du buzzer</string>
+-    <string name="schema_device_disable_triple_click">Désactiver le triple clic</string>
+-    <string name="schema_device_double_tap_as_button_press">Double clic comme appui sur le bouton</string>
+-    <string name="schema_device_double_tap_as_button_press_description">Traiter un double appui sur les accéléromètres compatibles comme une pression de bouton utilisateur.</string>
+-    <string name="schema_device_node_info_broadcast_secs">Intervalle de diffusion des infos nœud</string>
+-    <string name="schema_device_rebroadcast_mode">Mode de réémission</string>
+-    <string name="schema_device_rebroadcastmode_all">Tout</string>
+-    <string name="schema_device_rebroadcastmode_all_skip_decoding">Tout, saute le décodage</string>
+-    <string name="schema_device_rebroadcastmode_core_portnums_only">Seulement les ports noyau</string>
+-    <string name="schema_device_rebroadcastmode_known_only">Connus seulement</string>
+-    <string name="schema_device_rebroadcastmode_local_only">Local uniquement</string>
+-    <string name="sch
 ```
 
-**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/component/LoRaSlotPolicy.kt` (added, +35/-0)
+**File**: `core/resources/src/commonMain/composeResources/values-fr/schema_strings.xml` (modified, +7/-27)
 ```diff
-@@ -0,0 +1,35 @@
-+/*
-+ * Copyright (c) 2026 Meshtastic LLC
-+ *
-+ * This program is free software: you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License as published by
-+ * the Free Software Foundation, either version 3 of the License, or
-+ * (at your option) any later version.
-+ *
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-+ *
-+ * You should have received a copy of the GNU General Public License
-+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
-+ */
-+package org.meshtastic.feature.settings.radio.component
-+
-+import org.meshtastic.proto.Config
-+
-+/**
-+ * Firmware sizes frequency slots from the region and bandwidth (`RadioInterface::frequencySlotCount`), so an edit from
-+ * [before] onto a new grid goes back to slot 0, which firmware derives, and one back on [radio]'s grid takes its slot
-+ * again.
-+ */
-+internal fun Config.LoRaConfig.withSlotAfter(before: Config.LoRaConfig, radio: Config.LoRaConfig): Config.LoRaConfig =
-+    when {
-+        hasSlotGridOf(before) -> this
-+        hasSlotGridOf(radio) -> newBuilder().also { wb -> wb.channel_num = radio.channel_num }.build()
-+        else -> newBuilder().also { wb -> wb.channel_num = 0 }.build()
-+    }
-+
-+private fun Config.LoRaConfig.hasSlotGridOf(other: Config.LoRaConfig): Boolean = region == other.region &&
-+    use_preset == other.use_preset &&
-+    if (use_preset) modem_preset == other.modem_preset else bandwidth == other.bandwidth
+@@ -16,7 +16,7 @@
+   ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+   -->
+ <resources>
+-    <!-- Generated by ./gradlew :schema-strings:sync from org.meshtastic:protobufs 2.8.1. Do not edit: change the schema, then run sync. -->
++    <!-- Generated by ./gradlew :schema-strings:sync from org.meshtastic:protobufs 2.8.3. Do not edit: change the schema, then run sync. -->
+     <string name="schema_ambientlighting_blue">Bleu</string>
+     <string name="schema_ambientlighting_current">Actif</string>
+     <string name="schema_ambientlighting_green">Vert</string>
+@@ -25,17 +25,12 @@
+     <string name="schema_audio_audio_baud_codec2_default">Par défaut</string>
+     <string name="schema_audio_bitrate">Taux d'échantillonnage CODEC2</string>
+     <string name="schema_audio_codec2_enabled">CODEC 2 activé</string>
+-    <string name="schema_audio_i2s_din">Données de sortie I2S</string>
+-    <string name="schema_audio_i2s_sck">Horloge I2C</string>
+-    <string name="schema_audio_i2s_sd">Données d'entrée I2S</string>
+-    <string name="schema_audio_i2s_ws">Selection de mot I2S</string>
+     <string name="schema_audio_ptt_pin">Broche PTT</string>
+     <string name="schema_bluetooth_enabled">Bluetooth activé</string>
+     <string name="schema_bluetooth_fixed_pin">Code PIN fixe</string>
+     <string name="schema_bluetooth_mode">Mode d'appariement</string>
+     <string name="schema_bluetooth_pairingmode_fixed_pin">Code PIN fixe</string>
+     <string name="schema_bluetooth_pairingmode_no_pin">Sans code PIN (connexion directe)</string>
+-    <string name="schema_cannedmessage_inputbroker_event_ccw">Générer un événement d'entrée sur CCW</string>
+     <string name="schema_cannedmessage_inputbroker_event_cw">Générer un événement d'entrée sur CW</string>
+     <string name="schema_cannedmessage_inputbroker_event_press">Générer un événement d'entrée sur Appui</string>
+     <string name="schema_cannedmessage_inputbroker_pin_a">Broche GPIO pour un encodeur rotatif port A</string>
+@@ -49,47 +44,38 @@
+     <string name="schema_cannedmessage_inputeventchar_right">Droite</string>
+     <string name="schema_cannedmessage_inputeventchar_select">Sélectionner</string>
+     <string name="schema_cannedmessage_inputeventchar_up">Haut</string>
+-    <string name="schema_cannedmessage_rotary1_enabled">Encodeur rotatif #1 activé</string>
+     <string name="schema_cannedmessage_send_bell">Envoyer une sonnerie</string>
+-    <string name="schema_cannedmessage_updown1_enabled">Entrée Haut/Bas/Select activée</string>
+-    <string name="schema_detectionsensor_detection_trigger_type">Type du déclencheur de détection</string>
++    <string name="schema_clientnotification_notificationtype_low_entropy_key_regenerated_description">Les clés compromises ont été détectées et régénérées.</string>
+     <string name="schema_detectionsensor_enabled">Capteur de détection activé</string>
+     <string name="schema_detectionsensor_monitor_pin">Broche GPIO à surveiller</string>
+     <string name="schema_detectionsensor_name">Nom convivial</string>
+     <string name="schema_detectionsensor_send_bell">Envoyer une sonnerie avec un message d'alerte</string>
+     <string name="schema_detectionsensor_triggertype_logic_high">Haut</string>
+-    <string name="schema_detectionsensor_use_pullup">Utiliser le mode INPUT_PULLUP</string>
+     <string name="schema_device_button_gpio">GPIO du bouton</string>
+     <string name="schema_device_buzzer_gpio">GPIO du buzzer</string>
+     <string name="schema_device_disable_triple_click">Désactiver le triple clic</string>
+     <string name="schema_device_double_tap_as_button_press">Double clic comme appui sur le bouton</string>
+     <string name="schema_device_double_tap_as_button_press_description">Traiter un double appui sur les accéléromètres compatibles comme une pression de bouton utilisateur.</string>
+-    <string name="schema_device_led_heartbeat_disabled">LED de vérification de fonctionnement (heartbeat)</string>
+     <string name="schema_device_node_info_broadcast_secs">Intervalle de diffusion des infos nœud</string>
+     <string name="schema_device_rebroadcast_mode">Mode de réémission</string>
+     <string name="schema_device_rebroadcastmode_all">Tout</string>
+     <string name="schema_device_rebroadcastmode_all_skip_decoding">Tout, saute le décodage</string>
+-    <string name="schema_device_rebroadcastmode_all_skip_decoding_description">Identique au comportement de TOUS mais ignore le décodage des paquets et les rediffuse simplement. Uniquement disponible pour le rôle Répéteur. Définir cela sur tout autre rôle entraînera le comportement de TOUS.</string>
+     <string name="schema_device_rebroadcastmode_core_portnums_only">Seulement les ports noyau</string>
+     <string name="schema_device_rebroadcastmode_known_only">Connus seulement</string>
+     <string name="schema_device_rebroadcastmode_local_only">Local uniquement</string>
+-    <string name="schema_device_rebroadcastmode_local_only_description">Ignore les mes
 ```
 
-**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/setup/RadioSetupPages.kt` (modified, +15/-5)
+**File**: `core/resources/src/commonMain/composeResources/values-fr/strings.xml` (modified, +61/-46)
 ```diff
-@@ -135,7 +135,12 @@ internal fun IntroPage() {
- }
- 
- @Composable
--internal fun RegionPage(loraForm: ConfigState<Config.LoRaConfig>, state: RadioConfigState, capabilities: Capabilities) {
-+internal fun RegionPage(
-+    loraForm: ConfigState<Config.LoRaConfig>,
-+    storedLora: Config.LoRaConfig,
-+    state: RadioConfigState,
-+    capabilities: Capabilities,
-+) {
-     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-         val regionPresetMap = if (capabilities.supportsLoraRegionPresetMap) state.loraRegionPresetMap else null
-         val suggested = remember { suggestedRegionForCountry(currentRegionCode()) }
-@@ -144,7 +149,7 @@ internal fun RegionPage(loraForm: ConfigState<Config.LoRaConfig>, state: RadioCo
-         var suggestionShown by rememberSaveable { mutableStateOf(false) }
-         remember(loraForm) {
-             if (loraForm.value.region == RegionCode.UNSET && suggested != null) {
--                loraForm.value = loraForm.value.withSetupRegion(suggested, regionPresetMap)
-+                loraForm.value = loraForm.value.withSetupRegion(suggested, regionPresetMap, storedLora)
-                 suggestionShown = true
-             }
-             true
-@@ -163,7 +168,7 @@ internal fun RegionPage(loraForm: ConfigState<Config.LoRaConfig>, state: RadioCo
-             selected = region,
-             onSelect = { picked ->
-                 suggestionShown = false
--                loraForm.value = loraForm.value.withSetupRegion(picked, regionPresetMap)
-+                loraForm.value = loraForm.value.withSetupRegion(picked, regionPresetMap, storedLora)
-             },
-         )
-         if (suggestionShown && region == suggested) {
-@@ -185,7 +190,12 @@ internal fun setupConstraintFor(map: LoRaRegionPresetMap?, region: RegionCode):
-     region.takeIf { it != RegionCode.UNSET }?.let { map.constraintFor(it) }
- 
- @Composable
--internal fun PresetPage(loraForm: ConfigState<Config.LoRaConfig>, state: RadioConfigState, capabilities: Capabilities) {
-+internal fun PresetPage(
-+    loraForm: ConfigState<Config.LoRaConfig>,
-+    storedLora: Config.LoRaConfig,
-+    state: RadioConfigState,
-+    capabilities: Capabilities,
-+) {
-     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-         val regionPresetMap = if (capabilities.supportsLoraRegionPresetMap) state.loraRegionPresetMap else null
-         val region = loraForm.value.region
-@@ -222,7 +232,7 @@ internal fun PresetPage(loraForm: ConfigState<Config.LoRaConfig>, state: RadioCo
-                 enabled = true,
-                 items = items,
-                 selectedItem = loraForm.value.modem_preset,
--                onItemSelected = { loraForm.value = loraForm.value.withSetupPreset(it) },
-+                onItemSelected = { loraForm.value = loraForm.value.withSetupPreset(it, storedLora) },
-                 summary =
-                 if (presetsGated) stringResource(Res.string.config_lora_modem_preset_licensed_summary) else null,
-             )
+@@ -119,7 +119,6 @@
+     <string name="bandwidth_unsupported_summary">Cette bande passante n'est pas prise en charge par la radio connectée dans la région sélectionnée. Choisissez une valeur supportée avant d'enregistrer.</string>
+     <string name="baro_pressure">Baro</string>
+     <string name="battery">Batterie</string>
+-    <string name="battery_ina_2xx_i2c_address">Adresse I2C de la batterie INA_2XX</string>
+     <string name="ble_devices">Appareils Bluetooth</string>
+     <string name="ble_scan_needs_location_services">La recherche Bluetooth nécessite également des services de localisation activés pour cette version d'Android. Votre position n'est pas utilisée.</string>
+     <!-- BLUETOOTH -->
+@@ -169,6 +168,7 @@
+     <string name="canned_message_enabled">Messages prédéfinis activés</string>
+     <string name="cant_change_no_radio">Impossible de modifier le canal, car la radio n'est pas encore connectée. Veuillez réessayer.</string>
+     <string name="cant_shutdown">Arrêt non pris en charge sur cet appareil</string>
++    <!-- CARDINAL -->
+     <string name="ch_util_definition">Utilisation pour le canal actuel, y compris TX bien formé, RX et RX mal formé (AKA bruit).</string>
+     <!-- CHANNEL -->
+     <string name="channel">Ch</string>
+@@ -219,8 +219,10 @@
+     <string name="client_notification">Notification client</string>
+     <string name="close">Fermer</string>
+     <string name="close_selection">Fermer le choix</string>
++    <!-- CO2 -->
+     <string name="co2">CO₂</string>
+     <string name="co2_humidity">CO₂ Humidité</string>
++    <string name="co2_level_good">Bon</string>
+     <string name="co2_temperature">CO₂ Température</string>
+     <string name="collapse_chart">Réduire le graphique</string>
+     <string name="collapsed">Réduit</string>
+@@ -262,6 +264,8 @@
+     <string name="connected_device">Périphérique connecté</string>
+     <string name="connected_sleeping">Connecté à la radio, mais en mode veille</string>
+     <string name="connecting">Connexion en cours</string>
++    <!-- CONNECTION -->
++    <string name="connection_failed">Échec de la connexion</string>
+     <string name="connection_status">Connexions actuelles :</string>
+     <string name="connections">Connexion</string>
+     <string name="contact_muted_snackbar">Muet %1$s</string>
+@@ -295,7 +299,6 @@
+     <string name="debug_filter_add">Ajouter un filtre</string>
+     <string name="debug_filter_add_custom">Ajouter un filtre personnalisé</string>
+     <string name="debug_filter_clear">Supprimer tous les filtres</string>
+-    <string name="debug_filter_included">Filtre inclus</string>
+     <string name="debug_filter_preset_title">Filtres prédéfinis</string>
+     <string name="debug_filters">Filtres</string>
+     <string name="debug_logcat_empty">Aucun journal d'application à afficher</string>
+@@ -311,6 +314,7 @@
+     <string name="debug_store_logs_title">Stocker les journaux de maillage</string>
+     <string name="debug_tab_app_logs">Journal de l'application</string>
+     <string name="debug_tab_packets">Paquets</string>
++    <!-- DEEP -->
+     <string name="deep_link_connect_message">Un lien demande à cette application de se connecter à l'appareil %1$s. Ne continuez que si vous avez confiance en l'origine du lien.</string>
+     <string name="deep_link_connect_title">Se connecter à cet appareil ?</string>
+     <string name="deep_link_disconnect_message">Un lien demande à cette application de se déconnecter de votre appareil. Continuez uniquement si vous faites confiance à l'origine du lien.</string>
+@@ -407,7 +411,6 @@
+     <string name="discovery_session_detail">Détails de la Session</string>
+     <string name="discovery_shifting_to">Déplacement vers %1$s</string>
+     <string name="discovery_start_scan">Démarrer l'analyse</string>
+-    <string name="discovery_start_scan_disabled">Bouton de démarrage d'analyse désactivé. %1$s</string>
+     <string name="discovery_start_scan_reason_24ghz_unsupported">le matériel radio ne supporte pas le 2.4 GHz</string>
+     <string name="discovery_start_scan_reason_no_presets">Aucun préréglage sélectionné</string>
+     <string name="discovery_start_scan_reason_not_connected">Appareil non connecté</string>
+@@ -423,14 +426,12 @@
+     <string name="discovery_stat_online_total_nodes">Nœuds en ligne / Total</string>
+     <string name="discovery_stat_packets_rx">Paquets RX</string>
+     <string name="discovery_stat_packets_tx">Paquets TX</string>
+-    <string name="discovery_stat_selected">Sélectionné</string>
+     <string name="discovery_stat_session_overview">Aperçu de la session</string>
+     <string name="discovery_stat_status">Statut</string>
+     <string name="discovery_stat_success_rate">Taux de réussite</string>
+     <string name="discovery_stat_total_messages">Messages totaux</string>
+     <string name="discovery_stat_total_unique_nodes">Total de nœuds uniques</string>
+     <string name="discovery_stat_unique_nodes">Nœuds uniques</string>
+-    <string name="discovery_stat_unselected">Non sélecti
 ```
 
-**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/setup/RadioSetupPolicy.kt` (modified, +17/-8)
+**File**: `crowdin.yml` (modified, +11/-4)
 ```diff
-@@ -25,6 +25,7 @@ import org.meshtastic.core.resources.radio_setup_edit_title
- import org.meshtastic.core.resources.radio_setup_title
- import org.meshtastic.feature.settings.radio.component.hasFlag
- import org.meshtastic.feature.settings.radio.component.withFlag
-+import org.meshtastic.feature.settings.radio.component.withSlotAfter
- import org.meshtastic.proto.ChannelSettings
- import org.meshtastic.proto.Config
- import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
-@@ -60,25 +61,33 @@ internal const val RADIO_SETUP_BEACON_LIMIT = 5
+@@ -12,18 +12,22 @@ files:
+     type: android
+     # Strings and docs share these names. Serbian has two scripts, and CMP needs a script-less directory
+     # for a script-less device locale: Cyrillic, the default script, is plain `sr`, Latin is `b+sr+Latn`;
+-    # unmapped, Crowdin renders `srp` and `sr`, which CMP reads as two unrelated languages. Canadian French
+-    # would otherwise render `fr` like France's and overwrite it.
++    # unmapped, Crowdin renders `srp` and `sr`, which CMP reads as two unrelated languages.
++    # Crowdin's export renders %two_letters_code% before languages_mapping applies, so a regional variant
++    # lands on its base language's path and one overwrites the other. fr-CA has no translations of its own
++    # (Crowdin serves it fr's), and Canadian devices fall back to values-fr.
++    excluded_target_languages: &resource_excluded
++      - fr-CA
+     languages_mapping: &resource_locales
+       two_letters_code:
+         sr: sr
+         sr-Latn: b+sr+Latn
+-        fr-CA: fr-rCA
+         # Devices report Norwegian Bokmål as `nb`, which CMP never matches to `no`.
+         "no": nb
+         # Pinned so the md docs render what the android strings already do.
+         pt-BR: pt-rBR
+-        zh-CN: zh-rCN
++        # Simplified is the plain `zh` base, so zh-SG, zh-HK and a region-less zh resolve to it, not English.
++        zh-CN: zh
+         zh-TW: zh-rTW
+   # Generated by ./gradlew :schema-strings:sync from the protobufs field metadata; the English is the schema's.
+   - source: /**/composeResources/values/schema_strings.xml
+@@ -34,6 +38,7 @@ files:
+     escape_special_characters: 0
+     type: android
+     languages_mapping: *resource_locales
++    excluded_target_languages: *resource_excluded
+   # Crowdin's %locale% is not Google Play's language set: it renders regions Play rejects
+   # (ar-SA), `srp` for Serbian, and the modern Hebrew code where Play wants the legacy one.
+   # Nothing validates this - supply uploads every directory it finds and fastlane documents
+@@ -80,7 +85,9 @@ files:
+     translation: /docs/%two_letters_code%/user/%original_file_name%
+     type: md
+     languages_mapping: *resource_locales
++    excluded_target_languages: *resource_excluded
+   - source: /docs/en/index.md
+     translation: /docs/%two_letters_code%/%original_file_name%
+     type: md
+     languages_mapping: *resource_locales
++    excluded_target_languages: *resource_excluded
+```
+
+**File**: `docs/_config.yml` (modified, +2/-8)
+```diff
+@@ -94,12 +94,6 @@ defaults:
+       layout: locale_page
+       locale: fi
+       nav_exclude: true
+-  - scope:
+-      path: "fr-rCA"
+-    values:
+-      layout: locale_page
+-      locale: fr-rCA
+-      nav_exclude: true
+   - scope:
+       path: "fr"
+     values:
+@@ -263,10 +257,10 @@ defaults:
+       locale: uk
+       nav_exclude: true
+   - scope:
+-      path: "zh-rCN"
++      path: "zh"
+     values:
+       layout: locale_page
+-      locale: zh-rCN
++      locale: zh
+       nav_exclude: true
+   - scope:
+       path: "zh-rTW"
+```
+
+**File**: `docs/_data/locales.yml` (modified, +1/-4)
+```diff
+@@ -33,9 +33,6 @@ et:
+ fi:
+   name: "Suomi"
+   dir: ltr
+-fr-rCA:
+-  name: "Français (Canada)"
+-  dir: ltr
+ fr:
+   name: "Français"
+   dir: ltr
+@@ -117,7 +114,7 @@ tr:
+ uk:
+   name: "Українська"
+   dir: ltr
+-zh-rCN:
++zh:
+   name: "中文 (简体)"
+   dir: ltr
+ zh-rTW:
+```
+
+**File**: `docs/en/user/translate.md` (modified, +1/-1)
+```diff
+@@ -72,7 +72,7 @@ docs/
+ └── ...
+ ```
  
- /**
-  * The LoRa config the region page writes when [region] is chosen: the region, and the preset [presetForRegionChange]
-- * picks for it. Custom modem settings (`use_preset` off) are kept until the user picks a preset.
-+ * picks for it, with the slot [withSlotAfter] gives against the [stored] config. Custom modem settings (`use_preset`
-+ * off) are kept until the user picks a preset.
+-App strings and doc pages use the same locale names, so `values-de` and `docs/de` hold the same language. Most are a bare language code, which covers every region of that language. A few name a region or script where the language needs it: `pt-rBR` (Portuguese, Brazil), `fr-rCA` (French, Canada), `zh-rCN` and `zh-rTW` (Chinese), and `b+sr+Latn` for Serbian in Latin script, where plain `sr` is Cyrillic. Norwegian Bokmål is `nb`.
++App strings and doc pages use the same locale names, so `values-de` and `docs/de` hold the same language. Most are a bare language code, which covers every region of that language. A few name a region or script where the language needs it: `pt-rBR` (Portuguese, Brazil), `zh-rTW` (Chinese, Traditional, where plain `zh` is Simplified), and `b+sr+Latn` for Serbian in Latin script, where plain `sr` is Cyrillic. Norwegian Bokmål is `nb`.
+ 
+ The app follows your phone's language unless you pick one under **Language** in the app's settings.
+ 
+```
+
+**File**: `docs/fr-rCA/index.md` (removed, +0/-26)
+```diff
+@@ -1,26 +0,0 @@
+----
+-title: Home
+-layout: default
+-nav_order: 0
+----
+-
+-# Meshtastic Android App Documentation
+-
+-User and developer documentation for the Meshtastic Android, Desktop and web app, built with Kotlin Multiplatform.
+-
+-Use the sidebar navigation to browse the **User Guide** for app features and the **Developer Guide** for contributing to the project.
+-
+-## Liens rapides
+-
+-| Guide                                                               | Description                                                                   |
+-| ------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+-| [Démarrer](user/onboarding)                                         | Connect your first node and send a message                                    |
+-| [Messages & Canaux](user/messages-and-channels) | Diffusions de chaînes, messages directs, réactions et chiffrement             |
+-| [Nœuds (user/nodes)    | Comprendre la liste des nœuds du réseau de maillage                           |
+-| [Mesure du Signal](user/signal-meter)                               | Comment fonctionne le compteur de qualité du signal LoRa                      |
+-| [Unités et Localisation](user/units-and-locale)                     | Comment les températures, les distances et le temps s'adaptent à votre région |
+-| [Application de bureau](user/desktop)                               | Utilisation de Linux, macOS et Windows                                        |
+-| [Architecture](developer/architecture)                              | Aperçu de l'architecture de l'application pour les contributeurs              |
+-| [Contribuer](developer/contributing)                                | Nommage des branches, flux de production PR et commandes de vérification      |
+-
+-Cette documentation est servie à partir de la même source markdown qui alimente le navigateur dans l'application **Aide et Documentation**.
+```
+
+---
+
+### Incident Patch 2: `b0e5a8d6` (2026-12-13)
+**Commit Message**: feat(ui): use the Expressive LoadingIndicator for indeterminate spinners (#8537)
+
+**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/TransparentModeNotice.kt` (modified, +4/-2)
+```diff
+@@ -25,7 +25,8 @@ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.size
+ import androidx.compose.material3.Card
+ import androidx.compose.material3.CardDefaults
+-import androidx.compose.material3.CircularProgressIndicator
++import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
++import androidx.compose.material3.LoadingIndicator
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Surface
+ import androidx.compose.material3.Text
+@@ -92,6 +93,7 @@ fun TransparentModeNoticeHost(suppressed: Boolean, viewModel: TransparentModeVie
+  * The transparent mode notice. With no [turnOff] it explains the mode and offers the choice; otherwise it reports where
+  * the turn-off stands. [onClose] leaves the node as it is.
   */
--internal fun Config.LoRaConfig.withSetupRegion(region: RegionCode, map: LoRaRegionPresetMap?): Config.LoRaConfig {
-+internal fun Config.LoRaConfig.withSetupRegion(
-+    region: RegionCode,
-+    map: LoRaRegionPresetMap?,
-+    stored: Config.LoRaConfig,
-+): Config.LoRaConfig {
-     val preset = map.presetForRegionChange(previousRegion = this.region, newRegion = region, current = modem_preset)
-     return newBuilder()
-         .also { wb ->
-             wb.region = region
-             wb.modem_preset = preset
++@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+ @Composable
+ fun TransparentModeNotice(
+     turnOff: TransparentModeTurnOff?,
+@@ -113,7 +115,7 @@ fun TransparentModeNotice(
+                         verticalAlignment = Alignment.CenterVertically,
+                         horizontalArrangement = Arrangement.spacedBy(16.dp),
+                     ) {
+-                        CircularProgressIndicator(modifier = Modifier.size(24.dp))
++                        LoadingIndicator(modifier = Modifier.size(24.dp))
+                         Text(text = stringResource(Res.string.transparent_mode_turning_off))
+                     }
+                 },
+```
+
+**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/emoji/EmojiPickerDialog.kt` (modified, +4/-3)
+```diff
+@@ -15,7 +15,7 @@
+  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  */
+ @file:Suppress("TooManyFunctions")
+-@file:OptIn(ExperimentalMaterial3Api::class)
++@file:OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
+ 
+ package org.meshtastic.core.ui.emoji
+ 
+@@ -45,10 +45,11 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+ import androidx.compose.foundation.shape.CircleShape
+ import androidx.compose.foundation.shape.RoundedCornerShape
+-import androidx.compose.material3.CircularProgressIndicator
+ import androidx.compose.material3.ExperimentalMaterial3Api
++import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.IconButton
++import androidx.compose.material3.LoadingIndicator
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.ModalBottomSheet
+ import androidx.compose.material3.PrimaryScrollableTabRow
+@@ -207,7 +208,7 @@ fun EmojiPickerDialog(
+             )
+         } else {
+             Box(modifier = Modifier.fillMaxWidth().height(200.dp), contentAlignment = Alignment.Center) {
+-                CircularProgressIndicator()
++                LoadingIndicator()
+             }
          }
-         .build()
-+        .withSlotAfter(before = this, radio = stored)
+     }
+```
+
+**File**: `feature/discovery/src/commonMain/kotlin/org/meshtastic/feature/discovery/ui/DiscoveryMapScreen.kt` (modified, +4/-2)
+```diff
+@@ -19,9 +19,10 @@ package org.meshtastic.feature.discovery.ui
+ import androidx.compose.foundation.layout.Box
+ import androidx.compose.foundation.layout.fillMaxSize
+ import androidx.compose.foundation.layout.padding
+-import androidx.compose.material3.CircularProgressIndicator
++import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.IconButton
++import androidx.compose.material3.LoadingIndicator
+ import androidx.compose.material3.Scaffold
+ import androidx.compose.material3.Text
+ import androidx.compose.material3.TopAppBar
+@@ -45,6 +46,7 @@ import org.meshtastic.feature.discovery.DiscoveryMapViewModel
+  * Full-screen map showing all discovered nodes from a scan session. Delegates to the flavor-specific map implementation
+  * via [LocalDiscoveryMapProvider].
+  */
++@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+ @Composable
+ fun DiscoveryMapScreen(viewModel: DiscoveryMapViewModel, onNavigateUp: () -> Unit, modifier: Modifier = Modifier) {
+     val session by viewModel.session.collectAsStateWithLifecycle()
+@@ -67,7 +69,7 @@ fun DiscoveryMapScreen(viewModel: DiscoveryMapViewModel, onNavigateUp: () -> Uni
+         val currentSession = session
+         if (currentSession == null) {
+             Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
+-                CircularProgressIndicator()
++                LoadingIndicator()
+             }
+             return@Scaffold
+         }
+```
+
+**File**: `feature/discovery/src/commonMain/kotlin/org/meshtastic/feature/discovery/ui/DiscoverySummaryScreen.kt` (modified, +7/-1)
+```diff
+@@ -19,6 +19,7 @@
+ package org.meshtastic.feature.discovery.ui
+ 
+ import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Box
+ import androidx.compose.foundation.layout.Column
+ import androidx.compose.foundation.layout.Row
+ import androidx.compose.foundation.layout.Spacer
+@@ -31,8 +32,10 @@ import androidx.compose.foundation.lazy.items
+ import androidx.compose.material3.Card
+ import androidx.compose.material3.CardDefaults
+ import androidx.compose.material3.CircularProgressIndicator
++import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.IconButton
++import androidx.compose.material3.LoadingIndicator
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Scaffold
+ import androidx.compose.material3.Text
+@@ -129,6 +132,7 @@ fun DiscoverySummaryScreen(
  }
  
- /** Choosing a preset also leaves custom modem settings behind. */
--internal fun Config.LoRaConfig.withSetupPreset(preset: ModemPreset): Config.LoRaConfig = newBuilder()
--    .also { wb ->
--        wb.modem_preset = preset
--        wb.use_preset = true
--    }
--    .build()
-+internal fun Config.LoRaConfig.withSetupPreset(preset: ModemPreset, stored: Config.LoRaConfig): Config.LoRaConfig =
-+    newBuilder()
-+        .also { wb ->
-+            wb.modem_preset = preset
-+            wb.use_preset = true
-+        }
-+        .build()
-+        .withSlotAfter(before = this, radio = stored)
+ @Composable
++@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+ @Suppress("LongParameterList", "LongMethod")
+ private fun DiscoverySummaryContent(
+     session: DiscoverySessionEntity?,
+@@ -173,7 +177,9 @@ private fun DiscoverySummaryContent(
+         },
+     ) { padding ->
+         if (session == null) {
+-            CircularProgressIndicator(modifier = Modifier.fillMaxSize().padding(padding))
++            Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
++                LoadingIndicator()
++            }
+             return@Scaffold
+         }
  
- /** At most one LoRa write, and only when the region, the preset or the preset mode changed. */
- internal fun loraSetupChanged(stored: Config.LoRaConfig, edited: Config.LoRaConfig): Boolean =
 ```
 
-**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/setup/RadioSetupScreen.kt` (modified, +2/-2)
+**File**: `feature/docs/src/commonMain/kotlin/org/meshtastic/feature/docs/ui/ChirpyAssistantSheet.kt` (modified, +4/-3)
 ```diff
-@@ -202,9 +202,9 @@ fun RadioSetupScreen(
-                 when (step) {
-                     RadioSetupStep.INTRO -> IntroPage()
+@@ -44,11 +44,12 @@ import androidx.compose.foundation.text.KeyboardActions
+ import androidx.compose.foundation.text.KeyboardOptions
+ import androidx.compose.material3.Card
+ import androidx.compose.material3.CardDefaults
+-import androidx.compose.material3.CircularProgressIndicator
+ import androidx.compose.material3.ExperimentalMaterial3Api
++import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.IconButton
+ import androidx.compose.material3.LinearProgressIndicator
++import androidx.compose.material3.LoadingIndicator
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.ModalBottomSheet
+ import androidx.compose.material3.OutlinedTextField
+@@ -193,7 +194,7 @@ private fun ChirpyChatSheet(
  
--                    RadioSetupStep.REGION -> RegionPage(loraForm, state, capabilities)
-+                    RadioSetupStep.REGION -> RegionPage(loraForm, storedLora, state, capabilities)
+ private const val PERCENT_MULTIPLIER = 100
  
--                    RadioSetupStep.PRESET -> PresetPage(loraForm, state, capabilities)
-+                    RadioSetupStep.PRESET -> PresetPage(loraForm, storedLora, state, capabilities)
- 
-                     RadioSetupStep.NAME ->
-                         NamePage(
+-@OptIn(ExperimentalMaterial3Api::class)
++@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
+ @Composable
+ private fun ChirpyCheckingSheet(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
+     ModalBottomSheet(
+@@ -206,7 +207,7 @@ private fun ChirpyCheckingSheet(onDismiss: () -> Unit, modifier: Modifier = Modi
+         ),
+     ) {
+         Column(modifier = Modifier.fillMaxWidth().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+-            CircularProgressIndicator(modifier = Modifier.size(32.dp))
++            LoadingIndicator(modifier = Modifier.size(32.dp))
+             Spacer(modifier = Modifier.height(16.dp))
+             Text(stringResource(CoreRes.string.chirpy_checking), style = MaterialTheme.typography.bodyMedium)
+         }
 ```
 
-**File**: `feature/settings/src/commonTest/kotlin/org/meshtastic/feature/settings/radio/component/LoRaSlotPolicyTest.kt` (added, +88/-0)
+**File**: `feature/docs/src/commonMain/kotlin/org/meshtastic/feature/docs/ui/DocsBrowserScreen.kt` (modified, +4/-2)
 ```diff
-@@ -0,0 +1,88 @@
-+/*
-+ * Copyright (c) 2026 Meshtastic LLC
-+ *
-+ * This program is free software: you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License as published by
-+ * the Free Software Foundation, either version 3 of the License, or
-+ * (at your option) any later version.
-+ *
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-+ *
-+ * You should have received a copy of the GNU General Public License
-+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
-+ */
-+package org.meshtastic.feature.settings.radio.component
+@@ -24,13 +24,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.lazy.LazyColumn
+ import androidx.compose.foundation.lazy.items
+-import androidx.compose.material3.CircularProgressIndicator
+ import androidx.compose.material3.ExperimentalMaterial3Api
++import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+ import androidx.compose.material3.HorizontalDivider
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.IconButton
+ import androidx.compose.material3.ListItem
+ import androidx.compose.material3.ListItemDefaults
++import androidx.compose.material3.LoadingIndicator
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Scaffold
+ import androidx.compose.material3.SearchBarDefaults
+@@ -153,6 +154,7 @@ fun DocsBrowserScreen(
+ }
+ 
+ /** The loading / empty / results states shown below the search field, shared between the inline and expanded bar. */
++@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+ @Composable
+ private fun DocsResultsContent(
+     pages: List<DocPage>,
+@@ -167,7 +169,7 @@ private fun DocsResultsContent(
+                 verticalArrangement = Arrangement.Center,
+                 horizontalAlignment = Alignment.CenterHorizontally,
+             ) {
+-                CircularProgressIndicator()
++                LoadingIndicator()
+                 Text(
+                     text = stringResource(Res.string.doc_loading),
+                     style = MaterialTheme.typography.bodyMedium,
+```
+
+**File**: `feature/docs/src/commonMain/kotlin/org/meshtastic/feature/docs/ui/DocsPageRouteScreen.kt` (modified, +4/-2)
+```diff
+@@ -22,9 +22,10 @@ import androidx.compose.foundation.layout.fillMaxSize
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.rememberScrollState
+ import androidx.compose.foundation.verticalScroll
+-import androidx.compose.material3.CircularProgressIndicator
++import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.IconButton
++import androidx.compose.material3.LoadingIndicator
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Scaffold
+ import androidx.compose.material3.Text
+@@ -61,6 +62,7 @@ import org.meshtastic.feature.docs.model.ModelReadiness
+ import org.meshtastic.feature.docs.model.TranslationSource
+ 
+ /** Routes a page ID to the appropriate page renderer surface. */
++@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+ @Suppress("LongMethod", "LongParameterList")
+ @Composable
+ fun DocsPageRouteScreen(
+@@ -132,7 +134,7 @@ fun DocsPageRouteScreen(
+                         verticalArrangement = Arrangement.Center,
+                         horizontalAlignment = Alignment.CenterHorizontally,
+                     ) {
+-                        CircularProgressIndicator()
++                        LoadingIndicator()
+                     }
+                 }
+ 
+```
+
+**File**: `feature/messaging/src/commonMain/kotlin/org/meshtastic/feature/messaging/MessageListPaged.kt` (modified, +9/-7)
+```diff
+@@ -26,7 +26,8 @@ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.lazy.LazyColumn
+ import androidx.compose.foundation.lazy.LazyListState
+ import androidx.compose.foundation.lazy.rememberLazyListState
+-import androidx.compose.material3.CircularProgressIndicator
++import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
++import androidx.compose.material3.LoadingIndicator
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.MutableState
+@@ -351,12 +352,7 @@ private fun MessageListPagedContent(
+                 when {
+                     loadState.append is LoadState.Loading -> {
+                         item(key = "append_loading", contentType = "loading") {
+-                            Box(
+-                                modifier = Modifier.fillMaxWidth().padding(16.dp),
+-                                contentAlignment = Alignment.Center,
+-                            ) {
+-                                CircularProgressIndicator()
+-                            }
++                            AppendLoadingIndicator()
+                         }
+                     }
+                 }
+@@ -590,3 +586,9 @@ private fun UpdateUnreadCountPaged(
+             }
+     }
+ }
 +
-+import org.meshtastic.proto.Config
-+import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
-+import org.meshtastic.proto.Config.LoRaConfig.RegionCode
-+import kotlin.test.Test
-+import kotlin.test.assertEquals
-+
-+class LoRaSlotPolicyTest {
-+
-+    private val radio = lora(channelNum = 20)
-+
-+    private fun lora(
-+        region: RegionCode = RegionCode.US,
-+        preset: ModemPreset = ModemPreset.LONG_FAST,
-+        usePreset: Boolean = true,
-+        bandwidth: Int = 0,
-+        spreadFactor: Int = 0,
-+        channelNum: Int = 0,
-+    ) = Config.LoRaConfig.Builder()
-+        .also { wb ->
-+            wb.region = region
-+            wb.modem_preset = preset
-+            wb.use_preset = usePreset
-+            wb.bandwidth = bandwidth
-+            wb.spread_factor = spreadFactor
-+            wb.channel_num = channelNum
-+        }
-+        .build()
-+
-+    private fun Config.LoRaConfig.edit(on: Config.LoRaConfig = radio, body: (Config.LoRaConfig.Builder) -> Unit) =
-+        newBuilder().also(body).build().withSlotAfter(before = this, radio = on)
-+
-+    @Test
-+    fun `a new preset goes back to the default slot and the radio preset brings its slot back`() {
-+        val medFast = radio.edit { it.modem_preset = ModemPreset.MEDIUM_FAST }
-+        assertEquals(0, medFast.channel_num)
-+
-+        assertEquals(20, medFast.edit { it.modem_preset = ModemPreset.LONG_FAST }.channel_num)
-+    }
-+
-+    @Test
-+    fun `a new region goes back to the default slot and the radio region brings its slot back`() {
-+        val anz = radio.edit { it.region = RegionCode.ANZ }
-+        assertEquals(0, anz.channel_num)
-+
-+        assertEquals(20, anz.edit { it.region = RegionCode.US }.channel_num)
-+    }
-+
-+    @Test
-+    fun `a new custom bandwidth goes back to the default slot and the radio bandwidth brings its slot back`() {
-+        val custom = lora(usePreset = false, bandwidth = 250, channelNum = 20)
-+
-+        val narrower = custom.edit(on = custom) { it.bandwidth = 125 }
-+        assertEquals(0, narrower.channel_num)
-+
-+        assertEquals(20, narrower.edit(on = custom) { it.bandwidth = 250 }.channel_num)
-+    }
-+
-+    @Test
-+    fun `leaving the preset for custom settings goes back to the default slot`() {
-+        assertEquals(0, radio.edit { it.use_preset = false }.channel_num)
-+    }
-+
-+    @Test
-+    fun `an edit that keeps the slot grid keeps a slot the user typed`() {
-+        val typed = radio.edit { it.modem_preset = ModemPreset.MEDIUM_FAST }.edit { it.channel_num = 7 }
-+
-+        assertEquals(7, typed.edit { it.spread_factor = 9 }.channel_num)
-+        assertEquals(7, typed.edit { it.modem_preset = ModemPreset.MEDIUM_FAST }.channel_num)
-+    }
++@OptIn(ExperimentalMaterial3ExpressiveApi::class)
++@Composable
++private fun AppendLoadingIndicator() {
++    Box(modifier = Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) { LoadingIndicator() }
 +}
 ```
 
-**File**: `feature/settings/src/commonTest/kotlin/org/meshtastic/feature/settings/radio/setup/RadioSetupPolicyTest.kt` (modified, +24/-5)
-```diff
-@@ -145,7 +145,7 @@ class RadioSetupPolicyTest {
- 
-     @Test
-     fun `a factory fresh US radio moves to Long Turbo`() {
--        val edited = lora().withSetupRegion(RegionCode.US, usMap)
-+        val edited = lora().withSetupRegion(RegionCode.US, usMap, stored = lora())
- 
-         assertEquals(RegionCode.US, edited.region)
-         assertEquals(ModemPreset.LONG_TURBO, edited.modem_preset)
-@@ -155,17 +155,36 @@ class RadioSetupPolicyTest {
-     fun `custom modem settings survive a region change until a preset is picked`() {
-         val custom = lora(preset = ModemPreset.MEDIUM_FAST, usePreset = false)
- 
--        assertFalse(custom.withSetupRegion(RegionCode.EU_868, null).use_preset)
--        assertTrue(custom.withSetupPreset(ModemPreset.LONG_FAST).use_preset)
-+        assertFalse(custom.withSetupRegion(RegionCode.EU_868, null, stored = custom).use_preset)
-+        assertTrue(custom.withSetupPreset(ModemPreset.LONG_FAST, stored = custom).use_preset)
-+    }
-+
-+    @Test
-+    fun `a new setup preset goes back to the default slot and the radio preset brings its slot back`() {
-+        val stored = lora(region = RegionCode.US).newBuilder().also { it.channel_num = 20 }.build()
-+
-+        val medFast = stored.withSetupPreset(ModemPreset.MEDIUM_FAST, stored)
-+        assertEquals(0, medFast.channel_num)
-+        assertEquals(20, medFast.withSetupPreset(ModemPreset.LONG_FAST, stored).channel_num)
-+        assertEquals(20, stored.withSetupPreset(ModemPreset.LONG_FAST, stored).channel_num)
-+    }
-+
-+    @Test
-+    fun `a new setup region goes back to the default slot and the radio region brings its slot back`() {
-+        val stored = lora(region = RegionCode.US).newBuilder().also { it.channel_num = 20 }.build()
-+
-+        val anz = stored.withSetupRegion(RegionCode.ANZ, null, stored)
-+        assertEquals(0, anz.channel_num)
-+        assertEquals(20, anz.withSetupRegion(RegionCode.US, null, stored).channel_num)
-     }
- 
-     @Test
-     fun `only a region or preset change needs a write`() {
-         val stored = lora(region = RegionCode.US)
- 
-         assertFalse(loraSetupChanged(stored, stored))
--        assertTrue(loraSetupChanged(stored, stored.withSetupRegion(RegionCode.EU_868, null)))
--        assertTrue(loraSetupChanged(stored, stored.withSetupPreset(ModemPreset.SHORT_FAST)))
-+        assertTrue(loraSetupChanged(stored, stored.withSetupRegion(RegionCode.EU_868, null, stored)))
-+        assertTrue(loraSetupChanged(stored, stored.withSetupPreset(ModemPreset.SHORT_FAST, stored)))
-         assertTrue(loraSetupChanged(stored, lora(region = RegionCode.US, usePreset = false)))
-     }
- 
-```
-
 ---
 
-### Incident Patch 2: `18289d28` (2026-12-09)
-**Commit Message**: fix(connections): show a normalized MAC for BLE device addresses (#8474)
+### Incident Patch 3: `74ec9cc6` (2026-12-13)
+**Commit Message**: refactor(ui): use emphasized type styles instead of FontWeight overrides (#8536)
 
-**File**: `feature/connections/src/commonMain/kotlin/org/meshtastic/feature/connections/model/DeviceListEntry.kt` (modified, +9/-1)
+**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/IndoorAirQuality.kt` (modified, +1/-2)
 ```diff
-@@ -18,6 +18,7 @@ package org.meshtastic.feature.connections.model
+@@ -46,7 +46,6 @@ import androidx.compose.ui.draw.clip
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.graphics.luminance
+ import androidx.compose.ui.semantics.Role
+-import androidx.compose.ui.text.font.FontWeight
+ import androidx.compose.ui.tooling.preview.Preview
+ import androidx.compose.ui.unit.dp
+ import org.jetbrains.compose.resources.StringResource
+@@ -194,7 +193,7 @@ fun IndoorAirQuality(iaq: Int?, displayMode: IaqDisplayMode = IaqDisplayMode.Pil
+                             Text(
+                                 text = stringResource(Res.string.iaq_value, iaq),
+                                 color = Color.White,
+-                                fontWeight = FontWeight.Bold,
++                                style = MaterialTheme.typography.bodyLargeEmphasized,
+                             )
+                             Icon(
+                                 imageVector =
+```
+
+**File**: `feature/map/src/commonMain/kotlin/org/meshtastic/feature/map/component/EditWaypointDialog.kt` (modified, +1/-2)
+```diff
+@@ -63,7 +63,6 @@ import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.semantics.Role
+-import androidx.compose.ui.text.font.FontWeight
+ import androidx.compose.ui.text.input.ImeAction
+ import androidx.compose.ui.text.input.KeyboardType
+ import androidx.compose.ui.text.style.TextAlign
+@@ -172,7 +171,7 @@ fun EditWaypointDialog(
+             title = {
+                 Text(
+                     text = stringResource(title),
+-                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
++                    style = MaterialTheme.typography.titleLargeEmphasized,
+                     textAlign = TextAlign.Center,
+                     modifier = Modifier.fillMaxWidth(),
+                 )
+```
+
+**File**: `feature/node/src/commonMain/kotlin/org/meshtastic/feature/node/component/NodeFilterSearchBar.kt` (modified, +1/-2)
+```diff
+@@ -51,7 +51,6 @@ import androidx.compose.ui.semantics.selected
+ import androidx.compose.ui.semantics.semantics
+ import androidx.compose.ui.semantics.toggleableState
+ import androidx.compose.ui.state.ToggleableState
+-import androidx.compose.ui.text.font.FontWeight
+ import androidx.compose.ui.text.style.TextAlign
+ import androidx.compose.ui.unit.dp
+ import org.jetbrains.compose.resources.stringResource
+@@ -279,7 +278,7 @@ private fun DropdownMenuTitle(text: String) {
+         Modifier.height(48.dp)
+             .padding(MenuDefaults.DropdownMenuItemContentPadding)
+             .wrapContentHeight(align = Alignment.CenterVertically),
+-        fontWeight = FontWeight.ExtraBold,
++        style = MaterialTheme.typography.bodyLargeEmphasized,
+     )
+ }
  
- import org.meshtastic.core.ble.BleDevice
- import org.meshtastic.core.ble.MeshtasticBleConstants.BLE_NAME_PATTERN
-+import org.meshtastic.core.ble.normalizeBleAddress
- import org.meshtastic.core.model.InterfaceId
- import org.meshtastic.core.model.Node
- import org.meshtastic.core.model.util.anonymize
-@@ -35,6 +36,10 @@ sealed class DeviceListEntry(
-     val address: String
-         get() = fullAddress.substring(1)
- 
-+    /** [address] as shown to the user; [fullAddress] stays the identifier the transport connects by. */
-+    open val displayAddress: String
-+        get() = address
-+
-     abstract fun copy(node: Node?): DeviceListEntry
- 
-     override fun toString(): String =
-@@ -45,11 +50,14 @@ sealed class DeviceListEntry(
-         override val bonded: Boolean = device.isBonded,
-         override val node: Node? = null,
-     ) : DeviceListEntry(
--        name = device.name ?: "unnamed-${device.address}",
-+        name = device.name ?: "unnamed-${normalizeBleAddress(device.address)}",
-         fullAddress = "${InterfaceId.BLUETOOTH.id}${device.address}",
-         bonded = bonded,
-         node = node,
-     ) {
-+        override val displayAddress: String
-+            get() = normalizeBleAddress(address)
-+
-         override fun copy(node: Node?): Ble = copy(device = device, bonded = bonded, node = node)
+```
+
+**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/debugging/Debug.kt` (modified, +12/-10)
+```diff
+@@ -340,12 +340,13 @@ private fun DebugItemHeader(log: UiMeshLog, searchTerms: List<Regex>, isSelected
+         Text(
+             text = typeAnnotatedString,
+             modifier = Modifier.weight(1f),
++            color = theme.onSurface,
+             style =
+-            TextStyle(
+-                fontWeight = FontWeight.Bold,
+-                fontSize = if (isSelected) 16.sp else 14.sp,
+-                color = theme.onSurface,
+-            ),
++            if (isSelected) {
++                MaterialTheme.typography.bodyLargeEmphasized
++            } else {
++                MaterialTheme.typography.bodyMediumEmphasized
++            },
+         )
+         // Sanitised exactly like the file export — this text gets pasted into public issue trackers just as often, so
+         // it must not carry key material either. Marked sensitive so the OS does not surface it in a paste preview.
+@@ -354,12 +355,13 @@ private fun DebugItemHeader(log: UiMeshLog, searchTerms: List<Regex>, isSelected
+         val dateAnnotatedString = rememberAnnotatedString(text = log.formattedReceivedDate, searchTerms = searchTerms)
+         Text(
+             text = dateAnnotatedString,
++            color = theme.onSurface,
+             style =
+-            TextStyle(
+-                fontWeight = FontWeight.Bold,
+-                fontSize = if (isSelected) 14.sp else 12.sp,
+-                color = theme.onSurface,
+-            ),
++            if (isSelected) {
++                MaterialTheme.typography.bodyMediumEmphasized
++            } else {
++                MaterialTheme.typography.bodySmallEmphasized
++            },
+         )
      }
- 
-```
-
-**File**: `feature/connections/src/commonMain/kotlin/org/meshtastic/feature/connections/ui/ConnectionsScreen.kt` (modified, +1/-1)
-```diff
-@@ -1067,7 +1067,7 @@ private fun ConnectingDeviceContent(
-     // Use the entry name if found in scan lists, otherwise fall back to the persisted name
-     // from the last successful selection, and only show "Unknown Device" as a last resort.
-     val name = selectedEntry?.name ?: persistedDeviceName ?: stringResource(Res.string.unknown_device)
--    val address = selectedEntry?.address ?: selectedDevice
-+    val address = selectedEntry?.displayAddress ?: selectedDevice
- 
-     ConnectingDeviceInfo(
-         deviceName = name,
-```
-
-**File**: `feature/connections/src/commonMain/kotlin/org/meshtastic/feature/connections/ui/components/DeviceListItem.kt` (modified, +1/-1)
-```diff
-@@ -165,7 +165,7 @@ fun DeviceListItem(
-                 tint = iconTint,
-             )
-         },
--        supportingContent = { Text(text = device.address, style = MaterialTheme.typography.bodyLarge) },
-+        supportingContent = { Text(text = device.displayAddress, style = MaterialTheme.typography.bodyLarge) },
-         trailingContent = {
-             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                 if (rssi != null) {
-```
-
-**File**: `feature/connections/src/commonTest/kotlin/org/meshtastic/feature/connections/model/DeviceListEntryTest.kt` (modified, +18/-0)
-```diff
-@@ -16,6 +16,7 @@
-  */
- package org.meshtastic.feature.connections.model
- 
-+import org.meshtastic.core.ble.addressOnlyBleDevice
- import org.meshtastic.core.model.InterfaceId
- import kotlin.test.Test
- import kotlin.test.assertEquals
-@@ -34,4 +35,21 @@ class DeviceListEntryTest {
- 
-         assertEquals(InterfaceId.REPLAY.id.toString(), entry.fullAddress)
-     }
-+
-+    @Test
-+    fun ble_entry_displays_colon_mac_for_bluez_path_but_connects_by_raw_identifier() {
-+        val raw = """{"path":"/org/bluez/hci0/dev_ED_D2_65_9A_10_F7"}"""
-+        val entry = DeviceListEntry.Ble(addressOnlyBleDevice(raw))
-+
-+        assertEquals("ED:D2:65:9A:10:F7", entry.displayAddress)
-+        assertEquals("unnamed-ED:D2:65:9A:10:F7", entry.name)
-+        assertEquals("x" + raw, entry.fullAddress)
-+    }
-+
-+    @Test
-+    fun tcp_entry_displays_host_and_port_unchanged() {
-+        val entry = DeviceListEntry.Tcp(name = "n", fullAddress = "tnode-1.local:4403")
-+
-+        assertEquals("node-1.local:4403", entry.displayAddress)
-+    }
  }
 ```
 
----
-
-### Incident Patch 3: `2e84b8ca` (2026-12-09)
-**Commit Message**: fix(firmware): allow 2 minutes for post-update reconnect verification (#8477)
-
-**File**: `feature/firmware/src/commonMain/kotlin/org/meshtastic/feature/firmware/FirmwareUpdateViewModel.kt` (modified, +4/-1)
-```diff
-@@ -108,14 +108,17 @@ import org.meshtastic.core.resources.unknown
- import org.meshtastic.proto.Config
- import org.meshtastic.sdk.AdminResult
- import org.meshtastic.sdk.ConnectionState
-+import kotlin.time.Duration.Companion.minutes
- import kotlin.time.Duration.Companion.seconds
- 
- // Bench measurement (Wio Tracker L1, 2 MB UF2): consume + reboot can outlast 30 s by a hair.
- private val DEVICE_DETACH_TIMEOUT = 60.seconds
- 
- /** How long the post-update permission preflight waits for the updated firmware to enumerate. */
- private const val USB_REATTACH_PERMISSION_WAIT = 30_000L
--private val VERIFY_TIMEOUT = 60.seconds
-+
-+// A weak BLE link may need several connect attempts plus the full handshake before the node reports back.
-+private val VERIFY_TIMEOUT = 2.minutes
- private val VERIFY_DELAY = 2.seconds
- private const val MIN_BATTERY_LEVEL = 10
- private const val LOCAL_RELEASE_ID = "local"
-```
-
 #### Recent Merged Pull Requests:
-- **PR #8488** (2026-12-10): chore: Scheduled updates (Graphs, Baseline Profile) (@jamesarich)
-- **PR #8487** (2026-12-10): chore(deps): update takpacket-sdk to 0.11.1, kp1812 to 0.2.1 and mqttastic to 0.9.2 (@jamesarich)
-- **PR #8486** (2026-12-10): feat(settings): show Edit radio settings once the radio has a region (@jamesarich)
-- **PR #8483** (2026-12-10): fix(settings): reset the frequency slot when the region, preset or bandwidth changes (@jamesarich)
-- **PR #8482** (2026-12-09): chore: inherit the org CodeRabbit config (@jamesarich)
-- **PR #8481** (2026-12-09): chore: turn off Claude Code attribution (@jamesarich)
+- **PR #8543** (2026-12-14): chore: Scheduled updates (Graphs, Baseline Profile) (@jamesarich)
+- **PR #8542** (2026-12-14): chore(deps): update org.meshtastic:kp1812 to v0.2.2 (@renovate[bot])
+- **PR #8540** (2026-12-14): chore: Scheduled updates (Firmware, Hardware, Translations) (@jamesarich)
+- **PR #8539** (2026-12-14): fix(l10n): unfreeze French and give every Chinese region a translation (@jamesarich)
+- **PR #8538** (2026-12-13): feat(share): attach the QR image to contact and channel link shares (@jamesarich)
+- **PR #8537** (2026-12-13): feat(ui): use the Expressive LoadingIndicator for indeterminate spinners (@jamesarich)
 
 ---
 
@@ -1888,48 +2149,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. settings): reset the frequency slot when the region, preset or bandwidth changes
-
-**RULE**:
-When implementing operations in `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/component/LoRaConfigItemList.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `01e4ec6d`: settings): reset the frequency slot when the region, preset or bandwidth changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/component/LoRaConfigItemList.kt`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```kotlin
-// Verified production-grade fix pattern:
-                                .withSlotAfter(before = formState.value, radio = loraConfig)
-                        formState.value =
-                            formState.value
-                                .newBuilder()
-                                .also { wb -> wb.use_preset = it }
-                                .build()
-                                .withSlotAfter(before = formState.value, radio = loraConfig)
-                                    .withSlotAfter(before = formState.value, radio = loraConfig)
-                        onConfigChange = {
-                            formState.value = it.withSlotAfter(before = formState.value, radio = loraConfig)
-                        },
-```
-
-**NEGATIVE CONSTRAINT**:
-```kotlin
-// Induced defect failure mode:
-                        formState.value = formState.value.newBuilder().also { wb -> wb.use_preset = it }.build()
-                        onConfigChange = { formState.value = it },
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `01e4ec6d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

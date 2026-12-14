@@ -1445,8 +1445,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
     "sourceVersion": "hf-liquidai-lfm2.5-24b-a2b",
     "license": "Open-Source",
-    "contentHash": "f4812a4108be17d00dc94a46889582ef89c3438755b1361208378bc6e02c8614",
-    "lastHarvestedAt": "2026-12-12T16:14:56.936Z",
+    "contentHash": "948f6b408d322a0b34ac5d093311792f89875a37263a473ee411065492604a09",
+    "lastHarvestedAt": "2026-12-14T12:22:19.566Z",
     "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b"
   },
   "hf-fishaudio-drama-3": {
@@ -3053,10 +3053,10 @@
     "repository": "RustCrypto/hashes",
     "platform": "github",
     "sourceUrl": "https://github.com/RustCrypto/hashes",
-    "sourceVersion": "72aa6170",
+    "sourceVersion": "e8c15872",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "6a7006e9207df23923ca0f66124c9957099236fd09ad37a3ebb4031de61efbc4",
-    "lastHarvestedAt": "2026-12-11T04:05:21.323Z",
+    "contentHash": "448f02d07358f26eb4912ed6e62184492db2ff8a48d7126ea61153036d5bdad9",
+    "lastHarvestedAt": "2026-12-14T12:21:12.503Z",
     "learningId": "learn-github-rustcrypto-hashes"
   },
   "onlook-dev-onlook": {
@@ -7683,10 +7683,10 @@
     "repository": "google/tcmalloc",
     "platform": "github",
     "sourceUrl": "https://github.com/google/tcmalloc",
-    "sourceVersion": "0c30c0f9",
+    "sourceVersion": "efa4ec6f",
     "license": "Apache-2.0",
-    "contentHash": "4e448d4d1cf883f085c725ee02f07e0b8c25f43bd9d0c95741e635f5b60962c1",
-    "lastHarvestedAt": "2026-12-12T17:09:04.582Z",
+    "contentHash": "c8ccd08f9c7aafff4503fee76ed7af9cd61e2e6270e24d7cabdc3c004ea375f1",
+    "lastHarvestedAt": "2026-12-14T12:21:02.342Z",
     "learningId": "learn-github-google-tcmalloc"
   },
   "russhwolf-multiplatform-settings": {
@@ -7813,10 +7813,10 @@
     "repository": "meshtastic/Meshtastic-Android",
     "platform": "github",
     "sourceUrl": "https://github.com/meshtastic/Meshtastic-Android",
-    "sourceVersion": "b3edc6d5",
+    "sourceVersion": "a91bc0fd",
     "license": "GPL-3.0",
-    "contentHash": "77c10a740efb7299a59d1bcb52a52544b5444d52f9fa379f6ba7e196a9233f4e",
-    "lastHarvestedAt": "2026-12-12T15:57:34.510Z",
+    "contentHash": "0dcb2ccc7ad8bbb6c0fdf5c5f45cc5a4bf45ab2f04cc5a58d1da9af99e8f9dae",
+    "lastHarvestedAt": "2026-12-14T12:21:08.306Z",
     "learningId": "learn-github-meshtastic-meshtastic-android"
   },
   "astral-sh-uv": {

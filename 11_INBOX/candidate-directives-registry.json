@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T12:06:50.583Z",
+  "last_updated": "2026-12-14T12:23:59.259Z",
   "directives": [
     {
       "id": "CD-001",
@@ -146665,6 +146665,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F19E97-draft-nuc-204-all-distinct-quantifiers.md",
       "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-RKXV",
+      "directive_title": "run fsb tests when whirlpool changes",
+      "source_repo": "RustCrypto/hashes",
+      "source_commit": "e8c15872",
+      "staged_file": "11_INBOX/candidate-directives/CD-RKXV-run-fsb-tests-when-whirlpool-changes.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-V4HS",
+      "directive_title": "Heterogeneous Layer State Cache Decoupling",
+      "source_repo": "hf-liquidai-lfm2.5-24b-a2b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-V4HS-heterogeneous-layer-state-cache-decoupling.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-V4HT",
+      "directive_title": "MoE Router Logit Softmax Renormalization Invariant",
+      "source_repo": "hf-liquidai-lfm2.5-24b-a2b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-V4HT-moe-router-logit-softmax-renormalization-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-V4HU",
+      "directive_title": "Tied Embedding Matrix Serialization & Gradient Transposition Guard",
+      "source_repo": "hf-liquidai-lfm2.5-24b-a2b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-V4HU-tied-embedding-matrix-serialization-gradient-transposition-guard.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
     }
   ]
 }

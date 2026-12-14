@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T12:06:51.145Z",
+  "last_updated": "2026-12-14T12:25:11.721Z",
   "total_verified_learnings": 9314,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35493,
+  "total_items": 35505,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -245436,8 +245436,8 @@
       "slug": "google-tcmalloc",
       "platform": "github",
       "source_url": "https://github.com/google/tcmalloc",
-      "source_version": "0c30c0f9",
-      "content_hash": "4e448d4d1cf883f085c725ee02f07e0b8c25f43bd9d0c95741e635f5b60962c1",
+      "source_version": "efa4ec6f",
+      "content_hash": "c8ccd08f9c7aafff4503fee76ed7af9cd61e2e6270e24d7cabdc3c004ea375f1",
       "dossier_path": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "promoted_rules": [
@@ -245537,7 +245537,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T17:09:04.234Z",
+      "verified_at": "2026-12-14T12:21:01.810Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245579,10 +245579,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-technical-construction-intelligence-google-tcmalloc-core-invaria.md",
       "title": "Technical Construction Intelligence: google/tcmalloc Core Invariants",
       "repository": "google/tcmalloc",
-      "source_version": "0c30c0f9",
-      "content_hash": "ca9d357824b35099618a3818c43ca1a2d756fcc0dd9098c0350fd5db8afb1048",
+      "source_version": "efa4ec6f",
+      "content_hash": "31cfd7cb53909297c67c1c6874c37458aac7876cf3d6935edf0e109937835850",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T17:09:05.207Z"
+      "persisted_at": "2026-12-14T12:21:02.892Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc",
@@ -245734,9 +245734,9 @@
       "title": "Technical Construction Intelligence: google-tcmalloc-learnings Core Invariants",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "e665b6d6441212032474496cb7054d8507fa4cf72265b49fd1b77cb541298c8c",
+      "content_hash": "adef232026eb34781536a59bd8b7985be4feeed7f46df0fb1ad9a2b85deb41f1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T17:09:20.688Z"
+      "persisted_at": "2026-12-14T12:23:07.382Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings",
@@ -252940,16 +252940,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
       "source_version": "hf-liquidai-lfm2.5-24b-a2b",
-      "content_hash": "f4812a4108be17d00dc94a46889582ef89c3438755b1361208378bc6e02c8614",
+      "content_hash": "948f6b408d322a0b34ac5d093311792f89875a37263a473ee411065492604a09",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 13988,
+          "title": "Heterogeneous Layer State Cache Decoupling",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13989,
+          "title": "MoE Router Logit Softmax Renormalization Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13990,
+          "title": "Tied Embedding Matrix Serialization & Gradient Transposition Guard",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T16:14:56.517Z",
+      "verified_at": "2026-12-14T12:22:19.090Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259413,8 +259429,8 @@
       "slug": "meshtastic-meshtastic-android",
       "platform": "github",
       "source_url": "https://github.com/meshtastic/Meshtastic-Android",
-      "source_version": "b3edc6d5",
-      "content_hash": "77c10a740efb7299a59d1bcb52a52544b5444d52f9fa379f6ba7e196a9233f4e",
+      "source_version": "a91bc0fd",
+      "content_hash": "0dcb2ccc7ad8bbb6c0fdf5c5f45cc5a4bf45ab2f04cc5a58d1da9af99e8f9dae",
       "dossier_path": "07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
       "promoted_rules": [
@@ -259494,7 +259510,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T15:57:34.227Z",
+      "verified_at": "2026-12-14T12:21:07.786Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -309273,8 +309289,8 @@
       "slug": "rustcrypto-hashes",
       "platform": "github",
       "source_url": "https://github.com/RustCrypto/hashes",
-      "source_version": "72aa6170",
-      "content_hash": "6a7006e9207df23923ca0f66124c9957099236fd09ad37a3ebb4031de61efbc4",
+      "source_version": "e8c15872",
+      "content_hash": "448f02d07358f26eb4912ed6e62184492db2ff8a48d7126ea61153036d5bdad9",
       "dossier_path": "07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
       "promoted_rules": [
@@ -309332,6 +309348,11 @@
           "number": 13389,
           "title": "update crate keywords after XOF migration",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13987,
+          "title": "run fsb tests when whirlpool changes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -309339,7 +309360,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T04:05:20.916Z",
+      "verified_at": "2026-12-14T12:21:11.941Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -309381,10 +309402,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "repository": "RustCrypto/hashes",
-      "source_version": "72aa6170",
-      "content_hash": "c002a1e5dc859445a4f719f0c56734abeae060dd6009437778fa2e25806e3b21",
+      "source_version": "e8c15872",
+      "content_hash": "b600dda8b0b2042710a74a5edfdb8b5a2170aff988d9caf2c2b06821f9c01d32",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T04:05:22.052Z"
+      "persisted_at": "2026-12-14T12:21:13.433Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes",
@@ -309393,10 +309414,10 @@
       "relative_path": "08_VERIFICATION/rustcrypto-hashes-verification-protocol-empirical-defect-shield-for-rustcrypto-h.md",
       "title": "Verification Protocol: Empirical Defect Shield for RustCrypto/hashes",
       "repository": "RustCrypto/hashes",
-      "source_version": "72aa6170",
-      "content_hash": "62ffc245bec577dc06c91eb44f2336f155121079abf9770c7290d62f21ae26ea",
+      "source_version": "e8c15872",
+      "content_hash": "1ba850ebd151013471a6fc50dbc4842b038fad0c512820ca6c1da59cf0827d47",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T04:05:22.538Z"
+      "persisted_at": "2026-12-14T12:21:13.948Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-o2sh-onefetch-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-o2sh-onefetch-learnings",
@@ -340894,10 +340915,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-meshtastic-meshtastic-android-product-intelligence-meshtastic-meshtastic-android.md",
       "title": "Product Intelligence: meshtastic/Meshtastic-Android Core Invariants",
       "repository": "meshtastic/Meshtastic-Android",
-      "source_version": "01e4ec6d",
-      "content_hash": "40d3133b241ddf22a569922dcfd4d047e4dadad5cd05767cab3b92e3f58eee8e",
+      "source_version": "a91bc0fd",
+      "content_hash": "40950e08c65c36c6b4ebd59539fa4d2f51f365dbc0180072fa220af15e527909",
       "domain_letter": "B",
-      "persisted_at": "2026-12-10T12:31:33.618Z"
+      "persisted_at": "2026-12-14T12:21:08.813Z"
     },
     "domain_intelligence-architecture-intelligence-google-tcmalloc-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-google-tcmalloc-learnings-core-invariants",
@@ -340943,9 +340964,9 @@
       "title": "Product Intelligence: meshtastic-meshtastic-android-learnings Core Invariants",
       "repository": "meshtastic-meshtastic-android-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3a50794156bd161a4fd58f6cf8c3ca36b11b819649afa0a5c0403331c1863d7",
+      "content_hash": "7e27e6749dac14a28352d1fb8778acabe0cd41371061f3ca4bf2719be0fb4f7b",
       "domain_letter": "B",
-      "persisted_at": "2026-12-10T12:31:47.226Z"
+      "persisted_at": "2026-12-14T12:25:11.721Z"
     },
     "rule-9963": {
       "learning_id": "rule-9963",
@@ -496186,6 +496207,158 @@
       "content_hash": "5dab0497b0d8b69b3d3b289e10312b2b2668fa999086536a86b0bb079983326d",
       "domain_letter": "G",
       "persisted_at": "2026-12-14T12:06:50.583Z"
+    },
+    "rule-13987": {
+      "learning_id": "rule-13987",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13987,
+      "title": "run fsb tests when whirlpool changes",
+      "source_url": "https://github.com/RustCrypto/hashes",
+      "source_version": "e8c15872",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T12:21:11.941Z"
+    },
+    "candidate_directive-run-fsb-tests-when-whirlpool-changes": {
+      "item_id": "candidate_directive-run-fsb-tests-when-whirlpool-changes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RKXV-run-fsb-tests-when-whirlpool-changes.md",
+      "title": "run fsb tests when whirlpool changes",
+      "repository": "RustCrypto/hashes",
+      "source_version": "e8c15872",
+      "content_hash": "6ebfddf98cb97c530af489ecf440d13a562032b0470e9d01d7e10a9d428521f6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T12:21:13.029Z"
+    },
+    "rule-13988": {
+      "learning_id": "rule-13988",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13988,
+      "title": "Heterogeneous Layer State Cache Decoupling",
+      "source_url": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
+      "source_version": "hf-liquidai-lfm2.5-24b-a2b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T12:22:19.090Z"
+    },
+    "rule-13989": {
+      "learning_id": "rule-13989",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13989,
+      "title": "MoE Router Logit Softmax Renormalization Invariant",
+      "source_url": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
+      "source_version": "hf-liquidai-lfm2.5-24b-a2b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T12:22:19.090Z"
+    },
+    "rule-13990": {
+      "learning_id": "rule-13990",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13990,
+      "title": "Tied Embedding Matrix Serialization & Gradient Transposition Guard",
+      "source_url": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
+      "source_version": "hf-liquidai-lfm2.5-24b-a2b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T12:22:19.090Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-liquidai-lfm2-5-24b-a2b-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-liquidai-lfm2-5-24b-a2b-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-liquidai-lfm2-5-24b-a2b-technical-construction-intelligence-liquidai-lfm2-5-2.md",
+      "title": "Technical Construction Intelligence: LiquidAI/LFM2.5-24B-A2B Core Invariants",
+      "repository": "LiquidAI/LFM2.5-24B-A2B",
+      "source_version": "hf-liquidai-lfm2.5-24b-a2b",
+      "content_hash": "3db0598617bf7d7c8cbd9b4d0d73f1944b985cccb1a1525e206510e40d0b61e4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T12:22:20.603Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-liquidai-lfm2-5-24b-a2b": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-liquidai-lfm2-5-24b-a2b",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-liquidai-lfm2-5-24b-a2b-verification-protocol-empirical-defect-shield-for-liq.md",
+      "title": "Verification Protocol: Empirical Defect Shield for LiquidAI/LFM2.5-24B-A2B",
+      "repository": "LiquidAI/LFM2.5-24B-A2B",
+      "source_version": "hf-liquidai-lfm2.5-24b-a2b",
+      "content_hash": "5816d86f63f614af9d400602f51bb7cb3e5a19369a9ee4b0a5c0e93d1de26c2f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T12:22:21.035Z"
+    },
+    "candidate_directive-heterogeneous-layer-state-cache-decoupling": {
+      "item_id": "candidate_directive-heterogeneous-layer-state-cache-decoupling",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V4HS-heterogeneous-layer-state-cache-decoupling.md",
+      "title": "Heterogeneous Layer State Cache Decoupling",
+      "repository": "hf-liquidai-lfm2.5-24b-a2b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f6cecb74d204977a8a040a0c82532b25c34a4f773f3814f15e1dd246699761d1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T12:23:58.338Z"
+    },
+    "candidate_directive-moe-router-logit-softmax-renormalization-invariant": {
+      "item_id": "candidate_directive-moe-router-logit-softmax-renormalization-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V4HT-moe-router-logit-softmax-renormalization-invariant.md",
+      "title": "MoE Router Logit Softmax Renormalization Invariant",
+      "repository": "hf-liquidai-lfm2.5-24b-a2b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "95b2359b01328bfadb200ee9eddff31a7c3c59cf5a41d0365fde1854875f68e3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T12:23:58.803Z"
+    },
+    "candidate_directive-tied-embedding-matrix-serialization-gradient-transposition-guard": {
+      "item_id": "candidate_directive-tied-embedding-matrix-serialization-gradient-transposition-guard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V4HU-tied-embedding-matrix-serialization-gradient-transposition-guard.md",
+      "title": "Tied Embedding Matrix Serialization & Gradient Transposition Guard",
+      "repository": "hf-liquidai-lfm2.5-24b-a2b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "41c4fdc0a1c1b4e4a615dd8c338ca78cec4758cf85e8b7721b3b9df9ed8e1a02",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T12:23:59.259Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-in": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-in",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-liquidai-lfm2-5-24b-a2b-learnings-technical-construction-intelligence-hf-liqu.md",
+      "title": "Technical Construction Intelligence: hf-liquidai-lfm2.5-24b-a2b-learnings Core Invariants",
+      "repository": "hf-liquidai-lfm2.5-24b-a2b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6f683518f7dbab82334c704a3836b654792e41724a4c7ad0b65d3bfc6d5ed8e3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T12:23:59.714Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-liquidai-lfm2-5-24b-a2b-lea": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-liquidai-lfm2-5-24b-a2b-lea",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-liquidai-lfm2-5-24b-a2b-learnings-verification-protocol-empirical-defect-shie.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-liquidai-lfm2.5-24b-a2b-learnings",
+      "repository": "hf-liquidai-lfm2.5-24b-a2b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4fa09ec6bfa22cb4ca487fd2a22e230ae2bfbaf9b26af2492c114cd763e2010d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T12:24:00.148Z"
     }
   },
   "ai-builder-brain": {

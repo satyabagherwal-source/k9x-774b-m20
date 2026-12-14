@@ -4,24 +4,24 @@
 {
   "source_repository": "google/tcmalloc",
   "source_url": "https://github.com/google/tcmalloc",
-  "source_version": "0c30c0f9",
+  "source_version": "efa4ec6f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T17:09:04.911Z",
+  "timestamp": "2026-12-14T12:21:02.891Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-google-tcmalloc",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `0c30c0f9`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T17:09:04.911Z`  
+> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `efa4ec6f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T12:21:02.891Z`  
 > **Learning ID**: `learn-github-google-tcmalloc`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from google/tcmalloc:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T17:09:02.947Z  
+> **Harvest Timestamp**: 2026-12-14T12:21:00.929Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5421 stars
+- **Stars / Engagement**: 5423 stars
 
 ---
 
@@ -1261,15 +1261,15 @@ GOOGLE_MALLOC_SECTION_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2007** (2026-12-10): **No public description**
+- **Issue #2011** (2026-12-14): **No public description**
   *Symptoms*: No public description 
   **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2007/checks?check_run_id=148919497695) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2011/checks?check_run_id=151391109281) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
 
-- **Issue #2005** (2026-12-10): **No public description**
+- **Issue #2010** (2026-12-14): **No public description**
   *Symptoms*: No public description 
   **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2005/checks?check_run_id=148896236946) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2010/checks?check_run_id=151385455955) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1286,368 +1286,281 @@ GOOGLE_MALLOC_SECTION_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0c30c0f9` (2026-12-10)
-**Commit Message**: Support running under unusual floating-point modes.
+### Incident Patch 1: `efa4ec6f` (2026-12-14)
+**Commit Message**: Retire the metadata drain experiment.
 
-Some LLVM tests set FE_INEXACT and other exception flags that can cause
-quite innocent floating-point operations to raise signals, before
-calling libc functions such as free(). Since free() can now do
-floating-point operations for the PI controller, this can cause test
-crashes.
+This has shown no negative impact, and RAM savings, so turn it on
+permanently.
 
-Fix by making the rate check path integer-only (also making this path
-a little bit faster), and then once we actually are ready to run the
-PI controller, exit early if such a mode is set. This means we won't
-get out-of-schedule growth in such a situation, but outside of tests,
-nobody should really use these modes anyway (the amount of care needed
-to even use this mode in a unit test without crashing shows how useless
-they are).
+PiperOrigin-RevId: 1043878683
 
-PiperOrigin-RevId: 1041445151
-
-**File**: `tcmalloc/BUILD` (modified, +1/-0)
+**File**: `docs/stats.md` (modified, +0/-1)
 ```diff
-@@ -2041,6 +2041,7 @@ cc_binary(
-         ":common_8k_pages",
-         ":mock_central_freelist",
-         ":mock_transfer_cache",
-+        "//tcmalloc/internal:clock",
-         "//tcmalloc/internal:numa",
-         "//tcmalloc/internal:percpu_tcmalloc",
-         "@com_google_absl//absl/strings:string_view",
+@@ -973,7 +973,6 @@ PARAMETER tcmalloc_cpu_cache_touched 16
+ PARAMETER max_tcmalloc_cpu_cache_touched 31
+ PARAMETER tcmalloc_enable_unfiltered_collapse 0
+ PARAMETER tcmalloc_release_stale_pages 0
+-PARAMETER tcmalloc_release_drained_slab_metadata 0
+ ```
+ 
+ *   **Configured limits and related statistics:** Shows the configured soft and
 ```
 
-**File**: `tcmalloc/CMakeLists.txt` (modified, +1/-0)
+**File**: `tcmalloc/cpu_cache.h` (modified, +1/-1)
 ```diff
-@@ -2346,6 +2346,7 @@ tcmalloc_cc_binary(
-   DEPS
-     "absl::string_view"
-     "tcmalloc::common_8k_pages"
-+    "tcmalloc::internal_clock"
-     "tcmalloc::internal_numa"
-     "tcmalloc::internal_percpu_tcmalloc"
-     "tcmalloc::mock_central_freelist"
+@@ -2008,7 +2008,7 @@ inline void CpuCache<Forwarder>::TryDrainingCaches()
+     resize_[cpu].drain_used_bytes.store(used_bytes, std::memory_order_relaxed);
+   }
+ 
+-  if (any_drained && forwarder_.release_drained_slab_metadata()) {
++  if (any_drained) {
+     // Hold resize_lock_ so that the available <= capacity check below reads a
+     // stable capacity: SetCacheLimit and StealFromOtherCache update available
+     // and capacity in separate steps, holding only resize_lock_.
 ```
 
-**File**: `tcmalloc/cpu_cache.h` (modified, +29/-4)
+**File**: `tcmalloc/cpu_cache_fuzz.cc` (modified, +3/-11)
 ```diff
-@@ -22,6 +22,7 @@
- #include <algorithm>
- #include <array>
- #include <atomic>
-+#include <cfenv>
- #include <cmath>
- #include <limits>
- #include <new>
-@@ -1111,6 +1112,12 @@ class CpuCache {
+@@ -272,7 +272,6 @@ void AbslStringify(Sink& sink, ShardedBacking backing) {
  
-   ABSL_ATTRIBUTE_NO_UNIQUE_ADDRESS Forwarder forwarder_;
- 
-+  // How often to (at most) check for out-of-schedule growth in the PI
-+  // controller. 50 ms, in the unit of Cycles32 Elapsed() ticks. We precompute
-+  // this so that we don't do any floating-point calculations in the non-growth
-+  // case. Initialized by Activate().
-+  uint32_t minimum_ticks_between_rate_checks_ = 0;
-+
-   DynamicSlabInfo dynamic_slab_info_{};
- 
-   // Pointers to allocations for slabs of each shift value for use in
-@@ -1474,6 +1481,9 @@ inline void CpuCache<Forwarder>::Activate() {
-     resize_ = resize;
+ struct Config {
+   bool dynamic_slab_enabled;
+-  bool release_drained_slab_metadata;
+   bool use_real_size_map;
+   ShardedBacking sharded_backing;
+   uint8_t cache_limit_index;
+@@ -282,11 +281,10 @@ struct Config {
+   friend void AbslStringify(Sink& sink, const Config& c) {
+     absl::Format(&sink,
+                  "Config{.dynamic_slab_enabled=%v, "
+-                 ".release_drained_slab_metadata=%v, .use_real_size_map=%v, "
++                 ".use_real_size_map=%v, "
+                  ".sharded_backing=%v, .cache_limit_index=%v, .capacity_pi=%v}",
+-                 c.dynamic_slab_enabled, c.release_drained_slab_metadata,
+-                 c.use_real_size_map, c.sharded_backing, c.cache_limit_index,
+-                 c.capacity_pi);
++                 c.dynamic_slab_enabled, c.use_real_size_map, c.sharded_backing,
++                 c.cache_limit_index, c.capacity_pi);
    }
+ };
  
-+  minimum_ticks_between_rate_checks_ =
-+      Cycles32::AsShiftedCycles(absl::Milliseconds(50), forwarder_.clock());
-+
-   auto Alloc = [&](size_t size, std::align_val_t alignment) {
-     return forwarder_.AllocCpuCache(size, alignment);
-   };
-@@ -1807,10 +1817,12 @@ inline void CpuCache<Forwarder>::PossiblyGrowCapacityOutOfSchedule(
-   if (last_rate_check_raw == 0) {
-     last_rate_check_raw = resize_[cpu].last_resize.raw();
+@@ -298,8 +296,6 @@ class State {
+     cache_.Init();
+     FuzzForwarder& forwarder = cache_.forwarder();
+     forwarder.dynamic_slab_enabled_ = config.dynamic_slab_enabled;
+-    forwarder.release_drained_slab_metadata_ =
+-        config.release_drained_slab_metadata;
+     if (config.use_real_size_map || config.capacity_pi) {
+       SizeMap size_map;
+       TC_CHECK(size_map.Init(size_map.CurrentClasses().classes));
+@@ -1001,7 +997,6 @@ TEST(CpuCacheFuzzTest, Smoke) {
+     for (const bool capacity_pi : {false, true}) {
+       FuzzCpuCache(
+           Config{.dynamic_slab_enabled = dynamic_slab_enabled,
+-                 .release_drained_slab_metadata = true,
+                  .use_real_size_map = false,
+                  .sharded_backing = ShardedBacking::kNone,
+                  .cache_limit_index = 0,
+@@ -1053,7 +1048,6 @@ TEST(CpuCacheFuzzTest, RealSizeMap) {
+     GTEST_SKIP() << "rseq unavailable";
    }
--  absl::Duration time_since_last_rate_check =
--      Cycles32(last_rate_check_raw).AsDuration(forwarder_.clock());
--  if (time_since_last_rate_check < absl::Milliseconds(50)) {
--    return;
-+  if (last_rate_check_raw != 0) {
-+    uint32_t ticks_since_last_rate_check =
-+        Cycles32(last_rate_check_raw).Elapsed(forwarder_.clock().now());
-+    if (ticks_since_last_rate_check < minimum_ticks_between_rate_checks_) {
-+      return;
-+    }
-   }
- 
-   AllocationGuard enforce_no_alloc;
-@@ -1834,6 +1846,19 @@ inline void CpuCache<Forwarder>::PossiblyGrowCapacityOutOfSchedule(
-   resize_[cpu].pi_capacity[size_class].last_out_of_schedule_rate_check.Update(
-       forwarder_.clock());
- 
-+#if defined(__GLIBC__) || defined(__LLVM_LIBC__) || defined(__BIONIC__)
-+  // At this point, we are going to start doing floating-point operations.
-+  // Since we run from the free() path, we inherit the caller's floating-point
-+  // environment; we don't care particularly about the rounding modes etc.
-+  // in use, but things that can raise exceptions on pretty arbitrary operations
-+  // are too much for us to work around. Instead of trying to save and restore
-+  // the environment, we simply exit out in these situations; they should be
-+  // very rare.
-+  if (fegetexcept() & (FE_INEXACT | FE_UNDERFLOW)) {
-+    return;
-+  }
-+#endif
-+
-   size_t overflows = resize_[cpu].per_class[size_class].GetIntervalMisses(
-       PerClassMissType::kOverflowsTotal, PerClassMissType::kOverflowsResize);
-   absl::Duration time_since_last_resize =
+   FuzzCpuCache(Config{.dynamic_slab_enabled = true,
+-                      .release_drained_slab_metadata = false,
+                       .use_real_size_map = true,
+                       .sharded_backing = ShardedBacking::kNone,
+                       .cache_limit_index = 4,
+@@ -1074,7 +1068,6 @@ TEST(CpuCacheFuzzTest, ShardedBacking) {
+        {ShardedBacking::kLargeClassesOnly, ShardedBacking::kGeneric}) {
+     FuzzCpuCache(
+         Config{.dynamic_slab_enabled = true,
+-               .release_drained_slab_metadata = true,
+                .use_real_size_map = false,
+                .sharded_backing = sharded_backing,
+                .cache_limit_index = 2,
+@@ -1108,7 +1101,6 @@ TEST(CpuCacheFuzzTest, AllocateStringify) {
+ FUZZ_TEST(CpuCacheFuzzTest, FuzzCpuCache)
+     .WithDomains(fuzztest::StructOf<Config>(
+                      fuzztest::Arbitrary<bool>(), fuzztest::Arbitrary<bool>(),
+-                     fuzztest::Arbitrary<bool>(),
+                      fuzztest::ElementOf({ShardedBacking::kNone,
+                                           ShardedBacking::kLargeClassesOnly,
+                                           ShardedBacking::kGeneric}),
 ```
 
-**File**: `tcmalloc/cpu_cache_test.cc` (modified, +80/-31)
+**File**: `tcmalloc/cpu_cache_test.cc` (modified, +0/-18)
 ```diff
-@@ -20,6 +20,7 @@
- #include <algorithm>
- #include <array>
- #include <atomic>
-+#include <cfenv>
- #include <cmath>
- #include <cstddef>
- #include <cstdint>
-@@ -656,13 +657,34 @@ TEST(CpuCacheTest, ResizeMaxCapacityTest) {
-   }
- }
+@@ -1715,7 +1715,6 @@ TEST(CpuCacheTest, ResizeCpuSizeClassesSkipsUnpopulatedCpu) {
  
-+// Temporarily disable FE_INEXACT while we are running operations that are
-+// actually allowed to use floats (test-only code, or things that would normally
-+// be run from the background thread, where we control the floating-point
-+// environment).
-+class ScopedDisableFPExceptions {
-+ public:
-+  ScopedDisableFPExceptions() {
-+    std::fegetenv(&saved_fenv_);
-+    fedisableexcept(FE_INEXACT);
-+  }
-+  ~ScopedDisableFPExceptions() { std::fesetenv(&saved_fenv_); }
-+
-+ private:
-+  std::fenv_t saved_fenv_;
-+};
-+
- static void InduceOverflowsPI(
-     int cpu, size_t size_class, bool overflow, CpuCache& cache,
-     absl::FunctionRef<double(int)> overflows_for_capacity) {
--  int capacity = cache.GetCapacityOfSizeClass(cpu, size_class);
--  double overflows = overflows_for_capacity(capacity);
--  if (std::isnan(overflows) || overflows < 0.0) overflows = 0.0;
--  for (int j = 0; j < std::lrint(overflows * 2.0); ++j) {
-+  int overflows_int;
-+  {
-+    ScopedDisableFPExceptions fpe;
-+    int capacity = cache.GetCapacityOfSizeClass(cpu, size_class);
-+    double overflows = overflows_for_capacity(capacity);
-+    if (std::isnan(overflows) || overflows < 0.0) overflows = 0.0;
-+    overflows_int = std::lrint(overflows * 2.0);
-+  }
-+  for (int j = 0; j < overflows_int; ++j) {
-     (void)CpuCachePeer::UpdateCapacityPI(cache, cpu, size_class, overflow);
-   }
- }
-@@ -673,13 +695,16 @@ static void InduceOverflowsPI(
- //
- // This is mostly qualitative and not quantitative; we do not attempt
- // to rigorously verify properties such as bandwidth, stability etc..
--static void RunPICapacityTest(bool overflow) {
--  FakeClock::ResetClock();
--  FakeClock::Advance(absl::Milliseconds(10));
--
-+static void RunPICapacityTest(bool overflow, bool run_explicit_resize) {
    CpuCache cache;
--  cache.Init();
--  cache.forwarder().capacity_pi_ = tcmalloc_internal::CapacityControlMode::kPI;
-+  {
-+    ScopedDisableFPExceptions fpe;
-+    FakeClock::ResetClock();
-+    FakeClock::Advance(absl::Milliseconds(10));
-+    cache.Init();
-+    cache.forwarder().capacity_pi_ =
-+        tcmalloc_internal::CapacityControlMode::kPI;
-+  }
+   cache.Init();
+-  cache.forwarder().release_drained_slab_metadata_ = true;
+   constexpr size_t kLimit = 64;
+   cache.SetCacheLimit(kLimit);
+   cache.Activate();
+@@ -1933,12 +1932,8 @@ TEST(CpuCacheTest, DrainCpuCacheAndUnpopulate) {
  
-   // We set up two size classes with very different behavior:
-   //
-@@ -705,7 +730,10 @@ static void RunPICapacityTest(bool overflow) {
-   ASSERT_TRUE(size_map.Init(classes));
-   cache.forwarder().size_map_ = size_map;
-   cache.forwarder().clock_ = FakeClock::GetClock();
--  cache.Activate();
-+  {
-+    ScopedDisableFPExceptions fpe;
-+    cache.Activate();
-+  }
+   absl::BitGen rng;
  
-   // Temporarily fake being on the given CPU.
-   constexpr int kCpuId = 0;
-@@ -716,7 +744,10 @@ static void RunPICapacityTest(bool overflow) {
-   cache.Deallocate(ptr, kSmallClass);
+-  for (bool enabled : {false, true}) {
+-    SCOPED_TRACE(absl::StrFormat("Feature enabled: %d", enabled));
+-
+     CpuCache cache;
+     cache.Init();
+-    cache.forwarder().release_drained_slab_metadata_ = enabled;
+     cache.Activate();
  
-   std::array<float, kNumClasses> max_uncapped_desire{0.0f};
--  CpuCachePeer::ResizeCpuSizeClassesPI(cache, kCpuId, max_uncapped_desire);
-+  {
-+    ScopedDisableFPExceptions fpe;
-+    CpuCachePeer::ResizeCpuSizeClassesPI(cache, kCpuId, max_uncapped_desire);
-+  }
+     const size_t size_class = absl::Uniform(rng, 1, 3);
+@@ -2005,7 +2000,6 @@ TEST(CpuCacheTest, DrainCpuCacheAndUnpopulate) {
+     EXPECT_EQ(cache.GetNumDrains(arbitrary_cpu), 0);
+     EXPECT_EQ(cache.GetNumDrains(), num_cpus - 1);
  
-   for (int i = 0; i < 100; ++i) {
-     // We should not have much over- and undershoot in this case; only the step
-@@ -746,27 +777,34 @@ static void RunPICapacityTest(bool overflow) {
-           return 300.0 * std::sqrt(1 - (capacity * 0.01) * (capacity * 0.01));
-         });
+-    if (enabled) {
+       // The touched CPU cannot be unpopulated, and since it shares hugepage
+       // with at least one of its neighbors, at least one of those (probably
+       // both) must remain, too.
+@@ -2016,15 +2010,6 @@ TEST(CpuCacheTest, DrainCpuCacheAndUnpopulate) {
  
--    FakeClock::Advance(absl::Seconds(2));
--    if (!overflow) {
--      CpuCachePeer::ResizeCpuSizeClassesPI(cache, kCpuId, max_uncapped_desire);
-+    {
-+      ScopedDisableFPExceptions fpe;
-+      FakeClock::Advance(absl::Seconds(2));
-+      if (run_explicit_resize) {
-+        CpuCachePeer::ResizeCpuSizeClassesPI(cache, kCpuId,
-+                                             max_uncapped_desire);
-+      }
-     }
-   }
- 
--  if (overflow) {
--    // This overshoots a bit to begin with, and since we never shrink
--    // with overflows only, it will get stuck there.
--    EXPECT_NEAR(120, cache.GetCapacityOfSizeClass(kCpuId, kSmallClass), 3.0);
--  } else {
--    EXPECT_NEAR(100, cache.GetCapacityOfSizeClass(kCpuId, kSmallClass), 3.0);
+       EXPECT_GT(cache.GetNumUnpopulates(), 0);
+       EXPECT_LT(cache.GetNumUnpopulates(), num_cpus);
+-    } else {
+-      EXPECT_EQ(cache.GetNumUnpopulates(), 0);
+-    }
+-
+-    // Flip the flag and run a new drain, to test the transition.
+-    cache.forwarder().release_drained_slab_metadata_ = !enabled;
+-    cache.TryDrainingCaches();
+-    EXPECT_EQ(cache.GetNumDrains(), num_cpus);
 -  }
--  EXPECT_NEAR(50, cache.GetCapacityOfSizeClass(kCpuId, kLargeClass), 5.0);
--  EXPECT_NEAR(52, cache.GetCapacityOfSizeClass(kCpuId, kVeryLargeClass), 3.0);
-+  {
-+    ScopedDisableFPExceptions fpe;
-+    if (overflow && !run_explicit_resize) {
-+      // This overshoots a bit to begin with, and since we never shrink
-+      // with overflows only, it will get stuck there.
-+      EXPECT_NEAR(120, cache.GetCapacityOfSizeClass(kCpuId, kSmallClass), 3.0);
-+    } else {
-+      EXPECT_NEAR(100, cache.GetCapacityOfSizeClass(kCpuId, kSmallClass), 3.0);
-+    }
-+    EXPECT_NEAR(50, cache.GetCapacityOfSizeClass(kCpuId, kLargeClass), 5.0);
-+    EXPECT_NEAR(52, cache.GetCapacityOfSizeClass(kCpuId, kVeryLargeClass), 3.0);
+ }
  
--  // Now stop activity in all size classes; the capacity should go down to
--  // the minimum batch size, 
+ // Every unpopulate names the released slab region while CpuCache holds all
+@@ -2037,7 +2022,6 @@ TEST(CpuCacheTest, DrainCpuCacheAndUnpopulateRepeated) {
+ 
+   CpuCache cache;
+   cache.Init();
+-  cache.forwarder().release_drained_slab_metadata_ = true;
+   cache.Activate();
+ 
+   const int num_cpus = NumCPUs();
+@@ -2082,7 +2066,6 @@ TEST(CpuCacheTest, StressUnpopulateWithSetCacheLimit) {
+ 
+   CpuCache cache;
+   cache.Init();
+-  cache.forwarder().release_drained_slab_metadata_ = true;
+   // Step the limit down 4 KiB at a time, which a drained CPU covers from
+   // available without draining, then jump back up.
+   constexpr size_t kSteps = 16;
+@@ -2141,7 +2124,6 @@ TEST(CpuCacheTest, DrainCpuCacheAndUnpopulateConcurrent) {
+ 
+   CpuCache cache;
+   cache.Init();
+-  cache.forwarder().release_drained_slab_metadata_ = true;
+   cache.Activate();
+ 
+   const size_t cpus_per_hugepage =
 ```
 
-**File**: `tcmalloc/dump_cpu_slab_allocation.cc` (modified, +2/-0)
+**File**: `tcmalloc/experiment_config.h` (modified, +0/-2)
 ```diff
-@@ -26,6 +26,7 @@
- #include "absl/strings/string_view.h"
- #include "tcmalloc/common.h"
- #include "tcmalloc/cpu_cache.h"
-+#include "tcmalloc/internal/clock.h"
- #include "tcmalloc/internal/numa.h"
- #include "tcmalloc/internal/percpu_tcmalloc.h"
+@@ -24,7 +24,6 @@ enum class Experiment : int {
+   // clang-format off
+   // go/keep-sorted start
+   TCMALLOC_PGHO_EXPERIMENT,  // TODO: b/460486507 - Complete experiment.
+-  TCMALLOC_RELEASE_DRAINED_METADATA_ABLATION,  // TODO: b/205153285 - Complete experiment.
+   TCMALLOC_SONIC_COLLAPSE_RELEASED_HUGEPAGES,  // TODO: b/435718337 - Complete experiment.
+   TCMALLOC_SONIC_DEMAND_CYCLE_60S,  // TODO: b/582367305 - Complete experiment.
+   TCMALLOC_SONIC_FILLER_PREFER_RELEASED_OVER_DONATED,  // TODO: b/589431769 - Complete experiment.
+@@ -62,7 +61,6 @@ struct ExperimentConfig {
+ inline constexpr ExperimentConfig experiments[] = {
+     // go/keep-sorted start
+     {Experiment::TCMALLOC_PGHO_EXPERIMENT, "TCMALLOC_PGHO_EXPERIMENT"},
+-    {Experiment::TCMALLOC_RELEASE_DRAINED_METADATA_ABLATION, "TCMALLOC_RELEASE_DRAINED_METADATA_ABLATION"},
+     {Experiment::TCMALLOC_SONIC_COLLAPSE_RELEASED_HUGEPAGES, "TCMALLOC_SONIC_COLLAPSE_RELEASED_HUGEPAGES", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01, /*rollout_salt=*/"", /*rollout_inverted=*/true},
+     {Experiment::TCMALLOC_SONIC_DEMAND_CYCLE_60S, "TCMALLOC_SONIC_DEMAND_CYCLE_60S", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01, /*rollout_salt=*/"", /*rollout_inverted=*/true},
+     {Experiment::TCMALLOC_SONIC_FILLER_PREFER_RELEASED_OVER_DONATED, "TCMALLOC_SONIC_FILLER_PREFER_RELEASED_OVER_DONATED", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
+```
+
+**File**: `tcmalloc/experiment_variants.bzl` (modified, +0/-6)
+```diff
+@@ -22,12 +22,6 @@ experiment_variants = [
+         "deps": ["//tcmalloc:common_8k_pages"],
+         "env": {"BORG_EXPERIMENTS": "TCMALLOC_PGHO_EXPERIMENT"},
+     },
+-    {
+-        "name": "tcmalloc_release_drained_metadata_ablation",
+-        "malloc": "//tcmalloc",
+-        "deps": ["//tcmalloc:common_8k_pages"],
+-        "env": {"BORG_EXPERIMENTS": "TCMALLOC_RELEASE_DRAINED_METADATA_ABLATION"},
+-    },
+     {
+         "name": "tcmalloc_collapse_released_hugepages",
+         "malloc": "//tcmalloc",
+```
+
+**File**: `tcmalloc/global_stats.cc` (modified, +0/-5)
+```diff
+@@ -730,8 +730,6 @@ void DumpStats(Printer& out, int level) {
+                    ? 1
+                    : 0);
+ 
+-    out.printf("PARAMETER tcmalloc_release_drained_slab_metadata %d\n",
+-               Parameters::release_drained_slab_metadata());
+     out.printf("PARAMETER tcmalloc_fix_max_capacity_bug %d\n",
+                Parameters::fix_max_capacity_bug());
+   }
+@@ -1014,9 +1012,6 @@ void DumpStatsInPbtxt(Printer& out, int level) {
+                    Parameters::reobserve_hugepage_backed() ==
+                        ReobserveHugepageBacked::kEnabled);
+ 
+-  region.PrintBool("tcmalloc_release_drained_slab_metadata",
+-                   Parameters::release_drained_slab_metadata());
+-
+   region.PrintBool("tcmalloc_fix_max_capacity_bug",
+                    Parameters::fix_max_capacity_bug());
+ }
+```
+
+**File**: `tcmalloc/internal/parameter_accessors.h` (modified, +0/-4)
+```diff
+@@ -184,10 +184,6 @@ ABSL_ATTRIBUTE_WEAK void TCMalloc_Internal_GetSizeClasses(
+     std::vector<tcmalloc::tcmalloc_internal::TracerSizeClassInfo>* absl_nonnull
+         size_classes);
+ [[nodiscard]] ABSL_ATTRIBUTE_WEAK size_t TCMalloc_Internal_GetPageSize();
+-[[nodiscard]] ABSL_ATTRIBUTE_WEAK bool
+-TCMalloc_Internal_GetReleaseDrainedSlabMetadata();
+-ABSL_ATTRIBUTE_WEAK void TCMalloc_Internal_SetReleaseDrainedSlabMetadata(
+-    bool v);
+ [[nodiscard]] ABSL_ATTRIBUTE_WEAK bool TCMalloc_Internal_GetFixMaxCapacityBug();
+ ABSL_ATTRIBUTE_WEAK void TCMalloc_Internal_SetFixMaxCapacityBug(bool v);
+ [[nodiscard]] ABSL_ATTRIBUTE_WEAK bool
+```
+
+---
+
+### Incident Patch 2: `18813f72` (2026-12-14)
+**Commit Message**: No public description
+
+PiperOrigin-RevId: 1043684322
+
+**File**: `tcmalloc/cpu_cache_fuzz.cc` (modified, +1/-0)
+```diff
+@@ -53,6 +53,7 @@
  #include "tcmalloc/mock_central_freelist.h"
-@@ -79,6 +80,7 @@ class DumpForwarder {
-   CapacityControlMode capacity_pi() const {
-     return CapacityControlMode::kClassic;
-   }
-+  [[nodiscard]] static Clock clock() { return Clock{}; }
- 
-  private:
-   NumaTopology<kNumaPartitions, kNumBaseClasses> numa_topology_;
-```
-
-**File**: `tcmalloc/internal/BUILD` (modified, +1/-0)
-```diff
-@@ -174,6 +174,7 @@ cc_library(
-     visibility = ["//tcmalloc:__subpackages__"],
-     deps = [
-         ":config",
-+        ":logging",
-         "@com_google_absl//absl/base",
-         "@com_google_absl//absl/time",
-     ],
-```
-
-**File**: `tcmalloc/internal/CMakeLists.txt` (modified, +1/-0)
-```diff
-@@ -172,6 +172,7 @@ tcmalloc_cc_library(
-     "absl::base"
-     "absl::time"
-     "tcmalloc::internal_config"
-+    "tcmalloc::internal_logging"
- )
- 
- tcmalloc_cc_test(
-```
-
-**File**: `tcmalloc/internal/clock.h` (modified, +25/-3)
-```diff
-@@ -17,11 +17,15 @@
- 
- #include <stdint.h>
- 
-+#include <algorithm>
- #include <atomic>
-+#include <cmath>
-+#include <limits>
- 
- #include "absl/base/internal/cycleclock.h"
- #include "absl/time/time.h"
- #include "tcmalloc/internal/config.h"
-+#include "tcmalloc/internal/logging.h"
- 
- GOOGLE_MALLOC_SECTION_BEGIN
- namespace tcmalloc {
-@@ -79,9 +83,7 @@ class Cycles32 {
-   [[nodiscard]] absl::Duration AsDuration(Clock::Snapshot snap) const {
-     const uint32_t last = val_.load(std::memory_order_relaxed);
-     if (last == 0) return absl::InfiniteDuration();
--    const uint32_t now_32 = static_cast<uint32_t>(snap.now >> kShift);
--    // Unsigned 32-bit modular subtraction across wraparound is safe.
--    const uint32_t elapsed_ticks = now_32 - last;
-+    const uint32_t elapsed_ticks = Elapsed(snap.now);
-     const double elapsed_cycles =
-         static_cast<double>(elapsed_ticks) * (1 << kShift);
-     return absl::Seconds(elapsed_cycles / snap.freq);
-@@ -92,6 +94,26 @@ class Cycles32 {
-     return AsDuration(clock.GetSnapshot());
-   }
- 
-+  // Time elapsed (in ticks) between this snapshot and the current time.
-+  // Can be compared with values from AsShiftedCycles() below.
-+  // Performs no floating-point operations. Value must be initialized.
-+  [[nodiscard]] uint32_t Elapsed(int64_t now) const {
-+    const uint32_t last = val_.load(std::memory_order_relaxed);
-+    TC_CHECK_NE(last, 0);
-+    const uint32_t now_32 = static_cast<uint32_t>(now >> kShift);
-+    // Unsigned 32-bit modular subtraction across wraparound is safe.
-+    return now_32 - last;
-+  }
-+
-+  // Converts a duration to a value suitable for comparison with Elapsed().
-+  static uint32_t AsShiftedCycles(absl::Duration duration, Clock clock) {
-+    const double ticks =
-+        absl::ToDoubleSeconds(duration) * clock.freq() / (1 << kShift);
-+    TC_CHECK_GE(ticks, 0);
-+    TC_CHECK_LT(ticks, std::numeric_limits<uint32_t>::max());
-+    return std::max<uint32_t>(std::lrint(ticks), 1);
-+  }
-+
-   // Returns true if this timestamp occurred after or at the same time as other
-   // across 32-bit wraparound boundaries (valid within half the epoch).
-   [[nodiscard]] bool TimeAfterOrEqual(const Cycles32& other) const {
+ #include "tcmalloc/mock_cpu_cache.h"
+ #include "tcmalloc/mock_transfer_cache.h"
++#include "tcmalloc/parameters.h"
+ #include "tcmalloc/sizemap.h"
+ #include "tcmalloc/testing/testutil.h"
+ #include "tcmalloc/transfer_cache.h"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2011** (closed): No public description (@copybara-service[bot])
+- **PR #2010** (closed): No public description (@copybara-service[bot])
+- **PR #2009** (2026-12-14): Retire the metadata drain experiment. (@copybara-service[bot])
 - **PR #2007** (closed): No public description (@copybara-service[bot])
+- **PR #2006** (2026-12-14): No public description (@copybara-service[bot])
 - **PR #2005** (closed): No public description (@copybara-service[bot])
-- **PR #2003** (2026-12-10): Support running under unusual floating-point modes. (@copybara-service[bot])
-- **PR #2002** (2026-12-09): Mark TCMalloc C allocator overrides noexcept under LLVM libc. (@copybara-service[bot])
-- **PR #2001** (2026-12-09): Add TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION experiment to set min_hot_access_hint to 1. (@copybara-service[bot])
-- **PR #2000** (closed): Exclude `KPF_ZERO_PAGE` mappings from `PageFlags::IsHugepageBacked()` and add a `zero_page` bitmap to `PageFlagsBase::PageFlagsBitmaps`. (@copybara-service[bot])
 
 ---
 
@@ -1661,37 +1574,6 @@ PiperOrigin-RevId: 1041445151
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Support running under unusual floating-point modes.
-
-**RULE**:
-When implementing operations in `tcmalloc/BUILD`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `0c30c0f9`: Support running under unusual floating-point modes.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/BUILD`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```c++
-// Verified production-grade fix pattern:
-        "//tcmalloc/internal:clock",
-```
-
-**NEGATIVE CONSTRAINT**:
-```c++
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0c30c0f9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

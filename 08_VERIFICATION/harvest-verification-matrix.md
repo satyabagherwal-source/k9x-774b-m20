@@ -18888,3 +18888,10 @@
 | `CYCLE-20261214-8KZE` | `2026-12-14T12:06:26.618Z` | `autotrust/AutoTrust-Decider-Pro-35B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-35b-nvfp4-learnings.md` | Yes (`5edd1abd...`) |
 | `CYCLE-20261214-8NXR` | `2026-12-14T12:06:30.447Z` | `meta/folly` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/facebook-folly-learnings.md` | Yes (`3f8bd3a9...`) |
 | `CYCLE-20261214-8YIX` | `2026-12-14T12:06:44.169Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13986` | Yes (`58ea0f85...`) |
+| `CYCLE-20261214-RCOW` | `2026-12-14T12:21:02.336Z` | `google/tcmalloc` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/google-tcmalloc-learnings.md` | Yes (`c8ccd08f...`) |
+| `CYCLE-20261214-RHAK` | `2026-12-14T12:21:08.300Z` | `meshtastic/Meshtastic-Android` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md` | Yes (`0dcb2ccc...`) |
+| `CYCLE-20261214-RKJ4` | `2026-12-14T12:21:12.496Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13987` | Yes (`448f02d0...`) |
+| `CYCLE-20261214-T09Z` | `2026-12-14T12:22:19.559Z` | `LiquidAI/LFM2.5-24B-A2B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13988, Rule 13989, Rule 13990` | Yes (`948f6b40...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T12:23:06.224Z` | `google-tcmalloc` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-A093821F` [Domain D] | Yes (`d948f565...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T12:23:57.635Z` | `hf-liquidai-lfm2.5-24b-a2b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-6FA3578E` [Domain H] | Yes (`b0c97097...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T12:25:04.807Z` | `meshtastic-meshtastic-android` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-8BD893A5` [Domain D] | Yes (`d7eb52e2...`) |
