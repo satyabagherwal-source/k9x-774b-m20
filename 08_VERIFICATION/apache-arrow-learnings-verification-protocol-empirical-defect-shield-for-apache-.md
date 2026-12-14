@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T16:42:46.301Z",
+  "timestamp": "2026-12-14T11:48:34.087Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-arrow-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-arrow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T16:42:46.301Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T11:48:34.087Z`  
 > **Learning ID**: `LEARN-EVO-apache-arrow-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source**: github ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
-> **Source Version**: `d74964a3`  
+> **Source Version**: `59a12d02`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T16:42:27.888Z  
+> **Timestamp**: 2026-12-14T11:48:15.785Z  
 > **Learning ID**: `learn-github-apache-arrow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T16:42:27.883Z  
+> **Harvest Timestamp**: 2026-12-14T11:48:15.780Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 17491 stars
+- **Stars / Engagement**: 17513 stars
 
 ---
 
@@ -1422,8 +1422,8 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
   **Post-Mortem & Fix Analysis**:
   > more changes needed, will re-raise it
 
-- **Issue #56041** (2026-12-11): **GH-56040: [CI] Windows jobs fail: unzip is no longer on the windows-2022 runner image**
-  *Symptoms*: ### Rationale for this change  CI failures due to runner update no longer including unzip  ### What changes are included in this PR?  Use tar.exe instead of unzip  ### Are these changes tested?  By CI  ### Are there any user-facing changes?  No  ### Was AI used for this PR?  **PR code and description written by:**  - [x] Human - [x] AI  **Reviewed before submission by:**  - [x] Human - [x] AI - [ ] Not reviewed  * GitHub Issue: Closes #56040 
+- **Issue #56052** (2026-12-14): **GH-56051: [CI][Python] Stop using multidict extensions on debug CPython job due to segfault**
+  *Symptoms*: ### Rationale for this change  The job is currently failing due to segfault with multidict 7 with extensions.  ### What changes are included in this PR?  Set `MULTIDICT_NO_EXTENSIONS: 1` in order to stop using C extension for mutlidict on debug builds which causes a segfault from their side.  ### Are these changes tested?  Via archery  ### Are there any user-facing changes?  No  ### Was AI used for this PR?  In accordance to the [AI generation guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code), please disclose below whether and how AI was used in this PR.  **PR code and description written by:**  - [x] Human - [x] AI  **Reviewed before submission by:**  - [x] Human - [ ] AI - [ ] Not reviewed  * GitHub Issue: Closes #56051 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1440,127 +1440,26 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ba3d55b0` (2026-12-11)
-**Commit Message**: GH-51228: [Python] Raise instead of crashing on an invalid registry (#51247)
+### Incident Patch 1: `2a8b992c` (2026-12-14)
+**Commit Message**: GH-56051: [CI][Python] Stop using multidict extensions on debug CPython job due to segfault (#56052)
 
 ### Rationale for this change
 
-Passing an invalid registry to a tabular call or UDF registration can
-terminate Python. Applications should receive TypeError instead.
-
-Fixes https://github.com/apache/arrow/issues/51228.
+The job is currently failing due to segfault with multidict 7 with
+extensions.
 
 ### What changes are included in this PR?
 
-Validate the registry type before using it. The same check covers
-scalar, vector, aggregate, and tabular function registration, as well as
-calling a tabular function directly. Default and explicit valid
-registries keep working exactly as before.
+Set `MULTIDICT_NO_EXTENSIONS: 1` in order to stop using C extension for
+mutlidict on debug builds which causes a segfault from their side.
 
 ### Are these changes tested?
 
-Built this branch's Cython extension locally against a debug libarrow
-(commit d86783570). Before the fix, a stock PyPI install (26.0.1)
-crashes outright on both the tabular call and UDF registration paths;
-after it, both raise a clean TypeError:
-
-```console
-$ python3 -c "import pyarrow as pa; import pyarrow.compute as pc; pc.call_tabular_function('', [], 1)"
-# Stock pyarrow 26.0.1:
-Segmentation fault: 11
-# This branch's build (27.0.0.dev123+gd86783570):
-TypeError: func_registry must be a FunctionRegistry
-
-$ python3 -c "import pyarrow as pa; import pyarrow.compute as pc; pc.r
-
-**File**: `python/pyarrow/_compute.pyx` (modified, +4/-0)
-```diff
-@@ -3489,6 +3489,8 @@ def _register_user_defined_function(register_func, func, function_name, function
- 
-     if func_registry is None:
-         c_func_registry = NULL
-+    elif not isinstance(func_registry, FunctionRegistry):
-+        raise TypeError("func_registry must be a FunctionRegistry")
-     else:
-         c_func_registry = (<FunctionRegistry>func_registry).registry
- 
-@@ -3523,6 +3525,8 @@ def call_tabular_function(function_name, args=None, func_registry=None):
-     c_func_name = tobytes(function_name)
-     if func_registry is None:
-         c_func_registry = NULL
-+    elif not isinstance(func_registry, FunctionRegistry):
-+        raise TypeError("func_registry must be a FunctionRegistry")
-     else:
-         c_func_registry = (<FunctionRegistry>func_registry).registry
-     if args is None:
-```
-
-**File**: `python/pyarrow/tests/test_compute.py` (modified, +27/-0)
-```diff
-@@ -243,6 +243,33 @@ def test_list_functions():
-     assert "add" in pc.list_functions()
- 
- 
-+def test_call_tabular_function_rejects_invalid_registry():
-+    # Pass a minimal valid args (an empty list) rather than None, so this test
-+    # fails only on registry validation and not on how args is handled.
-+    with pytest.raises(TypeError,
-+                       match="func_registry must be a FunctionRegistry"):
-+        pc.call_tabular_function("", [], 1)
-+
-+
-+@pytest.mark.parametrize("register_function", [
-+    pc.register_scalar_function,
-+    pc.register_vector_function,
-+    pc.register_aggregate_function,
-+    pc.register_tabular_function,
-+])
-+def test_register_function_rejects_invalid_registry(register_function):
-+    with pytest.raises(TypeError,
-+                       match="func_registry must be a FunctionRegistry"):
-+        register_function(
-+            func=lambda context: None,
-+            function_name="invalid_registry",
-+            function_doc={"summary": "", "description": ""},
-+            in_types={},
-+            out_type=pa.struct([]),
-+            func_registry=1,
-+        )
-+
-+
- def _check_get_function(name, expected_func_cls, expected_ker_cls,
-                         min_num_kernels=1):
-     func = pc.get_function(name)
-```
-
----
-
-### Incident Patch 2: `bd935f3b` (2026-12-11)
-**Commit Message**: GH-56019: [C++][Parquet] Fix GeoArrow JSON parsing with simdjson 5.4.1 (#56021)
-
-### Rationale for this change
-
-Recent simdjson versions (such as 5.4.1) do not guarantee that a
-`simdjson::ondemand::value` remains valid after further iterating the
-current document. This results in test failures in the GeoArrow to
-Parquet metadata unit tests.
-
-### What changes are included in this PR?
-
-1. Ensure that a `simdjson::ondemand::value` is unwrapped immediately
-when iterating over the elements of a GeoArrow JSON CRS descriptor
-2. Add a `GetJsonAsVariant` internal helper to facilitate unwrapping a
-`simdjson::ondemand::value` into different possible value types
-3. Add a `Node::ToString` method to allow making unit test failures more
-informative
-
-### Are these changes tested?
-
-Yes, by existing tests.
+Via archery
 
 ### Are there any user-facing changes?
 
-No, just a bugfix.
+No
 
 ### Was AI used for this PR?
 
@@ -1571,487 +1470,928 @@ please disclose below whether and how AI was used in this PR.
 **PR code and description written by:**
 
 - [x] Human
-- [ ] AI
+- [x] AI
 
 **Reviewed before submission by:**
 
 - [x] Human
 - [ ] AI
+- [ ] Not reviewed
 
-**File**: `cpp/src/arrow/util/simdjson_internal.h` (modified, +59/-0)
+* GitHub Issue: Closes #56051
+
+**File**: `compose.yaml` (modified, +2/-0)
 ```diff
-@@ -25,6 +25,7 @@
- #include <string_view>
- #include <unordered_map>
- #include <utility>
-+#include <variant>
- #include <vector>
+@@ -1613,6 +1613,8 @@ services:
+     shm_size: *shm-size
+     environment:
+       <<: [*common, *ccache, *sccache]
++      # multidict >= 7 C extension segfaults on the debug CPython build
++      MULTIDICT_NO_EXTENSIONS: 1
+       PYTEST_ARGS:  # inherit
+     volumes: *conda-volumes
+     command: *python-conda-command
+```
+
+---
+
+### Incident Patch 2: `31ab7f2b` (2026-12-14)
+**Commit Message**: GH-55860: [C++][FlightRPC][ODBC] Fix TIME to TIMESTAMP conversion ignoring the time unit (#55864)
+
+### Rationale for this change
+
+When a TIME column is fetched as a timestamp through the Flight SQL ODBC
+driver, the converter in `GetConverter` (`odbc_impl/util.cc`) assumes a
+fixed unit instead of reading it from the array type:
+
+* `time64` is always treated as nanoseconds, so `time64[us]` values come
+back 1000x too small. For example, `12:34:56.123456` is returned as
+`00:00:45.296123`.
+* `time32` is always treated as milliseconds, so `time32[s]` values are
+also wrong.
+
+The result is silently wrong data, with no error. Only `time64[ns]` and
+`time32[ms]` are converted correctly.
+
+### What changes are included in this PR?
+
+* The separate TIME32 and TIME64 to TIMESTAMP branches in `GetConverter`
+are replaced by one helper, `ConvertTimeToTodayTimestamp`, which reads
+the unit from the array's `TimeType`.
+* The helper adds today's date in that unit and casts to
+`timestamp(unit)`, so the result keeps the precision of the input.
+* Behaviour for `time64[ns]` and `time32[ms]` is unchanged.
+
+### Are these changes tested?
+
+Yes. `util_test.cc` now has one conversion test per unit (`time32[s]`,
+`t
+
+**File**: `cpp/src/arrow/flight/sql/odbc/odbc_impl/util.cc` (modified, +30/-44)
+```diff
+@@ -26,6 +26,8 @@
+ #include "arrow/compute/api.h"
+ #include "arrow/type.h"
+ #include "arrow/type_fwd.h"
++#include "arrow/util/checked_cast.h"
++#include "arrow/util/time.h"
  
- #include <simdjson.h>
-@@ -283,6 +284,7 @@ inline Result<simdjson::ondemand::json_type> GetJsonType(
- // Result<bool> because peeking the nonRootScalar can fail (parsed lazily)
- ARROW_EXPORT Result<bool> IsJsonNull(simdjson::ondemand::value& value);
+ #include "arrow/flight/sql/odbc/odbc_impl/json_converter.h"
  
-+// Unwrap JSON value as the given type (for example `int64_t` or `std::string_view`)
- template <typename SimdjsonValueType>
- Result<SimdjsonValueType> GetJsonAs(simdjson::ondemand::value& value) {
-   ARROW_ASSIGN_OR_RAISE(auto json_type, GetJsonType(value));
-@@ -303,6 +305,63 @@ Result<SimdjsonValueType> GetJsonAs(simdjson::ondemand::value& value) {
+@@ -906,6 +908,31 @@ std::shared_ptr<Array> CheckConversion(const arrow::Result<Datum>& result) {
    }
  }
  
-+namespace detail {
++namespace {
++// Converts a time32/time64 array to a timestamp array of the same unit, holding
++// today's date plus the time of day.
++std::shared_ptr<Array> ConvertTimeToTodayTimestamp(
++    const std::shared_ptr<Array>& original_array) {
++  const auto unit =
++      arrow::internal::checked_cast<const TimeType&>(*original_array->type()).unit();
 +
-+template <typename T>
-+struct JsonToVariantTraits;
-+
-+template <>
-+struct JsonToVariantTraits<std::string> {
-+  using UnwrapType = std::string_view;
-+  static constexpr auto kJsonType = simdjson::ondemand::json_type::string;
-+};
-+
-+template <>
-+struct JsonToVariantTraits<int64_t> {
-+  using UnwrapType = int64_t;
-+  static constexpr auto kJsonType = simdjson::ondemand::json_type::number;
-+};
-+
-+// TODO implement JsonToVariantTraits for other types when necessary (bool...)
-+
-+template <typename Variant, typename... Ts>
-+struct JsonToVariantImpl;
-+
-+template <typename Variant>
-+struct JsonToVariantImpl<Variant> {
-+  static Result<Variant> Unwrap(simdjson::ondemand::json_type type,
-+                                simdjson::ondemand::value& value) {
-+    return Status::Invalid("Unexpected JSON type ",
-+                           ::arrow::internal::JsonTypeName(type));
++  // There is no direct time32 -> int64 cast kernel, so time32 goes through int32
++  // first (a zero-copy cast) before being widened to int64.
++  std::shared_ptr<Array> as_int = original_array;
++  if (original_array->type_id() == Type::TIME32) {
++    as_int = CheckConversion(arrow::compute::Cast(as_int, arrow::int32()));
 +  }
-+};
++  as_int = CheckConversion(arrow::compute::Cast(as_int, arrow::int64()));
 +
-+template <typename Variant, typename T, typename... OtherTs>
-+struct JsonToVariantImpl<Variant, T, OtherTs...> {
-+  static Result<Variant> Unwrap(simdjson::ondemand::json_type type,
-+                                simdjson::ondemand::value& value) {
-+    using Traits = JsonToVariantTraits<T>;
-+    if (type == Traits::kJsonType) {
-+      ARROW_ASSIGN_OR_RAISE(auto unwrapped,
-+                            GetJsonAs<typename Traits::UnwrapType>(value));
-+      return Variant(T(std::move(unwrapped)));
-+    }
-+    // Try other types
-+    return JsonToVariantImpl<Variant, OtherTs...>::Unwrap(type, value);
-+  }
-+};
++  const int64_t units_per_second =
++      arrow::util::GetTimestampConversion(TimeUnit::SECOND, unit).second;
++  auto shifted = CheckConversion(arrow::compute::Add(
++      as_int, std::make_shared<Int64Scalar>(GetTodayTimeFromEpoch() * units_per_second)));
 +
-+}  // namespace detail
-+
-+// Unwrap JSON value as a variant of the given types
-+// (for example `std::variant<int64_t, std::string>`)
-+template <typename... Ts>
-+Result<std::variant<Ts...>> GetJsonAsVariant(simdjson::ondemand::value& value) {
-+  ARROW_ASSIGN_OR_RAISE(
-+      auto type, ResolveSimdjsonResult(value.type(), "Failed to determine JSON type"));
-+  return detail::JsonToVariantImpl<std::variant<Ts...>, Ts...>::Unwrap(type, value);
++  return CheckConversion(arrow::compute::Cast(shifted, arrow::timestamp(unit)));
 +}
++}  // namespace
 +
- template <typename T>
- Result<T> GetJsonField(simdjson::ondemand::object& object, std::string_view key) {
-   for (auto field_result : object) {
+ ArrayConvertTask GetConverter(Type::type original_type_id, CDataType target_type) {
+   // The else statement has a convert the works for the most case of array
+   // conversion. In case, we find conversion that the default one can't handle
+@@ -923,50 +950,9 @@ ArrayConvertTask GetConverter(Type::type original_type_id, CDataType target_type
+       return CheckConversion(
+           arrow::compute::CallFunction("cast", {first_converted_array}, &cast_options));
+     };
+-  } else if (original_type_id == Type::TIME32 && target_type == CDataType_TIMESTAMP) {
+-    return [=](const std::shared_ptr<Array>& original_array) {
+-      arrow::compute::CastOptions cast_options;
+-      cast_options.to_type = arrow::int32();
+-
+-      auto first_converted_array =
+-          CheckConversion(arrow::compute::Cast(original_array, cast_options));
+-
+-      cast_options.to_type = arrow::int64();
+-
+-      auto second_converted_array =
+-          CheckConversion(arrow::compute::Cast(first_converted_array, cast_options));
+-
+-      auto seconds_from_epoch = GetTodayTimeFromEpoch();
+-
+-      auto third_converted_array = CheckConversion(
+-          arrow::compute::Add(second_converted_array,
+-                              std::make_shared<Int64Scalar>(seconds_from_epoch * 1000)));
+-
+-      arrow::compute::CastOptions cast_options_2;
+-      cast_options_2.to_type = arrow::timestamp(TimeUnit::MILLI);
+-
+-      return CheckConversion(arrow::compute::Cast(third_converted_array, cast_options_2));
+-    };
+-  } else if (original_type_id == Type::TIME64 && target_type == CDataType_TIMESTAMP) {
+-    return [=](const std::shared_ptr<Array>& original_array) {
+-      arrow::compute::CastOptions cast_options;
+-      cast_options.to_type = arrow::int64();
+-
+-      auto first_converted_array =
+-          CheckConversion(arrow::compute::Cast(original_array, cast_options));
+-
+-      auto seconds_from_epoch = GetTodayTimeFromEpoch();
+-
+-      auto second_converted_array = CheckConversion(arrow::compute::Add(
+-          first_converted_array,
+-          std::make_shared<Int64Scalar>(seconds_from_epoch * 1000000000)));
+-
+-      arrow::compute::CastOptions cast_options_2;
+-      cast_options_2.to_type = arrow::timestamp(TimeUnit::NANO);
+-
+-      return CheckConversion(
+-          arrow::compute::Cast(second_converted_array, cast_options_2));
+-    };
++  } else if ((original_type_id == Type::TIME32 || original_type_id == Type::TIME64) &&
++             target_type == CDataType_TIMESTAMP) {
++    return ConvertTimeToTodayTimestamp;
+   } else if (original_type_id == Type::STRING && target_type == CDataType_DATE) {
+     return [=](const std::shared_ptr<Array>& original_array) {
+       // The Strptime requires a date format. Using the ISO 8601 format
 ```
 
-**File**: `cpp/src/parquet/arrow/arrow_schema_test.cc` (modified, +3/-1)
+**File**: `cpp/src/arrow/flight/sql/odbc/odbc_impl/util_test.cc` (modified, +69/-43)
 ```diff
-@@ -1326,7 +1326,9 @@ class TestConvertArrowSchema : public ::testing::Test {
-     for (int i = 0; i < expected_schema_node->field_count(); i++) {
-       auto lhs = result_schema_node->field(i);
-       auto rhs = expected_schema_node->field(i);
--      EXPECT_TRUE(lhs->Equals(rhs.get()));
-+      EXPECT_TRUE(lhs->Equals(rhs.get()))
-+          << "unequal schema node, result = " << lhs->ToString()
-+          << ", expected = " << rhs->ToString();
-     }
+@@ -23,6 +23,8 @@
+ #include "arrow/testing/builder.h"
+ #include "arrow/testing/gtest_util.h"
+ #include "arrow/testing/util.h"
++#include "arrow/util/checked_cast.h"
++#include "arrow/util/time.h"
+ #include "gtest/gtest.h"
+ 
+ namespace arrow::flight::sql::odbc {
+@@ -65,64 +67,88 @@ void TestArrayConversion(const std::vector<std::string>& input,
+   AssertConvertedArray(expected_array, converted_array, input.size(), arrow_type);
+ }
+ 
+-void TestTime32ArrayConversion(const std::vector<int32_t>& input,
+-                               const std::shared_ptr<Array>& expected_array,
+-                               CDataType c_type, Type::type arrow_type) {
+-  std::shared_ptr<Array> original_array;
+-  ArrayFromVector<Time32Type, int32_t>(time32(TimeUnit::MILLI), input, &original_array);
+-
+-  auto converted_array = convertArray(original_array, c_type);
++// The converted timestamp must keep the unit of the time array: today's date plus
++// the time of day, with the input values otherwise untouched. If is_valid is not
++// empty, it marks the null slots of the input, which must stay null.
++template <typename TimeArrowType>
++void TestTimeToTimestampConversion(
++    const std::shared_ptr<DataType>& time_type,
++    const std::vector<typename TimeArrowType::c_type>& input,
++    const std::vector<bool>& is_valid = {}) {
++  const auto unit = arrow::internal::checked_cast<const TimeType&>(*time_type).unit();
+ 
+-  AssertConvertedArray(expected_array, converted_array, input.size(), arrow_type);
+-}
+-
+-void TestTime64ArrayConversion(const std::vector<int64_t>& input,
+-                               const std::shared_ptr<Array>& expected_array,
+-                               CDataType c_type, Type::type arrow_type) {
+   std::shared_ptr<Array> original_array;
+-  ArrayFromVector<Time64Type, int64_t>(time64(TimeUnit::NANO), input, &original_array);
+-
+-  auto converted_array = convertArray(original_array, c_type);
+-
+-  AssertConvertedArray(expected_array, converted_array, input.size(), arrow_type);
+-}
+-
+-TEST(Utils, Time32ToTimeStampArray) {
+-  std::vector<int32_t> input_data = {14896, 17820};
++  if (is_valid.empty()) {
++    ArrayFromVector<TimeArrowType, typename TimeArrowType::c_type>(time_type, input,
++                                                                   &original_array);
++  } else {
++    ArrayFromVector<TimeArrowType, typename TimeArrowType::c_type>(
++        time_type, is_valid, input, &original_array);
++  }
+ 
+   const auto seconds_from_epoch = GetTodayTimeFromEpoch();
++  const int64_t units_per_second =
++      arrow::util::GetTimestampConversion(TimeUnit::SECOND, unit).second;
+   std::vector<int64_t> expected_data;
+-  expected_data.reserve(2);
+-
+-  for (const auto& item : input_data) {
+-    expected_data.emplace_back(item + seconds_from_epoch * 1000);
++  expected_data.reserve(input.size());
++  for (const auto& item : input) {
++    expected_data.emplace_back(item + seconds_from_epoch * units_per_second);
    }
  
+   std::shared_ptr<Array> expected;
+-  auto timestamp_field = field("timestamp_field", timestamp(TimeUnit::MILLI));
+-  ArrayFromVector<TimestampType, int64_t>(timestamp_field->type(), expected_data,
+-                                          &expected);
++  if (is_valid.empty()) {
++    ArrayFromVector<TimestampType, int64_t>(timestamp(unit), expected_data, &expected);
++  } else {
++    ArrayFromVector<TimestampType, int64_t>(timestamp(unit), is_valid, expected_data,
++                                            &expected);
++  }
++
++  auto converted_array = convertArray(original_array, CDataType_TIMESTAMP);
+ 
+-  TestTime32ArrayConversion(input_data, expected, CDataType_TIMESTAMP, Type::TIMESTAMP);
++  ASSERT_TRUE(converted_array->type()->Equals(*timestamp(unit)))
++      << converted_array->type()->ToString();
++  ASSERT_EQ(expected->null_count(), converted_array->null_count());
++  AssertConvertedArray(expected, converted_array, input.size(), Type::TIMESTAMP);
+ }
+ 
+-TEST(Utils, Time64ToTimeStampArray) {
+-  std::vector<int64_t> input_data = {1579489200000, 1646881200000};
++// 12:34:56 and 23:59:59, with as many fractional digits as the unit allows.
++TEST(Utils, Time32SecondsToTimeStampArray) {
++  TestTimeToTimestampConversion<Time32Type>(time32(TimeUnit::SECOND), {45296, 86399});
++}
+ 
+-  const auto seconds_from_epoch = GetTodayTimeFromEpoch();
+-  std::vector<int64_t> expected_data;
+-  expected_data.reserve(2);
++TEST(Utils, Time32MillisToTimeStampArray) {
++  TestTimeToTimestampConversion<Time32Type>(time32(TimeUnit::MILLI),
++                                            {45296123, 86399999});
++}
+ 
+-  for (const auto& item : input_data) {
+-    expected_data.emplace_back(item + seconds_from_epoch * 1000000000);
+-  }
++TEST(Utils, Time64MicrosToTimeStampArray) {
++  TestTimeToTimestampConversion<Time64Type>(time64(TimeUnit::MICRO),
++                                            {45296123456, 86399999999});
++}
+ 
+-  std::shared_ptr<Array> expected;
+-  auto timestamp_field = field("timestamp_field", timestamp(TimeUnit::NANO));
+-  Arra
 ```
 
-**File**: `cpp/src/parquet/geospatial/util_json_internal.cc` (modified, +40/-42)
+---
+
+### Incident Patch 3: `359e129a` (2026-12-14)
+**Commit Message**: GH-55292: [C++][Dataset] Prune Parquet row groups for large is_in and nullable ranges (#55293)
+
+### Rationale for this change
+
+Since #46859, `is_in` filters with more than 50 values are skipped
+during expression simplification, forcing Parquet scans to read every
+row group. Separately, row groups that may contain nulls emit `(x >= min
+and x <= max) or is_null(x)`, which simplification does not recognize,
+so those row groups are never pruned by any filter. See #55292.
+
+### What changes are included in this PR?
+
+- **Prune `is_in` filters via binary search.** `is_in` retains its value
+set (up to `2^17` values and `8 MiB` for variable-width types) and
+lazily sorts it on first simplification, so plain kernel calls pay
+nothing. Against a row group's `[min, max]` bounds, two `search_sorted`
+calls decide whether any value can match—including skipping row groups
+that fall inside a gap of the value set—without rebinding. Sets up to 50
+values still try the existing filter-and-rebind path first and remain
+eligible for `RangeEvaluator` if not folded away; larger sets above the
+limits are skipped (follow-up: #55988).
+- **Keep `is_in` semantics in the kernel (`RangeEvaluator`).**
+`SimplifyWithGua
+
+**File**: `cpp/src/arrow/acero/expression_benchmark.cc` (modified, +35/-0)
 ```diff
-@@ -17,8 +17,10 @@
+@@ -20,6 +20,8 @@
+ #include <thread>
  
- #include "parquet/geospatial/util_json_internal.h"
+ #include "arrow/acero/test_util_internal.h"
++#include "arrow/array/builder_primitive.h"
++#include "arrow/compute/api_scalar.h"
+ #include "arrow/compute/cast.h"
+ #include "arrow/compute/expression.h"
+ #include "arrow/dataset/partition.h"
+@@ -151,6 +153,30 @@ auto guarantee = and_(equal(field_ref("a"), literal(int64_t(99))),
+ auto guarantee_dictionary = and_(equal(field_ref("a"), literal(ninety_nine_dict)),
+                                  equal(field_ref("b"), literal(ninety_nine_dict)));
  
-+#include <optional>
- #include <string>
- #include <string_view>
-+#include <variant>
++// An is_in filter whose value set is too large to be narrowed for each guarantee:
++// 100000 multiples of 1000.
++Expression MakeLargeIsInFilter() {
++  Int64Builder builder;
++  for (int64_t i = 0; i < 100000; ++i) {
++    ABORT_NOT_OK(builder.Append(i * 1000));
++  }
++  ASSIGN_OR_ABORT(auto value_set, builder.Finish());
++  return call("is_in", {field_ref("a")}, compute::SetLookupOptions{value_set});
++}
++auto filter_large_is_in = MakeLargeIsInFilter();
++
++// The guarantee which the statistics of a Parquet row group give: its smallest and
++// largest value, here between two values of the set or including one.
++auto guarantee_range_negative =
++    and_(greater_equal(field_ref("a"), literal(int64_t(5001))),
++         less_equal(field_ref("a"), literal(int64_t(5999))));
++auto guarantee_range_positive =
++    and_(greater_equal(field_ref("a"), literal(int64_t(5000))),
++         less_equal(field_ref("a"), literal(int64_t(5999))));
++// ... and of a row group which may contain nulls.
++auto guarantee_nullable_range_negative =
++    or_(guarantee_range_negative, is_null(field_ref("a")));
++
+ auto complex_expression =
+     and_(less(field_ref("x"), literal(20)), greater(field_ref("x"), literal(0)));
+ auto complex_integer_expression =
+@@ -171,6 +197,12 @@ BENCHMARK_CAPTURE(SimplifyFilterWithGuarantee,
+                   guarantee_dictionary);
+ BENCHMARK_CAPTURE(SimplifyFilterWithGuarantee, negative_filter_cast_guarantee_dictionary,
+                   filter_cast_negative, guarantee_dictionary);
++BENCHMARK_CAPTURE(SimplifyFilterWithGuarantee,
++                  negative_filter_large_is_in_guarantee_range, filter_large_is_in,
++                  guarantee_range_negative);
++BENCHMARK_CAPTURE(SimplifyFilterWithGuarantee,
++                  negative_filter_large_is_in_guarantee_nullable_range,
++                  filter_large_is_in, guarantee_nullable_range_negative);
+ // Positive queries (partition expressions that pass the filter)
+ BENCHMARK_CAPTURE(SimplifyFilterWithGuarantee, positive_filter_simple_guarantee_simple,
+                   filter_simple_positive, guarantee);
+@@ -181,6 +213,9 @@ BENCHMARK_CAPTURE(SimplifyFilterWithGuarantee,
+                   guarantee_dictionary);
+ BENCHMARK_CAPTURE(SimplifyFilterWithGuarantee, positive_filter_cast_guarantee_dictionary,
+                   filter_cast_positive, guarantee_dictionary);
++BENCHMARK_CAPTURE(SimplifyFilterWithGuarantee,
++                  positive_filter_large_is_in_guarantee_range, filter_large_is_in,
++                  guarantee_range_positive);
  
- #include "arrow/extension_type.h"
- #include "arrow/result.h"
-@@ -32,6 +34,10 @@ namespace parquet {
+ BENCHMARK_CAPTURE(BindAndEvaluate, simple_array, field_ref("int_arr"));
+ BENCHMARK_CAPTURE(BindAndEvaluate, simple_scalar, field_ref("int_scalar"));
+```
+
+**File**: `cpp/src/arrow/compute/expression.cc` (modified, +262/-59)
+```diff
+@@ -30,6 +30,7 @@
+ #include "arrow/compute/exec_internal.h"
+ #include "arrow/compute/expression_internal.h"
+ #include "arrow/compute/function_internal.h"
++#include "arrow/compute/range_evaluation_internal.h"
+ #include "arrow/compute/util.h"
+ #include "arrow/io/memory.h"
+ #ifdef ARROW_IPC
+@@ -1160,8 +1161,43 @@ Result<Expression> Canonicalize(Expression expr, compute::ExecContext* exec_cont
  
  namespace {
  
-+using ::arrow::internal::GetJsonAs;
-+using ::arrow::internal::GetJsonAsVariant;
-+using ::arrow::internal::ResolveSimdjsonResult;
++// Value sets up to this length are first narrowed against individual guarantees by
++// filtering the value set and rebinding the `is_in` call (see Inequality::SimplifyIsIn).
++// Longer value sets, as well as small value sets left unsimplified by SimplifyIsIn, are
++// evaluated over the combined guarantee range via internal::RangeEvaluator without
++// rebinding (see SimplifyOverRange), avoiding the rebind overhead flagged in
++// https://github.com/apache/arrow/issues/46777.
++constexpr int64_t kIsInSimplificationMaxValueSet = 50;
 +
- // An upper bound on the expected nesting depth of a geospatial JSON metadata object
- constexpr int kMaxJsonDepth = 20;
- constexpr std::string_view kUnknownCrs = "srid:0";
-@@ -58,7 +64,7 @@ ::arrow::Result<std::string> GeospatialGeoArrowCrsToParquetCrs(
-     return std::string(kUnknownCrs);
-   }
++// An Expression which evaluates to `value` where `target` is valid and to null where
++// it is null: true_unless_null(target) or invert(true_unless_null(target)).
++//
++// true_unless_null is cheap; it purely reuses the validity bitmap for the values
++// buffer. Inversion is less cheap but we expect that term never to be evaluated
++// since invert(true_unless_null(x)) is not satisfiable.
++Result<Expression> ValueUnlessNull(const Expression& target, bool value) {
++  ExecContext exec_context;
++
++  Expression::Call call;
++  call.function_name = "true_unless_null";
++  call.arguments = {target};
++  ARROW_ASSIGN_OR_RAISE(auto true_unless_null,
++                        BindNonRecursive(std::move(call),
++                                         /*insert_implicit_casts=*/false, &exec_context));
++  if (value) return true_unless_null;
++
++  Expression::Call invert;
++  invert.function_name = "invert";
++  invert.arguments = {std::move(true_unless_null)};
++  return BindNonRecursive(std::move(invert),
++                          /*insert_implicit_casts=*/false, &exec_context);
++}
++
+ // An inequality comparison which a target Expression is known to satisfy. If nullable,
+ // the target may evaluate to null in addition to values satisfying the comparison.
++//
++// `target` and `bound` refer into the guarantee the inequality was extracted from,
++// which must outlive it.
+ struct Inequality {
+   // The inequality type
+   Comparison::type cmp;
+@@ -1171,37 +1207,45 @@ struct Inequality {
+   const Datum& bound;
+   // Whether target can be null
+   bool nullable;
++  // Whether the inequality was extracted from a range which may be null, see Extract
++  bool from_nullable_range = false;
++
++  // Extract the inequalities implied by a guarantee, derived from "less",
++  // "greater", "less_equal", "greater_equal" and "equal" expressions, possibly
++  // disjuncted with an "is_null" Expression:
++  //   cmp(a, 2)
++  //   cmp(a, 2) or is_null(a)
++  //   (cmp(a, 2) and cmp(a, 5)) or is_null(a)
++  // The last is the shape of a Parquet row group's statistics when it may contain
++  // nulls. In a disjunction each bound only holds for non-null values of the field.
++  //
++  // Inequalities of the last shape (`members.size() > 1`, newly recognized here) are
++  // used with more care than the others, whose handling is left as it is (GH-51491):
++  // - only where no types need to be reconciled, see AppliesTo;
++  // - for floating point fields, only where NaN evaluates alike, see Simplify.
++  static std::vector<Inequality> Extract(const Expression& guarantee) {
++    if (auto inequality = ExtractOneFromComparison(guarantee)) return {*inequality};
  
--  auto crs_string_result = ::arrow::internal::GetJsonAs<std::string_view>(json_crs);
-+  auto crs_string_result = GetJsonAs<std::string_view>(json_crs);
- 
-   if (crs_string_result.ok()) {
-     auto crs_string = *crs_string_result;
-@@ -74,9 +80,7 @@ ::arrow::Result<std::string> GeospatialGeoArrowCrsToParquetCrs(
-     return std::string(crs_string);
-   }
- 
--  ARROW_ASSIGN_OR_RAISE(
--      auto crs_object,
--      ::arrow::internal::GetJsonAs<simdjson::ondemand::object>(json_crs));
-+  ARROW_ASSIGN_OR_RAISE(auto crs_object, GetJsonAs<simdjson::ondemand::object>(json_crs));
- 
-   // Attempt to detect common PROJJSON representations of longitude/latitude and return
-   // an empty crs to maximize compatibility with readers that do not implement CRS
-@@ -89,41 +93,38 @@ ::arrow::Result<std::string> GeospatialGeoArrowCrsToParquetCrs(
-     auto identifier = *std::move(identifier_result);
- 
-     std::optional<std::string_view> authority_string;
--    std::optional<simdjson::ondemand::value> code;
-+    std::optional<std::variant<int64_t, std::string>> code_value;
- 
-     for (auto field_result : identifier) {
--      ARROW_ASSIGN_OR_RAISE(auto field,
--                            ::arrow::internal::ResolveSimdjsonResult(
--                                field_result, "Failed to iterate JSON object"));
-+      ARROW_ASSIGN_OR_RAISE(
-+          auto field,
-+          ResolveSimdjsonResult(field_result, "Failed to iterate JSON object"));
- 
--      ARROW_ASSIGN_OR_RAISE(auto key,
--                            ::arrow::internal::ResolveSimdjsonResult(
--                                field.unescaped_key(), "Failed to get JSON object key"));
-+      ARROW_ASSIGN_OR_RAISE(
-+          auto key,
-+          ResolveSimdjsonResult(field.unescaped_key(), "Failed to get JSON object key"));
- 
-       if (key == "authority") {
--        ARROW_ASSIGN_OR_RAISE(
--            auto authority,
--            ::arrow::internal::GetJsonAs<std::string_view>(field.value()));
--        authority_string = authority;
-+        ARROW_ASSIGN_OR_RAISE(authority_string.emplace(),
-+                              GetJsonAs<std::string_view>(field.value()));
-       } else if (key == "code") {
--        code = field.value();
-+        // Extract the code value now, as the simdjson::ondemand::field can
-+        // become invalid after iterating other fields.
-+        ARROW_ASSIGN_OR_RAISE(code_value.emplace(),
-+                              (GetJsonAsVariant<int64_t, std::string>(field.value())));
-       }
-     }
- 
--    if (authority_string && code) {
--      auto code_string_result = ::arrow::internal::GetJsonAs<std::string_view>(*code);
+-  // Extract an Inequality if possible, derived from "less",
+-  // "greater", "less_equal", and "greater_equal" expressions,
+-  // possibly disjuncted with an "is_null" Expression.
+-  // cmp(a, 2)
+-  // cmp(a, 2) or is_null(a)
+-  static std::optional<Inequality> ExtractOne(const Expression& guarantee) {
+     auto call = guarantee.call();
+-    if (!call) return std::nullopt;
 -
--      if (code_string_result.ok()) {
--        auto code_string = *code_string_result;
+-    if (call->function_name == "or_kleene") {
+-      // expect the LHS to be a usable field inequality
+-      auto out = ExtractOneFromComparison(call->arguments[0]);
+-      if (!out) return std::nullopt;
 -
--        if ((*authority_string == "OGC" && code_string == "CRS84") ||
--            (*authority_string == "EPSG" && code_string == "4326")) {
-+    if (authority_string && code_value) {
-+      const auto* code_string = std::get_if<std::string>(&*code_value);
-+      if (code_string) {
-+        if ((*authority_string == "OGC" && *code_string == "CRS84") ||
-+            (*authority_string == "EPSG" && *code_string == "4326")) {
-           return "";
-         }
-       } else if (*authority_string == "EPSG") {
--        auto code_int_result = ::arrow::internal::GetJsonAs<int64_t>(*code);
+-      // expect the RHS to be an is_null expression
+-      auto call_rhs = call->arguments[1].call();
+-      if (!call_rhs) return std::nullopt;
+-      if (call_rhs->function_name != "is_null") return std::nullopt;
 -
--        if (code_int_result.ok() && *code_int_result == 4326) {
-+        const auto* code_int = std::get_if<int64_t>(&*code_value);
-+        if (code_int && *code_int == 4326) {
-           return "";
-         }
-       }
-@@ -132,13 +133,12 @@ ::arrow::Result<std::string> GeospatialGeoArrowCrsToParquetCrs(
- 
-   // If we could not detect a longitude/latitude CRS, just write the string to the
-   // LogicalType crs (being sure to unescape a JSON string into a regular string)
--  RETURN_NOT_OK(::arrow::internal::ResolveSimdjsonResult(crs_object.reset(),
--                                                         "Failed to reset 'crs' object")
--                    .status());
-+  RETURN_NOT_OK(
-+      ResolveSimdjsonResult(crs_object.reset(), "Failed to reset 'crs' object").status());
- 
--  ARROW_ASSIGN_OR_RAISE(auto raw_crs,
--                        ::arrow::internal::ResolveSimdjsonResult(
--                            crs_object.raw_json(), "Failed to get raw 'crs' JSON"));
-+  ARROW_AS
+-      // ... and that it references the same target
+-      auto target = call_rhs->arguments[0].field_ref();
+-      if (!target) return std::nullopt;
+-      if (*target != out->target) return std::nullopt;
+-
+-      out->nullable = true;
+-      return out;
++    if (!call || call->function_name != "or_kleene") return {};
++
++    // expect the RHS to be an is_null expression ...
++    auto null_call = call->arguments[1].call();
++    if (!null_call || null_call->function_name != "is_null") return {};
++    auto target = null_call->arguments[0].field_ref();
++    if (!target) return {};
++
++    // .
 ```
 
-**File**: `cpp/src/parquet/schema.cc` (modified, +135/-125)
+**File**: `cpp/src/arrow/compute/expression_test.cc` (modified, +452/-2)
 ```diff
-@@ -55,6 +55,135 @@ void CheckColumnBounds(int column_index, size_t max_columns) {
+@@ -27,10 +27,13 @@
+ #include <gmock/gmock.h>
+ #include <gtest/gtest.h>
  
- namespace schema {
++#include "arrow/array/builder_binary.h"
+ #include "arrow/array/builder_primitive.h"
++#include "arrow/array/util.h"
+ #include "arrow/compute/expression_internal.h"
+ #include "arrow/compute/function_internal.h"
+ #include "arrow/compute/registry.h"
++#include "arrow/memory_pool.h"
+ #include "arrow/testing/gtest_util.h"
+ #include "arrow/testing/matchers.h"
  
-+// ----------------------------------------------------------------------
-+// Schema printing
-+
-+namespace {
-+
-+void PrintRepLevel(Repetition::type repetition, std::ostream& stream) {
-+  switch (repetition) {
-+    case Repetition::REQUIRED:
-+      stream << "required";
-+      break;
-+    case Repetition::OPTIONAL:
-+      stream << "optional";
-+      break;
-+    case Repetition::REPEATED:
-+      stream << "repeated";
-+      break;
-+    default:
-+      break;
-+  }
+@@ -90,6 +93,14 @@ std::string make_range_json(int start, int end) {
+   return result;
+ }
+ 
++// Concatenate JSON arrays: "[1,2]" + "[3]" -> "[1,2,3]"
++std::string concat_json(const std::string& left, const std::string& right) {
++  std::string result = left.substr(0, left.size() - 1);
++  if (result.size() > 1 && right.size() > 2) result += ",";
++  result += right.substr(1);
++  return result;
 +}
 +
-+void PrintType(const PrimitiveNode* node, std::ostream& stream) {
-+  switch (node->physical_type()) {
-+    case Type::BOOLEAN:
-+      stream << "boolean";
-+      break;
-+    case Type::INT32:
-+      stream << "int32";
-+      break;
-+    case Type::INT64:
-+      stream << "int64";
-+      break;
-+    case Type::INT96:
-+      stream << "int96";
-+      break;
+ const auto no_change = std::nullopt;
+ 
+ TEST(ExpressionUtils, Comparison) {
+@@ -1751,6 +1762,24 @@ struct Simplify {
+   Expectable WithGuarantee(Expression guarantee) { return {expr, guarantee}; }
+ };
+ 
++// Rows satisfying `guarantee` (as JSON) must evaluate identically under `filter` and
++// under `filter` simplified against the guarantee.
++void ExpectSimplifiedEvaluatesEqually(Expression filter, const Expression& guarantee,
++                                      const std::string& rows) {
++  ASSERT_OK_AND_ASSIGN(filter, filter.Bind(*kBoringSchema));
++  ASSERT_OK_AND_ASSIGN(auto simplified, SimplifyWithGuarantee(filter, guarantee));
++  auto input = RecordBatchFromJSON(kBoringSchema, rows);
++  Datum evaluated, simplified_evaluated;
++  ExpectExecute(filter, input, &evaluated);
++  ExpectExecute(simplified, input, &simplified_evaluated);
++  if (simplified_evaluated.is_scalar()) {
++    ASSERT_OK_AND_ASSIGN(
++        simplified_evaluated,
++        MakeArrayFromScalar(*simplified_evaluated.scalar(), input->num_rows()));
++  }
++  AssertDatumsEqual(evaluated, simplified_evaluated, /*verbose=*/true);
++}
++
+ TEST(Expression, SingleComparisonGuarantees) {
+   auto i32 = field_ref("i32");
+ 
+@@ -2055,6 +2084,106 @@ TEST(Expression, SimplifyWithComparisonAndNullableCaveat) {
+           true_unless_null(field_ref("i32"))));  // not satisfiable, will drop row group
+ }
+ 
++TEST(Expression, SimplifyWithNullableRangeGuarantee) {
++  // The shape of Parquet statistics for a row group which may contain nulls: both
++  // bounds hold for every non-null value.
++  auto i32 = field_ref("i32");
++  auto u32 = field_ref("u32");
++  auto range = and_(greater_equal(i32, literal(1)), less_equal(i32, literal(5)));
++  auto nullable_range = or_(range, is_null(i32));
++
++  Simplify{greater(i32, literal(10))}
++      .WithGuarantee(nullable_range)
++      .Expect(not_(true_unless_null(i32)));
++  Simplify{less(i32, literal(0))}
++      .WithGuarantee(nullable_range)
++      .Expect(not_(true_unless_null(i32)));
++  Simplify{less(i32, literal(10))}
++      .WithGuarantee(nullable_range)
++      .Expect(true_unless_null(i32));
++  Simplify{is_null(i32)}.WithGuarantee(nullable_range).ExpectUnchanged();
++  Simplify{is_valid(i32)}.WithGuarantee(nullable_range).ExpectUnchanged();
++
++  // Small value sets are filtered by both bounds
++  auto is_in = [&](std::string json_array) {
++    return call(
++        "is_in", {i32},
++        SetLookupOptions{ArrayFromJSON(int32(), json_array), SetLookupOptions::MATCH});
++  };
++  Simplify{is_in("[10, 11]")}.WithGuarantee(nullable_range).Expect(false);
++  Simplify{is_in("[0, 3, 11]")}.WithGuarantee(nullable_range).Expect(is_in("[3]"));
++
++  // Statistics cannot bound NaN, which is_in matches, so a small value set
++  // containing NaN is not filtered either
++  auto f64 = field_ref("f64");
++  auto f64_range = and_(greater_equal(f64, literal(0.0)), less_equal(f64, literal(10.0)));
++  auto is_in_f64 = [&](std::string json_array) {
++    return call("is_in", {f64}, SetLookupOptions{ArrayFromJSON(float64(), json_array)});
++  };
++  Simplify{is_in_f64("[NaN]")}.WithGuarantee(f64_range).ExpectUnchanged();
++  Simplify{is_in_f64("[NaN, 5.0, 20.0]")}.WithGuarantee(f64_range).ExpectUnchanged();
++  // ... of any floating point type: a half float value set is matched as float32
++  auto f32 = field_ref("f32");
++  Simplify{call("is_in", {f32}, SetLookupOptions{ArrayFromJSON(float16(), "[NaN, 20]")})}
++      .WithGuarantee(greater_equal(f32, literal(0.0F)))
++      .ExpectUnchanged();
++  // ... unless the field cannot be NaN
++  Simplify{call("is_in", {i32}, SetLookupOptions{ArrayFromJSON(float64(), "[NaN, 20]")})}
++      .WithGuarantee(range)
++      .Expect(false);
++
++  // A null bound says nothing
++  Simplify{greater(i32, literal(10))}
++      .WithGuarantee(or_(and_(greater_equal(i32, literal(MakeNullScalar(int32()))),
++                              less_equal(i32, literal(5))),
++                         is_null(i32)))
++      .Expect(not_(true_unless_null(i32)));
++
++  // Nullable ranges run after non-null float bounds so `f64 > 0.0` is not folded to
++  // `true` (which ignores NaN; GH-51491).
++  // TODO(GH-51491): Remove once non-null
+```
+
+**File**: `cpp/src/arrow/compute/kernels/scalar_set_lookup.cc` (modified, +255/-15)
+```diff
+@@ -15,11 +15,18 @@
+ // specific language governing permissions and limitations
+ // under the License.
+ 
++#include <cmath>
++#include <mutex>
++
+ #include "arrow/array/array_base.h"
++#include "arrow/array/array_binary.h"
++#include "arrow/array/concatenate.h"
+ #include "arrow/compute/api_scalar.h"
++#include "arrow/compute/api_vector.h"
+ #include "arrow/compute/cast.h"
+ #include "arrow/compute/kernels/common_internal.h"
+ #include "arrow/compute/kernels/util_internal.h"
++#include "arrow/compute/range_evaluation_internal.h"
+ #include "arrow/compute/registry_internal.h"
+ #include "arrow/type.h"
+ #include "arrow/util/bit_util.h"
+@@ -36,9 +43,216 @@ using internal::HashTraits;
+ namespace compute::internal {
+ namespace {
+ 
+-// This base class enables non-templated access to the value set type
+-struct SetLookupStateBase : public KernelState {
++/// Value sets up to this length are sorted for RangeEvaluator::EvaluateOverRange.
++/// Larger value sets are skipped (not sorted or pruned).
++///
++/// The sort is paid once, before it is known whether it rules anything out, so it
++/// has to stay cheap next to what a range can save, which is reading a row group.
++/// At this length it costs about as much as reading one row group of a million
++/// integers; at ten times the length, about as much as reading ten.
++constexpr int64_t kIsInMaxSortedValueSet = 1 << 17;
++
++/// Variable-width value sets above this payload size are also skipped (not sorted
++/// or pruned).
++constexpr int64_t kIsInMaxSortedValueSetBytes = 8 << 20;
++
++bool ExceedsSortedValueSetByteBudget(const Datum& value_set) {
++  if (!is_base_binary_like(value_set.type()->id())) return false;
++  auto bytes = [](const Array& a) -> int64_t {
++    return is_binary_like(a.type_id())
++               ? checked_cast<const BinaryArray&>(a).total_values_length()
++               : checked_cast<const LargeBinaryArray&>(a).total_values_length();
++  };
++  if (value_set.is_array()) {
++    return bytes(*value_set.make_array()) > kIsInMaxSortedValueSetBytes;
++  }
++  int64_t total = 0;
++  for (const auto& chunk : value_set.chunked_array()->chunks()) {
++    if ((total += bytes(*chunk)) > kIsInMaxSortedValueSetBytes) return true;
++  }
++  return false;
++}
++
++/// Whether a (valid) scalar of a floating point type is NaN.
++bool IsNaNScalar(const Scalar& value) {
++  switch (value.type->id()) {
 +    case Type::FLOAT:
-+      stream << "float";
-+      break;
++      return std::isnan(checked_cast<const FloatScalar&>(value).value);
 +    case Type::DOUBLE:
-+      stream << "double";
-+      break;
-+    case Type::BYTE_ARRAY:
-+      stream << "binary";
-+      break;
-+    case Type::FIXED_LEN_BYTE_ARRAY:
-+      stream << "fixed_len_byte_array(" << node->type_length() << ")";
-+      break;
++      return std::isnan(checked_cast<const DoubleScalar&>(value).value);
 +    default:
-+      break;
++      return false;
 +  }
 +}
 +
-+void PrintConvertedType(const PrimitiveNode* node, std::ostream& stream) {
-+  auto lt = node->converted_type();
-+  const auto& la = node->logical_type();
-+  if (la && la->is_valid() && !la->is_none()) {
-+    stream << " (" << la->ToString() << ")";
-+  } else if (lt == ConvertedType::DECIMAL) {
-+    stream << " (" << ConvertedTypeToString(lt) << "("
-+           << node->decimal_metadata().precision << "," << node->decimal_metadata().scale
-+           << "))";
-+  } else if (lt != ConvertedType::NONE) {
-+    stream << " (" << ConvertedTypeToString(lt) << ")";
-+  }
++/// Whether value sets of this type are sorted by `sort_indices` and searched by
++/// `search_sorted` in the order of the comparison kernels.
++bool IsSearchableValueSetType(const DataType& type) {
++  const auto id = type.id();
++  return is_integer(id) || id == Type::FLOAT || id == Type::DOUBLE || is_temporal(id) ||
++         id == Type::DURATION || is_base_binary_like(id);
 +}
 +
-+struct SchemaPrinter : public Node::ConstVisitor {
-+  explicit SchemaPrinter(std::ostream& stream, int indent_width)
-+      : stream_(stream), indent_(0), indent_width_(2) {}
++/// Common state for the is_in and index_in kernels.
++///
++/// For `is_in` it also tells what the call evaluates to when the argument is known
++/// to lie in a range (RangeEvaluator), which lets expression simplification prune
++/// filters against statistics: if no value of the value set lies in the range, the
++/// call evaluates to false, or to null for the rows which the null matching behavior
++/// makes null.
++struct SetLookupStateBase : public KernelState, public RangeEvaluator {
+   std::shared_ptr<DataType> value_set_type;
 +
-+  void Indent() {
-+    if (indent_ > 0) {
-+      std::string spaces(indent_, ' ');
-+      stream_ << spaces;
-+    }
++  SetLookupOptions::NullMatchingBehavior null_matching_behavior;
++
++  /// Whether the value set contains a null (regardless of null matching behavior).
++  bool value_set_has_null = false;
++
++  /// Keep the value set (as matched against the argument) for EvaluateOverRange().
++  ///
++  /// Called once by the `is_in` kernel init, before the state is shared. Nothing
++  /// is computed until the first call of EvaluateOverRange(), so that only
++  /// expressions which are simplified against guarantees pay for it.
++  void SetSearchableValueSet(Datum value_set, MemoryPool* pool) {
++    searchable_value_set_ = std::move(value_set);
++    searchable_value_set_pool_ = pool;
 +  }
 +
-+  void Visit(const Node* node) {
-+    Indent();
-+    if (node->is_group()) {
-+      Visit(static_cast<const GroupNode*>(node));
-+    } else {
-+      // Primitive
-+      Visit(static_cast<const PrimitiveNode*>(node));
++  Result<RangeEvaluation> EvaluateOverRange(const ArgumentRange& range) const override {
++    if (!range.lower && !range.upper) return RangeEvaluation::kUnknown;
++    for (const auto* bound : {&range.lower, &range.upper}) {
++      if (*bound == nullptr) continue;
++      // If the value set could not be cast to the argument type when the call was
++      // bound, the kernel casts the argument instead and the argument's order (which
++      // the range refers to) need not be the value set's order.
++      if (!(*bound)->type->Equals(*value_set_type)) return RangeEvaluation::kUnknown;
++      // A range cannot be bounded by null or NaN, but be defensive.
++      if (!(*bound)->is_valid || IsNaNScalar(**bound)) return RangeEvaluation::kUnknown;
 +    }
-+  }
 +
-+  void Visit(const PrimitiveNode* node) {
-+    PrintRepLevel(node->repetition(), stream_);
-+    stream_ << " ";
-+    PrintType(node, stream_);
-+    stream_ << " field_id=" << node->field_id() << " " << node->name();
-+    PrintConvertedType(node, stream_);
-+    stream_ << ";" << std::endl;
-+  }
++    // A null in a MATCH value set matches nulls in a n
+```
+
+**File**: `cpp/src/arrow/compute/range_evaluation_internal.h` (added, +70/-0)
+```diff
+@@ -0,0 +1,70 @@
++// Licensed to the Apache Software Foundation (ASF) under one
++// or more contributor license agreements.  See the NOTICE file
++// distributed with this work for additional information
++// regarding copyright ownership.  The ASF licenses this file
++// to you under the Apache License, Version 2.0 (the
++// "License"); you may not use this file except in compliance
++// with the License.  You may obtain a copy of the License at
++//
++//   http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing,
++// software distributed under the License is distributed on an
++// "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++// KIND, either express or implied.  See the License for the
++// specific language governing permissions and limitations
++// under the License.
 +
-+  void Visit(const GroupNode* node) {
-+    PrintRepLevel(node->repetition(), stream_);
-+    stream_ << " group " << "field_id=" << node->field_id() << " " << node->name();
-+    auto lt = node->converted_type();
-+    const auto& la = node->logical_type();
-+    if (la && la->is_valid() && !la->is_none()) {
-+      stream_ << " (" << la->ToString() << ")";
-+    } else if (lt != ConvertedType::NONE) {
-+      stream_ << " (" << ConvertedTypeToString(lt) << ")";
-+    }
-+    stream_ << " {" << std::endl;
++#pragma once
 +
-+    indent_ += indent_width_;
-+    for (int i = 0; i < node->field_count(); ++i) {
-+      node->field(i)->VisitConst(this);
-+    }
-+    indent_ -= indent_width_;
-+    Indent();
-+    stream_ << "}" << std::endl;
-+  }
++#include <memory>
 +
-+  std::ostream& stream_;
-+  int indent_;
-+  int indent_width_;
++#include "arrow/result.h"
++#include "arrow/type_fwd.h"
++#include "arrow/util/visibility.h"
++
++namespace arrow::compute::internal {
++
++/// \brief The values the argument of a unary call is known to take, for example
++///   from the statistics of a Parquet row group.
++struct ArgumentRange {
++  /// Bounds on the argument's non-null, non-NaN values, in the argument's type.
++  /// A null pointer leaves that side unbounded. Floating arguments may also be NaN.
++  std::shared_ptr<Scalar> lower, upper;
++  /// Whether the argument may be equal to the respective bound
++  bool lower_inclusive = true, upper_inclusive = true;
++  /// Whether the argument may be null, in addition to the values in the range
++  bool nullable = true;
 +};
 +
-+}  // namespace
++/// \brief What a call evaluates to for every argument in an ArgumentRange
++enum class RangeEvaluation {
++  /// Nothing is known: the call must be evaluated
++  kUnknown,
++  /// false for every argument, null or not
++  kFalse,
++  /// null for every argument, null or not
++  kNull,
++  /// false for arguments which are not null and null for those which are
++  kFalseUnlessNull,
++};
 +
-+void PrintSchema(const Node* schema, std::ostream& stream, int indent_width) {
-+  SchemaPrinter printer(stream, indent_width);
-+  printer.Visit(schema);
-+}
++/// \brief Interface for kernel states which can tell what their (unary) kernel
++///   evaluates to when its argument lies in a range.
++///
++/// A KernelState may implement this in addition to KernelState. Expression
++/// simplification (SimplifyWithGuarantee) discovers it with dynamic_cast and
++/// replaces calls for which the result is known, which is how filters are
++/// pruned against statistics without the expression machinery knowing the
++/// semantics of the function.
++///
++/// Implementations must be safe to call concurrently: bound expressions and
++/// their kernel states are shared between threads.
++class ARROW_EXPORT RangeEvaluator {
++ public:
++  virtual ~RangeEvaluator() = default;
 +
- // ----------------------------------------------------------------------
- // ColumnPath
- 
-@@ -115,6 +244,12 @@ const std::shared_ptr<ColumnPath> Node::path() const {
-   return ColumnPath::FromNode(*this);
- }
- 
-+std::string Node::ToString() const {
-+  std::ostringstream ss;
-+  PrintSchema(this, ss);
-+  return std::move(ss).str();
-+}
++  virtual Result<RangeEvaluation> EvaluateOverRange(const ArgumentRange& range) const = 0;
++};
 +
- bool Node::EqualsInternal(const Node* other) const {
-   return type_ == other->type_ && name_ == other->name_ &&
-          repetition_ == other->repetition_ && converted_type_ == other->converted_type_ &&
-@@ -653,131 +788,6 @@ void SchemaToThrift(const GroupNode* schema, std::vector<format::SchemaElement>*
-   schema->VisitConst(&visitor);
- }
- 
--// ----------------------------------------------------------------------
--// Schema printing
--
--static void PrintRepLevel(Repetition::type repetition, std::ostream& stream) {
--  switch (repetition) {
--    case Repetition::REQUIRED:
--      stream << "required";
--      break;
--    case Repetition::OPTIONAL:
--      stream << "optional";
--      break;
--    case Repetition::REPEATED:
--      stream << "repeated";
--      break;
--    default:
--      break;
--  }
--}
--
--static void PrintType(const PrimitiveNode* node, std::ostream& stream) {
--  switch (node->physical_type()) {
--    case Type::BOOLEAN:
--      stream << "boolean";
--      brea
++}  // namespace arrow::compute::internal
 ```
 
-**File**: `cpp/src/parquet/schema.h` (modified, +2/-0)
+**File**: `cpp/src/arrow/dataset/file_parquet_test.cc` (modified, +152/-0)
 ```diff
-@@ -132,6 +132,8 @@ class PARQUET_EXPORT Node {
+@@ -18,12 +18,15 @@
+ #include "arrow/dataset/file_parquet.h"
  
-   const std::shared_ptr<ColumnPath> path() const;
+ #include <functional>
++#include <limits>
+ #include <memory>
++#include <numeric>
+ #include <thread>
+ #include <utility>
+ #include <vector>
  
-+  std::string ToString() const;
+ #include "arrow/compute/api_scalar.h"
++#include "arrow/compute/cast.h"
+ #include "arrow/dataset/dataset_internal.h"
+ #include "arrow/dataset/parquet_encryption_config.h"
+ #include "arrow/dataset/scanner.h"
+@@ -35,6 +38,7 @@
+ #include "arrow/memory_pool.h"
+ #include "arrow/record_batch.h"
+ #include "arrow/table.h"
++#include "arrow/testing/builder.h"
+ #include "arrow/testing/executor_util.h"
+ #include "arrow/testing/gtest_util.h"
+ #include "arrow/testing/util.h"
+@@ -653,6 +657,21 @@ class TestParquetFileFormatScan : public FileFormatScanMixin<ParquetFormatHelper
+       EXPECT_EQ(SingleBatch(parquet_fragment)->num_rows(), expected + 1);
+     }
+   }
 +
-   virtual void ToParquet(void* element) const = 0;
++  // Check which row groups of `fragment` a scan with `filter` reads
++  void ExpectRowGroupsRead(const std::shared_ptr<Fragment>& fragment,
++                           compute::Expression filter,
++                           const std::vector<int>& expected_row_groups) {
++    SetFilter(std::move(filter));
++    auto parquet_fragment = checked_pointer_cast<ParquetFileFragment>(fragment);
++    ASSERT_OK_AND_ASSIGN(auto fragments, parquet_fragment->SplitByRowGroup(opts_->filter))
++    std::vector<int> row_groups;
++    for (const auto& split : fragments) {
++      const auto& read = checked_pointer_cast<ParquetFileFragment>(split)->row_groups();
++      row_groups.insert(row_groups.end(), read.begin(), read.end());
++    }
++    EXPECT_EQ(row_groups, expected_row_groups);
++  }
+ };
  
-   // Node::Visitor abstract class for walking schemas with the visitor pattern
-```
-
----
-
-### Incident Patch 3: `da98a8eb` (2026-12-11)
-**Commit Message**: GH-56039: [CI][Python] Fix conda-python-emscripten failure on Chromedriver (#56036)
-
-### Rationale for this change
-See #56039. Chrome version `159.0.8154.58` gets installed, but
-Chromedriver for that exact patch returns HTTP 404.
-### What changes are included in this PR?
-Keep Chrome from apt and check for Chromedriver by MAJOR.MINOR.BUILD, as
-patch versions can differ.
-### Are these changes tested?
-Yes, also by CI.
-### Are there any user-facing changes?
-No.
-### Was AI used for this PR?
-
-In accordance to the [AI generation
-guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code),
-please disclose below whether and how AI was used in this PR.
-
-**PR code and description written by:**
-
-- [X] Human
-- [ ] AI
-
-**Reviewed before submission by:**
-
-- [X] Human
-- [x] AI
-- [ ] Not reviewed
-
-* GitHub Issue: Closes #56039
-
-**File**: `ci/scripts/install_chromedriver.sh` (modified, +5/-1)
-```diff
-@@ -36,8 +36,12 @@ if [ "$chrome_version" != "latest" ] && [ "${CHROME_VERSION_FULL%%.*}" != "$chro
-   exit 1
- fi
+ TEST_P(TestParquetFileFormatScan, ScanRecordBatchReader) { TestScan(); }
+@@ -825,6 +844,139 @@ TEST_P(TestParquetFileFormatScan, PredicatePushdownRowGroupFragments) {
+                            equal(field_ref(FieldRef("struct", "str")), literal("2")));
+ }
  
-+# Chromedriver has to match only Chrome's MAJOR.MINOR.BUILD, the patch may differ.
-+CHROMEDRIVER_VERSION=$(wget --no-verbose -O - \
-+  "https://googlechromelabs.github.io/chrome-for-testing/LATEST_RELEASE_${CHROME_VERSION_FULL%.*}")
++TEST_P(TestParquetFileFormatScan, PredicatePushdownRowGroupFragmentsLargeIsIn) {
++  // Row group i holds i64 == 10 * i, ..., 10 * i + 9 and a null, so that its
++  // statistics yield (i64 >= min and i64 <= max) or is_null(i64).
++  constexpr int kNumRowGroups = 8;
++  auto dataset_schema = schema({field("i64", int64())});
++  std::vector<std::shared_ptr<RecordBatch>> batches;
++  for (int i = 0; i < kNumRowGroups; ++i) {
++    std::vector<int64_t> values(11);
++    std::iota(values.begin(), values.end(), 10 * i);
++    std::vector<bool> valid(values.size(), true);
++    valid.back() = false;
++    std::shared_ptr<Array> array;
++    ArrayFromVector<Int64Type, int64_t>(valid, values, &array);
++    batches.push_back(RecordBatch::Make(dataset_schema, array->length(), {array}));
++  }
++  ASSERT_OK_AND_ASSIGN(auto reader,
++                       RecordBatchReader::Make(std::move(batches), dataset_schema));
++  auto source = GetFileSource(reader.get());
++  SetSchema(dataset_schema->fields());
++  ASSERT_OK_AND_ASSIGN(auto fragment, format_->MakeFragment(*source));
 +
- CHROME_DOWNLOAD_URL="https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${CHROME_DEB_VERSION}_amd64.deb"
--CHROMEDRIVER_DOWNLOAD_URL="https://storage.googleapis.com/chrome-for-testing-public/${CHROME_VERSION_FULL}/linux64/chromedriver-linux64.zip"
-+CHROMEDRIVER_DOWNLOAD_URL="https://storage.googleapis.com/chrome-for-testing-public/${CHROMEDRIVER_VERSION}/linux64/chromedriver-linux64.zip"
- wget --no-verbose -O /tmp/google-chrome.deb "${CHROME_DOWNLOAD_URL}"
- apt-get update
- apt install -qqy /tmp/google-chrome.deb
++  auto expect_row_groups = [&](compute::Expression filter,
++                               const std::vector<int>& expected_row_groups) {
++    ExpectRowGroupsRead(fragment, std::move(filter), expected_row_groups);
++  };
++  using compute::SetLookupOptions;
++  auto make_set = [](std::vector<int64_t> values, bool with_null = false) {
++    std::vector<bool> valid(values.size(), true);
++    if (with_null) {
++      values.push_back(0);
++      valid.push_back(false);
++    }
++    std::shared_ptr<Array> array;
++    ArrayFromVector<Int64Type, int64_t>(valid, values, &array);
++    return array;
++  };
++  auto is_in = [](std::shared_ptr<Array> set,
++                  SetLookupOptions::NullMatchingBehavior behavior =
++                      SetLookupOptions::MATCH) {
++    return call("is_in", {field_ref("i64")}, SetLookupOptions{std::move(set), behavior});
++  };
++
++  // A value set longer than the exact simplification threshold whose hull [0, 79]
++  // spans every row group but which contains no value in [20, 39]. Only the row
++  // groups holding a value of the set are read.
++  std::vector<int64_t> values(60);
++  std::iota(values.begin(), values.begin() + 20, 0);
++  std::iota(values.begin() + 20, values.end(), 40);
++  const std::vector<int> matching = {0, 1, 4, 5, 6, 7};
++  const auto all = ::arrow::internal::Iota(kNumRowGroups);
++  expect_row_groups(is_in(make_set(values)), matching);
++
++  // Values beyond the data select nothing.
++  std::vector<int64_t> beyond(100);
++  std::iota(beyond.begin(), beyond.end(), 1000);
++  expect_row_groups(is_in(make_set(beyond)), {});
++
++  // Values cast from a narrower type are handled too.
++  ASSERT_OK_AND_ASSIGN(auto int32_set, compute::Cast(*make_set(values), int32()));
++  expect_row_groups(is_in(int32_set), matching);
++
++  // Combined with other predicates.
++  expect_row_groups(
++      and_(is_in(make_set(values)), less(field_ref("i64"), literal<int64_t>(50))),
++      {0, 1, 4});
++
++  // Only a null in a MATCH value set matches the nulls in every row group; nulls
++  //
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #56171** (closed): WIP (@rohitkathuria102)
+- **PR #56052** (2026-12-14): GH-56051: [CI][Python] Stop using multidict extensions on debug CPython job due to segfault (@raulcd)
 - **PR #56041** (2026-12-11): GH-56040: [CI] Windows jobs fail: unzip is no longer on the windows-2022 runner image (@thisisnic)
 - **PR #56036** (2026-12-11): GH-56039: [CI][Python] Fix conda-python-emscripten failure on ChromeDriver (@tadeja)
+- **PR #56033** (2026-12-14): GH-56032: [C++][Parquet] Sanitize dataset reading and writing against filesystem escaping (@pitrou)
 - **PR #56026** (2026-12-10): GH-56025: [CI][C++] Migrate CI job from MINGW64 to UCRT64 (@raulcd)
-- **PR #56024** (2026-12-11): GH-56023: [Python][CI] Change default PIPX_HOME on macOS to have permission to install GCS testbench (@raulcd)
-- **PR #56021** (2026-12-11): GH-56019: [C++][Parquet] Fix GeoArrow JSON parsing with simdjson 5.4.1 (@pitrou)
 
 ---
 
@@ -2071,24 +2411,22 @@ please disclose below whether and how AI was used in this PR.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. GH-51228: [Python] Raise instead of crashing on an invalid registry
+## X. GH-56051: [CI][Python] Stop using multidict extensions on debug CPython job due 
 
 **RULE**:
-When implementing operations in `python/pyarrow/_compute.pyx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `compose.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ba3d55b0`: GH-51228: [Python] Raise instead of crashing on an invalid registry. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2a8b992c`: GH-56051: [CI][Python] Stop using multidict extensions on debug CPython job due to segfault. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/pyarrow/_compute.pyx`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `compose.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    elif not isinstance(func_registry, FunctionRegistry):
-        raise TypeError("func_registry must be a FunctionRegistry")
-    elif not isinstance(func_registry, FunctionRegistry):
-        raise TypeError("func_registry must be a FunctionRegistry")
+      # multidict >= 7 C extension segfaults on the debug CPython build
+      MULTIDICT_NO_EXTENSIONS: 1
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2098,7 +2436,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ba3d55b0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2a8b992c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

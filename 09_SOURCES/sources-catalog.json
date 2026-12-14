@@ -1375,8 +1375,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B",
     "sourceVersion": "hf-openbmb-minicpm-v-4.7-1b",
     "license": "Open-Source",
-    "contentHash": "a0e12335fa0a0e28ce68e6e123bea34780ed30bb1b638ad8c2a48ace4eae9a10",
-    "lastHarvestedAt": "2026-12-12T15:45:21.932Z",
+    "contentHash": "90d58579ad3b18e46b188777dad3165a33c2bc8959c81f6da61f26cf1b2d9222",
+    "lastHarvestedAt": "2026-12-14T11:48:14.885Z",
     "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b"
   },
   "ccfos-nightingale": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "50ebd687",
+    "sourceVersion": "8b109141",
     "license": "NOASSERTION",
-    "contentHash": "0131b613dc0028590e9be064c57fa828cd8fdb831f239e7ac5ba2341d8288466",
-    "lastHarvestedAt": "2026-12-13T02:52:17.205Z",
+    "contentHash": "86c19720e0fc4d79485fb55fc1add3076459c59acb2215506cb791f9ef5a00f8",
+    "lastHarvestedAt": "2026-12-14T11:48:28.138Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -6853,10 +6853,10 @@
     "repository": "weaviate/weaviate",
     "platform": "github",
     "sourceUrl": "https://github.com/weaviate/weaviate",
-    "sourceVersion": "c80d251d",
+    "sourceVersion": "4a62d01d",
     "license": "NOASSERTION",
-    "contentHash": "6f9db28731a4024c7c39920434cd243e98588d965cbc6ef5cb331499a5369d3b",
-    "lastHarvestedAt": "2026-12-12T15:17:32.625Z",
+    "contentHash": "2cde2455428fb9a1a0df99c8252ca99d32650008d3568b2000e9b586d2ba60c2",
+    "lastHarvestedAt": "2026-12-14T11:48:29.615Z",
     "learningId": "learn-github-weaviate-weaviate"
   },
   "topgrade-rs-topgrade": {
@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "322dbaec",
+    "sourceVersion": "43c3fa20",
     "license": "MPL-2.0",
-    "contentHash": "6ef5c605cba18dc47bf5b5f6d118dc8deb5d39623e695d1ab80711d26d687080",
-    "lastHarvestedAt": "2026-12-12T15:32:02.290Z",
+    "contentHash": "267a493a5396aa609c4822beb06df344716c099a0d25065b7e199e6432887ec7",
+    "lastHarvestedAt": "2026-12-14T11:48:24.989Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {
@@ -7593,10 +7593,10 @@
     "repository": "apache/arrow",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/arrow",
-    "sourceVersion": "d74964a3",
+    "sourceVersion": "59a12d02",
     "license": "Apache-2.0",
-    "contentHash": "238ddfdb76b76c1c8ea3ee43a3ba81c4bf036d9bf8e3d24bf7b7477e0814aeb1",
-    "lastHarvestedAt": "2026-12-12T16:42:29.494Z",
+    "contentHash": "11eb4d80846c974da1761b13564cbb125a2cd8f4b74caf3977d05df049d6b23d",
+    "lastHarvestedAt": "2026-12-14T11:48:17.410Z",
     "learningId": "learn-github-apache-arrow"
   },
   "crosspaste-crosspaste-desktop": {

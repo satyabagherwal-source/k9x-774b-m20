@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T16:48:44.062Z",
+  "timestamp": "2026-12-14T11:48:36.041Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-siderolabs-talos-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [siderolabs-talos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T16:48:44.062Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T11:48:36.041Z`  
 > **Learning ID**: `LEARN-EVO-siderolabs-talos-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from siderolabs-talos-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source**: github ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
-> **Source Version**: `5ac4cab5`  
+> **Source Version**: `43c3fa20`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T16:48:32.723Z  
+> **Timestamp**: 2026-12-14T11:48:23.329Z  
 > **Learning ID**: `learn-github-siderolabs-talos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T16:48:32.718Z  
+> **Harvest Timestamp**: 2026-12-14T11:48:23.323Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Talos Linux is a modern Linux distribution built for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11674 stars
+- **Stars / Engagement**: 11687 stars
 
 ---
 
@@ -2171,11 +2171,11 @@ func removeStaleKubeconfigs(directory string, kubeconfigs map[string]string) err
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15260** (2026-12-11): **test: extensions without module index**
-  *Symptoms*: Testbed for:  - https://github.com/siderolabs/pkgs/pull/1786 - https://github.com/siderolabs/extensions/pull/1385 
+- **Issue #15284** (2026-12-14): **docs: expand the release documentation**
+  *Symptoms*: Expand on the schedule, support and patch releases. 
 
-- **Issue #15258** (2026-12-11): **fix: mark nodes without Kubernetes as skipping node registration**
-  *Symptoms*: The legacy v1alpha1 config provides the Kubernetes node config as long as the machine config is present, so Nodename is derived even on machines without Kubernetes (and it is used e.g. for cluster discovery).  Such machines never register with Kubernetes, so reflect that in the Nodename resource: this stops `talosctl upgrade` from trying to drain them, and stops the node status/apply controllers from waiting for a node that never appears.  Fixes #15245 
+- **Issue #15272** (2026-12-14): **fix: redact cloud-init seed digests in CloudInitStatus**
+  *Symptoms*: CloudInitSpec and VirtualMachineSpec redact the seed contents, while CloudInitStatus, which is not sensitive, served inputDigest and the ISO digest in full. Both digests derive from those same contents.  Mark CloudInitStatus sensitive and redactable, redacting inputDigest and digest; its other fields stay readable in the redacted form.  Signed-off-by: Mateusz Urbanek <mateusz.urbanek@siderolabs.com>
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2192,226 +2192,1120 @@ func removeStaleKubeconfigs(directory string, kubeconfigs map[string]string) err
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5cd6fe9b` (2026-12-09)
-**Commit Message**: fix: use the vmnet keepalive's address range for darwin qemu nodes
+### Incident Patch 1: `1962b974` (2026-12-11)
+**Commit Message**: fix: activate LVM on multipath maps, not path devices
 
-On macOS, every endpoint attached to the same vmnet-shared network must
-pass identical start-address, end-address and subnet-mask values. The
-vmnet keepalive introduced in #13907 opens the network with the range
-gateway..last usable host (10.5.0.1-10.5.0.254 by default), while the
-node VMs still pass first node - 1..last node + 1 (10.5.0.1-10.5.0.4).
-vmnet rejects the nodes with "cannot create vmnet interface: general
-failure", so `talosctl cluster create qemu` cannot start any machine
-on darwin.
+LVMActivationController ran pvscan on every lvm2-pv volume, including
+dm-multipath path devices. A path scanned before multipathd built the
+map left its devno in /run/lvm/pvs_online/<PVID>, so every later scan
+of the map failed as a duplicate PV and the controller restarted each
+minute until reboot.
 
-Derive the range for both the keepalive and the nodes from a single
-helper, vm.VmnetRange. Node IPs are still assigned by the cluster dhcpd,
-so widening the range the nodes pass to vmnet does not change node
-addressing.
+Signed-off-by: Mateusz Urbanek <[REDACTED_EMAIL]>
 
-Fixes #15236
-
-Signed-off-by: Vishal Lal <[REDACTED_EMAIL]>
-Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
-
-**File**: `pkg/provision/providers/qemu/launch_darwin.go` (modified, +4/-4)
+**File**: `internal/app/machined/pkg/controllers/storage/lvm_activation.go` (modified, +108/-1)
 ```diff
-@@ -12,6 +12,7 @@ import (
- 	"os/exec"
+@@ -5,6 +5,7 @@
+ package storage
  
- 	"github.com/siderolabs/talos/pkg/provision"
-+	"github.com/siderolabs/talos/pkg/provision/providers/vm"
+ import (
++	"cmp"
+ 	"context"
+ 	"fmt"
+ 
+@@ -22,10 +23,17 @@ import (
+ 	"github.com/siderolabs/talos/pkg/machinery/resources/v1alpha1"
  )
  
- type networkConfig struct {
-@@ -21,10 +22,9 @@ type networkConfig struct {
- }
- 
- func getLaunchNetworkConfig(state *provision.State, clusterReq provision.ClusterRequest, nodeReq provision.NodeRequest) networkConfig {
--	// This ip will be assigned to the bridge
--	// The following ips will be assigned to the vms
--	startAddr := clusterReq.Nodes[0].IPs[0].Prev()
--	endAddr := clusterReq.Nodes[len(clusterReq.Nodes)-1].IPs[0].Next()
-+	// The range must match the vmnet keepalive's exactly, as vmnet rejects endpoints on the same shared
-+	// network with differing ranges. Node IPs are assigned by the cluster dhcpd, not by this range.
-+	startAddr, endAddr := vm.VmnetRange(clusterReq.Network.GatewayAddrs[0], clusterReq.Network.CIDRs[0])
- 
- 	return networkConfig{
- 		networkConfigBase: getLaunchNetworkConfigBase(state, clusterReq, nodeReq),
-```
-
-**File**: `pkg/provision/providers/vm/network_darwin.go` (modified, +14/-2)
-```diff
-@@ -87,6 +87,17 @@ func (p *Provisioner) DestroyNetwork(state *provision.State) error {
- 	return StopProcessByPidfile(state.GetRelativePath(vmnetKeepalivePidFile))
- }
- 
-+// VmnetRange returns the vmnet-shared start and end addresses for a network.
-+//
-+// vmnet requires every endpoint attached to the same shared network (the keepalive and every machine) to
-+// pass identical start-address, end-address and subnet-mask values; an endpoint with a different range fails
-+// with "cannot create vmnet interface: general failure". Both the keepalive and the machines must derive the
-+// range from this function. The range starts at the gateway and ends at the last usable host of the subnet,
-+// i.e., the broadcast address minus one.
-+func VmnetRange(gateway netip.Addr, cidr netip.Prefix) (start, end netip.Addr) {
-+	return gateway, netipx.RangeOfPrefix(cidr).To().Prev()
++// LVMActivator is the activation controller's LVM subset.
++type LVMActivator interface {
++	PVScanAutoActivation(ctx context.Context, devicePath string) (map[string]string, error)
++	ForgetOnlinePV(devicePath string) error
++	VGChangeActivate(ctx context.Context, vgName string) error
 +}
 +
- // startVmnetKeepalive launches a minimal, paused qemu VM whose only job is to open one vmnet endpoint
- // on the network's subnet, which creates the bridge and holds it open.
- //
-@@ -96,10 +107,11 @@ func (p *Provisioner) DestroyNetwork(state *provision.State) error {
- // would busy-loop at over 100% CPU. The resume/stop round trip disarms it while the interface (and so the
- // bridge) stays open.
- func startVmnetKeepalive(state *provision.State, gateway netip.Addr, cidr netip.Prefix) (*exec.Cmd, error) {
--	// The end address is the last usable host of the subnet, i.e., the broadcast address minus one.
-+	startAddr, endAddr := VmnetRange(gateway, cidr)
-+
- 	netdev := fmt.Sprintf(
- 		"vmnet-shared,id=n0,start-address=%s,end-address=%s,subnet-mask=%s",
--		gateway, netipx.RangeOfPrefix(cidr).To().Prev(), net.IP(net.CIDRMask(cidr.Bits(), 32)),
-+		startAddr, endAddr, net.IP(net.CIDRMask(cidr.Bits(), 32)),
- 	)
+ // LVMActivationController activates discovered LVM volume groups.
+ type LVMActivationController struct {
+ 	V1Alpha1Mode machineruntime.Mode
+-	LVM          *lvm.LVM
++	LVM          LVMActivator
  
- 	qemuBinary, machineType, err := hostQemu()
+ 	seenVolumes  map[string]struct{}
+ 	activatedVGs map[string]struct{}
+@@ -44,6 +52,11 @@ func (ctrl *LVMActivationController) Inputs() []controller.Input {
+ 			Type:      block.DiscoveredVolumeType,
+ 			Kind:      controller.InputWeak,
+ 		},
++		{
++			Namespace: block.NamespaceName,
++			Type:      block.DiskType,
++			Kind:      controller.InputWeak,
++		},
+ 		{
+ 			Namespace: block.NamespaceName,
+ 			Type:      block.VolumeStatusType,
+@@ -141,6 +154,26 @@ func (ctrl *LVMActivationController) Run(ctx context.Context, r controller.Runti
+ 			return fmt.Errorf("failed to list discovered volumes: %w", err)
+ 		}
+ 
++		disks, err := safe.ReaderListAll[*block.Disk](ctx, r)
++		if err != nil {
++			return fmt.Errorf("failed to list disks: %w", err)
++		}
++
++		mpathOf, pendingPaths := multipathPaths(disks)
++
++		// pathPVs lists, per multipath map disk, the PVs seen through its path devices.
++		pathPVs := map[string][]string{}
++
++		for dv := range discoveredVolumes.All() {
++			if dv.TypedSpec().Name != "lvm2-pv" {
++				continue
++			}
++
++			if mapID, ok := mpathOf[diskOf(dv)]; ok {
++				pathPVs[mapID] = append(pathPVs[mapID], dv.TypedSpec().DevPath)
++			}
++		}
++
+ 		var multiErr error
+ 
+ 		for dv := range discoveredVolumes.All() {
+@@ -155,9 +188,34 @@ func (ctrl *LVMActivationController) Run(ctx context.Context, r controller.Runti
+ 				continue
+ 			}
+ 
++			// LVM must see the PV only through the multipath map, never through a path device.
++			if _, ok := mpathOf[diskOf(dv)]; ok {
++				continue
++			}
++
++			// Activating now would build the LVs on one path and keep multipathd from assembling the map.
++			if _, ok := pendingPaths[diskOf(dv)]; ok {
++				logger.Debug("waiting for multipath map before LVM volume activation", zap.String("device", dv.TypedSpec().DevPath))
++
++				continue
++			}
++
+ 			logger.Debug("checking device for LVM volume activation", zap.String("device", dv.TypedSpec().DevPath))
+ 
+ 			vgName, err := ctrl.checkVGNeedsActivation(ctx, dv.TypedSpec().DevPath)
++			if paths := pathPVs[diskOf(dv)]; err != nil && len(paths) > 0 {
++				// A path device scanned before multipathd assembled the map left its
++				// online record behind, so LVM refuses the map as a duplicate PV.
++				// pvscan never drops the record of a device that still exists, so drop it here.
++				for _, path := range paths {
++					if forgetErr := ctrl.LVM.ForgetOnlinePV(path); forgetErr != nil {
++						logger.Warn("failed to drop LVM online record of multipath path device", zap.String("device", path), zap.Error(forgetErr))
++					}
++				}
++
++				vgName, err = ctrl.checkVGNeedsActivation(ctx, dv.TypedSpec().DevPath)
++			}
++
+ 			if err != nil {
+ 				multiErr = multierror.Append(multiErr, err)
+ 
+@@ -187,6 +245,55 @@ func (ctrl *LVMActivationController) Run(ctx context.Context, r controller.Runti
+ 	}
+ }
+ 
++// multipathPaths returns the path disks of assembled multipath maps (path disk -> map disk), and
++// the disks that look like paths of a map multipathd has not assembled yet: SAN disks sharing a WWID.
++//
++//nolint:gocyclo
++func multipathPaths(disks safe.List[*block.Disk]) (mpathOf map[string]string, pending map[string]struct{}) {
++	mpathOf = map[string]string{}
++	byWWID := map[string][]string{}
++
++	for disk := range disks.All() {
++		spec := disk.TypedSpec()
++
++		if spec.DeviceMapperKind == "mpath" {
++			for _, path := range spec.SecondaryDisks {
++				mpathOf[path] = disk.Metadata().ID()
++			}
++		}
++
++		// Only SAN transports: disks without a VPD identifier (e.g. QEMU SCSI disks
++		// without a serial) get the same synthesized WWID without being multipath.
++		switch spec.Transport {
++		case "fc", "iscsi", "sas":
++			if spec.WWID != "" && spec.DeviceMapperName == "" {
++				byWWID[spec.WWID] = append(byWWID[spec.WWID], disk.Metadata().ID())
++			}
++		}
++	}
++
++	pending = map[string]struct{}{}
++
++	for _, ids := range byWWID {
++		if len(ids) < 2 {
++			continue
++		}
++
++		for _, id := range ids {
++			if _, assembled := mpathOf[id]; !assembled {
++				pending[id] = struct{}{}
++			}
++		}
++	}
++
++	return mpathOf, pending
++}
++
++// diskOf returns the disk a discovered volume belongs to: its parent for a partition, itself otherwise.
++func diskOf(dv *block.DiscoveredVolume) string {
++	return cmp.Or(dv.TypedSpec().Parent, dv.Metadata().ID())
++}
++
+ // checkVGNeedsActivation returns VG name if auto-activation is needed.
+ func (
 ```
 
-**File**: `pkg/provision/providers/vm/network_darwin_test.go` (added, +39/-0)
+**File**: `internal/app/machined/pkg/controllers/storage/lvm_activation_test.go` (added, +198/-0)
 ```diff
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,198 @@
 +// This Source Code Form is subject to the terms of the Mozilla Public
 +// License, v. 2.0. If a copy of the MPL was not distributed with this
 +// file, You can obtain one at http://mozilla.org/MPL/2.0/.
 +
-+package vm_test
++package storage_test
 +
 +import (
-+	"net/netip"
++	"context"
++	"errors"
++	"slices"
++	"sync"
++	"testing"
++	"time"
++
++	"github.com/siderolabs/go-retry/retry"
++	"github.com/stretchr/testify/suite"
++
++	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/ctest"
++	storagectrl "github.com/siderolabs/talos/internal/app/machined/pkg/controllers/storage"
++	machineruntime "github.com/siderolabs/talos/internal/app/machined/pkg/runtime"
++	"github.com/siderolabs/talos/internal/pkg/lvm"
++	"github.com/siderolabs/talos/pkg/machinery/constants"
++	"github.com/siderolabs/talos/pkg/machinery/resources/block"
++	"github.com/siderolabs/talos/pkg/machinery/resources/v1alpha1"
++)
++
++// fakeActivator models a PV on multipath map dm-0 whose path device sdi was
++// scanned before the map existed: scanning dm-0 fails until sdi's online
++// record is dropped.
++type fakeActivator struct {
++	mu sync.Mutex
++
++	staleRecord bool
++	autoScans   []string
++	forgotten   []string
++	activated   []string
++}
++
++func (f *fakeActivator) PVScanAutoActivation(_ context.Context, devicePath string) (map[string]string, error) {
++	f.mu.Lock()
++	defer f.mu.Unlock()
++
++	f.autoScans = append(f.autoScans, devicePath)
++
++	if devicePath != "/dev/dm-0" {
++		return nil, nil
++	}
++
++	if f.staleRecord {
++		return nil, errors.New("duplicate PVID")
++	}
++
++	return map[string]string{lvm.UdevKeyVGNameComplete: "vg0"}, nil
++}
++
++func (f *fakeActivator) ForgetOnlinePV(devicePath string) error {
++	f.mu.Lock()
++	defer f.mu.Unlock()
++
++	f.forgotten = append(f.forgotten, devicePath)
++
++	if devicePath == "/dev/sdi" {
++		f.staleRecord = false
++	}
++
++	return nil
++}
++
++func (f *fakeActivator) VGChangeActivate(_ context.Context, vgName string) error {
++	f.mu.Lock()
++	defer f.mu.Unlock()
++
++	f.activated = append(f.activated, vgName)
++
++	return nil
++}
++
++type LVMActivationSuite struct {
++	ctest.DefaultSuite
++
++	lvm *fakeActivator
++}
++
++func (suite *LVMActivationSuite) SetupTest() {
++	suite.lvm.mu.Lock()
++	suite.lvm.staleRecord = true
++	suite.lvm.autoScans, suite.lvm.forgotten, suite.lvm.activated = nil, nil, nil
++	suite.lvm.mu.Unlock()
++
++	suite.DefaultSuite.SetupTest()
++}
++
++func (suite *LVMActivationSuite) createPV(id string) {
++	dv := block.NewDiscoveredVolume(block.NamespaceName, id)
++	dv.TypedSpec().Name = "lvm2-pv"
++	dv.TypedSpec().DevPath = "/dev/" + id
++
++	suite.Create(dv)
++}
++
++func (suite *LVMActivationSuite) createPathDisk(id string) {
++	disk := block.NewDisk(block.NamespaceName, id)
++	disk.TypedSpec().Transport = "fc"
++	disk.TypedSpec().WWID = "naa.600a098038314b"
++
++	suite.Create(disk)
++}
++
++func (suite *LVMActivationSuite) createMap() {
++	mpath := block.NewDisk(block.NamespaceName, "dm-0")
++	mpath.TypedSpec().DeviceMapperKind = "mpath"
++	mpath.TypedSpec().DeviceMapperName = "mpatha"
++	mpath.TypedSpec().SecondaryDisks = []string{"sdi", "sdj"}
++
++	suite.Create(mpath)
++	suite.createPV("dm-0")
++}
++
++func (suite *LVMActivationSuite) startController() {
++	meta := block.NewVolumeStatus(block.NamespaceName, constants.MetaPartitionLabel)
++	meta.TypedSpec().Phase = block.VolumePhaseReady
++	suite.Create(meta)
++
++	udevd := v1alpha1.NewService("udevd")
++	udevd.TypedSpec().Running = true
++	udevd.TypedSpec().Healthy = true
++	suite.Create(udevd)
++}
++
++func (suite *LVMActivationSuite) assertActivatedThroughMap() {
++	suite.AssertWithin(2*time.Second, 50*time.Millisecond, func() error {
++		suite.lvm.mu.Lock()
++		defer suite.lvm.mu.Unlock()
++
++		if !slices.Equal(suite.lvm.activated, []string{"vg0"}) {
++			return retry.ExpectedErrorf("vg0 not activated yet: %v", suite.lvm.activated)
++		}
++
++		return nil
++	})
++
++	suite.lvm.mu.Lock()
++	defer suite.lvm.mu.Unlock()
++
++	suite.Assert().NotContains(suite.lvm.autoScans, "/dev/sdi")
++	suite.Assert().NotContains(suite.lvm.autoScans, "/dev/sdj")
++	suite.Assert().ElementsMatch([]string{"/dev/sdi", "/dev/sdj"}, suite.lvm.forgotten)
++}
++
++func (suite *LVMActivationSuite) TestMultipathActivatesThroughMap() {
++	suite.createPathDisk("sdi")
++	suite.createPathDisk("sdj")
++	suite.createPV("sdi")
++	suite.createPV("sdj")
++	suite.createMap()
++	suite.startController()
++
++	suite.assertActivatedThroughMap()
++}
++
++func (suite *LVMActivationSuite) TestMultipathWaitsForMap() {
++	suite.createPathDisk("sdi")
++	suite.createPathDisk("sdj")
++	suite.createPV("sdi")
++	suite.createPV("sdj")
++	suite.startController()
++
++	// Let the controller see the paths, then check it left them alone.
++	time.Sleep(200 * time.Millisecond)
++
++	suite.lvm.mu.Lock()
++	suite.Assert().Empty(suite.lvm.autoScans)
++	suite.lvm.mu.Unlock()
++
++	suite.createMap()
++
++	suite.assertActivatedThroughMap()
++}
++
++func TestLVMActivationSuite(t *testing.T) {
++	t.Parallel()
++
++	activator := &fakeActivator{staleRecord: true}
++
++	s := &LVMActivationSuite{lvm: activator}
++
++	s.DefaultSuite = ctest.Def
+```
+
+**File**: `internal/pkg/lvm/activate.go` (modified, +25/-0)
+```diff
+@@ -8,6 +8,10 @@ import (
+ 	"context"
+ 	"fmt"
+ 	"strings"
++
++	"golang.org/x/sys/unix"
++
++	"github.com/siderolabs/talos/internal/pkg/lvm/internal/pvsonline"
+ )
+ 
+ // UdevKeyVGNameComplete is the udev key emitted by `pvscan ... --udevoutput`
+@@ -48,12 +52,33 @@ func (lvm *LVM) PVScanAutoActivation(ctx context.Context, devicePath string) (ma
+ 		devicePath,
+ 	)
+ 	if err != nil {
++		// --udevoutput suppresses LVM's log messages, so the failure carries no
++		// reason. A plain `pvscan --cache` repeats the same online-file update
++		// with logging on, so its error says why (e.g. a duplicate PVID).
++		if _, diagErr := lvm.run(ctx, "pvscan", "--cache", devicePath); diagErr != nil {
++			err = diagErr
++		}
++
+ 		return nil, fmt.Errorf("pvscan %q: %w", devicePath, err)
+ 	}
+ 
+ 	return parseUdevOutput(out), nil
+ }
+ 
++// ForgetOnlinePV removes the pvscan online record naming the device, the way
++// LVM does itself once a device is gone. pvscan keeps the record of a device
++// it has since started to filter out, such as a multipath path device under an
++// assembled map, and then rejects the map as a duplicate of that PV.
++func (lvm *LVM) ForgetOnlinePV(devicePath string) error {
++	var st unix.Stat_t
++
++	if err := unix.Stat(devicePath, &st); err != nil {
++		return fmt.Errorf("stat %q: %w", devicePath, err)
++	}
++
++	return pvsonline.Forget(pvsonline.Dir, unix.Major(st.Rdev), unix.Minor(st.Rdev))
++}
++
+ // parseUdevOutput parses `KEY=VALUE` udev-style output into a map. Values may
+ // be quoted with single or double quotes; quotes are stripped. Lines without
+ // `=` are ignored.
+```
+
+**File**: `internal/pkg/lvm/activate_test.go` (added, +36/-0)
+```diff
+@@ -0,0 +1,36 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++package lvm_test
++
++import (
++	"os"
++	"path/filepath"
 +	"testing"
 +
 +	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
 +
-+	"github.com/siderolabs/talos/pkg/provision/providers/vm"
++	"github.com/siderolabs/talos/internal/pkg/lvm"
 +)
 +
-+func TestVmnetRange(t *testing.T) {
++func TestPVScanAutoActivationReportsSuppressedReason(t *testing.T) {
 +	t.Parallel()
 +
-+	for _, tc := range []struct {
-+		name    string
-+		gateway string
-+		cidr    string
-+		start   string
-+		end     string
-+	}{
-+		{name: "default /24", gateway: "10.5.0.1", cidr: "10.5.0.0/24", start: "10.5.0.1", end: "10.5.0.254"},
-+		{name: "custom /24", gateway: "10.42.0.1", cidr: "10.42.0.0/24", start: "10.42.0.1", end: "10.42.0.254"},
-+		{name: "/16", gateway: "172.20.0.1", cidr: "172.20.0.0/16", start: "172.20.0.1", end: "172.20.255.254"},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			t.Parallel()
++	// Like LVM, the fake says nothing on stderr when --udevoutput is set.
++	script := filepath.Join(t.TempDir(), "lvm")
++	require.NoError(t, os.WriteFile(script, []byte(`#!/bin/sh
++case "$*" in
++*--udevoutput*) exit 5 ;;
++*) echo "PV /dev/dm-0 252:0 is duplicate for PVID abc on 8:128 /dev/sdi." >&2; exit 5 ;;
++esac
++`), 0o700))
 +
-+			start, end := vm.VmnetRange(netip.MustParseAddr(tc.gateway), netip.MustParsePrefix(tc.cidr))
++	l, err := lvm.New(lvm.WithLVMPath(script), lvm.WithSELinuxLabel(""))
++	require.NoError(t, err)
 +
-+			assert.Equal(t, netip.MustParseAddr(tc.start), start)
-+			assert.Equal(t, netip.MustParseAddr(tc.end), end)
-+		})
++	_, err = l.PVScanAutoActivation(t.Context(), "/dev/dm-0")
++	require.ErrorIs(t, err, lvm.ErrCommand)
++	assert.ErrorContains(t, err, "is duplicate for PVID abc on 8:128")
++}
+```
+
+**File**: `internal/pkg/lvm/errors.go` (modified, +14/-109)
+```diff
+@@ -7,9 +7,10 @@ package lvm
+ import (
+ 	"errors"
+ 	"fmt"
+-	"regexp"
+ 
+ 	"github.com/siderolabs/go-cmd/pkg/cmd"
++
++	"github.com/siderolabs/talos/internal/pkg/lvm/internal/lvmerrors"
+ )
+ 
+ // LVM exit codes, mirroring tools/errors.h in the upstream source.
+@@ -24,93 +25,18 @@ const (
+ 	_                  = 5 // ECMD_FAILED        - every operational failure; handled in sentinelFor default branch
+ )
+ 
+-// Sentinel errors returned by the package. Callers should use errors.Is to
+-// dispatch on these rather than parsing the underlying lvm output, which is
+-// human-oriented and may change between LVM releases.
+-//
+-// The split between exit-code-derived sentinels (ErrInvalidCommand,
+-// ErrInitFailed) and stderr-derived ones (ErrNotFound, ErrInUse, ...) is
+-// driven by LVM2 itself: it collapses every operational failure into
+-// ECMD_FAILED=5, so exit codes can only distinguish "programmer/environment
+-// failure" from "the LVM rejected the operation". The actual reason has to
+-// be recovered from the human-oriented stderr.
+-var (
+-	// ErrNotFound is returned when the target VG/LV/PV does not exist.
+-	ErrNotFound = errors.New("lvm: resource not found")
+-	// ErrInUse is returned when a PV is still claimed by a VG, or an LV
+-	// has active holders / a mounted filesystem.
+-	ErrInUse = errors.New("lvm: resource in use")
+-	// ErrDevicePartitioned is returned when pvcreate is asked to initialize a
+-	// whole disk that carries a partition table. The disk's partitions should
+-	// be used as PVs instead.
+-	ErrDevicePartitioned = errors.New("lvm: device is partitioned")
+-	// ErrExists is returned when a create operation targets an object that
+-	// already exists (VG/LV already present, device already a PV). Callers
+-	// reconciling towards desired state can treat this as success.
+-	ErrExists = errors.New("lvm: resource already exists")
+-	// ErrNotEmpty is returned when a VG still contains logical volumes.
+-	ErrNotEmpty = errors.New("lvm: resource not empty")
+-	// ErrOpen is returned when the LV is open (mounted, snapshot origin,
+-	// pool data/metadata, RAID sub-LV, etc).
+-	ErrOpen = errors.New("lvm: logical volume is open")
+-	// ErrInvalidCommand is returned when LVM rejected the command itself
+-	// (unknown subcommand or invalid arguments). This indicates a Talos
+-	// bug rather than an end-user condition.
+-	ErrInvalidCommand = errors.New("lvm: invalid command")
+-	// ErrInitFailed is returned when LVM could not initialize its
+-	// environment (lock directory, config, ...). Operator action on the
+-	// host may be required.
+-	ErrInitFailed = errors.New("lvm: initialization failed")
+-	// ErrCommand is returned for any non-zero exit that does not match a
+-	// more specific sentinel.
+-	ErrCommand = errors.New("lvm: command failed")
+-)
+-
+-// stderr matchers below are derived from the upstream LVM2 source tree.
+-// Each is annotated with the source file:line that emits the string
+-// so future maintainers can re-validate against a new release. The patterns
+-// are deliberately narrow - a false positive that misclassifies, say, a
+-// transient I/O error as ErrNotFound would be worse than collapsing to
+-// ErrCommand.
++// Sentinel errors returned by the package, defined in lvmerrors (see there
++// for what each means). Callers should use errors.Is to dispatch on these.
+ var (
+-	// vgremove: "Volume group \"%s\" still contains %u logical volume(s)"
+-	//   lib/metadata/metadata.c:641
+-	vgNotEmptyRE = regexp.MustCompile(`still contains \d+ logical volume`)
+-
+-	// pvremove: "PV %s is used by VG %s so please use vgreduce first."
+-	//   tools/toollib.c:5218
+-	// vgreduce: "Physical volume \"%s\" still in use"
+-	//   lib/metadata/vg.c:724
+-	pvInUseRE = regexp.MustCompile(`(is used by VG|still in use)`)
+-
+-	// pvcreate against a whole disk with a partition table:
+-	//   "Cannot use %s: device is partitioned"
+-	//   reason string: lib/cache/lvmcache.c (DEV_FILTERED_PARTITIONED branch)
+-	//   flag set by:   lib/filters/filter-partitioned.c
+-	devicePartitionedRE = regexp.MustCompile(`device is partitioned`)
+-
+-	// create-against-existing family (idempotent from a reconciler's view).
+-	// Verified against the lvm2 source tree:
+-	//   "A volume group called %s already exists."                       tools/vgcreate.c:93
+-	//   "Logical volume %s already exists in Volume group %s."           tools/lvcreate.c:1585
+-	//   "Physical volume '%s' is already in volume group '%s'"           tools/toollib.c:5177, lib/metadata/metadata.c:334
+-	//   "Can't initialize PV '%s' without -ff."                          tools/toollib.c:5173
+-	//   "Can't initialize physical volume \"%s\" of volume group ...     tools/toollib.c:5175
+-	alreadyExistsRE = regexp.MustCompile(`(already exists|is already in volume group|Can't initialize (physical volume|PV) )`)
+-
+-	// lvremove path (lib/activate/activate.c:982,1006):
+-	//   "Logical volume %s contains a filesystem in use."
+-	//   "Logical volume %s in use."
+-	// lvm_manip.c "Can't remove logical volume %s used by .
+```
+
+**File**: `internal/pkg/lvm/internal/lvmerrors/lvmerrors.go` (added, +121/-0)
+```diff
+@@ -0,0 +1,121 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++// Package lvmerrors classifies failed lvm commands into sentinel errors.
++package lvmerrors
++
++import (
++	"errors"
++	"regexp"
++)
++
++// Sentinel errors returned by the lvm package. Callers should use errors.Is to
++// dispatch on these rather than parsing the underlying lvm output, which is
++// human-oriented and may change between LVM releases.
++//
++// The split between exit-code-derived sentinels (ErrInvalidCommand,
++// ErrInitFailed) and stderr-derived ones (ErrNotFound, ErrInUse, ...) is
++// driven by LVM2 itself: it collapses every operational failure into
++// ECMD_FAILED=5, so exit codes can only distinguish "programmer/environment
++// failure" from "the LVM rejected the operation". The actual reason has to
++// be recovered from the human-oriented stderr.
++var (
++	// ErrNotFound is returned when the target VG/LV/PV does not exist.
++	ErrNotFound = errors.New("lvm: resource not found")
++	// ErrInUse is returned when a PV is still claimed by a VG, or an LV
++	// has active holders / a mounted filesystem.
++	ErrInUse = errors.New("lvm: resource in use")
++	// ErrDevicePartitioned is returned when pvcreate is asked to initialize a
++	// whole disk that carries a partition table. The disk's partitions should
++	// be used as PVs instead.
++	ErrDevicePartitioned = errors.New("lvm: device is partitioned")
++	// ErrExists is returned when a create operation targets an object that
++	// already exists (VG/LV already present, device already a PV). Callers
++	// reconciling towards desired state can treat this as success.
++	ErrExists = errors.New("lvm: resource already exists")
++	// ErrNotEmpty is returned when a VG still contains logical volumes.
++	ErrNotEmpty = errors.New("lvm: resource not empty")
++	// ErrOpen is returned when the LV is open (mounted, snapshot origin,
++	// pool data/metadata, RAID sub-LV, etc).
++	ErrOpen = errors.New("lvm: logical volume is open")
++	// ErrInvalidCommand is returned when LVM rejected the command itself
++	// (unknown subcommand or invalid arguments). This indicates a Talos
++	// bug rather than an end-user condition.
++	ErrInvalidCommand = errors.New("lvm: invalid command")
++	// ErrInitFailed is returned when LVM could not initialize its
++	// environment (lock directory, config, ...). Operator action on the
++	// host may be required.
++	ErrInitFailed = errors.New("lvm: initialization failed")
++	// ErrCommand is returned for any non-zero exit that does not match a
++	// more specific sentinel.
++	ErrCommand = errors.New("lvm: command failed")
++)
++
++// stderr matchers below are derived from the upstream LVM2 source tree.
++// Each is annotated with the source file:line that emits the string
++// so future maintainers can re-validate against a new release. The patterns
++// are deliberately narrow - a false positive that misclassifies, say, a
++// transient I/O error as ErrNotFound would be worse than collapsing to
++// ErrCommand.
++var (
++	// vgremove: "Volume group \"%s\" still contains %u logical volume(s)"
++	//   lib/metadata/metadata.c:641
++	vgNotEmptyRE = regexp.MustCompile(`still contains \d+ logical volume`)
++
++	// pvremove: "PV %s is used by VG %s so please use vgreduce first."
++	//   tools/toollib.c:5218
++	// vgreduce: "Physical volume \"%s\" still in use"
++	//   lib/metadata/vg.c:724
++	pvInUseRE = regexp.MustCompile(`(is used by VG|still in use)`)
++
++	// pvcreate against a whole disk with a partition table:
++	//   "Cannot use %s: device is partitioned"
++	//   reason string: lib/cache/lvmcache.c (DEV_FILTERED_PARTITIONED branch)
++	//   flag set by:   lib/filters/filter-partitioned.c
++	devicePartitionedRE = regexp.MustCompile(`device is partitioned`)
++
++	// create-against-existing family (idempotent from a reconciler's view).
++	// Verified against the lvm2 source tree:
++	//   "A volume group called %s already exists."                       tools/vgcreate.c:93
++	//   "Logical volume %s already exists in Volume group %s."           tools/lvcreate.c:1585
++	//   "Physical volume '%s' is already in volume group '%s'"           tools/toollib.c:5177, lib/metadata/metadata.c:334
++	//   "Can't initialize PV '%s' without -ff."                          tools/toollib.c:5173
++	//   "Can't initialize physical volume \"%s\" of volume group ...     tools/toollib.c:5175
++	alreadyExistsRE = regexp.MustCompile(`(already exists|is already in volume group|Can't initialize (physical volume|PV) )`)
++
++	// lvremove path (lib/activate/activate.c:982,1006):
++	//   "Logical volume %s contains a filesystem in use."
++	//   "Logical volume %s in use."
++	// lvm_manip.c "Can't remove logical volume %s used by ..." family
++	//   (snapshot/external origin/mirror/RAID/pool/locked) - these are LV
++	//   open in the sense that another LVM object is holding it.
++	lvOpenRE = regexp.MustCompile(`(contains a fi
+```
+
+**File**: `internal/pkg/lvm/internal/lvmerrors/lvmerrors_test.go` (renamed, +14/-12)
+```diff
+@@ -2,14 +2,16 @@
+ // License, v. 2.0. If a copy of the MPL was not distributed with this
+ // file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ 
+-package lvm
++package lvmerrors_test
+ 
+ import (
+ 	"errors"
+ 	"testing"
++
++	"github.com/siderolabs/talos/internal/pkg/lvm/internal/lvmerrors"
+ )
+ 
+-func TestMatchStderr(t *testing.T) {
++func TestMatch(t *testing.T) {
+ 	for _, test := range []struct {
+ 		name string
+ 		out  string
+@@ -18,42 +20,42 @@ func TestMatchStderr(t *testing.T) {
+ 		{
+ 			name: "device partitioned",
+ 			out:  "  Cannot use /dev/vda: device is partitioned",
+-			want: ErrDevicePartitioned,
++			want: lvmerrors.ErrDevicePartitioned,
+ 		},
+ 		{
+ 			name: "vg already exists",
+ 			out:  "  A volume group called vg-pool already exists.",
+-			want: ErrExists,
++			want: lvmerrors.ErrExists,
+ 		},
+ 		{
+ 			name: "lv already exists",
+ 			out:  "  Logical volume lv-data already exists in Volume group vg-pool.",
+-			want: ErrExists,
++			want: lvmerrors.ErrExists,
+ 		},
+ 		{
+ 			name: "pv already in vg",
+ 			out:  "  Physical volume '/dev/sda1' is already in volume group 'vg-pool'",
+-			want: ErrExists,
++			want: lvmerrors.ErrExists,
+ 		},
+ 		{
+ 			name: "pv already initialized",
+ 			out:  "  Can't initialize PV '/dev/sda1' without -ff.",
+-			want: ErrExists,
++			want: lvmerrors.ErrExists,
+ 		},
+ 		{
+ 			name: "vg not empty",
+ 			out:  `Volume group "vg0" still contains 2 logical volume(s)`,
+-			want: ErrNotEmpty,
++			want: lvmerrors.ErrNotEmpty,
+ 		},
+ 		{
+ 			name: "pv in use",
+ 			out:  "PV /dev/sda1 is used by VG vg0 so please use vgreduce first.",
+-			want: ErrInUse,
++			want: lvmerrors.ErrInUse,
+ 		},
+ 		{
+ 			name: "not found",
+ 			out:  `Volume group "vg0" not found`,
+-			want: ErrNotFound,
++			want: lvmerrors.ErrNotFound,
+ 		},
+ 		{
+ 			name: "unmatched",
+@@ -62,9 +64,9 @@ func TestMatchStderr(t *testing.T) {
+ 		},
+ 	} {
+ 		t.Run(test.name, func(t *testing.T) {
+-			got := matchStderr([]byte(test.out))
++			got := lvmerrors.Match([]byte(test.out))
+ 			if !errors.Is(got, test.want) {
+-				t.Fatalf("matchStderr(%q) = %v, want %v", test.out, got, test.want)
++				t.Fatalf("Match(%q) = %v, want %v", test.out, got, test.want)
+ 			}
+ 		})
+ 	}
+```
+
+**File**: `internal/pkg/lvm/internal/pvsonline/pvsonline.go` (added, +53/-0)
+```diff
+@@ -0,0 +1,53 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++// Package pvsonline manages the PV online records `pvscan --cache` keeps.
++package pvsonline
++
++import (
++	"errors"
++	"fmt"
++	"io/fs"
++	"os"
++	"path/filepath"
++	"strings"
++)
++
++// Dir is where `pvscan --cache` records each PV it has seen, one file per
++// PVID whose first line is the device's major:minor. See lvmautoactivation(7).
++const Dir = "/run/lvm/pvs_online"
++
++// Forget removes every record in dir naming the device major:minor, as LVM
++// itself does once a device is gone.
++func Forget(dir string, major, minor uint32) error {
++	entries, err := os.ReadDir(dir)
++	if errors.Is(err, fs.ErrNotExist) {
++		return nil
 +	}
++
++	if err != nil {
++		return err
++	}
++
++	devno := fmt.Sprintf("%d:%d", major, minor)
++
++	for _, entry := range entries {
++		path := filepath.Join(dir, entry.Name())
++
++		data, err := os.ReadFile(path)
++		if err != nil {
++			continue
++		}
++
++		if first, _, _ := strings.Cut(string(data), "\n"); first != devno {
++			continue
++		}
++
++		if err = os.Remove(path); err != nil && !errors.Is(err, fs.ErrNotExist) {
++			return err
++		}
++	}
++
++	return nil
 +}
 ```
 
 ---
 
-### Incident Patch 2: `d45ede80` (2026-12-11)
-**Commit Message**: fix: mark nodes without Kubernetes as skipping node registration
+### Incident Patch 2: `f952c9da` (2026-12-13)
+**Commit Message**: fix: redact cloud-init seed digests in CloudInitStatus
 
-The legacy v1alpha1 config provides the Kubernetes node config as long as
-the machine config is present, so Nodename is derived even on machines
-without Kubernetes (and it is used e.g. for cluster discovery).
+CloudInitSpec and VirtualMachineSpec redact the seed contents, while
+CloudInitStatus, which is not sensitive, served inputDigest and the
+ISO digest in full. Both digests derive from those same contents.
 
-Such machines never register with Kubernetes, so reflect that in the
-Nodename resource: this stops `talosctl upgrade` from trying to drain
-them, and stops the node status/apply controllers from waiting for a
-node that never appears.
+Mark CloudInitStatus sensitive and redactable, redacting inputDigest
+and digest; its other fields stay readable in the redacted form.
 
-Fixes #15245
+Signed-off-by: Mateusz Urbanek <[REDACTED_EMAIL]>
+
+**File**: `pkg/machinery/resources/hypervisor/cloud_init.go` (modified, +7/-4)
+```diff
+@@ -101,6 +101,7 @@ type CloudInitStatus = typed.Resource[CloudInitStatusSpec, CloudInitStatusExtens
+ // CloudInitStatusSpec never contains the raw guest seed.
+ //
+ //gotagsrewrite:gen
++//redactgen:gen
+ type CloudInitStatusSpec struct {
+ 	VirtualMachine string `yaml:"virtualMachine" protobuf:"1"`
+ 	Pool           string `yaml:"pool" protobuf:"2"`
+@@ -109,9 +110,9 @@ type CloudInitStatusSpec struct {
+ 	// Path and VolumeID pin the backing identity and prevent stale readiness across remounts.
+ 	Path               string         `yaml:"path,omitempty" protobuf:"4"`
+ 	VolumeID           string         `yaml:"volumeID,omitempty" protobuf:"5"`
+-	Digest             string         `yaml:"digest,omitempty" protobuf:"6"`
++	Digest             string         `yaml:"digest,omitempty" protobuf:"6" redact:"replace"`
+ 	SizeBytes          uint64         `yaml:"sizeBytes" protobuf:"7"`
+-	InputDigest        string         `yaml:"inputDigest" protobuf:"8"`
++	InputDigest        string         `yaml:"inputDigest" protobuf:"8" redact:"replace"`
+ 	ObservedGeneration string         `yaml:"observedGeneration,omitempty" protobuf:"9"`
+ 	Phase              CloudInitPhase `yaml:"phase" protobuf:"10"`
+ 	Error              string         `yaml:"error,omitempty" protobuf:"11"`
+@@ -125,14 +126,15 @@ func NewCloudInitStatus(namespace resource.Namespace, id resource.ID) *CloudInit
+ 	)
+ }
+ 
+-// CloudInitStatusExtension defines a status containing no raw guest secrets.
++// CloudInitStatusExtension defines the sensitive seed status, readable in the redacted form.
+ type CloudInitStatusExtension struct{}
+ 
+ // ResourceDefinition implements meta.ResourceDefinitionProvider.
+ func (CloudInitStatusExtension) ResourceDefinition() meta.ResourceDefinitionSpec {
+ 	return meta.ResourceDefinitionSpec{
+ 		Type:             CloudInitStatusType,
+ 		DefaultNamespace: NamespaceName,
++		Sensitivity:      meta.Sensitive,
+ 		PrintColumns: []meta.PrintColumn{
+ 			{
+ 				Name:     "Phase",
+@@ -153,6 +155,7 @@ func init() {
+ 		panic(err)
+ 	}
+ 
+-	// the spec is sensitive, but it is safe to be read in the redacted form
++	// the specs are sensitive, but they are safe to be read in the redacted form
+ 	redactable.Register[CloudInitSpecSpec, CloudInitSpecExtension]()
++	redactable.Register[CloudInitStatusSpec, CloudInitStatusExtension]()
+ }
+```
+
+**File**: `pkg/machinery/resources/hypervisor/cloud_init_test.go` (modified, +21/-0)
+```diff
+@@ -52,3 +52,24 @@ func TestCloudInitSecretRedactionAndIdentity(t *testing.T) {
+ 	require.Equal(t, "secret", seed.TypedSpec().UserData)
+ 	require.NotEmpty(t, hypervisor.CloudInitStatusID("guest", *seed.TypedSpec()))
+ }
++
++func TestCloudInitStatusDigestsRedacted(t *testing.T) {
++	status := hypervisor.NewCloudInitStatus(hypervisor.NamespaceName, "guest@id")
++	*status.TypedSpec() = hypervisor.CloudInitStatusSpec{
++		VirtualMachine: "guest",
++		Pool:           "images",
++		Name:           "cloud-init-id.iso",
++		Digest:         "sha256:iso",
++		InputDigest:    "sha256:input",
++		Phase:          hypervisor.CloudInitPhaseReady,
++	}
++
++	require.True(t, status.TypedSpec().HasSecrets(*status.Metadata()))
++
++	redacted := redactable.Redact(*status.TypedSpec(), *status.Metadata())
++	require.Equal(t, constants.Redacted, redacted.Digest)
++	require.Equal(t, constants.Redacted, redacted.InputDigest)
++	require.Equal(t, "cloud-init-id.iso", redacted.Name)
++	require.Equal(t, hypervisor.CloudInitPhaseReady, redacted.Phase)
++	require.Equal(t, "sha256:input", status.TypedSpec().InputDigest)
++}
+```
+
+**File**: `pkg/machinery/resources/hypervisor/redact.generated.go` (modified, +35/-0)
+```diff
+@@ -15,6 +15,7 @@ import (
+ 
+ var (
+ 	_ redactable.Spec = &CloudInitSpecSpec{}
++	_ redactable.Spec = &CloudInitStatusSpec{}
+ 	_ redactable.Spec = &VirtualMachineSpecSpec{}
+ )
+ 
+@@ -28,6 +29,16 @@ func (spec *CloudInitSpecSpec) RedactSecrets(resource.Metadata) {
+ 	redactCloudInitSpecSpec(spec)
+ }
+ 
++// HasSecrets implements redactable.Spec interface.
++func (spec *CloudInitStatusSpec) HasSecrets(resource.Metadata) bool {
++	return hasSecretsCloudInitStatusSpec(spec)
++}
++
++// RedactSecrets implements redactable.Spec interface.
++func (spec *CloudInitStatusSpec) RedactSecrets(resource.Metadata) {
++	redactCloudInitStatusSpec(spec)
++}
++
+ // HasSecrets implements redactable.Spec interface.
+ func (spec *VirtualMachineSpecSpec) HasSecrets(resource.Metadata) bool {
+ 	return hasSecretsVirtualMachineSpecSpec(spec)
+@@ -70,6 +81,30 @@ func redactCloudInitSpecSpec(spec *CloudInitSpecSpec) {
+ 	}
+ }
+ 
++// hasSecretsCloudInitStatusSpec checks if CloudInitStatusSpec carries any sensitive value.
++func hasSecretsCloudInitStatusSpec(spec *CloudInitStatusSpec) bool {
++	if spec.Digest != "" {
++		return true
++	}
++
++	if spec.InputDigest != "" {
++		return true
++	}
++
++	return false
++}
++
++// redactCloudInitStatusSpec redacts sensitive values in CloudInitStatusSpec in place.
++func redactCloudInitStatusSpec(spec *CloudInitStatusSpec) {
++	if spec.Digest != "" {
++		spec.Digest = constants.Redacted
++	}
++
++	if spec.InputDigest != "" {
++		spec.InputDigest = constants.Redacted
++	}
++}
++
+ // hasSecretsVirtualMachineSpecSpec checks if VirtualMachineSpecSpec carries any sensitive value.
+ func hasSecretsVirtualMachineSpecSpec(spec *VirtualMachineSpecSpec) bool {
+ 	if spec.CloudInit != nil && hasSecretsVirtualMachineCloudInitSpec(spec.CloudInit) {
+```
+
+**File**: `pkg/machinery/resources/testdata/redaction_readable.txt` (modified, +7/-0)
+```diff
+@@ -21,6 +21,13 @@ BGPInstanceConfigs.net.talos.dev BGPInstanceConfigSpec.ImportRoutes[].BGPInstanc
+ BGPInstanceConfigs.net.talos.dev BGPInstanceConfigSpec.Neighbors[].Link
+ BGPInstanceConfigs.net.talos.dev BGPInstanceConfigSpec.VRF
+ CloudInitSpecs.hypervisor.talos.dev CloudInitSpecSpec.Pool
++CloudInitStatuses.hypervisor.talos.dev CloudInitStatusSpec.Error
++CloudInitStatuses.hypervisor.talos.dev CloudInitStatusSpec.Name
++CloudInitStatuses.hypervisor.talos.dev CloudInitStatusSpec.ObservedGeneration
++CloudInitStatuses.hypervisor.talos.dev CloudInitStatusSpec.Path
++CloudInitStatuses.hypervisor.talos.dev CloudInitStatusSpec.Pool
++CloudInitStatuses.hypervisor.talos.dev CloudInitStatusSpec.VirtualMachine
++CloudInitStatuses.hypervisor.talos.dev CloudInitStatusSpec.VolumeID
+ ContainerInstanceSpecs.containers.talos.dev ContainerInstanceSpecSpec.ContainerID
+ ContainerInstanceSpecs.containers.talos.dev ContainerInstanceSpecSpec.Devices[].Destination
+ ContainerInstanceSpecs.containers.talos.dev ContainerInstanceSpecSpec.Devices[].Kind
+```
+
+---
+
+### Incident Patch 3: `e07623f6` (2026-12-11)
+**Commit Message**: fix: publish all accepted Kubernetes CAs in kube-root-ca.crt
+
+kube-controller-manager's --root-ca-file pointed at the issuing CA only,
+so the pods never trusted both the old and the new CA while the Kubernetes
+CA was being rotated.
+
+Render a separate bundle of all accepted CAs and use it as the root CA file,
+while still signing with the single issuing CA.
 
 Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
-**File**: `internal/app/machined/pkg/controllers/k8s/nodename.go` (modified, +7/-1)
+**File**: `hack/release.toml` (modified, +7/-0)
 ```diff
-@@ -110,7 +110,13 @@ func (ctrl *NodenameController) Run(ctx context.Context, r controller.Runtime, _
- 				}
+@@ -32,6 +32,13 @@ Talos is built with Go 1.27.5.
+         description = """\
+ `trustd` now listens on the node addresses and `127.0.0.1` instead of all addresses. It reacts to node address changes.
+ The SideroLink address and the Kubernetes pod and service addresses are excluded.
++"""
++
++    [notes.20_kube_root_ca_bundle]
++        title = "Kubernetes Root CA Bundle"
++        description = """\
++The `kube-root-ca.crt` ConfigMap (mounted into every pod as `ca.crt`) now contains all accepted Kubernetes CAs instead of just the issuing CA.
++This allows the pods to trust both the old and the new CA while the Kubernetes CA is being rotated.
+ """
  
- 				res.TypedSpec().HostnameVersion = hostnameStatus.Metadata().Version().String()
--				res.TypedSpec().SkipNodeRegistration = cfgProvider.K8sNodeConfig().SkipNodeRegistration()
-+				// The legacy v1alpha1 config provides the node config as long as the machine config is present,
-+				// so the nodename is derived even if Kubernetes is not configured on the machine (the nodename
-+				// is used e.g. for the cluster discovery).
-+				//
-+				// Without the cluster config (control plane endpoint) the machine can't join Kubernetes,
-+				// so it never registers as a node.
-+				res.TypedSpec().SkipNodeRegistration = cfgProvider.K8sNodeConfig().SkipNodeRegistration() || cfgProvider.K8sClusterConfig() == nil
- 
- 				return nil
- 			},
+ [make_deps]
 ```
 
-**File**: `internal/app/machined/pkg/controllers/k8s/nodename_test.go` (modified, +30/-0)
+**File**: `internal/app/machined/pkg/controllers/k8s/control_plane_final.go` (modified, +1/-1)
 ```diff
-@@ -62,6 +62,10 @@ func (suite *NodenameSuite) TestDefault() {
- 	suite.Require().NoError(suite.State().Create(suite.Ctx(), hostnameStatus))
+@@ -321,7 +321,7 @@ func NewControlPlaneControllerManagerFinalController() *ControlPlaneControllerMa
+ 					"authentication-kubeconfig":        {filepath.Join(constants.KubernetesControllerManagerSecretsDir, "kubeconfig")},
+ 					"authorization-kubeconfig":         {filepath.Join(constants.KubernetesControllerManagerSecretsDir, "kubeconfig")},
+ 					"leader-elect":                     {"true"},
+-					"root-ca-file":                     {filepath.Join(constants.KubernetesControllerManagerSecretsDir, "ca.crt")},
++					"root-ca-file":                     {filepath.Join(constants.KubernetesControllerManagerSecretsDir, "ca-bundle.crt")},
+ 					"service-account-private-key-file": {filepath.Join(constants.KubernetesControllerManagerSecretsDir, "service-account.key")},
+ 					"profiling":                        {"false"},
+ 					"terminated-pod-gc-threshold":      {"100"},
+```
+
+**File**: `internal/app/machined/pkg/controllers/k8s/control_plane_final_test.go` (modified, +8/-7)
+```diff
+@@ -276,6 +276,7 @@ func (suite *ControlPlaneControllerManagerFinalSuite) TestTransform() {
+ 	secretsDir := constants.KubernetesControllerManagerSecretsDir
+ 	kubeconfigPath := filepath.Join(secretsDir, "kubeconfig")
+ 	caCrtPath := filepath.Join(secretsDir, "ca.crt")
++	caBundlePath := filepath.Join(secretsDir, "ca-bundle.crt")
+ 	caKeyPath := filepath.Join(secretsDir, "ca.key")
+ 	saKeyPath := filepath.Join(secretsDir, "service-account.key")
  
- 	suite.assertNodename("foo")
-+
-+	rtestutils.AssertResources(suite.Ctx(), suite.T(), suite.State(), []resource.ID{k8s.NodenameID}, func(nodename *k8s.Nodename, asrt *assert.Assertions) {
-+		asrt.False(nodename.TypedSpec().SkipNodeRegistration)
-+	})
- }
- 
- func (suite *NodenameSuite) TestFQDN() {
-@@ -99,6 +103,32 @@ func (suite *NodenameSuite) TestFQDN() {
- 	suite.assertNodename("foo.bar.ltd")
- }
- 
-+func (suite *NodenameSuite) TestNoKubernetes() {
-+	// machine without Kubernetes: the legacy config is still there, but there's no cluster endpoint
-+	cfg := config.NewMachineConfig(
-+		container.NewV1Alpha1(
-+			&v1alpha1.Config{
-+				ConfigVersion: "v1alpha1",
-+				MachineConfig: &v1alpha1.MachineConfig{},
-+				ClusterConfig: &v1alpha1.ClusterConfig{},
-+			},
-+		),
-+	)
-+
-+	suite.Require().NoError(suite.State().Create(suite.Ctx(), cfg))
-+
-+	hostnameStatus := network.NewHostnameStatus(network.NamespaceName, network.HostnameID)
-+	hostnameStatus.TypedSpec().Hostname = "foo"
-+
-+	suite.Require().NoError(suite.State().Create(suite.Ctx(), hostnameStatus))
-+
-+	// nodename is still there, but the node is never registered with Kubernetes
-+	rtestutils.AssertResources(suite.Ctx(), suite.T(), suite.State(), []resource.ID{k8s.NodenameID}, func(nodename *k8s.Nodename, asrt *assert.Assertions) {
-+		asrt.Equal("foo", nodename.TypedSpec().Nodename)
-+		asrt.True(nodename.TypedSpec().SkipNodeRegistration)
-+	})
-+}
-+
- func TestNodenameSuite(t *testing.T) {
- 	t.Parallel()
- 
+@@ -328,7 +329,7 @@ func (suite *ControlPlaneControllerManagerFinalSuite) TestTransform() {
+ 					"--leader-elect=true",
+ 					"--node-cidr-mask-size-ipv4=24",
+ 					"--profiling=false",
+-					"--root-ca-file=" + caCrtPath,
++					"--root-ca-file=" + caBundlePath,
+ 					"--service-account-private-key-file=" + saKeyPath,
+ 					"--service-cluster-ip-range=10.96.0.0/12",
+ 					"--terminated-pod-gc-threshold=100",
+@@ -365,7 +366,7 @@ func (suite *ControlPlaneControllerManagerFinalSuite) TestTransform() {
+ 					"--leader-elect=true",
+ 					"--node-cidr-mask-size-ipv4=25",
+ 					"--profiling=false",
+-					"--root-ca-file=" + caCrtPath,
++					"--root-ca-file=" + caBundlePath,
+ 					"--service-account-private-key-file=" + saKeyPath,
+ 					"--service-cluster-ip-range=10.96.0.0/12",
+ 					"--terminated-pod-gc-threshold=100",
+@@ -402,7 +403,7 @@ func (suite *ControlPlaneControllerManagerFinalSuite) TestTransform() {
+ 					"--leader-elect=true",
+ 					"--node-cidr-mask-size-ipv6=64",
+ 					"--profiling=false",
+-					"--root-ca-file=" + caCrtPath,
++					"--root-ca-file=" + caBundlePath,
+ 					"--service-account-private-key-file=" + saKeyPath,
+ 					"--service-cluster-ip-range=fd00:1::/108",
+ 					"--terminated-pod-gc-threshold=100",
+@@ -441,7 +442,7 @@ func (suite *ControlPlaneControllerManagerFinalSuite) TestTransform() {
+ 					"--leader-elect=true",
+ 					"--node-cidr-mask-size-ipv4=24",
+ 					"--profiling=false",
+-					"--root-ca-file=" + caCrtPath,
++					"--root-ca-file=" + caBundlePath,
+ 					"--service-account-private-key-file=" + saKeyPath,
+ 					"--service-cluster-ip-range=10.96.0.0/12",
+ 					"--terminated-pod-gc-threshold=100",
+@@ -479,7 +480,7 @@ func (suite *ControlPlaneControllerManagerFinalSuite) TestTransform() {
+ 					"--leader-elect=true",
+ 					"--node-cidr-mask-size-ipv4=24",
+ 					"--profiling=false",
+-					"--root-ca-file=" + caCrtPath,
++					"--root-ca-file=" + caBundlePath,
+ 					"--service-account-private-key-file=" + saKeyPath,
+ 					"--service-cluster-ip-range=10.96.0.0/12",
+ 					"--terminated-pod-gc-threshold=100",
+@@ -522,7 +523,7 @@ func (suite *ControlPlaneControllerManagerFinalSuite) TestTransform() {
+ 					"--node-cidr-mask-size-ipv4=24",
+ 					"--node-cidr-mask-size-ipv6=64",
+ 					"--profiling=false",
+-					"--root-ca-file=" + caCrtPath,
++					"--root-ca-file=" + caBundlePath,
+ 					"--service-account-private-key-file=" + saKeyPath,
+ 					"--service-cluster-ip-range=10.96.0.0/12,fd00:1::/108",
+ 					"--terminated-pod-gc-threshold=100",
+@@ -584,7 +585,7 @@ func (suite *ControlPlaneControllerManagerFinalSuite) TestTransform() {
+ 					"--leader-elect=true",
+ 					"--node-cidr-mask-size-ipv4=24",
+ 					"--profiling=false",
+-					"--root-ca-file=" + caCrtPath,
++					"--root-ca-file=" + caBundlePath,
+ 					"--service-account-private-key-file=" + saKeyPath,
+ 					"--service-cluster-ip-range=10.96.0.0/12",
+ 					"--terminated-pod-gc-threshold=50",
+```
+
+**File**: `internal/app/machined/pkg/controllers/k8s/render_secrets_static_pod.go` (modified, +10/-0)
+```diff
+@@ -277,6 +277,16 @@ func (ctrl *RenderSecretsStaticPodController) Run(ctx context.Context, r control
+ 						certFilename: "ca.crt",
+ 						keyFilename:  "ca.key",
+ 					},
++					{
++						// the bundle of all accepted CAs is published to the workloads (as kube-root-ca.crt ConfigMap),
++						// so that the pods trust both old and new CAs while the CA is being rotated
++						getter: func() *x509.PEMEncodedCertificateAndKey {
++							return &x509.PEMEncodedCertificateAndKey{
++								Crt: pemutils.JoinCertificates(rootK8sSecrets.AcceptedCAs),
++							}
++						},
++						certFilename: "ca-bundle.crt",
++					},
+ 					{
+ 						getter: func() *x509.PEMEncodedCertificateAndKey {
+ 							return &x509.PEMEncodedCertificateAndKey{
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15260** (2026-12-11): test: extensions without module index (@smira)
-- **PR #15258** (2026-12-11): fix: mark nodes without Kubernetes as skipping node registration (@smira)
-- **PR #15253** (2026-12-11): test: run the CPU partition slices test once (@frezbo)
-- **PR #15251** (2026-12-11): test: run kernel-dependent unit tests on a Talos node (@shanduur)
-- **PR #15250** (2026-12-10): feat: update Kubernetes to 1.38.0-rc.1 (@smira)
-- **PR #15249** (2026-12-10): fix: unpin md resync left by a failed ESP repair (@shanduur)
+- **PR #15284** (2026-12-14): docs: expand the release documentation (@smira)
+- **PR #15272** (2026-12-14): fix: redact cloud-init seed digests in CloudInitStatus (@shanduur)
+- **PR #15268** (closed): fix: take the system disk from the META volume (@BearsBeetsBSG)
+- **PR #15264** (2026-12-11): fix: pass hydrophone config to the log client to fix progress output (@smira)
+- **PR #15263** (2026-12-14): test: split off k8s/etcd CA rotation to a separate pipeline (@smira)
+- **PR #15262** (2026-12-14): fix: publish all accepted Kubernetes CAs in kube-root-ca.crt (@smira)
 
 ---
 
@@ -2431,37 +3325,71 @@ Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. use the vmnet keepalive's address range for darwin qemu nodes
+## X. activate LVM on multipath maps, not path devices
 
 **RULE**:
-When implementing operations in `pkg/provision/providers/qemu/launch_darwin.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/app/machined/pkg/controllers/storage/lvm_activation.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5cd6fe9b`: use the vmnet keepalive's address range for darwin qemu nodes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1962b974`: activate LVM on multipath maps, not path devices. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/provision/providers/qemu/launch_darwin.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/app/machined/pkg/controllers/storage/lvm_activation.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"github.com/siderolabs/talos/pkg/provision/providers/vm"
-	// The range must match the vmnet keepalive's exactly, as vmnet rejects endpoints on the same shared
-	// network with differing ranges. Node IPs are assigned by the cluster dhcpd, not by this range.
-	startAddr, endAddr := vm.VmnetRange(clusterReq.Network.GatewayAddrs[0], clusterReq.Network.CIDRs[0])
+	"cmp"
+// LVMActivator is the activation controller's LVM subset.
+type LVMActivator interface {
+	PVScanAutoActivation(ctx context.Context, devicePath string) (map[string]string, error)
+	ForgetOnlinePV(devicePath string) error
+	VGChangeActivate(ctx context.Context, vgName string) error
+}
+
+	LVM          LVMActivator
+		{
+			Namespace: block.NamespaceName,
+			Type:      block.DiskType,
+			Kind:      controller.InputWeak,
+		},
+		disks, err := safe.ReaderListAll[*block.Disk](ctx, r)
+		if err != nil {
+			return fmt.Errorf("failed to list disks: %w", err)
+		}
+
+		mpathOf, pendingPaths := multipathPaths(disks)
+
+		// pathPVs lists, per multipath map disk, the PVs seen through its path devices.
+		pathPVs := map[string][]string{}
+
+		for dv := range discoveredVolumes.All() {
+			if dv.TypedSpec().Name != "lvm2-pv" {
+				continue
+			}
+
+			if mapID, ok := mpathOf[diskOf(dv)]; ok {
+				pathPVs[mapID] = append(pathPVs[mapID], dv.TypedSpec().DevPath)
+			}
+		}
+
+			// LVM must see the PV only through the multipath map, never through a path device.
+			if _, ok := mpathOf[diskOf(dv)]; ok {
+				continue
+			}
+
+			// Activating now would build the LVs on one path and keep multipathd from assembling the map.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// This ip will be assigned to the bridge
-	// The following ips will be assigned to the vms
-	startAddr := clusterReq.Nodes[0].IPs[0].Prev()
-	endAddr := clusterReq.Nodes[len(clusterReq.Nodes)-1].IPs[0].Next()
+	LVM          *lvm.LVM
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5cd6fe9b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1962b974` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

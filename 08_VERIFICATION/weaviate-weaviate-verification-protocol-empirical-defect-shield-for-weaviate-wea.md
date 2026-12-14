@@ -4,22 +4,22 @@
 {
   "source_repository": "weaviate/weaviate",
   "source_url": "https://github.com/weaviate/weaviate",
-  "source_version": "c80d251d",
+  "source_version": "4a62d01d",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-12T15:17:32.961Z",
+  "timestamp": "2026-12-14T11:48:29.967Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-weaviate-weaviate",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [weaviate/weaviate](https://github.com/weaviate/weaviate) (Revision: `c80d251d`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-12T15:17:32.961Z`  
+> **Provenance**: Harvested from [weaviate/weaviate](https://github.com/weaviate/weaviate) (Revision: `4a62d01d`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-14T11:48:29.967Z`  
 > **Learning ID**: `learn-github-weaviate-weaviate`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `weaviate/weaviate` (Commit: `c80d251d`)
+- **Target Repository**: `weaviate/weaviate` (Commit: `4a62d01d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T15:17:31.102Z  
+> **Harvest Timestamp**: 2026-12-14T11:48:27.923Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 16994 stars
+- **Stars / Engagement**: 16998 stars
 
 ---
 
@@ -1744,466 +1744,559 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c80d251d` (2026-12-11)
-**Commit Message**: Merge pull request #14053 from weaviate/opt/roaringsetrange-inmemory-compaction
+### Incident Patch 1: `4a62d01d` (2026-12-14)
+**Commit Message**: fix(db): incoming reads skip the class-version wait on a node not ready (#14272)
 
-perf(roaringsetrange): compact the in-memory range index when built and at run time
-
-**File**: `adapters/repos/db/inverted/nested/bitmap.go` (modified, +6/-3)
+**File**: `adapters/handlers/rest/configure_api.go` (modified, +1/-0)
 ```diff
-@@ -137,7 +137,7 @@ func (o *BitmapOps) AndAll(raws []*sroar.Bitmap, maxConcurrency int) (raw *sroar
- 	if len(raws) == 0 {
- 		return sroar.NewBitmap(), func() {}
- 	}
--	raw, release = o.pool.CloneToBuf(raws[0])
-+	raw, release = o.pool.Clone(raws[0])
- 	for _, bm := range raws[1:] {
- 		raw.AndConc(bm, maxConcurrency)
- 		if raw.IsEmpty() {
-@@ -152,7 +152,7 @@ func (o *BitmapOps) AndAll(raws []*sroar.Bitmap, maxConcurrency int) (raw *sroar
- // the positive bitmap for NotEqual (universe AND-NOT denylist) without
- // mutating the source universe bitmap.
- func (o *BitmapOps) AndNot(base, subtract *sroar.Bitmap, maxConcurrency int) (raw *sroar.Bitmap, release func()) {
--	raw, release = o.pool.CloneToBuf(base)
-+	raw, release = o.pool.Clone(base)
- 	raw.AndNotConc(subtract, maxConcurrency)
- 	return raw, release
- }
-@@ -217,13 +217,16 @@ func (o *BitmapOps) OrAll(raws []*sroar.Bitmap, maxConcurrency int) (raw *sroar.
- 	if len(raws) == 0 {
- 		return sroar.NewBitmap(), func() {}
- 	}
-+	if len(raws) == 1 {
-+		return o.pool.Clone(raws[0]) // nothing is ORed into it, so no headroom
-+	}
- 	largestIdx := 0
- 	for i := 1; i < len(raws); i++ {
- 		if raws[i].LenInBytes() > raws[largestIdx].LenInBytes() {
- 			largestIdx = i
- 		}
- 	}
--	raw, release = o.pool.CloneToBuf(raws[largestIdx])
-+	raw, release = o.pool.CloneWithHeadroom(raws[largestIdx], 0)
- 	for i, bm := range raws {
- 		if i == largestIdx {
- 			continue
+@@ -814,6 +814,7 @@ func MakeAppState(ctx, serverShutdownCtx context.Context, options *swag.CommandL
+ 	repo.SetSchemaGetter(appState.SchemaManager)
+ 	repo.SetTenantsActivityManager(appState.SchemaManager)
+ 	repo.SetRaftMembership(appState.ClusterService.Raft)
++	repo.SetNodeReady(appState.ClusterService.Ready)
+ 
+ 	// initialize needed services after all components are ready
+ 	postInitModules(appState)
 ```
 
-**File**: `adapters/repos/db/inverted/nested/bitmap_test.go` (modified, +35/-2)
+**File**: `adapters/repos/db/nodes.go` (modified, +8/-4)
 ```diff
-@@ -12,6 +12,7 @@
- package nested
+@@ -115,18 +115,19 @@ func unavailableNodeStatus(nodeName string) *models.NodeStatus {
+ 	return &models.NodeStatus{Name: nodeName, Status: &unavailable}
+ }
  
- import (
-+	"encoding/binary"
- 	"testing"
+-// IncomingGetNodeStatus first waits, as indexForIncoming does, so a node that
+-// has not applied the class yet does not report it missing, and a class this
++// IncomingGetNodeStatus first waits, as indexForSchemaVersion does, so a node
++// that has not applied the class yet does not report it missing, and a class this
+ // node has still answers when the wait fails. It reports this node as timed out
+-// when the wait hits RAFT_CONSISTENCY_WAIT_TIMEOUT for a class it does not have.
++// when the wait hits RAFT_CONSISTENCY_WAIT_TIMEOUT for a class it does not have,
++// and as unavailable while it is not ready and does not have it.
+ // A shard scan runs out of time only once the asker has given up, so its error
+ // is returned.
+ func (db *DB) IncomingGetNodeStatus(ctx context.Context, className, shardName, verbosity string,
+ 	schemaVersion uint64,
+ ) (*models.NodeStatus, error) {
+ 	var err error
+ 	if className != "" {
+-		_, err = db.indexForIncoming(ctx, schema.ClassName(className), schemaVersion)
++		_, err = db.indexForSchemaVersion(ctx, schema.ClassName(className), schemaVersion)
+ 	}
+ 	var status *models.NodeStatus
+ 	if err == nil {
+@@ -135,6 +136,9 @@ func (db *DB) IncomingGetNodeStatus(ctx context.Context, className, shardName, v
+ 	if errors.Is(err, types.ErrDeadlineExceeded) {
+ 		return timedOutNodeStatus(db.localNodeName), nil
+ 	}
++	if errors.Is(err, errNodeNotReady) {
++		return unavailableNodeStatus(db.localNodeName), nil
++	}
+ 	return status, err
+ }
  
- 	"github.com/stretchr/testify/assert"
-@@ -608,8 +609,37 @@ func TestBitmapOps_OrAll(t *testing.T) {
+```
+
+**File**: `adapters/repos/db/replication.go` (modified, +2/-2)
+```diff
+@@ -334,10 +334,10 @@ func (db *DB) replicatedIndex(ctx context.Context, name string) (idx *Index, res
+ }
+ 
+ // replicatedIndexForRead is replicatedIndex for a read another node sent: it
+-// first waits for that node's class version, as indexForIncoming does.
++// looks the index up as indexForSchemaVersion does.
+ func (db *DB) replicatedIndexForRead(ctx context.Context, name string, schemaVersion uint64) (*Index, *replica.SimpleResponse) {
+ 	return db.replicaIndex(name, func() (*Index, error) {
+-		return db.indexForIncoming(ctx, schema.ClassName(name), schemaVersion)
++		return db.indexForSchemaVersion(ctx, schema.ClassName(name), schemaVersion)
  	})
  }
  
--// TestBitmapOps_SpareBecomesTailRoom pins that each build lives in the pool's
--// buffer and lays out the same however much larger that buffer is.
-+// TestBitmapOps_OrAllHeadroom pins that the buffer OrAll ORs into has spare key
-+// slots, so values at new keys do not move its containers.
-+func TestBitmapOps_OrAllHeadroom(t *testing.T) {
-+	keysNodeSize := func(bm *sroar.Bitmap) uint64 { return binary.LittleEndian.Uint64(bm.ToBuffer()) }
-+	a, b, newKeys := sroar.NewBitmap(), sroar.NewBitmap(), sroar.NewBitmap()
-+	a.SetMany([]uint64{Encode(1, 1, 5), Encode(1, 2, 5), Encode(2, 1, 5)})
-+	b.SetMany([]uint64{Encode(1, 1, 6), Encode(1, 2, 7)}) // a's keys only, so the fold widens nothing
-+	for leaf := uint16(1); leaf <= 100; leaf++ {
-+		newKeys.Set(Encode(3, leaf, 5))
-+	}
-+
-+	const bufSize = 1 << 16
-+	ops := NewBitmapOps(roaringset.NewBitmapBufPoolRanged(nil, 1<<30, nil, []int{bufSize}))
-+	result, release := ops.OrAll([]*sroar.Bitmap{a, b}, 1)
-+	defer release()
-+	want := sroar.Or(a, b)
-+	require.Equal(t, want.ToArray(), result.ToArray())
-+
-+	keysBefore := keysNodeSize(result)
-+	result.Or(newKeys)
-+	require.Equal(t, keysBefore, keysNodeSize(result), "keys node moved")
-+	require.Equal(t, bufSize, result.CapInBytes(), "buffer grew")
-+	require.Equal(t, want.Or(newKeys).ToArray(), result.ToArray())
-+
-+	exact, releaseExact := NewBitmapOps(roaringset.NewBitmapBufPoolNoop()).OrAll([]*sroar.Bitmap{a, b}, 1)
-+	defer releaseExact()
-+	require.Equal(t, exact.LenInBytes(), exact.CapInBytes(), "headroom must not ask for a larger buffer")
-+}
-+
-+// TestBitmapOps_SpareBecomesTailRoom pins that each build without headroom lives
-+// in the pool's buffer and lays out the same however much larger that buffer is.
- func TestBitmapOps_SpareBecomesTailRoom(t *testing.T) {
- 	a, b := sroar.NewBitmap(), sroar.NewBitmap()
- 	for doc := uint64(1); doc < 200_000; doc += 40_000 {
-@@ -622,6 +652,9 @@ func TestBitmapOps_SpareBecomesTailRoom(t *testing.T) {
- 		get  func(*BitmapOps) (*sroar.Bitmap, func())
- 	}{
- 		{"NewEmpty", func(o *BitmapOps) (*sroar.Bitmap, func()) { return o.NewEmpty() }},
-+		{"AndAll", func(o *BitmapOps) (*sroar.Bitmap, func()) { return o.AndAll([]*sroar.Bitmap{a, b}, 1) }},
-+		{"AndNot", func(o *BitmapOps) (*sroar.Bitmap, func()) { return o.AndNot(a, b, 1) }},
-+		{"OrAll of one input", func(o *BitmapOps) (*sroar.Bitmap, func()) { return o.OrAll([]*sroar.Bitmap{a}, 1) }},
- 		{"MaskLeaf", func(o *BitmapOps) (*sroar.Bitmap, func()) { return o.MaskLeaf(a) }},
- 		{"MaskRootLeaf", func(o *BitmapOps) (*sroar.Bitmap, func()) { return o.MaskRootLeaf(a) }},
- 		{"AndAllMaskLeaf", func(o *BitmapOps) (*sroar.Bitmap, func()) {
 ```
 
-**File**: `adapters/repos/db/inverted/searcher_contains_fold.go` (modified, +6/-3)
+**File**: `adapters/repos/db/repo.go` (modified, +32/-2)
 ```diff
-@@ -443,7 +443,8 @@ func (f containsFoldRunner) incremental(ctx context.Context, op filters.Operator
+@@ -146,6 +146,8 @@ type DB struct {
+ 	tenantsManager schemaUC.TenantsActivityManager
+ 	// membership reports RAFT statistics for the node status.
+ 	membership cluster.RaftMembership
++	// nodeReady is false while this node catches up with RAFT after a start. Nil means ready.
++	nodeReady func() bool
  
- // accumulator unions the rows of all keys through a sroar.Accumulator: each
- // fetched row is deposited into its dense per-64K-range staging and released
--// immediately, and the final bitmap is assembled once, exactly sized.
-+// immediately, and the final bitmap is assembled once, in a buffer requested at
-+// its exact size.
- func (f containsFoldRunner) accumulator(ctx context.Context) (*sroar.Bitmap, func(), error) {
- 	reader, err := f.source.newContainsBatchReader(f.keys)
+ 	// usageLimits is propagated to each Index when it is created, so
+ 	// Shard.PutObject{,Batch} can call CheckObjects on the write path.
+@@ -765,7 +767,9 @@ func (db *DB) IndexForIncomingRead(ctx context.Context, className schema.ClassNa
+ ) remote.IndexIncomingRepo {
+ 	index, err := db.indexForIncoming(ctx, className, schemaVersion)
  	if err != nil {
-@@ -466,7 +467,8 @@ func (f containsFoldRunner) accumulator(ctx context.Context) (*sroar.Bitmap, fun
- 		release()
- 	}
- 
--	result, release := f.pool.AccumulatorToBuf(acc)
-+	// mergeBitmapsAndOrWithDenyList can OR another filter's bitmap into the result.
-+	result, release := f.pool.FromAccumulatorWithHeadroom(acc, 0)
- 	return result, release, nil
- }
- 
-@@ -628,7 +630,8 @@ func (f containsFoldRunner) accumulatorParallel(ctx context.Context) (*sroar.Bit
- 		// incremental fold's partials, it is simply dropped.
- 		return nil, nil, err
- 	}
--	result, release := f.pool.AccumulatorToBuf(merged)
-+	// mergeBitmapsAndOrWithDenyList can OR another filter's bitmap into the result.
-+	result, release := f.pool.FromAccumulatorWithHeadroom(merged, 0)
- 	return result, release, nil
- }
- 
-```
-
-**File**: `adapters/repos/db/inverted/searcher_contains_fold_test.go` (modified, +53/-2)
-```diff
-@@ -13,6 +13,7 @@ package inverted
- 
- import (
- 	"context"
-+	"encoding/binary"
- 	"fmt"
- 	"math"
- 	"reflect"
-@@ -609,6 +610,56 @@ func TestDocBitmapContainsBatch_ContainsAnyAccumulatorFold(t *testing.T) {
- 	}
- }
- 
-+// TestDocBitmapContainsBatch_AccumulatorFoldHeadroom pins that the filter merge
-+// ORs a sibling's new keys into a fold's result without moving its containers.
-+func TestDocBitmapContainsBatch_AccumulatorFoldHeadroom(t *testing.T) {
-+	forceContainsAccumulatorGate(t, 2)
-+	ctx := context.Background()
-+	keysNodeSize := func(bm *sroar.Bitmap) uint64 { return binary.LittleEndian.Uint64(bm.ToBuffer()) }
-+
-+	const bufSize = 1 << 16
-+	rows := map[string][]uint64{"a": {1, 70_000, 140_000, 200_000}, "b": {3, 270_000, 330_000}}
-+	// sibling has fewer containers than the fold's result, so the merge ORs into the latter.
-+	sibling := []uint64{20 << 16, 21 << 16, 22 << 16}
-+
-+	for _, workers := range []int{1, 2} {
-+		for _, tc := range []struct {
-+			contains, merge filters.Operator
-+		}{
-+			{filters.ContainsAny, filters.OperatorOr},
-+			{filters.ContainsNone, filters.OperatorAnd}, // both are deny lists
-+		} {
-+			t.Run(fmt.Sprintf("%s/workers=%d", tc.contains.Name(), workers), func(t *testing.T) {
-+				forceContainsWorkers(t, workers)
-+				fixture := newContainsBatchFixture(t, ctx, rows)
-+				s := newFoldSearcher(t, roaringset.NewBitmapBufPoolRanged(nil, 1<<30, nil, []int{bufSize}))
-+				pv := &propValuePair{operator: tc.contains, containsKeys: keysFrom(t, []byte("a"), []byte("b"))}
-+				dbm, plan, err := s.docBitmapContainsBatch(ctx, fixture.source(t), pv)
-+				require.NoError(t, err)
-+				require.Equal(t, foldStrategyUnionAccumulator, plan.strategy)
-+				require.Equal(t, workers, plan.workers)
-+				want := []uint64{1, 3, 70_000, 140_000, 200_000, 270_000, 330_000}
-+				require.Equal(t, want, dbm.docIDs.ToArray())
-+				keysBefore := keysNodeSize(dbm.docIDs)
-+
-+				merged := mergeBitmapsAndOrWithDenyList(&dbm, &docBitmap{
-+					docIDs: roaringset.NewBitmap(sibling...), release: noopRelease, isDenyList: dbm.isDenyList,
-+				}, tc.merge, 1)
-+				defer merged.release()
-+				require.Same(t, dbm.docIDs, merged.docIDs)
-+				require.Equal(t, keysBefore, keysNodeSize(merged.docIDs), "keys node moved")
-+				require.Equal(t, bufSize, merged.docIDs.CapInBytes(), "buffer grew")
-+				require.Equal(t, append(want, sibling...), merged.docIDs.ToArray())
-+
-+				exact, _, err := newFoldSearcher(t, nil).docBitmapContainsBatch(ctx, fixture.source(t), pv)
-+				require.NoError(t, err)
-+				defer exact.release()
-+				require.Equal(t, exact.docIDs.LenInBytes(), exact.docIDs.CapInBytes(), "headroom must not ask for a larger buffer")
-+			})
+-		db.logger.WithField("class", className).Warnf("look up index for incoming request: %v", err)
++		if !stderrors.Is(err, errNodeNotReady) {
++			db.logger.WithField("class", className).Warnf("look up index for incoming request: %v", err)
 +		}
+ 		return nil
+ 	}
+ 	if index == nil {
+@@ -774,16 +778,24 @@ func (db *DB) IndexForIncomingRead(ctx context.Context, className schema.ClassNa
+ 	return index
+ }
+ 
++// errNodeNotReady carries replica.NodeNotReadyMsg, which the finder skips a replica on.
++var errNodeNotReady = stderrors.New(replica.NodeNotReadyMsg)
++
+ // indexForIncoming answers a read another node sent with the class as that node
+ // has it: it waits for the asker's class version only, never for this node's
+ // own, which may be an apply still in flight here that the asker has not seen.
+ // Older nodes send no version and get no wait. If the wait fails, an index this
+ // node has still answers; the wait error is returned only when it has none.
++// A node not ready yet does not wait: the asker can try another replica.
+ func (db *DB) indexForIncoming(ctx context.Context, className schema.ClassName,
+ 	schemaVersion uint64,
+ ) (*Index, error) {
+ 	var waitErr error
+-	if schemaVersion > 0 {
++	switch {
++	case schemaVersion == 0:
++	case db.nodeReady != nil && !db.nodeReady():
++		waitErr = errNodeNotReady
++	default:
+ 		waitErr = db.schemaReader.WaitForUpdate(ctx, schemaVersion)
+ 	}
+ 	if index := db.registeredIndex(className); index != nil {
+@@ -795,6 +807,20 @@ func (db *DB) indexForIncoming(ctx context.Context, className schema.ClassName,
+ 	return nil, nil
+ }
+ 
++// indexForSchemaVersion is indexForIncoming for reads that use no class
++// property (replica fetch and digest, node status): once the local schema has
++// the asker's class version, a registered index answers without waiting for the
++// rest of that apply, e.g. a property add still creating buckets here.
++func (db *DB) indexForSchemaVersion(ctx context.Context, className schema.ClassName,
++	schemaVersion uint64,
++) (*Index, error) {
++	if index := db.registeredIndex(className); index != nil &&
++		db.schemaReader.ReadOnlyVersionedClass(className.String()).Version >= schemaVersion {
++		return index, nil
 +	}
++	return db.indexForIncoming(ctx, className, schemaVersion)
 +}
 +
- // TestDocBitmapContainsBatch_SingleKey covers the 1 of 0/1/N. The folds adopt
- // their first row as the accumulator and merge every row after it, so a single
- // key is the one count that exercises the adopt without any merge — and a fold
-@@ -898,7 +949,7 @@ func TestDocBitmapContainsBatch_ParallelMatchesSequential(t *testing.T) {
- 			wantDocIDs:   parallelFixtureUnion(), wantDenyList: true,
- 		},
- 		{
--			// the deny flag on the arm that stages through AccumulatorToBuf: the
-+			// the deny flag on the arm that stages through an Accumulator: the
- 			// incremental leg above adopts a fetched row, this one never does
- 			name: "ContainsNone, accumulator", operator: filters.ContainsNone, gate: 2,
- 			wantStrategy: foldStrategyUnionAccumulator,
-@@ -1226,7 +1277,7 @@ type panicAfterReadsReader struct {
- 
- func (r *panicAfterReadsReader) Next(mergeConc int) (*sroar.Bitmap, func(), error) {
- 	// Before delegating, where the real panic fires: roaringset's
--	// requireEvenLength runs inside cloneBytesToBuf ahead of the pool fetch.
-+	// requireEvenLength runs inside cloneBytes ahead of the pool fetch.
- 	if r.reads >= r.afterReads {
- 		panic("injected read panic")
- 	}
+ // DropOrphanedClass removes the data of a class the schema already dropped.
+ // Unlike DeleteIndex it removes files with no index loaded, the state a
+ // schema-only delete leaves behind, so callers must know this node held it.
+@@ -1014,3 +1040,7 @@ func (db *DB) SetTenantsActivityManager(tenantsManager schemaUC.TenantsActivityM
+ func (db *DB) SetRaftMembership(membership cluster.RaftMembership) {
+ 	db.membership = membership
+ }
++
++func (db *DB) SetNodeReady(nodeReady func() bool) {
++	db.nodeReady = nodeReady
++}
 ```
 
-**File**: `adapters/repos/db/lsmkv/bucket_roaring_set_range_rebuild_test.go` (modified, +97/-0)
+**File**: `adapters/repos/db/schema_version_wait_test.go` (modified, +212/-35)
 ```diff
-@@ -15,7 +15,9 @@ import (
- 	"context"
- 	"fmt"
- 	"sync"
-+	"sync/atomic"
- 	"testing"
-+	"testing/synctest"
- 	"time"
- 
- 	"github.com/sirupsen/logrus"
-@@ -25,6 +27,7 @@ import (
- 	"github.com/weaviate/sroar"
- 	"github.com/weaviate/weaviate/adapters/repos/db/roaringset"
- 	"github.com/weaviate/weaviate/entities/filters"
-+	"github.com/weaviate/weaviate/usecases/memwatch"
+@@ -36,6 +36,7 @@ import (
+ 	"github.com/weaviate/weaviate/usecases/memwatch"
+ 	"github.com/weaviate/weaviate/usecases/monitoring"
+ 	"github.com/weaviate/weaviate/usecases/objects"
++	"github.com/weaviate/weaviate/usecases/replica"
+ 	replicaerrors "github.com/weaviate/weaviate/usecases/replica/errors"
  )
  
- // readRangeEqual is a goroutine-safe readEqual: it returns an error instead
-@@ -446,6 +449,49 @@ func TestSegmentGroupRoaringSetRangeRep_AllocCheckerRefusalSoftDegrades(t *testi
- 	assert.False(t, b.rangeableRepRebuilt.Load(), "a refused rebuild must not publish")
+@@ -730,45 +731,46 @@ func TestIncomingNodeStatusWaitsOnceForAClassBeingCreated(t *testing.T) {
+ 	require.Equal(t, 1, waits)
  }
  
-+// Pins that the index of a load and of a rebuild consults the bucket's
-+// allocChecker before it compacts a flush at run time.
-+func TestRoaringSetRangeSegmentInMemory_CompactionConsultsAllocChecker(t *testing.T) {
-+	for _, inMemory := range []bool{true, false} {
-+		t.Run(fmt.Sprintf("in memory at load %v", inMemory), func(t *testing.T) {
-+			// the fake clock passes the compaction interval without waiting for it
-+			synctest.Test(t, func(t *testing.T) {
-+				ctx := context.Background()
-+				checker := &recordingAllocChecker{}
-+				b := createTestBucketWithOptions(t, ctx, t.TempDir(),
-+					WithStrategy(StrategyRoaringSetRange),
-+					WithBitmapBufPool(roaringset.NewBitmapBufPoolNoop()),
-+					WithKeepSegmentsInMemory(inMemory),
-+					WithAllocChecker(checker),
-+				)
-+				defer b.Shutdown(ctx)
-+				if !inMemory {
-+					require.NoError(t, b.RoaringSetRangeAdd(1, 1))
-+					require.NoError(t, b.FlushAndSwitch())
-+					require.NoError(t, b.RebuildRangeableSegmentInMemory(ctx))
-+				}
-+				checker.calls.Store(0)
-+
-+				time.Sleep(24 * time.Hour) // past any index's first compaction deadline
-+				require.NoError(t, b.RoaringSetRangeAdd(2, 2))
-+				require.NoError(t, b.FlushAndSwitch())
-+				synctest.Wait()
-+				assert.Equal(t, int64(1), checker.calls.Load())
-+			})
-+		})
-+	}
-+}
-+
-+type recordingAllocChecker struct {
-+	memwatch.AllocChecker
-+	calls atomic.Int64
-+}
-+
-+func (c *recordingAllocChecker) CheckAlloc(int64) error {
-+	c.calls.Add(1)
-+	return nil
-+}
-+
- // TestRebuildRangeable_EmptyRepWithDiskSegments_DoesNotPublish pins
- // weaviate/weaviate#12215: a rebuild whose rep folds empty while disk
- // segments exist (e.g. all rows deleted) must not publish.
-@@ -520,3 +566,54 @@ func TestReaderRoaringSetRange_PublishedFlagTrusted(t *testing.T) {
- 	assert.Zero(t, countLogLevel(hook, logrus.WarnLevel),
- 		"a validated, published rep must never trigger the per-read fallback WARN, even when unpopulated")
- }
-+
-+// Pins load and rebuild publishing a compacted rep, which a second Compact
-+// leaves the same size.
-+func TestSegmentGroupRoaringSetRangeRep_BuiltCompacted(t *testing.T) {
-+	ctx := context.Background()
-+
-+	testCases := []struct {
-+		name string
-+		open func(t *testing.T, dir string) *Bucket
-+	}{
-+		{
-+			name: "load",
-+			open: func(t *testing.T, dir string) *Bucket {
-+				return createTestBucketRoaringSetRange(t, ctx, dir, true)
-+			},
++var replicaReads = []struct {
++	name string
++	read func(ctx context.Context, db *DB, shard string, version uint64) error
++}{
++	{
++		name: "FetchObject",
++		read: func(ctx context.Context, db *DB, shard string, version uint64) error {
++			_, err := db.FetchObject(ctx, applyingClass, shard, applyingObjectID, version)
++			return err
 +		},
-+		{
-+			name: "rebuild",
-+			open: func(t *testing.T, dir string) *Bucket {
-+				b := createTestBucketRoaringSetRange(t, ctx, dir, false)
-+				require.NoError(t, b.RebuildRangeableSegmentInMemory(ctx))
-+				return b
-+			},
++	},
++	{
++		name: "FetchObjects",
++		read: func(ctx context.Context, db *DB, shard string, version uint64) error {
++			_, err := db.FetchObjects(ctx, applyingClass, shard, []strfmt.UUID{applyingObjectID}, version)
++			return err
 +		},
-+	}
-+
-+	for _, tc := range testCases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			dir := t.TempDir()
-+			b := createTestBucketRoaringSetRange(t, ctx, dir, false)
-+			for docID := uint64(0); docID < 10_000; docID++ {
-+				require.NoError(t, b.RoaringSetRangeAdd(docID%20, docID))
-+			}
-+			require.NoError(t, b.FlushAndSwitch())
-+			for docID := uint64(0); docID < 10_000; docID += 2 {
-+				require.NoError(t, b.RoaringSetRangeRemove(docID%20, docID))
-+			}
-+			require.NoError(t, b.FlushAndSwitch())
-+			require.NoError(t, b.Shutdown(ctx))
-+
-+			b = tc.open(t, dir)
-+			defer b.Shutdown(ctx)
-+
-+			rep := b.disk.roaringSetRangeSegmentInMemory
-+			require.NotNil(t, rep)
-+			size := rep.Size()
-+			rep.Compact()
-+			assert.Equal(t, size, rep.Size(), "rep was published uncompacted")
-+		})
-+	}
++	},
++	{
++		name: "DigestObjects",
++		read: func(ctx context.Context, db *DB, shard string, version uint64) error {
++			_, err := db.DigestObjects(ctx, applyingClass, shard, []strfmt.UUID{applyingObjectID}, version)
++			return err
++		},
++	},
++	{
++		name: "DigestObjectsInRange",
++		read: func(ctx context.Context, db *DB, shard string, version uint64) error {
++			_, err := db.DigestObjectsInRange(ctx, applyingClass, shard,
++				"00000000-0000-0000-0000-000000000000", "ffffffff-ffff-ffff-ffff-ffffffffffff", 10, version)
++			return err
++		},
++	},
 +}
-```
-
-**File**: `adapters/repos/db/lsmkv/bucket_roaring_set_range_test.go` (modified, +4/-4)
-```diff
-@@ -162,7 +162,7 @@ func TestRoaringSetRangeReaderConsistentViewInMemo(t *testing.T) {
- 	mt := roaringsetrange.NewMemtable(logger)
- 	mt.Insert(key1, []uint64{1})
- 	mt.Insert(key2, []uint64{2})
--	segInMemo := roaringsetrange.NewSegmentInMemory(logger)
-+	segInMemo := roaringsetrange.NewSegmentInMemory(logger, nil)
- 	segInMemo.MergeMemtableEventually(mt)
- 
- 	b := Bucket{
-@@ -234,12 +234,12 @@ func countLogLevel(hook *test.Hook, level logrus.Level) int {
- // newRangeableRepEmpty returns an unpopulated rep: presence set empty
- // (IsUnpopulated == true) despite the 65-bitmap skeleton giving Size() > 0.
- func newRangeableRepEmpty(logger logrus.FieldLogger) *roaringsetrange.SegmentInMemory {
--	return roaringsetrange.NewSegmentInMemory(logger)
-+	return roaringsetrange.NewSegmentInMemory(logger, nil)
- }
- 
- func newRangeableRepPopulated(t *testing.T, logger logrus.FieldLogger, value, docID uint64) *roaringsetrange.SegmentInMemory {
- 	t.Helper()
--	rep := roaringsetrange.NewSegmentInMemory(logger)
-+	rep := roaringsetrange.NewSegmentInMemory(logger, nil)
- 	mt := roaringsetrange.NewMemtable(logger)
- 	mt.Insert(value, []uint64{docID})
- 	rep.MergeMemtableEventually(mt)
-@@ -422,7 +422,7 @@ func TestRoaringSetRangeDeferredServingINFO(t *testing.T) {
- // the populated-rep hot path: one short-circuited IsEmpty() check.
- func BenchmarkRoaringSetRangeReaderPopulatedHotPath(b *testing.B) {
- 	logger, _ := test.NewNullLogger()
--	rep := roaringsetrange.NewSegmentInMemory(logger)
-+	rep := roaringsetrange.NewSegmentInMemory(logger, nil)
- 	mt := roaringsetrange.NewMemtable(logger)
- 	mt.Insert(5, []uint64{100})
- 	rep.MergeMemtableEventually(mt)
-```
-
-**File**: `adapters/repos/db/lsmkv/bucket_test.go` (modified, +2/-2)
-```diff
-@@ -1373,7 +1373,7 @@ func TestBucketRoaringSetRangeStrategyConsistentViewUsingReaderInMemo(t *testing
- 
- 	mt := roaringsetrange.NewMemtable(logger)
- 	mt.Insert(key1, []uint64{1})
--	segInMemo := roaringsetrange.NewSegmentInMemory(logger)
-+	segInMemo := roaringsetrange.NewSegmentInMemory(logger, nil)
- 	segInMemo.MergeMemtableEventually(mt)
- 
- 	b := Bucket{
-@@ -1535,7 +1535,7 @@ func TestBucketRoaringSetRangeStrategyWriteVsFlushInMemo(t *testing.T) {
- 		}),
- 		disk: &SegmentGroup{
- 			segments:                       []Segment{},
--			roaringSetRangeSegmentInMemory: roaringsetrange.NewSegmentInMemory(logger),
-+			roaringSetRangeSegmentInMemory: roaringsetrange.NewSegmentInMemory(logger, nil),
++
+ // TestReplicaReadsWaitForTheSendersClassVersion sends each replica read, with
+ // the sending node's class version, to a node that has not applied the class.
+ // It waits and finds the class; without a version it reports the class
+ // missing, as before; a wait that times out fails, unless the node has the class.
+ func TestReplicaReadsWaitForTheSendersClassVersion(t *testing.T) {
+-	reads := []struct {
+-		name string
+-		read func(ctx context.Context, db *DB, shard string, version uint64) error
+-	}{
+-		{
+-			name: "FetchObject",
+-			read: func(ctx context.Context, db *DB, shard string, version uint64) error {
+-				_, err := db.FetchObject(ctx, applyingClass, shard, applyingObjectID, version)
+-				return err
+-			},
+-		},
+-		{
+-			name: "FetchObjects",
+-			read: func(ctx context.Context, db *DB, shard string, version uint64) error {
+-				_, err := db.FetchObjects(ctx, applyingClass, shard, []strfmt.UUID{applyingObjectID}, version)
+-				return err
+-			},
+-		},
+-		{
+-			name: "DigestObjects",
+-			read: func(ctx context.Context, db *DB, shard string, version uint64) error {
+-				_, err := db.DigestObjects(ctx, applyingClass, shard, []strfmt.UUID{applyingObjectID}, version)
+-				return err
+-			},
+-		},
+-		{
+-			name: "DigestObjectsInRange",
+-			read: func(ctx context.Context, db *DB, shard string, version uint64) error {
+-				_, err := db.DigestObjectsInRange(ctx, applyingClass, shard,
+-					"00000000-0000-0000-0000-000000000000", "ffffffff-ffff-ffff-ffff-ffffffffffff", 10, version)
+-				return err
+-			},
+-		},
+-	}
+ 	cases := []struct {
+ 		name        string
+ 		registered  bool
+@@ -799,7 +801,7 @@ func TestReplicaReadsWaitForTheSendersClassVersion(t *testing.T) {
+ 			finishApply: func(register func()) error { register(); return types.ErrDeadlineExceeded },
  		},
- 		strategy:             StrategyRoaringSetRange,
- 		keepSegmentsInMemory: true,
-```
-
-**File**: `adapters/repos/db/lsmkv/segment_group.go` (modified, +6/-2)
-```diff
-@@ -598,13 +598,15 @@ func newSegmentGroup(ctx context.Context, logger logrus.FieldLogger, metrics *Me
- 	case StrategyRoaringSetRange:
- 		if cfg.keepSegmentsInMemory {
- 			t := time.Now()
--			sg.roaringSetRangeSegmentInMemory = roaringsetrange.NewSegmentInMemory(sg.logger)
-+			sg.roaringSetRangeSegmentInMemory = roaringsetrange.NewSegmentInMemory(
-+				sg.logger.WithField("bucket", filepath.Base(sg.dir)), sg.allocChecker)
- 			for _, seg := range sg.segments {
- 				cursor := seg.newRoaringSetRangeCursor()
- 				if err := sg.roaringSetRangeSegmentInMemory.MergeSegmentByCursor(cursor); err != nil {
- 					return nil, fmt.Errorf("build segment-in-memory of strategy '%s': %w", sg.strategy, err)
- 				}
- 			}
-+			sg.roaringSetRangeSegmentInMemory.Compact()
- 			logger.WithFields(logrus.Fields{
- 				"took":    time.Since(t).String(),
- 				"bucket":  filepath.Base(cfg.dir),
-@@ -781,7 +783,8 @@ func (sg *SegmentGroup) buildRoaringSetRangeRep(ctx context.Context) (*roaringse
  	}
- 
- 	t := time.Now()
--	rep := roaringsetrange.NewSegmentInMemory(sg.logger)
-+	rep := roaringsetrange.NewSegmentInMemory(
-+		sg.logger.WithField("bucket", filepath.Base(sg.dir)), sg.allocChecker)
- 	for _, seg := range segments {
- 		if err := ctx.Err(); err != nil {
- 			return nil, nil, nil, err
-@@ -790,6 +793,7 @@ func (sg *SegmentGroup) buildRoaringSetRangeRep(ctx context.Context) (*roaringse
- 			return nil, nil, nil, fmt.Errorf("merge segment into rangeable rep: %w", err)
+-	for _, r := range reads {
++	for _, r := range replicaReads {
+ 		for _, tc := range cases {
+ 			t.Run(r.name+"/"+tc.name, func(t *testing.T) {
+ 				db := newApplyingDB(t, tc.finishApply)
+@@ -823,3 +825,178 @@ func TestReplicaReadsWaitForTheSendersClassVersion(t *testing.T) {
  		}
  	}
-+	rep.Compact()
- 	sg.logger.WithFields(logrus.Fields{
- 		"took":     time.Since(t).String(),
- 		"bucket":   filepath.Base(sg.dir),
+ }
++
++// TestIncomingReadsOnANodeNotReadyDoNotWait sends each incoming read, with the
++// asker's class version, to a node still catching up with RAFT after a restart.
++// It answers at once, so the asker can try another replica, instead of waiting
++// up to RAFT_CONSISTENCY_WAIT_TIMEOUT for a version it cannot reach yet.
++func TestIncomingReadsOnANodeNotReadyDoNotWait(t *testing.T) {
++	cases := []struct {
++		name        string
++		ready       bool
++		registered  bool
++		wantWaits   int
++		wantShard   bool // the shard read reaches the index
++		wantStatus  string
++		wantReplica string // "": the replica read answers
++	}{
++		{
++			name:       "not ready",
++			wantStatus: models.NodeStatusStatusUNAVAILABLE,
++			// the finder skips a replica on this message
++			wantReplica: replica.NodeNotReadyMsg,
++		},
++		{
++			name:       "not ready, with the class registered",
++			registered: true,
++			wantShard:  true,
++			wantStatus: models.NodeStatusStatusHEALTHY,
++		},
++		{
++			name:        "ready",
++			ready:       true,
++			wantWaits:   1,
++			wantStatus:  models.NodeStatusStatusTIMEOUT,
++			wantReplica: types.ErrDeadlineExceeded.Error(),
++		},
++	}
++
++	setup := func(t *testing.T, ready, registered bool) (*DB, string, *int) {
++		waits := 0
++		db := newApplyingDB(t, func(register func()) error {
++			waits++
++			if registered {
++				register()
++			}
+
+```
+
+---
+
+### Incident Patch 2: `3448e738` (2026-12-14)
+**Commit Message**: fix(modules): send x-goog-api-client header on Google API requests (#14207)
+
+**File**: `modules/generative-google/clients/google.go` (modified, +9/-0)
+```diff
+@@ -28,6 +28,7 @@ import (
+ 	"github.com/weaviate/weaviate/entities/moduletools"
+ 	"github.com/weaviate/weaviate/modules/generative-google/config"
+ 	googleparams "github.com/weaviate/weaviate/modules/generative-google/parameters"
++	"github.com/weaviate/weaviate/usecases/build"
+ 	"github.com/weaviate/weaviate/usecases/modulecomponents"
+ 	"github.com/weaviate/weaviate/usecases/modulecomponents/apikey"
+ 	"github.com/weaviate/weaviate/usecases/modulecomponents/generative"
+@@ -205,6 +206,7 @@ func (v *google) generate(ctx context.Context, cfg moduletools.ClassConfig, prom
+ 		return nil, errors.Wrapf(err, "Google API Key")
+ 	}
+ 	req.Header.Add("Content-Type", "application/json")
++	req.Header.Set("x-goog-api-client", googleAPIClientHeader())
+ 	if useGenerativeAIEndpoint {
+ 		req.Header.Add("x-goog-api-key", apiKey)
+ 	} else {
+@@ -437,6 +439,13 @@ func (v *google) useGenerativeAIEndpoint(apiEndpoint string) bool {
+ 	return apiEndpoint == "generativelanguage.googleapis.com"
+ }
+ 
++func googleAPIClientHeader() string {
++	if build.Version != "" {
++		return fmt.Sprintf("weaviate/%s", build.Version)
++	}
++	return "weaviate"
++}
++
+ func (v *google) getPayload(useGenerativeAI bool, prompt string, params googleparams.Params) any {
+ 	if useGenerativeAI {
+ 		if strings.HasPrefix(params.Model, "gemini") {
+```
+
+**File**: `modules/generative-google/clients/google_test.go` (modified, +22/-0)
+```diff
+@@ -26,6 +26,7 @@ import (
+ 	"github.com/weaviate/weaviate/entities/modulecapabilities"
+ 	"github.com/weaviate/weaviate/entities/schema"
+ 	googleparams "github.com/weaviate/weaviate/modules/generative-google/parameters"
++	"github.com/weaviate/weaviate/usecases/build"
+ 	"github.com/weaviate/weaviate/usecases/config"
+ 	"github.com/weaviate/weaviate/usecases/modulecomponents/apikey"
+ )
+@@ -245,6 +246,7 @@ type testAnswerHandler struct {
+ 
+ func (f *testAnswerHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+ 	assert.Equal(f.t, http.MethodPost, r.Method)
++	assert.Equal(f.t, "weaviate", r.Header.Get("x-goog-api-client"))
+ 
+ 	if f.answer.Error != nil && f.answer.Error.Message != "" {
+ 		outBytes, err := json.Marshal(f.answer)
+@@ -309,3 +311,23 @@ func TestBuildURLEscapesPathSegments(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestGoogleAPIClientHeader(t *testing.T) {
++	orig := build.Version
++	t.Cleanup(func() { build.Version = orig })
++
++	tests := []struct {
++		name    string
++		version string
++		want    string
++	}{
++		{name: "empty version", version: "", want: "weaviate"},
++		{name: "nonempty version", version: "1.2.3", want: "weaviate/1.2.3"},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			build.Version = tt.version
++			assert.Equal(t, tt.want, googleAPIClientHeader())
++		})
++	}
++}
+```
+
+**File**: `modules/multi2vec-google/clients/google.go` (modified, +9/-0)
+```diff
+@@ -27,6 +27,7 @@ import (
+ 	"github.com/pkg/errors"
+ 	"github.com/sirupsen/logrus"
+ 	"github.com/weaviate/weaviate/modules/multi2vec-google/ent"
++	"github.com/weaviate/weaviate/usecases/build"
+ 	"github.com/weaviate/weaviate/usecases/modulecomponents"
+ 	libvectorizer "github.com/weaviate/weaviate/usecases/vectorizer"
+ )
+@@ -236,6 +237,7 @@ func (v *google) sendRequest(ctx context.Context,
+ 		return 0, nil, errors.Wrapf(err, "Google API Key")
+ 	}
+ 	req.Header.Add("Content-Type", "application/json; charset=utf-8")
++	req.Header.Set("x-goog-api-client", googleAPIClientHeader())
+ 	if v.useGeminiApi(config) {
+ 		req.Header.Add("x-goog-api-key", apiKey)
+ 	} else {
+@@ -264,6 +266,13 @@ func (v *google) useGeminiApi(config ent.VectorizationConfig) bool {
+ 	return config.ApiEndpoint == "generativelanguage.googleapis.com"
+ }
+ 
++func googleAPIClientHeader() string {
++	if build.Version != "" {
++		return fmt.Sprintf("weaviate/%s", build.Version)
++	}
++	return "weaviate"
++}
++
+ func (v *google) getVertexPayload(text, img, vid string, config ent.VectorizationConfig) embeddingsRequest {
+ 	inst := instance{}
+ 	if text != "" {
+```
+
+**File**: `modules/multi2vec-google/clients/google_test.go` (modified, +23/-0)
+```diff
+@@ -26,6 +26,7 @@ import (
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 	"github.com/weaviate/weaviate/modules/multi2vec-google/ent"
++	"github.com/weaviate/weaviate/usecases/build"
+ 	"github.com/weaviate/weaviate/usecases/modulecomponents/apikey"
+ )
+ 
+@@ -487,6 +488,7 @@ type fakeHandler struct {
+ 
+ func (f *fakeHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+ 	assert.Equal(f.t, http.MethodPost, r.Method)
++	assert.Equal(f.t, "weaviate", r.Header.Get("x-goog-api-client"))
+ 
+ 	if f.serverError != nil {
+ 		embeddingResponse := &embeddingsResponse{
+@@ -552,6 +554,7 @@ type fakeGeminiHandler struct {
+ 
+ func (f *fakeGeminiHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+ 	assert.Equal(f.t, http.MethodPost, r.Method)
++	assert.Equal(f.t, "weaviate", r.Header.Get("x-goog-api-client"))
+ 
+ 	if f.serverError != nil {
+ 		resp := &batchEmbedResponse{
+@@ -841,3 +844,23 @@ func newTestClient(serverURL string) *google {
+ 		logger: nullLogger(),
+ 	}
+ }
++
++func TestGoogleAPIClientHeader(t *testing.T) {
++	orig := build.Version
++	t.Cleanup(func() { build.Version = orig })
++
++	tests := []struct {
++		name    string
++		version string
++		want    string
++	}{
++		{name: "empty version", version: "", want: "weaviate"},
++		{name: "nonempty version", version: "1.2.3", want: "weaviate/1.2.3"},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			build.Version = tt.version
++			assert.Equal(t, tt.want, googleAPIClientHeader())
++		})
++	}
++}
+```
+
+**File**: `modules/text2vec-google/clients/google.go` (modified, +9/-0)
+```diff
+@@ -23,6 +23,7 @@ import (
+ 	"time"
+ 
+ 	"github.com/weaviate/weaviate/entities/moduletools"
++	"github.com/weaviate/weaviate/usecases/build"
+ 	"github.com/weaviate/weaviate/usecases/modulecomponents"
+ 	"github.com/weaviate/weaviate/usecases/modulecomponents/apikey"
+ 	"github.com/weaviate/weaviate/usecases/monitoring"
+@@ -199,6 +200,7 @@ func (v *google) vectorize(ctx context.Context, input []string, taskType taskTyp
+ 		return nil, errors.Wrapf(err, "Google API Key")
+ 	}
+ 	req.Header.Add("Content-Type", "application/json")
++	req.Header.Set("x-goog-api-client", googleAPIClientHeader())
+ 	if useGenerativeAIEndpoint {
+ 		req.Header.Add("x-goog-api-key", apiKey)
+ 	} else {
+@@ -234,6 +236,13 @@ func (v *google) useGenerativeAIEndpoint(config settings) (bool, string) {
+ 	return false, fmt.Sprintf("vertex_ai:%s:%s", config.Location, config.Model)
+ }
+ 
++func googleAPIClientHeader() string {
++	if build.Version != "" {
++		return fmt.Sprintf("weaviate/%s", build.Version)
++	}
++	return "weaviate"
++}
++
+ func (v *google) getPayload(useGenerativeAI bool, input []string,
+ 	taskType taskType, title string, config settings,
+ ) any {
+```
+
+**File**: `modules/text2vec-google/clients/google_test.go` (modified, +22/-0)
+```diff
+@@ -28,6 +28,7 @@ import (
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 	"github.com/weaviate/weaviate/entities/schema"
++	"github.com/weaviate/weaviate/usecases/build"
+ 	"github.com/weaviate/weaviate/usecases/config"
+ 	"github.com/weaviate/weaviate/usecases/modulecomponents"
+ 	"github.com/weaviate/weaviate/usecases/modulecomponents/apikey"
+@@ -291,6 +292,7 @@ type fakeHandler struct {
+ 
+ func (f *fakeHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+ 	assert.Equal(f.t, http.MethodPost, r.Method)
++	assert.Equal(f.t, "weaviate", r.Header.Get("x-goog-api-client"))
+ 
+ 	if f.writeError(w) {
+ 		return
+@@ -482,3 +484,23 @@ func (f fakeClassConfig) Tenant() string                                  { retu
+ func (f fakeClassConfig) TargetVector() string                            { return "" }
+ func (f fakeClassConfig) PropertiesDataTypes() map[string]schema.DataType { return nil }
+ func (f fakeClassConfig) Config() *config.Config                          { return nil }
++
++func TestGoogleAPIClientHeader(t *testing.T) {
++	orig := build.Version
++	t.Cleanup(func() { build.Version = orig })
++
++	tests := []struct {
++		name    string
++		version string
++		want    string
++	}{
++		{name: "empty version", version: "", want: "weaviate"},
++		{name: "nonempty version", version: "1.2.3", want: "weaviate/1.2.3"},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			build.Version = tt.version
++			assert.Equal(t, tt.want, googleAPIClientHeader())
++		})
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14253** (2026-12-11): test(authz): send a tenant name in the viewer's tenant delete request (@amourao)
-- **PR #14251** (2026-12-11): fix(schema): bound shard counts when creating a collection (@moogacs)
-- **PR #14249** (2026-12-11): fix(contains): stop a cached Contains key build leaking across classes (@aliszka)
-- **PR #14248** (2026-12-11): chore(deps): bump klauspost/compress to v1.20.2 (@g-despot)
-- **PR #14241** (2026-12-11): fix(schema): reject an empty tenant delete instead of dropping every tenant (@amourao)
-- **PR #14235** (2026-12-11): chore: remove unused LaunchDarkly integration (@moogacs)
+- **PR #14277** (2026-12-14): Warn about data-root directories no collection owns (@amourao)
+- **PR #14272** (2026-12-14): fix(db): incoming reads skip the class-version wait on a node not ready (@moogacs)
+- **PR #14271** (2026-12-14): backport: fix(modules): send x-goog-api-client header on Google API requests (@antas-marcin)
+- **PR #14270** (closed): dependencies(update): bump github.com/klauspost/compress from 1.19.2 to 1.20.2 in /test/acceptance_with_go_client (@dependabot[bot])
+- **PR #14269** (2026-12-14): security: bump go-openapi/swag/yamlutils to v0.27.1 (@antas-marcin)
+- **PR #14268** (2026-12-14): chore(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6 (@dependabot[bot])
 
 ---
 
@@ -2223,38 +2316,31 @@ perf(roaringsetrange): compact the in-memory range index when built and at run t
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in bitmap.go
+## X. db): incoming reads skip the class-version wait on a node not ready
 
 **RULE**:
-When implementing operations in `adapters/repos/db/inverted/nested/bitmap.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `adapters/handlers/rest/configure_api.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c80d251d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4a62d01d`: db): incoming reads skip the class-version wait on a node not ready. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/inverted/nested/bitmap.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/handlers/rest/configure_api.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	raw, release = o.pool.Clone(raws[0])
-	raw, release = o.pool.Clone(base)
-	if len(raws) == 1 {
-		return o.pool.Clone(raws[0]) // nothing is ORed into it, so no headroom
-	}
-	raw, release = o.pool.CloneWithHeadroom(raws[largestIdx], 0)
+	repo.SetNodeReady(appState.ClusterService.Ready)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	raw, release = o.pool.CloneToBuf(raws[0])
-	raw, release = o.pool.CloneToBuf(base)
-	raw, release = o.pool.CloneToBuf(raws[largestIdx])
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c80d251d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4a62d01d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

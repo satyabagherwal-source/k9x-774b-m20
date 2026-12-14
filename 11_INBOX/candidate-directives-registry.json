@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T11:33:15.374Z",
+  "last_updated": "2026-12-14T11:48:36.220Z",
   "directives": [
     {
       "id": "CD-001",
@@ -146581,6 +146581,70 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-14",
       "domain_letter": "L"
+    },
+    {
+      "id": "CD-L8SU",
+      "directive_title": "[CI][Python] Stop using multidict extensions on debug CPython job due",
+      "source_repo": "apache/arrow",
+      "source_commit": "59a12d02",
+      "staged_file": "11_INBOX/candidate-directives/CD-L8SU-ci-python-stop-using-multidict-extensions-on-debug-cpython-job-due.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-LN1Z",
+      "directive_title": "activate LVM on multipath maps, not path devices",
+      "source_repo": "siderolabs-talos-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LN1Z-activate-lvm-on-multipath-maps-not-path-devices.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-LH3F",
+      "directive_title": "version-mismatch error text no longer tells everyone to cargo instal",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "8b109141",
+      "staged_file": "11_INBOX/candidate-directives/CD-LH3F-version-mismatch-error-text-no-longer-tells-everyone-to-cargo-instal.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-LI8E",
+      "directive_title": "incoming reads skip the class-version wait on a node not ready",
+      "source_repo": "weaviate/weaviate",
+      "source_commit": "4a62d01d",
+      "staged_file": "11_INBOX/candidate-directives/CD-LI8E-incoming-reads-skip-the-class-version-wait-on-a-node-not-ready.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-LLJY",
+      "directive_title": "GH-56051: [CI][Python] Stop using multidict extensions on debug CPython job due",
+      "source_repo": "apache-arrow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LLJY-gh-56051-ci-python-stop-using-multidict-extensions-on-debug-cpython-job-due.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-1D277D",
+      "directive_title": "activate LVM on multipath maps, not path devices",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "siderolabs-talos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1D277D-activate-lvm-on-multipath-maps-not-path-.md",
+      "staged_date": "2026-12-14"
     }
   ]
 }

@@ -18913,3 +18913,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-14T11:32:58.110Z |
 | `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `9ed782a8` | Multi-dimensional audit evidence | 2026-12-14T11:33:00.088Z |
 | `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `af39310d` | Multi-dimensional audit evidence | 2026-12-14T11:33:07.985Z |
+| `learn-huggingface-openbmb-minicpm-v-4-7-1b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-1B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-14T11:48:14.885Z |
+| `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `59a12d02` | Multi-dimensional audit evidence | 2026-12-14T11:48:17.410Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `43c3fa20` | Multi-dimensional audit evidence | 2026-12-14T11:48:24.989Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `8b109141` | Multi-dimensional audit evidence | 2026-12-14T11:48:28.138Z |
+| `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `4a62d01d` | Multi-dimensional audit evidence | 2026-12-14T11:48:29.615Z |

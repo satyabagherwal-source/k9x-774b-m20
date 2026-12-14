@@ -18880,3 +18880,8 @@
 | `CYCLE-20261214-1J7C` | `2026-12-14T11:32:58.104Z` | `openbmb/MiniCPM-V-4.7-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-learnings.md` | Yes (`c0f74bd1...`) |
 | `CYCLE-20261214-1KQA` | `2026-12-14T11:33:00.082Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13980` | Yes (`1defcd98...`) |
 | `CYCLE-20261214-1QTN` | `2026-12-14T11:33:07.979Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13981` | Yes (`4d95a88e...`) |
+| `CYCLE-20261214-L6LB` | `2026-12-14T11:48:14.879Z` | `openbmb/MiniCPM-V-4.7-1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md` | Yes (`90d58579...`) |
+| `CYCLE-20261214-L8JG` | `2026-12-14T11:48:17.404Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13982` | Yes (`11eb4d80...`) |
+| `CYCLE-20261214-LEDZ` | `2026-12-14T11:48:24.983Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13983` | Yes (`267a493a...`) |
+| `CYCLE-20261214-LGTG` | `2026-12-14T11:48:28.132Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13984` | Yes (`86c19720...`) |
+| `CYCLE-20261214-LHYI` | `2026-12-14T11:48:29.610Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13985` | Yes (`2cde2455...`) |

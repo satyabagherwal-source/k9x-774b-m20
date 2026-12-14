@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T11:33:11.965Z",
-    "lastVerified": "2026-12-14T11:33:11.965Z",
+    "lastChecked": "2026-12-14T11:48:33.366Z",
+    "lastVerified": "2026-12-14T11:48:33.366Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -180,9 +180,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-14T10:44:33.586Z",
+    "lastChecked": "2026-12-14T11:48:26.705Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-14T10:44:33.586Z"
+    "lastVerified": "2026-12-14T11:48:26.705Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -722,11 +722,21 @@
     "lastVerified": "2026-12-14T10:44:28.576Z"
   },
   "weaviate-weaviate": {
-    "name": "weaviate",
+    "name": "weaviate/weaviate",
     "officialUrl": "https://github.com/weaviate/weaviate",
-    "lastChecked": "2026-12-13T08:41:37.998Z",
-    "revisionIdentifier": "c80d251d",
-    "lastVerified": "2026-12-13T08:41:37.998Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-14T11:48:27.923Z",
+    "lastVerified": "2026-12-14T11:48:27.923Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-weaviate-weaviate",
+    "contentHash": "2cde2455428fb9a1a0df99c8252ca99d32650008d3568b2000e9b586d2ba60c2",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "burntsushi-ripgrep": {
     "name": "ripgrep",
@@ -994,11 +1004,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "freenet-freenet-core": {
-    "name": "freenet-core",
+    "name": "freenet/freenet-core",
     "officialUrl": "https://github.com/freenet/freenet-core",
-    "lastChecked": "2026-12-14T04:24:05.306Z",
-    "revisionIdentifier": "50ebd687",
-    "lastVerified": "2026-12-14T04:24:05.306Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-14T11:48:26.446Z",
+    "lastVerified": "2026-12-14T11:48:26.446Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "86c19720e0fc4d79485fb55fc1add3076459c59acb2215506cb791f9ef5a00f8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "tursodatabase-turso": {
     "name": "tursodatabase/turso",
@@ -1482,11 +1502,21 @@
     "lastVerified": "2026-12-13T11:37:29.876Z"
   },
   "siderolabs-talos": {
-    "name": "talos",
+    "name": "siderolabs/talos",
     "officialUrl": "https://github.com/siderolabs/talos",
-    "lastChecked": "2026-12-13T11:37:32.300Z",
-    "revisionIdentifier": "322dbaec",
-    "lastVerified": "2026-12-13T11:37:32.300Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-14T11:48:23.323Z",
+    "lastVerified": "2026-12-14T11:48:23.323Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-siderolabs-talos",
+    "contentHash": "267a493a5396aa609c4822beb06df344716c099a0d25065b7e199e6432887ec7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sigstore-cosign": {
     "name": "cosign",
@@ -7010,5 +7040,46 @@
     "lastChecked": "2026-12-14T11:32:59.812Z",
     "revisionIdentifier": "5d72ca42",
     "lastVerified": "2026-12-14T11:32:59.812Z"
+  },
+  "apache-arrow": {
+    "name": "apache/arrow",
+    "officialUrl": "https://github.com/apache/arrow",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-14T11:48:15.780Z",
+    "lastVerified": "2026-12-14T11:48:15.780Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-apache-arrow",
+    "contentHash": "11eb4d80846c974da1761b13564cbb125a2cd8f4b74caf3977d05df049d6b23d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-openbmb-minicpm-v-4.7-1b": {
+    "name": "openbmb/MiniCPM-V-4.7-1B",
+    "officialUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T11:48:14.007Z",
+    "lastVerified": "2026-12-14T11:48:14.007Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
+    "contentHash": "90d58579ad3b18e46b188777dad3165a33c2bc8959c81f6da61f26cf1b2d9222",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "simonschubert-linuxcommandlibrary": {
+    "name": "LinuxCommandLibrary",
+    "officialUrl": "https://github.com/SimonSchubert/LinuxCommandLibrary",
+    "lastChecked": "2026-12-14T11:48:16.667Z",
+    "revisionIdentifier": "341da706",
+    "lastVerified": "2026-12-14T11:48:16.667Z"
   }
 }

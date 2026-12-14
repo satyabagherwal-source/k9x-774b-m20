@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T11:33:16.222Z",
+  "last_updated": "2026-12-14T11:48:36.776Z",
   "total_verified_learnings": 9314,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35482,
+  "total_items": 35491,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "50ebd687",
-      "content_hash": "bdbe71b3bcf2bcafd94ecd9550011b7f2ebac40f0e3e59c75b98e3466bf12972",
+      "source_version": "8b109141",
+      "content_hash": "d2328d8d76f6c9c98a18d63ec8990e32de5ba263ccb23e5a0efd772f85f7af56",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T02:52:17.833Z"
+      "persisted_at": "2026-12-14T11:48:28.798Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -115022,10 +115022,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "repository": "weaviate/weaviate",
-      "source_version": "c80d251d",
-      "content_hash": "afcfcb9020a8f65f88e29d3c62461555841df56785b1ae71b1c641bb5cb7f3c6",
+      "source_version": "4a62d01d",
+      "content_hash": "da9f2c4f4c12fbfdddbfc11efe7188d083d110328625b7a84eac0f3ed2af9a47",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T15:17:33.221Z"
+      "persisted_at": "2026-12-14T11:48:30.266Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-weaviate-weaviate": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-weaviate-weaviate",
@@ -115034,10 +115034,10 @@
       "relative_path": "08_VERIFICATION/weaviate-weaviate-verification-protocol-empirical-defect-shield-for-weaviate-wea.md",
       "title": "Verification Protocol: Empirical Defect Shield for weaviate/weaviate",
       "repository": "weaviate/weaviate",
-      "source_version": "c80d251d",
-      "content_hash": "20610158233650b0ba74b11d27d7d2ac52e9ffe4802b3ec8e658796ddd6448f4",
+      "source_version": "4a62d01d",
+      "content_hash": "3033ba89a3306b006610a57dd35cb01f711dde6b7d0f1769b278eb4d811ce536",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T15:17:33.534Z"
+      "persisted_at": "2026-12-14T11:48:30.601Z"
     },
     "domain_intelligence-technical-construction-intelligence-actix-actix-web-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-actix-actix-web-learnings-core-invariants",
@@ -224103,8 +224103,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "50ebd687",
-      "content_hash": "0131b613dc0028590e9be064c57fa828cd8fdb831f239e7ac5ba2341d8288466",
+      "source_version": "8b109141",
+      "content_hash": "86c19720e0fc4d79485fb55fc1add3076459c59acb2215506cb791f9ef5a00f8",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -224607,6 +224607,11 @@
           "number": 13783,
           "title": "warn loudly when install.sh cannot verify the release signature",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13984,
+          "title": "version-mismatch error text no longer tells everyone to cargo instal",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224614,7 +224619,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T02:52:16.852Z",
+      "verified_at": "2026-12-14T11:48:27.770Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227265,8 +227270,8 @@
       "slug": "siderolabs-talos",
       "platform": "github",
       "source_url": "https://github.com/siderolabs/talos",
-      "source_version": "322dbaec",
-      "content_hash": "6ef5c605cba18dc47bf5b5f6d118dc8deb5d39623e695d1ab80711d26d687080",
+      "source_version": "43c3fa20",
+      "content_hash": "267a493a5396aa609c4822beb06df344716c099a0d25065b7e199e6432887ec7",
       "dossier_path": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "promoted_rules": [
@@ -227394,6 +227399,11 @@
           "number": 13715,
           "title": "exempt ICMPv6 Neighbor Discovery from ingress firewall rate limit",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13983,
+          "title": "activate LVM on multipath maps, not path devices",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227401,7 +227411,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T15:32:01.840Z",
+      "verified_at": "2026-12-14T11:48:24.634Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227443,10 +227453,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "repository": "siderolabs/talos",
-      "source_version": "322dbaec",
-      "content_hash": "d4acd64548dd5183b1ba4e79aa98eb9ad64acbb404dfd605fbd3435ccbbec198",
+      "source_version": "43c3fa20",
+      "content_hash": "d996cef51248948275a39ed4371f2b4027ef7731ec217eafa0d5c11566ad6223",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T15:32:03.147Z"
+      "persisted_at": "2026-12-14T11:48:25.627Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos",
@@ -227455,10 +227465,10 @@
       "relative_path": "08_VERIFICATION/siderolabs-talos-verification-protocol-empirical-defect-shield-for-siderolabs-ta.md",
       "title": "Verification Protocol: Empirical Defect Shield for siderolabs/talos",
       "repository": "siderolabs/talos",
-      "source_version": "322dbaec",
-      "content_hash": "5faa19f7160d3c0633177bed1b0fa68989fd18047cf2bc6e22b4b3877a72f2a6",
+      "source_version": "43c3fa20",
+      "content_hash": "1124fe55ddbbb7f879024375c836a3ac4f8d8feead58c1fd10f93db93f5c23ff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T15:32:03.495Z"
+      "persisted_at": "2026-12-14T11:48:25.952Z"
     },
     "learn-github-trufflesecurity-trufflehog": {
       "learning_id": "learn-github-trufflesecurity-trufflehog",
@@ -228121,9 +228131,9 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "repository": "siderolabs-talos-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae66b027a218dcc1b888a57a37b326a399cccd52523ee8381fb3b101a6789c8b",
+      "content_hash": "399b745efb17808fad18b93ea04933b04d2f720c93686fcb97ef4a998dc65f09",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T16:48:44.531Z"
+      "persisted_at": "2026-12-14T11:48:36.507Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos-learnings",
@@ -228133,9 +228143,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for siderolabs-talos-learnings",
       "repository": "siderolabs-talos-learnings",
       "source_version": "HEAD",
-      "content_hash": "e68c2aff78b525d7b84ab70ae5e6dcf312d5c1086a019fe56bc96ba5ca83d68a",
+      "content_hash": "b1167f334391aa0b4ae12482fc5dea51c493dcd83356e40d4642079e49ba20b0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T16:48:44.809Z"
+      "persisted_at": "2026-12-14T11:48:36.776Z"
     },
     "learn-huggingface-bigscience-bloom": {
       "learning_id": "learn-huggingface-bigscience-bloom",
@@ -244344,8 +244354,8 @@
       "slug": "apache-arrow",
       "platform": "github",
       "source_url": "https://github.com/apache/arrow",
-      "source_version": "d74964a3",
-      "content_hash": "238ddfdb76b76c1c8ea3ee43a3ba81c4bf036d9bf8e3d24bf7b7477e0814aeb1",
+      "source_version": "59a12d02",
+      "content_hash": "11eb4d80846c974da1761b13564cbb125a2cd8f4b74caf3977d05df049d6b23d",
       "dossier_path": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "promoted_rules": [
@@ -244453,6 +244463,11 @@
           "number": 13724,
           "title": "[Python] Raise instead of crashing on an invalid registry",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13982,
+          "title": "[CI][Python] Stop using multidict extensions on debug CPython job due",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244460,7 +244475,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T16:42:29.147Z",
+      "verified_at": "2026-12-14T11:48:17.062Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244502,10 +244517,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "repository": "apache/arrow",
-      "source_version": "bd5925c3",
-      "content_hash": "3c736d04a5d1c54f06c5bfaa39f5e96d13265466e7e9fd214d7353820a8768a1",
+      "source_version": "59a12d02",
+      "content_hash": "7d195c64dd2b67b180e8b8b060bbb9b5c51b001e82f16fd24990f81057657917",
       "domain_letter": "I",
-      "persisted_at": "2026-12-10T08:21:26.670Z"
+      "persisted_at": "2026-12-14T11:48:18.037Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow",
@@ -244514,10 +244529,10 @@
       "relative_path": "08_VERIFICATION/apache-arrow-verification-protocol-empirical-defect-shield-for-apache-arrow.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/arrow",
       "repository": "apache/arrow",
-      "source_version": "d74964a3",
-      "content_hash": "0d5f019f7a1f0819bb923fc85ce869ce9a54b4dae3528f208dfbe99fd94b0a60",
+      "source_version": "59a12d02",
+      "content_hash": "d211674d8a4212583d29f7a669f8f5a82a1999b54240d3a95162eed2f535dfd4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T16:42:30.400Z"
+      "persisted_at": "2026-12-14T11:48:18.366Z"
     },
     "learn-github-greptimeteam-greptimedb": {
       "learning_id": "learn-github-greptimeteam-greptimedb",
@@ -244737,9 +244752,9 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "repository": "apache-arrow-learnings",
       "source_version": "HEAD",
-      "content_hash": "f63bafab56ca6b842d6bcc656931f46a7fcf98c7b6b6b4885861400b7153c846",
+      "content_hash": "2ea00b486843c9f2f9f6b4454eb396345726ee1dc58e592e8675b06013891538",
       "domain_letter": "I",
-      "persisted_at": "2026-12-10T08:21:55.878Z"
+      "persisted_at": "2026-12-14T11:48:34.554Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings",
@@ -244749,9 +244764,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-arrow-learnings",
       "repository": "apache-arrow-learnings",
       "source_version": "HEAD",
-      "content_hash": "83b046bd6f321dc3c9e0b40ad5b4d796b55d92f7278a12dce46838e5b13ff8f5",
+      "content_hash": "b0f0aa0b40bf4955a58a55d29c427a9c2ce2db7cfe7698113c2930ab5192f7dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T16:42:47.029Z"
+      "persisted_at": "2026-12-14T11:48:34.824Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-core-",
@@ -252065,7 +252080,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B",
       "source_version": "hf-openbmb-minicpm-v-4.7-1b",
-      "content_hash": "a0e12335fa0a0e28ce68e6e123bea34780ed30bb1b638ad8c2a48ace4eae9a10",
+      "content_hash": "90d58579ad3b18e46b188777dad3165a33c2bc8959c81f6da61f26cf1b2d9222",
       "dossier_path": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md",
       "promoted_rules": [],
@@ -252074,7 +252089,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T15:45:21.580Z",
+      "verified_at": "2026-12-14T11:48:14.542Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252091,9 +252106,9 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-1B Core Invariants",
       "repository": "openbmb/MiniCPM-V-4.7-1B",
       "source_version": "hf-openbmb-minicpm-v-4.7-1b",
-      "content_hash": "4d710edb1d727c40fd976d60e906ec5eb7d108881d9679847fe8b9407cc9836e",
+      "content_hash": "e8b1aa4947a24422aa54db055592991256c557bdd87b701bb6cf1ae4e4275ade",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T15:45:22.270Z"
+      "persisted_at": "2026-12-14T11:48:15.214Z"
     },
     "learn-github-cachix-devenv": {
       "learning_id": "learn-github-cachix-devenv",
@@ -252586,9 +252601,9 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-1b-learnings Core Invariants",
       "repository": "hf-openbmb-minicpm-v-4.7-1b-learnings",
       "source_version": "HEAD",
-      "content_hash": "41bed40b2343faa374cb7829a9c5ee69346977322eedc51c3a9b6bd412655ed2",
+      "content_hash": "c6ef6acfa53658f2ae7df0bc5dbdbb0c5d157bcd96e2e27f559e67fe4b5ba44e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T15:45:35.292Z"
+      "persisted_at": "2026-12-14T11:48:35.437Z"
     },
     "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva": {
       "item_id": "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva",
@@ -274060,8 +274075,8 @@
       "slug": "weaviate-weaviate",
       "platform": "github",
       "source_url": "https://github.com/weaviate/weaviate",
-      "source_version": "c80d251d",
-      "content_hash": "6f9db28731a4024c7c39920434cd243e98588d965cbc6ef5cb331499a5369d3b",
+      "source_version": "4a62d01d",
+      "content_hash": "2cde2455428fb9a1a0df99c8252ca99d32650008d3568b2000e9b586d2ba60c2",
       "dossier_path": "07_PROJECT_LEARNING/weaviate-weaviate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/weaviate-weaviate-learnings.md",
       "promoted_rules": [
@@ -274159,6 +274174,11 @@
           "number": 13712,
           "title": "Empirical Invariant Guard in bitmap.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13985,
+          "title": "incoming reads skip the class-version wait on a node not ready",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -274166,7 +274186,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T15:17:32.272Z",
+      "verified_at": "2026-12-14T11:48:29.266Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -496019,6 +496039,122 @@
       "content_hash": "95ecf64044773541c83989cde3f7aa3a0f77cb390eb4862d2b0216b58d1e567a",
       "domain_letter": "L",
       "persisted_at": "2026-12-14T11:33:15.374Z"
+    },
+    "rule-13982": {
+      "learning_id": "rule-13982",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13982,
+      "title": "[CI][Python] Stop using multidict extensions on debug CPython job due",
+      "source_url": "https://github.com/apache/arrow",
+      "source_version": "59a12d02",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T11:48:17.062Z"
+    },
+    "candidate_directive-ci-python-stop-using-multidict-extensions-on-debug-cpython-job-due": {
+      "item_id": "candidate_directive-ci-python-stop-using-multidict-extensions-on-debug-cpython-job-due",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L8SU-ci-python-stop-using-multidict-extensions-on-debug-cpython-job-due.md",
+      "title": "[CI][Python] Stop using multidict extensions on debug CPython job due",
+      "repository": "apache/arrow",
+      "source_version": "59a12d02",
+      "content_hash": "1ddfead01d31df13990ac05a8dc26ff5c71859b64b39d3361cfd7e13371b23e8",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-14T11:48:17.744Z"
+    },
+    "rule-13983": {
+      "learning_id": "rule-13983",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13983,
+      "title": "activate LVM on multipath maps, not path devices",
+      "source_url": "https://github.com/siderolabs/talos",
+      "source_version": "43c3fa20",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T11:48:24.634Z"
+    },
+    "candidate_directive-activate-lvm-on-multipath-maps-not-path-devices": {
+      "item_id": "candidate_directive-activate-lvm-on-multipath-maps-not-path-devices",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LN1Z-activate-lvm-on-multipath-maps-not-path-devices.md",
+      "title": "activate LVM on multipath maps, not path devices",
+      "repository": "siderolabs-talos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1c772566ed893a1c1cef922a788379ed9efdff0ca813354b0a581f220dc7bb09",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T11:48:36.220Z"
+    },
+    "rule-13984": {
+      "learning_id": "rule-13984",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13984,
+      "title": "version-mismatch error text no longer tells everyone to cargo instal",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "8b109141",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T11:48:27.770Z"
+    },
+    "candidate_directive-version-mismatch-error-text-no-longer-tells-everyone-to-cargo-instal": {
+      "item_id": "candidate_directive-version-mismatch-error-text-no-longer-tells-everyone-to-cargo-instal",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LH3F-version-mismatch-error-text-no-longer-tells-everyone-to-cargo-instal.md",
+      "title": "version-mismatch error text no longer tells everyone to cargo instal",
+      "repository": "freenet/freenet-core",
+      "source_version": "8b109141",
+      "content_hash": "30ce6c787f5378ebe9d475f7e5b9b92fad6a210e9f09ec1677f251fc8f29c534",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T11:48:28.492Z"
+    },
+    "rule-13985": {
+      "learning_id": "rule-13985",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13985,
+      "title": "incoming reads skip the class-version wait on a node not ready",
+      "source_url": "https://github.com/weaviate/weaviate",
+      "source_version": "4a62d01d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T11:48:29.266Z"
+    },
+    "candidate_directive-incoming-reads-skip-the-class-version-wait-on-a-node-not-ready": {
+      "item_id": "candidate_directive-incoming-reads-skip-the-class-version-wait-on-a-node-not-ready",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LI8E-incoming-reads-skip-the-class-version-wait-on-a-node-not-ready.md",
+      "title": "incoming reads skip the class-version wait on a node not ready",
+      "repository": "weaviate/weaviate",
+      "source_version": "4a62d01d",
+      "content_hash": "9bdcd280dd3fd02d1cbd6b4d1c3fb208e924a00d6a0f954985ca29cf52893e9f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T11:48:29.967Z"
+    },
+    "candidate_directive-gh-56051-ci-python-stop-using-multidict-extensions-on-debug-cpython-job-due": {
+      "item_id": "candidate_directive-gh-56051-ci-python-stop-using-multidict-extensions-on-debug-cpython-job-due",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LLJY-gh-56051-ci-python-stop-using-multidict-extensions-on-debug-cpython-job-due.md",
+      "title": "GH-56051: [CI][Python] Stop using multidict extensions on debug CPython job due",
+      "repository": "apache-arrow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7d16577b9dce8bd58e8cf06ad410dac1356b1a7caaa7f07b9a07c804bb1c5abf",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-14T11:48:34.271Z"
     }
   },
   "ai-builder-brain": {

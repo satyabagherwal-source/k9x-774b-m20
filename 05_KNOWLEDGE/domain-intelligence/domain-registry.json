@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T11:33:15.701Z",
+  "last_updated": "2026-12-14T11:48:36.507Z",
   "total_records": 4068,
   "domains": {
     "A": {
@@ -11434,8 +11434,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "bdbe71b3bcf2bcafd94ecd9550011b7f2ebac40f0e3e59c75b98e3466bf12972",
-      "created_at": "2026-12-13T02:52:17.833Z"
+      "content_hash": "d2328d8d76f6c9c98a18d63ec8990e32de5ba263ccb23e5a0efd772f85f7af56",
+      "created_at": "2026-12-14T11:48:28.798Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11602,8 +11602,8 @@
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "repository": "weaviate/weaviate",
-      "content_hash": "afcfcb9020a8f65f88e29d3c62461555841df56785b1ae71b1c641bb5cb7f3c6",
-      "created_at": "2026-12-12T15:17:33.221Z"
+      "content_hash": "da9f2c4f4c12fbfdddbfc11efe7188d083d110328625b7a84eac0f3ed2af9a47",
+      "created_at": "2026-12-14T11:48:30.266Z"
     },
     "DOM-K-199063A7": {
       "record_id": "DOM-K-199063A7",
@@ -14773,8 +14773,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "d4acd64548dd5183b1ba4e79aa98eb9ad64acbb404dfd605fbd3435ccbbec198",
-      "created_at": "2026-12-12T15:32:03.147Z"
+      "content_hash": "d996cef51248948275a39ed4371f2b4027ef7731ec217eafa0d5c11566ad6223",
+      "created_at": "2026-12-14T11:48:25.627Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -14895,8 +14895,8 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-learnings-technical-construction-intelligence-siderolabs-talos-.md",
       "repository": "siderolabs-talos-learnings",
-      "content_hash": "ae66b027a218dcc1b888a57a37b326a399cccd52523ee8381fb3b101a6789c8b",
-      "created_at": "2026-12-11T16:48:44.531Z"
+      "content_hash": "399b745efb17808fad18b93ea04933b04d2f720c93686fcb97ef4a998dc65f09",
+      "created_at": "2026-12-14T11:48:36.507Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants",
@@ -19046,8 +19046,8 @@
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "repository": "apache/arrow",
-      "content_hash": "3c736d04a5d1c54f06c5bfaa39f5e96d13265466e7e9fd214d7353820a8768a1",
-      "created_at": "2026-12-10T08:21:26.670Z"
+      "content_hash": "7d195c64dd2b67b180e8b8b060bbb9b5c51b001e82f16fd24990f81057657917",
+      "created_at": "2026-12-14T11:48:18.037Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants",
@@ -19064,8 +19064,8 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-learnings-content-information-intelligence-apache-arrow-learnings-c.md",
       "repository": "apache-arrow-learnings",
-      "content_hash": "f63bafab56ca6b842d6bcc656931f46a7fcf98c7b6b6b4885861400b7153c846",
-      "created_at": "2026-12-10T08:21:55.878Z"
+      "content_hash": "2ea00b486843c9f2f9f6b4454eb396345726ee1dc58e592e8675b06013891538",
+      "created_at": "2026-12-14T11:48:34.554Z"
     },
     "DOM-D-A21D48E1": {
       "record_id": "DOM-D-A21D48E1",
@@ -20709,8 +20709,8 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-1B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-1b-research-knowledge-intelligence-openbmb-minicpm-v-4-.md",
       "repository": "openbmb/MiniCPM-V-4.7-1B",
-      "content_hash": "4d710edb1d727c40fd976d60e906ec5eb7d108881d9679847fe8b9407cc9836e",
-      "created_at": "2026-12-12T15:45:22.270Z"
+      "content_hash": "e8b1aa4947a24422aa54db055592991256c557bdd87b701bb6cf1ae4e4275ade",
+      "created_at": "2026-12-14T11:48:15.214Z"
     },
     "domain_intelligence-architecture-intelligence-cachix-devenv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-cachix-devenv-core-invariants",
@@ -20787,8 +20787,8 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-1b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-1b-learnings-research-knowledge-intelligence-hf-openbmb.md",
       "repository": "hf-openbmb-minicpm-v-4.7-1b-learnings",
-      "content_hash": "41bed40b2343faa374cb7829a9c5ee69346977322eedc51c3a9b6bd412655ed2",
-      "created_at": "2026-12-12T15:45:35.292Z"
+      "content_hash": "c6ef6acfa53658f2ae7df0bc5dbdbb0c5d157bcd96e2e27f559e67fe4b5ba44e",
+      "created_at": "2026-12-14T11:48:35.437Z"
     },
     "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva",

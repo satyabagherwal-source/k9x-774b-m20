@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T11:33:07.995Z",
+  "last_updated": "2026-12-14T11:48:29.625Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2141,14 +2141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
-      "content_hash": "a0e12335fa0a0e28ce68e6e123bea34780ed30bb1b638ad8c2a48ace4eae9a10",
-      "verified_at": "2026-12-12T15:45:21.941Z",
+      "content_hash": "90d58579ad3b18e46b188777dad3165a33c2bc8959c81f6da61f26cf1b2d9222",
+      "verified_at": "2026-12-14T11:48:14.894Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T15:45:21.941Z"
+      "last_updated": "2026-12-14T11:48:14.894Z"
     },
     "ccfos/nightingale": {
       "repository": "ccfos/nightingale",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "0131b613dc0028590e9be064c57fa828cd8fdb831f239e7ac5ba2341d8288466",
-      "verified_at": "2026-12-13T02:52:17.214Z",
+      "content_hash": "86c19720e0fc4d79485fb55fc1add3076459c59acb2215506cb791f9ef5a00f8",
+      "verified_at": "2026-12-14T11:48:28.147Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T02:52:17.214Z"
+      "last_updated": "2026-12-14T11:48:28.147Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -10341,14 +10341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-weaviate-weaviate",
-      "content_hash": "6f9db28731a4024c7c39920434cd243e98588d965cbc6ef5cb331499a5369d3b",
-      "verified_at": "2026-12-12T15:17:32.634Z",
+      "content_hash": "2cde2455428fb9a1a0df99c8252ca99d32650008d3568b2000e9b586d2ba60c2",
+      "verified_at": "2026-12-14T11:48:29.624Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T15:17:32.634Z"
+      "last_updated": "2026-12-14T11:48:29.624Z"
     },
     "topgrade-rs/topgrade": {
       "repository": "topgrade-rs/topgrade",
@@ -11121,14 +11121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-siderolabs-talos",
-      "content_hash": "6ef5c605cba18dc47bf5b5f6d118dc8deb5d39623e695d1ab80711d26d687080",
-      "verified_at": "2026-12-12T15:32:02.302Z",
+      "content_hash": "267a493a5396aa609c4822beb06df344716c099a0d25065b7e199e6432887ec7",
+      "verified_at": "2026-12-14T11:48:24.998Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T15:32:02.302Z"
+      "last_updated": "2026-12-14T11:48:24.998Z"
     },
     "zilliztech/claude-context": {
       "repository": "zilliztech/claude-context",
@@ -11436,14 +11436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-arrow",
-      "content_hash": "238ddfdb76b76c1c8ea3ee43a3ba81c4bf036d9bf8e3d24bf7b7477e0814aeb1",
-      "verified_at": "2026-12-12T16:42:29.503Z",
+      "content_hash": "11eb4d80846c974da1761b13564cbb125a2cd8f4b74caf3977d05df049d6b23d",
+      "verified_at": "2026-12-14T11:48:17.418Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T16:42:29.503Z"
+      "last_updated": "2026-12-14T11:48:17.418Z"
     },
     "CrossPaste/crosspaste-desktop": {
       "repository": "CrossPaste/crosspaste-desktop",
