@@ -18779,3 +18779,5 @@
 | `CYCLE-20261214-C5EJ` | `2026-12-14T02:49:20.731Z` | `intfloat/multilingual-e5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md` | Yes (`72249210...`) |
 | `CYCLE-20261214-QLQN` | `2026-12-14T03:00:35.087Z` | `argmaxinc/whisperkit-coreml` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md` | Yes (`133b646e...`) |
 | `CYCLE-20261214-QZH7` | `2026-12-14T03:00:52.891Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13911` | Yes (`886f87e2...`) |
+| `CYCLE-20261214-575E` | `2026-12-14T03:11:56.018Z` | `Qwen/Qwen3-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-8b-learnings.md` | Yes (`69c8d981...`) |
+| `CYCLE-20261214-5F7O` | `2026-12-14T03:12:06.468Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13912` | Yes (`8e2c3c0f...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T03:00:52.906Z",
+  "last_updated": "2026-12-14T03:12:06.482Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1610,14 +1610,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
-      "content_hash": "df0cdb75a1d233fc23d19bb75f6777dc7b7c955953e18e023fe380f5ab85f97e",
-      "verified_at": "2026-12-12T07:18:12.735Z",
+      "content_hash": "69c8d981f651cf44215f37d0c580db739afbbc61b81f91f6d9744b536bb735f3",
+      "verified_at": "2026-12-14T03:11:56.032Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T07:18:12.735Z"
+      "last_updated": "2026-12-14T03:11:56.032Z"
     },
     "google/vit-base-patch16-224": {
       "repository": "google/vit-base-patch16-224",
@@ -8991,14 +8991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-workflows",
-      "content_hash": "ff1ebdac62eeb8408394a46d79bd9d12c06972299bcee0f23fe9c4e17f21c45f",
-      "verified_at": "2026-12-12T07:06:54.148Z",
+      "content_hash": "8e2c3c0f92422c541c490c5c143899dc0876c431a176c86b6996979b3302e05d",
+      "verified_at": "2026-12-14T03:12:06.482Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T07:06:54.148Z"
+      "last_updated": "2026-12-14T03:12:06.482Z"
     },
     "postgresml/postgresml": {
       "repository": "postgresml/postgresml",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T03:01:00.707Z",
+  "last_updated": "2026-12-14T03:12:15.554Z",
   "total_verified_learnings": 9311,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35284,
+  "total_items": 35287,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212405,8 +212405,8 @@
       "slug": "argoproj-argo-workflows",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-workflows",
-      "source_version": "ecb5fb96",
-      "content_hash": "ff1ebdac62eeb8408394a46d79bd9d12c06972299bcee0f23fe9c4e17f21c45f",
+      "source_version": "84d49448",
+      "content_hash": "8e2c3c0f92422c541c490c5c143899dc0876c431a176c86b6996979b3302e05d",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "promoted_rules": [
@@ -212524,6 +212524,11 @@
           "number": 13624,
           "title": "update module golang.org/x/net to v0.64.0 [security] (main)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13912,
+          "title": "add Simafri to USERS.md",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212531,7 +212536,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T07:06:53.781Z",
+      "verified_at": "2026-12-14T03:12:06.149Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212585,10 +212590,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-workflows-verification-protocol-empirical-defect-shield-for-argopr.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-workflows",
       "repository": "argoproj/argo-workflows",
-      "source_version": "ecb5fb96",
-      "content_hash": "7b68ed50ce113c131757142494265d0cf4ec7168a4860fdfab6a065338439056",
+      "source_version": "84d49448",
+      "content_hash": "976024114550985931e9c7ab41d27120c77c5c54154466169bc3e4356eef54ea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T07:06:55.061Z"
+      "persisted_at": "2026-12-14T03:12:07.381Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants",
@@ -212634,9 +212639,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for argoproj-argo-workflows-learnings",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "f6af0dce955853b69e0363c521d6e8074d3b6309fdb713c975c85fd2e6addf96",
+      "content_hash": "ddff9b77acfa82524bea0cca064b6f07538f2b5498dbf9ae6babc712f5a493ef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T07:07:11.320Z"
+      "persisted_at": "2026-12-14T03:12:13.606Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
@@ -238557,7 +238562,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-8B",
       "source_version": "hf-qwen-qwen3-8b",
-      "content_hash": "df0cdb75a1d233fc23d19bb75f6777dc7b7c955953e18e023fe380f5ab85f97e",
+      "content_hash": "69c8d981f651cf44215f37d0c580db739afbbc61b81f91f6d9744b536bb735f3",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-8b-learnings.md",
       "promoted_rules": [],
@@ -238566,7 +238571,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T07:18:12.398Z",
+      "verified_at": "2026-12-14T03:11:55.712Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238583,9 +238588,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-8B Core Invariants",
       "repository": "Qwen/Qwen3-8B",
       "source_version": "hf-qwen-qwen3-8b",
-      "content_hash": "e192890780d5d01eb4fe91b9626c70509dd216a7bdad5925d8baf65e9c2f4baa",
+      "content_hash": "440406a13e437881ee6c774a52b63b61ee843bb4d3edba6dcdd5e84184a4bba6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T07:18:13.054Z"
+      "persisted_at": "2026-12-14T03:11:56.334Z"
     },
     "learn-github-dosco-graphjin": {
       "learning_id": "learn-github-dosco-graphjin",
@@ -238688,9 +238693,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-8b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "fc1dfac4defc8e1a9625a88e8e1d6d8f274635a6e4998f4eabd5806e3a288eaa",
+      "content_hash": "0fa7c96274d4f5af51ff022c2ecbb032fdb2a7f9920005d13c108724315f3ced",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T07:18:26.723Z"
+      "persisted_at": "2026-12-14T03:12:10.640Z"
     },
     "candidate_directive-introspection-expose-columns-of-postgres-functions-returning-table-rows": {
       "item_id": "candidate_directive-introspection-expose-columns-of-postgres-functions-returning-table-rows",
@@ -247269,9 +247274,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "30f77352603961361d83e4ae3340d4ad14877f1386b12db9950b78b1a0333a81",
+      "content_hash": "be3250b4cac050a2e677b948681c751870e8dd3b4ab024169201617670e43ffc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T00:36:28.512Z"
+      "persisted_at": "2026-12-14T03:12:15.554Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -345388,10 +345393,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "repository": "argoproj/argo-workflows",
-      "source_version": "ecb5fb96",
-      "content_hash": "4e8e3f0886dd8c80341100d6b32b65b0420ff4c75397cdbf0b578a0a10f1fcdd",
+      "source_version": "84d49448",
+      "content_hash": "b076be146a7ffcadf941903238f902829ea2a6f6714f5e456a6b3752d800e66f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T07:06:54.775Z"
+      "persisted_at": "2026-12-14T03:12:07.115Z"
     },
     "candidate_directive-resource-ignore-unspecified-container-timestamps": {
       "item_id": "candidate_directive-resource-ignore-unspecified-container-timestamps",
@@ -345413,9 +345418,9 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab1237a2602f1d03164830d1f8a3c46d9a1d1ac30fce6e2a37e9bbd806a3fc20",
+      "content_hash": "108e23bb7cf50298a5535e92023101b00a26220e87255a1ad12126b44811dfa3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T07:07:11.024Z"
+      "persisted_at": "2026-12-14T03:12:13.364Z"
     },
     "rule-10064": {
       "learning_id": "rule-10064",
@@ -493094,6 +493099,44 @@
       "content_hash": "eb998950776e39339ba66655909a64d168773dc42b3c15f9f9b1e841e4fbdfff",
       "domain_letter": "H",
       "persisted_at": "2026-12-14T03:00:58.641Z"
+    },
+    "rule-13912": {
+      "learning_id": "rule-13912",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13912,
+      "title": "add Simafri to USERS.md",
+      "source_url": "https://github.com/argoproj/argo-workflows",
+      "source_version": "84d49448",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T03:12:06.149Z"
+    },
+    "candidate_directive-add-simafri-to-users-md": {
+      "item_id": "candidate_directive-add-simafri-to-users-md",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5FGT-add-simafri-to-users-md.md",
+      "title": "add Simafri to USERS.md",
+      "repository": "argoproj/argo-workflows",
+      "source_version": "84d49448",
+      "content_hash": "5d60295eae232c92edb519dcdc89a246560cfe2d0c43ef6428b496f3ecf6b6e4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T03:12:06.798Z"
+    },
+    "candidate_directive-docs-add-simafri-to-users-md": {
+      "item_id": "candidate_directive-docs-add-simafri-to-users-md",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5KBL-docs-add-simafri-to-users-md.md",
+      "title": "docs: add Simafri to USERS.md",
+      "repository": "argoproj-argo-workflows-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cb45c8e4656ff9187b48939a72bbe371759cea67e0f631191a8ffde1e2d54fa3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T03:12:13.089Z"
     }
   },
   "ai-builder-brain": {

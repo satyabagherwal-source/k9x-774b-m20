@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T03:01:00.425Z",
+  "last_updated": "2026-12-14T03:12:15.554Z",
   "total_records": 4029,
   "domains": {
     "A": {
@@ -17567,8 +17567,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8b-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants.md",
       "repository": "Qwen/Qwen3-8B",
-      "content_hash": "e192890780d5d01eb4fe91b9626c70509dd216a7bdad5925d8baf65e9c2f4baa",
-      "created_at": "2026-12-12T07:18:13.054Z"
+      "content_hash": "440406a13e437881ee6c774a52b63b61ee843bb4d3edba6dcdd5e84184a4bba6",
+      "created_at": "2026-12-14T03:11:56.334Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-core-invariants",
@@ -17627,8 +17627,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-8b-lear.md",
       "repository": "hf-qwen-qwen3-8b-learnings",
-      "content_hash": "fc1dfac4defc8e1a9625a88e8e1d6d8f274635a6e4998f4eabd5806e3a288eaa",
-      "created_at": "2026-12-12T07:18:26.723Z"
+      "content_hash": "0fa7c96274d4f5af51ff022c2ecbb032fdb2a7f9920005d13c108724315f3ced",
+      "created_at": "2026-12-14T03:12:10.640Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-learnings-core-invariants",
@@ -19679,8 +19679,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "30f77352603961361d83e4ae3340d4ad14877f1386b12db9950b78b1a0333a81",
-      "created_at": "2026-12-14T00:36:28.512Z"
+      "content_hash": "be3250b4cac050a2e677b948681c751870e8dd3b4ab024169201617670e43ffc",
+      "created_at": "2026-12-14T03:12:15.554Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -42372,8 +42372,8 @@
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "repository": "argoproj/argo-workflows",
-      "content_hash": "4e8e3f0886dd8c80341100d6b32b65b0420ff4c75397cdbf0b578a0a10f1fcdd",
-      "created_at": "2026-12-12T07:06:54.775Z"
+      "content_hash": "b076be146a7ffcadf941903238f902829ea2a6f6714f5e456a6b3752d800e66f",
+      "created_at": "2026-12-14T03:12:07.115Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants",
@@ -42381,8 +42381,8 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-learnings-architecture-intelligence-argoproj-argo-workfl.md",
       "repository": "argoproj-argo-workflows-learnings",
-      "content_hash": "ab1237a2602f1d03164830d1f8a3c46d9a1d1ac30fce6e2a37e9bbd806a3fc20",
-      "created_at": "2026-12-12T07:07:11.024Z"
+      "content_hash": "108e23bb7cf50298a5535e92023101b00a26220e87255a1ad12126b44811dfa3",
+      "created_at": "2026-12-14T03:12:13.364Z"
     },
     "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants",

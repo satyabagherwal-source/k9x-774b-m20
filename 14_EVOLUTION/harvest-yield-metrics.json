@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T03:00:52.902Z",
-  "total_cycles_completed": 17700,
-  "total_learnings_persisted": 17700,
-  "total_rules_promoted": 15059,
+  "last_updated": "2026-12-14T03:12:06.479Z",
+  "total_cycles_completed": 17702,
+  "total_learnings_persisted": 17702,
+  "total_rules_promoted": 15060,
   "history": [
-    {
-      "timestamp": "2026-12-13T02:52:17.211Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T03:04:05.182Z",
-      "repository": "zeronsh/zeron",
-      "learningId": "learn-github-zeronsh-zeron",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T03:29:13.611Z",
       "repository": "ratatui/ratatui",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-14T03:00:52.902Z",
       "repository": "ytsaurus/ytsaurus",
       "learningId": "learn-github-ytsaurus-ytsaurus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T03:11:56.029Z",
+      "repository": "Qwen/Qwen3-8B",
+      "learningId": "learn-huggingface-qwen-qwen3-8b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T03:12:06.479Z",
+      "repository": "argoproj/argo-workflows",
+      "learningId": "learn-github-argoproj-argo-workflows",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

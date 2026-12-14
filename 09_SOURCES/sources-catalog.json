@@ -1225,8 +1225,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-8B",
     "sourceVersion": "hf-qwen-qwen3-8b",
     "license": "Open-Source",
-    "contentHash": "df0cdb75a1d233fc23d19bb75f6777dc7b7c955953e18e023fe380f5ab85f97e",
-    "lastHarvestedAt": "2026-12-12T07:18:12.727Z",
+    "contentHash": "69c8d981f651cf44215f37d0c580db739afbbc61b81f91f6d9744b536bb735f3",
+    "lastHarvestedAt": "2026-12-14T03:11:56.023Z",
     "learningId": "learn-huggingface-qwen-qwen3-8b"
   },
   "hf-google-vit-base-patch16-224": {
@@ -5913,10 +5913,10 @@
     "repository": "argoproj/argo-workflows",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-workflows",
-    "sourceVersion": "ecb5fb96",
+    "sourceVersion": "84d49448",
     "license": "Apache-2.0",
-    "contentHash": "ff1ebdac62eeb8408394a46d79bd9d12c06972299bcee0f23fe9c4e17f21c45f",
-    "lastHarvestedAt": "2026-12-12T07:06:54.139Z",
+    "contentHash": "8e2c3c0f92422c541c490c5c143899dc0876c431a176c86b6996979b3302e05d",
+    "lastHarvestedAt": "2026-12-14T03:12:06.473Z",
     "learningId": "learn-github-argoproj-argo-workflows"
   },
   "postgresml-postgresml": {

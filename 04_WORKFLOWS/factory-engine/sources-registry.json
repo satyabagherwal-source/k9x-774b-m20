@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T03:00:56.529Z",
-    "lastVerified": "2026-12-14T03:00:56.529Z",
+    "lastChecked": "2026-12-14T03:12:10.117Z",
+    "lastVerified": "2026-12-14T03:12:10.117Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -241,8 +241,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T02:26:07.096Z",
-    "lastVerified": "2026-12-14T02:26:07.096Z",
+    "lastChecked": "2026-12-14T03:12:07.599Z",
+    "lastVerified": "2026-12-14T03:12:07.599Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -553,9 +553,9 @@
   "defguard-defguard": {
     "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-12-13T21:35:23.735Z",
+    "lastChecked": "2026-12-14T03:12:02.476Z",
     "revisionIdentifier": "243ccbcf",
-    "lastVerified": "2026-12-13T21:35:23.735Z"
+    "lastVerified": "2026-12-14T03:12:02.476Z"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -5181,5 +5181,60 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "dalance-procs": {
+    "name": "procs",
+    "officialUrl": "https://github.com/dalance/procs",
+    "lastChecked": "2026-12-14T03:11:52.270Z",
+    "revisionIdentifier": "31039376",
+    "lastVerified": "2026-12-14T03:11:52.270Z"
+  },
+  "hf-qwen-qwen3-8b": {
+    "name": "Qwen/Qwen3-8B",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen3-8B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T03:11:55.093Z",
+    "lastVerified": "2026-12-14T03:11:55.093Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen3-8b",
+    "contentHash": "69c8d981f651cf44215f37d0c580db739afbbc61b81f91f6d9744b536bb735f3",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "insertkoinio-koin": {
+    "name": "koin",
+    "officialUrl": "https://github.com/InsertKoinIO/koin",
+    "lastChecked": "2026-12-14T03:11:57.409Z",
+    "revisionIdentifier": "3f7ae497",
+    "lastVerified": "2026-12-14T03:11:57.409Z"
+  },
+  "argoproj-argo-workflows": {
+    "name": "argoproj/argo-workflows",
+    "officialUrl": "https://github.com/argoproj/argo-workflows",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-14T03:12:04.914Z",
+    "lastVerified": "2026-12-14T03:12:04.914Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-argoproj-argo-workflows",
+    "contentHash": "8e2c3c0f92422c541c490c5c143899dc0876c431a176c86b6996979b3302e05d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "apache-incubator-pegasus": {
+    "name": "incubator-pegasus",
+    "officialUrl": "https://github.com/apache/incubator-pegasus",
+    "lastChecked": "2026-12-14T03:12:04.763Z",
+    "revisionIdentifier": "44b3dafe",
+    "lastVerified": "2026-12-14T03:12:04.763Z"
   }
 }
