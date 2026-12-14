@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-14T01:49:29.308Z",
+    "lastChecked": "2026-12-14T02:37:58.377Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-14T01:49:29.308Z"
+    "lastVerified": "2026-12-14T02:37:58.377Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T02:26:07.102Z",
-    "lastVerified": "2026-12-14T02:26:07.102Z",
+    "lastChecked": "2026-12-14T02:37:58.384Z",
+    "lastVerified": "2026-12-14T02:37:58.384Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -356,9 +356,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-13T20:56:14.286Z",
+    "lastChecked": "2026-12-14T02:37:53.388Z",
     "revisionIdentifier": "8574a8a0",
-    "lastVerified": "2026-12-13T20:56:14.286Z"
+    "lastVerified": "2026-12-14T02:37:53.388Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -5035,5 +5035,50 @@
     "lastChecked": "2026-12-14T02:26:04.578Z",
     "revisionIdentifier": "2046b05e",
     "lastVerified": "2026-12-14T02:26:04.578Z"
+  },
+  "graphprotocol-graph-node": {
+    "name": "graph-node",
+    "officialUrl": "https://github.com/graphprotocol/graph-node",
+    "lastChecked": "2026-12-14T02:37:43.411Z",
+    "revisionIdentifier": "b87b4c0c",
+    "lastVerified": "2026-12-14T02:37:43.411Z"
+  },
+  "hf-google-gemma-4-26b-a4b-it": {
+    "name": "google/gemma-4-26B-A4B-it",
+    "officialUrl": "https://huggingface.co/google/gemma-4-26B-A4B-it",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T02:37:46.218Z",
+    "lastVerified": "2026-12-14T02:37:46.218Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it",
+    "contentHash": "948f7afe784eb357bda2a49de5e9f406de9aeb09044300decc2fbc4f2a31eae3",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hungps-flutter_pokedex": {
+    "name": "flutter_pokedex",
+    "officialUrl": "https://github.com/hungps/flutter_pokedex",
+    "lastChecked": "2026-12-14T02:37:48.502Z",
+    "revisionIdentifier": "7e2b6d49",
+    "lastVerified": "2026-12-14T02:37:48.502Z"
+  },
+  "cycloidio-terracognita": {
+    "name": "terracognita",
+    "officialUrl": "https://github.com/cycloidio/terracognita",
+    "lastChecked": "2026-12-14T02:37:50.860Z",
+    "revisionIdentifier": "802bd4b5",
+    "lastVerified": "2026-12-14T02:37:50.860Z"
+  },
+  "olric-data-olric": {
+    "name": "olric",
+    "officialUrl": "https://github.com/olric-data/olric",
+    "lastChecked": "2026-12-14T02:37:55.899Z",
+    "revisionIdentifier": "f70c1572",
+    "lastVerified": "2026-12-14T02:37:55.899Z"
   }
 }

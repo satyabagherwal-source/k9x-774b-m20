@@ -18775,3 +18775,4 @@
 | `CYCLE-20261214-2WP5` | `2026-12-14T02:14:09.929Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md` | Yes (`20b896f5...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T02:14:51.311Z` | `ydb-platform-ydb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-06669E68` [Domain D] | Yes (`27caa943...`) |
 | `CYCLE-20261214-I14J` | `2026-12-14T02:25:55.507Z` | `nomic-ai/nomic-embed-text-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md` | Yes (`29e0d173...`) |
+| `CYCLE-20261214-XA6Z` | `2026-12-14T02:37:47.099Z` | `google/gemma-4-26B-A4B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md` | Yes (`948f7afe...`) |
