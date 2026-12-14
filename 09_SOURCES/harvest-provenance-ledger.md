@@ -18795,3 +18795,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sentence-transformers-all-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/all-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-14T01:10:45.960Z |
 | `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `496995bc` | Multi-dimensional audit evidence | 2026-12-14T01:10:54.019Z |
 | `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `405b2385` | Multi-dimensional audit evidence | 2026-12-14T01:10:56.172Z |
+| `learn-huggingface-baai-bge-reranker-v2-m3` | `https://huggingface.co/BAAI/bge-reranker-v2-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-14T01:24:32.569Z |
+| `learn-github-octodns-octodns` | `https://github.com/octodns/octodns` | `91e819b7` | Multi-dimensional audit evidence | 2026-12-14T01:24:41.997Z |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T01:11:03.495Z",
+  "last_updated": "2026-12-14T01:24:51.039Z",
   "directives": [
     {
       "id": "CD-001",
@@ -144310,11 +144310,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-ZMVF",
+      "id": "CD-BHLN",
       "directive_title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ZMVF-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-BHLN-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-14",
@@ -144861,6 +144861,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-14",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-BFR6",
+      "directive_title": "Empirical Invariant Guard in 0f9dceabfff3463f95e15e8b02a9319f.md",
+      "source_repo": "octodns-octodns-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BFR6-empirical-invariant-guard-in-0f9dceabfff3463f95e15e8b02a9319f-md.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-2FD3D8",
+      "directive_title": "Empirical Invariant Guard in 0f9dceabfff3463f95e15e8b02a9319f.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "octodns-octodns",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2FD3D8-empirical-invariant-guard-in-0f9dceabfff.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-REV-BF583B",
+      "directive_title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BF583B-deps-pin-vendor-jian-8430e18-for-large-d.md",
+      "staged_date": "2026-12-14"
     }
   ]
 }

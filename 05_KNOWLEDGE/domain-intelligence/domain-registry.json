@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T01:11:03.792Z",
+  "last_updated": "2026-12-14T01:24:51.489Z",
   "total_records": 4028,
   "domains": {
     "A": {
@@ -10761,8 +10761,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "f598e07a18670acc72b4eaeec4de7d4b7ca0d708cbab95276f20ad25aef6facb",
-      "created_at": "2026-12-14T00:47:38.675Z"
+      "content_hash": "a3098f57b67d75887044cc3c25f3655ec5c233b82b7a37e243da542ba6f7ab54",
+      "created_at": "2026-12-14T01:24:51.489Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -34366,8 +34366,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-reranker-v2-m3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-reranker-v2-m3-research-knowledge-intelligence-baai-bge-reranker-v2-.md",
       "repository": "BAAI/bge-reranker-v2-m3",
-      "content_hash": "a6d6631d868911461cf1ef984be99df8e6473ef7720d79d0d68b4e424d709d8f",
-      "created_at": "2026-12-12T05:36:51.549Z"
+      "content_hash": "07bf075cee6ad63be30d2975bf35494113a573d812d0b101cf4cd89911401548",
+      "created_at": "2026-12-14T01:24:33.008Z"
     },
     "domain_intelligence-technical-construction-intelligence-octodns-octodns-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-octodns-octodns-core-invariants",
@@ -34375,8 +34375,8 @@
       "title": "Technical Construction Intelligence: octodns/octodns Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-octodns-octodns-technical-construction-intelligence-octodns-octodns-core-invaria.md",
       "repository": "octodns/octodns",
-      "content_hash": "8780d54c199f0f752f093c85f7b6c33026fd1f4c6f65f42158d048d1c26fd7b6",
-      "created_at": "2026-12-12T05:26:00.866Z"
+      "content_hash": "8c2853f7bf5c06dd908ad31fdc3e9823235d748bfce7cab7db1e1fd4f8c3a439",
+      "created_at": "2026-12-14T01:24:42.851Z"
     },
     "DOM-D-9B951EAF": {
       "record_id": "DOM-D-9B951EAF",
@@ -34426,8 +34426,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-reranker-v2-m3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-reranker-v2-m3-learnings-research-knowledge-intelligence-hf-baai-bge.md",
       "repository": "hf-baai-bge-reranker-v2-m3-learnings",
-      "content_hash": "5073d371e7778c653e94fd754bbb14ec57f520835c0fc5d098b8991da78dc48f",
-      "created_at": "2026-12-12T05:37:12.435Z"
+      "content_hash": "c0a17a2e568b2316faedbaf76868ee5239c1d0359fadef862bf6d786066d3bf5",
+      "created_at": "2026-12-14T01:24:46.916Z"
     },
     "domain_intelligence-architecture-intelligence-nezhahq-nezha-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nezhahq-nezha-core-invariants",
@@ -36880,8 +36880,8 @@
       "title": "Technical Construction Intelligence: octodns-octodns-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-octodns-octodns-learnings-technical-construction-intelligence-octodns-octodns-le.md",
       "repository": "octodns-octodns-learnings",
-      "content_hash": "fe115e2665339693ec6a12eb4541df9419f0423bf60c554dcd163e658be23cb3",
-      "created_at": "2026-12-12T05:26:12.176Z"
+      "content_hash": "1390916a22e7e697fcc9ef78781986028628acf3ad039c67df48995f85e3bd81",
+      "created_at": "2026-12-14T01:24:49.101Z"
     },
     "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-core-invariants",

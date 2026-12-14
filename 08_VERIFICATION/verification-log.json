@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-D0D7",
-    "timestamp": "2026-12-11T22:34:43.867Z",
-    "repository": "BAAI/bge-m3",
-    "learningId": "learn-huggingface-baai-bge-m3",
-    "contentHash": "6e7b63752c44bc9481a129bb158541cee90571dc0678ea1e6145a0a0b9b17ca7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-UVEI",
-    "timestamp": "2026-12-11T22:48:37.242Z",
-    "repository": "Qwen/Qwen3-0.6B",
-    "learningId": "learn-huggingface-qwen-qwen3-0-6b",
-    "contentHash": "e51d633dcfe2fa83954741e416bee65eca9dc5bd2abbeb305c1c6e9e466ae7c8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-V1WP",
     "timestamp": "2026-12-11T22:48:45.673Z",
     "repository": "BuilderIO/builder",
@@ -7490,6 +7460,36 @@
     "repository": "DNSControl/dnscontrol",
     "learningId": "learn-github-dnscontrol-dnscontrol",
     "contentHash": "954837634d87f55387e4ec5d7d2889b47932ecf3032972034f82ee7c3cdb73f3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-B3CI",
+    "timestamp": "2026-12-14T01:24:32.562Z",
+    "repository": "BAAI/bge-reranker-v2-m3",
+    "learningId": "learn-huggingface-baai-bge-reranker-v2-m3",
+    "contentHash": "852d3fa20c34f16551d47c518a88f57ba156fd53851902a2b3fe16ff51134821",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-BAME",
+    "timestamp": "2026-12-14T01:24:41.990Z",
+    "repository": "octodns/octodns",
+    "learningId": "learn-github-octodns-octodns",
+    "contentHash": "815816dcd990f1cb63cd0ef391754a94f3a34c749de8c8c19cdf8432e3034ab0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

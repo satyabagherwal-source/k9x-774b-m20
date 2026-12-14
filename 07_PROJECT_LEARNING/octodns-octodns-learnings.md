@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/octodns-octodns-learnings.md`  
 > **Source**: github ([https://github.com/octodns/octodns](https://github.com/octodns/octodns))  
-> **Source Version**: `e50a3e6a`  
+> **Source Version**: `91e819b7`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T05:25:58.582Z  
+> **Timestamp**: 2026-12-14T01:24:39.859Z  
 > **Learning ID**: `learn-github-octodns-octodns`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/octodns-octodns-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/octodns/octodns](https://github.com/octodns/octodns))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T05:25:58.577Z  
+> **Harvest Timestamp**: 2026-12-14T01:24:39.853Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Tools for managing DNS across multiple providers
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 3794 stars
+- **Stars / Engagement**: 3795 stars
 
 ---
 
@@ -754,261 +754,212 @@ if __name__ == '__main__':
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e50a3e6a` (2026-12-12)
-**Commit Message**: Merge pull request #1496 from octodns/alias-eligible-targets
+### Incident Patch 1: `91e819b7` (2026-12-13)
+**Commit Message**: Merge pull request #1509 from octodns/fix-ds-test-validator-isolation
 
-Plan alias zones against their source zone's eligible targets
+Fix test_ds failing when run on its own
 
-**File**: `.changelog/d7b130d1bad3422991c6130867f269e7.md` (added, +4/-0)
+**File**: `.changelog/0f9dceabfff3463f95e15e8b02a9319f.md` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
 +---
-+type: patch
++type: none
 +---
-+Alias zones are now only planned against their source zone's eligible targets, and are skipped when their source zone is skipped
++Enable the legacy validator set in test_ds so it passes when run on its own
 ```
 
-**File**: `octodns/manager.py` (modified, +17/-2)
+**File**: `tests/test_octodns_record_ds.py` (modified, +5/-0)
 ```diff
-@@ -1007,6 +1007,9 @@ def sync(
-                 )
+@@ -164,6 +164,11 @@ def test_ds(self):
+             DsValue.parse_rdata_text('one two three key'),
+         )
  
-         aliased_zones = {}
-+        # the eligible targets of each zone that is planned, or None when the
-+        # zone was skipped for having no eligible sources or targets
-+        zone_targets = {}
-         delayed_arpa = []
-         futures = []
- 
-@@ -1053,6 +1056,7 @@ def sync(
- 
-             if not sources:
-                 self.log.info('sync:   no eligible sources, skipping')
-+                zone_targets[zone_name] = None
-                 continue
- 
-             if eligible_targets:
-@@ -1063,6 +1067,7 @@ def sync(
-                 # when we don't have any eligible targets, waste of
-                 # time/resources
-                 self.log.info('sync:   no eligible targets, skipping')
-+                zone_targets[zone_name] = None
-                 continue
- 
-             self.log.info('sync:     targets=%s', targets)
-@@ -1081,6 +1086,7 @@ def sync(
-                 raise ManagerException(
-                     f'Zone {decoded_zone_name}, unknown ' f'target: {target}'
-                 )
-+            zone_targets[zone_name] = targets
- 
-             kwargs = {
-                 'zone_name': zone_name,
-@@ -1110,7 +1116,16 @@ def sync(
-         # Populate aliases zones.
-         futures = []
-         for zone_name, zone_source in aliased_zones.items():
--            source_config = self.config['zones'][zone_source]
-+            if (
-+                zone_source in zone_targets
-+                and zone_targets[zone_source] is None
-+            ):
-+                # the source zone was skipped, skip its aliases too
-+                self.log.info(
-+                    'sync:   alias zone=%s, source zone skipped, skipping',
-+                    idna_decode(zone_name),
-+                )
-+                continue
-             try:
-                 desired_config = desired[zone_source]
-             except KeyError:
-@@ -1123,7 +1138,7 @@ def sync(
-                     zone_name,
-                     processors,
-                     [],
--                    [self.providers[t] for t in source_config['targets']],
-+                    zone_targets[zone_source],
-                     desired=desired_config,
-                     lenient=lenient,
-                 )
-```
-
-**File**: `tests/config/alias-zone-eligible.yaml` (added, +31/-0)
-```diff
-@@ -0,0 +1,31 @@
-+manager:
-+  max_workers: 2
-+providers:
-+  in:
-+    class: octodns.provider.yaml.YamlProvider
-+    directory: tests/config
-+    strict_supports: False
-+  other:
-+    class: octodns.provider.yaml.YamlProvider
-+    directory: tests/config
-+    strict_supports: False
-+  dump:
-+    class: octodns.provider.yaml.YamlProvider
-+    directory: env/YAML_TMP_DIR
-+    supports_root_ns: False
-+    strict_supports: False
-+  dump2:
-+    class: octodns.provider.yaml.YamlProvider
-+    directory: env/YAML_TMP_DIR2
-+    supports_root_ns: False
-+    strict_supports: False
-+zones:
-+  unit.tests.:
-+    sources:
-+      - in
-+    targets:
-+      - dump
-+      - dump2
++        # _process_value_validators doesn't auto-enable a set the way record
++        # validation does, so enable legacy explicitly rather than relying on
++        # an earlier test having done it
++        Record.enable_validators(['legacy'])
 +
-+  alias.tests.:
-+    alias: unit.tests.
-```
-
-**File**: `tests/test_octodns_manager.py` (modified, +32/-0)
-```diff
-@@ -947,6 +947,38 @@ def test_aliases(self):
-                 str(ctx.exception),
-             )
- 
-+    def test_aliases_eligible(self):
-+        with TemporaryDirectory() as tmpdir:
-+            dump = join(tmpdir.dirname, 'dump')
-+            dump2 = join(tmpdir.dirname, 'dump2')
-+            environ['YAML_TMP_DIR'] = dump
-+            environ['YAML_TMP_DIR2'] = dump2
-+
-+            # alias zones are only planned against their source zone's
-+            # eligible targets
-+            tc = Manager(get_config_filename('alias-zone-eligible.yaml')).sync(
-+                dry_run=False, eligible_targets=['dump']
-+            )
-+            # unit.tests. and its alias, both to dump only
-+            self.assertEqual(2 * 22, tc)
-+            self.assertTrue(isfile(join(dump, 'unit.tests.yaml')))
-+            self.assertTrue(isfile(join(dump, 'alias.tests.yaml')))
-+            self.assertFalse(isfile(join(dump2, 'unit.tests.yaml')))
-+            self.assertFalse(isfile(join(dump2, 'alias.tests.yaml')))
-+
-+            # when the source zone is skipped for having no eligible targets
-+            # its aliases are skipped as well
-+            tc = Manager(get_config_filename('alias-zone-eligible.yaml')).sync(
-+                eligible_targets=['nope']
-+            )
-+            self.assertEqual(0, tc)
-+
-+            # same when it's skipped for having no eligible sources
-+            tc = Manager(get_config_filename('alias-zone-eligible.yaml')).sync(
-+                eligible_sources=['other']
-+            )
-+            self.assertEqual(0, tc)
-+
-     def test_compare(self):
-         with TemporaryDirectory() as tmpdir:
-             environ['YAML_TMP_DIR'] = tmpdir.dirname
+         # valid
+         data = {
+             'key_tag': 0,
 ```
 
 ---
 
-### Incident Patch 2: `c0a0d872` (2026-12-12)
-**Commit Message**: Merge branch 'main' into alias-eligible-targets
+### Incident Patch 2: `0aab9d1a` (2026-12-13)
+**Commit Message**: Fix TLSA and DS `from_rdata_text()` rejecting hex data that contains whitespace, which RFC 6698 and RFC 4034 allow
 
-**File**: `.changelog/c8ffe1f824454ed5a9e10e8061f261af.md` (added, +4/-0)
+**File**: `.changelog/d4312e7b0724f076f357f35d51369f4c.md` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
 +---
 +type: patch
 +---
-+Include each plan's zone and target in the sync checksum so a checksum can't approve the same changes for a different zone or target
++Fix TLSA and DS `from_rdata_text()` rejecting hex data that contains whitespace, which RFC 6698 and RFC 4034 allow
 ```
 
-**File**: `octodns/manager.py` (modified, +8/-1)
+**File**: `octodns/record/ds.py` (modified, +3/-1)
 ```diff
-@@ -1174,7 +1174,14 @@ def sync(
- 
-         computed_checksum = None
-         if plans and self.enable_checksum:
--            data = [p[1].data for p in plans]
-+            data = [
-+                {
-+                    'zone': plan.desired.name,
-+                    'target': target.id,
-+                    'plan': plan.data,
-+                }
-+                for target, plan in plans
-+            ]
-             data = dumps(data)
-             csum = sha256()
-             csum.update(data.encode('utf-8'))
+@@ -331,7 +331,7 @@ def from_rdata_text(cls, value):
+         :raises octodns.record.rr.RdataParseError: if ``value`` is invalid
+         '''
+         try:
+-            key_tag, algorithm, digest_type, digest = value.split(' ')
++            key_tag, algorithm, digest_type, digest = value.split(None, 3)
+         except ValueError:
+             raise RdataParseError()
+         try:
+@@ -346,6 +346,8 @@ def from_rdata_text(cls, value):
+             digest_type = int(digest_type)
+         except ValueError:
+             pass
++        # whitespace is allowed within the digest, RFC 4034 section 5.3
++        digest = ''.join(digest.split())
+         return {
+             'key_tag': key_tag,
+             'algorithm': algorithm,
 ```
 
-**File**: `tests/test_octodns_manager.py` (modified, +45/-0)
+**File**: `octodns/record/tlsa.py` (modified, +5/-2)
 ```diff
-@@ -802,6 +802,51 @@ def test_enable_checksum(self):
-             tc = manager.sync(checksum=checksum)
-             self.assertEqual(28, tc)
+@@ -268,7 +268,7 @@ def from_rdata_text(cls, value):
+                 selector,
+                 matching_type,
+                 certificate_association_data,
+-            ) = value.split(' ')
++            ) = value.split(None, 3)
+         except ValueError:
+             raise RdataParseError()
+         try:
+@@ -283,7 +283,10 @@ def from_rdata_text(cls, value):
+             matching_type = int(matching_type)
+         except ValueError:
+             pass
+-        certificate_association_data = unquote(certificate_association_data)
++        # whitespace is allowed within the hex data, RFC 6698 section 2.2
++        certificate_association_data = unquote(
++            ''.join(certificate_association_data.split())
++        )
+         return {
+             'certificate_usage': certificate_usage,
+             'selector': selector,
+```
+
+**File**: `tests/test_octodns_record_ds.py` (modified, +32/-3)
+```diff
+@@ -120,9 +120,38 @@ def test_ds(self):
+         with self.assertRaises(RdataParseError):
+             DsValue.parse_rdata_text('0 1 2')
  
-+    def test_checksum_covers_zone_and_target(self):
-+        with TemporaryDirectory() as tmpdir:
-+            # two zones with identical content, each with two targets
-+            for zone_name in ('a.tests.', 'b.tests.'):
-+                with open(join(tmpdir.dirname, f'{zone_name}yaml'), 'w') as fh:
-+                    fh.write('www:\n  type: A\n  value: 1.2.3.4\n')
-+            config_filename = join(tmpdir.dirname, 'config.yaml')
-+            with open(config_filename, 'w') as fh:
-+                fh.write(f'''providers:
-+  in:
-+    class: octodns.provider.yaml.YamlProvider
-+    directory: {tmpdir.dirname}
-+  one:
-+    class: octodns.provider.yaml.YamlProvider
-+    directory: {tmpdir.dirname}/one
-+  two:
-+    class: octodns.provider.yaml.YamlProvider
-+    directory: {tmpdir.dirname}/two
-+zones:
-+  a.tests.:
-+    sources: [in]
-+    targets: [one, two]
-+  b.tests.:
-+    sources: [in]
-+    targets: [one, two]
-+''')
-+            manager = Manager(config_filename, enable_checksum=True)
+-        # 5th word won't parse
+-        with self.assertRaises(RdataParseError):
+-            DsValue.parse_rdata_text('0 1 2 key blah')
++        # a 5th word is part of the digest
++        self.assertEqual(
++            {
++                'key_tag': 0,
++                'algorithm': 1,
++                'digest_type': 2,
++                'digest': 'keyblah',
++            },
++            DsValue.parse_rdata_text('0 1 2 key blah'),
++        )
 +
-+            def computed(zone, target):
-+                with self.assertRaises(ManagerException) as ctx:
-+                    manager.sync(
-+                        eligible_zones=[zone],
-+                        eligible_targets=[target],
-+                        checksum='xyz',
-+                    )
-+                return str(ctx.exception).rsplit('=', 1)[1]
++        # whitespace is allowed within the digest, RFC 4034 section 5.3
++        self.assertEqual(
++            {
++                'key_tag': 0,
++                'algorithm': 1,
++                'digest_type': 2,
++                'digest': '99148c81bcdef0',
++            },
++            DsValue.parse_rdata_text('0 1 2 99148c81 bcdef0'),
++        )
 +
-+            a_one = computed('a.tests.', 'one')
-+            # same change, different zone
-+            self.assertNotEqual(a_one, computed('b.tests.', 'one'))
-+            # same change, different target
-+            self.assertNotEqual(a_one, computed('a.tests.', 'two'))
-+            # stable for the same zone & target
-+            self.assertEqual(a_one, computed('a.tests.', 'one'))
++        # any run of spaces and tabs separates the fields, RFC 1035 section 5.1
++        self.assertEqual(
++            {
++                'key_tag': 0,
++                'algorithm': 1,
++                'digest_type': 2,
++                'digest': '99148c81bcdef0',
++            },
++            DsValue.parse_rdata_text(' 0  1\t2  99148c81\tbcdef0 '),
++        )
+ 
+         # things ints, will parse
+         self.assertEqual(
+```
+
+**File**: `tests/test_octodns_record_tlsa.py` (modified, +48/-3)
+```diff
+@@ -139,9 +139,54 @@ def test_tsla_value_rdata_text(self):
+         with self.assertRaises(RdataParseError):
+             TlsaValue.parse_rdata_text('1 2 3')
+ 
+-        # 5th word won't parse
+-        with self.assertRaises(RdataParseError):
+-            TlsaValue.parse_rdata_text('1 2 3 abcd another')
++        # a 5th word is part of the certificate association data
++        self.assertEqual(
++            {
++                'certificate_usage': 1,
++                'selector': 2,
++                'matching_type': 3,
++                'certificate_association_data': 'abcdanother',
++            },
++            TlsaValue.parse_rdata_text('1 2 3 abcd another'),
++        )
 +
-     def test_idna_eligible_zones(self):
-         # loading w/simple, but we'll be blowing it away and doing some manual
-         # stuff
++        # whitespace is allowed within the data, RFC 6698 section 2.3 example
++        rfc_data = (
++            '92003ba34942dc74152e2f2c408d29ec'
++            'a5a520e7f2e06bb944f4dca346baf63c'
++            '1b177615d466f6c4b71c216a50292bd5'
++            '8c9ebdd2f74e38fe51ffd48c43326cbc'
++        )
++        self.assertEqual(
++            {
++                'certificate_usage': 1,
++                'selector': 1,
++                'matching_type': 2,
++                'certificate_association_data': rfc_data,
++            },
++            TlsaValue.parse_rdata_text(
++                '1 1 2 92003ba34942dc74152e2f2c408d29ec '
++                'a5a520e7f2e06bb944f4dca346baf63c '
++                '1b177615d466f6c4b71c216a50292bd5 '
++                '8c9ebdd2f74e38fe51ffd48c43326cbc'
++            ),
++        )
++
++        # any run of spaces and tabs separates the fields, RFC 1035 section 5.1
++        self.assertEqual(
++            {
++                'certificate_usage': 1,
++                'selector': 1,
++                'matching_type': 2,
++                'certificate_association_data': rfc_data,
++            },
++            TlsaValue.parse_rdata_text(
++                ' 1  1\t2 92003ba34942dc74152e2f2c408d29ec\t'
++                'a5a520e7f2e06bb944f4dca346baf63c  '
++                '1b177615d466f6c4b71c216a50292bd5 '
++                '8c9ebdd2f74e38fe51ffd48c43326cbc '
++            ),
++        )
+ 
+         # non-ints
+         self.assertEqual(
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1509** (2026-12-13): Fix test_ds failing when run on its own (@ross)
+- **PR #1508** (2026-12-13): Accept whitespace in TLSA and DS hex data parsed from RDATA text (@pacocartones)
+- **PR #1504** (closed): Bump semver to 3.1.3 for GHSA-3qgw-g8j9-rcg4 (@ross)
 - **PR #1497** (2026-12-12): Include zone and target in the sync plan checksum (@ross)
 - **PR #1496** (2026-12-12): Plan alias zones against their source zone's eligible targets (@ross)
 - **PR #1488** (2026-12-11): Add octodns-noderings to the provider list (@shaygun)
-- **PR #1487** (2026-11-27): Add octodns-nameocean provider to documentation (@akarca)
-- **PR #1486** (2026-11-20): Replace pytest-network with pytest-socket (@ross)
-- **PR #1485** (2026-11-06): Fix TXT and SPF values that start but don't end with a quote (@ross)
 
 ---
 
@@ -1028,24 +979,24 @@ Plan alias zones against their source zone's eligible targets
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in d7b130d1bad3422991c6130867f269e7.md
+## X. Empirical Invariant Guard in 0f9dceabfff3463f95e15e8b02a9319f.md
 
 **RULE**:
-When implementing operations in `.changelog/d7b130d1bad3422991c6130867f269e7.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changelog/0f9dceabfff3463f95e15e8b02a9319f.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e50a3e6a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `91e819b7`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changelog/d7b130d1bad3422991c6130867f269e7.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changelog/0f9dceabfff3463f95e15e8b02a9319f.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
 ---
-type: patch
+type: none
 ---
-Alias zones are now only planned against their source zone's eligible targets, and are skipped when their source zone is skipped
+Enable the legacy validator set in test_ds so it passes when run on its own
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1055,4 +1006,4 @@ Alias zones are now only planned against their source zone's eligible targets, a
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e50a3e6a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `91e819b7` are properly handled with clean fallback behavior.

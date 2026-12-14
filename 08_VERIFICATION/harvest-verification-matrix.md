@@ -18762,3 +18762,5 @@
 | `CYCLE-20261214-TDJ6` | `2026-12-14T01:10:45.954Z` | `sentence-transformers/all-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-mpnet-base-v2-learnings.md` | Yes (`76eaefb8...`) |
 | `CYCLE-20261214-TJR1` | `2026-12-14T01:10:54.013Z` | `callstack/agent-device` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13905` | Yes (`9aec7404...`) |
 | `CYCLE-20261214-TLEU` | `2026-12-14T01:10:56.166Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13906` | Yes (`95483763...`) |
+| `CYCLE-20261214-B3CI` | `2026-12-14T01:24:32.562Z` | `BAAI/bge-reranker-v2-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-reranker-v2-m3-learnings.md` | Yes (`852d3fa2...`) |
+| `CYCLE-20261214-BAME` | `2026-12-14T01:24:41.990Z` | `octodns/octodns` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13907` | Yes (`815816dc...`) |

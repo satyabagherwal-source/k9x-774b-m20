@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T01:10:56.181Z",
+  "last_updated": "2026-12-14T01:24:42.010Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1475,14 +1475,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-reranker-v2-m3",
-      "content_hash": "397670f94a1c11779caa5b57fda7118bef39af10fa13dcc9784d947cd69af002",
-      "verified_at": "2026-12-12T05:36:51.227Z",
+      "content_hash": "852d3fa20c34f16551d47c518a88f57ba156fd53851902a2b3fe16ff51134821",
+      "verified_at": "2026-12-14T01:24:32.582Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T05:36:51.227Z"
+      "last_updated": "2026-12-14T01:24:32.582Z"
     },
     "jonatasgrosman/wav2vec2-large-xlsr-53-japanese": {
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
@@ -8316,14 +8316,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-octodns-octodns",
-      "content_hash": "2b730f7a2c45e23e068ee52c4d3053ba34e57ab30b6e0c557d9f442f21db372b",
-      "verified_at": "2026-12-12T05:26:00.259Z",
+      "content_hash": "815816dcd990f1cb63cd0ef391754a94f3a34c749de8c8c19cdf8432e3034ab0",
+      "verified_at": "2026-12-14T01:24:42.009Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T05:26:00.259Z"
+      "last_updated": "2026-12-14T01:24:42.009Z"
     },
     "Netflix/dynomite": {
       "repository": "Netflix/dynomite",

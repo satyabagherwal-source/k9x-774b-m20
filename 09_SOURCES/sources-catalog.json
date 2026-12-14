@@ -1115,8 +1115,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
     "sourceVersion": "hf-baai-bge-reranker-v2-m3",
     "license": "Open-Source",
-    "contentHash": "397670f94a1c11779caa5b57fda7118bef39af10fa13dcc9784d947cd69af002",
-    "lastHarvestedAt": "2026-12-12T05:36:51.219Z",
+    "contentHash": "852d3fa20c34f16551d47c518a88f57ba156fd53851902a2b3fe16ff51134821",
+    "lastHarvestedAt": "2026-12-14T01:24:32.569Z",
     "learningId": "learn-huggingface-baai-bge-reranker-v2-m3"
   },
   "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese": {
@@ -5463,10 +5463,10 @@
     "repository": "octodns/octodns",
     "platform": "github",
     "sourceUrl": "https://github.com/octodns/octodns",
-    "sourceVersion": "e50a3e6a",
+    "sourceVersion": "91e819b7",
     "license": "MIT",
-    "contentHash": "2b730f7a2c45e23e068ee52c4d3053ba34e57ab30b6e0c557d9f442f21db372b",
-    "lastHarvestedAt": "2026-12-12T05:26:00.250Z",
+    "contentHash": "815816dcd990f1cb63cd0ef391754a94f3a34c749de8c8c19cdf8432e3034ab0",
+    "lastHarvestedAt": "2026-12-14T01:24:41.997Z",
     "learningId": "learn-github-octodns-octodns"
   },
   "netflix-dynomite": {

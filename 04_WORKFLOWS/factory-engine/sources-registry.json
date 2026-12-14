@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T01:10:59.858Z",
-    "lastVerified": "2026-12-14T01:10:59.858Z",
+    "lastChecked": "2026-12-14T01:24:46.189Z",
+    "lastVerified": "2026-12-14T01:24:46.189Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -170,9 +170,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-14T00:36:24.311Z",
+    "lastChecked": "2026-12-14T01:24:44.089Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-14T00:36:24.311Z"
+    "lastVerified": "2026-12-14T01:24:44.089Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1791,12 +1791,12 @@
     "lastVerified": "2026-12-13T13:06:44.361Z"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "aleo-labs-protocol/snarkOS",
+    "name": "snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T19:42:34.050Z",
-    "lastVerified": "2026-12-13T19:42:34.050Z",
+    "lastChecked": "2026-12-14T01:24:38.689Z",
+    "lastVerified": "2026-12-14T01:24:38.689Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -1805,7 +1805,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "05e457a4"
   },
   "paradedb-paradedb": {
     "name": "paradedb",
@@ -4715,5 +4716,60 @@
     "lastChecked": "2026-12-14T01:10:54.831Z",
     "revisionIdentifier": "2b86687b",
     "lastVerified": "2026-12-14T01:10:54.831Z"
+  },
+  "golutra-golutra": {
+    "name": "golutra",
+    "officialUrl": "https://github.com/golutra/golutra",
+    "lastChecked": "2026-12-14T01:24:28.727Z",
+    "revisionIdentifier": "52dbff2b",
+    "lastVerified": "2026-12-14T01:24:28.727Z"
+  },
+  "hf-baai-bge-reranker-v2-m3": {
+    "name": "BAAI/bge-reranker-v2-m3",
+    "officialUrl": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T01:24:31.327Z",
+    "lastVerified": "2026-12-14T01:24:31.327Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baai-bge-reranker-v2-m3",
+    "contentHash": "852d3fa20c34f16551d47c518a88f57ba156fd53851902a2b3fe16ff51134821",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "xinthink-react-native-material-kit": {
+    "name": "react-native-material-kit",
+    "officialUrl": "https://github.com/xinthink/react-native-material-kit",
+    "lastChecked": "2026-12-14T01:24:34.134Z",
+    "revisionIdentifier": "3a1c7a7e",
+    "lastVerified": "2026-12-14T01:24:34.134Z"
+  },
+  "octodns-octodns": {
+    "name": "octodns/octodns",
+    "officialUrl": "https://github.com/octodns/octodns",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-14T01:24:39.853Z",
+    "lastVerified": "2026-12-14T01:24:39.853Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-octodns-octodns",
+    "contentHash": "815816dcd990f1cb63cd0ef391754a94f3a34c749de8c8c19cdf8432e3034ab0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "citusdata-citus": {
+    "name": "citus",
+    "officialUrl": "https://github.com/citusdata/citus",
+    "lastChecked": "2026-12-14T01:24:41.212Z",
+    "revisionIdentifier": "fb79c10b",
+    "lastVerified": "2026-12-14T01:24:41.212Z"
   }
 }
