@@ -18965,3 +18965,4 @@
 | `CYCLE-20261214-ESZE` | `2026-12-14T19:39:10.778Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14035` | Yes (`c5db4b3d...`) |
 | `CYCLE-20261214-EUFZ` | `2026-12-14T19:39:12.671Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14036` | Yes (`97777af1...`) |
 | `CYCLE-20261214-EX22` | `2026-12-14T19:39:16.058Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14037` | Yes (`f8fa0f92...`) |
+| `CYCLE-20261214-W2LP` | `2026-12-14T19:52:36.397Z` | `xerj-org/xerj` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14038` | Yes (`6310871d...`) |

@@ -18998,3 +18998,4 @@ Every entry in this ledger must capture:
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `1684e70d` | Multi-dimensional audit evidence | 2026-12-14T19:39:10.784Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `03305a6e` | Multi-dimensional audit evidence | 2026-12-14T19:39:12.677Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `700e36e6` | Multi-dimensional audit evidence | 2026-12-14T19:39:16.064Z |
+| `learn-github-xerj-org-xerj` | `https://github.com/xerj-org/xerj` | `4206aa77` | Multi-dimensional audit evidence | 2026-12-14T19:52:36.403Z |

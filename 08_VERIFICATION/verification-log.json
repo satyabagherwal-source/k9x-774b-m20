@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-XQ2F",
-    "timestamp": "2026-12-12T12:50:38.775Z",
-    "repository": "gardener/gardener",
-    "learningId": "learn-github-gardener-gardener",
-    "contentHash": "aeb6d17257ffbfd51883b70d28dc168db9e206b7dd7b1337f8e7723a81497854",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-XTNR",
     "timestamp": "2026-12-12T12:50:43.431Z",
     "repository": "rerun-io/rerun",
@@ -7490,6 +7475,21 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "f8fa0f922fbbe0f09f5306754cf376b96bdf0c09270f8d744d29417e68627a14",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-W2LP",
+    "timestamp": "2026-12-14T19:52:36.397Z",
+    "repository": "xerj-org/xerj",
+    "learningId": "learn-github-xerj-org-xerj",
+    "contentHash": "6310871d8509e8ac627896840b5458c403c3326e3fc2521ba28ff22a59c0cc9c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

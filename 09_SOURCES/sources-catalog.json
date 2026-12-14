@@ -2763,10 +2763,10 @@
     "repository": "xerj-org/xerj",
     "platform": "github",
     "sourceUrl": "https://github.com/xerj-org/xerj",
-    "sourceVersion": "897e3b0d",
+    "sourceVersion": "4206aa77",
     "license": "Apache-2.0",
-    "contentHash": "7be940d7a977ab7fece49e94e637fc0508a8db863bab2cb87f96e05f8f39fd41",
-    "lastHarvestedAt": "2026-12-13T15:49:47.963Z",
+    "contentHash": "6310871d8509e8ac627896840b5458c403c3326e3fc2521ba28ff22a59c0cc9c",
+    "lastHarvestedAt": "2026-12-14T19:52:36.403Z",
     "learningId": "learn-github-xerj-org-xerj"
   },
   "markmead-hyperui": {

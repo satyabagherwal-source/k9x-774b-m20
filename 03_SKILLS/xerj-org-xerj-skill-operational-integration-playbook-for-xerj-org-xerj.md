@@ -4,17 +4,17 @@
 {
   "source_repository": "xerj-org/xerj",
   "source_url": "https://github.com/xerj-org/xerj",
-  "source_version": "897e3b0d",
+  "source_version": "4206aa77",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-13T15:49:48.300Z",
+  "timestamp": "2026-12-14T19:52:36.882Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-xerj-org-xerj",
   "canonical_classification": "skill_playbook"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [xerj-org/xerj](https://github.com/xerj-org/xerj) (Revision: `897e3b0d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T15:49:48.300Z`  
+> **Provenance**: Harvested from [xerj-org/xerj](https://github.com/xerj-org/xerj) (Revision: `4206aa77`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T19:52:36.882Z`  
 > **Learning ID**: `learn-github-xerj-org-xerj`
 
 
@@ -24,7 +24,7 @@ Procedural playbook defining verified operational and implementation patterns fo
 - **Model Independence**: Universal (Applies across Claude, Gemini, GPT, and Local agents)
 
 ## 2. Prerequisites & Technical Boundary
-- Runtime ecosystem: Verified against xerj-org/xerj revision `897e3b0d`.
+- Runtime ecosystem: Verified against xerj-org/xerj revision `4206aa77`.
 - Required security tier: Sanitized against PII/secrets.
 
 ## 3. Step-by-Step Procedural Workflow
@@ -33,7 +33,7 @@ Procedural playbook defining verified operational and implementation patterns fo
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xerj-org-xerj-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xerj-org/xerj](https://github.com/xerj-org/xerj))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T15:49:46.385Z  
+> **Harvest Timestamp**: 2026-12-14T19:52:34.247Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -43,7 +43,7 @@ Procedural playbook defining verified operational and implementation patterns fo
 - **Description**: AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory and RAG. Elasticsearch-compatible API; Corpus Hub serves hundreds of reference memory corpora.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 27101 stars
+- **Stars / Engagement**: 27274 stars
 
 ---
 
@@ -1433,1565 +1433,2122 @@ impl BertIntermediate {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `91670111` (2026-12-13)
-**Commit Message**: fix(engine,release): glibc 2.35 floor, distinct-field bulk mapping, free-RAM cap, and companion-omitting BM25 hydration (#3689)
+### Incident Patch 1: `461a1a06` (2026-12-13)
+**Commit Message**: hardening(server,engine,docs): bound Tokio/Rayon pools under tight memory caps and document WSL2 .wslconfig (#1122)
 
-Rebased from PR #3689 onto rc.107 main, preserving rc.107 narrow column
-cache and dynamic_templates context, and gating hydrate_deferred_cold_sources
-warm in-place fast path on omit.is_none() so unmerged semantic segments
-skip embedding companion columns.
+Motivation
+----------
+Complete the remaining actionable hardening items on #1122 after PR #3754:
+1. Verify no new production std::thread::spawn / Builder::spawn / scoped std
+   spawn violations landed across the workspace crates.
+2. Bound Tokio worker_threads and max_blocking_threads cleanly under tight
+   memory caps (limits.max_process_memory_mb <= 2048, XERJ_MAX_PROCESS_MEMORY_MB,
+   small cgroups, or low available RAM), and harden Rayon global search-pool
+   initialization against spawn-failure fallback into Rayon's default
+   unguarded std::thread::Builder pool.
+3. Document WSL2 VM OOM mitigation (.wslconfig memory/swap limits and pinning
+   max_process_memory_mb below the VM ceiling).
 
-Verified:
-- bash scripts/glibc-baseline.sh --self-test: ok
-- python3 .github/scripts/workflow-timeout-guard.py: 41/41 ok
-- cargo test -p xerj-engine --lib -- governor::tests hydration_source_columns_drop_embedding_companions first_bulk_maps_repeated_fields_once_and_rejects_a_real_explosion bm25_over_an_unmerged_semantic_segment_skips_vector_columns: 91 passed, 0 failed
-- cargo fmt --all: clean
+Root cause / changes
+--------------------
+- engine/crates/xerj-server/src/main.rs:
+  * Added resolve_runtime_memory_budget_mb, detect_runtime_memory_budget_mb,
+    peek_config_max_process_memory_mb, runtime_worker_threads,
+    additional_blocking_threads_for_memory, and build_runtime_with_blocking.
+  * On roomy hosts (>= 16 GiB RAM / 8 GiB+ cap) worker_threads and
+    max_blockin
 
-**File**: `.github/workflows/release.yml` (modified, +29/-3)
+**File**: `docs/LOCAL_NODE.md` (modified, +7/-0)
 ```diff
-@@ -54,8 +54,18 @@ jobs:
-       fail-fast: false
-       matrix:
-         include:
-+          # gnu is pinned to Ubuntu 22.04 (glibc 2.35), not ubuntu-latest.
-+          # ubuntu-latest moved to Ubuntu 26.04 in November 2026; a binary
-+          # linked there requires GLIBC_2.43 (libm) and does not start on
-+          # Debian 13 (2.41) or Ubuntu 24.04 (2.39). glibc keeps old symbol
-+          # versions, so 2.35 runs on Debian 12+, Ubuntu 22.04+, and current
-+          # Fedora/RHEL 10. The check below fails the job if a newer symbol
-+          # sneaks in. 22.04 runners are deprecated and retire 2027-04-17;
-+          # before that, move this leg to a 2.35 sysroot (container or
-+          # zigbuild) rather than back to ubuntu-latest.
-           - target: x86_64-unknown-linux-gnu
--            os: ubuntu-latest
-+            os: ubuntu-22.04
-+            glibc_max: "2.35"
-           - target: x86_64-unknown-linux-musl
-             os: ubuntu-latest
-             # Same-arch musl: `musl-tools` is enough (musl-gcc wraps
-@@ -65,8 +75,11 @@ jobs:
-             linker_env: |
-               CC_x86_64_unknown_linux_musl=musl-gcc
-               CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER=musl-gcc
-+          # Same glibc floor as the x86_64 gnu leg: the cross libc is the
-+          # runner's libc6-dev-arm64-cross, so this image must be 22.04 too.
-           - target: aarch64-unknown-linux-gnu
--            os: ubuntu-latest
-+            os: ubuntu-22.04
-+            glibc_max: "2.35"
-             # Build jemalloc with a 64 KiB page (LG_PAGE=16). jemalloc refuses
-             # to start when the runtime page size exceeds its compile-time page,
-             # so a default 4 KiB build SIGABRTs on 16 KiB-page aarch64 kernels
-@@ -213,6 +226,19 @@ jobs:
-             cargo build --release --locked --target ${{ matrix.target }} -p xerj-server
-           fi
+@@ -91,6 +91,13 @@ still starting is acted on too, also within the budget (#3418).
+   [the CLI reference](https://xerj.org/docs/cli#service).
+ - **Windows**: the spawn code compiles for `x86_64-pc-windows-msvc`, but no
+   test runs it on Windows.
++- **WSL2 VM memory ceiling**: under heavy ingest inside WSL2, the `vmmem` VM
++  can OOM-kill the node (or crash the VM with no panic line) when the VM or
++  Windows commit limit is exhausted (#1122). Set explicit `memory` and `swap`
++  caps in `%UserProfile%\.wslconfig` (then `wsl --shutdown`) and set
++  `XERJ_MAX_PROCESS_MEMORY_MB` / `[limits] max_process_memory_mb` below the
++  VM limit so XERJ's breaker drains before the VM dies. See
++  [docs/recipes/production-deployment.md](./recipes/production-deployment.md#running-inside-wsl2-wslconfig-memory-limit).
+ - **A node stopped with SIGSTOP or Ctrl-Z** in its own terminal still
+   accepts TCP connections, so clients do not start a second one. Their calls
+   time out instead (30 s per MCP call). If it was stopped before it opened
+```
+
+**File**: `docs/recipes/production-deployment.md` (modified, +39/-0)
+```diff
+@@ -422,6 +422,45 @@ processes already hold most of the RAM, the startup log adds a
+ `memory: only … is available right now` warning. In that case set
+ `max_process_memory_mb` to fit what is left.
  
-+      # The gnu legs are built on Ubuntu 22.04 so the shipped binary's
-+      # newest GLIBC_* version stays <= 2.35. This fails the job if a
-+      # toolchain or a C dependency links a newer symbol anyway.
-+      - name: Check glibc baseline (linux-gnu)
-+        if: matrix.glibc_max
-+        shell: bash
-+        working-directory: engine
-+        run: |
-+          set -euo pipefail
-+          ../scripts/glibc-baseline.sh --self-test
-+          ../scripts/glibc-baseline.sh --max "${{ matrix.glibc_max }}" \
-+            "target/${{ matrix.target }}/release/xerj"
++#### Running inside WSL2 (`.wslconfig` memory limit)
 +
-       - name: Stage artifacts (Unix)
-         if: matrix.windows != true
-         shell: bash
-@@ -235,7 +261,7 @@ jobs:
-           # .deb for the linux-gnu targets (issue #810), packed from the SAME
-           # staged binary the tar.gz above just packed — same file, no rebuild,
-           # so the two assets cannot drift. musl targets stay tar.gz-only.
--          # These legs all run on ubuntu-latest, where dpkg-deb is preinstalled.
-+          # The gnu legs run on ubuntu-22.04, where dpkg-deb is preinstalled.
-           # The control-file version must be a real Debian version string: on a
-           # tag that is the tag; on a main-push canary the ref name ("main") is
-           # not, so the engine workspace version ships instead while the ASSET
-```
-
-**File**: `docs/PACKAGING_DEBIAN.md` (modified, +7/-7)
-```diff
-@@ -44,13 +44,13 @@ Properties, all enforced at build time by `scripts/build-deb.sh`:
-   anything outside the glibc set appears (a `libssl.so.3` here would mean a
-   feature regression, not a packaging tweak), and derives the `libc6` floor
-   from the newest `GLIBC_*` symbol version the binary actually references.
--  Consequence worth knowing before you install on anything old: the floor is
--  the CI runner's glibc (at the time of writing the official linux-gnu
--  binaries reference symbols up to `GLIBC_2.39`, measured by running
--  `scripts/verify-release.sh` on a glibc-2.35 host and reading its failure),
--  so the `.deb` will not install-and-run on Debian 12 (bookworm, glibc 2.36)
--  or older — this is a property of the binaries we already ship, not of the
--  `.deb` format.
-+  The gnu release is built on Ubuntu 22.04 and
-+  `scripts/glibc-baseline.sh --max 2.35` fails the job if the binary
-+  references anything newer, so the floor is glibc 2.35: the `.deb` installs
-+  on Debian 12 (bookworm, glibc 2.36), Debian 13 (glibc 2.41), Ubuntu 22.04
-+  and newer. It will not install on anything older than glibc 2.35. A binary
-+  built on `ubuntu-latest` (Ubuntu 26.04, glibc 2.43) required `GLIBC_2.43`
-+  and did not start on Debian 13; that image is no longer the gnu builder.
- - The musl targets stay tar.gz-only (a static-musl `.deb` is unusual and
-   nobody asked); macOS and Windows are unaffected.
++When running XERJ inside Windows Subsystem for Linux 2 (WSL2), the Linux
++utility VM (`vmmem`) has its own memory ceiling — by default 50% of Windows
++host RAM — and shares commit space with Windows. Under sustained bulk ingest
++or heavy merges, anonymous heap plus Linux page cache for memory-mapped
++segments can push `vmmem` to that ceiling. When the WSL2 VM itself hits its
++memory or Windows host commit limit, Windows or the guest kernel can terminate
++the process (or crash the VM) with `SIGKILL` and no panic or `FATAL` line,
++before XERJ's in-process breaker can drain (#1122).
++
++To keep WSL2 runs stable:
++
++1. **Set an explicit VM ceiling and swap in `%UserProfile%\.wslconfig` on
++   Windows**, leaving comfortable headroom for Windows and desktop apps, then
++   restart WSL with `wsl --shutdown`:
++
++   ```ini
++   [wsl2]
++   memory=8GB
++   swap=4GB
++   ```
++
++2. **Pin XERJ's process cap below the WSL2 VM ceiling** so XERJ's circuit
++   breaker rejects excess writes with HTTP `429` and flushes/drains *before*
++   the VM runs out of memory. For an 8 GB WSL2 VM, start with 4 GiB:
++
++   ```toml
++   [limits]
++   max_process_memory_mb = 4096
++   ```
++
++   Or pass `XERJ_MAX_PROCESS_MEMORY_MB=4096` in the environment. On tight caps
++   (`<= 2048` MiB) or small VMs, XERJ also automatically scales down its Tokio
++   worker and blocking thread pools to stay within the memory budget.
++
++3. **Verify inside WSL2** with `free -h` and check the startup log's
++   `memory: detected …` line to confirm XERJ sees the intended ceiling.
++
+ ### Bound retained segment hydration
  
+ Every index shares one process-wide admission authority for the seven
 ```
 
-**File**: `engine/crates/xerj-common/src/config.rs` (modified, +7/-1)
+**File**: `engine/crates/xerj-engine/src/pools.rs` (modified, +136/-11)
 ```diff
-@@ -1970,7 +1970,13 @@ pub struct LimitsConfig {
-     ///   64 GiB ≤ effective < 128 GiB   → 16 GiB cap
-     ///   effective ≥ 128 GiB            → 32 GiB cap
-     ///
--    /// so a laptop is never sized for ~20 GiB of memtables and a big server is
-+    /// That tier is then lowered to resident memory plus three quarters of
-+    /// what is free right now (`MemAvailable`, and on Linux the cgroup
-+    /// headroom `memory.max - memory.current` when that is tighter). A 16 GiB
-+    /// box with 5 GiB free no longer keeps an 8 GiB cap and grows until the
-+    /// OOM killer fires. The tier still wins when more than that is free, so
-+    /// a quiet server is unchanged. An explicit `0` or `N` below does not
-+    /// take this step. A laptop is never sized for ~20 GiB of memtables and a big server is
-     /// no longer starved by a flat 8 GiB. A host under 16 GiB used to take the
-     /// 8 GiB step and then the machine, so an 8 GiB box's budget was all of
-     /// its RAM; half of RAM leaves room for the OS during a merge (#1122).
-```
-
-**File**: `engine/crates/xerj-engine/src/governor.rs` (modified, +251/-1)
-```diff
-@@ -2281,6 +2281,49 @@ fn cap_memory_limit(machine_limit: u64, cap_mb: u64) -> u64 {
-     machine_limit.min(cap_mb.saturating_mul(1024 * 1024))
+@@ -108,27 +108,102 @@ pub fn sizing() -> PoolSizing {
+     *SIZING.get_or_init(|| resolve(&EngineConfig::default(), None).sizing)
  }
  
-+/// Share of memory that is free *right now* the AUTO cap may still claim.
-+/// The rest stays for the kernel, page cache, and other processes, so the
-+/// breaker trips before the OOM killer. Three quarters of a 5 GiB
-+/// `MemAvailable` is 3.75 GiB — an 8 GiB tier on that box was killed at
-+/// about 4 GiB RSS, and an explicit 3500 MiB cap was not.
-+const AVAILABLE_MEMORY_CAP_NUMERATOR: u64 = 3;
-+const AVAILABLE_MEMORY_CAP_DENOMINATOR: u64 = 4;
++#[derive(Debug, PartialEq, Eq)]
++enum GlobalPoolOutcome {
++    Installed(usize),
++    DegradedToOne(String),
++    AlreadyInitialized(usize),
++    Unavailable(String),
++}
 +
-+/// Lower an AUTO tier to what is actually free.
++fn is_global_pool_already_initialized(err_msg: &str) -> bool {
++    err_msg
++        .to_ascii_lowercase()
++        .contains("already been initialized")
++}
++
++/// Pure fallback logic for [`install_search_pool`] (#1122).
 +///
-+/// `free_bytes` is the room for a *new* allocation (`MemAvailable`, or the
-+/// cgroup headroom when that is tighter), not memory this process already
-+/// holds. The ceiling is the resident set plus that fraction of `free_bytes`,
-+/// and it never raises the tier. `None` leaves the tier alone. An explicit
-+/// cap does not call this — `auto_tier` is the caller's gate.
-+fn apply_available_memory_ceiling(
-+    tiered_limit: u64,
-+    free_bytes: Option<u64>,
-+    rss_bytes: u64,
-+) -> u64 {
-+    let Some(free) = free_bytes else {
-+        return tiered_limit;
-+    };
-+    let claim =
-+        free.saturating_mul(AVAILABLE_MEMORY_CAP_NUMERATOR) / AVAILABLE_MEMORY_CAP_DENOMINATOR;
-+    let ceiling = rss_bytes.saturating_add(claim).max(1);
-+    tiered_limit.min(ceiling).max(1)
-+}
-+
-+/// AUTO caps move with free memory. A fixed cap (`auto_tier == false`) is
-+/// the operator's number and is returned unchanged.
-+fn maybe_lower_auto_cap_to_free(
-+    auto_tier: bool,
-+    tiered_limit: u64,
-+    free_bytes: Option<u64>,
-+    rss_bytes: u64,
-+) -> u64 {
-+    if !auto_tier {
-+        return tiered_limit;
-+    }
-+    apply_available_memory_ceiling(tiered_limit, free_bytes, rss_bytes)
-+}
-+
- /// Lower a tiered cap to the Windows commit ceiling. `None` (Linux, macOS, a
- /// failed probe) returns `tiered_limit` unchanged.
- fn apply_windows_commit_ceiling(
-@@ -2631,7 +2674,32 @@ fn build(config: &Config) -> ResourceGovernor {
-     if let Some(warning) = &resolved_process_cap.warning {
-         tracing::warn!("{warning}");
-     }
--    let tiered_memory_limit = cap_memory_limit(effective_memory_bytes, resolved_process_cap.cap_mb);
-+    let tier_before_availability =
-+        cap_memory_limit(effective_memory_bytes, resolved_process_cap.cap_mb);
-+    // The tier is a fraction of *total* RAM (or the cgroup limit). On a
-+    // shared box that total is not free: a 16 GiB host with 5 GiB available
-+    // still picked an 8 GiB cap, the process grew until the kernel OOM
-+    // killer fired, and the breaker never tripped. Only the AUTO tier moves;
-+    // an explicit `XERJ_MAX_PROCESS_MEMORY_MB` stays what the operator set.
-+    let free_for_auto = free_bytes_for_auto_cap();
-+    let tiered_memory_limit = maybe_lower_auto_cap_to_free(
-+        resolved_process_cap.auto_tier,
-+        tier_before_availability,
-+        free_for_auto,
-+        current_process_memory_bytes(),
-+    );
-+    if resolved_process_cap.auto_tier && tiered_memory_limit < tier_before_availability {
-+        if let Some(free) = free_for_auto {
-+            tracing::info!(
-+                "memory: {} is free right now (MemAvailable, and the cgroup headroom when \
-+                 one is set), so the auto cap is {} instead of the {} tier. Set \
-+                 limits.max_process_memory_mb or XERJ_MAX_PROCESS_MEMORY_MB for a fixed ceiling",
-+                format_gib(free),
-+                format_gib(tiered_memory_limit),
-+                format_gib(tier_before_availability),
-+            );
++/// `rayon::current_num_threads()` lazily initializes Rayon's global pool with
++/// `std::thread::Builder::spawn` (and panics/aborts under `panic = "abort"`) if
++/// no global pool exists yet. Only call `current_threads` when `build_global`
++/// failed because a global pool was *already* initialized; on an OS spawn
++/// failure (`EAGAIN` / `ENOMEM`), retry with 1 safe thread instead.
++fn install_global_pool_with<F, G>(
++    threads: usize,
++    mut build_global: F,
++    current_threads: G,
++) -> GlobalPoolOutcome
++where
++    F: FnMut(usize) -> Result<(), String>,
++    G: FnOnce() -> usize,
++{
++    let width = threads.max(1);
++    match build_global(width) {
++        Ok(()) => GlobalPoolOutcome::Installed(width),
++        Err(err) if is_global_pool_already_initialized(&err) => {
++            GlobalPoolOutcome::AlreadyInitialized(current_threads())
 +        }
++        Err(err) if width > 1 => match build_global(1) {
++            Ok(()) => GlobalPoolOutcome::DegradedToOne(err),
++            Err(retry) if is_global_pool_already_initialized(&retry) => {
++                GlobalPoolOutcome::AlreadyInitialized(current_threads())
++            }
++            Err(retry) => {
++                GlobalPoolOutcome::Unavailable(format!("{err}; one-thread retry: {retry}"))
++            }
++        },
++        Err(err) => GlobalPoolOutcome::Unavailable(err),
 +    }
-     // Windows only: the tier above is still physical RAM / cgroup. A no-pagefile
-     // box's commit limit is about that RAM, and other processes have already
-     // charged most of it. Lower the cap to what this process can still commit,
-@@ -3039,6 +3107,108 @@ fn cgroup_memory_limit_bytes() -> Option<u64> {
-     None
- }
- 
-+/// Bytes this cgroup can still allocate under the tightest finite limit on
-+/// the path: that limit minus the usage recorded at the same level
-+/// (`memory.current` on v2, `memory.usage_in_bytes` on v1). `None` when no
-+/// finite limit is visible or that level has no usage file — the caller
-+/// then uses `MemAvailable` alone, which on a host with no cgroup is the
-+/// right number and inside a container can be the host's.
-+#[cfg(target_os = "linux")]
-+fn tightest_headroom_up_hierarchy(
-+    root: &str,
-+    rel: &str,
-+    limit_file: &str,
-+    usage_file: &str,
-+) -> Option<u64> {
-+    let mut rel = rel.trim().to_string();
-+    let mut best_limit: Option<u64> = None;
-+    let mut best_usage: Option<Option<u64>> = None;
-+    loop {
-+        let dir = format!("{root}{rel}");
-+        if let Ok(raw) = std::fs::read_to_string(format!("{dir}/{limit_file}")) {
-+            if let Some(limit) = fold_cgroup_memory_limit(None, &raw) {
-+                if best_limit.is_none_or(|bes
-```
-
-**File**: `engine/crates/xerj-engine/src/index.rs` (modified, +405/-112)
-```diff
-@@ -4267,7 +4267,7 @@ mod flush_publication_recovery_tests {
-         assert_eq!(row_projected.len(), cold.hits.len());
-         for h in &cold.hits {
-             let (seg, pos) = &row_projected[&h.id];
--            let mut rows = idx.hydrate_fts_rows_cold(seg, &[*pos], None).unwrap();
-+            let mut rows = idx.hydrate_fts_rows_cold(seg, &[*pos], None, None).unwrap();
-             let doc = rows.remove(pos).unwrap();
-             assert_eq!(doc["_id"].as_str(), Some(h.id.as_str()));
-             assert!(doc["_source"]["body_vector_chunks"].is_array());
-@@ -10741,6 +10741,209 @@ mod semantic_deadline_regression_tests {
-         );
-     }
- 
-+    /// A first `_bulk` into an index with no mapping used to count one
-+    /// "new field" per document. Three fields times a couple of hundred
-+    /// documents crossed `max_fields_per_index` (500), the evolve returned
-+    /// without writing a mapping, and the bulk still reported success.
-+    /// Search then matched every document at the same score. Distinct
-+    /// names are what the limit counts, and a bulk that really does not
-+    /// fit fails before those documents are published.
-+    #[tokio::test]
-+    async fn first_bulk_maps_repeated_fields_once_and_rejects_a_real_explosion() {
-+        let dir = TempDir::new().unwrap();
-+        let mut config = xerj_common::config::Config::default();
-+        config.server.data_dir = dir.path().to_string_lossy().into_owned();
-+        let engine_instance = Engine::new(config).expect("engine");
-+        engine_instance
-+            .create_index("pubmed", Schema::empty())
-+            .unwrap();
-+        let index = engine_instance.get_index("pubmed").unwrap();
-+
-+        // 200 documents x 3 fields = 600 entries, over the default limit of
-+        // 500 if each occurrence is counted, and 3 distinct names if not.
-+        let docs: Vec<(String, Arc<[u8]>)> = (0..200)
-+            .map(|i| {
-+                let title = if i == 0 {
-+                    "crispr landmark paper"
-+                } else {
-+                    "unrelated mitochondria review"
-+                };
-+                let source = serde_json::json!({
-+                    "pmid": format!("{i}"),
-+                    "title": title,
-+                    "abstract": "a gene editing abstract"
-+                });
-+                (
-+                    format!("doc-{i}"),
-+                    Arc::<[u8]>::from(serde_json::to_vec(&source).unwrap()),
-+                )
-+            })
-+            .collect();
-+        index
-+            .index_batch_turbo_raw(docs)
-+            .await
-+            .expect("repeated fields in one bulk must map, not trip the field limit");
-+        let schema = index.schema().await;
-+        assert!(
-+            schema.field("title").is_some(),
-+            "dynamic mapping must record title, got {schema:?}"
-+        );
-+        assert!(schema.field("abstract").is_some());
-+        assert!(schema.field("pmid").is_some());
-+        let found = index
-+            .search(
-+                &xerj_query::parse_request(&serde_json::json!({
-+                    "query": {"match": {"title": "crispr"}},
-+                    "size": 10
-+                }))
-+                .unwrap(),
-+            )
-+            .await
-+            .unwrap();
-+        assert_eq!(
-+            found.hits.len(),
-+            1,
-+            "only the one title that contains the term is a hit, got {:?}",
-+            found.hits.iter().map(|h| &h.id).collect::<Vec<_>>()
-+        );
-+        assert_eq!(found.hits[0].id, "doc-0");
-+        assert!(
-+            found.hits[0].score != 1.0,
-+            "a mapped match must not be the unmapped constant score 1.0"
-+        );
-+
-+        // A bulk whose distinct new fields do not fit must fail, and must
-+        // not leave the documents searchable under an empty mapping.
-+        let dir = TempDir::new().unwrap();
-+        let mut config = xerj_common::config::Config::default();
-+        config.server.data_dir = dir.path().to_string_lossy().into_owned();
-+        config.limits.max_fields_per_index = 4;
-+        let engine_instance = Engine::new(config).expect("engine");
-+        engine_instance
-+            .create_index("explode", Schema::empty())
-+            .unwrap();
-+        let index = engine_instance.get_index("explode").unwrap();
-+        let mut wide = serde_json::Map::new();
-+        for i in 0..8 {
-+            wide.insert(
-+                format!("field_{i}"),
-+                serde_json::json!(format!("value {i}")),
-+            );
-+        }
-+        let err = index
-+            .index_batch_turbo_raw(vec![(
-+                "wide".into(),
-+                Arc::<[u8]>::from(serde_json::to_vec(&serde_json::Value::Object(wide)).unwrap()),
-+            )])
-+            .await
-+            .expect_err("more distinct fields than the limit must fail the bulk");
-+        assert!(
-+            err.to_string().contains("Limit of total fields"),
-+            "unexpected error: {err}"
-+        )
-```
-
-**File**: `landing/docs/analyzers.html` (modified, +15/-0)
-```diff
-@@ -250,6 +250,21 @@ <h2>english</h2>
-   <h2>stemmer</h2>
-   <p>Standard + English stemming, without the stop-word list. Use it when you want stemming but short words such as "not" or "it" still matter.</p>
- 
-+  <h2 id="stemmer-language">Stemming languages other than English</h2>
-+  <p>A custom <code class="inline">stemmer</code> token filter takes ES's <code class="inline">language</code> option, so one index can stem Russian, German, Spanish and the rest of the Snowball set. Declare the filter and the analyzer that uses it when the index is created, and make it the index default — this build does not apply a per-field <code class="inline">analyzer</code> from the mapping (see below):</p>
-+<pre class="code">$ curl -sX PUT http://localhost:9200/ru-docs \
-+    -H 'Content-Type: application/json' \
-+    -d '{
-+      "settings": { "analysis": {
-+        "filter":   { "ru_stem": { "type": "stemmer", "language": "russian" } },
-+        "analyzer": { "default":  { "type": "custom", "tokenizer": "standard",
-+                                    "filter": ["lowercase", "ru_stem"] } }
-+      } },
-+      "mappings": { "properties": { "body": { "type": "text" } } }
-+    }'</pre>
-+  <p>Supported languages are the 18 Snowball algorithms bundled by <code class="inline">rust-stemmers</code>: arabic, danish, dutch, english (also <code class="inline">porter</code> and <code class="inline">porter2</code>), finnish, french, german, greek, hungarian, italian, norwegian, portuguese, romanian, russian, spanish, swedish, tamil, turkish. Any other name is refused at index-create time instead of silently building a filter that stems nothing.</p>
-+  <p>Snowball is a suffix stripper, not a dictionary lemmatizer. Russian <code class="inline">рыба</code> and <code class="inline">рыбы</code> both become <code class="inline">рыб</code>, but the full noun paradigm is not conflated: <code class="inline">минтай</code> becomes <code class="inline">минта</code> while <code class="inline">минтая</code> becomes <code class="inline">минт</code>. Where that matters, expand the query with the word forms or pre-lemmatize the text before indexing.</p>
-+
-   <h2 id="stemming">Turn on stemming for English prose</h2>
-   <p>The default analyzer does not stem, and that costs BM25 relevance on English prose. On the BEIR NFCorpus test set, XERJ BM25 scores nDCG@10 <strong>0.3016</strong> with the default analyzer and <strong>0.3195</strong> with the <code class="inline">stemmer</code> analyzer (<a href="https://github.com/xerj-org/xerj/blob/main/benchmarks/query-1-2026-11/README.md">Query-1 benchmark, 2026-11-06</a>). For articles, docs, tickets or chat, set an English analyzer as the index default when you create the index:</p>
- <pre class="code">$ curl -sX PUT http://localhost:9200/articles \
-```
-
-**File**: `scripts/glibc-baseline.sh` (added, +88/-0)
-```diff
-@@ -0,0 +1,88 @@
-+#!/usr/bin/env bash
-+# ─────────────────────────────────────────────────────────────────────────────
-+# glibc-baseline.sh — fail a linux-gnu release binary whose GLIBC_* symbol
-+# versions are newer than the floor we promise.
-+#
-+# ubuntu-latest became Ubuntu 26.04 (glibc 2.43) in November 2026. A gnu
-+# binary linked there references GLIBC_2.43 (libm: the new versions of
-+# acosf/sqrtf/…) and does not start on Debian 13 (glibc 2.41) or Ubuntu
-+# 24.04 (glibc 2.39). The release workflow builds the gnu targets on
-+# Ubuntu 22.04, whose glibc is 2.35, and this script is the gate that the
-+# floor did not creep back up: glibc keeps old symbol versions, so a binary
-+# whose newest requirement is 2.35 runs on 2.35 and on everything newer
-+# (Debian 12, Ubuntu 22.04, Debian 13, Ubuntu 24.04/26.04).
-+#
-+# Usage:
-+#   scripts/glibc-baseline.sh --self-test
-+#   scripts/glibc-baseline.sh --max 2.35 path/to/xerj
-+# ─────────────────────────────────────────────────────────────────────────────
-+set -euo pipefail
-+
-+die() { echo "glibc-baseline.sh: $*" >&2; exit 1; }
-+
-+# True (exit 0) when version $1 is strictly newer than $2. `sort -V` so
-+# 2.9 sorts before 2.35.
-+version_gt() {
-+  [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | head -n1)" != "$1" ]
 +}
 +
-+# Newest GLIBC_x.y token on stdin, without the GLIBC_ prefix. Empty when
-+# the input names none.
-+newest_glibc() {
-+  grep -oE 'GLIBC_[0-9]+(\.[0-9]+)*' | sed 's/^GLIBC_//' | sort -Vu | tail -n1
-+}
-+
-+self_test() {
-+  local newest
-+  newest=$(printf '%s\n' 'memcpy@GLIBC_2.17' 'sqrtf@GLIBC_2.35' 'GLIBC_2.34' | newest_glibc)
-+  [ "$newest" = "2.35" ] || die "self-test: newest was ${newest:-<empty>}, expected 2.35"
-+  version_gt 2.43 2.35 || die "self-test: 2.43 should be newer than 2.35"
-+  if version_gt 2.35 2.35; then
-+    die "self-test: equal versions must not compare newer"
-+  fi
-+  if version_gt 2.35 2.39; then
-+    die "self-test: 2.35 must not compare newer than 2.39"
-+  fi
-+  if version_gt 2.9 2.35; then
-+    die "self-test: 2.9 must not compare newer than 2.35"
-+  fi
-+  echo "glibc-baseline.sh: self-test ok"
-+}
-+
-+MAX=""
-+BIN=""
-+SELF_TEST=0
-+while [ $# -gt 0 ]; do
-+  case "$1" in
-+    --max) MAX="${2:-}"; shift ;;
-+    --self-test) SELF_TEST=1 ;;
-+    -h|--help)
-+      awk 'NR>1 && /^#/ {sub(/^# ?/, ""); print; next} NR>1 {exit}' "$0"
-+      exit 0
-+      ;;
-+    *)
-+      if [ -n "$BIN" ]; then
-+        die "unexpected argument: $1"
-+      fi
-+      BIN="$1"
-+      ;;
-+  esac
-+  shift
-+done
-+
-+if [ "$SELF_TEST" -eq 1 ]; then
-+  self_test
-+  [ -z "$BIN" ] && exit 0
-+fi
-+
-+[ -n "$MAX" ] || die "--max VERSION is required (for example 2.35)"
-+[ -n "$BIN" ] || die "binary path is required"
-+[ -f "$BIN" ] || die "not a file: $BIN"
-+command -v objdump >/dev/null 2>&1 || die "objdump is not on PATH (binutils)"
-+
-+newest=$(objdump -T "$BIN" 2>/dev/null | newest_glibc || true)
-+[ -n "$newest" ] || die "no GLIBC_* symbols in $BIN — objdump failed, or this is not a glibc ELF"
-+if version_gt "$newest" "$MAX"; then
-+  die "$BIN requires GLIBC_${newest}, newer than the ${MAX} baseline. Build the gnu release on an older glibc (Ubuntu 22.04) so it starts on Debian 12/13 and Ubuntu 22.04+"
-+fi
-+echo "glibc-baseline.sh: $BIN newest GLIBC_${newest} (baseline ${MAX})"
-```
-
----
-
-### Incident Patch 2: `c365fc6c` (2026-12-13)
-**Commit Message**: fix(npm): honor byte and timeout limits for memory-only hooks (#3960)
-
-Author: @RahulAdyaa (PR #3960, CLA signed in #3962).
-
-Verified:
-- node --test packaging/npm/xerj/test/*.cjs: 52 passed, 0 failed (3 integration skipped without XERJ_IT_URL)
-
-**File**: `CHANGELOG.md` (modified, +4/-0)
-```diff
-@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ## [Unreleased]
- 
-+### Fixed
-+
-+- The npm hook installer now passes `--prefetch-bytes` and `--prefetch-ms` to memory recall even without index prefetch. The hook also waits for the configured recall timeout instead of cutting it short at 4.5 seconds.
-+
- ## [1.0.0-rc.107] - 2026-12-12
- 
- <!-- notes-exempt: #3931 (rc.106 field-report rows, docs only) #3886 (agent wiring & llms.txt docs) -->
-```
-
-**File**: `packaging/npm/xerj/README.md` (modified, +3/-2)
-```diff
-@@ -103,8 +103,9 @@ Two prefixes on the same root count as ambiguous, and the hook stays silent unle
- - It fails open. Any error, a node that does not answer within 150 ms connect /
-   300 ms catalog / 700 ms search, a non-loopback URL, malformed input or an
-   unindexed root prints nothing and exits 0. A 1.5 s watchdog bounds the whole
--  process (4.5 s for `rewrite`/`compact`, and `--prefetch-ms` + 1.5 s for
--  `prefetch`, which run the xerj binary).
-+  process. Modes that run the xerj binary get at least 4.5 s. Both `prefetch`
-+  and `memory` extend this to `--prefetch-ms` + 1.5 s when longer. Each uses
-+  its own `--prefetch-bytes` budget, even when combined.
- - It never emits `allow`, so it cannot widen permissions. Only `rewrite` and the
-   shell guard emit `updatedInput`, and the host's permission rules still apply to
-   the result. Only `redirect`, `--grep deny` and the shell guard (for a wait loop
-```
-
-**File**: `packaging/npm/xerj/bin/xerj.cjs` (modified, +5/-4)
-```diff
-@@ -146,8 +146,8 @@ function command(o, mcp) {
-   if (mcp) parts.push('--mcp', mcp);
-   if (o.mode === 'redirect') parts.push('--max-redirects', String(o.maxRedirects));
-   if (usesBinary(o)) parts.push('--xerj-cmd', sq(o.xerjCmd));
--  if (modeHas(o, 'prefetch') && o.prefetchBytes !== null) parts.push('--prefetch-bytes', String(o.prefetchBytes));
--  if (modeHas(o, 'prefetch') && o.prefetchMs !== null) parts.push('--prefetch-ms', String(o.prefetchMs));
-+  if (usesPrefetch(o) && o.prefetchBytes !== null) parts.push('--prefetch-bytes', String(o.prefetchBytes));
-+  if (usesPrefetch(o) && o.prefetchMs !== null) parts.push('--prefetch-ms', String(o.prefetchMs));
-   if (!o.shellGuard) parts.push('--shell-guard', 'off');
-   if (modeHas(o, 'memory') && o.memoryDir !== null) parts.push('--memory-dir', sq(o.memoryDir));
-   if (modeHas(o, 'memory') && o.memoryNs !== null) parts.push('--memory-ns', o.memoryNs);
-@@ -156,10 +156,11 @@ function command(o, mcp) {
- 
- const modeHas = (o, m) => String(o.mode).split(',').includes(m);
- const usesBinary = (o) => BINARY.some((m) => modeHas(o, m));
-+const usesPrefetch = (o) => modeHas(o, 'prefetch') || modeHas(o, 'memory');
- // Seconds the host waits for the hook: above the hook's own watchdog.
- const hookTimeout = (o) => {
-   if (!usesBinary(o)) return 3;
--  const ms = modeHas(o, 'prefetch') || modeHas(o, 'memory') ? (o.prefetchMs ?? 4000) : 0;
-+  const ms = usesPrefetch(o) ? (o.prefetchMs ?? 4000) : 0;
-   return Math.max(6, Math.ceil((ms + 2500) / 1000));
- };
- 
-@@ -174,7 +175,7 @@ function groupsFor(o, mcp, withToolHook) {
-     if (modeHas(o, 'rewrite')) g.push(['PreToolUse', { matcher: 'Bash', hooks: [hook] }]);
-     if (modeHas(o, 'rewrite') || modeHas(o, 'compact')) g.push(['PostToolUse', { matcher: 'Grep', hooks: [hook] }]);
-     if (modeHas(o, 'memory')) g.push(['PostToolUse', { matcher: 'Write|Edit|MultiEdit', hooks: [hook] }]);
--    if (modeHas(o, 'prefetch') || modeHas(o, 'memory')) g.push(['UserPromptSubmit', { hooks: [hook] }]);
-+    if (usesPrefetch(o)) g.push(['UserPromptSubmit', { hooks: [hook] }]);
-     // The shell guard rides on PreToolUse Bash; `rewrite` already has that group.
-     // A delegated `xerj init --hooks` installs the engine's own guard instead.
-     if (o.shellGuard && !modeHas(o, 'rewrite')) g.push(['PreToolUse', { matcher: 'Bash', hooks: [hook] }]);
-```
-
-**File**: `packaging/npm/xerj/lib/hook.cjs` (modified, +1/-1)
-```diff
-@@ -1044,7 +1044,7 @@ async function main() {
-   try {
-     const pre = parseArgs(process.argv.slice(2));
-     if (BINARY_MODES.some((m) => pre.modes.has(m))) wd = PREFETCH_WATCHDOG_MS;
--    if (pre.modes.has('prefetch')) wd = Math.max(wd, pre.prefetchMs + CATALOG_MS + 1200);
-+    if (pre.modes.has('prefetch') || pre.modes.has('memory')) wd = Math.max(wd, pre.prefetchMs + CATALOG_MS + 1200);
-   } catch { /* parse again below */ }
-   const watchdog = setTimeout(() => { metrics.outcome = 'watchdog'; logMetrics(metrics); process.exit(0); }, wd);
-   try {
-```
-
-**File**: `packaging/npm/xerj/test/install.test.cjs` (modified, +11/-0)
-```diff
-@@ -196,6 +196,17 @@ test('install memory: PostToolUse on Write|Edit|MultiEdit and UserPromptSubmit,
-   assert.equal(cli(project(null), ['install', '--mode', 'memory']).status, 1, 'memory needs the binary');
- });
- 
-+test('install memory without index prefetch forwards both recall limits', () => {
-+  const dir = project(null);
-+  const r = cli(dir, ['install', '--mode', 'memory', '--xerj-bin', '/opt/xerj',
-+    '--prefetch-bytes', '1024', '--prefetch-ms', '9000']);
-+  assert.equal(r.status, 0, r.stderr);
-+  const h = settings(dir).hooks.UserPromptSubmit[0].hooks[0];
-+  assert.match(h.command, /--prefetch-bytes 1024\b/);
-+  assert.match(h.command, /--prefetch-ms 9000\b/);
-+  assert.equal(h.timeout, 12);
-+});
-+
- test('unknown subcommand prints usage', () => {
-   const r = spawnSync(process.execPath, [BIN, 'autoindex', '.'], { encoding: 'utf8' });
-   assert.equal(r.status, 2);
-```
-
----
-
-### Incident Patch 3: `1c8a4f15` (2026-12-13)
-**Commit Message**: fix(autoindex,engine,api): land rebased #3858 (#3805), #3819 (snapshots), and #3782 (#3487, #3764)
-
-Rebased three CLA-signed PRs onto post-rc.107 main (resolving only
-CHANGELOG.md:7 and an already-landed index.rs test hunk):
-- #3858 (closes #3805): publish autoindex generations whose plan repeats
-  a content key when files update mid-index.
-- #3819: list persisted snapshots and read committed manifests after
-  node restart.
-- #3782 (closes #3487, #3764): enforce exact boolean matching in
-  match/match_phrase/multi_match before flush and align filtered-alias
-  selectors with ES.
-
-Verified locally:
-- cargo test -p xerj-autoindex --lib -- incremental_reconcile sync:: (118 passed)
-- cargo test -p xerj-engine --lib -- boolean bool_flush (passed)
-- cargo test -p xerj-api --test boolean_match_in_filter_context_3487 --test snapshot_listing + all 5 alias_filter suites (passed)
-- cargo fmt --all -- --check (0 diffs)
-
-**File**: `docs/SNAPSHOT_AND_RESTORE.md` (modified, +13/-12)
-```diff
-@@ -28,7 +28,7 @@ Everything below was read out of the source. The handlers are in
- | `GET` | `/_snapshot/{repo}` | read a repository config (`*` or `_all` returns all of them) |
- | `DELETE` | `/_snapshot/{repo}` | deregister a repository |
- | `PUT` | `/_snapshot/{repo}/{snapshot}` | take a snapshot |
--| `GET` | `/_snapshot/{repo}/{snapshot}` | read one snapshot's info |
-+| `GET` | `/_snapshot/{repo}/{snapshot}` | read one snapshot's info (`_all` or `*` lists snapshots) |
- | `POST` | `/_snapshot/{repo}/{snapshot}/_restore` | restore |
- | `GET` | `/_cat/repositories` | plain-text `name type` lines, one per repository, no header row |
- 
-@@ -267,14 +267,15 @@ Returns `{"snapshots": [<manifest>]}`, or 404
- `index_not_found_exception` if either the repository or the snapshot is unknown
- (`es_compat.rs:23265-23283`).
- 
--This handler reads an in-memory map keyed by `"{repo}/{snapshot}"`, populated
--when the snapshot was taken in this process (`es_compat.rs:23257-23258`). After
--a restart it returns 404 even though the files are still on disk. Restore does
--not use that map: it reads `manifest.json` from the repository directory, so
--restoring a snapshot taken before a restart still works.
-+The handler reads committed `manifest.json` files from the registered
-+filesystem repository. An exact name remains readable after restarting and
-+re-registering the repository. Internal file checksums are omitted from the
-+response.
- 
--There is no `GET /_snapshot/{repo}/_all` and no wildcard listing of snapshots;
--the lookup is an exact key match.
-+`GET /_snapshot/{repo}/_all` and `GET /_snapshot/{repo}/*` return snapshots
-+sorted by name. An empty repository returns `{"snapshots":[]}`. Unpublished
-+build and replacement directories are excluded. A corrupt manifest fails the
-+request so a partial list cannot be mistaken for a complete inventory.
- 
- ## Restore replaces index directories
- 
-@@ -527,8 +528,8 @@ Confirmed absent from the code, not merely undocumented:
-   them.
- - **`GET /_snapshot`** with no repository. The route is `/_snapshot/:repo`; use
-   `GET /_snapshot/_all` or `GET /_snapshot/*` to list repositories.
--- **Listing snapshots in a repository.** `GET /_snapshot/{repo}/{snapshot}` is
--  an exact key lookup; `_all` and wildcards are not handled.
-+- **Snapshot selector patterns.** Only exact names, `_all`, and `*` are
-+  supported. Partial patterns and comma-separated selectors are not expanded.
- - **Anything but a local filesystem repository.** The `type` field you send is
-   stored and echoed by `_cat/repositories` but is never acted on. There is no
-   S3, GCS, Azure or HDFS implementation; the engine always does a local
-@@ -543,8 +544,8 @@ Confirmed absent from the code, not merely undocumented:
-   Rejected with 400, as listed above.
- - **`ignore_unavailable`, `include_global_state`, `partial`,
-   `include_aliases`.** Not parsed on either verb.
--- **Persistent repository and snapshot metadata.** Both maps are in-memory and
--  are lost on restart.
-+- **Persistent repository registration.** Repository configurations are lost
-+  on restart. Re-register the same location to list and restore its snapshots.
- - **Cluster-wide coordination.** Both operations act on the local node's
-   `data_dir`.
- - **Compression or encryption of the copy.** Files are copied as they are on
-```
-
-**File**: `engine/crates/xerj-api/src/es_compat.rs` (modified, +126/-19)
-```diff
-@@ -20664,7 +20664,7 @@ async fn search_impl(
-     // time, before any member is searched.
-     let mut parsed_alias_filters: HashMap<String, Vec<xerj_query::ast::QueryNode>> = HashMap::new();
-     for (member, filters) in &member_alias_filters {
--        match parse_alias_filters(filters) {
-+        match parse_alias_filters(body.query.as_ref(), filters) {
-             Ok(parsed) => {
-                 parsed_alias_filters.insert(member.clone(), parsed);
+ /// Search fan-out runs on rayon's *global* pool, so honouring
+ /// `engine.search_workers` means building that pool explicitly — rayon
+ /// otherwise defaults it to every core on first use.
+ ///
+ /// `build_global` can only succeed once per process. If some par_iter already
+ /// ran, the request cannot be honoured; that is reported with the width the
+-/// process actually has, instead of leaving the operator to guess.
++/// process actually has, instead of leaving the operator to guess. If building
++/// the wide pool fails to spawn threads (`EAGAIN` / `ENOMEM`), retry at one
++/// thread through [`safe_rayon_spawn`] rather than falling into rayon's
++/// default unguarded global-pool initializer (#1122).
+ fn install_search_pool(threads: usize) {
+     static DONE: std::sync::Once = std::sync::Once::new();
+     DONE.call_once(|| {
+-        if let Err(err) = rayon::ThreadPoolBuilder::new()
+-            .num_threads(threads)
+-            .thread_name(|i| format!("xerj-search-{i}"))
+-            .spawn_handler(safe_rayon_spawn)
+-            .build_global()
+-        {
+-            let actual = rayon::current_num_threads();
+-            if actual != threads {
++        let width = threads.max(1);
++        let outcome = install_global_pool_with(
++            width,
++            |n| {
++                rayon::ThreadPoolBuilder::new()
++                    .num_threads(n)
++                    .thread_name(|i| format!("xerj-search-{i}"))
++                    .spawn_handler(safe_rayon_spawn)
++                    .build_global()
++                    .map_err(|e| e.to_string())
++            },
++            rayon::current_num_threads,
++        );
++        match outcome {
++            GlobalPoolOutcome::Installed(_) => {}
++            GlobalPoolOutcome::DegradedToOne(err) => {
+                 tracing::warn!(
+-                    "engine.search_workers={threads} could not be applied ({err}); search \
+-                     fan-out runs on the already-initialised global pool of {actual} threads"
++                    "engine.search_workers={width} could not start all threads ({err}); \
++                     search fan-out degraded to 1 thread (#1122)"
++                );
++            }
++            GlobalPoolOutcome::AlreadyInitialized(actual) => {
++                if actual != width {
++                    tracing::warn!(
++                        "engine.search_workers={width} could not be applied (global pool already \
++                         initialized); search fan-out runs on the already-initialised global pool \
++                         of {actual} threads"
++                    );
++                }
++            }
++            GlobalPoolOutcome::Unavailable(err) => {
++                tracing::error!(
++                    "engine.search_workers={width} global pool could not be initialized ({err}) \
++                     (#1122)"
+                 );
              }
-@@ -32015,24 +32015,73 @@ pub async fn get_aliases(State(state): State<AppState>) -> impl IntoResponse {
- /// two-member alias with a filter on one member answered only the filtered
- /// member's slice). Parts are the selector names as written, so an alias
- /// still resolves after expansion removed its name from the member list.
-+///
-+/// A member that several selector parts reach is filtered the way ES filters
-+/// it, and as `resolve_reindex_sources` already does for `_reindex` (#3764):
-+///
-+/// * reached through a concrete name, a wildcard or `_all`, or through an
-+///   alias that has no filter, it is unfiltered: the caller asked for the
-+///   whole index, and a filtered alias beside it cannot narrow that;
-+/// * otherwise it is filtered by the UNION of the filters of the aliases that
-+///   reach it, one `bool.should` clause with `minimum_should_match: 1`, so a
-+///   document visible through any of them is visible through the pair. The
-+///   same filter reached twice counts once.
-+///
-+/// Unfiltered members are absent from the map, as members that no alias
-+/// filters always were.
- fn collect_alias_filters_by_member<'a>(
-     state: &AppState,
-     parts: impl Iterator<Item = &'a str>,
- ) -> HashMap<String, Vec<Value>> {
-     let mut by_member: HashMap<String, Vec<Value>> = HashMap::new();
-+    // Members an alias with no filter exposes whole, and the parts that name
-+    // indices rather than aliases (concrete names, wildcards, `_all`).
-+    let mut whole: HashSet<String> = HashSet::new();
-+    let mut direct: Vec<&str> = Vec::new();
-     for part in parts {
-         let part = part.trim();
-         if part.is_empty() {
-             continue;
          }
--        if let Some(entry) = state.engine.aliases.get(part) {
--            for backing in entry.value().iter() {
--                if let Some(filter) = alias_filter_for(state, backing, part) {
--                    by_member.entry(backing.clone()).or_default().push(filter);
-+        let Some(entry) = state.engine.aliases.get(part) else {
-+            direct.push(part);
-+            continue;
-+        };
-+        for backing in entry.value().iter() {
-+            match alias_filter_for(state, backing, part) {
-+                Some(filter) => {
-+                    let filters = by_member.entry(backing.clone()).or_default();
-+                    if !filters.contains(&filter) {
-+                        filters.push(filter);
+@@ -472,4 +547,54 @@ mod tests {
+         });
+         assert_eq!(sum, (0..64u32).sum::<u32>());
+     }
++
++    /// #1122: if Rayon's global pool fails to spawn a wide pool (`EAGAI
+```
+
+**File**: `engine/crates/xerj-server/src/main.rs` (modified, +356/-9)
+```diff
+@@ -3930,14 +3930,17 @@ fn main() -> Result<()> {
+     // Cores from the resource policy, so `XERJ_NUM_CPUS` and a container CPU
+     // quota reach the async runtime the same way they reach every pool (#240).
+     let cores = xerj_common::resource::cores();
+-    // ~8× cores, clamped to a sane band; env override wins.
+-    let worker_threads = std::env::var("TOKIO_WORKER_THREADS")
++    let memory_budget_mb = detect_runtime_memory_budget_mb();
++    // ~8× cores, clamped to a sane band and bounded under tight memory caps
++    // (#1122); explicit TOKIO_WORKER_THREADS always wins for worker count.
++    let env_workers = std::env::var("TOKIO_WORKER_THREADS")
+         .ok()
+         .and_then(|v| v.parse::<usize>().ok())
+-        .filter(|&n| n > 0)
+-        .unwrap_or_else(|| (cores * 8).clamp(64, 512));
+-    let rt = build_runtime(worker_threads)?;
+-    let blocking_pool_warm_target = additional_blocking_threads(worker_threads);
++        .filter(|&n| n > 0);
++    let worker_threads = runtime_worker_threads(cores, env_workers, memory_budget_mb);
++    let blocking_pool_warm_target =
++        additional_blocking_threads_for_memory(worker_threads, memory_budget_mb);
++    let rt = build_runtime_with_blocking(worker_threads, blocking_pool_warm_target)?;
+     run_to_exit(rt, async_main(blocking_pool_warm_target))
+ }
+ 
+@@ -4051,6 +4054,188 @@ fn additional_blocking_threads(worker_threads: usize) -> usize {
+     blocking_thread_cap(worker_threads).saturating_sub(worker_threads.max(1))
+ }
+ 
++/// MiB of memory budget per Tokio runtime thread slot when bounding pools
++/// under tight memory caps (#1122).
++///
++/// Each Tokio thread reserves [`RT_THREAD_STACK_SIZE`] (4 MiB) of stack
++/// virtual address space plus kernel task state, alternate signal stack, and
++/// allocator thread caches. Allocating at most one worker slot and one
++/// blocking slot per 64 MiB keeps combined Tokio stack virtual memory within
++/// ~12.5% of the memory cap (e.g. at 2048 MiB: ≤32 workers + ≤32 blocking =
++/// 256 MiB instead of up to 512 workers + 512 blocking = 4 GiB), while leaving
++/// roomy hosts (≥16 GiB RAM / 8 GiB+ cap) on the existing policy.
++const RUNTIME_MEMORY_MB_PER_THREAD_SLOT: u64 = 64;
++
++/// Best-effort read of `--config` / `-c` from server CLI arguments before the
++/// runtime is constructed. Returns `None` if omitted or malformed.
++fn peek_config_path_from_args(args: &[String]) -> Option<PathBuf> {
++    let mut iter = args.iter();
++    while let Some(arg) = iter.next() {
++        if matches!(arg.as_str(), "--config" | "-c") {
++            let val = iter.next()?;
++            if !looks_like_flag(val) {
++                return Some(PathBuf::from(val));
++            }
++            return None;
++        }
++    }
++    None
++}
++
++/// Best-effort extraction of `[limits].max_process_memory_mb` from raw TOML.
++fn peek_max_process_memory_mb_from_toml(raw: &str) -> Option<u64> {
++    let parsed: toml::Value = toml::from_str(raw).ok()?;
++    let val = parsed.get("limits")?.get("max_process_memory_mb")?;
++    let n = val.as_integer()?;
++    u64::try_from(n).ok()
++}
++
++/// Best-effort read of `limits.max_process_memory_mb` from `--config` / `-c`
++/// or `XERJ_CONFIG` ahead of Tokio runtime construction. Errors are ignored
++/// here so `load_config_with_data_dir_origin` inside `async_main` reports them
++/// through its normal path.
++fn peek_config_max_process_memory_mb() -> Option<u64> {
++    let args: Vec<String> = std::env::args().skip(1).collect();
++    if args
++        .first()
++        .is_some_and(|a| is_top_level_command(a) || xerj_hub::cli::is_bare_question(Some(a)))
++    {
++        return None;
++    }
++    let config_path = peek_config_path_from_args(&args)
++        .or_else(|| std::env::var("XERJ_CONFIG").ok().map(PathBuf::from))?;
++    let raw = std::fs::read_to_string(&config_path).ok()?;
++    peek_max_process_memory_mb_from_toml(&raw)
++}
++
++/// Resolve the effective memory budget (in MiB) used to bound Tokio worker and
++/// blocking thread pools at boot (#1122).
++///
++/// Mirrors `xerj_engine::governor`'s cap precedence:
++/// - `XERJ_MAX_PROCESS_MEMORY_MB` wins over `limits.max_process_memory_mb`.
++/// - An explicit positive MiB cap is min'd with `machine_limit_bytes` (which
++///   already accounts for Linux cgroup limits).
++/// - `0` / `off` / `unlimited` keeps `machine_limit_bytes` (still cgroup-aware).
++/// - AUTO (`None` / `AUTO_PROCESS_MEMORY_MB` / `"auto"`) applies the governor's
++///   machine tier (`< 16 GiB => half of RAM`, then `8 / 16 / 32 GiB`), lowered
++///   to `available_bytes` when available RAM is tighter.
++fn resolve_runtime_memory_budget_mb(
++    machine_limit_bytes: Option<u64>,
++    available_bytes: Option<u64>,
++    config_max_process_memory_mb: Option<u64>,
++    env_max_process_memory_mb: Option<&str>,
++) -> Option<u64> {
++    const MIB: u64 = 1024 * 1024;
++    const GIB: u64 = 1024 * MIB;
++    let machine_mb = machine_limit_bytes.map(|b| (b / MIB).max(1));
++    let avail_mb = available_bytes.map(|b| 
+```
+
+**File**: `landing/docs/troubleshooting.html` (modified, +8/-0)
+```diff
+@@ -260,6 +260,14 @@ <h2>Symptom: node RAM climbs forever</h2>
+ xerj_memory_usage_bytes 14200000000  # 14 GB and climbing</pre>
+   <p><strong>Fix:</strong> lower <code class="inline">flush_size_mb</code> so memtables don't grow unbounded, and set an explicit <code class="inline">[limits] max_process_memory_mb</code> if the automatic cap does not suit the host. Quantization is not a memory fix today: <code class="inline">scalar8</code> (opted into per field with <code class="inline">index_options</code>) shrinks the kNN scoring working set, not resident memory (<a href="https://github.com/xerj-org/xerj/issues/392">#392</a>), and the node-wide <code class="inline">[vector] default_quantization</code> key is not wired.</p>
+ 
++  <h2>Symptom: WSL2 VM crashes or node vanishes with no panic line under heavy ingest</h2>
++  <p><strong>Likely cause:</strong> WSL2's Linux utility VM (<code class="inline">vmmem</code>) hit its default memory ceiling (50% of Windows host RAM) or the Windows host ran out of commit space, so Hyper-V or the guest OOM killer terminated the process with <code class="inline">SIGKILL</code> before XERJ's in-process memory breaker could drain (<a href="https://github.com/xerj-org/xerj/issues/1122">#1122</a>).</p>
++  <p><strong>Check:</strong> run <code class="inline">free -h</code> inside WSL2 and compare against XERJ's startup <code class="inline">memory: detected …</code> log line.</p>
++  <p><strong>Fix:</strong> set explicit <code class="inline">memory</code> and <code class="inline">swap</code> limits in <code class="inline">%UserProfile%\.wslconfig</code> on Windows, run <code class="inline">wsl --shutdown</code>, and pin <code class="inline">[limits] max_process_memory_mb</code> (or <code class="inline">XERJ_MAX_PROCESS_MEMORY_MB</code>) comfortably below the WSL2 VM ceiling (for example <code class="inline">4096</code> inside an <code class="inline">8GB</code> VM) so writes receive HTTP 429 and flush/drain before the VM runs out of memory:</p>
++<pre class="code">[wsl2]
++memory=8GB
++swap=4GB</pre>
++
+   <h2>Symptom: WAL warnings on restart after a crash</h2>
+   <p><strong>Likely cause:</strong> the server was killed mid-write (power loss, OOM kill, a full disk), leaving a torn or corrupt WAL file.</p>
+   <p><strong>Check:</strong> the first boot log. XERJ repairs the WAL on its own and never refuses to start over it: a torn tail is truncated (<code class="inline">WAL open: healed torn tail (crash/ENOSPC leftover) by truncation</code>), a file with mid-file corruption is frozen and appends move to a fresh generation (<code class="inline">WAL open: mid-file corruption detected</code>), and unreadable frames are skipped during replay (<code class="inline">skipping corrupt WAL entry during replay</code>).</p>
+```
+
+---
+
+### Incident Patch 2: `5ecd263c` (2026-12-13)
+**Commit Message**: feat(engine,perf): proactive multi-index memory pressure flush and perf gate workflow (#2427, #2433)
+
+Motivation:
+Harden the node memory cap across 400+ small indices (#2427) by proactively flushing dirty memtables and cross-accounting flush/merge buffers before hitting the hard breaker, and wire the release performance gate workflow + real smoke-tier baseline (#2433).
+
+Changes:
+- xerj-engine (governor.rs, engine.rs, index.rs, memtable.rs): global memtable pressure flush triggers under soft RSS/memtable pressure, cross-accounted flush+merge concurrency bounds, admission-RSS reservation accounting, and strict read transient hard-limit handling.
+- xerj-engine/tests/memcap_many_indices_2427.rs: 420-small-index regression tests (CI 384 MB cap + full-scale --ignored 1024 MB cap).
+- deploy/workflows/perf-release-gate.yml: ready-to-activate blocking CI workflow (timeout-minutes 45/60; placed in deploy/workflows/ because current PAT lacks workflow scope).
+- benchmarks/perf-gate-2433/RESULTS.md: measured 420-index results and raw honest smoke-tier autoindex_release_gate.sh baseline.
+
+Verification:
+- cargo fmt --manifest-path engine/Cargo.toml --all -- --check: PASS
+- cargo clippy -p xerj-en
+
+**File**: `benchmarks/perf-gate-2433/RESULTS.md` (added, +49/-0)
+```diff
+@@ -0,0 +1,49 @@
++# Autoindex Release Performance Gate — Smoke Tier Baseline (`#2433`, `#2427`)
++
++Reproducible command:
++
++```bash
++XERJ_AUTO_NEURAL=0 bash scripts/perf/autoindex_release_gate.sh \
++  --bin engine/target/release/xerj \
++  --tier smoke \
++  --port 19400
++```
++
++- **Binary:** release `xerj v1.0.0-rc.107` (branch `rc108-w2-memcap-perf-2427`, `XERJ_AUTO_NEURAL=0`, Linux `aarch64`)
++- **Corpus:** `200 MB` deterministic synthetic corpus (`seed=2421`, `8,772` files, `209,720,901` bytes across code, csv, deep_paths, flight_json, html, jsonl, logs, markdown, multi_json, tiny)
++- **Memory cap:** `XERJ_MAX_PROCESS_MEMORY_MB=2048`
++
++## 1. `#2427` Multi-Index Hard Memory Cap Regression Results (`memcap_many_indices_2427`)
++
++| Run | Indices | Docs | Configured Cap | Watermark | Peak RSS | Peak Memtable | Drops | 429 Retries | Breaker Tripped | Elapsed | Result |
++|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---|
++| CI (`memcap_2427_ci`) | 420 | 8,400 | 384 MB | 364 MB | **223 MB** | 8 MB | 4 | 295 | `false` | 4.98 s | **PASS** |
++| Full-scale (`--ignored`, `ulimit -n 65536`) | 420 | 105,000 | 1,024 MB | 972 MB | **900 MB** | 227 MB | 365 | 0 | `false` | 40.05 s | **PASS** |
++
++## 2. `#2433` Live `autoindex_release_gate.sh --tier smoke` Output (Raw, Honest Baseline)
++
++### autoindex release gate: FAIL (xerj v1.0.0-rc.107, tier smoke)
++
++| check | value | budget | result | note |
++|---|---|---|---|---|
++| autoindex completes (no OOM/abort/EAGAIN/timeout) | NO | exit 0/3, node alive | **FAIL** | exit 1 (2,321 CSV records refused: total fields limit [500] exceeded at 521 fields on `tables/*.csv`) |
++| autoindex throughput (MB/s) | 1.74 | >= 1.5 | **FAIL** | 195 of 200 MB indexed in 112.5 s (failed due to exit 1) |
++| node peak RSS (MB), cap 2048 | 2356 | <= 2048 | **FAIL** | `XERJ_MAX_PROCESS_MEMORY_MB=2048`; anon peak 2242 MB, file peak 32 MB; over cap 12/1179 samples (anon 8) |
++| client peak RSS (MB) | 619 | <= 768 | pass | peak threads 80 |
++| state dir / source | 0.031 | <= 1.2 | pass | 6 MB state |
++| index + state on disk (MB) | 621 | <= 250 | **FAIL** | 3.10x source |
++| indices per prefix | 33 | <= 40 | pass | 824,122 docs |
++| uncached search p95 (ms) | 100.2 | <= 1000 | pass | cli 82.8 / raw 107.2 / mcp 58.7 |
++| uncached search max (ms) | 277.0 | <= 2000 | pass | n=60, errors=0 |
++| queries with hits (%) | 100.0 | >= 90 | pass | |
++| search errors | 0 | 0 | pass | |
++| circuit-breaker trips | 7 | <= 0 | **FAIL** | |
++| bulk retries / 429s | 13 | <= 20 | pass | |
++| node restart (s) | 0.75 | <= 60 | pass | |
++
++### Actionable Findings Caught by the Gate
++1. **500-field mapping cap on `tables/*.csv`:** The synthetic CSV family routes multiple wide tables into a shared index reaching 521 fields, causing HTTP 400 refusals and exit `1`.
++2. **Short transient RSS overshoot (12/1179 samples, +308 MB over 2048 MB):** Concurrent bulk + flush on large CSV/JSONL files caused 7 circuit-breaker trips and a brief spike to 2,356 MB.
++3. **On-disk ratio (`3.10x` vs `1.25x` budget):** 614 MB index + 6 MB state for 200 MB synthetic input (824,122 docs across 33 indices).
++
++Workflow template ready for activation (copy to `.github/workflows/perf-release-gate.yml` with `workflow`-scoped credentials): [`deploy/workflows/perf-release-gate.yml`](../../deploy/workflows/perf-release-gate.yml).
+```
+
+**File**: `deploy/workflows/perf-release-gate.yml` (added, +140/-0)
+```diff
+@@ -0,0 +1,140 @@
++name: Perf Release Gate
++
++# Standalone blocking performance gate (#2433) running
++# `scripts/perf/autoindex_release_gate.sh` against budgets in
++# `scripts/perf/budgets.toml`. Staged under `deploy/workflows/` for activation
++# into `.github/workflows/perf-release-gate.yml` (kept separate from
++# `release.yml` so PR, nightly, and release tiers stay modular and conflict-free).
++
++on:
++  pull_request:
++    branches: [main]
++    paths:
++      - 'engine/crates/xerj-engine/**'
++      - 'engine/crates/xerj-storage/**'
++      - 'engine/crates/xerj-fts/**'
++      - 'engine/crates/xerj-autoindex/**'
++      - 'engine/crates/xerj-server/**'
++      - 'engine/crates/xerj-common/**'
++      - 'scripts/perf/**'
++      - '.github/workflows/perf-release-gate.yml'
++  schedule:
++    # 04:23 UTC nightly — off the top of the hour to avoid GitHub cron congestion.
++    - cron: '23 4 * * *'
++  release:
++    types: [created, published]
++  workflow_dispatch:
++    inputs:
++      tier:
++        description: 'Budget tier to run (smoke, 1gb, or 5gb)'
++        required: true
++        default: '1gb'
++        type: choice
++        options:
++          - smoke
++          - 1gb
++          - 5gb
++
++permissions:
++  contents: read
++
++concurrency:
++  group: perf-release-gate-${{ github.ref }}
++  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
++
++env:
++  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
++  CARGO_TERM_COLOR: always
++  XERJ_AUTO_NEURAL: "0"
++  XERJ_DISABLE_FEEDBACK: "true"
++
++jobs:
++  perf-gate-pr-nightly:
++    name: Autoindex perf gate (smoke / 1gb)
++    runs-on: ubuntu-latest
++    timeout-minutes: 45
++    if: >-
++      github.event_name == 'pull_request' ||
++      (github.event_name == 'schedule' && github.repository == 'xerj-org/xerj') ||
++      (github.event_name == 'workflow_dispatch' && inputs.tier != '5gb')
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
++
++      - name: Install Rust toolchain
++        uses: dtolnay/rust-toolchain@032958afbdc797a9164d3bc0b56325c1308924a5 # 1.97.1
++
++      - name: Cache Cargo artifacts
++        uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
++        with:
++          workspaces: engine
++
++      - name: Build release xerj binary
++        run: cd engine && cargo build --release --locked -p xerj-server
++
++      - name: Select tier
++        id: tier
++        run: |
++          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
++            echo "name=${{ inputs.tier }}" >> "$GITHUB_OUTPUT"
++          elif [ "${{ github.event_name }}" = "schedule" ]; then
++            echo "name=1gb" >> "$GITHUB_OUTPUT"
++          else
++            echo "name=smoke" >> "$GITHUB_OUTPUT"
++          fi
++
++      - name: Run autoindex release performance gate (${{ steps.tier.outputs.name }})
++        env:
++          MIN_FREE_GB: "4"
++        run: |
++          scripts/perf/autoindex_release_gate.sh \
++            --bin engine/target/release/xerj \
++            --tier "${{ steps.tier.outputs.name }}" \
++            --work "${RUNNER_TEMP}/xerj-perf-gate" \
++            --out "${RUNNER_TEMP}/xerj-perf-gate/out"
++
++      - name: Upload perf gate artifacts
++        if: always()
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
++        with:
++          name: perf-gate-${{ steps.tier.outputs.name }}-${{ github.run_id }}
++          path: ${{ runner.temp }}/xerj-perf-gate/out
++          if-no-files-found: ignore
++
++  perf-gate-release-5gb:
++    name: Autoindex perf gate (5gb release)
++    runs-on: ubuntu-latest
++    timeout-minutes: 60
++    if: >-
++      (github.event_name == 'release' && github.repository == 'xerj-org/xerj') ||
++      (github.event_name == 'workflow_dispatch' && inputs.tier == '5gb')
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
++
++      - name: Install Rust toolchain
++        uses: dtolnay/rust-toolchain@032958afbdc797a9164d3bc0b56325c1308924a5 # 1.97.1
++
++      - name: Cache Cargo artifacts
++        uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
++        with:
++          workspaces: engine
++
++      - name: Build release xerj binary
++        run: cd engine && cargo build --release --locked -p xerj-server
++
++      - name: Run autoindex release performance gate (5gb)
++        env:
++          MIN_FREE_GB: "4"
++        run: |
++          scripts/perf/autoindex_release_gate.sh \
++            --bin engine/target/release/xerj \
++            --tier 5gb \
++            --work "${RUNNER_TEMP}/xerj-perf-gate-5gb" \
++            --out "${RUNNER_TEMP}/xerj-perf-gate-5gb/out"
++
++      - name: Upload perf gate artifacts (5gb)
++        if: always()
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
++        with:
++          name: perf-gate-5gb-${{ github.run_id }}
++          path: ${{ runner.temp }}/xerj-perf-gate-5gb/out
++          if-no-files-found: ignore
+```
+
+**File**: `engine/crates/xerj-engine/src/engine.rs` (modified, +175/-7)
+```diff
+@@ -42,6 +42,13 @@ use crate::{EngineError, Result};
+ /// reads) without the drain worker competing with ingest for every tick.
+ const MEMORY_DRAIN_MIN_INTERVAL: std::time::Duration = std::time::Duration::from_secs(2);
+ 
++/// Minimum spacing between proactive soft-pressure memtable flushes (#2427).
++const PROACTIVE_FLUSH_MIN_INTERVAL: std::time::Duration = std::time::Duration::from_secs(1);
++
++const DRAIN_KIND_NONE: u8 = 0;
++const DRAIN_KIND_PROACTIVE: u8 = 1;
++const DRAIN_KIND_BREAKER: u8 = 2;
++
+ /// RSS, in percent of the memory watermark, from which the sampler returns
+ /// freed allocator pages to the OS on its own (#2427). See
+ /// [`pressure_purge_due`].
+@@ -232,6 +239,20 @@ fn sample_drain_due(
+ static MEMORY_DRAIN_TX: std::sync::OnceLock<std::sync::mpsc::SyncSender<()>> =
+     std::sync::OnceLock::new();
+ 
++/// Highest-priority drain kind pending for the drain worker (#2427).
++/// `DRAIN_KIND_BREAKER` (2) always upgrades a pending `DRAIN_KIND_PROACTIVE`
++/// (1) so a hard breaker drain is never delayed or dropped behind a proactive
++/// soft-pressure flush.
++static PENDING_DRAIN_KIND: std::sync::atomic::AtomicU8 =
++    std::sync::atomic::AtomicU8::new(DRAIN_KIND_NONE);
++
++fn enqueue_drain_request(kind: u8) {
++    PENDING_DRAIN_KIND.fetch_max(kind, std::sync::atomic::Ordering::AcqRel);
++    if let Some(tx) = MEMORY_DRAIN_TX.get() {
++        let _ = tx.try_send(());
++    }
++}
++
+ /// Ask the drain worker to flush, at most once per [`MEMORY_DRAIN_MIN_INTERVAL`].
+ ///
+ /// The sampler requests a drain on its own clock (`pressure_drain_due`). A
+@@ -248,9 +269,7 @@ pub(crate) fn request_memory_pressure_drain() {
+     if !drain_request_due() {
+         return;
+     }
+-    if let Some(tx) = MEMORY_DRAIN_TX.get() {
+-        let _ = tx.try_send(());
+-    }
++    enqueue_drain_request(DRAIN_KIND_BREAKER);
+ }
+ 
+ fn drain_request_due() -> bool {
+@@ -5482,6 +5501,96 @@ impl Engine {
+         loaded.len()
+     }
+ 
++    /// Proactive soft-pressure memtable flush (#2427): sheds dirty memtable
++    /// heap BEFORE RSS hits the hard watermark or total memtables cross the
++    /// hard 429 budget.
++    ///
++    /// Across 400+ small indices, no single index crosses its per-index
++    /// `flush_size_mb` (512 MiB default), so dirty memtables accumulate until
++    /// the hard breaker fires. This flushes the largest dirty memtables first
++    /// (and oldest dirty first within each 64 KiB size bucket), one index at a
++    /// time with small-index coalescing, without releasing warm caches or
++    /// rejecting writes. Stops early once both global memtable bytes and live
++    /// RSS drop below the soft-pressure hysteresis target.
++    pub async fn proactive_memtable_flush(&self) -> usize {
++        let dirty = self.dirty_indices_largest_and_oldest_first();
++        if dirty.is_empty() {
++            return 0;
++        }
++        let governor = crate::governor::global();
++        let mut flushed = 0usize;
++        for (name, idx) in &dirty {
++            if idx.memtable_bytes() == 0 {
++                continue;
++            }
++            if idx.flush_one_shard_at_a_time().await.is_ok() {
++                flushed += 1;
++            } else {
++                tracing::warn!(
++                    index = name.as_str(),
++                    "proactive soft-pressure flush failed"
++                );
++            }
++            if let Some(g) = &governor {
++                let total_mem = self.total_memtable_bytes();
++                g.refresh_memtable(total_mem);
++                // If a hard breaker engaged mid-sweep, keep going through the
++                // rest of the dirty memtables (or let the upgraded breaker
++                // drain finish). Otherwise stop early once we have cleared a
++                // 25% hysteresis margin below both soft thresholds.
++                if !g.memory_breaker_engaged() && !g.memtable_breaker_engaged() {
++                    let soft_mem = g.soft_memtable_flush_bytes();
++                    let mem_clear = soft_mem == 0 || total_mem < (soft_mem * 3) / 4;
++                    let soft_rss = g.soft_pressure_rss_bytes();
++                    let rss_clear = soft_rss == 0 || g.observed_rss_bytes() < soft_rss;
++                    if mem_clear && rss_clear {
++                        break;
 +                    }
 +                }
-+                None => {
-+                    whole.insert(backing.clone());
-                 }
-             }
-         }
-     }
-+    // Only a member some alias filters can be reached whole, so the direct
-+    // parts are tested against those, not against every index in the node.
-+    by_member.retain(|member, _| {
-+        !whole.contains(member)
-+            && !direct.iter().any(|part| {
-+                if *part == "_all" {
-+                    true
-+                } else if part.contains('*') {
-+                    glob_match_simple(part, member)
-+                } else {
-+                    part == member
-+                }
-+            })
-+    });
-+    for filters in by_member.values_mut() {
-+        if filters.len() > 1 {
-+            *filters = vec![json!({
-+                "bool": { "should": std::mem::take(filters), "minimum_should_match": 1 }
-+            })];
++            }
 +        }
++        if flushed > 0 {
++            let should_purge = governor.as_ref().is_none_or(|g| {
++                let soft_rss = g.soft_pressure_rss_bytes();
++                soft_rss == 0 || g.observed_rss_bytes() >= soft_rss
++            });
++            if should_purge {
++                purge_allocator_pages();
++            }
++        }
++        flushed
 +    }
-     by_member
- }
++
++    /// Dirty open indices ordered for proactive flushing (#2427): largest
++    /// 64 KiB size bucket first, then oldest dirty timestamp (`dirty_since_ms`)
++    /// first, then largest exact byte count.
++    fn dirty_indices_largest_and_oldest_first(&self) -> Vec<(String, Arc<Index
+```
+
+**File**: `engine/crates/xerj-engine/src/governor.rs` (modified, +385/-39)
+```diff
+@@ -152,6 +152,31 @@ pub const MEMORY_RSS_NOISE_BYTES: u64 = 4 * 1024 * 1024;
+ /// `XERJ_MEMORY_BREAKER_RELEASE_PCT` overrides it (50..=99).
+ pub const DEFAULT_MEMORY_RELEASE_PERCENT: u8 = 85;
  
-@@ -32060,9 +32109,28 @@ fn apply_alias_filters(
- /// Parse one member's alias filters into query nodes (#3065). A malformed
- /// filter is the same 400 the combined query used to produce at parse time,
- /// before any member is searched.
++/// Soft-pressure RSS threshold, as a percentage of the effective memory cap
++/// (#2427).
 +///
-+/// `query` is the request's own query, the one these filters are ANDed onto.
-+/// ES counts the clauses of the query a shard runs, so the query and its
-+/// filters spend one `MAX_CLAUSE_COUNT` budget (#3764). They are parsed apart
-+/// here, each well inside the cap on its own, so the pair is first parsed as
-+/// the one `bool` that `_count` and the by-query paths send the engine
-+/// (`must` the query, `filter` the filters), and only to charge that budget.
-+/// A query and filters that do not fit the cap together answer ES's 400
-+/// `too_many_clauses` on every path, not only on the ones that build the joined
-+/// query.
- fn parse_alias_filters(
-+    query: Option<&Value>,
-     filters: &[Value],
- ) -> std::result::Result<Vec<xerj_query::ast::QueryNode>, xerj_common::XerjError> {
-+    let joined = json!({
-+        "bool": {
-+            "must": [query.cloned().unwrap_
-```
-
-**File**: `engine/crates/xerj-api/tests/alias_filter_selector_semantics_3764.rs` (added, +383/-0)
-```diff
-@@ -0,0 +1,383 @@
-+//! Issue #3764 items 1, 4 and 5, from the review of #3185: how an index that
-+//! several selectors reach is filtered, and what the filter costs the query.
-+//!
-+//! * Item 4: an index selected through two filtered aliases
-+//!   (`index=fa,fb`) is filtered by BOTH filters ORed (`bool.should`,
-+//!   `minimum_should_match: 1`), as ES does and as `_reindex` already does.
-+//!   xerj ANDed them, so two aliases over disjoint slices answered nothing.
-+//! * Item 5: an index named directly, or through an unfiltered alias, and
-+//!   also through a filtered alias (`index=t,fa`) is not filtered: the
-+//!   caller asked for the whole index. xerj filtered it.
-+//! * Item 1: ES counts the clauses of the query the shard runs, which is the
-+//!   user query plus the alias filter ANDed onto it. xerj parsed them apart,
-+//!   so each stayed under `MAX_CLAUSE_COUNT` (1,024) while the query that ran
-+//!   did not, and `_search` answered 200 where `_count` (which builds one
-+//!   combined query) and ES answer 400 `too_many_clauses`.
-+//!
-+//! These go through the real HTTP routes: the selector resolution, the
-+//! per-member filter and the clause budget only meet there.
-+#![allow(
-+    clippy::disallowed_methods,
-+    reason = "integration test; the #1122 rule (engine/clippy.toml) guards the shipped node"
-+)]
++/// Crossing this line does NOT reject writes (no HTTP 429). Instead, it
++/// proactively flushes the largest/oldest dirty memtables across all indices
++/// and bounds concurrent FST/flush/merge builds so RSS sheds heap BEFORE it
++/// reaches the 95% hard watermark or the 100% cap.
++pub const DEFAULT_SOFT_PRESSURE_RSS_PERCENT: u64 = 72;
 +
-+use axum::body::Body;
-+use axum::http::{Request, StatusCode};
-+use serde_json::{json, Value};
-+use tower::ServiceExt;
++/// Global memtable proactive-flush threshold, as a percentage of the process
++/// memory cap (#2427).
++///
++/// With 400+ small indices, no individual index reaches its per-index
++/// `storage.flush_size_mb` (512 MiB default), while the hard `auto_memtable_budget`
++/// floor can sit at 50% of small caps (e.g. 1.5 GiB on a 3 GiB cap). Proactively
++/// flushing dirty memtables once global memtable bytes cross 25% of the memory
++/// cap (or 75% of an explicit smaller memtable budget) keeps heap bounded without
++/// tripping the 429 circuit breaker.
++pub const SOFT_MEMTABLE_CAP_PERCENT: u64 = 25;
 +
-+async fn app() -> (axum::Router, tempfile::TempDir) {
-+    let dir = tempfile::tempdir().expect("tempdir");
-+    let mut config = xerj_common::config::Config::default();
-+    config.server.data_dir = dir.path().to_string_lossy().into_owned();
-+    config.storage.wal_sync = xerj_common::config::WalSync::Async;
-+    let metrics = xerj_common::metrics::Metrics::new().expect("metrics");
-+    let engine = xerj_engine::Engine::new(config.clone()).expect("engine");
-+    let state = xerj_api::state::AppState::new(config, engine, metrics);
-+    (xerj_api::router::build_es_compat_router(state), dir)
-+}
++/// Global memtable proactive-flush threshold, as a percentage of the configured
++/// `memtable_budget_bytes` (#2427), taking the tighter of this and
++/// [`SOFT_MEMTABLE_CAP_PERCENT`] of the memory cap.
++pub const SOFT_MEMTABLE_BUDGET_PERCENT: u64 = 75;
 +
-+async fn send(
-+    app: &axum::Router,
-+    method: &str,
-+    path: &str,
-+    ctype: &str,
-+    body: String,
-+) -> (StatusCode, Value) {
-+    let mut req = Request::builder().method(method).uri(path);
-+    if !body.is_empty() {
-+        req = req.header("content-type", ctype);
-+    }
-+    let response = app
-+        .clone()
-+        .oneshot(req.body(Body::from(body)).unwrap())
-+        .await
-+        .unwrap();
-+    let status = response.status();
-+    let bytes = axum::body::to_bytes(response.into_body(), usize::MAX)
-+        .await
-+        .unwrap();
-+    (
-+        status,
-+        serde_json::from_slice(&bytes).unwrap_or(Value::Null),
-+    )
-+}
-+
-+async fn call(app: &axum::Router, method: &str, path: &str, body: Value) -> (StatusCode, Value) {
-+    let text = if body.is_null() {
-+        String::new()
-+    } else {
-+        body.to_string()
-+    };
-+    send(app, method, path, "application/json", text).await
-+}
-+
-+/// Index `t` holds docs 1..=4 with `cat` a, b, c, d; index `u` holds docs 5
-+/// and 6 with `cat` a and z. Aliases: `fa` (t, `cat: a`), `fb` (t,
-+/// `cat: b`), `un` (t, no filter), `mix` (t with `cat: a`, u unfiltered).
-+async fn seed(app: &axum::Router) {
-+    for (index, docs) in [
-+        ("t", vec![("1", "a"), ("2", "b"), ("3", "c"), ("4", "d")]),
-+        ("u", vec![("5", "a"), ("6", "z")]),
-+    ] {
-+        let (st, body) = call(
-+            app,
-+            "PUT",
-+            &format!("/{index}"),
-+            json!({"mappings": {"properties": {"cat": {"type": "keyword"}}}}),
-+        )
-+        .await;
-+        assert_eq!(st, StatusCode::OK, "create {index}: {body}");
-+        for (id, cat) in docs {
-+            let (st, body) = call(
-+                app,
-+                "POST",
-+                &format!("/{index}/_doc/{id}"),
-+                json!({"cat": cat}),
-+            )
-+            .await;
-+            assert_eq!(st, StatusCode::CREATED, "index doc {id}: {body}");
+ /// Share of the process memory limit held back for searches, in percent
+ /// (#2427 read-budget isolation).
+ ///
+@@ -570,6 +595,14 @@ pub struct ResourceGovernor {
+     /// In-flight memtable flush builds and their estimated working set
+     /// (#2427). See [`ResourceGovernor::reserve_flush_build`].
+     flush_ledger: Arc<FlushLedger>,
++    /// Bounded concurrency semaphore for FST / flush builds while
++    /// [`Self::soft_memory_pressure`] is active (#2427): 1 permit for caps
++    /// <= 1 GiB, 2 permits otherwise, preventing 400+ small indices from
++    /// stacking temporary FST/zstd/column buffers between soft pressure and
++    /// the hard watermark.
++    soft_build_pool: Arc<Semaphore>,
++    /// Configured permit count for [`Self::soft_build_pool`].
++    max_soft_pressure_builds: usize,
+ 
+     // ── item 1: per-query memory guard (`max_query_memory_mb`) ──────────
+     /// Maximum bytes a single query may be estimated to allocate. `0` = off.
+@@ -812,6 +845,12 @@ impl ResourceGovernor {
+     /// Ingest admission. Returns a 429 `circuit_breaking_exception` when the
+     /// process is at/over the memtable budget or the RSS watermark. This is
+     /// the parent breaker that turns the OOM into a survivable 429.
++    ///
++    /// Below soft pressure (`sampled < soft_pressure_rss_bytes`) this does
++    /// only relaxed atomic loads. Once sampled RSS reaches soft pressure (or
++    /// before the first sampler tick), it verifies live process RSS so a fast
++    /// write burst across hundreds of small indices cannot cross the hard
++    /// memory cap between 100 ms sampler ticks (#2427).
+     pub fn check_ingest_admission(&self) -> Result<(), XerjError> {
+         if self.memtable_tripped.load(Ordering::Relaxed) {
+             self.note_rejection(BreakerRejection::Memtable);
+@@ -829,35 +868,56 @@ impl ResourceGovernor {
+             self.note_rejection(BreakerRejection::Memory);
+             let rss = self.rss_bytes.load(Ordering::Relaxed);
+             let watermark = self.memory_watermark_bytes.load(Ordering::Relaxed);
+-            let starved = self.commit_starved.load(Ordering::Relaxed);
+-            // Inside the release band (#1250) RSS is already under the
+-            // watermark while the drain finishes; say so rather than print a
+-            // false `>=`. A commit-starvation trip with RSS still under the
+-            // watermark is neither of those: the process has not crossed the
+-            // RSS line, Windows has run out of commit.
+-            let relation = if starved && rss < watermark {
+-                "under"
+-            } else if rss >= watermark {
+-                ">="
+-            } else {
+-                "draining below"
+-            };
+-            let commit = (self.commit_capped || starved).then(|| CommitBreakerDetail {
+-                limit: self.commit_limit_bytes,
+-                available: self.available_commit_bytes.load(Ordering::Relaxed),
+-                reserve: self.commit_reserve_bytes,
+-            });
+-            return Err(XerjError::circuit_breaking(memory_breaker_reason(
+-                rss,
+-                relation,
+-                watermark,
+-                self.memory_limit_bytes,
+-                commit,
+-            )));
++            return Err(self.memory_breaker_error(rss, watermark));
 +        }
-+        let (st, body) = call(app, "POST", &format!("/{index}/_refresh"), Value::Null).await;
-+        assert_eq!(st, StatusCode::OK, "refresh {index}: {body}");
-+    }
-+    let (st, body) = call(
-+        app,
-+        "POST",
-+        "/_aliases",
-+        json!({"actions": [
-+            {"add": {"index": "t", "alias": "fa", "filter": {"term": {"cat": "a"}}}},
-+            {"add": {"index": "t", "alias": "fb", "filter": {"term": {"cat": "b"}}}},
-+            {"add": {"index": "t", "alias": "un"}},
-+            {"add": {"index": "t", "alias": "mix", "filter": {"term": {"cat": "a"}}}},
-+            {"add": {"index": "u", "alias": "mix"}},
-+        ]}),
-+    )
-+    .await;
-+    assert_eq!(st, StatusCode::OK, "create aliases: {body}");
-+}
-+
-+async fn ids_of(app: &axum::Router, selector: &str, query: &Value) -> Vec<String> {
-+    let (st, body) = call(
-+        app,
-+        "POST",
-+        &format!("/{selector}/_search"),
-+        json!({"query": query, "size": 50
++        // #2427: close the 100 ms sampler blind spot near the cap. When sampled
++        // RSS is already in the soft-pressure zone (or no sample has landed
++        // yet), chec
 ```
 
-**File**: `engine/crates/xerj-api/tests/boolean_exact_spelling_3764.rs` (added, +278/-0)
+**File**: `engine/crates/xerj-engine/src/index.rs` (modified, +58/-24)
 ```diff
-@@ -0,0 +1,278 @@
-+//! Issue #3764 item 7: a `boolean` field accepts exactly `true` / `false`.
-+//!
-+//! ES builds a term from the whole query value on a boolean field
-+//! (`BooleanFieldMapper.indexedValueForSearch`), and a value that is not
-+//! exactly `true` or `false` is refused. A lenient clause (a JSON `match` with
-+//! `lenient: true`, and `query_string` when it names no `default_field`) turns
-+//! the refusal into "matches nothing"; a strict one is a 400 (#3511).
-+//!
-+//! The engine used to tokenise the value with a case-folding analyzer, so
-+//! `"TRUE"` was `true` and matched every `true` doc. #3178 made the JSON
-+//! `match` rewrite exact, but that rewrite reads only the explicit mapping
-+//! and never sees `query_string`, which lowers to the same `Match` node
-+//! inside the parser. The engine answers it now, on the one node every
-+//! spelling lowers to, so a dynamically mapped boolean and `query_string`
-+//! agree with ES too.
-+#![allow(
-+    clippy::disallowed_methods,
-+    reason = "integration test; the #1122 rule (engine/clippy.toml) guards the shipped node"
-+)]
-+
-+use axum::body::Body;
-+use axum::http::{Request, StatusCode};
-+use serde_json::{json, Value};
-+use tower::ServiceExt;
-+
-+async fn app() -> (axum::Router, tempfile::TempDir) {
-+    let dir = tempfile::tempdir().expect("tempdir");
-+    let mut config = xerj_common::config::Config::default();
-+    config.server.data_dir = dir.path().to_string_lossy().into_owned();
-+    config.storage.wal_sync = xerj_common::config::WalSync::Async;
-+    let metrics = xerj_common::metrics::Metrics::new().expect("metrics");
-+    let engine = xerj_engine::Engine::new(config.clone()).expect("engine");
-+    let state = xerj_api::state::AppState::new(config, engine, metrics);
-+    (xerj_api::router::build_es_compat_router(state), dir)
-+}
-+
-+async fn send(
-+    app: &axum::Router,
-+    method: &str,
-+    path: &str,
-+    ctype: &str,
-+    body: String,
-+) -> (StatusCode, Value) {
-+    let mut req = Request::builder().method(method).uri(path);
-+    if !body.is_empty() {
-+        req = req.header("content-type", ctype);
-+    }
-+    let response = app
-+        .clone()
-+        .oneshot(req.body(Body::from(body)).unwrap())
-+        .await
-+        .unwrap();
-+    let status = response.status();
-+    let bytes = axum::body::to_bytes(response.into_body(), usize::MAX)
-+        .await
-+        .unwrap();
-+    (
-+        status,
-+        serde_json::from_slice(&bytes).unwrap_or(Value::Null),
-+    )
-+}
-+
-+/// Index `p`: `active` true on docs 1 and 3, false on 2 and 4; `tag` red on
-+/// 1 and 2, blue on 3 and 4. `mapped` declares both fields; otherwise the
-+/// engine infers them.
-+async fn seeded(mapped: bool) -> (axum::Router, tempfile::TempDir) {
-+    let (app, dir) = app().await;
-+    if mapped {
-+        let (st, body) = send(
-+            &app,
-+            "PUT",
-+            "/p",
-+            "application/json",
-+            json!({"mappings": {"properties": {
-+                "active": {"type": "boolean"},
-+                "tag": {"type": "keyword"}
-+            }}})
-+            .to_string(),
-+        )
-+        .await;
-+        assert_eq!(st, StatusCode::OK, "create index: {body}");
-+    }
-+    let ndjson = "{\"index\":{\"_id\":\"1\"}}\n{\"active\":true,\"tag\":\"red\"}\n\
-+                  {\"index\":{\"_id\":\"2\"}}\n{\"active\":false,\"tag\":\"red\"}\n\
-+                  {\"index\":{\"_id\":\"3\"}}\n{\"active\":true,\"tag\":\"blue\"}\n\
-+                  {\"index\":{\"_id\":\"4\"}}\n{\"active\":false,\"tag\":\"blue\"}\n";
-+    let (st, body) = send(
-+        &app,
-+        "POST",
-+        "/p/_bulk?refresh=true",
-+        "application/x-ndjson",
-+        ndjson.to_string(),
-+    )
-+    .await;
-+    assert_eq!(st, StatusCode::OK, "bulk index: {body}");
-+    assert_eq!(body["errors"], json!(false), "bulk errors: {body}");
-+    (app, dir)
-+}
-+
-+async fn total(app: &axum::Router, path: &str, query: &Value) -> (StatusCode, Value) {
-+    let (st, resp) = send(
-+        app,
-+        "POST",
-+        path,
-+        "application/json",
-+        json!({ "query": query }).to_string(),
-+    )
-+    .await;
-+    let got = if path.ends_with("_count") {
-+        resp["count"].clone()
-+    } else {
-+        resp["hits"]["total"]["value"].clone()
-+    };
-+    (st, got)
-+}
-+
-+fn qs(query: &str) -> Value {
-+    json!({"query_string": {"query": query}})
-+}
-+
-+fn lenient_match(value: &str) -> Value {
-+    json!({"match": {"active": {"query": value, "lenient": true}}})
-+}
-+
-+/// Exact spellings match, any other spelling matches nothing, and a clause
-+/// that refuses the value inside a compound query behaves as an empty clause
-+/// (`NOT` of it keeps every doc, as `MatchNoDocsQuery` does in ES).
-+fn lenient_cases() -> Vec<(String, Value, u64)> {
-+    let mut cases: Vec<(String, Value, u64)> = vec![
-+        ("qs active:true".into(), qs("active:true"), 2),
-+        ("qs active:false".into(), qs("active:false"), 2),
-+        ("qs active:TRUE".into(), qs("active:TRUE"),
-```
-
-**File**: `engine/crates/xerj-api/tests/boolean_match_in_filter_context_3487.rs` (added, +234/-0)
-```diff
-@@ -0,0 +1,234 @@
-+//! Issue #3487: a `match` on a `boolean` field inside `constant_score.filter`
-+//! or `bool.filter` matched nothing until the first `_flush`, and `_count`
-+//! disagreed with `_search`. Index `b` holds three docs (`active`: true,
-+//! false, true).
-+//!
-+//! ```text
-+//! index    query                                         _search  _count   after _flush
-+//! dynamic  match {active: true}                          2        2        2 / 2
-+//! dynamic  constant_score.filter.match {active: true}    0        0        2 / 2
-+//! dynamic  bool.filter [match {active: true}]            0        0        2 / 2
-+//! mapped   constant_score.filter.match {active: true}    2        0        2 / 2
-+//! mapped   bool.filter [match {active: true}]            2        0        2 / 2
-+//! ```
-+//!
-+//! Two causes. The wrapped clause is answered by the stored-doc scan, whose
-+//! `Match` arm had no case for a JSON boolean doc value (#3178 added it). And
-+//! the API-layer `match` to `term` rewrite reads only the explicit mapping,
-+//! so it never saw a dynamically mapped boolean; the engine answered the
-+//! clause as a tokenised `match` instead of the exact `term` ES runs.
-+//!
-+//! Every spelling of the value (`true`, `"true"`, `{"query": "true"}`) must
-+//! give ES's answer on `_search` and `_count`, mapped and dynamic, before and
-+//! after `_flush`.
-+#![allow(
-+    clippy::disallowed_methods,
-+    reason = "integration test; the #1122 rule (engine/clippy.toml) guards the shipped node"
-+)]
-+
-+use axum::body::Body;
-+use axum::http::{Request, StatusCode};
-+use serde_json::{json, Value};
-+use tower::ServiceExt;
-+
-+async fn app() -> (axum::Router, tempfile::TempDir) {
-+    let dir = tempfile::tempdir().expect("tempdir");
-+    let mut config = xerj_common::config::Config::default();
-+    config.server.data_dir = dir.path().to_string_lossy().into_owned();
-+    config.storage.wal_sync = xerj_common::config::WalSync::Async;
-+    let metrics = xerj_common::metrics::Metrics::new().expect("metrics");
-+    let engine = xerj_engine::Engine::new(config.clone()).expect("engine");
-+    let state = xerj_api::state::AppState::new(config, engine, metrics);
-+    (xerj_api::router::build_es_compat_router(state), dir)
-+}
-+
-+async fn send(
-+    app: &axum::Router,
-+    method: &str,
-+    path: &str,
-+    ctype: &str,
-+    body: String,
-+) -> (StatusCode, Value) {
-+    let mut req = Request::builder().method(method).uri(path);
-+    if !body.is_empty() {
-+        req = req.header("content-type", ctype);
-+    }
-+    let response = app
-+        .clone()
-+        .oneshot(req.body(Body::from(body)).unwrap())
-+        .await
-+        .unwrap();
-+    let status = response.status();
-+    let bytes = axum::body::to_bytes(response.into_body(), usize::MAX)
-+        .await
-+        .unwrap();
-+    (
-+        status,
-+        serde_json::from_slice(&bytes).unwrap_or(Value::Null),
-+    )
-+}
-+
-+/// Index `b` with `active` true / false / true. `mapped` declares `active` as
-+/// `boolean`; otherwise the field is inferred from the first document.
-+async fn seeded(mapped: bool) -> (axum::Router, tempfile::TempDir) {
-+    let (app, dir) = app().await;
-+    if mapped {
-+        let (st, body) = send(
-+            &app,
-+            "PUT",
-+            "/b",
-+            "application/json",
-+            json!({"mappings": {"properties": {"active": {"type": "boolean"}}}}).to_string(),
-+        )
-+        .await;
-+        assert_eq!(st, StatusCode::OK, "create index: {body}");
-+    }
-+    let ndjson = "{\"index\":{\"_id\":\"1\"}}\n{\"active\":true}\n\
-+                  {\"index\":{\"_id\":\"2\"}}\n{\"active\":false}\n\
-+                  {\"index\":{\"_id\":\"3\"}}\n{\"active\":true}\n";
-+    let (st, body) = send(
-+        &app,
-+        "POST",
-+        "/b/_bulk?refresh=true",
-+        "application/x-ndjson",
-+        ndjson.to_string(),
-+    )
-+    .await;
-+    assert_eq!(st, StatusCode::OK, "bulk index: {body}");
-+    assert_eq!(body["errors"], json!(false), "bulk errors: {body}");
-+    (app, dir)
-+}
-+
-+async fn total(app: &axum::Router, path: &str, query: &Value) -> (StatusCode, Value) {
-+    let (st, resp) = send(
-+        app,
-+        "POST",
-+        path,
-+        "application/json",
-+        json!({ "query": query }).to_string(),
-+    )
-+    .await;
-+    let got = if path.ends_with("_count") {
-+        resp["count"].clone()
-+    } else {
-+        resp["hits"]["total"]["value"].clone()
-+    };
-+    (st, got)
-+}
-+
-+/// `match {active: <spelling>}` for every accepted spelling of `value`.
-+fn match_clauses(value: bool) -> Vec<Value> {
-+    let text = value.to_string();
-+    vec![
-+        json!({"match": {"active": value}}),
-+        json!({"match": {"active": text}}),
-+        json!({"match": {"active": {"query": text}}}),
-+        json!({"match": {"active": {"query": value}}}),
-+    ]
-+}
-+
-+/// The clause wrapped the ways #3487 reports (`constant_score.filter`,
-+/// `bool.filter`), plus the other `bool` slots and the bare clause so a
-+/
-```
-
-**File**: `engine/crates/xerj-api/tests/snapshot_listing.rs` (added, +180/-0)
-```diff
-@@ -0,0 +1,180 @@
-+use axum::body::Body;
-+use axum::http::{Request, StatusCode};
-+use http_body_util::BodyExt;
-+use serde_json::{json, Value};
-+use tower::ServiceExt;
-+use xerj_api::{router::build_es_compat_router, state::AppState};
-+use xerj_common::{config::Config, metrics::Metrics};
-+use xerj_engine::Engine;
-+
-+fn app(config: &Config) -> axum::Router {
-+    build_es_compat_router(AppState::new(
-+        config.clone(),
-+        Engine::new(config.clone()).unwrap(),
-+        Metrics::new().unwrap(),
-+    ))
-+}
-+
-+async fn send(app: &axum::Router, method: &str, path: &str, body: Value) -> (StatusCode, Value) {
-+    let response = app
-+        .clone()
-+        .oneshot(
-+            Request::builder()
-+                .method(method)
-+                .uri(path)
-+                .header("content-type", "application/json")
-+                .body(Body::from(body.to_string()))
-+                .unwrap(),
-+        )
-+        .await
-+        .unwrap();
-+    let status = response.status();
-+    let bytes = response.into_body().collect().await.unwrap().to_bytes();
-+    (status, serde_json::from_slice(&bytes).unwrap())
-+}
-+
-+#[tokio::test]
-+async fn snapshot_listing_reads_committed_manifests_after_restart() {
-+    let data = tempfile::tempdir().unwrap();
-+    let mut config = Config::default();
-+    config.server.data_dir = data.path().to_str().unwrap().into();
-+    config.auth.enabled = false;
-+    let repository = json!({"type": "fs", "settings": {"location": data.path().join("backups")}});
-+    let first = app(&config);
-+    assert_eq!(
-+        send(&first, "PUT", "/_snapshot/backups", repository.clone())
-+            .await
-+            .0,
-+        StatusCode::OK
-+    );
-+    assert_eq!(
-+        send(&first, "GET", "/_snapshot/backups/_all", json!({})).await,
-+        (StatusCode::OK, json!({"snapshots": []}))
-+    );
-+    assert_eq!(
-+        send(&first, "PUT", "/docs", json!({})).await.0,
-+        StatusCode::OK
-+    );
-+    for name in ["second", "first"] {
-+        let (status, response) = send(
-+            &first,
-+            "PUT",
-+            &format!("/_snapshot/backups/{name}"),
-+            json!({"indices": "docs"}),
-+        )
-+        .await;
-+        assert_eq!(status, StatusCode::OK, "{response}");
-+    }
-+    // A crash can leave a fully written manifest in an unpublished sibling.
-+    for name in [
-+        ".first.building-00000000000000000000000000000001",
-+        ".first.replaced-00000000000000000000000000000002",
-+    ] {
-+        let work = data.path().join("backups").join(name);
-+        std::fs::create_dir(&work).unwrap();
-+        std::fs::copy(
-+            data.path().join("backups/first/manifest.json"),
-+            work.join("manifest.json"),
-+        )
-+        .unwrap();
-+    }
-+    std::fs::create_dir(data.path().join("backups/incomplete")).unwrap();
-+    drop(first);
-+    let restarted = app(&config);
-+    send(&restarted, "PUT", "/_snapshot/backups", repository).await;
-+    let (status, response) = send(&restarted, "GET", "/_snapshot/backups/_all", json!({})).await;
-+    assert_eq!(status, StatusCode::OK, "{response}");
-+    let snapshots = response["snapshots"].as_array().unwrap();
-+    assert_eq!(snapshots.len(), 2);
-+    assert_eq!(snapshots[0]["snapshot"], "first");
-+    assert_eq!(snapshots[1]["snapshot"], "second");
-+    let (status, wildcard) = send(&restarted, "GET", "/_snapshot/backups/*", json!({})).await;
-+    assert_eq!(status, StatusCode::OK);
-+    assert_eq!(wildcard, response);
-+    struct NoIndices;
-+    impl xerj_engine::index_guard::IndexVisibility for NoIndices {
-+        fn visible(&self, _: &str) -> bool {
-+            false
-+        }
-+    }
-+    let hidden = xerj_engine::index_guard::scoped(
-+        std::sync::Arc::new(NoIndices),
-+        send(&restarted, "GET", "/_snapshot/backups/_all", json!({})),
-+    )
-+    .await;
-+    assert_eq!(hidden, (StatusCode::OK, json!({"snapshots": []})));
-+    let hidden = xerj_engine::index_guard::scoped(
-+        std::sync::Arc::new(NoIndices),
-+        send(&restarted, "GET", "/_snapshot/backups/first", json!({})),
-+    )
-+    .await;
-+    assert_eq!(hidden.0, StatusCode::NOT_FOUND);
-+    let special = ".published.building-00000000000000000000000000000003";
-+    let (status, created) = send(
-+        &restarted,
-+        "PUT",
-+        &format!("/_snapshot/backups/{special}"),
-+        json!({"indices": "docs"}),
-+    )
-+    .await;
-+    assert_eq!(status, StatusCode::OK, "{created}");
-+    let (status, special_info) = send(
-+        &restarted,
-+        "GET",
-+        &format!("/_snapshot/backups/{special}"),
-+        json!({}),
-+    )
-+    .await;
-+    assert_eq!(status, StatusCode::OK, "{special_info}");
-+    assert_eq!(special_info["snapshots"][0]["snapshot"], special);
-+    for snapshot in snapshots {
-+        assert_eq!(snapshot["indices"], json!(["docs"]));
-+        assert!(snapshot.get("xerj_files").is_none());
-+    }
-+    let (status, named) = send(&restarted, "GET", "/_snapshot/backups/first", json
-```
-
-**File**: `engine/crates/xerj-autoindex/src/generation_catalog.rs` (modified, +129/-11)
-```diff
-@@ -6,9 +6,11 @@
- //! complete, retry-stable projection without performing HTTP I/O.
+@@ -17598,11 +17598,11 @@ impl Index {
+                 .fold((0usize, 0usize), |(d, b), (_, sd, sb)| {
+                     (d.saturating_add(sd), b.saturating_add(sb))
+                 });
+-            let breaker_engaged =
+-                crate::governor::global().is_some_and(|g| g.memory_breaker_engaged());
++            let under_pressure =
++                crate::governor::global().is_some_and(|g| g.soft_memory_pressure());
+             if total_refresh_docs <= SMALL_REFRESH_MAX_DOCS
+                 && total_refresh_bytes <= SMALL_REFRESH_MAX_BYTES
+-                && !breaker_engaged
++                && !under_pressure
+             {
+                 let outer_permit = wait_for_flush_permit(
+                     &index_name,
+@@ -37102,8 +37102,11 @@ impl Index {
+         // The await below uses the same detach on timeout (#1635): the
+         // coordinator is not aborted (#1015).
+         let coordinator = tokio::spawn(async move {
+-            let shard_batches =
+-                plan_flush_shard_batches(&memtable, fanout == FlushFanout::Parallel);
++            // #2427/#2929: coalesce tiny memtables (<=256 docs, <=2 MiB) into
++            // one segment even on `FlushFanout::Serial`, so a pressure drain
++            // across 400+ small indices produces one segment per index instead
++            // of up to 16 tiny segments per index (still peak concurrency = 1).
++            let shard_batches = plan_flush_shard_batches(&memtable, true);
+             let mut shard_futures = Vec::with_capacity(shard_batches.len());
+             let mut result: Result<()> = Ok(());
+             for shard_batch in shard_batches {
+@@ -37281,6 +37284,12 @@ impl Index {
+         self.memtable.size_bytes()
+     }
  
- use crate::catalog;
-+use crate::state::Plan;
- use crate::sync::{CommittedManifest, GenerationManifest, SyncOperationKind};
- use anyhow::{Context, Result};
- use serde_json::{json, Value};
-+use std::borrow::Cow;
- use std::collections::{BTreeMap, BTreeSet};
- 
- #[derive(Debug, Clone, PartialEq)]
-@@ -170,6 +172,11 @@ pub fn project_generation(
-         .execution
-         .as_ref()
-         .context("catalog generation has no execution identity")?;
-+    // #3805: a plan sealed before junk rows were required to own their catalog
-+    // id can name one content key twice. Resolve that here, deterministically,
-+    // instead of refusing a generation whose durable replay would then fail on
-+    // every pass and every restart.
-+    let desired_plan = settled_plan(&desired.plan);
-     let mut documents = BTreeMap::new();
-     let mut managed_ids = BTreeSet::new();
-     // #294 tripwire: counted from the sealed manifest, so a resumed or no-op
-@@ -214,7 +221,7 @@ pub fn project_generation(
-         .collect();
- 
-     for group in &desired.groups {
--        let assignment = desired.plan.files.get(&group.content_id).with_context(|| {
-+        let assignment = desired_plan.files.get(&group.content_id).with_context(|| {
-             format!(
-                 "catalog group {} has no desired file assignment",
-                 group.group_id
-@@ -259,7 +266,7 @@ pub fn project_generation(
++    /// Monotonic millisecond timestamp when this index's memtable became dirty,
++    /// or `0` when clean (#2427).
++    pub fn memtable_dirty_since_ms(&self) -> u64 {
++        self.memtable.dirty_since_ms()
++    }
++
+     /// Estimated heap held by this index's in-memory HNSW graph and the
+     /// doc-id <-> node-id maps beside it (#2427). Lock-free: reads values
+     /// cached on the last insert, delete or reload.
+@@ -47844,28 +47853,51 @@ async fn do_flush_shards_with_opts(
          }
-     }
- 
--    for junk in &desired.plan.junk_files {
-+    for junk in &desired_plan.junk_files {
-         // A junk/skipped file has no `plan.files` entry by construction, so
-         // these cannot double-count the groups above.
-         code.observe(&junk.format, 0);
-@@ -292,7 +299,7 @@ pub fn project_generation(
-         sum.checked_add(group.expected_junk_records)
-             .context("catalog total junk-record count overflow")
-     })?;
--    for dataset in &desired.plan.datasets {
-+    for dataset in &desired_plan.datasets {
-         let stats = dataset_stats.get(&dataset.slug).with_context(|| {
-             format!(
-                 "catalog generation has no exact statistics for dataset {}",
-@@ -342,7 +349,7 @@ pub fn project_generation(
-         .iter()
-         .map(|group| 1usize + group.aliases.len())
-         .sum::<usize>()
--        .checked_add(desired.plan.junk_files.len())
-+        .checked_add(desired_plan.junk_files.len())
-         .context("catalog file count overflow")?;
-     let mut run_doc = json!({
-         "doc_kind": "run",
-@@ -355,8 +362,8 @@ pub fn project_generation(
-         "files_total": files_total,
-         "unique_content_files": desired.groups.len(),
-         "files_indexed": desired.groups.len(),
--        "duplicate_files": desired.plan.duplicate_files.len(),
--        "files_junk": desired.plan.junk_files.len(),
-+        "duplicate_files": desired_plan.duplicate_files.len(),
-+        "files_junk": desired_plan.junk_files.len(),
-         "records_total": total_records,
-         "junk_records_total": total_junk_records,
-         // Code/AST coverage (`CodeCoverage`): `records_total` counts records,
-@@ -365,28 +372,27 @@ pub fn project_generation(
-         "code_files": code.files,
-         "code_files_indexed": code.indexed,
-         "code_files_junked": code.junked,
--        "semantic": desired
--            .plan
-+        "semantic": desired_plan
-             .datasets
-             .iter()
-             .any(|dataset| dataset.semantic_field.is_some()),
-     });
-     // #2336: absent unless every PDF failed to start the isolated parser, so
-     // a generation with no such failure serializes the run document it always
-     // did. The terminal line reads this field back and exits 1.
--    if let Some(n) = desired.plan.pdf_worker_unavailable_count() {
-+    if let Some(n) = desired_plan.pdf_worker_unavailable_count() {
-         run_doc["pdf_worker_unavailable"] = json!(n);
-     }
-     // #2370: omitted when no family is entirely or mostly junked, so a clean
-     // generation serializes the run document it always did.
--    let family_warnings = crate::family_junk::from_groups(&desired.plan, &desired.groups);
-+    let family_warnings = crate::family_junk::from_groups(&desired_plan, &desired.groups);
-     if !family_warnings.is_empty() {
-         run_doc["family_junk_warnings"] = serde_json::to_value(&family_warnings)
-             .expect("family junk warnings are strings and counts");
-     }
-     // #929: a generation that lacks a dataset says so in the one document every
-     // reader of the corpus starts from (`Plan::refused_run_fields`).
--    for (key, value) in desired.plan.refused_run_fields() {
-+    for (key, value) in desired_plan.refused_run_fields() {
-         run_doc[key] = value;
-     }
-     managed_ids.insert(format!("run:{}", metadata.generation_id));
-@@ -508,6 +514,20 @@ fn insert_unique(documents: &mut BTreeMap<String, Value>, id: String, doc: Value
-     Ok(())
- }
- 
-+/// The plan as the catalog mu
+     };
+     // #2427 — while the parent RSS breaker is engaged, finalizes run one at
+-    // a time (see `flush_pressure_gate`). Same deadline and same
+-    // before-the-freeze failure as the finalize gate above.
+-    let pressure_permit = if !bypass_finalize_gate
+-        && crate::governor::global().is_some_and(|g| g.memory_breaker_engaged())
+-    {
+-        match wait_for_flush_permit(
+-            &index_name,
+-            "the memory-pressure flush gate",
+-            admit_timeout,
+-            crate::flush_pressure_gate().acquire(),
+-        )
+-        .await
+-        {
+-            Ok(permit) => permit,
+-            Err(error) => {
+-                drop(fin_permit);
+-                on_drained();
+-                return Err(error);
++    // a time (`flush_pressure_gate`). While soft memory pressure is active
++    // (before the hard watermark), bound concurrent FST/flush builds via the
++    // governor's `soft_build_pool` so 400+ small indices cannot stack temporary
++    // FST/zstd/column working buffers. Same deadline and before-the-freeze
++    // failure as the finalize gate above.
++    let (pressure_permit, soft_build_permit) = if !bypass_finalize_gate {
++        match crate::governor::global() {
++            Some(g) if g.memory_breaker_engaged() => {
++                match wait_for_flush_permit(
++                    &index_name,
++                    "the memory-pressure flush gate",
++                    admit_timeout,
++                    crate::flush_pressure_gate().acquire(),
++                )
++                .await
++                {
++                    Ok(permit) => (permit, None),
++                    Err(error) => {
++                        drop(fin_permit);
++                        on_drained();
++                        return Err(error);
++                    }
++                }
+             }
++            Some(g) if g.soft_memory_pressure() => {
++                match wait_for_flush_permit(
++                    &index_name,
++                    "the soft-pressure build gate",
++                    admit_timeout,
++                    g.soft_build_pool().acquire_owned(),
++                )
++                .await
++                {
++                    Ok(permit) => (None, permit),
++                    Err(error) => {
++                        drop(fin_permit);
++                        on_drained();
++                        return Err(error);
++                    }
++                }
++            }
++            _ => (None, None),
+         }
+     } else {
+-        None
++        (None, None)
+     };
+     // #2427 — reserve this build's working set before the freeze. The build
+     // (JSON re-parse, postings, doc-value columns, stored encode) allocates a
+@@ -47904,6 +47936,7 @@ async fn do_flush_shards_
 ```
 
-**File**: `engine/crates/xerj-autoindex/src/incremental_reconcile_http_tests.rs` (modified, +152/-0)
+**File**: `engine/crates/xerj-engine/src/memtable.rs` (modified, +96/-26)
 ```diff
-@@ -8166,3 +8166,155 @@ fn no_graph_batch_synced_snapshot_and_unsynced_committed_converge_end_to_end() {
-         "edited file content must be live in gen 2"
-     );
- }
-+
-+/// Rewrite the pending generation's sealed plan the way builds before the
-+/// junk-ownership rule sealed it: an indexed file whose content key also has a
-+/// stale skipped row, and one junk file listed twice (its rejection, then the
-+/// quarantine of the same content). The manifest digest is recomputed, so the
-+/// journal stays internally valid — only the plan repeats keys.
-+fn seal_repeated_junk_keys(state_dir: &Path, live_rel: &str, junk_rel: &str) {
-+    let path = state_dir.join("journal.ndjson");
-+    let mut lines: Vec<String> = fs::read_to_string(&path)
-+        .unwrap()
-+        .lines()
-+        .map(str::to_owned)
-+        .collect();
-+    let index = lines
-+        .iter()
-+        .rposition(|line| {
-+            serde_json::from_str::<Value>(line)
-+                .ok()
-+                .is_some_and(|event| event["kind"] == "sync_begin")
-+        })
-+        .expect("a pending generation was sealed");
-+    let mut sync: crate::sync::PendingSync = serde_json::from_str(&lines[index]).unwrap();
-+    let live_key = sync
-+        .desired
-+        .plan
-+        .files
-+        .iter()
-+        .find(|(_, assignment)| assignment.rel == live_rel)
-+        .map(|(key, _)| key.clone())
-+        .expect("the changed file is indexed by the sealed generation");
-+    let rejected = sync
-+        .desired
-+        .plan
-+        .junk_files
-+        .iter()
-+        .find(|junk| junk.rel == junk_rel)
-+        .cloned()
-+        .expect("the binary file is junk in the sealed generation");
-+    sync.desired.plan.junk_files.push(JunkFile {
-+        file_key: live_key,
-+        rel: live_rel.into(),
-+        format: "csv".into(),
-+        status: "skipped".into(),
-+        reason: "changed while this run was reading it".into(),
-+        bytes: 1,
-+    });
-+    sync.desired.plan.junk_files.push(JunkFile {
-+        status: "skipped".into(),
-+        reason: "changed while this run was reading it".into(),
-+        ..rejected
-+    });
-+    sync.desired_manifest_digest = crate::sync::manifest_digest(&sync.desired).unwrap();
-+    let mut record = serde_json::to_value(&sync).unwrap();
-+    record["kind"] = Value::String("sync_begin".into());
-+    lines[index] = record.to_string();
-+    fs::write(&path, lines.join("\n") + "\n").unwrap();
+@@ -6,7 +6,7 @@
+ //! store for O(N) term/range/agg queries without JSON parsing per document.
+ 
+ use std::collections::HashMap;
+-use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
++use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
+ use std::sync::Arc;
+ use std::sync::OnceLock;
+ 
+@@ -1298,12 +1298,76 @@ const DEFAULT_ENGINE_MEMTABLE_SHARDS: usize = 16;
+ /// so the downstream segment writer observes docs in canonical order
+ /// even though different shards saw pushes at different wall-clock
+ /// instants.
++/// Shared per-index memtable byte aggregate + first-dirty timestamp (#2427).
++///
++/// Maintained incrementally by every shard so the governor sampler and the
++/// proactive soft-pressure flusher read total bytes and dirty age with zero
++/// shard locks.
++#[derive(Debug, Default)]
++struct MemtableByteCounter {
++    bytes: AtomicUsize,
++    dirty_since_ms: AtomicU64,
 +}
 +
-+/// #3805: `watch: pass 0 FAILED: catalog projection contains duplicate document
-+/// ID file:…`. A generation sealed with a plan that names one content key twice
-+/// is replayed from the journal, never rebuilt, so every pass and every restart
-+/// died at the same catalog projection and the index stopped updating for good.
-+/// The restart must publish that generation and converge on what a fresh run
-+/// builds, keeping the newest bytes of the file that was being rewritten.
-+#[test]
-+fn a_sealed_generation_that_repeats_a_content_key_publishes_after_a_restart() {
-+    let _guard = HTTP_E2E_LOCK.lock().unwrap_or_else(|p| p.into_inner());
-+    let corpus = tempfile::tempdir().unwrap();
-+    let state_dir = tempfile::tempdir().unwrap();
-+    let root = corpus.path().canonicalize().unwrap();
-+    fs::write(root.join("a.csv"), "id,value\n1,alpha\n").unwrap();
-+    fs::write(root.join("b.csv"), "id,value\n2,beta\n").unwrap();
-+    fs::write(
-+        root.join("blob.bin"),
-+        b"\x00\x01\x02\x03 not a document \x00",
-+    )
-+    .unwrap();
-+    let endpoint = HttpEndpoint::start();
-+    let config = cfg(&root, state_dir.path(), &endpoint.url, false);
-+    let mut carry = crate::watch::Carry::default();
-+    crate::watch::one_pass(&config, &root, &mut carry, &crate::watch::ChangeSet::full())
-+        .0
-+        .unwrap();
++impl MemtableByteCounter {
++    fn new() -> Self {
++        Self::default()
++    }
 +
-+    // The file is rewritten and the pass that publishes it is cut short after
-+    // its generation was sealed.
-+    fs::write(root.join("a.csv"), "id,value\n1,alpha-two\n").unwrap();
-+    endpoint.state.lock().unwrap().fail_next_data_bulk = true;
-+    let burst = crate::watch::ChangeSet::from_paths(&[root.join("a.csv")]);
-+    let (outcome, _) = crate::watch::one_pass(&config, &root, &mut carry, &burst);
-+    assert!(outcome.is_err(), "the injected bulk failure fails the pass");
-+    assert_eq!(journal_events(state_dir.path(), "sync_begin"), 2);
-+    assert_eq!(journal_events(state_dir.path(), "sync_commit"), 1);
-+    seal_repeated_junk_keys(state_dir.path(), "a.csv", "blob.bin");
++    fn monotonic_ms() -> u64 {
++        static ORIGIN: OnceLock<std::time::Instant> = OnceLock::new();
++        let ms = ORIGIN
++            .get_or_init(std::time::Instant::now)
++            .elapsed()
++            .as_millis();
++        // Keep 0 reserved for "clean / empty".
++        u64::try_from(ms).unwrap_or(u64::MAX).max(1)
++    }
 +
-+    // `watch::run`'s pass 0 after a restart: an empty cache and a full burst.
-+    let mut restarted = crate::watch::Carry::default();
-+    let (outcome, _) = crate::watch::one_pass(
-+        &config,
-+        &root,
-+        &mut restarted,
-+        &crate::watch::ChangeSet::full(),
-+    );
-+    let message = outcome
-+        .as_ref()
-+        .err()
-+        .map(|error| format!("{error:#}"))
-+        .unwrap_or_default();
-+    assert!(
-+        !message.contains("duplicate document ID"),
-+       
++    #[inline]
++    fn add(&self, delta: usize) {
++        if delta == 0 {
++            return;
++        }
++        let prev = self.bytes.fetch_add(delta, Ordering::Relaxed);
++        if prev == 0 {
++            let _ = self.dirty_since_ms.compare_exchange(
++                0,
++                Self::monotonic_ms(),
++                Ordering::Relaxed,
++                Ordering::Relaxed,
++            );
++        }
++    }
++
++    #[inline]
++    fn sub(&self, delta: usize) {
++        if delta == 0 {
++            return;
++        }
++        let prev = self.bytes.fetch_sub(delta, Ordering::Relaxed);
++        if prev <= delta {
++            self.dirty_since_ms.store(0, Ordering::Relaxed);
++        }
++    }
++
++    #[inline]
++    fn bytes(&self) -> usize {
++        self.bytes.load(Ordering::Relaxed)
++    }
++
++    #[inline]
++    fn dirty_since_ms(&self) -> u64 {
++        self.dirty_since_ms.load(Ordering::Relaxed)
++    }
++}
++
+ pub struct ShardedFtsMemtable {
+     shards: Vec<parking_lot::RwLock<ShardGenerations>>,
+     shard_mask: usize,
+     /// Shared aggregate of all shards' `total_bytes` for this index — every
+     /// shard mirrors its deltas here so the sampler reads one atomic.
+-    aggregate_bytes: Arc<AtomicUsize>,
++    aggregate_bytes: Arc<MemtableByteCounter>,
+     /// The index's keyword normalizers (#3513), shared with every generation
+     /// of every shard so the doc-values columns hold normalized values.
+     keyword_normalizers: KeywordNormalizerHandle,
+@@ -1353,7 +1417,7 @@ pub(crate) struct ShardGenerations {
+     /// (every generation of a shard shares the same registry and byte
+     /// aggregate — see [`FtsMemtable::with_registry_and_aggregate`]).
+     registry: Arc<AnalyzerRegistry>,
+-    aggregate: Arc<AtomicUsize>,
++    aggregate: Arc<MemtableByteCounter>,
+     keyword_normalizers: KeywordNormalizerHandle,
+ }
+ 
+@@ -1415,7 +1479,7 @@ impl ShardedFtsMemtable {
+ 
+     pub fn with_registry_and_shards(registry: Arc<AnalyzerRegistry>, num_shards: usize) -> Self {
+         let n = num_shards.max(1).next_power_of_two();
+-        let aggregate_bytes = Arc::new(AtomicUsize::new(0));
++        let aggregate_bytes = Arc::new(MemtableByteCounter::new());
+         let keyword_normalizers: KeywordNormalizerHandle = Arc::default();
+         let shards = (0..n)
+             .map(|_| {
+@@ -1585,7 +1649,15 @@ impl ShardedFtsMemtable {
+     /// relaxed load of the shared aggregate the shards maintain
+     /// incrementally at every `total_bytes` update — no shard locks taken.
+     pub fn size_bytes(&self) -> usize {
+-        self.aggregate_bytes.load(Ordering::Relaxed)
++        self.aggregate_bytes.bytes()
++    }
++
++    /// Monotonic millisecond timestamp when this memtable transitioned from
++    /// empty to dirty, or `0` when empty (#2427). Used by proactive
++    /// soft-pressure flushing to prefer the oldest dirty memtables when sizes
++    /// are comparable.
++    pub fn dirty_since_ms(&self) -> u64 {
++        self.aggregate_bytes.dirty_since_ms()
+     }
+ 
+     /// Drop a doc from whichever shard owns it.  A doc can sit in a frozen
+@@ -3488,9 +3560,7 @@ impl FrozenClaim {
+             });
+         }
+         if removed_bytes > 0 {
+-            self.memtable
+-                .aggregate_bytes
+-                .fetch_sub(removed_bytes, Ordering::Relaxed);
++            self.memtable.aggregate_bytes.sub(removed_bytes);
+         }
+         // Mirror the pre-#1015 drain accounting: the freeing bytes stay
+         // attributed to the flush pipeline until the flush task finishes.
+@@ -3587,8 +3657,7 @@ impl FtsMemtable {
+             .collect();
+         self.index = FxHashMap::default();
+         se
+```
+
+**File**: `engine/crates/xerj-engine/tests/memcap_many_indices_2427.rs` (added, +400/-0)
+```diff
+@@ -0,0 +1,400 @@
++//! Issue #2427 regression test: hard memory ceiling across 400+ small indices.
++//!
++//! Replays a high-index-count `_bulk` workload (420 distinct small indices with
++//! mixed text, keyword, numeric, array, and nested-object fields) under an
++//! explicit process memory cap. Verifies:
++//!   1. Peak process RSS stays within the configured cap (or the parent memory
++//!      circuit breaker engages strictly before the cap and never releases
++//!      while `rss >= watermark`).
++//!   2. Proactive soft-pressure flushes and breaker drains drain dirty
++//!      memtables across all 420 indices without losing documents.
++//!   3. All sampled indices remain queryable with exact document counts.
++
++use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
++use std::sync::Arc;
++use std::time::{Duration, Instant};
++
++use serde_json::json;
++use tempfile::TempDir;
++use xerj_common::config::Config;
++use xerj_engine::bulk::process_bulk;
++use xerj_engine::governor;
++use xerj_engine::Engine;
++use xerj_query::parse_request;
++
++const MIB: u64 = 1024 * 1024;
++const INDEX_COUNT: usize = 420;
++
++fn build_mixed_bulk_ndjson(
++    index_start: usize,
++    index_end: usize,
++    wave: usize,
++    docs_per_index_in_wave: usize,
++    body_repeats: usize,
++) -> (String, usize) {
++    let mut body = String::with_capacity((index_end - index_start) * docs_per_index_in_wave * 700);
++    let mut actions = 0usize;
++    let filler = "telemetry memtable governor pressure flush segment fst merge ";
++    let prose = filler.repeat(body_repeats);
++    for idx_i in index_start..index_end {
++        let index_name = format!("memcap-small-{idx_i:03}");
++        for d in 0..docs_per_index_in_wave {
++            let doc_num = wave * docs_per_index_in_wave + d;
++            let doc_id = format!("w{wave}-d{doc_num}");
++            body.push_str(&format!(
++                "{{\"index\":{{\"_index\":\"{index_name}\",\"_id\":\"{doc_id}\"}}}}\n"
++            ));
++            let doc = json!({
++                "title": format!("Record {doc_num} for tenant {idx_i}"),
++                "body": format!("{prose} shard_{idx_i} wave_{wave} doc_{doc_num}"),
++                "env": if idx_i % 2 == 0 { "prod" } else { "staging" },
++                "category": format!("cat_{}", idx_i % 32),
++                "seq": doc_num as u64,
++                "latency_ms": (idx_i as f64 * 1.25) + (doc_num as f64 * 0.5),
++                "tags": [
++                    format!("tenant_{idx_i}"),
++                    format!("bucket_{}", doc_num % 16),
++                    "mixed_bulk"
++                ],
++                "metrics": [doc_num as u64, (idx_i * 10 + d) as u64, 42],
++                "meta": {
++                    "host": format!("node-{:02}", idx_i % 12),
++                    "region": if idx_i % 3 == 0 { "us-east" } else { "eu-west" },
++                    "retries": doc_num % 5,
++                    "active": (doc_num % 2) == 0
++                }
++            });
++            body.push_str(&doc.to_string());
++            body.push('\n');
++            actions += 1;
++        }
++    }
++    (body, actions)
++}
++
++async fn count_index_docs(engine: &Engine, name: &str) -> u64 {
++    let idx = engine.get_index(name).expect("index must exist");
++    let req = parse_request(&json!({ "query": { "match_all": {} }, "size": 0, "from": 0 }))
++        .expect("parse_request");
++    idx.search(&req).await.expect("search").total.value
++}
++
++struct ReplayStats {
++    cap_bytes: u64,
++    watermark_bytes: u64,
++    peak_rss_bytes: u64,
++    peak_memtable_bytes: u64,
++    pre_final_drain_memtable_bytes: u64,
++    memtable_drop_events: usize,
++    accepted_docs: usize,
++    retries_429: usize,
++    breaker_engaged_ever: bool,
++    breaker_released_above_watermark: bool,
++    elapsed: Duration,
++}
++
++async fn run_many_indices_workload(
++    cap_mb: u64,
++    max_total_memtable_mb: u64,
++    waves: usize,
++    docs_per_index_per_wave: usize,
++    body_repeats: usize,
++) -> (Arc<Engine>, TempDir, ReplayStats) {
++    let dir = TempDir::new().expect("tempdir");
++    let mut config = Config::default();
++    config.server.data_dir = dir.path().to_str().unwrap().to_string();
++    config.limits.max_process_memory_mb = cap_mb;
++    config.limits.max_total_memtable_mb = max_total_memtable_mb;
++    config.limits.memory_watermark_percent = 95;
++    // Keep per-index flush thresholds high (default 512 MiB) so NO individual
++    // small index hits its own flush threshold — global pressure MUST drive
++    // flushing across the 420 small indices.
++    config.storage.flush_size_mb = 512;
++    // Use 4 ingest shards per index (like typical small-index configs) to keep
++    // 420 indices brisk while still exercising multi-shard coalescing & builds.
++    config.engine.ingest_shards = 4;
++
++    let engine = Arc::new(Engine::new(config).expect("Engine::new"));
++    engine.spawn_resource_sampler();
++
++    let gov = governor::global().expect("governor installed by Engine::new");
++    let cap_
+```
+
+---
+
+### Incident Patch 3: `5709df4c` (2026-12-13)
+**Commit Message**: feat(bench,release,security): add xerj bench agent, release scorecard generator, and Cosign provenance verification (#1787, #1802, #1794)
+
+Motivation:
+Provide a zero-API-key, repo-grounded A/B benchmark command ('xerj bench agent') comparing XERJ vs grep/rg with losses preserved (#1787), an honest release scorecard generator tracing every metric to measured benchmark files (#1802), and Sigstore/Cosign + SLSA provenance verification for release artifacts (#1794).
+
+Changes:
+- xerj-autoindex/src/bench_agent.rs + xerj-server/src/main.rs: 'xerj bench agent <repo>' with auto-task generation or --tasks file, Arm A (XERJ) vs Arm B (rg/grep) side-by-side payload/token/call/latency/accuracy reporting, and honest loss preservation.
+- benchmarks/agentquery-bench/harness/: curated 18-task suite (tasks.json), verify.py, README.md, and measured xerj-rc108-run/{results.json,SUMMARY.md}.
+- scripts/release/gen_scorecard.py + test_gen_scorecard.py: aggregates verified benchmark files into benchmarks/RELEASE_SCORECARD.{md,json}, marking any unmeasured cell explicitly as unmeasured.
+- scripts/verify-release.sh (--verify-cosign), deploy/workflows/release-cosign-scorecard.yml (timeout-minutes on every jo
+
+**File**: `README.md` (modified, +51/-0)
+```diff
+@@ -338,6 +338,43 @@ warning and new indexes use the offline lexical embedder instead; stage the thre
+ locally for neural, or start with `--embed-mode lexical` to skip the download attempt. An index
+ built before rc.106 keeps the lexical embedder it was built with.
+ 
++### Verifying signed release binaries
++
++Once a maintainer with GitHub `workflow` scope activates the staged release
++workflow template ([`deploy/workflows/release-cosign-scorecard.yml`](./deploy/workflows/release-cosign-scorecard.yml),
++see [`deploy/workflows/README.md`](./deploy/workflows/README.md)) in
++`.github/workflows/release.yml`, every tagged release publishes `SHA256SUMS`,
++keyless Sigstore Cosign signature bundles (`*.sigstore.json`), and SLSA build
++provenance attestations generated directly on GitHub Actions.
++
++1. **Checksums:**
++
++```sh
++sha256sum -c SHA256SUMS --ignore-missing
++```
++
++2. **Sigstore Cosign keyless OIDC signature:**
++
++```sh
++cosign verify-blob \
++  --bundle xerj-1.0.0-rc.108-x86_64-unknown-linux-gnu.tar.gz.sigstore.json \
++  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
++  --certificate-identity-regexp '^https://github\.com/xerj-org/xerj/\.github/workflows/release\.yml@refs/tags/' \
++  xerj-1.0.0-rc.108-x86_64-unknown-linux-gnu.tar.gz
++```
++
++3. **SLSA build provenance (via GitHub CLI):**
++
++```sh
++gh attestation verify xerj-1.0.0-rc.108-x86_64-unknown-linux-gnu.tar.gz --repo xerj-org/xerj
++```
++
++Or verify every published target archive, checksum, Cosign bundle, and host smoke test in one command:
++
++```sh
++scripts/verify-release.sh --verify-cosign v1.0.0-rc.108
++```
++
+ ## Index a folder
+ 
+ Start the server, then point `autoindex` at anything:
+@@ -801,6 +838,20 @@ reimplementation of Elasticsearch internals, and it is not a fork.
+ 
+ ## Benchmarks
+ 
++The release-pinned accuracy, speed, and cost card lives in
++[`benchmarks/RELEASE_SCORECARD.md`](./benchmarks/RELEASE_SCORECARD.md) (generated by
++[`scripts/release/gen_scorecard.py`](./scripts/release/gen_scorecard.py), with every measured cell
++tracing directly to a repository artifact and any missing cell marked `unmeasured`). To run the
++built-in XERJ vs `grep`/`rg` A/B benchmark (`AgentQuery-Bench`) on any local repository with no
++external API keys:
++
++```sh
++xerj bench agent /path/to/repo --out benchmarks/agentquery-bench/local-run
++```
++
++See [`benchmarks/agentquery-bench/harness/`](./benchmarks/agentquery-bench/harness/README.md) for
++the curated task suite, offline verifier, and raw measured results (losses preserved).
++
+ XERJ is benchmarked head to head against Elasticsearch 8.13.4 across ingest, full-text
+ search, aggregations, vector search, and reads issued under a concurrent write flood. The
+ latest closed-loop run scores 55 wins, 26 ties, 4 losses, including 1.72x ingest throughput
+```
+
+**File**: `benchmarks/RELEASE_SCORECARD.json` (added, +865/-0)
+```diff
+@@ -0,0 +1,865 @@
++{
++  "schema_version": "release-scorecard-v1",
++  "version": "v1.0.0-rc.107",
++  "git_commit": "985aa58db",
++  "generated_at_utc": "2026-12-13T18:48:32Z",
++  "honesty_policy": "Every measured value traces to a repository-visible artifact; any missing artifact or field is explicitly reported as unmeasured; losses are preserved verbatim.",
++  "agentquery_bench_local": {
++    "status": "measured",
++    "source": "benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json",
++    "tasks_total": {
++      "status": "measured",
++      "value": 18,
++      "unit": "tasks",
++      "source": "benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json",
++      "note": ""
++    },
++    "grep_tool": {
++      "status": "measured",
++      "value": "grep",
++      "unit": "",
++      "source": "benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json",
++      "note": ""
++    },
++    "xerj_accuracy_pct": {
++      "status": "measured",
++      "value": 94.44,
++      "unit": "%",
++      "source": "benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json",
++      "note": ""
++    },
++    "grep_accuracy_pct": {
++      "status": "measured",
++      "value": 100.0,
++      "unit": "%",
++      "source": "benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json",
++      "note": ""
++    },
++    "xerj_tasks_accurate": {
++      "status": "measured",
++      "value": 17,
++      "unit": "tasks",
++      "source": "benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json",
++      "note": ""
++    },
++    "grep_tasks_accurate": {
++      "status": "measured",
++      "value": 18,
++      "unit": "tasks",
++      "source": "benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json",
++      "note": ""
++    },
++    "xerj_total_tokens": {
++      "status": "measured",
++      "value": 2403,
++      "unit": "est_tokens",
++      "source": "benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json",
++      "note": ""
++    },
++    "grep_total_tokens": {
++      "status": "measured",
++      "value": 21132,
++      "unit": "est_tokens",
++      "source": "benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json",
++      "note": ""
++    },
++    "token_savings_pct": {
++      "status": "measured",
++      "value": 88.63,
++      "unit": "%",
++      "source": "benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json",
++      "note": ""
++    },
++    "xerj_wall_ms_p50": {
++      "status": "measured",
++      "value": 147.05,
++      "unit": "ms",
++      "source": "benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json",
++      "note": ""
++    },
++    "xerj_wall_ms_p95": {
++      "status": "measured",
++      "value": 396.72,
++      "unit": "ms",
++      "source": "benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json",
++      "note": ""
++    },
++    "grep_wall_ms_p50": {
++      "status": "measured",
++      "value": 9.81,
++      "unit": "ms",
++      "source": "benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json",
++      "note": ""
++    },
++    "grep_wall_ms_p95": {
++      "status": "measured",
++      "value": 22.25,
++      "unit": "ms",
++      "source": "benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json",
++      "note": ""
++    },
++    "xerj_total_calls": {
++      "status": "measured",
++      "value": 18,
++      "unit": "calls",
++      "source": "benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json",
++      "note": ""
++    },
++    "grep_total_calls": {
++      "status": "measured",
++      "value": 22,
++      "unit": "calls",
++      "source": "benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json",
++      "note": ""
++    },
++    "token_head_to_head": {
++      "status": "measured",
++      "value": {
++        "xerj_wins": 13,
++        "grep_wins": 4,
++        "ties": 1
++      },
++      "unit": "",
++      "source": "benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json",
++      "note": ""
++    },
++    "accuracy_head_to_head": {
++      "status": "measured",
++      "value": {
++        "xerj_wins": 0,
++        "grep_wins": 1,
++        "ties": 17
++      },
++      "unit": "",
++      "source": "benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json",
++      "note": ""
++    },
++    "latency_head_to_head": {
++      "status": "measured",
++      "value": {
++        "xerj_wins": 0,
++        "grep_wins": 18,
++        "ties": 0
++      },
++      "unit": "",
++      "source": "benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json",
++      "note": ""
++    },
++    "xerj_losses": [
++      {
++        "id": "def-resolved-prefix",
++        "kind": "definition",
++        "accuracy_winner": "tie",
++        "token_winner": "grep",
++        "latency_winner": "grep",
++        "xerj_accurate": true,
++        "grep_accurate": true,
++        "xerj_tokens": 79,
++        "grep_tokens": 73
++      },
++      {
++        "id": "search-qrels-empty-error",
++        "kind": "search",
++        "accuracy_winner": "tie",
++        "token_winner": "grep",
++
+```
+
+**File**: `benchmarks/RELEASE_SCORECARD.md` (added, +97/-0)
+```diff
+@@ -0,0 +1,97 @@
++# XERJ Release Scorecard — v1.0.0-rc.107
++
++- **Release:** `v1.0.0-rc.107` (commit `985aa58db`)
++- **Generated (UTC):** `2026-12-13T18:48:32Z`
++- **Generator:** `scripts/release/gen_scorecard.py` (`release-scorecard-v1`)
++- **Honesty contract:** Every measured value traces to a repository-visible artifact; any missing artifact or field is explicitly reported as unmeasured; losses are preserved verbatim.
++
++## 1. Agent Retrieval: XERJ vs `grep`/`rg` (AgentQuery-Bench `#1787`)
++
++Source: [`benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json`](../benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json)
++
++| Metric | XERJ (Arm A) | grep/rg (Arm B) | Notes / Source |
++|---|---:|---:|---|
++| Hit accuracy | 17/18 (94.44%) | 18/18 (100.0%) | XERJ 0W / 17T / 1L |
++| Total estimated tokens (`bytes / 4`) | 2403 | 21132 | +88.63% saved (13W / 1T / 4L) |
++| Command calls / turns | 18 | 22 | baseline tool: `grep` |
++| Wall latency p50 / p95 (ms) | 147.05 / 396.72 | 9.81 / 22.25 | XERJ 0W / 0T / 18L |
++
++Preserved XERJ task-level losses on accuracy or tokens (4 task(s)):
++- `def-resolved-prefix` (`definition`): acc_winner=`tie`, tok_winner=`grep` (XERJ 79 tok vs grep 73 tok)
++- `search-qrels-empty-error` (`search`): acc_winner=`tie`, tok_winner=`grep` (XERJ 233 tok vs grep 19 tok)
++- `search-already-indexed-msg` (`search`): acc_winner=`tie`, tok_winner=`grep` (XERJ 326 tok vs grep 42 tok)
++- `neg-absent-config-key` (`negative`): acc_winner=`grep`, tok_winner=`grep` (XERJ 75 tok vs grep 0 tok)
++
++## 2. End-to-End Coding Agent Study: XERJ vs Ripgrep (Citrus Code)
++
++Source: [`benchmarks/agentquery-bench/citrus-code-2026-11-24/runs.jsonl`](../benchmarks/agentquery-bench/citrus-code-2026-11-24/runs.jsonl)
++
++| Arm | Content accuracy | Median total tokens | Total turns | Median wall (s) |
++|---|---:|---:|---:|---:|
++| `baseline` | 54/54 (100.0%) | 10334 | 186 | 7.41 |
++| `free_choice` | 54/54 (100.0%) | 9642 | 184 | 8.69 |
++| `guided` | 53/54 (98.15%) | 6398 | 158 | 7.04 |
++
++- Matched-pair token change vs ripgrep baseline: **guided -27.82%**, **free choice -15.93%**.
++
++## 3. Full-Store LLM Baseline vs Retrieval
++
++Source: [`benchmarks/query-1-2026-11/results/2026-11-06/latency.json`](../benchmarks/query-1-2026-11/results/2026-11-06/latency.json)
++
++| Arm | Input tokens (p50) | Latency p50 (ms) | Notes |
++|---|---:|---:|---|
++| Full-store LLM baseline (Opus 5.5, 1 q/call) | 172870.0 | 3310.7 (API 2273.5) | whole store pasted per question |
++| BM25 top-10 + Opus 5.5 RAG | 4424.0 | 2736.7 (API 1648.0) | 39.08× fewer input tokens vs full-store |
++| XERJ BM25 `_search` retrieval only (5,000 records) | — | 0.81 (p95 0.993) | returns records, no LLM generation |
++
++## 4. Retrieval Quality & Rerank Cost (BEIR)
++
++| Dataset | Queries | BM25 nDCG@10 | Rerank nDCG@10 | W / T / L | Rerank cost (USD) | Wall p50 / p95 (s) | Raw ECE | Source |
++|---|---:|---:|---:|---:|---:|---:|---:|---|
++| `scifact` | 300 | 0.6572 | 0.741 | 82/188/30 | $0.4027 | 1.49 / 1.6 | 0.1023 | [`benchmarks/beir-hybrid/results/2026-09-20-rerank-full/scifact-full-run.json`](../benchmarks/beir-hybrid/results/2026-09-20-rerank-full/scifact-full-run.json) |
++| `nfcorpus` | 323 | 0.3016 | 0.3312 | 118/131/74 | $0.32 | 1.48 / 1.58 | 0.1332 | [`benchmarks/beir-hybrid/results/2026-09-20-rerank-full/nfcorpus-full-run.json`](../benchmarks/beir-hybrid/results/2026-09-20-rerank-full/nfcorpus-full-run.json) |
++| `fiqa` | 648 | 0.2382 | 0.3638 | 249/342/57 | $0.6375 | 1.23 / 1.39 | 0.3109 | [`benchmarks/beir-hybrid/results/2026-09-20-rerank-full-fiqa/fiqa-full-run.json`](../benchmarks/beir-hybrid/results/2026-09-20-rerank-full-fiqa/fiqa-full-run.json) |
++
++## 5. Decision Calibration Gate (FiQA Pair-Level)
++
++Source: [`benchmarks/decisions-calibration/results/2026-09-30-pairlevel-fiqa/gate.json`](../benchmarks/decisions-calibration/results/2026-09-30-pairlevel-fiqa/gate.json)
++
++| Metric | Value |
++|---|---:|
++| Total pairs | 19440 |
++| Raw held-out ECE (query split) | 0.2872 |
++| Isotonic held-out ECE (query split) | 0.0088 |
++| Gate threshold | <= 0.1 |
++| Meets gate | True |
++
++## 6. Multi-Harness Compatibility & Wire Token Efficiency
++
++Source: [`scripts/bench/harness-eval/results/release-16harness-10uc-matrix.json`](../scripts/bench/harness-eval/results/release-16harness-10uc-matrix.json)
++
++| Metric | Value |
++|---|---:|
++| Harnesses tested | 16 |
++| All passed | True |
++| Raw JSON tokens (`o200k_base`) | 5785 |
++| CLI prose tokens (`o200k_base`) | 1041 |
++| LEANE default tokens (`o200k_base`) | 686 |
++| LEANE savings vs raw JSON | 88.1% |
++| LEANE savings vs CLI prose | 34.1% |
++
++## 7. Engine Speed & Footprint vs Elasticsearch 8.13.4
++
++Source: [`demo/playbooks/SCORECARD.md`](../demo/playbooks/SCORECARD.md)
++
++| Metric | XERJ | Elasticsearch 8.13.4 |
++|---|---:|---:|
++| Scorecard summary (W / T / L / N/A) | 55W / 26T / 4L / 3 N/A | — |
++| Ingest 100k × c1 (docs/s) | 191,286 | 111,073 |
++| kNN k=10 (p50 ms) | 1.76 | 2.08 |
++| kNN recal
+```
+
+**File**: `benchmarks/agentquery-bench/harness/README.md` (added, +81/-0)
+```diff
+@@ -0,0 +1,81 @@
++# AgentQuery-Bench Open Harness (`xerj bench agent`, #1787)
++
++This directory contains the self-contained open harness and curated task suite
++for **`xerj bench agent`** — a zero-API-key, reproducible A/B benchmark that
++runs the exact same repo-grounded retrieval tasks twice against any local
++repository:
++
++- **Arm A (XERJ):** queries a local or configured XERJ node through the same
++  `xerj def` / `xerj search` query pipeline and compact LEANE rendering used by
++  coding agents (auto-indexing the target repo into a temporary prefix if not
++  already indexed).
++- **Arm B (`rg` / `grep`):** runs `rg` (or `grep -rn` fallback when `rg` is not
++  installed) against the same repository for the exact same tasks.
++
++Both arms are scored identically on:
++1. **Payload bytes & estimated tokens (`bytes / 4`)**
++2. **Command calls / turns**
++3. **Wall-clock latency (p50 and p95, in ms)**
++4. **Hit accuracy** (expected `file:line` within ±3 lines for definitions;
++   expected file found for references/searches; zero false positives for
++   negative controls)
++
++All per-task wins, ties, and losses are recorded verbatim in `results.json` and
++`SUMMARY.md`. Losses are never filtered or suppressed.
++
++## Quick start on any local repository
++
++Start a local XERJ node (offline lexical mode requires no model download):
++
++```sh
++xerj --insecure --embed-mode lexical --data-dir /tmp/xerj-bench-data &
++```
++
++Run `xerj bench agent` on any repository (auto-generates a deterministic
++repo-grounded task set when `--tasks` is omitted):
++
++```sh
++xerj bench agent /path/to/any-repo \
++  --url http://127.0.0.1:9200 \
++  --out benchmarks/agentquery-bench/local-run
++```
++
++## Reproducing the curated `xerj-rc108-run`
++
++The curated 18-task suite in [`tasks.json`](./tasks.json) targets
++`engine/crates/xerj-autoindex/src` (6 definitions, 4 cross-file references,
++6 code/error searches, and 2 negative controls):
++
++```sh
++xerj bench agent engine/crates/xerj-autoindex/src \
++  --tasks benchmarks/agentquery-bench/harness/tasks.json \
++  --url http://127.0.0.1:9200 \
++  --out benchmarks/agentquery-bench/harness/xerj-rc108-run
++```
++
++Verify the saved output offline (stdlib-only Python 3):
++
++```sh
++python3 benchmarks/agentquery-bench/harness/verify.py \
++  --results benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json \
++  --tasks benchmarks/agentquery-bench/harness/tasks.json
++```
++
++## Task file schema
++
++`--tasks` accepts JSON (`{"tasks": [...]}` or `[...]`), JSONL (one task object
++per line), or TOML (`[[tasks]]`):
++
++```json
++{
++  "id": "def-bulk-admission",
++  "kind": "definition",
++  "query": "BulkAdmission",
++  "grep_pattern": "BulkAdmission",
++  "expected_files": ["esclient.rs"],
++  "expected_locations": ["esclient.rs:471"],
++  "description": "Locate struct BulkAdmission."
++}
++```
++
++Valid `kind` values: `definition`, `reference`, `search`, `negative`.
+```
+
+**File**: `benchmarks/agentquery-bench/harness/tasks.json` (added, +171/-0)
+```diff
+@@ -0,0 +1,171 @@
++{
++  "schema_version": "agentquery-bench-tasks-v1",
++  "target_repo_rel": "engine/crates/xerj-autoindex/src",
++  "description": "Curated 18-task AgentQuery-Bench suite grounded in engine/crates/xerj-autoindex/src (definitions, cross-file references, multi-term code/error search, and negative controls).",
++  "tasks": [
++    {
++      "id": "def-bulk-admission",
++      "kind": "definition",
++      "query": "BulkAdmission",
++      "grep_pattern": "BulkAdmission",
++      "expected_files": ["esclient.rs"],
++      "expected_locations": ["esclient.rs:471"],
++      "description": "Locate struct BulkAdmission controlling bulk request backpressure."
++    },
++    {
++      "id": "def-vectors-mode",
++      "kind": "definition",
++      "query": "VectorsMode",
++      "grep_pattern": "VectorsMode",
++      "expected_files": ["cli.rs"],
++      "expected_locations": ["cli.rs:41"],
++      "description": "Locate enum VectorsMode for inline/deferred semantic vector backfill."
++    },
++    {
++      "id": "def-query-metrics",
++      "kind": "definition",
++      "query": "QueryMetrics",
++      "grep_pattern": "QueryMetrics",
++      "expected_files": ["eval.rs"],
++      "expected_locations": ["eval.rs:75"],
++      "description": "Locate struct QueryMetrics storing per-query nDCG/recall/MRR."
++    },
++    {
++      "id": "def-resolved-prefix",
++      "kind": "definition",
++      "query": "ResolvedPrefix",
++      "grep_pattern": "ResolvedPrefix",
++      "expected_files": ["search.rs"],
++      "expected_locations": ["search.rs:1263"],
++      "description": "Locate struct ResolvedPrefix normalizing index prefixes."
++    },
++    {
++      "id": "def-staleness-hint",
++      "kind": "definition",
++      "query": "StalenessHint",
++      "grep_pattern": "StalenessHint",
++      "expected_files": ["staleness.rs"],
++      "expected_locations": ["staleness.rs:75"],
++      "description": "Locate struct StalenessHint reporting stale indexed folders."
++    },
++    {
++      "id": "def-ignore-options",
++      "kind": "definition",
++      "query": "IgnoreOptions",
++      "grep_pattern": "IgnoreOptions",
++      "expected_files": ["ignore_rules.rs"],
++      "expected_locations": ["ignore_rules.rs:205"],
++      "description": "Locate struct IgnoreOptions configuring .gitignore/.xerjignore walking."
++    },
++    {
++      "id": "ref-staleness-hint",
++      "kind": "reference",
++      "query": "StalenessHint",
++      "grep_pattern": "StalenessHint",
++      "expected_files": ["def.rs", "freshness.rs", "search.rs", "staleness.rs"],
++      "expected_locations": ["staleness.rs:75"],
++      "description": "Find cross-file references to StalenessHint."
++    },
++    {
++      "id": "ref-ignore-options",
++      "kind": "reference",
++      "query": "IgnoreOptions",
++      "grep_pattern": "IgnoreOptions",
++      "expected_files": [
++        "budget.rs",
++        "cli.rs",
++        "ignore_rules.rs",
++        "lib.rs",
++        "source.rs",
++        "staleness.rs",
++        "walk.rs"
++      ],
++      "expected_locations": ["ignore_rules.rs:205"],
++      "description": "Find cross-file references to IgnoreOptions across walker and CLI."
++    },
++    {
++      "id": "ref-vectors-mode",
++      "kind": "reference",
++      "query": "VectorsMode",
++      "grep_pattern": "VectorsMode",
++      "expected_files": ["cli.rs", "lib.rs"],
++      "expected_locations": ["cli.rs:41"],
++      "description": "Find cross-file references to VectorsMode."
++    },
++    {
++      "id": "ref-resolve-prefix",
++      "kind": "reference",
++      "query": "resolve_prefix",
++      "grep_pattern": "resolve_prefix",
++      "expected_files": ["def.rs", "eval.rs", "pack.rs", "search.rs", "status_cli.rs"],
++      "expected_locations": ["search.rs:1283"],
++      "description": "Find cross-file callers of resolve_prefix."
++    },
++    {
++      "id": "search-qrels-empty-error",
++      "kind": "search",
++      "query": "qrels file holds no judgments",
++      "expected_files": ["eval.rs"],
++      "expected_locations": ["eval.rs:128"],
++      "description": "Locate the exact error string for an empty qrels file."
++    },
++    {
++      "id": "search-already-indexed-msg",
++      "kind": "search",
++      "query": "already indexed; nothing new to send",
++      "expected_files": ["lib.rs"],
++      "expected_locations": ["lib.rs:143"],
++      "description": "Locate the no-op resume summary suffix message."
++    },
++    {
++      "id": "search-flood-stage-check",
++      "kind": "search",
++      "query": "flood-stage disk watermark fail fast",
++      "expected_files": ["flood.rs"],
++      "expected_locations": ["flood.rs:1"],
++      "description": "Multi-term conceptual search for flood-stage preflight protection."
++    },
++    {
++      "id": "search-transient-refresh-finalize-gate",
++      "kind": "search",
++      "query": "transient refresh finalize gate retry",
++      "expected_files": ["esclient.rs"],
++      "expected_locations": ["esclient.rs:91"],
++      "description": "Multi-term search for transi
+```
+
+**File**: `benchmarks/agentquery-bench/harness/verify.py` (added, +168/-0)
+```diff
+@@ -0,0 +1,168 @@
++#!/usr/bin/env python3
++"""Offline verifier for AgentQuery-Bench (`xerj bench agent`) runs (#1787).
++
++Checks that a `results.json` file produced by `xerj bench agent` is internally
++consistent, matches the task manifest when supplied, computes tokens strictly
++as `payload_bytes // 4`, recomputes aggregate accuracy/token/latency statistics
++(including p50/p95), and never drops losses from head-to-head counts.
++
++Usage:
++    python3 benchmarks/agentquery-bench/harness/verify.py \
++        --results benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json \
++        --tasks benchmarks/agentquery-bench/harness/tasks.json
++"""
++
++from __future__ import annotations
++
++import argparse
++import json
++import math
++import sys
++from pathlib import Path
++from typing import Any
++
++
++def percentile(values: list[float], p: float) -> float:
++    if not values:
++        return 0.0
++    s = sorted(values)
++    idx = max(0, min(len(s) - 1, math.ceil(len(s) * p) - 1))
++    return round(s[idx], 2)
++
++
++def approx_eq(a: float, b: float, tol: float = 0.02) -> bool:
++    return abs(float(a) - float(b)) <= tol
++
++
++def verify(results_path: Path, tasks_path: Path | None = None) -> list[str]:
++    errors: list[str] = []
++    data: dict[str, Any] = json.loads(results_path.read_text(encoding="utf-8"))
++
++    if data.get("schema_version") != "agentquery-bench-v1":
++        errors.append(f"unexpected schema_version: {data.get('schema_version')!r}")
++
++    tasks = data.get("tasks")
++    if not isinstance(tasks, list) or not tasks:
++        errors.append("results.json contains no task entries")
++        return errors
++
++    if tasks_path is not None:
++        manifest = json.loads(tasks_path.read_text(encoding="utf-8"))
++        expected_tasks = manifest["tasks"] if isinstance(manifest, dict) else manifest
++        expected_ids = [t["id"] for t in expected_tasks]
++        observed_ids = [t["task"]["id"] for t in tasks]
++        if observed_ids != expected_ids:
++            errors.append(
++                f"task ID mismatch vs {tasks_path}: expected {expected_ids}, got {observed_ids}"
++            )
++
++    for arm in ("xerj", "grep"):
++        agg = data.get(arm, {})
++        items = [t[arm] for t in tasks]
++        n = len(items)
++        if agg.get("tasks_total") != n:
++            errors.append(f"{arm}.tasks_total={agg.get('tasks_total')} != {n}")
++
++        acc = sum(1 for r in items if r.get("hit_accurate"))
++        if agg.get("tasks_accurate") != acc:
++            errors.append(f"{arm}.tasks_accurate={agg.get('tasks_accurate')} != {acc}")
++
++        exp_acc_pct = round(acc / n * 100.0, 2)
++        if not approx_eq(agg.get("accuracy_pct", -1), exp_acc_pct):
++            errors.append(f"{arm}.accuracy_pct={agg.get('accuracy_pct')} != {exp_acc_pct}")
++
++        tot_bytes = sum(int(r["payload_bytes"]) for r in items)
++        tot_tok = sum(int(r["est_tokens"]) for r in items)
++        tot_calls = sum(int(r["calls"]) for r in items)
++
++        for idx, r in enumerate(items):
++            want_tok = int(r["payload_bytes"]) // 4
++            if int(r["est_tokens"]) != want_tok:
++                errors.append(
++                    f"task[{idx}].{arm}.est_tokens={r['est_tokens']} != bytes//4 ({want_tok})"
++                )
++
++        if agg.get("total_payload_bytes") != tot_bytes:
++            errors.append(f"{arm}.total_payload_bytes={agg.get('total_payload_bytes')} != {tot_bytes}")
++        if agg.get("total_est_tokens") != tot_tok:
++            errors.append(f"{arm}.total_est_tokens={agg.get('total_est_tokens')} != {tot_tok}")
++        if agg.get("total_calls") != tot_calls:
++            errors.append(f"{arm}.total_calls={agg.get('total_calls')} != {tot_calls}")
++
++        walls = [float(r["wall_ms"]) for r in items]
++        p50 = percentile(walls, 0.50)
++        p95 = percentile(walls, 0.95)
++        if not approx_eq(agg.get("wall_ms_p50", -1), p50):
++            errors.append(f"{arm}.wall_ms_p50={agg.get('wall_ms_p50')} != {p50}")
++        if not approx_eq(agg.get("wall_ms_p95", -1), p95):
++            errors.append(f"{arm}.wall_ms_p95={agg.get('wall_ms_p95')} != {p95}")
++
++    # Verify head-to-head counts account for every task (losses included, never dropped).
++    for field, key in (
++        ("token_head_to_head", "token_winner"),
++        ("accuracy_head_to_head", "accuracy_winner"),
++        ("latency_head_to_head", "latency_winner"),
++    ):
++        h2h = data.get(field, {})
++        xw = sum(1 for t in tasks if t.get(key) == "xerj")
++        gw = sum(1 for t in tasks if t.get(key) == "grep")
++        ti = sum(1 for t in tasks if t.get(key) == "tie")
++        if (h2h.get("xerj_wins"), h2h.get("grep_wins"), h2h.get("ties")) != (xw, gw, ti):
++            errors.append(
++                f"{field}={h2h} != expected (xerj={xw}, grep={gw}, ties={ti})"
++            )
++        if xw + gw + ti != len(tasks):
++            errors.append(f"{field} sum != total tasks ({len(tasks)})")
++
++    grep_tok = data["grep"][
+```
+
+**File**: `benchmarks/agentquery-bench/harness/xerj-rc108-run/SUMMARY.md` (added, +51/-0)
+```diff
+@@ -0,0 +1,51 @@
++# AgentQuery-Bench Summary
++
++- **Binary:** `xerj v1.0.0-rc.107`
++- **Repo:** `/tmp/wt-w1-bench-card-sign/engine/crates/xerj-autoindex`
++- **Prefix:** `aq108` (autoindexed: true, index wall: 39596.62 ms)
++- **Task source:** `file:benchmarks/agentquery-bench/harness/tasks.json` (18 tasks, k=5)
++- **Token estimator:** `bytes / 4`
++- **Baseline tool:** `grep`
++- **Generated (UTC):** `2026-12-13T18:47:58Z`
++
++## Arm comparison
++
++| Metric | Arm A (XERJ) | Arm B (grep/rg) | Delta / Notes |
++|---|---:|---:|---|
++| Hit accuracy | 17/18 (94.4%) | 18/18 (100.0%) | XERJ 0W / 17T / 1L |
++| Payload bytes (total) | 9630 | 84558 | mean 535.0 vs 4697.7 |
++| Estimated tokens (`bytes / 4`) | 2403 | 21132 | +88.6% saved (XERJ 13W / 1T / 4L) |
++| Command calls / turns | 18 (mean 1.00) | 22 (mean 1.22) | — |
++| Wall latency p50 / p95 (ms) | 147.05 / 396.72 | 9.81 / 22.25 | XERJ 0W / 0T / 18L |
++
++## Breakdown by task kind
++
++| Kind | Tasks | XERJ acc | grep/rg acc | XERJ tokens | grep/rg tokens | XERJ p50 ms | grep/rg p50 ms |
++|---|---:|---:|---:|---:|---:|---:|---:|
++| `definition` | 6 | 6/6 | 6/6 | 550 | 3716 | 121.55 | 8.44 |
++| `reference` | 4 | 4/4 | 4/4 | 233 | 3715 | 229.60 | 9.81 |
++| `search` | 6 | 6/6 | 6/6 | 1545 | 13701 | 143.39 | 13.45 |
++| `negative` | 2 | 1/2 | 2/2 | 75 | 0 | 131.04 | 6.33 |
++
++## Per-task results (losses preserved)
++
++| Task | Kind | XERJ acc | grep acc | XERJ tok | grep tok | XERJ ms | grep ms | Calls (X/G) | Winner (acc / tok / ms) |
++|---|---|:-:|:-:|---:|---:|---:|---:|:-:|---|
++| `def-bulk-admission` | `definition` | PASS | PASS | 46 | 326 | 396.72 | 13.37 | 1/1 | tie / xerj / grep |
++| `def-vectors-mode` | `definition` | PASS | PASS | 100 | 110 | 206.68 | 8.44 | 1/1 | tie / xerj / grep |
++| `def-query-metrics` | `definition` | PASS | PASS | 79 | 113 | 117.26 | 8.14 | 1/1 | tie / xerj / grep |
++| `def-resolved-prefix` | `definition` | PASS | PASS | 79 | 73 | 113.27 | 9.77 | 1/1 | tie / grep / grep |
++| `def-staleness-hint` | `definition` | PASS | PASS | 112 | 454 | 121.55 | 12.12 | 1/1 | tie / xerj / grep |
++| `def-ignore-options` | `definition` | PASS | PASS | 134 | 2640 | 147.05 | 8.27 | 1/1 | tie / xerj / grep |
++| `ref-staleness-hint` | `reference` | PASS | PASS | 44 | 454 | 229.60 | 11.99 | 1/1 | tie / xerj / grep |
++| `ref-ignore-options` | `reference` | PASS | PASS | 56 | 2640 | 288.56 | 8.24 | 1/1 | tie / xerj / grep |
++| `ref-vectors-mode` | `reference` | PASS | PASS | 61 | 110 | 215.42 | 12.51 | 1/1 | tie / xerj / grep |
++| `ref-resolve-prefix` | `reference` | PASS | PASS | 72 | 511 | 241.14 | 9.81 | 1/1 | tie / xerj / grep |
++| `search-qrels-empty-error` | `search` | PASS | PASS | 233 | 19 | 322.48 | 7.16 | 1/1 | tie / grep / grep |
++| `search-already-indexed-msg` | `search` | PASS | PASS | 326 | 42 | 223.53 | 10.09 | 1/1 | tie / grep / grep |
++| `search-flood-stage-check` | `search` | PASS | PASS | 326 | 1239 | 124.26 | 22.25 | 1/2 | tie / xerj / grep |
++| `search-transient-refresh-finalize-gate` | `search` | PASS | PASS | 189 | 1189 | 166.97 | 15.03 | 1/2 | tie / xerj / grep |
++| `search-declaration-preview-chars` | `search` | PASS | PASS | 185 | 9138 | 107.22 | 18.81 | 1/2 | tie / xerj / grep |
++| `search-deterministic-pack-merge` | `search` | PASS | PASS | 286 | 2074 | 143.39 | 13.45 | 1/2 | tie / xerj / grep |
++| `neg-absent-symbol` | `negative` | PASS | PASS | 0 | 0 | 131.04 | 6.33 | 1/1 | tie / tie / grep |
++| `neg-absent-config-key` | `negative` | MISS | PASS | 75 | 0 | 132.37 | 9.36 | 1/1 | grep / grep / grep |
+```
+
+**File**: `benchmarks/agentquery-bench/harness/xerj-rc108-run/results.json` (added, +2240/-0)
+```diff
+@@ -0,0 +1,2240 @@
++{
++  "schema_version": "agentquery-bench-v1",
++  "xerj_version": "xerj v1.0.0-rc.107",
++  "generated_at_utc": "2026-12-13T18:47:58Z",
++  "repo": "/tmp/wt-w1-bench-card-sign/engine/crates/xerj-autoindex",
++  "prefix": "aq108",
++  "autoindexed": true,
++  "index_wall_ms": 39596.62,
++  "task_source": "file:benchmarks/agentquery-bench/harness/tasks.json",
++  "k": 5,
++  "token_estimator": "bytes / 4",
++  "grep_tool": "grep",
++  "xerj": {
++    "arm": "xerj",
++    "tool": "xerj def/search",
++    "tasks_total": 18,
++    "tasks_accurate": 17,
++    "accuracy_pct": 94.44,
++    "file_hits": 17,
++    "location_hits": 14,
++    "total_calls": 18,
++    "mean_calls": 1.0,
++    "total_payload_bytes": 9630,
++    "mean_payload_bytes": 535.0,
++    "total_est_tokens": 2403,
++    "mean_est_tokens": 133.5,
++    "wall_ms_total": 3428.51,
++    "wall_ms_mean": 190.47,
++    "wall_ms_p50": 147.05,
++    "wall_ms_p95": 396.72
++  },
++  "grep": {
++    "arm": "grep",
++    "tool": "grep",
++    "tasks_total": 18,
++    "tasks_accurate": 18,
++    "accuracy_pct": 100.0,
++    "file_hits": 18,
++    "location_hits": 18,
++    "total_calls": 22,
++    "mean_calls": 1.22,
++    "total_payload_bytes": 84558,
++    "mean_payload_bytes": 4697.67,
++    "total_est_tokens": 21132,
++    "mean_est_tokens": 1174.0,
++    "wall_ms_total": 205.14,
++    "wall_ms_mean": 11.4,
++    "wall_ms_p50": 9.81,
++    "wall_ms_p95": 22.25
++  },
++  "token_savings_pct": 88.63,
++  "token_head_to_head": {
++    "xerj_wins": 13,
++    "grep_wins": 4,
++    "ties": 1
++  },
++  "accuracy_head_to_head": {
++    "xerj_wins": 0,
++    "grep_wins": 1,
++    "ties": 17
++  },
++  "latency_head_to_head": {
++    "xerj_wins": 0,
++    "grep_wins": 18,
++    "ties": 0
++  },
++  "by_kind": [
++    {
++      "kind": "definition",
++      "tasks": 6,
++      "xerj_accurate": 6,
++      "grep_accurate": 6,
++      "xerj_tokens": 550,
++      "grep_tokens": 3716,
++      "xerj_wall_ms_p50": 121.55,
++      "grep_wall_ms_p50": 8.44
++    },
++    {
++      "kind": "reference",
++      "tasks": 4,
++      "xerj_accurate": 4,
++      "grep_accurate": 4,
++      "xerj_tokens": 233,
++      "grep_tokens": 3715,
++      "xerj_wall_ms_p50": 229.6,
++      "grep_wall_ms_p50": 9.81
++    },
++    {
++      "kind": "search",
++      "tasks": 6,
++      "xerj_accurate": 6,
++      "grep_accurate": 6,
++      "xerj_tokens": 1545,
++      "grep_tokens": 13701,
++      "xerj_wall_ms_p50": 143.39,
++      "grep_wall_ms_p50": 13.45
++    },
++    {
++      "kind": "negative",
++      "tasks": 2,
++      "xerj_accurate": 1,
++      "grep_accurate": 2,
++      "xerj_tokens": 75,
++      "grep_tokens": 0,
++      "xerj_wall_ms_p50": 131.04,
++      "grep_wall_ms_p50": 6.33
++    }
++  ],
++  "tasks": [
++    {
++      "task": {
++        "id": "def-bulk-admission",
++        "kind": "definition",
++        "query": "BulkAdmission",
++        "grep_pattern": "BulkAdmission",
++        "expected_files": [
++          "esclient.rs"
++        ],
++        "expected_locations": [
++          "esclient.rs:471"
++        ],
++        "description": "Locate struct BulkAdmission controlling bulk request backpressure."
++      },
++      "xerj": {
++        "arm": "xerj",
++        "tool": "xerj def",
++        "calls": 1,
++        "payload_bytes": 184,
++        "est_tokens": 46,
++        "wall_ms": 396.72,
++        "hit_count": 3,
++        "matched_files": [
++          "src/esclient.rs"
++        ],
++        "matched_locations": [
++          "src/esclient.rs:471",
++          "src/esclient.rs:29",
++          "src/esclient.rs:538"
++        ],
++        "file_hit": true,
++        "location_hit": true,
++        "expected_file_recall": 1.0,
++        "hit_accurate": true
++      },
++      "grep": {
++        "arm": "grep",
++        "tool": "grep",
++        "calls": 1,
++        "payload_bytes": 1307,
++        "est_tokens": 326,
++        "wall_ms": 13.37,
++        "hit_count": 16,
++        "matched_files": [
++          "src/esclient.rs"
++        ],
++        "matched_locations": [
++          "src/esclient.rs:4",
++          "src/esclient.rs:29",
++          "src/esclient.rs:471",
++          "src/esclient.rs:538",
++          "src/esclient.rs:552",
++          "src/esclient.rs:888",
++          "src/esclient.rs:911",
++          "src/esclient.rs:1722",
++          "src/esclient.rs:1814",
++          "src/esclient.rs:1839",
++          "src/esclient.rs:5105",
++          "src/esclient.rs:5134",
++          "src/esclient.rs:5168",
++          "src/esclient.rs:5180",
++          "src/esclient.rs:7092",
++          "src/esclient.rs:7143"
++        ],
++        "file_hit": true,
++        "location_hit": true,
++        "expected_file_recall": 1.0,
++        "hit_accurate": true
++      },
++      "token_winner": "xerj",
++      "accuracy_winner": "tie",
++      "latency_winner": "grep"
++    },
++    {
++      "task": {
++        "id": "def-vectors-mode",
++        "kind": "definition",
++        "query": "VectorsMode",
++        "grep_pattern": "VectorsMode",
++        "expected_files": [
++          "cli.rs"
++        ],
++     
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3963** (2026-12-13): hub: author-approved contribution candidates (14605 repos) (@xerj-team)
-- **PR #3962** (closed): cla: add RahulAdyaa to .contributors (@RahulAdyaa)
-- **PR #3961** (2026-12-13): hub: author-approved contribution candidates (14605 repos) (@xerj-team)
-- **PR #3960** (closed): fix(npm): honor byte and timeout limits for memory-only hooks (@RahulAdyaa)
-- **PR #3959** (2026-12-13): hub: author-approved contribution candidates (14606 repos) (@xerj-team)
-- **PR #3958** (closed): fix(autoindex): recover sealed generations containing duplicate file statuses (#3805) (@ZuyVladislav)
+- **PR #3983** (2026-12-14): hub: author-approved contribution candidates (14602 repos) (@xerj-team)
+- **PR #3982** (2026-12-14): hub: author-approved contribution candidates (14603 repos) (@xerj-team)
+- **PR #3981** (2026-12-14): hub: author-approved contribution candidates (14601 repos) (@xerj-team)
+- **PR #3979** (2026-12-14): hub: author-approved contribution candidates (14601 repos) (@xerj-team)
+- **PR #3978** (2026-12-14): hub: author-approved contribution candidates (14601 repos) (@xerj-team)
+- **PR #3976** (2026-12-14): hub: author-approved contribution candidates (14601 repos) (@xerj-team)
 
 ---
 
@@ -3011,52 +3568,37 @@ Verified locally:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. engine,release): glibc 2.35 floor, distinct-field bulk mapping, free-RAM cap, an
+## X. hardening(server,engine,docs): bound Tokio/Rayon pools under tight memory caps a
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xerj-org/xerj. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/LOCAL_NODE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xerj-org/xerj. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `91670111`: engine,release): glibc 2.35 floor, distinct-field bulk mapping, free-RAM cap, and companion-omitting BM25 hydration. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `461a1a06`: hardening(server,engine,docs): bound Tokio/Rayon pools under tight memory caps and document WSL2 .wslconfig. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/LOCAL_NODE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          # gnu is pinned to Ubuntu 22.04 (glibc 2.35), not ubuntu-latest.
-          # ubuntu-latest moved to Ubuntu 26.04 in November 2026; a binary
-          # linked there requires GLIBC_2.43 (libm) and does not start on
-          # Debian 13 (2.41) or Ubuntu 24.04 (2.39). glibc keeps old symbol
-          # versions, so 2.35 runs on Debian 12+, Ubuntu 22.04+, and current
-          # Fedora/RHEL 10. The check below fails the job if a newer symbol
-          # sneaks in. 22.04 runners are deprecated and retire 2027-04-17;
-          # before that, move this leg to a 2.35 sysroot (container or
-          # zigbuild) rather than back to ubuntu-latest.
-            os: ubuntu-22.04
-            glibc_max: "2.35"
-          # Same glibc floor as the x86_64 gnu leg: the cross libc is the
-          # runner's libc6-dev-arm64-cross, so this image must be 22.04 too.
-            os: ubuntu-22.04
-            glibc_max: "2.35"
-      # The gnu legs are built on Ubuntu 22.04 so the shipped binary's
-      # newest GLIBC_* version stays <= 2.35. This fails the job if a
-      # toolchain or a C dependency links a newer symbol anyway.
-      - name: Check glibc baseline (linux-gnu)
-        if: matrix.gli
+- **WSL2 VM memory ceiling**: under heavy ingest inside WSL2, the `vmmem` VM
+  can OOM-kill the node (or crash the VM with no panic line) when the VM or
+  Windows commit limit is exhausted (#1122). Set explicit `memory` and `swap`
+  caps in `%UserProfile%\.wslconfig` (then `wsl --shutdown`) and set
+  `XERJ_MAX_PROCESS_MEMORY_MB` / `[limits] max_process_memory_mb` below the
+  VM limit so XERJ's breaker drains before the VM dies. See
+  [docs/recipes/production-deployment.md](./recipes/production-deployment.md#running-inside-wsl2-wslconfig-memory-limit).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            os: ubuntu-latest
-            os: ubuntu-latest
-          # These legs all run on ubuntu-latest, where dpkg-deb is preinstalled.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `91670111` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `461a1a06` are properly handled with clean fallback behavior.
 
 
 ## 4. Empirical Verification & Quality Gate

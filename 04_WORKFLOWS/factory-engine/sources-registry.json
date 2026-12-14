@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T19:39:19.795Z",
-    "lastVerified": "2026-12-14T19:39:19.795Z",
+    "lastChecked": "2026-12-14T19:52:40.894Z",
+    "lastVerified": "2026-12-14T19:52:40.894Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -200,9 +200,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-14T19:02:20.479Z",
+    "lastChecked": "2026-12-14T19:52:33.168Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-14T19:02:20.479Z"
+    "lastVerified": "2026-12-14T19:52:33.168Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -729,9 +729,9 @@
   "ducaale-xh": {
     "name": "xh",
     "officialUrl": "https://github.com/ducaale/xh",
-    "lastChecked": "2026-12-13T08:41:25.349Z",
+    "lastChecked": "2026-12-14T19:52:18.139Z",
     "revisionIdentifier": "086015df",
-    "lastVerified": "2026-12-13T08:41:25.349Z"
+    "lastVerified": "2026-12-14T19:52:18.139Z"
   },
   "hf-moonshotai-kimi-k3": {
     "name": "moonshotai/Kimi-K3",
@@ -1053,12 +1053,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "freenet-freenet-core": {
-    "name": "freenet/freenet-core",
+    "name": "freenet-core",
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T11:48:26.446Z",
-    "lastVerified": "2026-12-14T11:48:26.446Z",
+    "lastChecked": "2026-12-14T19:52:28.148Z",
+    "lastVerified": "2026-12-14T19:52:28.148Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
@@ -1067,7 +1067,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "8b109141"
   },
   "tursodatabase-turso": {
     "name": "tursodatabase/turso",
@@ -2655,14 +2656,14 @@
     "officialUrl": "https://github.com/xerj-org/xerj",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T15:49:46.385Z",
-    "lastVerified": "2026-12-13T15:49:46.385Z",
+    "lastChecked": "2026-12-14T19:52:34.247Z",
+    "lastVerified": "2026-12-14T19:52:34.247Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-xerj-org-xerj",
-    "contentHash": "7be940d7a977ab7fece49e94e637fc0508a8db863bab2cb87f96e05f8f39fd41",
+    "contentHash": "6310871d8509e8ac627896840b5458c403c3326e3fc2521ba28ff22a59c0cc9c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 14,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3242,9 +3243,9 @@
   "alibaba-sentinel-golang": {
     "name": "sentinel-golang",
     "officialUrl": "https://github.com/alibaba/sentinel-golang",
-    "lastChecked": "2026-12-13T18:24:36.540Z",
+    "lastChecked": "2026-12-14T19:52:25.644Z",
     "revisionIdentifier": "f7a7f957",
-    "lastVerified": "2026-12-13T18:24:36.540Z"
+    "lastVerified": "2026-12-14T19:52:25.644Z"
   },
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
@@ -8162,5 +8163,19 @@
     "lastChecked": "2026-12-14T19:39:00.000Z",
     "revisionIdentifier": "39c6fd17",
     "lastVerified": "2026-12-14T19:39:00.000Z"
+  },
+  "seo-skills-seo-audit-skill": {
+    "name": "seo-audit-skill",
+    "officialUrl": "https://github.com/seo-skills/seo-audit-skill",
+    "lastChecked": "2026-12-14T19:52:20.653Z",
+    "revisionIdentifier": "e313e429",
+    "lastVerified": "2026-12-14T19:52:20.653Z"
+  },
+  "vanniktech-gradle-maven-publish-plugin": {
+    "name": "gradle-maven-publish-plugin",
+    "officialUrl": "https://github.com/vanniktech/gradle-maven-publish-plugin",
+    "lastChecked": "2026-12-14T19:52:23.148Z",
+    "revisionIdentifier": "9c109159",
+    "lastVerified": "2026-12-14T19:52:23.148Z"
   }
 }

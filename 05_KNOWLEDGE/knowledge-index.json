@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T19:39:25.087Z",
+  "last_updated": "2026-12-14T19:52:48.560Z",
   "total_verified_learnings": 9317,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35635,
+  "total_items": 35637,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "288f63523f066ac91373204fb3d863d1ba36618b1c2c05e2d0f3e65deaf0895b",
+      "content_hash": "b1cf7e1d93e38069d5ab4c08c51d065c0823deaca751c1a031a674534215d95c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T19:02:22.050Z"
+      "persisted_at": "2026-12-14T19:52:48.195Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d6db6943ff9fc9e9b97067352e6a51f82e87cde3ad20edd1a5bc0ca1a55f2d84",
+      "content_hash": "ee5772d1445d8e054bebeee7db0c12ed430dcee4d521dbb7086dc0f0b492747f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T19:02:22.403Z"
+      "persisted_at": "2026-12-14T19:52:48.560Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -222014,9 +222014,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "3afc1bfaba4b3628669cd5ba7aa7f2bb92534f3150b996f712eed16821711426",
+      "content_hash": "dc93a06c6f7085fb1e488ee133b086711b0fee7119fa81e392d0803357d0f3b6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T19:26:50.987Z"
+      "persisted_at": "2026-12-14T19:52:46.044Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222026,9 +222026,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "35e696bdf0191934f2812eab865d711b685efba85284d2c072ae996c45f2ea43",
+      "content_hash": "09519a391d7ed32b3eb3d501a1e82de08002b38a58499eafbf9d2f6a43f44d79",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T19:26:51.258Z"
+      "persisted_at": "2026-12-14T19:52:46.401Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -299299,8 +299299,8 @@
       "slug": "xerj-org-xerj",
       "platform": "github",
       "source_url": "https://github.com/xerj-org/xerj",
-      "source_version": "897e3b0d",
-      "content_hash": "7be940d7a977ab7fece49e94e637fc0508a8db863bab2cb87f96e05f8f39fd41",
+      "source_version": "4206aa77",
+      "content_hash": "6310871d8509e8ac627896840b5458c403c3326e3fc2521ba28ff22a59c0cc9c",
       "dossier_path": "07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
       "promoted_rules": [
@@ -299373,6 +299373,11 @@
           "number": 13874,
           "title": "engine,release): glibc 2.35 floor, distinct-field bulk mapping, free-RAM cap, an",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14038,
+          "title": "hardening(server,engine,docs): bound Tokio/Rayon pools under tight memory caps a",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -299380,7 +299385,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T15:49:47.620Z",
+      "verified_at": "2026-12-14T19:52:35.967Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -299408,10 +299413,10 @@
       "relative_path": "03_SKILLS/xerj-org-xerj-skill-operational-integration-playbook-for-xerj-org-xerj.md",
       "title": "Skill: Operational & Integration Playbook for xerj-org/xerj",
       "repository": "xerj-org/xerj",
-      "source_version": "897e3b0d",
-      "content_hash": "3e0deb3037cc4e26ac5d3c42fa4440a15e2fd16e2e7668e4d4f71dfa009d4efd",
+      "source_version": "4206aa77",
+      "content_hash": "91435c0872e4fefb6df5114f3ce8d8ea6f9dd14b87e3d9bbc5934bb92bfa4fef",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T15:49:48.862Z"
+      "persisted_at": "2026-12-14T19:52:37.721Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xerj-org-xerj": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xerj-org-xerj",
@@ -299420,10 +299425,10 @@
       "relative_path": "08_VERIFICATION/xerj-org-xerj-verification-protocol-empirical-defect-shield-for-xerj-org-xerj.md",
       "title": "Verification Protocol: Empirical Defect Shield for xerj-org/xerj",
       "repository": "xerj-org/xerj",
-      "source_version": "897e3b0d",
-      "content_hash": "bb1feba8417e4831659be63f2e04e11df065a7276cb91146683c0d1d6a674f26",
+      "source_version": "4206aa77",
+      "content_hash": "7f907ca358e59a8b5974e4d41fb83a3221390dda29fb68db6306159a1dd3d895",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T15:49:49.106Z"
+      "persisted_at": "2026-12-14T19:52:38.039Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-r1-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-r1-learnings-core-invari",
@@ -309212,10 +309217,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xerj-org-xerj-technical-construction-intelligence-xerj-org-xerj-core-invariants.md",
       "title": "Technical Construction Intelligence: xerj-org/xerj Core Invariants",
       "repository": "xerj-org/xerj",
-      "source_version": "897e3b0d",
-      "content_hash": "2de13b6f84c541ce9fba4b1aae69d605b0529fefeb6c7753e5cdd42eadbb5bd5",
+      "source_version": "4206aa77",
+      "content_hash": "4896cefcd8ed9d1bb3fe1558581a4e99d8199304e2073201a268b3b668fbf305",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T15:49:48.590Z"
+      "persisted_at": "2026-12-14T19:52:37.272Z"
     },
     "candidate_directive-daemon-page-ble-ap-list-and-notify-wifi-connect-result-immediately": {
       "item_id": "candidate_directive-daemon-page-ble-ap-list-and-notify-wifi-connect-result-immediately",
@@ -317851,9 +317856,9 @@
       "title": "Skill: Operational & Integration Playbook for xerj-org-xerj-learnings",
       "repository": "xerj-org-xerj-learnings",
       "source_version": "HEAD",
-      "content_hash": "35b7fde946b8a82a36cd0b33289f44b4cf54c0732bc4a1d38823cc967d896fe2",
+      "content_hash": "f77cdb928fc7d3a176eb693d01107323fe8de19557f556aa17b4c88a0a94e8fa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T15:50:29.765Z"
+      "persisted_at": "2026-12-14T19:52:44.150Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xerj-org-xerj-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xerj-org-xerj-learnings",
@@ -317863,9 +317868,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for xerj-org-xerj-learnings",
       "repository": "xerj-org-xerj-learnings",
       "source_version": "HEAD",
-      "content_hash": "c77fb0a1033099306adc50e4e598526845b2ae71a7021b1c31d7d07908b5c254",
+      "content_hash": "6fe0564ff4c4aa02f1a7b7198644184744be8d1183baa626e51c57624bf372eb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T15:50:30.058Z"
+      "persisted_at": "2026-12-14T19:52:44.466Z"
     },
     "learn-github-herdrdev-herdr": {
       "learning_id": "learn-github-herdrdev-herdr",
@@ -328488,9 +328493,9 @@
       "title": "Technical Construction Intelligence: xerj-org-xerj-learnings Core Invariants",
       "repository": "xerj-org-xerj-learnings",
       "source_version": "HEAD",
-      "content_hash": "888d8818f495dbd7528d1b09b10be85acf5ec705d55a445dd38f0bc8e370e926",
+      "content_hash": "c4fe53532e809822179bc5a8b7d065882a9b29328815796954ed338e4d3bc4c5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T15:50:29.441Z"
+      "persisted_at": "2026-12-14T19:52:43.787Z"
     },
     "candidate_directive-fail-with-a-parse-error-instead-of-exhausting-the-native-stack": {
       "item_id": "candidate_directive-fail-with-a-parse-error-instead-of-exhausting-the-native-stack",
@@ -476986,13 +476991,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-YXX0-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-W9QJ-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "71727eb072a4d99bf0669fdb662c87c2b0eb5ab392b8eb28d9fb204b1537c04b",
+      "content_hash": "1d508bf607642eec62f503b8e4e2931b31fab6c1c8fdcdc6be513d3b166582c4",
       "domain_letter": "I",
-      "persisted_at": "2026-12-14T19:26:50.677Z"
+      "persisted_at": "2026-12-14T19:52:45.643Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -492890,13 +492895,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3GDH-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WBE8-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "79b1fd1395cac7afc0920751b5ad9555ed9e4f24ac6b464005dbf63ff8300815",
+      "content_hash": "1d446815ba5be961ffdcc786acaa227986a86119ec23679727b83e43776783bc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T19:02:21.606Z"
+      "persisted_at": "2026-12-14T19:52:47.793Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -498294,6 +498299,32 @@
       "content_hash": "b8614ab11a548ccaaca49cfede63a174833bcf5915aab4de65d98d5f2b8d5816",
       "domain_letter": "A",
       "persisted_at": "2026-12-14T19:39:20.741Z"
+    },
+    "rule-14038": {
+      "learning_id": "rule-14038",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14038,
+      "title": "hardening(server,engine,docs): bound Tokio/Rayon pools under tight memory caps a",
+      "source_url": "https://github.com/xerj-org/xerj",
+      "source_version": "4206aa77",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T19:52:35.968Z"
+    },
+    "candidate_directive-hardening-server-engine-docs-bound-tokio-rayon-pools-under-tight-memory-caps-a": {
+      "item_id": "candidate_directive-hardening-server-engine-docs-bound-tokio-rayon-pools-under-tight-memory-caps-a",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W80J-hardening-server-engine-docs-bound-tokio-rayon-pools-under-tight-memory-caps-a.md",
+      "title": "hardening(server,engine,docs): bound Tokio/Rayon pools under tight memory caps a",
+      "repository": "xerj-org-xerj-learnings",
+      "source_version": "HEAD",
+      "content_hash": "93f1ee92bb9e9e303947f0e24684ffc0bd324f6975a3d46b181698b4652c118b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T19:52:43.413Z"
     }
   },
   "ai-builder-brain": {
