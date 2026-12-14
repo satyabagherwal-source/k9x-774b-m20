@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T17:28:00.138Z",
+  "last_updated": "2026-12-14T17:47:50.032Z",
   "total_verified_learnings": 9317,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35594,
+  "total_items": 35599,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c0710970f4c32688f936a65b1d0326080f69bed9cee442b78aa0bda9d6f83cb",
+      "content_hash": "cc48062d8b8975a95e0ff71e1bca98911db965c6f1155a03e9ed8ac895ef2239",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T17:27:59.560Z"
+      "persisted_at": "2026-12-14T17:47:49.513Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "688fa2b4ba7baf29e8f0adc7df599c6e69558ec18bb710808fd7de7a656bb657",
+      "content_hash": "944e7c43973c8e7a1c3c7d546f0b62b975eb48439b96e8366d20c62e3a29c9c6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T17:28:00.138Z"
+      "persisted_at": "2026-12-14T17:47:50.032Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d3479876e11c9b3fc1e9419fa7e3ee6e40f67b87d331fe44eb3dbb158cc3778",
+      "content_hash": "f94b3a977eb87f98afad77a42891710458ca3e072bfb8d5545f259bd0ae6ff7b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T17:27:57.815Z"
+      "persisted_at": "2026-12-14T17:47:47.987Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f33d79776834ad760b25f84a74aa7086ecca2dd5f28bb329fac9dbed28584bc3",
+      "content_hash": "bd39a57e33ceb0fc2d4f9d8a33f54ae2106c3994efb4e7effe13c0a023a99981",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T17:27:58.137Z"
+      "persisted_at": "2026-12-14T17:47:48.270Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -464492,9 +464492,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "841628549c3471f0a7f1d4b47c0b72f881869bf9ce631f728de7fe1aad33148a",
+      "content_hash": "6a8511a0dc2ec6b96eaffb46ded424225930cae2fb25dca5757eaa3d6ec01488",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T17:27:59.862Z"
+      "persisted_at": "2026-12-14T17:47:49.789Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -472000,17 +472000,23 @@
       "slug": "mesamirh-moviebox-tui",
       "platform": "github",
       "source_url": "https://github.com/mesamirh/MovieBox-Tui",
-      "source_version": "b93f4fc2",
-      "content_hash": "4dc3fc408fad42749b2e799632cb249b4bfb68ee33b16609d6385f384a8e8cab",
+      "source_version": "bef41994",
+      "content_hash": "7cd565b4475cbe29bba62f8715eb3a54e90af9a467b5fa76eecbf968e99d93d2",
       "dossier_path": "07_PROJECT_LEARNING/mesamirh-moviebox-tui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mesamirh-moviebox-tui-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 14022,
+          "title": "update README, security policy, and platform/control guides",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T13:17:13.219Z",
+      "verified_at": "2026-12-14T17:47:36.237Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -472050,10 +472056,10 @@
       "relative_path": "08_VERIFICATION/mesamirh-moviebox-tui-verification-protocol-empirical-defect-shield-for-mesamirh.md",
       "title": "Verification Protocol: Empirical Defect Shield for mesamirh/MovieBox-Tui",
       "repository": "mesamirh/MovieBox-Tui",
-      "source_version": "b93f4fc2",
-      "content_hash": "06ab5f0ff2a90bc9e58532a6ad2a5c290d0c88f4f0d8204fd1e9430baaf96b77",
+      "source_version": "bef41994",
+      "content_hash": "8eb0a47949793f71174eaea36bf36e7065c2d37ac3e6e065a9cb800c848fa1e9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T13:17:14.561Z"
+      "persisted_at": "2026-12-14T17:47:37.609Z"
     },
     "candidate_directive-mirror-from-private": {
       "item_id": "candidate_directive-mirror-from-private",
@@ -472087,9 +472093,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mesamirh-moviebox-tui-learnings",
       "repository": "mesamirh-moviebox-tui-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a31814c831c6e2f3613bc20feed275934add82d14a4cae35f718b9ba02f3331",
+      "content_hash": "751c14fc39afbc7c3042ba946a41ddd375d225e88bff3c5b71939f39f3d5801b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T13:17:25.483Z"
+      "persisted_at": "2026-12-14T17:47:46.635Z"
     },
     "learn-github-repowise-dev-repowise": {
       "learning_id": "learn-github-repowise-dev-repowise",
@@ -491267,13 +491273,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Q38B-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-FLFQ-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "bfaf7cd606ace6c66e9125b96635911f758c3582d44c87b2da758d020c244620",
+      "content_hash": "9943e6a02817e37720ba4b003839abf53a6025ca28c5cf4b667f42e75c050f89",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T17:27:59.196Z"
+      "persisted_at": "2026-12-14T17:47:49.191Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
@@ -492804,13 +492810,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Q1WA-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-FK9Q-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd9460879ed84dc7c82b5415e2fa54d9d69cc5c99e8e15b37a9d96842ed55e13",
+      "content_hash": "b62b41ccadbd5516ea49335c16d33add4696d8adfd8d4212bff86fbf098062ad",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T17:27:57.467Z"
+      "persisted_at": "2026-12-14T17:47:47.678Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -497684,6 +497690,68 @@
       "content_hash": "70213a5288763f723b7d598b5d8e5f12fcc9b51cfd65a62e6f93a5d3c6ef56f2",
       "domain_letter": "K",
       "persisted_at": "2026-12-14T17:14:04.602Z"
+    },
+    "rule-14022": {
+      "learning_id": "rule-14022",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14022,
+      "title": "update README, security policy, and platform/control guides",
+      "source_url": "https://github.com/mesamirh/MovieBox-Tui",
+      "source_version": "bef41994",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T17:47:36.237Z"
+    },
+    "candidate_directive-update-readme-security-policy-and-platform-control-guides": {
+      "item_id": "candidate_directive-update-readme-security-policy-and-platform-control-guides",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FBZR-update-readme-security-policy-and-platform-control-guides.md",
+      "title": "update README, security policy, and platform/control guides",
+      "repository": "mesamirh/MovieBox-Tui",
+      "source_version": "bef41994",
+      "content_hash": "aab622d8437f814bf1b2f298a486c72f39c3bb1f90edb2865b36214373299f5b",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-14T17:47:36.953Z"
+    },
+    "domain_intelligence-architecture-intelligence-mesamirh-moviebox-tui-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-mesamirh-moviebox-tui-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mesamirh-moviebox-tui-architecture-intelligence-mesamirh-moviebox-tui-core-invar.md",
+      "title": "Architecture Intelligence: mesamirh/MovieBox-Tui Core Invariants",
+      "repository": "mesamirh/MovieBox-Tui",
+      "source_version": "bef41994",
+      "content_hash": "0e8aa68e3a4d4b5354927b623781c031a2f79823bd07b1540719a8de564e5a45",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T17:47:37.257Z"
+    },
+    "candidate_directive-docs-update-readme-security-policy-and-platform-control-guides": {
+      "item_id": "candidate_directive-docs-update-readme-security-policy-and-platform-control-guides",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FJ13-docs-update-readme-security-policy-and-platform-control-guides.md",
+      "title": "docs: update README, security policy, and platform/control guides",
+      "repository": "mesamirh-moviebox-tui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c2e934bfbc15fa6d9a1f54c167df557406a73953f580441ef5190139a2dd1e21",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-14T17:47:46.072Z"
+    },
+    "domain_intelligence-architecture-intelligence-mesamirh-moviebox-tui-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-mesamirh-moviebox-tui-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mesamirh-moviebox-tui-learnings-architecture-intelligence-mesamirh-moviebox-tui-.md",
+      "title": "Architecture Intelligence: mesamirh-moviebox-tui-learnings Core Invariants",
+      "repository": "mesamirh-moviebox-tui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b230bbe30bf979bfcb82981dff2d8b77e25887bd552cecb57d9cea7ebd630f8f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T17:47:46.362Z"
     }
   },
   "ai-builder-brain": {

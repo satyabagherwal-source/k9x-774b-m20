@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-D5CT",
-    "timestamp": "2026-12-12T11:10:39.965Z",
-    "repository": "volcengine/OpenViking",
-    "learningId": "learn-github-volcengine-openviking",
-    "contentHash": "68b8f9a15617fa3c090b56b030cdfefd87ea51397b3fffe142268b681dc3cf0e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-IZQP",
     "timestamp": "2026-12-12T11:15:12.625Z",
     "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
@@ -7490,6 +7475,21 @@
     "repository": "paradedb/paradedb",
     "learningId": "learn-github-paradedb-paradedb",
     "contentHash": "a713c87040beb767bf61d0993183b7ebace5746588e4981826de3fd882248687",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-FBPS",
+    "timestamp": "2026-12-14T17:47:36.592Z",
+    "repository": "mesamirh/MovieBox-Tui",
+    "learningId": "learn-github-mesamirh-moviebox-tui",
+    "contentHash": "7cd565b4475cbe29bba62f8715eb3a54e90af9a467b5fa76eecbf968e99d93d2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T17:13:57.897Z",
-  "total_cycles_completed": 17847,
-  "total_learnings_persisted": 17847,
-  "total_rules_promoted": 15177,
+  "last_updated": "2026-12-14T17:47:36.605Z",
+  "total_cycles_completed": 17848,
+  "total_learnings_persisted": 17848,
+  "total_rules_promoted": 15178,
   "history": [
-    {
-      "timestamp": "2026-12-13T22:03:06.731Z",
-      "repository": "zai-org/GLM-5.2",
-      "learningId": "learn-huggingface-zai-org-glm-5-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T22:03:09.490Z",
       "repository": "webrtc-rs/webrtc",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-14T17:13:57.897Z",
       "repository": "paradedb/paradedb",
       "learningId": "learn-github-paradedb-paradedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T17:47:36.605Z",
+      "repository": "mesamirh/MovieBox-Tui",
+      "learningId": "learn-github-mesamirh-moviebox-tui",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

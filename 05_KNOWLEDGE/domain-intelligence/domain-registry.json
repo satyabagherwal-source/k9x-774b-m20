@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T17:27:59.560Z",
-  "total_records": 4085,
+  "last_updated": "2026-12-14T17:47:49.513Z",
+  "total_records": 4087,
   "domains": {
     "A": {
       "total": 40,
@@ -1687,7 +1687,7 @@
       ]
     },
     "G": {
-      "total": 636,
+      "total": 638,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2324,7 +2324,9 @@
         "domain_intelligence-architecture-intelligence-mrjackwills-oxker-core-invariants",
         "domain_intelligence-architecture-intelligence-mrjackwills-oxker-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-langchain4j-langchain4j-core-invariants",
-        "domain_intelligence-architecture-intelligence-langchain4j-langchain4j-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-langchain4j-langchain4j-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-mesamirh-moviebox-tui-core-invariants",
+        "domain_intelligence-architecture-intelligence-mesamirh-moviebox-tui-learnings-core-invariants"
       ]
     },
     "H": {
@@ -9900,8 +9902,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "8c0710970f4c32688f936a65b1d0326080f69bed9cee442b78aa0bda9d6f83cb",
-      "created_at": "2026-12-14T17:27:59.560Z"
+      "content_hash": "cc48062d8b8975a95e0ff71e1bca98911db965c6f1155a03e9ed8ac895ef2239",
+      "created_at": "2026-12-14T17:47:49.513Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10818,8 +10820,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "3d3479876e11c9b3fc1e9419fa7e3ee6e40f67b87d331fe44eb3dbb158cc3778",
-      "created_at": "2026-12-14T17:27:57.815Z"
+      "content_hash": "f94b3a977eb87f98afad77a42891710458ca3e072bfb8d5545f259bd0ae6ff7b",
+      "created_at": "2026-12-14T17:47:47.987Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -72566,6 +72568,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-14T16:51:45.467Z"
+    },
+    "domain_intelligence-architecture-intelligence-mesamirh-moviebox-tui-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-mesamirh-moviebox-tui-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: mesamirh/MovieBox-Tui Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mesamirh-moviebox-tui-architecture-intelligence-mesamirh-moviebox-tui-core-invar.md",
+      "repository": "mesamirh/MovieBox-Tui",
+      "content_hash": "0e8aa68e3a4d4b5354927b623781c031a2f79823bd07b1540719a8de564e5a45",
+      "created_at": "2026-12-14T17:47:37.257Z"
+    },
+    "domain_intelligence-architecture-intelligence-mesamirh-moviebox-tui-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-mesamirh-moviebox-tui-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: mesamirh-moviebox-tui-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mesamirh-moviebox-tui-learnings-architecture-intelligence-mesamirh-moviebox-tui-.md",
+      "repository": "mesamirh-moviebox-tui-learnings",
+      "content_hash": "b230bbe30bf979bfcb82981dff2d8b77e25887bd552cecb57d9cea7ebd630f8f",
+      "created_at": "2026-12-14T17:47:46.362Z"
     }
   }
 }

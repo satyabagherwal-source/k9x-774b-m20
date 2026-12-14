@@ -14613,10 +14613,10 @@
     "repository": "mesamirh/MovieBox-Tui",
     "platform": "github",
     "sourceUrl": "https://github.com/mesamirh/MovieBox-Tui",
-    "sourceVersion": "b93f4fc2",
+    "sourceVersion": "bef41994",
     "license": "Apache-2.0",
-    "contentHash": "4dc3fc408fad42749b2e799632cb249b4bfb68ee33b16609d6385f384a8e8cab",
-    "lastHarvestedAt": "2026-12-10T13:17:13.610Z",
+    "contentHash": "7cd565b4475cbe29bba62f8715eb3a54e90af9a467b5fa76eecbf968e99d93d2",
+    "lastHarvestedAt": "2026-12-14T17:47:36.598Z",
     "learningId": "learn-github-mesamirh-moviebox-tui"
   },
   "repowise-dev-repowise": {

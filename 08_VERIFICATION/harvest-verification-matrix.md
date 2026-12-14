@@ -18948,3 +18948,4 @@
 | `CYCLE-20261214-7PHG` | `2026-12-14T17:13:41.572Z` | `tencent/Hy-Memory-30B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy-memory-30b-a3b-learnings.md` | Yes (`04c31ab4...`) |
 | `CYCLE-20261214-7S69` | `2026-12-14T17:13:45.057Z` | `NeuralNomadsAI/CodeNomad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14020` | Yes (`46812d49...`) |
 | `CYCLE-20261214-822L` | `2026-12-14T17:13:57.885Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14021` | Yes (`a713c870...`) |
+| `CYCLE-20261214-FBPS` | `2026-12-14T17:47:36.592Z` | `mesamirh/MovieBox-Tui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14022` | Yes (`7cd565b4...`) |
