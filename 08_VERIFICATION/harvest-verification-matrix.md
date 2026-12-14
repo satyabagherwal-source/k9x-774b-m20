@@ -18959,3 +18959,5 @@
 | `CYCLE-20261214-38TL` | `2026-12-14T18:34:12.201Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14029` | Yes (`8118ae9f...`) |
 | `CYCLE-20261214-NRK3` | `2026-12-14T18:50:09.603Z` | `lapce/lapce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14030` | Yes (`f27eacc3...`) |
 | `CYCLE-20261214-O0OX` | `2026-12-14T18:50:21.441Z` | `okteto/okteto` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14031` | Yes (`b79834d3...`) |
+| `CYCLE-20261214-JOFG` | `2026-12-14T19:14:58.540Z` | `iii-hq/iii` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14032` | Yes (`2ec8df4e...`) |
+| `CYCLE-20261214-JV1K` | `2026-12-14T19:15:07.112Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14033` | Yes (`6c2d2dd2...`) |

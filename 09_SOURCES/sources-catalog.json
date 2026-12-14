@@ -2173,10 +2173,10 @@
     "repository": "iii-hq/iii",
     "platform": "github",
     "sourceUrl": "https://github.com/iii-hq/iii",
-    "sourceVersion": "98905d5c",
+    "sourceVersion": "f0c1cd3b",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "6188b40bcea941ce4570a345bfe7d689e9d27ecf27580f0a808a81f8a6389e3a",
-    "lastHarvestedAt": "2026-12-12T22:19:43.503Z",
+    "contentHash": "2ec8df4ef37a0a5d7cac435c5c049e4520101d3f9e3bb1bd92a97ee6126d658e",
+    "lastHarvestedAt": "2026-12-14T19:14:58.545Z",
     "learningId": "learn-github-iii-hq-iii"
   },
   "crawlseo-crawlseo": {
@@ -3573,10 +3573,10 @@
     "repository": "PeerDB-io/peerdb",
     "platform": "github",
     "sourceUrl": "https://github.com/PeerDB-io/peerdb",
-    "sourceVersion": "d2ec17af",
+    "sourceVersion": "26fd3c3b",
     "license": "AGPL-3.0",
-    "contentHash": "02df2856916869d083810a2a3155811d6d53f77c00ad5ae01a2d5aada2de9390",
-    "lastHarvestedAt": "2026-12-12T20:56:17.069Z",
+    "contentHash": "6c2d2dd2190bf0118d0ab129df28bcc396c1096397de5828c1da6190099adae1",
+    "lastHarvestedAt": "2026-12-14T19:15:07.118Z",
     "learningId": "learn-github-peerdb-io-peerdb"
   },
   "tailscale-tailscale": {

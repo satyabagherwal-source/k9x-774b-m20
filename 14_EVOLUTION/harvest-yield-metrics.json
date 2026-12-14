@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T18:50:21.455Z",
-  "total_cycles_completed": 17858,
-  "total_learnings_persisted": 17858,
-  "total_rules_promoted": 15188,
+  "last_updated": "2026-12-14T19:15:07.125Z",
+  "total_cycles_completed": 17860,
+  "total_learnings_persisted": 17860,
+  "total_rules_promoted": 15190,
   "history": [
-    {
-      "timestamp": "2026-12-13T22:57:18.247Z",
-      "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
-      "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T23:10:49.485Z",
-      "repository": "meta-llama/Llama-2-7b",
-      "learningId": "learn-huggingface-meta-llama-llama-2-7b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T23:10:58.767Z",
       "repository": "encoredev/encore",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-14T18:50:21.455Z",
       "repository": "okteto/okteto",
       "learningId": "learn-github-okteto-okteto",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T19:14:58.552Z",
+      "repository": "iii-hq/iii",
+      "learningId": "learn-github-iii-hq-iii",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T19:15:07.125Z",
+      "repository": "PeerDB-io/peerdb",
+      "learningId": "learn-github-peerdb-io-peerdb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -18992,3 +18992,5 @@ Every entry in this ledger must capture:
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `84a2d464` | Multi-dimensional audit evidence | 2026-12-14T18:34:12.207Z |
 | `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `a2c553f9` | Multi-dimensional audit evidence | 2026-12-14T18:50:09.609Z |
 | `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `b6db1b26` | Multi-dimensional audit evidence | 2026-12-14T18:50:21.447Z |
+| `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `f0c1cd3b` | Multi-dimensional audit evidence | 2026-12-14T19:14:58.545Z |
+| `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `26fd3c3b` | Multi-dimensional audit evidence | 2026-12-14T19:15:07.118Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T19:02:23.810Z",
+  "last_updated": "2026-12-14T19:15:16.761Z",
   "total_records": 4090,
   "domains": {
     "A": {
@@ -19740,8 +19740,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "60b6c3fc88903887619e1482cd5766af932e24df76334bbf010fa4346edf582c",
-      "created_at": "2026-12-14T07:31:18.486Z"
+      "content_hash": "edfa105f43703fe9df8d209b6c17de2af1afafa1fac9db2d591426916dd05d5a",
+      "created_at": "2026-12-14T19:15:16.761Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -19864,8 +19864,8 @@
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "repository": "iii-hq/iii",
-      "content_hash": "6a3ad21a2c1cc4fa7491e753ec058c3c3fb43ca835266b483994ed502424037f",
-      "created_at": "2026-12-12T22:19:44.497Z"
+      "content_hash": "d38609c36fd878bdb275f9cfda8bc63acac6220bf08ca6692c844d11e192317f",
+      "created_at": "2026-12-14T19:14:59.328Z"
     },
     "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants",
@@ -19873,8 +19873,8 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-learnings-architecture-intelligence-iii-hq-iii-learnings-core-invaria.md",
       "repository": "iii-hq-iii-learnings",
-      "content_hash": "08dae260ed55881091f19ccb34e5978cf92924a68b6f04383a462fea1cc70ca3",
-      "created_at": "2026-12-12T22:19:54.422Z"
+      "content_hash": "a2ce62adb8a8252cd37b22478eb57421a4ee5610cf322bf445e7ce0d5b483c31",
+      "created_at": "2026-12-14T19:15:12.215Z"
     },
     "DOM-D-73A9B4FE": {
       "record_id": "DOM-D-73A9B4FE",
@@ -31628,8 +31628,8 @@
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "repository": "PeerDB-io/peerdb",
-      "content_hash": "61951254f13e63504f198207d547c30ae17d0e337afb8c54dcc636675426fece",
-      "created_at": "2026-12-12T20:56:17.772Z"
+      "content_hash": "b8858e1f379f8e97b9e72ea3f2d2197352334dc26077056be8182df8ca705237",
+      "created_at": "2026-12-14T19:15:07.875Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants",
@@ -31637,8 +31637,8 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-learnings-architecture-intelligence-peerdb-io-peerdb-learnings-.md",
       "repository": "peerdb-io-peerdb-learnings",
-      "content_hash": "4ae9900ad85e842e6d6824bc2e240819b2a5c3ccc9092e4ecbdd02826dd892d1",
-      "created_at": "2026-12-12T20:57:02.265Z"
+      "content_hash": "65f7918c2d6482865812ca508c21ed0566933c1f0c064d2fd1a62c078ea8fb27",
+      "created_at": "2026-12-14T19:15:13.983Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants",

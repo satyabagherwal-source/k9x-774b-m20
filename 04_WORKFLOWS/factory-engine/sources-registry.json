@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T19:02:20.489Z",
-    "lastVerified": "2026-12-14T19:02:20.489Z",
+    "lastChecked": "2026-12-14T19:15:10.985Z",
+    "lastVerified": "2026-12-14T19:15:10.985Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -272,8 +272,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T18:16:04.654Z",
-    "lastVerified": "2026-12-14T18:16:04.654Z",
+    "lastChecked": "2026-12-14T19:15:08.335Z",
+    "lastVerified": "2026-12-14T19:15:08.335Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -492,11 +492,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "iii-hq-iii": {
-    "name": "iii",
+    "name": "iii-hq/iii",
     "officialUrl": "https://github.com/iii-hq/iii",
-    "lastChecked": "2026-12-13T07:56:34.455Z",
-    "revisionIdentifier": "98905d5c",
-    "lastVerified": "2026-12-13T07:56:34.455Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-14T19:14:56.561Z",
+    "lastVerified": "2026-12-14T19:14:56.561Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-iii-hq-iii",
+    "contentHash": "2ec8df4ef37a0a5d7cac435c5c049e4520101d3f9e3bb1bd92a97ee6126d658e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-qwen-qwen3.8-27b": {
     "name": "Qwen/Qwen3.8-27B",
@@ -840,9 +850,9 @@
   "rustls-rustls": {
     "name": "rustls",
     "officialUrl": "https://github.com/rustls/rustls",
-    "lastChecked": "2026-12-14T11:05:57.479Z",
+    "lastChecked": "2026-12-14T19:15:02.972Z",
     "revisionIdentifier": "96b105bc",
-    "lastVerified": "2026-12-14T11:05:57.479Z"
+    "lastVerified": "2026-12-14T19:15:02.972Z"
   },
   "influxdata-influxdb": {
     "name": "influxdb",
@@ -2490,9 +2500,9 @@
   "pinecone-io-examples": {
     "name": "examples",
     "officialUrl": "https://github.com/pinecone-io/examples",
-    "lastChecked": "2026-12-13T15:02:04.490Z",
+    "lastChecked": "2026-12-14T19:15:05.482Z",
     "revisionIdentifier": "db002421",
-    "lastVerified": "2026-12-13T15:02:04.490Z"
+    "lastVerified": "2026-12-14T19:15:05.482Z"
   },
   "clementtsang-bottom": {
     "name": "bottom",
@@ -3067,11 +3077,21 @@
     "lastVerified": "2026-12-13T17:42:22.924Z"
   },
   "peerdb-io-peerdb": {
-    "name": "peerdb",
+    "name": "PeerDB-io/peerdb",
     "officialUrl": "https://github.com/PeerDB-io/peerdb",
-    "lastChecked": "2026-12-13T17:42:25.297Z",
-    "revisionIdentifier": "d2ec17af",
-    "lastVerified": "2026-12-13T17:42:25.297Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-14T19:15:05.212Z",
+    "lastVerified": "2026-12-14T19:15:05.212Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-peerdb-io-peerdb",
+    "contentHash": "6c2d2dd2190bf0118d0ab129df28bcc396c1096397de5828c1da6190099adae1",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "featureform-featureform": {
     "name": "featureform",
@@ -8092,5 +8112,19 @@
     "lastChecked": "2026-12-14T19:02:10.479Z",
     "revisionIdentifier": "abc1d4ce",
     "lastVerified": "2026-12-14T19:02:10.479Z"
+  },
+  "serpapi-google-search-results-nodejs": {
+    "name": "google-search-results-nodejs",
+    "officialUrl": "https://github.com/serpapi/google-search-results-nodejs",
+    "lastChecked": "2026-12-14T19:14:55.464Z",
+    "revisionIdentifier": "f6d03fc9",
+    "lastVerified": "2026-12-14T19:14:55.464Z"
+  },
+  "apppear-chartview": {
+    "name": "ChartView",
+    "officialUrl": "https://github.com/AppPear/ChartView",
+    "lastChecked": "2026-12-14T19:14:57.985Z",
+    "revisionIdentifier": "df0b2641",
+    "lastVerified": "2026-12-14T19:14:57.985Z"
   }
 }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T20:57:01.633Z",
+  "timestamp": "2026-12-14T19:15:13.416Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-peerdb-io-peerdb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [peerdb-io-peerdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T20:57:01.633Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T19:15:13.416Z`  
 > **Learning ID**: `LEARN-EVO-peerdb-io-peerdb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from peerdb-io-peerdb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source**: github ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
-> **Source Version**: `d2ec17af`  
+> **Source Version**: `26fd3c3b`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T20:56:15.291Z  
+> **Timestamp**: 2026-12-14T19:15:05.220Z  
 > **Learning ID**: `learn-github-peerdb-io-peerdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T20:56:15.285Z  
+> **Harvest Timestamp**: 2026-12-14T19:15:05.212Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1927,154 +1927,866 @@ func getChainedRoleSessionName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2f178c34` (2026-12-12)
-**Commit Message**: ci: build debug docker images for PRs via build-docker-image label (#5096)
+### Incident Patch 1: `26fd3c3b` (2026-12-14)
+**Commit Message**: PG-PG DDL replication (3/18): check installed capture, record the baseline (#5159)
 
-## What
+**Postgres → Postgres DDL replication, part 3 of 18.** This part is the
+source side of DDL replication, in
+`flow/connectors/postgres/ddl/source.go`. Nothing calls it until part 4,
+where the Postgres connector and validation call these functions
+directly.
 
-New workflow `.github/workflows/pr-docker.yml`. Add the
-`build-docker-image` label to a PR to build and push PeerDB images for
-that branch, for debugging.
+### What
+An operator installs capture with the part 2 script (`Script`, run with
+`InstallCommand`). PeerDB never installs, upgrades or removes it.
+- **`CheckCapture`**, in order:
+  1. Refuses Postgres < 14.
+2. Checks that capture is installed at exactly this PeerDB's version.
+Missing or mismatched capture is a blocking `DDLReplicationError`. Its
+message (`installHint`) says to have a role that can create event
+triggers (a superuser, or the provider's administrator role such as
+rds_superuser) run the capture script.
+3. Rejects partitions and inheritance children as source tables
+(`checkRoots`). They replicate with their parent, so the parent is what
+a DDL mirror maps.
+4. Runs the baseline in a transaction that it rolls back. Validation and
+setup thereby test that the peer's user can describe the mirror's
+tables, and leave nothing behind.
+- **`Instal
 
-- Tags: `<branch>-<sha7>` and `latest-<branch>`. The branch name is
-cleaned up to fit Docker's tag rules (invalid characters become `-`,
-leading `.` and `-` are removed, cut to 100 characters).
-- Builds the PR's head commit, not the merge commit.
-- Rebuilds on every push to the PR while the label is on.
-- Writes the latest tags into a marked section of the PR description
-(`<!-- pr-docker:start/end -->`), so they're easy to find.
-
-## Access control
-
-- Triggered by `pull_request` only, never `pull_request_target`, so fork
-PRs never get secrets.
-- The job is skipped unless the PR head repo is this repo.
-- The triggering user (whoever added the label or pushed) must have
-`write` or `admin` permission on the repo. The default `GITHUB_TOKEN`
-can't read team membership, so this check stands in for "is on the
-team".
-
-Also adds a `.claude/REVIEW.md` rule for workflow changes: gating
-secret-using jobs, `pull_request_target`, and script injection.
-
-## Befo
-
-**File**: `.github/workflows/pr-docker.yml` (added, +104/-0)
+**File**: `flow/connectors/postgres/ddl/source.go` (added, +192/-0)
 ```diff
-@@ -0,0 +1,104 @@
-+name: PR Debug Docker images
+@@ -0,0 +1,192 @@
++package ddl
 +
-+# Add the `build-docker-image` label to a PR to build & push images tagged
-+# `<branch>-<sha>` and `latest-<branch>`. Rebuilds on new pushes while labeled.
++import (
++	"context"
++	"fmt"
++	"log/slog"
++	"strings"
 +
-+on:
-+  pull_request:
-+    types: [labeled, synchronize]
++	"github.com/jackc/pgerrcode"
++	"github.com/jackc/pgx/v5"
++	"github.com/jackc/pgx/v5/pgconn"
 +
-+jobs:
-+  docker-build:
-+    # Never `pull_request_target`: fork PRs must not get secrets. Also refuse fork heads explicitly.
-+    if: |
-+      github.event.pull_request.head.repo.full_name == github.repository &&
-+      ((github.event.action == 'labeled' && github.event.label.name == 'build-docker-image') ||
-+       (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'build-docker-image')))
-+    concurrency:
-+      group: pr-docker-${{ github.event.pull_request.number }}
-+      cancel-in-progress: true
-+    runs-on: ubuntu-latest
-+    permissions:
-+      contents: read
-+      packages: write
-+      pull-requests: write
-+    steps:
-+      - name: Require write access for the triggering user
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+          SENDER: ${{ github.event.sender.login }}
-+        run: |
-+          perm=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$SENDER/permission" --jq .permission)
-+          echo "$SENDER has '$perm' permission"
-+          if [[ "$perm" != "admin" && "$perm" != "write" ]]; then
-+            echo "::error::$SENDER needs write access to build debug images"
-+            exit 1
-+          fi
++	"github.com/PeerDB-io/peerdb/flow/internal"
++	"github.com/PeerDB-io/peerdb/flow/pkg/common"
++	"github.com/PeerDB-io/peerdb/flow/shared"
++	"github.com/PeerDB-io/peerdb/flow/shared/exceptions"
++)
 +
-+      - name: Compute image tags
-+        id: tags
-+        env:
-+          HEAD_REF: ${{ github.head_ref }}
-+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-+        run: |
-+          # docker tag: [A-Za-z0-9_][A-Za-z0-9_.-]{0,127}; leave room for "latest-" and "-<sha>"
-+          branch=$(printf '%s' "$HEAD_REF" | tr -c 'A-Za-z0-9_.-' '-' | sed -E 's/^[.-]+//' | cut -c1-100)
-+          if [[ -z "$branch" ]]; then
-+            echo "::error::branch '$HEAD_REF' has no characters usable in a docker tag"
-+            exit 1
-+          fi
-+          echo "sha_short=${branch}-${HEAD_SHA::7}" >> "$GITHUB_OUTPUT"
-+          echo "tag=latest-${branch}" >> "$GITHUB_OUTPUT"
++// The source side of DDL replication: checking the capture an operator installed with
++// InstallCommand, and emitting the state a mirror's tables start from. Capture keeps no published
++// tables on the source: what it stores there is UNLOGGED.
 +
-+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-+        with:
-+          ref: ${{ github.event.pull_request.head.sha }}
-+          persist-credentials: false
++// installHint says who runs the script, and names it the way the UIs that show these messages
++// present it.
++const installHint = "have a role that can create event triggers (a superuser, or the provider's administrator" +
++	" role such as rds_superuser) run the DDL capture script shown when you enable Replicate DDL"
 +
-+      - name: generate or hydrate protos
-+        uses: ./.github/actions/genprotos
++type execer interface {
++	Exec(context.Context, string, ...any) (pgconn.CommandTag, error)
++}
 +
-+      - uses: depot/setup-action@91bc8495a33ebfc504ffc89e5674379ccf23c29c # v1
++// CheckCapture verifies that this PeerDB's version of capture is installed, that the tables are
++// not partitions or inheritance children, and that the connection's user can describe them with
++// capture, by doing what TrackTables does in a transaction that is rolled back. Logical decoding
++// messages reach pgoutput only from Postgres 14 on.
++func CheckCapture(ctx context.Context, conn *pgx.Conn, sourceTables []string) error {
++	pgVersion, err := shared.GetMajorVersion(ctx, conn)
++	if err != nil {
++		return fmt.Errorf("failed to get Postgres version: %w", err)
++	}
++	if pgVersion < shared.POSTGRES_14 {
++		return fmt.Errorf("DDL replication requires Postgres 14 or later on the source, found %d", pgVersion)
++	}
++	installed, err := InstalledVersion(ctx, conn)
++	if err != nil {
++		return err
++	}
++	switch installed {
++	case Version:
++	case 0:
++		return exceptions.NewDDLReplicationError("", "DDL capture is not installed on the source database: "+
++			installHint, nil, true)
++	default:
++		return exceptions.NewDDLReplicationError("", fmt.Sprintf("DDL capture on the source is version %d, and this"+
++			" PeerDB version needs %d: %s", installed, Version, installHint), nil, true)
++	}
++	if err := checkRoots(ctx, conn, sourceTables); err != nil {
++		return err
++	}
 +
-+      - name: Login to GitHub Container Registry
-+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
-+        with:
-+          registry: ghcr.io
-+          username: ${{ github.actor }}
-+          password: ${{ secrets.GITHUB_TOKEN }}
++	tx, err := conn.Begin(ctx)
++	if err != nil {
++		return fmt.Errorf("failed to begin transaction: %w", err)
++	}
++	defer shared.RollbackTx(tx, internal.LoggerFromCtx(ctx))
++	return baseline(ctx, tx, sourceTables)
++}
 +
-+      - name: Build & publish PeerDB Images
-+        uses: depot/bake-action@1d58c2668346981089b088b7ef36755b206b20e9 # v1
-+        with:
-+          token: ${{ secrets.DEPOT_TOKEN }}
-+          files: ./docker-bake.hcl
-+          push: true
-+        env:
-+          SHA_SHORT: ${{ steps.tags.outputs.sha_short }}
-+          TAG: ${{ steps.tags.outputs.tag }}
++// InstalledVersion is the version of capture installed on the source database, 0 when none is.
++func InstalledVersion(ctx context.Context, conn *pgx.Conn) (int32, error) {
++	// the catalog, unlike to_regproc, is readable without USAGE on the schema, so a user the script
++	// was not run for gets a permission error below rather than "not installed"
++	var exists bool
++	if err := conn.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM pg_catalog.pg_proc p
++		JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace
++		WHERE n.nspname = '_peerdb_ddl' AND p.proname = 'capture_version')`).Scan(&exists); err != nil {
++		return 0, fmt.Errorf("failed to check for installed DDL capture: %w", err)
++	}
++	if !exists {
++		return 0, nil
++	}
++	var version int32
++	if err := conn.QueryRow(ctx, `SELECT _peerdb_ddl.capture_version()`).Scan(&version); err != nil {
++		return 0, permissionError(fmt.Errorf("failed to check installed DDL capture version: %w", err))
++	}
++	return version, nil
++}
 +
-+      - name: Update PR body with latest image tags
-+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
-+        env:
-+          SHA_SHORT: ${{ steps.tags.outputs.sha_short }}
-+          TAG: ${{ steps.tags.outputs.tag }}
-+        with:
-+          script: |
-+            const start = '<!-- pr-docker:start -->', end = '<!-- pr-docker:end -->';
-+            const images = ['peerdb-server', 'flow-worker', 'flow-api', 'flow-snapshot-worker', 'flow-maintenance', 'peerdb-ui'];
-+            const section = [
-+              start,
-+              '### Debug Docker images',
-+              `Latest build: \`${process.env.SHA_SHORT}\` (also \`${process.env.TAG}\`)`,
-+              '', '```',
-+              ...images.map(i => `ghcr.io/peerdb-io/${i}:${process.env.SHA_SHORT}`),
-+              '```',
-+              end,
-+            ].join('\n');
-+            // re-fetch: event payload body may be stale
-+            const { data: pr } = await github.rest.pulls.get({ ...context.repo, pull_number: context.issue.number });
-+            const body = pr.body || '';
-+            const re = new RegExp(`${start}[\\s\\S]*?${end}`);
-+            const updated = re.test(body) ? body.replace(re, section) : `${body}\n\n${section}`;
-+            await github.rest.pulls.update({ ...context.repo, pull_number: context.issue.number, body: updated });
-+            await core.summary.addRaw(section).write();
++// permissionError explains what to do when the source refuses the peer's user access to capture,
++// which happens when the script was run for another user.
++func permissionError(err error) error {
++	if shared.IsSQLStateError(err, pgerrcode.InsufficientPrivilege) {
++		return exceptions.NewDDLReplicationError("", "the source peer's user may not use DDL capture: "+
++			installHint+" for this user, which grants it what PeerDB uses", err, true)
++	}
++	return err
++}
++
++// checkRoots rejects partitions and inheritance children. DDL on a parent recurses into them, and
++// the destination reproduces it through its own parent, so a mirror that replicates DDL mirrors
++// the parent, whose descendants replicate with it.
++func checkRoots(ctx context.Context, conn *pgx.Conn, sourceTables []string) error {
++	schemas, tables, err := splitTables(sourceTables)
++	if err != nil {
++		return err
++	}
++	rows, err := conn.Query(ctx, `SELECT n.nspname, c.relname FROM unnest($1::text[], $2::text[]) AS t(s, r)
++		JOIN pg_catalog.pg_namespace n ON n.nspname = t.s
++		JOIN pg_catalog.pg_class c ON c.relnamespace = n.oid AND c.relname = t.r
++		WHERE EXISTS (SELECT FROM pg_catalog.pg_inherits i WHERE i.inhrelid = c.oid)
++		ORDER BY 1, 2`, schemas, tables)
++	if err != nil {
++		return fmt.Errorf("failed to check for partitions among the source tables: %w", err)
++	}
++	children, err := pgx.CollectRows(rows, func(row pgx.CollectableRow) (string, error) {
++		var t common.QualifiedTab
+```
+
+**File**: `flow/connectors/postgres/ddl/source_test.go` (added, +81/-0)
+```diff
+@@ -0,0 +1,81 @@
++//go:build tilt
++
++package ddl
++
++import (
++	"fmt"
++	"testing"
++
++	"github.com/jackc/pgerrcode"
++	"github.com/jackc/pgx/v5/pgconn"
++	"github.com/stretchr/testify/require"
++
++	"github.com/PeerDB-io/peerdb/flow/shared/exceptions"
++)
++
++func requireBlockingDDLError(t *testing.T, err error, contains string) {
++	t.Helper()
++	var ddlErr *exceptions.DDLReplicationError
++	require.ErrorAs(t, err, &ddlErr)
++	require.True(t, ddlErr.Blocking)
++	require.ErrorContains(t, err, contains)
++	require.ErrorContains(t, err, "have a role that can create event triggers")
++	require.ErrorContains(t, err, "DDL capture script")
++}
++
++// an operator installs capture for a user that is not a superuser, and PeerDB uses it as that user
++func TestCaptureInstallScript(t *testing.T) {
++	ctx := t.Context()
++	conn, open, newRole := testDatabase(t)
++	role := newRole("ddlcap_user_")
++	_, err := conn.Exec(ctx, `CREATE SCHEMA s; CREATE TABLE s.t (id int PRIMARY KEY, a text);
++		CREATE PUBLICATION everything FOR ALL TABLES; GRANT USAGE ON SCHEMA s TO `+role)
++	require.NoError(t, err)
++	u := open(role, "ddlcap")
++
++	// PeerDB never installs capture: until the script runs, checks fail and point to it
++	installed, err := InstalledVersion(ctx, u)
++	require.NoError(t, err)
++	require.Zero(t, installed)
++	requireBlockingDDLError(t, CheckCapture(ctx, u, []string{"s.t"}), "not installed")
++
++	installCapture(t, conn, role)
++	installed, err = InstalledVersion(ctx, u)
++	require.NoError(t, err)
++	require.Equal(t, int32(Version), installed)
++	require.NoError(t, CheckCapture(ctx, u, []string{"s.t"}))
++	require.NoError(t, TrackTables(ctx, u, []string{"s.t"}))
++
++	// partitions and inheritance children replicate with their parent, which is what is mirrored
++	_, err = conn.Exec(ctx, `CREATE TABLE s."Parent" (id int) PARTITION BY LIST (id);
++		CREATE TABLE s."Part" PARTITION OF s."Parent" FOR VALUES IN (1); CREATE TABLE s."Kid" () INHERITS (s.t)`)
++	require.NoError(t, err)
++	require.NoError(t, CheckCapture(ctx, u, []string{"s.t", "s.Parent"}))
++	err = CheckCapture(ctx, u, []string{"s.t", "s.Part", "s.Parent", "s.Kid"})
++	require.EqualError(t, err, `"s"."Kid", "s"."Part": with replicate_ddl, partitions and inheritance children`+
++		` replicate with their parent; mirror the parent instead`)
++
++	// nothing capture stores is published, even by FOR ALL TABLES
++	var published int
++	require.NoError(t, conn.QueryRow(ctx, `SELECT count(*) FROM pg_publication_tables WHERE schemaname = '_peerdb_ddl'`).
++		Scan(&published))
++	require.Zero(t, published)
++
++	// a user the script was not run for may not use capture, and is told to run it
++	other := newRole("ddlcap_user_")
++	otherConn := open(other, "ddlcap")
++	err = CheckCapture(ctx, otherConn, []string{"s.t"})
++	requireBlockingDDLError(t, err, "may not use DDL capture")
++	var pgErr *pgconn.PgError
++	require.ErrorAs(t, err, &pgErr)
++	require.Equal(t, pgerrcode.InsufficientPrivilege, pgErr.Code)
++
++	// any version other than this PeerDB's fails the check until the script runs again
++	_, err = conn.Exec(ctx, fmt.Sprintf(`CREATE OR REPLACE FUNCTION _peerdb_ddl.capture_version() RETURNS int
++		LANGUAGE sql IMMUTABLE AS 'SELECT %d'`, Version+1))
++	require.NoError(t, err)
++	requireBlockingDDLError(t, CheckCapture(ctx, u, []string{"s.t"}),
++		fmt.Sprintf("version %d, and this PeerDB version needs %d", Version+1, Version))
++	installCapture(t, conn, role)
++	require.NoError(t, CheckCapture(ctx, u, []string{"s.t"}))
++}
+```
+
+---
+
+### Incident Patch 2: `71318ed1` (2026-12-14)
+**Commit Message**: PG-PG DDL replication (2/18): capture DDL with event triggers as logical messages (#5158)
+
+**Postgres → Postgres DDL replication, part 2 of 18.** The capture SQL
+and the message format. Nothing reads it yet. `README.md` is the design
+document for maintainers (capture, partitions, pull, normalize, paging,
+topologies, limits), so it's the best place to start reviewing the
+ch-postgres parts.
+
+### What
+**Capture (`capture.sql`).**
+- **Installation.** It's one static script. A role that can create event
+triggers (a superuser, or the provider's administrator role such as
+rds_superuser) runs it with psql: `psql -X -1 -v ON_ERROR_STOP=1 -v
+role=<peer user> -f peerdb_ddl_capture.sql`.
+- The peer's user is the psql variable `role`, used only in the `GRANT
+... TO :"role"`. psql quotes it, and nothing is rendered from user
+input.
+  - PeerDB never installs, upgrades or removes the script.
+- **Triggers.** It installs a `_peerdb_ddl` schema with event triggers
+on `ddl_command_end`, `sql_drop`, `table_rewrite` and
+`ddl_command_start`, all `ENABLE ALWAYS`.
+- **Messages.** Each DDL statement emits one transactional logical
+message with prefix `peerdb_ddl`. That includes statements in functions,
+DO b
+
+**File**: `flow/connectors/postgres/ddl/README.md` (added, +268/-0)
+```diff
+@@ -0,0 +1,268 @@
++# Postgres DDL Replication
++
++This is the design of DDL replication for Postgres → Postgres mirrors, for the people who work on
++it. Mirrors with `postgres_cdc_config.replicate_ddl = true` replicate DDL. The source captures each
++DDL statement with event triggers. Each statement becomes a transactional logical message in the
++WAL, and normalize applies it on the destination between the rows before and after it.
++
++This file describes the whole feature, including the parts later files implement: pull, normalize
++and paging.
++
++## Constraints
++
++- **Postgres → Postgres, PG type system, schema dump.** Replicated DDL recreates source types,
++  indexes, constraints and the like, so the destination must start as a copy of the source schema
++  (`PEERDB_PG_AUTOMATED_SCHEMA_DUMP`). Mirror validation enforces this.
++- **Postgres 14+ sources**, because pgoutput sends logical messages only from 14 on.
++- **Off by default**, behind `PEERDB_PG_DDL_REPLICATION`.
++- **Capture is installed by an operator, never by PeerDB.** Event triggers need a role that can
++  create them (a superuser, or the provider's administrator role such as `rds_superuser`), which
++  the source peer's user usually is not.
++
++## Where the code is
++
++This package holds the whole implementation and imports nothing from the Postgres connector, which
++calls it directly: the source from `cdc_ddl.go` and `postgres_source.go`, the destination from
++`normalize_ddl.go` and `postgres_destination.go`.
++
++| File | What |
++|---|---|
++| `capture.sql` | The event triggers and their functions, installed on the source |
++| `capture.go` | `Script` (capture.sql, embedded), `Version`, `InstallCommand` |
++| `payload.go` | The message format |
++| `source.go` | Checking the installation, the baseline, decoding at pull time |
++| `plan*.go` | Turning a message into destination statements |
++| `object_state.go` | The stored before state, and completing messages from it |
++| `apply.go` | Running the plans in normalize |
++
++## Installation
++
++An operator installs capture once per source database, before the first mirror that replicates
++DDL from it, by running the script with the command below.
++- **One static script.** `capture.sql` is the same for every source. The role PeerDB connects as is
++  a psql variable, which psql quotes into the two `GRANT`s; nothing else in the file is filled in,
++  so no name can end a comment or a dollar quote. The operator runs
++  `psql -X -1 -v ON_ERROR_STOP=1 -v role=<peer user> -f peerdb_ddl_capture.sql`
++  (`InstallCommand`). Without `role`, the `GRANT`s fail and the whole transaction rolls back.
++- **What it creates.** The `_peerdb_ddl` schema, with one `UNLOGGED` table, `SECURITY DEFINER`
++  functions and the event triggers. The peer's user gets only `USAGE` on the schema and `EXECUTE`
++  on `capture_version()` and `baseline()`. The trigger functions run as the role that installed
++  them, whoever runs the DDL.
++- **One installation per database**, shared by every mirror on it. Running the script again
++  upgrades or repairs it.
++- **Exact version.** The script returns its version from a literal (psql does not interpolate
++  inside function bodies), which a unit test keeps equal to `Version`. Mirror validation and
++  `SetupReplication` fail with a precondition error, before the replication slot exists, unless
++  capture is installed at exactly this PeerDB's version and the peer's user can describe the
++  mirror's tables with it. Validation describes them in a transaction that it rolls back.
++- **Upgrades.** When a PeerDB upgrade changes `Version`, every mirror that replicates DDL from the
++  database stops with a DDL replication error when its next pull starts, until an operator runs
++  the new script.
++- **Removal**, by an operator, after the mirrors that replicate DDL are dropped. Dropping mirrors
++  leaves capture in place.
++
++  ```sql
++  DROP EVENT TRIGGER IF EXISTS _peerdb_ddl_command_start;
++  DROP EVENT TRIGGER IF EXISTS _peerdb_ddl_command_end;
++  DROP EVENT TRIGGER IF EXISTS _peerdb_ddl_sql_drop;
++  DROP EVENT TRIGGER IF EXISTS _peerdb_ddl_table_rewrite;
++  DROP SCHEMA IF EXISTS _peerdb_ddl CASCADE;
++  ```
++
++## Trusting the source
++
++Captured DDL messages are not authenticated. By default, any role that can log in to the source
++can call `pg_logical_emit_message`. A message with the prefix `peerdb_ddl` is applied to the
++destination as the destination peer's user, and it can carry function bodies and defaults. Mirror
++DDL only from sources whose users you trust. To stop other roles from emitting logical messages:
++
++```sql
++REVOKE EXECUTE ON FUNCTION pg_logical_emit_message(boolean, text, text),
++  pg_logical_emit_message(boolean, text, bytea) FROM PUBLIC;
++```
++
++On Postgres 17 and later, the functions take a fourth `boolean` argument. Capture's functions
++are `SECURITY DEFINER`, so they keep working.
++
++## Destination requirements
++
++Normalize applies replicated DDL as the destination peer's user, under
++`sess
+```
+
+**File**: `flow/connectors/postgres/ddl/autoenv_test.go` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++package ddl
++
++import (
++	"github.com/PeerDB-io/peerdb/flow/pkg/testutil"
++)
++
++// The capture tests connect to the source Postgres and the catalog, so load connection settings
++// from the project-root .env like the other test suites do.
++func init() {
++	testutil.LoadEnv()
++}
+```
+
+**File**: `flow/connectors/postgres/ddl/capture.go` (added, +34/-0)
+```diff
+@@ -0,0 +1,34 @@
++// Package ddl captures DDL on a Postgres source and reproduces it on a Postgres destination.
++//
++// The source side is capture.sql: event triggers that emit one transactional logical message per
++// DDL command, carrying the state of every affected relation and type after it. The destination
++// side turns those states into statements, so no SQL text is ever parsed or replayed.
++package ddl
++
++import _ "embed"
++
++// Script is capture.sql, which an operator runs on a source database with InstallCommand. It is
++// the same for every source: the role PeerDB connects as is a psql variable.
++//
++//go:embed capture.sql
++var Script string
++
++const (
++	// Version of Script and of the message payload, which Script also returns from
++	// _peerdb_ddl.capture_version(). Bump both whenever either changes: mirrors then stop until
++	// an operator runs the new Script on the source.
++	Version = 1
++	// MessagePrefix is the logical decoding message prefix of captured DDL.
++	MessagePrefix = "peerdb_ddl"
++	// ScriptFile is the file name InstallCommand reads Script from.
++	ScriptFile = "peerdb_ddl_capture.sql"
++)
++
++// InstallCommand is the psql command line that installs Script, saved as ScriptFile, on the
++// database psql connects to, for mirrors that connect as role. It runs as a role that can create
++// event triggers (a superuser, or the provider's administrator role such as rds_superuser); role
++// needs no such privilege, and gets only what PeerDB uses. Running it again upgrades or repairs
++// the installation.
++func InstallCommand(role string) []string {
++	return []string{"psql", "-X", "-1", "-v", "ON_ERROR_STOP=1", "-v", "role=" + role, "-f", ScriptFile}
++}
+```
+
+**File**: `flow/connectors/postgres/ddl/capture.sql` (added, +689/-0)
+```diff
+@@ -0,0 +1,689 @@
++-- PeerDB DDL capture. Mirrors that replicate DDL from a Postgres source need it installed on the
++-- source database. PeerDB never installs, upgrades or removes it; run the script of a newer PeerDB
++-- to upgrade it.
++--
++-- Run it with psql, connected to the source database as a role that can create event triggers
++-- (a superuser, or the provider's administrator role such as rds_superuser), in one transaction:
++--
++--   psql -X -1 -v ON_ERROR_STOP=1 -v role=<the source peer's user> -f peerdb_ddl_capture.sql
++--
++-- The role variable names the user PeerDB connects to the source as. The script grants it only
++-- what PeerDB uses; it needs no superuser.
++--
++-- Event triggers on ddl_command_end and sql_drop emit one transactional logical message
++-- (prefix 'peerdb_ddl') per firing. The payload carries what was collected for the command
++-- (pg_event_trigger_ddl_commands / pg_event_trigger_dropped_objects) together with the catalog
++-- state of every affected table and type, read after the command ran. PeerDB keeps each
++-- object's previous state on the destination and reconciles the destination against the new
++-- one, so it never parses or replays SQL text; current_query() is sent only as a hint.
++--
++-- Messages are not authenticated: the source is trusted, and any role that calls
++-- pg_logical_emit_message with the prefix 'peerdb_ddl' can inject DDL into the destination.
++--
++-- Nothing here is ordinary table data: the table is UNLOGGED, so no publication (not even FOR
++-- ALL TABLES) carries it, and it never reaches standbys, WAL archives or backups.
++--
++-- One installation is shared by every mirror on the database. The script runs under an advisory
++-- lock and is idempotent.
++
++SELECT pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtext('_peerdb_ddl_install'));
++
++CREATE SCHEMA IF NOT EXISTS _peerdb_ddl;
++REVOKE ALL ON SCHEMA _peerdb_ddl FROM PUBLIC;
++
++-- The last transaction that captured DDL on each object. Writing a row here is what makes a
++-- REPEATABLE READ or SERIALIZABLE transaction fail with a serialization error, rather than
++-- describe the object from a stale snapshot, when DDL on it committed after its snapshot.
++CREATE UNLOGGED TABLE IF NOT EXISTS _peerdb_ddl.last_ddl (
++  classid oid NOT NULL,
++  objid oid NOT NULL,
++  xid xid8 NOT NULL,
++  PRIMARY KEY (classid, objid)
++);
++REVOKE ALL ON TABLE _peerdb_ddl.last_ddl FROM PUBLIC;
++
++-- The version of this script and of its messages. PeerDB checks it equals its own (Version in
++-- capture.go).
++CREATE OR REPLACE FUNCTION _peerdb_ddl.capture_version() RETURNS int
++LANGUAGE sql IMMUTABLE AS $$ SELECT 1 $$;
++
++CREATE OR REPLACE FUNCTION _peerdb_ddl.is_user_schema(nsp text) RETURNS boolean
++LANGUAGE sql IMMUTABLE AS $$
++  SELECT nsp IS NOT NULL AND nsp NOT IN ('pg_catalog', 'information_schema', 'pg_toast', '_peerdb_ddl')
++     AND nsp NOT LIKE 'pg\_temp%' AND nsp NOT LIKE 'pg\_toast\_temp%'
++$$;
++
++-- Message content is the payload's JSON text. A payload over 32 MB (a statement touching very many objects, say) is replaced by a capture
++-- error: PeerDB stops applying DDL for the mirror and pages, and the tables need a resync.
++CREATE OR REPLACE FUNCTION _peerdb_ddl.emit(payload jsonb) RETURNS void
++LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
++DECLARE
++  p text := payload::text;
++BEGIN
++  IF octet_length(p) > 32 * 1024 * 1024 THEN
++    p := jsonb_build_object('v', payload->'v', 'event', payload->'event', 'tag', payload->'tag',
++      'error', format('the captured DDL message is %s bytes, over the 32 MB limit', octet_length(p)),
++      'sqlstate', '54000', 'query', left(payload->>'query', 16384))::text;
++  END IF;
++  PERFORM pg_logical_emit_message(true, 'peerdb_ddl', p);
++  -- A message's LSN is where its record ends, which is where the next record starts. When the
++  -- DDL ran in a subtransaction (a SAVEPOINT, an EXCEPTION block), the next change of another
++  -- subtransaction could tie with it, and decoding may return that change first. This record
++  -- takes the tie instead.
++  PERFORM pg_logical_emit_message(true, 'peerdb_ddl_pad', '');
++END;
++$$;
++REVOKE ALL ON FUNCTION _peerdb_ddl.emit(jsonb) FROM PUBLIC;
++
++-- Table rewrites are recorded for the statement's ddl_command_end: rows a rewrite recomputes
++-- (volatile defaults, USING expressions, new identity columns) are not decoded, so the
++-- destination cannot always reproduce them.
++CREATE OR REPLACE FUNCTION _peerdb_ddl.note_rewrite() RETURNS event_trigger
++LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
++BEGIN
++  PERFORM set_config('peerdb.ddl_rewrites',
++    (COALESCE(NULLIF(current_setting('peerdb.ddl_rewrites', true), ''), '{}')::jsonb
++      || jsonb_build_object(pg_event_trigger_table_rewrite_oid()::text, pg_event_trigger_table_rewrite_reason())
++    )::text, true);
++EXCEPTION WHEN OTHERS THEN
++  NULL; -- the table is still described by ddl_command_end, only without the rewrite flag
++END;
++$
+```
+
+**File**: `flow/connectors/postgres/ddl/capture_test.go` (added, +476/-0)
+```diff
+@@ -0,0 +1,476 @@
++//go:build tilt
++
++package ddl
++
++import (
++	"context"
++	"fmt"
++	"os"
++	"os/exec"
++	"path/filepath"
++	"slices"
++	"strconv"
++	"strings"
++	"testing"
++
++	"github.com/jackc/pgx/v5"
++	"github.com/stretchr/testify/require"
++
++	"github.com/PeerDB-io/peerdb/flow/internal"
++	"github.com/PeerDB-io/peerdb/flow/pkg/common"
++)
++
++// testDatabase creates a database of its own, because event triggers apply to a whole database
++// and must not see DDL from tests running in parallel. It returns a superuser connection to it,
++// a function that connects to it as another user, and a function that creates a login role that
++// is not a superuser and may create schemas in it, named prefix plus a random suffix. The roles
++// are dropped after the database.
++func testDatabase(t *testing.T) (*pgx.Conn, func(user, password string) *pgx.Conn, func(prefix string) string) {
++	t.Helper()
++	ctx := t.Context()
++	cfg := internal.GetAncillaryPostgresConfigFromEnv()
++	connect := func(user, password, database string) (*pgx.Conn, error) {
++		connCfg, err := pgx.ParseConfig(fmt.Sprintf("host=%s port=%d dbname=%s", cfg.Host, cfg.Port, database))
++		if err != nil {
++			return nil, err
++		}
++		connCfg.User, connCfg.Password = user, password
++		return pgx.ConnectConfig(ctx, connCfg)
++	}
++	base, err := connect(cfg.User, cfg.Password, cfg.Database)
++	require.NoError(t, err)
++	dbName := "ddlcap_" + strings.ToLower(common.RandomString(8))
++	_, err = base.Exec(ctx, "CREATE DATABASE "+dbName)
++	require.NoError(t, err)
++	var opened []*pgx.Conn
++	var roles []string
++	t.Cleanup(func() {
++		ctx := context.WithoutCancel(ctx)
++		for _, conn := range opened {
++			_ = conn.Close(ctx)
++		}
++		_, err := base.Exec(ctx, "DROP DATABASE "+dbName+" WITH (FORCE)")
++		require.NoError(t, err)
++		for _, role := range roles {
++			_, err := base.Exec(ctx, "DROP ROLE "+common.QuoteIdentifier(role))
++			require.NoError(t, err)
++		}
++		_ = base.Close(ctx)
++	})
++	open := func(user, password string) *pgx.Conn {
++		conn, err := connect(user, password, dbName)
++		require.NoError(t, err)
++		opened = append(opened, conn)
++		return conn
++	}
++	newRole := func(prefix string) string {
++		role := prefix + strings.ToLower(common.RandomString(8))
++		_, err := base.Exec(ctx, fmt.Sprintf(`CREATE ROLE %[1]s LOGIN PASSWORD 'ddlcap';
++			GRANT CREATE ON DATABASE %[2]s TO %[1]s`, common.QuoteIdentifier(role), dbName))
++		require.NoError(t, err)
++		roles = append(roles, role)
++		return role
++	}
++	return open(cfg.User, cfg.Password), open, newRole
++}
++
++// runPsql runs psql with args on conn's database, as conn's user, from a directory that holds
++// the capture script as ScriptFile, the way an operator runs InstallCommand.
++func runPsql(t *testing.T, conn *pgx.Conn, args []string) (string, error) {
++	t.Helper()
++	dir := t.TempDir()
++	require.NoError(t, os.WriteFile(filepath.Join(dir, ScriptFile), []byte(Script), 0o600))
++	cmd := exec.CommandContext(t.Context(), args[0], args[1:]...) //nolint:gosec // the command InstallCommand gives operators
++	cmd.Dir = dir
++	cfg := conn.Config()
++	cmd.Env = append(os.Environ(), "PGHOST="+cfg.Host, "PGPORT="+strconv.Itoa(int(cfg.Port)), "PGUSER="+cfg.User,
++		"PGPASSWORD="+cfg.Password, "PGDATABASE="+cfg.Database)
++	out, err := cmd.CombinedOutput()
++	return string(out), err
++}
++
++// installCapture installs DDL capture for role with InstallCommand, as conn's (super)user.
++func installCapture(t *testing.T, conn *pgx.Conn, role string) {
++	t.Helper()
++	out, err := runPsql(t, conn, InstallCommand(role))
++	require.NoError(t, err, out)
++}
++
++// watchCapture creates a logical replication slot on conn's database, and returns a function
++// that decodes the DDL messages capture emitted since it was last called.
++func watchCapture(t *testing.T, conn *pgx.Conn) func() []*Message {
++	t.Helper()
++	ctx := t.Context()
++	slot := conn.Config().Database
++	_, err := conn.Exec(ctx, `SELECT pg_create_logical_replication_slot($1, 'test_decoding')`, slot)
++	require.NoError(t, err)
++	t.Cleanup(func() {
++		_, err := conn.Exec(context.WithoutCancel(ctx), `SELECT pg_drop_replication_slot($1)`, slot)
++		require.NoError(t, err)
++	})
++	return func() []*Message {
++		t.Helper()
++		rows, err := conn.Query(ctx, `SELECT substring(data FROM 'content:(.*)$')
++			FROM pg_logical_slot_get_changes($1, NULL, NULL)
++			WHERE data LIKE 'message: transactional: 1 prefix: '||$2||',%'`, slot, MessagePrefix)
++		require.NoError(t, err)
++		payloads, err := pgx.CollectRows(rows, pgx.RowTo[string])
++		require.NoError(t, err)
++		msgs := make([]*Message, 0, len(payloads))
++		for _, payload := range payloads {
++			msg, err := DecodePayload([]byte(payload))
++			require.NoError(t, err, payload)
++			msgs = append(msgs, msg)
++		}
++		return msgs
++	}
++}
++
++func relOID(t *testing.T, conn *pgx.Conn, name string) OID {
++	t.Helper()
++	var oid uint32
++	require.NoError(t, conn.QueryRow(t.Context(), `SELECT $1::regclass::oid`, name).Scan(&oid))
++	return OID(oid)
++}
++
++func typeOID(t *testing.T, conn *pgx.Conn
+```
+
+**File**: `flow/connectors/postgres/ddl/payload.go` (added, +332/-0)
+```diff
+@@ -0,0 +1,332 @@
++package ddl
++
++import (
++	"bytes"
++	"encoding/json"
++	"fmt"
++	"strconv"
++)
++
++// OID is a Postgres object identifier. capture.sql renders oids as JSON strings (to_jsonb of
++// an oid), but numbers are accepted too.
++type OID uint32
++
++func (o *OID) UnmarshalJSON(b []byte) error {
++	if bytes.Equal(b, []byte("null")) {
++		*o = 0
++		return nil
++	}
++	s := string(b)
++	if len(b) >= 2 && b[0] == '"' {
++		if err := json.Unmarshal(b, &s); err != nil {
++			return err
++		}
++	}
++	v, err := strconv.ParseUint(s, 10, 32)
++	if err != nil {
++		return fmt.Errorf("invalid oid %s: %w", string(b), err)
++	}
++	*o = OID(v)
++	return nil
++}
++
++// Message is one captured DDL statement (or one capture failure, when Error is set).
++type Message struct {
++	Event     string          `json:"event"` // ddl_command_end or sql_drop
++	Tag       string          `json:"tag"`   // command tag, e.g. ALTER TABLE
++	Error     string          `json:"error,omitempty"`
++	SQLState  string          `json:"sqlstate,omitempty"`
++	Query     string          `json:"query"` // diagnostic only: the whole client query string
++	Scope     string          `json:"scope"` // "", ScopeIndex or ScopeACL; the applier handles it
++	Commands  []Command       `json:"commands"`
++	Dropped   []DroppedObject `json:"dropped"`
++	Tables    []TableChange   `json:"tables"`
++	Types     []TypeChange    `json:"types"`
++	Functions []FunctionState `json:"functions"`
++	Sequences []SequenceState `json:"sequences"`
++	ACLs      []ACLState      `json:"acls"` // ScopeACL: the mirrored relations' owners and ACLs
++	Version   int             `json:"v"`
++	// Snapshot is set when the statement ran in REPEATABLE READ or SERIALIZABLE: its states come
++	// from the transaction's snapshot and may miss concurrent index and ACL changes
++	Snapshot bool `json:"snapshot"`
++}
++
++// Message scopes: what part of the destination a message may change.
++const (
++	// ScopeIndex messages come from plain CREATE INDEX, which is not serialized with other DDL
++	// on the table (its lock does not conflict with itself), so the state it carries may miss a
++	// concurrent change: only the indexes it created are applied.
++	ScopeIndex = "index"
++	// ScopeACL messages come from GRANT, REVOKE and DROP OWNED, which do not say what they changed:
++	// they carry the mirrored relations' ACLs, read when the message was pulled (ACLs).
++	ScopeACL = "acl"
++)
++
++// ACLState is a relation's owner and ACL.
++type ACLState struct {
++	Owner string   `json:"owner"`
++	ACL   []string `json:"acl"` // aclitem text, nil = default privileges
++	OID   OID      `json:"oid"`
++}
++
++// Command is a row of pg_event_trigger_ddl_commands().
++type Command struct {
++	ClassID        *string `json:"classid"`
++	ObjID          *OID    `json:"objid"`
++	ObjSubID       *int32  `json:"objsubid"`
++	Schema         *string `json:"schema"`
++	Identity       *string `json:"identity"`
++	OwningRelation *OID    `json:"owning_relation"`
++	CommandTag     string  `json:"command_tag"`
++	ObjectType     string  `json:"object_type"`
++}
++
++// DroppedObject is a row of pg_event_trigger_dropped_objects().
++type DroppedObject struct {
++	Schema       *string  `json:"schema"`
++	Name         *string  `json:"name"`
++	ClassID      string   `json:"classid"`
++	ObjectType   string   `json:"object_type"`
++	Identity     string   `json:"identity"`
++	AddressNames []string `json:"address_names"`
++	AddressArgs  []string `json:"address_args"`
++	ObjID        OID      `json:"objid"`
++	ObjSubID     int32    `json:"objsubid"`
++	Original     bool     `json:"original"`
++	Normal       bool     `json:"normal"`
++}
++
++// TableChange is a relation (table, partitioned table, foreign table, view or materialized
++// view) before and after the statement. Post is nil when it was dropped.
++type TableChange struct {
++	// Pre is the state PeerDB last stored for the oid, which the applier fills from
++	// peerdb_ddl_object_state; nil when PeerDB has none. The source does not send it.
++	Pre       *TableState `json:"pre"`
++	Post      *TableState `json:"post"`
++	Rewritten *int        `json:"rewritten"` // pg_event_trigger_table_rewrite_reason() bits, if rewritten
++	OID       OID         `json:"oid"`
++}
++
++// Rewrite reasons (AT_REWRITE_* in tablecmds.c).
++const (
++	RewriteAlterPersistence = 0x01
++	RewriteDefaultValue     = 0x02
++	RewriteColumnRewrite    = 0x04
++	RewriteAccessMethod     = 0x08
++)
++
++type TableState struct {
++	PartitionKey    *string      `json:"partition_key"`
++	Comment         *string      `json:"comment"`
++	ViewDef         *string      `json:"view_def"`
++	PartitionBound  *string      `json:"partition_bound"`
++	OfType          *OID         `json:"of_type"` // the composite type of a typed table, whose columns come from it
++	Persistence     string       `json:"persistence"`
++	Name            string       `json:"name"`
++	ReplicaIdentity string       `json:"replica_identity"` // d n f i
++	Owner           string       `json:"owner"`
++	Schema          string       `json:"schema"`
++	Relkind    
+```
+
+**File**: `flow/connectors/postgres/ddl/payload_test.go` (added, +65/-0)
+```diff
+@@ -0,0 +1,65 @@
++package ddl
++
++import (
++	"regexp"
++	"strconv"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++)
++
++func ptr[T any](v T) *T { return &v }
++
++func TestDecodePayload(t *testing.T) {
++	payload := []byte(`{"v": 1, "event": "ddl_command_end", "tag": "ALTER TABLE",
++		"commands": [{"classid": "pg_class", "objid": "16390", "objsubid": 0, "command_tag": "ALTER TABLE",
++		  "object_type": "table", "schema": "app", "identity": "app.t1", "owning_relation": "16390"}],
++		"dropped": [], "types": [], "functions": [], "sequences": [],
++		"tables": [{"oid": "16390", "rewritten": 4,
++		  "post": {"oid": "16390", "schema": "app", "name": "t1", "qname": "app.t1", "relkind": "p",
++		    "columns": [{"attnum": 1, "name": "id", "type": "bigint", "type_oid": "20", "not_null": true}],
++		    "children": [{"oid": "16400", "schema": "App", "name": "T1_a", "bound": "FOR VALUES IN (1)"},
++		                 {"oid": "16410", "schema": "app", "name": "t1_rest", "bound": "DEFAULT"}],
++		    "of_type": null}}],
++		"query": "ALTER TABLE app.t1 ..."}`)
++	msg, err := DecodePayload(payload)
++	require.NoError(t, err)
++	require.Equal(t, "ALTER TABLE", msg.Tag)
++	require.Equal(t, OID(16390), *msg.Commands[0].ObjID)
++	require.Nil(t, msg.Tables[0].Pre)
++	require.Equal(t, 4, *msg.Tables[0].Rewritten)
++	post := msg.Tables[0].Post
++	require.Equal(t, OID(16390), post.OID)
++	require.Equal(t, OID(20), post.Columns[0].TypeOID)
++	require.Equal(t, []ChildRef{
++		{OID: 16400, Schema: "App", Name: "T1_a", Bound: ptr("FOR VALUES IN (1)")},
++		{OID: 16410, Schema: "app", Name: "t1_rest", Bound: ptr("DEFAULT")},
++	}, post.Children)
++	require.Nil(t, post.OfType)
++
++	_, err = DecodePayload([]byte(`not json`))
++	require.ErrorContains(t, err, "invalid DDL message")
++	_, err = DecodePayload([]byte(`{"v": 99}`))
++	require.ErrorContains(t, err, "version 99")
++}
++
++// The script returns its version from a literal, because psql does not interpolate variables
++// in function bodies: it must be the version this PeerDB checks for.
++func TestScriptVersion(t *testing.T) {
++	m := regexp.MustCompile(`(?m)^CREATE OR REPLACE FUNCTION _peerdb_ddl\.capture_version\(\) RETURNS int\n` +
++		`LANGUAGE sql IMMUTABLE AS \$\$ SELECT (\d+) \$\$;$`).FindStringSubmatch(Script)
++	require.NotNil(t, m, "capture_version() not found in capture.sql")
++	require.Equal(t, strconv.Itoa(Version), m[1])
++}
++
++// The script is the same for every source. The role is a psql variable, quoted by psql, used only
++// in the GRANTs: nothing else in the script may be filled in, in comments and function bodies
++// least of all, where psql does not interpolate and a substituted name could end the comment or
++// the dollar quote.
++func TestScriptIsStatic(t *testing.T) {
++	require.NotContains(t, Script, "{{")
++	require.Regexp(t, `(?m)^GRANT USAGE ON SCHEMA _peerdb_ddl TO :"role";$`, Script)
++	require.Len(t, regexp.MustCompile(`:"?role"?`).FindAllString(Script, -1), 2)
++	require.Equal(t, []string{"psql", "-X", "-1", "-v", "ON_ERROR_STOP=1", "-v", `role=We"ird`, "-f", ScriptFile},
++		InstallCommand(`We"ird`))
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5220** (2026-12-14): flake: Run custom replication slot e2e test on an isolated Postgres (@dtunikov)
 - **PR #5219** (2026-12-11): BigQuery snapshot: saturate out-of-range dates when reading Parquet (@dtunikov)
 - **PR #5217** (2026-12-12): MySQL: don't report binlog file headers as source lag (@ilidemi)
 - **PR #5215** (2026-12-10): test(e2e): retry state queries while waiting for QRep unpause (@dtunikov)
 - **PR #5214** (2026-12-10): ci: don't publish Delve debug ports in Tilt CI (@dtunikov)
 - **PR #5213** (2026-12-11): test(cockroachdb): fix Test_CDC_Live_PullRecords flake (@dtunikov)
-- **PR #5212** (2026-12-10): fix(clickhouse): carry numeric precision/scale into query-based CDC Avro schema (@dtunikov)
 
 ---
 
@@ -2094,52 +2806,54 @@ secret-using jobs, `pull_request_target`, and script injection.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: build debug docker images for PRs via build-docker-image label
+## X. PG-PG DDL replication (3/18): check installed capture, record the baseline
 
 **RULE**:
-When implementing operations in `.github/workflows/pr-docker.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flow/connectors/postgres/ddl/source.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2f178c34`: ci: build debug docker images for PRs via build-docker-image label. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `26fd3c3b`: PG-PG DDL replication (3/18): check installed capture, record the baseline. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/pr-docker.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/connectors/postgres/ddl/source.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-name: PR Debug Docker images
+package ddl
 
-# Add the `build-docker-image` label to a PR to build & push images tagged
-# `<branch>-<sha>` and `latest-<branch>`. Rebuilds on new pushes while labeled.
+import (
+	"context"
+	"fmt"
+	"log/slog"
+	"strings"
 
-on:
-  pull_request:
-    types: [labeled, synchronize]
+	"github.com/jackc/pgerrcode"
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 
-jobs:
-  docker-build:
-    # Never `pull_request_target`: fork PRs must not get secrets. Also refuse fork heads explicitly.
-    if: |
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      ((github.event.action == 'labeled' && github.event.label.name == 'build-docker-image') ||
-       (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'build-docker-image')))
-    concurrency:
-      group: pr-docker-${{ github.event.pull_request.number }}
-      cancel-in-progress: true
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-      pull-requests: write
-    steps:
-      - name: Require write access for the triggering user
-        env:
-          GH_TOKEN: ${{ github.token }}
-          SENDER: ${{ github.event.sender.login }}
-        run: |
-          perm=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$SENDER/permission" --jq .permission)
-          echo "
+	"github.com/PeerDB-io/peerdb/flow/internal"
+	"github.com/PeerDB-io/peerdb/flow/pkg/common"
+	"github.com/PeerDB-io/peerdb/flow/shared"
+	"github.com/PeerDB-io/peerdb/flow/shared/exceptions"
+)
+
+// The source side of DDL replication: checking the capture an operator installed with
+// InstallCommand, and emitting the state a mirror's tables start from. Capture keeps no published
+// tables on the source: what it stores there is UNLOGGED.
+
+// installHint says who runs the script, and names it the way the UIs that show these messages
+// present it.
+const installHint = "have a role that can create event triggers (a superuser, or the provider's administrator" +
+	" role such as rds_superuser) run the DDL capture script shown when you enable Replicate DDL"
+
+type execer interface {
+	Exec(context.Context, string, ...any) (pgconn.CommandTag, error)
+}
+
+// CheckCapture verifies that this PeerDB's version of capture is installed, that the tables are
+// not partitions or inheritance children, and that the connection's user can describe them with
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2149,7 +2863,7 @@ jobs:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2f178c34` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `26fd3c3b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

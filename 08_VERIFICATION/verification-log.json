@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-SWC5",
-    "timestamp": "2026-12-12T12:18:54.005Z",
-    "repository": "autotrust/GEV-26B-Decide-NVFP4",
-    "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
-    "contentHash": "de90b2e561c2178b57589a368835c6698e6b9d1b920d0514596a3d63521ae21c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-CVI6",
-    "timestamp": "2026-12-12T12:34:26.046Z",
-    "repository": "NativeScript/NativeScript",
-    "learningId": "learn-github-nativescript-nativescript",
-    "contentHash": "52ba2edc888fc364d91c4124476172912c0a8fc7f18c70beeb776b97baf97220",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-D16B",
     "timestamp": "2026-12-12T12:34:33.395Z",
     "repository": "datalevin/datalevin",
@@ -7490,6 +7460,36 @@
     "repository": "okteto/okteto",
     "learningId": "learn-github-okteto-okteto",
     "contentHash": "b79834d3c6277698d96e8a9a62ee88f1045706b60851d5973326845579a19657",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-JOFG",
+    "timestamp": "2026-12-14T19:14:58.540Z",
+    "repository": "iii-hq/iii",
+    "learningId": "learn-github-iii-hq-iii",
+    "contentHash": "2ec8df4ef37a0a5d7cac435c5c049e4520101d3f9e3bb1bd92a97ee6126d658e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-JV1K",
+    "timestamp": "2026-12-14T19:15:07.112Z",
+    "repository": "PeerDB-io/peerdb",
+    "learningId": "learn-github-peerdb-io-peerdb",
+    "contentHash": "6c2d2dd2190bf0118d0ab129df28bcc396c1096397de5828c1da6190099adae1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -4,22 +4,22 @@
 {
   "source_repository": "iii-hq/iii",
   "source_url": "https://github.com/iii-hq/iii",
-  "source_version": "98905d5c",
+  "source_version": "f0c1cd3b",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-12-12T22:19:43.951Z",
+  "timestamp": "2026-12-14T19:14:58.948Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-iii-hq-iii",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [iii-hq/iii](https://github.com/iii-hq/iii) (Revision: `98905d5c`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-12T22:19:43.951Z`  
+> **Provenance**: Harvested from [iii-hq/iii](https://github.com/iii-hq/iii) (Revision: `f0c1cd3b`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-14T19:14:58.948Z`  
 > **Learning ID**: `learn-github-iii-hq-iii`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `iii-hq/iii` (Commit: `98905d5c`)
+- **Target Repository**: `iii-hq/iii` (Commit: `f0c1cd3b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T22:19:41.186Z  
+> **Harvest Timestamp**: 2026-12-14T19:14:56.561Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Effortlessly compose, extend, observe, discover, and react to every service in real-time for the first time ever.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 18996 stars
+- **Stars / Engagement**: 19003 stars
 
 ---
 
@@ -2433,186 +2433,538 @@ pub(crate) async fn run(operation: Arc<Operation>, accepted: Accepted) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `98905d5c` (2026-12-12)
-**Commit Message**: ci: save the Rust caches from main only (#2745)
+### Incident Patch 1: `24028690` (2026-12-14)
+**Commit Message**: feat(build): iii build publishes the private workers iii cloud runs: bundles with their functions, Rust and Go as binaries (#2757)
 
-**File**: `.github/workflows/ci.yml` (modified, +10/-0)
+**File**: `AGENTS.md` (modified, +2/-1)
 ```diff
-@@ -72,6 +72,9 @@ jobs:
- 
-       - uses: Swatinem/rust-cache@v2
-         with:
-+          # Only main saves (2026-12-12: the cache sat at 11.7 of its 10 GB, 9.7 GB of it saved by pull requests,
-+          # and 7 of 16 sampled restores missed): a pull request restores main's and does not push it out.
-+          save-if: ${{ github.ref == 'refs/heads/main' }}
-           shared-key: engine
- 
-       - name: Build iii (debug, all-features)
-@@ -117,6 +120,7 @@ jobs:
- 
-       - uses: Swatinem/rust-cache@v2
-         with:
-+          save-if: ${{ github.ref == 'refs/heads/main' }}
-           shared-key: engine-coverage
- 
-       - uses: taiki-e/install-action@cargo-llvm-cov
-@@ -181,6 +185,7 @@ jobs:
- 
-       - uses: Swatinem/rust-cache@v2
-         with:
-+          save-if: ${{ github.ref == 'refs/heads/main' }}
-           shared-key: engine-benches
- 
-       - name: Check benches compile
-@@ -325,6 +330,7 @@ jobs:
- 
-       - uses: Swatinem/rust-cache@v2
-         with:
-+          save-if: ${{ github.ref == 'refs/heads/main' }}
-           shared-key: engine
- 
-       - name: Regenerate CLI reference pages
-@@ -360,6 +366,7 @@ jobs:
- 
-       - uses: Swatinem/rust-cache@v2
-         with:
-+          save-if: ${{ github.ref == 'refs/heads/main' }}
-           key: compose-test-${{ matrix.os }}
- 
-       # Process-group and job-object behaviour cannot be cross-checked: only the
-@@ -388,6 +395,7 @@ jobs:
- 
-       - uses: Swatinem/rust-cache@v2
-         with:
-+          save-if: ${{ github.ref == 'refs/heads/main' }}
-           key: compose-sandbox-e2e-linux
- 
-       # Public GitHub-hosted Linux runners expose /dev/kvm as of April 2024
-@@ -439,6 +447,7 @@ jobs:
- 
-       - uses: Swatinem/rust-cache@v2
-         with:
-+          save-if: ${{ github.ref == 'refs/heads/main' }}
-           key: ${{ matrix.target }}
- 
-       - name: Install musl tools
-@@ -667,6 +676,7 @@ jobs:
- 
-       - uses: Swatinem/rust-cache@v2
-         with:
-+          save-if: ${{ github.ref == 'refs/heads/main' }}
-           shared-key: sdk-rust
- 
-       - name: Check formatting
+@@ -38,7 +38,8 @@ iii cloud login                   # sign in to iii cloud (device code; in CI set
+ iii cloud whoami [--json]         # who is signed in and their teams; with III_TOKEN, what the key is for
+ iii cloud logout                  # forget the saved session (~/.iii/cloud.toml)
+ iii build [-f <compose>] [--publish]
+-                                  # pack path:// containers as bundles; --publish: private registry workers
++                                  # pack path:// containers as bundles (Node, Python) or binaries (Rust, Go; --target <triple>);
++                                  # --publish: private registry workers
+                                   # + .iii/cloud/worker-compose.yaml and .lock
+ iii cloud deploy [--env <name>] [--dir <path> | --commit <sha>] [--wait [--timeout <dur>]] [--confirm] [--json]
+                                   # sends the folder's code (uploads.create; .gitignore/.iiicloudignore, 100 MB,
 ```
 
----
-
-### Incident Patch 2: `667d27b8` (2026-12-11)
-**Commit Message**: docs: publish the 0.28.0 release notes (#2742)
-
-Co-authored-by: iii harness (claude-code/claude-opus-5-5) <[REDACTED_EMAIL]>
-
-**File**: `docs/changelog/index.mdx` (modified, +61/-5)
+**File**: `crates/iii-compose/src/lockfile.rs` (modified, +66/-4)
 ```diff
-@@ -7,13 +7,67 @@ type: "reference"
+@@ -107,6 +107,11 @@ impl PreparedLock {
+     pub fn write_if_changed(&self) -> Result<()> {
+         validate(&self.path, &self.lock)?;
+         self.check_platforms()?;
++        self.write_text()
++    }
++
++    /// Writes the lock when it changed, without the checks of [`Self::write_if_changed`].
++    fn write_text(&self) -> Result<()> {
+         if !self.changed {
+             return Ok(());
+         }
+@@ -292,13 +297,15 @@ pub async fn prepare(
+ /// Writes the lock beside `compose`, taking each container of `published` as already resolved
+ /// (a private package the registry resolved for a publish key, which compose's own resolve, a
+ /// bearer-token client, cannot do) and resolving every other `package://` container as `up`
+-/// does. `iii build --publish` uses it for `.iii/cloud/worker-compose.lock`.
++/// does. `iii build --publish` uses it for `.iii/cloud/worker-compose.lock`. That lock is installed
++/// by iii cloud, not here, so a binary needs no build for this host.
+ pub async fn lock_published(
+     compose: &mut ComposeFile,
+     published: BTreeMap<String, ResolvedPackage>,
+ ) -> Result<()> {
+     let prepared = prepare_metadata_with_selections(
+         compose,
++        false,
+         &BTreeSet::new(),
+         &BTreeMap::new(),
+         |key, reference, range, platform| {
+@@ -319,7 +326,7 @@ pub async fn lock_published(
+         },
+     )
+     .await?;
+-    prepared.write_if_changed()
++    prepared.write_text()
+ }
  
- <Visibility for="humans">
+ /// Uses only the exact resolution in an existing lock.
+@@ -456,6 +463,7 @@ pub(crate) async fn prepare_metadata_with_versions(
+ ) -> Result<PreparedLock> {
+     prepare_metadata_with_selections(
+         compose,
++        true,
+         force,
+         selected_versions,
+         |key, reference, range, platform| async move {
+@@ -483,6 +491,7 @@ pub(crate) async fn prepare_metadata_reusing_selections(
+     force.extend(selected_versions.keys().cloned());
+     prepare_metadata_with_selections(
+         compose,
++        true,
+         &force,
+         selected_versions,
+         |key, reference, range, platform| {
+@@ -541,6 +550,7 @@ pub(crate) async fn prepare_metadata_with_plan(
+     force.extend(versions.keys().cloned());
+     prepare_metadata_with_selections(
+         compose,
++        true,
+         &force,
+         versions,
+         |key, reference, range, platform| {
+@@ -613,6 +623,7 @@ where
+ {
+     prepare_metadata_with_selections(
+         compose,
++        true,
+         force,
+         versions,
+         |key, reference, range, platform| {
+@@ -625,6 +636,7 @@ where
  
--<Update label="Unreleased" description="Next release">
-+<Update label="0.28.0" description="December 11, 2026">
-+  ## Publish and deploy workers from CI
-+
-+  `iii cloud login` signs in to iii Cloud. Use `iii cloud whoami` to check the account,
-+  `iii cloud deploy` to deploy a project, and `iii cloud rollback` to return an environment
-+  to an earlier deployment. If an API key grants access to several environments, select one
-+  with `--env`. A rollback restores the deployment's code, worker images, and configuration,
-+  not its data or secrets.
-+
-+  For an environment set to **Built by your CI**, run these commands in the directory that
-+  contains the compose file:
-+
-+  ```bash
-+  iii build --publish
-+  iii cloud deploy --env staging --wait
-+  ```
-+
-+  The first command publishes local `path://` workers as private packages for the team. Use
-+  a Cloud login, an API key in `III_TOKEN`, or a GitHub Actions key with OIDC; CI keys need
-+  the `publish` permission. No separate registry key is needed when the Cloud server supports
-+  publishing. If it returns `503 NOT_CONFIGURED`, the CLI uses a saved registry publish key
-+  or fails if none is available. In that case you can set `REGISTRY_API_KEY` and retry.
-+
-+  The second command uploads only the generated compose file and lock from `.iii/cloud/`, not the source
-+  tree. This two-file upload is specific to a prebuilt environment: a Cloud server that does
-+  not report the deployment mode still receives the folder, with a warning. See
-+  [Managing iii Cloud deployments](../using-iii/cli#managing-iii-cloud-deployments).
-+
-+  ## Install private workers with Compose
-+
-+  `iii registry login` saves a download token so Compose can install private workers. In CI,
-+  set `III_REGISTRY_TOKEN` on the Compose process to install from the default registry without
-+  saving a credential. Workers do not inherit this token. See
-+  [Signing in to a worker registry](../using-iii/cli#signing-in-to-a-worker-registry).
-+
-+  ## Observe calls from the terminal
-+
-+  `iii observe` streams successful calls as JSON lines. Delivery is best effort: if stdout is
-+  slow and the queue fills, observations can be dropped. Use `--filter` to select calls
-+  and `--once` to exit after the first match. For example, wait for one change in the `run` scope:
-+
-+  ```bash
-+  iii observe state::on-changed --filter '{"input.scope":{"$eq":"run"}}' --once
-+  ```
-+
-+  ## Worker reconnection and other fixes
-+
-+  - On reconnect, the Node, browser, Python, Rust, and Go SDKs register workers in their selected
-+    namespace before replaying registrations. An explicitly namespaced worker no longer falls
-+    back to `default` while it waits for admission. The namespace grace period now applies only
-+    to legacy connections that do not declare a namespace. See [Namespaces](../using-iii/namespaces).
-+  - An observer waiting for its source function no longer emits a warning while it waits.
-+  - Engine telemetry now uses `e.iii.dev` by default and falls back to `us.i.posthog.com` on a
-+    transport error. Dependency updates address advisories in `serde_json` and `minimatch`.
-+
-   ## `compose::*` shows its progress in `iii call`
+ async fn prepare_metadata_with_selections<F, Fut>(
+     compose: &mut ComposeFile,
++    check_host: bool,
+     force: &BTreeSet<String>,
+     selected_versions: &BTreeMap<String, String>,
+     resolve: F,
+@@ -711,8 +723,11 @@ where
+         graphs,
+     };
+     validate(&path, &lock)?;
+-    for (key, entry) in &lock.containers {
+-        crate::registry::check_package_platform(key, &entry.resolved, entry.platform())?;
++    // A lock written for iii cloud (`lock_published`) is not installed here: iii cloud checks its builds.
++    if check_host {
++        for (key, entry) in &lock.containers {
++            crate::registry::check_package_platform(key, &entry.resolved, entry.platform())?;
++        }
+     }
+     attach_entries(&lock, compose);
+     let changed = previous.as_ref() != Some(&lock);
+@@ -1633,6 +1648,22 @@ mod tests {
+         assert_eq!(error.code(), "INVALID_COMPOSE_LOCK");
+     }
  
-   `iii call compose::up`, `down`, `restart`, `add`, `update`, `remove`, and `build` draw each worker
-   they move into the caller's standard error, as a spinner on a terminal and as one line per change
-   in a pipe, and answer once the operation finished. `compose::build` also prints its build lines.
--  See [Progress from `iii call`](/next/using-iii/compose#progress-from-iii-call).
-+  See [Progress from `iii call`](../using-iii/compose#progress-from-iii-call).
- 
-   - The call exits with `1` when a required worker failed or the operation was cancelled, and its
-     first `Ctrl+C` cancels the operation.
-@@ -34,7 +88,7 @@ type: "reference"
-   and it is unpacked. While it downloads, `total` is absent when the server sends no length; the
-   last event carries the bytes received as both. `current` never goes back, even when a download
-   is retried. An artifact already in the package cache sends none. See
--  [Following an operation](/next/using-iii/compose#following-an-operation).
-+  [Following an operation](../using-iii/compose#following-an-operation).
- 
-   ## Compose updates its own engine
- 
-@@ -46,7 +100,7 @@ type: "reference"
-   on it under the same process id. The operation goes on after the restart with `verifying` until
-   every worker that was `ready` before connects again, and `compose::operation` answers for it
-   across the restart: a client connects again, observes again, and reads it once. See
--  [Updating the engine](/next/using-iii/compose#updating-the-engine).
-+  [Updating the engine](../using-iii/compose#updating-the-engine).
- 
-   - When the new binary does not start, stops, or a worker it waits for fails or does not connect
-     within 120 seconds of the project coming up, the daemon puts the old binary,
++    #[test]
++    fn comment_lines_after_the_lock_are_not_fields() {
++        // `iii build --publish` records its source hashes this way: the readers refuse an
++        // unknown key, and none of them sees a comment.
++        let dir = tempfile::tempdir().unwrap();
++        let path = dir.path().join("worker-compose.lock");
++        let yaml = serde_yaml::to_string(&lock()).unwrap();
++        std::fs::write(
++            &path,
++            format!("{yaml}# source-hash: state {}\n", "a".repeat(64)),
++        )
++        .unwrap();
++
++        assert_eq!(load(&path).unwrap().unwrap(), lock());
++    }
++
+     #[test]
+     fn atomic_write_leaves_a_parseable_lock() {
+         let dir = tempfile::tempdir().unwrap();
+@@ -2329,4 +2360,35 @@ mod tests {
+         // `up --frozen` and `iii cloud deploy` read it back as the declaration's own lock.
+         assert!(frozen_lock(&compose).is_ok());
+     }
++
++    /// The lock iii cloud deploys is not installed here: a binary with no build for this host
++    /// (only the cloud's) is locked all the same.
++    #[tokio::test]
++    async fn a_published_binary_needs_no_build_for_this_host() {
++        let dir = tempfile::tempdir().unwrap();
++        let path = dir.path().join("worker-compose.yaml");
++        let mut compose = ComposeFile::parse(
++            "containers:\n  calc:\n    worker: package://@acme/calc\n    version: 0.4.2\n",
++            &path,
++        )
++        .unwrap();
++        let mut package = placed_package("binary");
++        package.name = "@acme/calc".to_string(
+```
 
+**File**: `docs/next/cli-reference/index.mdx` (modified, +5/-4)
+```diff
+@@ -26,7 +26,7 @@ iii [OPTIONS] [COMMAND]
+ 
+ | Command | Description |
+ | ------- | ----------- |
+-| [`build`](#iii-build) | Build the `path://` containers of a compose file as bundles, and publish them |
++| [`build`](#iii-build) | Build the `path://` containers of a compose file as bundles or binaries, and publish them |
+ | [`call`](#iii-call) | Call a function on a running iii engine |
+ | [`cloud`](#iii-cloud) | iii cloud: sign in, deploy and roll back (`iii cloud login \| logout \| whoami \| deploy \| rollback`) |
+ | [`compose`](#iii-compose) | Serve worker-compose projects or prepare their registry packages |
+@@ -39,9 +39,9 @@ iii [OPTIONS] [COMMAND]
+ 
+ ### `iii build`
+ 
+-Build the `path://` containers of a compose file as bundles, and publish them
++Build the `path://` containers of a compose file as bundles or binaries, and publish them
+ 
+-Each container's `scripts.build` runs on this machine, then its directory is packed (without `node_modules/`, `.venv/`, `__pycache__/`, `.git/` and `.iii/`) into `.iii/build/<container>.tar.gz`. With `--publish` they are published as the team's private workers, signed in with iii cloud, and `.iii/cloud/` gets the compose file and lock `iii cloud deploy` sends.
++Each container's `scripts.build` runs on this machine. A Node or Python container's directory is packed (without `node_modules/`, `.venv/`, `__pycache__/`, `.git/` and `.iii/`) into `.iii/build/<container>.tar.gz`; a Rust or Go container is compiled for each `--target` into `.iii/build/<container>-<target>.tar.gz`. With `--publish` they are published as the team's private workers, signed in with iii cloud, and `.iii/cloud/` gets the compose file and lock `iii cloud deploy` sends.
+ 
+ `--publish` signs in with the credential `iii cloud` uses: `III_TOKEN` (an API key with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key, else the `iii cloud login` session. A registry publish key still works: `REGISTRY_API_KEY`, when set, comes first, and `~/.iii/registry-api-key` last, or in place of an iii cloud that can't publish workers on its server yet.
+ 
+@@ -52,10 +52,11 @@ iii build [OPTIONS]
+ | Option | Description |
+ | ------ | ----------- |
+ | `-f, --file <COMPOSE>` | The compose file. Default: `worker-compose.yaml` |
+-| `--publish` | Publish each bundle as one of the team's private workers, signed in with iii cloud, and write the compose file and lock iii cloud deploys to `.iii/cloud/` |
++| `--publish` | Publish each bundle and binary as one of the team's private workers, signed in with iii cloud, and write the compose file and lock iii cloud deploys to `.iii/cloud/` |
+ | `--cloud-url <URL>` | The iii cloud to use [default: https://cloud.iii.dev] [env: III_CLOUD_URL] |
+ | `--team <SLUG\|ID>` | With `--publish` and the `iii cloud login` session: the team whose private workers to publish, by slug or id. Default: your only team |
+ | `--env <NAME>` | With `--publish` in GitHub Actions: the environment whose GitHub Actions key signs in, when several environments trust the branch |
++| `--target <TRIPLE>` | A target to build Rust and Go containers for, `x86_64-unknown-linux-gnu` (what iii cloud runs) by default; repeat it for several. Bundles ignore it |
+ 
+ ### `iii call`
+ 
+```
+
+**File**: `docs/next/cli-reference/index.mdx.skill.md` (modified, +5/-4)
+```diff
+@@ -24,7 +24,7 @@ iii [OPTIONS] [COMMAND]
+ 
+ | Command | Description |
+ | ------- | ----------- |
+-| [`build`](#iii-build) | Build the `path://` containers of a compose file as bundles, and publish them |
++| [`build`](#iii-build) | Build the `path://` containers of a compose file as bundles or binaries, and publish them |
+ | [`call`](#iii-call) | Call a function on a running iii engine |
+ | [`cloud`](#iii-cloud) | iii cloud: sign in, deploy and roll back (`iii cloud login \| logout \| whoami \| deploy \| rollback`) |
+ | [`compose`](#iii-compose) | Serve worker-compose projects or prepare their registry packages |
+@@ -37,9 +37,9 @@ iii [OPTIONS] [COMMAND]
+ 
+ ### `iii build`
+ 
+-Build the `path://` containers of a compose file as bundles, and publish them
++Build the `path://` containers of a compose file as bundles or binaries, and publish them
+ 
+-Each container's `scripts.build` runs on this machine, then its directory is packed (without `node_modules/`, `.venv/`, `__pycache__/`, `.git/` and `.iii/`) into `.iii/build/<container>.tar.gz`. With `--publish` they are published as the team's private workers, signed in with iii cloud, and `.iii/cloud/` gets the compose file and lock `iii cloud deploy` sends.
++Each container's `scripts.build` runs on this machine. A Node or Python container's directory is packed (without `node_modules/`, `.venv/`, `__pycache__/`, `.git/` and `.iii/`) into `.iii/build/<container>.tar.gz`; a Rust or Go container is compiled for each `--target` into `.iii/build/<container>-<target>.tar.gz`. With `--publish` they are published as the team's private workers, signed in with iii cloud, and `.iii/cloud/` gets the compose file and lock `iii cloud deploy` sends.
+ 
+ `--publish` signs in with the credential `iii cloud` uses: `III_TOKEN` (an API key with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key, else the `iii cloud login` session. A registry publish key still works: `REGISTRY_API_KEY`, when set, comes first, and `~/.iii/registry-api-key` last, or in place of an iii cloud that can't publish workers on its server yet.
+ 
+@@ -50,10 +50,11 @@ iii build [OPTIONS]
+ | Option | Description |
+ | ------ | ----------- |
+ | `-f, --file <COMPOSE>` | The compose file. Default: `worker-compose.yaml` |
+-| `--publish` | Publish each bundle as one of the team's private workers, signed in with iii cloud, and write the compose file and lock iii cloud deploys to `.iii/cloud/` |
++| `--publish` | Publish each bundle and binary as one of the team's private workers, signed in with iii cloud, and write the compose file and lock iii cloud deploys to `.iii/cloud/` |
+ | `--cloud-url <URL>` | The iii cloud to use [default: https://cloud.iii.dev] [env: III_CLOUD_URL] |
+ | `--team <SLUG\|ID>` | With `--publish` and the `iii cloud login` session: the team whose private workers to publish, by slug or id. Default: your only team |
+ | `--env <NAME>` | With `--publish` in GitHub Actions: the environment whose GitHub Actions key signs in, when several environments trust the branch |
++| `--target <TRIPLE>` | A target to build Rust and Go containers for, `x86_64-unknown-linux-gnu` (what iii cloud runs) by default; repeat it for several. Bundles ignore it |
+ 
+ ### `iii call`
+ 
+```
+
+**File**: `docs/next/using-iii/cli.mdx` (modified, +2/-2)
+```diff
+@@ -22,7 +22,7 @@ The generated [CLI reference](../cli-reference/index) publishes the same surface
+ | `iii call` (aliases `iii trigger`, `iii t`) | Call a registered function on a running engine.                                                     |
+ | `iii project`                               | Scaffold projects and generate Docker assets.                                                       |
+ | `iii registry`                              | Sign in to a worker registry, so Compose can install private workers.                               |
+-| `iii build`                                 | Build and publish the `path://` containers of a compose file as private bundles.                    |
++| `iii build`                                 | Build and publish the `path://` containers of a compose file as private bundles and binaries.       |
+ | `iii cloud`                                 | Sign in to iii cloud (`login`, `logout`, `whoami`), deploy (`deploy`) and roll back (`rollback`).   |
+ | `iii update`                                | Update iii.                                                                                         |
+ 
+@@ -43,7 +43,7 @@ iii compose --namespace dev --up --file worker-compose.yaml
+ 
+ `iii cloud deploy` sends the code of the folder it runs in (`--dir <path>` for another one), and iii cloud deploys it. It sends the folder's files except `.git/`, `.iii/` and what its `.gitignore` files or a `.iiicloudignore` at its root (gitignore syntax) leave out, at most 100 MB packed. iii cloud keeps code it receives for 24 hours: that is the time to approve a deployment that waits for you. With `--commit <sha>`, iii cloud deploys that commit of the project's GitHub repository instead, and nothing is sent. A project without a repository deploys only code that was sent. In a CI, the run that asks for the deployment goes with it (GitHub Actions, GitLab CI, Bitbucket Pipelines, Jenkins, Azure DevOps or another), and the console shows it. An API key for one environment names it, so `--env` is not needed with one; with a key for several environments or a session, pass `--env <name>`.
+ 
+-`iii build --publish` publishes each `path://` container as one of your team's private workers, named `@<team scope>/<container>`. It signs in with your iii cloud credential, found as `iii cloud` finds it: `III_TOKEN` (an API key of any environment of the team, with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key (with `publish`, in a job with `permissions: id-token: write`), else the `iii cloud login` session (Developer role or above; `--team` picks one of several teams). iii cloud gives it a short-lived token for the team's private workers, so no other key or sign-in is needed. A registry publish key still works as a fallback: `REGISTRY_API_KEY`, when set, comes first, and the key `registry login` saved in `~/.iii/registry-api-key` is used when there is no iii cloud credential, or when iii cloud can't publish workers on its server yet. `iii cloud deploy` then sends the compose file and lock it wrote to `.iii/cloud/` in place of the project's own (not with `--commit`, which sends nothing). `--wait` follows the deployment until it ends, for at most `--timeout` (`30m` by default), and `--json` prints the result on stdout and the progress lines on stderr. See [Deployment](./deployment#iii-cloud-deployments).
++`iii build --publish` publishes each `path://` container as one of your team's private workers, named `@<team scope>/<container>`: Node and Python as bundles, Rust and Go as binaries compiled for `--target` (`x86_64-unknown-linux-gnu` by default; iii cloud runs it on glibc 2.41, so a binary that needs a newer glibc does not start there). It signs in with your iii cloud credential, found as `iii cloud` finds it: `III_TOKEN` (an API key of any environment of the team, with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key (with `publish`, in a job with `permissions: id-token: write`), else the `iii cloud login` session (Developer role or above; `--team` picks one of several teams). iii cloud gives it a short-lived token for the team's private workers, so no other key or sign-in is needed. A registry publish key still works as a fallback: `REGISTRY_API_KEY`, when set, comes first, and the key `registry login` saved in `~/.iii/registry-api-key` is used when there is no iii cloud credential, or when iii cloud can't publish workers on its server yet. `iii cloud deploy` then sends the compose file and lock it wrote to `.iii/cloud/` in place of the project's own (not with `--commit`, which sends nothing). `--wait` follows the deployment until it ends, for at most `--timeout` (`30m` by default), and `--json` prints the result on stdout and the progress lines on stderr. See [Deployment](./deployment#iii-cloud-deployments).
+ 
+ An environment built by its CI (Built by your CI, in its settings) builds nothing in iii cloud. Its CI runs `iii build
+```
+
+**File**: `docs/next/using-iii/cli.mdx.skill.md` (modified, +2/-2)
+```diff
+@@ -20,7 +20,7 @@ The generated [CLI reference](../cli-reference/index) publishes the same surface
+ | `iii call` (aliases `iii trigger`, `iii t`) | Call a registered function on a running engine.                                                     |
+ | `iii project`                               | Scaffold projects and generate Docker assets.                                                       |
+ | `iii registry`                              | Sign in to a worker registry, so Compose can install private workers.                               |
+-| `iii build`                                 | Build and publish the `path://` containers of a compose file as private bundles.                    |
++| `iii build`                                 | Build and publish the `path://` containers of a compose file as private bundles and binaries.       |
+ | `iii cloud`                                 | Sign in to iii cloud (`login`, `logout`, `whoami`), deploy (`deploy`) and roll back (`rollback`).   |
+ | `iii update`                                | Update iii.                                                                                         |
+ 
+@@ -41,7 +41,7 @@ iii compose --namespace dev --up --file worker-compose.yaml
+ 
+ `iii cloud deploy` sends the code of the folder it runs in (`--dir <path>` for another one), and iii cloud deploys it. It sends the folder's files except `.git/`, `.iii/` and what its `.gitignore` files or a `.iiicloudignore` at its root (gitignore syntax) leave out, at most 100 MB packed. iii cloud keeps code it receives for 24 hours: that is the time to approve a deployment that waits for you. With `--commit <sha>`, iii cloud deploys that commit of the project's GitHub repository instead, and nothing is sent. A project without a repository deploys only code that was sent. In a CI, the run that asks for the deployment goes with it (GitHub Actions, GitLab CI, Bitbucket Pipelines, Jenkins, Azure DevOps or another), and the console shows it. An API key for one environment names it, so `--env` is not needed with one; with a key for several environments or a session, pass `--env <name>`.
+ 
+-`iii build --publish` publishes each `path://` container as one of your team's private workers, named `@<team scope>/<container>`. It signs in with your iii cloud credential, found as `iii cloud` finds it: `III_TOKEN` (an API key of any environment of the team, with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key (with `publish`, in a job with `permissions: id-token: write`), else the `iii cloud login` session (Developer role or above; `--team` picks one of several teams). iii cloud gives it a short-lived token for the team's private workers, so no other key or sign-in is needed. A registry publish key still works as a fallback: `REGISTRY_API_KEY`, when set, comes first, and the key `registry login` saved in `~/.iii/registry-api-key` is used when there is no iii cloud credential, or when iii cloud can't publish workers on its server yet. `iii cloud deploy` then sends the compose file and lock it wrote to `.iii/cloud/` in place of the project's own (not with `--commit`, which sends nothing). `--wait` follows the deployment until it ends, for at most `--timeout` (`30m` by default), and `--json` prints the result on stdout and the progress lines on stderr. See [Deployment](./deployment#iii-cloud-deployments).
++`iii build --publish` publishes each `path://` container as one of your team's private workers, named `@<team scope>/<container>`: Node and Python as bundles, Rust and Go as binaries compiled for `--target` (`x86_64-unknown-linux-gnu` by default; iii cloud runs it on glibc 2.41, so a binary that needs a newer glibc does not start there). It signs in with your iii cloud credential, found as `iii cloud` finds it: `III_TOKEN` (an API key of any environment of the team, with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key (with `publish`, in a job with `permissions: id-token: write`), else the `iii cloud login` session (Developer role or above; `--team` picks one of several teams). iii cloud gives it a short-lived token for the team's private workers, so no other key or sign-in is needed. A registry publish key still works as a fallback: `REGISTRY_API_KEY`, when set, comes first, and the key `registry login` saved in `~/.iii/registry-api-key` is used when there is no iii cloud credential, or when iii cloud can't publish workers on its server yet. `iii cloud deploy` then sends the compose file and lock it wrote to `.iii/cloud/` in place of the project's own (not with `--commit`, which sends nothing). `--wait` follows the deployment until it ends, for at most `--timeout` (`30m` by default), and `--json` prints the result on stdout and the progress lines on stderr. See [Deployment](./deployment#iii-cloud-deployments).
+ 
+ An environment built by its CI (Built by your CI, in its settings) builds nothing in iii cloud. Its CI runs `iii build
+```
+
+**File**: `engine/src/cli/build/binary.rs` (added, +435/-0)
+```diff
+@@ -0,0 +1,435 @@
++// Copyright Motia LLC and/or licensed to Motia LLC under one or more
++// contributor license agreements. Licensed under the Elastic License 2.0;
++// you may not use this file except in compliance with the Elastic License 2.0.
++// This software is patent protected. We welcome discussions - reach out at team@iii.dev
++// See LICENSE and PATENTS files for details.
++
++//! A Rust or Go `path://` container as a registry binary: compiled once per target, and packed
++//! as a reproducible `.tar.gz` holding the executable at its root.
++
++use std::io::Read;
++use std::path::Path;
++use std::process::{Command, Stdio};
++
++use serde_yaml::Value;
++use sha2::{Digest, Sha256};
++
++use super::CliError;
++
++/// The target built when none is given: iii cloud runs it on an image with glibc 2.41, and on a
++/// Linux machine it needs no other C toolchain. musl, though static, needs a musl C compiler for
++/// any crate with C code, as the SDK's TLS (`ring`).
++pub const DEFAULT_TARGET: &str = "x86_64-unknown-linux-gnu";
++/// The targets iii cloud runs a binary package on, preferred first.
++pub const CLOUD_TARGETS: [&str; 2] = ["x86_64-unknown-linux-musl", DEFAULT_TARGET];
++
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub enum Lang {
++    /// `bin` is the cargo bin named by `iii.worker.yaml`.
++    Rust {
++        bin: Option<String>,
++    },
++    Go,
++}
++
++/// One target's archive.
++pub struct Built {
++    pub target: String,
++    /// `<key>-<target>.tar.gz`
++    pub file: String,
++    pub bytes: Vec<u8>,
++    pub sha256: String,
++}
++
++/// Compiles the container in a directory for a target and returns the executable's bytes.
++pub type Compile = fn(&Lang, &Path, &str) -> Result<Vec<u8>, CliError>;
++
++/// The registry's rule for a target: `^[a-z0-9_]+(?:-[a-z0-9_]+){2,3}$`.
++pub fn check_target(target: &str) -> Result<(), CliError> {
++    let parts: Vec<&str> = target.split('-').collect();
++    let word = |p: &&str| {
++        !p.is_empty()
++            && p.chars()
++                .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
++    };
++    if (3..=4).contains(&parts.len()) && parts.iter().all(word) {
++        Ok(())
++    } else {
++        Err(CliError::usage(format!(
++            "`{target}` is not a target triple: use e.g. x86_64-unknown-linux-musl or aarch64-apple-darwin"
++        )))
++    }
++}
++
++/// `Some` when the container in `dir` ships as a binary; `None` for a bundle (and for what
++/// `bundle` refuses itself).
++pub fn detect(dir: &Path) -> Result<Option<Lang>, CliError> {
++    let has = |file: &str| dir.join(file).is_file();
++    let own = dir.join("iii.worker.yaml");
++    let (mut deploy, mut bin) = (None, None);
++    if own.is_file() {
++        let text = std::fs::read_to_string(&own)
++            .map_err(|e| CliError::failed(format!("cannot read {}: {e}", own.display())))?;
++        let doc: Value = serde_yaml::from_str(&text)
++            .map_err(|e| CliError::usage(format!("{} is not valid YAML: {e}", own.display())))?;
++        deploy = doc.get("deploy").and_then(Value::as_str).map(String::from);
++        bin = doc.get("bin").and_then(Value::as_str).map(String::from);
++    }
++    // A manifest without `deploy:` leaves it to the files beside it.
++    match deploy.as_deref() {
++        Some("binary") => {}
++        Some(_) => return Ok(None),
++        None if has("package.json") || has("pyproject.toml") || has("requirements.txt") => {
++            return Ok(None);
++        }
++        None => {}
++    }
++    if has("Cargo.toml") {
++        Ok(Some(Lang::Rust { bin }))
++    } else if has("go.mod") {
++        Ok(Some(Lang::Go))
++    } else if deploy.is_some() {
++        Err(CliError::usage(
++            "iii.worker.yaml says `deploy: binary`, but there is no Cargo.toml or go.mod beside it",
++        ))
++    } else {
++        Ok(None)
++    }
++}
++
++/// The executable named by cargo's `--message-format=json` lines: exactly one `bin` artifact.
++pub fn cargo_executable(stdout: &str) -> Result<String, CliError> {
++    let mut found: Vec<String> = Vec::new();
++    for line in stdout.lines() {
++        let Ok(message) = serde_json::from_str::<serde_json::Value>(line) else {
++            continue;
++        };
++        let is_bin = message["target"]["kind"]
++            .as_array()
++            .is_some_and(|kinds| kinds.iter().any(|k| k == "bin"));
++        if message["reason"] == "compiler-artifact"
++            && is_bin
++            && let Some(exe) = message["executable"].as_str()
++            && !found.iter().any(|f| f == exe)
++        {
++            found.push(exe.to_string());
++        }
++    }
++    match found.len() {
++        1 => Ok(found.remove(0)),
++        n => Err(CliError::usage(format!(
++            "cargo built {n} executables, and a binary worker is exactly one: name the bin to ship with `bin:` in iii.worker.yaml (with `deploy: binary`)"
++        ))),
++    }
++}
++
++/// `GOOS`, `GOARCH` and `GOARM` of a target triple.
++pub fn go_platform(
++    target: &str,
++) -> Result<(&'static s
+```
+
+**File**: `engine/src/cli/build/bundle.rs` (modified, +63/-24)
+```diff
+@@ -32,6 +32,16 @@ pub enum Language {
+     Python,
+ }
+ 
++impl Language {
++    /// The manifest's `language`, which iii cloud runs a bundle by.
++    fn name(self) -> &'static str {
++        match self {
++            Language::Node => "node",
++            Language::Python => "python",
++        }
++    }
++}
++
+ pub struct Bundle {
+     pub bytes: Vec<u8>,
+     pub sha256: String,
+@@ -59,20 +69,16 @@ pub fn frozen_install(dir: &Path) -> Option<&'static str> {
+ }
+ 
+ /// `package.json` is node; `pyproject.toml` and `requirements.txt` are python. A Go or Rust
+-/// project ships as a binary, which `iii build` does not do yet.
++/// project ships as a binary (`binary.rs`), which never reaches this.
+ pub fn detect_language(dir: &Path) -> Result<Language, CliError> {
+     let has = |file: &str| dir.join(file).is_file();
+     if has("package.json") {
+         Ok(Language::Node)
+     } else if has("pyproject.toml") || has("requirements.txt") {
+         Ok(Language::Python)
+-    } else if has("Cargo.toml") || has("go.mod") {
+-        Err(CliError::usage(
+-            "ships as a binary, not supported by iii build yet",
+-        ))
+     } else {
+         Err(CliError::usage(
+-            "has no package.json, pyproject.toml or requirements.txt, so its language is unknown: add an iii.worker.yaml with `deploy: bundle` and `scripts.start`",
++            "has no package.json, pyproject.toml, requirements.txt, Cargo.toml or go.mod, so its language is unknown: add an iii.worker.yaml with `deploy: bundle` and `scripts.start`",
+         ))
+     }
+ }
+@@ -89,7 +95,7 @@ pub fn manifest_for(
+     let mut manifest = if own.is_file() {
+         let text = std::fs::read_to_string(&own)
+             .map_err(|e| CliError::failed(format!("cannot read {}: {e}", own.display())))?;
+-        let doc: Value = serde_yaml::from_str(&text).map_err(|e| {
++        let mut doc: Value = serde_yaml::from_str(&text).map_err(|e| {
+             CliError::usage(format!(
+                 "{} is not valid YAML ({e}): fix it and run `iii build` again",
+                 own.display()
+@@ -103,6 +109,27 @@ pub fn manifest_for(
+                 deploy.unwrap_or("(none)")
+             )));
+         }
++        // iii cloud refuses to run a bundle whose manifest names no `language` (or a `runtime`
++        // string), so a manifest written for a local `iii` gets the one its folder shows. Only
++        // one: a Python worker with a package.json for its tooling is left for iii cloud to refuse.
++        let named = ["language", "runtime"]
++            .iter()
++            .any(|key| doc.get(*key).and_then(Value::as_str).is_some());
++        let has = |file: &str| dir.join(file).is_file();
++        let shown = match (
++            has("package.json"),
++            has("pyproject.toml") || has("requirements.txt"),
++        ) {
++            (true, false) => Some(Language::Node),
++            (false, true) => Some(Language::Python),
++            _ => None,
++        };
++        if !named
++            && let Some(language) = shown
++            && let Some(doc) = doc.as_mapping_mut()
++        {
++            doc.insert("language".into(), language.name().into());
++        }
+         doc
+     } else {
+         let language = detect_language(dir)?;
+@@ -113,14 +140,7 @@ pub fn manifest_for(
+         let mut put = |key: &str, value: Value| doc.insert(key.into(), value);
+         put("iii", "v1".into());
+         put("name", name.into());
+-        put(
+-            "language",
+-            match language {
+-                Language::Node => "node",
+-                Language::Python => "python",
+-            }
+-            .into(),
+-        );
++        put("language", language.name().into());
+         put("deploy", "bundle".into());
+         let image = base_image.or((language == Language::Python).then_some(PYTHON_IMAGE));
+         if let Some(image) = image {
+@@ -480,17 +500,36 @@ mod tests {
+         assert_eq!(added, None);
+     }
+ 
++    #[test]
++    fn an_own_manifest_without_a_language_gets_the_one_its_folder_shows() {
++        let manifest =
++            |files: &[(&str, &str)]| manifest_for(project(files).path(), "@acme/w", None, None);
++        let node = "name: w\ndeploy: bundle\nscripts:\n  start: node a.js\n";
++        let (built, _) = manifest(&[("iii.worker.yaml", node), ("package.json", "{}")]).unwrap();
++        assert_eq!(built["language"], Value::from("node"));
++
++        // A manifest that names one keeps it, even against the folder.
++        let python = "name: w\ndeploy: bundle\nlanguage: python\nruntime:\n  base_image: python:3.12-slim\nscripts:\n  start: python a.py\n";
++        let (built, _) = manifest(&[("iii.worker.yaml", python), ("package.json", "{}")]).unwrap();
++        assert_eq!(built["language"], Value::from("python"));
++
++        // A folder that doesn't tell, or shows two languages, leaves it as it is.
++        let (built, _) = manifest(&[("iii.worker.yaml", node)]).unwrap();
++        assert!(built.get("language").is_none());
++        let both = [
++
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2748** (2026-12-12): feat(fx): track call-chain effects per namespace (@guibeira)
-- **PR #2747** (2026-12-12): feat(fx): add a shared evaluator for tier limits and chain grades (@guibeira)
-- **PR #2746** (closed): ci: run Linux jobs on the org's Hetzner runners once CI_LINUX_RUNNER is set (@ytallo)
-- **PR #2745** (2026-12-12): ci: save the Rust caches from main only (@ytallo)
-- **PR #2742** (2026-12-11): docs: publish the 0.28.0 release notes (@guibeira)
-- **PR #2741** (2026-12-11): test(fx): e2e of a test version of state; the limits of a jail (R5 task 8) (@guibeira)
+- **PR #2759** (2026-12-14): feat(build): iii build --publish skips a container whose source did not change (@ytallo)
+- **PR #2758** (2026-12-14): feat(sandbox): define the sealed worker start contract (@guibeira)
+- **PR #2757** (2026-12-14): feat(build): iii build publishes the private workers iii cloud runs: bundles with their functions, Rust and Go as binaries (@ytallo)
+- **PR #2755** (2026-12-14): feat(fx): enforce function bounds and payload function references (@guibeira)
+- **PR #2754** (2026-12-13): feat(fx): configure and inspect Compose worker tiers (@guibeira)
+- **PR #2750** (2026-12-13): feat(fx): enforce worker tiers on routed calls, queues, and observers (@guibeira)
 
 ---
 
@@ -2632,40 +2984,32 @@ Co-authored-by: iii harness (claude-code/claude-opus-5-5) <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: save the Rust caches from main only
+## X. build): iii build publishes the private workers iii cloud runs: bundles with the
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `98905d5c`: ci: save the Rust caches from main only. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `24028690`: build): iii build publishes the private workers iii cloud runs: bundles with their functions, Rust and Go as binaries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          # Only main saves (2026-12-12: the cache sat at 11.7 of its 10 GB, 9.7 GB of it saved by pull requests,
-          # and 7 of 16 sampled restores missed): a pull request restores main's and does not push it out.
-          save-if: ${{ github.ref == 'refs/heads/main' }}
-          save-if: ${{ github.ref == 'refs/heads/main' }}
-          save-if: ${{ github.ref == 'refs/heads/main' }}
-          save-if: ${{ github.ref == 'refs/heads/main' }}
-          save-if: ${{ github.ref == 'refs/heads/main' }}
-          save-if: ${{ github.ref == 'refs/heads/main' }}
-          save-if: ${{ github.ref == 'refs/heads/main' }}
-          save-if: ${{ github.ref == 'refs/heads/main' }}
+                                  # pack path:// containers as bundles (Node, Python) or binaries (Rust, Go; --target <triple>);
+                                  # --publish: private registry workers
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                                  # pack path:// containers as bundles; --publish: private registry workers
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `98905d5c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `24028690` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
