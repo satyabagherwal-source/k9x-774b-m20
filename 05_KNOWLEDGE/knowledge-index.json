@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T23:10:18.287Z",
+  "last_updated": "2026-12-14T23:21:55.801Z",
   "total_verified_learnings": 9320,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -235375,9 +235375,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7bf30226723e3954b426a44222aa073eb5e1b23837bb2c120f9b31e99ea49b9",
+      "content_hash": "48a5d172ba181416621956dcd591d516c514cb686bfc4ce1138c499bb6d6a7b5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T21:50:35.625Z"
+      "persisted_at": "2026-12-14T23:21:55.534Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -235387,9 +235387,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "cffc9ad77bdccbd8d7bee48da2ceee38973626ff77c37190c0fbe6f5e042d48d",
+      "content_hash": "3ec9eb390ea75f721078714030601220c7cc7b12f749f6d8c2800cab1bb54f1c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T21:50:35.900Z"
+      "persisted_at": "2026-12-14T23:21:55.801Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -247644,9 +247644,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "490db940f1cbb7cbecbb3159298ffb62e1c47498595f161790bb952b8a09036f",
+      "content_hash": "2bfa817c1b886cff32b3487a652e515ac40a6b043e24bcef1ccada6f2c39b588",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T22:03:34.387Z"
+      "persisted_at": "2026-12-14T23:21:54.221Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -455500,13 +455500,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3SQO-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-D92A-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "7630665291bdfccfeb65b074e8b2d8ec2a752ff56eacf90e0f0fa5a4ad1a6d66",
+      "content_hash": "bf54a27e7b851431a602ab03cbc68b9a0f59fd4adca1a034c64c219196adc10d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T21:50:35.331Z"
+      "persisted_at": "2026-12-14T23:21:55.234Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -484672,13 +484672,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-NXPT-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-D6LJ-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e40d02b1e2bc06752ec9de86e548b6cff702b8ca4b610b9ccbe6c06268a453f1",
+      "content_hash": "bb80b8c66c33597abf7732079479706b6be59b8a8fb1b105c1fb7bbcf800bb95",
       "domain_letter": "M",
-      "persisted_at": "2026-12-14T21:38:15.281Z"
+      "persisted_at": "2026-12-14T23:21:52.039Z"
     },
     "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant": {
       "item_id": "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant",
