@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T21:50:37.311Z",
+  "last_updated": "2026-12-14T22:03:34.387Z",
   "total_verified_learnings": 9318,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35673,
+  "total_items": 35679,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -229387,8 +229387,8 @@
       "slug": "doobidoo-mcp-memory-service",
       "platform": "github",
       "source_url": "https://github.com/doobidoo/mcp-memory-service",
-      "source_version": "821155aa",
-      "content_hash": "db36fb44faabae37c442631642faeb61b67a132401190f87b0ddb0bf1446827d",
+      "source_version": "248f5d7b",
+      "content_hash": "11c0b364e09f5b7d5ebc243df7d9e4cb23eb7dada47fe95a7fbf9844b1f4fcf0",
       "dossier_path": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "promoted_rules": [
@@ -229541,6 +229541,11 @@
           "number": 13878,
           "title": "reopen SQLite databases initialized with hash fallback after restart",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14052,
+          "title": "guard SQLite hash fallback across concurrent writers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229548,7 +229553,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T17:55:23.023Z",
+      "verified_at": "2026-12-14T22:03:23.255Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229590,10 +229595,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "821155aa",
-      "content_hash": "deaf052d4a74bab81a8e1c3bdcd4d6ed77cb46bf2e92b85b789bd31e9b185805",
+      "source_version": "248f5d7b",
+      "content_hash": "c06c0283934012b870db99376064e8d443ab5e720df4d6ef727a12dbd357e3e3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T17:55:24.310Z"
+      "persisted_at": "2026-12-14T22:03:24.605Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service",
@@ -229602,10 +229607,10 @@
       "relative_path": "12_DECISIONS/ADR-doobidoo-mcp-memory-service-adr-subsystem-boundary-modular-decoupling-in-doobido.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "821155aa",
-      "content_hash": "4dfab4364d1c897dac7797e14aa78bbf0ce38936b90c67fe1a27720ff4928b7d",
+      "source_version": "248f5d7b",
+      "content_hash": "0ce23d5f64b2ce54269d5a00c75e046d810ef57a39bcdfdcc9438c46155ef859",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T17:55:24.668Z"
+      "persisted_at": "2026-12-14T22:03:24.994Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service",
@@ -229614,10 +229619,10 @@
       "relative_path": "08_VERIFICATION/doobidoo-mcp-memory-service-verification-protocol-empirical-defect-shield-for-do.md",
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "821155aa",
-      "content_hash": "02d677d8f9630c258acc002939fd87d32da24f87c2e71fd8bf54a9311e8b7a39",
+      "source_version": "248f5d7b",
+      "content_hash": "66581c56d89e64e5e5f9f01f1a7809cf32876e2207451fd8a51e048bb0fe2cf8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T17:55:24.985Z"
+      "persisted_at": "2026-12-14T22:03:25.272Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin",
@@ -247609,9 +247614,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "e4d30e11844341f3b389141f96013a626af8d26542e25207d9a67de9c6491258",
+      "content_hash": "490db940f1cbb7cbecbb3159298ffb62e1c47498595f161790bb952b8a09036f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T20:52:11.974Z"
+      "persisted_at": "2026-12-14T22:03:34.387Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -253164,8 +253169,8 @@
       "slug": "falkordb-falkordb",
       "platform": "github",
       "source_url": "https://github.com/FalkorDB/FalkorDB",
-      "source_version": "7eef1589",
-      "content_hash": "58dd5ae7ea729e5f79b56c0618ab41014335fc52b9a2cc571c6849f33b48c1bd",
+      "source_version": "da8654d2",
+      "content_hash": "e538552d917d15f9ef6f320152131321fe45a68cf8a38bbf1f5b368377b1d1b5",
       "dossier_path": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "promoted_rules": [
@@ -253258,6 +253263,11 @@
           "number": 13854,
           "title": "Binary Mutation Isolation Rule for Foreign Toolchains",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14051,
+          "title": "GRAPH.RESTORE carries C's stream layout, so GRAPH.COPY replicates acro",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253265,7 +253275,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T11:03:34.847Z",
+      "verified_at": "2026-12-14T22:03:16.538Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253307,10 +253317,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "repository": "FalkorDB/FalkorDB",
-      "source_version": "fb66dab9",
-      "content_hash": "5b3b93fb481949e74cf5ee96177679e057f32ac121b5608a71103fbc63b8c1d6",
+      "source_version": "da8654d2",
+      "content_hash": "83382359b67be820ff143a8247a13355c02e1870cc0a93a1840ff3383c5feba9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T04:16:11.009Z"
+      "persisted_at": "2026-12-14T22:03:17.908Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb",
@@ -253319,10 +253329,10 @@
       "relative_path": "08_VERIFICATION/falkordb-falkordb-verification-protocol-empirical-defect-shield-for-falkordb-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for FalkorDB/FalkorDB",
       "repository": "FalkorDB/FalkorDB",
-      "source_version": "7eef1589",
-      "content_hash": "b0426867f0e7968bbbe94d331addfa81486aaf340ce5b0f875b22644e32bfc8c",
+      "source_version": "da8654d2",
+      "content_hash": "6896e3e85ea6ce3cae0e2d472d502f785e5b681a03d2348a627a56689333bf41",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T11:03:37.093Z"
+      "persisted_at": "2026-12-14T22:03:18.232Z"
     },
     "learn-github-tencent-tds-kuiklyui": {
       "learning_id": "learn-github-tencent-tds-kuiklyui",
@@ -253458,9 +253468,9 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "repository": "falkordb-falkordb-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d0515b2840cdcbc60b7494c5d0b8dc5012d1c08f463904af0ded8910f19cfbb",
+      "content_hash": "4dac95976a85f67d0d6d65d8e60e5bff71cd54dcf033dfe4b4f726fef45bf597",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T04:16:21.135Z"
+      "persisted_at": "2026-12-14T22:03:29.266Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb-learnings",
@@ -253470,9 +253480,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for falkordb-falkordb-learnings",
       "repository": "falkordb-falkordb-learnings",
       "source_version": "HEAD",
-      "content_hash": "86ab3e56e2d52401f26b07e5811d9814f5c7f95b9c47eda6593ef80f8b425a80",
+      "content_hash": "96c418817a7ff618a7e073b52b3cb2808ca23f5aeea1e6c9c42869211e5c14f8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T11:07:06.180Z"
+      "persisted_at": "2026-12-14T22:03:29.597Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-invari",
@@ -263432,9 +263442,9 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "fee2204b9de273f51fc6270b7f0ff3ef310aea20aaf1fdbb5c9bbac34bb9402f",
+      "content_hash": "74d284e885207c78ad3ac700cbb500ef76a0ff3ec08712ad38a32d3d0d147e96",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T17:55:30.180Z"
+      "persisted_at": "2026-12-14T22:03:31.174Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin",
@@ -263444,9 +263454,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "880a88842016e6eaa31b818f664f0907af9046699e33c6bdcff494c9d37fdfeb",
+      "content_hash": "fcaaf4d94c6fb7dd73e134dbc5e361b6a821f3887cf2e738f049a9d6a863eed0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T17:55:30.559Z"
+      "persisted_at": "2026-12-14T22:03:31.525Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le",
@@ -263456,9 +263466,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b64c92f4a60a51db9fd3b44db681ad16b3202f286b8bd1b67b8d795e3a67877",
+      "content_hash": "2596f595e57a6f00b7833f81baaeba62f2fe4238c7e264e13ae86be2a854bbaf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T17:55:30.875Z"
+      "persisted_at": "2026-12-14T22:03:31.809Z"
     },
     "learn-github-lottie-react-native-lottie-react-native": {
       "learning_id": "learn-github-lottie-react-native-lottie-react-native",
@@ -498855,6 +498865,82 @@
       "content_hash": "400db75c9c5b5af28baf17a3cd9e9dd2906910fe61180887d62738e51a301fa5",
       "domain_letter": "B",
       "persisted_at": "2026-12-14T21:50:33.806Z"
+    },
+    "rule-14051": {
+      "learning_id": "rule-14051",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14051,
+      "title": "GRAPH.RESTORE carries C's stream layout, so GRAPH.COPY replicates acro",
+      "source_url": "https://github.com/FalkorDB/FalkorDB",
+      "source_version": "da8654d2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T22:03:16.539Z"
+    },
+    "candidate_directive-graph-restore-carries-c-s-stream-layout-so-graph-copy-replicates-acro": {
+      "item_id": "candidate_directive-graph-restore-carries-c-s-stream-layout-so-graph-copy-replicates-acro",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K4UN-graph-restore-carries-c-s-stream-layout-so-graph-copy-replicates-acro.md",
+      "title": "GRAPH.RESTORE carries C's stream layout, so GRAPH.COPY replicates acro",
+      "repository": "FalkorDB/FalkorDB",
+      "source_version": "da8654d2",
+      "content_hash": "ad580dc6dafe78e06678bc18e468140cdfdcfce7749023641c86b11943209f26",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-14T22:03:17.520Z"
+    },
+    "rule-14052": {
+      "learning_id": "rule-14052",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14052,
+      "title": "guard SQLite hash fallback across concurrent writers",
+      "source_url": "https://github.com/doobidoo/mcp-memory-service",
+      "source_version": "248f5d7b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T22:03:23.255Z"
+    },
+    "candidate_directive-guard-sqlite-hash-fallback-across-concurrent-writers": {
+      "item_id": "candidate_directive-guard-sqlite-hash-fallback-across-concurrent-writers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K9ZT-guard-sqlite-hash-fallback-across-concurrent-writers.md",
+      "title": "guard SQLite hash fallback across concurrent writers",
+      "repository": "doobidoo/mcp-memory-service",
+      "source_version": "248f5d7b",
+      "content_hash": "d82e109be47f12fbbf09db641f9e5b64afc50b93a9fbd633ee85a46220227ce9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T22:03:24.187Z"
+    },
+    "candidate_directive-restore-graph-restore-carries-c-s-stream-layout-so-graph-copy-replicates-acro": {
+      "item_id": "candidate_directive-restore-graph-restore-carries-c-s-stream-layout-so-graph-copy-replicates-acro",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KDMZ-restore-graph-restore-carries-c-s-stream-layout-so-graph-copy-replicates-acro.md",
+      "title": "restore): GRAPH.RESTORE carries C's stream layout, so GRAPH.COPY replicates acro",
+      "repository": "falkordb-falkordb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a7ccdb77f4c44221ad958f911f7181077b205aeafddeb918e9e23df23bb02862",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-14T22:03:28.908Z"
+    },
+    "candidate_directive-storage-guard-sqlite-hash-fallback-across-concurrent-writers": {
+      "item_id": "candidate_directive-storage-guard-sqlite-hash-fallback-across-concurrent-writers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KF3D-storage-guard-sqlite-hash-fallback-across-concurrent-writers.md",
+      "title": "storage): guard SQLite hash fallback across concurrent writers",
+      "repository": "doobidoo-mcp-memory-service-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f0f9597e80ee6ad1a7a461cbc9e3e43a4af938d82b7f348508d2f5625b5c2246",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T22:03:30.801Z"
     }
   },
   "ai-builder-brain": {

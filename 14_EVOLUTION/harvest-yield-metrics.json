@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T21:50:28.926Z",
-  "total_cycles_completed": 17882,
-  "total_learnings_persisted": 17882,
-  "total_rules_promoted": 15210,
+  "last_updated": "2026-12-14T22:03:23.773Z",
+  "total_cycles_completed": 17884,
+  "total_learnings_persisted": 17884,
+  "total_rules_promoted": 15212,
   "history": [
-    {
-      "timestamp": "2026-12-14T01:10:54.025Z",
-      "repository": "callstack/agent-device",
-      "learningId": "learn-github-callstack-agent-device",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T01:10:56.178Z",
-      "repository": "DNSControl/dnscontrol",
-      "learningId": "learn-github-dnscontrol-dnscontrol",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T01:24:32.578Z",
       "repository": "BAAI/bge-reranker-v2-m3",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-14T21:50:28.926Z",
       "repository": "cilium/cilium",
       "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T22:03:17.094Z",
+      "repository": "FalkorDB/FalkorDB",
+      "learningId": "learn-github-falkordb-falkordb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T22:03:23.773Z",
+      "repository": "doobidoo/mcp-memory-service",
+      "learningId": "learn-github-doobidoo-mcp-memory-service",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

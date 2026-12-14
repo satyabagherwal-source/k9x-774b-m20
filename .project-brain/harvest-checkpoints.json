@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T21:50:28.929Z",
+  "last_updated": "2026-12-14T22:03:23.777Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4476,14 +4476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-falkordb-falkordb",
-      "content_hash": "58dd5ae7ea729e5f79b56c0618ab41014335fc52b9a2cc571c6849f33b48c1bd",
-      "verified_at": "2026-12-13T11:03:35.230Z",
+      "content_hash": "e538552d917d15f9ef6f320152131321fe45a68cf8a38bbf1f5b368377b1d1b5",
+      "verified_at": "2026-12-14T22:03:17.097Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T11:03:35.230Z"
+      "last_updated": "2026-12-14T22:03:17.097Z"
     },
     "feathersjs/feathers": {
       "repository": "feathersjs/feathers",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "db36fb44faabae37c442631642faeb61b67a132401190f87b0ddb0bf1446827d",
-      "verified_at": "2026-12-13T17:55:23.464Z",
+      "content_hash": "11c0b364e09f5b7d5ebc243df7d9e4cb23eb7dada47fe95a7fbf9844b1f4fcf0",
+      "verified_at": "2026-12-14T22:03:23.777Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T17:55:23.464Z"
+      "last_updated": "2026-12-14T22:03:23.777Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",

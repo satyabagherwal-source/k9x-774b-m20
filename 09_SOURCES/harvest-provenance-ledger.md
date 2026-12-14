@@ -19016,3 +19016,5 @@ Every entry in this ledger must capture:
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `e8c0ddeb` | Multi-dimensional audit evidence | 2026-12-14T21:25:47.308Z |
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `a32ce322` | Multi-dimensional audit evidence | 2026-12-14T21:38:05.842Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `13aba7f8` | Multi-dimensional audit evidence | 2026-12-14T21:50:28.920Z |
+| `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `da8654d2` | Multi-dimensional audit evidence | 2026-12-14T22:03:17.086Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `248f5d7b` | Multi-dimensional audit evidence | 2026-12-14T22:03:23.766Z |

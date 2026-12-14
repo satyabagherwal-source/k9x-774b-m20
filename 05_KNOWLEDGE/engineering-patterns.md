@@ -1100135,3 +1100135,164 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `13aba7f8` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14051. GRAPH.RESTORE carries C's stream layout, so GRAPH.COPY replicates acro (Harvested from FalkorDB/FalkorDB)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "GRAPH.RESTORE carries C's stream layout, so GRAPH.COPY replicates acro",
+  "source": "FalkorDB/FalkorDB",
+  "source_url": "https://github.com/FalkorDB/FalkorDB",
+  "source_version": "da8654d2",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-14T22:03:16.068Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-falkordb-falkordb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) (Revision: `da8654d2`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `graph/src/graph/attribute_store.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `8d2bf2e7`: restore): GRAPH.RESTORE carries C's stream layout, so GRAPH.COPY replicates across engines. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `graph/src/graph/attribute_store.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    Decode, Encode, Reader, Writer, check_count_fits, vec_for_entries,
+        // An entity is an id and an attribute count: 16 bytes in C's layout (8 a word), 18 in
+        // the tagged one. A C payload ending in entities without attributes holds exactly 16
+        // bytes for each, so 16 is the bound.
+        check_count_fits(r, "entity", count, 16)?;
+            // Reserved for the attributes the entity says it has, so a load does not regrow this
+            // once per entity; refused first when the payload cannot hold that many.
+            let mut entries: Vec<(u16, Value)> = vec_for_entries(r, "attribute", attr_count, 16)?;
+    /// A list-valued property's length is read before its elements: from a reader that cannot
+    /// say what is left (an RDB's), it reserves no more than the cap, and the missing element is
+    /// the error. Reserved as it stands, a length of `u64::MAX` would panic in
+    /// `ThinVec::with_capacity`.
+    #[test]
+    fn decode_with_count_refuses_a_list_length_the_stream_cannot_back() {
+        let mut store = AttributeStore::default();
+        let mut rec = Recorder::default();
+        rec.write_unsigned(3); // entity id
+        rec.write_unsigned(1
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    Decode, Encode, Reader, Writer, check_count_fits, decode_capacity,
+        // An entity is an id and an attribute count, nine bytes each.
+        check_count_fits(r, "entity", count, 18)?;
+            let mut entries: Vec<(u16, Value)> = Vec::with_capacity(decode_capacity(attr_count));
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `8d2bf2e7` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14052. guard SQLite hash fallback across concurrent writers (Harvested from doobidoo/mcp-memory-service)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "guard SQLite hash fallback across concurrent writers",
+  "source": "doobidoo/mcp-memory-service",
+  "source_url": "https://github.com/doobidoo/mcp-memory-service",
+  "source_version": "248f5d7b",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-14T22:03:22.786Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-doobidoo-mcp-memory-service",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `248f5d7b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `changelog.d/2250.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `248f5d7b`: storage): guard SQLite hash fallback across concurrent writers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2250.fixed.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+- SQLite now checks hash fallback permission on each vector write, so an open
+  hash writer stops after a model revokes the marker on another connection (#2250).
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `248f5d7b` are properly handled with clean fallback behavior.

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T21:50:37.044Z",
+  "last_updated": "2026-12-14T22:03:34.387Z",
   "total_records": 4092,
   "domains": {
     "A": {
@@ -15042,8 +15042,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "deaf052d4a74bab81a8e1c3bdcd4d6ed77cb46bf2e92b85b789bd31e9b185805",
-      "created_at": "2026-12-13T17:55:24.310Z"
+      "content_hash": "c06c0283934012b870db99376064e8d443ab5e720df4d6ef727a12dbd357e3e3",
+      "created_at": "2026-12-14T22:03:24.605Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -19742,8 +19742,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "e4d30e11844341f3b389141f96013a626af8d26542e25207d9a67de9c6491258",
-      "created_at": "2026-12-14T20:52:11.974Z"
+      "content_hash": "490db940f1cbb7cbecbb3159298ffb62e1c47498595f161790bb952b8a09036f",
+      "created_at": "2026-12-14T22:03:34.387Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -20916,8 +20916,8 @@
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "repository": "FalkorDB/FalkorDB",
-      "content_hash": "5b3b93fb481949e74cf5ee96177679e057f32ac121b5608a71103fbc63b8c1d6",
-      "created_at": "2026-12-11T04:16:11.009Z"
+      "content_hash": "83382359b67be820ff143a8247a13355c02e1870cc0a93a1840ff3383c5feba9",
+      "created_at": "2026-12-14T22:03:17.908Z"
     },
     "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants",
@@ -20934,8 +20934,8 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-learnings-technical-construction-intelligence-falkordb-falkord.md",
       "repository": "falkordb-falkordb-learnings",
-      "content_hash": "2d0515b2840cdcbc60b7494c5d0b8dc5012d1c08f463904af0ded8910f19cfbb",
-      "created_at": "2026-12-11T04:16:21.135Z"
+      "content_hash": "4dac95976a85f67d0d6d65d8e60e5bff71cd54dcf033dfe4b4f726fef45bf597",
+      "created_at": "2026-12-14T22:03:29.266Z"
     },
     "DOM-D-04368044": {
       "record_id": "DOM-D-04368044",
@@ -23758,8 +23758,8 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-learnings-technical-construction-intelligence-doobid.md",
       "repository": "doobidoo-mcp-memory-service-learnings",
-      "content_hash": "fee2204b9de273f51fc6270b7f0ff3ef310aea20aaf1fdbb5c9bbac34bb9402f",
-      "created_at": "2026-12-13T17:55:30.180Z"
+      "content_hash": "74d284e885207c78ad3ac700cbb500ef76a0ff3ec08712ad38a32d3d0d147e96",
+      "created_at": "2026-12-14T22:03:31.174Z"
     },
     "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core",

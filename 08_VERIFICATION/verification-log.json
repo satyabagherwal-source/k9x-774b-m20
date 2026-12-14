@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-VIN7",
-    "timestamp": "2026-12-12T14:40:54.307Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "45eefb9417f783d4b984d04a81a2c0cc5f8c604df20bd131ce47d159104651ed",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-93R1",
-    "timestamp": "2026-12-12T14:51:28.189Z",
-    "repository": "speridlabs/iris-3b",
-    "learningId": "learn-huggingface-speridlabs-iris-3b",
-    "contentHash": "64120586d04c41abf2e2d904937b99ff04bd07caed0e49f4acb8b5094768ab39",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-96SM",
     "timestamp": "2026-12-12T14:51:32.134Z",
     "repository": "biomejs/biome",
@@ -7490,6 +7460,36 @@
     "repository": "cilium/cilium",
     "learningId": "learn-github-cilium-cilium",
     "contentHash": "5f9bc98d989b9d732b38dfbb98a2e929d602ab7216288a863c8235a80a860cd5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-K4IG",
+    "timestamp": "2026-12-14T22:03:17.080Z",
+    "repository": "FalkorDB/FalkorDB",
+    "learningId": "learn-github-falkordb-falkordb",
+    "contentHash": "e538552d917d15f9ef6f320152131321fe45a68cf8a38bbf1f5b368377b1d1b5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-K9O0",
+    "timestamp": "2026-12-14T22:03:23.760Z",
+    "repository": "doobidoo/mcp-memory-service",
+    "learningId": "learn-github-doobidoo-mcp-memory-service",
+    "contentHash": "11c0b364e09f5b7d5ebc243df7d9e4cb23eb7dada47fe95a7fbf9844b1f4fcf0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -2893,10 +2893,10 @@
     "repository": "FalkorDB/FalkorDB",
     "platform": "github",
     "sourceUrl": "https://github.com/FalkorDB/FalkorDB",
-    "sourceVersion": "7eef1589",
+    "sourceVersion": "da8654d2",
     "license": "NOASSERTION",
-    "contentHash": "58dd5ae7ea729e5f79b56c0618ab41014335fc52b9a2cc571c6849f33b48c1bd",
-    "lastHarvestedAt": "2026-12-13T11:03:35.220Z",
+    "contentHash": "e538552d917d15f9ef6f320152131321fe45a68cf8a38bbf1f5b368377b1d1b5",
+    "lastHarvestedAt": "2026-12-14T22:03:17.086Z",
     "learningId": "learn-github-falkordb-falkordb"
   },
   "feathersjs-feathers": {
@@ -3293,10 +3293,10 @@
     "repository": "doobidoo/mcp-memory-service",
     "platform": "github",
     "sourceUrl": "https://github.com/doobidoo/mcp-memory-service",
-    "sourceVersion": "821155aa",
+    "sourceVersion": "248f5d7b",
     "license": "Apache-2.0",
-    "contentHash": "db36fb44faabae37c442631642faeb61b67a132401190f87b0ddb0bf1446827d",
-    "lastHarvestedAt": "2026-12-13T17:55:23.452Z",
+    "contentHash": "11c0b364e09f5b7d5ebc243df7d9e4cb23eb7dada47fe95a7fbf9844b1f4fcf0",
+    "lastHarvestedAt": "2026-12-14T22:03:23.766Z",
     "learningId": "learn-github-doobidoo-mcp-memory-service"
   },
   "21st-dev-magic-mcp": {
