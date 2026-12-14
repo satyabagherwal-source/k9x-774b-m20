@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T13:42:20.614Z",
+  "last_updated": "2026-12-14T14:06:27.520Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2391,14 +2391,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-black-forest-labs-flux-3-image-klein",
-      "content_hash": "7190e8c083f8193c2ccb2659fcdca71b4a16db6c2362bd05259d7aafff10ff14",
-      "verified_at": "2026-12-12T17:20:14.454Z",
+      "content_hash": "00235c875b876db4e20d4541028a2994c06b5474115e87039e7f7c8ca6d7d81d",
+      "verified_at": "2026-12-14T14:06:17.189Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T17:20:14.454Z"
+      "last_updated": "2026-12-14T14:06:17.189Z"
     },
     "pyannote/speaker-diarization-community-1": {
       "repository": "pyannote/speaker-diarization-community-1",
@@ -3891,14 +3891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authzed-spicedb",
-      "content_hash": "2b6f277e4ee1971db51e98c596a6a40ca67c1a2d475437d17e3128d10300d7e0",
-      "verified_at": "2026-12-11T08:58:13.107Z",
+      "content_hash": "e0c2ea7248768dd8654872325d661bd4bb4dfa56a672953fb398583a342ab998",
+      "verified_at": "2026-12-14T14:06:27.519Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T08:58:13.107Z"
+      "last_updated": "2026-12-14T14:06:27.519Z"
     },
     "hashicorp/boundary": {
       "repository": "hashicorp/boundary",
@@ -17511,14 +17511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vercel-labs-agent-desktop",
-      "content_hash": "f9df5ad15324a27a46a3025624d870d62cf60548887e7db70e58e3176cb6d28a",
-      "verified_at": "2026-12-12T17:57:35.480Z",
+      "content_hash": "fa20016cb5615fc3a969be4690249de94aea588f50b273bb1be6e5c41a41d68c",
+      "verified_at": "2026-12-14T14:06:19.908Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T17:57:35.480Z"
+      "last_updated": "2026-12-14T14:06:19.908Z"
     },
     "Efficient-Large-Model/Open-H3-Regenerate-2K": {
       "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",

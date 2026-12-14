@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-J8ZD",
-    "timestamp": "2026-12-12T08:27:26.905Z",
-    "repository": "Bingsu/adetailer",
-    "learningId": "learn-huggingface-bingsu-adetailer",
-    "contentHash": "fce1071965b45e6d5426aed30adbffba01a730b7162ce130f5a489c7aa252187",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-JLBY",
-    "timestamp": "2026-12-12T08:27:42.910Z",
-    "repository": "linkerd/linkerd2",
-    "learningId": "learn-github-linkerd-linkerd2",
-    "contentHash": "921ce09d0c6cfb9ebc2ef8e6b715733257eb2e755dbc1af5a7735e47365b0538",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-6I78",
-    "timestamp": "2026-12-12T08:45:31.940Z",
-    "repository": "onejs/one",
-    "learningId": "learn-github-onejs-one",
-    "contentHash": "d206eea79578e50a108e95ce6ccf25eebbb3377bfecf3ecbdd577a78bc1fc1a4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-86PK",
     "timestamp": "2026-12-12T08:46:50.360Z",
     "repository": "lilylilith/QI_2.1_AnyAngle",
@@ -7490,6 +7445,51 @@
     "repository": "t8y2/dbx",
     "learningId": "learn-github-t8y2-dbx",
     "contentHash": "80eafe0617ebe8fe59b144db6fb82e2f0690317bb4e9f1960baeb2d99ff8e406",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-IP92",
+    "timestamp": "2026-12-14T14:06:17.174Z",
+    "repository": "black-forest-labs/flux-3-image-klein",
+    "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein",
+    "contentHash": "00235c875b876db4e20d4541028a2994c06b5474115e87039e7f7c8ca6d7d81d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-IRCK",
+    "timestamp": "2026-12-14T14:06:19.892Z",
+    "repository": "vercel-labs/agent-desktop",
+    "learningId": "learn-github-vercel-labs-agent-desktop",
+    "contentHash": "fa20016cb5615fc3a969be4690249de94aea588f50b273bb1be6e5c41a41d68c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-IX80",
+    "timestamp": "2026-12-14T14:06:27.504Z",
+    "repository": "authzed/spicedb",
+    "learningId": "learn-github-authzed-spicedb",
+    "contentHash": "e0c2ea7248768dd8654872325d661bd4bb4dfa56a672953fb398583a342ab998",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

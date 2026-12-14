@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T13:42:29.547Z",
+  "last_updated": "2026-12-14T14:06:34.907Z",
   "total_records": 4078,
   "domains": {
     "A": {
@@ -13268,8 +13268,8 @@
       "title": "Research & Knowledge Intelligence: vercel-labs/agent-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-vercel-labs-agent-desktop-research-knowledge-intelligence-vercel-labs-agent-desk.md",
       "repository": "vercel-labs/agent-desktop",
-      "content_hash": "24be304cf691f88df6c2f17e202429e18f132b8ca9df7c48da75b9bf3e96f85b",
-      "created_at": "2026-12-01T01:13:49.371Z"
+      "content_hash": "616e7aca363a76c08fb5d67e75e9ab57c8820fdbb69420972586545be2596894",
+      "created_at": "2026-12-14T14:06:20.554Z"
     },
     "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-core-invariants",
@@ -13286,8 +13286,8 @@
       "title": "Research & Knowledge Intelligence: vercel-labs-agent-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-vercel-labs-agent-desktop-learnings-research-knowledge-intelligence-vercel-labs-.md",
       "repository": "vercel-labs-agent-desktop-learnings",
-      "content_hash": "f1e040de85ff6b5214aa536e89d0fb3d3e00b4a9a40091cc4bfff9d1faf470f9",
-      "created_at": "2026-12-01T01:14:08.344Z"
+      "content_hash": "2c7e9594a34033ff29115f80f9c233dc965096ec364c57c1636526995ca3d0aa",
+      "created_at": "2026-12-14T14:06:32.168Z"
     },
     "DOM-D-9A51060D": {
       "record_id": "DOM-D-9A51060D",
@@ -21250,8 +21250,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flux-3-image-klein Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-research-knowledge-intelligence-black-fo.md",
       "repository": "black-forest-labs/flux-3-image-klein",
-      "content_hash": "f9f1a076ae0b92aaf51f7b0ce15d4a61a839592363e2f82710d5bd7eb6bd65d2",
-      "created_at": "2026-12-12T17:20:14.773Z"
+      "content_hash": "b232bb34d4ce273dcac308a69d8fff1ffe7fc8b212fd0928e2571691a3a85dbc",
+      "created_at": "2026-12-14T14:06:17.535Z"
     },
     "domain_intelligence-architecture-intelligence-tw93-mole-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tw93-mole-core-invariants",
@@ -21319,8 +21319,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux-3-image-klein-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-black-forest-labs-flux-3-image-klein-learnings",
-      "content_hash": "1cbcdaa467e1eac7fca7378bf0a261a3b47165520542f4edb3f72160effcdb34",
-      "created_at": "2026-12-12T17:20:37.673Z"
+      "content_hash": "6ac550bc18a2d15bcecb4259205a77e60332ae0c7dcde5501460a5ec488eca1b",
+      "created_at": "2026-12-14T14:06:33.102Z"
     },
     "domain_intelligence-architecture-intelligence-tw93-mole-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tw93-mole-learnings-core-invariants",
@@ -38390,8 +38390,8 @@
       "title": "Content & Information Intelligence: authzed/spicedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authzed-spicedb-content-information-intelligence-authzed-spicedb-core-invariants.md",
       "repository": "authzed/spicedb",
-      "content_hash": "dbd4f4568b3432d65f8147f1798e031023668baa4ffba06dbe43c79327884503",
-      "created_at": "2026-12-04T00:44:10.387Z"
+      "content_hash": "f412e0602efed80706d54187de8d3f207a4941f2b81009bbd2487707a447e9e1",
+      "created_at": "2026-12-14T14:06:28.161Z"
     },
     "DOM-I-9FB3B7EB": {
       "record_id": "DOM-I-9FB3B7EB",
@@ -38441,8 +38441,8 @@
       "title": "Content & Information Intelligence: authzed-spicedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authzed-spicedb-learnings-content-information-intelligence-authzed-spicedb-learn.md",
       "repository": "authzed-spicedb-learnings",
-      "content_hash": "bc6f495411e157766ef15a4ae89c885eb9fdcd0eb7a714a246d53664455d8214",
-      "created_at": "2026-12-04T00:44:21.821Z"
+      "content_hash": "f626c02098b3c6df745231bc3321633eb2976959f1ddc3a2252f884552c023ed",
+      "created_at": "2026-12-14T14:06:34.907Z"
     },
     "domain_intelligence-technical-construction-intelligence-alibaba-zvec-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-alibaba-zvec-learnings-core-invariants",

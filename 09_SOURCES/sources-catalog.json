@@ -1545,8 +1545,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
     "sourceVersion": "hf-black-forest-labs-flux-3-image-klein",
     "license": "Open-Source",
-    "contentHash": "7190e8c083f8193c2ccb2659fcdca71b4a16db6c2362bd05259d7aafff10ff14",
-    "lastHarvestedAt": "2026-12-12T17:20:14.444Z",
+    "contentHash": "00235c875b876db4e20d4541028a2994c06b5474115e87039e7f7c8ca6d7d81d",
+    "lastHarvestedAt": "2026-12-14T14:06:17.180Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein"
   },
   "hf-pyannote-speaker-diarization-community-1": {
@@ -2503,10 +2503,10 @@
     "repository": "authzed/spicedb",
     "platform": "github",
     "sourceUrl": "https://github.com/authzed/spicedb",
-    "sourceVersion": "6aacfc9e",
+    "sourceVersion": "fe9ab8b6",
     "license": "Apache-2.0",
-    "contentHash": "2b6f277e4ee1971db51e98c596a6a40ca67c1a2d475437d17e3128d10300d7e0",
-    "lastHarvestedAt": "2026-12-11T08:58:13.096Z",
+    "contentHash": "e0c2ea7248768dd8654872325d661bd4bb4dfa56a672953fb398583a342ab998",
+    "lastHarvestedAt": "2026-12-14T14:06:27.510Z",
     "learningId": "learn-github-authzed-spicedb"
   },
   "hashicorp-boundary": {
@@ -11633,10 +11633,10 @@
     "repository": "vercel-labs/agent-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/vercel-labs/agent-desktop",
-    "sourceVersion": "2edc6b74",
+    "sourceVersion": "e0f9adf2",
     "license": "Apache-2.0",
-    "contentHash": "f9df5ad15324a27a46a3025624d870d62cf60548887e7db70e58e3176cb6d28a",
-    "lastHarvestedAt": "2026-12-12T17:57:35.473Z",
+    "contentHash": "fa20016cb5615fc3a969be4690249de94aea588f50b273bb1be6e5c41a41d68c",
+    "lastHarvestedAt": "2026-12-14T14:06:19.898Z",
     "learningId": "learn-github-vercel-labs-agent-desktop"
   },
   "hf-efficient-large-model-open-h3-regenerate-2k": {

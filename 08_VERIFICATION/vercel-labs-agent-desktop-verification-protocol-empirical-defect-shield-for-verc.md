@@ -4,22 +4,22 @@
 {
   "source_repository": "vercel-labs/agent-desktop",
   "source_url": "https://github.com/vercel-labs/agent-desktop",
-  "source_version": "2edc6b74",
+  "source_version": "e0f9adf2",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T17:57:35.772Z",
+  "timestamp": "2026-12-14T14:06:20.245Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vercel-labs-agent-desktop",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) (Revision: `2edc6b74`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T17:57:35.772Z`  
+> **Provenance**: Harvested from [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) (Revision: `e0f9adf2`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T14:06:20.245Z`  
 > **Learning ID**: `learn-github-vercel-labs-agent-desktop`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `vercel-labs/agent-desktop` (Commit: `2edc6b74`)
+- **Target Repository**: `vercel-labs/agent-desktop` (Commit: `e0f9adf2`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T17:57:34.215Z  
+> **Harvest Timestamp**: 2026-12-14T14:06:18.150Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Computer use CLI for AI agents
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 28864 stars
+- **Stars / Engagement**: 28991 stars
 
 ---
 
@@ -1207,941 +1207,181 @@ pub(super) fn occluded(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2edc6b74` (2026-12-12)
-**Commit Message**: fix(macos): arm cursor overlay receive timeout before write shutdown (#931)
+### Incident Patch 1: `e0f9adf2` (2026-12-13)
+**Commit Message**: fix(macos): verify installed bundle before named document forwarding (#930)
 
-On macOS, XNU rejects setsockopt with EINVAL once a Unix stream socket has both directions shut down. Calling set_read_timeout after shutdown(Write) raced with a fast renderer replying and closing the socket, failing exchange immediately. This arms the receive timeout before shutdown(Write) and prints the exchange error in the test assertion.
+* fix(macos): verify installed bundle before named document forwarding
 
-**File**: `crates/macos/src/system/cursor_overlay/spawn.rs` (modified, +12/-8)
+Co-authored-by: Lahfir <[REDACTED_EMAIL]>
+
+* Merge branch 'main' of /opt/omniagent/github/vercel-labs/agent-desktop/full/0d6e4079e367 into fix/macos-named-document-recipient
+
+Co-authored-by: Lahfir <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: vercel[bot] <35613825+vercel[bot]@users.noreply.github.com>
+
+**File**: `crates/macos/src/system/launch_bridge.m` (modified, +15/-0)
 ```diff
-@@ -240,6 +240,9 @@ fn send_until(
-     exchange(stream, control, deadline)
- }
- 
-+/// Sends one control and reads its acknowledgement. The receive timeout is
-+/// armed before the write side is shut down: XNU rejects every `setsockopt`
-+/// with `EINVAL` once a socket has both directions shut.
- fn exchange(
-     mut stream: UnixStream,
-     control: &CursorOverlayControl,
-@@ -275,18 +278,13 @@ fn exchange(
-     if !control.expects_acknowledgement() {
-         return Ok(true);
-     }
--    stream
--        .shutdown(std::net::Shutdown::Write)
--        .map_err(|error| {
--            AdapterError::internal("Could not finish the cursor overlay control")
--                .with_platform_detail(error.to_string())
--        })?;
-     let remaining = deadline.remaining();
--    let budget = if remaining.is_zero() {
-+    if remaining.is_zero() {
-         return Err(AdapterError::internal(
-             "Timed out stopping macOS cursor overlays",
-         ));
--    } else if travels {
-+    }
-+    let budget = if travels {
-         remaining.min(Duration::from_millis(CURSOR_ARRIVAL_TIMEOUT_MS))
-     } else {
-         remaining
-@@ -295,6 +293,12 @@ fn exchange(
-         AdapterError::internal("Could not bound the cursor overlay acknowledgement")
-             .with_platform_detail(error.to_string())
-     })?;
-+    stream
-+        .shutdown(std::net::Shutdown::Write)
-+        .map_err(|error| {
-+            AdapterError::internal("Could not finish the cursor overlay control")
-+                .with_platform_detail(error.to_string())
-+        })?;
-     let mut acknowledgement = [0_u8; 1];
-     match stream.read_exact(&mut acknowledgement) {
-         Ok(()) => Ok(true),
-```
-
-**File**: `crates/macos/src/system/cursor_overlay/spawn_tests.rs` (modified, +4/-1)
-```diff
-@@ -166,7 +166,10 @@ fn an_enable_exchange_succeeds_only_when_the_renderer_acknowledges() {
-         Deadline::after(150).unwrap(),
-     );
- 
--    assert!(matches!(acknowledged, Ok(true)));
-+    match &acknowledged {
-+        Ok(true) => {}
-+        other => panic!("the acknowledging peer must complete the exchange: {other:?}"),
-+    }
-     assert!(unanswered.is_err());
-     let _ = (ack.join(), mute.join());
-     let _ = std::fs::remove_file(acknowledging);
-```
-
----
-
-### Incident Patch 2: `30ae7270` (2026-12-12)
-**Commit Message**: fix(linux): refuse headless Wayland window press with wayland_session (#918)
-
-* fix(linux): let a headed scoped press work on GNOME Wayland
-
-A headed press with --app or --window-id was refused on Mutter with
-no_authoritative_join: the compositor proof needed a toplevel protocol
-Mutter does not publish. When the compositor lists no toplevels, GNOME
-Shell's record that no Overview is open now stands in, on top of the
-unchanged frame ACTIVE, sole active frame and per-batch checks.
-
-A headless window press now gets the same truthful wayland_session
-refusal as --app instead of exact_window_focus_unconfirmed. The two
-headless guards share one helper and the redundant one in the gate and
-its unused policy parameter are removed.
-
-Fixes #900
-
-* fix(linux): keep Wayland compositor focus refusal and add regression test
-
-* test(linux): split key_dispatch precondition tests under the 400-line cap
-
-Moves the non-compositor precondition tests out of key_dispatch_seam_tests.rs into key_dispatch_preconditions_tests.rs so both files stay under the 400-line source rule.
-
-**File**: `crates/linux/src/system/focus/key_dispatch.rs` (modified, +22/-22)
-```diff
-@@ -154,17 +154,13 @@ pub(super) fn focus_verdict(
-     }
- }
- 
--/// The gate before any key. An X11 route has the display server's answer and
--/// the accessibility bus's focus. A session that cannot activate a window has
--/// no such answer, so it takes a headless press not at all and a headed one
--/// only when the shared proof shows the compositor routes the keys to the
--/// target.
-+/// Requires display and accessibility focus proof before delivering a key.
-+/// Non-X11 routes also require compositor proof of the target window.
- fn require_active(
-     keys: &KeyTxn,
-     route: &Route,
-     process: &ProcessIdentity,
-     window: Option<&WindowInfo>,
--    policy: InteractionPolicy,
-     deadline: Deadline,
- ) -> Result<(), AdapterError> {
-     let pid = process.pid.get();
-@@ -173,9 +169,6 @@ fn require_active(
-     if !display_active(route, active, pid) {
-         return Err(inactive(process, window));
-     }
--    if !x11 && !policy.is_headed() {
--        return Err(headless_press_refusal());
--    }
-     let focused = keys.focused_window(pid, deadline);
-     let target = window
-         .cloned()
-@@ -281,10 +274,22 @@ pub(super) fn require_display(
-     }
- }
- 
--/// A scoped press for one application. A headless press on a session that
--/// cannot activate a window is refused here, before the process, the consent
--/// surface or the accessibility tree is read: nothing but the target's own
--/// state would say which window receives the keys.
-+/// A headless Wayland press cannot activate a window and is refused before the
-+/// accessibility tree is read. A headed press still requires compositor focus proof.
-+fn press_display(
-+    caps: &SessionCapabilities,
-+    policy: InteractionPolicy,
-+    deadline: Deadline,
-+) -> Result<(), AdapterError> {
-+    require_display(caps, deadline)
-+        .map_err(|error| error.with_disposition(DeliverySemantics::not_delivered()))?;
-+    if caps.wayland_desktop() && !policy.is_headed() {
-+        return Err(headless_press_refusal());
-+    }
-+    Ok(())
-+}
-+
-+/// A scoped press for one application.
- pub(crate) fn press_key_for_app(
-     bus: &SharedBus,
-     process: ProcessIdentity,
-@@ -293,11 +298,7 @@ pub(crate) fn press_key_for_app(
-     lease: &InteractionLease,
- ) -> Result<ActionResult, AdapterError> {
-     let caps = SessionCapabilities::current();
--    require_display(&caps, lease.deadline())
--        .map_err(|error| error.with_disposition(DeliverySemantics::not_delivered()))?;
--    if caps.wayland_desktop() && !policy.is_headed() {
--        return Err(headless_press_refusal());
--    }
-+    press_display(&caps, policy, lease.deadline())?;
-     let keys = KeyTxn { bus };
-     let deadline = lease.deadline();
-     refuse_consent_surface(process.pid.get(), deadline)?;
-@@ -313,7 +314,7 @@ pub(crate) fn press_key_for_app(
-             check: &|route| {
-                 require_process(&process)?;
-                 refuse_focused_consent_surface(&focus, deadline)?;
--                require_active(&keys, route, &process, None, policy, deadline)
-+                require_active(&keys, route, &process, None, deadline)
-             },
-             settled: &|| require_process(&process),
-         },
-@@ -343,8 +344,7 @@ pub(crate) fn press_key_for_window(
-     lease: &InteractionLease,
- ) -> Result<ActionResult, AdapterError> {
-     let caps = SessionCapabilities::current();
--    require_display(&caps, lease.deadline())
--        .map_err(|error| error.with_disposition(DeliverySemantics::not_delivered()))?;
-+    press_display(&caps, policy, lease.deadline())?;
-     let instance = window
-         .process_instance
-         .as_deref()
-@@ -367,7 +367,7 @@ pub(crate) fn press_key_for_window(
-             check: &|route| {
-                 require_process(&process)?;
-                 refuse_focused_consent_surface(&focus, deadline)?;
--                require_active(&keys, route, &process, Some(window), policy, deadline)
-+                require_active(&keys, route, &process, Some(window), deadline)
-             },
-             settled: &|| require_process(&process),
-         },
-```
-
-**File**: `crates/linux/src/system/focus/key_dispatch_preconditions_tests.rs` (added, +90/-0)
-```diff
-@@ -0,0 +1,90 @@
-+use std::process::Command;
-+
-+use agent_desktop_core::{DeliverySemantics, ErrorCode, ProcessIdentity};
-+
-+use super::super::*;
-+use super::seam_tests::{cause_of, display, gate};
-+use crate::system::focus::focus_window::seam_world::{Initial, Spec, with_frame};
-+use crate::system::process::process_facts;
-+use crate::tree::vocabulary::states::{SHOWING, VISIBLE};
-+
-+const PREFIX: &str = "system::focus::key_dispatch::seam_tests::preconditions_tests::";
-+
-+#[test]
-+fn the_owner_of_the_active_window_with_an_active_frame_passes_the_gate() {
-+    with_frame(
-+        &format!("{PREFIX}the_owner_of_the_active_window_with_an_active_frame_passes_the_gate"),
-+        Spec::new(Initial::Client, &[], &[]),
-+        |scene, _, window| {
-+            gate(scene, &display(), window, false).expect("the owner of the active window");
-+            gate(scene, &display(), window, true).expect("the exact window");
-+        },
-+    );
-+}
-+
-+#[test]
-+fn a_window_the_manager_does_not_name_fails_the_display_measure() {
-+    with_frame(
-+        &format!("{PREFIX}a_window_the_manager_does_not_name_fails_the_display_measure"),
-+        Spec::new(Initial::Other, &[], &[]),
-+        |scene, _, window| {
-+            let error =
-+                gate(scene, &display(), window, false).expect_err("another window is active");
-+            assert_eq!(cause_of(&error), Some("display_active_window"));
-+            assert_eq!(error.disposition, DeliverySemantics::not_delivered());
-+            let exact =
-+                gate(scene, &display(), window, true).expect_err("another window is active");
-+            assert_eq!(cause_of(&exact), Some("exact_window_focus_unconfirmed"));
-+        },
-+    );
-+}
-+
-+#[test]
-+fn a_frame_that_does_not_report_active_fails_the_frame_measure() {
-+    let mut spec = Spec::new(Initial::Client, &[], &[]);
-+    spec.states = vec![SHOWING, VISIBLE];
-+    with_frame(
-+        &format!("{PREFIX}a_frame_that_does_not_report_active_fails_the_frame_measure"),
-+        spec,
-+        |scene, _, window| {
-+            let error = gate(scene, &display(), window, false).expect_err("the frame is inactive");
-+            assert_eq!(cause_of(&error), Some("frame_not_active"));
-+            let exact = gate(scene, &display(), window, true).expect_err("the frame is inactive");
-+            assert_eq!(cause_of(&exact), Some("exact_window_focus_unconfirmed"));
-+        },
-+    );
-+}
-+
-+#[test]
-+fn a_real_stopped_or_exited_target_is_refused_before_any_key() {
-+    let mut child = Command::new("sleep")
-+        .arg("30")
-+        .spawn()
-+        .expect("sleep starts");
-+    let instance = process_facts::read(child.id()).expect("readable").instance;
-+    let process = ProcessIdentity::new(child.id(), instance);
-+    Command::new("kill")
-+        .args(["-STOP", &child.id().to_string()])
-+        .status()
-+        .expect("stopped");
-+    for _ in 0..400 {
-+        if crate::system::process::proc_stat::is_stopped(child.id()) {
-+            break;
-+        }
-+        std::thread::sleep(std::time::Duration::from_millis(5));
-+    }
-+    let stopped = require_process(&process).expect_err("stopped");
-+    assert_eq!(stopped.code, ErrorCode::AppUnresponsive);
-+    assert_eq!(stopped.disposition, DeliverySemantics::not_delivered());
-+    let _ = Command::new("kill")
-+        .args(["-CONT", &child.id().to_string()])
-+        .status();
-+    let _ = child.kill();
-+    let _ = child.wait();
-+    let gone = require_process(&process).expect_err("exited");
-+    assert_eq!(gone.code, ErrorCode::AppUnresponsive);
-+    assert_eq!(
-+        gone.details.as_ref().expect("details")["physical_delivery_started"],
-+        false
-+    );
-+}
-```
-
-**File**: `crates/linux/src/system/focus/key_dispatch_seam_tests.rs` (modified, +94/-131)
-```diff
-@@ -6,11 +6,13 @@ use std::process::{Child, Command, Stdio};
- use agent_desktop_core::{
-     Deadline, DeliverySemantics, ErrorCode, InteractionLease, InteractionPolicy, ProcessIdentity,
- };
-+use zbus::Connection;
-+use zbus::connection::Builder;
- 
- use super::*;
--use crate::system::focus::focus_window::seam_world::{Initial, Spec, TITLE, app, with_frame};
-+use crate::system::focus::focus_window::seam_world::{Initial, Spec, TITLE, app};
- use crate::system::process::process_facts;
--use crate::system::test_support::wayland_wire::serve_toplevels;
-+use crate::system::test_support::wayland_wire::{first_round, serve_toplevels};
- use crate::tree::test_support::atspi_seam::{AtspiSeam, Scene, drive};
- use crate::tree::test_support::scripted_tree::{ScriptedApp, ScriptedNode};
- use crate::tree::vocabulary::states::{ACTIVE, SHOWING, VISIBLE};
-@@ -20,18 +22,18 @@ const COMPOSITOR: &str = "wayland-0";
- const SOCKET_VAR: &str = "AD_TOPLEVEL_SOCKET";
- const HANDLES_VAR: &str = "AD_TOPLEVEL_HANDLES";
- 
--fn display() -> Route {
-+pub(super) fn display() -> Route {
-     Route::X11(std::env::var("DISPLAY").expect("the seam sets the display"))
- }
- 
--fn process_of(scene: &Scene) -> ProcessIdentity {
-+pub(super) fn process_of(scene: &Scene) -> ProcessIdentity {
-     ProcessIdentity::new(
-         scene.pid,
-         process_facts::read(scene.pid).expect("readable").instance,
-     )
- }
- 
--fn gate(
-+pub(super) fn gate(
-     scene: &Scene,
-     route: &Route,
-     window: &WindowInfo,
-@@ -41,39 +43,35 @@ fn gate(
-     let process = process_of(scene);
-     let keys = KeyTxn { bus: &scene.bus };
-     require_process(&process)?;
--    let policy = InteractionPolicy::headed();
--    require_active(
--        &keys,
--        route,
--        &process,
--        exact.then_some(window),
--        policy,
--        deadline,
--    )
-+    require_active(&keys, route, &process, exact.then_some(window), deadline)
- }
- 
- /// The gate of an app-scoped press on a session that cannot activate a window:
- /// only the compositor's record can name the receiving window.
--fn wayland_gate(scene: &Scene, policy: InteractionPolicy) -> Result<(), AdapterError> {
-+fn wayland_gate(scene: &Scene) -> Result<(), AdapterError> {
-     let deadline = Deadline::after(10_000).expect("a deadline");
-     let process = process_of(scene);
-     let keys = KeyTxn { bus: &scene.bus };
-     require_process(&process)?;
--    require_active(
--        &keys,
--        &Route::MutterRemoteDesktop,
--        &process,
--        None,
--        policy,
--        deadline,
--    )
-+    require_active(&keys, &Route::MutterRemoteDesktop, &process, None, deadline)
- }
- 
- /// A compositor of its own process. The display socket's listeners are the
- /// process the listing drops as the session owner, so a compositor bound in the
- /// process that serves the scripted application would leave no window at all.
- struct Compositor {
-     child: Child,
-+    _shell: Option<Connection>,
-+}
-+
-+struct Shell;
-+
-+#[zbus::interface(name = "org.gnome.Shell")]
-+impl Shell {
-+    #[zbus(property)]
-+    fn overview_active(&self) -> bool {
-+        false
-+    }
- }
- 
- impl Drop for Compositor {
-@@ -112,11 +110,32 @@ fn wayland(
+@@ -304,6 +304,21 @@ bool agent_desktop_open_application(
+             if (url == nil) {
+                 return true;
              }
-             std::thread::sleep(std::time::Duration::from_millis(5));
-         }
-+        let shell = handles
-+            .as_ref()
-+            .filter(|handles| handles.is_empty())
-+            .map(|_| {
-+                zbus::block_on(
-+                    Builder::address(seam.session_address())
-+                        .expect("the shell address parses")
-+                        .name("org.gnome.Shell")
-+                        .expect("the shell name is valid")
-+                        .serve_at("/org/gnome/Shell", Shell)
-+                        .expect("the shell interface registers")
-+                        .build(),
-+                )
-+                .expect("the shell serves the session bus")
-+            });
-         let env = vec![
-             ("WAYLAND_DISPLAY".to_owned(), COMPOSITOR.to_owned()),
-             ("DISPLAY".to_owned(), String::new()),
-         ];
--        (Compositor { child }, env)
-+        (
-+            Compositor {
-+                child,
-+                _shell: shell,
-+            },
-+            env,
-+        )
-     }
- }
- 
-@@ -147,7 +166,11 @@ fn scripted_compositor_on_demand() {
-         if peeked <= 0 {
-             continue;
-         }
--        serve_toplevels(&mut stream, handles);
-+        if handles.is_empty() {
-+            first_round(&mut stream, &[]);
-+        } else {
-+            serve_toplevels(&mut stream, handles);
-+        }
-         let mut sink = [0u8; 64];
-         while matches!(stream.read(&mut sink), Ok(read) if read > 0) {}
-     }
-@@ -157,7 +180,6 @@ fn run_wayland(
-     test: &str,
-     spec: Spec,
-     handles: Option<&[(&str, bool)]>,
--    policy: InteractionPolicy,
-     check: impl FnOnce(Result<(), AdapterError>),
- ) {
-     let mut apps = vec![app(&spec)];
-@@ -173,7 +195,7 @@ fn run_wayland(
-         &apps,
-         way
-```
-
-**File**: `docs/json-output.md` (modified, +1/-1)
-```diff
-@@ -216,7 +216,7 @@ When a ref action returns `delivery_uncertain` with a post-action wait selector,
- - Linux: a table cell reports its text as `value`. An editable cell that holds a number through the platform's value interface lists `SetValue` and takes a number; text is refused with `INVALID_ARGS` before anything is sent, because it has no background route. A selectable table cell whose table can select it lists `Click` and `Select`. A cell carries no grid position: a position names another cell once rows move, so it is never part of a ref's identity.
- - Windows: a grid cell whose role already earns it a ref lists `Click` when a selectable row inside a grid or list holds it; the click selects that row and reads the selection back. The action never creates a ref. A ref action reads only the properties that identify an element, so it costs less than a snapshot of the same window. A cell carries no grid position.
- - A click, double click, right click, triple click or select carries `data.effect` when the platform can read an effect witness around it: `observed`, `not_observed` or `indeterminate`, with `details.witness_diff` listing the changes (`target_gone`, `window_closed`, `target_selected`, `surface_opened`, `focus_into_target` are strong; `target_value`, `focus_moved_in_window`, `focused_value`, `window_title`, `window_content`, `window_count` are weak, because the application can change them by itself; a click on a checkbox or radio button changes only its value, so verify a toggle with `check`, `uncheck` or `toggle`, which read the state back). A strong change makes a delivered result `delivered_verified`; weak changes alone change no disposition. After a `delivery_uncertain` error the witness is read once too; a strong change returns success with `delivered_verified`, `data.effect` `observed`, and the platform's error under `details.platform_report`, while any other verdict keeps the error and sets `error.details.effect`. The witness never waits: an effect that lands later is for the caller to wait for. A delivered result never becomes `not_delivered`. `not_observed` beside a delivered disposition is not proof that nothing happened.
--- On a Wayland desktop, `press --window-id` is refused with `details.check` `window_active` and `details.cause` `exact_window_focus_unconfirmed`, `disposition.delivery` `not_delivered`, and `physical_delivery_started` false. Input that cannot be recorded for release (no `XDG_RUNTIME_DIR`) is refused with `details.cause` `held_input_unrecorded`; a headed `type` or `press` on an element checks this, and that the X11 display is a local socket, before the window is activated or the element is asked for the focus, and `press --app` or `--window-id` checks it before the first key. A refusal after a focus write sends no key and carries `details.focus_outcome` `uncertain`: `delivery_uncertain` when the `GrabFocus` reply was lost, `delivered_unverified` after an answered `GrabFocus` or a click into the field; `physical_delivery_started` is true only when that click was sent. A `GrabFocus` the toolkit rejects is no focus write.
-+- On a Wayland desktop, a headless `press --app` or `press --window-id` is refused with `details.cause` `wayland_session`, `disposition.delivery` `not_delivered`, and `physical_delivery_started` false. A headed scoped press requires compositor proof that the target window is active. Input that cannot be recorded for release (no `XDG_RUNTIME_DIR`) is refused with `details.cause` `held_input_unrecorded`; a headed `type` or `press` on an element checks this, and that the X11 display is a local socket, before the window is activated or the element is asked for the focus, and `press --app` or `--window-id` checks it before the first key. A refusal after a focus write sends no key and carries `details.focus_outcome` `uncertain`: `delivery_uncertain` when the `GrabFocus` reply was lost, `delivered_unverified` after an answered `GrabFocus` or a click into the field; `physical_delivery_started` is true only when that click was sent. A `GrabFocus` the toolkit rejects is no focus write.
- - `press escape` with `--app` or `--window-id`, refused because the target does not hold the keyboard (`details.check` `window_active`, `exact_window_focus` or `process_focus`), closes the open menu, drop-down or popup of the target through the platform's own close action when there is one, and returns that result, or that attempt's own error, which says whether it may have landed; the refusal stands only when no such surface is open or the platform has no close route.
- 
- `launch`, `open-system-surface`, `focus-window`, `dismiss-notification` and `dismiss-all-notifications` now carry `data.disposition` on success, and an incomplete-locator `TIMEOUT` names its cause. Every key is additive; every other key keeps its value. A `launch` payload written before the field existed has no `disposition`; readers must treat its absence as `unknown`, not as a delivery claim.
-```
-
----
-
-### Incident Patch 3: `8b0f3749` (2026-12-11)
-**Commit Message**: fix(mcp): serve headed-only tools only when a call can run headed (#927)
-
-Without `--headed` at startup, `desktop_clipboard_set`, `hover`, `drag`
-and the other pointer and clipboard tools were listed but always failed
-with POLICY_DENIED, and no argument could change that. With `--headed`
-on Wayland, `desktop_click` then failed instead.
-
-command_policy now names the eight commands the core gates refuse
-without --headed. A plain server does not list them. `mcp
---allow-headed` lists them and gives every mutating tool a `headed`
-argument, so one call can run headed while the rest keep semantic
-delivery. `mcp --headed` keeps its meaning of every call headed.
-
-Fixes #823
-
-Co-authored-by: AshY <[REDACTED_EMAIL]>
-
-**File**: `apps/docs/content/docs/guides/mcp.mdx` (modified, +10/-3)
-```diff
-@@ -43,7 +43,14 @@ Add `--read-only` to serve only the commands that can change nothing:
- agent-desktop mcp --read-only
- ```
- 
--The server lists `snapshot`, `find`, `get`, `is`, `wait`, `status`, `version`, `permissions`, `screenshot`, `clipboard-get`, `skills`, the `list-*` commands, `session list`, `trace show`, `sandbox list` and `sandbox status`. Every other tool is absent from `tools/list`, and calling one returns an unknown tool error. A listed tool still refuses a call that would change something, such as `desktop_screenshot` with `output_path`, `desktop_clipboard_get` with `out` or `desktop_permissions` with `request`. Read-only stops changes, not observation: `desktop_snapshot` still reads whatever the accessibility tree exposes.
-+The server lists `snapshot`, `find`, `get`, `is`, `wait`, `status`, `version`, `permissions`, `screenshot`, `clipboard-get`, `skills`, the `list-*` commands, `session list`, `trace show`, `sandbox list` and `sandbox status`. Every other tool is absent from `tools/list`, and calling one returns an unknown tool error. A listed tool still refuses a call that would change something, such as `desktop_screenshot` with `output_path`, `desktop_clipboard_get` with `out` or `desktop_permissions` with `request` or `guide`. Read-only stops changes, not observation: `desktop_snapshot` still reads whatever the accessibility tree exposes.
-+
-+## Run headed per call
-+
-+Commands that move the pointer, write the clipboard or require focus, such as `clipboard-set`, `hover`, `focus-window` and notification mutations, are refused without headed delivery. A plain `agent-desktop mcp` does not list them. Choose how to serve them:
-+
-+- `agent-desktop mcp --allow-headed` lists them, and mutating tools take `headed: true` for one call, except `desktop_sandbox_exec`, whose guest takes its own flags. Other calls stay headless, so `desktop_click` keeps its semantic delivery, including on Wayland.
-+- `agent-desktop mcp --headed` runs every call headed. On Wayland this makes `desktop_click` fail, because the compositor refuses physical pointer input.
- 
- ## Apply global flags once
- 
-@@ -55,7 +62,7 @@ agent-desktop mcp --session s1 --headed
- 
- `AGENT_DESKTOP_SESSION`, `AGENT_DESKTOP_AGENT_ID` and `AGENT_DESKTOP_HOME` in the server's environment apply the same way.
- 
--A tool cannot pass a global flag. Commands that need a session, such as `trace` and `cursor-overlay`, act in the session the server holds. A server started with `--session` or `AGENT_DESKTOP_SESSION` holds that session and never changes it. Any other server holds the session its last successful `desktop_session_start` created, and drops it when `desktop_session_end` ends that session or when the server exits, which also ends it. Headed-only commands need `mcp --headed`, and `--wait-for` is not available per call.
-+A tool cannot pass a global flag. Commands that need a session, such as `trace` and `cursor-overlay`, act in the session the server holds. A server started with `--session` or `AGENT_DESKTOP_SESSION` holds that session and never changes it. Any other server holds the session its last successful `desktop_session_start` created, and drops it when `desktop_session_end` ends that session or when the server exits, which also ends it. `--wait-for` is not available per call. See [Run headed per call](#run-headed-per-call) for `--headed`.
- 
- ## Read results
- 
-@@ -71,7 +78,7 @@ Call `desktop_skills_get` with `{ "name": "desktop" }` for the observe-act loop
- 
- ## Security
- 
--The server adds nothing the CLI cannot already do. Tool arguments become CLI arguments without a shell. A value is always passed as a value, never as a flag. A tool cannot set global flags such as `--session` or `--headed`; only the server's own command line can.
-+The server adds nothing the CLI cannot already do. Tool arguments become CLI arguments without a shell. A value is always passed as a value, never as a flag. A tool cannot set global flags such as `--session`; only a server started with `--allow-headed` lets a call request `--headed`.
- 
- A tool still has the CLI's full reach: it can operate any app the accessibility tree exposes, and `desktop_launch` starts any program on `PATH` with any arguments. Treat the server like a shell for the signed-in user. Keep your client's confirmation on for actions, and remember that text read from the screen is untrusted input to the model.
- 
-```
-
-**File**: `src/Cargo.toml` (modified, +4/-0)
-```diff
-@@ -58,6 +58,10 @@ path = "tests/cli_stdin.rs"
- name = "mcp_process"
- path = "tests/mcp_process.rs"
- 
-+[[test]]
-+name = "mcp_policy_process"
-+path = "tests/mcp_policy_process.rs"
-+
- [[test]]
- name = "command_host_absent"
- path = "tests/command_host_absent.rs"
-```
-
-**File**: `src/command_policy/mod.rs` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@ use crate::cli::Commands;
- 
- mod tool_policy;
- 
--pub(crate) use tool_policy::{CommandAccess, command_access};
-+pub(crate) use tool_policy::{CommandAccess, command_access, needs_headed};
- 
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub(crate) enum PermissionNeed {
-```
-
-**File**: `src/command_policy/tool_policy.rs` (modified, +20/-0)
-```diff
-@@ -27,3 +27,23 @@ pub(crate) fn command_access(path: &[String]) -> CommandAccess {
-         _ => CommandAccess::Mutating,
-     }
- }
-+
-+/// Whether the core gates refuse every valid invocation without headed policy.
-+pub(crate) fn needs_headed(path: &[String]) -> bool {
-+    let words = path.iter().map(String::as_str).collect::<Vec<_>>();
-+    matches!(
-+        words.as_slice(),
-+        ["double-click"
-+            | "triple-click"
-+            | "hover"
-+            | "drag"
-+            | "mouse-move"
-+            | "mouse-wheel"
-+            | "clipboard-set"
-+            | "clipboard-clear"
-+            | "focus-window"
-+            | "dismiss-notification"
-+            | "dismiss-all-notifications"
-+            | "notification-action"]
-+    )
-+}
-```
-
-**File**: `src/mcp/admission_tests.rs` (modified, +123/-13)
-```diff
-@@ -1,6 +1,10 @@
- use super::tests::sample;
- use super::*;
- 
-+fn served(admission: Admission) -> Vec<Tool> {
-+    admitted(admission)
-+}
-+
- fn minimal_call(tool: &Tool) -> Map<String, Value> {
-     let definition = tool.definition();
-     let properties = &definition["inputSchema"]["properties"];
-@@ -37,10 +41,13 @@ fn each_access_rule_agrees_with_what_the_parsed_command_says() {
- 
- #[test]
- fn a_read_only_server_serves_the_commands_that_can_change_nothing() {
--    let names = admitted(true)
--        .into_iter()
--        .map(|tool| tool.name)
--        .collect::<Vec<_>>();
-+    let names = served(Admission {
-+        read_only: true,
-+        ..Default::default()
-+    })
-+    .into_iter()
-+    .map(|tool| tool.name)
-+    .collect::<Vec<_>>();
-     for served in [
-         "desktop_snapshot",
-         "desktop_wait",
-@@ -63,24 +70,127 @@ fn a_read_only_server_serves_the_commands_that_can_change_nothing() {
-     ] {
-         assert!(!names.iter().any(|name| name == changing), "{changing}");
-     }
--    assert!(admitted(false).len() > names.len());
-+    assert!(served(Admission::default()).len() > names.len());
- }
- 
- #[test]
- fn a_call_mutates_when_an_argument_makes_its_command_mutating() {
--    let screenshot = admitted(true)
--        .into_iter()
--        .find(|tool| tool.name == "desktop_screenshot")
--        .expect("served");
-+    let screenshot = served(Admission {
-+        read_only: true,
-+        ..Default::default()
-+    })
-+    .into_iter()
-+    .find(|tool| tool.name == "desktop_screenshot")
-+    .expect("served");
-     let path = Map::from_iter([("output_path".to_string(), Value::from("/tmp/x.png"))]);
-     assert!(screenshot.mutates(&path));
-     assert!(!screenshot.mutates(&Map::new()));
- 
--    let permissions = admitted(true)
--        .into_iter()
--        .find(|tool| tool.name == "desktop_permissions")
--        .expect("served");
-+    let permissions = served(Admission {
-+        read_only: true,
-+        ..Default::default()
-+    })
-+    .into_iter()
-+    .find(|tool| tool.name == "desktop_permissions")
-+    .expect("served");
-     assert!(!permissions.mutates(&Map::new()));
-     assert!(!permissions.mutates(&Map::from_iter([("guide".into(), false.into())])));
-     assert!(permissions.mutates(&Map::from_iter([("guide".into(), true.into())])));
- }
-+
-+fn headed(mode: HeadedMode) -> Vec<Tool> {
-+    admitted(Admission {
-+        headed: mode,
-+        ..Default::default()
-+    })
-+}
-+
-+fn headed_argument(tools: &[Tool], name: &str) -> Option<Value> {
-+    let tool = tools.iter().find(|tool| tool.name == name)?;
-+    Some(tool.definition()["inputSchema"]["properties"]["headed"].clone())
-+}
-+
-+#[test]
-+fn a_server_that_cannot_run_headed_serves_no_tool_that_needs_it() {
-+    let tools = headed(HeadedMode::Off);
-+    for tool in &tools {
-+        assert!(!needs_headed(&tool.path), "{} is served", tool.name);
-+    }
-+    for name in [
-+        "desktop_focus_window",
-+        "desktop_dismiss_notification",
-+        "desktop_dismiss_all_notifications",
-+        "desktop_notification_action",
-+    ] {
-+        assert!(!tools.iter().any(|tool| tool.name == name), "{name}");
-+        assert!(
-+            headed(HeadedMode::PerCall)
-+                .iter()
-+                .any(|tool| tool.name == name),
-+            "{name}"
-+        );
-+    }
-+    assert!(tools.iter().any(|tool| tool.name == "desktop_click"));
-+    assert!(headed_argument(&tools, "desktop_click").is_some_and(|argument| argument.is_null()));
-+}
-+
-+#[test]
-+fn a_per_call_server_gives_every_mutating_tool_a_headed_argument() {
-+    let tools = headed(HeadedMode::PerCall);
-+    for tool in &tools {
-+        let argument = headed_argument(&tools, &tool.name).expect("served");
-+        let mutating = command_access(&tool.path) == CommandAccess::Mutating
-+            && tool.name != "desktop_sandbox_exec";
-+        assert_eq!(argument["type"] == "boolean", mutating, "{}", tool.name);
-+    }
-+    for name in [
-+        "desktop_clipboard_set",
-+        "desktop_clipboard_clear",
-+        "desktop_hover",
-+    ] {
-+        assert!(
-+            headed_argument(&tools, name).is_some_and(|argument| argument["type"] == "boolean")
-+        );
-+    }
-+    let clipboard = tools
-+        .iter()
-+        .find(|tool| tool.name == "desktop_clipboard_set")
-+        .expect("served");
-+    let call = |headed: Value| {
-+        Map::from_iter([
-+            ("text".to_string(), Value::from("a")),
-+            ("headed".to_string(), headed),
-+        ])
-+    };
-+    assert!(
-+        clipboard
-+            .argv(&call(Value::Bool(true)))
-+            .expect("argv")
-+            .contains(&"--headed".to_string())
-+    );
-+    assert!(
-+        !clipboard
-+            .argv(&call(Value::Bool(false)))
-+            .expect("argv")
-+            .contains(&"--headed".to_string())
-+    );
-+    assert!(
-+        clipboard
-+            .argv(&call(Value::from("yes")))
-+            .expect_err("not a boolean")
-+            .contains("boolean")
-+    );
-+}
-+
-+#[
-```
-
-**File**: `src/mcp/catalog.rs` (modified, +58/-6)
-```diff
-@@ -5,7 +5,7 @@ use serde_json::{Map, Value, json};
- use std::any::TypeId;
- 
- use crate::cli::Cli;
--use crate::command_policy::{CommandAccess, command_access};
-+use crate::command_policy::{CommandAccess, command_access, needs_headed};
- 
- const TOOL_PREFIX: &str = "desktop";
- const CLAP_HELP_SUBCOMMAND: &str = "help";
-@@ -23,11 +23,31 @@ pub(crate) enum Output {
-     Passthrough,
- }
- 
-+/// How the server was started with respect to `--headed`, which decides what a tool call may ask for.
-+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-+pub(crate) enum HeadedMode {
-+    /// Every call runs headless, and a tool that needs headed is not served.
-+    #[default]
-+    Off,
-+    /// Every call runs headless unless it passes `headed: true`.
-+    PerCall,
-+    /// Every call runs headed, as `mcp --headed` starts it.
-+    Always,
-+}
-+
-+/// What a server started with these flags serves.
-+#[derive(Clone, Copy, Debug, Default)]
-+pub(crate) struct Admission {
-+    pub read_only: bool,
-+    pub headed: HeadedMode,
-+}
-+
- /// One leaf CLI command exposed as an MCP tool.
- pub(crate) struct Tool {
-     pub name: String,
-     pub path: Vec<String>,
-     pub output: Output,
-+    per_call_headed: bool,
-     command: Command,
- }
- 
-@@ -42,11 +62,22 @@ pub(crate) fn tools() -> Vec<Tool> {
-     found
- }
- 
--/// The tools a server serves. A read-only server serves only the commands that can change nothing, as
--/// `command_policy` classifies them; `Tool::mutates` then refuses the calls that would.
--pub(crate) fn admitted(read_only: bool) -> Vec<Tool> {
-+/// The tools `admission` serves, so that each listed tool has a way to succeed. A read-only server serves only
-+/// the commands that can change nothing, as `command_policy` classifies them; `Tool::mutates` then refuses the
-+/// calls that would. A server that cannot run headed drops the commands that fail without it. A server that lets
-+/// a call choose headed gives mutating envelope tools a `headed` argument.
-+pub(crate) fn admitted(admission: Admission) -> Vec<Tool> {
-     let mut found = tools();
--    found.retain(|tool| !read_only || command_access(&tool.path) == CommandAccess::ReadOnly);
-+    found.retain(|tool| {
-+        let access = command_access(&tool.path);
-+        (!admission.read_only || access == CommandAccess::ReadOnly)
-+            && (admission.headed != HeadedMode::Off || !needs_headed(&tool.path))
-+    });
-+    for tool in &mut found {
-+        tool.per_call_headed = admission.headed == HeadedMode::PerCall
-+            && command_access(&tool.path) == CommandAccess::Mutating
-+            && tool.output != Output::Passthrough;
-+    }
-     found
- }
- 
-@@ -72,6 +103,7 @@ fn collect(command: &Command, mut path: Vec<String>, found: &mut Vec<Tool>) {
-     found.push(Tool {
-         name,
-         output: output_for(&path),
-+        per_call_headed: false,
-         path,
-         command: command.clone(),
-     });
-@@ -103,6 +135,9 @@ impl Tool {
-                 required.push(Value::from(property_name(arg)));
-             }
-         }
-+        if self.per_call_headed {
-+            properties.insert("headed".into(), self.headed_property());
-+        }
-         let mut schema =
-             json!({ "type": "object", "properties": properties, "additionalProperties": false });
-         if !required.is_empty() {
-@@ -111,6 +146,14 @@ impl Tool {
-         json!({ "name": self.name, "description": self.description(), "inputSchema": schema })
-     }
- 
-+    fn headed_property(&self) -> Value {
-+        let description = match needs_headed(&self.path) {
-+            true => "Must be true: this command is refused without headed policy",
-+            false => "Prefer physical delivery and allow focus and pointer changes for this call",
-+        };
-+        json!({ "type": "boolean", "description": description })
-+    }
-+
-     fn sole_required_group_arg(&self, arg: &Arg, exposed: &[&Arg]) -> bool {
-         self.command.get_groups().any(|group| {
-             group.is_required_set()
-@@ -140,6 +183,14 @@ impl Tool {
-         let mut positionals = Vec::new();
-         let mut last_positionals = Vec::new();
-         for (key, value) in arguments.iter().filter(|(_, value)| !value.is_null()) {
-+            if key == "headed" && self.per_call_headed {
-+                match value {
-+                    Value::Bool(true) => argv.push("--headed".to_string()),
-+                    Value::Bool(false) => {}
-+                    _ => return Err("Argument 'headed' must be a boolean".to_string()),
++            if (documents.count > 0 && ![request[@"bundle_id"] boolValue]) {
++                NSString *path = [workspace fullPathForApplication:identifier]
++                    ?: applicationPathForDisplayName(identifier);
++                NSURL *installed = path == nil ? nil :
++                    [[NSURL fileURLWithPath:path] URLByResolvingSymlinksInPath];
++                if (installed == nil || ![installed isEqual:url]) {
++                    completeError(
++                        holder,
++                        @"The addressed application is not the installed application named by the request",
++                        9,
++                        0
++                    );
++                    return true;
 +                }
-+                continue;
 +            }
-             let arg = self
-                 .args()
-                 .find(|arg| property_name(arg) == *key)
-@@ -206,7 +257,8 @@ impl Tool {
-     }
- 
-     fn unknown_argument(&self, key: &str) -> String {
--        let known = self.args().map(property_name).collect::<Vec<_>>();
-+        let mut known = self.args().map(property_name).collect::<Vec<_>>();
-+        known.extend(self.per_call_headed.then(|| "headed".to_string()));
-         for
+         } else {
+             if ([request[@"bundle_id"] boolValue]) {
+                 url = [workspace URLForApplicationWithBundleIdentifier:identifier];
 ```
 
-**File**: `src/mcp/mod.rs` (modified, +23/-4)
+**File**: `tests/native/launch_display_name_test.m` (modified, +193/-1)
 ```diff
-@@ -30,7 +30,8 @@ desktop_skills_get with name \"desktop\" first for the observe-act loop, and wit
- \"platform\" for what differs on this OS. The skills use CLI syntax: `agent-desktop snapshot \
- --app Finder` is desktop_snapshot with {\"app\": \"Finder\"}, and the input schema replaces \
- --help. Global flags (--session, --agent-id, --headed, --wait-for, --trace) are fixed \
--by how this server was started and cannot be passed per call; desktop_sandbox_exec gets none of \
-+by how this server was started and cannot be passed per call, except that a tool with a headed \
-+argument takes headed: true; desktop_sandbox_exec gets none of \
- them, so put the guest command's flags in its args. Refs such as @s8f3k2p9:e1 come from \
- desktop_snapshot and go stale when the UI changes: on STALE_REF or AMBIGUOUS_TARGET, snapshot \
- again. Repeat an action only when its disposition.retry is \"safe\".";
-@@ -41,6 +42,12 @@ pub(crate) fn command() -> Command {
-         .about(
-             "Serve every command as an MCP tool over stdio; global flags given here apply to every call",
-         )
-+        .arg(
-+            clap::Arg::new("allow-headed")
-+                .long("allow-headed")
-+                .action(ArgAction::SetTrue)
-+                .help("Let a call pass headed: true; serve the tools that need headed"),
-+        )
-         .arg(
-             clap::Arg::new("read-only")
-                 .long("read-only")
-@@ -52,10 +59,10 @@ pub(crate) fn command() -> Command {
- /// Serves MCP over stdin and stdout until stdin closes, then finishes the tool calls already running.
- /// At most `MAX_CONCURRENT_CALLS` calls run at once, and a message longer than `MAX_MESSAGE_BYTES` is refused unread.
- pub(crate) fn serve(matches: &ArgMatches) -> ExitCode {
--    let read_only = matches.get_flag("read-only");
-+    let admission = admission(matches);
-     let server = Arc::new(Server {
--        tools: catalog::admitted(read_only),
--        read_only,
-+        tools: catalog::admitted(admission),
-+        read_only: admission.read_only,
-         globals: forwarded_globals(matches),
-         session: bound_session::BoundSession::new(session_pinned(matches)),
-         calls: calls::Calls::default(),
-@@ -285,6 +292,18 @@ fn forwarded_globals(matches: &ArgMatches) -> Vec<String> {
-     globals
+@@ -1,4 +1,5 @@
+ #import "../../crates/macos/src/system/launch_bridge.m"
++#import <objc/runtime.h>
+ 
+ static void require(bool condition, const char *message) {
+     if (!condition) {
+@@ -7,7 +8,7 @@ static void require(bool condition, const char *message) {
+     }
  }
  
-+fn admission(matches: &ArgMatches) -> catalog::Admission {
-+    let headed = match (matches.get_flag("headed"), matches.get_flag("allow-headed")) {
-+        (true, _) => catalog::HeadedMode::Always,
-+        (false, true) => catalog::HeadedMode::PerCall,
-+        (false, false) => catalog::HeadedMode::Off,
-+    };
-+    catalog::Admission {
-+        read_only: matches.get_flag("read-only"),
-+        headed,
-+    }
+-int main(void) {
++static void testDisplayNames(void) {
+     @autoreleasepool {
+         NSString *spanish = applicationPathForDisplayName(@"calculadora");
+         require([spanish isEqualToString:@"/System/Applications/Calculator.app"],
+@@ -18,5 +19,196 @@ int main(void) {
+         require(english == nil || [english hasSuffix:@"/Calculator.app"],
+                 "the English name never resolves to another bundle");
+     }
 +}
 +
- fn session_pinned(matches: &ArgMatches) -> bool {
-     matches.value_source("session") == Some(ValueSource::CommandLine)
-         || std::env::var_os("AGENT_DESKTOP_SESSION").is_some()
-```
-
-**File**: `src/mcp/mod_tests.rs` (modified, +4/-1)
-```diff
-@@ -119,7 +119,10 @@ fn oversized_messages_are_refused_and_the_next_message_still_reads() {
- #[test]
- fn a_read_only_server_refuses_a_mutating_call_and_hides_a_mutating_tool() {
-     let server = Server {
--        tools: catalog::admitted(true),
-+        tools: catalog::admitted(catalog::Admission {
-+            read_only: true,
-+            ..Default::default()
-+        }),
-         read_only: true,
-         ..server()
-     };
++@interface DocumentTestApplication : NSRunningApplication
++@property(nonatomic, copy) NSURL *testURL;
++@property(nonatomic, copy) NSString *testBundleID;
++@end
++
++@implementation DocumentTestApplication
++- (NSURL *)bundleURL { return self.testURL; }
++- (NSString *)bundleIdentifier { return self.testBundleID; }
++- (pid_t)processIdentifier { return 42; }
++- (BOOL)isTerminated { return NO; }
++- (NSDate *)launchDate { return [NSDate dateWithTimeIntervalSince1970:100]; }
++@end
++
++static DocumentTestApplication *selected;
++static NSString *installedPath;
++static NSUInteger resolutions;
++static NSUInteger sends;
++static NSURL *recipient;
++static NSUInteger proofs;
++static NSUInteger replies;
++static NSUInteger releases;
++static uint8_t errorKind;
++static uint8_t deliveryStarted;
++
++@interface NSRunningApplication (DocumentTargetTest)
+++ (NSRunningApplication *)documentTestApplicationWithPID:(pid_t)pid;
++@end
++
++@implementation NSRunningApplication (DocumentTargetTest)
+++ (NSRunningApplication *)documentTestApplicationWithPID:(pid_t)pid {
++    require(pid == 42, "the inventory-selected process is addressed");
++    return selected;
++}
++@end
++
++@interface NSWorkspace (DocumentTargetTest)
++- (NSString *)documentTestPathForApplication:(NSString *)name;
++- (void)documentTestOpenURLs:(NSArray<NSURL *> *)urls
++      withApplicationAtURL:(NSURL *)url
++             configuration:(NSWorkspaceOpenConfiguration *)configuration
++         completionHandler:(void (^)(NSRunningApplication *, NSError *))completion;
++- (void)documentTestOpenApplicationAtURL:(NSURL *)url
++                        configuration:(NSWorkspaceOpenConfiguration *)configuration
++                    completionHandler:(void (^)(NSRunningApplication *, NSError *))completion;
++@end
++
++@implementation NSWorkspace (DocumentTargetTest)
++- (NSString *)documentTestPathForApplication:(NSString *)name {
++    require(name.length > 0, "the caller's name is resolved independently");
++    resolutions++;
++    return installedPath;
++}
++- (void)documentTestOpenURLs:(NSArray<NSURL *> *)urls
++      withApplicationAtURL:(NSURL *)url
++             configuration:(NSWorkspaceOpenConfiguration *)configuration
++         completionHandler:(void (^)(NSRunningApplication *, NSError *))completion {
++    require(urls.count == 1, "one document reaches Launch Services");
++    require(!configuration.allowsRunningApplicationSubstitution, "substitution stays disabled");
++    sends++;
++    recipient = url;
++    completion(selected, nil);
++}
++- (void)documentTestOpenApplicationAtURL:(NSURL *)url
++                        configuration:(NSWorkspaceOpenConfiguration *)configuration
++                    completionHandler:(void (^)(NSRunningApplication *, NSError *))completion {
++    (void)configuration;
++    sends++;
++    recipient = url;
++    completion(selected, nil);
++}
++@end
++
++static uint8_t verify(void *context, int32_t pid, const char *path, const char *bundleID) {
++    (void)context;
++    require(pid == 42, "the selected PID is proved");
++    require(strcmp(path, selected.bundleURL.URLByResolvingSymlinksInPath.path.fileSystemRepresentation) == 0,
++            "the selected bundle path is proved");
++    require(strcmp(bundleID, selected.bundleIdentifier.UTF8String) == 0,
++            "even the impostor can prove its own bundle identifier");
++    proofs++;
++    return 0;
++}
++
++static void capture(void *context, const AgentDesktopLaunchResult *result) {
++    (void)context;
++    replies++;
++    errorKind = result->errorKind;
++    deliveryStarted = result->deliveryStarted;
++}
++
++static void release(void *context) {
++    (void)context;
++    releases++;
++}
++
++static void launch(NSString *identifier, BOOL bundleID, BOOL documents, BOOL addressed) {
++    resolutions = sends = proofs = replies = releases = 0;
++    recipient = nil;
++    errorKind = deliveryStarted = 255;
++    @autoreleasepool {
++        NSMutableDictionary *request = [@{
++            @"identifier": identifier,
++            @"bundle_id": @(bundleID),
++            @"documents": documents ? @[@"/tmp/private-document"] : @[],
++            @"arguments": @[],
++            @"environment": @{},
++            @"activates": @YES,
++            @"substitution": @NO,
++        } mutableCopy];
++        if (addressed) {
++            request[@"target"] = @{@"p
 ```
 
 #### Recent Merged Pull Requests:
@@ -2170,49 +1410,45 @@ Co-authored-by: AshY <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. macos): arm cursor overlay receive timeout before write shutdown
+## X. macos): verify installed bundle before named document forwarding
 
 **RULE**:
-When implementing operations in `crates/macos/src/system/cursor_overlay/spawn.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vercel-labs/agent-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/macos/src/system/launch_bridge.m`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vercel-labs/agent-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2edc6b74`: macos): arm cursor overlay receive timeout before write shutdown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e0f9adf2`: macos): verify installed bundle before named document forwarding. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/macos/src/system/cursor_overlay/spawn.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/macos/src/system/launch_bridge.m`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Sends one control and reads its acknowledgement. The receive timeout is
-/// armed before the write side is shut down: XNU rejects every `setsockopt`
-/// with `EINVAL` once a socket has both directions shut.
-    if remaining.is_zero() {
-    }
-    let budget = if travels {
-    stream
-        .shutdown(std::net::Shutdown::Write)
-        .map_err(|error| {
-            AdapterError::internal("Could not finish the cursor overlay control")
-                .with_platform_detail(error.to_string())
-        })?;
+            if (documents.count > 0 && ![request[@"bundle_id"] boolValue]) {
+                NSString *path = [workspace fullPathForApplication:identifier]
+                    ?: applicationPathForDisplayName(identifier);
+                NSURL *installed = path == nil ? nil :
+                    [[NSURL fileURLWithPath:path] URLByResolvingSymlinksInPath];
+                if (installed == nil || ![installed isEqual:url]) {
+                    completeError(
+                        holder,
+                        @"The addressed application is not the installed application named by the request",
+                        9,
+                        0
+                    );
+                    return true;
+                }
+            }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    stream
-        .shutdown(std::net::Shutdown::Write)
-        .map_err(|error| {
-            AdapterError::internal("Could not finish the cursor overlay control")
-                .with_platform_detail(error.to_string())
-        })?;
-    let budget = if remaining.is_zero() {
-    } else if travels {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2edc6b74` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e0f9adf2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -18907,3 +18907,6 @@
 | `CYCLE-20261214-NJUZ` | `2026-12-14T13:42:03.851Z` | `LiquidAI/LFM2.5-24B-A2B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md` | Yes (`4b3845f4...`) |
 | `CYCLE-20261214-NMT5` | `2026-12-14T13:42:07.673Z` | `mrjackwills/oxker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13995` | Yes (`3108d456...`) |
 | `CYCLE-20261214-NWS4` | `2026-12-14T13:42:20.596Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13996` | Yes (`80eafe06...`) |
+| `CYCLE-20261214-IP92` | `2026-12-14T14:06:17.174Z` | `black-forest-labs/flux-3-image-klein` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md` | Yes (`00235c87...`) |
+| `CYCLE-20261214-IRCK` | `2026-12-14T14:06:19.892Z` | `vercel-labs/agent-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13997` | Yes (`fa20016c...`) |
+| `CYCLE-20261214-IX80` | `2026-12-14T14:06:27.504Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13998` | Yes (`e0c2ea72...`) |

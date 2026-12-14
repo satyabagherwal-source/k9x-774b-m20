@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T01:14:07.921Z",
+  "timestamp": "2026-12-14T14:06:31.673Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-vercel-labs-agent-desktop-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [vercel-labs-agent-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T01:14:07.921Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T14:06:31.673Z`  
 > **Learning ID**: `LEARN-EVO-vercel-labs-agent-desktop-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from vercel-labs-agent-desktop-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md`  
 > **Source**: github ([https://github.com/vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop))  
-> **Source Version**: `43d839c1`  
+> **Source Version**: `e0f9adf2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T01:13:48.057Z  
+> **Timestamp**: 2026-12-14T14:06:18.155Z  
 > **Learning ID**: `learn-github-vercel-labs-agent-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T01:13:48.052Z  
+> **Harvest Timestamp**: 2026-12-14T14:06:18.150Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Computer use CLI for AI agents
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 27541 stars
+- **Stars / Engagement**: 28991 stars
 
 ---
 
@@ -1203,11 +1203,11 @@ pub(super) fn occluded(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #654** (2026-11-28): **[Bug]: macOS/Electron: surface search walks the whole app tree — small menus die on the 2048-node budget (`surface_search_limit`)**
-  *Symptoms*: ### agent-desktop version  agent-desktop 1.2.0  ### Operating system  macOS  ### OS version  macOS 27.2 (arm64, Apple Silicon)  ### Installation method  Homebrew (brew install agent-desktop)  ### Command run and full JSON output  ```shell $ agent-desktop select @snap:e777 "HTML" {"ok":false,"command":"select","error":{"code":"APP_UNRESPONSIVE","message":"Accessibility surface search exceeded its node budget","details":{"complete":false,"kind":"surface_search_limit","limit":2048},"disposition":{"delivery":"not_delivered","retry":"safe"}}}  $ agent-desktop snapshot --app Notion --surface menu -i --compact {"ok":false,"command":"snapshot","error":{"code":"APP_UNRESPONSIVE","message":"Accessibility surface search exceeded its node budget","details":{"complete":false,"kind":"surface_search_limit","limit":2048},"disposition":{"delivery":"not_delivered","retry":"safe"}}} ```  ### Steps to reproduce  1. Open Notion (dense Electron app, ~1000+ AX nodes) and open a native `<select>` dropdown (e.g. the export dialog's "Export format") 2. Run `agent-desktop select @snap:e777 "HTML"` against the select's ref (or `agent-desktop snapshot --app Notion --surface menu -i --compact` while any menu is open) 3. Observe `APP_UNRESPONSIVE` / `surface_search_limit` — the 2048-node budget is exhausted before the ~10-node menu surface is reached, apparently because the search walks the entire app tree (~100k nodes) 4. Same tree scoped with `--window-id` works fine, only surface-search is affected  ###
+- **Issue #759** (2026-12-01): **[Bug]: Sandbox guest VM not reachable on macOS**
+  *Symptoms*: ### agent-desktop version  agent-desktop 1.3.1  ### Operating system  macOS  ### OS version  macOS 27.2.1 Golden Gate  ### Installation method  Homebrew  ### Command run and full JSON output  ```shell $ agent-desktop sandbox status base {"version":"2.6","ok":true,"command":"sandbox","data":{"message":"Remote Login is unreachable, agent-desktop is not installed, and Accessibility is not granted in the guest.","name":"base","next":"agent-desktop sandbox status base","provider":"macos","state":"needs_setup"}} ```  ### Steps to reproduce  1. Create guest VM via `agent-desktop sandbox create work --provider macos --set from=base` 2. Start guest VM via `agent-desktop sandbox start base --window` 3. Finish macOS setup 4. Enable automatic login and remote login on guest VM 5. Run `sh "/Volumes/My Shared Files/guest-setup.sh"` on guest VM 6. Grant accessibility access for `Terminal.app` and `sshd-keygen-wrapper` on guest VM  ### Expected behavior  `agent-desktop sandbox status base` should return a positive status after setting up the guest VM.  ### Actual behavior  Guest VM is unreachable through host after working through the setup guide.  ### macOS Accessibility permission (macOS only)  - [x] I have granted Accessibility permission in **System Settings > Privacy & Security > Accessibility**  ### Logs / additional context  When running `agent-desktop --permissions` through `.local/bin` the reported status inside the VM itself is successful, only the connection from the host machine 
 
-- **Issue #581** (2026-11-28): **[Bug]: macOS: `close-app` times out with a generic busy suggestion while a quit prompt is waiting**
-  *Symptoms*: ### agent-desktop version  1.2.0  ### Operating system  macOS  ### OS version  macOS 26.5.2, Apple Silicon. TextEdit 1.20. Stage Manager on.  ### Installation method  `npm install -g agent-desktop`  ### Command run and full JSON output  ```shell $ agent-desktop close-app TextEdit {"version":"2.6","ok":false,"command":"close-app","error":{"code":"TIMEOUT","message":"Operation exceeded its deadline","suggestion":"The target application may be busy or unresponsive","details":{"app":"TextEdit","force":false,"pid":47736,"steps":[{"label":"terminate_request","mechanism":"semantic_api","outcome":"succeeded","verified":false}],"target":{"kind":"app","name":"TextEdit","process":{"instance":"macos-proc-v1:1793896983:23256","pid":47736}}},"disposition":{"delivery":"delivered_unverified","retry":"unsafe"}}}  $ agent-desktop list-surfaces --app TextEdit {"version":"2.6","ok":true,"command":"list-surfaces","data":{"pid":47736,"surfaces":[{"id":"focused-window","title":"","type":"alert"}]}} ```  ### Steps to reproduce  1. Run `agent-desktop launch TextEdit`, then click **File > New** by its ref from `snapshot --app TextEdit --surface menubar -i`. 2. Type into the new document with `agent-desktop type`. 3. Run `agent-desktop focus-window --window-id <window>`, take a fresh menubar snapshot, then click **File > Duplicate** by its ref. Before the focus it is listed as `disabled`, as #377 describes for TextEdit's document commands in the background. 4. Run `agent-desktop close-app TextEdit`. 5.
+- **Issue #707** (2026-12-03): **[Bug]: Windows: `select @container "Option"` returns ACTION_NOT_SUPPORTED on a WinForms ListBox and ComboBox, although the option exists and selecting it directly works**
+  *Symptoms*: ### agent-desktop version  agent-desktop 1.3.1  ### Operating system  Windows  ### OS version  Windows 11 Pro, build 26300  ### Installation method  GitHub release  ### Command run and full JSON output  ```shell $ agent-desktop select @<snap>:e3 "Beta"        # e3 = the ComboBox (DropDownList) {"command":"select","error":{"code":"ACTION_NOT_SUPPORTED","details":{"actionable":false,"checks":[{"check":"visible","status":"pass"},{"check":"enabled","status":"pass"},{"check":"supported_action","reason":"Select or Click is not available","status":"fail"},{"check":"policy","status":"pass"}],"observed_bounds_hash":17984193477429814286},"disposition":{"delivery":"not_delivered","retry":"safe"},"message":"Target is not actionable: supported_action (Select or Click is not available)","suggestion":"Waiting will not help: this element cannot satisfy the action as targeted. Target an element that advertises the action (check available_actions in a fresh snapshot). For a dropdown without select support, open it with click, inspect its choices, and use explicit keyboard input."},"ok":false,"version":"2.6"}  $ agent-desktop select @<snap>:e6 "Item 05"     # e6 = the ListBox {"command":"select","error":{"code":"ACTION_NOT_SUPPORTED","details":{"actionable":false,"checks":[{"check":"visible","status":"pass"},{"check":"enabled","status":"pass"},{"check":"supported_action","reason":"Select or Click is not available","status":"fail"},{"check":"policy","status":"pass"}],"observed_bounds_hash":16181
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1224,131 +1224,190 @@ pub(super) fn occluded(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `43d839c1` (2026-11-30)
-**Commit Message**: chore(release): 1.4.0 (#756)
+### Incident Patch 1: `e0f9adf2` (2026-12-13)
+**Commit Message**: fix(macos): verify installed bundle before named document forwarding (#930)
 
-**File**: `CHANGELOG.md` (modified, +33/-0)
+* fix(macos): verify installed bundle before named document forwarding
+
+Co-authored-by: Lahfir <[REDACTED_EMAIL]>
+
+* Merge branch 'main' of /opt/omniagent/github/vercel-labs/agent-desktop/full/0d6e4079e367 into fix/macos-named-document-recipient
+
+Co-authored-by: Lahfir <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: vercel[bot] <35613825+vercel[bot]@users.noreply.github.com>
+
+**File**: `crates/macos/src/system/launch_bridge.m` (modified, +15/-0)
 ```diff
-@@ -1,5 +1,38 @@
- # Changelog
- 
-+## [1.4.0](https://github.com/vercel-labs/agent-desktop/compare/v1.3.1...v1.4.0) (2026-11-29)
-+
-+### ⚠ BREAKING CHANGES
-+
-+* `sandbox create --set user=<name>` is removed. The `macos` sandbox provider now communicates with `agent-desktop-guest.app` over the VM socket instead of SSH; sandboxes set up by 1.3.0 open their setup window on the next start so you can re-run `guest-setup.sh` and enable `agent-desktop-guest` in Accessibility. ([#675](https://github.com/vercel-labs/agent-desktop/pull/675))
-+* Default headless mode no longer permits `press` without `--app` or `--window-id` (nor `clipboard-set`, `clipboard-clear`, `focus-window`, `launch --activate`, or un-minimizing `restore`), failing with `POLICY_DENIED` before anything is sent. In the C library, `ad_execute_by_ref` and `ad_execute_by_ref_timeout` with `AD_ACTION_KIND_PRESS_KEY` and `AD_POLICY_KIND_HEADLESS` return `AD_RESULT_ERR_POLICY_DENIED` when the element does not advertise a native key press; pass `AD_POLICY_KIND_FOCUS_FALLBACK` or `AD_POLICY_KIND_HEADED` when needed. ([#660](https://github.com/vercel-labs/agent-desktop/pull/660), [#667](https://github.com/vercel-labs/agent-desktop/pull/667), [#683](https://github.com/vercel-labs/agent-desktop/pull/683))
-+
-+### Features
-+
-+* Run background actions headless across macOS, Windows, and Linux behind one core foreground gate (`POLICY_DENIED` with `details.effect` and `details.mechanisms`), and guard headless window-opening commands with a core front guard that restores the user's focused window and window order (`focus_returned`, `details.front_watch`). On Windows, disable UIA `AutoSetFocus` so control patterns run headless, and select Win32 tabs headless through `TCM_SETCURFOCUS`. ([#660](https://github.com/vercel-labs/agent-desktop/pull/660), [#683](https://github.com/vercel-labs/agent-desktop/pull/683))
-+* Update the JSON response envelope to `2.7`. Report `data.disposition` on `launch`, `open-system-surface`, `focus-window`, `dismiss-notification`, and `dismiss-all-notifications`, and read an effect witness around `click`, `double-click`, `right-click`, `triple-click`, and `select` to report `data.effect` and `details.witness_diff` (upgrading a `delivery_uncertain` error to `delivered_verified` when a strong change is observed). ([#666](https://github.com/vercel-labs/agent-desktop/pull/666), [#704](https://github.com/vercel-labs/agent-desktop/pull/704))
-+* Add `wait --surface <popover|sheet|alert|menu|any> --app <app>` and expand `list-surfaces` across all app windows, macOS floating/panel windows and popovers, Windows owned pop-up tool windows, and Linux showing alerts. ([#702](https://github.com/vercel-labs/agent-desktop/pull/702), [#705](https://github.com/vercel-labs/agent-desktop/pull/705))
-+* Close the target's open menu, drop-down, or popover in the background when `press escape` (or `esc`) with `--app` or `--window-id` is refused for missing focus, verifying that the surface closes. ([#702](https://github.com/vercel-labs/agent-desktop/pull/702), [#704](https://github.com/vercel-labs/agent-desktop/pull/704))
-+* Report `row_count` and `column_count` on table and grid nodes and keep sized tables collapsed to one node under `--skeleton`. On macOS, export cell grid positions (`AD_IDENTIFIER_KIND_GRID_CELL = 5`) as `native_id` for `find --role cell --native-id`, and let `set-value` and `clear` edit a pressable cell in one call through its in-place editor with read-back verification. On Linux and Windows, support background cell text/number/selection actions without putting grid position into ref identity. ([#689](https://github.com/vercel-labs/agent-desktop/pull/689), [#702](https://github.com/vercel-labs/agent-desktop/pull/702))
-+
-+### Performance
-+
-+* Cut CI runtime by batching Rust source-rule checks, parallelizing JEV integration tests, using virtual clocks in unit tests, sharing pruned dependency caches, and removing the redundant CodeQL workflow. ([#728](https://github.com/vercel-labs/agent-desktop/pull/728))
-+* On Linux, read table cells with a single bounded `GetText` call instead of fetching unbounded text. ([#689](https://github.com/vercel-labs/agent-desktop/pull/689))
-+
-+### Bug Fixes
-+
-+* Confine macOS sandbox host-key writes without following symlinks and bound guest probe replies ([#673](https://github.com/vercel-labs/agent-desktop/pull/673)), then replace SSH with the nonce-authenticated `agent-desktop-guest.app` VM socket channel while keeping 1.3.0 compatibility markers and preserving setup records on slow boots ([#675](https://github.com/vercel-labs/agent-desktop/pull/675)).
-+* Scope tokenless twin refs by their nearest unique ancestor (`scope.chain`), deduplicated per refmap and bounded in memory with an O(N) Euler-tour index. ([#683](https://github.com/vercel-labs/agent-desktop/pull/683))
-+* Report truthful error codes and recovery hints: add `details.cause` (`deadline`, `unreadable_elements`, `traversal_limit`) to incomplete-locator `TIME
+@@ -304,6 +304,21 @@ bool agent_desktop_open_application(
+             if (url == nil) {
+                 return true;
+             }
++            if (documents.count > 0 && ![request[@"bundle_id"] boolValue]) {
++                NSString *path = [workspace fullPathForApplication:identifier]
++                    ?: applicationPathForDisplayName(identifier);
++                NSURL *installed = path == nil ? nil :
++                    [[NSURL fileURLWithPath:path] URLByResolvingSymlinksInPath];
++                if (installed == nil || ![installed isEqual:url]) {
++                    completeError(
++                        holder,
++                        @"The addressed application is not the installed application named by the request",
++                        9,
++                        0
++                    );
++                    return true;
++                }
++            }
+         } else {
+             if ([request[@"bundle_id"] boolValue]) {
+                 url = [workspace URLForApplicationWithBundleIdentifier:identifier];
 ```
 
-**File**: `Cargo.lock` (modified, +6/-6)
+**File**: `tests/native/launch_display_name_test.m` (modified, +193/-1)
 ```diff
-@@ -19,7 +19,7 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
+@@ -1,4 +1,5 @@
+ #import "../../crates/macos/src/system/launch_bridge.m"
++#import <objc/runtime.h>
  
- [[package]]
- name = "agent-desktop"
--version = "1.3.1"
-+version = "1.4.0"
- dependencies = [
-  "agent-desktop-core",
-  "agent-desktop-linux",
-@@ -38,7 +38,7 @@ dependencies = [
+ static void require(bool condition, const char *message) {
+     if (!condition) {
+@@ -7,7 +8,7 @@ static void require(bool condition, const char *message) {
+     }
+ }
  
- [[package]]
- name = "agent-desktop-core"
--version = "1.3.1"
-+version = "1.4.0"
- dependencies = [
-  "base64",
-  "libc",
-@@ -52,7 +52,7 @@ dependencies = [
- 
- [[package]]
- name = "agent-desktop-ffi"
--version = "1.3.1"
-+version = "1.4.0"
- dependencies = [
-  "agent-desktop-core",
-  "agent-desktop-linux",
-@@ -68,7 +68,7 @@ dependencies = [
- 
- [[package]]
- name = "agent-desktop-linux"
--version = "1.3.1"
-+version = "1.4.0"
- dependencies = [
-  "agent-desktop-core",
-  "async-io",
-@@ -85,7 +85,7 @@ dependencies = [
- 
- [[package]]
- name = "agent-desktop-macos"
--version = "1.3.1"
-+version = "1.4.0"
- dependencies = [
-  "accessibility-sys",
-  "agent-desktop-core",
-@@ -104,7 +104,7 @@ dependencies = [
- 
- [[package]]
- name = "agent-desktop-windows"
--version = "1.3.1"
-+version = "1.4.0"
- dependencies = [
-  "agent-desktop-core",
-  "png",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@ resolver = "2"
- edition      = "2024"
- rust-version = "1.89"
- license      = "Apache-2.0"
--version      = "1.3.1"
-+version      = "1.4.0"
- 
- [workspace.dependencies]
- clap               = { version = "4.6", features = ["derive"] }
-```
-
-**File**: `npm/package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "agent-desktop",
--  "version": "1.3.1",
-+  "version": "1.4.0",
-   "description": "Reliable computer use for AI agents — observe and operate desktop apps via native accessibility trees",
-   "license": "Apache-2.0",
-   "repository": {
+-int main(void) {
++static void testDisplayNames(void) {
+     @autoreleasepool {
+         NSString *spanish = applicationPathForDisplayName(@"calculadora");
+         require([spanish isEqualToString:@"/System/Applications/Calculator.app"],
+@@ -18,5 +19,196 @@ int main(void) {
+         require(english == nil || [english hasSuffix:@"/Calculator.app"],
+                 "the English name never resolves to another bundle");
+     }
++}
++
++@interface DocumentTestApplication : NSRunningApplication
++@property(nonatomic, copy) NSURL *testURL;
++@property(nonatomic, copy) NSString *testBundleID;
++@end
++
++@implementation DocumentTestApplication
++- (NSURL *)bundleURL { return self.testURL; }
++- (NSString *)bundleIdentifier { return self.testBundleID; }
++- (pid_t)processIdentifier { return 42; }
++- (BOOL)isTerminated { return NO; }
++- (NSDate *)launchDate { return [NSDate dateWithTimeIntervalSince1970:100]; }
++@end
++
++static DocumentTestApplication *selected;
++static NSString *installedPath;
++static NSUInteger resolutions;
++static NSUInteger sends;
++static NSURL *recipient;
++static NSUInteger proofs;
++static NSUInteger replies;
++static NSUInteger releases;
++static uint8_t errorKind;
++static uint8_t deliveryStarted;
++
++@interface NSRunningApplication (DocumentTargetTest)
+++ (NSRunningApplication *)documentTestApplicationWithPID:(pid_t)pid;
++@end
++
++@implementation NSRunningApplication (DocumentTargetTest)
+++ (NSRunningApplication *)documentTestApplicationWithPID:(pid_t)pid {
++    require(pid == 42, "the inventory-selected process is addressed");
++    return selected;
++}
++@end
++
++@interface NSWorkspace (DocumentTargetTest)
++- (NSString *)documentTestPathForApplication:(NSString *)name;
++- (void)documentTestOpenURLs:(NSArray<NSURL *> *)urls
++      withApplicationAtURL:(NSURL *)url
++             configuration:(NSWorkspaceOpenConfiguration *)configuration
++         completionHandler:(void (^)(NSRunningApplication *, NSError *))completion;
++- (void)documentTestOpenApplicationAtURL:(NSURL *)url
++                        configuration:(NSWorkspaceOpenConfiguration *)configuration
++                    completionHandler:(void (^)(NSRunningApplication *, NSError *))completion;
++@end
++
++@implementation NSWorkspace (DocumentTargetTest)
++- (NSString *)documentTestPathForApplication:(NSString *)name {
++    require(name.length > 0, "the caller's name is resolved independently");
++    resolutions++;
++    return installedPath;
++}
++- (void)documentTestOpenURLs:(NSArray<NSURL *> *)urls
++      withApplicationAtURL:(NSURL *)url
++             configuration:(NSWorkspaceOpenConfiguration *)configuration
++         completionHandler:(void (^)(NSRunningApplication *, NSError *))completion {
++    require(urls.count == 1, "one document reaches Launch Services");
++    require(!configuration.allowsRunningApplicationSubstitution, "substitution stays disabled");
++    sends++;
++    recipient = url;
++    completion(selected, nil);
++}
++- (void)documentTestOpenApplicationAtURL:(NSURL *)url
++                        configuration:(NSWorkspaceOpenConfiguration *)configuration
++                    completionHandler:(void (^)(NSRunningApplication *, NSError *))completion {
++    (void)configuration;
++    sends++;
++    recipient = url;
++    completion(selected, nil);
++}
++@end
++
++static uint8_t verify(void *context, int32_t pid, const char *path, const char *bundleID) {
++    (void)context;
++    require(pid == 42, "the selected PID is proved");
++    require(strcmp(path, selected.bundleURL.URLByResolvingSymlinksInPath.path.fileSystemRepresentation) == 0,
++            "the selected bundle path is proved");
++    require(strcmp(bundleID, selected.bundleIdentifier.UTF8String) == 0,
++            "even the impostor can prove its own bundle identifier");
++    proofs++;
++    return 0;
++}
++
++static void capture(void *context, const AgentDesktopLaunchResult *result) {
++    (void)context;
++    replies++;
++    errorKind = result->errorKind;
++    deliveryStarted = result->deliveryStarted;
++}
++
++static void release(void *context) {
++    (void)context;
++    releases++;
++}
++
++static void launch(NSString *identifier, BOOL bundleID, BOOL documents, BOOL addressed) {
++    resolutions = sends = proofs = replies = releases = 0;
++    recipient = nil;
++    errorKind = deliveryStarted = 255;
++    @autoreleasepool {
++        NSMutableDictionary *request = [@{
++            @"identifier": identifier,
++            @"bundle_id": @(bundleID),
++            @"documents": documents ? @[@"/tmp/private-document"] : @[],
++            @"arguments": @[],
++            @"environment": @{},
++            @"activates": @YES,
++            @"substitution": @NO,
++        } mutableCopy];
++        if (addressed) {
++            request[@"target"] = @{@"p
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #756** (2026-11-30): chore(release): 1.4.0 (@lahfir)
-- **PR #744** (closed): feat(snapshot): attribute a menu surface to the delivery that opened it (@CaicaiNo)
-- **PR #739** (closed): fix: report lease timeouts as undelivered (@XSY-28)
-- **PR #734** (2026-11-23): Version the OG image URL by card content (@ctate)
-- **PR #733** (2026-11-23): Use the Vercel Labs OG card generator (@ctate)
-- **PR #732** (2026-11-23): Use the Vercel Labs lockup in the docs header (@ctate)
+- **PR #943** (2026-12-12): feat(snapshot): add --since to return only what changed (@lahfir)
+- **PR #942** (2026-12-12): feat(core): save a compact baseline beside each snapshot (@lahfir)
+- **PR #941** (2026-12-12): feat(core): add an opt-in age limit for saved snapshots (@lahfir)
+- **PR #939** (2026-12-12): feat(macos): show menu item keyboard shortcuts in snapshots (@lahfir)
+- **PR #938** (2026-12-12): refactor(macos): read menu item shortcuts in one batched call (@lahfir)
+- **PR #937** (2026-12-12): feat(macos): read a link's URL with get --property url (@lahfir)
 
 ---
 
@@ -1368,26 +1427,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release): 1.4.0
+## X. macos): verify installed bundle before named document forwarding
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vercel-labs/agent-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/macos/src/system/launch_bridge.m`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vercel-labs/agent-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `43d839c1`: release): 1.4.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e0f9adf2`: macos): verify installed bundle before named document forwarding. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/macos/src/system/launch_bridge.m`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## [1.4.0](https://github.com/vercel-labs/agent-desktop/compare/v1.3.1...v1.4.0) (2026-11-29)
-
-### ⚠ BREAKING CHANGES
-
-* `sandbox create --set user=<name>` is removed. The `macos` sandbox provider now communicates with `agent-desktop-guest.app` over the VM socket instead of SSH; sandboxes set up by 1.3.0 open their setup window on the next start so you can re-run `guest-setup.sh` and enable `agent-desktop-guest` in Accessibility. ([#675](https://github.com/vercel-labs/agent-desktop/pull/675))
-* Default headless mode no longer permits `press` without `--app` or `--window-id` (nor `clipboard-set`, `clipboard-clear`, `focus-window`, `launch --activate`, or un-minimizing `restore`), failing with `POLICY_DENIED` before anything is sent. In the C library, `ad_execute_by_ref` and `ad_execute_by_ref_timeout` with `AD_ACTION_KIND_PRESS_KEY` and `AD_POLICY_KIND_HEADLESS` return `AD_RESULT_ERR_POLICY_DENIED` when the element does not advertise a native key press; pass `AD_POLICY_KIND_FOCUS_FALLBACK` or `AD_POLICY_KIND_HEADED` when needed. ([#660](https://github.com/vercel-labs/agent-desktop/pull/660), [#667](https://github.com/vercel-labs/agent-desktop/pull/667), [#683](https://github.com/ver
+            if (documents.count > 0 && ![request[@"bundle_id"] boolValue]) {
+                NSString *path = [workspace fullPathForApplication:identifier]
+                    ?: applicationPathForDisplayName(identifier);
+                NSURL *installed = path == nil ? nil :
+                    [[NSURL fileURLWithPath:path] URLByResolvingSymlinksInPath];
+                if (installed == nil || ![installed isEqual:url]) {
+                    completeError(
+                        holder,
+                        @"The addressed application is not the installed application named by the request",
+                        9,
+                        0
+                    );
+                    return true;
+                }
+            }
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1397,7 +1465,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `43d839c1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e0f9adf2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

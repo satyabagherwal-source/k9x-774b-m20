@@ -18940,3 +18940,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-14T13:42:03.857Z |
 | `learn-github-mrjackwills-oxker` | `https://github.com/mrjackwills/oxker` | `3f53d31b` | Multi-dimensional audit evidence | 2026-12-14T13:42:07.679Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `b0f522a1` | Multi-dimensional audit evidence | 2026-12-14T13:42:20.601Z |
+| `learn-huggingface-black-forest-labs-flux-3-image-klein` | `https://huggingface.co/black-forest-labs/flux-3-image-klein` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-14T14:06:17.180Z |
+| `learn-github-vercel-labs-agent-desktop` | `https://github.com/vercel-labs/agent-desktop` | `e0f9adf2` | Multi-dimensional audit evidence | 2026-12-14T14:06:19.898Z |
+| `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `fe9ab8b6` | Multi-dimensional audit evidence | 2026-12-14T14:06:27.510Z |
