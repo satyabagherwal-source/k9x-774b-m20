@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "3b7de99e",
+  "source_version": "2a575333",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T04:24:42.271Z",
+  "timestamp": "2026-12-14T20:05:58.688Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `3b7de99e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T04:24:42.271Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `2a575333`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T20:05:58.688Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,14 +31,14 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T04:24:40.977Z  
+> **Harvest Timestamp**: 2026-12-14T20:05:56.283Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `NucleoidAI/Nucleoid`
-- **Description**: Logic Language for World Models 🌱🐋🌍
+- **Description**: Logic Language 🌱🐋🌍
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
 - **Stars / Engagement**: 772 stars
@@ -114,6 +114,7 @@ pub fn generate(statement: &Stmt) -> String {
         Stmt::While { condition, body } => loop_key("while", condition, body),
         Stmt::Repeat { count, body } => loop_key("repeat", count, body),
         Stmt::RepeatUntil { body, condition } => until_key(body, condition),
+        Stmt::RepeatAs { count, name, body } => indexed_key(count, name, body),
         Stmt::Try { .. } | Stmt::TryFinally { .. } => "try".to_string(),
         Stmt::Declaration { name, type_name } => format!("{name}:{type_name}"),
         Stmt::Pass => "pass".to_string(),
@@ -161,6 +162,14 @@ fn until_key(body: &[Stmt], condition: &Expr) -> String {
 
 fn until_suite(body: &[Stmt], condition: &Expr) -> String {
     format!("repeat:\n{}\nuntil {condition}", indent(&source_all(body)))
+}
+
+fn indexed_key(count: &Expr, name: &str, body: &[Stmt]) -> String {
+    format!("repeat({count} as {name}){{{}}}", generate_all(body))
+}
+
+fn indexed_suite(count: &Expr, name: &str, body: &[Stmt]) -> String {
+    format!("repeat {count} as {name}:\n{}", indent(&source_all(body)))
 }
 
 fn try_suite(body: &[Stmt], parameter: &str, catch: &[Stmt]) -> String {
@@ -276,6 +285,7 @@ fn source(statement: &Stmt) -> String {
         Stmt::While { condition, body } => loop_suite("while", condition, body),
         Stmt::Repeat { count, body } => loop_suite("repeat", count, body),
         Stmt::RepeatUntil { body, condition } => until_suite(body, condition),
+        Stmt::RepeatAs { count, name, body } => indexed_suite(count, name, body),
         Stmt::Try {
             body,
             parameter,
@@ -484,6 +494,10 @@ impl Parser {
             return Ok(Stmt::Repeat { count, body });
         }
 
+        if let Some(statement) = self.indexed_statement()? {
+            return Ok(statement);
+        }
+
         if let Some(name) = self.enum_header() {
             return self.enum_declaration(name);
         }
@@ -606,9 +620,7 @@ impl Parser {
         Ok(Stmt::ValueAssign { target, value })
     }
 
-    fn suppose_statement(&mut self, expression: &Expr) -> Result<Option<Stmt>> {
-        if !heads_suppose(expression) {
-            return
+    fn suppose_statement(&mut sel
 ```
 
 ### Core Architecture Module: `src/state.rs`
@@ -1193,12 +1205,34 @@ const SYNTHESIZING_ROUTINE = [{ x: 1, y: 1, rotation: 90 }];
 
 async function synthesize({ train, dataset, index, routine }) {
   const { x, y, rotation } = routine;
-  const potential_instances = [];
 
-  for (const instance of dataset.instances) {
-    const input_instance_matrix = Matrix.rotate_instance(
+  const copies = dataset.instances.map((instance) => ({
+    instance,
+    matrix: Matrix.rotate_instance(
       Matrix.move_instance(instance.input_instance_matrix, x, y),
       rotation
+    ),
+  }));
+
+  const matrices = [
+    dataset.input_matrix,
+    ...copies.map(({ matrix }) => matrix),
+  ];
+  const canvas_width: number = Math.max(
+    ...matrices.map((matrix) => matrix[0]?.length ?? 0)
+  );
+  const canvas_height: number = Math.max(
+    ...matrices.map((matrix) => matrix.length)
+  );
+  const potential_instances = [];
+
+  for (const { instance, matrix } of copies) {
+    const input_instance_matrix = Matrix.pad(
+      matrix,
+      canvas_height,
+      canvas_width,
+      0,
+      0
     );
 
     const synthesized_instance_name = instance.instance_name + "s" + index;
@@ -1236,15 +1270,11 @@ async function synthesize({ train, dataset, index, routine }) {
       volume: input_volume,
     });
 
-    const canvas_width: number = input_instance_matrix[0].length;
-    const canvas_height: number = input_instance_matrix.length;
-    const class_declaration = train.class_declaration;
-
     synthesized_instance.input_value = await nucleoid.run(
       [
         `canvas_width = ${canvas_width}`,
         `canvas_height = ${canvas_height}`,
-        class_declaration,
+        train.class_declaration,
         synthesized_instance.implementation,
         `${synthesized_instance_name}`,
       ].join("\n\n")
@@ -1256,11 +1286,6 @@ async function synthesize({ train, dataset, index, routine }) {
   const implementations = potential_instances.map(
     ({ implementation }) => implementation
   );
-
-  const canvas_width: number =
-    potential_instances[0].input_instance_matrix[0].length;
-  const canvas_height: number =
-    potential_instances[0].input_instance_matrix.length;
 
   const potential_objects = await nucleoid.run(
     [
@@ -1311,15 +1336,16 @@ function validate({ instance }) {
   };
 }
 
-function compose({ instances }) {
+function compose({ instances, output_canvas }) {
   return {
-    input_matrix: instances.reduce(
-      (acc, instance) => Matrix.merge(acc, instance.input_instance_matrix),
-      [[0]]
+    input_matrix: Matrix.merge(
+      ...instances.map(({ input_instance_matrix }) => input_instance_matrix)
     ),
-    output_matrix: instances.reduce(
-      (acc, instance) => Matrix.merge(acc, instance.output_instance_matrix),
-      [[0]]
+    output_matrix: Matrix.canvas(
+      Matrix.merge(
+        ...instances.map(({ output_instance_matrix }) => output_instance_matrix)
+      ),
+      output_canvas
     ),
     instances,
   };
@@ -1722,401 +1748,725 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b876a04d` (2026-12-04)
-**Commit Message**: NUC 191 Fixed Runtime Clock
+### Incident Patch 1: `2a575333` (2026-12-14)
+**Commit Message**: Draft NUC 205 Inline Program Arguments
 
-Accepted under the automatic acceptance rule, in a continuous cycle:
-every hard criterion passes, every policy check passes, and the
-independent evaluation's overall decision is Accepted.
+Category: Runtime features, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
+registry, p = 1/5, no redraw, on 14-Dec-2026. No stale Draft was found
+first: the only allocated Draft, NUC 204, was claimed 8 hours earlier.
+The runtime applicability is new_feature, since no accepted option, API
+or program runs program text given as a command-line argument, so the
+token comparison is skipped entirely.
 
-As a Runtime features proposal with the runtime applicability
-new_feature, which the evaluator confirmed, the token comparison was
-skipped with the reason new_runtime_feature: at the accepted revision no
-program, built-in, option or public API can fix the clock, so no accepted
-spelling exists to compare with. The skip is not a passing gate.
+Requested change: the command line takes program text directly with
+-e <CODE> / --eval <CODE>, as python -c and node -e do.
+- The option may repeat; each text is one more source, run after any
+  files in command-line order, in the same runtime, joining NUC 203's
+  run of several sources: everything compiles before anything runs, each
+  source runs as its own run, and the first failure ends the invocation.
+- With one source in all, its errors and failed assertions stay
+  unprefixed; with several, inline texts are named -e 1, -e 2, ... as
+  files are named by their paths.
+- An inline text with no file starts no REPL or workspace.
+- --check checks inline texts the same way.
+- Command line
 
-Runtime::set_fixed_time(Some(time)) fixes the current time, and
-Runtime::fixed_time() returns what was set; None, the default, keeps
-reading the system clock. With a fixed time exactly the three readings
-return it, in whole milliseconds since the Unix epoch, rounded down and
-saturating at the i64 range: Date() without an argument, Date.now() and
-Date.UTC(...). The setting configures the runtime rather than a program:
-no dependency is recorded, rollback, suppose and clear() keep it, clones
-copy it, and compiled programs and batches read it when they run.
-nucleoid --now <TIME> sets it for file runs, the line REPL and the
-terminal wo
-
-**File**: `README.md` (modified, +9/-0)
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -106,6 +106,15 @@ with `TypeError: Step limit exceeded` and changes nothing. Without the flag
- nothing is limited. The Rust library's `Runtime::set_step_limit` does the
- same; see [NUC 185](docs/nuc-0185.md).
+@@ -216,6 +216,7 @@ Created: 31-Jul-2026
+ | [198](nuc-0198.md) | Definite Descriptions | Accepted |
+ | [202](nuc-0202.md) | Most Quantifiers | Accepted |
+ | [204](nuc-0204.md) | All-Distinct Quantifiers | Draft |
++| [205](nuc-0205.md) | Inline Program Arguments | Draft |
  
-+`nucleoid --now TIME` fixes the current time, so a model that reads the
-+clock gives the same result on every run: `Date()` without an argument,
-+`Date.now()` and `Date.UTC()` read `TIME`, a whole number of milliseconds
-+since the Unix epoch, such as `1796299200000`, or a date text such as
-+`2026-12-03T12:00:00Z`. It applies to a file run and to each submission in
-+both interactive interfaces, and combines with `--max-steps`. Without the
-+option the system clock is read. The Rust library's
-+`Runtime::set_fixed_time` does the same; see [NUC 191](docs/nuc-0191.md).
+ ### Language compatibility
+ 
+@@ -463,6 +464,7 @@ Created: 31-Jul-2026
+ | [202](nuc-0202.md) | Most Quantifiers | Standards Track | Reasoning enhancement | Accepted |
+ | [203](nuc-0203.md) | Multi-File Runs | Standards Track | Runtime features | Accepted |
+ | [204](nuc-0204.md) | All-Distinct Quantifiers | Standards Track | Reasoning enhancement | Draft |
++| [205](nuc-0205.md) | Inline Program Arguments | Standards Track | Runtime features | Draft |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0205.md` (added, +87/-0)
+```diff
+@@ -0,0 +1,87 @@
++# NUC 205 -- Inline Program Arguments
++
++```
++NUC: 205
++Title: Inline Program Arguments
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Runtime features
++Created: 14-Dec-2026
++```
++
++## Abstract
++
++- Let the command line take program text directly:
++  `nucleoid -e 'x = 2' -e 'x * 21'`, or the long form `--eval <CODE>`,
++  runs the given text as a source of its own, as `python -c`,
++  `node -e`, `ruby -e` and `perl -e` do.
++  - The option may repeat. Each text is one more source, run after any
++    files, in command-line order, in the same runtime, so
++    `nucleoid model.nuc -e 'Room(width=2, depth=3).area'` loads the model
++    from its file and then asks its question inline.
++  - Inline texts join the run of several sources that NUC 203 defines:
++    every source is read and compiled before any runs, each runs as its own
++    run, and the first failure ends the invocation. On success the last
++    source's result is printed, then the graph with `--graph`, then every
++    source's failed assertions in order.
++  - With one source in all, its errors and failed assertions are printed
++    unprefixed, as a single file's are. With several, each inline text is
++    named by its position among the inline texts, `-e 1`, `-e 2` and so
++    on, as files are named by their paths, as in
++    `-e 2: ReferenceError: total is not defined (line 1, column 1)`.
++  - An inline text with no file starts no REPL or workspace: the
++    invocation runs the text and exits.
++- `nucleoid --check -e '<code>'` checks inline texts the same way, with
++  any files, and reports the first source that fails.
++- Every command line without `-e` or `--eval` behaves exactly as at the
++  accepted revision, where `-e` and `--eval` are usage errors with exit
++  status 2. No language syntax, built-in or library API changes.
++- No accepted option, API or program runs program text given as a
++  command-line argument, so the runtime applicability is `new_feature` and
++  the token comparison is skipped entirely, not passed.
++
++## Motivation
++
++- Language models and the agents around them mostly call tools with one
++  command line. Asking a world model a question today means writing the
++  question to a temporary file first, or piping it to the REPL, which
++  prints its banner and a result for every statement.
++- A one-line question about a model kept in a file is the most common
++  case: `nucleoid model.nuc -e 'Room.filter(r => r.area > 5).length'`
++  answers it without a temporary file, and its answer is the only line
++  printed.
++- Scripts, `Makefile`s and CI steps embed short checks the same way, for
++  example `nucleoid --check -e "$generated"` to validate model output
++  before saving it.
++- Every mainstream interpreter has this option: `python -c`,
++  `node -e`/`--eval`, `ruby -e`, `perl -e`, `php -r`, `deno eval` and
++  `swipl -g` for Prolog goals. NUC 203 set an `--eval` option aside as a
++  separate proposal; this is that proposal.
++- Running inline text as one more source of the run that NUC 203 defines
++  keeps one model of an invocation: the same compile-first rule, the same
++  separate runs and the same naming of errors, with no new rule for where
++  inline text goes.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
+```
+
+---
+
+### Incident Patch 2: `ccf2a541` (2026-12-14)
+**Commit Message**: NUC 203 Multi-File Runs
+
+Accepted under the automatic acceptance rule in a continuous cycle: every
+hard criterion passes, every policy check passes, and the independent
+evaluation's overall decision is Accepted. The stale Draft allocated in
+2bb05acf was claimed in 86cf9f4e, which the candidate pins.
+
+The binary now runs several source files in one invocation, in order, in
+one runtime: every file compiles before any runs, each runs as its own
+run, the first failure stops the invocation, and with several files each
+error and failed assertion names its file. --check takes several files
+the same way. With no file or one file nothing changes.
+
+Hard criteria, rechecked on the integrated tree:
+- No compile errors: cargo fmt --check, cargo build --all-targets,
+  cargo clippy --all-targets -- -D warnings and git diff --check pass.
+- Every test passes: the full cargo test --no-fail-fast gives 5,307
+  passed, 0 failed and 25 ignored in 210 test binaries, including the 12
+  new tests in tests/multi_file_runs.rs; no existing test changed, and
+  the accepted baseline's 1,551 cases replay.
+- Backward compatible: 12,681 proposer and 3,401 evaluator comparisons of
+  the accepted and candidate binar
+
+**File**: `README.md` (modified, +8/-0)
+```diff
+@@ -126,6 +126,14 @@ Errors that only running finds, such as an undefined name, are not reported.
+ The Rust library's `Runtime::check` does the same; see
+ [NUC 194](docs/nuc-0194.md).
+ 
++`nucleoid model.nuc scenario.nuc query.nuc` runs several files, in order, in
++one runtime, so a world model can stay in its own file while scenarios and
++questions come in theirs. Every file compiles before any runs; each then runs
++as its own run, with its own line numbers, and the last file's result is
++printed. With several files, errors and failed assertions name their file, as
++in `query.nuc: ReferenceError: missing is not defined (line 2, column 1)`, and
++`--check` takes several files too; see [NUC 203](docs/nuc-0203.md).
 +
  ### C-style comments
  
  Hash (`#`) line comments, `//` line comments and non-nesting `/* ... */`
 ```
 
-**File**: `docs/README.md` (modified, +24/-0)
+**File**: `docs/README.md` (modified, +21/-0)
 ```diff
-@@ -7701,3 +7701,27 @@ This document is licensed under the Apache License, Version 2.0. See
-   the limit, and no syntax is added. The
-   [normative contract](../nucleoid.spec.md#execution-step-limits) gives the
-   unit construct by construct.
+@@ -8142,3 +8142,24 @@ This document is licensed under the Apache License, Version 2.0. See
+   runs without `--check` are unchanged. The
+   [normative contract](../nucleoid.spec.md#command-line-syntax-check)
+   describes the errors it reports.
 +
-+## Fixed runtime clock (Rust library and command line)
++## Multi-file runs
 +
-+- [NUC 191](nuc-0191.md) lets a host fix the current time, so that world
-+  models that read the clock can be replayed, compared, cached and tested.
-+  `Runtime::set_fixed_time(&mut self, time: Option<SystemTime>)` sets it and
-+  `Runtime::fixed_time(&self)` returns it; by default there is none, and
-+  every reading uses the system clock.
-+- With a fixed time, `Date()` without an argument returns that date, and
-+  `Date.now()` and `Date.UTC(...)`, whatever its arguments, return its
-+  milliseconds since the Unix epoch, rounded down to a whole millisecond.
-+  Every other date operation is unchanged.
-+- On the command line, `nucleoid --now TIME`, beside `--max-steps N`, fixes
-+  the time for a file run and every submission in the line REPL and the
-+  full-screen workspace. `TIME` is a whole number of milliseconds, such as
-+  `1796299200000` or `-1000`, or a date text that `Date(text)` accepts, such
-+  as `2026-12-03T12:00:00Z`.
-+- The setting configures the runtime: readings record no dependency, so
-+  changing it re-derives nothing until something a declaration reads
-+  changes. Rollback leaves it, `clear` keeps it, a clone copies it, and
-+  compiled programs and batches read it when they run. No program can change
-+  it, and no syntax is added. The
-+  [normative contract](../nucleoid.spec.md#fixed-runtime-clock) gives the
-+  rounding, the limits and the times `--now` accepts.
++- [NUC 203](nuc-0203.md) runs several files in one invocation, so a world
++  model can stay in one file while the scenarios and questions that use it
++  come in files of their own: `nucleoid model.nuc scenario.nuc query.nuc`
++  runs the files in command-line order in one runtime, and each file sees
++  what the files before it declared.
++- Every file is read and compiled before any runs, so a syntax error in any
++  file means nothing runs. Each file then runs as its own run, with its own
++  transaction, step count and line numbers, and a top-level `return` ends
++  only its own file. The first failing run ends the invocation.
++- When every file has run, the last file's result is printed, then the
++  graph with `--graph`, then every file's failed assertions in file order.
++  With several files, each error and failed assertion is printed after its
++  file's path, as in
++  `query.nuc: ReferenceError: missing is not defined (line 2, column 1)`.
++- `nucleoid --check` takes several files the same way and reports the first
++  that fails, after its path. With no file or one file nothing changes. The
++  [normative contract](../nucleoid.spec.md#multi-file-runs) gives the
++  output order and exit statuses.
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -127,7 +127,7 @@ Created: 31-Jul-2026
- | [173](nuc-0173.md) | Atomic Compiled Program Batches | Accepted |
- | [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Accepted |
+@@ -133,7 +133,7 @@ Created: 31-Jul-2026
  | [185](nuc-0185.md) | Execution Step Limits | Automatic-Accepted: independent evaluation rejected it on the comment-free Rust source rule: `src/main.rs` declares the new `--max-steps` option with the new rustdoc comment `/// Fail any run that takes more than N execution steps.`, where `#[arg(long, help = "...")]` gives the same help line without a comment |
--| [191](nuc-0191.md) | Fixed Runtime Clock | Draft |
-+| [191](nuc-0191.md) | Fixed Runtime Clock | Accepted |
+ | [191](nuc-0191.md) | Fixed Runtime Clock | Accepted |
+ | [194](nuc-0194.md) | Command-Line Syntax Check | Accepted |
+-| [203](nuc-0203.md) | Multi-File Runs | Draft |
++| [203](nuc-0203.md) | Multi-File Runs | Accepted |
  
  ### Utility enhancement
  
-@@ -436,7 +436,7 @@ Created: 31-Jul-2026
- | [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Accepted |
- | [189](nuc-0189.md) | None Quantifiers | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
- | [190](nuc-0190.md) | List Transposition | Standards Track | Utility enhancement | Accepted |
--| [191](nuc-0191.md) | Fixed Runtime Clock | Standards Track | Runtime features | Draft |
-+| [191](nuc-0191.md) | Fixed Runtime Clock | Standards Track | Runtime features | Accepted |
+@@ -461,7 +461,7 @@ Created: 31-Jul-2026
+ | [200](nuc-0200.md) | Throw Expressions | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement` takes 93 lexer tokens, while a fair accepted counterpart that writes its message as the f-string `f"no area for {$Room.name}"` and builds its rooms with NUC 175's comma-free named arguments takes 91, so the token gate fails for that case |
+ | [201](nuc-0201.md) | Property Picks | Standards Track | Syntax enhancement | Accepted |
+ | [202](nuc-0202.md) | Most Quantifiers | Standards Track | Reasoning enhancement | Accepted |
+-| [203](nuc-0203.md) | Multi-File Runs | Standards Track | Runtime features | Draft |
++| [203](nuc-0203.md) | Multi-File Runs | Standards Track | Runtime features | Accepted |
+ | [204](nuc-0204.md) | All-Distinct Quantifiers | Standards Track | Reasoning enhancement | Draft |
  
  ## Copyright
- 
 ```
 
-**File**: `docs/nuc-0191.md` (modified, +775/-33)
+**File**: `docs/nuc-0203.md` (modified, +353/-5)
 ```diff
-@@ -4,49 +4,59 @@
- NUC: 191
- Title: Fixed Runtime Clock
+@@ -4,7 +4,7 @@
+ NUC: 203
+ Title: Multi-File Runs
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
  Category: Runtime features
- Created: 03-Dec-2026
-+Requires: 166, 171, 173
- ```
+ Created: 13-Dec-2026
+@@ -80,19 +80,367 @@ Created: 13-Dec-2026
  
- ## Abstract
+ ## Rationale
  
--- Let a runtime fix the current time. `Runtime::set_fixed_time(Some(time))`
--  makes every reading of the clock return `time`: `Date()` without an
--  argument, `Date.now()` and `Date.UTC()`. `Runtime::set_fixed_time(None)`,
--  the default, keeps reading the system clock, and `Runtime::fixed_time()`
--  reports the setting.
--- The command line gains `--now <TIME>`, which fixes the time for a file
--  run, the line-oriented REPL and the terminal workspace alike. `TIME` is a
--  number of milliseconds since the Unix epoch, as `Date(number)` takes it,
--  or a date text that `Date(text)` accepts, such as `2026-12-03T12:00:00Z`.
--- Nothing else changes. Dates built from an argument, date methods and
--  their formatting, and every run without the setting keep their accepted
--  results. The setting configures the runtime, like
--  [NUC 185](nuc-0185.md)'s step limit, rather than belonging to a
--  program's state: rollback leaves it as it is, a clone of
--  [NUC 166](nuc-0166.md) copies it, and the compiled programs and batches
--  of [NUC 171](nuc-0171.md) and [NUC 173](nuc-0173.md) read it when they
--  run.
-+- Let a runtime fix the current time, for hosts that replay, compare, cache
-+  or test world models that read the clock.
-+  - **Library:** `Runtime::set_fixed_time(&mut self, time: Option<SystemTime>)`
-+    sets the time, and `Runtime::fixed_time(&self) -> Option<SystemTime>`
-+    returns exactly what was set. `None`, the default, keeps reading the
-+    system clock at every reading.
-+  - **Command line:** `nucleoid --now <TIME>` fixes the time for a file run,
-+    the line-oriented REPL and the terminal workspace alike. `TIME` is a
-+    whole number of milliseconds since the Unix epoch, such as
-+    `1796299200000` or `-1000`, or a date text that `Date(text)` accepts,
-+    such as `2026-12-03T12:00:00Z`.
-+- With a fixed time, exactly the three readings of the clock return it, in
-+  whole milliseconds since the Unix epoch, rounded down: `Date()` without an
-+  argument gives that date, and `Date.now()` and `Date.UTC(...)` give that
-+  number, whatever `Date.UTC`'s arguments.
-+- Nothing else changes. Dates built from an argument, `Date.parse`, date
-+  methods and their formatting, and every run without the setting keep their
-+  accepted results. The setting configures the runtime, like
-+  [NUC 185](nuc-0185.md)'s step limit, rather than belonging to a program's
-+  state: each reading looks it up afresh and records no dependency, rollback
-+  leaves it as it is, a clone of [NUC 166](nuc-0166.md) copies it, and the
-+  compiled programs and batches of [NUC 171](nuc-0171.md) and
-+  [NUC 173](nuc-0173.md) read it when they run.
- - No accepted program or option can fix the clock, so the runtime
-   applicability is `new_feature` and the token comparison is skipped
-   entirely, not passed.
+-- Pending: the proposer completes this section.
++- **One runtime, file after file.** Running the files in one `Runtime`,
++  in command-line order, is what loading several files means in the
++  systems the Motivation names, which load each file in turn into one
++  program, so a later file sees what an earlier one defined.
++  Order matters in Nucleoid only where it already matters within a file:
++  an imperative statement reads what has been filed before it, while
++  declarations still re-derive when a later file changes what they read.
++- **Compile everything first.** A file that does not compile cannot run
++  any statement, so a run of one file never starts. Compiling every file
++  before running any extends that rule to the invocation: a syntax error
++  anywhere means nothing runs, no state changes and no result is printed,
++  and `nucleoid --check` of the same files fails exactly then. The
++  alternative, running files until one fails to compile, leaves an
++  invocation half done for an error that was knowable in advance.
++- **Each file is its own run.** `Runtime::run_compiled`, the accepted
++  library call for a compiled program, gives each file its own
++  transaction, step count, deferred suites and positions. That keeps every
++  accepted per-run rule meaningful for a file: `--max-steps N` bounds each
++  file, as it bounds each REPL submission; an error's line and column are
++  the file's own; a top-level `return` ends only its file, as it ends only
++  its submission in the REPL.
++  - `Runtime::run_compiled_batch`, which runs several programs as one
++    transaction with one step count, was set aside: a top-level `return`
++    would still end only its own program there, but the step count would
++    span every file, so `--max-steps` would mean something else for a
++    file run than for a submission, and a failing last file would undo the
++    first files' work for no reader's benefit, since the process ends
++    anyway.
++- **Stop at the first failure.** A failing run already ends a run of one
++  file without printing a result or assertions. Running the files after a
++  failed one would run queries against a model that is not what the
++  author wrote, so the invocation ends there with that error alone.
++- **Print what one run prints, once.** The invocation prints the last
++  file's result, the graph after every file has run, and then the failed
++  assertions, which is the order a run of one file uses. Printing every
++  file's result would make the standard output of `nucleoid a.nuc b.nuc`
++  depend on how many files came before the query, which tools that read
++  the result cannot rely on; a file whose value matters can come last.
++- **Name the file, only when there are several.** A line and column are
++  ambiguous across files, so each error and failed assertion is printed
++  after its file's path, `path: message`, the file-first form of compiler
++  diagnostics such as `gcc`'s. A run of one file keeps its unprefixed output, so every
++  accepted invocation keeps its bytes. The path is printed as it was given,
++  so it is the one the author typed.
++- **Keep `[FILE]`, add a hidden `[FILES]...`.** NUC 194's suite pins
++  `<FILE>` in `--check`'s missing-file error, and the accepted help and
++  usage lines show `[FILE]`. The first file therefore keeps its argument,
++  and the further files are a second, trailing positional, which clap
++  fills only after the first. It is hidden from `--help` and the usage line, so every
++  accepted help, usage and error text keeps its bytes; the reference
++  documents and `README.md` describe it.
++- **Alternatives set aside.** An interactive session after a run (`-i`)
++  and an `--eval` option were set aside when the NUC was allocated; a
++  concatenating `include` statement would be new syntax and is out of this
++  category's scope; reading file lists from a manifest adds a format of its
++  own.
++- **Runtime applicability: `new_feature`.** No accepted option, API or
++  program runs several files in one invocation: the accepted binary rejects
++  a second path with `error: unexpected argument '<path>' found` and exit
++  status 2. There is no accepted counterpart to compare lexer tokens
++  against, and the change adds no syntax, so the token comparison is
++  skipped entirely, not passed.
  
- ## Motivation
+ ## Specification
  
- - Nucleoid refuses `Math.random` with
--  `TypeError("Math.random is not supported")`, so a program's result
--  depends on its source alone, with one exception: the clock. `Date()` and
--  `Date.now()` read the system clock, so a world model that stamps an order
--  with the time it was placed, or derives whether an invoice is overdue,
--  gives another result on every run. Its runs cannot be replayed, compared
--  or cached, and its tests cannot state the times it derives.
--- The repository's own evaluations pay for it: every differential of a
--  NUC sets aside the programs that read the clock, such as the three of
--  [NUC 178](nuc-0178.md) and [NUC 181](nuc-0181.md) and the nine of
--  [NUC 190](nuc-0190.md), since two runs of the same binary print different
--  times.
-+  `TypeError("Math.random is not supported")`, so `nucleoid program.nuc`
-+  prints the same result on every run, with one exception: the clock.
-+  `Date()` and `Date.now()` read the system clock, so a world model that
-+  stamps an order with the time it was placed, or derives whether an
-+  invoice is overdue, gives another result on every run. Its runs cannot be
-+  replayed, compared or cached, and its tests cannot state the times it
-+  derives.
-+- The repository's own evaluations pay for it. Their differentials run two
-+  builds over the same programs and have to set aside, mask or normalize
-+  every program that reads the clock, since two runs of the same binary
-+  already print different times: three programs in
-+  [NUC 178](nuc-0178.md)'s evaluation, three in [NUC 181](nuc-0181.md)'s
-+  proposal and eight in its evaluation, nine in NUC 185's proposal, and nine
-+  in [NUC 190](nuc-0190.md)'s proposal and five in its evaluation.
- - The crate's Rust guidelines record the gap: Microsoft's
-   M-MOCKABLE-SYSCALLS asks that clock access the library adds can be
-   replaced by its caller, while `src/builtins/date.rs` r
+-- Pending: the proposer completes this section.
++- `nucleoid FILE FILES...` accepts one or more source files. Options may
++  stand before, between or after them; `--` ends the options as before.
++- **Loading.** Every file is read, as UTF-8, and compiled, in command-line
++  order, before any file runs. The first file that cannot be read prints
++  `nucleoid: cannot read <path>: <reason>`, and the first that does not
++  
 ```
 
-**File**: `nucleoid.spec.md` (modified, +49/-0)
+**File**: `nucleoid.spec.md` (modified, +49/-3)
 ```diff
-@@ -34521,3 +34521,52 @@ assert(solo.map(s -> s.node), ["alone"])
-   full-screen workspace; `.clear` keeps it. Without the flag no limit applies.
- - No syntax, keyword, lexer token, built-in or dependency is added, and no
-   program can read, set or lift the limit.
+@@ -35885,9 +35885,9 @@ assert(solo.map(s -> s.node), ["alone"])
+ 
+ - [NUC 194](docs/nuc-0194.md) gives the command line a syntax check.
+   `nucleoid --check FILE`, or `nucleoid FILE --check`, reads `FILE` exactly
+-  as a file run reads it and calls `Runtime::check` on its text, which
+-  compiles it with `statement::compile`, the step `run` takes before it
+-  executes anything.
++  as a file run reads it and compiles its text as `Runtime::check` does,
++  with `statement::compile`, the step `run` takes before it executes
++  anything.
+ - Nothing runs: no statement executes, no declaration is filed, no
+   assertion is evaluated, the clock is not read and no step is spent, so no
+   result, graph or value is printed.
+@@ -35927,3 +35927,49 @@ assert(solo.map(s -> s.node), ["alone"])
+ - `--help` lists `--check` with `Check the file's syntax without running it`.
+ - Without `--check`, every invocation behaves as before. No syntax, keyword,
+   lexer token, built-in, library API or dependency is added.
 +
-+## Fixed runtime clock
++## Multi-file runs
 +
-+- [NUC 191](docs/nuc-0191.md) lets the Rust library's `Runtime` fix the
-+  current time. `set_fixed_time(&mut self, time: Option<SystemTime>)` sets
-+  it and `fixed_time(&self) -> Option<SystemTime>` returns exactly what was
-+  set. `None`, the default, reads the system clock at every reading.
-+- With a fixed time, exactly three readings return it as one whole number
-+  `n` of milliseconds since the Unix epoch, `1970-01-01T00:00:00Z`:
-+  - `Date()` without an argument, `new Date()` included, returns `Date(n)`;
-+  - `Date.now()` returns `n`;
-+  - `Date.UTC(...)` returns `n` whatever its arguments, which it still
-+    evaluates, left to right, and ignores.
-+  - Static calls through a value that holds the class, as `calendar = Date`
-+    followed by `calendar.now()`, read the same way.
-+- `n` rounds the time down to a whole millisecond, toward the past: a time
-+  1.5 ms after the epoch reads `1`, and a time 0.5 ms before it reads `-1`.
-+  A time beyond the signed 64-bit range of milliseconds reads as the nearest
-+  end of that range, `9223372036854775807` or `-9223372036854775808`, as
-+  `Date(number)` reads a number beyond it. A fixed reading therefore always
-+  equals what `Date(n)` or `Date(n).getTime()` gives, formatting included.
-+- Every other date behavior is unchanged: dates built from a number, a text
-+  or a date, `Date.parse`, every date method, formatting, JSON output,
-+  comparisons, arithmetic and every date error.
-+- The fixed time configures the runtime and belongs to no program:
-+  - a reading records no dependency, so changing the setting re-derives
-+    nothing, and a declaration that is re-evaluated later, because something
-+    it reads changed, reads the setting in force then;
-+  - rollback of a failed statement, run or batch leaves the setting as it
-+    is, and `suppose` blocks read it;
-+  - `clear()` keeps it, `Runtime::clone()` copies it and `clone_from` takes
-+    the source's;
-+  - `run`, `run_compiled` and `run_compiled_batch` read it when they run,
-+    not when a program is compiled;
-+  - no graph node or edge, `--graph` line, `why` or `affects` step or
-+    canonical rendering shows it. Only the values that readings return carry
-+    it, as `stamp := Date()` renders as `stamp = Date(n)`.
-+- The command line's `--now <TIME>`, or `--now=TIME`, fixes the time for a
-+  file run and for every submission in the line REPL and the full-screen
-+  workspace; `.clear` keeps it. `TIME` is a whole number of milliseconds
-+  since the Unix epoch, an optional sign and decimal digits such as `-1000`,
-+  or a date text that `Date(text)` accepts, such as `2026-12-03T12:00:00Z`,
-+  read as `Date(text)` reads it. It must be a time the platform's
-+  `SystemTime` holds: on Windows, from `1601-01-01T00:00:00Z` to
-+  `+30828-09-14T02:48:05.477Z`. Clap rejects any other value with its usage
-+  error and exit status 2. Without `--now` the system clock is read.
-+- No syntax, keyword, lexer token, built-in or dependency is added. No
-+  program can set or remove the setting, or read it other than through the
-+  three readings.
++- [NUC 203](docs/nuc-0203.md) runs several source files in one invocation.
++  `nucleoid FILE FILES...`, such as
++  `nucleoid model.nuc scenario.nuc query.nuc`, runs the files one after
++  another, in command-line order, in one runtime, so each file sees the
++  classes, instances, declarations and rules that the files before it
++  filed. Options may stand before, between or after the files.
++- Every file is read and compiled, in order, before any file runs. The
++  first file that cannot be read, or does not compile, fails the
++  invocation with exit status 1, and no file runs.
++- Each file then runs as its own run, as `Runtime::run_compiled` runs a
++  compiled program: with its own transaction, its own step count under
++  `--max-steps`, its own deferred suites and positions counted from its own
++  first line. A top-level `return` ends only its own file, and the next
++  file runs.
++- The first run that fails ends the invocation with exit status 1: its
++  transaction rolls back, the files after it do not run, and nothing is
++  printed on standard output. Failed assertions of the earlier files are
++  not printed, as a failing run of one file prints none.
++- When every file has run, the invocation prints the last file's result,
++  as a run of one file prints its own, with `--json` as JSON, then the
++  graph with `--graph`, then the failed assertions of every file, in file
++  order and, within a file, in the order they failed. It exits with status
++  1 when any assertion failed, and 0 otherwise.
++- With several files, each error and failed assertion is printed on
++  standard error after the path of the file it comes from, as given on
++  the command line, and `: `, as in
++  `query.nuc: ReferenceError: missing is not defined (line 2, column 1)`
++  and `first.nuc: assertion failed: expected 2, got 1`. An error that
++  serializing the last result raises names the last file. A file that
++  cannot be read already names its path:
++  `nucleoid: cannot read <path>: <reason>`.
++- A file may be given more than once, and runs each time it is given.
++- `nucleoid --check FILE FILES...` reads and compiles each file in order,
++  runs nothing, and reports the first file that fails, after its path, as
++  in `comma.nuc: SyntaxError: Unexpected ',' (line 1, column 10)`. It
++  prints nothing and exits with status 0 when every file compiles.
++- With no file or one file, every invocation behaves exactly as before:
++  a single file's errors and assertions carry no path, `--help` and the
++  usage line still show only `[FILE]`, and `--check` without a file still
++  names `<FILE>` in its usage error. Only an invocation with a second file,
++  which was the usage error `error: unexpected argument '<path>' found`
++  with exit status 2, changes meaning. No syntax, keyword, lexer token,
++  built-in, library API or dependency is added.
 ```
 
-**File**: `src/builtins/date.rs` (modified, +26/-2)
+**File**: `src/main.rs` (modified, +134/-57)
 ```diff
-@@ -10,6 +10,22 @@ pub fn now() -> i64 {
-     Utc::now().timestamp_millis()
- }
+@@ -46,16 +46,18 @@ mod continuation;
+ mod interactive;
+ mod terminal;
  
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub(crate) enum Clock {
-+    System,
-+    Fixed(i64),
++use std::fmt::Display;
+ use std::io::{self, IsTerminal};
++use std::iter;
+ use std::num::NonZeroU64;
+-use std::path::PathBuf;
++use std::path::{Path, PathBuf};
+ use std::process::ExitCode;
+ use std::time::{Duration, SystemTime, UNIX_EPOCH};
+ 
+ use clap::Parser;
+ use nucleoid::builtins::date;
+ use nucleoid::graph::NodeKey;
+-use nucleoid::{Runtime, Value};
++use nucleoid::{AssertionFailure, CompiledProgram, Runtime, Value};
+ 
+ const REPL_TITLE: &str = "🌿 Nucleoid - Logic Language for World Models";
+ const REPL_TAGLINE: &str = "🌎 Inspired by Nature";
+@@ -72,6 +74,9 @@ struct Cli {
+     /// A source file to run. Without one, statements are read from the terminal.
+     file: Option<PathBuf>,
+ 
++    #[arg(hide = true)]
++    files: Vec<PathBuf>,
++
+     /// Print the logic graph after running.
+     #[arg(long)]
+     graph: bool,
+@@ -111,65 +116,136 @@ fn main() -> ExitCode {
+     runtime.set_step_limit(cli.max_steps);
+     runtime.set_fixed_time(cli.now);
+ 
+-    match cli.file {
+-        Some(path) => {
+-            let source = match std::fs::read_to_string(&path) {
+-                Ok(source) => source,
+-                Err(error) => {
+-                    eprintln!("nucleoid: cannot read {}: {error}", path.display());
+-                    return ExitCode::FAILURE;
+-                }
+-            };
+-
+-            if cli.check {
+-                return check_syntax(&source);
+-            }
++    let Some(first) = &cli.file else {
++        return session(&mut runtime, &cli);
++    };
+ 
+-            match runtime.run(&source) {
+-                Ok(value) => {
+-                    let rendered = match render(&runtime, &value, cli.json) {
+-                        Ok(rendered) => rendered,
+-                        Err(error) => {
+-                            eprintln!("{error}");
+-                            return ExitCode::FAILURE;
+-                        }
+-                    };
+-
+-                    println!("{rendered}");
+-
+-                    if cli.graph {
+-                        print_graph(&runtime);
+-                    }
+-
+-                    report(&mut runtime)
+-                }
+-                Err(error) => {
+-                    eprintln!("{error}");
+-                    ExitCode::FAILURE
+-                }
++    let paths = iter::once(first.as_path()).chain(cli.files.iter().map(PathBuf::as_path));
++    let naming = Naming::of(&cli.files);
++    let sources = match compile_all(paths, naming) {
++        Ok(sources) => sources,
++        Err(code) => return code,
++    };
++
++    if cli.check {
++        return ExitCode::SUCCESS;
++    }
++
++    run_all(&mut runtime, &sources, naming, &cli)
 +}
 +
-+impl Clock {
-+    #[must_use]
-+    pub(crate) fn now(self) -> i64 {
++fn session(runtime: &mut Runtime, cli: &Cli) -> ExitCode {
++    if !cli.plain && io::stdin().is_terminal() && io::stdout().is_terminal() {
++        match terminal::run(runtime, cli.json, cli.graph) {
++            Ok(()) => ExitCode::SUCCESS,
++            Err(error) => {
++                eprintln!("nucleoid: terminal editor failed: {error}");
++                ExitCode::FAILURE
+             }
+         }
+-        None if !cli.plain && io::stdin().is_terminal() && io::stdout().is_terminal() => {
+-            match terminal::run(&mut runtime, cli.json, cli.graph) {
+-                Ok(()) => ExitCode::SUCCESS,
+-                Err(error) => {
+-                    eprintln!("nucleoid: terminal editor failed: {error}");
+-                    ExitCode::FAILURE
+-                }
++    } else {
++        interactive::repl(runtime, cli.json, cli.graph)
++    }
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++enum Naming {
++    Unnamed,
++    Named,
++}
++
++impl Naming {
++    fn of(further: &[PathBuf]) -> Self {
++        if further.is_empty() {
++            Self::Unnamed
++        } else {
++            Self::Named
++        }
++    }
++
++    fn report(self, path: &Path, message: impl Display) {
 +        match self {
-+            Clock::System => now(),
-+            Clock::Fixed(millis) => millis,
++            Self::Unnamed => eprintln!("{message}"),
++            Self::Named => eprintln!("{}: {message}", path.display()),
 +        }
 +    }
 +}
 +
- /// Parses the date forms the language accepts: `YYYY-M-D`, an ISO timestamp, or
- /// an RFC 2822 style string such as `04 Dec 1995 00:12:00 GMT`.
- #[must_use]
-@@ -121,8 +137,12 @@ pub fn get_seconds(millis: i64) -> i64 {
- 
- /// `Date(...)`.
- pub fn construct(arguments: &[Value]) -> Result<Value> {
-+    construct_on(Clock::System, arguments)
++#[derive(Debug)]
++struct Source<'path> {
++    path: &'path Path,
++    program: CompiledProgram,
 +}
 +
-+pub(crate) fn construct_on(clock: Clock, arguments: &[Value]) -> Result<Value> {
-     match arguments.first() {
--        None => Ok(Value::Date(now())),
-+        None => Ok(Value::Date(clock.now())),
-         Some(Value::Number(millis)) => Ok(Value::Date(number::to_i64(*millis))),
-         Some(Value::Date(millis)) => Ok(Value::Date(*millis)),
-         Some(Value::String(text)) => match parse(text) {
-@@ -138,8 +158,12 @@ pub fn construct(arguments: &[Value]) -> Result<Value> {
- 
- /// `Date.now()` and friends, called on the namespace rather than a date.
- pub fn statics(name: &str, arguments: &[Value]) -> Result<Value> {
-+    statics_on(Clock::System, name, arguments)
-+}
++fn compile_all<'path>(
++    paths: impl IntoIterator<Item = &'path Path>,
++    naming: Naming,
++) -> Result<Vec<Source<'path>>, ExitCode> {
++    let paths = paths.into_iter();
++    let mut sources = Vec::with_capacity(paths.size_hint().0);
 +
-+pub(crate) fn statics_on(clock: Clock, name: &str, arguments: &[Value]) -> Result<Value> {
-     match name {
--        "now" | "UTC" => Ok(Value::Number(number::from_i64(now()))),
-+        "now" | "UTC" => Ok(Value::Number(number::from_i64(clock.now()))),
-         "parse" => {
-             let text = arguments
-                 .first()
-```
-
-**File**: `src/lang/ast/call.rs` (modified, +5/-2)
-```diff
-@@ -163,7 +163,10 @@ impl Runtime {
-             Some(Global::Number) => {
-                 Value::Number(self.first_argument(arguments, scope)?.to_number())
-             }
--            Some(Global::Date) => builtins::date::construct(&self.evaluate_all(arguments, scope)?)?,
-+            Some(Global::Date) => {
-+                let values = self.evaluate_all(arguments, scope)?;
-+                builtins::date::construct_on(self.clock(), &values)?
++    for path in paths {
++        let text = match std::fs::read_to_string(path) {
++            Ok(text) => text,
++            Err(error) => {
++                eprintln!("nucleoid: cannot read {}: {error}", path.display());
++                return Err(ExitCode::FAILURE);
 +            }
-             Some(Global::List) => Value::List(self.evaluate_all(arguments, scope)?),
-             _ => return Ok(None),
-         }))
-@@ -345,7 +348,7 @@ impl Runtime {
-             Statics::Math => builtins::math(property, &values)?,
-             Statics::Number => builtins::number(property, &values)?,
-             Statics::String => builtins::string(property, &values)?,
--            Statics::Date => builtins::date::statics(property, &values)?,
-+            Statics::Date => builtins::date::statics_on(self.clock(), property, &values)?,
-         }))
-     }
- }
++        };
++
++        match CompiledProgram::new(&text) {
++            Ok(program) => sources.push(Source { path, program }),
++            Err(error) => {
++                naming.report(path, error);
++                return Err(ExitCode::FAILURE);
+             }
+         }
+-        N
 ```
 
-**File**: `src/main.rs` (modified, +36/-0)
+**File**: `tests/multi_file_runs.rs` (added, +306/-0)
 ```diff
-@@ -50,8 +50,10 @@ use std::io::{self, IsTerminal};
- use std::num::NonZeroU64;
- use std::path::PathBuf;
- use std::process::ExitCode;
-+use std::time::{Duration, SystemTime, UNIX_EPOCH};
- 
- use clap::Parser;
-+use nucleoid::builtins::date;
- use nucleoid::graph::NodeKey;
- use nucleoid::{Runtime, Value};
- 
-@@ -84,12 +86,22 @@ struct Cli {
-     /// Fail any run that takes more than N execution steps.
-     #[arg(long, value_name = "N")]
-     max_steps: Option<NonZeroU64>,
+@@ -0,0 +1,306 @@
++use std::path::PathBuf;
++use std::process::{Command, Output};
 +
-+    #[arg(
-+        long,
-+        value_name = "TIME",
-+        allow_negative_numbers = true,
-+        value_parser = parse_time,
-+        help = "Fix the current time, in milliseconds since the Unix epoch or as a date"
-+    )]
-+    now: Option<SystemTime>,
- }
- 
- fn main() -> ExitCode {
-     let cli = Cli::parse();
-     let mut runtime = Runtime::new();
-     runtime.set_step_limit(cli.max_steps);
-+    runtime.set_fixed_time(cli.now);
- 
-     match cli.file {
-         Some(path) => {
-@@ -138,6 +150,30 @@ fn main() -> ExitCode {
-     }
- }
- 
-+#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-+enum TimeError {
-+    #[error("expected milliseconds since the Unix epoch or a date")]
-+    Invalid,
-+    #[error("time is out of range")]
-+    OutOfRange,
++const MODEL: &str = "class Room\n$Room.area = $Room.width * $Room.depth";
++const QUERY: &str = "r = Room(width=2, depth=3)\nr.area";
++const USAGE: &str = "Usage: nucleoid [OPTIONS] [FILE]";
++
++struct Workspace {
++    root: PathBuf,
 +}
 +
-+fn parse_time(text: &str) -> Result<SystemTime, TimeError> {
-+    let digits = text.strip_prefix(['+', '-']).unwrap_or(text);
-+    let millis = if !digits.is_empty() && digits.bytes().all(|byte| byte.is_ascii_digit()) {
-+        text.parse::<i64>().map_err(|_| TimeError::OutOfRange)?
-+    } else {
-+        date::parse(text).ok_or(TimeError::Invalid)?
-+    };
-+    let offset = Duration::from_millis(millis.unsigned_abs());
-+    let time = if millis < 0 {
-+        UNIX_EPOCH.checked_sub(offset)
-+    } else {
-+        UNIX_EPOCH.checked_add(offset)
-+    };
-+    time.ok_or(TimeError::OutOfRange)
++impl Workspace {
++    fn new(label: &str) -> Self {
++        let root = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!(
++            "nucleoid-multi-file-runs-{label}-{}",
++            std::process::id()
++        ));
++        std::fs::create_dir_all(&root).unwrap();
++        Self { root }
++    }
++
++    fn file(&self, name: &str, source: &str) -> &Self {
++        std::fs::write(self.root.join(name), source).unwrap();
++        self
++    }
++
++    fn run(&self, arguments: &[&str]) -> Output {
++        Command::new(env!("CARGO_BIN_EXE_nucleoid"))
++            .current_dir(&self.root)
++            .args(arguments)
++            .output()
++            .unwrap()
++    }
 +}
 +
- fn render(runtime: &Runtime, value: &Value, json: bool) -> nucleoid::Result<String> {
-     if json {
-         runtime.serialize_json(value)
++impl Drop for Workspace {
++    fn drop(&mut self) {
++        std::fs::remove_dir_all(&self.root).unwrap();
++    }
++}
++
++fn text(bytes: &[u8]) -> &str {
++    std::str::from_utf8(bytes).unwrap()
++}
++
++#[track_caller]
++fn assert_output(output: &Output, code: i32, stdout: &str, stderr: &str) {
++    assert_eq!(output.status.code(), Some(code), "{output:?}");
++    assert_eq!(text(&output.stdout), stdout, "{output:?}");
++    assert_eq!(text(&output.stderr), stderr, "{output:?}");
++}
++
++#[test]
++fn later_files_see_what_earlier_files_declared() {
++    let workspace = Workspace::new("declared");
++    workspace
++        .file("model.nuc", MODEL)
++        .file("scenario.nuc", "r = Room(width=2, depth=3)")
++        .file("query.nuc", "r.area");
++    assert_output(
++        &workspace.run(&["model.nuc", "scenario.nuc", "query.nuc"]),
++        0,
++        "6\n",
++        "",
++    );
++    assert_output(
++        &workspace.run(&["--json", "model.nuc", "scenario.nuc", "query.nuc"]),
++        0,
++        "6.0\n",
++        "",
++    );
++    assert_output(
++        &workspace.run(&["query.nuc", "model.nuc"]),
++        1,
++        "",
++        "query.nuc: ReferenceError: r is not defined (line 1, column 1)\n",
++    );
++}
++
++#[test]
++fn only_the_last_file_prints_its_result_then_the_graph() {
++    let workspace = Workspace::new("graph");
++    workspace
++        .file("first.nuc", "x = 1\nx")
++        .file("second.nuc", "y = x + 1\ny");
++    assert_output(
++        &workspace.run(&["--graph", "first.nuc", "second.nuc"]),
++        0,
++        "2\n\nlogic graph (2 nodes)\n  x [variable]\n    updates  y\n  y [variable]\n    reads    x\n",
++        "",
++    );
++    assert_output(
++        &workspace.run(&["second.nuc", "first.nuc"]),
++        1,
++        "",
++        "second.nuc: ReferenceError: x is not defined (line 1, column 1)\n",
++    );
++}
++
++#[test]
++fn runtime_errors_name_their_file_and_its_own_line() {
++    let workspace = Workspace::new("runtime-error");
++    workspace
++        .file("model.nuc", MODEL)
++        .file("query.nuc", &format!("{QUERY} + missing"))
++        .file("later.nuc", "x = 1\nassert(x, 2)\nx");
++    assert_output(
++        &workspace.run(&["model.nuc", "query.nuc", "later.nuc"]),
++        1,
++        "",
++        "query.nuc: ReferenceError: missing is not defined (line 2, column 1)\n",
++    );
++    assert_output(
++        &workspace.run(&["later.nuc", "model.nuc", "query.nuc"]),
++        1,
++        "",
++        "query.nuc: ReferenceError: missing is not defined (line 2, column 1)\n",
++    );
++}
++
++#[test]
++fn every_file_compiles_before_any_runs() {
++    let workspace = Workspace::new("compile-first");
++    workspace
++        .file("fails.nuc", "x = 1\nassert(x, 2)\nmissing")
++        .file("comma.nuc", "a = 1\nx = [1,, 2]")
++        .file("ok.nuc", "1");
++    let comma = "comma.nuc: SyntaxError: Unexpected ',' (line 2, column 10)\n";
++    for arguments in [
++        &["fails.nuc", "comma.nuc"][..],
++        &["ok.nuc", "fails.nuc", "comma.nuc"],
++        &["comma.nuc", "fails.nuc"],
++        &["--graph", "--json", "ok.nuc", "comma.nuc"],
++    ] {
++        assert_output(&workspace.run(arguments), 1, "", comma);
++    }
++    assert_output(
++        &workspace.run(&["comma.nuc"]),
++        1,
++        "",
++        "SyntaxError: Unexpected ',' (line 2, column 10)\n",
++    );
++}
++
++#[test]
++fn an_unreadable_file_fails_before_any_runs() {
++    let workspace = Workspace::new("unreadable");
++    workspace.file("fails.nuc", "missing").file("ok.nuc", "1");
++    let output = workspace.run(&["fails.nuc", "absent.nuc", "ok.nuc"]);
++    assert_eq!(output.status.code(), Some(1), "{output:?}");
++    assert!(output.stdout.is_empty(), "{output:?}");
++    assert!(
++        text(&output.stderr).starts_with("nucleoid: cannot read absent.nuc: "),
++        "{output:?}"
++    );
++    assert_eq!(text(&output.stderr).lines().count(), 1, "{output:?}");
++}
++
++#[test]
++fn a_top_level_return_ends_only_its_own_file() {
++    let workspace = Workspac
 ```
 
 #### Recent Merged Pull Requests:
@@ -2145,29 +2495,22 @@ terminal wo
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 191 Fixed Runtime Clock
+## X. Draft NUC 205 Inline Program Arguments
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b876a04d`: NUC 191 Fixed Runtime Clock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2a575333`: Draft NUC 205 Inline Program Arguments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-`nucleoid --now TIME` fixes the current time, so a model that reads the
-clock gives the same result on every run: `Date()` without an argument,
-`Date.now()` and `Date.UTC()` read `TIME`, a whole number of milliseconds
-since the Unix epoch, such as `1796299200000`, or a date text such as
-`2026-12-03T12:00:00Z`. It applies to a file run and to each submission in
-both interactive interfaces, and combines with `--max-steps`. Without the
-option the system clock is read. The Rust library's
-`Runtime::set_fixed_time` does the same; see [NUC 191](docs/nuc-0191.md).
-
+| [205](nuc-0205.md) | Inline Program Arguments | Draft |
+| [205](nuc-0205.md) | Inline Program Arguments | Standards Track | Runtime features | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2177,7 +2520,7 @@ option the system clock is read. The Rust library's
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b876a04d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2a575333` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

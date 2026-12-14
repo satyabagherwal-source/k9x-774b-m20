@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T19:52:36.410Z",
-  "total_cycles_completed": 17865,
-  "total_learnings_persisted": 17865,
-  "total_rules_promoted": 15195,
+  "last_updated": "2026-12-14T20:05:58.260Z",
+  "total_cycles_completed": 17866,
+  "total_learnings_persisted": 17866,
+  "total_rules_promoted": 15196,
   "history": [
-    {
-      "timestamp": "2026-12-13T23:33:46.743Z",
-      "repository": "sqlpage/SQLPage",
-      "learningId": "learn-github-sqlpage-sqlpage",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T23:47:10.333Z",
       "repository": "Aleph-Alpha/Bienenelfe-1",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-14T19:52:36.410Z",
       "repository": "xerj-org/xerj",
       "learningId": "learn-github-xerj-org-xerj",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T20:05:58.260Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

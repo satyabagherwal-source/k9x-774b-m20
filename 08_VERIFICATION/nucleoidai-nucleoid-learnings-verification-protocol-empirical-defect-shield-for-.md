@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T12:06:50.416Z",
+  "timestamp": "2026-12-14T20:06:03.790Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T12:06:50.416Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T20:06:03.790Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `d97d5481`  
+> **Source Version**: `2a575333`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T12:06:42.543Z  
+> **Timestamp**: 2026-12-14T20:05:56.433Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T12:06:42.538Z  
+> **Harvest Timestamp**: 2026-12-14T20:05:56.283Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1759,167 +1759,726 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d97d5481` (2026-12-14)
-**Commit Message**: Draft NUC 204 All-Distinct Quantifiers
+### Incident Patch 1: `2a575333` (2026-12-14)
+**Commit Message**: Draft NUC 205 Inline Program Arguments
 
-Category: Reasoning enhancement, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 3 of the five eligible categories in
-NUC 1's registry, p = 1/5, no redraw, on 14-Dec-2026. The token comparison
-therefore runs. No stale Draft was found first: the only allocated Draft
-on main, NUC 203, was claimed by another session about 40 minutes
-earlier.
+Category: Runtime features, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
+registry, p = 1/5, no redraw, on 14-Dec-2026. No stale Draft was found
+first: the only allocated Draft, NUC 204, was claimed 8 hours earlier.
+The runtime applicability is new_feature, since no accepted option, API
+or program runs program text given as a command-line argument, so the
+token comparison is skipped entirely.
 
-Requested change: an all-distinct quantifier,
-all distinct NAME in COLLECTION: KEY, true when no two members of the
-collection give equal KEY values, as in
-numbered = all distinct a in Account: a.number.
-- The members are those that all and any range over, a list's items or a
-  class's instances; fewer than two members give true, and a null or
-  undefined collection stores null, as all and any do.
-- Keys are compared with the deep equality of distinct, assert, includes
-  and indexOf, so it gives what
-  COLLECTION.distinct(NAME -> KEY).length == COLLECTION.length gives, with
-  the collection evaluated once; a list or property pick states a
-  composite key.
-- Keys are evaluated in member order and the quantifier is false at the
-  first repeated key. The key reads in the enclosing context
+Requested change: the command line takes program text directly with
+-e <CODE> / --eval <CODE>, as python -c and node -e do.
+- The option may repeat; each text is one more source, run after any
+  files in command-line order, in the same runtime, joining NUC 203's
+  run of several sources: everything compiles before anything runs, each
+  source runs as its own run, and the first failure ends the invocation.
+- With one source in all, its errors and failed assertions stay
+  unprefixed; with several, inline texts are named -e 1, -e 2, ... as
+  files are named by their paths.
+- An inline text with no file starts no REPL or workspace.
+- --check checks inline texts the same way.
+- Command line
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -215,6 +215,7 @@ Created: 31-Jul-2026
- | [189](nuc-0189.md) | None Quantifiers | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
+@@ -216,6 +216,7 @@ Created: 31-Jul-2026
  | [198](nuc-0198.md) | Definite Descriptions | Accepted |
  | [202](nuc-0202.md) | Most Quantifiers | Accepted |
-+| [204](nuc-0204.md) | All-Distinct Quantifiers | Draft |
+ | [204](nuc-0204.md) | All-Distinct Quantifiers | Draft |
++| [205](nuc-0205.md) | Inline Program Arguments | Draft |
  
  ### Language compatibility
  
-@@ -461,6 +462,7 @@ Created: 31-Jul-2026
- | [201](nuc-0201.md) | Property Picks | Standards Track | Syntax enhancement | Accepted |
+@@ -463,6 +464,7 @@ Created: 31-Jul-2026
  | [202](nuc-0202.md) | Most Quantifiers | Standards Track | Reasoning enhancement | Accepted |
- | [203](nuc-0203.md) | Multi-File Runs | Standards Track | Runtime features | Draft |
-+| [204](nuc-0204.md) | All-Distinct Quantifiers | Standards Track | Reasoning enhancement | Draft |
+ | [203](nuc-0203.md) | Multi-File Runs | Standards Track | Runtime features | Accepted |
+ | [204](nuc-0204.md) | All-Distinct Quantifiers | Standards Track | Reasoning enhancement | Draft |
++| [205](nuc-0205.md) | Inline Program Arguments | Standards Track | Runtime features | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0204.md` (added, +126/-0)
+**File**: `docs/nuc-0205.md` (added, +87/-0)
 ```diff
-@@ -0,0 +1,126 @@
-+# NUC 204 -- All-Distinct Quantifiers
+@@ -0,0 +1,87 @@
++# NUC 205 -- Inline Program Arguments
 +
 +```
-+NUC: 204
-+Title: All-Distinct Quantifiers
++NUC: 205
++Title: Inline Program Arguments
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Reasoning enhancement
++Category: Runtime features
 +Created: 14-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Add a distinctness quantifier, `all distinct NAME in COLLECTION: KEY`,
-+  beside the `all`, `any`, `none` and `most` quantifiers, the counting
-+  quantifiers of [NUC 176](nuc-0176.md) and the definite descriptions of
-+  [NUC 198](nuc-0198.md). It is true when no two members of the collection
-+  give equal `KEY` values and false otherwise, so
-+  `numbered = all distinct a in Account: a.number` holds while no two
-+  accounts share a number.
-+  - The members are those that `all` and `any` range over: a list's items
-+    or a class's instances. A collection with fewer than two members has no
-+    two keys to compare, so the quantifier is true for it; a null or
-+    undefined collection stores `null`, as `all` and `any` do.
-+  - Keys are compared with the deep equality that `distinct`, `assert`,
-+    `includes` and `indexOf` use, so the quantifier gives what
-+    `COLLECTION.distinct(NAME -> KEY).length == COLLECTION.length` gives,
-+    with the collection evaluated once. A key may be any value, so a list
-+    or a [NUC 201](nuc-0201.md) property pick, as in
-+    `all distinct m in Meeting: m.{room, slot}`, states a composite key.
-+  - Keys are evaluated in member order, and the quantifier is false at the
-+    first key equal to an earlier one, as `all` is false at the first falsy
-+    condition.
-+  - The key is an expression in the enclosing context, as the condition of
-+    the other quantifiers is, so it can read an enclosing binder, a
-+    function's parameters and a method's `this`, which a callback cannot.
-+- A declaration or class-level rule that holds the quantifier stays live:
-+  it follows the members, the population and the properties its keys read,
-+  as the other quantifiers do.
-+- `all` and `distinct` keep every accepted reading. `all distinct` without a
-+  name, `in` and a colon keeps [NUC 104](nuc-0104.md)'s class reference
-+  `$distinct`, a binder named `distinct`, as in
-+  `all distinct in xs: distinct > 0`, keeps [NUC 62](nuc-0062.md)'s reading,
-+  and `xs.distinct(...)` keeps [NUC 71](nuc-0071.md)'s.
-+- At the accepted revision `all distinct NAME in COLLECTION: KEY` is a
-+  syntax error wherever the parser reads it: `r = all distinct v in xs: v`
-+  raises `SyntaxError("Unexpected keyword 'in'")`. The new reading is taken
-+  only in a final parse run after the accepted runs fail, after
-+  [NUC 202](nuc-0202.md)'s most run, so every program that parses at the
-+  accepted revision keeps its reading and only programs that failed to
-+  parse change. No token kind or keyword is added.
-+- This continuous Reasoning enhancement proposal states with one
-+  quantifier what accepted spellings state by comparing two counts or by
-+  nesting counting quantifiers, so the token comparison runs: each new case
-+  is paired with its most compact accepted spelling.
++- Let the command line take program text directly:
++  `nucleoid -e 'x = 2' -e 'x * 21'`, or the long form `--eval <CODE>`,
++  runs the given text as a source of its own, as `python -c`,
++  `node -e`, `ruby -e` and `perl -e` do.
++  - The option may repeat. Each text is one more source, run after any
++    files, in command-line order, in the same runtime, so
++    `nucleoid model.nuc -e 'Room(width=2, depth=3).area'` loads the model
++    from its file and then asks its question inline.
++  - Inline texts join the run of several sources that NUC 203 defines:
++    every source is read and compiled before any runs, each runs as its own
++    run, and the first failure ends the invocation. On success the last
++    source's result is printed, then the graph with `--graph`, then every
++    source's failed assertions in order.
++  - With one source in all, its errors and failed assertions are printed
++    unprefixed, as a single file's are. With several, each inline text is
++    named by its position among the inline texts, `-e 1`, `-e 2` and so
++    on, as files are named by their paths, as in
++    `-e 2: ReferenceError: total is not defined (line 1, column 1)`.
++  - An inline text with no file starts no REPL or workspace: the
++    invocation runs the text and exits.
++- `nucleoid --check -e '<code>'` checks inline texts the same way, with
++  any files, and reports the first source that fails.
++- Every command line without `-e` or `--eval` behaves exactly as at the
++  accepted revision, where `-e` and `--eval` are usage errors with exit
++  status 2. No language syntax, built-in or library API changes.
++- No accepted option, API or program runs program text given as a
++  command-line argument, so the runtime applicability is `new_feature` and
++  the token comparison is skipped entirely, not passed.
 +
 +## Motivation
 +
-+- World models state keys as well as conditions: no two accounts share a
-+  number, no two meetings hold the same room in the same slot, no two
-+  players of a round tie. Distinctness is a statement about pairs of
-+  members, for all members a and b, a ≠ b implies key(a) ≠ key(b): the
-+  `all_different` constraint of constraint programming, SMT-LIB's
-+  `distinct` and OCL's `isUnique` iterator. Unlike `all`, `any` and the
-+  counting quantifiers, it is not a condition on each member: whether an
-+  account's number is acceptable depends on the other accounts' numbers.
-+- At the accepted revision distinctness compares two counts, which names
-+  the collection twice, or nests a counting quantifier, which names it
-+  twice and compares the keys by hand:
++- Language models and the agents around them mostly call tools with one
++  command line. Asking a world model a question today means writing the
++  question to a temporary file first, or piping it to the REPL, which
++  prints its banner and a result for every statement.
++- A one-line question about a model kept in a file is the most common
++  case: `nucleoid model.nuc -e 'Room.filter(r => r.area > 5).length'`
++  answers it without a temporary file, and its answer is the only line
++  printed.
++- Scripts, `Makefile`s and CI steps embed short checks the same way, for
++  example `nucleoid --check -e "$generated"` to validate model output
++  before saving it.
++- Every mainstream interpreter has this option: `python -c`,
++  `node -e`/`--eval`, `ruby -e`, `perl -e`, `php -r`, `deno eval` and
++  `swipl -g` for Prolog goals. NUC 203 set an `--eval` option aside as a
++  separate proposal; this is that proposal.
++- Running inline text as one more source of the run that NUC 203 defines
++  keeps one model of an invocation: the same compile-first rule, the same
++  separate runs and the same naming of errors, with no new rule for where
++  inline text goes.
 +
-+  ```
-+  numbered = Account.distinct(.number).length == Account.length
-+  numbered = all a in Account: exactly 1 b in Account: b.number == a.number
-+  ```
++## Rationale
 +
-+- Inside a quantifier, a callback cannot read the enclosing binder, because
-+  it starts from a fresh scope, so
-+  `fair = all r in Round: Player.distinct(p -> p.scores[r.number]).length == Player.length`
-+  raises `ReferenceError("r is not defined")`. Only the nested counting
-+  spelling remains, and it writes the key twice:
++- Pending: the proposer completes this section.
 +
-+  ```
-+  fair = all r in Round: all p in Player: exactly 1 q in Player: q.scores[r.number] == p.scores[r.number]
-+  ```
++## Specification
 +
-+- With the all-distinct quantifier the key is stated once:
++- Pending: the proposer completes this section.
 +
-+  ```
-+  numbered = all distinct a in Account: a.number
-+  fair = all r in Round: all distinct p in Player: p.scores[r.number]
-+  ```
++## Errors
 +
-+- `numbered = all distinct a in Account: a.number` takes 11 lexer tokens,
-+  against 15 for the `distinct` spelling and 20 for the counting spelling.
-+  The nested `fair` declaration takes 21 against 35.
-+- For a list of plain values the accepted `xs.distinct() == xs` takes 6
-+  tokens, one fewer than `all distinct v in xs: v`,
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
 ---
 
-### Incident Patch 2: `86cf9f4e` (2026-12-14)
-**Commit Message**: Resume NUC 203 Multi-File Runs
+### Incident Patch 2: `ccf2a541` (2026-12-14)
+**Commit Message**: NUC 203 Multi-File Runs
 
-Claims the stale Draft allocated by 2bb05acf (Draft NUC 203 Multi-File
-Runs, committed 2026-12-13T10:16:17Z). It waited about 24.5 hours with no
-allocation or claim commit, so this continuous /nuc-proposal cycle picks it
-up under the stale-Draft rule before selecting a new NUC.
+Accepted under the automatic acceptance rule in a continuous cycle: every
+hard criterion passes, every policy check passes, and the independent
+evaluation's overall decision is Accepted. The stale Draft allocated in
+2bb05acf was claimed in 86cf9f4e, which the candidate pins.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+The binary now runs several source files in one invocation, in order, in
+one runtime: every file compiles before any runs, each runs as its own
+run, the first failure stops the invocation, and with several files each
+error and failed assertion names its file. --check takes several files
+the same way. With no file or one file nothing changes.
 
+Hard criteria, rechecked on the integrated tree:
+- No compile errors: cargo fmt --check, cargo build --all-targets,
+  cargo clippy --all-targets -- -D warnings and git diff --check pass.
+- Every test passes: the full cargo test --no-fail-fast gives 5,307
+  passed, 0 failed and 25 ignored in 210 test binaries, including the 12
+  new tests in tests/multi_file_runs.rs; no existing test changed, and
+  the accepted baseline's 1,551 cases replay.
+- Backward compatible: 12,681 proposer and 3,401 evaluator comparisons of
+  the accepted and candidate binar
 
+**File**: `README.md` (modified, +8/-0)
+```diff
+@@ -126,6 +126,14 @@ Errors that only running finds, such as an undefined name, are not reported.
+ The Rust library's `Runtime::check` does the same; see
+ [NUC 194](docs/nuc-0194.md).
+ 
++`nucleoid model.nuc scenario.nuc query.nuc` runs several files, in order, in
++one runtime, so a world model can stay in its own file while scenarios and
++questions come in theirs. Every file compiles before any runs; each then runs
++as its own run, with its own line numbers, and the last file's result is
++printed. With several files, errors and failed assertions name their file, as
++in `query.nuc: ReferenceError: missing is not defined (line 2, column 1)`, and
++`--check` takes several files too; see [NUC 203](docs/nuc-0203.md).
++
+ ### C-style comments
+ 
+ Hash (`#`) line comments, `//` line comments and non-nesting `/* ... */`
+```
+
+**File**: `docs/README.md` (modified, +21/-0)
+```diff
+@@ -8142,3 +8142,24 @@ This document is licensed under the Apache License, Version 2.0. See
+   runs without `--check` are unchanged. The
+   [normative contract](../nucleoid.spec.md#command-line-syntax-check)
+   describes the errors it reports.
++
++## Multi-file runs
++
++- [NUC 203](nuc-0203.md) runs several files in one invocation, so a world
++  model can stay in one file while the scenarios and questions that use it
++  come in files of their own: `nucleoid model.nuc scenario.nuc query.nuc`
++  runs the files in command-line order in one runtime, and each file sees
++  what the files before it declared.
++- Every file is read and compiled before any runs, so a syntax error in any
++  file means nothing runs. Each file then runs as its own run, with its own
++  transaction, step count and line numbers, and a top-level `return` ends
++  only its own file. The first failing run ends the invocation.
++- When every file has run, the last file's result is printed, then the
++  graph with `--graph`, then every file's failed assertions in file order.
++  With several files, each error and failed assertion is printed after its
++  file's path, as in
++  `query.nuc: ReferenceError: missing is not defined (line 2, column 1)`.
++- `nucleoid --check` takes several files the same way and reports the first
++  that fails, after its path. With no file or one file nothing changes. The
++  [normative contract](../nucleoid.spec.md#multi-file-runs) gives the
++  output order and exit statuses.
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -133,7 +133,7 @@ Created: 31-Jul-2026
+ | [185](nuc-0185.md) | Execution Step Limits | Automatic-Accepted: independent evaluation rejected it on the comment-free Rust source rule: `src/main.rs` declares the new `--max-steps` option with the new rustdoc comment `/// Fail any run that takes more than N execution steps.`, where `#[arg(long, help = "...")]` gives the same help line without a comment |
+ | [191](nuc-0191.md) | Fixed Runtime Clock | Accepted |
+ | [194](nuc-0194.md) | Command-Line Syntax Check | Accepted |
+-| [203](nuc-0203.md) | Multi-File Runs | Draft |
++| [203](nuc-0203.md) | Multi-File Runs | Accepted |
+ 
+ ### Utility enhancement
+ 
+@@ -461,7 +461,7 @@ Created: 31-Jul-2026
+ | [200](nuc-0200.md) | Throw Expressions | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement` takes 93 lexer tokens, while a fair accepted counterpart that writes its message as the f-string `f"no area for {$Room.name}"` and builds its rooms with NUC 175's comma-free named arguments takes 91, so the token gate fails for that case |
+ | [201](nuc-0201.md) | Property Picks | Standards Track | Syntax enhancement | Accepted |
+ | [202](nuc-0202.md) | Most Quantifiers | Standards Track | Reasoning enhancement | Accepted |
+-| [203](nuc-0203.md) | Multi-File Runs | Standards Track | Runtime features | Draft |
++| [203](nuc-0203.md) | Multi-File Runs | Standards Track | Runtime features | Accepted |
+ | [204](nuc-0204.md) | All-Distinct Quantifiers | Standards Track | Reasoning enhancement | Draft |
+ 
+ ## Copyright
+```
+
+**File**: `docs/nuc-0203.md` (modified, +353/-5)
+```diff
+@@ -4,7 +4,7 @@
+ NUC: 203
+ Title: Multi-File Runs
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Runtime features
+ Created: 13-Dec-2026
+@@ -80,19 +80,367 @@ Created: 13-Dec-2026
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- **One runtime, file after file.** Running the files in one `Runtime`,
++  in command-line order, is what loading several files means in the
++  systems the Motivation names, which load each file in turn into one
++  program, so a later file sees what an earlier one defined.
++  Order matters in Nucleoid only where it already matters within a file:
++  an imperative statement reads what has been filed before it, while
++  declarations still re-derive when a later file changes what they read.
++- **Compile everything first.** A file that does not compile cannot run
++  any statement, so a run of one file never starts. Compiling every file
++  before running any extends that rule to the invocation: a syntax error
++  anywhere means nothing runs, no state changes and no result is printed,
++  and `nucleoid --check` of the same files fails exactly then. The
++  alternative, running files until one fails to compile, leaves an
++  invocation half done for an error that was knowable in advance.
++- **Each file is its own run.** `Runtime::run_compiled`, the accepted
++  library call for a compiled program, gives each file its own
++  transaction, step count, deferred suites and positions. That keeps every
++  accepted per-run rule meaningful for a file: `--max-steps N` bounds each
++  file, as it bounds each REPL submission; an error's line and column are
++  the file's own; a top-level `return` ends only its file, as it ends only
++  its submission in the REPL.
++  - `Runtime::run_compiled_batch`, which runs several programs as one
++    transaction with one step count, was set aside: a top-level `return`
++    would still end only its own program there, but the step count would
++    span every file, so `--max-steps` would mean something else for a
++    file run than for a submission, and a failing last file would undo the
++    first files' work for no reader's benefit, since the process ends
++    anyway.
++- **Stop at the first failure.** A failing run already ends a run of one
++  file without printing a result or assertions. Running the files after a
++  failed one would run queries against a model that is not what the
++  author wrote, so the invocation ends there with that error alone.
++- **Print what one run prints, once.** The invocation prints the last
++  file's result, the graph after every file has run, and then the failed
++  assertions, which is the order a run of one file uses. Printing every
++  file's result would make the standard output of `nucleoid a.nuc b.nuc`
++  depend on how many files came before the query, which tools that read
++  the result cannot rely on; a file whose value matters can come last.
++- **Name the file, only when there are several.** A line and column are
++  ambiguous across files, so each error and failed assertion is printed
++  after its file's path, `path: message`, the file-first form of compiler
++  diagnostics such as `gcc`'s. A run of one file keeps its unprefixed output, so every
++  accepted invocation keeps its bytes. The path is printed as it was given,
++  so it is the one the author typed.
++- **Keep `[FILE]`, add a hidden `[FILES]...`.** NUC 194's suite pins
++  `<FILE>` in `--check`'s missing-file error, and the accepted help and
++  usage lines show `[FILE]`. The first file therefore keeps its argument,
++  and the further files are a second, trailing positional, which clap
++  fills only after the first. It is hidden from `--help` and the usage line, so every
++  accepted help, usage and error text keeps its bytes; the reference
++  documents and `README.md` describe it.
++- **Alternatives set aside.** An interactive session after a run (`-i`)
++  and an `--eval` option were set aside when the NUC was allocated; a
++  concatenating `include` statement would be new syntax and is out of this
++  category's scope; reading file lists from a manifest adds a format of its
++  own.
++- **Runtime applicability: `new_feature`.** No accepted option, API or
++  program runs several files in one invocation: the accepted binary rejects
++  a second path with `error: unexpected argument '<path>' found` and exit
++  status 2. There is no accepted counterpart to compare lexer tokens
++  against, and the change adds no syntax, so the token comparison is
++  skipped entirely, not passed.
+ 
+ ## Specification
+ 
+-- Pending: the proposer completes this section.
++- `nucleoid FILE FILES...` accepts one or more source files. Options may
++  stand before, between or after them; `--` ends the options as before.
++- **Loading.** Every file is read, as UTF-8, and compiled, in command-line
++  order, before any file runs. The first file that cannot be read prints
++  `nucleoid: cannot read <path>: <reason>`, and the first that does not
++  
+```
+
+**File**: `nucleoid.spec.md` (modified, +49/-3)
+```diff
+@@ -35885,9 +35885,9 @@ assert(solo.map(s -> s.node), ["alone"])
+ 
+ - [NUC 194](docs/nuc-0194.md) gives the command line a syntax check.
+   `nucleoid --check FILE`, or `nucleoid FILE --check`, reads `FILE` exactly
+-  as a file run reads it and calls `Runtime::check` on its text, which
+-  compiles it with `statement::compile`, the step `run` takes before it
+-  executes anything.
++  as a file run reads it and compiles its text as `Runtime::check` does,
++  with `statement::compile`, the step `run` takes before it executes
++  anything.
+ - Nothing runs: no statement executes, no declaration is filed, no
+   assertion is evaluated, the clock is not read and no step is spent, so no
+   result, graph or value is printed.
+@@ -35927,3 +35927,49 @@ assert(solo.map(s -> s.node), ["alone"])
+ - `--help` lists `--check` with `Check the file's syntax without running it`.
+ - Without `--check`, every invocation behaves as before. No syntax, keyword,
+   lexer token, built-in, library API or dependency is added.
++
++## Multi-file runs
++
++- [NUC 203](docs/nuc-0203.md) runs several source files in one invocation.
++  `nucleoid FILE FILES...`, such as
++  `nucleoid model.nuc scenario.nuc query.nuc`, runs the files one after
++  another, in command-line order, in one runtime, so each file sees the
++  classes, instances, declarations and rules that the files before it
++  filed. Options may stand before, between or after the files.
++- Every file is read and compiled, in order, before any file runs. The
++  first file that cannot be read, or does not compile, fails the
++  invocation with exit status 1, and no file runs.
++- Each file then runs as its own run, as `Runtime::run_compiled` runs a
++  compiled program: with its own transaction, its own step count under
++  `--max-steps`, its own deferred suites and positions counted from its own
++  first line. A top-level `return` ends only its own file, and the next
++  file runs.
++- The first run that fails ends the invocation with exit status 1: its
++  transaction rolls back, the files after it do not run, and nothing is
++  printed on standard output. Failed assertions of the earlier files are
++  not printed, as a failing run of one file prints none.
++- When every file has run, the invocation prints the last file's result,
++  as a run of one file prints its own, with `--json` as JSON, then the
++  graph with `--graph`, then the failed assertions of every file, in file
++  order and, within a file, in the order they failed. It exits with status
++  1 when any assertion failed, and 0 otherwise.
++- With several files, each error and failed assertion is printed on
++  standard error after the path of the file it comes from, as given on
++  the command line, and `: `, as in
++  `query.nuc: ReferenceError: missing is not defined (line 2, column 1)`
++  and `first.nuc: assertion failed: expected 2, got 1`. An error that
++  serializing the last result raises names the last file. A file that
++  cannot be read already names its path:
++  `nucleoid: cannot read <path>: <reason>`.
++- A file may be given more than once, and runs each time it is given.
++- `nucleoid --check FILE FILES...` reads and compiles each file in order,
++  runs nothing, and reports the first file that fails, after its path, as
++  in `comma.nuc: SyntaxError: Unexpected ',' (line 1, column 10)`. It
++  prints nothing and exits with status 0 when every file compiles.
++- With no file or one file, every invocation behaves exactly as before:
++  a single file's errors and assertions carry no path, `--help` and the
++  usage line still show only `[FILE]`, and `--check` without a file still
++  names `<FILE>` in its usage error. Only an invocation with a second file,
++  which was the usage error `error: unexpected argument '<path>' found`
++  with exit status 2, changes meaning. No syntax, keyword, lexer token,
++  built-in, library API or dependency is added.
+```
+
+**File**: `src/main.rs` (modified, +134/-57)
+```diff
+@@ -46,16 +46,18 @@ mod continuation;
+ mod interactive;
+ mod terminal;
+ 
++use std::fmt::Display;
+ use std::io::{self, IsTerminal};
++use std::iter;
+ use std::num::NonZeroU64;
+-use std::path::PathBuf;
++use std::path::{Path, PathBuf};
+ use std::process::ExitCode;
+ use std::time::{Duration, SystemTime, UNIX_EPOCH};
+ 
+ use clap::Parser;
+ use nucleoid::builtins::date;
+ use nucleoid::graph::NodeKey;
+-use nucleoid::{Runtime, Value};
++use nucleoid::{AssertionFailure, CompiledProgram, Runtime, Value};
+ 
+ const REPL_TITLE: &str = "🌿 Nucleoid - Logic Language for World Models";
+ const REPL_TAGLINE: &str = "🌎 Inspired by Nature";
+@@ -72,6 +74,9 @@ struct Cli {
+     /// A source file to run. Without one, statements are read from the terminal.
+     file: Option<PathBuf>,
+ 
++    #[arg(hide = true)]
++    files: Vec<PathBuf>,
++
+     /// Print the logic graph after running.
+     #[arg(long)]
+     graph: bool,
+@@ -111,65 +116,136 @@ fn main() -> ExitCode {
+     runtime.set_step_limit(cli.max_steps);
+     runtime.set_fixed_time(cli.now);
+ 
+-    match cli.file {
+-        Some(path) => {
+-            let source = match std::fs::read_to_string(&path) {
+-                Ok(source) => source,
+-                Err(error) => {
+-                    eprintln!("nucleoid: cannot read {}: {error}", path.display());
+-                    return ExitCode::FAILURE;
+-                }
+-            };
+-
+-            if cli.check {
+-                return check_syntax(&source);
+-            }
++    let Some(first) = &cli.file else {
++        return session(&mut runtime, &cli);
++    };
+ 
+-            match runtime.run(&source) {
+-                Ok(value) => {
+-                    let rendered = match render(&runtime, &value, cli.json) {
+-                        Ok(rendered) => rendered,
+-                        Err(error) => {
+-                            eprintln!("{error}");
+-                            return ExitCode::FAILURE;
+-                        }
+-                    };
+-
+-                    println!("{rendered}");
+-
+-                    if cli.graph {
+-                        print_graph(&runtime);
+-                    }
+-
+-                    report(&mut runtime)
+-                }
+-                Err(error) => {
+-                    eprintln!("{error}");
+-                    ExitCode::FAILURE
+-                }
++    let paths = iter::once(first.as_path()).chain(cli.files.iter().map(PathBuf::as_path));
++    let naming = Naming::of(&cli.files);
++    let sources = match compile_all(paths, naming) {
++        Ok(sources) => sources,
++        Err(code) => return code,
++    };
++
++    if cli.check {
++        return ExitCode::SUCCESS;
++    }
++
++    run_all(&mut runtime, &sources, naming, &cli)
++}
++
++fn session(runtime: &mut Runtime, cli: &Cli) -> ExitCode {
++    if !cli.plain && io::stdin().is_terminal() && io::stdout().is_terminal() {
++        match terminal::run(runtime, cli.json, cli.graph) {
++            Ok(()) => ExitCode::SUCCESS,
++            Err(error) => {
++                eprintln!("nucleoid: terminal editor failed: {error}");
++                ExitCode::FAILURE
+             }
+         }
+-        None if !cli.plain && io::stdin().is_terminal() && io::stdout().is_terminal() => {
+-            match terminal::run(&mut runtime, cli.json, cli.graph) {
+-                Ok(()) => ExitCode::SUCCESS,
+-                Err(error) => {
+-                    eprintln!("nucleoid: terminal editor failed: {error}");
+-                    ExitCode::FAILURE
+-                }
++    } else {
++        interactive::repl(runtime, cli.json, cli.graph)
++    }
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++enum Naming {
++    Unnamed,
++    Named,
++}
++
++impl Naming {
++    fn of(further: &[PathBuf]) -> Self {
++        if further.is_empty() {
++            Self::Unnamed
++        } else {
++            Self::Named
++        }
++    }
++
++    fn report(self, path: &Path, message: impl Display) {
++        match self {
++            Self::Unnamed => eprintln!("{message}"),
++            Self::Named => eprintln!("{}: {message}", path.display()),
++        }
++    }
++}
++
++#[derive(Debug)]
++struct Source<'path> {
++    path: &'path Path,
++    program: CompiledProgram,
++}
++
++fn compile_all<'path>(
++    paths: impl IntoIterator<Item = &'path Path>,
++    naming: Naming,
++) -> Result<Vec<Source<'path>>, ExitCode> {
++    let paths = paths.into_iter();
++    let mut sources = Vec::with_capacity(paths.size_hint().0);
++
++    for path in paths {
++        let text = match std::fs::read_to_string(path) {
++            Ok(text) => text,
++            Err(error) => {
++                eprintln!("nucleoid: cannot read {}: {error}", path.display());
++                return Err(ExitCode::FAILURE);
++            }
++        };
++
++        match CompiledProgram::new(&text) {
++            Ok(program) => sources.push(Source { path, program }),
++            Err(error) => {
++                naming.report(path, error);
++                return Err(ExitCode::FAILURE);
+             }
+         }
+-        N
+```
+
+**File**: `tests/multi_file_runs.rs` (added, +306/-0)
+```diff
+@@ -0,0 +1,306 @@
++use std::path::PathBuf;
++use std::process::{Command, Output};
++
++const MODEL: &str = "class Room\n$Room.area = $Room.width * $Room.depth";
++const QUERY: &str = "r = Room(width=2, depth=3)\nr.area";
++const USAGE: &str = "Usage: nucleoid [OPTIONS] [FILE]";
++
++struct Workspace {
++    root: PathBuf,
++}
++
++impl Workspace {
++    fn new(label: &str) -> Self {
++        let root = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!(
++            "nucleoid-multi-file-runs-{label}-{}",
++            std::process::id()
++        ));
++        std::fs::create_dir_all(&root).unwrap();
++        Self { root }
++    }
++
++    fn file(&self, name: &str, source: &str) -> &Self {
++        std::fs::write(self.root.join(name), source).unwrap();
++        self
++    }
++
++    fn run(&self, arguments: &[&str]) -> Output {
++        Command::new(env!("CARGO_BIN_EXE_nucleoid"))
++            .current_dir(&self.root)
++            .args(arguments)
++            .output()
++            .unwrap()
++    }
++}
++
++impl Drop for Workspace {
++    fn drop(&mut self) {
++        std::fs::remove_dir_all(&self.root).unwrap();
++    }
++}
++
++fn text(bytes: &[u8]) -> &str {
++    std::str::from_utf8(bytes).unwrap()
++}
++
++#[track_caller]
++fn assert_output(output: &Output, code: i32, stdout: &str, stderr: &str) {
++    assert_eq!(output.status.code(), Some(code), "{output:?}");
++    assert_eq!(text(&output.stdout), stdout, "{output:?}");
++    assert_eq!(text(&output.stderr), stderr, "{output:?}");
++}
++
++#[test]
++fn later_files_see_what_earlier_files_declared() {
++    let workspace = Workspace::new("declared");
++    workspace
++        .file("model.nuc", MODEL)
++        .file("scenario.nuc", "r = Room(width=2, depth=3)")
++        .file("query.nuc", "r.area");
++    assert_output(
++        &workspace.run(&["model.nuc", "scenario.nuc", "query.nuc"]),
++        0,
++        "6\n",
++        "",
++    );
++    assert_output(
++        &workspace.run(&["--json", "model.nuc", "scenario.nuc", "query.nuc"]),
++        0,
++        "6.0\n",
++        "",
++    );
++    assert_output(
++        &workspace.run(&["query.nuc", "model.nuc"]),
++        1,
++        "",
++        "query.nuc: ReferenceError: r is not defined (line 1, column 1)\n",
++    );
++}
++
++#[test]
++fn only_the_last_file_prints_its_result_then_the_graph() {
++    let workspace = Workspace::new("graph");
++    workspace
++        .file("first.nuc", "x = 1\nx")
++        .file("second.nuc", "y = x + 1\ny");
++    assert_output(
++        &workspace.run(&["--graph", "first.nuc", "second.nuc"]),
++        0,
++        "2\n\nlogic graph (2 nodes)\n  x [variable]\n    updates  y\n  y [variable]\n    reads    x\n",
++        "",
++    );
++    assert_output(
++        &workspace.run(&["second.nuc", "first.nuc"]),
++        1,
++        "",
++        "second.nuc: ReferenceError: x is not defined (line 1, column 1)\n",
++    );
++}
++
++#[test]
++fn runtime_errors_name_their_file_and_its_own_line() {
++    let workspace = Workspace::new("runtime-error");
++    workspace
++        .file("model.nuc", MODEL)
++        .file("query.nuc", &format!("{QUERY} + missing"))
++        .file("later.nuc", "x = 1\nassert(x, 2)\nx");
++    assert_output(
++        &workspace.run(&["model.nuc", "query.nuc", "later.nuc"]),
++        1,
++        "",
++        "query.nuc: ReferenceError: missing is not defined (line 2, column 1)\n",
++    );
++    assert_output(
++        &workspace.run(&["later.nuc", "model.nuc", "query.nuc"]),
++        1,
++        "",
++        "query.nuc: ReferenceError: missing is not defined (line 2, column 1)\n",
++    );
++}
++
++#[test]
++fn every_file_compiles_before_any_runs() {
++    let workspace = Workspace::new("compile-first");
++    workspace
++        .file("fails.nuc", "x = 1\nassert(x, 2)\nmissing")
++        .file("comma.nuc", "a = 1\nx = [1,, 2]")
++        .file("ok.nuc", "1");
++    let comma = "comma.nuc: SyntaxError: Unexpected ',' (line 2, column 10)\n";
++    for arguments in [
++        &["fails.nuc", "comma.nuc"][..],
++        &["ok.nuc", "fails.nuc", "comma.nuc"],
++        &["comma.nuc", "fails.nuc"],
++        &["--graph", "--json", "ok.nuc", "comma.nuc"],
++    ] {
++        assert_output(&workspace.run(arguments), 1, "", comma);
++    }
++    assert_output(
++        &workspace.run(&["comma.nuc"]),
++        1,
++        "",
++        "SyntaxError: Unexpected ',' (line 2, column 10)\n",
++    );
++}
++
++#[test]
++fn an_unreadable_file_fails_before_any_runs() {
++    let workspace = Workspace::new("unreadable");
++    workspace.file("fails.nuc", "missing").file("ok.nuc", "1");
++    let output = workspace.run(&["fails.nuc", "absent.nuc", "ok.nuc"]);
++    assert_eq!(output.status.code(), Some(1), "{output:?}");
++    assert!(output.stdout.is_empty(), "{output:?}");
++    assert!(
++        text(&output.stderr).starts_with("nucleoid: cannot read absent.nuc: "),
++        "{output:?}"
++    );
++    assert_eq!(text(&output.stderr).lines().count(), 1, "{output:?}");
++}
++
++#[test]
++fn a_top_level_return_ends_only_its_own_file() {
++    let workspace = Workspac
+```
 
 #### Recent Merged Pull Requests:
 - **PR #72** (closed): Bump the npm_and_yarn group with 2 updates (@dependabot[bot])
@@ -1947,13 +2506,13 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 204 All-Distinct Quantifiers
+## X. Draft NUC 205 Inline Program Arguments
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d97d5481`: Draft NUC 204 All-Distinct Quantifiers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2a575333`: Draft NUC 205 Inline Program Arguments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -1961,8 +2520,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [204](nuc-0204.md) | All-Distinct Quantifiers | Draft |
-| [204](nuc-0204.md) | All-Distinct Quantifiers | Standards Track | Reasoning enhancement | Draft |
+| [205](nuc-0205.md) | Inline Program Arguments | Draft |
+| [205](nuc-0205.md) | Inline Program Arguments | Standards Track | Runtime features | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1972,7 +2531,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d97d5481` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2a575333` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T19:52:48.560Z",
+  "last_updated": "2026-12-14T20:06:08.277Z",
   "total_verified_learnings": 9317,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35637,
+  "total_items": 35639,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222014,9 +222014,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc93a06c6f7085fb1e488ee133b086711b0fee7119fa81e392d0803357d0f3b6",
+      "content_hash": "a3ce63243ff0d588f4ff047acf8b2984916bc7c8a5e52dc12ab9c8b8a52366e8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T19:52:46.044Z"
+      "persisted_at": "2026-12-14T20:06:07.962Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222026,9 +222026,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "09519a391d7ed32b3eb3d501a1e82de08002b38a58499eafbf9d2f6a43f44d79",
+      "content_hash": "71f830ed7a0a78cd25cb799ff3e9c51f82e6cbab7c431b16451fe5986f3e7eee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T19:52:46.401Z"
+      "persisted_at": "2026-12-14T20:06:08.277Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -235310,9 +235310,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "fcb866597dba58001e833d8e3b0d0633b5bd823d8d908e81c80097448c19dd25",
+      "content_hash": "a8a7669a1f334a729975e73f0a2ad8f9d7a3c0a937f136a8d9cc77a4f41c9563",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T19:26:49.576Z"
+      "persisted_at": "2026-12-14T20:06:06.214Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -235322,9 +235322,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "cda476e7259758b4287ba377e601288a722423c4268e21c79105a3395d92b24c",
+      "content_hash": "8143f7dcce8c63134fa3d9f32f7dd71fa83963f6e9726238fbc21d8ad3c1e9d6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T19:26:49.845Z"
+      "persisted_at": "2026-12-14T20:06:06.526Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -236611,8 +236611,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "d97d5481",
-      "content_hash": "58ea0f85cb6170ebd252d1b0a9edbd4bfb2886936081cde02aa9e30149b11fe0",
+      "source_version": "2a575333",
+      "content_hash": "fe02cc476a1e10d88cf6e3348f1d6c38556261d8d97186e911ef566c17e57f66",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -237175,6 +237175,11 @@
           "number": 13986,
           "title": "Draft NUC 204 All-Distinct Quantifiers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14039,
+          "title": "Draft NUC 205 Inline Program Arguments",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237182,7 +237187,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T12:06:43.791Z",
+      "verified_at": "2026-12-14T20:05:57.769Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237236,10 +237241,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d97d5481",
-      "content_hash": "6aae5c52fa1ba9f953fe166687598dcff661023523c196cc08d4f018a9496123",
+      "source_version": "2a575333",
+      "content_hash": "0777c60fc95ef4f9605e96585d046e2b7ed3fb0bb0024daa6433b58fe3234545",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T12:06:45.066Z"
+      "persisted_at": "2026-12-14T20:05:59.499Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -238739,9 +238744,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d51c65e1d69d3bb4ddaa904ebf46ee8453eebc7e075936885724c30550f2f13",
+      "content_hash": "b708dcc9626220ef9bc29c2d8fcacb0597eeee1dc5e8938abdad6220a20a549b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T12:06:51.145Z"
+      "persisted_at": "2026-12-14T20:06:04.677Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -239305,10 +239310,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "3b7de99e",
-      "content_hash": "8c4e05afe0cbf30b6e6f8aaa204aa6de2c67602ca3970f02e452534786567d31",
+      "source_version": "2a575333",
+      "content_hash": "8b40bedabbc7ae27232b8572297a4213f2f9bd44b897f298cbd9f1517d570122",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T04:24:42.514Z"
+      "persisted_at": "2026-12-14T20:05:59.020Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -239330,9 +239335,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "d959204ce37332ebb971fcf6e32d5f3f0cc952a6fd696de5f3fdb045e62868ab",
+      "content_hash": "37206f7473fb4dd7e0b31fbfaf7ecaf4662913622274f963a37339dea078272c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T04:24:47.290Z"
+      "persisted_at": "2026-12-14T20:06:04.373Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -455380,13 +455385,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-YWU4-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DF5I-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "901daae54e9608eddffc7d8834b7790e8f470178e57aef6cd87c24de21d67b60",
+      "content_hash": "d5d23ddb202f5496c028c4af80a121be53a7415fe6b978ce8189321bf0e8e213",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T19:26:49.277Z"
+      "persisted_at": "2026-12-14T20:06:05.814Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -476991,13 +476996,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-W9QJ-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DGG7-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d508bf607642eec62f503b8e4e2931b31fab6c1c8fdcdc6be513d3b166582c4",
+      "content_hash": "467cc5998fb498ac1263c4f6d04ea5a1b505032647056f9d882102a05fa54bff",
       "domain_letter": "I",
-      "persisted_at": "2026-12-14T19:52:45.643Z"
+      "persisted_at": "2026-12-14T20:06:07.496Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -498325,6 +498330,32 @@
       "content_hash": "93f1ee92bb9e9e303947f0e24684ffc0bd324f6975a3d46b181698b4652c118b",
       "domain_letter": "H",
       "persisted_at": "2026-12-14T19:52:43.413Z"
+    },
+    "rule-14039": {
+      "learning_id": "rule-14039",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14039,
+      "title": "Draft NUC 205 Inline Program Arguments",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "2a575333",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T20:05:57.769Z"
+    },
+    "candidate_directive-draft-nuc-205-inline-program-arguments": {
+      "item_id": "candidate_directive-draft-nuc-205-inline-program-arguments",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DDQ2-draft-nuc-205-inline-program-arguments.md",
+      "title": "Draft NUC 205 Inline Program Arguments",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0dcf6c28591fdf9c14b6c0fcb002c73a1cec6d210aef9f973a8f47faf0f38950",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T20:06:03.964Z"
     }
   },
   "ai-builder-brain": {
