@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T02:49:20.742Z",
-  "total_cycles_completed": 17698,
-  "total_learnings_persisted": 17698,
-  "total_rules_promoted": 15058,
+  "last_updated": "2026-12-14T03:00:52.902Z",
+  "total_cycles_completed": 17700,
+  "total_learnings_persisted": 17700,
+  "total_rules_promoted": 15059,
   "history": [
-    {
-      "timestamp": "2026-12-13T02:52:08.652Z",
-      "repository": "melbahja/seo",
-      "learningId": "learn-github-melbahja-seo",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T02:52:11.811Z",
-      "repository": "EhPanda-Team/EhPanda",
-      "learningId": "learn-github-ehpanda-team-ehpanda",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T02:52:17.211Z",
       "repository": "freenet/freenet-core",
@@ -1403,6 +1389,20 @@
       "repository": "intfloat/multilingual-e5-small",
       "learningId": "learn-huggingface-intfloat-multilingual-e5-small",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T03:00:35.098Z",
+      "repository": "argmaxinc/whisperkit-coreml",
+      "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T03:00:52.902Z",
+      "repository": "ytsaurus/ytsaurus",
+      "learningId": "learn-github-ytsaurus-ytsaurus",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T02:49:36.581Z",
+  "last_updated": "2026-12-14T03:01:00.707Z",
   "total_verified_learnings": 9311,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35282,
+  "total_items": 35284,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -235150,9 +235150,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c2e6e4f558ac152387dce3785d52c3e20b424c4201f4290461068a6d1af4eec",
+      "content_hash": "8f05445b894c75521f21ba95a6c5767ef049a81a0c482e29a89d24d03613fc98",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T02:38:00.230Z"
+      "persisted_at": "2026-12-14T03:01:00.425Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -235162,9 +235162,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "f83b940bc76328a072276dfa825ea94779d4088663f4c8549b92cdc78af3dd3c",
+      "content_hash": "77024bdc3e4c25de855d9d95d721723dc567160657c3336be29467637ba6c3c7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T02:38:00.511Z"
+      "persisted_at": "2026-12-14T03:01:00.707Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -238446,7 +238446,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/argmaxinc/whisperkit-coreml",
       "source_version": "hf-argmaxinc-whisperkit-coreml",
-      "content_hash": "59d0650c2a03e7bda5c0bb6d26c245adcb62e4bc2e42d2469adbec51fbfc6b83",
+      "content_hash": "133b646e13ad50344ba8ebcaf9bfecb5fae6a15e0e3db998ee21dbe2722ce357",
       "dossier_path": "07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md",
       "promoted_rules": [],
@@ -238455,7 +238455,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T07:06:43.487Z",
+      "verified_at": "2026-12-14T03:00:34.783Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238472,9 +238472,9 @@
       "title": "Research & Knowledge Intelligence: argmaxinc/whisperkit-coreml Core Invariants",
       "repository": "argmaxinc/whisperkit-coreml",
       "source_version": "hf-argmaxinc-whisperkit-coreml",
-      "content_hash": "3105c0ff8e1e98af9747b60c406a5f61e523b22f4a922aa976927849c193c744",
+      "content_hash": "c4526dde9d47f4a207124f5ede802b9fc478d8b5e20b2db8f9c7c7b26366baae",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T07:06:44.173Z"
+      "persisted_at": "2026-12-14T03:00:35.419Z"
     },
     "candidate_directive-clean-up-json-enumerator-source-logging-for-per-source-debug": {
       "item_id": "candidate_directive-clean-up-json-enumerator-source-logging-for-per-source-debug",
@@ -238520,9 +238520,9 @@
       "title": "Research & Knowledge Intelligence: hf-argmaxinc-whisperkit-coreml-learnings Core Invariants",
       "repository": "hf-argmaxinc-whisperkit-coreml-learnings",
       "source_version": "HEAD",
-      "content_hash": "754974f289892414532635a4f767eb980b468e4d12b2fe793e057ba6f7bb8d95",
+      "content_hash": "6cb1e86f20d5aa7ae50bbdfd4830128df16f6e1cf58db6345c7e56ba9e9fd6b0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T07:07:05.353Z"
+      "persisted_at": "2026-12-14T03:00:57.126Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
@@ -246598,8 +246598,8 @@
       "slug": "ytsaurus-ytsaurus",
       "platform": "github",
       "source_url": "https://github.com/ytsaurus/ytsaurus",
-      "source_version": "12cced22",
-      "content_hash": "85a615dd28612a84ad1ae5e01988faaf26c2f0c614e13717969f5a9044004be3",
+      "source_version": "6902318e",
+      "content_hash": "886f87e2c81ad7c08b1a806528920085c81c09317a6620952bc16b7aefc37a3c",
       "dossier_path": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "promoted_rules": [
@@ -246727,6 +246727,11 @@
           "number": 13625,
           "title": "Fix external state key listing and skip empty writes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13911,
+          "title": "убрать остатки Python-builder",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246734,7 +246739,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T07:07:00.715Z",
+      "verified_at": "2026-12-14T03:00:52.567Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246788,10 +246793,10 @@
       "relative_path": "08_VERIFICATION/ytsaurus-ytsaurus-verification-protocol-empirical-defect-shield-for-ytsaurus-yts.md",
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus/ytsaurus",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "12cced22",
-      "content_hash": "3c3d6072e616f33725441521415b1e520b6151b5c6532a5e869baf3c1a574d92",
+      "source_version": "6902318e",
+      "content_hash": "0a853ca2c9414a3d525bd26c3e9f3be4318979772ff1d28d597a5e2042d8a811",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T07:07:02.001Z"
+      "persisted_at": "2026-12-14T03:00:53.756Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core",
@@ -246849,9 +246854,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus-ytsaurus-learnings",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "ed4057d3780723ab40eaf4ac501358037042297fef7de5cb12ae3135164b9540",
+      "content_hash": "70a05b09270c30e99fd5634883cb1a0bbf65b6a503a8fda6225a75f5dbc1e48e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T02:23:11.890Z"
+      "persisted_at": "2026-12-14T03:00:59.193Z"
     },
     "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf": {
       "learning_id": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
@@ -269440,10 +269445,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "12cced22",
-      "content_hash": "ede02b188447fc6847beae2b07e3312a68d11931156e92a7908616721957daf9",
+      "source_version": "6902318e",
+      "content_hash": "17127bac9bb1c5d2bfa7cbbe65cfae398b51a153e80db6085e489daf6876320d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T07:07:01.726Z"
+      "persisted_at": "2026-12-14T03:00:53.498Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -269465,9 +269470,9 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "652104d1a9254608aa3cbc3335923e20013780c47e65ccdb395d0f8538f4063a",
+      "content_hash": "5c5b38ce0adfd17b0556f06cfdd7410179241cfce154d0f07f6977ad37517cbe",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T02:23:11.658Z"
+      "persisted_at": "2026-12-14T03:00:58.909Z"
     },
     "rule-8701": {
       "learning_id": "rule-8701",
@@ -454765,13 +454770,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XK44-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-R52N-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "b55e05ca44e20aea417c0152372d63d63a5195eb49551f75ec825040908b1279",
+      "content_hash": "0c226c51aaee2fa8f4ec6baf34bb50665a9ee43937688c4b9b4f7349adba2b99",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T02:37:59.956Z"
+      "persisted_at": "2026-12-14T03:01:00.143Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -493063,6 +493068,32 @@
       "content_hash": "54d365e47479062e53c24d7ae382320b946e804e59e9f1097e07938702dde538",
       "domain_letter": "D",
       "persisted_at": "2026-12-14T02:00:51.418Z"
+    },
+    "rule-13911": {
+      "learning_id": "rule-13911",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13911,
+      "title": "убрать остатки Python-builder",
+      "source_url": "https://github.com/ytsaurus/ytsaurus",
+      "source_version": "6902318e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T03:00:52.567Z"
+    },
+    "candidate_directive-python-builder": {
+      "item_id": "candidate_directive-python-builder",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R3WU-python-builder.md",
+      "title": "убрать остатки Python-builder",
+      "repository": "ytsaurus-ytsaurus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eb998950776e39339ba66655909a64d168773dc42b3c15f9f9b1e841e4fbdfff",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T03:00:58.641Z"
     }
   },
   "ai-builder-brain": {

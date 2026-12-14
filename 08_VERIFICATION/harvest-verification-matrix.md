@@ -18777,3 +18777,5 @@
 | `CYCLE-20261214-I14J` | `2026-12-14T02:25:55.507Z` | `nomic-ai/nomic-embed-text-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md` | Yes (`29e0d173...`) |
 | `CYCLE-20261214-XA6Z` | `2026-12-14T02:37:47.099Z` | `google/gemma-4-26B-A4B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md` | Yes (`948f7afe...`) |
 | `CYCLE-20261214-C5EJ` | `2026-12-14T02:49:20.731Z` | `intfloat/multilingual-e5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md` | Yes (`72249210...`) |
+| `CYCLE-20261214-QLQN` | `2026-12-14T03:00:35.087Z` | `argmaxinc/whisperkit-coreml` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md` | Yes (`133b646e...`) |
+| `CYCLE-20261214-QZH7` | `2026-12-14T03:00:52.891Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13911` | Yes (`886f87e2...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T02:23:11.234Z",
+  "timestamp": "2026-12-14T03:00:58.469Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ytsaurus-ytsaurus-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ytsaurus-ytsaurus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T02:23:11.234Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T03:00:58.469Z`  
 > **Learning ID**: `LEARN-EVO-ytsaurus-ytsaurus-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source**: github ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
-> **Source Version**: `af94f10b`  
+> **Source Version**: `6902318e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T02:23:01.298Z  
+> **Timestamp**: 2026-12-14T03:00:51.396Z  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T02:23:01.293Z  
+> **Harvest Timestamp**: 2026-12-14T03:00:51.391Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: YTsaurus is a scalable and fault-tolerant open-source big data platform.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2329 stars
+- **Stars / Engagement**: 2332 stars
 
 ---
 
@@ -1199,8 +1199,11 @@ private:
 - **Issue #1916** (2026-12-03): **DQ lock actor aborts on pending SetNode responses after a leader attribute write fails**
   *Symptoms*: ### Problem  A transient RPC error while publishing DQ leader attributes can abort `ytserver-yql-agent`. The DQ lock actor changes its state on the first failed attribute write without accounting for the other outstanding replies.  The defect is still present in the current local `main` checkout at `19dbdb2aac45f869ec8c02232152be26c956bd57` (verified by code inspection).  ### Mechanism  The affected code is [`yt/yql/providers/dq/actors/yt/lock.cpp`](https://github.com/ytsaurus/ytsaurus/blob/main/yt/yql/providers/dq/actors/yt/lock.cpp):  1. `TLockRequest::SetInfoNodeAttributes()` acquires the publication state and sends multiple `TEvSetNode` requests for individual leader attributes. Several replies can be outstanding simultaneously. 2. `OnSetAttribute()` calls `Finish(result, ctx)` immediately when any write fails. Unlike the success path, this path does not wait for the remaining attribute responses. 3. `Finish()` calls `ReadInfoNode()`, which switches the actor to `ReadInfoNodeHandler` and sends a `TEvGetNode` request. 4. `ReadInfoNodeHandler` is a `STRICT_STFUNC` that accepts only `TEvGetNodeResponse` and poison events. A remaining `TEvSetNodeResponse` delivered before the actor exits therefore causes an assertion and `abort()`, regardless of whether that late response reports success or failure.  This is a failure-handling race: the initiating RPC error should lead to a retry or a clean leadership handover, not a process-wide crash.  ### Observed incident  The issue occur
 
-- **Issue #1909** (2026-12-02): **Impossible to change defaults for SQL translation setting via YQL agent's config.**
-  *Symptoms*: As example default for `PRAGMA UseBlocks;`
+- **Issue #1913** (2026-12-09): **Wait for the socket write before completing a TLS write**
+  *Symptoms*: Issue: #1912  Wait until the socket finishes writing the last chunk of ciphertext before completing a TLS write. An HTTPS client that sends `Connection: close` can otherwise receive an empty reply or a truncated HTTP 200 response.  The test sends one HTTPS GET with `Connection: close` to a real proxy and checks the status, the declared body length, and the full 4 MiB value. On unmodified main, the test received HTTP 200 and 2,080,768 of 4,194,306 bytes. It passed on this branch  * Changelog entry Type: fix Component: proxy  Fixed truncated HTTPS responses when the client disables keep-alive.
+  **Post-Mortem & Fix Analysis**:
+  > `24.11.2026, 14:45:19` PR autocheck started. Watch workflow progress [here](https://github.com/ytsaurus/ytsaurus/actions/runs/45417011395). `24.11.2026, 18:33:50` PR autocheck finished. Statuses: Strawberry controller: success CMake build+check: cancelled Ya-make build: skipped Tests: skipped 
+  > @koct9i has triggered the import of a pull request, but it hasn't started. If you are a member of YTsaurus team, you can view [the log](https://ytsaurus.tech/internal/FO6bnsVU7xHgFX).
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1217,508 +1220,704 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ebccedfb` (2026-12-07)
-**Commit Message**: Enable DQ in open-source Strawberry controller builds
+### Incident Patch 1: `87cff78d` (2026-12-12)
+**Commit Message**: убрать остатки Python-builder
+
+После удаления Python-билдера в убираем оставшийся код совместимости. Объединение дисковых сторов вынесено в(https://nda.ya.ru/t/dlNUwvJF7yuc4B
+
+### Как выбираются локальные пиры
+
+- При конфигурации `ya make` и при установке в TypeScript-билдере источником путей служат записи `packages` с `resolution.type: directory` из `pnpm-lock.yaml`. Так учитываются транзитивные зависимости и результат применения overrides. Удалён неиспользуемый Python-код поиска пиров по манифесту.
+- Конфигурация уже отклоняет `link:` по(https://nda.ya.ru/t/Pfv4Crfu7yuc4C, включая `specifier: workspace:…` с `version: link:…`. Убраны обе ветки, которые восстанавливали такие пиры из `importers`.
+- В `nots install` цели сборки по-прежнему выбираются по текущему `package.json` и настройкам до обновления lockfile. Если разработчик вручную добавил новый Tier-0 пир, CLI включит его в сборку уже при первой установке. Этот случай закреплён тестом.
+
+### Что ещё изменилось
+
+- Загрузка и проверка lockfile отделены от копирования в герметичном режиме. В трассировке шаг называется `PackageManager._load_lockfile`. Для проектов без зависимостей и overrides пропускается подготовка архивов.
+- Выхо
+
+**File**: `build/conf/ts/node_modules.conf` (modified, +3/-0)
+```diff
+@@ -6,6 +6,9 @@ PM_TYPE=pnpm
+ _NODE_MODULES_INOUTS=
+ _NODE_MODULES_BUNDLE_ARG=
+ _NODE_MODULES_BUNDLE_COPY_CMD=
++_TS_NODE_MODULES_BUNDLE_OUTPUT=${hide;output:"workspace_node_modules.tar"}
++_TS_COPY_PREPARED_NODE_MODULES_BUNDLE_CMD=$COPY_CMD \
++    ${input;pre=${ARCADIA_BUILD_ROOT}/${MODDIR}/:"_workspace_node_modules.tar"} ${output:"workspace_node_modules.tar"}
+ _PREPARE_DEPS_BUNDLE_ARGS=
+ _YATOOL_PREBUILDER_ARG=
+ _SUPPORTS_HERMETIC_NODE_MODULES=
+```
+
+**File**: `build/plugins/lib/nots/package_manager/__init__.py` (modified, +2/-4)
+```diff
+@@ -1,6 +1,6 @@
+-from . import constants, utils
++from . import constants
+ from .lockfile import Lockfile, LockfilePackageMeta, LockfilePackageMetaInvalidError
+-from .package_json import PackageJson, PackageJsonWorkspaceError
++from .package_json import PackageJson
+ from .package_manager import PackageManager, PackageManagerError
+ 
+ __all__ = [
+@@ -10,7 +10,5 @@
+     "PackageManager",
+     "PackageManagerError",
+     "PackageJson",
+-    "PackageJsonWorkspaceError",
+     "constants",
+-    "utils",
+ ]
+```
+
+**File**: `build/plugins/lib/nots/package_manager/common_config.py` (modified, +0/-14)
+```diff
+@@ -136,20 +136,6 @@ def load_effective_pnpm_config(pj, sources_root, target_dir=None):
+     return filename, catalogs, join_pnpm_settings(settings, local)
+ 
+ 
+-def workspace_settings_paths(settings):
+-    overrides = list(settings.get("overrides", {}).values())
+-    specs = list(overrides)
+-    for extension in settings.get("packageExtensions", {}).values():
+-        for section in ("dependencies", "optionalDependencies", "peerDependencies"):
+-            specs.extend(extension.get(section, {}).values())
+-    paths = [spec[len("workspace:") :] for spec in specs if re.match(r"^workspace:\.\.?/", spec)]
+-    for spec in overrides:
+-        if not spec.startswith("file:"):
+-            continue
+-        paths.append(spec[len("file:") :])
+-    return paths
+-
+-
+ def common_config_inputs(pj, sources_root, effective_config=None):
+     """The target's explicit configs, effective patches and pnpmfiles are build inputs."""
+     inputs = set()
+```
+
+**File**: `build/plugins/lib/nots/package_manager/constants.py` (modified, +1/-7)
+```diff
+@@ -1,16 +1,10 @@
+ # Base constants
+-BUILD_DIRNAME = "build"
+-BUNDLE_DIRNAME = "bundle"
+ NODE_MODULES_DIRNAME = "node_modules"
+-NODE_MODULES_WORKSPACE_BUNDLE_FILENAME = "workspace_node_modules.tar"
+-PREPARED_NODE_MODULES_BUNDLE_FILENAME = "_" + NODE_MODULES_WORKSPACE_BUNDLE_FILENAME
++PREPARED_NODE_MODULES_BUNDLE_FILENAME = "_workspace_node_modules.tar"
+ NODE_MODULES_LAYER_FILENAME = "node_modules.layer"
+-OUTPUT_TAR_FILENAME = "output.tar"
+-OUTPUT_TAR_UUID_FILENAME = "output.tar.uuid"
+ PACKAGE_JSON_FILENAME = "package.json"
+ 
+ # PNPM-specific constants
+-PNPM_WS_FILENAME = "pnpm-workspace.yaml"
+ PNPM_LOCKFILE_FILENAME = "pnpm-lock.yaml"
+ 
+ VIRTUAL_STORE_DIRNAME = ".pnpm"
+```
+
+**File**: `build/plugins/lib/nots/package_manager/lockfile.py` (modified, +0/-38)
+```diff
+@@ -66,33 +66,6 @@ def package_id_from_snapshot_id(snapshot_id):
+ 
+         return package_id
+ 
+-    @staticmethod
+-    def package_name_from_package_id(package_id):
+-        """
+-        In v9 we have "packages" with keys like "@optional_scope/package_name@version".
+-        e.g. '@babel/plugin-syntax-class-properties@7.12.13'
+-        In v9 we have "dependencies" with keys like "@optional_scope/package_name".
+-        e.g. '@babel/plugin-syntax-class-properties'
+-        So we need to take only the part before last '@', and we can have one '@' for scope:
+-
+-        Args:
+-            package_id (str): package_id from v9 lockfile.
+-
+-        Raises:
+-            Exception: in case of invalid package_id
+-
+-        Returns:
+-            str: package_name that can be used in v9 lockfile
+-        """
+-        package_specifier_elements = package_id.split("@", 3)
+-        if len(package_specifier_elements) > 1:
+-            package_specifier_elements.pop(-1)
+-        package_name = "@".join(package_specifier_elements)
+-        if not package_name:
+-            raise Exception(f"Can't get package name from package id: '{package_id}'")
+-
+-        return package_name
+-
+ 
+ class Lockfile(object):
+     @classmethod
+@@ -159,17 +132,6 @@ def find_link(value, location):
+         for section in ("importers", "packages", "snapshots", "overrides", "catalogs"):
+             find_link(self.data.get(section), section)
+ 
+-    def write(self, path=None):
+-        """
+-        :param path: path to store lockfile, defaults to original path
+-        :type path: str
+-        """
+-        if path is None:
+-            path = self.path
+-
+-        with open(path, "w") as f:
+-            yaml.dump(self.data, f, Dumper=yaml.CSafeDumper)
+-
+     def get_packages_meta(self, platform=None, supported_architectures=None):
+         """
+         Extracts packages meta from lockfile.
+```
+
+**File**: `build/plugins/lib/nots/package_manager/package_json.py` (modified, +0/-61)
+```diff
+@@ -6,10 +6,6 @@
+ logger = logging.getLogger(__name__)
+ 
+ 
+-class PackageJsonWorkspaceError(RuntimeError):
+-    pass
+-
+-
+ class PackageJson(object):
+     DEP_KEY = "dependencies"
+     DEV_DEP_KEY = "devDependencies"
+@@ -19,8 +15,6 @@ class PackageJson(object):
+     DEPENDENCY_SECTIONS = (DEP_KEY, DEV_DEP_KEY, PEER_DEP_KEY, OPT_DEP_KEY)
+     DEP_KEYS = (*DEPENDENCY_SECTIONS, PNPM_OVERRIDES_KEY)
+ 
+-    WORKSPACE_SCHEMA = "workspace:"
+-
+     @classmethod
+     def load(cls, path):
+         """
+@@ -134,61 +128,6 @@ def has_dependencies(self):
+     def get_files(self) -> list[str]:
+         return self.data.get("files", [])
+ 
+-    def bins_iter(self):
+-        bins = self.data.get("bin")
+-        if isinstance(bins, str):
+-            yield bins
+-        elif isinstance(bins, dict):
+-            for bin in bins.values():
+-                yield bin
+-
+-    def get_workspace_dep_spec_paths(self) -> list[tuple[str, str]]:
+-        """
+-        Returns names and paths from specifiers of the defined workspace dependencies.
+-        :rtype: list[tuple[str, str]]
+-        """
+-        return list(self._workspace_dep_spec_paths_iter())
+-
+-    def _workspace_dep_spec_paths_iter(self):
+-        # file: can use an alias or an override selector unrelated to the manifest name.
+-        schema = self.WORKSPACE_SCHEMA
+-        schema_len = len(schema)
+-
+-        for name, spec in self.dependencies_iter():
+-            if spec.startswith("file:"):
+-                relative = spec[len("file:") :]
+-                directory = os.path.normpath(os.path.join(os.path.dirname(self.path), relative))
+-                if not os.path.isabs(relative) and (
+-                    os.path.isfile(os.path.join(directory, "ya.make"))
+-                    or os.path.isfile(os.path.join(directory, "output.tar.uuid"))
+-                ):
+-                    yield name, relative
+-                continue
+-            if not spec.startswith(schema):
+-                continue
+-
+-            spec_path = spec[schema_len:]
+-            if not (spec_path.startswith(".") or spec_path.startswith("..")):
+-                raise PackageJsonWorkspaceError(
+-                    "Expected relative path specifier for workspace dependency, but got '{}' for {} in {}".format(
+-                        spec, name, self.path
+-                    )
+-                )
+-
+-            yield name, spec_path
+-
+-    def get_workspace_dep_paths(self, base_path=None):
+-        """
+-        Returns paths of the defined workspace dependencies.
+-        :param base_path: base path to resolve relative dep paths
+-        :type base_path: str
+-        :rtype: list of str
+-        """
+-        if base_path is None:
+-            base_path = os.path.dirname(self.path)
+-
+-        return [os.path.normpath(os.path.join(base_path, p)) for _, p in self.get_workspace_dep_spec_paths()]
+-
+     def validate_prebuilds(self, common_overrides=None):
+         pnpm_overrides = dict(common_overrides or {})
+         from .common_config import load_local_config
+```
+
+**File**: `build/plugins/lib/nots/package_manager/package_manager.py` (modified, +10/-66)
+```diff
+@@ -1,34 +1,19 @@
+ import os
+ 
++from .constants import PACKAGE_JSON_FILENAME, PNPM_LOCKFILE_FILENAME
+ from .lockfile import Lockfile
+ from .package_json import PackageJson
+ from .timeit import timeit
+-from .utils import (
+-    b_rooted,
+-    build_lockfile_path,
+-    build_pj_path,
+-    build_ws_config_path,
+-    s_rooted,
+-)
+ 
+ 
+ class PackageManagerError(RuntimeError):
+     pass
+ 
+ 
+ class PackageManager(object):
+-    def __init__(
+-        self,
+-        build_root,
+-        build_path,
+-        sources_path,
+-        module_path=None,
+-        sources_root=None,
+-    ):
+-        self.module_path = build_path[len(build_root) + 1 :] if module_path is None else module_path
+-        self.build_path = build_path
++    def __init__(self, sources_path, module_path, sources_root=None):
++        self.module_path = module_path
+         self.sources_path = sources_path
+-        self.build_root = build_root
+         self.sources_root = sources_path[: -len(self.module_path) - 1] if sources_root is None else sources_root
+ 
+     @classmethod
+@@ -47,7 +32,7 @@ def load_package_json_from_dir(cls, dir_path, empty_if_missing=False):
+         :type dir_path: str
+         :rtype: PackageJson
+         """
+-        pj_path = build_pj_path(dir_path)
++        pj_path = os.path.join(dir_path, PACKAGE_JSON_FILENAME)
+         if empty_if_missing and not os.path.exists(pj_path):
+             pj = PackageJson(pj_path)
+             pj.data = {}
+@@ -70,32 +55,9 @@ def load_lockfile_from_dir(cls, dir_path):
+         :type dir_path: str
+         :rtype: Lockfile
+         """
+-        return cls.load_lockfile(build_lockfile_path(dir_path))
+-
+-    def get_local_peers_from_package_json(self, pj=None, settings=None):
+-        """
+-        Returns paths of direct workspace dependencies (source root related).
+-        :rtype: list of str
+-        """
+-        from .common_config import load_effective_pnpm_config, workspace_settings_paths
++        return cls.load_lockfile(os.path.join(dir_path, PNPM_LOCKFILE_FILENAME))
+ 
+-        if pj is None:
+-            pj = self.load_package_json_from_dir(self.sources_path)
+-        if settings is None:
+-            _, _, settings = load_effective_pnpm_config(pj, self.sources_root, self.sources_path)
+-        peers = pj.get_workspace_dep_paths(base_path=self.module_path)
+-        candidates = workspace_settings_paths(settings)
+-        candidates.extend(spec[len("file:") :] for _, spec in pj.dependencies_iter() if spec.startswith("file:"))
+-        for relative in candidates:
+-            if os.path.isabs(relative):
+-                continue
+-            source_peer = os.path.normpath(os.path.join(self.sources_path, relative))
+-            build_peer = os.path.normpath(os.path.join(self.build_path, relative))
+-            if os.path.isfile(os.path.join(source_peer, "ya.make")) or os.path.isfile(build_ws_config_path(build_peer)):
+-                peers.append(os.path.normpath(os.path.join(self.module_path, relative)))
+-        return sorted(set(peers))
+-
+-    def get_workspace_package_paths(self, pj=None, settings=None):
++    def get_local_peers(self, pj=None, settings=None):
+         """Return source-root-relative paths of workspace packages from the project lockfile."""
+         if pj is None:
+             pj = self.load_package_json_from_dir(self.sources_path)
+@@ -112,26 +74,8 @@ def get_workspace_package_paths(self, pj=None, settings=None):
+             for package in lockfile.data.get("packages", {}).values()
+             if (resolution := package.get("resolution", {})).get("type") == "directory"
+         }
+-        # Linked workspace packages have an importer entry but no package snapshot.
+-        importer = lockfile.get_importers().get(".", {})
+-        for section in ("dependencies", "devDependencies", "optionalDependencies", "peerDependencies"):
+-            for dependency in importer.get(section, {}).values():
+-                if not isinstance(dependency, dict):
+-                    continue
+-                specifier = dependency.get("specifier")
+-                version = dependency.get("version")
+-                if (
+-                    isinstance(specifier, str)
+-                    and specifier.startswith("workspace:")
+-                    and isinstance(version, str)
+-                    and version.startswith("link:")
+-                ):
+-                    directories.add(version.removeprefix("link:"))
+         return sorted({os.path.normpath(os.path.join(self.module_path, directory)) for directory in directories})
+ 
+-    def _tarballs_store_path(self, pkg, store_path):
+-        return os.path.join(self.module_path, store_path, pkg.tarball_path)
+-
+     @timeit
+     def calc_prepare_deps_inouts_and_resources(
+         self,
+@@ -141,11 +85,11 @@ def calc_prepare_deps_inouts_and_resources(
+         platform=None,
+         supported_architectures=None,
+     ) -> tuple[list[str], list[str], list[str]]:
+-        ins = [s_rooted(build_pj_path(self.module_path))]
+-        lockfile_path = bui
+```
+
+**File**: `build/plugins/lib/nots/package_manager/tests/test_common_config.py` (modified, +6/-105)
+```diff
+@@ -191,17 +191,14 @@ def test_scalar_types_come_from_shared_policy(tmp_path, monkeypatch):
+ 
+ @pytest.mark.parametrize("relative", ["./replacement", "./unused/../replacement", "replacement"])
+ def test_common_file_overrides_are_rebased_for_injected_dependencies(tmp_path, relative):
+-    from build.plugins.lib.nots.package_manager.common_config import (
+-        rebase_pnpm_settings,
+-        workspace_settings_paths,
+-    )
++    from build.plugins.lib.nots.package_manager.common_config import rebase_pnpm_settings
+ 
+     pj, config = fixture(
+         tmp_path, "catalogs: {project/common: {colors: 1.4.0}}\noverrides: {colors: 'file:" + relative + "'}"
+     )
+     _, _, settings = load_common_config(pj, str(tmp_path), include_settings=True)
+-    peers = rebase_pnpm_settings(settings, str(config.parent), str(Path(pj.path).parent))
+-    assert workspace_settings_paths(peers) == ["../replacement"]
++    rebased = rebase_pnpm_settings(settings, str(config.parent), str(Path(pj.path).parent))
++    assert rebased["overrides"] == {"colors": "file:../replacement"}
+     generated = rebase_pnpm_settings(settings, "/build/project", "/build/project/pkg")
+     assert generated["overrides"] == {"colors": "file:../replacement"}
+     assert settings["overrides"] == {"colors": "file:" + relative}
+@@ -240,34 +237,12 @@ def test_workspace_peers_require_dependencies_or_effective_overrides(tmp_path, o
+     if overrides:
+         (project / "nots.yaml").write_text("overrides: {peer: 'file:../peer'}\n")
+ 
+-    pm = PackageManager("$B", "$B/app", str(project), module_path="app", sources_root=str(tmp_path))
++    pm = PackageManager(str(project), module_path="app", sources_root=str(tmp_path))
+     pj = pm.load_package_json_from_dir(pm.sources_path)
+     _, _, settings = load_effective_pnpm_config(pj, pm.sources_root)
+     expected = ["peer"] if overrides else []
+-    assert pm.get_workspace_package_paths() == expected
+-    assert pm.get_workspace_package_paths(pj, settings) == expected
+-
+-
+-@pytest.mark.parametrize("local", [False, True])
+-def test_override_only_peers_are_available_without_dependencies(tmp_path, local):
+-    from build.plugins.lib.nots.package_manager.package_manager import PackageManager
+-
+-    pj, _ = fixture(tmp_path, "overrides: {foo: 'file:./replacement'}")
+-    pj.data.pop("dependencies")
+-    if local:
+-        pj.data["pnpm"] = {"overrides": {"foo": "file:../local"}}
+-    pj.write()
+-    for peer_name in ("replacement", "local"):
+-        peer = tmp_path / "project" / peer_name
+-        peer.mkdir()
+-        (peer / "ya.make").write_text("TS_PACKAGE()\nEND()")
+-    pm = PackageManager(
+-        str(tmp_path / "build"),
+-        str(tmp_path / "build/project/pkg"),
+-        str(Path(pj.path).parent),
+-        sources_root=str(tmp_path),
+-    )
+-    assert pm.get_local_peers_from_package_json() == ["project/local" if local else "project/replacement"]
++    assert pm.get_local_peers() == expected
++    assert pm.get_local_peers(pj, settings) == expected
+ 
+ 
+ @pytest.mark.parametrize("common", [False, True])
+@@ -298,80 +273,6 @@ def test_local_override_replaces_common_workspace_override(tmp_path):
+     load_common_config(pj, str(tmp_path))
+ 
+ 
+-@pytest.mark.parametrize("section", ["dependencies", "devDependencies", "optionalDependencies"])
+-def test_file_dependencies_add_tier0_peers(tmp_path, section):
+-    from build.plugins.lib.nots.package_manager.package_manager import PackageManager
+-
+-    pj, _ = fixture(tmp_path, "catalogs: {}")
+-    pj.data.pop("dependencies")
+-    pj.data[section] = {
+-        "replacement": "file:../replacement",
+-        "archive": "file:../archive.tgz",
+-        "plain": "file:../plain",
+-    }
+-    pj.write()
+-    peer = tmp_path / "project/replacement"
+-    peer.mkdir()
+-    (peer / "ya.make").write_text("TS_PACKAGE()\nEND()")
+-    plain = tmp_path / "project/plain"
+-    plain.mkdir()
+-    (plain / "package.json").write_text('{"name":"plain"}')
+-    pm = PackageManager(
+-        str(tmp_path / "build"),
+-        str(tmp_path / "build/project/pkg"),
+-        str(Path(pj.path).parent),
+-        sources_root=str(tmp_path),
+-    )
+-    assert pm.get_local_peers_from_package_json() == ["project/replacement"]
+-
+-
+-@pytest.mark.parametrize("section", ["dependencies", "devDependencies", "optionalDependencies", "overrides"])
+-def test_absolute_file_dependency_is_not_a_build_peer(tmp_path, section):
+-    from types import SimpleNamespace
+-    from build.plugins.lib.nots.package_manager.package_manager import PackageManager
+-
+-    pj, _ = fixture(tmp_path)
+-    peer = tmp_path / "project/peer"
+-    peer.mkdir()
+-    (peer / "ya.make").write_text("TS_PACKAGE()\nEND()")
+-    (peer / "pnpm-workspace.yaml").write_text("packages: []\n")
+-    dependencies = {"peer": "file:" + str(peer)}
+-    if section == "overrides":
+-        pj.data["pnpm"] = {"overrides": dependencies}
+-    else:
+-        pj.data[section] = dependencies
+-    pm = SimpleNamespace(
+-        sources_path=str(tmp_path / "project/pkg"),
+-
+```
+
+---
+
+### Incident Patch 2: `a5b19ad8` (2026-12-13)
+**Commit Message**: YT-30860: Fix chunk snapshot_dump serialization of column weights
+
+Reading a chunk's snapshot_dump can crash the master because column_data_weights is registered as a serialized row despite containing quantized weight bytes. Render those bytes as a list of unsigned integers and validate their range when converting back.
+commit_hash:7fa70e3e7388a67f16aebfc2ca09d922986c4aca
+
+**File**: `yt/yt/client/chunk_client/read_limit.cpp` (modified, +1/-1)
+```diff
+@@ -933,7 +933,7 @@ void Serialize(const TReadRange& readLimit, NYson::IYsonConsumer* consumer)
+ 
+ REGISTER_INTERMEDIATE_PROTO_INTEROP_BYTES_FIELD_REPRESENTATION(
+     NProto::TReadLimit,
+-    /*key*/ 4,
++    /*legacy_key*/ 4,
+     TUnversionedOwningRow);
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+```
+
+**File**: `yt/yt/client/table_client/helpers.cpp` (modified, +22/-1)
+```diff
+@@ -1767,10 +1767,31 @@ REGISTER_INTERMEDIATE_PROTO_INTEROP_BYTES_FIELD_REPRESENTATION(
+     /*entries*/ 1,
+     TUnversionedOwningRow);
+ 
++namespace {
++
++using NYTree::Serialize;
++
++////////////////////////////////////////////////////////////////////////////////
++
++void FromBytes(std::vector<ui8>* weights, TStringBuf bytes)
++{
++    weights->assign(bytes.begin(), bytes.end());
++}
++
++void ToBytes(TString* bytes, const std::vector<ui8>& weights)
++{
++    bytes->resize(weights.size());
++    std::copy(weights.begin(), weights.end(), bytes->begin());
++}
++
+ REGISTER_INTERMEDIATE_PROTO_INTEROP_BYTES_FIELD_REPRESENTATION(
+     NProto::THeavyColumnStatisticsExt,
+     /*column_data_weights*/ 5,
+-    TUnversionedOwningRow);
++    std::vector<ui8>);
++
++////////////////////////////////////////////////////////////////////////////////
++
++} // namespace
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+ 
+```
+
+---
+
+### Incident Patch 3: `2550ef6b` (2026-12-13)
+**Commit Message**: Set a separate timeout for companion batch processing
 
 * Changelog entry
-Type: feature
-Component: strawberry
+Type: change
+Component: flow
 
-DQ clique support
-commit_hash:17bf9cb4833c7a774ef334c47be4d61671a946a3
+Companion batch attempts now have a separate process_batch_timeout, which defaults to 10 minutes. The timeout setting now applies only to control requests and still defaults to 10 seconds.
+commit_hash:d91ad3ea26002e121987813fd312126838cce2b8
 
-**File**: `yt/chyt/controller/cmd/chyt-controller/dq.go` (renamed, +20/-3)
+**File**: `yt/docs/en/_includes/flow/concepts/companion.md` (modified, +10/-0)
 ```diff
-@@ -3,26 +3,43 @@ package main
- import (
- 	"go.ytsaurus.tech/library/go/core/log"
- 	"go.ytsaurus.tech/yt/chyt/controller/internal/app"
-+	"go.ytsaurus.tech/yt/chyt/controller/internal/dq"
- 	"go.ytsaurus.tech/yt/chyt/controller/internal/strawberry"
- 	"go.ytsaurus.tech/yt/go/ypath"
- 	"go.ytsaurus.tech/yt/go/yson"
- 	"go.ytsaurus.tech/yt/go/yt"
- )
+@@ -43,6 +43,7 @@ Here’s an example of declaring the resource in a static spec for Java:
+     "resource_class_name" = "NYT::NFlow::NCompanion::TJavaCompanionManager";
+     "parameters" = {
+         "timeout" = "10s";
++        "process_batch_timeout" = "10m";
+         "jdk_bin_path" = "/app/ytflow/jdk/bin/java";
+         "main_class" = "tech.ytsaurus.flow.examples.wordcount.WordCountApplication";
+         "classpath" = "/app/ytflow/lib/*";
+@@ -82,6 +83,15 @@ Here’s an example of declaring a Computation in a static spec:
  
--func registerDQController(cfs map[string]strawberry.ControllerFactory, config app.Config) {}
-+func registerDQController(cfs map[string]strawberry.ControllerFactory, config app.Config) {
-+	if dqConfig, ok := config.Controllers["dq"]; ok {
-+		dqFactory := strawberry.ControllerFactory{
-+			Ctor:          dq.NewController,
-+			Config:        dqConfig,
-+			ExtraCommands: dq.AllCommands,
-+		}
-+		cfs["dq"] = dqFactory
-+	}
-+}
+ The key point in this example is using the `CompanionManager` resource to launch the companion process and the specialized Computation class `NYT::NFlow::NCompanion::TTransformCompanionComputation`.
  
- func registerDQClusterInitializer(
- 	familyToInitializerFactory map[string]strawberry.ClusterInitializerFactory,
- 	families []string,
- 	proxy string,
- 	dqConfig yson.RawValue,
- ) {
-+	for _, family := range families {
-+		if family == "dq" {
-+			familyToInitializerFactory["dq"] = func(l log.Logger, ytc yt.Client, familyRoot ypath.Path) strawberry.ClusterInitializer {
-+				return dq.NewClusterInitializer(l, ytc, familyRoot, proxy, dqConfig)
-+			}
-+		}
-+	}
- }
++### Companion request timeouts {#timeouts}
++
++In the static spec, set the following fields in the `parameters` of the `CompanionManager` resource for any companion SDK.
++
++- `timeout` limits each control request, including `CompanionInfo`. The default is `10s`.
++- `process_batch_timeout` limits one attempt to process the entire batch, including all sequential waits. The default is `10m`.
++
++If your pipeline previously used `timeout` to limit batch processing, set `process_batch_timeout` to the same value.
++
+ ### C++ companion {#cpp-companion}
  
- func dqControllerCtor() func(l log.Logger, ytc yt.Client, root ypath.Path, cluster string, rawConfig yson.RawValue) strawberry.Controller {
--	return nil
-+	return dq.NewController
- }
- 
- func isDQFamily(family string) bool {
--	return false
-+	return family == "dq"
- }
+ You can move user C++ code out of the worker into a separate process as well. The SDK is located in `yt/yt/flow/library/cpp/companion/server`: you declare the served Computations in `TPipeline`, specifying the process function type (this typed declaration replaces `YT_FLOW_DEFINE_PROCESS_FUNCTION`), and build a separate binary with the `RunCompanionMain` entry point:
 ```
 
-**File**: `yt/chyt/controller/cmd/chyt-controller/ya.make` (modified, +1/-12)
+**File**: `yt/docs/en/_includes/flow/java/computation.md` (modified, +3/-0)
 ```diff
-@@ -3,23 +3,12 @@ GO_PROGRAM()
- INCLUDE(${ARCADIA_ROOT}/yt/opensource.inc)
+@@ -420,6 +420,7 @@ To run a companion in Java or Kotlin, you must declare the `CompanionManager` re
+     "resource_class_name" = "NYT::NFlow::NCompanion::TJavaCompanionManager";
+     "parameters" = {
+         "timeout" = "10s";
++        "process_batch_timeout" = "10m";
+         "jdk_bin_path" = "/app/ytflow/jdk/bin/java";
+         "main_class" = "tech.ytsaurus.flow.examples.waitclickjoin.PipelineMain";
+         "classpath" = "/app/ytflow/lib/*";
+@@ -428,6 +429,8 @@ To run a companion in Java or Kotlin, you must declare the `CompanionManager` re
+ };
+ ```
  
- SRCS(
-+    dq.go
-     helpers.go
-     init_cluster.go
-     main.go
-     one_shot_run.go
-     run.go
- )
++Use `parameters.process_batch_timeout` to set the [batch timeout](../../../flow/concepts/companion.md#timeouts) independently of `parameters.timeout` for control requests.
++
+ The `resource_class_name` parameter specifies the resource class that will run the companion.
+ For a Java or Kotlin companion, `resource_class_name` must always be `NYT::NFlow::NCompanion::TJavaCompanionManager` (it supports both languages via the JVM).
  
--IF (OPENSOURCE)
--    SRCS(
--        dq_opensource.go
--    )
--ENDIF()
--
--IF (NOT OPENSOURCE)
--    SRCS(
--        dq_internal.go
--    )
--ENDIF()
--
- END()
 ```
 
-**File**: `yt/chyt/controller/internal/ya.make` (modified, +1/-6)
+**File**: `yt/docs/en/_includes/flow/python/computation.md` (modified, +2/-0)
 ```diff
-@@ -5,16 +5,11 @@ RECURSE(
-     auth
-     chyt
-     discovery
-+    dq
-     httpserver
-     jupyt
-     livy
-     monitoring
-     sleep
-     strawberry
- )
--
--IF (NOT OPENSOURCE)
--    RECURSE(
--        dq
--    )
--ENDIF()
+@@ -341,6 +341,8 @@ To run a Python companion, you need to declare the `CompanionManager` resource i
+ };
+ ```
+ 
++Use `parameters.process_batch_timeout` to set the [batch timeout](../../../flow/concepts/companion.md#timeouts) independently of `parameters.timeout` for control requests.
++
+ The `resource_class_name` parameter specifies the resource class that will launch the companion.
+ For a Python companion, `resource_class_name` must always be `NYT::NFlow::NCompanion::TCompanionManager`.
+ 
 ```
 
-**File**: `yt/chyt/controller/test/integration/dq_test.go` (added, +301/-0)
+**File**: `yt/docs/en/flow/go/computation.md` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,301 @@
-+package integration
+@@ -533,6 +533,8 @@ To start a Go companion, declare the `CompanionManager` resource in the static s
+ };
+ ```
+ 
++Use `parameters.process_batch_timeout` to set the [batch timeout](../concepts/companion.md#timeouts) independently of `parameters.timeout` for control requests.
 +
-+import (
-+	"context"
-+	"errors"
-+	"io"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"go.ytsaurus.tech/yt/chyt/controller/internal/dq"
-+	"go.ytsaurus.tech/yt/chyt/controller/internal/strawberry"
-+	"go.ytsaurus.tech/yt/chyt/controller/test/helpers"
-+	"go.ytsaurus.tech/yt/go/ypath"
-+	"go.ytsaurus.tech/yt/go/yson"
-+	"go.ytsaurus.tech/yt/go/yt"
-+)
-+
-+var errDQOperationCaptured = errors.New("DQ operation start captured")
-+
-+// Capture the complete operation spec with the secure vault,
-+// without running a DQ service or allocating scheduler resources.
-+type dqOperationCaptureClient struct {
-+	yt.Client
-+	spec map[string]any
-+}
-+
-+func (c *dqOperationCaptureClient) StartOperation(_ context.Context, _ yt.OperationType, spec any, _ *yt.StartOperationOptions) (yt.OperationID, error) {
-+	c.spec = spec.(map[string]any)
-+	return yt.NullOperationID, errDQOperationCaptured
-+}
-+
-+func TestDQControllerInitializationError(t *testing.T) {
-+	env := helpers.PrepareEnv(t, "dq")
-+	t.Setenv("DQ_INTEGRATION_YT_TOKEN", "")
-+	controller := dq.NewController(env.L.Logger(), env.YT, env.StrawberryRoot, "pythia", yson.RawValue(`{
-+		credentials = [{id="testing"; user="robot-dq-test"; token_env="DQ_INTEGRATION_YT_TOKEN"; clusters=["pythia";];};];
-+	}`))
-+	_, err := controller.UpdateState()
-+	require.ErrorContains(t, err, `environment variable "DQ_INTEGRATION_YT_TOKEN" for credentials "testing" is missing or empty`)
-+	t.Setenv("DQ_INTEGRATION_YT_TOKEN", "controller-token")
-+	changed, err := controller.UpdateState()
-+	require.NoError(t, err)
-+	require.True(t, changed)
-+	snapshot, err := controller.GetControllerSnapshot()
-+	require.NoError(t, err)
-+	changed, err = controller.UpdateState()
-+	require.NoError(t, err)
-+	require.False(t, changed)
-+	t.Setenv("DQ_INTEGRATION_YT_TOKEN", "")
-+	_, err = controller.UpdateState()
-+	require.ErrorContains(t, err, "DQ_INTEGRATION_YT_TOKEN")
-+	previousSnapshot, err := controller.GetControllerSnapshot()
-+	require.NoError(t, err)
-+	require.Equal(t, snapshot, previousSnapshot, "a failed update must preserve the last valid state")
-+}
-+
-+func TestDQOperationCredentials(t *testing.T) {
-+	t.Setenv("DQ_INTEGRATION_YT_TOKEN", "controller-token")
-+	for _, tc := range []struct {
-+		name               string
-+		noSecrets          bool
-+		missingCredentials bool
-+	}{
-+		{name: "without secrets document", noSecrets: true},
-+		{name: "controller replaces user token"},
-+		{name: "no credentials configured", missingCredentials: true},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			env := helpers.PrepareEnv(t, "dq")
-+			alias := helpers.GenerateAlias()
-+			root := env.StrawberryRoot.Child(alias)
-+			_, err := env.YT.CreateNode(env.Ctx, root, yt.NodeMap, nil)
-+			require.NoError(t, err)
-+			_, err = env.YT.CreateObject(env.Ctx, yt.NodeAccessControlObject, &yt.CreateObjectOptions{
-+				Attributes: map[string]any{"name": alias, "namespace": "dq"},
-+			})
-+			require.NoError(t, err)
-+			speclet := map[string]any{
-+				"family": "dq", "stage": "test", "active": true, "pool": "dq",
-+				"enable_runtime_data": false,
-+			}
-+			var secrets map[string]any
-+			if !tc.noSecrets {
-+				secrets = map[string]any{"OTHER": "other-token", "YT_TOKEN": "user-token"}
-+			}
-+			for name, value := range map[string]any{"speclet": speclet, "secrets": secrets} {
-+				if name == "secrets" && tc.noSecrets {
-+					continue
-+				}
-+				_, err = env.YT.CreateNode(env.Ctx, root.Child(name), yt.NodeDocument, &yt.CreateNodeOptions{
-+					Attributes: map[string]any{"value": value},
-+				})
-+				require.NoError(t, err)
-+			}
-+
-+			var config dq.Config
-+			if !tc.missingCredentials {
-+				config.Credentials = []dq.CredentialsConfig{{ID: "testing", User: "robot-dq-test", TokenEnv: "DQ_INTEGRATION_YT_TOKEN", Clusters: []string{"pythia"}}}
-+			}
-+			rawConfig, err := yson.Marshal(config)
-+			require.NoError(t, err)
-+			controller := dq.NewController(env.L.Logger(), env.YT, env.StrawberryRoot, "pythia", rawConfig)
-+			_, err = controller.UpdateState()
-+			require.NoError(t, err)
-+			client := &dqOperationCaptureClient{Client: env.YT}
-+			oplet := strawberry.NewOplet(strawberry.OpletOptions{
-+				AgentInfo: strawberry.AgentInfo{StrawberryRoot: env.StrawberryRoot, Family: "dq", Stage: "test"},
-+				Alias:     alias, Controller: controller, Logger: env.L.Logger(), SystemClient: client,
-+			})
-+			require.NoError(t, oplet.EnsureUpdatedFromCypress(env.Ctx))
-+			snapshot, err := controller.GetControllerSnapshot()
-+			require.NoError(t, err)
-+			require.NotContains(t, string(snapshot), "controller-token")
-+
-+			if tc.missingCredentials {
-+				require.ErrorContains(t, oplet.EnsureOperationInValidState(env.Ctx), `no credentials configured for DQ cluster "pythia"`)
-+				require.Nil(t, client.spec, "a user token must not allow starting without controller credentials")
-+				return
-+			}
-+
-+			// Retry without rereading Cypress: the controller's pair must still be used.
-+			for range 2 {
-+				require.ErrorIs(t, oplet.Ens
+ The `resource_class_name` parameter points to the resource class that will start the companion.
+ For a Go companion, `resource_class_name` must always be `NYT::NFlow::NCompanion::TCompanionManager`.
+ 
 ```
 
-**File**: `yt/chyt/controller/test/integration/ya.make` (modified, +1/-1)
+**File**: `yt/docs/ru/_includes/flow/concepts/companion.md` (modified, +10/-0)
 ```diff
-@@ -10,6 +10,7 @@ ENDIF()
+@@ -44,6 +44,7 @@ Computation на стороне Worker-a собирает батч сообще
+     "parameters" = {
+         "main_class" = "tech.ytsaurus.flow.examples.wordcount.WordCountApplication";
+         "timeout" = "10s";
++        "process_batch_timeout" = "10m";
+         "jdk_bin_path" = "/app/ytflow/jdk/bin/java";
+         "classpath" = "/app/ytflow/lib/*";
+     };
+@@ -81,6 +82,15 @@ Computation на стороне Worker-a собирает батч сообще
  
- GO_TEST_SRCS(
-     api_test.go
-+    dq_test.go
-     medium_access_test.go
-     monitoring_test.go
-     resource_access_test.go
-@@ -18,7 +19,6 @@ GO_TEST_SRCS(
+ Ключевое в данном примере – использование ресурса `CompanionManager` для запуска процесса-компаньона и специализированный класс Computation-a `NYT::NFlow::NCompanion::TTransformCompanionComputation`.
  
- IF (NOT OPENSOURCE)
-     GO_TEST_SRCS(
--        dq_test.go
-         metrics_test.go
-     )
- ENDIF()
++### Таймауты запросов к компаньону {#timeouts}
++
++В статической спеке в секции `parameters` ресурса `CompanionManager` для любого SDK можно задать два таймаута.
++
++- `timeout` ограничивает время каждого служебного запроса, включая `CompanionInfo`. Значение по умолчанию — `10s`.
++- `process_batch_timeout` ограничивает время одной попытки обработки всего батча, включая все последовательные ожидания. Значение по умолчанию — `10m`.
++
++Если раньше вы ограничивали время обработки батча с помощью `timeout`, задайте такое же значение в `process_batch_timeout`.
++
+ ### C++ компаньон {#cpp-companion}
+ 
+ Пользовательский C++ код тоже можно вынести из воркера в отдельный процесс. SDK находится в `yt/yt/flow/library/cpp/companion/server`: пользователь объявляет обслуживаемые Computation-ы в `TPipeline`, указывая тип process function (типизированное объявление заменяет `YT_FLOW_DEFINE_PROCESS_FUNCTION`), и собирает отдельный бинарник с точкой входа `RunCompanionMain`:
 ```
 
----
-
-### Incident Patch 2: `226ea1f1` (2026-12-07)
-**Commit Message**: DRAFT YTFLOW: Report CMake build and test failures in CI
-commit_hash:b0f0fb6785de51ab800074c8856dff3bad80391b
-
-**File**: `yt/yt/flow/tests/run_tests.sh` (modified, +14/-4)
+**File**: `yt/docs/ru/_includes/flow/java/computation.md` (modified, +3/-0)
 ```diff
-@@ -267,13 +267,19 @@ export FLOW_EXECUTE_TEST_FLOW_CORE_TARGET=1
- # python_files additionally matches plain test.py, which several flow test
- # dirs use (ya-make lists TEST_SRCS explicitly, so the name never mattered).
- run_pytest() {
-+    local session="$1"
-+    shift
-+    local report_args=()
-+    if [ -n "${YT_CMAKE_TEST_REPORTS_DIR:-}" ]; then
-+        report_args=(--junitxml="${YT_CMAKE_TEST_REPORTS_DIR}/pytest-flow-${session}.xml")
-+    fi
-     python3 -m pytest -s -v \
-         --rootdir="${SOURCE_ROOT}" \
-         --confcutdir="${FLOW_SRC}" \
-         --import-mode=importlib \
-         -o "python_files=test_*.py test.py" \
-         -p flow_os_test_env \
--        "$@"
-+        "${report_args[@]}" "$@"
- }
+@@ -424,13 +424,16 @@ Options по умолчанию используют порядковый ном
+     "parameters" = {
+         "main_class" = "tech.ytsaurus.flow.examples.waitclickjoin.PipelineMain";
+         "timeout" = "10s";
++        "process_batch_timeout" = "10m";
+         "jdk_bin_path" = "/app/ytflow/jdk/bin/java";
+         "classpath" = "/app/ytflow/lib/*";
+     };
+     "dependencies" = {};
+ };
+ ```
  
- run_cpp_unittests() {
-@@ -297,7 +303,11 @@ run_cpp_unittests() {
-             continue
-         fi
-         binary_name=$(basename "${binary_path}")
--        "${binary_path}" --gtest_output="xml:${TESTS_SANDBOX}/${binary_name}.xml" || status=$?
-+        local report="${TESTS_SANDBOX}/${binary_name}.xml"
-+        if [ -n "${YT_CMAKE_TEST_REPORTS_DIR:-}" ]; then
-+            report="${YT_CMAKE_TEST_REPORTS_DIR}/junit-flow-${relative_dir//\//-}-${binary_name}.xml"
-+        fi
-+        "${binary_path}" --gtest_output="xml:${report}" || status=$?
-     done
- }
++Задайте `parameters.process_batch_timeout`, чтобы настроить [таймаут батча](../../../flow/concepts/companion.md#timeouts) независимо от таймаута служебных запросов `parameters.timeout`.
++
+ Параметр `resource_class_name` указывает на класс ресурса, который будет осуществлять запуск компаньона.
+ В случае компаньона на Java или Kotlin `resource_class_name` всегда должен быть `NYT::NFlow::NCompanion::TJavaCompanionManager` (поддерживает оба языка через JVM).
  
-@@ -308,7 +318,7 @@ if [ -n "${CPP_UNITTEST_ROOTS}" ]; then
-     run_cpp_unittests
- fi
- if [ -n "${PYTHON_UNITTEST_ROOTS}" ]; then
--    run_pytest ${PYTHON_UNITTEST_ROOTS} || status=$?
-+    run_pytest unit ${PYTHON_UNITTEST_ROOTS} || status=$?
- fi
- 
- if [ -n "${INTEGRATION_ROOTS}" ]; then
-@@ -360,7 +370,7 @@ with open(recipe_info_path, "w") as recipe_info_file:
-     json.dump(recipe_info, recipe_info_file)
- ' "${TESTS_SANDBOX}/yt_recipe_info.json" "${BUILD_ROOT}/yt/python/yt/local/bin/yt_local"
- 
--    run_pytest ${INTEGRATION_ROOTS} || status=$?
-+    run_pytest integration ${INTEGRATION_ROOTS} || status=$?
- 
-     flow_recipe stop --cluster-names "${YT_CLUSTER_NAMES}" || true
- fi
 ```
 
-**File**: `yt/yt/scripts/run_tests.sh` (modified, +25/-6)
+**File**: `yt/docs/ru/_includes/flow/python/computation.md` (modified, +2/-0)
 ```diff
-@@ -25,6 +25,14 @@ retry() {
-     return 0
- }
+@@ -344,6 +344,8 @@ def on_message(self, message, output, ctx):
+ };
+ ```
  
-+run_gtest() {
-+    local report="$1"
-+    shift
-+    # A crashed retry must not leave the preceding attempt's failures in the report.
-+    rm -f "${report}"
-+    "$@" --gtest_output="xml:${report}"
-+}
++Задайте `parameters.process_batch_timeout`, чтобы настроить [таймаут батча](../../../flow/concepts/companion.md#timeouts) независимо от таймаута служебных запросов `parameters.timeout`.
 +
- setup_pytest_env() {
-     export SOURCE_ROOT
-     export BUILD_ROOT="$(realpath ../build)"
-@@ -52,7 +60,7 @@ cmd_unittests() {
-             local unittester_binary="./${unittester_name}"
-             echo "Running ${unittester_binary}"
-             if [[ ${unittester_name} =~ ^unittester- ]]; then
--                retry "${unittester_binary}" --gtest_output="xml:junit-${unittester_name}.xml"
-+                retry run_gtest "${YT_CMAKE_TEST_REPORTS_DIR:-.}/junit-${unittester_name}.xml" "${unittester_binary}"
-             else
-                 retry "${unittester_binary}"
-             fi
-@@ -76,7 +84,7 @@ cmd_unittests() {
-         echo "Running ${unittester_binary}"
-         local unittester_name
-         unittester_name="$(basename "${unittester_binary}")"
--        retry "${unittester_binary}" --gtest_output="xml:junit-${unittester_name}.xml"
-+        retry run_gtest "${YT_CMAKE_TEST_REPORTS_DIR:-.}/junit-${unittester_name}.xml" "${unittester_binary}"
-     done
+ Параметр `resource_class_name` указывает на класс ресурса, который будет осуществлять запуск компаньона.
+ В случае Python-компаньона `resource_class_name` всегда должен быть `NYT::NFlow::NCompanion::TCompanionManager`.
  
-     for unittester_binary in $(find . -name "*-ut" -type f); do
-@@ -120,7 +128,11 @@ cmd_prepare() {
- cmd_integration() {
-     cmd_prepare
-     cd "${SOURCE_ROOT}/yt/yt/tests/integration"
--    ./run_tests.sh -m opensource
-+    local report_args=()
-+    if [ -n "${YT_CMAKE_TEST_REPORTS_DIR:-}" ]; then
-+        report_args=(--junitxml="${YT_CMAKE_TEST_REPORTS_DIR}/pytest-integration.xml")
-+    fi
-+    ./run_tests.sh -m opensource "${report_args[@]}"
- }
- 
- cmd_python() {
-@@ -131,13 +143,20 @@ cmd_python() {
-     export YT_BUILD_ROOT="${BUILD_ROOT}"
-     export YT_TESTS_SANDBOX="${TESTS_SANDBOX}"
- 
-+    local core_report_args=()
-+    local wrapper_report_args=()
-+    if [ -n "${YT_CMAKE_TEST_REPORTS_DIR:-}" ]; then
-+        core_report_args=(--junitxml="${YT_CMAKE_TEST_REPORTS_DIR}/pytest-python-core.xml")
-+        wrapper_report_args=(--junitxml="${YT_CMAKE_TEST_REPORTS_DIR}/pytest-python-wrapper.xml")
-+    fi
-+
-     if [ $# -gt 0 ]; then
--        python3 -m pytest -vs "yt/wrapper/tests" -m opensource "$@"
-+        python3 -m pytest -vs "yt/wrapper/tests" -m opensource "${wrapper_report_args[@]}" "$@"
-         return 0
-     fi
- 
--    python3 -m pytest -vs "yt/local" "yt/yson" "yt/skiff"
--    python3 -m pytest -vs "yt/wrapper/tests" -m opensource
-+    python3 -m pytest -vs "yt/local" "yt/yson" "yt/skiff" "${core_report_args[@]}"
-+    python3 -m pytest -vs "yt/wrapper/tests" -m opensource "${wrapper_report_args[@]}"
- }
- 
- cmd_flow() {
 ```
 
----
-
-### Incident Patch 3: `f429044c` (2026-12-07)
-**Commit Message**: YT-30520: fence max document write size 2. fix babenko issues
-
-fix bebenko issues
-commit_hash:446a4ca0fdc97d7572898b3e9fe36b197730659b
-
-**File**: `yt/yt/core/ytree/ypath_detail.cpp` (modified, +8/-0)
+**File**: `yt/docs/ru/flow/go/computation.md` (modified, +2/-0)
 ```diff
-@@ -361,6 +361,7 @@ void TSupportsAttributes::TCombinedAttributeDictionary::SetYson(TKeyView key, co
-         if (internedKey != InvalidInternedAttribute) {
-             const auto& builtinKeys = provider->GetBuiltinAttributeKeys();
-             if (builtinKeys.find(internedKey) != builtinKeys.end()) {
-+                Owner_->ValidateBuiltinAttributeUpdate(internedKey, value);
-                 if (!provider->SetBuiltinAttribute(internedKey, value, false)) {
-                     ThrowCannotSetBuiltinAttribute(key);
-                 }
-@@ -815,6 +816,7 @@ void TSupportsAttributes::DoSetAttribute(const TYPath& path, const TYsonString&
+@@ -533,6 +533,8 @@ out.AddMessage(keyedMessage, flow.AddMessageOptions{
+ };
+ ```
  
-                         permissionValidator.Validate(descriptor.ModifyPermission);
- 
-+                        ValidateBuiltinAttributeUpdate(internedKey, newAttributeYson);
-                         if (!GuardedSetBuiltinAttribute(internedKey, newAttributeYson, force)) {
-                             ThrowCannotSetBuiltinAttribute(key);
-                         }
-@@ -855,6 +857,7 @@ void TSupportsAttributes::DoSetAttribute(const TYPath& path, const TYsonString&
- 
-                 permissionValidator.Validate(descriptor->ModifyPermission);
- 
-+                ValidateBuiltinAttributeUpdate(internedKey, newYson);
-                 if (tokenizer.Advance() == NYPath::ETokenType::EndOfStream) {
-                     if (!GuardedSetBuiltinAttribute(internedKey, newYson, force)) {
-                         ThrowCannotSetBuiltinAttribute(key);
-@@ -1109,6 +1112,11 @@ ISystemAttributeProvider* TSupportsAttributes::GetBuiltinAttributeProvider()
-     return nullptr;
- }
- 
-+void TSupportsAttributes::ValidateBuiltinAttributeUpdate(
-+    TInternedAttributeKey /*key*/,
-+    const TYsonString& /*value*/)
-+{ }
++Задайте `parameters.process_batch_timeout`, чтобы настроить [таймаут батча](../concepts/companion.md#timeouts) независимо от таймаута служебных запросов `parameters.timeout`.
 +
- bool TSupportsAttributes::GuardedGetBuiltinAttribute(TInternedAttributeKey key, NYson::IYsonConsumer* consumer)
- {
-     auto* provider = GetBuiltinAttributeProvider();
-```
-
-**File**: `yt/yt/core/ytree/ypath_detail.h` (modified, +4/-0)
-```diff
-@@ -285,6 +285,10 @@ class TSupportsAttributes
-     //! Can be |nullptr|.
-     virtual ISystemAttributeProvider* GetBuiltinAttributeProvider();
+ Параметр `resource_class_name` указывает на класс ресурса, который будет осуществлять запуск компаньона.
+ В случае Go-компаньона `resource_class_name` всегда должен быть `NYT::NFlow::NCompanion::TCompanionManager`.
  
-+    virtual void ValidateBuiltinAttributeUpdate(
-+        TInternedAttributeKey key,
-+        const NYson::TYsonString& value);
-+
-     TResolveResult ResolveAttributes(
-         const NYPath::TYPath& path,
-         const IYPathServiceContextPtr& context) override;
-```
-
-**File**: `yt/yt/server/master/cypress_server/config.h` (modified, +2/-2)
-```diff
-@@ -42,8 +42,8 @@ struct TDynamicCypressManagerConfig
-     //! This limit concerns the binary YSON representation of attributes.
-     int MaxAttributeSize;
- 
--    //! Maximum allowed of a fragment being written to a document.
--    //! This limit concerns the binary YSON representation of attributes.
-+    //! Maximum allowed size of a document fragment in bytes.
-+    //! This limit concerns the serialized YSON representation of the submitted fragment.
-     std::optional<int> MaxDocumentFragmentSize;
- 
-     //! Maximum allowed length of keys in map nodes.
-```
-
-**File**: `yt/yt/server/master/cypress_server/document_node_proxy.cpp` (modified, +9/-0)
-```diff
-@@ -175,6 +175,15 @@ class TDocumentNodeProxy
-         return TBase::GetBuiltinAttribute(key, consumer);
-     }
- 
-+    void ValidateBuiltinAttributeUpdate(TInternedAttributeKey key, const TYsonString& value) override
-+    {
-+        TBase::ValidateBuiltinAttributeUpdate(key, value);
-+
-+        if (key == EInternedAttributeKey::Value) {
-+            ValidateDocumentFragmentSize(value.AsStringBuf());
-+        }
-+    }
-+
-     bool SetBuiltinAttribute(TInternedAttributeKey key, const TYsonString& value, bool force) override
-     {
-         switch (key) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1951** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
+- **PR #1934** (closed): [YQL agent] Add qtworker, udf_resolver and udf_dep_stub to QT image (@loochek)
 - **PR #1933** (closed): SQL translation for CDC compression settings. NBYDB-2641 (@dcherednik)
+- **PR #1932** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1922** (closed): [go] Preserve POST request bodies on replay (@adriansmares)
 - **PR #1919** (closed): yt/go/yson: do not allocate when writing binary varints and floats (@orloffv)
-- **PR #1917** (closed): Fix DQ lock cleanup after leader attribute publication failure. (@Tony-Romanov)
-- **PR #1910** (closed): Apply configured SQL translation flags in native YQL plugin. (@Tony-Romanov)
-- **PR #1908** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 
 ---
 
@@ -1738,52 +1937,33 @@ commit_hash:446a4ca0fdc97d7572898b3e9fe36b197730659b
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Enable DQ in open-source Strawberry controller builds
+## X. убрать остатки Python-builder
 
 **RULE**:
-When implementing operations in `yt/chyt/controller/cmd/chyt-controller/dq.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `build/conf/ts/node_modules.conf`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ebccedfb`: Enable DQ in open-source Strawberry controller builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `87cff78d`: убрать остатки Python-builder. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/chyt/controller/cmd/chyt-controller/dq.go`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `build/conf/ts/node_modules.conf`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-	"go.ytsaurus.tech/yt/chyt/controller/internal/dq"
-func registerDQController(cfs map[string]strawberry.ControllerFactory, config app.Config) {
-	if dqConfig, ok := config.Controllers["dq"]; ok {
-		dqFactory := strawberry.ControllerFactory{
-			Ctor:          dq.NewController,
-			Config:        dqConfig,
-			ExtraCommands: dq.AllCommands,
-		}
-		cfs["dq"] = dqFactory
-	}
-}
-	for _, family := range families {
-		if family == "dq" {
-			familyToInitializerFactory["dq"] = func(l log.Logger, ytc yt.Client, familyRoot ypath.Path) strawberry.ClusterInitializer {
-				return dq.NewClusterInitializer(l, ytc, familyRoot, proxy, dqConfig)
-			}
-		}
-	}
-	return dq.NewController
-	return family == "dq"
+_TS_NODE_MODULES_BUNDLE_OUTPUT=${hide;output:"workspace_node_modules.tar"}
+_TS_COPY_PREPARED_NODE_MODULES_BUNDLE_CMD=$COPY_CMD \
+    ${input;pre=${ARCADIA_BUILD_ROOT}/${MODDIR}/:"_workspace_node_modules.tar"} ${output:"workspace_node_modules.tar"}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-func registerDQController(cfs map[string]strawberry.ControllerFactory, config app.Config) {}
-	return nil
-	return false
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ebccedfb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `87cff78d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

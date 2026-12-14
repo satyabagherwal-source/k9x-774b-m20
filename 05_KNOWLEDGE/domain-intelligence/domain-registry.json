@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T02:49:35.978Z",
+  "last_updated": "2026-12-14T03:01:00.425Z",
   "total_records": 4029,
   "domains": {
     "A": {
@@ -16820,8 +16820,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "5c2e6e4f558ac152387dce3785d52c3e20b424c4201f4290461068a6d1af4eec",
-      "created_at": "2026-12-14T02:38:00.230Z"
+      "content_hash": "8f05445b894c75521f21ba95a6c5767ef049a81a0c482e29a89d24d03613fc98",
+      "created_at": "2026-12-14T03:01:00.425Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -17456,8 +17456,8 @@
       "title": "Research & Knowledge Intelligence: argmaxinc/whisperkit-coreml Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-argmaxinc-whisperkit-coreml-research-knowledge-intelligence-argmaxinc-whisper.md",
       "repository": "argmaxinc/whisperkit-coreml",
-      "content_hash": "3105c0ff8e1e98af9747b60c406a5f61e523b22f4a922aa976927849c193c744",
-      "created_at": "2026-12-12T07:06:44.173Z"
+      "content_hash": "c4526dde9d47f4a207124f5ede802b9fc478d8b5e20b2db8f9c7c7b26366baae",
+      "created_at": "2026-12-14T03:00:35.419Z"
     },
     "DOM-D-53B3E45E": {
       "record_id": "DOM-D-53B3E45E",
@@ -17507,8 +17507,8 @@
       "title": "Research & Knowledge Intelligence: hf-argmaxinc-whisperkit-coreml-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-argmaxinc-whisperkit-coreml-learnings-research-knowledge-intelligence-hf-argm.md",
       "repository": "hf-argmaxinc-whisperkit-coreml-learnings",
-      "content_hash": "754974f289892414532635a4f767eb980b468e4d12b2fe793e057ba6f7bb8d95",
-      "created_at": "2026-12-12T07:07:05.353Z"
+      "content_hash": "6cb1e86f20d5aa7ae50bbdfd4830128df16f6e1cf58db6345c7e56ba9e9fd6b0",
+      "created_at": "2026-12-14T03:00:57.126Z"
     },
     "DOM-D-8A33F79B": {
       "record_id": "DOM-D-8A33F79B",
@@ -25288,8 +25288,8 @@
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "repository": "ytsaurus/ytsaurus",
-      "content_hash": "ede02b188447fc6847beae2b07e3312a68d11931156e92a7908616721957daf9",
-      "created_at": "2026-12-12T07:07:01.726Z"
+      "content_hash": "17127bac9bb1c5d2bfa7cbbe65cfae398b51a153e80db6085e489daf6876320d",
+      "created_at": "2026-12-14T03:00:53.498Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -25306,8 +25306,8 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-learnings-technical-construction-intelligence-ytsaurus-ytsauru.md",
       "repository": "ytsaurus-ytsaurus-learnings",
-      "content_hash": "652104d1a9254608aa3cbc3335923e20013780c47e65ccdb395d0f8538f4063a",
-      "created_at": "2026-12-08T02:23:11.658Z"
+      "content_hash": "5c5b38ce0adfd17b0556f06cfdd7410179241cfce154d0f07f6977ad37517cbe",
+      "created_at": "2026-12-14T03:00:58.909Z"
     },
     "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants",
