@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T17:14:04.602Z",
+  "last_updated": "2026-12-14T17:27:59.196Z",
   "directives": [
     {
       "id": "CD-001",
@@ -134382,11 +134382,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-9W0B",
+      "id": "CD-Q0G7",
       "directive_title": "docs: fix typos in README",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-9W0B-docs-fix-typos-in-readme.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q0G7-docs-fix-typos-in-readme.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-14",
@@ -142955,11 +142955,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-SBGO",
+      "id": "CD-Q38B",
       "directive_title": "stream_popover: Fix missing archive icon for archived channels.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-SBGO-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q38B-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-14",
@@ -144310,11 +144310,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-RDVY",
+      "id": "CD-Q1WA",
       "directive_title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-RDVY-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q1WA-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-14",
@@ -147339,6 +147339,33 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-14",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-0931CB",
+      "directive_title": "docs: fix typos in README",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0931CB-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-REV-FB6FF6",
+      "directive_title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FB6FF6-deps-pin-vendor-jian-8430e18-for-large-d.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-REV-8944B6",
+      "directive_title": "stream_popover: Fix missing archive icon for archived channels.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8944B6-stream-popover-fix-missing-archive-icon-.md",
+      "staged_date": "2026-12-14"
     }
   ]
 }

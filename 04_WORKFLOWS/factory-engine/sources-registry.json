@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-14T16:05:41.573Z",
+    "lastChecked": "2026-12-14T17:27:54.684Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-14T16:05:41.573Z"
+    "lastVerified": "2026-12-14T17:27:54.684Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T17:14:01.550Z",
-    "lastVerified": "2026-12-14T17:14:01.550Z",
+    "lastChecked": "2026-12-14T17:27:54.691Z",
+    "lastVerified": "2026-12-14T17:27:54.691Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -366,9 +366,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-14T08:40:18.495Z",
+    "lastChecked": "2026-12-14T17:27:49.662Z",
     "revisionIdentifier": "8574a8a0",
-    "lastVerified": "2026-12-14T08:40:18.495Z"
+    "lastVerified": "2026-12-14T17:27:49.662Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -2052,9 +2052,9 @@
   "volcengine-minecontext": {
     "name": "MineContext",
     "officialUrl": "https://github.com/volcengine/MineContext",
-    "lastChecked": "2026-12-13T13:21:21.397Z",
+    "lastChecked": "2026-12-14T17:27:52.178Z",
     "revisionIdentifier": "171c7a9e",
-    "lastVerified": "2026-12-13T13:21:21.397Z"
+    "lastVerified": "2026-12-14T17:27:52.178Z"
   },
   "sharkdp-hyperfine": {
     "name": "hyperfine",
@@ -2640,9 +2640,9 @@
   "sorintlab-stolon": {
     "name": "stolon",
     "officialUrl": "https://github.com/sorintlab/stolon",
-    "lastChecked": "2026-12-13T16:07:37.754Z",
+    "lastChecked": "2026-12-14T17:27:47.185Z",
     "revisionIdentifier": "bcea7a75",
-    "lastVerified": "2026-12-13T16:07:37.754Z"
+    "lastVerified": "2026-12-14T17:27:47.185Z"
   },
   "milvus-io-bootcamp": {
     "name": "bootcamp",
@@ -7876,5 +7876,26 @@
     "lastChecked": "2026-12-14T17:13:42.980Z",
     "revisionIdentifier": "9eca97b8",
     "lastVerified": "2026-12-14T17:13:42.980Z"
+  },
+  "1password-typeshare": {
+    "name": "typeshare",
+    "officialUrl": "https://github.com/1Password/typeshare",
+    "lastChecked": "2026-12-14T17:27:39.685Z",
+    "revisionIdentifier": "7d3189c9",
+    "lastVerified": "2026-12-14T17:27:39.685Z"
+  },
+  "addy0-com-free-open-technical-seo-crawler": {
+    "name": "free-open-technical-SEO-crawler",
+    "officialUrl": "https://github.com/Addy0-com/free-open-technical-SEO-crawler",
+    "lastChecked": "2026-12-14T17:27:42.179Z",
+    "revisionIdentifier": "4e7856fa",
+    "lastVerified": "2026-12-14T17:27:42.179Z"
+  },
+  "siteline-swiftui-introspect": {
+    "name": "swiftui-introspect",
+    "officialUrl": "https://github.com/siteline/swiftui-introspect",
+    "lastChecked": "2026-12-14T17:27:44.668Z",
+    "revisionIdentifier": "44764c65",
+    "lastVerified": "2026-12-14T17:27:44.668Z"
   }
 }
