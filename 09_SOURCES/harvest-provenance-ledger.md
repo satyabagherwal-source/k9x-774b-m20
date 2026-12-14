@@ -18846,3 +18846,4 @@ Every entry in this ledger must capture:
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `1684e70d` | Multi-dimensional audit evidence | 2026-12-14T06:08:15.836Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `a726e010` | Multi-dimensional audit evidence | 2026-12-14T06:08:19.566Z |
 | `learn-dom-d-d7231362` | `project://cilium-cilium` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md` | 2026-12-14T06:09:03.675Z |
+| `learn-huggingface-unsloth-embeddinggemma-2-gguf` | `https://huggingface.co/unsloth/embeddinggemma-2-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-14T06:20:59.220Z |

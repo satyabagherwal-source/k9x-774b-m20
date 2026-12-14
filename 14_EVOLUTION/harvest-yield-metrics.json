@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T06:08:19.574Z",
-  "total_cycles_completed": 17732,
-  "total_learnings_persisted": 17732,
+  "last_updated": "2026-12-14T06:20:59.225Z",
+  "total_cycles_completed": 17733,
+  "total_learnings_persisted": 17733,
   "total_rules_promoted": 15073,
   "history": [
-    {
-      "timestamp": "2026-12-13T07:45:38.526Z",
-      "repository": "laurent22/joplin",
-      "learningId": "learn-github-laurent22-joplin",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T07:56:37.782Z",
       "repository": "Qwen/Qwen3.8-27B",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-14T06:08:19.574Z",
       "repository": "cilium/cilium",
       "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T06:20:59.225Z",
+      "repository": "unsloth/embeddinggemma-2-GGUF",
+      "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

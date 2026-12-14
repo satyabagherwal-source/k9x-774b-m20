@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF",
   "source_version": "hf-unsloth-embeddinggemma-2-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T10:56:49.029Z",
+  "timestamp": "2026-12-14T06:20:59.530Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [unsloth/embeddinggemma-2-GGUF](https://huggingface.co/unsloth/embeddinggemma-2-GGUF) (Revision: `hf-unsloth`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T10:56:49.029Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T06:20:59.530Z`  
 > **Learning ID**: `learn-huggingface-unsloth-embeddinggemma-2-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/unsloth/embeddinggemma-2-GGUF](https://huggingface.co/unsloth/embeddinggemma-2-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T10:56:47.862Z  
+> **Harvest Timestamp**: 2026-12-14T06:20:58.447Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: feature-extraction
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 77910 downloads | 376 likes
+- **Stars / Engagement**: 75812 downloads | 377 likes
 
 ---
 

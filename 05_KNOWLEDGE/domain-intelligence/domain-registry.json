@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T06:09:06.904Z",
+  "last_updated": "2026-12-14T06:21:14.604Z",
   "total_records": 4037,
   "domains": {
     "A": {
@@ -16828,8 +16828,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "45d1f0048b61842c83e5ba6d1f2867c879f5d11e4f5c763bd053d391985c06d4",
-      "created_at": "2026-12-14T03:36:31.159Z"
+      "content_hash": "1336738d995eb71a01892b438f4b673787ab0d960ee76e530d8a9e7909645be8",
+      "created_at": "2026-12-14T06:21:14.604Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19006,8 +19006,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/embeddinggemma-2-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-embeddinggemma-2-gguf-research-knowledge-intelligence-unsloth-embeddi.md",
       "repository": "unsloth/embeddinggemma-2-GGUF",
-      "content_hash": "ea56626b4c0693d1a642f5192285ddba235cb904fe8dcb06ccd2e68224270148",
-      "created_at": "2026-12-12T10:56:49.030Z"
+      "content_hash": "ce5a5f33513f7efb1cabaed243631f8eac9a5ab5cb18fc137d15907d1e22c9ae",
+      "created_at": "2026-12-14T06:20:59.534Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-core-invariants",
@@ -19084,8 +19084,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-embeddinggemma-2-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-embeddinggemma-2-gguf-learnings-research-knowledge-intelligence-hf-un.md",
       "repository": "hf-unsloth-embeddinggemma-2-gguf-learnings",
-      "content_hash": "acaeff7a8636a8b6c43047490fe4d7ac7a819cfa9488814ab97437892c823928",
-      "created_at": "2026-12-12T10:57:00.832Z"
+      "content_hash": "22851de577c264d6b935eb335eab802f355f9699a1624c84ed0f40cbea203647",
+      "created_at": "2026-12-14T06:21:11.354Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants",
@@ -19687,8 +19687,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "6b0b871c16c90331038d92d6cbb001768ece3572a0a5ce8b44581840e66d3816",
-      "created_at": "2026-12-14T05:15:50.815Z"
+      "content_hash": "5a6ab9312e4fcbec64d21c4159f7dfe0450a218f3eb480015fe7bcc6a76d7eab",
+      "created_at": "2026-12-14T06:21:13.356Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-CPWK",
-    "timestamp": "2026-12-12T02:46:26.852Z",
-    "repository": "react/metro",
-    "learningId": "learn-github-react-metro",
-    "contentHash": "38162b2de10cda6f7b59bec7b31b95c8c5f7d9a2d3ef587ad6559bc026a51235",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-CT10",
     "timestamp": "2026-12-12T02:46:30.900Z",
     "repository": "aws/aws-cdk",
@@ -7490,6 +7475,21 @@
     "repository": "cilium/cilium",
     "learningId": "learn-github-cilium-cilium",
     "contentHash": "a01bab7c401785eddb4c3fb7c3faad6ffc43398018835f3ea7d4b941c9110259",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-WBM8",
+    "timestamp": "2026-12-14T06:20:59.216Z",
+    "repository": "unsloth/embeddinggemma-2-GGUF",
+    "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
+    "contentHash": "4031b1549b2634b8660d601c66222bc8047c99277ba51669f7e45c4be708fe1f",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

@@ -18813,3 +18813,4 @@
 | `CYCLE-20261214-FYL2` | `2026-12-14T06:08:15.830Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13758` | Yes (`94cc6aa9...`) |
 | `CYCLE-20261214-G1GO` | `2026-12-14T06:08:19.560Z` | `cilium/cilium` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/cilium-cilium-learnings.md` | Yes (`a01bab7c...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T06:09:03.675Z` | `cilium-cilium` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-D7231362` [Domain D] | Yes (`cb63ff27...`) |
+| `CYCLE-20261214-WBM8` | `2026-12-14T06:20:59.216Z` | `unsloth/embeddinggemma-2-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md` | Yes (`4031b154...`) |

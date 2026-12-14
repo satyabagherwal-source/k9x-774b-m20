@@ -675,8 +675,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF",
     "sourceVersion": "hf-unsloth-embeddinggemma-2-gguf",
     "license": "Open-Source",
-    "contentHash": "945cca6fd068fb44873196e991acaf57672fdbe7359a23a069bfc9f7ebebc3bf",
-    "lastHarvestedAt": "2026-12-12T10:56:48.708Z",
+    "contentHash": "4031b1549b2634b8660d601c66222bc8047c99277ba51669f7e45c4be708fe1f",
+    "lastHarvestedAt": "2026-12-14T06:20:59.220Z",
     "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf"
   },
   "hf-cloudflare-clef": {
