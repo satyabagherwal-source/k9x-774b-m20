@@ -2603,10 +2603,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/Hmbown/Codewhale",
-    "sourceVersion": "5ebe5dbf",
+    "sourceVersion": "903acff1",
     "license": "MIT",
-    "contentHash": "ebd7c87525f1c1146e6471545bfd788844960208323032b0e0a4b954023eb2e1",
-    "lastHarvestedAt": "2026-12-13T09:47:08.448Z",
+    "contentHash": "a48f3e53f92952b71637dc2be2cd12bf0a0e93af9c92fa7c5fc1bc5c8174bfbe",
+    "lastHarvestedAt": "2026-12-14T20:51:55.336Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "zulip-zulip": {
@@ -3963,10 +3963,10 @@
     "repository": "argoproj/argo-events",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-events",
-    "sourceVersion": "b3450447",
+    "sourceVersion": "59cd07d9",
     "license": "Apache-2.0",
-    "contentHash": "1ef33b0511d74fde6beb4c66f0e56088a2c154fed3fb6f30eb93787dc0a78f34",
-    "lastHarvestedAt": "2026-12-11T23:22:20.204Z",
+    "contentHash": "c5fa825e19fbeadc817c613b77711b54207c3a0a5896751dd848f71be79f249a",
+    "lastHarvestedAt": "2026-12-14T20:51:59.764Z",
     "learningId": "learn-github-argoproj-argo-events"
   },
   "helixdb-helix-db": {

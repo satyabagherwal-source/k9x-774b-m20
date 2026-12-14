@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T20:38:45.465Z",
+  "last_updated": "2026-12-14T20:52:11.974Z",
   "total_verified_learnings": 9318,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35657,
+  "total_items": 35660,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -239404,13 +239404,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "codewhale-hq-codewhale",
+      "slug": "hmbown-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
-      "source_version": "dd8238db",
-      "content_hash": "1c47625c5c3f31b498f8fea974720772e2c87a01710650ab959d464230912875",
-      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "903acff1",
+      "content_hash": "a48f3e53f92952b71637dc2be2cd12bf0a0e93af9c92fa7c5fc1bc5c8174bfbe",
+      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -239631,6 +239631,11 @@
           "number": 13947,
           "title": "Euclidean Color Quantization for Serialized Text Emulation Streams",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14045,
+          "title": "show a readable close-up of the desktop app on the home page on phones",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239638,7 +239643,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T09:03:42.816Z",
+      "verified_at": "2026-12-14T20:51:54.979Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239689,25 +239694,25 @@
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "dd8238db",
-      "content_hash": "d101d9f58b755ec314e16901e0321d091d7ad6dd162b04c736de428884c77b93",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-14T09:03:45.225Z"
+      "source_version": "903acff1",
+      "content_hash": "3a7c278a521524393d0d0acf43a411ce5061f7bbd0a3a0f72d3b849359af707c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-14T20:51:56.250Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
+      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "dd8238db",
-      "content_hash": "2107d87746844a34ba23da73cdb74f76a8a311401a147daa6bc0a8a9c732f36d",
+      "source_version": "903acff1",
+      "content_hash": "e9563dd46465d873d6521eb388c52d00bbfd4ef96cc741771fb7cfc49155efed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T09:03:45.487Z"
+      "persisted_at": "2026-12-14T20:51:56.531Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -239820,8 +239825,8 @@
       "slug": "argoproj-argo-events",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-events",
-      "source_version": "b3450447",
-      "content_hash": "1ef33b0511d74fde6beb4c66f0e56088a2c154fed3fb6f30eb93787dc0a78f34",
+      "source_version": "59cd07d9",
+      "content_hash": "c5fa825e19fbeadc817c613b77711b54207c3a0a5896751dd848f71be79f249a",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
       "promoted_rules": [
@@ -239871,7 +239876,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T23:22:19.854Z",
+      "verified_at": "2026-12-14T20:51:59.415Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239913,10 +239918,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-architecture-intelligence-argoproj-argo-events-core-invaria.md",
       "title": "Architecture Intelligence: argoproj/argo-events Core Invariants",
       "repository": "argoproj/argo-events",
-      "source_version": "b3450447",
-      "content_hash": "dca31f914e687b001314e6595b5119124148bb5c16cd6e44070a8c0ba41defa7",
+      "source_version": "59cd07d9",
+      "content_hash": "231c8e48fa8cd9348ae3753cea305ef2379d4b77e5c5b580a5c4748e05d50e12",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T23:22:20.839Z"
+      "persisted_at": "2026-12-14T20:52:00.447Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events",
@@ -239925,10 +239930,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-events-verification-protocol-empirical-defect-shield-for-argoproj-.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-events",
       "repository": "argoproj/argo-events",
-      "source_version": "b3450447",
-      "content_hash": "ba0f1b0ca185e1530cb476e80fba545e2e99fad16d651cdc9f10002eca172280",
+      "source_version": "59cd07d9",
+      "content_hash": "420ee23cdaae8bba2bc76840b216e7920d8eae314392e1be75ae856ce67f3b91",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T23:22:21.116Z"
+      "persisted_at": "2026-12-14T20:52:00.691Z"
     },
     "learn-github-rqlite-rqlite": {
       "learning_id": "learn-github-rqlite-rqlite",
@@ -240192,9 +240197,9 @@
       "title": "Architecture Intelligence: argoproj-argo-events-learnings Core Invariants",
       "repository": "argoproj-argo-events-learnings",
       "source_version": "HEAD",
-      "content_hash": "e57d5e81e98a75d43e61d9af72adbef72e20a20fd768e67eaf9e60bb6bbb744a",
+      "content_hash": "ccf43e139923b08338a10f403f6c176ad59307468d510708d704882180484dc2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T23:22:29.042Z"
+      "persisted_at": "2026-12-14T20:52:09.764Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events-learnings",
@@ -240204,9 +240209,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for argoproj-argo-events-learnings",
       "repository": "argoproj-argo-events-learnings",
       "source_version": "HEAD",
-      "content_hash": "10e290d17c63f20f7ecc9399c2e8ed34d3631342a74f9ca66386c23d945637d2",
+      "content_hash": "1c9b922a650526d82ab392b2da400d1f38a535d4244ed6ca0a7699fdb903bb5b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T23:22:29.315Z"
+      "persisted_at": "2026-12-14T20:52:10.094Z"
     },
     "learn-huggingface-lilylilith-qi_2-1_anyangle": {
       "learning_id": "learn-huggingface-lilylilith-qi_2-1_anyangle",
@@ -247574,9 +247579,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee8c1dd0ffd00c9c20b4cfe4ea4ed7962f45676d082de0cffd4a27967023147d",
+      "content_hash": "e4d30e11844341f3b389141f96013a626af8d26542e25207d9a67de9c6491258",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T19:26:48.292Z"
+      "persisted_at": "2026-12-14T20:52:11.974Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -251423,9 +251428,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4e0f5c1f02e9c72cb05eaf3de60d996bed9a2294bb338e0b9ffb1b454f453f0",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-13T09:47:54.616Z"
+      "content_hash": "42f10c36b1013baa210cb5dc8eb452487c442371cefcb3418e2366c85d7743e1",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-14T20:52:05.126Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -251435,9 +251440,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "16e500f0c942d7f4b9db658428c26e3c54f2cbc966d68d4ac137a8e7179769ba",
+      "content_hash": "ffe2203e1a9aa56d424668764c7f45fe89bbb890071906d15f1f9d484d42c988",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T09:47:54.860Z"
+      "persisted_at": "2026-12-14T20:52:05.350Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -307629,10 +307634,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-hmbown-codewhale-content-information-intelligence-codewhale-hq-codewhale-core-in.md",
       "title": "Content & Information Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "1ad8da62",
-      "content_hash": "11248a2956aab1adf7329ea7b0cb2496e2f9bae7635cc7c631ebc4e64b6a7c1f",
+      "source_version": "903acff1",
+      "content_hash": "2494134118e51dc53d0ed89721c9e80bc7be4c0c6b8d53a3467f68b6ac12ff11",
       "domain_letter": "I",
-      "persisted_at": "2026-11-18T12:23:54.534Z"
+      "persisted_at": "2026-12-14T20:51:55.966Z"
     },
     "domain_intelligence-technical-construction-intelligence-zulip-zulip-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zulip-zulip-core-invariants",
@@ -307692,9 +307697,9 @@
       "title": "Content & Information Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb6a8625aeec4e0906fdb9589c8c17a07f083c8dcfd0d7c9fcbd37f9acac425e",
+      "content_hash": "a6b853a22473c0c5a64d75b9fccc298be468336b25b55ffee836d470cc7b1d94",
       "domain_letter": "I",
-      "persisted_at": "2026-11-18T12:24:04.226Z"
+      "persisted_at": "2026-12-14T20:52:04.852Z"
     },
     "domain_intelligence-technical-construction-intelligence-zulip-zulip-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zulip-zulip-learnings-core-invariants",
@@ -412895,13 +412900,13 @@
       "item_id": "candidate_directive-updated-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PRRA-updated-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-0GEW-updated-changelog-md.md",
       "title": "updated CHANGELOG.md",
       "repository": "argoproj/argo-events",
-      "source_version": "4fbdcc42",
-      "content_hash": "787fdabe5016d3bc5f9804b450c65d050b262c47bfc9e20db2b66c76bf861ecd",
+      "source_version": "59cd07d9",
+      "content_hash": "f53295f50b9ffe8fb2e0263da1fea57283695ff86c8de9699f92b89849622415",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T14:47:43.559Z"
+      "persisted_at": "2026-12-14T20:52:00.153Z"
     },
     "rule-11793": {
       "learning_id": "rule-11793",
@@ -412933,13 +412938,13 @@
       "item_id": "candidate_directive-docs-updated-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Q05N-docs-updated-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-0NK9-docs-updated-changelog-md.md",
       "title": "docs: updated CHANGELOG.md",
       "repository": "argoproj-argo-events-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f8b2435c2004d2267b0f68c91c76b4e129066b0b81f2aa1638a7beca7103f7b",
+      "content_hash": "aea8086348f83244e334bcccd59521dc16ddfa41f00db067c96fae4ac62b60d0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T14:47:54.444Z"
+      "persisted_at": "2026-12-14T20:52:09.418Z"
     },
     "candidate_directive-merge-enforce-aggregate-tn-memory-headroom-at-admission": {
       "item_id": "candidate_directive-merge-enforce-aggregate-tn-memory-headroom-at-admission",
@@ -498616,6 +498621,44 @@
       "content_hash": "7b23500bfa181ede9a5858b31ca132e109d11f4da30acd1b03e9dae3db1be78f",
       "domain_letter": "G",
       "persisted_at": "2026-12-14T20:38:42.526Z"
+    },
+    "rule-14045": {
+      "learning_id": "rule-14045",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14045,
+      "title": "show a readable close-up of the desktop app on the home page on phones",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "903acff1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T20:51:54.979Z"
+    },
+    "candidate_directive-show-a-readable-close-up-of-the-desktop-app-on-the-home-page-on-phones": {
+      "item_id": "candidate_directive-show-a-readable-close-up-of-the-desktop-app-on-the-home-page-on-phones",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0CYD-show-a-readable-close-up-of-the-desktop-app-on-the-home-page-on-phones.md",
+      "title": "show a readable close-up of the desktop app on the home page on phones",
+      "repository": "codewhale-hq/Codewhale",
+      "source_version": "903acff1",
+      "content_hash": "9c8ac8a130580fbc14823d29c80d14765215c7bfb286fdc4a0577f9de8a4c73e",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-14T20:51:55.670Z"
+    },
+    "candidate_directive-web-show-a-readable-close-up-of-the-desktop-app-on-the-home-page-on-phones": {
+      "item_id": "candidate_directive-web-show-a-readable-close-up-of-the-desktop-app-on-the-home-page-on-phones",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0JQJ-web-show-a-readable-close-up-of-the-desktop-app-on-the-home-page-on-phones.md",
+      "title": "web): show a readable close-up of the desktop app on the home page on phones",
+      "repository": "hmbown-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a24307c256634390152f8a330659cb2b3216fa76cf41f4df628deef9b15450a3",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-14T20:52:04.461Z"
     }
   },
   "ai-builder-brain": {

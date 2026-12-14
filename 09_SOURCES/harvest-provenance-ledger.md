@@ -19007,3 +19007,5 @@ Every entry in this ledger must capture:
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `c3abe524` | Multi-dimensional audit evidence | 2026-12-14T20:21:16.463Z |
 | `learn-github-igorescodro-alkaa` | `https://github.com/igorescodro/alkaa` | `590c957e` | Multi-dimensional audit evidence | 2026-12-14T20:38:24.509Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `fdb337a3` | Multi-dimensional audit evidence | 2026-12-14T20:38:33.908Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `903acff1` | Multi-dimensional audit evidence | 2026-12-14T20:51:55.336Z |
+| `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `59cd07d9` | Multi-dimensional audit evidence | 2026-12-14T20:51:59.764Z |

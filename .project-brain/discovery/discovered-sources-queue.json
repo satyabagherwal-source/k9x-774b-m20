@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-14T20:38:41.969Z",
+  "updated_at": "2026-12-14T20:52:08.835Z",
   "stats": {
-    "total_discovered": 18271,
-    "approved_pending_harvest": 17388,
+    "total_discovered": 18296,
+    "approved_pending_harvest": 17413,
     "harvested_count": 0,
     "rejected_count": 883,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17314,
+      "COMMUNITY_AND_EXPERT": 17339,
       "OFFICIAL_DOCUMENTATION": 544,
       "STANDARDS_AND_SPECIFICATIONS": 234,
       "ENGINEERING_BLOGS": 9,
@@ -395811,6 +395811,556 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-7C1937F5E7A2": {
+      "id": "SRC-7C1937F5E7A2",
+      "url": "https://github.com/codewhale-hq/Codewhale/issues/7756",
+      "title": "https://github.com/codewhale-hq/Codewhale/issues/7756",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:03.927Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+        "fileName": "hmbown-codewhale-learnings.md"
+      }
+    },
+    "SRC-1C27878C7239": {
+      "id": "SRC-1C27878C7239",
+      "url": "https://github.com/argoproj/argo-events/blob/v1.9.12/Dockerfile",
+      "title": "https://github.com/argoproj/argo-events/blob/v1.9.12/Dockerfile",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:05.904Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-3CD50F97DB3F": {
+      "id": "SRC-3CD50F97DB3F",
+      "url": "https://pkg.go.dev/vuln/GO-2026-6809",
+      "title": "https://pkg.go.dev/vuln/GO-2026-6809",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:06.027Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-6058C0C70D7A": {
+      "id": "SRC-6058C0C70D7A",
+      "url": "https://github.com/argoproj/argo-events/commit/e712403c591d698f1b87d471e025e13ee56337ae",
+      "title": "https://github.com/argoproj/argo-events/commit/e712403c591d698f1b87d471e025e13ee56337ae",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:06.162Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-7F26CB300429": {
+      "id": "SRC-7F26CB300429",
+      "url": "https://github.com/argoproj/argo-events/commit/2b3bc429fd1be4ae3d1f6c98a44d67c8c2d40ddb",
+      "title": "https://github.com/argoproj/argo-events/commit/2b3bc429fd1be4ae3d1f6c98a44d67c8c2d40ddb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:06.282Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-2015C5B1735F": {
+      "id": "SRC-2015C5B1735F",
+      "url": "https://github.com/argoproj/argo-events/commit/7917302e94bab9ed1a6d2bc34c09c0f679fb6d64",
+      "title": "https://github.com/argoproj/argo-events/commit/7917302e94bab9ed1a6d2bc34c09c0f679fb6d64",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:06.426Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-C081D9EAED31": {
+      "id": "SRC-C081D9EAED31",
+      "url": "https://github.com/argoproj/argo-events/commit/99ef3f7b95239a7874800c906d853ddebc035f3f",
+      "title": "https://github.com/argoproj/argo-events/commit/99ef3f7b95239a7874800c906d853ddebc035f3f",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:06.544Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-1EDEC2F2ECE9": {
+      "id": "SRC-1EDEC2F2ECE9",
+      "url": "https://github.com/argoproj/argo-events/commit/489a42565b8a6689a8071c22603a227dc6e3efac",
+      "title": "https://github.com/argoproj/argo-events/commit/489a42565b8a6689a8071c22603a227dc6e3efac",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:06.716Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-AB2D4D7A5318": {
+      "id": "SRC-AB2D4D7A5318",
+      "url": "https://github.com/argoproj/argo-events/commit/4bc50ff1fe015e7da5b3c531520f89aea28bf2f0",
+      "title": "https://github.com/argoproj/argo-events/commit/4bc50ff1fe015e7da5b3c531520f89aea28bf2f0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:06.838Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-13F406600F75": {
+      "id": "SRC-13F406600F75",
+      "url": "https://github.com/argoproj/argo-events/commit/212f43d6bbb2fa0e0213d05e6619dbd6e061ec4d",
+      "title": "https://github.com/argoproj/argo-events/commit/212f43d6bbb2fa0e0213d05e6619dbd6e061ec4d",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:06.954Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-C052338F29C7": {
+      "id": "SRC-C052338F29C7",
+      "url": "https://github.com/argoproj/argo-events/commit/5b355948f9038b448fba4ead8d5f387fa1f37f75",
+      "title": "https://github.com/argoproj/argo-events/commit/5b355948f9038b448fba4ead8d5f387fa1f37f75",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:07.095Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-9A8B0A983C47": {
+      "id": "SRC-9A8B0A983C47",
+      "url": "https://github.com/argoproj/argo-events/commit/80b9274a56a379ef5cc6044aebb5f089a6e522eb",
+      "title": "https://github.com/argoproj/argo-events/commit/80b9274a56a379ef5cc6044aebb5f089a6e522eb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:07.210Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-237666903D86": {
+      "id": "SRC-237666903D86",
+      "url": "https://github.com/argoproj/argo-events/commit/9d3b846d1263c2d4bb4e2e917d7e329faec9f7b7",
+      "title": "https://github.com/argoproj/argo-events/commit/9d3b846d1263c2d4bb4e2e917d7e329faec9f7b7",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:07.340Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-8054C16BB696": {
+      "id": "SRC-8054C16BB696",
+      "url": "https://github.com/argoproj/argo-events/commit/36d546ed7b73ef37eae8493734f39549bb841e77",
+      "title": "https://github.com/argoproj/argo-events/commit/36d546ed7b73ef37eae8493734f39549bb841e77",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:07.465Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-605A1FC0183A": {
+      "id": "SRC-605A1FC0183A",
+      "url": "https://github.com/argoproj/argo-events/commit/6412ebc51bf8aa511ce632748b2d36fcb85e56ff",
+      "title": "https://github.com/argoproj/argo-events/commit/6412ebc51bf8aa511ce632748b2d36fcb85e56ff",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:07.581Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-40F8335DF492": {
+      "id": "SRC-40F8335DF492",
+      "url": "https://github.com/argoproj/argo-events/commit/9b2933e9fb3feb75002718fc79785a43bdf68d4d",
+      "title": "https://github.com/argoproj/argo-events/commit/9b2933e9fb3feb75002718fc79785a43bdf68d4d",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:07.720Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-DF963815F609": {
+      "id": "SRC-DF963815F609",
+      "url": "https://github.com/argoproj/argo-events/commit/f43941ddfe663fce1731f2b6a72e5930c1a82d71",
+      "title": "https://github.com/argoproj/argo-events/commit/f43941ddfe663fce1731f2b6a72e5930c1a82d71",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:07.842Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-0B9E55A38471": {
+      "id": "SRC-0B9E55A38471",
+      "url": "https://github.com/argoproj/argo-events/commit/77733a5921a217c00320a82763357cf825fed68b",
+      "title": "https://github.com/argoproj/argo-events/commit/77733a5921a217c00320a82763357cf825fed68b",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:07.977Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-C65AA239BDA0": {
+      "id": "SRC-C65AA239BDA0",
+      "url": "https://github.com/argoproj/argo-events/commit/4d6c95ecc5c766d1a56e51e5da222248941cf1ec",
+      "title": "https://github.com/argoproj/argo-events/commit/4d6c95ecc5c766d1a56e51e5da222248941cf1ec",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:08.096Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-4B8A94477078": {
+      "id": "SRC-4B8A94477078",
+      "url": "https://github.com/argoproj/argo-events/commit/4c80e9bf80612ca01821b3b6e92c0c1bb509e883",
+      "title": "https://github.com/argoproj/argo-events/commit/4c80e9bf80612ca01821b3b6e92c0c1bb509e883",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:08.213Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-2B890CBE9E66": {
+      "id": "SRC-2B890CBE9E66",
+      "url": "https://github.com/argoproj/argo-events/commit/7a53fb94b9b4ed538c8788623c409102c9948bcf",
+      "title": "https://github.com/argoproj/argo-events/commit/7a53fb94b9b4ed538c8788623c409102c9948bcf",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:08.356Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-0363F068CF96": {
+      "id": "SRC-0363F068CF96",
+      "url": "https://github.com/argoproj/argo-events/commit/38e9d6f921933d529f6aaf99c33b4435e9577b5b",
+      "title": "https://github.com/argoproj/argo-events/commit/38e9d6f921933d529f6aaf99c33b4435e9577b5b",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:08.470Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-53B0F94D3F7E": {
+      "id": "SRC-53B0F94D3F7E",
+      "url": "https://github.com/argoproj/argo-events/commit/ac058d2e4cfe0a442815e2ddbc2388294e23e589",
+      "title": "https://github.com/argoproj/argo-events/commit/ac058d2e4cfe0a442815e2ddbc2388294e23e589",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:08.603Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-83304A037DF4": {
+      "id": "SRC-83304A037DF4",
+      "url": "https://github.com/argoproj/argo-events/commit/b5d8bfb11e85cf27e0abcfffa3bf2426a0033016",
+      "title": "https://github.com/argoproj/argo-events/commit/b5d8bfb11e85cf27e0abcfffa3bf2426a0033016",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:08.720Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
+      }
+    },
+    "SRC-1B4E3893DFF0": {
+      "id": "SRC-1B4E3893DFF0",
+      "url": "https://github.com/argoproj/argo-even",
+      "title": "https://github.com/argoproj/argo-even",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T20:52:08.835Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
       }
     }
   }

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T20:38:33.915Z",
-  "total_cycles_completed": 17873,
-  "total_learnings_persisted": 17873,
-  "total_rules_promoted": 15202,
+  "last_updated": "2026-12-14T20:51:59.830Z",
+  "total_cycles_completed": 17875,
+  "total_learnings_persisted": 17875,
+  "total_rules_promoted": 15203,
   "history": [
-    {
-      "timestamp": "2026-12-14T00:12:26.033Z",
-      "repository": "apache/shardingsphere",
-      "learningId": "learn-github-apache-shardingsphere",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T00:24:36.429Z",
-      "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
-      "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T00:24:49.211Z",
       "repository": "cilium/cilium",
@@ -1403,6 +1389,20 @@
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T20:51:55.342Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T20:51:59.830Z",
+      "repository": "argoproj/argo-events",
+      "learningId": "learn-github-argoproj-argo-events",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T20:38:45.099Z",
+  "last_updated": "2026-12-14T20:52:11.974Z",
   "total_records": 4092,
   "domains": {
     "A": {
@@ -17960,8 +17960,8 @@
       "title": "Architecture Intelligence: argoproj/argo-events Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-architecture-intelligence-argoproj-argo-events-core-invaria.md",
       "repository": "argoproj/argo-events",
-      "content_hash": "dca31f914e687b001314e6595b5119124148bb5c16cd6e44070a8c0ba41defa7",
-      "created_at": "2026-12-11T23:22:20.839Z"
+      "content_hash": "231c8e48fa8cd9348ae3753cea305ef2379d4b77e5c5b580a5c4748e05d50e12",
+      "created_at": "2026-12-14T20:52:00.447Z"
     },
     "domain_intelligence-architecture-intelligence-rqlite-rqlite-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rqlite-rqlite-core-invariants",
@@ -18089,8 +18089,8 @@
       "title": "Architecture Intelligence: argoproj-argo-events-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-learnings-architecture-intelligence-argoproj-argo-events-le.md",
       "repository": "argoproj-argo-events-learnings",
-      "content_hash": "e57d5e81e98a75d43e61d9af72adbef72e20a20fd768e67eaf9e60bb6bbb744a",
-      "created_at": "2026-12-11T23:22:29.042Z"
+      "content_hash": "ccf43e139923b08338a10f403f6c176ad59307468d510708d704882180484dc2",
+      "created_at": "2026-12-14T20:52:09.764Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lilylilith-qi_2-1_anyangle-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lilylilith-qi_2-1_anyangle-core-invariants",
@@ -19742,8 +19742,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "ee8c1dd0ffd00c9c20b4cfe4ea4ed7962f45676d082de0cffd4a27967023147d",
-      "created_at": "2026-12-14T19:26:48.292Z"
+      "content_hash": "e4d30e11844341f3b389141f96013a626af8d26542e25207d9a67de9c6491258",
+      "created_at": "2026-12-14T20:52:11.974Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -33161,8 +33161,8 @@
       "title": "Content & Information Intelligence: codewhale-hq/Codewhale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-hmbown-codewhale-content-information-intelligence-codewhale-hq-codewhale-core-in.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "11248a2956aab1adf7329ea7b0cb2496e2f9bae7635cc7c631ebc4e64b6a7c1f",
-      "created_at": "2026-11-18T12:23:54.534Z"
+      "content_hash": "2494134118e51dc53d0ed89721c9e80bc7be4c0c6b8d53a3467f68b6ac12ff11",
+      "created_at": "2026-12-14T20:51:55.966Z"
     },
     "domain_intelligence-technical-construction-intelligence-zulip-zulip-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zulip-zulip-core-invariants",
@@ -33179,8 +33179,8 @@
       "title": "Content & Information Intelligence: hmbown-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-hmbown-codewhale-learnings-content-information-intelligence-hmbown-codewhale-lea.md",
       "repository": "hmbown-codewhale-learnings",
-      "content_hash": "cb6a8625aeec4e0906fdb9589c8c17a07f083c8dcfd0d7c9fcbd37f9acac425e",
-      "created_at": "2026-11-18T12:24:04.226Z"
+      "content_hash": "a6b853a22473c0c5a64d75b9fccc298be468336b25b55ffee836d470cc7b1d94",
+      "created_at": "2026-12-14T20:52:04.852Z"
     },
     "domain_intelligence-technical-construction-intelligence-zulip-zulip-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zulip-zulip-learnings-core-invariants",

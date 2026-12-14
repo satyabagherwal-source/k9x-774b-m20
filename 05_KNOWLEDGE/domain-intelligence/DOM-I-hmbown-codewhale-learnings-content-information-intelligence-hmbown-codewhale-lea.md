@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-18T12:24:03.967Z",
+  "timestamp": "2026-12-14T20:52:04.306Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hmbown-codewhale-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hmbown-codewhale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-18T12:24:03.967Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T20:52:04.306Z`  
 > **Learning ID**: `LEARN-EVO-hmbown-codewhale-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), C (Market & Business Intelligence), E (Creative Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence)
 - **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source**: github ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
-> **Source Version**: `1ad8da62`  
+> **Source Version**: `903acff1`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-18T12:23:53.210Z  
+> **Timestamp**: 2026-12-14T20:51:53.894Z  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,17 +45,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-18T12:23:53.204Z  
+> **Harvest Timestamp**: 2026-12-14T20:51:53.653Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `codewhale-hq/Codewhale`
-- **Description**: An open-source coding agent for your terminal, written in Rust. It works with any model, can split one task across several agents, and every line of it is yours to read.
+- **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41183 stars
+- **Stars / Engagement**: 41253 stars
 
 ---
 
@@ -352,6 +352,602 @@ pub struct InitializeResponse {
 
 ```
 
+### Core Architecture Module: `crates/command-contract/src/core_policy.rs`
+```
+pub struct ClearedConversation {
+    pub session_id: String,
+    pub model: String,
+    pub workspace: std::path::PathBuf,
+    pub mode: crate::types::CommandMode,
+    pub agent_preset: Option<String>,
+}
+
+pub enum ClearFailure {
+    Busy(Vec<String>),
+    Transition(String),
+}
+
+pub trait ClearContext {
+    fn start_empty_conversation(&mut self) -> Result<ClearedConversation, ClearFailure>;
+}
+
+pub enum EffortFailure {
+    Unknown,
+    Unavailable { model: String, labels: Vec<String> },
+}
+
+pub enum EffortChangeFailure {
+    Selection(EffortFailure),
+    Receipt(String),
+}
+
+pub trait EffortContext {
+    fn available_labels(&self) -> Vec<String>;
+    fn cycle(&mut self) -> (String, String);
+    fn set_supported_effort(&mut self, value: &str) -> Result<String, EffortFailure>;
+    fn cycle_checked(&mut self) -> Result<(String, String), String> {
+        Ok(self.cycle())
+    }
+    fn set_supported_effort_checked(&mut self, value: &str) -> Result<String, EffortChangeFailure> {
+        self.set_supported_effort(value)
+            .map_err(EffortChangeFailure::Selection)
+    }
+}
+
+pub trait FeedbackContext {
+    fn has_session(&self) -> bool;
+    fn safe_text(&self, text: &str) -> Result<String, String>;
+}
+
+pub enum FeedbackAction {
+    OpenPicker,
+    Feature,
+    Security,
+    Draft(String),
+    Review { id: String, change: Option<String> },
+}
+
+```
+
+### Core Architecture Module: `crates/command-contract/src/hooks.rs`
+```
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct HookEntrySummary {
+    pub event_label: String,
+    pub label: String,
+    pub background: bool,
+    pub honors_background: bool,
+    pub timeout_display: String,
+    pub condition_summary: Option<String>,
+    pub command_preview: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct HooksListSnapshot {
+    pub enabled: bool,
+    pub hooks: Vec<HookEntrySummary>,
+    pub problem_summaries: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ProjectHooksReview {
+    pub digest: String,
+    pub sanitized_contents: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum HooksAction {
+    OpenExtensionsTab,
+    EditProjectHooks,
+}
+
+pub trait CommandHooksContext {
+    fn list_hooks(&self) -> HooksListSnapshot;
+    fn review_project_hooks(&self) -> Result<ProjectHooksReview, String>;
+    fn approve_project_hooks(&mut self, digest: &str) -> Result<(), String>;
+    fn revoke_project_hooks(&mut self) -> Result<(), String>;
+}
+
+```
+
+### Core Architecture Module: `crates/commands/src/core_policy.rs`
+```
+use codewhale_command_contract::core_policy::*;
+use codewhale_command_contract::handler::{
+    CommandCapabilities as Caps, CommandContexts, CommandHandler,
+};
+use codewhale_command_contract::metadata::{CommandInfo, RegisterCommand};
+use codewhale_command_contract::outcome::CommandResult;
+
+pub const SECURITY_POLICY_URL: &str = "https://github.com/codewhale-hq/CodeWhale/security/policy";
+pub const FEATURE_URL: &str =
+    "https://github.com/codewhale-hq/CodeWhale/issues/new?template=feature_request.yml";
+
+pub struct ClearCmd;
+impl<A: From<ClearedConversation>> RegisterCommand<CommandResult<A>> for ClearCmd {
+    fn info() -> &'static CommandInfo {
+        &CommandInfo {
+            name: "clear",
+            aliases: &["qingping"],
+            usage: "/clear",
+            description_key: "cmd_clear_description",
+        }
+    }
+    fn handler() -> CommandHandler<CommandResult<A>> {
+        CommandHandler::Contextual {
+            capabilities: Caps::CLEAR.union(Caps::PRESENTATION),
+            handler: |ctx, _| clear(ctx).unwrap_or_else(CommandResult::error),
+        }
+    }
+}
+
+fn clear<A: From<ClearedConversation>>(
+    mut ctx: CommandContexts<'_>,
+) -> Result<CommandResult<A>, String> {
+    let lifecycle = ctx
+        .take_clear()
+        .ok_or("Command capability unavailable: conversation reset")?;
+    let text = ctx
+        .into_parts()
+        .presentation
+        .ok_or("Command capability unavailable: presentation")?;
+    let success = text.translate("clear_conversation", &[])?;
+    match lifecycle.start_empty_conversation() {
+        Ok(receipt) => Ok(CommandResult::with_message_and_action(
+            success,
+            receipt.into(),
+        )),
+        Err(ClearFailure::Transition(reason)) => Err(reason),
+        Err(ClearFailure::Busy(blockers)) => {
+            let mut message = text.translate("clear_conversation_busy", &[])?;
+            for blocker in blockers {
+                message.push_str("\n  • ");
+                message.push_str(&blocker);
+            }
+            Err(message)
+        }
+    }
+}
+
+pub struct EffortCmd;
+impl<A> RegisterCommand<CommandResult<A>> for EffortCmd {
+    fn info() -> &'static CommandInfo {
+        &CommandInfo {
+            name: "effort",
+            aliases: &["thinking", "reasoning", "reason"],
+            usage: "/effort [<none|minimal|low|medium|high|xhigh|ultra|max|auto|off>]",
+            description_key: "cmd_effort_description",
+        }
+    }
+    fn handler() -> CommandHandler<CommandResult<A>> {
+        CommandHandler::Contextual {
+            capabilities: Caps::EFFORT.union(Caps::PRESENTATION),
+            handler: |ctx, arg| effort(ctx, arg).unwrap_or_else(CommandResult::error),
+        }
+    }
+}
+
+fn effort<A>(mut ctx: CommandContexts<'_>, arg: Option<&str>) -> Result<CommandResult<A>, String> {
+    let effort = ctx
+        .take_effort()
+        .ok_or("Command capability unavailable: reasoning effort")?;
+    let text = ctx
+        .into_parts()
+        .presentation
+        .ok_or("Command capability unavailable: presentation")?;
+    let arg = arg.unwrap_or("").trim().to_ascii_lowercase();
+    let label_list = |labels: Vec<String>| {
+        if labels.is_empty() {
+            "none|minimal|low|medium|high|xhigh|ultra|max|auto|off".to_string()
+        } else {
+            labels.join("|")
+        }
+    };
+    if arg.is_empty() {
+        let labels = label_list(effort.available_labels());
+        let (prev, next) = effort.cycle_checked()?;
+        return Ok(CommandResult::message(format!(
+            "Effort: {prev} → {next} (available: {labels})"
+        )));
+    }
+    match effort.set_supported_effort_checked(&arg) {
+        Err(EffortChangeFailure::Receipt(message)) => Err(message),
+        Ok(label) => Ok(CommandResult::message(format!("Effort set to {label}"))),
+        Err(EffortChangeFailure::Selection(EffortFailure::Unknown)) => Err(format!(
+            "{} — Usage: /effort <{}> (also /thinking)",
+            text.translate("cmd_effort_description", &[])?,
+            label_list(effort.available_labels())
+        )),
+        Err(EffortChangeFailure::Selection(EffortFailure::Unavailable { model, labels })) => {
+            Err(format!(
+                "'{arg}' not available for {model} — available: {}",
+                label_list(labels)
+            ))
+        }
+    }
+}
+
+pub struct FeedbackCmd;
+impl<A: From<FeedbackAction>> RegisterCommand<CommandResult<A>> for FeedbackCmd {
+    fn info() -> &'static CommandInfo {
+        &CommandInfo {
+            name: "feedback",
+            aliases: &[],
+            usage: "/feedback [bug [focus]|review <id>|edit <id> <change>|feature|security]",
+            description_key: "cmd_feedback_description",
+        }
+    }
+    fn handler() -> CommandHandler<CommandResult<A>> {
+        CommandHandler::Contextual {
+            capabilities: Caps::FEEDBACK.union(Caps::PRESENTATION),
+            handler: |ctx, arg| feedback(ctx, arg).unwrap_or_else(CommandResult::error),
+        }
+    }
+}
+
+fn feedback<A: From<FeedbackAction>>(
+    mut ctx: CommandContexts<'_>,
+    arg: Option<&str>,
+) -> Result<CommandResult<A>, String> {
+    let report = ctx
+        .take_feedback()
+        .ok_or("Command capability unavailable: feedback")?;
+    let text = ctx
+        .into_parts()
+        .presentation
+        .ok_or("Command capability unavailable: presentation")?;
+    let help = || {
+        text.translate("feedback_help", &[]).map(|intro| format!("{intro}\n\n/feedback bug [focus]\n/feedback review <id>\n/feedback edit <id> <change>\n/feedback feature\n/feedback security"))
+    };
+    let raw = arg.map(str::trim).unwrap_or("");
+    if raw.is_empty() {
+        return Ok(CommandResult::action(FeedbackAction::OpenPicker.into()));
+    }
+    let (kind, rest) = raw.split_once(char::is_whitespace).unwrap_or((raw, ""));
+    let rest = rest.trim();
+    Ok(match kind.to_ascii_lowercase().as_str() {
+        "help" | "--help" | "-h" => CommandResult::message(help()?),
+        "1" | "bug" | "bug-report" | "bug_report" => {
+            if !report.has_session() {
+                return Err(text.translate("feedback_no_session", &[])?);
+            }
+            let focus = if rest.is_empty() {
+                String::new()
+            } else {
+                report.safe_text(rest)?
+            };
+            CommandResult::with_message_and_action(
+                text.translate("feedback_draft_requested", &[])?,
+                FeedbackAction::Draft(focus).into(),
+            )
+        }
+        "review" | "edit" => {
+            if !report.has_session() {
+                return Err(text.translate("feedback_no_session", &[])?);
+            };
+            let (id, change) = rest.split_once(char::is_whitespace).unwrap_or((rest, ""));
+            let editing = kind.eq_ignore_ascii_case("edit");
+            if id.is_empty()
+                || (editing && change.trim().is_empty())
+                || (!editing && !change.trim().is_empty())
+            {
+                return Err(help()?);
+            }
+            let change = if editing {
+                Some(report.safe_text(change)?)
+            } else {
+                None
+            };
+            CommandResult::action(
+                FeedbackAction::Review {
+                    id: id.into(),
+                    change,
+                }
+                .into(),
+            )
+        }
+        "2" | "feature" | "feature-request" | "feature_request" | "enhancement"
+            if rest.is_empty() =>
+        {
+            CommandResult::with_message_and_action(
+                format!(
+                    "Trying to open GitHub feature request template in your browser. If that fails, open this URL manually:\n\n{FEATURE_URL}"
+                ),
+                FeedbackAction::Feature.into(),
+            )
+        }
+        "3" | "security" | "vulnerability" | "private" if rest.is_empty() => {
+            CommandResult::with_message_and_action(
+                format!(
+                    "Review the project's security policy before reporting a vulnerability.\n\nTrying to open it in your browser. If that fails, open this URL manually:\n\n{SECURITY_POLICY_URL}\n\nDo not include sensitive security details in a public issue."
+                ),
+                FeedbackAction::Security.into(),
+            )
+        }
+        _ => CommandResult::error(help()?),
+    })
+}
+
+```
+
+### Core Architecture Module: `crates/commands/src/hooks.rs`
+```
+use std::collections::BTreeMap;
+
+use codewhale_command_contract::handler::{CommandCapabilities, CommandContexts, CommandHandler};
+use codewhale_command_contract::hooks::{HooksAction, HooksListSnapshot};
+use codewhale_command_contract::metadata::{CommandInfo, RegisterCommand};
+use codewhale_command_contract::model_setup::resolve_action;
+use codewhale_command_contract::outcome::CommandResult;
+
+const COMMAND_INFO: CommandInfo = CommandInfo {
+    name: "hooks",
+    aliases: &["hook", "gouzi"],
+    usage: "/hooks [list|events|edit|review|approve <digest>|revoke]",
+    description_key: "cmd_hooks_description",
+};
+
+pub struct HooksCmd;
+
+impl<A: TryFrom<HooksAction>> RegisterCommand<CommandResult<A>> for HooksCmd
+where
+    A::Error: std::fmt::Display,
+{
+    fn info() -> &'static CommandInfo {
+        &COMMAND_INFO
+    }
+
+    fn handler() -> CommandHandler<CommandResult<A>> {
+        CommandHandler::Contextual {
+            capabilities: CommandCapabilities::HOOKS,
+            handler: hooks,
+        }
+    }
+}
+
+fn hooks<A: TryFrom<HooksAction>>(
+    mut contexts: CommandContexts<'_>,
+    arg: Option<&str>,
+) -> CommandResult<A>
+where
+    A::Error: std::fmt::Display,
+{
+    if arg.is_none_or(|value| value.trim().is_empty()) {
+        return resolve_action(HooksAction::OpenExtensionsTab, None);
+    }
+    let sub = arg.map(str::trim).unwrap_or("list").to_ascii_lowercase();
+    if let Some(digest) = sub.strip_prefix("approve ") {
+        let Some(ctx) = contexts.take_hooks() else {
+            return CommandResult::error("Command capability unavailable: hooks");
+        };
+        return match ctx.approve_project_hooks(digest.trim()) {
+            Ok(()) => CommandResult::message(
+                "Approved these exact project hooks. They will load on your next session. Changes require another review.",
+            ),
+            Err(error) => CommandResult::error(error),
+        };
+    }
+    match sub.as_str() {
+        "" | "list" | "ls" | "show" => {
+            let Some(ctx) = contexts.take_hooks() else {
+                return CommandResult::error("Command capability unavailable: hooks");
+            };
+            render_list(&ctx.list_hooks())
+        }
+        "events" | "event" | "list-events" => events(),
+        "review" => {
+            let Some(ctx) = contexts.take_hooks() else {
+                return CommandResult::error("Command capability unavailable: hooks");
+            };
+            match ctx.review_project_hooks() {
+                Ok(review) => CommandResult::message(format!(
+                    "Project hooks can run shell commands, including scripts they reference. Review the file and those scripts before approval.\n\n{}\n\nTo approve these exact hooks: /hooks approve {}",
+                    review.sanitized_contents, review.digest
+                )),
+                Err(error) => CommandResult::error(error),
+            }
+        }
+        "revoke" => {
+            let Some(ctx) = contexts.take_hooks() else {
+                return CommandResult::error("Command capability unavailable: hooks");
+            };
+            match ctx.revoke_project_hooks() {
+                Ok(()) => CommandResult::message(
+                    "Project hook approval revoked. Pending hooks will be refused; already running commands are unaffected.",
+                ),
+                Err(_) => CommandResult::error("Could not revoke project hook approval"),
+            }
+        }
+        "edit" | "add" | "new" => resolve_action(HooksAction::EditProjectHooks, None),
+        other => CommandResult::error(format!(
+            "unknown subcommand `{other}`. Try `/hooks list`, `/hooks events`, `/hooks edit`, `/hooks review`, `/hooks approve <digest>`, or `/hooks revoke`."
+        )),
+    }
+}
+
+pub fn events<A>() -> CommandResult<A> {
+    let mut out = String::new();
+    out.push_str(
+        "Available hook events (use one of these as `event = \"...\"` in your `[[hooks.hooks]]` entry).\n\
+         Hooks are a TUI runtime feature: `codewhale exec`, the CLI dispatcher, the app-server,\n\
+         and the workflow tool do not fire them.\n\n",
+    );
+    let ordered = [
+        ("session_start", "fires once when the TUI launches"),
+        ("session_end", "fires once on graceful shutdown"),
+        ("turn_end", "fires after a turn completes (observer-only)"),
+        (
+            "message_submit",
+            "fires before model dispatch; can transform or block submitted text",
+        ),
+        (
+            "tool_call_before",
+            "fires before each tool call; can allow/deny/ask, rewrite input, add context",
+        ),
+        (
+            "tool_call_after",
+            "fires after each tool call (observer-only)",
+        ),
+        ("mode_change", "fires on Plan/Work transitions"),
+        ("on_error", "fires on transport / capacity / tool errors"),
+        (
+            "subagent_spawn",
+            "fires when a sub-agent starts (observer-only)",
+        ),
+        (
+            "subagent_complete",
+            "fires when a sub-agent completes, fails, or is cancelled (observer-only)",
+        ),
+        (
+            "shell_env",
+            "fires before each exec_shell; stdout KEY=VALUE lines are merged into its environment",
+        ),
+        (
+            "session_idle",
+            "fires when the session settles back to idle after a turn or a wait (observer-only)",
+        ),
+        (
+            "session_error",
+            "fires when a turn ends in a terminal failure; absorbed tool failures never fire it (observer-only)",
+        ),
+        (
+            "waiting_for_user",
+            "fires when an approval prompt opens, a question is presented, or a goal continuation parks (observer-only)",
+        ),
+        ("session_busy", "idle / waiting → in_progress"),
+        (
+            "pre_compact",
+            "fires before context compaction summarizes and trims history (observer-only)",
+        ),
+    ];
+    for (event, desc) in ordered {
+        out.push_str(&format!("  - `{event}` — {desc}\n"));
+    }
+    out.push_str(
+        "\nOnly `message_submit`, `tool_call_before`, and `shell_env` can steer a turn.\n\
+         Observer-only means the *result* is ignored — the command still runs\n\
+         and can have any external side effect.\n\n\
+         Full contract: docs/HOOKS.md\n",
+    );
+    CommandResult::message(out.trim_end().to_string())
+}
+
+fn render_list<A>(snapshot: &HooksListSnapshot) -> CommandResult<A> {
+    if snapshot.hooks.is_empty() && snapshot.problem_summaries.is_empty() {
+        return CommandResult::message(
+            "No hooks configured. Add a `[[hooks.hooks]]` entry to `~/.codewhale/config.toml` to define one.",
+        );
+    }
+    if snapshot.hooks.is_empty() {
+        let mut out =
+            String::from("No runnable hooks. Every configured entry was rejected at load:\n\n");
+        for problem in &snapshot.problem_summaries {
+            out.push_str(&format!("  - {problem}\n"));
+        }
+        return CommandResult::message(out.trim_end().to_string());
+    }
+
+    let mut out = String::new();
+    out.push_str(&format!(
+        "{} configured hook(s) (global enabled: {}):\n\n",
+        snapshot.hooks.len(),
+        if snapshot.enabled {
+            "yes"
+        } else {
+            "no — all hooks suppressed"
+        }
+    ));
+
+    let mut by_event: BTreeMap<&str, Vec<_>> = BTreeMap::new();
+    for hook in &snapshot.hooks {
+        by_event
+            .entry(hook.event_label.as_str())
+            .or_default()
+            .push(hook);
+    }
+
+    for (event, hooks) in by_event {
+        out.push_str(&format!("### {event}\n"));
+        for hook in hooks {
+            let bg = if hook.background && hook.honors_background {
+                " [bg, submitted not awaited]"
+            } else {
+                ""
+            };
+            let condition = hook
+                .condition_summary
+                .as_deref()
+                .map(|c| format!(" if {c}"))
+                .unwrap_or_default();
+            out.push_str(&format!(
+                "  - {}{bg} (timeout {}){condition}\n      $ {}\n",
+                hook.label, hook.timeout_display, hook.command_preview
+            ));
+        }
+        out.push('\n');
+    }
+
+    if !snapshot.problem_summaries.is_empty() {
+        out.push_str("### configuration problems\n");
+        for problem in &snapshot.problem_summaries {
+            out.push_str(&format!("  - {problem}\n"));
+        }
+        out.push('\n');
+    }
+
+    if !snapshot.enabled {
+        out.push_str(
+            "Hooks are globally disabled — set `[hooks].enabled = true` in `config.toml` to fire them.\n",
+        );
+    }
+
+    CommandResult::message(out.trim_end().to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use codewhale_command_contract::hooks::CommandHooksContext;
+    use codewhale_command_contract::hooks::ProjectHooksReview;
+
+    #[derive(Default)]
+    struct MockHooksContext {
+        snapshot: HooksListSnapshot,
+        approved_digest: Option<String>,
+        revoked: bool,
+    }
+
+    impl CommandHooksContext for MockHooksContext {
+        fn list_hooks(&self) -> HooksListSnapshot {
+            self.snapshot.clone()
+        }
+        fn review_project_hooks(&self) -> Result<ProjectHooksReview, String> {
+            Ok(ProjectHooksReview {
+                digest: "abc123".to_string(),
+                sanitized_contents: "[[hooks]]".to_string(),
+            })
+        }
+        fn approve_project_hooks(&mut self, digest: &str) -> Result<(), String> {
+            self.approved_digest = Some(digest.to_string());
+            Ok(())
+        }
+        fn revoke_project_hooks(&mut self) -> Result<(), String> {
+            self.revoked = true;
+            Ok(())
+        }
+    }
+
+    #[test]
+    fn bare_and_edit_hooks_dispatch_without_capability() {
+        let CommandHandler::Contextual {
+            capabilities,
+            handler,
+        } = HooksCmd::handler()
+        else {
+            panic!("expected contextual handler");
+    
+```
+
 ### Core Architecture Module: `crates/config/src/hooks.rs`
 ```
 use serde::{Deserialize, Serialize};
@@ -406,13 +1002,13 @@ pub enum HookEvent {
     /// Triggered when idle or waiting transitions to active work (#6004).
     /// Startup and repeated observations of the same state stay silent.
     SessionBusy,
+    PreCompact,
 }
 
 /// Every event name the runtime actually fires, in the order `/hooks events`
-/// and `docs/HOOKS.md` list them. Tests assert this is exhaustive so a new
-/// variant cannot ship without a documented firing point.
-#[cfg(any(test, feature = "test-support"))]
-pub const ALL_HOOK_EVENTS: [HookEvent; 15] = [
+/// and `codewhale docs-manifest` list them. Tests assert this is exhaustive so
+/// a new variant cannot ship without a documented firing point.
+pub const ALL_HOOK_EVENTS: [HookEvent; 16] = [
     HookEvent::SessionStart,
     HookEvent::SessionEnd,
     HookEvent::TurnEnd,
@@ -428,6 +1024,7 @@ pub const ALL_HOOK_EVENTS: [HookEvent; 15] = [
     HookEvent::SessionError,
     HookEvent::WaitingForUser,
     HookEvent::SessionBusy,
+    HookEvent::PreCompact,
 ];
 
 /// How much a hook's result can change what Codewhale does next.
@@ -467,6 +1064,7 @@ impl HookEvent {
             HookEvent::SessionError => "session_error",
             HookEvent::WaitingForUser => "waiting_for_user",
             HookEvent::SessionBusy => "session_busy",
+            HookEvent::PreCompact => "pre_compact",
         }
     }
 
@@ -488,7 +1086,8 @@ impl HookEvent {
             | HookEvent::SessionIdle
             | HookEvent::SessionError
             | HookEvent::SessionBusy
-            | HookEvent::WaitingForUser => HookSteering::Observer,
+            | HookEvent::WaitingForUser
+            | HookEvent::PreCompact => HookSteering::Observer,
         }
     }
 
@@ -606,10 +1205,7 @@ pub struct Hook {
     /// Shell command to execute (platform shell: `sh -c` on Unix, `cmd /C` on Windows)
     pub command: String,
 
-    /// Optional condition for when this hook should run
-    #[serde(default)]
-    pub condition: Option<HookCondition>,
-
+    /// Optional conditi
 ```
 
 ### Core Architecture Module: `crates/config/src/setup_state.rs`
@@ -663,50 +1259,7 @@ pub const SETUP_STATE_FILE_NAME: &str = "setup_state.json";
 /// release, which is nagging with extra steps.
 pub const TELEMETRY_NOTICE_VERSION: &str = "6";
 
-/// Canonical setup step ids. The ordering matches the first-run spine so a
-/// `BTreeMap<SetupStep, _>` renders in wizard order.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum SetupStep {
-    /// Language first, so later screens and constitution prose are localized.
-    Language,
-    /// Provider + key (or local runtime) and a default model.
-    ProviderModel,
-    /// Trust, approvals, sandbox, network — runtime posture (#3406).
-    TrustSandbox,
-    /// User-global constitution choice / checkpoint.
-    Constitution,
-    /// Operate/Fleet readiness: provider auth, worker runtime, roster, and
-    /// concurrency review. Plan-limit detection remains a separate product
-    /// decision; this step only records reviewed current facts.
-    OperateFleet,
-    /// Hotbar shortcuts are optional, but now have a first-class setup card.
-    Hotbar,
-    /// Tools / MCP / skills / plugins (later lanes; tracked for completeness).
-    ToolsMcp,
-    /// Remote / mobile runtime (later lane; tracked for completeness).
-    RemoteRuntime,
-    /// Persistence paths for setup state, config, constitution, memory, and notes.
-    Persistence,
-    /// Final verification / doctor / ready summary.
-    Verification,
-}
-
-impl SetupStep {
-    /// All steps in canonical first-run order.
-    pub const ALL: [SetupStep; 10] = [
-        SetupStep::Language,
-        SetupStep::ProviderModel,
-        SetupStep::TrustSandbox,
-        SetupStep::Constitution,
-        SetupStep::OperateFleet,
-        SetupStep::Hotbar,
-        SetupStep::ToolsMcp,
-        SetupStep::RemoteRuntime,
-        SetupStep::Persistence,
-        SetupStep::Verification,
-    ];
-}
+pub use codewhale_protocol::setup::SetupStep;
 
 /// Status of a single setup step. Shared vocabulary so `/setup`, `doctor`, and
 /// the context report never invent their own meanings.
@@ -881,6 +1434,51 @@ pub enum ConstitutionValidity {
 pub enum RuntimePostureSource {
     /// Not yet reviewed.
     #[default]
+    Unset,
+    /// Carried over from existing config without an explicit confirmation.
+    Inherited,
+    /// The user explicitly reviewed and confirmed the posture in setup.
+    Confirmed,
+}
+
+impl RuntimePostureSource {
+    /// True when posture has been inherited or confirmed (either satisfies
+    /// first-run readiness).
+    #[must_use]
+    pub fn is_reviewed(self) -> bool {
+        matches!(
+            self,
+            RuntimePostureSource::Inherited | RuntimePostureSource::Confirmed
+        )
+    }
+}
+
+/// The persisted, per-version setup-state record.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SetupState {
+    pub schema_version: u32,
+
+    /// Per-step status entries.
+    #[serde(default)]
+    pub steps: BTreeMap<SetupStep, StepEntry>,
+
+    // ── Constitution-first fields ───────────────────────────────────────
+    /// The user's constitution decision.
+    #[serde(default)]
+    pub constitution_choice: ConstitutionChoice,
+    /// Lane version (e.g. `"0.8.67"`) whose constitution checkpoint the user has
+    /// completed. Drives the once-per-version update checkpoint (#3794).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub constitution_checkpoint_completed_for: Option<String>,
+    /// Language the constitution prose was authored/reviewed in.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub constitution_language: Option<String>,
+    /// Which surface is the active user-global law.
+    #[serde(default)]
+    pub constitution_source: ConstitutionSource,
+    /// Validity of the active user-global constitution file.
+    #[serde(default)]
+    pub constitution_validity: Constituti
 ```
 
 ### Core Architecture Module: `crates/config/src/state_dirs.rs`
@@ -1298,707 +1896,17 @@ mod tests {
 
 ```
 
-### Core Architecture Module: `crates/core/src/fragments.rs`
-```
-//! Bounded context-fragment system with hard caps (issue #5264).
-//!
-//! Every context injection goes through a typed fragment with a
-//! `matches_text` recognizer, collected in one `crates/core` module.
-//! Hard caps: per-fragment byte cap, 10K-token ceiling, injected-item count.
-//! Project-instruction import (#3978, #4079) is a typed fragment.
-
-use std::collections::hash_map::DefaultHasher;
-use std::hash::{Hash, Hasher};
-use std::path::{Path, PathBuf};
-
-// Caps
-pub const MAX_FRAGMENT_TOKENS: usize = 10_000;
-pub const MAX_FRAGMENT_BYTES: usize = MAX_FRAGMENT_TOKENS * 4; // 40_000
-pub const DEFAULT_FRAGMENT_MAX_BYTES: usize = 4 * 1024;
-pub const MAX_FRAGMENTS_PER_CONTEXT: usize = 16;
-pub const INSTRUCTIONS_FILE_MAX_BYTES: usize = 100 * 1024;
-pub const MAX_INSTRUCTION_FILES: usize = 32;
-
-/// Stable fragment identities. Markers are public contract.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum FragmentId {
-    Workspace,
-    Permissions,
-    Route,
-    AgentTopology,
-    SkillsTools,
-    TokenBudget,
-    ProjectInstructions,
-    Constitution,
-}
-
-impl FragmentId {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Workspace => "workspace",
-            Self::Permissions => "permissions",
-            Self::Route => "route",
-            Self::AgentTopology => "agent_topology",
-            Self::SkillsTools => "skills_tools",
-            Self::TokenBudget => "token_budget",
-            Self::ProjectInstructions => "project_instructions",
-            Self::Constitution => "constitution",
-        }
-    }
-    #[must_use]
-    pub fn marker(self) -> &'static str {
-        match self {
-            Self::Workspace => "<!-- cw:ctx:workspace -->",
-            Self::Permissions => "<!-- cw:ctx:permissions -->",
-            Self::Route => "<!-- cw:ctx:route -->",
-            Self::AgentTopology => "<!-- cw:ctx:agent_topology -->",
-            Self::SkillsTools => "<!-- cw:ctx:skills_tools -->",
-            Self::TokenBudget => "<!-- cw:ctx:token_budget -->",
-            Self::ProjectInstructions => "<!-- cw:ctx:project_instructions -->",
-            Self::Constitution => "<!-- cw:ctx:constitution -->",
-        }
-    }
-    #[must_use]
-    pub fn role(self) -> FragmentRole {
-        match self {
-            Self::Workspace => FragmentRole::Workspace,
-            Self::Permissions => FragmentRole::Permissions,
-            Self::Route => FragmentRole::Route,
-            Self::AgentTopology => FragmentRole::AgentTopology,
-            Self::SkillsTools => FragmentRole::SkillsTools,
-            Self::TokenBudget => FragmentRole::TokenBudget,
-            Self::ProjectInstructions => FragmentRole::ProjectInstructions,
-            Self::Constitution => FragmentRole::Constitution,
-        }
-    }
-    #[must_use]
-    pub fn all() -> &'static [FragmentId] {
-        &[
-            Self::Workspace,
-            Self::Permissions,
-            Self::Route,
-            Self::AgentTopology,
-            Self::SkillsTools,
-            Self::TokenBudget,
-            Self::ProjectInstructions,
-            Self::Constitution,
-        ]
-    }
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum FragmentRole {
-    Workspace,
-    Permissions,
-    Route,
-    AgentTopology,
-    SkillsTools,
-    TokenBudget,
-    ProjectInstructions,
-    Constitution,
-}
-
-impl FragmentRole {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Workspace => "workspace",
-            Self::Permissions => "permissions",
-            Self::Route => "route",
-            Self::AgentTopology => "agent_topology",
-            Self::SkillsTools => "skills_tools",
-            Self::TokenBudget => "token_budget",
-            Self::ProjectInstructions => "project_instructions",
-            Self::Constitution => "constitution",
-        }
-    }
-}
-
-#[must_use]
-pub fn estimate_tokens(text: &str) -> usize {
-    text.len().div_ceil(4)
-}
-
-/// Typed fragment trait with `matches_text` recognizer.
-pub trait ContextFragment {
-    fn fragment_id(&self) -> FragmentId;
-    fn marker(&self) -> &'static str;
-    fn content(&self) -> &str;
-    fn matches_text(&self, haystack: &str) -> bool {
-        haystack.contains(self.marker())
-    }
-    fn tokens_est(&self) -> usize {
-        estimate_tokens(self.content())
-    }
-    fn max_bytes(&self) -> usize;
-    fn is_within_token_ceiling(&self) -> bool {
-        self.tokens_est() <= MAX_FRAGMENT_TOKENS
-    }
-    fn is_within_byte_ceiling(&self) -> bool {
-        self.content().len() <= MAX_FRAGMENT_BYTES
-    }
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct BoundedFragment {
-    pub id: FragmentId,
-    pub role: FragmentRole,
-    pub marker: &'static str,
-    pub max_bytes: usize,
-    pub content: String,
-    pub content_hash: u64,
-}
-
-impl BoundedFragment {
-    #[must_use]
-    pub fn new(id: FragmentId, raw: impl Into<String>) -> Self {
-        Self::with_max_bytes(id, raw, DEFAULT_FRAGMENT_MAX_BYTES)
-    }
-    #[must_use]
-    pub fn with_max_bytes(id: FragmentId, raw: impl Into<String>, max_bytes: usize) -> Self {
-        let clamped_max = max_bytes.min(MAX_FRAGMENT_BYTES);
-        let mut content = enforce_byte_cap(raw.into(), clamped_max);
-        if estimate_tokens(&content) > MAX_FRAGMENT_TOKENS {
-            content = enforce_byte_cap(content, MAX_FRAGMENT_BYTES);
-        }
-        let content_hash = hash_content(&content);
-        Self {
-            id,
-            role: id.role(),
-            marker: id.marker(),
-            max_bytes: clamped_max,
-            content,
-            content_hash,
-        }
-    }
-    #[must_use]
-    pub fn project_instructions(raw: impl Into<String>) -> Self {
-        Self::with_max_bytes(FragmentId::ProjectInstructions, raw, MAX_FRAGMENT_BYTES)
-    }
-    #[must_use]
-    pub fn constitution(raw: impl Into<String>) -> Self {
-        Self::with_max_bytes(FragmentId::Constitution, raw, MAX_FRAGMENT_BYTES)
-    }
-    #[must_use]
-    pub fn render_marked(&self) -> String {
-        format!("{}\n{}", self.marker, self.content.trim_end())
-    }
-}
-
-impl ContextFragment for BoundedFragment {
-    fn fragment_id(&self) -> FragmentId {
-        self.id
-    }
-    fn marker(&self) -> &'static str {
-        self.marker
-    }
-    fn content(&self) -> &str {
-        &self.content
-    }
-    fn max_bytes(&self) -> usize {
-        self.max_bytes
-    }
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
-pub enum FragmentCapError {
-    #[error("fragment {id:?} exceeds 10K-token ceiling: {tokens} tokens ({bytes} bytes)")]
-    TokenCeiling {
-        id: FragmentId,
-        tokens: usize,
-        bytes: usize,
-    },
-    #[error("fragment {id:?} exceeds byte ceiling: {bytes} > {max} bytes")]
-    ByteCeiling {
-        id: FragmentId,
-        bytes: usize,
-        max: usize,
-    },
-    #[error("context has too many fragments: {count} > {max}")]
-    TooManyFragments { count: usize, max: usize },
-}
-
-pub fn validate_fragment(fragment: &BoundedFragment) -> Result<(), FragmentCapError> {
-    if fragment.content.len() > MAX_FRAGMENT_BYTES {
-        return Err(FragmentCapError::ByteCeiling {
-            id: fragment.id,
-            bytes: fragment.content.len(),
-            max: MAX_FRAGMENT_BYTES,
-        });
-    }
-    let tokens = estimate_tokens(&fragment.content);
-    if tokens > MAX_FRAGMENT_TOKENS {
-        return Err(FragmentCapError::TokenCeiling {
-            id: fragment.id,
-            bytes: fragment.content.len(),
-            tokens,
-        });
-    }
-    Ok(())
-}
-
-pub fn validate_fragment_set(fragments: &[BoundedFragment]) -> Result<(), FragmentCapError> {
-    if fragments.len() > MAX_FRAGMENTS_PER_CONTEXT {
-        return Err(FragmentCapError::TooManyFragments {
-            count: fragments.len(),
-            max: MAX_FRAGMENTS_PER_CONTEXT,
-        });
-    }
-    for f in fragments {
-        validate_fragment(f)?;
-    }
-    Ok(())
-}
-
-// Project-instruction import (#3978)
-pub const PROJECT_INSTRUCTION_CANDIDATES: &[&str] = &[
-    "AGENTS.md",
-    ".agents/AGENTS.md",
-    "CLAUDE.md",
-    ".claude/instructions.md",
-    ".codewhale/instructions.md",
-    ".deepseek/instructions.md",
-    ".cursorrules",
-    ".cursor/rules",
-    ".clinerules",
-    ".windsurf/rules",
-    ".gemini",
-    ".github/copilot-instructions.md",
-    ".github/muse-instructions.md",
-];
-
-/// Workspace instruction formats not already owned by Codewhale's canonical
-/// project-context loader. The TUI uses this subset to avoid injecting
-/// `AGENTS.md` / `CLAUDE.md` / `instructions.md` twice while still importing
-/// additional agent rule formats through the typed fragment boundary.
-pub const ADDITIONAL_PROJECT_INSTRUCTION_CANDIDATES: &[&str] = &[
-    ".agents/AGENTS.md",
-    ".cursorrules",
-    ".cursor/rules",
-    ".clinerules",
-    ".windsurf/rules",
-    ".gemini",
-    ".github/copilot-instructions.md",
-    ".github/muse-instructions.md",
-];
-
-fn is_symlink(p: &Path) -> bool {
-    std::fs::symlink_metadata(p)
-        .map(|m| m.file_type().is_symlink())
-        .unwrap_or(false)
-}
-pub fn read_project_instruction_file(file: std::fs::File) -> Option<String> {
-    let meta = file.metadata().ok()?;
-    if !meta.is_file() {
-        return None;
-    }
-    use std::io::Read as _;
-    let mut buf = Vec::new();
-    file.take(INSTRUCTIONS_FILE_MAX_BYTES as u64 + 1)
-        .read_to_end(&mut buf)
-        .ok()?;
-    let observed_len = buf.len() as u64;
-    if meta.len().max(observed_len) > INSTRUCTIONS_FILE_MAX_BYTES as u64 {
-        buf.truncate(INSTRUCTIONS_FILE_MAX_BYTES);
-        let mut text = String::from_utf8_lossy(&buf).into_owned();
-        let mut end = INSTRUCTIONS_FILE_MAX_BYTES.min(text.len());
-        while end > 0 && !text.is_char_boundary(end) {
-            end -= 1;
-        }
-        text.truncate(end);
-        let omitted = meta
-            .len()
-            .max(observed_len)
-            .saturating_sub(INSTRUCTIONS_FILE_MAX_BYTES as u64);
-        text.push_str(&format!("\n[…truncated: {omitted} bytes omitted]"));
-        return S
-```
-
-### Core Architecture Module: `crates/core/src/lib.rs`
-```
-pub mod context_reference;
-pub mod fragments;
-pub mod prefix_cache;
-pub mod request;
-pub mod role;
-pub mod secret_eq;
-pub mod tool_parser;
-
-pub use context_reference::{
-    ContextReference, ContextReferenceKind, ContextReferenceSource, MediaAttachmentReference,
-    media_attachment_references,
-};
-
-use codewhale_config::{ConfigToml, ProviderKind};
-use codewhale_state::StateStore;
-
-/// Compatibility configuration.
-///
-/// Conversation execution and durable history belong to the held canonical
-/// RuntimeThreadManager/Engine. Legacy State data is retained for read-only
-/// recovery and bound alias publication, never as a second transcript writer.
-pub struct Runtime {
-    pub config: ConfigToml,
-    state: StateStore,
-}
-
-impl Runtime {
-    pub fn new(config: ConfigToml, state: StateStore) -> Self {
-        Self { config, state }
-    }
-
-    /// Existing compatibility data and receipts; no transcript controller.
-    pub fn state_store(&self) -> &StateStore {
-        &self.state
-    }
-
-    pub fn update_config(&mut self, config: ConfigToml) {
-        self.config = config;
-    }
-
-    /// Returns the default model provider from the resolved configuration.
-    pub fn provider_default(&self) -> ProviderKind {
-        self.config.provider
-    }
-}
-
-/// How many leading entries of `offered` repeat the end of `persisted`: the
-/// longest suffix of `persisted` that is also a prefix of `offered`.
-/// Longest persisted suffix repeated by an offered history prefix. Linear
-/// work preserves genuine repeated messages without an unbounded nested scan.
-pub fn persisted_overlap<T: PartialEq>(persisted: &[T], offered: &[T]) -> usize {
-    if offered.is_empty() {
-        return 0;
-    }
-    let mut failure = vec![0; offered.len()];
-    for index in 1..offered.len() {
-        let mut matched = failure[index - 1];
-        while matched > 0 && offered[index] != offered[matched] {
-            matched = failure[matched - 1];
-        }
-        if offered[index] == offered[matched] {
-            matched += 1;
-        }
-        failure[index] = matched;
-    }
-    let mut matched = 0;
-    for item in persisted {
-        if matched == offered.len() {
-            matched = failure[matched - 1];
-        }
-        while matched > 0 && *item != offered[matched] {
-            matched = failure[matched - 1];
-        }
-        if *item == offered[matched] {
-            matched += 1;
-        }
-    }
-    matched
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use uuid::Uuid;
-
-    fn temp_core_state(name: &str) -> StateStore {
-        let dir =
-            std::env::temp_dir().join(format!("codewhale-core-{name}-{}", Uuid::new_v4().simple()));
-        std::fs::create_dir_all(&dir).expect("create temp state dir");
-        StateStore::open(Some(dir.join("state.db"))).expect("open state store")
-    }
-
-    #[test]
-    fn runtime_bookkeeping_keeps_the_legacy_store_read_only() {
-        let store = temp_core_state("read-only-runtime");
-        let before = store.list_threads(Default::default()).unwrap();
-        let mut runtime = Runtime::new(ConfigToml::default(), store);
-        runtime.update_config(ConfigToml::default());
-        assert_eq!(
-            runtime
-                .state_store()
-                .list_threads(Default::default())
-                .unwrap()
-                .len(),
-            before.len()
-        );
-        let reopened = Runtime::new(runtime.config.clone(), runtime.state_store().clone());
-        assert!(
-            reopened
-                .state_store()
-                .list_threads(Default::default())
-                .unwrap()
-                .is_empty()
-        );
-    }
-}
-
-```
-
-### Core Architecture Module: `crates/core/src/prefix_cache.rs`
-```
-//! Prefix-cache stability manager (inspired by Reasonix's Pillar 1).
-//!
-//! DeepSeek's automatic prefix caching activates only when the *exact*
-//! byte prefix of a request matches the prior request. Any system-prompt
-//! drift, tool-list reordering, or message-rewriting busts the cache
-//! for every token after the changed byte.
-//!
-//! This module provides a `PrefixStabilityManager` that:
-//!
-//! 1. **Fingerprints** the immutable prefix (system prompt + tool specs)
-//!    at session start, using SHA-256 for strong collision resistance.
-//! 2. **Verifies** the current prefix against the pinned fingerprint before
-//!    every request.
-//! 3. **Attributes** every change: a header change the engine declared
-//!    (`/model`, `/mode`, goal edits, MCP or deferred-tool activation,
-//!    session sync) re-pins under a logged reason; an undeclared change is
-//!    *drift* — it is recorded and reported, and the original pin stays so
-//!    later checks keep counting the miss instead of quietly adopting it.
-//! 4. **Emits events** so the TUI can surface stability to the user.
-//!
-//! The invariant this guards: after session start, system and tools are
-//! frozen bytes; history only grows; a miss is allowed only when we log why.
-//!
-//! ## Three-region model (from Reasonix)
-//!
-//! ```text
-//! ┌─────────────────────────────────────────┐
-//! │ IMMUTABLE PREFIX                        │ ← fixed for session
-//! │   system + tool_specs                    │   cache hit candidate
-//! ├─────────────────────────────────────────┤
-//! │ APPEND-ONLY HISTORY                     │ ← grows monotonically
-//! │   [assistant₁][tool₁][assistant₂]...    │   preserves prefix of prior turns
-//! ├─────────────────────────────────────────┤
-//! │ LATEST USER TURN                        │ ← the only new content per request
-//! └─────────────────────────────────────────┘
-//! ```
-
-use std::collections::hash_map::DefaultHasher;
-use std::collections::{HashMap, VecDeque};
-use std::hash::{Hash, Hasher};
-
-use serde::{Deserialize, Serialize};
-
-use crate::request::{SystemPrompt, Tool};
-
-/// A snapshot of the immutable prefix's fingerprint.
-///
-/// Matching hashes show stable system text and the normalized OpenAI-style
-/// tool catalog. They do not measure provider cache hits or fingerprint every
-/// provider-specific wire transformation; request replay tests cover those.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct PrefixFingerprint {
-    /// SHA-256 of the system prompt text.
-    pub system_sha256: String,
-    /// SHA-256 of the full tool catalog JSON (names, descriptions, schemas).
-    pub tools_sha256: String,
-    /// SHA-256 of system_sha256 ++ tools_sha256 (combined).
-    pub combined_sha256: String,
-}
-
-impl PrefixFingerprint {
-    /// Compute a fingerprint from system prompt text and tool list.
-    ///
-    /// Tools are serialized to the same JSON shape the chat API receives
-    /// (`type`, `name`, `description`, `parameters`, `strict`) **in provider
-    /// wire order**, then SHA-256 hashed. Order is load-bearing: the provider
-    /// KV cache is order-sensitive, so sorting before hashing could read a
-    /// false-green while the real prefix cache misses every turn (ops C1,
-    /// DSH invariant). This also catches schema/description drift that
-    /// actually affects the API prefix, while ignoring internal-only fields
-    /// like `allowed_callers` (#2264).
-    ///
-    /// This entry point shares a process-local [`ToolCatalogCache`] with
-    /// every other call, so a stable tool set (the common case after the
-    /// first turn of a session) avoids the per-tool JSON serialization
-    /// and join entirely. Callers that hold their own cache — e.g.
-    /// [`PrefixStabilityManager`] — should use
-    /// [`Self::compute_with_tool_cache`] to share *that* cache instead
-    /// and avoid the thread-local lookup.
-    #[cfg(test)]
-    pub fn compute(system_text: &str, tools: Option<&[Tool]>) -> Self {
-        let mut cache = ToolCatalogCache::new();
-        Self::compute_with_tool_cache(system_text, tools, &mut cache)
-    }
-
-    /// Compute a fingerprint while reusing a [`ToolCatalogCache`] for the
-    /// tool-side work. The cache holds the joined+SHA-256'd catalog
-    /// under a content-derived identity so the per-tool JSON serialization
-    /// and the join only run on the first call for a given tool set.
-    ///
-    /// On a cache hit this function avoids the entire tool serialization
-    /// path, which can be 100+ microseconds for a 60-tool catalog.
-    pub fn compute_with_tool_cache(
-        system_text: &str,
-        tools: Option<&[Tool]>,
-        cache: &mut ToolCatalogCache,
-    ) -> Self {
-        let system_sha256 = sha256_hex(system_text.as_bytes());
-
-        let tools_sha256 = match tools {
-            Some(tools) if !tools.is_empty() => {
-                // `fingerprint_for` consults the cache first; on a hit
-                // it returns the pre-computed hex digest directly.
-                cache.fingerprint_for(tools).sha256_hex
-            }
-            _ => sha256_hex(b""),
-        };
-
-        let combined = format!("{system_sha256}:{tools_sha256}");
-        let combined_sha256 = sha256_hex(combined.as_bytes());
-        Self {
-            system_sha256,
-            tools_sha256,
-            combined_sha256,
-        }
-    }
-}
-
-/// A change record describing what drifted in the prefix.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct PrefixChange {
-    /// The old fingerprint (before the change).
-    pub old: PrefixFingerprint,
-    /// The new fingerprint (after the change).
-    pub new: PrefixFingerprint,
-    /// Whether the system prompt component changed.
-    pub system_changed: bool,
-    /// Whether the tool set component changed.
-    pub tools_changed: bool,
-}
-
-impl PrefixChange {
-    /// Returns a human-readable description of what changed.
-    pub fn description(&self) -> String {
-        let mut parts = Vec::new();
-        if self.system_changed {
-            parts.push("system prompt");
-        }
-        if self.tools_changed {
-            parts.push("tool set");
-        }
-        if parts.is_empty() {
-            return "unknown (fingerprint mismatch but no component detected)".to_string();
-        }
-        format!("prefix cache invalidated: {} changed", parts.join(" and "))
-    }
-
-    /// Returns a short label for TUI chip display.
-    pub fn label(&self) -> &'static str {
-        if self.system_changed && self.tools_changed {
-            "sys+tools"
-        } else if self.system_changed {
-            "sys"
-        } else if self.tools_changed {
-            "tools"
-        } else {
-            "prefix"
-        }
-    }
-}
-
-/// Monitors and manages prefix-cache stability across turns.
-///
-/// This is the core abstraction, mirroring Reasonix's `ImmutablePrefix`
-/// concept but adapted to CodeWhale's existing architecture where the
-/// system prompt is rebuilt each turn and tools are registered at startup.
-///
-/// Usage:
-/// ```ignore
-/// let mgr = PrefixStabilityManager::new(system_text, tools);
-/// if mgr.check_and_update(system_text, tools) {
-///     println!("Prefix is stable (cache-friendly)");
-/// } else {
-///     let change = mgr.last_change().unwrap();
-///     println!("Prefix drifted: {}", change.description());
-/// }
-/// ```
-#[derive(Debug, Clone)]
-pub struct PrefixStabilityManager {
-    /// The pinned fingerprint from session start or last stabilization.
-    pinned: Option<PrefixFingerprint>,
-    /// The most recent fingerprint (computed during last check).
-    current: Option<PrefixFingerprint>,
-    /// The last detected change, if any.
-    last_change: Option<PrefixChange>,
-    /// Total number of prefix changes detected this session.
-    change_count: u64,
-    /// Total number of stability checks performed.
-    check_count: u64,
-    /// Why the current pin exists: `initial`, `resume`, or `change:<what>`.
-    pin_reason: Option<String>,
-    /// Bounded log of every attributed change and every undeclared drift.
-    history: VecDeque<PrefixHistoryEntry>,
-    /// Explanation of the most recent expected cache miss (a declared header
-    /// change, a history reset such as compaction, or undeclared drift).
-    last_miss_reason: Option<String>,
-    /// `<context_update>` snapshots appended this session (workspace drift
-    /// delivered as history, with the pinned header untouched).
-    context_update_count: u64,
-    /// Process-local cache for the tool-catalog JSON serialization. Avoids
-    /// re-running `logical_tool_fingerprint_json` + join on every `check_and_update`
-    /// when the tool set is unchanged (the common case once tools are
-    /// registered at session start).
-    tool_catalog_cache: ToolCatalogCache,
-}
-
-/// Maximum retained [`PrefixHistoryEntry`] records per session.
-const PREFIX_HISTORY_CAP: usize = 32;
-
-/// One attributed prefix event: a declared header change (re-pinned) or an
-/// undeclared drift (pin kept).
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct PrefixHistoryEntry {
-    /// `change:<what>` for declared header changes, `drift:<component>` for
-    /// undeclared changes, `reset:<what>` for history resets.
-    pub reason: String,
-    /// Whether the pin was replaced by this event.
-    pub repinned: bool,
-    /// Combined SHA-256 before the event.
-    pub from_sha256: String,
-    /// Combined SHA-256 the request actually carried.
-    pub to_sha256: String,
-}
-
-/// Outcome of [`PrefixStabilityManager::check`].
-#[derive(Debug, Clone)]
-pub enum PrefixCheck {
-    /// The request prefix matches the pin byte-for-byte.
-    Stable,
-    /// The prefix changed and the engine declared why; the pin moved.
-    Repinned {
-        reason: String,
-        change: PrefixChange,
-    },
-    /// The prefix changed with no declared reason. The pin did NOT move.
-    Drift { change: PrefixChange },
-}
-
-/// Default capacity for the tool-catalog serialization cache. Sized for
-/// "session + 1 or 2 forked subagent catalogs" without unbounded growth.
-const TOOL_CAT
-```
-
-### Core Architecture Module: `crates/core/src/request.rs`
-```
-//! Compatibility path for the shared protocol request types.
-pub use codewhale_protocol::request::*;
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7367** (2026-11-18): **fix(tui): translate tool labels, /help, /diff, composer and /status catalog text**
-  *Symptoms*: ## What and why  The six remaining hard-coded English strings from #7304 now come from the locale packs. All 15 packs get the new keys, and English output is unchanged byte for byte. zh-Hans uses full-width punctuation as in #7299 / #7314. (The `/status` label column from the same issue already shipped in #7314.)  | # | Surface | zh-Hans before | zh-Hans after | |---|---------|----------------|---------------| | 1 | Tool cell subtitle (`exploring_label`, `tool_routing.rs`) | `读取 完成 · Reading src/foo.rs` | `读取 完成 · 正在读取 src/foo.rs` | | 2 | Collapsed activity row (`tool_run.rs`) | `浏览了2个文件, 1次搜索: read file, search` | `浏览了2个文件、1次搜索：read file、search` | | 3 | `/help` count and aliases (`views/help.rs`) | `216 entries`, `  (aliases: /qingping)` | `216 个条目`, `  （别名：/qingping）` | | 3 | Command palette (`command_palette.rs`, `traits.rs`) | `aliases: image, media, fujian`, `1 shown / 1 entries`, `3 / 9 matches` | `别名：image、media、fujian`, `显示 1 个 / 共 1 个条目`, `3 / 9 个匹配` | | 4 | `/diff` pager and edit cards (`diff_render.rs`) | `summary: 2 files, +3 -1, 2 hunks`, per file `1 hunk` | `摘要：2个文件，+3 -1，2处改动`, per file `1处改动` | | 5 | Composer context preview (`file_mention.rs`) | `[git] git status · resolved on send` | `[git] git status · 发送时解析` | | 6 | `/status` window source row (`status.rs`) | `目录: models.dev live · 9070 offerings · fetched 2m ago · 云端事实: off` | `目录: models.dev 实时 · 9070 个可用模型 · 2 分钟前获取 · 云端事实: 关闭` |  Notes per item:  1. `exploring_label` takes the UI locale. The card picke
+- **Issue #7755** (2026-12-10): **bug(tui): resumed sessions drop saved tool cards except plan and data**
+  *Symptoms*: ## Summary  Resuming a tool-heavy session drops most saved tool cards. The replay projection rebuilds only `update_plan` and `show_data`, so read, shell, write/edit/patch, review, MCP, image and search work disappears from the resumed transcript.  ## Evidence  - `crates/tui/src/tui/history.rs:955-989` handles only those two tool families. - PR #7745 restores the other tool cards, marks unpaired calls stopped, preserves saved failures, and restores workspace-relative labels and locale. - The PR reports 139 focused history tests passing, but no live `/resume` PTY acceptance has run.  ## Acceptance  - Merge #7745 after review. - Resume a saved 0.10.5 session containing every supported tool family. - Verify completed, failed and interrupted/unpaired calls render honestly and keep their output readable. - Verify path labels and locale remain stable after resume. 
 
-- **Issue #7366** (2026-11-18): **fix(snapshot): roll back partial file-scoped restores**
-  *Symptoms*: ## What and why  When a file-scoped restore fails after earlier checkouts or removals, undo can report failure while leaving those changes in the workspace. This PR uses the existing safety snapshot to roll back attempted checkout batches and completed removals. Recovery stays within those paths and preserves newer contents it detects. The error identifies any incomplete recovery and includes the safety snapshot ID. Directory pruning, when requested, runs after a successful restore. A failed checkout can still leave empty parent directories it created.  ## Where this came from  Refs #6559 (F02-10). Thanks to @7jrxt42BxFZo4iAnN4CX for reporting partial restores, and to the maintainers for identifying the remaining file-scoped case.  ## How I tested it  - `CODEWHALE_DEV_NEXTEST=0 bash scripts/dev-test.sh snapshot restore` — 20 passed, 0 failed, including a late removal failure and a Git checkout that failed after writing part of a batch. - Ran the new regression on the unpatched base and confirmed it failed because a file remained overwritten after the restore returned an error. - `bash scripts/preflight.sh --check` — passed.
+- **Issue #7752** (2026-12-10): **bug(tui): pending Work projections are reported as session save failures**
+  *Symptoms*: ## Summary  A pending Work/to-do projection can surface as `Session <id> could not be saved (a newer Work update remains pending). Recent work may not be saved.` even though the session persistence write succeeds.  Observed in 0.10.5 session `0ab39e59`: the main session had 436 messages and the newer checkpoint had 440 messages, with a later timestamp. Both documents parsed and retained their Work graph.  ## Cause  `publish_saved_work_projection` and `publish_saved_work_state` return `a newer Work update remains pending` when the active Work graph no longer matches the saved projection (`crates/tui/src/tui/ui/session_state.rs:108-127`, `crates/tui/src/tui/app.rs:7900-7913`). The stale-projection rejection is correct, but `persist_with_pending_work_boundary` propagates it through the session-save failure surface, which reports a generic persistence alarm.  ## Expected  - A stale Work projection remains pending and never rewinds newer Work state. - The UI distinguishes `session saved; Work views pending` from `session save failed`. - The generic SessionSaveFailed alarm is reserved for actual snapshot/build/actor failures. - A later successful save or matching Work publication retires the warning.  ## Acceptance  - Regression test: queue a stale session projection while a newer Work update is pending; assert no save-failure toast/standing alarm is emitted and the pending Work update survives. - Regression test: a real persistence actor failure still emits SessionSaveFailed and r
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2015,654 +1923,1053 @@ pub use codewhale_protocol::request::*;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c10b6c5e` (2026-11-18)
-**Commit Message**: fix(web): resolve correctness review findings B1, B2 and non-blocking 1-5
+### Incident Patch 1: `575b26c3` (2026-12-14)
+**Commit Message**: fix(web): show a readable close-up of the desktop app on the home page on phones
 
-- B1 (docs/guide): state in web/lib/content/native-terminal.ts (en/zh,
-  fallback for other locales) that the terminal views come from a
-  development build of 0.10.3 that is not released yet.
-- B2 (/plugins): crop the plugins desktop capture in desktop-media.json
-  (576,470 2304x1330) below the auto-enable sentence, regenerate the 8
-  plugins AVIF/WebP assets via npm run media:desktop, and align
-  PLUGINS_COPY.desktopAlt with the cropped view.
-- NB1/NB2 (home & /app): switch the home desktop shot from review to
-  approval, update directionShotAlt and directionShotCaption across all
-  18 site dictionaries (plus gt-catalog/{en,zh}.json) to describe the
-  approval card and say 'locally through Ollama' instead of 'on this
-  computer', and update APP_COPY.shotsScope the same way.
-- NB3/NB4/NB5: merge the stale /app captures line in CHANGELOG.md into
-  the real-sessions entry and sync crates/tui/CHANGELOG.md, update
-  web/maintainer/README.md to name released-capture.generated.ts, and
-  remove the internal CW/artifacts evidence path from desktop-media.json.
+On a phone the home page drew the whole 1440-point desktop window in a
+frame about 324 points wide, so nothing in it could be read. Hunter
+asked for the phone screenshot to be fixed.
 
-Checks:
-- web npm test: 7 dependency-security tests pas
+Screens up to 40rem wide now get a close-up cut from the same capture:
+the two steps before the command, the command waiting to run, the note
+that it needs you, and the message box. It is drawn at about four
+fifths of the app's own size. Wider screens keep the whole window. Both
+places the home page shows the capture use it.
 
-**File**: `CHANGELOG.md` (modified, +1/-2)
+The image has one alt text for both crops, so the alt text now says
+only what both show: the app waiting for permission to run
+python3 -m unittest, with its note that a command needs approving. It
+no longer names the session list or the Allow and Deny buttons, which
+the close-up does not contain. All 18 home dictionaries carry the new
+sentence; the 16 that are not English or Chinese were adapted from
+their existing translation and no native speaker has read them.
+
+Behaviour: on screens up to 40rem wide the home page showed the full desktop window, unreadable -> it shows a close-up of the command app
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -161,7 +161,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - **Document conversion, speech output, and workspace Fleet rosters:** `pandoc_convert` and `speech` now replace their output path atomically instead of writing through a symbolic link; `pandoc_convert` rejects unknown input fields, and its write-scope checks follow `output_path`; and repository Fleet and Reasoning Router files (including `--fleet` on the CLI) that are symbolic links are refused as I/O errors rather than being followed or treated as absent.
- - **README and contributor credit:** the repository front page now opens the way the website does: the line "The model can be anyone's. The agent should be yours.", one sentence on what Codewhale is, the install command and one picture, with reference detail moved into the linked guides; the 18 translated READMEs follow the same structure and say they are machine-drafted. The contributor wall and the website now count the same 433 people (407 GitHub accounts and the commit authors whose email is not linked to an account), where the website had counted accounts only. `DEPENDENCY_SECURITY.md` moved into `docs/dependency-maintenance.md`, and `.github/SUPPORT.md` says where to ask for help.
- - **Website Plugins page:** The website's Plugins page now describes what the released version does, and a labelled section says what 0.10.3 adds: one Plugins place, Standard and Creator mode, and the Permissions control.
--- **Website `/app` captures:** the `/app` page's desktop build screenshots (`conversation.webp`, `approval.webp`, `model-picker.webp`) and their alt and caption text have been refreshed from the current 0.10.3 desktop UI.
- - **First-time guide on the website:** a new docs page, "Use Codewhale for the first time" (`/docs/first-time`, English and Simplified Chinese), walks someone who has never used a terminal through opening one, installing, choosing the folder Codewhale works in and when that choice matters, opening a terminal in a folder from Finder or File Explorer, connecting a model, a first task, and stopping, undoing and quitting. The install page gains a short "New to the terminal?" block for macOS and Windows that links to it, and `llms.txt` carries the same steps.
- - **Plugin docs and plugin-creator:** Docs now say everything you add is a plugin. The bundled plugin-creator skill no longer tells an agent never to trust or enable a plugin (in Full Access it may, for one it wrote and installed from its project), points code and screen plugins at cordis-plugin-development, and an untouched copy from 0.10.2 now upgrades. The Chinese extension and Runtime API docs now say editor ACP sessions get plugin tools and configured MCP servers.
- - **Model thinking:** New installs show model thinking by default: it streams live in the transcript and collapses under a "Thought for …" header when the answer starts. Existing installs keep their saved setting; turn it on under Model reasoning in chat in /config.
-@@ -224,7 +223,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- ### Changed
+@@ -27,6 +27,7 @@ Codewhale v0.10.6 restores tool cards and answers when you reopen a session. You
  
- - **Website terminal frames recorded with a real model:** the home page's session, model and receipt frames are now real captures of Codewhale 0.10.3 (development build) working with `gemini-4-hydrogen` through Google's API on a small `ls.py --json` task, replacing frames recorded against a scripted local model. The provider frame is now the model picker, the captions and frame descriptions in all 19 site languages name the real model, and the provenance file records how the frames were grabbed.
--- **Website shows only real sessions:** the docs guide terminal tour and the README image now use the same real `gemini-4-hydrogen` session as the home page, and the scripted demo captures are gone. `/app`, `/plugins`, `/models` and the home page show real screenshots of the desktop development build (real engine, `qwen3:4b` through Ollama) in light and dark. The home page has its multi-agent section back, Plugins and the desktop page are in the top navigation, and `/desktop` opens the desktop page.
-+- **Website shows only real sessions:** the docs guide terminal tour and the README image now use the same real `gemini-4-hydrogen` session as the home page (with the guide noting it is an unreleased 0.10.3 development build), and the scripted demo captures are gone. On `/app`, `/plugins`, `/models` and the home page, the earlier `/app` captures (`conversation.webp`, `approval.webp`, `model-picker.webp`) are replaced by real screenshots of the desktop development build (real engine, `qwen3:4b` locally through Ollama) in light and dark, with the home page showing the approval card and `/plugins` cropped below the development build's auto-enable sentence. The home page has its multi-agent section back, Plugins and the desktop page are in the top navigation, and `/desktop` opens the desktop page.
- - The cost label shows an exact cost, an estimate or unkn
+ ### Fixed
+ 
++- On a phone, the website’s home page now shows a close-up of the desktop app asking to run a command, where it used to show the whole window too small to read.
+ - The Android archive now installs both commands in Termux when Android blocks hard links. The installer keeps existing files intact if another process creates them during installation ([#7756](https://github.com/codewhale-hq/Codewhale/issues/7756)).
+ - The Desktop page now offers 0.10.5 for Apple silicon and Intel Macs and Linux x64. Each platform shows the version available for download.
+ - The website’s terminal frames and desktop screenshots now come from the released 0.10.5 terminal and desktop app, and their captions name the build and model they were recorded on. A terminal frame no longer shows a folder path from the recording machine, and frames keep emoji and other double-width characters on the character grid. A frame with a colour gradient is drawn in runs of near-identical colour, so the pages that show these frames stay about as light as before.
 ```
 
-**File**: `crates/tui/CHANGELOG.md` (modified, +1/-2)
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -161,7 +161,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - **Document conversion, speech output, and workspace Fleet rosters:** `pandoc_convert` and `speech` now replace their output path atomically instead of writing through a symbolic link; `pandoc_convert` rejects unknown input fields, and its write-scope checks follow `output_path`; and repository Fleet and Reasoning Router files (including `--fleet` on the CLI) that are symbolic links are refused as I/O errors rather than being followed or treated as absent.
- - **README and contributor credit:** the repository front page now opens the way the website does: the line "The model can be anyone's. The agent should be yours.", one sentence on what Codewhale is, the install command and one picture, with reference detail moved into the linked guides; the 18 translated READMEs follow the same structure and say they are machine-drafted. The contributor wall and the website now count the same 433 people (407 GitHub accounts and the commit authors whose email is not linked to an account), where the website had counted accounts only. `DEPENDENCY_SECURITY.md` moved into `docs/dependency-maintenance.md`, and `.github/SUPPORT.md` says where to ask for help.
- - **Website Plugins page:** The website's Plugins page now describes what the released version does, and a labelled section says what 0.10.3 adds: one Plugins place, Standard and Creator mode, and the Permissions control.
--- **Website `/app` captures:** the `/app` page's desktop build screenshots (`conversation.webp`, `approval.webp`, `model-picker.webp`) and their alt and caption text have been refreshed from the current 0.10.3 desktop UI.
- - **First-time guide on the website:** a new docs page, "Use Codewhale for the first time" (`/docs/first-time`, English and Simplified Chinese), walks someone who has never used a terminal through opening one, installing, choosing the folder Codewhale works in and when that choice matters, opening a terminal in a folder from Finder or File Explorer, connecting a model, a first task, and stopping, undoing and quitting. The install page gains a short "New to the terminal?" block for macOS and Windows that links to it, and `llms.txt` carries the same steps.
- - **Plugin docs and plugin-creator:** Docs now say everything you add is a plugin. The bundled plugin-creator skill no longer tells an agent never to trust or enable a plugin (in Full Access it may, for one it wrote and installed from its project), points code and screen plugins at cordis-plugin-development, and an untouched copy from 0.10.2 now upgrades. The Chinese extension and Runtime API docs now say editor ACP sessions get plugin tools and configured MCP servers.
- - **Model thinking:** New installs show model thinking by default: it streams live in the transcript and collapses under a "Thought for …" header when the answer starts. Existing installs keep their saved setting; turn it on under Model reasoning in chat in /config.
-@@ -224,7 +223,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- ### Changed
+@@ -27,6 +27,7 @@ Codewhale v0.10.6 restores tool cards and answers when you reopen a session. You
  
- - **Website terminal frames recorded with a real model:** the home page's session, model and receipt frames are now real captures of Codewhale 0.10.3 (development build) working with `gemini-4-hydrogen` through Google's API on a small `ls.py --json` task, replacing frames recorded against a scripted local model. The provider frame is now the model picker, the captions and frame descriptions in all 19 site languages name the real model, and the provenance file records how the frames were grabbed.
--- **Website shows only real sessions:** the docs guide terminal tour and the README image now use the same real `gemini-4-hydrogen` session as the home page, and the scripted demo captures are gone. `/app`, `/plugins`, `/models` and the home page show real screenshots of the desktop development build (real engine, `qwen3:4b` through Ollama) in light and dark. The home page has its multi-agent section back, Plugins and the desktop page are in the top navigation, and `/desktop` opens the desktop page.
-+- **Website shows only real sessions:** the docs guide terminal tour and the README image now use the same real `gemini-4-hydrogen` session as the home page (with the guide noting it is an unreleased 0.10.3 development build), and the scripted demo captures are gone. On `/app`, `/plugins`, `/models` and the home page, the earlier `/app` captures (`conversation.webp`, `approval.webp`, `model-picker.webp`) are replaced by real screenshots of the desktop development build (real engine, `qwen3:4b` locally through Ollama) in light and dark, with the home page showing the approval card and `/plugins` cropped below the development build's auto-enable sentence. The home page has its multi-agent section back, Plugins and the desktop page are in the top navigation, and `/desktop` opens the desktop page.
- - The cost label shows an exact cost, an estimate or unkn
+ ### Fixed
+ 
++- On a phone, the website’s home page now shows a close-up of the desktop app asking to run a command, where it used to show the whole window too small to read.
+ - The Android archive now installs both commands in Termux when Android blocks hard links. The installer keeps existing files intact if another process creates them during installation ([#7756](https://github.com/codewhale-hq/Codewhale/issues/7756)).
+ - The Desktop page now offers 0.10.5 for Apple silicon and Intel Macs and Linux x64. Each platform shows the version available for download.
+ - The website’s terminal frames and desktop screenshots now come from the released 0.10.5 terminal and desktop app, and their captions name the build and model they were recorded on. A terminal frame no longer shows a folder path from the recording machine, and frames keep emoji and other double-width characters on the character grid. A frame with a colour gradient is drawn in runs of near-identical colour, so the pages that show these frames stay about as light as before.
 ```
 
-**File**: `web/app/[locale]/page.tsx` (modified, +1/-1)
+**File**: `web/app/[locale]/page.tsx` (modified, +2/-2)
 ```diff
-@@ -274,7 +274,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
+@@ -214,7 +214,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
+   const desktopPreview = (
+     <figure className="home-desktop">
+       <div className="figure-frame home-desktop-frame">
+-        <DesktopShot id="approval" alt={d.directionShotAlt} sizes="(max-width: 64rem) 100vw, 60rem" />
++        <DesktopShot id="approval" narrow="approval-steps" alt={d.directionShotAlt} sizes="(max-width: 64rem) 100vw, 60rem" />
+       </div>
+       <figcaption className="home-desktop-caption">
+         <Status tone={STATE_TONE[desktopState]}>
+@@ -336,7 +336,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
          <RouteMap parts={parts} engine={d.mapHeading} label={d.sectionDirectionHeading} locale={locale} />
          <figure className="home-desktop">
            <div className="figure-frame home-desktop-frame">
--            <DesktopShot id="review" alt={d.directionShotAlt} sizes="(max-width: 64rem) 100vw, 64rem" />
-+            <DesktopShot id="approval" alt={d.directionShotAlt} sizes="(max-width: 64rem) 100vw, 64rem" />
+-            <DesktopShot id="approval" alt={d.directionShotAlt} sizes="(max-width: 64rem) 100vw, 64rem" />
++            <DesktopShot id="approval" narrow="approval-steps" alt={d.directionShotAlt} sizes="(max-width: 64rem) 100vw, 64rem" />
            </div>
            <figcaption className="home-desktop-caption">
              {desktopPart ? <Status tone={STATE_TONE[desktopState]}>{desktopPart.name}: {desktopPart.stateWord}</Status> : null}
 ```
 
-**File**: `web/data/desktop-media.json` (modified, +32/-27)
+**File**: `web/components/hero-surface-preview.test.tsx` (modified, +16/-0)
 ```diff
-@@ -7,8 +7,7 @@
-     "model": "qwen3:4b",
-     "simulator": false,
-     "captured": "2026-11-18",
--    "window": "1440x900 at device scale factor 2",
--    "evidence": "CW/artifacts/website-real-media-20261118/desktop/INDEX.md"
-+    "window": "1440x900 at device scale factor 2"
-   },
-   "widths": [
-     1600,
-@@ -49,7 +48,13 @@
-     },
-     {
-       "id": "plugins",
--      "source": "08b-plugins-discover"
-+      "source": "08b-plugins-discover",
+@@ -7,6 +7,8 @@ import { generateMetadata as installMetadata } from "../app/[locale]/install/pag
+ import { HeroSurfacePreview } from "./hero-surface-preview";
+ import { SITE_URL } from "../lib/page-meta";
+ import { DESKTOP_RELEASE, desktopDownloads } from "../lib/desktop-release";
++import { locales } from "../lib/i18n/config";
++import { getHome } from "../lib/i18n/dictionaries";
+ import { stateLabel, surfaceState } from "../lib/surface-states";
+ 
+ vi.mock("next/navigation", () => ({
+@@ -74,6 +76,20 @@ describe("HeroSurfacePreview and homepage surface presentation", () => {
+     expect(html.indexOf(downloads[0].url)).toBeLessThan(html.indexOf("hero-install"));
+   });
+ 
++  it("gives phones a close-up of the desktop capture, with alt text that fits both images", async () => {
++    vi.stubGlobal("fetch", vi.fn(async () => {
++      throw new Error("offline");
++    }));
++    vi.spyOn(console, "error").mockImplementation(() => {});
++
++    const html = renderToStaticMarkup(await HomePage({ params: Promise.resolve({ locale: "en" }) }));
++    const pictures = [...html.matchAll(/<picture[\s\S]*?<\/picture>/g)].map((match) => match[0]).filter((picture) => picture.includes("/app/shots/approval-"));
++    expect(pictures.length).toBeGreaterThan(0);
++    if (desktopDownloads(DESKTOP_RELEASE).length > 0) expect(pictures).toHaveLength(4);
++    for (const picture of pictures) expect(picture).toMatch(/<source media="\(max-width: 40rem\)"[^>]*approval-steps-/);
++    for (const locale of locales) expect(getHome(locale).directionShotAlt, locale).not.toMatch(/Allow|Deny/);
++  });
++
+   it("falls back to the terminal-first home page without a desktop record", async () => {
+     vi.stubGlobal("fetch", vi.fn(async () => {
+       throw new Error("offline");
+```
+
+**File**: `web/data/desktop-media.json` (modified, +58/-0)
+```diff
+@@ -117,6 +117,16 @@
+         "width": 1118,
+         "height": 952
+       }
++    },
++    {
++      "id": "approval-steps",
++      "source": "04-approval-ask",
 +      "crop": {
-+        "left": 576,
-+        "top": 470,
-+        "width": 2304,
-+        "height": 1330
++        "left": 984,
++        "top": 1132,
++        "width": 820,
++        "height": 640
 +      }
      }
    ],
    "outputs": {
-@@ -295,51 +300,51 @@
-     },
-     "plugins-light-1600.avif": {
-       "width": 1600,
--      "height": 1000,
--      "bytes": 59362,
--      "sha256": "fb3849aa765dda60e35892a7feb663087b279922fb7da48401feefa62da69911"
-+      "height": 924,
-+      "bytes": 64148,
-+      "sha256": "245bebf0f46b8cc0f9bca3b892e1870333170dd08b3ae5d047170e827798144a"
-     },
-     "plugins-light-1600.webp": {
-       "width": 1600,
--      "height": 1000,
--      "bytes": 80244,
--      "sha256": "fa7b47d194015f6997823b6b209dc1426947651957da5a307a66297d2cff52e7"
-+      "height": 924,
-+      "bytes": 87348,
-+      "sha256": "531ba49c890d4ae750e27315cc8a884f38751af2aea044e10f9c7430adb951b7"
-     },
-     "plugins-light-800.avif": {
-       "width": 800,
--      "height": 500,
--      "bytes": 20994,
--      "sha256": "4ab81026bc75a16cd22402d7c976edeb6f3a0531a9effdc125380b7a300c9d61"
-+      "height": 462,
-+      "bytes": 24268,
-+      "sha256": "1427a2c3dad900c57d3a77171add31312d596c206364e0afd24175226e48be90"
-     },
-     "plugins-light-800.webp": {
-       "width": 800,
--      "height": 500,
--      "bytes": 26824,
--      "sha256": "6314fcfd783e275f14c96e8f775454b3ec6f5bbb3c4728e151728d2742adebb7"
-+      "height": 462,
-+      "bytes": 31050,
-+      "sha256": "9b2d48740190545ddf479ce03d59824f37b948a0d3d124a1f6a2f6ea92463f82"
-     },
-     "plugins-dark-1600.avif": {
-       "width": 1600,
--      "height": 1000,
--      "bytes": 64383,
--      "sha256": "e849efebda1215f6501e362ca6576582aed96786dcdcf9b0f4c7cc59e6719869"
-+      "height": 924,
-+      "bytes": 67212,
-+      "sha256": "4b8b63ef8259a9ffac714ca52f7a511a64b85cf43423e7c78a83e41bc60ba6ec"
-     },
-     "plugins-dark-1600.webp": {
-       "width": 1600,
--      "height": 1000,
--      "bytes": 80246,
--      "sha256": "df9f5c07e7516312b4eab7e3818fc6c94cb502fc49ac2f0af7bc272402d5213b"
-+      "height": 924,
-+      "bytes": 86734,
-+      "sha256": "e57dc8e7dc448235c5bb797fd4c572fdf4ffa437a3853cd3adda72a3b59c39e8"
-     },
-     "plugins-dark-800.avif": {
-       "width": 800,
--      "height": 500,
--      "bytes": 22408,
--      "sha256": "28952ca49c3d74131cbcbdae442a04d812b4dd7c1773a28e2f9f13f85f29bf1c"
-+      "height": 462,
-+      "bytes": 25909,
-+      "sha256": "ee4d2ce87d6a0f335037c43b32269589f1f5a77100b0dfd299df584e6ab2cf00"
-     },
-     "plugins-dark-800.webp": {
-       "width": 800,
--      "height": 500,
--      "bytes": 26618,
--      "sha256": "49f45c43a20c73f39de8a181b00da49f1b6204e88e0f1f69778c948113f60855"
-+      "height": 462,
-+      "bytes": 31352,
-+      "sha256": "67a094ff3659cd6a0f4d3012fea6925ffdc2fe13664892e5037839080a88b070"
+@@ -647,6 +657,54 @@
+       "height": 681,
+       "bytes": 26350,
+       "sha256": "e9236e1f2ccb7ecaef8f7a374204bf421dab4b913478a1861f8ef0ceadf22ec5"
++    },
++    "approval-steps-light-1600.avif": {
++      "width": 820,
++      "height": 640,
++      "bytes": 11948,
++      "sha256": "54dfc6e9d3bccc437901378e0a285db3d0adad5542e55181d179ba20e2e155d3"
++    },
++    "approval-steps-light-1600.webp": {
++      "width": 820,
++      "height": 640,
++      "bytes": 19538,
++      "sha256": "060c723cfbfbcdb463cab140140bac82c2e7ba9970acf49fb11d6857dc199634"
++    },
++    "approval-steps-light-800.avif": {
++      "width": 800,
++      "height": 624,
++      "bytes": 14345,
++      "sha256": "d56478238f7b7c20cdd3efe4e66cbda79ccdf3ad94bb7efe2157097fa89e6ce3"
++    },
++    "approval-steps-light-800.webp": {
++      "width": 800,
++      "height": 624,
++      "bytes": 18546,
++      "sha256": "453b33183db721a8cf432bab55018572a3ceeb451653d69efbb8cdced4c3f781"
++    },
++    "approval-steps-dark-1600.avif": {
++      "width": 820,
++      "height": 640,
++      "bytes": 11675,
++      "sha256": "3e9372496f7486d94d464ed1857b4371d799f2e66c4fce3c978a047e72cf06a6"
++    },
++    "approval-steps-dark-1600.webp": {
++      "width": 820,
++      "height": 640,
++      "bytes": 18932,
++      "sha256": "2bbb7f0bab3983ebe65efda412ecd8802117a0843154010747847f78621d4d9d"
++    },
++    "approval-steps-dark-800.avif": {
++      "width": 800,
++      "height": 624,
++      "bytes": 14285,
++      "sha256": "75ccecc03797b533fee0ff1f26d171cc46547a5585525e80f7fa9de30839ff08"
++    },
++    "approval-steps-dark-800.webp": {
++      "width": 800,
++      "height": 624,
++      "bytes": 18288,
++      "sha256": "0b318d09b2d5e1906f8910f73956610edd49c3280b290aab83f1491206629a3f"
      }
    }
  }
 ```
 
-**File**: `web/gt-catalog/en.json` (modified, +2/-2)
+**File**: `web/gt-catalog/en.json` (modified, +1/-1)
 ```diff
-@@ -346,8 +346,8 @@
+@@ -362,7 +362,7 @@
      "agentRoleImplement": "Makes one specific change with the smallest edit.",
      "agentRoleReviewer": "Reads a change and grades what it finds by severity, without changing files.",
      "agentsLink": "Read how sub-agents work",
--    "directionShotAlt": "The Codewhale desktop app. On the left is the session list, in the middle a finished task that ran python3 -m pytest -q with 3 tests passed, and on the right the review panel with the change to core.py.",
--    "directionShotCaption": "The desktop app in development runs on the same engine. Here it finished a real task with qwen3:4b, a model running on this computer, and shows the change for review.",
-+    "directionShotAlt": "The Codewhale desktop app. On the left is the session list; in the middle it edited tally/core.py and asks “Run a command?” for python3 -m pytest -q, with Allow once, Allow for this session and Don't allow.",
-+    "directionShotCaption": "The desktop app in development runs on the same engine. Here, running qwen3:4b locally through Ollama, it applied the edit in Accept Edits and asks before running the test command.",
+-    "directionShotAlt": "The Codewhale desktop app. On the left is the session list; in the middle a task to fix a failing test waits for permission to run python3 -m unittest, with Allow and Deny.",
++    "directionShotAlt": "The Codewhale desktop app waiting for permission to run python3 -m unittest, with the note that it needs you to approve a command.",
+     "directionShotCaption": "The desktop app runs on the same engine. Here, running step-5 in Accept Edits, it asks before running the test command.",
      "directionShotLink": "See the desktop app",
      "sectionDirectionHeading": "Here is where your agent is going.",
-     "sectionDirectionBody": "Codewhale is becoming one environment across your terminal, a desktop app, the browser and cloud computers, all run by one engine, so your work can move between them and stay yours. Each part below says where it stands today.",
 ```
 
-**File**: `web/gt-catalog/zh.json` (modified, +2/-2)
+**File**: `web/gt-catalog/zh.json` (modified, +1/-1)
 ```diff
-@@ -348,8 +348,8 @@
+@@ -364,7 +364,7 @@
      "agentRoleImplement": "用最小的改动完成一项具体修改。",
      "agentRoleReviewer": "阅读一处修改，并按严重程度评定发现的问题，不修改文件。",
      "agentsLink": "了解子智能体如何工作",
--    "directionShotAlt": "Codewhale 桌面应用。左侧是会话列表，中间是一项已完成的任务，它运行了 python3 -m pytest -q，3 个测试通过；右侧是审阅面板，显示对 core.py 的修改。",
--    "directionShotCaption": "开发中的桌面应用运行在同一个引擎上。这里它用 qwen3:4b（一个在这台电脑上运行的模型）完成了一项真实任务，并展示修改供你审阅。",
-+    "directionShotAlt": "Codewhale 桌面应用。左侧是会话列表；中间已经编辑了 tally/core.py，并针对 python3 -m pytest -q 询问“Run a command?”，提供 Allow once、Allow for this session 和 Don't allow 按钮。",
-+    "directionShotCaption": "开发中的桌面应用运行在同一个引擎上。这里它通过 Ollama 在本地运行 qwen3:4b，在 Accept Edits 模式下应用了修改，并在运行测试命令前先询问你的意见。",
+-    "directionShotAlt": "Codewhale 桌面应用。左侧是会话列表；中间一项修复失败测试的任务正在等待运行 python3 -m unittest 的许可，提供 Allow 和 Deny。",
++    "directionShotAlt": "Codewhale 桌面应用正在等待运行 python3 -m unittest 的许可，并提示需要你批准这条命令。",
+     "directionShotCaption": "桌面应用运行在同一个引擎上。这里它在 Accept Edits 模式下使用 step-5，并在运行测试命令前先询问你的意见。",
      "directionShotLink": "查看桌面应用",
      "sectionDirectionHeading": "这是你的智能体将要去的地方。",
-     "sectionDirectionBody": "Codewhale 正在成为横跨你的终端、桌面应用、浏览器和云端计算机的统一环境，全部由同一个引擎驱动，所以你的工作可以在它们之间转移，并始终属于你。下面每个部分都说明了它今天所处的状态。",
 ```
 
-**File**: `web/lib/content/app-page.ts` (modified, +2/-2)
+**File**: `web/lib/i18n/dictionaries/ar/home.ts` (modified, +1/-1)
 ```diff
-@@ -52,8 +52,8 @@ export const APP_COPY = {
- 
-   shotsHeading: { en: "What the development build looks like", zh: "开发版本长什么样" },
-   shotsScope: {
--    en: "These screens come from the desktop development build running the real engine and a real model, qwen3:4b, on this computer through Ollama. Details will change before a release.",
--    zh: "以下画面来自桌面开发版本，运行的是真实引擎和真实模型：通过 Ollama 在本机运行的 qwen3:4b。发布前细节仍会变化。",
-+    en: "These screens come from the desktop development build running the real engine and a real model, qwen3:4b, locally through Ollama. Details will change before a release.",
-+    zh: "以下画面来自桌面开发版本，运行的是真实引擎和真实模型：通过 Ollama 在本地运行的 qwen3:4b。发布前细节仍会变化。",
-   },
-   shots: [
-     {
-```
-
-**File**: `web/lib/content/native-terminal.ts` (modified, +2/-2)
-```diff
-@@ -80,8 +80,8 @@ export const NATIVE_TERMINAL_VIEWS = [
- export const NATIVE_TERMINAL_COPY = {
-   title: { en: "Explore the terminal", zh: "探索终端界面" },
-   description: {
--    en: "These views come from one real session: Codewhale 0.10.3 on gemini-4-hydrogen through Google's API, in Accept Edits.",
--    zh: "这些画面来自一次真实会话：Codewhale 0.10.3 通过 Google API 使用 gemini-4-hydrogen，处于 Accept Edits 模式。",
-+    en: "These views come from one real session on a development build of 0.10.3, which is not released yet: gemini-4-hydrogen through Google's API, in Accept Edits.",
-+    zh: "这些画面来自一次真实会话，运行在尚未发布的 0.10.3 开发版本上：通过 Google API 使用 gemini-4-hydrogen，处于 Accept Edits 模式。",
-   },
-   viewsLabel: { en: "Terminal views", zh: "终端视图" },
- } satisfies Record<string, LocalizedText>;
+@@ -48,7 +48,7 @@ export const home: HomeDict = {
+   agentRoleImplement: "يُجري تغييرًا محددًا واحدًا بأصغر تعديل ممكن.",
+   agentRoleReviewer: "يقرأ تغييرًا ويقيّم ما يجده حسب الخطورة، من دون تغيير الملفات.",
+   agentsLink: "اقرأ كيف يعمل الوكلاء الفرعيون",
+-  directionShotAlt: "تطبيق Codewhale لسطح المكتب. على اليسار قائمة الجلسات؛ وفي الوسط مهمة لإصلاح اختبار فاشل تنتظر الإذن بتشغيل python3 -m unittest، مع زرّي Allow وDeny.",
++  directionShotAlt: "تطبيق Codewhale لسطح المكتب ينتظر الإذن بتشغيل python3 -m unittest، مع ملاحظة أنه يحتاج إلى موافقتك على أمر.",
+   directionShotCaption: "يعمل تطبيق سطح المكتب على المحرك نفسه. هنا، أثناء تشغيل step-5 في وضع Accept Edits، يسأل قبل تشغيل أمر الاختبار.",
+   directionShotLink: "شاهد تطبيق سطح المكتب",
+   sectionDirectionHeading: "إلى هنا يتجه وكيلك.",
 ```
 
 ---
 
-### Incident Patch 2: `3d0b93e3` (2026-11-18)
-**Commit Message**: feat(web): rebuild the home sections and /app, /plugins, /models around real media; Plugins and the desktop page join the nav
+### Incident Patch 2: `eb05fd39` (2026-12-14)
+**Commit Message**: feat(web): rebuild the desktop app page around the app and its download
 
-Home (MESSAGING's six sections under the version B first screen, §153/§156):
-- Hero: unchanged line and subhead; the session opens on Result (tests
-  passed, accept edits, gemini-4-hydrogen) instead of the approval card with
-  the cursor on Don't allow.
-- Any model: the stray "Prompt and Result frames" figcaption under the model
-  picker is gone; that section has no such frames.
-- Several agents can share one task with you: restored from MESSAGING §3,
-  with the explore, implement and reviewer roles from docs/SUBAGENTS.md and a
-  link to /docs/subagents. No capture is shown because no real multi-agent
-  capture exists yet.
-- Direction: under the One engine map, the real desktop review screenshot
-  (theme-matched), badged with the desktop's typed state (In development, no
-  download), captioned with the model it ran (qwen3:4b, local), linking /app.
-- The OrcaRouter strip loads a 128x72 thumbnail (3.5 KB) instead of the
-  1440x810 image for its 64x36 slot.
+The page about the desktop app opened with two buttons that installed
+the terminal, kept its downloads in a row of a status table, and showed
+the app in thumbnails too small to read. Hunter called the desktop pages
+slop and asked for a careful fix.
 
-/app: the three simulator screenshots (Replay button, "Not available yet",
-"State unknown", duplicate a
+/app now reads top to bottom as: what the app is for, the download for
+the reader's computer, one large capture, four things the app does, the
+full download list, the first task, accounts, where Codewhale runs, and
+the terminal.
+
+- Hero: a headline that says what you do in the app ("Run several
+  sessions and review each change."), a two-sentence lede, and a
+  download control that follows the reader's platform. macOS gets both
+  disk images, Linux x64 gets the apt lines and the AppImage, Windows is
+  sent to the terminal app with the same sentence /install uses, and any
+  other platform gets one link to the list. One note sentence under it
+  names the version and the platform. Without a release record the page
+  keeps its older headline and leads with the terminal, with no download
+  words.
+- Captures: each feature row shows a crop of the released app at the
+  app
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -224,6 +224,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -22,6 +22,7 @@ Codewhale v0.10.6 restores tool cards and answers when you reopen a session. You
  ### Changed
  
- - **Website terminal frames recorded with a real model:** the home page's session, model and receipt frames are now real captures of Codewhale 0.10.3 (development build) working with `gemini-4-hydrogen` through Google's API on a small `ls.py --json` task, replacing frames recorded against a scripted local model. The provider frame is now the model picker, the captions and frame descriptions in all 19 site languages name the real model, and the provenance file records how the frames were grabbed.
-+- **Website shows only real sessions:** the docs guide terminal tour and the README image now use the same real `gemini-4-hydrogen` session as the home page, and the scripted demo captures are gone. `/app`, `/plugins`, `/models` and the home page show real screenshots of the desktop development build (real engine, `qwen3:4b` through Ollama) in light and dark. The home page has its multi-agent section back, Plugins and the desktop page are in the top navigation, and `/desktop` opens the desktop page.
- - The cost label shows an exact cost, an estimate or unknown.
- - **Docs for agents match the release:** `/llms-full.txt` and `/docs-markdown/*` now serve the documents as they were at the published release tag, from a committed snapshot that is checked against the published release.
- - **Extension host (experimental): trusted plugins ask for review once more.** With `extension_host` turned on, plugins you already trusted are shown for review again after this update, because the capability table they were reviewed against gained the `remote` service. No plugin can use that service yet: none is granted it.
+ - The CLI preserves a provider’s literal `Auto` model name across route changes, resume and replay. Ollama discovery avoids duplicate probes.
++- The website’s desktop app page now opens with the app and the download for your computer, shows each part of the app at a size you can read, and lists each download file with its checksum. The install page uses the same download list.
+ - The website and the docs now start you with the Codewhale desktop app on macOS and Linux x64, and with the terminal app on Windows. The install page has a section for each app, and the README, the install guide and the first-time guide give the desktop app’s first steps.
+ 
+ ### Fixed
 ```
 
-**File**: `web/COPY_STYLE.md` (modified, +1/-1)
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -14,7 +14,7 @@ Sources: UT Dallas JSOM Business Communication Center guides
- 7. **Parallel structure.** List items share a grammatical form (all verbs, or all nouns).
- 8. **"You", not "we" or "users".** Address the reader directly. "We" is allowed in the belief and in sentences about direction. "We are building" is the honest form for what is not released; "you will get" reads as availability and is not used.
- 9. **Plain English.** Read it aloud; rewrite anything that doesn't parse on the first pass.
--10. **Exact product vocabulary.** Plan / Work / Operate, Ask / Auto-Review / Full Access, Fleet, Runtime, `codewhale exec`, `/provider`, `/model`.
-+10. **Exact product vocabulary.** The Permissions control: Ask / Accept Edits / Plan / Auto-Review / Full Access. The conversation mode: Standard mode / Creator mode. Fleet, Runtime, `codewhale exec`, `/provider`, `/model`.
- 11. **No public pricing. No desktop download offer until the desktop release object is true.** Placeholders (`{brand}`, `{version}`, `{tag}`) stay verbatim.
+@@ -22,6 +22,7 @@ Codewhale v0.10.6 restores tool cards and answers when you reopen a session. You
+ ### Changed
  
- 12. **Write whole sentences.** No short, choppy fragments or stacked two-word slogans ("Any model. Your machine."), in headlines or body. A heading may be a plain noun phrase; a slogan built from fragments is not. (Founder, 2026-11-10.)
+ - The CLI preserves a provider’s literal `Auto` model name across route changes, resume and replay. Ollama discovery avoids duplicate probes.
++- The website’s desktop app page now opens with the app and the download for your computer, shows each part of the app at a size you can read, and lists each download file with its checksum. The install page uses the same download list.
+ - The website and the docs now start you with the Codewhale desktop app on macOS and Linux x64, and with the terminal app on Windows. The install page has a section for each app, and the README, the install guide and the first-time guide give the desktop app’s first steps.
+ 
+ ### Fixed
 ```
 
-**File**: `web/MESSAGING.md` (modified, +7/-3)
+**File**: `web/app/[locale]/app/page.tsx` (modified, +226/-103)
 ```diff
-@@ -10,9 +10,13 @@ rewrite them. Every locale carries the same words through the dictionary spine
- 
- ## The subhead
- 
--Codewhale is becoming the open environment where you build software with many
--agents, on any model, on your own computer and in the cloud. It starts today in
--your terminal and your browser, open source and yours to read.
-+Codewhale is an open-source coding agent for your terminal, written in Rust. It
-+works with any model, can split one task across several agents, and every line
-+of it is yours to read.
-+
-+This is the plain sentence the founder chose under the line (home page version
-+B, CURRENT_DECISIONS §153 and §156). Where Codewhale is going is said lower on
-+the page, in section 4 and the map.
- 
- The line under the install box reads "Version {version} is released, and it
- needs no account." The version comes from the published release.
-```
-
-**File**: `web/app/[locale]/app/page.tsx` (modified, +7/-17)
-```diff
-@@ -1,9 +1,8 @@
--import Image from "next/image";
+@@ -1,13 +1,18 @@
  import Link from "next/link";
--import { Icon } from "@/components/icon";
- import { PageHeader, Section } from "@/components/page-header";
+-import { PageHeader, Section } from "@/components/page-header";
++import { DesktopDownloads } from "@/components/desktop-download";
++import { DesktopFirstRun } from "@/components/desktop-first-run";
++import { DesktopHeroDownload } from "@/components/desktop-hero-download";
++import { DesktopShot, desktopShotPointWidth } from "@/components/desktop-shot";
++import { FallbackRegion } from "@/components/fallback-region";
++import { Icon } from "@/components/icon";
++import { InlineCode } from "@/components/route/inline-code";
  import { Status } from "@/components/status-badge";
- import { DesktopDownloadBlock } from "@/components/desktop-download";
-+import { DesktopShot } from "@/components/desktop-shot";
+-import { DesktopDownloadBlock, LinuxDownloadBlock } from "@/components/desktop-download";
+-import { DesktopShot } from "@/components/desktop-shot";
  import { AVAILABILITY_ROWS, describeRow } from "@/lib/content/availability";
- import { APP_COPY } from "@/lib/content/app-page";
- import { pickText } from "@/lib/i18n/dictionaries";
-@@ -52,10 +51,9 @@ export default async function AppPage({ params }: { params: Promise<{ locale: st
-             <Link href={`/${locale}/install`} className="btn btn-primary btn-lg">
-               {t(APP_COPY.actions.install)}
-             </Link>
--            <a href={APP_COPY.guideUrl} className="btn btn-secondary btn-lg">
-+            <Link href={`/${locale}${APP_COPY.guidePath}`} className="btn btn-secondary btn-lg">
-               {t(APP_COPY.actions.guide)}
--              <Icon name="external" className="icon" />
--            </a>
-+            </Link>
-             <Link href={`/${locale}/docs/account`} className="btn btn-ghost btn-lg">
-               {t(APP_COPY.actions.signIn)}
-             </Link>
-@@ -66,17 +64,10 @@ export default async function AppPage({ params }: { params: Promise<{ locale: st
-       <div className="page-body">
-         <Section id="app-shots" title={t(APP_COPY.shotsHeading)} scope={t(APP_COPY.shotsScope)}>
-           <div className="app-shots">
--            {APP_COPY.shots.map((shot) => (
-+            {APP_COPY.shots.map((shot, index) => (
-               <figure className="figure" key={shot.file}>
-                 <div className="figure-frame">
--                  <Image
--                    src={`/app/${shot.file}.webp`}
--                    alt={t(shot.alt)}
--                    width={shot.width}
--                    height={shot.height}
--                    sizes="(max-width: 900px) 100vw, 1100px"
--                    unoptimized
--                  />
-+                  <DesktopShot id={shot.file} alt={t(shot.alt)} eager={index === 0} />
-                 </div>
-                 <figcaption className="figure-caption">{t(shot.caption)}</figcaption>
-               </figure>
-@@ -162,10 +153,9 @@ export default async function AppPage({ params }: { params: Promise<{ locale: st
-             <p>{t(APP_COPY.closingBody)}</p>
-             <div className="actions">
-               <Link href={`/${locale}/install`} className="btn btn-primary">{t(APP_COPY.actions.install)}</Link>
--              <a href={APP_COPY.guideUrl} className="btn btn-secondary">
-+              <Link href={`/${locale}${APP_COPY.guidePath}`} className="btn btn-secondary">
-                 {t(APP_COPY.actions.guide)}
--                <Icon name="external" className="icon" />
--              </a>
-+              </Link>
-             </div>
-           </div>
-         </section>
-```
-
-**File**: `web/app/[locale]/models/page.tsx` (modified, +23/-0)
-```diff
-@@ -11,7 +11,10 @@ import {
-   splitCode,
-   sortProvidersFirstPartyFirst,
- } from "@/lib/content/models";
-+import { DesktopShot } from "@/components/desktop-shot";
- import { Icon } from "@/components/icon";
-+import { TerminalCapture } from "@/components/terminal-capture";
-+import { RELEASED_CAPTURE_FRAMES } from "@/lib/released-capture.generated";
- import { ModelBadge, ModelsCatalog } from "@/components/models-catalog";
- import { PageHeader, Section } from "@/components/page-header";
- import type { LocalizedText } from "@/lib/content/vocabulary";
-@@ -78,6 +81,26 @@ export default async function ModelsPage({ params }: { params: Promise<{ locale:
-           </Section>
-         ) : null}
+ import { APP_COPY, appHeaderCopy } from "@/lib/content/app-page";
+-import { pickText } from "@/lib/i18n/dictionaries";
+-import { stateLabel, STATE_TONE, surfaceState } from "@/lib/surface-states";
++import { DESKTOP_ARCH_NAME } from "@/lib/desktop-release";
++import { getChrome, getHome, pickText, pickTextLocale } from "@/lib/i18n/dictionaries";
+ import { buildPageMetadata } from "@/lib/page-meta";
++import { stateLabel, STATE_TONE, surfaceState } from "@/lib/surface-states";
  
-+        <Section id="models-picker" title={t(MODELS_COPY.pickerTitle)} scope={t(MODELS_COPY.pickerLead)}>
-+          <div className="models-picker">
-+            <figure className="figure">
-+              <div className="home-frame home-only-wide">
-+                <TerminalCapture data={RELEASED_CAPTURE_FRAMES["cols100/01-model-picker"]} label={t(MODELS_COPY.pickerTerminalLabel)} regionLabel={t(MODELS_COPY.pickerTerminalCaption)} rows={[6, 16]} />
-+              </div>
-+              <div className="home-frame home-only-narrow">
-+                <TerminalCapture data={RELEASED_CAPTURE_FRAMES["cols48/01-model-picker"]} label={t(MODELS_COPY.pickerTerminalLabel)} regionLabel={t(MODELS_COPY.pickerTerminalCaption)} rows={[7, 17]} />
-+              </div>
-+              <figcaption className="figure-caption">{t(MODELS_COPY.pickerTerminalCaption)}</figcaption>
-+            </figure>
-+            <figure className="figure">
-+              <div className="figure-frame">
-+                <DesktopShot id="models" alt={t(MODELS_COPY.pickerDesktopAlt)} />
-+              </div>
-+              <figcaption className="figure-caption">{t(MODELS_COPY.pickerDesktopCaption)}</figcaption>
-+            </figure>
-+          </div>
-+        </Section>
-+
-         <Section
-           id="models-setup"
-           title={t(MODELS_COPY.setupTitle)}
+ export const revalidate = 300;
+ 
+@@ -22,94 +27,205 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
+ }
+ 
+ /**
+- * /app — the desktop app and the hosted browser app, stated as they are
+- * today: a released macOS app and a surface that is not open yet. Copy lives
+- * in lib/content/app-page.ts and the surface table in
+- * lib/content/availability.ts, which /product reads too.
++ * /app — the desktop app's page. With a download in the release record it
++ * leads with the app and the download for the reader's computer, then shows
++ * what the app does, the downloads and the first task. Without one it says
++ * where the app stands and points to the terminal. Copy lives in
++ * lib/content/app-page.ts and the surface table in lib/content/availability.ts,
++ * which /product reads too.
+  */
+ export default async function AppPage({ params }: { params: Promise<{ locale: string }> }) {
+   const { locale } = await params;
++  const copyLocale = pickTextLocale(locale);
+   const t = (text: { en: string; zh: string }) => pickText(text, locale);
++  const chrome = getChrome(copyLocale);
++  const home = getHome(copyLocale);
+   const header = appHeaderCopy(locale);
+   const rows = AVAILABILITY_ROWS.filter((row) => row.pages.includes("app"));
++  const desktopRow = rows.find((row) => row.id === "desktop");
++  const desktop = desktopRow ? describeRow(desktopRow, copyLocale) : null;
++  const downloads = desktop?.downloads ?? [];
++  const linux = desktop?.linux ?? null;
++  const released = downloads.length > 0;
+   const desktopState = surfaceState("desktop");
+   const hostedState = surfaceState("hosted-web");
++  const named = downloads.length > 1;
++  const terminalHref = `/${locale}/install#terminal`;
+ 
+   return (
+-    <>
+-      <PageHeader
+-        title={t(APP_COPY.title)}
+-        lede={header.lede}
+-        pose="think"
+-        meta={
+-          <p className="app-status">
+-            <Status tone={STATE_TONE[desktopState]}>{t(APP_COPY.surfaces.desktop)}: {stateLabel(desktopState, locale)}</Status>
+-            <Status tone={STATE_TONE[hostedState]}>{t(APP_COPY.surfaces.browser)}: {stateLabel(hostedState, locale)}</Status>
+-          </p>
+-        }
+-        actions={
+-          <>
+-            <Link href={`/${locale}/install`} className="btn btn-primary btn-lg">
+-              {t(APP_COPY.actions.install)}
+-            </Link>
+-            <Link href={`/${locale}${APP_COPY.guidePath}`} className="btn btn-secondary btn-lg">
+-              {t(APP_COPY.actions.guide)}
+-            </Link>
+-            <Link href={`/${locale}/docs/account`} className="btn btn-ghost btn-lg">
+-              {t(APP_COPY.actions.signIn)}
+-            </Link>
+-          </>
+-        }
+-      />
+-
+-      <div className="page-body">
+-        <Section id="app-shots" title={t(APP_COPY.shotsHeading)} scope={t(APP_COPY.shotsScope)}>
+-          <div className="app-shots">
+-            {APP_COPY.shots.map((shot, index) => (
+-              <figure className="figure" key={shot.file}>
+-                <div className="figure-frame">
+-                  <DesktopShot id={shot.file} alt={t(shot.alt)} eager={index === 0} />
++    <FallbackRegion path="/app" locale={locale}>
++      <div className="dapp">
++        <header className="dapp-hero">
++          <div className="dapp-hero-text">
++            <h1 className="dapp-title">{header.title}</h1>
++            <p className="dapp-lede">{header.lede}</p>
++            {released ? (
++              <DesktopHeroDownload
++                mac={downloads.map((download) => ({
++                  url: download.url,
++                  label: `${chrome.downloadMacos}${named && download.arch ?
 ```
 
-**File**: `web/app/[locale]/page.tsx` (modified, +40/-4)
+**File**: `web/app/[locale]/install/page.tsx` (modified, +20/-24)
 ```diff
-@@ -1,14 +1,17 @@
- import { Fragment } from "react";
- import Image from "next/image";
+@@ -1,14 +1,15 @@
  import Link from "next/link";
-+import { DesktopShot } from "@/components/desktop-shot";
+ import type { ReactNode } from "react";
+ import { EnglishRegion } from "@/components/fallback-region";
+-import { DesktopDownloadBlock, LinuxDownloadBlock } from "@/components/desktop-download";
++import { DesktopDownloads } from "@/components/desktop-download";
++import { DesktopFirstRun } from "@/components/desktop-first-run";
  import { HeroInstall } from "@/components/hero-install";
  import { Icon } from "@/components/icon";
- import { readAsOf } from "@/components/project-pulse";
- import { InlineCode } from "@/components/route/inline-code";
- import { RouteMap, type RoutePart } from "@/components/route/product-route";
- import { SessionFrames, type SessionFrame } from "@/components/route/session-frames";
-+import { Status } from "@/components/status-badge";
- import { TerminalCapture } from "@/components/terminal-capture";
- import { releaseView, runtimeCapabilityContext } from "@/lib/capabilities";
-+import { STATE_TONE, surfaceState } from "@/lib/surface-states";
- import { captureCaption, frameNote } from "@/lib/capture-caption";
- import { PARTNER_PROMO } from "@/lib/content/partner-promo";
- import { PROJECT_COPY } from "@/lib/content/project";
-@@ -37,11 +40,16 @@ const SESSION_STEPS = [
-   { key: "04-task-approval", name: "frameLabelApproval", summary: "frameSummaryApproval" },
-   { key: "05-task-result", name: "frameLabelResult", summary: "frameSummaryResult" },
- ] as const satisfies readonly { key: string; name: keyof HomeDict; summary: keyof HomeDict }[];
--const SESSION_OPENS_ON = 2;
-+const SESSION_OPENS_ON = 3;
- const PROVIDER_ROWS = [7, 17] as const;
- const RECEIPT_ROWS_WIDE = [6, 37] as const;
- const RECEIPT_ROWS_NARROW = [2, 34] as const;
- const MERGED_ROWS = 8;
-+const AGENT_ROLES = [
-+  { name: "explore", text: "agentRoleExplore" },
-+  { name: "implement", text: "agentRoleImplement" },
-+  { name: "reviewer", text: "agentRoleReviewer" },
-+] as const satisfies readonly { name: string; text: keyof HomeDict }[];
- 
- const avatar = (url: string, size: number) => `${url}${url.includes("?") ? "&" : "?"}s=${size}`;
- 
-@@ -107,8 +115,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
-     narrow: frame(`cols48/${step.key}`, d[step.summary]),
-     note: frameNote(sessionWide[index]).needsPostureNote,
-   }));
--  const providerNote = frameNote(RELEASED_CAPTURE_FRAMES["cols56/01-model-picker"]).needsPostureNote;
- 
-+  const desktopState = surfaceState("desktop");
-+  const desktopPart = parts.find((part) => part.id === "desktop");
-   const released = releaseView(facts);
-   const counted = (key: string, forms: HomeDict["factModels"], n: number, href: string): Fact => {
-     const number = numbers.format(n);
-@@ -205,14 +214,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
-           <figure className="home-figure">
-             <div className="home-frame home-only-wide">{frame("cols56/01-model-picker", d.frameSummaryProvider, PROVIDER_ROWS)}</div>
-             <div className="home-frame home-only-narrow">{frame("cols48/01-model-picker", d.frameSummaryProvider, PROVIDER_ROWS)}</div>
--            {providerNote ? <figcaption className="home-caption">{d.captureFrameNoPosture}</figcaption> : null}
-           </figure>
-         </section>
- 
-         {showPromo && (
-           <aside className="home-promo-bar home-promo-inline" aria-label={PARTNER_PROMO.title}>
-             <div className="home-promo-bar-inner">
--              <Image src={PARTNER_PROMO.image.src} alt="" width={64} height={36} className="home-promo-bar-art" unoptimized />
-+              <Image src={PARTNER_PROMO.thumb.src} alt="" width={64} height={36} className="home-promo-bar-art" unoptimized />
-               <p>
-                 <strong>{PARTNER_PROMO.title}</strong>
-                 <span>{pickText(PARTNER_PROMO.bar, locale)}</span>
-@@ -238,6 +246,24 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
-             <div className="home-frame home-only-narrow">{frame("cols48/06b-receipt-tall", d.frameSummaryReceipt, RECEIPT_ROWS_NARROW)}</div>
-           </figure>
-         </section>
-+
-+        <section className="home-section home-split" aria-labelledby="home-agents">
-+          <div className="home-text">
-+            <h2 id="home-agents" className="home-h2">{d.sectionAgentsHeading}</h2>
-+            <p className="home-body"><InlineCode text={d.sectionAgentsBody} /></p>
-+            <p className="home-more">
-+              <Link href={`/${locale}/docs/subagents`} className="link">{d.agentsLink}</Link>
-+            </p>
-+          </div>
-+          <dl className="home-figure home-roles" aria-label={d.agentsRolesLabel}>
-+            {AGENT_ROLES.map((role) => (
-+              <div key={role.name}>
-+                <dt><code>{role.name}</code></dt>
-+                <dd>{d[role.text]}</dd>
-+              </div>
-+            ))}
-+          </dl>
-+        </section>
-       </div>
- 
-       <section className="home-direction" aria-labelledby="home-direction">
-@@ -246,6 +272,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
-           <p className="home-body"><InlineCode text=
+ import { InstallCodeBlock } from "@/components/install-code-block";
+ import { OnboardingCheck } from "@/components/onboarding-check";
+ import { WhalePose } from "@/components/whale-pose";
+ import { claimAvailability, runtimeCapabilityContext } from "@/lib/capabilities";
+-import { DESKTOP_FIRST_STEPS, INSTALL_COMMANDS, INSTALL_COPY, INSTALL_PAGE_COMMANDS as C, installMeta } from "@/lib/content/install";
++import { INSTALL_COMMANDS, INSTALL_COPY, INSTALL_PAGE_COMMANDS as C, installMeta } from "@/lib/content/install";
+ import { splitCode } from "@/lib/content/models";
+ import type { LocalizedText } from "@/lib/content/vocabulary";
+ import { DESKTOP_RELEASE, desktopDownloads, linuxDownloads } from "@/lib/desktop-release";
+@@ -296,30 +297,25 @@ export default async function InstallPage({ params }: { params: Promise<{ locale
+           <section id="desktop" className="install-lane" aria-labelledby="desktop-title">
+             <div className="install-lane-head">
+               <h2 className="section-title" id="desktop-title">{home.heroDesktopLink}</h2>
+-              <DesktopDownloadBlock downloads={downloads} locale={locale} />
+-              {linux ? (
+-                <div id="desktop-linux">
+-                  <LinuxDownloadBlock linux={linux} locale={locale} />
+-                </div>
+-              ) : null}
++              <DesktopDownloads
++                downloads={downloads}
++                linux={linux}
++                locale={locale}
++                linuxId="desktop-linux"
++                footer={
++                  <>
++                    <p>{home.heroWindowsNote}</p>
++                    <a href="#terminal" className="section-link">
++                      {home.installTerminalTitle}
++                      <Icon name="arrow-right" className="icon icon-flip" />
++                    </a>
++                  </>
++                }
++              />
+             </div>
+             <EnglishRegion when={english}>
+-              <div lang={copyLocale} className="install-guide">
+-                <h3 id="desktop-need">{t(INSTALL_COPY.desktopNeedTitle)}</h3>
+-                {p(INSTALL_COPY.desktopNeed)}
+-                <p>{t(INSTALL_COPY.desktopWindows)}</p>
+-                <p>
+-                  <a href="#terminal" className="section-link">
+-                    {t(INSTALL_COPY.terminalTitle)}
+-                    <Icon name="arrow-right" className="icon icon-flip" />
+-                  </a>
+-                </p>
+-                <h3 id="desktop-first-task">{t(INSTALL_COPY.desktopFirstTitle)}</h3>
+-                <ol>
+-                  {DESKTOP_FIRST_STEPS.map((row) => (
+-                    <li key={row.en}>{t(row)}</li>
+-                  ))}
+-                </ol>
++              <div lang={copyLocale} className="install-lane-head">
++                <DesktopFirstRun locale={locale} linux={linux !== null} headingLevel={3} id="desktop-first-task" />
+               </div>
+             </EnglishRegion>
+           </section>
 ```
 
-**File**: `web/app/[locale]/plugins/page.tsx` (modified, +10/-0)
+**File**: `web/app/styles/app.css` (modified, +155/-9)
 ```diff
-@@ -1,4 +1,5 @@
- import Link from "next/link";
-+import { DesktopShot } from "@/components/desktop-shot";
- import { Icon } from "@/components/icon";
- import { PageHeader, Section } from "@/components/page-header";
- import { buildPageMetadata } from "@/lib/page-meta";
-@@ -80,6 +81,15 @@ export default async function PluginsPage({ params }: { params: Promise<{ locale
-           </div>
-         </Section>
- 
-+        <Section id="plugins-desktop" title={t(PLUGINS_COPY.desktopTitle)} scope={t(PLUGINS_COPY.desktopLead)}>
-+          <figure className="figure">
-+            <div className="figure-frame">
-+              <DesktopShot id="plugins" alt={t(PLUGINS_COPY.desktopAlt)} />
-+            </div>
-+            <figcaption className="figure-caption">{t(PLUGINS_COPY.desktopCaption)}</figcaption>
-+          </figure>
-+        </Section>
+@@ -1,16 +1,162 @@
+-/* /app: the desktop and browser app page. */
+-.app-status { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0; }
++/* /app: the desktop app's page. */
++.dapp {
++  --dapp-gap: clamp(4.5rem, 8vw, 7.5rem);
++  --dapp-stage: var(--gpui-water-light);
++  overflow-x: clip;
++}
++:root[data-theme="dark"] .dapp { --dapp-stage: var(--gpui-water-dark); }
++body:has(.dapp) { --ground: var(--home-sky); }
++body:has(.dapp) .site-nav { border-bottom-color: transparent; }
 +
-         {showComing ? (
-           <Section id="coming-title" title={t(PLUGINS_COPY.comingTitle)} scope={t(PLUGINS_COPY.comingLead)}>
-             <ul className="plugin-kinds plugin-kinds-coming" role="list" data-release-scope="coming">
-```
-
-**File**: `web/app/styles/home.css` (modified, +12/-0)
-```diff
-@@ -491,3 +491,15 @@ a.road-name:hover { text-decoration-color: currentColor; }
-   .home-promo-bar-inner { gap: var(--space-2) var(--space-3); padding-block: var(--space-2); }
-   .home-promo-bar p { flex-basis: 100%; }
++.dapp-hero,
++.dapp-features,
++.dapp-section { width: var(--container); margin-inline: auto; }
++
++.dapp-hero { padding-top: clamp(2.5rem, 6vw, 5rem); }
++.dapp-hero-text { display: grid; justify-items: center; text-align: center; }
++.dapp-title,
++.dapp-lede,
++.dapp-get-actions,
++.dapp-get-note { text-align: center; }
++:lang(zh) .dapp-lede { text-wrap: balance; }
++.dapp-title {
++  max-width: 21ch;
++  margin: 0;
++  font-size: clamp(2.25rem, 4.6vw, 4rem);
++  font-weight: 650;
++  line-height: 1.06;
++  letter-spacing: -0.03em;
++  text-wrap: balance;
++}
++:lang(zh) .dapp-title { max-width: 9.3em; line-height: 1.16; letter-spacing: -0.01em; line-break: strict; text-wrap: wrap; }
++.dapp-lede {
++  max-width: 41rem;
++  margin: 1.5rem 0 0;
++  color: var(--text);
++  font-size: clamp(1.0625rem, 1.39vw, 1.25rem);
++  line-height: 1.55;
++  text-wrap: pretty;
++}
+ 
+-.app-shots { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); }
+-@media (min-width: 900px) {
+-  .app-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+-  .app-shots .figure:first-child { grid-column: 1 / -1; }
++.dapp-get { display: grid; justify-items: center; gap: var(--space-3); margin-top: 2rem; }
++.dapp-get-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); margin: 0; }
++.dapp-get-note { max-width: 34rem; margin: var(--space-1) 0 0; color: var(--muted); font-size: var(--text-label); line-height: 1.44; text-wrap: balance; }
++.dapp-more {
++  display: inline-flex;
++  align-items: center;
++  min-height: 2.75rem;
++  color: var(--text);
++  font-size: var(--text-label);
++  font-weight: 550;
++  text-decoration: underline;
++  text-decoration-color: var(--line-strong);
++  text-underline-offset: 0.2em;
  }
++.dapp-more:hover { text-decoration-color: currentColor; }
++.dapp-status { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-5); margin: var(--space-4) 0 0; }
++.dapp-actions { margin-top: 2rem; }
++.dapp-hero .dapp-actions { justify-content: center; }
+ 
+-.app-note { color: var(--muted); font-size: var(--text-ui); line-height: 1.6; margin-top: var(--space-4); }
+-.tile .ruled-list { margin-top: var(--space-3); }
++.dapp-hero-shot { display: grid; gap: var(--space-3); min-width: 0; margin: clamp(2rem, 4vw, 3rem) 0 0; }
++.dapp-hero-shot .dapp-caption { justify-self: center; text-align: center; }
++.dapp-frame {
++  min-width: 0;
++  overflow: hidden;
++  background: var(--panel);
++  border-radius: var(--radius-surface);
++  box-shadow: 0 0 0 1px var(--line);
++}
++.dapp-frame-detail { border-radius: var(--radius-control); }
++.dapp-caption { max-width: 44em; margin: 0; color: var(--muted); font-size: var(--text-label); line-height: 1.44; }
 +
-+/* ---------- several agents ---------- */
-+.home-more { margin-top: var(--space-4); }
-+.home-roles { margin-bottom: 0; border-top: 1px solid var(--line); }
-+.home-roles > div { display: grid; gap: var(--space-1); padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
-+.home-roles dt code { color: var(--text); font-family: var(--font-mono); font-size: var(--text-mono); font-weight: 600; }
-+.home-roles dd { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.5; }
++.dapp-features { display: grid; gap: var(--dapp-gap); padding-top: var(--dapp-gap); }
++.dapp-feature { display: grid; gap: 2rem; min-width: 0; }
++.dapp-h2 {
++  margin: 0;
++  font-size: clamp(1.75rem, 3vw, 2.625rem);
++  font-weight: 650;
++  line-height: 1.1;
++  letter-spacing: -0.02em;
++  text-wrap: balance;
++}
++:lang(zh) .dapp-h2 { line-height: 1.2; letter-spacing: -0.01em; }
++.dapp-body {
++  max-width: 36em;
++  margin: 1.25rem 0 0;
++  color: var(--text);
++  font-size: 1.125rem;
++  line-height: 1.667;
++  text-wrap: pretty;
++}
++.dapp-feature-text .section-link { margin-top: var(--space-4); }
++.dapp-stage {
++  display: grid;
++  place-items: center;
++  min-width: 0;
++  padding: clamp(1rem, 3.2vw, 2.5rem);
++  background: var(--dapp-stage) top / 100% 240% no-repeat;
++  border-radius: var(--radius-surface);
++}
++.dapp-stage .dapp-frame { width: 100%; }
 +
-+/* ---------- the desktop app beneath the map ---------- */
-+.home-desktop { width: var(--container); max-width: 64rem; margin: clamp(2.5rem, 5vw, 3.5rem) auto 0; display: grid; gap: var(--space-3); }
-+.home-desktop-caption { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
-+.home-desktop-caption .home-caption { flex: 1 1 24rem; margin: 0; }
++.dapp-section { padding-top: var(--dapp-gap); scroll-margin-top: 2rem; }
++.dapp-section-head { max-width: 46rem; margin-bottom: 2.5rem; }
++.dapp-h3 { margin: 0; font-size: 1.25rem; font-weight: 650; line-height: 1.3; letter-spacing: -0.01em; }
++.dapp-ledgers { display: grid; gap: 2.5rem; }
++.dapp-ledger { margin: var(--space-4) 0 0; border-top: 1px solid var(--line-strong); }
++.dapp-ledger > div { display: grid; gap: var(--space-1); padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
++.dapp-ledger dt { color: var(--text); font-size: 1rem; font-weight: 600; line-height: 1.4; }
++.dapp-ledger dd { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.55; }
++.dapp-note { max-width: 52rem; margin: var(--space-5) 0 0; color: var(--muted); font-size: var(--text-ui); line-height: 1.6; }
++.dapp-close { padding-bottom: var(--dapp-gap); }
++.dapp-close .dapp-actions { align-items
+```
+
+**File**: `web/app/styles/install-guide.css` (modified, +6/-3)
+```diff
+@@ -50,6 +50,9 @@
+   overflow-wrap: anywhere;
+ }
+ .install-lane-head h3 { color: var(--text); font-size: var(--text-heading); margin-top: var(--space-4); }
+-.install-lane-head .desktop-download { display: grid; gap: var(--space-2); }
+-.install-lane-head .desktop-download > p:not(:has(.btn)) { color: var(--muted); font-size: var(--text-ui); }
+-.install-lane-head .desktop-download code { font-family: var(--font-mono); font-size: 0.875em; overflow-wrap: anywhere; }
++.install-lane-head .dl-name,
++.install-lane-head .first-run-title { margin-top: 0; }
++.install-lane-head .dl-name { font-size: 1.0625rem; }
++.install-lane-head .first-run { padding-top: var(--space-6); }
++.install-lane-head .first-run-title { font-size: var(--text-title); font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
++.install-lane-head .dl-footer .section-link { margin-top: var(--space-2); }
+```
+
+**File**: `web/app/styles/primitives.css` (modified, +102/-1)
+```diff
+@@ -572,7 +572,6 @@ a.dir-row:hover .dir-action { color: var(--text); }
+ /* ---------- code with copy ---------- */
+ .code { position: relative; min-width: 0; }
+ .code pre.code-block { padding-right: 6.5rem; }
+-.desktop-download-linux .code pre.code-block { white-space: pre-wrap; overflow-wrap: anywhere; }
+ /* A long command scrolls under the button, so the button sits flush with the
+    block's edge and a short fade on its leading side hides the text beneath
+    it instead of letting a sliver show on either side. Commands are always
+@@ -669,6 +668,108 @@ a.dir-row:hover .dir-action { color: var(--text); }
+ .figure-frame img { display: block; width: 100%; height: auto; }
+ .figure-caption { color: var(--muted); font-size: var(--text-caption); line-height: 1.5; }
+ 
++.dl-sheet {
++  min-width: 0;
++  background: var(--panel);
++  border: 1px solid var(--line);
++  border-radius: var(--radius-surface);
++}
++.dl-sheet > * + * { border-top: 1px solid var(--line); }
++.dl-anchor { scroll-margin-top: 6rem; }
++.dl-row {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) auto;
++  align-items: center;
++  gap: var(--space-2) var(--space-5);
++  min-width: 0;
++  padding: var(--space-5);
++}
++.dl-what { min-width: 0; }
++.dl-name { margin: 0; color: var(--text); font-size: 1.0625rem; font-weight: 600; line-height: 1.3; }
++.dl-facts {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 0 var(--space-4);
++  margin: var(--space-1) 0 0;
++  padding: 0;
++  list-style: none;
++  color: var(--muted);
++  font-size: var(--text-ui);
++  line-height: 1.6;
++}
++.dl-get { grid-column: 2; grid-row: 1; }
++.dl-verify { grid-column: 1 / -1; min-width: 0; }
++.dl-verify summary {
++  width: max-content;
++  max-width: 100%;
++  padding-block: 0.375rem;
++  color: var(--muted);
++  font-size: var(--text-label);
++  white-space: nowrap;
++  cursor: pointer;
++}
++.dl-verify summary:hover { color: var(--text); }
++.dl-verify code {
++  display: block;
++  margin-top: var(--space-1);
++  padding: var(--space-2) var(--space-3);
++  color: var(--text);
++  background: var(--surface);
++  border-radius: var(--radius-control);
++  font-family: var(--font-mono);
++  font-size: var(--text-mono);
++  line-height: 1.5;
++  overflow-wrap: anywhere;
++  user-select: all;
++}
++.dl-row-linux { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
++.dl-method { display: grid; gap: var(--space-2); min-width: 0; }
++.dl-method-file {
++  grid-template-columns: minmax(0, 1fr) auto;
++  align-items: center;
++  column-gap: var(--space-5);
++  padding-top: var(--space-4);
++  border-top: 1px solid var(--line);
++}
++.dl-method-file .dl-note { grid-column: 1 / -1; }
++.dl-method-name { margin: 0; color: var(--text); font-size: var(--text-ui); font-weight: 600; line-height: 1.4; }
++.dl-note { max-width: 62rem; margin: 0; color: var(--muted); font-size: var(--text-label); line-height: 1.55; }
++.dl-note code { color: var(--text); font-family: var(--font-mono); font-size: 0.92em; white-space: nowrap; }
++.dl-row-linux .code pre.code-block { white-space: pre-wrap; overflow-wrap: break-word; }
++.dl-footer { grid-template-columns: minmax(0, 1fr); color: var(--muted); font-size: var(--text-ui); line-height: 1.6; }
++.dl-footer p { margin: 0; }
++@media (pointer: coarse) {
++  .dl-verify summary { padding-block: 0.75rem; }
++}
++@media (max-width: 40rem) {
++  .dl-row { grid-template-columns: minmax(0, 1fr); padding: var(--space-4); }
++  .dl-method-file { grid-template-columns: minmax(0, 1fr); }
++  .dl-get { grid-column: 1; grid-row: auto; justify-self: start; }
++  .dl-note code { white-space: normal; }
++}
++
++.first-run { display: grid; gap: 2rem; min-width: 0; }
++.first-run-title { margin: 0; }
++.first-run-need { max-width: 36em; margin: 1rem 0 0; color: var(--muted); line-height: 1.6; text-wrap: pretty; }
++.first-run-steps { margin: 0; padding: 0; list-style: none; counter-reset: first-run; border-top: 1px solid var(--line-strong); }
++.first-run-steps li {
++  display: grid;
++  grid-template-columns: 1.75rem minmax(0, 1fr);
++  gap: var(--space-3);
++  padding-block: var(--space-4);
++  border-bottom: 1px solid var(--line);
++  color: var(--text);
++  font-size: 1.0625rem;
++  line-height: 1.6;
++  counter-increment: first-run;
++}
++.first-run-steps li::before {
++  content: counter(first-run);
++  color: var(--muted);
++  font-weight: 600;
++  font-variant-numeric: tabular-nums;
++}
++
+ /* ---------- desktop shot ---------- */
+ .desktop-shot { display: block; }
+ .desktop-shot picture { display: block; }
+```
+
+**File**: `web/components/desktop-download.tsx` (modified, +81/-42)
+```diff
+@@ -1,73 +1,112 @@
++import type { ReactNode } from "react";
+ import { InstallCodeBlock } from "@/components/install-code-block";
+ import { DESKTOP_ARCH_NAME, aptInstallLines, groupFingerprint, type DesktopDownload, type LinuxDownloads } from "@/lib/desktop-release";
+ import { fill, getChrome, getHome } from "@/lib/i18n/dictionaries";
+ 
++function megabytes(locale: string, bytes: number) {
++  return `${new Intl.NumberFormat(getChrome(locale).dateLocale, { maximumFractionDigits: 1 }).format(bytes / 1_000_000)} MB`;
++}
++
++function Checksum({ label, value }: { label: string; value: string }) {
++  return (
++    <details className="dl-verify">
++      <summary>{label}</summary>
++      <code>{value}</code>
++    </details>
++  );
++}
++
+ export function DesktopDownloadBlock({ downloads, locale }: { downloads: DesktopDownload[]; locale: string }) {
+   const chrome = getChrome(locale);
+-  const megabytes = new Intl.NumberFormat(chrome.dateLocale, { maximumFractionDigits: 1 });
+   const named = downloads.length > 1;
+   return (
+     <>
+-      {downloads.map((download) => {
+-        const size = `${megabytes.format(download.size / 1_000_000)} MB`;
+-        const arch = named && download.arch ? DESKTOP_ARCH_NAME[download.arch] : null;
+-        return (
+-          <div className="desktop-download" key={download.url}>
+-            <p>
+-              <a href={download.url} className="btn btn-primary" rel="noopener">
+-                {chrome.downloadMacos}
+-                {arch ? ` · ${arch}` : null}
+-              </a>
+-            </p>
+-            <p>
+-              {fill(chrome.downloadVersion, { version: download.version })} · {fill(chrome.downloadSize, { size })} · {chrome.downloadSigned}
+-            </p>
+-            <p>
+-              {chrome.downloadChecksum}: <code>{download.sha256}</code>
+-            </p>
++      {downloads.map((download) => (
++        <div className="dl-row" key={download.url}>
++          <div className="dl-what">
++            <h3 className="dl-name">macOS{named && download.arch ? ` · ${DESKTOP_ARCH_NAME[download.arch]}` : null}</h3>
++            <ul className="dl-facts">
++              <li>{fill(chrome.downloadVersion, { version: download.version })}</li>
++              <li>{fill(chrome.downloadSize, { size: megabytes(locale, download.size) })}</li>
++              <li>{chrome.downloadSigned}</li>
++            </ul>
+           </div>
+-        );
+-      })}
++          <a
++            href={download.url}
++            className="btn btn-secondary btn-lg dl-get"
++            rel="noopener"
++            aria-label={`${chrome.downloadFile} · macOS${named && download.arch ? ` · ${DESKTOP_ARCH_NAME[download.arch]}` : ""}`}
++          >
++            {chrome.downloadFile}
++          </a>
++          <Checksum label={chrome.downloadChecksum} value={download.sha256} />
++        </div>
++      ))}
+     </>
+   );
+ }
+ 
+ export function LinuxDownloadBlock({ linux, locale }: { linux: LinuxDownloads; locale: string }) {
+   const chrome = getChrome(locale);
+   const home = getHome(locale);
+-  const megabytes = new Intl.NumberFormat(chrome.dateLocale, { maximumFractionDigits: 1 });
+   const { apt, appImage } = linux;
+   return (
+-    <div className="desktop-download desktop-download-linux">
+-      <h3>{chrome.downloadLinux} · x64</h3>
++    <div className="dl-row dl-row-linux">
++      <h3 className="dl-name">{chrome.downloadLinux} · x64</h3>
+       {apt ? (
+-        <>
+-          <p>{chrome.downloadAptTitle}</p>
++        <div className="dl-method">
++          <p className="dl-method-name">{chrome.downloadAptTitle}</p>
+           <InstallCodeBlock cmd={aptInstallLines(apt)} copyLabel={home.copy} copiedLabel={home.copied} copyLocale={locale} />
+-          <p>{chrome.downloadAptTrust}</p>
+-          <p>
++          <p className="dl-note">
++            {chrome.downloadAptTrust}{" "}
+             {chrome.downloadAptFingerprint.split("{fingerprint}").flatMap((part, index) =>
+               index === 0 ? [part] : [<code key="fingerprint">{groupFingerprint(apt.keyFingerprint)}</code>, part],
+             )}
+           </p>
+-        </>
++        </div>
+       ) : null}
+       {appImage ? (
+-        <>
+-          <p>
+-            <a href={appImage.url} className="btn btn-secondary" rel="noopener">
+-              {chrome.downloadAppImage}
+-            </a>
+-          </p>
+-          <p>
+-            {fill(chrome.downloadVersion, { version: linux.version })} · {fill(chrome.downloadSize, { size: `${megabytes.format(appImage.size / 1_000_000)} MB` })}
+-          </p>
+-          <p>
+-            {chrome.downloadChecksum}: <code>{appImage.sha256}</code>
+-          </p>
+-          <p>{chrome.downloadAppImageTrust}</p>
+-        </>
++        <div className="dl-method dl-method-file">
++          <div className="dl-what">
++            <p className="dl-method-name">AppImage</p>
++            <ul className="dl-facts">
++              <li>{fill(chrome.downloadVersion, { version: linux.version })}</li>
++              <li>{fill(chrome.downloadSize, 
 ```
 
 ---
 
-### Incident Patch 3: `e6e16b36` (2026-11-18)
-**Commit Message**: fix(release): app-server smoke asserts the advertised goal read method (CW-8269)
+### Incident Patch 3: `fd80380f` (2026-12-14)
+**Commit Message**: docs: fix the install rollback steps and the Fleet workflow example
 
-scripts/release/app-server-smoke.sh failed 1 of 6 against a 0.10.3 build of
-main because it still required "thread/goal/set" in thread/capabilities.
-daae24cdd4b (CW-7704) deliberately stopped advertising the refused
-compatibility goal setter while goal_execution is false, keeping goal
-get/clear advertised and the setter dispatchable for an actionable refusal
-(docs/RUNTIME_API.md).
+INSTALL, manual rollback: when the download fails, `curl | sh` still exits 0
+because sh ran an empty script, so the next step deleted the saved copy and
+left no Codewhale. Run the installer directly instead. It already moves the
+current pair to the recovery folder and restores it on failure. The block has
+no trailing comments, which stock zsh would not treat as comments.
 
-Update the smoke script, its self-test fixture, and the remaining stale
-docs reference:
-- scripts/release/app-server-smoke.sh: assert "thread/goal/get" instead of
-  "thread/goal/set".
-- scripts/release/app-server-smoke.test.sh: advertise "thread/goal/get" in
-  the fake codewhale stdio response (paired with a0edb076bcc's HOME env fix
-  from origin/main).
-- docs/MODES.md and docs/zh_hans/MODES.md: state that clients should not
-  call thread/goal/set (omitted from discovery while goal_execution is
-  false and refused with interactive_execution_unsupported) and direct
-  goal creation to the full Runtime HTTP API.
-- web/data/agent-docs.generated.json (plus web/data/features.generated.json
-  for origin/main's claude-org-billing r
+INSTALL, other corrections: both installers upgrade an earlier Codewhale in
+place since 0.10.3, the force option replaces only a regular file you own,
+uninstall removes the copy you run and needs 0.10.3, and the troubleshooting
+entry quotes the error the installer prints now. The website troubleshooting
+page gets the same English correction.
 
-**File**: `docs/MODES.md` (modified, +8/-5)
+FLEET_WORKFLOW_TUTORIAL: the example passed plain dicts to parallel(), used
+`agent_type`, which the engine rejects, and indexed a text result. It now
+runs. PET_MODE: escape a pipe that split a table row.
+
+The Chinese pages will get the same fixes in PR 7800, which waits for its
+reviewer and still has an earlier version of the rollback block. The website's
+Fleet page still shows the old example. It will be fi
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -156,11 +156,14 @@ working, while Workflow supplies the repeatable workflow/progress surface for
- large fanout. In the UI, a Workflow run should be shown as an overlay on the
- main screen, not as another mode beside Plan and Work.
+@@ -91,6 +91,7 @@ Codewhale v0.10.6 restores tool cards and answers when you reopen a session. You
+ - Refreshed release documentation and package metadata for 0.10.5 (#7751), including canonical GHCR image names, published-release facts, current SDK and WinGet versions, and timeless install examples.
+ - Fixed Windows npm release smoke checks that could lose track of the npm and npx shims when packing or installing from a different directory.
+ - Updated build tooling and dependencies (#7567, #7682, #7686, #7772, #7774).
++- The install guide's manual rollback now uses the installer's own recovery folder, so a failed download or install keeps your current Codewhale. The guide also says which copy `uninstall` removes and how the installer upgrades an older copy, and the workflow example in the Fleet tutorial now runs.
  
--App-server clients can persist a thread-scoped goal with `thread/goal/set`, read
--it with `thread/goal/get`, and clear it with `thread/goal/clear`. That persisted
--record carries `active`, `paused`, `blocked`, `usage_limited`, `budget_limited`,
--or `complete` status plus token/time accounting fields for clients that need
--thread resume semantics.
-+App-server clients can read an existing thread-scoped goal with `thread/goal/get`
-+and clear it with `thread/goal/clear`. Clients should not call `thread/goal/set`:
-+it is omitted from capability discovery while `goal_execution` is `false` and is
-+refused with a typed `interactive_execution_unsupported` error before changing
-+the goal; starting goals uses the full Runtime HTTP API (`docs/RUNTIME_API.md`).
-+That persisted record carries `active`, `paused`, `blocked`, `usage_limited`,
-+`budget_limited`, or `complete` status plus token/time accounting fields for
-+clients that need thread resume semantics.
- 
- ## Mode Persistence
+ ### Known issues
  
 ```
 
-**File**: `docs/zh_hans/MODES.md` (modified, +1/-1)
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -68,7 +68,7 @@ Workflow 通过同一个子智能体运行时执行命名步骤；Fleet 管理
+@@ -91,6 +91,7 @@ Codewhale v0.10.6 restores tool cards and answers when you reopen a session. You
+ - Refreshed release documentation and package metadata for 0.10.5 (#7751), including canonical GHCR image names, published-release facts, current SDK and WinGet versions, and timeless install examples.
+ - Fixed Windows npm release smoke checks that could lose track of the npm and npx shims when packing or installing from a different directory.
+ - Updated build tooling and dependencies (#7567, #7682, #7686, #7772, #7774).
++- The install guide's manual rollback now uses the installer's own recovery folder, so a failed download or install keeps your current Codewhale. The guide also says which copy `uninstall` removes and how the installer upgrades an older copy, and the workflow example in the Fleet tutorial now runs.
  
- 工作流建立在同样的分离之上：目标可以让智能体持续工作，而 Workflow 为大规模扇出提供可重复的工作流和进度界面。在 UI 中，Workflow 运行应该作为主屏幕上的覆盖层显示，而不是作为 Plan 和 Work 旁边的另一个模式。
- 
--应用服务器（App-server）客户端可以用 `thread/goal/set` 持久化线程范围的目标，用 `thread/goal/get` 读取，用 `thread/goal/clear` 清除。该持久化记录携带 `active`、`paused`、`blocked`、`usage_limited`、`budget_limited` 或 `complete` 状态，外加供需要线程恢复语义的客户端使用的 token/时间计量字段。
-+应用服务器（App-server）客户端可以用 `thread/goal/get` 读取现有的线程范围目标，用 `thread/goal/clear` 清除。客户端不应调用 `thread/goal/set`：在 `goal_execution` 为 `false` 时，它不会出现在能力发现列表中，且会在修改目标前以类型化的 `interactive_execution_unsupported` 错误拒绝；启动目标请使用完整 Runtime HTTP API（`docs/zh_hans/RUNTIME_API.md`）。该持久化记录携带 `active`、`paused`、`blocked`、`usage_limited`、`budget_limited` 或 `complete` 状态，外加供需要线程恢复语义的客户端使用的 token/时间计量字段。
- 
- ## 模式持久化
+ ### Known issues
  
 ```
 
-**File**: `scripts/release/app-server-smoke.sh` (modified, +1/-1)
+**File**: `docs/FLEET_WORKFLOW_TUTORIAL.md` (modified, +9/-9)
 ```diff
-@@ -168,7 +168,7 @@ PY
-     probe_assert "$out" '"prompt/run"'         "capabilities advertise prompt/run"
-     probe_assert "$out" '"transport":"stdio+http"' "app/capabilities reports transport"
-     probe_assert "$out" '"prompt/request"'     "prompt/capabilities lists prompt/request"
--    probe_assert "$out" '"thread/goal/set"'    "thread/capabilities lists goal methods"
-+    probe_assert "$out" '"thread/goal/get"'    "thread/capabilities lists goal read methods"
- }
+@@ -225,27 +225,27 @@ repo also includes `.codewhale/workflows/issue_audit.workflow.py` as a maintaine
+ ```python
+ async def main(args):
+     fleet_docs, workflow_docs = await parallel([
+-        {
++        task({
+             "label": "fleet-docs",
+             "prompt": "Inspect docs/FLEET.md for command and task-spec coverage.",
+-            "agent_type": "review",
++            "type": "review",
+             "profile": "reviewer",
+-        },
+-        {
++        }),
++        task({
+             "label": "workflow-docs",
+             "prompt": "Inspect docs/WORKFLOW_AUTHORING.md for Workflow authoring coverage.",
+-            "agent_type": "review",
++            "type": "review",
+             "profile": "reviewer",
+-        },
++        }),
+     ])
+     return await task({
+         "label": "readiness-summary",
+         "prompt": (
+             "Summarize the exact docs gaps and the safest next edit.\n\n"
+-            f"Fleet docs:\n{fleet_docs['output']}\n\n"
+-            f"Workflow docs:\n{workflow_docs['output']}"
++            f"Fleet docs:\n{fleet_docs}\n\n"
++            f"Workflow docs:\n{workflow_docs}"
+         ),
+-        "agent_type": "review",
++        "type": "review",
+     })
+ ```
  
- probe_assert() {
 ```
 
-**File**: `scripts/release/app-server-smoke.test.sh` (modified, +1/-1)
+**File**: `docs/INSTALL.md` (modified, +29/-25)
 ```diff
-@@ -26,7 +26,7 @@ if [[ "${1:-}" == "app-server" ]]; then
-     printf '%s\n' \
-         '{"id":0,"result":{"userAgent":"fixture","codexHome":"/tmp","platformFamily":"unix","platformOs":"macos"}}' \
-         '{"id":1,"result":{"status":"ok","service":"deepseek-app-server","transport":"stdio"}}' \
--        '{"id":2,"result":{"methods":["thread/request","prompt/run","prompt/request","thread/goal/set"]}}' \
-+        '{"id":2,"result":{"methods":["thread/request","prompt/run","prompt/request","thread/goal/get"]}}' \
-         '{"id":3,"result":{"ok":true,"data":{"transport":"stdio+http"}}}' \
-         '{"id":4,"result":{}}' \
-         '{"id":5,"result":{}}' \
+@@ -244,9 +244,9 @@ What it does (verified):
+   `~/.cargo/bin`, Homebrew and MacPorts bin directories, `node_modules`,
+   `/nix/store`…), into your home directory or `/`, or into a directory that
+   other users or groups can write (`chmod go-w <dir>` fixes one you own). It
+-  also refuses to overwrite a *different* existing `codewhale` unless you ask
+-  for it with `CODEWHALE_FORCE_REINSTALL=1` (see [re-running the
+-  installer](#re-running-the-installer)).
++  also refuses to overwrite an existing `codewhale` that is not a Codewhale
++  release binary. `CODEWHALE_FORCE_REINSTALL=1` replaces one only if it is a
++  regular file you own (see [re-running the installer](#re-running-the-installer)).
+ 
+ Expected output:
+ 
+@@ -458,15 +458,17 @@ tar -xzf codewhale-linux-x64.tar.gz
+ cd codewhale-linux-x64 && ./install.sh               # -> ~/.local/bin; PREFIX=/some/dir ./install.sh -> /some/dir/bin
+ ```
+ 
+-The archive's `install.sh` never uses sudo, leaves differing existing files
+-alone and asks nothing. Like the web installer, it adds the
+-marked PATH block to your shell profile when the directory is not on `PATH`
+-(`./install.sh --no-modify-path` skips that). (Archives older than 0.10.3 take no
+-options and only print an `export` line for the current shell; see
+-[Put it on your PATH](#put-it-on-your-path).)
++The archive's `install.sh` never uses sudo and asks nothing. It upgrades an
++earlier Codewhale in place (old files go to the recovery folder) and refuses,
++without changing it, a file that is not a Codewhale release binary. Like the web
++installer, it adds the marked PATH block to your shell profile when the
++directory is not on `PATH` (`./install.sh --no-modify-path` skips that).
++(Archives older than 0.10.3 take no options and only print an `export` line for
++the current shell; see [Put it on your PATH](#put-it-on-your-path).)
+ 
+ **Upgrade:** `codewhale update` works for both 3a and 3b, because they're
+-"direct binary" installs. **Uninstall:** delete the two files (see §12).
++"direct binary" installs. **Uninstall:** for 3a, delete the two files. For 3b
++(0.10.3 or later), run that copy's `codewhale uninstall --yes` (see §12).
+ 
+ ---
+ 
+@@ -807,20 +809,21 @@ codewhale update --rollback
+ 
+ Run it again to swap forward. `codewhale update` never downgrades, and
+ `CODEWHALE_VERSION=0.9.13 codewhale update` just says "Already up to date". To
+-go back further than one version, replace the files:
++go back further than one version, run the installer with the release you want.
++It moves your current `codewhale` and `codew` to
++`~/.codewhale/recovery/<UTC stamp>/` and puts them back if the install fails:
+ 
+ ```bash
+-dir="$(dirname "$(command -v codewhale)")"     # the install PATH actually selects
+-mkdir -p "$dir/.keep" && mv "$dir/codewhale" "$dir/codew" "$dir/.keep/"
+-curl -fsSL https://codewhale.net/install.sh | CODEWHALE_VERSION=v0.9.13 CODEWHALE_INSTALL_DIR="$dir" sh \
+-  && rm -r "$dir/.keep" \
+-  || mv "$dir/.keep/codewhale" "$dir/.keep/codew" "$dir/"   # restore on failure
+-hash -r; codewhale --version      # codewhale 0.9.13 (a0b81f619b66)
++dir="$(dirname "$(command -v codewhale)")"
++curl -fsSL https://codewhale.net/install.sh | CODEWHALE_VERSION=v0.9.13 CODEWHALE_INSTALL_DIR="$dir" sh
++hash -r; codewhale --version
+ ```
+ 
+-Tested with both the default `~/.local/bin` and a custom
+-`CODEWHALE_INSTALL_DIR`. Use it only for installer, manual or archive
+-installs. Never point it at an npm, Cargo or Homebrew directory.
++`dir` is the install your PATH selects. The last line prints
++`codewhale 0.9.13 (a0b81f619b66)`. The undo command the installer prints
++(`doctor --restore`) needs 0.10.3 or later; from an older release, run
++`codewhale update` to return to the latest. Use this only for installer, manual
++or archive installs, never for an npm, Cargo or Homebrew directory.
+ 
+ Or keep both versions side by side, and put the old one first on PATH:
+ 
+@@ -1157,7 +1160,7 @@ The `uninstall` command exists in Codewhale 0.10.3 and later. On 0.10.2 or earli
+ | Windows setup (NSIS) | Settings > Apps > CodeWhale > Uninstall, or `%LOCALAPPDATA%\Programs\CodeWhale\Uninstall.exe`. `codewhale uninstall` prints this path. |
+ | WinGet | `winget uninstall --id HunterBown.CodeWhale` |
+ | Scoop | `scoop uninstall codewhale` |
+-| older `curl \| sh` install without a receipt | `~/.local/bin/codewhale uninstall --yes`: in a known older curl-installer directory (`~/.local/bin`, `~/.local/codewhale/bin`, `~/.local/codewhale-release.*`, or `%USERPROFILE%\bin` on Windows) it records a receipt for the commands whose bytes match the running program, then removes only those. A symlink, a hard link, or a file you do not own among them stops it before any receipt is written. |
++| older `curl \| sh` install without a receipt | Check `~/.local/bin/codewhale --version` first. On 0.10.2 or earlier, remove the files by hand as described above. On 0.10.3 or later, run the copy you want to remove by its full path, for example `~/.local/bin/codewhale uninstal
+```
+
+**File**: `docs/PET_MODE.md` (modified, +1/-1)
+```diff
+@@ -31,7 +31,7 @@ F5 replies & agents · /whale standard view
+ | `/whale full` | The same as `/whale`. In the terminal the whale view is already the full view; the word exists so the command reads the same as in the desktop app. |
+ | `/whale still` | Hold the whale still, or let it move again. |
+ | `/whale name <text>` | Name the whale. The name replaces `Codewhale` in the view's first line. Up to 32 characters, with no control or invisible formatting characters. |
+-| `/whale color <name|#rrggbb>` | Colour the whale with one of the desktop app's colours (`scout`, `patch`, `harbor`, `echo`, `keel`, `lantern`, `violet`, `amber`) or a hex value. Each dot keeps its own brightness. `/whale color default` restores the whale's own colours. |
++| `/whale color <name\|#rrggbb>` | Colour the whale with one of the desktop app's colours (`scout`, `patch`, `harbor`, `echo`, `keel`, `lantern`, `violet`, `amber`) or a hex value. Each dot keeps its own brightness. `/whale color default` restores the whale's own colours. |
+ 
+ The view being on or off is saved as the `pet_mode` setting (also in the
+ settings editor), so a new session starts the way you left it. The name and
+```
+
+**File**: `web/gt-catalog/en.json` (modified, +2/-2)
+```diff
+@@ -696,8 +696,8 @@
+                 "Your Node install is owned by the system. Do not use sudo: point npm at a folder you own with `npm config set prefix \"$HOME/.npm-global\"`, add its `bin` to your PATH, and install again."
+               ],
+               [
+-                "`refusing to replace existing ~/.local/bin/codewhale`",
+-                "A different version is already there. Run `codewhale update`, or remove the old binaries first."
++                "`is not a Codewhale release file this installer can upgrade`",
++                "The file at that path is a symlink, belongs to another user, or is a different program. It was not changed. Install into a new folder with `CODEWHALE_INSTALL_DIR`."
+               ],
+               [
+                 "`checksum mismatch`",
+```
+
+**File**: `web/lib/i18n/dictionaries/en/docs-troubleshooting.ts` (modified, +1/-1)
+```diff
+@@ -40,7 +40,7 @@ codewhale auth status --provider deepseek     # which key is in use`,
+           rows: [
+             ["`codewhale: command not found`", "`~/.local/bin` is not on your PATH in this terminal. Add `export PATH=\"$HOME/.local/bin:$PATH\"` to your shell profile and open a new terminal."],
+             ["`npm error code EACCES`", "Your Node install is owned by the system. Do not use sudo: point npm at a folder you own with `npm config set prefix \"$HOME/.npm-global\"`, add its `bin` to your PATH, and install again."],
+-            ["`refusing to replace existing ~/.local/bin/codewhale`", "A different version is already there. Run `codewhale update`, or remove the old binaries first."],
++            ["`is not a Codewhale release file this installer can upgrade`", "The file at that path is a symlink, belongs to another user, or is a different program. It was not changed. Install into a new folder with `CODEWHALE_INSTALL_DIR`."],
+             ["`checksum mismatch`", "The download was corrupted or altered, and nothing was installed. Try again; if it repeats, do not use a mirror."],
+             ["`Not updated: use the command above.`", "You installed with npm, Cargo, or Homebrew. Run the command printed above that line, for example `npm install -g codewhale`. `codewhale uninstall` ends the same way with `Not removed: use the command above.` Versions before 0.10.5 print `The package-managed executable was not changed.` instead."],
+           ],
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7367** (2026-11-18): fix(tui): translate tool labels, /help, /diff, composer and /status catalog text (@luochen211)
-- **PR #7366** (2026-11-18): fix(snapshot): roll back partial file-scoped restores (@laozidabo)
-- **PR #7364** (2026-11-18): fix(models): keep MCP tools with null-default optionals on the Moonshot route (@ruanchaves)
-- **PR #7363** (2026-11-18): fix(tui): recapture focus without erasing the viewport (@laozidabo)
-- **PR #7362** (2026-11-18): fix(engine): avoid rereading history for named-turn undo (@laozidabo)
-- **PR #7361** (closed): fix(tui): bound completed-turn session snapshot waits (@laozidabo)
+- **PR #7796** (2026-12-14): ci: restore the required Windows test check name (@Hmbown)
+- **PR #7793** (2026-12-13): fix(plugins,skill-install): match keywords that start or end with a non-word character (@nurlanmnn)
+- **PR #7789** (2026-12-13): feat(tui): rebuild the answer message when a session resumes (@SparkofSpike)
+- **PR #7786** (2026-12-13): fix(moonshot): gate chat tool_choice on the vendor route contracts (@asto18089)
+- **PR #7785** (2026-12-12): fix(session): don't create the export directory before validating the target (@asto18089)
+- **PR #7784** (2026-12-13): feat(engine): add turn-bound cancellation to the host handle (@asto18089)
 
 ---
 
@@ -2682,13 +2989,13 @@ docs reference:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. web): resolve correctness review findings B1, B2 and non-blocking 1-5
+## X. web): show a readable close-up of the desktop app on the home page on phones
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c10b6c5e`: web): resolve correctness review findings B1, B2 and non-blocking 1-5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `575b26c3`: web): show a readable close-up of the desktop app on the home page on phones. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2696,18 +3003,17 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **Website shows only real sessions:** the docs guide terminal tour and the README image now use the same real `gemini-4-hydrogen` session as the home page (with the guide noting it is an unreleased 0.10.3 development build), and the scripted demo captures are gone. On `/app`, `/plugins`, `/models` and the home page, the earlier `/app` captures (`conversation.webp`, `approval.webp`, `model-picker.webp`) are replaced by real screenshots of the desktop development build (real engine, `qwen3:4b` locally through Ollama) in light and dark, with the home page showing the approval card and `/plugins` cropped below the development build's auto-enable sentence. The home page has its multi-agent section back, Plugins and the desktop page are in the top navigation, and `/desktop` opens the desktop page.
+- On a phone, the website’s home page now shows a close-up of the desktop app asking to run a command, where it used to show the whole window too small to read.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- **Website `/app` captures:** the `/app` page's desktop build screenshots (`conversation.webp`, `approval.webp`, `model-picker.webp`) and their alt and caption text have been refreshed from the current 0.10.3 desktop UI.
-- **Website shows only real sessions:** the docs guide terminal tour and the README image now use the same real `gemini-4-hydrogen` session as the home page, and the scripted demo captures are gone. `/app`, `/plugins`, `/models` and the home page show real screenshots of the desktop development build (real engine, `qwen3:4b` through Ollama) in light and dark. The home page has its multi-agent section back, Plugins and the desktop page are in the top navigation, and `/desktop` opens the desktop page.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c10b6c5e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `575b26c3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

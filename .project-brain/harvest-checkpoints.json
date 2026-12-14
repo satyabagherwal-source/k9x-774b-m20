@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T20:38:33.920Z",
+  "last_updated": "2026-12-14T20:51:59.837Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "1c47625c5c3f31b498f8fea974720772e2c87a01710650ab959d464230912875",
-      "verified_at": "2026-12-14T09:03:43.301Z",
+      "content_hash": "a48f3e53f92952b71637dc2be2cd12bf0a0e93af9c92fa7c5fc1bc5c8174bfbe",
+      "verified_at": "2026-12-14T20:51:55.344Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T09:03:43.301Z"
+      "last_updated": "2026-12-14T20:51:55.344Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -6066,14 +6066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-events",
-      "content_hash": "1ef33b0511d74fde6beb4c66f0e56088a2c154fed3fb6f30eb93787dc0a78f34",
-      "verified_at": "2026-12-11T23:22:20.212Z",
+      "content_hash": "c5fa825e19fbeadc817c613b77711b54207c3a0a5896751dd848f71be79f249a",
+      "verified_at": "2026-12-14T20:51:59.836Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T23:22:20.212Z"
+      "last_updated": "2026-12-14T20:51:59.836Z"
     },
     "HelixDB/helix-db": {
       "repository": "HelixDB/helix-db",
