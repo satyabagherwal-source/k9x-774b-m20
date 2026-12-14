@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T11:48:33.366Z",
-    "lastVerified": "2026-12-14T11:48:33.366Z",
+    "lastChecked": "2026-12-14T12:06:47.833Z",
+    "lastVerified": "2026-12-14T12:06:47.833Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -247,22 +247,21 @@
     "lastVerified": "2026-12-14T09:24:08.171Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T11:06:02.366Z",
-    "lastVerified": "2026-12-14T11:06:02.366Z",
+    "lastChecked": "2026-12-14T12:06:42.538Z",
+    "lastVerified": "2026-12-14T12:06:42.538Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "9c637ac9802b4e28e184cee4c606b7ed47712f3e0dbb8a1ba43c6c30576b444b",
+    "contentHash": "58ea0f85cb6170ebd252d1b0a9edbd4bfb2886936081cde02aa9e30149b11fe0",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "2bb05acf"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -806,9 +805,9 @@
   "influxdata-influxdb": {
     "name": "influxdb",
     "officialUrl": "https://github.com/influxdata/influxdb",
-    "lastChecked": "2026-12-13T08:53:55.824Z",
+    "lastChecked": "2026-12-14T12:06:35.016Z",
     "revisionIdentifier": "185688a5",
-    "lastVerified": "2026-12-13T08:53:55.824Z"
+    "lastVerified": "2026-12-14T12:06:35.016Z"
   },
   "sharkdp-bat": {
     "name": "bat",
@@ -1098,9 +1097,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-14T04:37:32.634Z",
+    "lastChecked": "2026-12-14T12:06:32.445Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-14T04:37:32.634Z"
+    "lastVerified": "2026-12-14T12:06:32.445Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -1576,9 +1575,9 @@
   "moby-buildkit": {
     "name": "buildkit",
     "officialUrl": "https://github.com/moby/buildkit",
-    "lastChecked": "2026-12-13T11:53:09.779Z",
+    "lastChecked": "2026-12-14T12:06:30.048Z",
     "revisionIdentifier": "686edfa5",
-    "lastVerified": "2026-12-13T11:53:09.779Z"
+    "lastVerified": "2026-12-14T12:06:30.048Z"
   },
   "cilium-cilium": {
     "name": "cilium/cilium",
@@ -7081,5 +7080,46 @@
     "lastChecked": "2026-12-14T11:48:16.667Z",
     "revisionIdentifier": "341da706",
     "lastVerified": "2026-12-14T11:48:16.667Z"
+  },
+  "facebook-folly": {
+    "name": "meta/folly",
+    "officialUrl": "https://github.com/facebook/folly",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-14T12:06:29.607Z",
+    "lastVerified": "2026-12-14T12:06:29.607Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-meta-folly",
+    "contentHash": "3f8bd3a9b6b5b845b545d483ee980e1f7e37203e04203e5c50e7232808229fda",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-autotrust-jev-35b-nvfp4": {
+    "name": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
+    "officialUrl": "https://huggingface.co/autotrust/JEV-35B-NVFP4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T12:06:25.701Z",
+    "lastVerified": "2026-12-14T12:06:25.701Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4",
+    "contentHash": "5edd1abd954f67bc49f1ffebfe576aa85c668674910393c076d61486d5d09d3a",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mohamedrejeb-compose-rich-editor": {
+    "name": "compose-rich-editor",
+    "officialUrl": "https://github.com/MohamedRejeb/compose-rich-editor",
+    "lastChecked": "2026-12-14T12:06:27.489Z",
+    "revisionIdentifier": "506ec65e",
+    "lastVerified": "2026-12-14T12:06:27.489Z"
   }
 }

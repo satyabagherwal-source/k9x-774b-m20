@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T11:48:37.018Z",
+  "last_updated": "2026-12-14T12:06:51.378Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-14T05:27:09.855Z",
@@ -138,9 +138,9 @@
       "staged_for_review": 1
     },
     "facebook-folly-learnings.md": {
-      "processed_at": "2026-12-12T16:54:16.115Z",
+      "processed_at": "2026-12-14T12:06:48.008Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "hf-unsloth-qwen3.8-flash-next-gguf-learnings.md": {
       "processed_at": "2026-12-08T21:36:31.036Z",
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-13T01:26:27.758Z",
+      "processed_at": "2026-12-14T12:06:49.637Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2823,7 +2823,7 @@
       "staged_for_review": 0
     },
     "hf-autotrust-jev-35b-nvfp4-learnings.md": {
-      "processed_at": "2026-12-12T15:57:47.255Z",
+      "processed_at": "2026-12-14T12:06:48.983Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4863,7 +4863,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10728,
+  "total_dossiers_evaluated": 10731,
   "total_canonical_promoted": 961,
-  "total_staged_for_review": 7942
+  "total_staged_for_review": 7943
 }

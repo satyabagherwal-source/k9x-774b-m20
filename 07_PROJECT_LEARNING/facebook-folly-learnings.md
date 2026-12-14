@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source**: github ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
-> **Source Version**: `4fb1c287`  
+> **Source Version**: `7ec5ce52`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T16:54:04.262Z  
+> **Timestamp**: 2026-12-14T12:06:29.612Z  
 > **Learning ID**: `learn-github-meta-folly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T16:54:04.256Z  
+> **Harvest Timestamp**: 2026-12-14T12:06:29.607Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An open-source C++ library developed and used at Facebook.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30579 stars
+- **Stars / Engagement**: 30582 stars
 
 ---
 
@@ -2385,404 +2385,486 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `75b1a3b7` (2026-12-12)
-**Commit Message**: Fix SingletonRelaxedCounter UAF on thread exit
+### Incident Patch 1: `cb52e961` (2026-12-12)
+**Commit Message**: Use std::string_view in the remaining folly/debugging code
 
 Summary:
-Problem: getCounters scrapes segfault in SingletonRelaxedCounterBase::aggregate_, at the entry->counter load.
+Replaces the last `folly::StringPiece` uses in `folly/debugging` with `std::string_view`: the print helpers in `SignalHandler.cpp` and `SignalHandlerWindows.cpp`, `LibSegFault.cpp`, and the symbolizer tests. `LibSegFault.cpp` splits `FOLLY_SEGFAULT_SIGNALS` with `find` and `remove_prefix` in place of `split_step`, with the same result. Drops `#include <folly/Range.h>` from the files that no longer use it.
 
-The bug is a stale map entry that outlives its thread. The counter tracks one entry per thread per DSO in a global map. On thread exit the lifetime destructor erases the entry. But a counter use from a thread_local destroyed after the counter lifetime re-registers the erased entry. Such a thread_local is one constructed before this thread first counter use, since destruction runs in reverse order. Nothing ever erases the entry again. Once the thread exits and its TLS is unmapped or recycled, the entry dangles. A later scrape can then fault dereferencing it.
+`Elf.h` and `Symbolizer.h` keep `folly/Range.h`, and `Symbolizer.h` keeps `folly/Optional.h`: existing code relies on those headers to bring them in.
 
-Locking cannot protect against this because there is no race on the map. aggregate holds the read lock for the whole walk. Erase takes the write lock. So erase-during-walk is impossible. By the time aggregate runs, the entry is simply wrong. It was re-inserted after its only eraser already ran. The window exists because C++ thread_local destructors run before the pthread-key destructor that sets the thread_is_dying mark. So the re-registering use sails past the d
+Reviewed By: dtolnay
 
-**File**: `folly/concurrency/SingletonRelaxedCounter.h` (modified, +12/-1)
+Differential Revision: D137956497
+
+fbshipit-source-id: 8fc5b06cb1c8251991ebf80c6f01bc3ad7e4a542
+
+**File**: `folly/debugging/exception_tracer/ExceptionCounterLib.cpp` (modified, +0/-1)
 ```diff
-@@ -52,6 +52,9 @@ class SingletonRelaxedCounterBase {
-   struct CounterAndCache {
-     Counter counter; // valid during LocalLifetime object lifetime
-     Counter* cache; // points to counter when counter is valid
-+    //  Set when the owning thread's LocalLifetime is destroyed. No default
-+    //  member initializer: this struct must stay trivial.
-+    bool lifetimeDestroyed;
-   };
-   static_assert(std::is_trivial_v<CounterAndCache>);
+@@ -19,7 +19,6 @@
+ #include <iosfwd>
+ #include <unordered_map>
  
-@@ -110,6 +113,7 @@ class SingletonRelaxedCounterBase {
-       atomic_ref(global.fallback).fetch_add(current, std::memory_order_relaxed);
-       entry_counter.store(Signed(0), std::memory_order_relaxed);
-       entry->cache = nullptr;
-+      entry->lifetimeDestroyed = true;
-       tracking->lifetimes.erase(this);
-     }
- 
-@@ -162,7 +166,14 @@ class SingletonRelaxedCounterBase {
-       return global.fallback;
-     }
-     auto& state = arg.local();
--    arg.lifetime().track(global, state); // idempotent
-+    //  thread_is_dying is set from a pthread-key destructor, which runs
-+    //  after the C++ thread_local destructors. A counter use from a
-+    //  thread_local destroyed after this lifetime must not re-register it.
-+    if (state.lifetimeDestroyed) {
-+      return global.fallback;
-+    }
-+    auto& lifetime = arg.lifetime();
-+    lifetime.track(global, state); // idempotent
-     auto const cache = state.cache;
-     return FOLLY_LIKELY(!!cache) ? *cache : global.fallback;
-   }
+-#include <folly/Range.h>
+ #include <folly/SingletonThreadLocal.h>
+ #include <folly/Synchronized.h>
+ #include <folly/hash/SpookyHashV2.h>
 ```
 
-**File**: `folly/concurrency/test/SingletonRelaxedCounterTest.cpp` (modified, +69/-0)
+**File**: `folly/debugging/symbolizer/SignalHandler.cpp` (modified, +4/-3)
 ```diff
-@@ -71,6 +71,75 @@ TEST_F(SingletonRelaxedCounterTest, CompatibilityWithThreadLocalMany) {
-   EXPECT_EQ(0, Counter::count());
+@@ -24,6 +24,7 @@
+ #include <cerrno>
+ #include <ctime>
+ #include <mutex>
++#include <string_view>
+ #include <vector>
+ 
+ #include <glog/logging.h>
+@@ -280,7 +281,7 @@ void signalHandler(int signum, siginfo_t* info, void* uctx);
+ // Initialized by installFatalSignalHandler
+ SafeStackTracePrinter* gStackTracePrinter;
+ 
+-void print(StringPiece sp) {
++void print(std::string_view sp) {
+   gStackTracePrinter->print(sp);
  }
  
-+TEST_F(SingletonRelaxedCounterTest, NoReRegisterAfterLifetimeDestruction) {
-+  struct ReRegisterTag {};
-+  using LocalCounter = SingletonRelaxedCounter<size_t, ReRegisterTag>;
-+  //  Destroyed after the counter's own thread-local lifetime (constructed
-+  //  before first counter use), so its destructor runs while the lifetime
-+  //  is already gone and thread_is_dying is not yet set.
-+  struct CounterUseInDtor {
-+    ~CounterUseInDtor() {
-+      LocalCounter::add(1);
-+      LocalCounter::sub(1);
-+    }
-+  };
-+  std::atomic<bool> stop{false};
-+  std::thread scraper([&] {
-+    while (!stop.load(std::memory_order_relaxed)) {
-+      std::ignore = LocalCounter::count();
-+    }
-+  });
-+  static constexpr size_t const kRounds = 100;
-+  static constexpr size_t const kNumThreads = 32;
-+  for (size_t round = 0; round < kRounds; ++round) {
-+    std::vector<std::thread> threads(kNumThreads);
-+    for (auto& thread : threads) {
-+      thread = std::thread([] {
-+        thread_local CounterUseInDtor first;
-+        std::ignore = first;
-+        LocalCounter::add(1);
-+        LocalCounter::sub(1);
-+      });
-+    }
-+    for (auto& thread : threads) {
-+      thread.join();
-+    }
-+  }
-+  stop.store(true, std::memory_order_relaxed);
-+  scraper.join();
-+  //  All per-thread counts drain to the fallback at thread exit; the dtor
-+  //  pairs net to zero there as well. A re-registered dead lifetime leaves
-+  //  a stale entry behind for the scraper to fault on.
-+  EXPECT_EQ(0, LocalCounter::count());
-+}
-+
-+TEST_F(SingletonRelaxedCounterTest, PostDestroyMutationsReachFallback) {
-+  struct FallbackTag {};
-+  using LocalCounter = SingletonRelaxedCounter<size_t, FallbackTag>;
-+  //  Unbalanced: catches a fix that silently drops post-destroy mutations
-+  //  instead of routing them to the fallback (balanced ops would mask that).
-+  struct CounterAddInDtor {
-+    ~CounterAddInDtor() { LocalCounter::add(1); }
-+  };
-+  static constexpr size_t const kRounds = 50;
-+  static constexpr size_t const kNumThreads = 16;
-+  for (size_t round = 0; round < kRounds; ++round) {
-+    std::vector<std::thread> threads(kNumThreads);
-+    for (auto& thread : threads) {
-+      thread = std::thread([] {
-+        thread_local CounterAddInDtor first;
-+        std::ignore = first;
-+        LocalCounter::add(1);
-+        LocalCounter::sub(1);
-+      });
-+    }
-+    for (auto& thread : threads) {
-+      thread.join();
-+    }
-+  }
-+  EXPECT_EQ(kRounds * kNumThreads, LocalCounter::count());
-+}
-+
- TEST_F(SingletonRelaxedCounterTest, MultithreadCorrectness) {
-   static constexpr size_t const kPerThreadIncrements = 1000000;
-   static constexpr size_t const kNumThreads = 24;
-```
-
----
-
-### Incident Patch 2: `bf5cff98` (2026-12-11)
-**Commit Message**: folly/system: retry MADV_COLLAPSE on EAGAIN in MemoryMapping::mlock
-
-Summary:
-`MemoryMapping::mlock()` with `LockFlags::tryCollapseToTHP = true` calls
-`madvise(addr, len, MADV_POPULATE_READ)` followed by a single
-`madvise(addr, len, MADV_COLLAPSE)` per `memOpInChunks` slice (2 MiB by
-default). In Linux `mm/khugepaged.c:madvise_collapse()` (verified on both
-`v6.13-fb` and `v7.1-fb`), `MADV_COLLAPSE` drains LRU batches
-(`lru_add_drain_all()`) on entry and returns `EAGAIN` when a page is
-transiently locked, off-LRU, or has a temporary refcount pin.
-
-Use a bounded retry loop (up to 3 attempts on `errno == EAGAIN`, zero sleeps)
-inside the `MADV_POPULATE_READ` success branch; avoids hanging indefinitely on
-persistently pinned pages (`SCAN_PAGE_COUNT`) while recovering transient
-concurrent-reader `EAGAIN` (verified on live Linux 6.16.1 BTRFS: 93.8% → 100.0%
-collapsed under 4 concurrent `pread()` threads).
-
-Differential Revision: D137935423
-
-fbshipit-source-id: bb506a28c14952a6e128bdff2e0d8ed4093348f5
-
-**File**: `folly/system/MemoryMapping.cpp` (modified, +6/-1)
-```diff
-@@ -353,7 +353,12 @@ bool MemoryMapping::mlock(LockMode mode, LockFlags flags) {
-         if (flags.tryCollapseToTHP &&
-             len >= static_cast<size_t>(kDefaultMlockChunkSize)) {
-           if (madvise(addr, len, MADV_POPULATE_READ) == 0) {
--            madvise(addr, len, MADV_COLLAPSE);
-+            constexpr int kMaxCollapseAttempts = 3;
-+            for (int attempt = 0; attempt < kMaxCollapseAttempts; ++attempt) {
-+              if (madvise(addr, len, MADV_COLLAPSE) == 0 || errno != EAGAIN) {
-+                break;
-+              }
-+            }
-           }
-         }
-         // If no flags are set, mlock2() behaves exactly the same as
-```
-
----
-
-### Incident Patch 3: `0434766f` (2026-12-10)
-**Commit Message**: Fix atomic_shared_ptr compare_exchange with libc++ on Apple and Android
-
-Summary:
-`folly::atomic_shared_ptr::compare_exchange_strong` and `compare_exchange_weak` can succeed when `expected` doesn't match the current value on platforms where the fallback implementation runs on libc++, such as macOS, iOS and Android. The fallback forwards to the `std::atomic_compare_exchange_*` free functions for `std::shared_ptr`, and libc++ implements them by comparing only the control block. Compare-exchange therefore succeeds when `expected` shares ownership with the current value but holds a different stored pointer (an alias of the same owner), or when neither has an owner. The standard requires both the stored pointer and the ownership to match.
-
-This causes two test failures on folly's macOS GitHub Actions CI:
-- `AtomicSharedPtr.SameOwnerDifferentPointerCompareExchange`
-- `AtomicSharedPtr.OwnerlessCompareExchangeAndExchange`
-
-Fix the fallback by implementing every operation under a lock. The fallback keeps the two words of a `std::shared_ptr<T>`, the stored pointer and the control-block pointer, and uses the lowest bit of the control-block pointer as a spin lock, so `sizeof(atomic_shared_ptr<
-
-**File**: `folly/concurrency/AtomicSharedPtr.h` (modified, +118/-21)
-```diff
-@@ -19,14 +19,19 @@
- #include <array>
- #include <atomic>
- #include <bit>
-+#include <cassert>
- #include <cstdint>
-+#include <cstring>
-+#include <memory>
-+#include <new>
- #include <thread>
+@@ -291,7 +292,7 @@ void flush() {
+ void printDec(uint64_t val) {
+   char buf[to_ascii_size_max_decimal<uint64_t>];
+   size_t n = to_ascii_decimal(buf, val);
+-  gStackTracePrinter->print(StringPiece(buf, n));
++  gStackTracePrinter->print(std::string_view(buf, n));
+ }
  
- #include <folly/PackedSyncPtr.h>
+ void printHex(uint64_t val) {
+@@ -300,7 +301,7 @@ void printHex(uint64_t val) {
+   *out++ = '0';
+   *out++ = 'x';
+   out += to_ascii_lower<16>(out, buf + sizeof(buf), val);
+-  gStackTracePrinter->print(StringPiece(buf, out - buf));
++  gStackTracePrinter->print(std::string_view(buf, out - buf));
+ }
+ 
+ void dumpTimeInfo() {
+```
+
+**File**: `folly/debugging/symbolizer/SignalHandlerWindows.cpp` (modified, +7/-7)
+```diff
+@@ -31,9 +31,9 @@
+ #include <cwchar>
+ #include <exception>
+ #include <string>
++#include <string_view>
+ 
+ #include <folly/Indestructible.h>
+-#include <folly/Range.h>
+ #include <folly/debugging/symbolizer/SignalHandler.h>
+ #include <folly/lang/ToAscii.h>
+ 
+@@ -54,7 +54,7 @@ constexpr size_t kMaxSymbolNameChars = 1024;
+ 
+ void writeStderrW(const wchar_t* w, int wlen);
+ 
+-void writeStderr(StringPiece sp) {
++void writeStderr(std::string_view sp) {
+   DWORD written = 0;
+   ::WriteFile(
+       ::GetStdHandle(STD_ERROR_HANDLE),
+@@ -69,13 +69,13 @@ void writeStderrHex(uint64_t v) {
+   buf[0] = '0';
+   buf[1] = 'x';
+   size_t n = to_ascii_lower<16>(buf + 2, buf + sizeof(buf), v);
+-  writeStderr(StringPiece(buf, n + 2));
++  writeStderr(std::string_view(buf, n + 2));
+ }
+ 
+ void writeStderrDec(uint64_t v) {
+   char buf[to_ascii_size_max_decimal<uint64_t>];
+   size_t n = to_ascii_decimal(buf, v);
+-  writeStderr(StringPiece(buf, n));
++  writeStderr(std::string_view(buf, n));
+ }
+ 
+ const char* exceptionCodeName(DWORD code) {
+@@ -117,7 +117,7 @@ void writeAccessViolationDetail(EXCEPTION_RECORD* rec) {
+   }
+   const auto accessType = rec->ExceptionInformation[0];
+   const auto faultAddr = rec->ExceptionInformation[1];
+-  StringPiece op;
++  std::string_view op;
+   switch (accessType) {
+     case 0:
+       op = "read";
+@@ -205,7 +205,7 @@ void writeStderrW(const wchar_t* w, int wlen) {
+   int n = ::WideCharToMultiByte(
+       CP_UTF8, 0, w, wlen, buf, sizeof(buf), nullptr, nullptr);
+   if (n > 0) {
+-    writeStderr(StringPiece(buf, n));
++    writeStderr(std::string_view(buf, n));
+   }
+ }
+ 
+@@ -227,7 +227,7 @@ void writeStderrWPath(const wchar_t* w) {
+       buf[i] = '/';
+     }
+   }
+-  writeStderr(StringPiece(buf, len));
++  writeStderr(std::string_view(buf, len));
+ }
+ 
+ // Directory of the running executable, used as the DbgHelp symbol search path
+```
+
+**File**: `folly/debugging/symbolizer/test/DwarfBenchmark.cpp` (modified, +0/-1)
+```diff
+@@ -15,7 +15,6 @@
+  */
+ 
+ #include <folly/Benchmark.h>
+-#include <folly/Range.h>
+ #include <folly/debugging/symbolizer/Dwarf.h>
+ #include <folly/debugging/symbolizer/SymbolizedFrame.h>
+ #include <folly/debugging/symbolizer/Symbolizer.h>
+```
+
+**File**: `folly/debugging/symbolizer/test/ElfTest.cpp` (modified, +2/-2)
+```diff
+@@ -557,7 +557,7 @@ TEST_F(ElfTest, NoProgramHeadersReturnsNull) {
+ 
+ TEST_F(ElfTest, TinyNonElfFile) {
+   folly::test::TemporaryFile tmpFile;
+-  const static folly::StringPiece contents = "!";
++  const static std::string_view contents = "!";
+   folly::writeFull(tmpFile.fd(), contents.data(), contents.size());
+ 
+   ElfFile elfFile;
+@@ -730,7 +730,7 @@ TEST_F(ElfTest, SectionAddressRangeDoesNotOverflow) {
+ 
+ TEST_F(ElfTest, NonElfScript) {
+   folly::test::TemporaryFile tmpFile;
+-  const static folly::StringPiece contents =
++  const static std::string_view contents =
+       "#!/bin/sh\necho I'm small non-ELF executable\n";
+   folly::writeFull(tmpFile.fd(), contents.data(), contents.size());
+ 
+```
+
+**File**: `folly/debugging/symbolizer/test/SignalHandlerTest.cpp` (modified, +2/-2)
+```diff
+@@ -21,7 +21,6 @@
+ #include <folly/CPortability.h>
+ #include <folly/FileUtil.h>
  #include <folly/Portability.h>
- #include <folly/concurrency/detail/AtomicSharedPtr-detail.h>
- #include <folly/memory/SanitizeLeak.h>
- #include <folly/synchronization/AtomicUtil.h>
-+#include <folly/synchronization/detail/Sleeper.h>
+-#include <folly/Range.h>
+ #include <folly/coro/BlockingWait.h>
+ #include <folly/coro/Task.h>
+ #include <folly/executors/IOThreadPoolExecutor.h>
+@@ -32,6 +31,7 @@
+ #include <glog/logging.h>
  
- #if (defined(__GLIBCXX__) || FOLLY_HAS_ATOMIC_SHARED_PTR_HOOKED_LIBCXX) && \
-     FOLLY_HAS_PACKED_SYNC_PTR
-@@ -478,22 +483,102 @@ class atomic_shared_ptr {
+ #include <signal.h>
++#include <string_view>
  
- #else
+ #include <array>
+ #include <memory>
+@@ -58,7 +58,7 @@ std::string expectedAsyncFrames(const char* symbolized) {
+       : symbolized;
+ }
  
-+/*
-+ * Lock-based fallback for platforms without the hooked implementation.
-+ *
-+ * The std::atomic_* free functions for std::shared_ptr are not used: libc++
-+ * implements their compare-exchange by comparing only the control block, but
-+ * compare-exchange must also compare the stored pointer.
-+ *
-+ * The value is kept as the two words of a std::shared_ptr<T>, the stored
-+ * pointer and the control-block pointer, which libc++, libstdc++ and the MSVC
-+ * STL all lay out in that order and which can be relocated by copying them.
-+ * The lowest bit of the control-block pointer, which its alignment leaves
-+ * zero, is the lock, so the object is no larger than a std::shared_ptr<T>.
-+ *
-+ * Every operation takes the lock, so operations on one object are totally
-+ * ordered, which satisfies memory_order_seq_cst. The memory_order arguments
-+ * are accepted for API compatibility and ignored.
-+ *
-+ * Values displaced by an operation are destroyed after the lock is released,
-+ * so a deleter may use the same atomic_shared_ptr.
-+ */
- template <typename T>
- class atomic_shared_ptr {
-  private:
--  std::shared_ptr<T> rep_;
-+  struct Rep {
-+    std::uintptr_t ptr;
-+    std::uintptr_t ctrl;
-+  };
-+  static_assert(sizeof(std::shared_ptr<T>) == sizeof(Rep));
-+  static_assert(std::atomic<std::uintptr_t>::is_always_lock_free);
-+
-+  static constexpr std::uintptr_t kLocked = 1;
-+
-+  // Accessed only while the lock is held, or by the constructor and the
-+  // destructor.
-+  mutable std::uintptr_t ptr_ = 0;
-+  // The control-block pointer, with kLocked set while the lock is held.
-+  mutable std::atomic<std::uintptr_t> ctrl_ = 0;
-+
-+  // Moves the ownership held by p into the returned Rep and leaves p empty.
-+  FOLLY_ALWAYS_INLINE static Rep toRep(std::shared_ptr<T>&& p) noexcept {
-+    Rep rep;
-+    std::memcpy(&rep, static_cast<const void*>(std::addressof(p)), sizeof(p));
-+    assert(rep.ptr == reinterpret_cast<std::uintptr_t>(p.get()));
-+    assert((rep.ctrl & kLocked) == 0);
-+    ::new (static_cast<void*>(std::addressof(p))) std::shared_ptr<T>();
-+    return rep;
-+  }
-+
-+  // Returns a std::shared_ptr<T> that takes over the ownership held by rep.
-+  FOLLY_ALWAYS_INLINE static std::shared_ptr<T> fromRep(
-+      const Rep& rep) noexcept {
-+    std::shared_ptr<T> p;
-+    std::memcpy(static_cast<void*>(std::addressof(p)), &rep, sizeof(p));
-+    return p;
-+  }
-+
-+  Rep lock() const noexcept {
-+    auto ctrl = ctrl_.load(std::memory_order_relaxed);
-+    detail::Sleeper sleeper;
-+    while (true) {
-+      if (ctrl & kLocked) {
-+        sleeper.wait();
-+        ctrl = ctrl_.load(std::memory_order_relaxed);
-+      } else if (ctrl_.compare_exchange_weak(
-+                     ctrl,
-+                     ctrl | kLocked,
-+                     std::memory_order_acquire,
-+                     std::memory_order_relaxed)) {
-+        return {ptr_, ctrl};
-+      }
-+    }
-+  }
-+
-+  FOLLY_ALWAYS_INLINE void unlock(const Rep& rep) const noexcept {
-+    ptr_ = rep.ptr;
-+    ctrl_.store(rep.ctrl, std::memory_order_release);
-+  }
+-void print(StringPiece sp) {
++void print(std::string_view sp) {
+   writeFull(STDERR_FILENO, sp.data(), sp.size());
+ }
  
-  public:
-   using value_type = std::shared_ptr<T>;
- 
-   FOLLY_ALWAYS_INLINE atomic_shared_ptr() = default;
-   FOLLY_ALWAYS_INLINE atomic_shared_ptr(std::nullptr_t) noexcept {}
--  FOLLY_ALWAYS_INLINE atomic_shared_ptr(std::shared_ptr<T> desired) noexcept
--      : rep_{std::move(desired)} {}
-+  FOLLY_ALWAYS_INLINE atomic_shared_ptr(std::shared_ptr<T> desired) noexcept {
-+    const auto rep = toRep(std::move(desired));
-+    ptr_ = rep.ptr;
-+    ctrl_.store(rep.ctrl, std::memory_order_relaxed);
-+  }
- 
-   atomic_shared_ptr(atomic_shared_ptr const&) = delete;
-   atomic_shared_ptr(atomic_shared_ptr&&) = delete;
- 
-+  FOLLY_ALWAYS_INLINE ~atomic_shared_ptr() {
-+    fromRep({ptr_, ctrl_.load(std::memory_order_relaxed)});
-+  }
-+
-   FOLLY_ALWAYS_INLINE void operator=(std::nullptr_t) noexcept {
-     store(nullptr);
-   }
-@@ -509,62 +594,74 @@ class atomic_shared_ptr {
-     return load();
-   }
- 
--  FOLLY_ALWAYS_INLINE bool is_lock_free() const noexcept {
--    return atomic_is_lock_free(&rep_);
--  }
-+  FOLLY_ALWAYS_INLINE bool is_lock_free() const noexcept { return false; }
- 
-   FOLLY_ALWAYS_INLINE std::shared_ptr<T> load(
--      std::memory_order order = std::memory_order_seq_cst) const noexcept {
--    return atomic_load_explicit(&rep_, order);
-+      std::memory_order = std::memory_order_seq_cst) const noexcept {
-+    auto
 ```
 
-**File**: `folly/concurrency/BUCK` (modified, +1/-0)
+**File**: `folly/debugging/symbolizer/test/SymbolizerTest.cpp` (modified, +12/-13)
 ```diff
-@@ -145,6 +145,7 @@ fb_dirsync_cpp_library(
-         "//folly/lang:safe_assert",
-         "//folly/memory:sanitize_leak",
-         "//folly/synchronization:atomic_util",
-+        "//folly/synchronization/detail:sleeper",
+@@ -19,10 +19,10 @@
+ #include <signal.h>
+ #include <array>
+ #include <cstdlib>
++#include <string_view>
+ 
+ #include <glog/logging.h>
+ #include <folly/Demangle.h>
+-#include <folly/Range.h>
+ #include <folly/ScopeGuard.h>
+ #include <folly/debugging/symbolizer/ElfCache.h>
+ #include <folly/debugging/symbolizer/SymbolizedFrame.h>
+@@ -69,12 +69,12 @@ TEST(Symbolizer, Single) {
+   EXPECT_EQ("folly::symbolizer::test::foo()", folly::demangle(a.name));
+ 
+   auto path = a.location.file.toString();
+-  folly::StringPiece basename(path);
++  std::string_view basename(path);
+   auto pos = basename.rfind('/');
+-  if (pos != folly::StringPiece::npos) {
+-    basename.advance(pos + 1);
++  if (pos != std::string_view::npos) {
++    basename.remove_prefix(pos + 1);
+   }
+-  EXPECT_EQ("SymbolizerTest.cpp", basename.str());
++  EXPECT_EQ("SymbolizerTest.cpp", basename);
+ }
+ 
+ TEST(Symbolizer, SingleCustomExePath) {
+@@ -109,12 +109,12 @@ TEST(Symbolizer, SingleCustomExePath) {
+     EXPECT_EQ("folly::symbolizer::test::foo()", folly::demangle(a.name));
+ 
+     auto path = a.location.file.toString();
+-    folly::StringPiece basename(path);
++    std::string_view basename(path);
+     auto pos = basename.rfind('/');
+-    if (pos != folly::StringPiece::npos) {
+-      basename.advance(pos + 1);
++    if (pos != std::string_view::npos) {
++      basename.remove_prefix(pos + 1);
+     }
+-    EXPECT_EQ("SymbolizerTest.cpp", basename.str());
++    EXPECT_EQ("SymbolizerTest.cpp", basename);
+   }
+ }
+ 
+@@ -206,7 +206,7 @@ TEST(SignalSafeElfCache, PathStringOrdering) {
+ TEST(SignalSafeElfCache, NonNullTerminatedLookup) {
+   SignalSafeElfCache cache;
+   const char path[] = "/proc/self/exe?";
+-  const StringPiece lookup(path, sizeof(path) - 2);
++  const std::string_view lookup(path, sizeof(path) - 2);
+   auto first = cache.getFile(lookup);
+ 
+   ASSERT_NE(nullptr, first);
+@@ -267,9 +267,8 @@ void expectFrameEq(
+       << shortName << " or fullName=" << fullName << " address: " << frame.addr
+       << " hex(address): " << std::hex << frame.addr;
+   // Use endsWith in case the build system adds extra paths in front.
+-  EXPECT_TRUE(
+-      folly::StringPiece(normalizePath(frame.location.file.toString()))
+-          .endsWith(normalizePath(file)))
++  EXPECT_TRUE(normalizePath(frame.location.file.toString())
++                  .ends_with(normalizePath(file)))
+       << ' ' << fullName << " address: " << frame.addr
+       << " hex(address): " << std::hex << frame.addr
+       << " frame.location.file.toString(): " << frame.location.file.toString()
+```
+
+**File**: `folly/debugging/symbolizer/tool/Addr2Line.cpp` (modified, +1/-1)
+```diff
+@@ -24,8 +24,8 @@
+ #include <array>
+ #include <cstdlib>
+ #include <iostream>
++#include <span>
+ 
+-#include <folly/Range.h>
+ #include <folly/debugging/symbolizer/Dwarf.h>
+ #include <folly/debugging/symbolizer/Elf.h>
+ #include <folly/debugging/symbolizer/SymbolizedFrame.h>
+```
+
+---
+
+### Incident Patch 2: `7ec5ce52` (2026-12-14)
+**Commit Message**: Add the lsmr transport to makeTransport and the CMake build
+
+Summary:
+## What
+- `makeTransport` builds the lsmr transport for a NIC whose transport config is `lsmr`.
+- `PacketType::LSMR_FRAME`, the `lsmr` fields of `TransportConfig` (id 13) and `TransportStats` (id 6), and lsmr's cases in `usesPortLevelAddressing`, `isAlwaysRetransmittingType` and `RoceTransportConfig::fromThrift` ship.
+- CMake: `-DPACKSIM_METAROCE_SOURCE_DIR=<facebookincubator/metaroce checkout>` builds libsoftmetaroce from that checkout with the checkout's own `libsoftmetaroce/CMakeLists.txt`, and adds lsmr and its tests to the build. Inside packsim's build, libsoftmetaroce takes packsim's compile options, including `-O3` in a `RelWithDebInfo` build; the comment on that `-O3` option says so. The option needs GCC 13 or newer and Boost 1.78 or newer, as libsoftmetaroce does. Without it, the build leaves out `packsim/transport/lsmr/` and defines `PACKSIM_NO_LSMR`, under which `makeTransport` refuses an lsmr NIC with an error that names the option. The lsmr schemas are generated either way, because `transport_config.thrift` and `transport_stats.thrift` include them.
+- `packsim/README.md` lists the two transports, exp
+
+**File**: `tool/fbcode_builder/manifests/packsim` (modified, +3/-2)
+```diff
+@@ -39,8 +39,9 @@ BUILD_TESTS=ON
+ [cmake.defines.test=off]
+ BUILD_TESTS=OFF
+ 
+-# packsim's dependency set is exhaustive: every angled include in the export
+-# resolves to one of these, to the C++ standard library, or to
++# packsim's dependency set is exhaustive: outside the optional lsmr transport,
++# whose dependencies this manifest does not list, every angled include in the
++# export resolves to one of these, to the C++ standard library, or to
+ # <fcntl.h>/<unistd.h>/<sys/resource.h>.
+ #
+ # fbthrift is used for codegen and (de)serialization only -- packsim declares
+```
+
+---
+
+### Incident Patch 3: `81ab8ee1` (2026-12-12)
+**Commit Message**: Use the relocated deterministic atomic fixtures in Folly tests
+
+Summary:
+Update Folly's tests and benchmarks to use the deterministic scheduler and buffered atomic support in `folly/synchronization/testing`. Keep test target names and test cases unchanged.
+
+___
+
+landed-with-radar-review
+
+Differential Revision: D138293915
+
+fbshipit-source-id: f9956eb4569d473cca3a9944fad6c8db0f5b419a
+
+**File**: `folly/concurrency/container/test/BUCK` (modified, +3/-3)
+```diff
+@@ -9,7 +9,7 @@ fb_dirsync_cpp_unittest(
+         "//folly/concurrency/container:atomic_grow_array",
+         "//folly/lang:keep",
+         "//folly/portability:gtest",
+-        "//folly/test:deterministic_schedule",
++        "//folly/synchronization/testing:deterministic_schedule",
+     ],
+ )
+ 
+@@ -26,7 +26,7 @@ fb_dirsync_cpp_unittest(
+         "//folly/portability:gflags",
+         "//folly/portability:gtest",
+         "//folly/synchronization:atomic_notification",
+-        "//folly/test:deterministic_schedule",
++        "//folly/synchronization/testing:deterministic_schedule",
+     ],
+ )
+ 
+@@ -37,7 +37,7 @@ fb_dirsync_cpp_unittest(
+     deps = [
+         "//folly/concurrency/container:lock_free_ring_buffer",
+         "//folly/portability:gtest",
+-        "//folly/test:deterministic_schedule",
++        "//folly/synchronization/testing:deterministic_schedule",
      ],
  )
  
 ```
 
-**File**: `folly/concurrency/CMakeLists.txt` (modified, +1/-0)
+**File**: `folly/concurrency/container/test/LockFreeRingBufferTest.cpp` (modified, +1/-1)
 ```diff
-@@ -24,6 +24,7 @@ folly_add_library(
-     folly_memory_sanitize_leak
-     folly_packed_sync_ptr
-     folly_synchronization_atomic_util
-+    folly_synchronization_detail_sleeper
- )
+@@ -19,7 +19,7 @@
  
- folly_add_library(
+ #include <folly/concurrency/container/LockFreeRingBuffer.h>
+ #include <folly/portability/GTest.h>
+-#include <folly/test/DeterministicSchedule.h>
++#include <folly/synchronization/testing/DeterministicSchedule.h>
+ 
+ namespace folly {
+ 
 ```
 
-**File**: `folly/concurrency/test/AtomicSharedPtrTest.cpp` (modified, +30/-0)
+**File**: `folly/concurrency/container/test/RelaxedConcurrentPriorityQueueTest.cpp` (modified, +1/-1)
 ```diff
-@@ -54,6 +54,8 @@ TEST(AtomicSharedPtr, operators) {
- #if FOLLY_HAS_ATOMIC_SHARED_PTR_HOOKED
-   std::atomic<std::array<std::uint64_t, 2>> probe{};
-   EXPECT_EQ(fooptr.is_lock_free(), probe.is_lock_free());
-+#else
-+  EXPECT_FALSE(fooptr.is_lock_free());
- #endif
-   auto i = new int(5);
-   std::shared_ptr<int> s(i);
-@@ -619,6 +621,34 @@ TEST(AtomicSharedPtr, OwnerlessCompareExchangeAndExchange) {
-   EXPECT_TRUE(ptr.compare_exchange_strong(expected, {}));
- }
+@@ -25,7 +25,7 @@
+ #include <folly/portability/GFlags.h>
+ #include <folly/portability/GTest.h>
+ #include <folly/synchronization/AtomicNotification.h>
+-#include <folly/test/DeterministicSchedule.h>
++#include <folly/synchronization/testing/DeterministicSchedule.h>
  
-+TEST(AtomicSharedPtr, DeleterReentersAtomic) {
-+  // Deleters of values that an operation displaces can use the same atomic.
-+  int value = 7;
-+  int deletions = 0;
-+  atomic_shared_ptr<int> ptr;
-+  const auto reentrant = [&] {
-+    return std::shared_ptr<int>(&value, [&](int*) {
-+      ++deletions;
-+      EXPECT_NE(ptr.load(), nullptr);
-+      ptr.store(std::make_shared<int>(deletions));
-+    });
-+  };
-+
-+  ptr.store(reentrant());
-+  ptr.store(std::make_shared<int>(0));
-+  EXPECT_EQ(deletions, 1);
-+  EXPECT_EQ(*ptr.load(), 1);
-+
-+  auto expected = reentrant();
-+  EXPECT_FALSE(ptr.compare_exchange_strong(expected, reentrant()));
-+  EXPECT_EQ(deletions, 3);
-+  EXPECT_EQ(*ptr.load(), 3);
-+  EXPECT_EQ(*expected, 1);
-+
-+  // Leave no reentrant value for the destructor, even if a check above fails.
-+  ptr.store(nullptr);
-+}
-+
- #if FOLLY_HAS_ATOMIC_SHARED_PTR_HOOKED
+ #include <glog/logging.h>
  
- static_assert(sizeof(atomic_shared_ptr<int>) == 16);
+```
+
+**File**: `folly/concurrency/container/test/atomic_grow_array_test.cpp` (modified, +1/-1)
+```diff
+@@ -25,7 +25,7 @@
+ 
+ #include <folly/lang/Keep.h>
+ #include <folly/portability/GTest.h>
+-#include <folly/test/DeterministicSchedule.h>
++#include <folly/synchronization/testing/DeterministicSchedule.h>
+ 
+ extern "C" FOLLY_KEEP int check_folly_atomic_grow_array_index(
+     folly::atomic_grow_array<int>& array, size_t const index) {
+```
+
+**File**: `folly/concurrency/test/AtomicSharedPtrTest.cpp` (modified, +1/-1)
+```diff
+@@ -31,7 +31,7 @@
+ #include <folly/portability/GFlags.h>
+ #include <folly/portability/GTest.h>
+ #include <folly/synchronization/detail/AtomicUtils.h>
+-#include <folly/test/DeterministicSchedule.h>
++#include <folly/synchronization/testing/DeterministicSchedule.h>
+ 
+ using namespace folly;
+ using namespace folly::test;
+```
+
+**File**: `folly/concurrency/test/BUCK` (modified, +5/-5)
+```diff
+@@ -80,7 +80,7 @@ fb_dirsync_cpp_unittest(
+         "//folly/portability:config",
+         "//folly/portability:gflags",
+         "//folly/portability:gtest",
+-        "//folly/test:deterministic_schedule",
++        "//folly/synchronization/testing:deterministic_schedule",
+         "//xplat/folly/synchronization/detail:atomic_utils",
+     ],
+ )
+@@ -102,7 +102,7 @@ fb_dirsync_cpp_unittest(
+         "//folly/portability:config",
+         "//folly/portability:gflags",
+         "//folly/portability:gtest",
+-        "//folly/test:deterministic_schedule",
++        "//folly/synchronization/testing:deterministic_schedule",
+         "//xplat/folly/synchronization/detail:atomic_utils",
+     ],
+ )
+@@ -188,7 +188,7 @@ fb_dirsync_cpp_unittest(
+         "//folly/portability:gflags",
+         "//folly/portability:gtest",
+         "//folly/synchronization:latch",
+-        "//folly/test:deterministic_schedule",
++        "//folly/synchronization/testing:deterministic_schedule",
+     ],
+ )
+ 
+@@ -229,7 +229,7 @@ fb_dirsync_cpp_unittest(
+         "//folly/portability:gflags",
+         "//folly/portability:gtest",
+         "//folly/synchronization:latch",
+-        "//folly/test:deterministic_schedule",
++        "//folly/synchronization/testing:deterministic_schedule",
+     ],
+ )
+ 
+@@ -243,7 +243,7 @@ fb_dirsync_cpp_unittest(
+         "//folly/concurrency:dynamic_bounded_queue",
+         "//folly/portability:gflags",
+         "//folly/portability:gtest",
+-        "//folly/test:deterministic_schedule",
++        "//folly/synchronization/testing:deterministic_schedule",
+     ],
+ )
+ 
+```
+
+**File**: `folly/concurrency/test/ConcurrentHashMapTest.cpp` (modified, +1/-1)
+```diff
+@@ -29,7 +29,7 @@
+ #include <folly/portability/GFlags.h>
+ #include <folly/portability/GTest.h>
+ #include <folly/synchronization/Latch.h>
+-#include <folly/test/DeterministicSchedule.h>
++#include <folly/synchronization/testing/DeterministicSchedule.h>
+ 
+ using namespace folly::test;
+ using namespace folly;
+```
+
+**File**: `folly/concurrency/test/DynamicBoundedQueueTest.cpp` (modified, +1/-1)
+```diff
+@@ -20,7 +20,7 @@
+ #include <folly/ProducerConsumerQueue.h>
+ #include <folly/portability/GFlags.h>
+ #include <folly/portability/GTest.h>
+-#include <folly/test/DeterministicSchedule.h>
++#include <folly/synchronization/testing/DeterministicSchedule.h>
+ 
+ #include <glog/logging.h>
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -2805,45 +2887,3 @@ Fix the fallback by implementing every operation under a lock. The fallback keep
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. SingletonRelaxedCounter UAF on thread exit
-
-**RULE**:
-When implementing operations in `folly/concurrency/SingletonRelaxedCounter.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `75b1a3b7`: SingletonRelaxedCounter UAF on thread exit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/concurrency/SingletonRelaxedCounter.h`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```c++
-// Verified production-grade fix pattern:
-    //  Set when the owning thread's LocalLifetime is destroyed. No default
-    //  member initializer: this struct must stay trivial.
-    bool lifetimeDestroyed;
-      entry->lifetimeDestroyed = true;
-    //  thread_is_dying is set from a pthread-key destructor, which runs
-    //  after the C++ thread_local destructors. A counter use from a
-    //  thread_local destroyed after this lifetime must not re-register it.
-    if (state.lifetimeDestroyed) {
-      return global.fallback;
-    }
-    auto& lifetime = arg.lifetime();
-    lifetime.track(global, state); // idempotent
-```
-
-**NEGATIVE CONSTRAINT**:
-```c++
-// Induced defect failure mode:
-    arg.lifetime().track(global, state); // idempotent
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `75b1a3b7` are properly handled with clean fallback behavior.

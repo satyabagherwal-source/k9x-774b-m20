@@ -18885,3 +18885,6 @@
 | `CYCLE-20261214-LEDZ` | `2026-12-14T11:48:24.983Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13983` | Yes (`267a493a...`) |
 | `CYCLE-20261214-LGTG` | `2026-12-14T11:48:28.132Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13984` | Yes (`86c19720...`) |
 | `CYCLE-20261214-LHYI` | `2026-12-14T11:48:29.610Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13985` | Yes (`2cde2455...`) |
+| `CYCLE-20261214-8KZE` | `2026-12-14T12:06:26.618Z` | `autotrust/AutoTrust-Decider-Pro-35B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-35b-nvfp4-learnings.md` | Yes (`5edd1abd...`) |
+| `CYCLE-20261214-8NXR` | `2026-12-14T12:06:30.447Z` | `meta/folly` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/facebook-folly-learnings.md` | Yes (`3f8bd3a9...`) |
+| `CYCLE-20261214-8YIX` | `2026-12-14T12:06:44.169Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13986` | Yes (`58ea0f85...`) |

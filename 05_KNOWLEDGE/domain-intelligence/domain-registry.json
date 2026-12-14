@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T11:48:36.507Z",
+  "last_updated": "2026-12-14T12:06:50.882Z",
   "total_records": 4068,
   "domains": {
     "A": {
@@ -17147,8 +17147,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "49217c52ecf6b1fb1721b799de811863d0482a179faf3c0f03a0a3b1b449b12a",
-      "created_at": "2026-12-13T11:02:18.246Z"
+      "content_hash": "dfb7596889ef7adcb5b96eb3fd374ce411ce35614daa632c50c48927a6de802c",
+      "created_at": "2026-12-14T12:06:44.798Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17597,8 +17597,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "0c2b73b575146252704a898810c4c06f66599af09b08b6ce2ab71b24dc7e0cd3",
-      "created_at": "2026-12-13T01:26:29.444Z"
+      "content_hash": "55a06a5e155c847b6275bb3ad1b7b543f5bef89ad8aa6580c651ca9d2a71ec07",
+      "created_at": "2026-12-14T12:06:50.882Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -20805,8 +20805,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-35B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-nvfp4-research-knowledge-intelligence-autotrust-autotrust-d.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
-      "content_hash": "e1008599e4126ad35131ef1c0f95e710538bef974da1aa7278c07ff10431aa17",
-      "created_at": "2026-12-12T15:57:28.013Z"
+      "content_hash": "5c0f4cbfdcdfde5d2f0a03a164252f6614e2decb328b1454d2fef07b8d8f0287",
+      "created_at": "2026-12-14T12:06:26.969Z"
     },
     "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-core-invariants",
@@ -20865,8 +20865,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-35b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-nvfp4-learnings-research-knowledge-intelligence-hf-autotrus.md",
       "repository": "hf-autotrust-jev-35b-nvfp4-learnings",
-      "content_hash": "f4240f30c8226e6180d9d0ca1ce6f7ec8ab19b8e6f11fec6d192c34cd45594b5",
-      "created_at": "2026-12-12T15:57:47.572Z"
+      "content_hash": "597f745a2d4bc6088578772cd3b71c4355c402c9e6f8d350cdea9679270e5a96",
+      "created_at": "2026-12-14T12:06:49.331Z"
     },
     "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-learnings-core-invariants",
@@ -47520,8 +47520,8 @@
       "title": "Quality & Verification Intelligence: meta/folly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-facebook-folly-quality-verification-intelligence-meta-folly-core-invariants.md",
       "repository": "meta/folly",
-      "content_hash": "d655910b142aa27e1f961d759fce036a0792d89577ca05473111c9cd263e9e9e",
-      "created_at": "2026-11-26T10:40:56.076Z"
+      "content_hash": "15506c59b591807e1a3c6780e15bda211c437aed60daaf44e4e92327a3877f81",
+      "created_at": "2026-12-14T12:06:30.799Z"
     },
     "domain_intelligence-quality-verification-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-facebook-folly-learnings-core-invariants",
@@ -47529,8 +47529,8 @@
       "title": "Quality & Verification Intelligence: facebook-folly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-facebook-folly-learnings-quality-verification-intelligence-facebook-folly-learni.md",
       "repository": "facebook-folly-learnings",
-      "content_hash": "b31ae2fac32929c8d35812446dd1827808e6588eb197cda960ba5f7411860e40",
-      "created_at": "2026-11-26T10:41:10.425Z"
+      "content_hash": "12b49f8852d1cf5a152d5ab9b0f96be99dd2125725a17f35e1d7b19dfe0be28c",
+      "created_at": "2026-12-14T12:06:48.682Z"
     },
     "DOM-D-68A82B80": {
       "record_id": "DOM-D-68A82B80",

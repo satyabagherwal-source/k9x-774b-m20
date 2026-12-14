@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-9GEL",
-    "timestamp": "2026-12-12T06:55:51.117Z",
-    "repository": "amir1376/ab-download-manager",
-    "learningId": "learn-github-amir1376-ab-download-manager",
-    "contentHash": "ef73c4b6c5d4639211138a1f09d7c13273d264523b3878080624f50c4af97395",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-NG1K",
-    "timestamp": "2026-12-12T07:06:43.832Z",
-    "repository": "argmaxinc/whisperkit-coreml",
-    "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml",
-    "contentHash": "59d0650c2a03e7bda5c0bb6d26c245adcb62e4bc2e42d2469adbec51fbfc6b83",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-NL0Y",
-    "timestamp": "2026-12-12T07:06:50.290Z",
-    "repository": "InsertKoinIO/koin",
-    "learningId": "learn-github-insertkoinio-koin",
-    "contentHash": "67d0c199ab7448984ccf32bb336ea5aa315907e532cde708e7c6bd77a3ebe23b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-NNZP",
     "timestamp": "2026-12-12T07:06:54.133Z",
     "repository": "argoproj/argo-workflows",
@@ -7490,6 +7445,51 @@
     "repository": "weaviate/weaviate",
     "learningId": "learn-github-weaviate-weaviate",
     "contentHash": "2cde2455428fb9a1a0df99c8252ca99d32650008d3568b2000e9b586d2ba60c2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-8KZE",
+    "timestamp": "2026-12-14T12:06:26.618Z",
+    "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
+    "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4",
+    "contentHash": "5edd1abd954f67bc49f1ffebfe576aa85c668674910393c076d61486d5d09d3a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-8NXR",
+    "timestamp": "2026-12-14T12:06:30.447Z",
+    "repository": "meta/folly",
+    "learningId": "learn-github-meta-folly",
+    "contentHash": "3f8bd3a9b6b5b845b545d483ee980e1f7e37203e04203e5c50e7232808229fda",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-8YIX",
+    "timestamp": "2026-12-14T12:06:44.169Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "58ea0f85cb6170ebd252d1b0a9edbd4bfb2886936081cde02aa9e30149b11fe0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

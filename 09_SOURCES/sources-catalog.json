@@ -1425,8 +1425,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/JEV-35B-NVFP4",
     "sourceVersion": "hf-autotrust-jev-35b-nvfp4",
     "license": "Open-Source",
-    "contentHash": "b3607e6ef97149a5373b4d44d704a2d00918219431fe7f0d47cc3c3232fbf226",
-    "lastHarvestedAt": "2026-12-12T15:57:27.722Z",
+    "contentHash": "5edd1abd954f67bc49f1ffebfe576aa85c668674910393c076d61486d5d09d3a",
+    "lastHarvestedAt": "2026-12-14T12:06:26.624Z",
     "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4"
   },
   "leonxlnx-taste-skill": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "2bb05acf",
+    "sourceVersion": "d97d5481",
     "license": "Apache-2.0",
-    "contentHash": "9c637ac9802b4e28e184cee4c606b7ed47712f3e0dbb8a1ba43c6c30576b444b",
-    "lastHarvestedAt": "2026-12-13T11:02:17.440Z",
+    "contentHash": "58ea0f85cb6170ebd252d1b0a9edbd4bfb2886936081cde02aa9e30149b11fe0",
+    "lastHarvestedAt": "2026-12-14T12:06:44.175Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -7663,10 +7663,10 @@
     "repository": "meta/folly",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/folly",
-    "sourceVersion": "4fb1c287",
+    "sourceVersion": "7ec5ce52",
     "license": "Apache-2.0",
-    "contentHash": "67d95b239267ec38c77706bd092d17d5d505be53effab578c1fb40bf250a9fc8",
-    "lastHarvestedAt": "2026-12-12T16:54:05.970Z",
+    "contentHash": "3f8bd3a9b6b5b845b545d483ee980e1f7e37203e04203e5c50e7232808229fda",
+    "lastHarvestedAt": "2026-12-14T12:06:30.453Z",
     "learningId": "learn-github-meta-folly"
   },
   "kotlin-kmp-production-sample": {

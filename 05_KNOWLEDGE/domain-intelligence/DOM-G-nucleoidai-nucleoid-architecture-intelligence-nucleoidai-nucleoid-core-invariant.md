@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "2bb05acf",
+  "source_version": "d97d5481",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-13T11:02:17.841Z",
+  "timestamp": "2026-12-14T12:06:44.511Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `2bb05acf`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T11:02:17.841Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `d97d5481`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T12:06:44.511Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), B (Product Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T11:02:15.635Z  
+> **Harvest Timestamp**: 2026-12-14T12:06:42.538Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1748,156 +1748,167 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2bb05acf` (2026-12-13)
-**Commit Message**: Draft NUC 203 Multi-File Runs
+### Incident Patch 1: `d97d5481` (2026-12-14)
+**Commit Message**: Draft NUC 204 All-Distinct Quantifiers
 
-Category: Runtime features, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
-registry, p = 1/5, no redraw, on 13-Dec-2026. No stale Draft was found
-first: main held no allocated Draft. The runtime applicability is
-new_feature, since no accepted option, API or program runs several files
-in one invocation, so the token comparison is skipped entirely.
+Category: Reasoning enhancement, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 3 of the five eligible categories in
+NUC 1's registry, p = 1/5, no redraw, on 14-Dec-2026. The token comparison
+therefore runs. No stale Draft was found first: the only allocated Draft
+on main, NUC 203, was claimed by another session about 40 minutes
+earlier.
 
-Requested change: the command line runs several source files in one
-invocation, nucleoid model.nuc scenario.nuc query.nuc, one after another
-in command-line order in one runtime.
-- Every file is read and compiled before any runs; the first that cannot
-  be read or does not compile fails the invocation and nothing runs.
-- Each file then runs as its own run, as Runtime::run_compiled runs it:
-  own transaction, step count, deferred suites and positions, so a
-  top-level return ends only its own file. The first failing run ends
-  the invocation.
-- On success the last file's result is printed, as a one-file run prints
-  its own, then the graph with --graph, then every file's failed
-  assertions in file order.
-- With several files each error and f
+Requested change: an all-distinct quantifier,
+all distinct NAME in COLLECTION: KEY, true when no two members of the
+collection give equal KEY values, as in
+numbered = all distinct a in Account: a.number.
+- The members are those that all and any range over, a list's items or a
+  class's instances; fewer than two members give true, and a null or
+  undefined collection stores null, as all and any do.
+- Keys are compared with the deep equality of distinct, assert, includes
+  and indexOf, so it gives what
+  COLLECTION.distinct(NAME -> KEY).length == COLLECTION.length gives, with
+  the collection evaluated once; a list or property pick states a
+  composite key.
+- Keys are evaluated in member order and the quantifier is false at the
+  first repeated key. The key reads in the enclosing context
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -133,6 +133,7 @@ Created: 31-Jul-2026
- | [185](nuc-0185.md) | Execution Step Limits | Automatic-Accepted: independent evaluation rejected it on the comment-free Rust source rule: `src/main.rs` declares the new `--max-steps` option with the new rustdoc comment `/// Fail any run that takes more than N execution steps.`, where `#[arg(long, help = "...")]` gives the same help line without a comment |
- | [191](nuc-0191.md) | Fixed Runtime Clock | Accepted |
- | [194](nuc-0194.md) | Command-Line Syntax Check | Accepted |
-+| [203](nuc-0203.md) | Multi-File Runs | Draft |
+@@ -215,6 +215,7 @@ Created: 31-Jul-2026
+ | [189](nuc-0189.md) | None Quantifiers | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
+ | [198](nuc-0198.md) | Definite Descriptions | Accepted |
+ | [202](nuc-0202.md) | Most Quantifiers | Accepted |
++| [204](nuc-0204.md) | All-Distinct Quantifiers | Draft |
  
- ### Utility enhancement
+ ### Language compatibility
  
-@@ -459,6 +460,7 @@ Created: 31-Jul-2026
- | [200](nuc-0200.md) | Throw Expressions | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement` takes 93 lexer tokens, while a fair accepted counterpart that writes its message as the f-string `f"no area for {$Room.name}"` and builds its rooms with NUC 175's comma-free named arguments takes 91, so the token gate fails for that case |
+@@ -461,6 +462,7 @@ Created: 31-Jul-2026
  | [201](nuc-0201.md) | Property Picks | Standards Track | Syntax enhancement | Accepted |
  | [202](nuc-0202.md) | Most Quantifiers | Standards Track | Reasoning enhancement | Accepted |
-+| [203](nuc-0203.md) | Multi-File Runs | Standards Track | Runtime features | Draft |
+ | [203](nuc-0203.md) | Multi-File Runs | Standards Track | Runtime features | Draft |
++| [204](nuc-0204.md) | All-Distinct Quantifiers | Standards Track | Reasoning enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0203.md` (added, +102/-0)
+**File**: `docs/nuc-0204.md` (added, +126/-0)
 ```diff
-@@ -0,0 +1,102 @@
-+# NUC 203 -- Multi-File Runs
+@@ -0,0 +1,126 @@
++# NUC 204 -- All-Distinct Quantifiers
 +
 +```
-+NUC: 203
-+Title: Multi-File Runs
++NUC: 204
++Title: All-Distinct Quantifiers
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Runtime features
-+Created: 13-Dec-2026
++Category: Reasoning enhancement
++Created: 14-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Let the command line run several source files in one invocation:
-+  `nucleoid model.nuc scenario.nuc query.nuc` runs the files one after
-+  another, in command-line order, in one runtime, so each file sees the
-+  classes, instances, declarations and rules that the files before it
-+  filed.
-+  - Every file is read and compiled before any file runs. The first file
-+    that cannot be read or does not compile fails the invocation, and no
-+    file runs.
-+  - Each file then runs as its own run, as `Runtime::run_compiled` runs a
-+    compiled program: with its own transaction, step count, deferred
-+    suites and source positions, so a top-level `return` ends only its own
-+    file. The first run that fails ends the invocation, and the files after
-+    it do not run.
-+  - When every file has run, the invocation prints the last file's result,
-+    as a run of one file prints its own, then the graph with `--graph`,
-+    then the failed assertions of every file, in file order.
-+  - With several files, each error and failed assertion is printed after
-+    the path of the file it comes from, as in
-+    `query.nuc: ReferenceError: total is not defined (line 1, column 1)`,
-+    so the reader knows which file's line and column it names.
-+- `nucleoid --check` takes several files the same way: it reads and
-+  compiles each in order, runs nothing, and reports the first file that
-+  fails, after its path.
-+- With no file or one file, every invocation behaves exactly as at the
-+  accepted revision, where a second file is a usage error,
-+  `error: unexpected argument '<path>' found`, with exit status 2. The
-+  first file keeps its argument, `[FILE]`, with its help and the `<FILE>`
-+  that `--check`'s missing-file error names; the further files are a new
-+  trailing argument, `[FILES]...`. No language syntax, built-in or library
-+  API changes.
-+- No accepted option, API or program runs several files in one
-+  invocation, so the runtime applicability is `new_feature` and the token
-+  comparison is skipped entirely, not passed.
++- Add a distinctness quantifier, `all distinct NAME in COLLECTION: KEY`,
++  beside the `all`, `any`, `none` and `most` quantifiers, the counting
++  quantifiers of [NUC 176](nuc-0176.md) and the definite descriptions of
++  [NUC 198](nuc-0198.md). It is true when no two members of the collection
++  give equal `KEY` values and false otherwise, so
++  `numbered = all distinct a in Account: a.number` holds while no two
++  accounts share a number.
++  - The members are those that `all` and `any` range over: a list's items
++    or a class's instances. A collection with fewer than two members has no
++    two keys to compare, so the quantifier is true for it; a null or
++    undefined collection stores `null`, as `all` and `any` do.
++  - Keys are compared with the deep equality that `distinct`, `assert`,
++    `includes` and `indexOf` use, so the quantifier gives what
++    `COLLECTION.distinct(NAME -> KEY).length == COLLECTION.length` gives,
++    with the collection evaluated once. A key may be any value, so a list
++    or a [NUC 201](nuc-0201.md) property pick, as in
++    `all distinct m in Meeting: m.{room, slot}`, states a composite key.
++  - Keys are evaluated in member order, and the quantifier is false at the
++    first key equal to an earlier one, as `all` is false at the first falsy
++    condition.
++  - The key is an expression in the enclosing context, as the condition of
++    the other quantifiers is, so it can read an enclosing binder, a
++    function's parameters and a method's `this`, which a callback cannot.
++- A declaration or class-level rule that holds the quantifier stays live:
++  it follows the members, the population and the properties its keys read,
++  as the other quantifiers do.
++- `all` and `distinct` keep every accepted reading. `all distinct` without a
++  name, `in` and a colon keeps [NUC 104](nuc-0104.md)'s class reference
++  `$distinct`, a binder named `distinct`, as in
++  `all distinct in xs: distinct > 0`, keeps [NUC 62](nuc-0062.md)'s reading,
++  and `xs.distinct(...)` keeps [NUC 71](nuc-0071.md)'s.
++- At the accepted revision `all distinct NAME in COLLECTION: KEY` is a
++  syntax error wherever the parser reads it: `r = all distinct v in xs: v`
++  raises `SyntaxError("Unexpected keyword 'in'")`. The new reading is taken
++  only in a final parse run after the accepted runs fail, after
++  [NUC 202](nuc-0202.md)'s most run, so every program that parses at the
++  accepted revision keeps its reading and only programs that failed to
++  parse change. No token kind or keyword is added.
++- This continuous Reasoning enhancement proposal states with one
++  quantifier what accepted spellings state by comparing two counts or by
++  nesting counting quantifiers, so the token comparison runs: each new case
++  is paired with its most compact accepted spelling.
 +
 +## Motivation
 +
-+- Language models build world models in pieces and keep them over time: a
-+  model file holds the classes and rules, while the facts, scenarios and
-+  questions that exercise it come and go in files of their own. An agent
-+  that keeps the model in one file and asks its questions from another
-+  needs to run both in one runtime, the model first, without rewriting
-+  either.
-+- Today the command line runs exactly one file. Running a model with a
-+  scenario means concatenating them into a temporary file, which loses
-+  each file's line numbers and changes what a top-level `return` ends:
-+  - With `model.nuc` holding `class Room` and
-+    `$Room.area = $Room.width * $Room.depth`, and `query.nuc` holding
-+    `r = Room(width=2, depth=3)` and `r.area + missing`, the concatenation
-+    fails with `ReferenceError: missing is not defined (line 4, column 1)`,
-+    a line that `query.nuc`, two lines long, does not have.
-+  - A `return` at the top of the model ends the concatenation there, so
-+    the query never runs.
-+- The line REPL reads a concatenation from standard input,
-+  `cat model.nuc query.nuc | nucleoid`, but it prints its banner and runs
-+  each statement as a submission of its own, printing a result for every
-+  statement and numbering an error's line within its submission.
-+- Logic-programming systems load several files into one program as a
-+  matter of course: SWI-Prolog consults every file given to `swipl` before
-+  its top level starts, and clingo grounds every file given to it as one
-+  program. Such tools, like `gcc`, report each error with the file it
-+  comes from.
-+- Compiling every file before running any keeps the rule that a single
-+  file already follows: a syntax error anywhere means nothing runs. A run
-+  of several files therefore fails before its first statement exactly when
-+  `nucleoid --check` of the same files fails.
++- World models state keys as well as conditions: no two accounts share a
++  number, no two meetings hold the same room in the same slot, no two
++  players of a round tie. Distinctness is a statement about pairs of
++  members, for all members a and b, a ≠ b implies key(a) ≠ key(b): the
++  `all_different` constraint of constraint programming, SMT-LIB's
++  `distinct` and OCL's `isUnique` iterator. Unlike `all`, `any` and the
++  counting quantifiers, it is not a condition on each member: whether an
++  account's number is acceptable depends on the other accounts' numbers.
++- At the accepted revision distinctness compares two counts, which names
++  the collection twice, or nests a counting quantifier, which names it
++  twice and compares the keys by hand:
 +
-+## Rationale
++  ```
++  numbered = Account.distinct(.number).length == Account.length
++  numbered = all a in Account: exactly 1 b in Account: b.number == a.number
++  ```
 +
-+- Pending: the proposer completes this section.
++- Inside a quantifier, a callback cannot read the enclosing binder, because
++  it starts from a fresh scope, so
++  `fair = all r in Round: Player.distinct(p -> p.scores[r.number]).length == Player.length`
++  raises `ReferenceError("r is not defined")`. Only the nested counting
++  spelling remains, and it writes the key twice:
 +
-+## Specification
++  ```
++  fair = all r in Round: all p in Player: exactly 1 q in Player: q.scores[r.number] == p.scores[r.number]
++  ```
 +
-+- Pending: the proposer completes this section.
++- With the all-distinct quantifier the key is stated once:
 +
-+## Errors
++  ```
++  numbered = all distinct a in Account: a.number
++  fair = all r in Round: all distinct p in Player: p.scores[r.number]
++  ```
 +
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
++- `numbered = all distinct a in Account: a.number` takes 11 lexer tokens,
++  against 15 for the `distinct` spelling and 20 for the counting spelling.
++  The nested `fair` declaration takes 21 against 35.
++- For a list of plain values the accepted `xs.distinct() == xs` takes 6
++  tokens, one fewer than `all distinct v in xs: v`,
 ```
+
+---
+
+### Incident Patch 2: `86cf9f4e` (2026-12-14)
+**Commit Message**: Resume NUC 203 Multi-File Runs
+
+Claims the stale Draft allocated by 2bb05acf (Draft NUC 203 Multi-File
+Runs, committed 2026-12-13T10:16:17Z). It waited about 24.5 hours with no
+allocation or claim commit, so this continuous /nuc-proposal cycle picks it
+up under the stale-Draft rule before selecting a new NUC.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+
 
 #### Recent Merged Pull Requests:
 - **PR #72** (closed): Bump the npm_and_yarn group with 2 updates (@dependabot[bot])
@@ -1925,13 +1936,13 @@ in command-line order in one runtime.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 203 Multi-File Runs
+## X. Draft NUC 204 All-Distinct Quantifiers
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2bb05acf`: Draft NUC 203 Multi-File Runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d97d5481`: Draft NUC 204 All-Distinct Quantifiers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -1939,8 +1950,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [203](nuc-0203.md) | Multi-File Runs | Draft |
-| [203](nuc-0203.md) | Multi-File Runs | Standards Track | Runtime features | Draft |
+| [204](nuc-0204.md) | All-Distinct Quantifiers | Draft |
+| [204](nuc-0204.md) | All-Distinct Quantifiers | Standards Track | Reasoning enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1950,7 +1961,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2bb05acf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d97d5481` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

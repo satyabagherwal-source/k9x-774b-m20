@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T11:48:36.220Z",
+  "last_updated": "2026-12-14T12:06:50.583Z",
   "directives": [
     {
       "id": "CD-001",
@@ -146644,6 +146644,26 @@
       "source_repo": "siderolabs-talos",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1D277D-activate-lvm-on-multipath-maps-not-path-.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-93H2",
+      "directive_title": "Draft NUC 204 All-Distinct Quantifiers",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-93H2-draft-nuc-204-all-distinct-quantifiers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-F19E97",
+      "directive_title": "Draft NUC 204 All-Distinct Quantifiers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F19E97-draft-nuc-204-all-distinct-quantifiers.md",
       "staged_date": "2026-12-14"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T11:48:29.625Z",
+  "last_updated": "2026-12-14T12:06:44.184Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "9c637ac9802b4e28e184cee4c606b7ed47712f3e0dbb8a1ba43c6c30576b444b",
-      "verified_at": "2026-12-13T11:02:17.451Z",
+      "content_hash": "58ea0f85cb6170ebd252d1b0a9edbd4bfb2886936081cde02aa9e30149b11fe0",
+      "verified_at": "2026-12-14T12:06:44.184Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T11:02:17.451Z"
+      "last_updated": "2026-12-14T12:06:44.184Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -17181,14 +17181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meta-folly",
-      "content_hash": "67d95b239267ec38c77706bd092d17d5d505be53effab578c1fb40bf250a9fc8",
-      "verified_at": "2026-12-12T16:54:05.981Z",
+      "content_hash": "3f8bd3a9b6b5b845b545d483ee980e1f7e37203e04203e5c50e7232808229fda",
+      "verified_at": "2026-12-14T12:06:30.462Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T16:54:05.981Z"
+      "last_updated": "2026-12-14T12:06:30.462Z"
     },
     "LiquidAI/LFM3-Omni-2B": {
       "repository": "LiquidAI/LFM3-Omni-2B",
@@ -18996,14 +18996,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-jev-35b-nvfp4",
-      "content_hash": "b3607e6ef97149a5373b4d44d704a2d00918219431fe7f0d47cc3c3232fbf226",
-      "verified_at": "2026-12-12T15:57:27.729Z",
+      "content_hash": "5edd1abd954f67bc49f1ffebfe576aa85c668674910393c076d61486d5d09d3a",
+      "verified_at": "2026-12-14T12:06:26.633Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T15:57:27.729Z"
+      "last_updated": "2026-12-14T12:06:26.633Z"
     },
     "Abiray/MiniMax-H3-Image-GGUF": {
       "repository": "Abiray/MiniMax-H3-Image-GGUF",

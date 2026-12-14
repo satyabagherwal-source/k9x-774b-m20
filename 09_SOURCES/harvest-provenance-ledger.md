@@ -18918,3 +18918,6 @@ Every entry in this ledger must capture:
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `43c3fa20` | Multi-dimensional audit evidence | 2026-12-14T11:48:24.989Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `8b109141` | Multi-dimensional audit evidence | 2026-12-14T11:48:28.138Z |
 | `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `4a62d01d` | Multi-dimensional audit evidence | 2026-12-14T11:48:29.615Z |
+| `learn-huggingface-autotrust-jev-35b-nvfp4` | `https://huggingface.co/autotrust/JEV-35B-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-14T12:06:26.624Z |
+| `learn-github-meta-folly` | `https://github.com/facebook/folly` | `7ec5ce52` | Multi-dimensional audit evidence | 2026-12-14T12:06:30.453Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d97d5481` | Multi-dimensional audit evidence | 2026-12-14T12:06:44.175Z |

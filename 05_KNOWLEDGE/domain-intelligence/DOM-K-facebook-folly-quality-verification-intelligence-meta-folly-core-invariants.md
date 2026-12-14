@@ -4,24 +4,24 @@
 {
   "source_repository": "meta/folly",
   "source_url": "https://github.com/facebook/folly",
-  "source_version": "ba27193e",
+  "source_version": "7ec5ce52",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-26T10:40:55.750Z",
+  "timestamp": "2026-12-14T12:06:30.797Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meta-folly",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meta/folly](https://github.com/facebook/folly) (Revision: `ba27193e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-26T10:40:55.750Z`  
+> **Provenance**: Harvested from [meta/folly](https://github.com/facebook/folly) (Revision: `7ec5ce52`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T12:06:30.797Z`  
 > **Learning ID**: `learn-github-meta-folly`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meta/folly:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T10:40:53.764Z  
+> **Harvest Timestamp**: 2026-12-14T12:06:29.607Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An open-source C++ library developed and used at Facebook.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30570 stars
+- **Stars / Engagement**: 30582 stars
 
 ---
 
@@ -1987,6 +1987,10 @@ int writeFileAtomicNoThrowImpl(
     iovec* iov,
     int count,
     const WriteFileAtomicOptions& options) {
+  if (filename.find('\0') != std::string_view::npos ||
+      options.temporaryDirectory.find('\0') != std::string::npos) {
+    return EINVAL;
+  }
   // create a null-terminated version of the filename
   auto filePathString = std::string{filename};
   auto temporaryFilePathString = fileutil_detail::getTemporaryFilePathString(
@@ -2082,12 +2086,7 @@ void writeFileAtomic(
 }
 
 void writeFileAtomic(
-    std::string_view filename,
-    ByteRange data,
-    mode_t permissions,
-    SyncType syncType) {
-  auto iov = getIOVecFor(data);
-  writeFileAtomic(fil
+    std
 ```
 
 ### Core Architecture Module: `folly/FileUtil.h`
@@ -2400,499 +2399,495 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ba27193e` (2026-11-26)
-**Commit Message**: F14: copies can miss keys that overflowed from empty chunks
+### Incident Patch 1: `cb52e961` (2026-12-12)
+**Commit Message**: Use std::string_view in the remaining folly/debugging code
 
 Summary:
-**Benefit.** Copying an F14 map or set could produce a copy in which `find` and `contains` report a key as missing although the copy holds it (`size()` and iteration still see it). This fixes it.
+Replaces the last `folly::StringPiece` uses in `folly/debugging` with `std::string_view`: the print helpers in `SignalHandler.cpp` and `SignalHandlerWindows.cpp`, `LibSegFault.cpp`, and the symbolizer tests. `LibSegFault.cpp` splits `FOLLY_SEGFAULT_SIGNALS` with `find` and `remove_prefix` in place of `split_step`, with the same result. Drops `#include <folly/Range.h>` from the files that no longer use it.
 
-**Why.** For tables that copy item by item (`F14ValueMap`/`F14ValueSet` of types that are not trivially copyable, and every `F14NodeMap`/`F14NodeSet`), `directBuildFrom` walks the chunks from the top down and stops once every item is copied, i.e. at the lowest occupied chunk. Chunks below it are never visited, so their outbound overflow counts stay zero in the copy. When such a chunk is empty but an item that overflowed out of it lives in a higher chunk, `find` in the copy stops at the empty chunk and misses the item. The loop now also copies the overflow counts of the chunks below. Trivially copyable value tables (the `memcpy` path) and `F14Vector*` were not affected.
+`Elf.h` and `Symbolizer.h` keep `folly/Range.h`, and `Symbolizer.h` keeps `folly/Optional.h`: existing code relies on those headers to bring them in.
 
-**Risk.** Only the copy path changes: one header update for each chunk below the lowest occupied one, usually none or a few.
+Reviewed By: dtolnay
 
-Reviewed By: yfeldblum
+Differential Revision: D137956497
 
-Differential Revision: D134571954
+fbshipit-source-id: 8fc5b06cb1c8251991ebf80c6f01bc3ad7e4a542
 
-fbshipit-source-id: 530da44d5c2a8c2be80e64b4915fb3692b505874
-
-**File**: `folly/container/detail/F14Table.h` (modified, +8/-5)
+**File**: `folly/debugging/exception_tracer/ExceptionCounterLib.cpp` (modified, +0/-1)
 ```diff
-@@ -2250,13 +2250,15 @@ class F14Table : public Policy {
-       }
-     } else {
-       // Happy path, no rehash but pack items toward bottom of chunk
--      // and use copy constructor.  Don't try to optimize by using
--      // lastOccupiedChunk() because there may be higher unoccupied chunks
--      // with the overflow bit set.
-+      // and use copy constructor.  Visit every chunk, not just the occupied
-+      // ones: unoccupied chunks above and below them may still count items
-+      // that overflowed out of them, and find() stops at a chunk whose count
-+      // is zero.
-       auto* srcChunk =
-           Chunk::chunkRawAt(src.chunksToAddress(), chunkCount() - 1);
-       Chunk* dstChunk = Chunk::chunkRawAt(chunksToAddress(), chunkCount() - 1);
--      do {
-+      for (std::size_t chunksLeft = chunkCount(); chunksLeft > 0;
-+           --chunksLeft) {
-         dstChunk->copyOverflowInfoFrom(*srcChunk);
+@@ -19,7 +19,6 @@
+ #include <iosfwd>
+ #include <unordered_map>
  
-         auto iter = srcChunk->occupiedIter();
-@@ -2280,7 +2282,8 @@ class F14Table : public Policy {
- 
-         srcChunk = Chunk::prevChunkRaw(srcChunk);
-         dstChunk = Chunk::prevChunkRaw(dstChunk);
--      } while (size() != src.size());
-+      }
-+      FOLLY_SAFE_DCHECK(size() == src.size(), "");
- 
-       // reset doesn't care about packedBegin, so we don't fix it until the end
-       if constexpr (kEnableItemIteration) {
+-#include <folly/Range.h>
+ #include <folly/SingletonThreadLocal.h>
+ #include <folly/Synchronized.h>
+ #include <folly/hash/SpookyHashV2.h>
 ```
 
-**File**: `folly/container/test/F14MapTest.cpp` (modified, +68/-0)
+**File**: `folly/debugging/symbolizer/SignalHandler.cpp` (modified, +4/-3)
 ```diff
-@@ -1076,6 +1076,74 @@ TEST(F14FastMap, rehash) {
-   runRehash<F14VectorMap<std::string, std::string>>();
+@@ -24,6 +24,7 @@
+ #include <cerrno>
+ #include <ctime>
+ #include <mutex>
++#include <string_view>
+ #include <vector>
+ 
+ #include <glog/logging.h>
+@@ -280,7 +281,7 @@ void signalHandler(int signum, siginfo_t* info, void* uctx);
+ // Initialized by installFatalSignalHandler
+ SafeStackTracePrinter* gStackTracePrinter;
+ 
+-void print(StringPiece sp) {
++void print(std::string_view sp) {
+   gStackTracePrinter->print(sp);
  }
  
-+namespace {
-+struct IdentityAvalanchingHasher {
-+  // this is a lie for testing purposes: it makes the low bits of the key pick
-+  // the chunk directly
-+  using folly_is_avalanching = std::true_type;
-+  std::size_t operator()(uint64_t key) const { return key; }
-+};
-+
-+template <typename M>
-+void runCopyFindsKeyOverflowedFromEmptyChunk() {
-+  // Four chunks for every policy: with an identity hash, multiples of 4 share
-+  // chunk 0, so once it is full (12 or 14 slots) the rest overflow out of it.
-+  M map;
-+  map.reserve(32);
-+  for (uint64_t key = 0; key < 60; key += 4) {
-+    map[key];
-+  }
-+  // Chunk 0 is now empty but still counts the overflowed key 56.
-+  for (uint64_t key = 0; key < 56; key += 4) {
-+    map.erase(key);
-+  }
-+  for (uint64_t key = 1; key < 32; ++key) {
-+    if (key % 4 != 0) {
-+      map[key];
-+    }
-+  }
-+#if FOLLY_F14_VECTOR_INTRINSICS_AVAILABLE
-+  auto stats = F14TableStats::compute(map);
-+  ASSERT_EQ(stats.chunkCount, std::size_t{4});
-+  if (!FOLLY_F14_PERTURB_INSERTION_ORDER) {
-+    // The layout the test relies on: one chunk is empty while it still counts
-+    // the overflowed key.  Debug builds randomise placement, so it is only
-+    // guaranteed without that.
-+    ASSERT_GE(stats.chunkOccupancyHisto.at(0), 1);
-+    ASSERT_GE(stats.chunkOutboundOverflowHisto.size(), std::size_t{2});
-+  }
-+#endif
-+
-+  M copy{map};
-+  EXPECT_EQ(copy.size(), map.size());
-+#if FOLLY_F14_VECTOR_INTRINSICS_AVAILABLE
-+  auto copyStats = F14TableStats::compute(copy);
-+  if (copyStats.chunkCount == stats.chunkCount) {
-+    EXPECT_EQ(
-+        copyStats.chunkOutboundOverflowHisto, stats.chunkOutboundOverflowHisto);
-+  }
-+#endif
-+  for (auto const& entry : map) {
-+    EXPECT_TRUE(copy.contains(entry.first)) << "key " << entry.first;
-+  }
-+}
-+} // namespace
-+
-+TEST(F14ValueMap, copyFindsKeyOverflowedFromEmptyChunk) {
-+  runCopyFindsKeyOverflowedFromEmptyChunk<
-+      F14ValueMap<uint64_t, std::string, IdentityAvalanchingHasher>>();
-+}
-+
-+TEST(F14NodeMap, copyFindsKeyOverflowedFromEmptyChunk) {
-+  runCopyFindsKeyOverflowedFromEmptyChunk<
-+      F14NodeMap<uint64_t, std::string, IdentityAvalanchingHasher>>();
-+}
-+
-+TEST(F14VectorMap, copyFindsKeyOverflowedFromEmptyChunk) {
-+  runCopyFindsKeyOverflowedFromEmptyChunk<
-+      F14VectorMap<uint64_t, std::string, IdentityAvalanchingHasher>>();
-+}
-+
- template <typename T>
- void runPrehash() {
-   T h;
+@@ -291,7 +292,7 @@ void flush() {
+ void printDec(uint64_t val) {
+   char buf[to_ascii_size_max_decimal<uint64_t>];
+   size_t n = to_ascii_decimal(buf, val);
+-  gStackTracePrinter->print(StringPiece(buf, n));
++  gStackTracePrinter->print(std::string_view(buf, n));
+ }
+ 
+ void printHex(uint64_t val) {
+@@ -300,7 +301,7 @@ void printHex(uint64_t val) {
+   *out++ = '0';
+   *out++ = 'x';
+   out += to_ascii_lower<16>(out, buf + sizeof(buf), val);
+-  gStackTracePrinter->print(StringPiece(buf, out - buf));
++  gStackTracePrinter->print(std::string_view(buf, out - buf));
+ }
+ 
+ void dumpTimeInfo() {
 ```
 
-**File**: `folly/container/test/F14SetTest.cpp` (modified, +68/-0)
+**File**: `folly/debugging/symbolizer/SignalHandlerWindows.cpp` (modified, +7/-7)
 ```diff
-@@ -1025,6 +1025,74 @@ TEST(F14VectorSet, rehash) {
-   runRehash<F14VectorSet<std::string>>();
+@@ -31,9 +31,9 @@
+ #include <cwchar>
+ #include <exception>
+ #include <string>
++#include <string_view>
+ 
+ #include <folly/Indestructible.h>
+-#include <folly/Range.h>
+ #include <folly/debugging/symbolizer/SignalHandler.h>
+ #include <folly/lang/ToAscii.h>
+ 
+@@ -54,7 +54,7 @@ constexpr size_t kMaxSymbolNameChars = 1024;
+ 
+ void writeStderrW(const wchar_t* w, int wlen);
+ 
+-void writeStderr(StringPiece sp) {
++void writeStderr(std::string_view sp) {
+   DWORD written = 0;
+   ::WriteFile(
+       ::GetStdHandle(STD_ERROR_HANDLE),
+@@ -69,13 +69,13 @@ void writeStderrHex(uint64_t v) {
+   buf[0] = '0';
+   buf[1] = 'x';
+   size_t n = to_ascii_lower<16>(buf + 2, buf + sizeof(buf), v);
+-  writeStderr(StringPiece(buf, n + 2));
++  writeStderr(std::string_view(buf, n + 2));
  }
  
-+namespace {
-+struct IdentityAvalanchingHasher {
-+  // this is a lie for testing purposes: it makes the low bits of the key pick
-+  // the chunk directly
-+  using folly_is_avalanching = std::true_type;
-+  std::size_t operator()(uint64_t key) const { return key; }
-+};
-+
-+template <typename S>
-+void runCopyFindsKeyOverflowedFromEmptyChunk() {
-+  // Four chunks for every policy: with an identity hash, multiples of 4 share
-+  // chunk 0, so once it is full (12 or 14 slots) the rest overflow out of it.
-+  S set;
-+  set.reserve(32);
-+  for (uint64_t key = 0; key < 60; key += 4) {
-+    set.insert(key);
-+  }
-+  // Chunk 0 is now empty but still counts the overflowed key 56.
-+  for (uint64_t key = 0; key < 56; key += 4) {
-+    set.erase(key);
-+  }
-+  for (uint64_t key = 1; key < 32; ++key) {
-+    if (key % 4 != 0) {
-+      set.insert(key);
-+    }
-+  }
-+#if FOLLY_F14_VECTOR_INTRINSICS_AVAILABLE
-+  auto stats = F14TableStats::compute(set);
-+  ASSERT_EQ(stats.chunkCount, std::size_t{4});
-+  if (!FOLLY_F14_PERTURB_INSERTION_ORDER) {
-+    // The layout the test relies on: one chunk is empty while it still counts
-+    // the overflowed key.  Debug builds randomise placement, so it is only
-+    // guaranteed without that.
-+    ASSERT_GE(stats.chunkOccupancyHisto.at(0), 1);
-+    ASSERT_GE(stats.chunkOutboundOverflowHisto.size(), std::size_t{2});
-+  }
-+#endif
-+
-+  S copy{set};
-+  EXPECT_EQ(copy.size(), set.size());
-+#if FOLLY_F14_VECTOR_INTRINSICS_AVAILABLE
-+  auto copyStats = F14TableStats::compute(copy);
-+  if (copyStats.chunkCount == stats.chunkCount) {
-+    EXPECT_EQ(
-+        copyStats.chunkOutboundOverflowHisto, stats.chunkOutboundOverflowHisto);
-+  }
-+#endif
-+  for (auto key : set) {
-+    EXPECT_TRUE(copy.contains(key)) << "key " << key;
-+  }
-+}
-+} // namespace
-+
-+TEST(F14ValueSet, copyFindsKeyOverflowedFromEmptyChunk) {
-+  runCopyFindsKeyOverflowedFromEmptyChunk<
-+      F14ValueSet<uint64_t, IdentityAvalanchingHasher>>();
-+}
-+
-+TEST(F14NodeSet, copyFindsKeyOverflowedFromEmptyChunk) {
-+  runCopyFindsKeyOverflowedFromEmptyChunk<
-+      F14NodeSet<uint64_t, IdentityAvalanchingHasher>>();
-+}
-+
-+TEST(F14VectorSet, copyFindsKeyOverflowedFromEmptyChunk) {
-+  runCopyFindsKeyOverflowedFromEmptyChunk<
-+      F14VectorSet<uint64_t, IdentityAvalanchingHasher>>();
-+}
-+
- TEST(F14ValueSet, random) {
-   runRandom<F14ValueSet<uint64_t>>();
+ void writeStderrDec(uint64_t v) {
+   char buf[to_ascii_size_max_decimal<uint64_t>];
+   size_t n = to_ascii_decimal(buf, v);
+-  writeStderr(StringPiece(buf, n));
++  writeStderr(std::string_view(buf, n));
  }
+ 
+ const char* exceptionCodeName(DWORD code) {
+@@ -117,7 +117,7 @@ void writeAccessViolationDetail(EXCEPTION_RECORD* rec) {
+   }
+   const auto accessType = rec->ExceptionInformation[0];
+   const auto faultAddr = rec->ExceptionInformation[1];
+-  StringPiece op;
++  std::string_view op;
+   switch (accessType) {
+     case 0:
+       op = "read";
+@@ -205,7 +205,7 @@ void writeStderrW(const wchar_t* w, int wlen) {
+   int n = ::WideCharToMultiByte(
+       CP_UTF8, 0, w, wlen, buf, sizeof(buf), nullptr, nullptr);
+   if (n > 0) {
+-    writeStderr(StringPiece(buf, n));
++    writeStderr(std::string_view(buf, n));
+   }
+ }
+ 
+@@ -227,7 +227,7 @@ void writeStderrWPath(const wchar_t* w) {
+       buf[i] = '/';
+     }
+   }
+-  writeStderr(StringPiece(buf, len));
++  writeStderr(std::string_view(buf, len));
+ }
+ 
+ // Directory of the running executable, used as the DbgHelp symbol search path
+```
+
+**File**: `folly/debugging/symbolizer/test/DwarfBenchmark.cpp` (modified, +0/-1)
+```diff
+@@ -15,7 +15,6 @@
+  */
+ 
+ #include <folly/Benchmark.h>
+-#include <folly/Range.h>
+ #include <folly/debugging/symbolizer/Dwarf.h>
+ #include <folly/debugging/symbolizer/SymbolizedFrame.h>
+ #include <folly/debugging/symbolizer/Symbolizer.h>
+```
+
+**File**: `folly/debugging/symbolizer/test/ElfTest.cpp` (modified, +2/-2)
+```diff
+@@ -557,7 +557,7 @@ TEST_F(ElfTest, NoProgramHeadersReturnsNull) {
+ 
+ TEST_F(ElfTest, TinyNonElfFile) {
+   folly::test::TemporaryFile tmpFile;
+-  const static folly::StringPiece contents = "!";
++  const static std::string_view contents = "!";
+   folly::writeFull(tmpFile.fd(), contents.data(), contents.size());
+ 
+   ElfFile elfFile;
+@@ -730,7 +730,7 @@ TEST_F(ElfTest, SectionAddressRangeDoesNotOverflow) {
+ 
+ TEST_F(ElfTest, NonElfScript) {
+   folly::test::TemporaryFile tmpFile;
+-  const static folly::StringPiece contents =
++  const static std::string_view contents =
+       "#!/bin/sh\necho I'm small non-ELF executable\n";
+   folly::writeFull(tmpFile.fd(), contents.data(), contents.size());
+ 
+```
+
+**File**: `folly/debugging/symbolizer/test/SignalHandlerTest.cpp` (modified, +2/-2)
+```diff
+@@ -21,7 +21,6 @@
+ #include <folly/CPortability.h>
+ #include <folly/FileUtil.h>
+ #include <folly/Portability.h>
+-#include <folly/Range.h>
+ #include <folly/coro/BlockingWait.h>
+ #include <folly/coro/Task.h>
+ #include <folly/executors/IOThreadPoolExecutor.h>
+@@ -32,6 +31,7 @@
+ #include <glog/logging.h>
+ 
+ #include <signal.h>
++#include <string_view>
+ 
+ #include <array>
+ #include <memory>
+@@ -58,7 +58,7 @@ std::string expectedAsyncFrames(const char* symbolized) {
+       : symbolized;
+ }
+ 
+-void print(StringPiece sp) {
++void print(std::string_view sp) {
+   writeFull(STDERR_FILENO, sp.data(), sp.size());
+ }
+ 
+```
+
+**File**: `folly/debugging/symbolizer/test/SymbolizerTest.cpp` (modified, +12/-13)
+```diff
+@@ -19,10 +19,10 @@
+ #include <signal.h>
+ #include <array>
+ #include <cstdlib>
++#include <string_view>
+ 
+ #include <glog/logging.h>
+ #include <folly/Demangle.h>
+-#include <folly/Range.h>
+ #include <folly/ScopeGuard.h>
+ #include <folly/debugging/symbolizer/ElfCache.h>
+ #include <folly/debugging/symbolizer/SymbolizedFrame.h>
+@@ -69,12 +69,12 @@ TEST(Symbolizer, Single) {
+   EXPECT_EQ("folly::symbolizer::test::foo()", folly::demangle(a.name));
+ 
+   auto path = a.location.file.toString();
+-  folly::StringPiece basename(path);
++  std::string_view basename(path);
+   auto pos = basename.rfind('/');
+-  if (pos != folly::StringPiece::npos) {
+-    basename.advance(pos + 1);
++  if (pos != std::string_view::npos) {
++    basename.remove_prefix(pos + 1);
+   }
+-  EXPECT_EQ("SymbolizerTest.cpp", basename.str());
++  EXPECT_EQ("SymbolizerTest.cpp", basename);
+ }
+ 
+ TEST(Symbolizer, SingleCustomExePath) {
+@@ -109,12 +109,12 @@ TEST(Symbolizer, SingleCustomExePath) {
+     EXPECT_EQ("folly::symbolizer::test::foo()", folly::demangle(a.name));
+ 
+     auto path = a.location.file.toString();
+-    folly::StringPiece basename(path);
++    std::string_view basename(path);
+     auto pos = basename.rfind('/');
+-    if (pos != folly::StringPiece::npos) {
+-      basename.advance(pos + 1);
++    if (pos != std::string_view::npos) {
++      basename.remove_prefix(pos + 1);
+     }
+-    EXPECT_EQ("SymbolizerTest.cpp", basename.str());
++    EXPECT_EQ("SymbolizerTest.cpp", basename);
+   }
+ }
+ 
+@@ -206,7 +206,7 @@ TEST(SignalSafeElfCache, PathStringOrdering) {
+ TEST(SignalSafeElfCache, NonNullTerminatedLookup) {
+   SignalSafeElfCache cache;
+   const char path[] = "/proc/self/exe?";
+-  const StringPiece lookup(path, sizeof(path) - 2);
++  const std::string_view lookup(path, sizeof(path) - 2);
+   auto first = cache.getFile(lookup);
+ 
+   ASSERT_NE(nullptr, first);
+@@ -267,9 +267,8 @@ void expectFrameEq(
+       << shortName << " or fullName=" << fullName << " address: " << frame.addr
+       << " hex(address): " << std::hex << frame.addr;
+   // Use endsWith in case the build system adds extra paths in front.
+-  EXPECT_TRUE(
+-      folly::StringPiece(normalizePath(frame.location.file.toString()))
+-          .endsWith(normalizePath(file)))
++  EXPECT_TRUE(normalizePath(frame.location.file.toString())
++                  .ends_with(normalizePath(file)))
+       << ' ' << fullName << " address: " << frame.addr
+       << " hex(address): " << std::hex << frame.addr
+       << " frame.location.file.toString(): " << frame.location.file.toString()
+```
+
+**File**: `folly/debugging/symbolizer/tool/Addr2Line.cpp` (modified, +1/-1)
+```diff
+@@ -24,8 +24,8 @@
+ #include <array>
+ #include <cstdlib>
+ #include <iostream>
++#include <span>
+ 
+-#include <folly/Range.h>
+ #include <folly/debugging/symbolizer/Dwarf.h>
+ #include <folly/debugging/symbolizer/Elf.h>
+ #include <folly/debugging/symbolizer/SymbolizedFrame.h>
 ```
 
 ---
 
-### Incident Patch 2: `b7a6b684` (2026-11-25)
-**Commit Message**: tolerate null elf in DWARF section lookup
+### Incident Patch 2: `7ec5ce52` (2026-12-14)
+**Commit Message**: Add the lsmr transport to makeTransport and the CMake build
 
 Summary:
-Dwarf constructs its debug sections from the elf pointer in its member
-init list, so a null elf crashed in getElfSection before the body ran.
-Return empty spans for null instead; the existing missing-section handling
-and the findAddress null-elf gate cover the rest, with no behavior change
-for non-null callers.
+## What
+- `makeTransport` builds the lsmr transport for a NIC whose transport config is `lsmr`.
+- `PacketType::LSMR_FRAME`, the `lsmr` fields of `TransportConfig` (id 13) and `TransportStats` (id 6), and lsmr's cases in `usesPortLevelAddressing`, `isAlwaysRetransmittingType` and `RoceTransportConfig::fromThrift` ship.
+- CMake: `-DPACKSIM_METAROCE_SOURCE_DIR=<facebookincubator/metaroce checkout>` builds libsoftmetaroce from that checkout with the checkout's own `libsoftmetaroce/CMakeLists.txt`, and adds lsmr and its tests to the build. Inside packsim's build, libsoftmetaroce takes packsim's compile options, including `-O3` in a `RelWithDebInfo` build; the comment on that `-O3` option says so. The option needs GCC 13 or newer and Boost 1.78 or newer, as libsoftmetaroce does. Without it, the build leaves out `packsim/transport/lsmr/` and defines `PACKSIM_NO_LSMR`, under which `makeTransport` refuses an lsmr NIC with an error that names the option. The lsmr schemas are generated either way, because `transport_config.thrift` and `transport_stats.thrift` include them.
+- `packsim/README.md` lists the two transports, exp
+
+**File**: `tool/fbcode_builder/manifests/packsim` (modified, +3/-2)
+```diff
+@@ -39,8 +39,9 @@ BUILD_TESTS=ON
+ [cmake.defines.test=off]
+ BUILD_TESTS=OFF
+ 
+-# packsim's dependency set is exhaustive: every angled include in the export
+-# resolves to one of these, to the C++ standard library, or to
++# packsim's dependency set is exhaustive: outside the optional lsmr transport,
++# whose dependencies this manifest does not list, every angled include in the
++# export resolves to one of these, to the C++ standard library, or to
+ # <fcntl.h>/<unistd.h>/<sys/resource.h>.
+ #
+ # fbthrift is used for codegen and (de)serialization only -- packsim declares
+```
+
+---
+
+### Incident Patch 3: `81ab8ee1` (2026-12-12)
+**Commit Message**: Use the relocated deterministic atomic fixtures in Folly tests
+
+Summary:
+Update Folly's tests and benchmarks to use the deterministic scheduler and buffered atomic support in `folly/synchronization/testing`. Keep test target names and test cases unchanged.
 
 ___
 
 landed-with-radar-review
 
-Reviewed By: dtolnay
+Differential Revision: D138293915
 
-Differential Revision: D134288032
+fbshipit-source-id: f9956eb4569d473cca3a9944fad6c8db0f5b419a
 
-fbshipit-source-id: 2aefcac1f61183e829f377ba32d598c449f4973f
-
-**File**: `folly/debugging/symbolizer/DwarfUtil.cpp` (modified, +5/-0)
+**File**: `folly/concurrency/container/test/BUCK` (modified, +3/-3)
 ```diff
-@@ -37,6 +37,11 @@ namespace folly {
- namespace symbolizer {
+@@ -9,7 +9,7 @@ fb_dirsync_cpp_unittest(
+         "//folly/concurrency/container:atomic_grow_array",
+         "//folly/lang:keep",
+         "//folly/portability:gtest",
+-        "//folly/test:deterministic_schedule",
++        "//folly/synchronization/testing:deterministic_schedule",
+     ],
+ )
  
- std::span<const uint8_t> getElfSection(const ElfFile* elf, const char* name) {
-+  // Tolerate null so Dwarf can be constructed without a file; callers check
-+  // for missing sections (and findAddress checks for a null elf).
-+  if (elf == nullptr) {
-+    return {};
-+  }
-   const ElfShdr* elfSection = elf->getSectionByName(name);
-   if (!elfSection) {
-     return {};
+@@ -26,7 +26,7 @@ fb_dirsync_cpp_unittest(
+         "//folly/portability:gflags",
+         "//folly/portability:gtest",
+         "//folly/synchronization:atomic_notification",
+-        "//folly/test:deterministic_schedule",
++        "//folly/synchronization/testing:deterministic_schedule",
+     ],
+ )
+ 
+@@ -37,7 +37,7 @@ fb_dirsync_cpp_unittest(
+     deps = [
+         "//folly/concurrency/container:lock_free_ring_buffer",
+         "//folly/portability:gtest",
+-        "//folly/test:deterministic_schedule",
++        "//folly/synchronization/testing:deterministic_schedule",
+     ],
+ )
+ 
 ```
 
-**File**: `folly/debugging/symbolizer/test/DwarfUtilTest.cpp` (modified, +8/-0)
+**File**: `folly/concurrency/container/test/LockFreeRingBufferTest.cpp` (modified, +1/-1)
 ```diff
-@@ -14,6 +14,7 @@
-  * limitations under the License.
-  */
+@@ -19,7 +19,7 @@
  
-+#include <folly/debugging/symbolizer/Dwarf.h>
- #include <folly/debugging/symbolizer/DwarfImpl.h>
- #include <folly/debugging/symbolizer/DwarfSection.h>
- #include <folly/debugging/symbolizer/DwarfUtil.h>
-@@ -352,6 +353,13 @@ class RecordingElfCache : public ElfCacheBase {
-   }
- };
+ #include <folly/concurrency/container/LockFreeRingBuffer.h>
+ #include <folly/portability/GTest.h>
+-#include <folly/test/DeterministicSchedule.h>
++#include <folly/synchronization/testing/DeterministicSchedule.h>
  
-+TEST(DwarfUtil, NullElfKeepsFindAddressSafe) {
-+  Dwarf dwarf(nullptr, nullptr);
-+  SymbolizedFrame frame;
-+  EXPECT_FALSE(dwarf.findAddress(
-+      0, LocationInfoMode::FULL, frame, {}, [](folly::StringPiece) {}));
-+}
-+
- TEST(DwarfUtil, SplitDwarfWithoutCacheKeepsMainUnit) {
-   const auto unit = splitUnit("/build", "unit.dwo");
-   const auto result = getCompilationUnits(nullptr, unit.sections(), 0, true);
-```
-
----
-
-### Incident Patch 3: `3196664e` (2026-11-25)
-**Commit Message**: contain secondary file lookups from malformed debug info
-
-Summary: DW_AT_comp_dir, DW_AT_dwo_name, and .gnu_debuglink names are read from the file being parsed, so they may be malformed. .gnu_debuglink names are joined onto the executable's directory, so '..' segments there are rejected to keep the lookup from escaping it. (Names are stored verbatim and in practice are often absolute paths, which this lookup deliberately does not resolve; dwo paths are exempt: dwo_name legitimately contains '..' while comp_dir itself is arbitrary, so a check there would cost real builds with no containment.) Also open with O_NONBLOCK and refuse non-regular files, so a fifo target fails instead of blocking forever.
-
-Reviewed By: dtolnay
-
-Differential Revision: D134258949
-
-fbshipit-source-id: 0006f245daca6db81cf145200792ad382ff30ba9
-
-**File**: `folly/debugging/symbolizer/Elf.cpp` (modified, +37/-1)
-```diff
-@@ -54,6 +54,24 @@
  namespace folly {
- namespace symbolizer {
  
-+namespace detail {
-+
-+bool elfHasDotDotSegment(std::string_view path) noexcept {
-+  for (size_t i = 0; i < path.size();) {
-+    size_t end = i;
-+    while (end < path.size() && path[end] != '/') {
-+      ++end;
-+    }
-+    if (end - i == 2 && path[i] == '.' && path[i + 1] == '.') {
-+      return true;
-+    }
-+    i = end + 1;
-+  }
-+  return false;
-+}
-+
-+} // namespace detail
-+
- void ElfFile::warmUp() noexcept {
-   detail::signal_safe_libc::warmUp();
- }
-@@ -90,8 +108,10 @@ ElfFile::OpenResult ElfFile::openNoThrow(
-   // check failure above if we leave fd != -1 and the object is recycled
-   auto guard = makeGuard([&] { reset(); });
-   detail::signal_safe_libc::strlcpy(filepath_, name, kFilepathMaxLen - 1);
-+  // O_NONBLOCK is ignored for regular files but keeps opening a fifo from
-+  // blocking; non-regular files are rejected below via fstat.
-   fd_ = detail::signal_safe_libc::open(
--      name, (options.writable() ? O_RDWR : O_RDONLY) | O_CLOEXEC);
-+      name, (options.writable() ? O_RDWR : O_RDONLY) | O_CLOEXEC | O_NONBLOCK);
-   if (fd_ == -1) {
-     return {kSystemError, "open"};
-   }
-@@ -100,6 +120,12 @@ ElfFile::OpenResult ElfFile::openNoThrow(
-   if (r == -1) {
-     return {kSystemError, "fstat"};
-   }
-+  // Only regular files can be meaningfully mapped; fstat follows symlinks,
-+  // so symlinked binaries keep working.
-+  if (!S_ISREG(st.st_mode)) {
-+    errno = EINVAL;
-+    return {kInvalidElfFile, "not a regular file"};
-+  }
- 
-   uint64_t mtime_ns = st.st_mtim.tv_sec * 1000'000'000LL + st.st_mtim.tv_nsec;
-   fileId_ = ElfFileId{
-@@ -159,6 +185,16 @@ ElfFile::OpenResult ElfFile::openAndFollow(
-   if (debugFileEnd == debugFileName.end()) {
-     return result;
-   }
-+  // The name is stored verbatim and in practice is often a full path, which
-+  // this dirname-joined lookup deliberately does not resolve. Reject ".."
-+  // segments so a hostile name cannot escape the executable's directory via
-+  // the joined path; a rejection falls back to the original file below.
-+  const std::string_view debugName(
-+      reinterpret_cast<const char*>(debugFileName.data()),
-+      static_cast<size_t>(debugFileEnd - debugFileName.begin()));
-+  if (detail::elfHasDotDotSegment(debugName)) {
-+    return result;
-+  }
-   auto debugFileLen = std::distance(debugFileName.begin(), debugFileEnd);
-   if (dirlen + debugFileLen >= PATH_MAX) {
-     return result;
 ```
 
-**File**: `folly/debugging/symbolizer/Elf.h` (modified, +23/-0)
+**File**: `folly/concurrency/container/test/RelaxedConcurrentPriorityQueueTest.cpp` (modified, +1/-1)
 ```diff
-@@ -27,6 +27,7 @@
- #include <limits>
- #include <span>
- #include <stdexcept>
-+#include <string_view>
- #include <system_error>
- #include <unordered_map>
+@@ -25,7 +25,7 @@
+ #include <folly/portability/GFlags.h>
+ #include <folly/portability/GTest.h>
+ #include <folly/synchronization/AtomicNotification.h>
+-#include <folly/test/DeterministicSchedule.h>
++#include <folly/synchronization/testing/DeterministicSchedule.h>
  
-@@ -79,6 +80,28 @@ struct ElfFileId {
-   friend bool operator==(const ElfFileId& lhs, const ElfFileId& rhs) = default;
- };
+ #include <glog/logging.h>
  
-+namespace detail {
-+
-+/**
-+ * True if any '/'-delimited segment of path is exactly "..".
-+ *
-+ * .gnu_debuglink names are attacker-controlled strings joined onto the
-+ * executable's directory; callers use this to keep the joined lookup from
-+ * escaping it. Names are stored verbatim by objcopy and in practice are
-+ * often full paths rather than bare filenames, so this policy only screens
-+ * relative escapes -- and is stricter than other consumers, which do not
-+ * sanitize. The failure mode is graceful (the original file is used).
-+ *
-+ * Note: this is deliberately not applied to DW_AT_comp_dir/DW_AT_dwo_name.
-+ * dwo_name is the compiler's output path relative to comp_dir (e.g.
-+ * "../obj/a.dwo" for "-o ../obj/a.o"), so legitimate builds contain ".."
-+ * segments; and comp_dir itself is an arbitrary absolute path, so the check
-+ * would add no containment there.
-+ */
-+bool elfHasDotDotSegment(std::string_view path) noexcept;
-+
-+} // namespace detail
-+
- /**
-  * ELF file parser.
-  *
 ```
 
-**File**: `folly/debugging/symbolizer/test/DwarfUtilTest.cpp` (modified, +42/-0)
+**File**: `folly/concurrency/container/test/atomic_grow_array_test.cpp` (modified, +1/-1)
 ```diff
-@@ -481,6 +481,48 @@ TEST(DwarfUtil, SplitDwarfRejectsOversizedPath) {
-   EXPECT_FALSE(result.splitCU.hasValue());
- }
+@@ -25,7 +25,7 @@
  
-+TEST(DwarfUtil, SplitDwarfAllowsDotDotName) {
-+  // dwo_name is the compiler's output path relative to comp_dir, so ".."
-+  // segments are legitimate (e.g. "../obj/a.dwo" for "-o ../obj/a.o").
-+  const auto unit = splitUnit("/build", "../escape.dwo");
-+  RecordingElfCache cache;
-+  const auto result = getCompilationUnits(&cache, unit.sections(), 0, true);
-+
-+  const std::vector<std::string> expected{"/build/../escape.dwo"};
-+  EXPECT_EQ(expected, cache.paths);
-+  EXPECT_EQ(unit.info.size(), result.mainCompilationUnit.size);
-+  EXPECT_FALSE(result.splitCU.hasValue());
-+}
-+
-+TEST(DwarfUtil, SplitDwarfAllowsDotDotDirectory) {
-+  const auto unit = splitUnit("/build/../escape", "unit.dwo");
-+  RecordingElfCache cache;
-+  const auto result = getCompilationUnits(&cache, unit.sections(), 0, true);
-+
-+  const std::vector<std::string> expected{"/build/../escape/unit.dwo"};
-+  EXPECT_EQ(expected, cache.paths);
-+  EXPECT_EQ(unit.info.size(), result.mainCompilationUnit.size);
-+  EXPECT_FALSE(result.splitCU.hasValue());
-+}
-+
-+TEST(DwarfUtil, SplitDwarfAllowsDotDotIndexedName) {
-+  ElfFile elf("/proc/self/exe");
-+  const auto unit = splitUnit(
-+      "/build",
-+      "../escape.dwo",
-+      {.indexedDirectory = true, .indexedName = true, .includeBase = true});
-+  RecordingElfCache cache;
-+  const auto result = getCompilationUnits(&cache, unit.sections(&elf), 0, true);
-+
-+  const std::vector<std::string> expected{
-+      "/build/../escape.dwo",
-+      std::string(elf.filepath()) + ".dwp",
-+  };
-+  EXPECT_EQ(expected, cache.paths);
-+  EXPECT_EQ(unit.info.size(), result.mainCompilationUnit.size);
-+  EXPECT_FALSE(result.splitCU.hasValue());
-+}
-+
- std::vector<uint8_t> unitAbbreviations() {
-   std::vector<uint8_t> bytes;
-   appendAbbreviation(
+ #include <folly/lang/Keep.h>
+ #include <folly/portability/GTest.h>
+-#include <folly/test/DeterministicSchedule.h>
++#include <folly/synchronization/testing/DeterministicSchedule.h>
+ 
+ extern "C" FOLLY_KEEP int check_folly_atomic_grow_array_index(
+     folly::atomic_grow_array<int>& array, size_t const index) {
 ```
 
-**File**: `folly/debugging/symbolizer/test/ElfTest.cpp` (modified, +25/-0)
+**File**: `folly/concurrency/test/AtomicSharedPtrTest.cpp` (modified, +1/-1)
 ```diff
-@@ -192,6 +192,31 @@ TEST_F(ElfTest, UnopenedFileDegradesGracefully) {
-   EXPECT_EQ(nullptr, failed.getSymbolByName("main").first);
- }
+@@ -31,7 +31,7 @@
+ #include <folly/portability/GFlags.h>
+ #include <folly/portability/GTest.h>
+ #include <folly/synchronization/detail/AtomicUtils.h>
+-#include <folly/test/DeterministicSchedule.h>
++#include <folly/synchronization/testing/DeterministicSchedule.h>
  
-+TEST_F(ElfTest, ElfHasDotDotSegment) {
-+  using folly::symbolizer::detail::elfHasDotDotSegment;
-+  EXPECT_FALSE(elfHasDotDotSegment(""));
-+  EXPECT_FALSE(elfHasDotDotSegment("unit.dwo"));
-+  EXPECT_FALSE(elfHasDotDotSegment("/build/unit.dwo"));
-+  EXPECT_FALSE(elfHasDotDotSegment("..."));
-+  EXPECT_FALSE(elfHasDotDotSegment("..foo"));
-+  EXPECT_FALSE(elfHasDotDotSegment("foo.."));
-+  EXPECT_FALSE(elfHasDotDotSegment("a/.../b"));
-+  EXPECT_TRUE(elfHasDotDotSegment(".."));
-+  EXPECT_TRUE(elfHasDotDotSegment("../escape.dwo"));
-+  EXPECT_TRUE(elfHasDotDotSegment("/build/../escape"));
-+  EXPECT_TRUE(elfHasDotDotSegment("a/../b"));
-+  EXPECT_TRUE(elfHasDotDotSegment("a/.."));
-+  EXPECT_TRUE(elfHasDotDotSegment("/.."));
-+}
-+
-+TEST_F(ElfTest, OpenFifoFailsWithoutBlocking) {
-+  folly::test::TemporaryDirectory dir("elf_test");
-+  const auto fifo = dir.path() / "fifo";
-+  ASSERT_EQ(0, ::mkfifo(fifo.c_str(), 0600));
-+  ElfFile file;
-+  EXPECT_EQ(ElfFile::kInvalidElfFile, file.openNoThrow(fifo.c_str()));
-+}
-+
- TEST_F(ElfTest, SymbolsByNameSuccess) {
-   std::vector<std::string> names = {"sum_func", "sub_func"};
-   auto result = elfFile_.getSymbolsByName(names, {STT_FUNC});
+ using namespace folly;
+ using namespace folly::test;
+```
+
+**File**: `folly/concurrency/test/BUCK` (modified, +5/-5)
+```diff
+@@ -80,7 +80,7 @@ fb_dirsync_cpp_unittest(
+         "//folly/portability:config",
+         "//folly/portability:gflags",
+         "//folly/portability:gtest",
+-        "//folly/test:deterministic_schedule",
++        "//folly/synchronization/testing:deterministic_schedule",
+         "//xplat/folly/synchronization/detail:atomic_utils",
+     ],
+ )
+@@ -102,7 +102,7 @@ fb_dirsync_cpp_unittest(
+         "//folly/portability:config",
+         "//folly/portability:gflags",
+         "//folly/portability:gtest",
+-        "//folly/test:deterministic_schedule",
++        "//folly/synchronization/testing:deterministic_schedule",
+         "//xplat/folly/synchronization/detail:atomic_utils",
+     ],
+ )
+@@ -188,7 +188,7 @@ fb_dirsync_cpp_unittest(
+         "//folly/portability:gflags",
+         "//folly/portability:gtest",
+         "//folly/synchronization:latch",
+-        "//folly/test:deterministic_schedule",
++        "//folly/synchronization/testing:deterministic_schedule",
+     ],
+ )
+ 
+@@ -229,7 +229,7 @@ fb_dirsync_cpp_unittest(
+         "//folly/portability:gflags",
+         "//folly/portability:gtest",
+         "//folly/synchronization:latch",
+-        "//folly/test:deterministic_schedule",
++        "//folly/synchronization/testing:deterministic_schedule",
+     ],
+ )
+ 
+@@ -243,7 +243,7 @@ fb_dirsync_cpp_unittest(
+         "//folly/concurrency:dynamic_bounded_queue",
+         "//folly/portability:gflags",
+         "//folly/portability:gtest",
+-        "//folly/test:deterministic_schedule",
++        "//folly/synchronization/testing:deterministic_schedule",
+     ],
+ )
+ 
+```
+
+**File**: `folly/concurrency/test/ConcurrentHashMapTest.cpp` (modified, +1/-1)
+```diff
+@@ -29,7 +29,7 @@
+ #include <folly/portability/GFlags.h>
+ #include <folly/portability/GTest.h>
+ #include <folly/synchronization/Latch.h>
+-#include <folly/test/DeterministicSchedule.h>
++#include <folly/synchronization/testing/DeterministicSchedule.h>
+ 
+ using namespace folly::test;
+ using namespace folly;
+```
+
+**File**: `folly/concurrency/test/DynamicBoundedQueueTest.cpp` (modified, +1/-1)
+```diff
+@@ -20,7 +20,7 @@
+ #include <folly/ProducerConsumerQueue.h>
+ #include <folly/portability/GFlags.h>
+ #include <folly/portability/GTest.h>
+-#include <folly/test/DeterministicSchedule.h>
++#include <folly/synchronization/testing/DeterministicSchedule.h>
+ 
+ #include <glog/logging.h>
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2782** (closed): Signal-based hazard pointers behind FOLLY_HAZPTR_USE_POP_SIGNALS (@akanksha-akkihal)
+- **PR #2780** (closed): Elide the inner Task frame in co_invoke (#2780) (@DenisYaroshevskiy)
+- **PR #2767** (closed): Add rseq-backed getcpu support to CacheLocality and AccessSpreader (@mapleFU)
+- **PR #2763** (closed): fix(map-util): format enum keys as underlying value on fmt 9 too (@sinhaparth5)
 - **PR #2759** (closed): Pack capacityScale in PackedSizeAndChunkShift to avoid cold chunks_[0] loads in clearImpl (@suyashmahar)
 - **PR #2757** (closed): Fix Subprocess.cpp build with clang and glibc >= 2.40 fortify (@adiroy28852)
-- **PR #2756** (2026-11-18): Re-sync with internal repository (@meta-codesync[bot])
-- **PR #2755** (closed): Fix dead fmt format-syntax link in logging docs (@farisbasha)
-- **PR #2742** (closed): Handle signed overflow in checked_div and checked_mod (@ZainnQureshii)
-- **PR #2741** (closed): Split the chunk header into F14ChunkHeader; the empty chunk is a real header object (#2741) (@DenisYaroshevskiy)
 
 ---
 
@@ -2906,48 +2901,6 @@ fbshipit-source-id: 0006f245daca6db81cf145200792ad382ff30ba9
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. F14: copies can miss keys that overflowed from empty chunks
-
-**RULE**:
-When implementing operations in `folly/container/detail/F14Table.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `ba27193e`: F14: copies can miss keys that overflowed from empty chunks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/container/detail/F14Table.h`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```c++
-// Verified production-grade fix pattern:
-      // and use copy constructor.  Visit every chunk, not just the occupied
-      // ones: unoccupied chunks above and below them may still count items
-      // that overflowed out of them, and find() stops at a chunk whose count
-      // is zero.
-      for (std::size_t chunksLeft = chunkCount(); chunksLeft > 0;
-           --chunksLeft) {
-      }
-      FOLLY_SAFE_DCHECK(size() == src.size(), "");
-```
-
-**NEGATIVE CONSTRAINT**:
-```c++
-// Induced defect failure mode:
-      // and use copy constructor.  Don't try to optimize by using
-      // lastOccupiedChunk() because there may be higher unoccupied chunks
-      // with the overflow bit set.
-      do {
-      } while (size() != src.size());
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ba27193e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
