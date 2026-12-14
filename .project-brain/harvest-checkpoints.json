@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T22:17:29.648Z",
+  "last_updated": "2026-12-14T22:29:47.542Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "c22afda0692cde75a8e52f61d3df36afb4ef3738f4d94250d413843b5a4760ee",
-      "verified_at": "2026-12-14T20:38:33.919Z",
+      "content_hash": "2678881b275f09941f86769c3e9df68b575ad08851e75bd368d41b8d1f30591a",
+      "verified_at": "2026-12-14T22:29:47.542Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T20:38:33.919Z"
+      "last_updated": "2026-12-14T22:29:47.542Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "f3641d60e5fe4541709be928d19bc9f4540c1a72af4665ac303199fefeeb8a15",
-      "verified_at": "2026-12-14T15:23:53.510Z",
+      "content_hash": "0762edc9a47d0a78b6bfd08d2164fadd8d6c67f996866d13d0d0ccbca7f2b05a",
+      "verified_at": "2026-12-14T22:29:43.780Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T15:23:53.510Z"
+      "last_updated": "2026-12-14T22:29:43.780Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -6816,14 +6816,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zarf-dev-zarf",
-      "content_hash": "6c546341d36ac05cd206983f2892ab1bd217f5fadd835b711b8d3645bb5a23dc",
-      "verified_at": "2026-12-12T00:47:08.694Z",
+      "content_hash": "afb99bb2eae14aecf86f3948e7acfae55665bd7d0a13905568a4b44843a548d0",
+      "verified_at": "2026-12-14T22:29:42.408Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T00:47:08.694Z"
+      "last_updated": "2026-12-14T22:29:42.408Z"
     },
     "vlcn-io/cr-sqlite": {
       "repository": "vlcn-io/cr-sqlite",
@@ -12381,14 +12381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-maziyarpanahi-openmed",
-      "content_hash": "347b0d6c0aa6873b2dbab45afdf5abf58aa8a35e2a3e6b2f2540b0e580537300",
-      "verified_at": "2026-12-12T23:36:22.425Z",
+      "content_hash": "83f2d322b81fa2560c3f6c123b463a637bf54a9b80b7398323626a08f194ed80",
+      "verified_at": "2026-12-14T22:29:39.811Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T23:36:22.425Z"
+      "last_updated": "2026-12-14T22:29:39.811Z"
     },
     "bernaferrari/FigmaToCode": {
       "repository": "bernaferrari/FigmaToCode",
@@ -22499,6 +22499,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-14T12:59:02.305Z"
+    },
+    "infinitary-labs/infinitary-apps": {
+      "repository": "infinitary-labs/infinitary-apps",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-infinitary-labs-infinitary-apps",
+      "content_hash": "e26ead79452e0b38cc73b9f2520be68114a4211e72af1bd468f79ecffcc5d151",
+      "verified_at": "2026-12-14T22:29:29.676Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-14T22:29:29.676Z"
     }
   },
   "repos": {

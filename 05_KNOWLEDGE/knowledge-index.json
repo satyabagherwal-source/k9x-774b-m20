@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T22:17:43.719Z",
-  "total_verified_learnings": 9318,
+  "last_updated": "2026-12-14T22:29:56.613Z",
+  "total_verified_learnings": 9319,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35688,
+  "total_items": 35700,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112418,10 +112418,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "bbf727de",
-      "content_hash": "f11d4e6f800d034ee8b2b21a0d7ed7c08985e1d816b8dc3ea61fba00e08ab0c6",
+      "source_version": "aa0c2a95",
+      "content_hash": "05ad5e93e7df8d9d74137156a9f5c42049b95aeeb869d98e52a652c0a5a58b2c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T15:23:54.451Z"
+      "persisted_at": "2026-12-14T22:29:44.417Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale",
@@ -112430,10 +112430,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "d9010138",
-      "content_hash": "d3b801be8ec6a09b9e2c2f199c9a46fb61d57a2e6b4ac273fd2bd0c21428e2f9",
+      "source_version": "aa0c2a95",
+      "content_hash": "b8455c4d3222865c3571817604e1fcaf9ac8d044e46c45e85dffb2aab05858d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T12:38:46.930Z"
+      "persisted_at": "2026-12-14T22:29:44.707Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -223286,8 +223286,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "fdb337a3",
-      "content_hash": "c22afda0692cde75a8e52f61d3df36afb4ef3738f4d94250d413843b5a4760ee",
+      "source_version": "fc92c858",
+      "content_hash": "2678881b275f09941f86769c3e9df68b575ad08851e75bd368d41b8d1f30591a",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -223812,7 +223812,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T20:38:33.469Z",
+      "verified_at": "2026-12-14T22:29:47.147Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225394,10 +225394,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "fdb337a3",
-      "content_hash": "07366351ca566184f2a5e8f4c64df152efb634cd979f488dcc9ceab12e92ca7e",
+      "source_version": "fc92c858",
+      "content_hash": "11fe1e273d2bcee95c34278eea67a2cf943b8476dc1f1a142c05ad768b9ad98c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T20:38:34.786Z"
+      "persisted_at": "2026-12-14T22:29:47.896Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -265089,8 +265089,8 @@
       "slug": "maziyarpanahi-openmed",
       "platform": "github",
       "source_url": "https://github.com/maziyarpanahi/openmed",
-      "source_version": "74fc7807",
-      "content_hash": "347b0d6c0aa6873b2dbab45afdf5abf58aa8a35e2a3e6b2f2540b0e580537300",
+      "source_version": "d107fec6",
+      "content_hash": "83f2d322b81fa2560c3f6c123b463a637bf54a9b80b7398323626a08f194ed80",
       "dossier_path": "07_PROJECT_LEARNING/maziyarpanahi-openmed-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/maziyarpanahi-openmed-learnings.md",
       "promoted_rules": [
@@ -265133,6 +265133,11 @@
           "number": 13769,
           "title": "Require Ray 2.57.0 for the optional data integration and isolate its import chec",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14057,
+          "title": "Create the MCP boundary test loop before blocking sockets",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -265140,7 +265145,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T23:36:22.068Z",
+      "verified_at": "2026-12-14T22:29:39.443Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265194,10 +265199,10 @@
       "relative_path": "08_VERIFICATION/maziyarpanahi-openmed-verification-protocol-empirical-defect-shield-for-maziyarp.md",
       "title": "Verification Protocol: Empirical Defect Shield for maziyarpanahi/openmed",
       "repository": "maziyarpanahi/openmed",
-      "source_version": "74fc7807",
-      "content_hash": "ce947026ce212aedfd517e300b58defddfdbfe4a290abe42496f2bb278831d02",
+      "source_version": "d107fec6",
+      "content_hash": "6cd690619e882db934069269bd81a26b27c699a4306374b750d7439f28e7006a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T23:36:23.366Z"
+      "persisted_at": "2026-12-14T22:29:40.759Z"
     },
     "rule-8654": {
       "learning_id": "rule-8654",
@@ -265269,9 +265274,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for maziyarpanahi-openmed-learnings",
       "repository": "maziyarpanahi-openmed-learnings",
       "source_version": "HEAD",
-      "content_hash": "530cf9d9fca7ab33fc7fa7693bbfa2735bab3d0ad23d817282efd08808936e55",
+      "content_hash": "d21aaecc86e9843983ada11b3cef4c70b1f0f758cbad5b46f70175331ca16a1e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T23:36:56.573Z"
+      "persisted_at": "2026-12-14T22:29:54.174Z"
     },
     "learn-huggingface-comfy-org-minimax-h3-image": {
       "learning_id": "learn-huggingface-comfy-org-minimax-h3-image",
@@ -287160,11 +287165,16 @@
       "slug": "zarf-dev-zarf",
       "platform": "github",
       "source_url": "https://github.com/zarf-dev/zarf",
-      "source_version": "65dafcf6",
-      "content_hash": "6c546341d36ac05cd206983f2892ab1bd217f5fadd835b711b8d3645bb5a23dc",
+      "source_version": "f6491675",
+      "content_hash": "afb99bb2eae14aecf86f3948e7acfae55665bd7d0a13905568a4b44843a548d0",
       "dossier_path": "07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
       "promoted_rules": [
+        {
+          "number": null,
+          "title": "flag pull requests that violate contribution rules",
+          "status": "WITHHELD_REJECT"
+        },
         {
           "number": 8898,
           "title": "paginate registry tag listings",
@@ -287216,7 +287226,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T00:47:08.341Z",
+      "verified_at": "2026-12-14T22:29:41.927Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287258,10 +287268,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-architecture-intelligence-zarf-dev-zarf-core-invariants.md",
       "title": "Architecture Intelligence: zarf-dev/zarf Core Invariants",
       "repository": "zarf-dev/zarf",
-      "source_version": "65dafcf6",
-      "content_hash": "cc8cd7d673468c62e7a2b4cd6d8d4eac203a89c13265000507b0869fecf7535b",
+      "source_version": "f6491675",
+      "content_hash": "9acd75db7c163230a44fe227b88ecc73a8336ca4a1ebd522b90d7326b2ad2eec",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T00:47:09.284Z"
+      "persisted_at": "2026-12-14T22:29:43.106Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf",
@@ -287270,10 +287280,10 @@
       "relative_path": "08_VERIFICATION/zarf-dev-zarf-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf.md",
       "title": "Verification Protocol: Empirical Defect Shield for zarf-dev/zarf",
       "repository": "zarf-dev/zarf",
-      "source_version": "65dafcf6",
-      "content_hash": "05081abddc6106488e54515b8c2dd0471b278f1fb59381bfefaf6f1722774183",
+      "source_version": "f6491675",
+      "content_hash": "2c7ce8add08ebbf1b0164aaacd945810ce56907a6209d3499d892459fc7bbbbe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T00:47:09.541Z"
+      "persisted_at": "2026-12-14T22:29:43.387Z"
     },
     "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants",
@@ -287357,9 +287367,9 @@
       "title": "Architecture Intelligence: zarf-dev-zarf-learnings Core Invariants",
       "repository": "zarf-dev-zarf-learnings",
       "source_version": "HEAD",
-      "content_hash": "2bb36104516fa73098fe1db19b7d5d97870ec9408210088fdbeee1558ad712f4",
+      "content_hash": "6b91c8ec9b3da616afb5eaa93cd00719184740f64071622c6940778981badf8b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T00:47:17.372Z"
+      "persisted_at": "2026-12-14T22:29:56.354Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf-learnings",
@@ -287369,9 +287379,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zarf-dev-zarf-learnings",
       "repository": "zarf-dev-zarf-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a172f0289f6712486c32006f8d08680b63544c29026fa2fdba80e527e476bb9",
+      "content_hash": "b435ffe4a23c5e300704338c8db8c5dcc3f72f47cc260203a650ca25352b247f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T00:47:17.622Z"
+      "persisted_at": "2026-12-14T22:29:56.613Z"
     },
     "learn-huggingface-facebook-sam-3d-body-dinov3": {
       "learning_id": "learn-huggingface-facebook-sam-3d-body-dinov3",
@@ -381734,10 +381744,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-maziyarpanahi-openmed-quality-verification-intelligence-maziyarpanahi-openmed-co.md",
       "title": "Quality & Verification Intelligence: maziyarpanahi/openmed Core Invariants",
       "repository": "maziyarpanahi/openmed",
-      "source_version": "74fc7807",
-      "content_hash": "4215a14599374f20fb871a8628c8a23dd1eea9ba68d552020fc41ba53ded8936",
+      "source_version": "d107fec6",
+      "content_hash": "267187dabf541ad871ee8ed28f8df34dfcda56cf3e3c439fbdaa4eaae40760a4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T23:36:23.021Z"
+      "persisted_at": "2026-12-14T22:29:40.437Z"
     },
     "rule-10954": {
       "learning_id": "rule-10954",
@@ -381773,9 +381783,9 @@
       "title": "Quality & Verification Intelligence: maziyarpanahi-openmed-learnings Core Invariants",
       "repository": "maziyarpanahi-openmed-learnings",
       "source_version": "HEAD",
-      "content_hash": "094413fd074c74e33f49c61be49e45ef7d1f99212ee7e6e2cd4422f93d842642",
+      "content_hash": "96dc809dbaa092e72c62e1cd9baac5db828cb3f0c0e893c14f53ea66f1c6e1e7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T23:36:56.238Z"
+      "persisted_at": "2026-12-14T22:29:53.909Z"
     },
     "rule-10955": {
       "learning_id": "rule-10955",
@@ -499070,6 +499080,175 @@
       "content_hash": "bad7d0d8325caf98d545b8b1b7a2c9fe27e4033d2a007d391c6f8d1bd59949b9",
       "domain_letter": "G",
       "persisted_at": "2026-12-14T22:17:42.841Z"
+    },
+    "learn-github-infinitary-labs-infinitary-apps": {
+      "learning_id": "learn-github-infinitary-labs-infinitary-apps",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "infinitary-labs/infinitary-apps",
+      "repository": "infinitary-labs/infinitary-apps",
+      "slug": "infinitary-labs-infinitary-apps",
+      "platform": "github",
+      "source_url": "https://github.com/infinitary-labs/infinitary-apps",
+      "source_version": "736d425c",
+      "content_hash": "e26ead79452e0b38cc73b9f2520be68114a4211e72af1bd468f79ecffcc5d151",
+      "dossier_path": "07_PROJECT_LEARNING/infinitary-labs-infinitary-apps-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/infinitary-labs-infinitary-apps-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 14056,
+          "title": "go on after compaction on Messages and show a refused turn's reason",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-14T22:29:29.289Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-14056": {
+      "learning_id": "rule-14056",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14056,
+      "title": "go on after compaction on Messages and show a refused turn's reason",
+      "source_url": "https://github.com/infinitary-labs/infinitary-apps",
+      "source_version": "736d425c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T22:29:29.289Z"
+    },
+    "candidate_directive-go-on-after-compaction-on-messages-and-show-a-refused-turn-s-reason": {
+      "item_id": "candidate_directive-go-on-after-compaction-on-messages-and-show-a-refused-turn-s-reason",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HU6X-go-on-after-compaction-on-messages-and-show-a-refused-turn-s-reason.md",
+      "title": "go on after compaction on Messages and show a refused turn's reason",
+      "repository": "infinitary-labs/infinitary-apps",
+      "source_version": "736d425c",
+      "content_hash": "b911093fbf43db3b117d6e95e614e5c3d2368db8aa48756ae5dda5ec97dd6f6a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T22:29:30.010Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-infinitary-labs-infinitary-apps-core-invaria": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-infinitary-labs-infinitary-apps-core-invaria",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infinitary-labs-infinitary-apps-technical-construction-intelligence-infinitary-l.md",
+      "title": "Technical Construction Intelligence: infinitary-labs/infinitary-apps Core Invariants",
+      "repository": "infinitary-labs/infinitary-apps",
+      "source_version": "736d425c",
+      "content_hash": "790239e733473653379f15a7319863c6ad70e4c51e1f9260b8fa9c8583f9ba76",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T22:29:30.310Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-infinitary-labs-infinitary-app": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-infinitary-labs-infinitary-app",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/infinitary-labs-infinitary-apps-learnings-verification-protocol-empirical-defect.md",
+      "title": "Verification Protocol: Empirical Defect Shield for infinitary-labs-infinitary-apps-learnings",
+      "repository": "infinitary-labs-infinitary-apps-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2dc2ac0069011ba3e7090ed8b8d3da285300cbd5f35f3f5a48d5b52491845bc6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T22:29:52.460Z"
+    },
+    "rule-14057": {
+      "learning_id": "rule-14057",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14057,
+      "title": "Create the MCP boundary test loop before blocking sockets",
+      "source_url": "https://github.com/maziyarpanahi/openmed",
+      "source_version": "d107fec6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T22:29:39.443Z"
+    },
+    "candidate_directive-create-the-mcp-boundary-test-loop-before-blocking-sockets": {
+      "item_id": "candidate_directive-create-the-mcp-boundary-test-loop-before-blocking-sockets",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ICF8-create-the-mcp-boundary-test-loop-before-blocking-sockets.md",
+      "title": "Create the MCP boundary test loop before blocking sockets",
+      "repository": "maziyarpanahi-openmed-learnings",
+      "source_version": "HEAD",
+      "content_hash": "405a1bfb0daf3c1fc631185854545dbee8cb845f8be37572f2fa47fd6454c505",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T22:29:53.637Z"
+    },
+    "candidate_directive-flag-pull-requests-that-violate-contribution-rules": {
+      "item_id": "candidate_directive-flag-pull-requests-that-violate-contribution-rules",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I427-flag-pull-requests-that-violate-contribution-rules.md",
+      "title": "flag pull requests that violate contribution rules",
+      "repository": "zarf-dev/zarf",
+      "source_version": "f6491675",
+      "content_hash": "7152b0dfd629c8320abe29a482764f8657172b63d884a357c16d26f8a34eba13",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T22:29:42.800Z"
+    },
+    "candidate_directive-net-tsdial-don-t-close-loopback-connections-on-link-changes": {
+      "item_id": "candidate_directive-net-tsdial-don-t-close-loopback-connections-on-link-changes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I52Q-net-tsdial-don-t-close-loopback-connections-on-link-changes.md",
+      "title": "net/tsdial: don't close loopback connections on link changes",
+      "repository": "tailscale/tailscale",
+      "source_version": "aa0c2a95",
+      "content_hash": "19a1731b25892e902b25a39af67948c35ef8cc0d8d0d1f325f4bd4d099974502",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T22:29:44.115Z"
+    },
+    "candidate_directive-custom-api-go-on-after-compaction-on-messages-and-show-a-refused-turn-s-reason": {
+      "item_id": "candidate_directive-custom-api-go-on-after-compaction-on-messages-and-show-a-refused-turn-s-reason",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IB3F-custom-api-go-on-after-compaction-on-messages-and-show-a-refused-turn-s-reason.md",
+      "title": "custom-api): go on after compaction on Messages and show a refused turn's reason",
+      "repository": "infinitary-labs-infinitary-apps-learnings",
+      "source_version": "HEAD",
+      "content_hash": "843adc25dc8070f3846e8a1d348ba0f814ed7f87d61419169f115bc6d92778e9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T22:29:51.916Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-infinitary-labs-infinitary-apps-learnings-co": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-infinitary-labs-infinitary-apps-learnings-co",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infinitary-labs-infinitary-apps-learnings-technical-construction-intelligence-in.md",
+      "title": "Technical Construction Intelligence: infinitary-labs-infinitary-apps-learnings Core Invariants",
+      "repository": "infinitary-labs-infinitary-apps-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1d2de36319844657bde64d10b6fb57a19efecce3e20ac25db8af1ff856e5e96f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T22:29:52.193Z"
+    },
+    "candidate_directive-ci-flag-pull-requests-that-violate-contribution-rules": {
+      "item_id": "candidate_directive-ci-flag-pull-requests-that-violate-contribution-rules",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IEAM-ci-flag-pull-requests-that-violate-contribution-rules.md",
+      "title": "ci: flag pull requests that violate contribution rules",
+      "repository": "zarf-dev-zarf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a463dda594a6f8a599077dfc0581e6aba716c2c178a45318d08701ff20df19d3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T22:29:56.063Z"
     }
   },
   "ai-builder-brain": {

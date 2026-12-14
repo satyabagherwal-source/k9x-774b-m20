@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T22:17:43.302Z",
-  "total_records": 4094,
+  "last_updated": "2026-12-14T22:29:56.354Z",
+  "total_records": 4096,
   "domains": {
     "A": {
       "total": 40,
@@ -2333,7 +2333,7 @@
       ]
     },
     "H": {
-      "total": 1074,
+      "total": 1076,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3408,7 +3408,9 @@
         "domain_intelligence-technical-construction-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-in",
         "DOM-H-C3566E17",
         "domain_intelligence-technical-construction-intelligence-parthjadhav-app-store-screenshots-core-invar",
-        "domain_intelligence-technical-construction-intelligence-parthjadhav-app-store-screenshots-learnings-"
+        "domain_intelligence-technical-construction-intelligence-parthjadhav-app-store-screenshots-learnings-",
+        "domain_intelligence-technical-construction-intelligence-infinitary-labs-infinitary-apps-core-invaria",
+        "domain_intelligence-technical-construction-intelligence-infinitary-labs-infinitary-apps-learnings-co"
       ]
     },
     "I": {
@@ -9981,8 +9983,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "f11d4e6f800d034ee8b2b21a0d7ed7c08985e1d816b8dc3ea61fba00e08ab0c6",
-      "created_at": "2026-12-14T15:23:54.451Z"
+      "content_hash": "05ad5e93e7df8d9d74137156a9f5c42049b95aeeb869d98e52a652c0a5a58b2c",
+      "created_at": "2026-12-14T22:29:44.417Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -14151,8 +14153,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "07366351ca566184f2a5e8f4c64df152efb634cd979f488dcc9ceab12e92ca7e",
-      "created_at": "2026-12-14T20:38:34.786Z"
+      "content_hash": "11fe1e273d2bcee95c34278eea67a2cf943b8476dc1f1a142c05ad768b9ad98c",
+      "created_at": "2026-12-14T22:29:47.896Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -28188,8 +28190,8 @@
       "title": "Architecture Intelligence: zarf-dev/zarf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-architecture-intelligence-zarf-dev-zarf-core-invariants.md",
       "repository": "zarf-dev/zarf",
-      "content_hash": "cc8cd7d673468c62e7a2b4cd6d8d4eac203a89c13265000507b0869fecf7535b",
-      "created_at": "2026-12-12T00:47:09.284Z"
+      "content_hash": "9acd75db7c163230a44fe227b88ecc73a8336ca4a1ebd522b90d7326b2ad2eec",
+      "created_at": "2026-12-14T22:29:43.106Z"
     },
     "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants",
@@ -28215,8 +28217,8 @@
       "title": "Architecture Intelligence: zarf-dev-zarf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-learnings-architecture-intelligence-zarf-dev-zarf-learnings-core-i.md",
       "repository": "zarf-dev-zarf-learnings",
-      "content_hash": "2bb36104516fa73098fe1db19b7d5d97870ec9408210088fdbeee1558ad712f4",
-      "created_at": "2026-12-12T00:47:17.372Z"
+      "content_hash": "6b91c8ec9b3da616afb5eaa93cd00719184740f64071622c6940778981badf8b",
+      "created_at": "2026-12-14T22:29:56.354Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebook-sam-3d-body-dinov3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-sam-3d-body-dinov3-core-invariants",
@@ -49447,8 +49449,8 @@
       "title": "Quality & Verification Intelligence: maziyarpanahi/openmed Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-maziyarpanahi-openmed-quality-verification-intelligence-maziyarpanahi-openmed-co.md",
       "repository": "maziyarpanahi/openmed",
-      "content_hash": "4215a14599374f20fb871a8628c8a23dd1eea9ba68d552020fc41ba53ded8936",
-      "created_at": "2026-12-12T23:36:23.021Z"
+      "content_hash": "267187dabf541ad871ee8ed28f8df34dfcda56cf3e3c439fbdaa4eaae40760a4",
+      "created_at": "2026-12-14T22:29:40.437Z"
     },
     "domain_intelligence-quality-verification-intelligence-maziyarpanahi-openmed-learnings-core-invariant": {
       "record_id": "domain_intelligence-quality-verification-intelligence-maziyarpanahi-openmed-learnings-core-invariant",
@@ -49456,8 +49458,8 @@
       "title": "Quality & Verification Intelligence: maziyarpanahi-openmed-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-maziyarpanahi-openmed-learnings-quality-verification-intelligence-maziyarpanahi-.md",
       "repository": "maziyarpanahi-openmed-learnings",
-      "content_hash": "094413fd074c74e33f49c61be49e45ef7d1f99212ee7e6e2cd4422f93d842642",
-      "created_at": "2026-12-12T23:36:56.238Z"
+      "content_hash": "96dc809dbaa092e72c62e1cd9baac5db828cb3f0c0e893c14f53ea66f1c6e1e7",
+      "created_at": "2026-12-14T22:29:53.909Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openuncensored-inkling-2-mini-uncensored-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openuncensored-inkling-2-mini-uncensored-core-in",
@@ -72656,6 +72658,24 @@
       "repository": "trufflesecurity-trufflehog-learnings",
       "content_hash": "11b18608f89da1a754488333197e70f4007ac878cc605ecce20321c2aa929544",
       "created_at": "2026-12-14T22:17:37.612Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-infinitary-labs-infinitary-apps-core-invaria": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-infinitary-labs-infinitary-apps-core-invaria",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: infinitary-labs/infinitary-apps Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infinitary-labs-infinitary-apps-technical-construction-intelligence-infinitary-l.md",
+      "repository": "infinitary-labs/infinitary-apps",
+      "content_hash": "790239e733473653379f15a7319863c6ad70e4c51e1f9260b8fa9c8583f9ba76",
+      "created_at": "2026-12-14T22:29:30.310Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-infinitary-labs-infinitary-apps-learnings-co": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-infinitary-labs-infinitary-apps-learnings-co",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: infinitary-labs-infinitary-apps-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infinitary-labs-infinitary-apps-learnings-technical-construction-intelligence-in.md",
+      "repository": "infinitary-labs-infinitary-apps-learnings",
+      "content_hash": "1d2de36319844657bde64d10b6fb57a19efecce3e20ac25db8af1ff856e5e96f",
+      "created_at": "2026-12-14T22:29:52.193Z"
     }
   }
 }

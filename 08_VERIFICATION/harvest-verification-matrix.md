@@ -18988,3 +18988,8 @@
 | `CYCLE-20261214-2AAR` | `2026-12-14T22:17:24.387Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14053` | Yes (`4bb8fe12...`) |
 | `CYCLE-20261214-2BWS` | `2026-12-14T22:17:26.476Z` | `SeekStorm/SeekStorm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14054` | Yes (`5d705e0d...`) |
 | `CYCLE-20261214-2ECD` | `2026-12-14T22:17:29.629Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14055` | Yes (`cce258db...`) |
+| `CYCLE-20261214-HTX8` | `2026-12-14T22:29:29.660Z` | `infinitary-labs/infinitary-apps` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14056` | Yes (`e26ead79...`) |
+| `CYCLE-20261214-I1QS` | `2026-12-14T22:29:39.796Z` | `maziyarpanahi/openmed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14057` | Yes (`83f2d322...`) |
+| `CYCLE-20261214-I3O4` | `2026-12-14T22:29:42.292Z` | `zarf-dev/zarf` | Commit diff / Patch analysis | `VERIFIED` | `Rule null` | Yes (`afb99bb2...`) |
+| `CYCLE-20261214-I4T1` | `2026-12-14T22:29:43.765Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14058` | Yes (`0762edc9...`) |
+| `CYCLE-20261214-I7PJ` | `2026-12-14T22:29:47.527Z` | `dathere/qsv` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dathere-qsv-learnings.md` | Yes (`2678881b...`) |

@@ -5956,3 +5956,7 @@ https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF
 # --- Automatically Discovered by AI Scout Engine [2026-12-14T12:58:55.030Z] ---
 # [HUGGINGFACE-AI-MODELS] deepseek-ai/DeepSeek-V4.1-Flash-1214 (5240 score) - Verified Hugging Face Model: deepseek-ai/DeepSeek-V4.1-Flash-1214 (524 likes, 0 
 https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-14T22:29:21.521Z] ---
+# [AI-AGENTS] infinitary-labs/infinitary-apps (1069 score) - Your own AI studio with a crew of AI agents. Open-source desktop app with an iPh
+https://github.com/infinitary-labs/infinitary-apps

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-14T22:17:42.334Z",
+  "updated_at": "2026-12-14T22:29:55.610Z",
   "stats": {
-    "total_discovered": 18320,
-    "approved_pending_harvest": 17437,
+    "total_discovered": 18331,
+    "approved_pending_harvest": 17445,
     "harvested_count": 0,
-    "rejected_count": 883,
+    "rejected_count": 886,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17363,
+      "COMMUNITY_AND_EXPERT": 17374,
       "OFFICIAL_DOCUMENTATION": 544,
       "STANDARDS_AND_SPECIFICATIONS": 234,
       "ENGINEERING_BLOGS": 9,
@@ -396889,6 +396889,227 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
         "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-0ED4F9CDD4A7": {
+      "id": "SRC-0ED4F9CDD4A7",
+      "url": "https://github.com/infinitary-labs/infinitary-apps",
+      "title": "https://github.com/infinitary-labs/infinitary-apps",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T22:29:50.995Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infinitary-labs-infinitary-apps-learnings.md",
+        "fileName": "infinitary-labs-infinitary-apps-learnings.md"
+      }
+    },
+    "SRC-481623DB2916": {
+      "id": "SRC-481623DB2916",
+      "url": "http://us-west-2.ec2.archive.ubuntu.com/ubuntu",
+      "title": "http://us-west-2.ec2.archive.ubuntu.com/ubuntu",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-14T22:29:51.138Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infinitary-labs-infinitary-apps-learnings.md",
+        "fileName": "infinitary-labs-infinitary-apps-learnings.md"
+      }
+    },
+    "SRC-C9F778FF06F3": {
+      "id": "SRC-C9F778FF06F3",
+      "url": "http://azure.archive.ubuntu.com/ubuntu",
+      "title": "http://azure.archive.ubuntu.com/ubuntu",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-14T22:29:51.282Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infinitary-labs-infinitary-apps-learnings.md",
+        "fileName": "infinitary-labs-infinitary-apps-learnings.md"
+      }
+    },
+    "SRC-60499D21679A": {
+      "id": "SRC-60499D21679A",
+      "url": "http://archive.ubuntu.com/ubuntu",
+      "title": "http://archive.ubuntu.com/ubuntu",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-14T22:29:51.427Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infinitary-labs-infinitary-apps-learnings.md",
+        "fileName": "infinitary-labs-infinitary-apps-learnings.md"
+      }
+    },
+    "SRC-46EA906C0AA6": {
+      "id": "SRC-46EA906C0AA6",
+      "url": "https://www.npmjs.com/package/@openmed/rest-client",
+      "title": "https://www.npmjs.com/package/@openmed/rest-client",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T22:29:53.095Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maziyarpanahi-openmed-learnings.md",
+        "fileName": "maziyarpanahi-openmed-learnings.md"
+      }
+    },
+    "SRC-E7CC898F1149": {
+      "id": "SRC-E7CC898F1149",
+      "url": "https://registr/",
+      "title": "https://registr/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T22:29:53.232Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maziyarpanahi-openmed-learnings.md",
+        "fileName": "maziyarpanahi-openmed-learnings.md"
+      }
+    },
+    "SRC-B1781208E59E": {
+      "id": "SRC-B1781208E59E",
+      "url": "https://github.com/orgs/OWNER/projects/NUMBER",
+      "title": "https://github.com/orgs/OWNER/projects/NUMBER",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T22:29:55.093Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-32089710AAD3": {
+      "id": "SRC-32089710AAD3",
+      "url": "https://github.com/zarf-dev/zarf/issues/42",
+      "title": "https://github.com/zarf-dev/zarf/issues/42",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T22:29:55.219Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-F60BD7EDFE68": {
+      "id": "SRC-F60BD7EDFE68",
+      "url": "https://github.com/zarf-dev/zarf/pull/42",
+      "title": "https://github.com/zarf-dev/zarf/pull/42",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T22:29:55.355Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-243223BB5DA4": {
+      "id": "SRC-243223BB5DA4",
+      "url": "https://example.com/zarf-dev/zarf/issues/42",
+      "title": "https://example.com/zarf-dev/zarf/issues/42",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T22:29:55.485Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-A7B3230AC0A5": {
+      "id": "SRC-A7B3230AC0A5",
+      "url": "https://github.com/zarf-dev/zarf/blob/main/file",
+      "title": "https://github.com/zarf-dev/zarf/blob/main/file",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T22:29:55.610Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
       }
     }
   }

@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "fdb337a3",
+  "source_version": "fc92c858",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-14T20:38:34.385Z",
+  "timestamp": "2026-12-14T22:29:47.895Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `fdb337a3`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-14T20:38:34.385Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `fc92c858`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-14T22:29:47.895Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T20:38:31.907Z  
+> **Harvest Timestamp**: 2026-12-14T22:29:46.696Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3972 stars
+- **Stars / Engagement**: 3932 stars
 
 ---
 
@@ -2018,8 +2018,6 @@ pub fn chat_completion(
 ### Core Architecture Module: `src/util.rs`
 ```
 use std::sync::OnceLock;
-#[cfg(feature = "self_update")]
-use std::time::Duration;
 
 use docopt::Docopt;
 use serde::de::DeserializeOwned;
@@ -2035,20 +2033,11 @@ macro_rules! regex_oncelock {
     }};
 }
 
-// leave at least 20% of the available memory free
-const DEFAULT_FREEMEMORY_HEADROOM_PCT: u8 = 20;
-
 // safety margin for memory-aware chunking
 // (uses 80% of available memory to leave headroom for system operations & other processes)
 pub const SAFETY_MARGIN: f64 = 0.8;
 
-const DEFAULT_BATCH_SIZE: usize = 50_000;
-
-const DEFAULT_STATSCACHE_MODE: &str = "auto";
-
 static ROW_COUNT: OnceLock<Option<u64>> = OnceLock::new();
-
-static JOBS_TO_USE: OnceLock<usize> = OnceLock::new();
 
 pub static QUIET_FLAG: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
@@ -2113,8 +2102,6 @@ pub fn num_cpus() -> usize {
     num_cpus::get()
 }
 
-static QSV_PATH: OnceLock<String> = OnceLock::new();
-
 pub const CARGO_BIN_NAME: &str = env!("CARGO_BIN_NAME");
 pub const CARGO_PKG_VERSION: &str = env!("CARGO_PKG_VERSION");
 
@@ -2126,40 +2113,6 @@ const QSV_KIND: &str = match option_env!("QSV_KIND") {
     Some(kind) => kind,
     None => "installed",
 };
-
-#[cfg(feature = "polars")]
-const QSV_POLARS_REV: &str = match option_env!("QSV_POLARS_REV") {
-    Some(rev) => rev,
-    None => "",
-};
-
-// Add constant for whitespace visualization
-// the whitespace markers as as defined in
-// https://doc.rust-lang.org/reference/whitespace.html
-const WHITESPACE_MARKERS: &[(char, &str)] = &[
-    // common whitespace markers other than space
-    ('\t', "《→》"), // tab
-    ('\n', "《¶》"), // newline
-    ('\r', "《⏎》"), // carriage return
-    // more obscure whitespace markers
-    ('\u{000B}', "《⋮》"), // vertical tab
-    ('\u{000C}', "《␌》"), // form feed
-    // note: the horizontal tab (U+0009) is the same code point as '\t' above,
-    // so it is intentionally not repeated here (the '\t' entry already covers it).
-    ('\u{0085}', "《␤》"), // next line
-    ('\u{200E}', "《␎》"), // left-to-right mark
-    ('\u{200F}', "《␏》"), // right-to-left mark
-    ('\u{2028}', "《␊》"), // line separator
-    ('\u{2029}', "《␍》"), // paragraph separator
-    // additional common whitespace markers beyond
-    // https://doc.rust-lang.org/reference/whitespace.html
-    ('\u{00A0}', "《⍽》"),     // non-breaking space
-    ('\u{2003}', "《emsp》"),  // em space
-    ('\u{2007}', "《figsp》"), // figure space
-    ('\u{200B}', "《zwsp》"),  // zero width space
-];
-
-const OTHER_ENV_VARS: &[&str] = &["all_proxy", "no_proxy", "http_proxy", "https_proxy"];
 
 #[cfg(all(feature = "fetch", not(feature = "lite")))]
 macro_rules! update_cache_info {
@@ -2221,13 +2174,6 @@ where
 }
 
 pub type Idx = Option<usize>;
-
-// how often a background (non-flag) update check is allowed to hit GitHub: ~twice a month
-#[cfg(feature = "self_update")]
-const UPDATE_CHECK_INTERVAL: Duration = Duration::from_hours(360);
-
-/// Tabular file extensions qsv recognizes for delimiter inference inside a zip.
-const ZIP_TABULAR_EXTS: [&str; 4] = ["csv", "tsv", "tab", "ssv"];
 
 mod args;
 mod derived_file;
@@ -2293,256 +2239,292 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fdb337a3` (2026-12-14)
-**Commit Message**: fix(geoconvert): valid WKT for mixed 2D/3D geometries and NaN ordinates (#5204)
+### Incident Patch 1: `fc92c858` (2026-12-14)
+**Commit Message**: refactor(util): move single-use constants into the submodules that use them (#5205)
 
-* fix(geoconvert): valid WKT for mixed 2D/3D geometries and NaN ordinates
+Ten private items in src/util.rs were each used by exactly one util
+submodule. Move each next to its only consumer so util.rs holds only
+genuinely shared state:
 
-Two edge cases from #5203 (Z support), found in review:
+- DEFAULT_FREEMEMORY_HEADROOM_PCT -> util/args.rs
+- DEFAULT_BATCH_SIZE -> util/json_out.rs (pub(super) for util/tests.rs)
+- JOBS_TO_USE, WHITESPACE_MARKERS -> util/runtime.rs
+- ZIP_TABULAR_EXTS -> util/special_format.rs
+- DEFAULT_STATSCACHE_MODE -> util/stats_cache.rs
+- QSV_PATH -> util/subprocess.rs
+- UPDATE_CHECK_INTERVAL -> util/update.rs (drops util.rs's gated Duration import)
+- QSV_POLARS_REV, OTHER_ENV_VARS -> util/version.rs
 
-- A geometry mixing 2D and 3D coordinates (e.g. a GeoJSON LineString
-  [[1,2,3],[4,5]]) was tagged Z as a whole, `LINESTRING Z (1 2 3,4 5)`,
-  which isn't valid WKT, so qsv's own CSV input rejected it. WKT can't mix
-  dimensions, so such a feature is now written 2D, as before Z was kept.
-- The Z tagging treated any uppercase run as a keyword, so a NaN ordinate
-  (`NaN`, which a shapefile can hold) became `N ZaN Z`. Only geometry type
-  names are tagged now. A non-finite Z is also dropped (the point is 2D),
-  as it is no elevation and would be invalid JSON in GeoJSON output.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(changelog): geoconvert mixed-dimension and NaN Z handling (#5204)
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
+No behavior change: all moved items were private and keep their values.
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +1/-1)
+**File**: `src/util.rs` (modified, +0/-54)
 ```diff
-@@ -28,7 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -1,6 +1,4 @@
+ use std::sync::OnceLock;
+-#[cfg(feature = "self_update")]
+-use std::time::Duration;
  
- ### Changed
- 
--- `geoconvert` keeps Z (elevation) values from 3D WKT, 3D GeoJSON positions and shapefiles with Z (PointZ, PolylineZ, …) instead of dropping them. Output for 2D input is unchanged; SVG output stays 2D, and M (measure) values are still dropped ([#5203](https://github.com/dathere/qsv/pull/5203)).
-+- `geoconvert` keeps Z (elevation) values from 3D WKT, 3D GeoJSON positions and shapefiles with Z (PointZ, PolylineZ, …) instead of dropping them. Output for 2D input is unchanged; SVG output stays 2D, and M (measure) values are still dropped. A geometry that mixes 2D and 3D coordinates is written 2D, as WKT can't mix them, and a NaN or infinite Z is dropped ([#5203](https://github.com/dathere/qsv/pull/5203), [#5204](https://github.com/dathere/qsv/pull/5204)).
- - `stats --quantile-method approx` on an unindexed file is now about as fast as `exact` instead of ~45% slower (20M rows: 7.1 s → 4.8 s), with the same small memory footprint. The t-digest updates now run on a helper thread instead of the thread that was the bottleneck. Results are unchanged ([#5188](https://github.com/dathere/qsv/pull/5188)).
- - `calamine` 0.40 ([release notes](https://github.com/tafia/calamine/releases/tag/v0.40.0)) fixes these `excel` bugs:
-   - XLSB cells stored as short cell records were read as empty.
-```
-
-**File**: `resources/test/geoconvert_points_z_nan.prj` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+GEOGCS["GCS_WGS_1984",DATUM["D_WGS_1984",SPHEROID["WGS_1984",6378137.0,298.257223563]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]]
-\ No newline at end of file
-```
-
-**File**: `src/cmd/geoconvert.rs` (modified, +69/-6)
-```diff
-@@ -850,6 +850,8 @@ struct CsvWktWriter<W: Write> {
-     wkt:            geozero::wkt::WktWriter<SharedBuf>,
-     wkt_out:        SharedBuf,
-     has_z:          bool,
-+    /// The feature also has a coordinate without Z.
-+    has_2d:         bool,
+ use docopt::Docopt;
+ use serde::de::DeserializeOwned;
+@@ -16,21 +14,12 @@ macro_rules! regex_oncelock {
+     }};
  }
  
- impl<W: Write> CsvWktWriter<W> {
-@@ -863,6 +865,7 @@ impl<W: Write> CsvWktWriter<W> {
-             wkt: geozero::wkt::WktWriter::with_dims(wkt_out.clone(), CoordDimensions::xyz()),
-             wkt_out,
-             has_z: false,
-+            has_2d: false,
-         }
-     }
+-// leave at least 20% of the available memory free
+-const DEFAULT_FREEMEMORY_HEADROOM_PCT: u8 = 20;
+-
+ // safety margin for memory-aware chunking
+ // (uses 80% of available memory to leave headroom for system operations & other processes)
+ pub const SAFETY_MARGIN: f64 = 0.8;
  
-@@ -880,16 +883,35 @@ fn csv_error(err: csv::Error) -> geozero::error::GeozeroError {
-     geozero::error::GeozeroError::IoError(io::Error::other(err))
+-const DEFAULT_BATCH_SIZE: usize = 50_000;
+-
+-const DEFAULT_STATSCACHE_MODE: &str = "auto";
+-
+ static ROW_COUNT: OnceLock<Option<u64>> = OnceLock::new();
+ 
+-static JOBS_TO_USE: OnceLock<usize> = OnceLock::new();
+-
+ pub static QUIET_FLAG: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+ 
+ // Set once at startup by `init_allocator_runtime()` when jemalloc's
+@@ -94,8 +83,6 @@ pub fn num_cpus() -> usize {
+     num_cpus::get()
  }
  
-+/// The geometry type keywords that `tag_wkt_z` tags.
-+const WKT_TYPES: [&[u8]; 15] = [
-+    b"POINT",
-+    b"LINESTRING",
-+    b"POLYGON",
-+    b"MULTIPOINT",
-+    b"MULTILINESTRING",
-+    b"MULTIPOLYGON",
-+    b"GEOMETRYCOLLECTION",
-+    b"CIRCULARSTRING",
-+    b"COMPOUNDCURVE",
-+    b"CURVEPOLYGON",
-+    b"MULTICURVE",
-+    b"MULTISURFACE",
-+    b"TRIANGLE",
-+    b"POLYHEDRALSURFACE",
-+    b"TIN",
+-static QSV_PATH: OnceLock<String> = OnceLock::new();
+-
+ pub const CARGO_BIN_NAME: &str = env!("CARGO_BIN_NAME");
+ pub const CARGO_PKG_VERSION: &str = env!("CARGO_PKG_VERSION");
+ 
+@@ -108,40 +95,6 @@ const QSV_KIND: &str = match option_env!("QSV_KIND") {
+     None => "installed",
+ };
+ 
+-#[cfg(feature = "polars")]
+-const QSV_POLARS_REV: &str = match option_env!("QSV_POLARS_REV") {
+-    Some(rev) => rev,
+-    None => "",
+-};
+-
+-// Add constant for whitespace visualization
+-// the whitespace markers as as defined in
+-// https://doc.rust-lang.org/reference/whitespace.html
+-const WHITESPACE_MARKERS: &[(char, &str)] = &[
+-    // common whitespace markers other than space
+-    ('\t', "《→》"), // tab
+-    ('\n', "《¶》"), // newline
+-    ('\r', "《⏎》"), // carriage return
+-    // more obscure whitespace markers
+-    ('\u{000B}', "《⋮》"), // vertical tab
+-    ('\u{000C}', "《␌》"), // form feed
+-    // note: the horizontal tab (U+0009) is the same code point as '\t' above,
+-    // so it is intentionally not repeated here (the '\t' entry already covers it).
+-    ('\u{0085}', "《␤》"), // next line
+-    ('\u{200E}', "《␎》"), // left-to-right mark
+-    ('\u{200F}', "《␏》"), // right-to-left mark
+-    ('\u{2028}', "《␊》"), // line separator
+-    ('\u{2029}', "《␍》"), // paragraph separator
+-    // additional common whitespace markers beyond
+-    // https://doc.rust-lang.org/reference/whitespace.html
+-    ('\u{00A0}', "《⍽》"),     // non-breaking space
+-    ('\u{2003}', "《emsp》"),  // em space
+-    ('\u{2007}', "《figsp》"), // figure space
+-    ('\u{200B}', "《zwsp》"),  // zero width space
+-];
+-
+-const OTHER_ENV_VARS: &[&str] = &["all_proxy", "no_proxy", "http_proxy", "https_proxy"];
+-
+ #[cfg(all(feature = "fetch", not(feature = "lite")))]
+ macro_rules! update_cache_info {
+     ($progress:expr_2021, $cache_instance:expr_2021) => {
+@@ -203,13 +156,6 @@ where
+ 
+ pub type Idx = Option<usize>;
+ 
+-// how often a background (non-flag) update check is allowed to hit GitHub: ~twice a month
+-#[cfg(feature = "self_update")]
+-const UPDATE_CHECK_INTERVAL: Duration = Duration::from_hours(360);
+-
+-/// Tabular file extensions qsv recognizes for delimiter inference inside a zip.
+-const ZIP_TABULAR_EXTS: [&str; 4] = ["csv", "tsv", "tab", "ssv"];
+-
+ mod args;
+ mod derived_file;
+ mod envvars;
+```
+
+**File**: `src/util/args.rs` (modified, +4/-1)
+```diff
+@@ -11,12 +11,15 @@ use docopt::{ArgvMap, Value};
+ use serde::{de::Deserialize, de::Deserializer, de::Error};
+ use sysinfo::System;
+ 
+-use super::{DEFAULT_FREEMEMORY_HEADROOM_PCT, Idx, SAFETY_MARGIN, get_envvar_flag};
++use super::{Idx, SAFETY_MARGIN, get_envvar_flag};
+ use crate::{
+     CliResult,
+     config::{Config, Delimiter},
+ };
+ 
++// leave at least 20% of the available memory free
++const DEFAULT_FREEMEMORY_HEADROOM_PCT: u8 = 20;
++
+ /// Refuse to run when `--output` names one of the command's own inputs.
+ ///
+ /// Most commands build the `--output` writer BEFORE opening the input reader, so
+```
+
+**File**: `src/util/json_out.rs` (modified, +3/-1)
+```diff
+@@ -5,9 +5,11 @@ use std::{
+     path::Path,
+ };
+ 
+-use super::{DEFAULT_BATCH_SIZE, DerivedFile, ROW_COUNT, bytes_to_cow_str};
++use super::{DerivedFile, ROW_COUNT, bytes_to_cow_str};
+ use crate::{CliResult, cmd::stats::JsonTypes, config, config::Config};
+ 
++pub(super) const DEFAULT_BATCH_SIZE: usize = 50_000;
++
+ pub fn create_json_writer(
+     output: Option<&String>,
+     buffer_capacity: usize,
+```
+
+**File**: `src/util/runtime.rs` (modified, +29/-1)
+```diff
+@@ -9,9 +9,37 @@ use super::BACKGROUND_THREADS_ACTIVE;
+     all(feature = "mimalloc", not(feature = "jemallocator"))
+ ))]
+ use super::get_envvar_flag;
+-use super::{JOBS_TO_USE, WHITESPACE_MARKERS, num_cpus};
++use super::num_cpus;
+ use crate::{CliResult, QsvExitCode};
+ 
++static JOBS_TO_USE: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
++
++// Add constant for whitespace visualization
++// the whitespace markers as as defined in
++// https://doc.rust-lang.org/reference/whitespace.html
++const WHITESPACE_MARKERS: &[(char, &str)] = &[
++    // common whitespace markers other than space
++    ('\t', "《→》"), // tab
++    ('\n', "《¶》"), // newline
++    ('\r', "《⏎》"), // carriage return
++    // more obscure whitespace markers
++    ('\u{000B}', "《⋮》"), // vertical tab
++    ('\u{000C}', "《␌》"), // form feed
++    // note: the horizontal tab (U+0009) is the same code point as '\t' above,
++    // so it is intentionally not repeated here (the '\t' entry already covers it).
++    ('\u{0085}', "《␤》"), // next line
++    ('\u{200E}', "《␎》"), // left-to-right mark
++    ('\u{200F}', "《␏》"), // right-to-left mark
++    ('\u{2028}', "《␊》"), // line separator
++    ('\u{2029}', "《␍》"), // paragraph separator
++    // additional common whitespace markers beyond
++    // https://doc.rust-lang.org/reference/whitespace.html
++    ('\u{00A0}', "《⍽》"),     // non-breaking space
++    ('\u{2003}', "《emsp》"),  // em space
++    ('\u{2007}', "《figsp》"), // figure space
++    ('\u{200B}', "《zwsp》"),  // zero width space
 +];
 +
- /// Add ISO WKT's Z tag to every geometry type in `wkt`, as written by geozero's
- /// `WktWriter`: `POINT(1 2 3)` becomes `POINT Z (1 2 3)`, and `POINT EMPTY`
--/// `POINT Z EMPTY`. Its keywords are its only uppercase letters: f64's
--/// Display writes no exponent, and `inf`/`NaN` in lowercase.
-+/// `POINT Z EMPTY`. Only the geometry types are tagged, not `EMPTY` or a
-+/// coordinate's `NaN`/`inf`.
- fn tag_wkt_z(wkt: &[u8]) -> Vec<u8> {
-     let mut out = Vec::with_capacity(wkt.len() + 8);
-     let mut i = 0;
-     while i < wkt.len() {
-         let start = i;
--        while i < wkt.len() && wkt[i].is_ascii_uppercase() {
-+        while i < wkt.len() && wkt[i].is_ascii_alphabetic() {
-             i += 1;
-         }
-         if i == start {
-@@ -899,7 +921,7 @@ fn tag_wkt_z(wkt: &[u8]) -> Vec<u8> {
-         }
-         let word = &wkt[start..i];
-         out.extend_from_slice(word);
--        if word != b"EMPTY" {
-+        if WKT_TYPES.contains(&word) {
-             out.extend_from_slice(b" Z");
-             if wkt.get(i) == Some(&b'(') {
-                 out.push(b' ');
-@@ -909,15 +931,52 @@ fn tag_wkt_z(wkt: &[u8]) -> Vec<u8> {
-     out
- }
- 
-+/// Drop the Z from every 3D coordinate in `wkt`, as written by geozero's
-+/// `WktWriter` (`x y z`, between `(`, `,` and `)`): `LINESTRING(1 2 3,4 5)`
-+/// becomes `LINESTRING(1 2,4 5)`.
-+fn strip_wkt_z(wkt: &[u8]) -> Vec<u8> {
-+    let mut out = Vec::with_capacity(wkt.len());
-+    for part in wkt.split_inclusive(|b| matches!(b, b'(' | b')' | b',')) {
-+        let (body, delimiter) = match part.split_last() {
-+            Some((last, body)) if matches!(last, b'(' | b')' | b',') => {
-+                (body, std::slice::from_ref(last))
-+            },
-+            _ => (part, &[][..]),
-+        };
-+        let ordinates: Vec<&[u8]> = body.split(|&b| b == b' ').collect();
-+        let is_3d_coordinate = ordinates.len() == 3
-+            && ordinates.iter().all(|ordinate| {
-+                std::str::from_utf8(ordinate).is_ok_and(|o| o.parse::<f64>().is_ok())
-+            });
-+        if is_3d_coordinate {
-+            out.extend_from_slice(ordinates[0]);
-+            out.push(b' ');
-+            out.extend_from_slice(ordinates[1]);
-+        } else {
-+            out.extend_from_slice(body);
-+        }
-+        out.extend_from_slice(delimiter);
-+    }
-+    out
-+}
-+
- impl<W: Write> FeatureProcessor for CsvWktWriter<W> {
-     fn feature_end(&mut self, _idx: u64) -> geozero::error::Result<()> {
-         if !self.header_written {
-             self.header_written = true;
-             self.csv.write_record(&self.headers).map_err(csv_error)?;
-         }
-         let wkt = std::mem::take(&mut *self.wkt_out.0.borrow_mut());
--        let geometry = if self.has_z { tag_wkt_z(&wkt) } else { wkt };
-+        // WKT has no way to mix 2D and 3D coordinates (e.g. a GeoJSON LineString
-+        // [[1,2,3],[4,5]]), so such a feature is written 2D, as it was before Z
-+        // was kept.
-+        let geometry = match (self.has_z, self.has_2d) {
-+            (true, false) => tag_wkt_z(&wkt),
-+            (true, true) => strip_wkt_z(&wkt),
-+            (false, _) => wkt,
-+        };
-         self.has_z = false;
-+        self.has_2d = false;
-         self.csv.write_field(geometry).map_err(csv_error)?;
-         for value in &self.properties {
-             self.csv.write_field(value).map_err(csv_error)?;
-@@ -1000,6 +1059,7 @@ impl<W: Write> GeomProcessor for CsvWktWriter<W> {
-     }
- 
-     fn xy(&mut self, x: f64, y: f64, idx: usize) -> geozero::error::Result<()> {
-+        self.has_2d = true;
-         self.wkt.xy(x, y, idx)
-     }
- 
-@@ -1016,6 +1076,7 @@ impl<W: Write> GeomProcessor for CsvWktWriter<W> {
-         // Only Z is kept: the WKT reader passes M even when it isn't asked for,
-         // and WktWriter would print an M with no Z as if it were Z.
-         self.has_z |= z.is_some();
-+        self.has_2d |= z.is_n
+ /// Render a duration in seconds as a compact, single-unit string: "28d", "6h", "45m", "3s".
+ ///
+ /// Deliberately ONE unit, the largest that fits, and deliberately WORDLESS. Callers that want a
 ```
 
-**File**: `tests/test_geoconvert.rs` (modified, +50/-0)
+**File**: `src/util/special_format.rs` (modified, +4/-1)
 ```diff
-@@ -1229,6 +1229,56 @@ fn geoconvert_geojson_z_to_csv() {
-     );
- }
+@@ -13,11 +13,14 @@ use zip::read::root_dir_common_filter;
  
-+#[test]
-+fn geoconvert_mixed_z_falls_back_to_2d_wkt() {
-+    // WKT can't mix 2D and 3D coordinates in one geometry, so a feature that
-+    // does is written 2D - and qsv must be able to read it back.
-+    let wrk = Workdir::new("geoconvert_mixed_z_falls_back_to_2d_wkt");
-+    wrk.create_from_string(
-+        "data.geojson",
-+        r#"{"type":"FeatureCollection","features":[
-+{"type":"Feature","properties":{"n":"mixed"},"geometry":{"type":"GeometryCollection","geometries":[{"type":"Point","coordinates":[1,2,3]},{"type":"Point","coordinates":[4,5]}]}},
-+{"type":"Feature","properties":{"n":"line"},"geometry":{"type":"LineString","coordinates":[[1,2,3],[4,5]]}},
-+{"type":"Feature","properties":{"n":"3d"},"geometry":{"type":"LineString","coordinates":[[1,2,3],[4,5,6]]}}]}"#,
-+    );
-+    let mut cmd = wrk.command("geoconvert");
-+    cmd.args(["data.geojson", "geojson", "csv", "-o", "out.csv"]);
-+    wrk.assert_success(&mut cmd);
-+    let expected = vec![
-+        svec!["GEOMETRYCOLLECTION(POINT(1 2),POINT(4 5))", "mixed"],
-+        svec!["LINESTRING(1 2,4 5)", "line"],
-+        svec!["LINESTRING Z (1 2 3,4 5 6)", "3d"],
-+    ];
-+    assert_eq!(wrk.read_csv("out.csv"), expected);
+ #[cfg(feature = "polars")]
+ use super::{SchemaArgs, StatsMode, current_exe, get_envvar_flag, get_stats_records, njobs};
+-use super::{ZIP_TABULAR_EXTS, is_supported_file, unique_unpack_path};
++use super::{is_supported_file, unique_unpack_path};
+ use crate::{CliError, CliResult, config::SpecialFormat};
+ #[cfg(feature = "polars")]
+ use crate::{cmd::stats::StatsData, config::Config};
+ 
++/// Tabular file extensions qsv recognizes for delimiter inference inside a zip.
++const ZIP_TABULAR_EXTS: [&str; 4] = ["csv", "tsv", "tab", "ssv"];
 +
-+    let mut cmd = wrk.command("geoconvert");
-+    cmd.args(["out.csv", "csv", "csv", "-g", "geometry"]);
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(got[1..], expected);
-+}
+ /// Expand the tilde (`~`) from within the provided path.
+ // consumed by non-lite commands (describegpt, fetchpost, geocode) and the
+ // `get`/diskcache subsystem (none of which are in qsvlite), plus the throttled
+```
+
+**File**: `src/util/stats_cache.rs` (modified, +3/-2)
+```diff
+@@ -12,15 +12,16 @@ use csv::ByteRecord;
+ use log::info;
+ 
+ use super::{
+-    DEFAULT_STATSCACHE_MODE, DerivedFile, SchemaArgs, StatsMode, csv_to_jsonl, current_exe,
+-    get_envvar_flag, njobs,
++    DerivedFile, SchemaArgs, StatsMode, csv_to_jsonl, current_exe, get_envvar_flag, njobs,
+ };
+ use crate::{
+     CliError, CliResult,
+     cmd::stats::{STATSDATA_TYPES_MAP, StatsData},
+     config::{Config, DEFAULT_RDR_BUFFER_CAPACITY, Delimiter, SpecialFormat, get_special_format},
+ };
+ 
++const DEFAULT_STATSCACHE_MODE: &str = "auto";
 +
-+#[test]
-+fn geoconvert_shp_non_finite_z() {
-+    // PointZ: "nanz" (1, 2, NaN), "z" (3, 4, 5), "nanx" (NaN, 6, 7).
-+    // A NaN Z is no elevation, and the Z tag must not mangle a NaN ordinate.
-+    let wrk = Workdir::new("geoconvert_shp_non_finite_z");
-+    let shp = load_shapefile(&wrk, "geoconvert_points_z_nan");
+ /// get stats records from stats.csv.data.jsonl file, or if its invalid, by running the stats
+ /// command returns tuple (`csv_fields`, `csv_stats`)
+ /// Does a reused stats cache contain everything `mode` needs?
+```
+
+**File**: `src/util/subprocess.rs` (modified, +3/-1)
+```diff
+@@ -1,8 +1,10 @@
+ use std::{path::Path, process::Command, time::Instant};
+ 
+-use super::{QSV_PATH, QUIET_FLAG, current_exe};
++use super::{QUIET_FLAG, current_exe};
+ use crate::{CliError, CliResult};
+ 
++static QSV_PATH: std::sync::OnceLock<String> = std::sync::OnceLock::new();
 +
-+    let mut cmd = wrk.command("geoconvert");
-+    cmd.arg(&shp).args(["shp", "csv"]);
-+    let got: String = wrk.stdout_on_success(&mut cmd);
-+    assert_eq!(
-+        got,
-+        "geometry,name\nPOINT(1 2),nanz\nPOINT Z (3 4 5),z\nPOINT Z (NaN 6 7),nanx"
-+    );
-+
-+    let mut cmd = wrk.command("geoconvert");
-+    cmd.arg(&shp).args(["shp", "geojsonl"]);
-+    let got: String = wrk.stdout_on_success(&mut cmd);
-+    let first: serde_json::Value = serde_json::from_str(got.lines().next().unwrap()).unwrap();
-+    assert_eq!(first["geometry"]["coordinates"].to_string(), "[1,2]");
-+}
-+
+ /// Pass this process's stdin spool on to a qsv subprocess, so the child also reads that temp
+ /// `stdin.csv` with stdin's delimiter (`QSV_DEFAULT_DELIMITER`) rather than a comma: the child
+ /// cannot see the parent's `config::STDIN_SPOOL`. Grandchildren inherit the env var.
+```
+
+**File**: `src/util/tests.rs` (modified, +2/-2)
+```diff
+@@ -1305,7 +1305,7 @@ fn load_valid_pschema_honors_freshness() {
+ // with --jobs 1 it used to be the entire file
  #[test]
- fn geoconvert_reproject_keeps_z_across_datums() {
-     // WGS-84 -> British National Grid (OSGB36) is a datum shift. PROJ leaves Z
+ fn batch_size_for_rows_is_capped() {
+-    use super::{DEFAULT_BATCH_SIZE, batch_size_for_rows};
++    use super::{batch_size_for_rows, json_out::DEFAULT_BATCH_SIZE};
+     assert_eq!(
+         batch_size_for_rows(1_000_000, DEFAULT_BATCH_SIZE, 1),
+         DEFAULT_BATCH_SIZE
+@@ -1323,7 +1323,7 @@ fn batch_size_for_rows_is_capped() {
+ 
+ #[test]
+ fn batch_size_for_rows_explicit_sizes() {
+-    use super::{DEFAULT_BATCH_SIZE, batch_size_for_rows};
++    use super::{batch_size_for_rows, json_out::DEFAULT_BATCH_SIZE};
+     // --batch 0 still loads every row in one batch
+     assert_eq!(batch_size_for_rows(1_000_000, 0, 1), 1_000_000);
+     // an explicit size above the default is honoured
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5205** (2026-12-14): refactor(util): move single-use constants into the submodules that use them (@jqnatividad)
 - **PR #5204** (2026-12-14): fix(geoconvert): valid WKT for mixed 2D/3D geometries and NaN ordinates (@jqnatividad)
 - **PR #5203** (2026-12-14): feat(geoconvert): keep Z (elevation), and add --elevation for CSV input (@jqnatividad)
 - **PR #5202** (2026-12-14): fix(geoconvert): stop GeoJSON → GeoJSONL writing a stray comma before geometries (@jqnatividad)
 - **PR #5200** (2026-12-14): feat(geoconvert): reproject coordinates with --from-crs/--to-crs (@jqnatividad)
 - **PR #5199** (2026-12-14): fix(validate): keep validate's outputs no more readable than the input (@jqnatividad)
-- **PR #5198** (2026-12-14): fix(validate): stream the JSON Schema error report instead of holding it in memory (@jqnatividad)
 
 ---
 
@@ -2556,37 +2538,6 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. geoconvert): valid WKT for mixed 2D/3D geometries and NaN ordinates
-
-**RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `fdb337a3`: geoconvert): valid WKT for mixed 2D/3D geometries and NaN ordinates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-- `geoconvert` keeps Z (elevation) values from 3D WKT, 3D GeoJSON positions and shapefiles with Z (PointZ, PolylineZ, …) instead of dropping them. Output for 2D input is unchanged; SVG output stays 2D, and M (measure) values are still dropped. A geometry that mixes 2D and 3D coordinates is written 2D, as WKT can't mix them, and a NaN or infinite Z is dropped ([#5203](https://github.com/dathere/qsv/pull/5203), [#5204](https://github.com/dathere/qsv/pull/5204)).
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-- `geoconvert` keeps Z (elevation) values from 3D WKT, 3D GeoJSON positions and shapefiles with Z (PointZ, PolylineZ, …) instead of dropping them. Output for 2D input is unchanged; SVG output stays 2D, and M (measure) values are still dropped ([#5203](https://github.com/dathere/qsv/pull/5203)).
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fdb337a3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

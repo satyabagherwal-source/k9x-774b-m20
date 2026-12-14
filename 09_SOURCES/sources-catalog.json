@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "fdb337a3",
+    "sourceVersion": "fc92c858",
     "license": "NOASSERTION",
-    "contentHash": "c22afda0692cde75a8e52f61d3df36afb4ef3738f4d94250d413843b5a4760ee",
-    "lastHarvestedAt": "2026-12-14T20:38:33.908Z",
+    "contentHash": "2678881b275f09941f86769c3e9df68b575ad08851e75bd368d41b8d1f30591a",
+    "lastHarvestedAt": "2026-12-14T22:29:47.533Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "bbf727de",
+    "sourceVersion": "aa0c2a95",
     "license": "BSD-3-Clause",
-    "contentHash": "f3641d60e5fe4541709be928d19bc9f4540c1a72af4665ac303199fefeeb8a15",
-    "lastHarvestedAt": "2026-12-14T15:23:53.497Z",
+    "contentHash": "0762edc9a47d0a78b6bfd08d2164fadd8d6c67f996866d13d0d0ccbca7f2b05a",
+    "lastHarvestedAt": "2026-12-14T22:29:43.771Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -4463,10 +4463,10 @@
     "repository": "zarf-dev/zarf",
     "platform": "github",
     "sourceUrl": "https://github.com/zarf-dev/zarf",
-    "sourceVersion": "65dafcf6",
+    "sourceVersion": "f6491675",
     "license": "Apache-2.0",
-    "contentHash": "6c546341d36ac05cd206983f2892ab1bd217f5fadd835b711b8d3645bb5a23dc",
-    "lastHarvestedAt": "2026-12-12T00:47:08.685Z",
+    "contentHash": "afb99bb2eae14aecf86f3948e7acfae55665bd7d0a13905568a4b44843a548d0",
+    "lastHarvestedAt": "2026-12-14T22:29:42.298Z",
     "learningId": "learn-github-zarf-dev-zarf"
   },
   "vlcn-io-cr-sqlite": {
@@ -8233,10 +8233,10 @@
     "repository": "maziyarpanahi/openmed",
     "platform": "github",
     "sourceUrl": "https://github.com/maziyarpanahi/openmed",
-    "sourceVersion": "74fc7807",
+    "sourceVersion": "d107fec6",
     "license": "Apache-2.0",
-    "contentHash": "347b0d6c0aa6873b2dbab45afdf5abf58aa8a35e2a3e6b2f2540b0e580537300",
-    "lastHarvestedAt": "2026-12-12T23:36:22.416Z",
+    "contentHash": "83f2d322b81fa2560c3f6c123b463a637bf54a9b80b7398323626a08f194ed80",
+    "lastHarvestedAt": "2026-12-14T22:29:39.802Z",
     "learningId": "learn-github-maziyarpanahi-openmed"
   },
   "bernaferrari-figmatocode": {
@@ -14858,5 +14858,15 @@
     "contentHash": "e446c9b1a887ef5664e27d58e0f45bbe396ed81e90f33cf0b5eaa0bb7e0bf718",
     "lastHarvestedAt": "2026-12-14T12:59:02.293Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214"
+  },
+  "infinitary-labs-infinitary-apps": {
+    "repository": "infinitary-labs/infinitary-apps",
+    "platform": "github",
+    "sourceUrl": "https://github.com/infinitary-labs/infinitary-apps",
+    "sourceVersion": "736d425c",
+    "license": "MIT",
+    "contentHash": "e26ead79452e0b38cc73b9f2520be68114a4211e72af1bd468f79ecffcc5d151",
+    "lastHarvestedAt": "2026-12-14T22:29:29.666Z",
+    "learningId": "learn-github-infinitary-labs-infinitary-apps"
   }
 }

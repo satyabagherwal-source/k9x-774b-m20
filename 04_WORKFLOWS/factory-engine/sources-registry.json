@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T22:17:33.836Z",
-    "lastVerified": "2026-12-14T22:17:33.836Z",
+    "lastChecked": "2026-12-14T22:29:50.695Z",
+    "lastVerified": "2026-12-14T22:29:50.695Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -129,22 +129,21 @@
     "lastVerified": "2026-12-14T08:40:21.038Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T21:38:00.373Z",
-    "lastVerified": "2026-12-14T21:38:00.373Z",
+    "lastChecked": "2026-12-14T22:29:46.696Z",
+    "lastVerified": "2026-12-14T22:29:46.696Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "c22afda0692cde75a8e52f61d3df36afb4ef3738f4d94250d413843b5a4760ee",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "contentHash": "2678881b275f09941f86769c3e9df68b575ad08851e75bd368d41b8d1f30591a",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "fdb337a3"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1915,14 +1914,14 @@
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-14T15:23:51.216Z",
-    "lastVerified": "2026-12-14T15:23:51.216Z",
+    "lastChecked": "2026-12-14T22:29:42.004Z",
+    "lastVerified": "2026-12-14T22:29:42.004Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "f3641d60e5fe4541709be928d19bc9f4540c1a72af4665ac303199fefeeb8a15",
+    "contentHash": "0762edc9a47d0a78b6bfd08d2164fadd8d6c67f996866d13d0d0ccbca7f2b05a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3303,9 +3302,9 @@
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
     "officialUrl": "https://github.com/supervc-stack/VectorChord",
-    "lastChecked": "2026-12-13T18:24:41.541Z",
+    "lastChecked": "2026-12-14T22:29:39.618Z",
     "revisionIdentifier": "0768657e",
-    "lastVerified": "2026-12-13T18:24:41.541Z"
+    "lastVerified": "2026-12-14T22:29:39.618Z"
   },
   "mufeedvh-code2prompt": {
     "name": "code2prompt",
@@ -3889,11 +3888,21 @@
     "lastVerified": "2026-12-13T20:43:22.641Z"
   },
   "zarf-dev-zarf": {
-    "name": "zarf",
+    "name": "zarf-dev/zarf",
     "officialUrl": "https://github.com/zarf-dev/zarf",
-    "lastChecked": "2026-12-13T20:43:25.133Z",
-    "revisionIdentifier": "65dafcf6",
-    "lastVerified": "2026-12-13T20:43:25.133Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-14T22:29:41.161Z",
+    "lastVerified": "2026-12-14T22:29:41.161Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-zarf-dev-zarf",
+    "contentHash": "afb99bb2eae14aecf86f3948e7acfae55665bd7d0a13905568a4b44843a548d0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "trailbaseio-trailbase": {
     "name": "trailbase",
@@ -8410,5 +8419,46 @@
     "lastChecked": "2026-12-14T22:17:13.092Z",
     "revisionIdentifier": "d8192c12",
     "lastVerified": "2026-12-14T22:17:13.092Z"
+  },
+  "magnetoid-seo-crawler": {
+    "name": "SEO-Crawler",
+    "officialUrl": "https://github.com/magnetoid/SEO-Crawler",
+    "lastChecked": "2026-12-14T22:29:29.641Z",
+    "revisionIdentifier": "ebce8aa942",
+    "lastVerified": "2026-12-14T22:29:29.641Z"
+  },
+  "infinitary-labs-infinitary-apps": {
+    "name": "infinitary-labs/infinitary-apps",
+    "officialUrl": "https://github.com/infinitary-labs/infinitary-apps",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-14T22:29:27.815Z",
+    "lastVerified": "2026-12-14T22:29:27.815Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-infinitary-labs-infinitary-apps",
+    "contentHash": "e26ead79452e0b38cc73b9f2520be68114a4211e72af1bd468f79ecffcc5d151",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 14,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "maziyarpanahi-openmed": {
+    "name": "maziyarpanahi/openmed",
+    "officialUrl": "https://github.com/maziyarpanahi/openmed",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-14T22:29:38.147Z",
+    "lastVerified": "2026-12-14T22:29:38.147Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-maziyarpanahi-openmed",
+    "contentHash": "83f2d322b81fa2560c3f6c123b463a637bf54a9b80b7398323626a08f194ed80",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

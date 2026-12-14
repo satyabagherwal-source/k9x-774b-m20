@@ -24166,5 +24166,20 @@
     "downloads": 0,
     "qualityScore": 5240,
     "discoveredAt": "2026-12-14T12:56:46.726Z"
+  },
+  {
+    "name": "infinitary-apps",
+    "fullName": "infinitary-labs/infinitary-apps",
+    "url": "https://github.com/infinitary-labs/infinitary-apps",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Your own AI studio with a crew of AI agents. Open-source desktop app with an iPhone and iPad companion.",
+    "stars": 1293,
+    "forks": 243,
+    "openIssues": 935,
+    "language": "TypeScript",
+    "qualityScore": 1069,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-14T22:25:40.575Z"
   }
 ]

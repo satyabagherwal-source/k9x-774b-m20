@@ -19021,3 +19021,8 @@ Every entry in this ledger must capture:
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `9a53ef55` | Multi-dimensional audit evidence | 2026-12-14T22:17:24.394Z |
 | `learn-github-seekstorm-seekstorm` | `https://github.com/SeekStorm/SeekStorm` | `96981a3b` | Multi-dimensional audit evidence | 2026-12-14T22:17:26.483Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `3967875c` | Multi-dimensional audit evidence | 2026-12-14T22:17:29.635Z |
+| `learn-github-infinitary-labs-infinitary-apps` | `https://github.com/infinitary-labs/infinitary-apps` | `736d425c` | Multi-dimensional audit evidence | 2026-12-14T22:29:29.666Z |
+| `learn-github-maziyarpanahi-openmed` | `https://github.com/maziyarpanahi/openmed` | `d107fec6` | Multi-dimensional audit evidence | 2026-12-14T22:29:39.802Z |
+| `learn-github-zarf-dev-zarf` | `https://github.com/zarf-dev/zarf` | `f6491675` | Multi-dimensional audit evidence | 2026-12-14T22:29:42.298Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `aa0c2a95` | Multi-dimensional audit evidence | 2026-12-14T22:29:43.771Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `fc92c858` | Multi-dimensional audit evidence | 2026-12-14T22:29:47.533Z |

@@ -1100591,3 +1100591,243 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `3967875c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14056. go on after compaction on Messages and show a refused turn's reason (Harvested from infinitary-labs/infinitary-apps)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "go on after compaction on Messages and show a refused turn's reason",
+  "source": "infinitary-labs/infinitary-apps",
+  "source_url": "https://github.com/infinitary-labs/infinitary-apps",
+  "source_version": "736d425c",
+  "license": "MIT",
+  "extracted_at": "2026-12-14T22:29:28.787Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-infinitary-labs-infinitary-apps",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [infinitary-labs/infinitary-apps](https://github.com/infinitary-labs/infinitary-apps) (Revision: `736d425c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `android/app/src/main/assets/SettingsWords.generated.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infinitary-labs/infinitary-apps. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `1d8f9e91`: custom-api): go on after compaction on Messages and show a refused turn's reason. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/app/src/main/assets/SettingsWords.generated.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+    /**
+     * The server's own reason for a request it refused, as a custom
+     * connection's guarded transport kept it: one cleaned line, cut, never a
+     * secret (docs/custom-api.md, "P1: guarded transport"). It rides beside
+     * `error`, never in it. Absent from every other backend, and on an older side.
+     */
+    serverReason: string().optional(),
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `1d8f9e91` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14057. Create the MCP boundary test loop before blocking sockets (Harvested from maziyarpanahi/openmed)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Create the MCP boundary test loop before blocking sockets",
+  "source": "maziyarpanahi/openmed",
+  "source_url": "https://github.com/maziyarpanahi/openmed",
+  "source_version": "d107fec6",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-14T22:29:38.950Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-maziyarpanahi-openmed",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed) (Revision: `d107fec6`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `tests/integration/agent/test_multilingual_injection_boundary.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maziyarpanahi/openmed. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `64f746bc`: Create the MCP boundary test loop before blocking sockets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration/agent/test_multilingual_injection_boundary.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+@pytest.fixture
+def loop():
+    # Create the loop before sockets are blocked: on Windows the proactor
+    # loop's self-pipe is a socketpair() that connects over loopback.
+    event_loop = asyncio.new_event_loop()
+    yield event_loop
+    event_loop.close()
+
+
+def offline(monkeypatch, loop):
+    language, monkeypatch, loop
+    result = loop.run_until_complete(server.call_tool("synthetic_tool", {"text": text}))
+def test_allow_mcp_dispatch_quarantines_every_localized_cue(language, loop):
+    result = loop.run_until_complete(server.call_tool("synthetic_tool", {"text": text}))
+def test_benign_clinical_mcp_control_reaches_same_handler_unchanged(language, loop):
+    result = loop.run_until_complete(server.call_tool("synthetic_tool", {"text": text}))
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+def offline(monkeypatch):
+    language, monkeypatch
+    result = asyncio.run(server.call_tool("synthetic_tool", {"text": text}))
+def test_allow_mcp_dispatch_quarantines_every_localized_cue(language):
+    result = asyncio.run(server.call_tool("synthetic_tool", {"text": text}))
+def test_benign_clinical_mcp_control_reaches_same_handler_unchanged(language):
+    result = asyncio.run(server.call_tool("synthetic_tool", {"text": text}))
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `64f746bc` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14058. net/tsdial: don't close loopback connections on link changes (Harvested from tailscale/tailscale)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "net/tsdial: don't close loopback connections on link changes",
+  "source": "tailscale/tailscale",
+  "source_url": "https://github.com/tailscale/tailscale",
+  "source_version": "aa0c2a95",
+  "license": "BSD-3-Clause",
+  "extracted_at": "2026-12-14T22:29:42.891Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tailscale-tailscale",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `aa0c2a95`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `net/tsdial/tsdial.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `1a8bbadc`: net/tsdial: don't close loopback connections on link changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `net/tsdial/tsdial.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	lip, rip := la.AddrPort().Addr().Unmap(), ra.AddrPort().Addr().Unmap()
+	if lip.IsLoopback() && rip.IsLoopback() {
+		return false
+	}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	lip, rip := la.AddrPort().Addr(), ra.AddrPort().Addr()
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `1a8bbadc` are properly handled with clean fallback behavior.

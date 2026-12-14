@@ -4,22 +4,22 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "bbf727de",
+  "source_version": "aa0c2a95",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-14T15:23:54.026Z",
+  "timestamp": "2026-12-14T22:29:44.115Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `bbf727de`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-14T15:23:54.026Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `aa0c2a95`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-14T22:29:44.115Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tailscale/tailscale` (Commit: `bbf727de`)
+- **Target Repository**: `tailscale/tailscale` (Commit: `aa0c2a95`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T15:23:51.216Z  
+> **Harvest Timestamp**: 2026-12-14T22:29:42.004Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40853 stars
+- **Stars / Engagement**: 40793 stars
 
 ---
 
@@ -832,488 +832,98 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bbf727de` (2026-12-03)
-**Commit Message**: ipn/ipnlocal: clean up b.mu handling around TKA RPCs
+### Incident Patch 1: `1a8bbadc` (2026-12-12)
+**Commit Message**: net/tsdial: don't close loopback connections on link changes
 
-setControlClientStatusLocked dropped b.mu mid-function for TKA sync RPCs
-and then kept using state computed before the unlock, including for its
-startLocked and handleNetmapExpiry callers that assume b.mu is held
-throughout. Split it into two locked halves that share one ipn.Notify.
-Only SetControlClientStatus unlocks between them, and only when TKA
-actually needs a sync. Also make the TKA sync abandon its work if b.tka
-or the profile changes while b.mu is released for an RPC.
+changeAffectsConn previously returned true for loopback connections
+whenever the default interface changed, PAC/proxy config changed, or
+DefaultRouteInterface was empty. Loopback connections are unaffected by
+host link changes, so exempt them.
 
-Likewise, TailnetLockModify and TailnetLockSubmitRecoveryAUM now do their
-RPCs outside the locked section, and TailnetLockAffectedSigs no longer
-verifies control's response against a different profile's authority.
-Add a test for TailnetLockModify, which had none.
+Updates #23139
 
-This is prep for moving more of Tailnet Lock into its
-./feature/tailnetlock directory.
+Change-Id: Iaacf3d270355a9f3bf09d9e3ff70d4f88051e040
+Signed-off-by: James Tucker <[REDACTED_EMAIL]>
 
-Updates #12614
-
-Change-Id: I59f7cffc26877afe15cb0f0a6103ff943d9af74a
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
-
-**File**: `ipn/ipnlocal/local.go` (modified, +121/-65)
+**File**: `net/tsdial/tsdial.go` (modified, +4/-1)
 ```diff
-@@ -1931,8 +1931,35 @@ func (b *LocalBackend) SetControlClientStatus(c controlclient.Client, st control
- 		return
+@@ -323,7 +323,10 @@ func changeAffectsConn(delta *netmon.ChangeDelta, conn net.Conn) bool {
+ 	if la == nil || ra == nil {
+ 		return false // not TCP
  	}
- 	b.mu.Lock()
--	defer b.mu.Unlock()
--	b.setControlClientStatusLocked(c, st)
-+	var notify ipn.Notify
-+	prefs, ok := b.setControlClientStatusPrefsLocked(c, st, &notify)
-+	if !ok {
-+		b.mu.Unlock()
-+		return
+-	lip, rip := la.AddrPort().Addr(), ra.AddrPort().Addr()
++	lip, rip := la.AddrPort().Addr().Unmap(), ra.AddrPort().Addr().Unmap()
++	if lip.IsLoopback() && rip.IsLoopback() {
++		return false
 +	}
-+	if st.NetMap != nil && b.tkaNeedsSyncLocked(st.NetMap) {
-+		// TKA sync does network RPCs, which must not be done while
-+		// holding b.mu. Nothing computed above carries across this
-+		// unlock except notify; [LocalBackend.setControlClientStatusNetmapLocked]
-+		// starts fresh from the current state.
-+		//
-+		// TODO(bradfitz): when TKA moves to feature/tailnetlock, replace
-+		// this with an ipnext hook called without b.mu, taking narrow
-+		// inputs (TKA enabled, TKA head, node key) rather than the netmap.
-+		b.mu.Unlock()
-+		if err := b.tkaSyncIfNeeded(st.NetMap, prefs); err != nil {
-+			// The netmap is still applied below. If the sync failed or was
-+			// abandoned (such as with [errTKAStateChanged] after a
-+			// concurrent TailnetLockForceLocalDisable), the netmap is
-+			// still the latest one from control for this profile, and it
-+			// is filtered against whatever b.tka is now. A profile switch
-+			// or logout replaces b.cc, which the netmap half checks.
-+			b.logf("[v1] TKA sync error: %v", err)
-+		}
-+		b.mu.Lock()
-+	}
-+	b.setControlClientStatusNetmapLocked(c, st, &notify)
-+	b.mu.Unlock()
- }
  
- // nodeRemovedWarnable is set while control says this node has been deleted.
-@@ -1959,18 +1986,39 @@ func (b *LocalBackend) setNodeRemovedLocked(removed bool) {
- 	}
- }
- 
--// setControlClientStatusLocked is the locked version of SetControlClientStatus.
-+// setControlClientStatusLocked is like [LocalBackend.SetControlClientStatus]
-+// but never releases b.mu, so it does not sync TKA state with control.
-+// It is used for statuses that don't come from a live map poll: a cached
-+// netmap loaded at startup and netmap expiry re-runs.
- //
- // b.mu must be held.
- func (b *LocalBackend) setControlClientStatusLocked(c controlclient.Client, st controlclient.Status) {
-+	var notify ipn.Notify
-+	if _, ok := b.setControlClientStatusPrefsLocked(c, st, &notify); ok {
-+		b.setControlClientStatusNetmapLocked(c, st, &notify)
-+	}
-+}
-+
-+// setControlClientStatusPrefsLocked is the first half of handling a status
-+// update from the control client. It handles errors, key expiry, auth state
-+// and prefs updates, and it initializes TKA state for the (possibly new)
-+// current profile. Changes for the IPN bus are recorded in notify, which
-+// [LocalBackend.setControlClientStatusNetmapLocked] sends.
-+//
-+// It reports whether the caller should proceed with
-+// [LocalBackend.setControlClientStatusNetmapLocked], along with the prefs to
-+// use for TKA sync. If not, notify is left zero.
-+//
-+// b.mu must be held.
-+func (b *LocalBackend) setControlClientStatusPrefsLocked(c controlclient.Client, st controlclient.Status, notify *ipn.Notify) (_ ipn.PrefsView, ok bool) {
- 	if b.cc != c {
- 		b.logf("Ignoring SetControlClientStatus from old client")
--		return
-+		return ipn.PrefsView{}, false
- 	}
- 	if st.Err != nil {
- 		if errors.Is(st.Err, io.EOF) {
- 			b.logf("[v1] Received error: EOF")
--			return
-+			return ipn.PrefsView{}, false
- 		}
- 		b.logf("Received error: %v", st.Err)
- 		if vizerr, ok := vizerror.As(st.Err); ok {
-@@ -1981,29 +2029,9 @@ func (b *LocalBackend) setControlClientStatusLocked(c controlclient.Client, st c
- 			b.setNodeRemovedLocked(true)
- 			b.stateMachineLocked()
- 		}
--		return
--	}
--
--	if !b.applyControlClientStatusLocked(c, st) {
--		return
-+		return ipn.PrefsView{}, false
- 	}
--	if st.URL != "" {
--		b.logf("Received auth URL: %.20v...", st.URL)
--		b.setAuthURLLocked(st.URL)
--	}
--	b.stateMachineLocked()
--	// This is currently (2020-07-28) necessary; conditionally disabling it is fragile!
--	// This is where netmap information gets propagated to router and magicsock.
--	b.authReconfigLocked()
--}
- 
--// applyControlClientStatusLocked applies a status that carries no error. It
--// updates the login state, the prefs, the netmap, and the exit node, sends
--// one [ipn.Notify] for everything it changed, and reports whether the caller
--// should go on to run the state machine.
--//
--// b.mu must be held.
--func (b *LocalBackend) applyControlClientStatusLocked(c controlclient.Client, st controlclient.Status) (runStateMachine bool) {
- 	// Track the number of calls
- 	currCall := b.numClientStatusCalls.Add(1)
- 
-@@ -2038,16 +2066,6 @@ func (b *LocalBackend) applyControlClientStatusLocked(c controlclient.Client, st
- 		}
- 	}
- 
--	// notify collects the login, prefs, netmap, and exit node changes from
--	// this status. The deferred call sends it on every return, if any
--	// field was set.
--	var notify ipn.Notify
--	defer func() {
--		if !notify.IsZero() {
--			b.sendLocked(notify)
--		}
--	}()
--
- 	wasBlocked := b.blocked
- 	authWasInProgress := b.authURL != ""
- 	keyExpiryExtended := false
-@@ -2121,7 +2139,7 @@ func (b *LocalB
-```
-
-**File**: `ipn/ipnlocal/tailnet-lock.go` (modified, +103/-65)
-```diff
-@@ -337,6 +337,40 @@ func (r *rotationTracker) obsoleteKeys() set.Set[key.NodePublic] {
- 	return r.obsolete
- }
- 
-+// tkaNeedsSyncLocked reports whether [LocalBackend.tkaSyncIfNeeded] has any
-+// work to do for nm, so callers can avoid releasing b.mu when it doesn't.
-+//
-+// b.mu must be held.
-+func (b *LocalBackend) tkaNeedsSyncLocked(nm *netmap.NetworkMap) bool {
-+	if b.tka == nil {
-+		return b.capTailnetLock && nm.TKAEnabled
-+	}
-+	return !nm.TKAEnabled || b.tka.authority.Head() != nm.TKAHead
-+}
-+
-+// errTKAStateChanged is returned by TKA sync when b.tka or the current
-+// profile changed while b.mu was released for an RPC to control.
-+var errTKAStateChanged = errors.New("TKA state or profile changed during sync")
-+
-+// tkaUnlockedRPC releases b.mu, calls rpc, and re-acquires b.mu.
-+//
-+// If b.tka or the current profile changed while b.mu was released, the
-+// result of rpc no longer applies to the local state, and tkaUnlockedRPC
-+// returns [errTKAStateChanged].
-+//
-+// b.mu must be held.
-+func tkaUnlockedRPC[T any](b *LocalBackend, rpc func() (T, error)) (T, error) {
-+	wantTKA, wantProfile := b.tka, b.pm.CurrentProfile().ID()
-+	b.mu.Unlock()
-+	res, err := rpc()
-+	b.mu.Lock()
-+	if b.tka != wantTKA || b.pm.CurrentProfile().ID() != wantProfile {
-+		var zero T
-+		return zero, errTKAStateChanged
-+	}
-+	return res, err
-+}
-+
- // tkaSyncIfNeeded examines TKA info reported from the control plane,
- // performing the steps necessary to synchronize local tka state.
- //
-@@ -352,8 +386,8 @@ func (r *rotationTracker) obsoleteKeys() set.Set[key.NodePublic] {
- //   - Everything up to date: All other cases.
- //     ∴ no action necessary.
- //
--// tkaSyncIfNeeded immediately takes b.takeSyncLock which is held throughout,
--// and may take b.mu as required.
-+// b.mu must not be held. tkaSyncIfNeeded takes b.tkaSyncLock, which is held
-+// throughout, and then b.mu, which is released only around RPCs to control.
- func (b *LocalBackend) tkaSyncIfNeeded(nm *netmap.NetworkMap, prefs ipn.PrefsView) error {
- 	b.tkaSyncLock.Lock() // take tkaSyncLock to make this function an exclusive section.
- 	defer b.tkaSyncLock.Unlock()
-@@ -389,9 +423,9 @@ func (b *LocalBackend) tkaSyncIfNeeded(nm *netmap.NetworkMap, prefs ipn.PrefsVie
- 
- 		// Regardless of whether we are moving to disabled or enabled, we
- 		// need information from the tka bootstrap endpoint.
--		b.mu.Unlock()
--		bs, err := b.tkaFetchBootstrap(ourNodeKey, ourHead)
--		b.mu.Lock()
-+		bs, err := tkaUnlockedRPC(b, func() (*tailcfg.TKABootstrapResponse, error) {
-+			return b.tkaFetchBootstrap(ourNodeKey, ourHead)
-+		})
- 		if err != nil {
- 			return fmt.Errorf("fetching bootstrap: %w", err)
- 		}
-@@ -436,20 +470,20 @@ func (b *LocalBackend) tkaSyncIfNeeded(nm *netmap.NetworkMap, prefs ipn.PrefsVie
- 	return nil
- }
- 
--// tkaSyncLocked synchronizes TKA state with control. b.mu must be held
--// and tka must be initialized. b.mu will be stepped out of (and back into)
--// during network RPCs.
-+// tkaSyncLocked synchronizes TKA state with control.
- //
--// b.mu must be held.
-+// b.mu must be held and b.tka must be non-nil. b.mu is released around RPCs
-+// to control. If b.tka or the current profile changes meanwhile,
-+// tkaSyncLocked returns [errTKAStateChanged] without touching the new state.
- func (b *LocalBackend) tkaSyncLocked(ourNodeKey key.NodePublic) error {
- 	offer, err := b.tka.authority.SyncOffer(b.tka.storage)
- 	if err != nil {
- 		return fmt.Errorf("offer: %w", err)
- 	}
- 
--	b.mu.Unlock()
--	offerResp, err := b.tkaDoSyncOffer(ourNodeKey, offer)
--	b.mu.Lock()
-+	offerResp, err := tkaUnlockedRPC(b, func() (*tailcfg.TKASyncOfferResponse, error) {
-+		return b.tkaDoSyncOffer(ourNodeKey, offer)
-+	})
- 	if err != nil {
- 		return fmt.Errorf("offer RPC: %w", err)
- 	}
-@@ -492,9 +526,9 @@ func (b *LocalBackend) tkaSyncLocked(ourNodeKey key.NodePublic) error {
- 	// NOTE(tom): We always send this RPC so control knows what TKA
- 	// head we landed at.
- 	head := b.tka.authority.Head()
--	b.mu.Unlock()
--	sendResp, err := b.tkaDoSyncSend(ourNodeKey, head, toSendAUMs, false)
--	b.mu.Lock()
-+	sendResp, err := tkaUnlockedRPC(b, func() (*tailcfg.TKASyncSendResponse, error) {
-+		return b.tkaDoSyncSend(ourNodeKey, head, toSendAUMs, false)
-+	})
- 	if err != nil {
- 		return fmt.Errorf("send RPC: %v", err)
- 	}
-@@ -902,6 +936,37 @@ func (b *LocalBackend) TailnetLockModify(addKeys, removeKeys []tka.Key) (err err
- 		}
- 	}()
- 
-+	ourNodeKey, head, aums, err := b.tkaModifyAUMs(addKeys, removeKeys)
-+	if err != nil {
-+		return err
-+	}
-+	if len(aums) == 0 {
-+		return nil
-+	}
-+
-+	resp, err := b.tkaDoSyncSend(ourNodeKey, head, aums, true)
-+	if err != nil {
-+		return err
-+	}
-+
-+	var controlHead tka.AUMHash
-+	if err := controlHead.UnmarshalText([]byte(resp.Head)); err != nil {
-+		return err
-+	}
-+
-+	lastHead := aums[len(aums)-1].Hash()
-+	if controlHead != lastHead {
-+		return errors.New("control tka head differs from submitted AUM, try again")
-+	}
-+
-+	return nil
-+}
-+
-+// tkaModifyAUMs returns the AUMs that add addKeys and remove 
-```
-
-**File**: `ipn/ipnlocal/tailnet-lock_test.go` (modified, +56/-0)
-```diff
-@@ -1087,6 +1087,62 @@ func TestTKARecoverCompromisedKeyFlow(t *testing.T) {
- 	}
- }
- 
-+func TestTailnetLockModify(t *testing.T) {
-+	nodePriv := key.NewNode()
-+	nlPriv := key.NewTLPrivate()
-+	pm := setupProfileManager(t, nodePriv, nlPriv)
-+
-+	ourKey := tka.Key{Kind: tka.Key25519, Public: nlPriv.Public().Verifier(), Votes: 2}
-+	state := tka.CreateStateForTest(ourKey)
-+	varRoot, chonk := setupChonkStorage(t, pm)
-+	authority, genesis, err := tka.Create(chonk, state, nlPriv)
-+	if err != nil {
-+		t.Fatalf("tka.Create() failed: %v", err)
-+	}
-+
-+	// Control has its own copy of the authority, so the node's local state
-+	// only changes if it syncs.
-+	controlChonk := tka.ChonkMem()
-+	controlAuthority, err := tka.Bootstrap(controlChonk, genesis)
-+	if err != nil {
-+		t.Fatalf("tka.Bootstrap() failed: %v", err)
-+	}
-+
-+	ts, client := fakeNoiseServer(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		defer r.Body.Close()
-+		switch r.URL.Path {
-+		case "/machine/tka/sync/send":
-+			if err := tkatest.HandleTKASyncSend(w, r, controlAuthority, controlChonk); err != nil {
-+				t.Errorf("HandleTKASyncSend: %v", err)
-+			}
-+		default:
-+			t.Errorf("unhandled endpoint path: %v", r.URL.Path)
-+			w.WriteHeader(404)
-+		}
-+	}))
-+	defer ts.Close()
-+	b := newLocalBackendForTKA(t, varRoot, client, pm, authority, chonk)
-+
-+	newPriv := key.NewTLPrivate()
-+	newKey := tka.Key{Kind: tka.Key25519, Public: newPriv.Public().Verifier(), Votes: 1}
-+	if err := b.TailnetLockModify([]tka.Key{newKey}, nil); err != nil {
-+		t.Fatalf("TailnetLockModify() failed: %v", err)
-+	}
-+	if !controlAuthority.KeyTrusted(newPriv.KeyID()) {
-+		t.Error("control does not trust the added key")
-+	}
-+	if authority.KeyTrusted(newPriv.KeyID()) {
-+		t.Error("local authority trusts the added key before any sync")
-+	}
-+
-+	// A node whose tailnet lock key isn't trusted fails before any RPC.
-+	untrustedPM := setupProfileManager(t, nodePriv, key.NewTLPrivate())
-+	untrusted := newLocalBackendForTKA(t, varRoot, client, untrustedPM, authority, chonk)
-+	if err := untrusted.TailnetLockModify([]tka.Key{newKey}, nil); err == nil {
-+		t.Error("TailnetLockModify() with an untrusted key succeeded")
-+	}
-+}
-+
- func TestRotationTracker(t *testing.T) {
- 	newNK := func(idx byte) key.NodePublic {
- 		// single-byte public key to make it human-readable in tests.
-```
-
-**File**: `ipn/ipnlocal/tailnetlock_disabled.go` (modified, +2/-0)
-```diff
-@@ -24,6 +24,8 @@ func (b *LocalBackend) tkaSyncIfNeeded(nm *netmap.NetworkMap, prefs ipn.PrefsVie
- 	return nil
- }
- 
-+func (b *LocalBackend) tkaNeedsSyncLocked(nm *netmap.NetworkMap) bool { return false }
-+
- func (b *LocalBackend) tkaFilterNetmapLocked(nm *netmap.NetworkMap) {}
- 
- func (b *LocalBackend) tkaFilterDeltaMutsLocked(muts []netmap.NodeMutation) []netmap.NodeMutation {
-```
-
----
-
-### Incident Patch 2: `f4fd712c` (2026-11-18)
-**Commit Message**: ipn/prefs: reorder prefs.Equal() to put cheap comparisons first
-
-We were following this somewhat, but not consistently, and it wasn't obvious
-to new readers that it was the preferred pattern. Make it consistent and
-document the rule.
-
-Updates #cleanup
-
-Change-Id: Ib3f4d7eb3a64d9d6947a16b169cbfa5cfe8b8bc4
-Signed-off-by: Alex Chan <[REDACTED_EMAIL]>
-
-**File**: `ipn/prefs.go` (modified, +18/-15)
-```diff
-@@ -696,12 +696,9 @@ func (p *Prefs) Equals(p2 *Prefs) bool {
+ 	if delta.IsInitialState {
  		return false
- 	}
- 
--	return p.ControlURL == p2.ControlURL &&
--		p.RouteAll == p2.RouteAll &&
--		p.ExitNodeID == p2.ExitNodeID &&
--		p.ExitNodeIP == p2.ExitNodeIP &&
--		p.AutoExitNode == p2.AutoExitNode &&
--		p.InternalExitNodePrior == p2.InternalExitNodePrior &&
-+	// These comparisons are ordered to do cheap comparisons first
-+	// in the short-circuits.
-+	return p.RouteAll == p2.RouteAll &&
- 		p.ExitNodeAllowLANAccess == p2.ExitNodeAllowLANAccess &&
- 		p.CorpDNS == p2.CorpDNS &&
- 		p.RunSSH == p2.RunSSH &&
-@@ -711,25 +708,31 @@ func (p *Prefs) Equals(p2 *Prefs) bool {
- 		p.LoggedOut == p2.LoggedOut &&
- 		p.NotepadURLs == p2.NotepadURLs &&
- 		p.ShieldsUp == p2.ShieldsUp &&
-+		p.ForceDaemon == p2.ForceDaemon &&
-+		p.Egg == p2.Egg &&
- 		p.NoSNAT == p2.NoSNAT &&
- 		p.NoStatefulFiltering == p2.NoStatefulFiltering &&
- 		p.NetfilterMode == p2.NetfilterMode &&
--		p.OperatorUser == p2.OperatorUser &&
-+		p.PostureChecking == p2.PostureChecking &&
-+		p.RemoteConfig == p2.RemoteConfig &&
-+		compareUint16Ptrs(p.RelayServerPort, p2.RelayServerPort) &&
-+		p.ControlURL == p2.ControlURL &&
-+		p.ExitNodeID == p2.ExitNodeID &&
-+		p.ExitNodeIP == p2.ExitNodeIP &&
-+		p.AutoExitNode == p2.AutoExitNode &&
-+		p.InternalExitNodePrior == p2.InternalExitNodePrior &&
- 		p.Hostname == p2.Hostname &&
--		p.ForceDaemon == p2.ForceDaemon &&
--		slices.Equal(p.AdvertiseRoutes, p2.AdvertiseRoutes) &&
-+		p.OperatorUser == p2.OperatorUser &&
-+		p.ProfileName == p2.ProfileName &&
-+		p.NetfilterKind == p2.NetfilterKind &&
-+		p.Tailnet == p2.Tailnet &&
- 		slices.Equal(p.AdvertiseTags, p2.AdvertiseTags) &&
-+		slices.Equal(p.AdvertiseRoutes, p2.AdvertiseRoutes) &&
- 		slices.Equal(p.AdvertiseServices, p2.AdvertiseServices) &&
- 		p.Persist.Equals(p2.Persist) &&
--		p.ProfileName == p2.ProfileName &&
- 		p.AutoUpdate.Equals(p2.AutoUpdate) &&
- 		p.AppConnector == p2.AppConnector &&
--		p.PostureChecking == p2.PostureChecking &&
- 		slices.EqualFunc(p.DriveShares, p2.DriveShares, drive.SharesEqual) &&
--		p.NetfilterKind == p2.NetfilterKind &&
--		p.Tailnet == p2.Tailnet &&
--		p.RemoteConfig == p2.RemoteConfig &&
--		compareUint16Ptrs(p.RelayServerPort, p2.RelayServerPort) &&
- 		slices.Equal(p.RelayServerStaticEndpoints, p2.RelayServerStaticEndpoints)
- }
- 
 ```
 
-**File**: `ipn/prefs_test.go` (modified, +10/-0)
+**File**: `net/tsdial/tsdial_test.go` (modified, +41/-0)
 ```diff
-@@ -401,6 +401,16 @@ func TestPrefsEqual(t *testing.T) {
- 			&Prefs{RelayServerStaticEndpoints: aps("[2001:db8::1]:40000", "192.0.2.1:40000")},
- 			false,
- 		},
-+		{
-+			&Prefs{Egg: true},
-+			&Prefs{Egg: true},
-+			true,
-+		},
-+		{
-+			&Prefs{Egg: true},
-+			&Prefs{Egg: false},
-+			false,
-+		},
+@@ -13,6 +13,7 @@ import (
+ 	"time"
+ 
+ 	"github.com/gaissmai/bart"
++	"tailscale.com/net/netmon"
+ )
+ 
+ func TestUserDialPlan(t *testing.T) {
+@@ -341,3 +342,43 @@ func TestUserDialViaTailscale(t *testing.T) {
+ 		})
  	}
- 	for i, tt := range tests {
- 		got := tt.a.Equals(tt.b)
+ }
++
++type fakeAddrConn struct {
++	net.Conn
++	local, remote net.Addr
++}
++
++func (c fakeAddrConn) LocalAddr() net.Addr  { return c.local }
++func (c fakeAddrConn) RemoteAddr() net.Addr { return c.remote }
++
++func TestChangeAffectsConnLoopback(t *testing.T) {
++	deltas := []struct {
++		name  string
++		delta *netmon.ChangeDelta
++	}{
++		{"default_if_changed", &netmon.ChangeDelta{DefaultInterfaceChanged: true, DefaultRouteInterface: "eth0"}},
++		{"pac_changed", &netmon.ChangeDelta{HasPACOrProxyConfigChanged: true, DefaultRouteInterface: "eth0"}},
++		{"no_default_route", &netmon.ChangeDelta{DefaultRouteInterface: ""}},
++	}
++	conns := []struct {
++		name  string
++		local string
++		dst   string
++		want  bool
++	}{
++		{"ipv4_loopback", "127.0.0.1:40000", "127.0.0.1:8080", false},
++		{"ipv6_loopback", "[::1]:40000", "[::1]:8080", false},
++		{"non_loopback", "192.0.2.1:40000", "198.51.100.1:443", true},
++	}
++	for _, dt := range deltas {
++		for _, ct := range conns {
++			c := fakeAddrConn{
++				local:  net.TCPAddrFromAddrPort(netip.MustParseAddrPort(ct.local)),
++				remote: net.TCPAddrFromAddrPort(netip.MustParseAddrPort(ct.dst)),
++			}
++			if got := changeAffectsConn(dt.delta, c); got != ct.want {
++				t.Errorf("changeAffectsConn(%s, %s) = %v, want %v", dt.name, ct.name, got, ct.want)
++			}
++		}
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23163** (2026-12-13): util/eventbus/eventbuscheck: speed up whole-module type checking (@bradfitz)
-- **PR #23155** (2026-12-12): tool/listpkgs: fix --affected-by-tag for external test packages (@bradfitz)
-- **PR #23150** (2026-12-13): clientupdate: fall back to the tarball on QNAP outside the App Center (@misal1337)
-- **PR #23149** (2026-12-12): ipn/ipnlocal: expose tailscaled build version in user metrics (@eth2353)
-- **PR #23148** (2026-12-13): wf: permit inbound router advertisements and redirects from link-local addresses (@nickkhyl)
-- **PR #23146** (2026-12-12): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
+- **PR #23194** (2026-12-14): .github/workflows: skip request-review workflows on fork PRs (@bradfitz)
+- **PR #23191** (2026-12-14): go.mod: bump github.com/tailscale/wireguard-go (@tailscale-code-updater[bot])
+- **PR #23188** (2026-12-14): go.mod: bump software.sslmate.com/src/go-pkcs12 (@awly)
+- **PR #23183** (2026-12-14): go.mod: bump klauspost/compress and tailscale/hujson (@creachadair)
+- **PR #23182** (2026-12-14): go.mod,net/routemanager,net/ipset,wgengine: bump bart, use Txn and Freeze (@bradfitz)
+- **PR #23181** (2026-12-14): wgengine/magicsock: prevent errors from marking magicsock as broken (@nbeirne)
 
 ---
 
@@ -1333,90 +943,34 @@ Signed-off-by: Alex Chan <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ipn/ipnlocal: clean up b.mu handling around TKA RPCs
+## X. net/tsdial: don't close loopback connections on link changes
 
 **RULE**:
-When implementing operations in `ipn/ipnlocal/local.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `net/tsdial/tsdial.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bbf727de`: ipn/ipnlocal: clean up b.mu handling around TKA RPCs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1a8bbadc`: net/tsdial: don't close loopback connections on link changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ipn/ipnlocal/local.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `net/tsdial/tsdial.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	var notify ipn.Notify
-	prefs, ok := b.setControlClientStatusPrefsLocked(c, st, &notify)
-	if !ok {
-		b.mu.Unlock()
-		return
+	lip, rip := la.AddrPort().Addr().Unmap(), ra.AddrPort().Addr().Unmap()
+	if lip.IsLoopback() && rip.IsLoopback() {
+		return false
 	}
-	if st.NetMap != nil && b.tkaNeedsSyncLocked(st.NetMap) {
-		// TKA sync does network RPCs, which must not be done while
-		// holding b.mu. Nothing computed above carries across this
-		// unlock except notify; [LocalBackend.setControlClientStatusNetmapLocked]
-		// starts fresh from the current state.
-		//
-		// TODO(bradfitz): when TKA moves to feature/tailnetlock, replace
-		// this with an ipnext hook called without b.mu, taking narrow
-		// inputs (TKA enabled, TKA head, node key) rather than the netmap.
-		b.mu.Unlock()
-		if err := b.tkaSyncIfNeeded(st.NetMap, prefs); err != nil {
-			// The netmap is still applied below. If the sync failed or was
-			// abandoned (such as with [errTKAStateChanged] after a
-			// concurrent TailnetLockForceLocalDisable), the netmap is
-			// still the latest one from control for this profile, and it
-			// is filtered against whatever b.tka is now. A profile switch
-			// or logout replaces b.cc, which the netmap half checks.
-			b.logf("[v1] TKA sync error: %v", err)
-		}
-		b.mu.Lock()
-	}
-	b.setControlClientStatusNetmapLocked(c, st
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	defer b.mu.Unlock()
-	b.setControlClientStatusLocked(c, st)
-// setControlClientStatusLocked is the locked version of SetControlClientStatus.
-		return
-			return
-		return
-	}
-
-	if !b.applyControlClientStatusLocked(c, st) {
-		return
-	if st.URL != "" {
-		b.logf("Received auth URL: %.20v...", st.URL)
-		b.setAuthURLLocked(st.URL)
-	}
-	b.stateMachineLocked()
-	// This is currently (2020-07-28) necessary; conditionally disabling it is fragile!
-	// This is where netmap information gets propagated to router and magicsock.
-	b.authReconfigLocked()
-}
-// applyControlClientStatusLocked applies a status that carries no error. It
-// updates the login state, the prefs, the netmap, and the exit node, sends
-// one [ipn.Notify] for everything it changed, and reports whether the caller
-// should go on to run the state machine.
-//
-// b.mu must be held.
-func (b *LocalBackend) applyControlClientStatusLocked(c controlclient.Client, st controlclient.Status) (runStateMachine bool) {
-	// notify collects the login, prefs, netmap, and exit node changes from
-	// this status. The deferred call sends it on every return, if any
-	// field was set.
-	var notify ipn.Notify
-	defer func() {
-		if !notify.IsZero() {
-			b.sendL
+	lip, rip := la.AddrPort().Addr(), ra.AddrPort().Addr()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bbf727de` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1a8bbadc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

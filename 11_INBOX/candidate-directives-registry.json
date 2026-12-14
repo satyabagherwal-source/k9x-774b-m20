@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T22:17:42.841Z",
+  "last_updated": "2026-12-14T22:29:56.063Z",
   "directives": [
     {
       "id": "CD-001",
@@ -148326,6 +148326,81 @@
       "staged_file": "11_INBOX/candidate-directives/CD-2OJC-deps-dev-bump-the-build-tooling-group-with-2-updates.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-HU6X",
+      "directive_title": "go on after compaction on Messages and show a refused turn's reason",
+      "source_repo": "infinitary-labs/infinitary-apps",
+      "source_commit": "736d425c",
+      "staged_file": "11_INBOX/candidate-directives/CD-HU6X-go-on-after-compaction-on-messages-and-show-a-refused-turn-s-reason.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-ICF8",
+      "directive_title": "Create the MCP boundary test loop before blocking sockets",
+      "source_repo": "maziyarpanahi-openmed-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ICF8-create-the-mcp-boundary-test-loop-before-blocking-sockets.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-I427",
+      "directive_title": "flag pull requests that violate contribution rules",
+      "source_repo": "zarf-dev/zarf",
+      "source_commit": "f6491675",
+      "staged_file": "11_INBOX/candidate-directives/CD-I427-flag-pull-requests-that-violate-contribution-rules.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: DIRECTIVE_OPPOSITION: Contradicts canonical rule RULE-CANON-001 (Untrusted External Input Boundary Invariant): Opposing directive on 'invalidate': candidate forbids action ('never invalidate') while canonical Rule CANON-001 prescribes it ('always validate'); CONTRADICTORY_CLAIM: Directly opposes canonical rule RULE-CANON-001 (Untrusted External Input Boundary Invariant)",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-I52Q",
+      "directive_title": "net/tsdial: don't close loopback connections on link changes",
+      "source_repo": "tailscale/tailscale",
+      "source_commit": "aa0c2a95",
+      "staged_file": "11_INBOX/candidate-directives/CD-I52Q-net-tsdial-don-t-close-loopback-connections-on-link-changes.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-IB3F",
+      "directive_title": "custom-api): go on after compaction on Messages and show a refused turn's reason",
+      "source_repo": "infinitary-labs-infinitary-apps-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IB3F-custom-api-go-on-after-compaction-on-messages-and-show-a-refused-turn-s-reason.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-5CD56F",
+      "directive_title": "Create the MCP boundary test loop before blocking sockets",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "maziyarpanahi-openmed",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5CD56F-create-the-mcp-boundary-test-loop-before.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-IEAM",
+      "directive_title": "ci: flag pull requests that violate contribution rules",
+      "source_repo": "zarf-dev-zarf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IEAM-ci-flag-pull-requests-that-violate-contribution-rules.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records; DIRECTIVE_OPPOSITION: Contradicts canonical rule RULE-CANON-001 (Untrusted External Input Boundary Invariant): Opposing directive on 'invalidate': candidate forbids action ('never invalidate') while canonical Rule CANON-001 prescribes it ('always validate'); CONTRADICTORY_CLAIM: Directly opposes canonical rule RULE-CANON-001 (Untrusted External Input Boundary Invariant)",
       "date_staged": "2026-12-14",
       "domain_letter": "G"
     }
