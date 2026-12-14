@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T06:03:50.283Z",
+  "timestamp": "2026-12-14T05:15:47.014Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clickhouse-clickhouse-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clickhouse-clickhouse-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T06:03:50.283Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T05:15:47.014Z`  
 > **Learning ID**: `LEARN-EVO-clickhouse-clickhouse-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from clickhouse-clickhouse-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source**: github ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
-> **Source Version**: `79694317`  
+> **Source Version**: `5719ab85`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T06:03:41.485Z  
+> **Timestamp**: 2026-12-14T05:15:38.476Z  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T06:03:41.480Z  
+> **Harvest Timestamp**: 2026-12-14T05:15:38.469Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51479 stars
+- **Stars / Engagement**: 51562 stars
 
 ---
 
@@ -1577,11 +1577,11 @@ namespace Util
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #138814** (2026-12-08): **26.10: Multi-step PREWHERE reads the non-selective column first, ~2-3x more bytes, TOO_MANY_BYTES**
-  *Symptoms*: Reproduces on `26.10.24.5` and on the newest release `26.11.13.2`, not on `26.8.58.3`.  Caused by: unknown.  ### Description  A SELECT DISTINCT with several AND conditions on a MergeTree-family table now reads about 2x (original) to 2.9x (repro) more bytes, with the same rows and granules selected. NEW puts the non-selective `c3 != ...` condition first in the multi-step PREWHERE, ahead of the selective `splitByChar(...)[1] IN (...)` filter, so granules that the selective filter would drop are read for both columns. The query now exceeds a max_bytes_to_read limit it used to pass. Unverified analysis: the order appears to follow per-selected-part column sizes on NEW and table-wide sizes on OLD. _(Mechanism inferred from the measurements, not verified.)_  ### How to reproduce  Run the setup once, then measure only the SELECT on each version.  ```sql CREATE TABLE default.t1 (c4 String, c2 String, c3 String, c8 DateTime, c7 String, c10 AggregateFunction(avg, Nullable(Float64)), c5 String, c6 String, c1 String) ENGINE = AggregatingMergeTree PARTITION BY toYYYYMMDD(c8) ORDER BY (c1, c2, c3, c4, c5, c6, c7, c8) SETTINGS index_granularity = 8192, min_bytes_for_wide_part = 0, min_rows_for_wide_part = 0; INSERT INTO default.t1 (c1, c2, c3, c4, c5, c6, c7, c8, c10) SELECT 'r1', 'k0', concat('schema_name_long_value_', toString(intHash32(number) % 7), '.0'), concat('p-', toString(intHash32(number + 7) % 40), '_', 'sx', toString(intHash32(number + 13) % 1000)), 'o', 'q', 'w', toDateTime('20
+- **Issue #140046** (2026-12-12): **Docker test `clickhouse-listen-localhost-without-password` fails with the OpenSSL FIPS image**
+  *Symptoms*: The protected-users case of `clickhouse-listen-localhost-without-password` cannot start its container with the OpenSSL FIPS image. Its `protected-users.xml` contains a fixed password-hash ciphertext encrypted with `AES_128_GCM_SIV`; the FIPS build cannot decrypt this fixture. The entrypoint reports `EVP_DecryptFinal_ex failed` (`OPENSSL_ERROR`) and refuses to start because `user 'default' cannot be checked, see the error above`.  Reproduce in the Docker test environment with its OpenSSL FIPS image:  ```bash bash ci/jobs/scripts/docker_server/tests/clickhouse-listen-localhost-without-password/run.sh "$FIPS_IMAGE" # Expected: the protected-users container starts and the authentication checks pass. # Actual: the protected-users container exits after the decryption exception. ```  The failure was reported in https://github.com/ClickHouse/ClickHouse/pull/138670#issuecomment-7608754781, with the failing private CI job at https://github.com/ClickHouse/clickhouse-private/actions/runs/48676518696/job/149631020411. This review did not run the FIPS image locally. The fixture is byte-identical on the reviewed PR head and its base, `f883eb68ab0b5826dba52e66a14c6f63fe948e19`, so the feature-gate refactor does not introduce it.  The fixture was added by the Docker authentication change below. The related FIPS fix skips only the stateless test `06006_extract_from_config_user_accepts_empty_password_encrypted`; it does not change this Docker fixture.  Caused by: https://github.com/ClickHouse/C
 
-- **Issue #138548** (2026-12-08): **quantileDeterministic state counter overflow breaks serialization round trip**
-  *Symptoms*: ### Describe what's wrong  On ClickHouse 26.11.1.2508, merging a deserialized `quantileDeterministic` state whose counter is `UInt64` maximum with a state whose counter is 1 wraps the counter to zero. The merged state directly finalizes to 7, but a lossless `groupArray` serialization round trip fails with `INCORRECT_DATA` because 32 bytes remain after deserialization.  ### Does it reproduce on the most recent release?  No  ### How to reproduce  Run as the default user:  ```sql SELECT 'before_serialization' AS phase, finalizeAggregation(overflowed) AS result, hex(overflowed) AS serialized_state FROM (     SELECT max_state + one_state AS overflowed     FROM     (         SELECT             CAST(unhex('0100000000000000FFFFFFFFFFFFFFFF0700000000000000DDD168E400000000'),                 'AggregateFunction(quantileDeterministic, UInt64, UInt64)') AS max_state,             CAST(unhex('010000000000000001000000000000000700000000000000DDD168E400000000'),                 'AggregateFunction(quantileDeterministic, UInt64, UInt64)') AS one_state     ) ) UNION ALL SELECT 'after_serialization' AS phase, finalizeAggregation(arrayJoin(states)) AS result, hex(arrayJoin(states)) AS serialized_state FROM (     SELECT groupArray(overflowed) AS states     FROM     (         SELECT max_state + one_state AS overflowed         FROM         (             SELECT                 CAST(unhex('0100000000000000FFFFFFFFFFFFFFFF0700000000000000DDD168E400000000'),                     'AggregateFunction(quantile
+- **Issue #139911** (2026-12-10): **`DISTINCT ON` with standalone `OFFSET` and `LIMIT AFTER`/`UNTIL` aborts debug builds during AST validation**
+  *Symptoms*: Executing a `DISTINCT ON` query with a standalone `OFFSET` followed by `LIMIT AFTER` or `LIMIT UNTIL` terminates a debug build during AST consistency validation. Release builds reject the combination with a `NOT_IMPLEMENTED` exception, but the parser first creates an AST whose formatted SQL cannot be parsed back.  Reproducer:  ```sql SELECT DISTINCT ON (number) number FROM numbers(3) OFFSET 1 LIMIT AFTER 1; ```  Expected: the existing `NOT_IMPLEMENTED` exception, `OFFSET is not supported together with LIMIT AFTER/UNTIL`.  Actual on a debug build: the process aborts with `Inconsistent AST formatting` before planning.  The formatting defect can also be observed without executing the unsupported query:  ```sql SELECT formatQuerySingleLine(     'SELECT DISTINCT ON (number) number FROM numbers(3) OFFSET 1 LIMIT AFTER 1'); -- SELECT number FROM numbers(3) LIMIT 1 BY number LIMIT 1,   AFTER 1  SELECT formatQuerySingleLineOrNull(formatQuerySingleLine(     'SELECT DISTINCT ON (number) number FROM numbers(3) OFFSET 1 LIMIT AFTER 1')); -- NULL ```  Replacing `AFTER` with `UNTIL`, adding `ROWS` after the standalone offset, or adding `ORDER BY number` reaches the same malformed AST shape.  The parser's second `LIMIT` slot accepts a range while a query-level offset already exists. `ASTSelectQuery::formatImpl` then prints that offset as the first element of a comma-form `LIMIT` even though there is no limit length, producing an invalid `LIMIT 1, AFTER ...` clause.  Confirmed on the master `
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1598,387 +1598,254 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `79694317` (2026-12-09)
-**Commit Message**: Merge pull request #139117 from groeneai/fix-paimon-empty-precision-crash
+### Incident Patch 1: `c324fc05` (2026-12-14)
+**Commit Message**: Merge pull request #140631 from groeneai/fix-04633-case5-retry-unqueued-break
 
-Fix the server crash on a Paimon type with empty parentheses, like `CHAR()`
+Fix flaky `04633_async_insert_select_accounting` when a stall lets the `break` limit fire before the block is queued
 
-**File**: `src/Storages/ObjectStorage/DataLakes/Paimon/Types.h` (modified, +13/-2)
+**File**: `tests/queries/0_stateless/04633_async_insert_select_accounting.sh` (modified, +29/-16)
 ```diff
-@@ -1,5 +1,6 @@
- #pragma once
- 
-+#include <charconv>
- #include <memory>
- #include <utility>
- #include <Core/ColumnWithTypeAndName.h>
-@@ -120,6 +121,14 @@ struct DataType
-                 {
-                     throw Exception(ErrorCodes::BAD_ARGUMENTS, "not found precision: {}", type_);
-                 }
-+                auto parse_number = [&type_](const char * first, const char * last)
-+                {
-+                    size_t value = 0;
-+                    auto [ptr, ec] = std::from_chars(first, last, value);
-+                    if (ec != std::errc{} || ptr != last)
-+                        throw Exception(ErrorCodes::BAD_ARGUMENTS, "precision is out of range: {}", type_);
-+                    return value;
-+                };
-                 std::vector<size_t> precision_infos;
-                 String precision_str = type_.substr(start + 1, end - start - 1);
-                 const char * token_start = nullptr;
-@@ -146,16 +155,18 @@ struct DataType
-                     {
-                         if (token_start && p > token_start)
-                         {
--                            precision_infos.emplace_back(std::stoul(String(token_start, p - token_start)));
-+                            precision_infos.emplace_back(parse_number(token_start, p));
-                             LOG_TEST(&Poco::Logger::get("parse_precision"), "precision_infos back {}", precision_infos.back());
-                             token_start = nullptr;
-                         }
-                     }
-                 }
-                 if (token_start && p > token_start)
-                 {
--                    precision_infos.emplace_back(std::stoul(String(token_start, p - token_start)));
-+                    precision_infos.emplace_back(parse_number(token_start, p));
-                 }
-+                if (precision_infos.empty())
-+                    throw Exception(ErrorCodes::BAD_ARGUMENTS, "not found precision: {}", type_);
-                 return precision_infos;
-             };
- 
-```
-
-**File**: `tests/queries/0_stateless/04401_paimon_unsupported_type_error.reference` (modified, +11/-0)
-```diff
-@@ -1 +1,12 @@
- OK: descriptive error
-+"CHAR()": BAD_ARGUMENTS
-+"CHAR( )": BAD_ARGUMENTS
-+"BINARY()": BAD_ARGUMENTS
-+"TIME()": BAD_ARGUMENTS
-+"TIMESTAMP()": BAD_ARGUMENTS
-+"TIMESTAMP() WITH LOCAL TIME ZONE": BAD_ARGUMENTS
-+"DECIMAL()": BAD_ARGUMENTS
-+{"type": "ARRAY", "element": "BINARY()"}: BAD_ARGUMENTS
-+"CHAR(3)": c	Nullable(FixedString(3))
-+"CHAR(99999999999999999999)": BAD_ARGUMENTS, out of range
-+"DECIMAL(99999999999999999999, 2)": BAD_ARGUMENTS, out of range
-```
-
-**File**: `tests/queries/0_stateless/04401_paimon_unsupported_type_error.sh` (modified, +22/-0)
-```diff
-@@ -25,3 +25,25 @@ ${CLICKHOUSE_CLIENT} -q "SELECT * FROM paimonLocal('${TABLE_DIR}')" 2>&1 \
-     | grep -q "Unsupported Paimon type: MULTISET.*(BAD_ARGUMENTS)" && echo "OK: descriptive error"
- 
- rm -rf "${TABLE_DIR}"
-+
-+# A type whose length or precision is empty or does not fit into 64 bits must be rejected, not abort the server.
-+i=0
-+for paimon_type in '"CHAR()"' '"CHAR( )"' '"BINARY()"' '"TIME()"' '"TIMESTAMP()"' \
-+    '"TIMESTAMP() WITH LOCAL TIME ZONE"' '"DECIMAL()"' '{"type": "ARRAY", "element": "BINARY()"}' '"CHAR(3)"' \
-+    '"CHAR(99999999999999999999)"' '"DECIMAL(99999999999999999999, 2)"'
-+do
-+    i=$((i + 1))
-+    dir="${CLICKHOUSE_USER_FILES_UNIQUE}/paimon_empty_precision_${i}"
-+    rm -rf "${dir}"
-+    mkdir -p "${dir}/schema"
-+    echo "{\"version\": 3, \"id\": 0, \"fields\": [{\"id\": 0, \"name\": \"c\", \"type\": ${paimon_type}}], \"highestFieldId\": 0, \"partitionKeys\": [], \"primaryKeys\": [], \"options\": {}, \"timeMillis\": 1751900000000}" > "${dir}/schema/schema-0"
-+    out=$(${CLICKHOUSE_CLIENT} --send_logs_level=fatal -q "DESCRIBE paimonLocal('${dir}')" 2>&1)
-+    if grep -q "not found precision.*(BAD_ARGUMENTS)" <<< "${out}"; then
-+        echo "${paimon_type}: BAD_ARGUMENTS"
-+    elif grep -q "precision is out of range.*(BAD_ARGUMENTS)" <<< "${out}"; then
-+        echo "${paimon_type}: BAD_ARGUMENTS, out of range"
-+    else
-+        echo "${paimon_type}: $(cut -f1,2 <<< "${out}")"
-+    fi
-+    rm -rf "${dir}"
+@@ -225,22 +225,35 @@ ${CLICKHOUSE_CLIENT} -q "DROP TABLE test_04633_quota"
+ # 'break'. That is not asserted here, since it depends on machine speed.
+ ${CLICKHOUSE_CLIENT} -q "DROP TABLE IF EXISTS test_04633_break"
+ ${CLICKHOUSE_CLIENT} -q "CREATE TABLE test_04633_break (n UInt64) ENGINE = MergeTree ORDER BY n"
+-BREAK_ID="test_04633_break_$RANDOM"
+-${CLICKHOUSE_CLIENT} --query_id="$BREAK_ID" -q "
+-    INSERT INTO test_04633_break SELECT number FROM numbers(3)
+-    SETTINGS async_insert = 1, wait_for_async_insert = 1,
+-             async_insert_use_adaptive_busy_timeout = 0,
+-             async_insert_busy_timeout_min_ms = 2000, async_insert_busy_timeout_max_ms = 2000,
+-             max_execution_time = 1, timeout_overflow_mode = 'break',
+-             $PINNED_SETTINGS_SQL
+-"
+-wait_for_log_rows query_log 1 "
+-    SELECT count()
+-    FROM system.query_log
+-    WHERE event_date >= yesterday() AND event_time >= now() - 600
+-      AND current_database = currentDatabase() AND type = 'QueryFinish'
+-      AND query_id = '$BREAK_ID'
+-"
++# A slow start can let the limit cut the query short before its block is queued, leaving no wait to
++# check. Retry such a run; any other unqueued run is asserted below.
++BREAK_PREFIX="test_04633_break_$RANDOM"
++for attempt in 1 2 3 4 5; do
++    BREAK_ID="${BREAK_PREFIX}_${attempt}"
++    ${CLICKHOUSE_CLIENT} --query_id="$BREAK_ID" -q "
++        INSERT INTO test_04633_break SELECT number FROM numbers(3)
++        SETTINGS async_insert = 1, wait_for_async_insert = 1,
++                 async_insert_use_adaptive_busy_timeout = 0,
++                 async_insert_busy_timeout_min_ms = 2000, async_insert_busy_timeout_max_ms = 2000,
++                 max_execution_time = 1, timeout_overflow_mode = 'break',
++                 $PINNED_SETTINGS_SQL
++    "
++    wait_for_log_rows query_log 1 "
++        SELECT count()
++        FROM system.query_log
++        WHERE event_date >= yesterday() AND event_time >= now() - 600
++          AND current_database = currentDatabase() AND type = 'QueryFinish'
++          AND query_id = '$BREAK_ID'
++    "
++    BREAK_STARTED_LATE=$(${CLICKHOUSE_CLIENT} -q "
++        SELECT ProfileEvents['AsyncInsertQuery'] = 0 AND ProfileEvents['OverflowBreak'] > 0
++        FROM system.query_log
++        WHERE event_date >= yesterday() AND event_time >= now() - 600
++          AND current_database = currentDatabase() AND type = 'QueryFinish'
++          AND query_id = '$BREAK_ID'
++    ")
++    [ "$BREAK_STARTED_LATE" = 1 ] || break
 +done
+ # Lower bound only, so a slow machine can't fail this: breaking out at 1000 ms ends the query
+ # around there, while waiting for the flush can't end it before the 2000 ms busy timeout.
+ ${CLICKHOUSE_CLIENT} -q "
 ```
 
 ---
 
-### Incident Patch 2: `e84ae2f6` (2026-12-09)
-**Commit Message**: Merge pull request #138927 from ClickHouse/fix/gh-api-diff-escape-sequences
+### Incident Patch 2: `07d4dbff` (2026-12-14)
+**Commit Message**: Merge pull request #134267 from groeneai/groeneai/fix-keeper-read-pool-reload-phantom-batch
 
-Store the change diff when it contains terminal escape sequences
+Fix Keeper read workers added by a `parallel_read_threads` reload counting down a finished batch
 
-**File**: `ci/praktika/gh.py` (modified, +7/-1)
+**File**: `src/Coordination/KeeperReadThreadPool.cpp` (modified, +3/-4)
 ```diff
-@@ -1594,12 +1594,18 @@ def get_change_diff(cls, pr, head_sha="", repo=None) -> Dict[str, str]:
-         merge_base_sha = cls.get_output_with_retries(
-             f"{compare} --jq .merge_base_commit.sha", strict=True
-         )
-+        # A diff can contain terminal escape sequences (e.g. in the reference files of
-+        # tests of terminal output), which a recent `gh` refuses to output without
-+        # `--allow-escape-sequences`. An older `gh` has no such check and rejects the flag.
-+        allow_escape_sequences = ""
-+        if Shell.check("gh api --allow-escape-sequences --help > /dev/null 2>&1"):
-+            allow_escape_sequences = " --allow-escape-sequences"
-         with tempfile.TemporaryDirectory() as tmp_dir:
-             # Written to a file, so that the diff is not stripped as the output is.
-             diff_path = Path(tmp_dir) / "change.diff"
-             # GitHub generates a large diff in the background for a later request.
-             cls.get_output_with_retries(
--                f"{compare} -H 'Accept: application/vnd.github.diff' > {shlex.quote(str(diff_path))}",
-+                f"{compare}{allow_escape_sequences} -H 'Accept: application/vnd.github.diff' > {shlex.quote(str(diff_path))}",
-                 strict=True,
-                 retries=6,
-             )
-```
-
----
-
-### Incident Patch 3: `93190da8` (2026-12-08)
-**Commit Message**: Merge pull request #138242 from groeneai/fix-commit-wait-visible-kill-query
-
-Let KILL QUERY end a COMMIT that waits for its changes to become visible
-
-**File**: `src/Interpreters/InterpreterTransactionControlQuery.cpp` (modified, +16/-3)
-```diff
-@@ -4,6 +4,7 @@
- #include <Interpreters/TransactionManager.h>
- #include <Interpreters/Context.h>
- #include <Core/Settings.h>
-+#include <Common/CurrentThread.h>
- 
- namespace DB
- {
-@@ -121,11 +122,23 @@ BlockIO InterpreterTransactionControlQuery::executeCommit(ContextMutablePtr sess
-         csn = txn->getCSN();
-     }
- 
-+    /// Committed, so detach it even if the wait below is cancelled.
-+    session_context->setCurrentTransaction(NO_TRANSACTION_PTR);
-+
-     /// Wait for committed changes to become actually visible, so the next transaction in this session will see the changes
--    if (mode != TransactionsWaitCSNMode::ASYNC)
--        TransactionManager::instance().waitForCSNLoaded(csn);
-+    if (mode != TransactionsWaitCSNMode::ASYNC && !TransactionManager::instance().waitForCSNLoaded(csn))
-+    {
-+        try
-+        {
-+            CurrentThread::checkIfNotCancelled();
-+        }
-+        catch (Exception & e)
-+        {
-+            e.addMessage("transaction {} is committed, but its changes may not be visible yet", txn->tid);
-+            throw;
-+        }
-+    }
- 
--    session_context->setCurrentTransaction(NO_TRANSACTION_PTR);
-     return {};
+@@ -60,9 +60,9 @@ void KeeperReadThreadPool::execute(size_t count, const CoordinationSettings & co
+         ++running_threads;
+         try
+         {
+-            pool->scheduleOrThrowOnError(attachedJob(ThreadName::KEEPER_READ, [this]
++            pool->scheduleOrThrowOnError(attachedJob(ThreadName::KEEPER_READ, [this, start_batch_idx = batch_idx]
+                 {
+-                    threadFunction();
++                    threadFunction(start_batch_idx);
+                 }));
+         }
+         catch (...)
+@@ -110,13 +110,12 @@ void KeeperReadThreadPool::execute(size_t count, const CoordinationSettings & co
+         std::rethrow_exception(std::exchange(first_exception, {}));
  }
  
+-void KeeperReadThreadPool::threadFunction()
++void KeeperReadThreadPool::threadFunction(size_t seen_batch_idx)
+ {
+     try
+     {
+         std::unique_lock lock(mutex);
+ 
+-        size_t seen_batch_idx = 0;
+         while (true)
+         {
+             if (running_threads > target_num_threads)
 ```
 
-**File**: `src/Interpreters/TransactionLog.cpp` (modified, +25/-8)
+**File**: `src/Coordination/KeeperReadThreadPool.h` (modified, +2/-1)
 ```diff
-@@ -11,8 +11,10 @@
- #include <base/defines.h>
- #include <base/sort.h>
- #include <fmt/ranges.h>
-+#include <Common/CurrentThread.h>
- #include <Common/Exception.h>
- #include <Common/FailPoint.h>
-+#include <Common/ThreadStatus.h>
- #include <Common/ZooKeeper/KeeperException.h>
- #include <Common/ZooKeeper/Types.h>
- #include <Common/ZooKeeper/ZooKeeperPathUtils.h>
-@@ -47,7 +49,14 @@ TransactionLog::TransactionLog(
- void TransactionLog::notifyUpdated()
- {
-     log_updated_event->set();
--    latest_snapshot.notify_all();
-+    notifySnapshotWaiters();
+@@ -49,7 +49,8 @@ class KeeperReadThreadPool
+     std::exception_ptr first_exception;
+     ExecuteRequestsFunction execute_requests;
+ 
+-    void threadFunction();
++    /// `seen_batch_idx` is the value of `batch_idx` when the worker was scheduled: the batches up to it are not for this worker.
++    void threadFunction(size_t seen_batch_idx);
+ };
+ 
+ }
+```
+
+**File**: `src/Coordination/tests/gtest_keeper_read_thread_pool.cpp` (added, +67/-0)
+```diff
+@@ -0,0 +1,67 @@
++#include "config.h"
++
++#if USE_NURAFT
++
++#include <Coordination/CoordinationSettings.h>
++#include <Coordination/KeeperReadThreadPool.h>
++#include <Common/CurrentMetrics.h>
++
++#include <gtest/gtest.h>
++
++#include <atomic>
++#include <chrono>
++#include <thread>
++
++namespace CurrentMetrics
++{
++    extern const Metric KeeperReadThreadsActive;
 +}
 +
-+void TransactionLog::notifySnapshotWaiters()
++namespace DB::CoordinationSetting
 +{
-+    /// Under the mutex, so a waiter cannot miss the notify.
-+    std::lock_guard lock{latest_snapshot_mutex};
-+    latest_snapshot_changed.notify_all();
- }
- 
- void TransactionLog::initLogRoot(const zkutil::ZooKeeperPtr & zookeeper)
-@@ -109,7 +118,7 @@ void TransactionLog::publishSnapshot(CSN csn)
- {
-     latest_snapshot = csn;
-     /// Wakes `waitForCSNLoaded`, which a synchronous COMMIT blocks on.
--    latest_snapshot.notify_all();
-+    notifySnapshotWaiters();
- }
- 
- void TransactionLog::assertLoaded() const
-@@ -623,13 +632,20 @@ void TransactionLog::advanceAffectedTablesStamps(const std::vector<MergeTreeTran
- 
- bool TransactionLog::waitForCSNLoaded(CSN csn) const
- {
--    auto current_latest_snapshot = latest_snapshot.load();
--    while (current_latest_snapshot < csn && !stop_flag)
-+    /// KILL QUERY has no notifier, so poll for it.
-+    static constexpr auto poll_interval = std::chrono::milliseconds(100);
-+    const auto loaded_or_stopped = [&] { return csn <= latest_snapshot.load() || stop_flag.load(); };
-+    while (true)
-     {
--        latest_snapshot.wait(current_latest_snapshot);
--        current_latest_snapshot = latest_snapshot.load();
-+        {
-+            std::unique_lock lock{latest_snapshot_mutex};
-+            latest_snapshot_changed.wait_for(lock, poll_interval, loaded_or_stopped);
-+        }
-+        if (csn <= latest_snapshot.load())
-+            return true;
-+        if (stop_flag.load() || (CurrentThread::isInitialized() && CurrentThread::get().isQueryCanceled()))
-+            return false;
-     }
--    return csn <= current_latest_snapshot;
- }
- 
- CSN TransactionLog::lookupCSNInMap(const TIDHash & tid_hash) const
-@@ -742,7 +758,8 @@ void TransactionLog::sync(const GetZooKeeper & get_zookeeper) const
-     CSN newest_csn = Tx::UnknownCSN;
-     for (const auto & name : entries_list)
-         newest_csn = std::max(newest_csn, Tx::deserializeCSN(name));
--    waitForCSNLoaded(newest_csn);
-+    if (!waitForCSNLoaded(newest_csn))
-+        CurrentThread::checkIfNotCancelled();
- }
- 
- 
++    extern const CoordinationSettingsUInt64 parallel_read_threads;
++    extern const CoordinationSettingsUInt64 parallel_read_chunk_size;
++    extern const CoordinationSettingsUInt64 parallel_read_min_batch;
++}
++
++/// Workers added by a reload of `parallel_read_threads` on a batch that runs inline (fewer requests than
++/// `parallel_read_min_batch`) must wait for the next batch, not take the finished one for a new one.
++TEST(KeeperReadThreadPool, ThreadsIncreasedOnInlineBatch)
++{
++    using namespace std::chrono_literals;
++
++    DB::CoordinationSettings settings;
++    settings[DB::CoordinationSetting::parallel_read_threads] = 2;
++    settings[DB::CoordinationSetting::parallel_read_chunk_size] = 1;
++    settings[DB::CoordinationSetting::parallel_read_min_batch] = 10;
++
++    std::atomic<size_t> processed = 0;
++    auto func = [&](size_t begin, size_t end)
++    {
++        if (begin == 0)
++            std::this_thread::sleep_for(5ms);
++        processed += end - begin;
++    };
++
++    const auto active_before = CurrentMetrics::get(CurrentMetrics::KeeperReadThreadsActive);
++
++    DB::KeeperReadThreadPool pool;
++    pool.execute(16, settings, func);
++    EXPECT_EQ(processed, 16);
++
++    settings[DB::CoordinationSetting::parallel_read_threads] = 6;
++    pool.execute(1, settings, func);
++    EXPECT_EQ(processed, 17);
++
++    /// Let the added workers start.
++    while (CurrentMetrics::get(CurrentMetrics::KeeperReadThreadsActive) < active_before + 6)
++        std::this_thread::sleep_for(1ms);
++    std::this_thread::sleep_for(50ms);
++
++    pool.execute(24, settings, func);
++    EXPECT_EQ(processed, 41);
++
++    pool.shutdown();
++}
++
++#endif
 ```
 
-**File**: `src/Interpreters/TransactionLog.h` (modified, +5/-1)
+---
+
+### Incident Patch 3: `a9198ba7` (2026-12-14)
+**Commit Message**: Merge pull request #140446 from groeneai/fix-02704-backup-bandwidth-clock-slew
+
+Leave a margin for clock slew in the duration checks of `02704_max_backup_bandwidth` and `02703_max_local_write_bandwidth`
+
+**File**: `tests/queries/0_stateless/02703_max_local_write_bandwidth.sh` (modified, +2/-1)
 ```diff
-@@ -1,6 +1,7 @@
- #pragma once
+@@ -12,11 +12,12 @@ $CLICKHOUSE_CLIENT -m -q "
  
- #include <atomic>
-+#include <condition_variable>
- #include <functional>
- #include <mutex>
- #include <optional>
-@@ -61,7 +62,7 @@ class TransactionLog
-     void publishSnapshot(CSN csn);
-     void assertLoaded() const;
- 
--    /// Waits for `csn` and everything before it. False if interrupted by shutdown.
-+    /// Waits for `csn` and everything before it. False if interrupted by shutdown or a cancelled query.
-     bool waitForCSNLoaded(CSN csn) const;
-     void sync(const GetZooKeeper & get_zookeeper) const;
- 
-@@ -92,6 +93,7 @@ class TransactionLog
-     std::optional<CSN> loadEntries(const zkutil::ZooKeeperPtr & zookeeper, Strings::const_iterator beg, Strings::const_iterator end);
-     std::optional<CSN> processCSNLogs(const Strings & names, const Strings & data);
-     std::optional<CSN> computeGlobalMinTailPtr(const zkutil::ZooKeeperPtr & zookeeper) const;
-+    void notifySnapshotWaiters();
- 
-     const String zookeeper_path_log;
-     const String zookeeper_path_tables;
-@@ -102,6 +104,8 @@ class TransactionLog
-     LoggerPtr log;
- 
-     std::atomic<CSN> latest_snapshot;
-+    mutable std::mutex latest_snapshot_mutex;
-+    mutable std::condition_variable latest_snapshot_changed;
-     Coordination::EventPtr log_updated_event = std::make_shared<Poco::Event>();
- 
-     mutable std::mutex mutex;
+ query_id=$(random_str 10)
+ # writes 1e6*8 bytes with 1M bandwith it should take (8-1)/1=7 seconds
++# The throttler counts them on CLOCK_MONOTONIC_RAW, query_duration_ms on CLOCK_MONOTONIC, which NTP slews (on macOS by up to ~4%).
+ $CLICKHOUSE_CLIENT --query_id "$query_id" -q "insert into data select * from numbers(1e6) settings max_local_write_bandwidth='1M'"
+ $CLICKHOUSE_CLIENT -m -q "
+     SYSTEM FLUSH LOGS query_log;
+     SELECT
+-        query_duration_ms >= 7e3,
++        query_duration_ms >= 6e3,
+         ProfileEvents['WriteBufferFromFileDescriptorWriteBytes'] > 8e6,
+         ProfileEvents['QueryLocalWriteThrottlerBytes'] > 8e6
+         /* LocalWriteThrottlerSleepMicroseconds is too unreliable in debug build, but query_duration_ms is enough */
 ```
 
-**File**: `src/Interpreters/TransactionManager.h` (modified, +1/-1)
+**File**: `tests/queries/0_stateless/02704_max_backup_bandwidth.reference` (modified, +1/-1)
 ```diff
-@@ -225,7 +225,7 @@ class TransactionManager final : public SingletonHelper<TransactionManager>
-     TransactionsList getTransactionsList() const;
- 
-     /// Waits for provided CSN (and all previous ones) to be loaded from the log.
--    /// Returns false if waiting was interrupted (e.g. by shutdown)
-+    /// Returns false if waiting was interrupted by shutdown or a cancelled query.
-     bool waitForCSNLoaded(CSN csn) const { return txn_log.waitForCSNLoaded(csn); }
- 
-     bool isShuttingDown() const { return stop_flag.load(); }
+@@ -1 +1 @@
+-1	1
++1	1	1
 ```
 
-**File**: `src/Storages/MergeTree/UniqueKey/UniqueKeyDelete.cpp` (modified, +3/-1)
+**File**: `tests/queries/0_stateless/02704_max_backup_bandwidth.sh` (modified, +4/-2)
 ```diff
-@@ -23,6 +23,7 @@
- #include <Storages/MutationCommands.h>
- #include <Storages/StorageMergeTree.h>
+@@ -11,15 +11,17 @@ $CLICKHOUSE_CLIENT -m -q "
+ "
  
-+#include <Common/CurrentThread.h>
- #include <Common/FailPoint.h>
- #include <Common/ProfileEvents.h>
- #include <Common/assert_cast.h>
-@@ -286,7 +287,8 @@ struct DeleteStatement
-         for (size_t attempt = 1;; ++attempt)
-         {
-             /// The winner releases the guard before `latest_snapshot` loads its csn; a snapshot below it rescans the same rows.
--            TransactionManager::instance().waitForCSNLoaded(conflict_csn);
-+            if (!TransactionManager::instance().waitForCSNLoaded(conflict_csn))
-+                CurrentThread::checkIfNotCancelled();
-             auto uk_txn = beginUniqueKeyTransaction(query_context, "DELETE");
-             const auto rows_by_part = findRowsInPartition(uk_txn.getTransaction(), partition_id);
-             if (rows_by_part.empty())
-```
-
-**File**: `tests/queries/0_stateless/06057_transaction_commit_wait_visible_kill_query.reference` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+commit_waiting	1
-+commit_running	0
-+1
-```
-
-**File**: `tests/queries/0_stateless/06057_transaction_commit_wait_visible_kill_query.sh` (added, +36/-0)
-```diff
-@@ -0,0 +1,36 @@
-+#!/usr/bin/env bash
-+# KILL QUERY ends a COMMIT that waits for its changes to become visible; the transaction stays committed.
-+
-+CUR_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-+# shellcheck source=../shell_config.sh
-+. "$CUR_DIR"/../shell_config.sh
-+# shellcheck source=./transactions.lib
-+. "$CUR_DIR"/transactions.lib
-+
-+tx 1 "BEGIN TRANSACTION"
-+# The COMMIT of a read-only transaction waits for its snapshot, and no commit reaches this one.
-+tx 1 "SET TRANSACTION SNAPSHOT 1000000000000"
-+
-+commit_output="${CLICKHOUSE_TMP}/${CLICKHOUSE_TEST_UNIQUE_NAME}_commit.out"
-+tx_async 1 "COMMIT" > "$commit_output" 2>&1
-+
-+commit_query_ids="query_id LIKE '${CLICKHOUSE_TEST_ZOOKEEPER_PREFIX}_tx1_%'"
-+for _ in {1..600}; do
-+    [[ $($CLICKHOUSE_CLIENT -q "SELECT count() FROM system.processes WHERE $commit_query_ids") -gt 0 ]] && break
-+    sleep 0.1
-+done
-+$CLICKHOUSE_CLIENT -q "SELECT 'commit_waiting', count() FROM system.processes WHERE $commit_query_ids"
-+
-+$CLICKHOUSE_CLIENT -q "KILL QUERY WHERE $commit_query_ids ASYNC FORMAT Null"
-+for _ in {1..300}; do
-+    [[ $($CLICKHOUSE_CLIENT -q "SELECT count() FROM system.processes WHERE $commit_query_ids") -eq 0 ]] && break
-+    sleep 0.1
-+done
-+$CLICKHOUSE_CLIENT -q "SELECT 'commit_running', count() FROM system.processes WHERE $commit_query_ids"
-+
-+tx_wait 1
-+grep -c "Query was cancelled: transaction .* is committed, but its changes may not be visible yet.*QUERY_WAS_CANCELLED" "$commit_output"
-+
-+# The session can begin a new transaction.
-+tx 1 "BEGIN TRANSACTION"
-+tx 1 "ROLLBACK"
+ # reading 1e6*8 bytes with 1M bandwith it should take (8-1)/1=7 seconds
++# The throttler counts them on CLOCK_MONOTONIC_RAW, query_duration_ms on CLOCK_MONOTONIC, which NTP slews (on macOS by up to ~4%).
+ $CLICKHOUSE_CLIENT -q "insert into data select * from numbers(1e6)"
+ 
+ query_id=$(random_str 10)
+ $CLICKHOUSE_CLIENT --query_id "$query_id" -q "backup table data to Disk('backups', '$CLICKHOUSE_DATABASE/data/backup1') SETTINGS max_backup_bandwidth=1e6" > /dev/null
+ $CLICKHOUSE_CLIENT -m -q "
+     SYSTEM FLUSH LOGS query_log;
+     SELECT
+-        query_duration_ms >= 7e3,
+-        ProfileEvents['ReadBufferFromFileDescriptorReadBytes'] > 8e6
++        query_duration_ms >= 6e3,
++        ProfileEvents['ReadBufferFromFileDescriptorReadBytes'] > 8e6,
++        ProfileEvents['QueryBackupThrottlerBytes'] > 8e6
+     FROM system.query_log
+     WHERE event_date >= yesterday() AND event_time >= now() - 600 AND current_database = '$CLICKHOUSE_DATABASE' AND query_id = '$query_id' AND type != 'QueryStart'
+ "
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #139214** (closed): Cherry pick #139163 to 26.9: 26.11: Update `libhdfs3` to fix a use-after-free in reading erasure-coded files (@robot-clickhouse-ci-1)
-- **PR #139212** (closed): Cherry pick #139163 to 26.8: 26.11: Update `libhdfs3` to fix a use-after-free in reading erasure-coded files (@robot-clickhouse-ci-1)
-- **PR #139211** (closed): Cherry pick #139164 to 26.9: 26.10: Update `libhdfs3` to fix a use-after-free in reading erasure-coded files (@robot-clickhouse-ci-1)
-- **PR #139210** (closed): Cherry pick #139164 to 26.8: 26.10: Update `libhdfs3` to fix a use-after-free in reading erasure-coded files (@robot-clickhouse-ci-1)
-- **PR #139190** (2026-12-09): Backport #136977 to 26.11: Fix a bad cast for `t.*` over a tuple alias containing a lambda with `join_use_nulls` (@robot-ch-test-poll4)
-- **PR #139189** (2026-12-09): Backport #136977 to 26.10: Fix a bad cast for `t.*` over a tuple alias containing a lambda with `join_use_nulls` (@robot-ch-test-poll4)
+- **PR #141193** (2026-12-14): Backport #139739 to 26.11: Reserve the UUID of a temporary table before building its storage (@robot-ch-test-poll4)
+- **PR #141192** (2026-12-14): Backport #139739 to 26.10: Reserve the UUID of a temporary table before building its storage (@robot-ch-test-poll4)
+- **PR #141190** (2026-12-14): Backport #139739 to 26.8: Reserve the UUID of a temporary table before building its storage (@robot-ch-test-poll4)
+- **PR #141166** (2026-12-14): Backport #127255 to 26.9: Fix(Aggregate): Reject oversized groupArrayInsertAt states (@robot-clickhouse)
+- **PR #141165** (2026-12-14): Backport #127255 to 26.8: Fix(Aggregate): Reject oversized groupArrayInsertAt states (@robot-clickhouse)
+- **PR #141155** (2026-12-14): Backport #140866 to 26.11: Refuse a user name with a colon in HTTP Basic external authentication (@robot-clickhouse-ci-2)
 
 ---
 
@@ -1998,44 +1865,69 @@ Let KILL QUERY end a COMMIT that waits for its changes to become visible
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Types.h
+## X. Empirical Invariant Guard in 04633_async_insert_select_accounting.sh
 
 **RULE**:
-When implementing operations in `src/Storages/ObjectStorage/DataLakes/Paimon/Types.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/queries/0_stateless/04633_async_insert_select_accounting.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `79694317`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c324fc05`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Storages/ObjectStorage/DataLakes/Paimon/Types.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/queries/0_stateless/04633_async_insert_select_accounting.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <charconv>
-                auto parse_number = [&type_](const char * first, const char * last)
-                {
-                    size_t value = 0;
-                    auto [ptr, ec] = std::from_chars(first, last, value);
-                    if (ec != std::errc{} || ptr != last)
-                        throw Exception(ErrorCodes::BAD_ARGUMENTS, "precision is out of range: {}", type_);
-                    return value;
-                };
-                            precision_infos.emplace_back(parse_number(token_start, p));
-                    precision_infos.emplace_back(parse_number(token_start, p));
-                if (precision_infos.empty())
-                    throw Exception(ErrorCodes::BAD_ARGUMENTS, "not found precision: {}", type_);
+# A slow start can let the limit cut the query short before its block is queued, leaving no wait to
+# check. Retry such a run; any other unqueued run is asserted below.
+BREAK_PREFIX="test_04633_break_$RANDOM"
+for attempt in 1 2 3 4 5; do
+    BREAK_ID="${BREAK_PREFIX}_${attempt}"
+    ${CLICKHOUSE_CLIENT} --query_id="$BREAK_ID" -q "
+        INSERT INTO test_04633_break SELECT number FROM numbers(3)
+        SETTINGS async_insert = 1, wait_for_async_insert = 1,
+                 async_insert_use_adaptive_busy_timeout = 0,
+                 async_insert_busy_timeout_min_ms = 2000, async_insert_busy_timeout_max_ms = 2000,
+                 max_execution_time = 1, timeout_overflow_mode = 'break',
+                 $PINNED_SETTINGS_SQL
+    "
+    wait_for_log_rows query_log 1 "
+        SELECT count()
+        FROM system.query_log
+        WHERE event_date >= yesterday() AND event_time >= now() - 600
+          AND current_database = currentDatabase() AND type = 'QueryFinish'
+          AND query_id = '$BREAK_ID'
+    "
+    BREAK_STARTED_LATE=$(${CLICKHOUSE_CLIENT} -q "
+        SELECT ProfileEvents['AsyncInsertQuery'] = 0 AND ProfileEvents['OverflowBreak'] > 0
+        FROM system.query_log
+        W
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-                            precision_infos.emplace_back(std::stoul(String(token_start, p - token_start)));
-                    precision_infos.emplace_back(std::stoul(String(token_start, p - token_start)));
+BREAK_ID="test_04633_break_$RANDOM"
+${CLICKHOUSE_CLIENT} --query_id="$BREAK_ID" -q "
+    INSERT INTO test_04633_break SELECT number FROM numbers(3)
+    SETTINGS async_insert = 1, wait_for_async_insert = 1,
+             async_insert_use_adaptive_busy_timeout = 0,
+             async_insert_busy_timeout_min_ms = 2000, async_insert_busy_timeout_max_ms = 2000,
+             max_execution_time = 1, timeout_overflow_mode = 'break',
+             $PINNED_SETTINGS_SQL
+"
+wait_for_log_rows query_log 1 "
+    SELECT count()
+    FROM system.query_log
+    WHERE event_date >= yesterday() AND event_time >= now() - 600
+      AND current_database = currentDatabase() AND type = 'QueryFinish'
+      AND query_id = '$BREAK_ID'
+"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `79694317` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c324fc05` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -18833,3 +18833,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-mudler-locate-anything-cpp-gguf` | `https://huggingface.co/mudler/locate-anything.cpp-gguf` | `hf-mudler-` | Multi-dimensional audit evidence | 2026-12-14T05:02:20.166Z |
 | `learn-github-mikepenz-aboutlibraries` | `https://github.com/mikepenz/AboutLibraries` | `f7dca7bf` | Multi-dimensional audit evidence | 2026-12-14T05:02:27.683Z |
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `50c8e1be` | Multi-dimensional audit evidence | 2026-12-14T05:02:31.082Z |
+| `learn-huggingface-jialinyyzz-humanizer` | `https://huggingface.co/jialinyyzz/humanizer` | `hf-jialiny` | Multi-dimensional audit evidence | 2026-12-14T05:15:24.663Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `5719ab85` | Multi-dimensional audit evidence | 2026-12-14T05:15:40.394Z |

@@ -4,22 +4,22 @@
 {
   "source_repository": "ClickHouse/ClickHouse",
   "source_url": "https://github.com/ClickHouse/ClickHouse",
-  "source_version": "678b82ca",
+  "source_version": "5719ab85",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T09:42:49.943Z",
+  "timestamp": "2026-12-14T05:15:40.856Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clickhouse-clickhouse",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `678b82ca`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T09:42:49.943Z`  
+> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `5719ab85`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T05:15:40.856Z`  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ClickHouse/ClickHouse` (Commit: `678b82ca`)
+- **Target Repository**: `ClickHouse/ClickHouse` (Commit: `5719ab85`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T09:42:48.273Z  
+> **Harvest Timestamp**: 2026-12-14T05:15:38.469Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51514 stars
+- **Stars / Engagement**: 51562 stars
 
 ---
 
@@ -1581,276 +1581,254 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ed59d498` (2026-12-12)
-**Commit Message**: Fix flaky test_keeper_restore_from_snapshot: wait for Keeper readiness in the fixtures
+### Incident Patch 1: `c324fc05` (2026-12-14)
+**Commit Message**: Merge pull request #140631 from groeneai/fix-04633-case5-retry-unqueued-break
 
-`test_recover_from_snapshot` failed in `Integration tests (arm_release, 5/5)` with
-`kazoo.exceptions.ConnectionLoss` at the first `node3_zk.sync(...)`.
+Fix flaky `04633_async_insert_select_accounting` when a stall lets the `break` limit fire before the block is queued
 
-On a loaded runner node3's container started 6.5 s after node1 and node2, which had
-already formed a quorum. `cluster.start()` only waits until ClickHouse accepts
-connections, but embedded Keeper is not active until node3 hears the leader's first
-heartbeat. In that window `KeeperTCPHandler` answers every handshake with a reject
-and closes the socket. kazoo only rejects a handshake with a non-positive timeout,
-so it reports the session as connected, `get_fake_zk("node3")` returns, and the
-first `sync` (not retried by `KazooClientWithImplicitRetries`) gets `ConnectionLoss`.
-
-Wait for every node with `keeper_utils.wait_nodes` right after `cluster.start()` in
-both fixtures of the module, as the module already does after its own node3 restart
-and as #120922 did for `test_keeper_three_nodes_two_alive`.
-
-Requested in https://github.com/ClickHouse/ClickHouse/pull/114734#issuecomment-7637418031
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `tests/integration/test_keeper_restore_from_snapshot/test.py` (modified, +1/-0)
+**File**: `tests/queries/0_stateless/04633_async_insert_select_accounting.sh` (modified, +29/-16)
 ```diff
-@@ -31,6 +31,7 @@
- def started_cluster():
-     try:
-         cluster.start()
-+        keeper_utils.wait_nodes(cluster, [node1, node2, node3])
- 
-         yield cluster
- 
-```
-
-**File**: `tests/integration/test_keeper_restore_from_snapshot/test_disk_s3.py` (modified, +1/-0)
-```diff
-@@ -45,6 +45,7 @@
- def started_cluster():
-     try:
-         cluster.start()
-+        keeper_utils.wait_nodes(cluster, [node1, node2, node3])
- 
-         yield cluster
- 
-```
-
----
-
-### Incident Patch 2: `d654a445` (2026-12-12)
-**Commit Message**: Merge pull request #139079 from groeneai/fix-05878-server-side-fuzzer-hang
-
-Do not run the server-side AST fuzzer on the largest query of `05878_array_element_const_repeated_elements`
-
-**File**: `tests/queries/0_stateless/05878_array_element_const_repeated_elements.sql` (modified, +3/-1)
-```diff
-@@ -6,8 +6,10 @@ FROM numbers(13);
- SELECT arrayElementOrNull(arrayMap(x -> [x], range(100)), toInt64(number % 7) * 30 - 60) FROM numbers(14);
- 
- -- A constant array of the maximum number of empty tuples: a default cannot be appended to a copy of all elements.
-+-- The Stress tests' server-side AST fuzzer must not run here: it turns this query into functions that process every element
-+-- at plan time (e.g. arraySymmetricDifference), which ignore KILL QUERY.
- WITH toUInt64(ignore(number)) AS z,
-      arrayWithConstant(42007935 + z, tuple()) AS a,
-      arrayFlatten(replicate(a, arrayWithConstant(65537 + z, tuple()))) AS b,
-      arrayFlatten(replicate(b, arrayWithConstant(6700417 + z, tuple()))) AS c
--SELECT c[number] FROM numbers(2);
-+SELECT c[number] FROM numbers(2) SETTINGS ast_fuzzer_runs = 0;
+@@ -225,22 +225,35 @@ ${CLICKHOUSE_CLIENT} -q "DROP TABLE test_04633_quota"
+ # 'break'. That is not asserted here, since it depends on machine speed.
+ ${CLICKHOUSE_CLIENT} -q "DROP TABLE IF EXISTS test_04633_break"
+ ${CLICKHOUSE_CLIENT} -q "CREATE TABLE test_04633_break (n UInt64) ENGINE = MergeTree ORDER BY n"
+-BREAK_ID="test_04633_break_$RANDOM"
+-${CLICKHOUSE_CLIENT} --query_id="$BREAK_ID" -q "
+-    INSERT INTO test_04633_break SELECT number FROM numbers(3)
+-    SETTINGS async_insert = 1, wait_for_async_insert = 1,
+-             async_insert_use_adaptive_busy_timeout = 0,
+-             async_insert_busy_timeout_min_ms = 2000, async_insert_busy_timeout_max_ms = 2000,
+-             max_execution_time = 1, timeout_overflow_mode = 'break',
+-             $PINNED_SETTINGS_SQL
+-"
+-wait_for_log_rows query_log 1 "
+-    SELECT count()
+-    FROM system.query_log
+-    WHERE event_date >= yesterday() AND event_time >= now() - 600
+-      AND current_database = currentDatabase() AND type = 'QueryFinish'
+-      AND query_id = '$BREAK_ID'
+-"
++# A slow start can let the limit cut the query short before its block is queued, leaving no wait to
++# check. Retry such a run; any other unqueued run is asserted below.
++BREAK_PREFIX="test_04633_break_$RANDOM"
++for attempt in 1 2 3 4 5; do
++    BREAK_ID="${BREAK_PREFIX}_${attempt}"
++    ${CLICKHOUSE_CLIENT} --query_id="$BREAK_ID" -q "
++        INSERT INTO test_04633_break SELECT number FROM numbers(3)
++        SETTINGS async_insert = 1, wait_for_async_insert = 1,
++                 async_insert_use_adaptive_busy_timeout = 0,
++                 async_insert_busy_timeout_min_ms = 2000, async_insert_busy_timeout_max_ms = 2000,
++                 max_execution_time = 1, timeout_overflow_mode = 'break',
++                 $PINNED_SETTINGS_SQL
++    "
++    wait_for_log_rows query_log 1 "
++        SELECT count()
++        FROM system.query_log
++        WHERE event_date >= yesterday() AND event_time >= now() - 600
++          AND current_database = currentDatabase() AND type = 'QueryFinish'
++          AND query_id = '$BREAK_ID'
++    "
++    BREAK_STARTED_LATE=$(${CLICKHOUSE_CLIENT} -q "
++        SELECT ProfileEvents['AsyncInsertQuery'] = 0 AND ProfileEvents['OverflowBreak'] > 0
++        FROM system.query_log
++        WHERE event_date >= yesterday() AND event_time >= now() - 600
++          AND current_database = currentDatabase() AND type = 'QueryFinish'
++          AND query_id = '$BREAK_ID'
++    ")
++    [ "$BREAK_STARTED_LATE" = 1 ] || break
++done
+ # Lower bound only, so a slow machine can't fail this: breaking out at 1000 ms ends the query
+ # around there, while waiting for the flush can't end it before the 2000 ms busy timeout.
+ ${CLICKHOUSE_CLIENT} -q "
 ```
 
 ---
 
-### Incident Patch 3: `678b82ca` (2026-12-12)
-**Commit Message**: Merge pull request #139701 from ClickHouse/fix/ai-insecure-endpoint-collection-key
+### Incident Patch 2: `07d4dbff` (2026-12-14)
+**Commit Message**: Merge pull request #134267 from groeneai/groeneai/fix-keeper-read-pool-reload-phantom-batch
 
-Replace the `ai_function_allow_insecure_endpoint` setting with a named collection key
+Fix Keeper read workers added by a `parallel_read_threads` reload counting down a finished batch
 
-**File**: `ci/jobs/scripts/check_style/experimental_settings_ignore.txt` (modified, +1/-0)
+**File**: `src/Coordination/KeeperReadThreadPool.cpp` (modified, +3/-4)
 ```diff
-@@ -105,3 +105,4 @@ allow_join_right_table_sorting
- allow_experimental_cleanup_old_data_files_compaction
- allow_experimental_iceberg_compaction
- allow_server_credentials_in_user_queries
-+allow_insecure_endpoint
-```
-
-**File**: `ci/jobs/scripts/fuzzer/query-fuzzer-tweaks-users.xml` (modified, +0/-1)
-```diff
-@@ -38,7 +38,6 @@
-             <ast_fuzzer_runs>5</ast_fuzzer_runs>
-             <ast_fuzzer_any_query>true</ast_fuzzer_any_query>
- 
--            <ai_function_allow_insecure_endpoint>1</ai_function_allow_insecure_endpoint>
-             <allow_block_nested_loop_join>1</allow_block_nested_loop_join>
-             <allow_correlated_subqueries>1</allow_correlated_subqueries>
-             <allow_create_index_without_type>1</allow_create_index_without_type>
-```
-
-**File**: `docs/reference/functions/regular-functions/ai-functions.mdx` (modified, +2/-1)
-```diff
-@@ -98,6 +98,7 @@ ALTER TABLE t REPLACE PARTITION ID '202610' FROM t_tmp;
- | `api_key` | String | — | Authentication key for the provider. Optional: when omitted, the auth header is not sent, which allows targeting OpenAI-compatible servers that do not require authentication. |
- | `max_tokens` | UInt64 | `1024` | Maximum number of output tokens per API call. |
- | `api_version` | String | — | API version string. Used by Anthropic (`'2023-06-01'`). |
-+| `allow_insecure_endpoint` | Bool | `0` | Allows a plaintext `http://` `endpoint` on a remote host. See [Transport security](#transport-security). |
- 
- <Note>
- Any OpenAI-compatible API (e.g. vLLM, Ollama, LiteLLM) can be used by setting `provider = 'openai'` and pointing the `endpoint` to your service.
-@@ -190,7 +191,7 @@ The transport is determined solely by the scheme of the `endpoint` URL. There is
- - `https://` — the connection uses TLS. The request body (input text, prompts) and the `api_key` in the request headers are encrypted in transit, and the provider's certificate is validated. Use this for any remote provider.
- - `http://` — the connection is **not encrypted**. The request body and the `api_key` are sent in cleartext. Only use this for a trusted provider on a private network (e.g. a local `vLLM` or `Ollama` instance).
- 
--By default, AI functions reject an `endpoint` that would send data in cleartext to a remote host: any non-HTTPS endpoint whose host is not loopback raises an exception. Loopback hosts (`localhost`, `127.0.0.0/8`, `::1`) are exempt, so a local `http://localhost` model server works out of the box. To allow a plaintext `http://` endpoint on a remote host, set [`ai_function_allow_insecure_endpoint`](/reference/settings/session-settings/ai-function#ai_function_allow_insecure_endpoint) to `1`. This check is independent of [`remote_url_allow_hosts`](/reference/settings/server-settings/settings/remote#remote_url_allow_hosts): that setting is a host allowlist and does not inspect the URL scheme, so an `http://` endpoint pointed at an allowed host still passes it.
-+By default, AI functions reject an `endpoint` that would send data in cleartext to a remote host: any non-HTTPS endpoint whose host is not loopback raises an exception. Loopback hosts (`localhost`, `127.0.0.0/8`, `::1`) are exempt, so a local `http://localhost` model server works out of the box. To allow a plaintext `http://` endpoint on a remote host, set `allow_insecure_endpoint = 1` in the named collection. This check is independent of [`remote_url_allow_hosts`](/reference/settings/server-settings/settings/remote#remote_url_allow_hosts): that setting is a host allowlist and does not inspect the URL scheme, so an `http://` endpoint pointed at an allowed host still passes it.
- 
- Note that in either case the provider receives the input data in cleartext after TLS termination; TLS protects the data only on the network path between the server and the provider.
- 
-```
-
-**File**: `src/Core/Settings.cpp` (modified, +4/-5)
-```diff
-@@ -11668,10 +11668,6 @@ Name of the named collection used by the text AI functions (`aiGenerate`, `aiCla
- Name of the named collection used by the embedding functions (`aiEmbed`, `aiSimilarity`) when the call does not pass `credentials` in its parameter map. Empty means no default: such calls must pass `credentials` explicitly. These functions take `model` as a required positional argument, not from the named collection. Kept separate from `ai_function_text_default_credentials` because an embeddings endpoint differs from a chat one.
- )", BETA, \
-         {"26.8", "", "", "New setting"}) \
--    DECLARE(Bool, ai_function_allow_insecure_endpoint, false, R"(
--If false (default), AI functions refuse to use a named-collection `endpoint` that would send prompts and API keys over an unencrypted connection to a remote host: any non-HTTPS endpoint whose host is not loopback is rejected with an exception. Loopback endpoints (e.g. a local `http://localhost` model server) are always allowed. Set to true to permit plaintext `http://` endpoints on remote hosts.
--)", BETA, \
--        {"26.8", true, false, "AI functions now reject insecure (http) endpoints to remote hosts by default."}) \
-     DECLARE(Bool, use_ai_call_result_cache, true, R"(
- When enabled, an AI function reuses a response that the server already received for the same request of the same user, in this or an earlier query, instead of sending the request to the provider again. Requests with a non-zero `temperature` are always sent. The size of the cache is set by the server setting [`ai_call_result_cache_size`](/reference/settings/server-settings/settings).
- )", BETA, \
-@@ -12803,7 +12799,10 @@ Enable table function `eval`.
-         {"26.5", false, false, "New setting to allow `include` in dynamic disk configuration (the `disk()` function). Disabled by default."}) \
-     MAKE_OBSOLETE(M, Bool, dynamic_disk_allow_from_zk, false, \
-         {"26.12", false, false, "Obsolete setting: `from_zk` substitutions in the dynamic disk configuration (the `disk` function) have been removed."}, \
--        {"26.5", false, false, "New setting to allow `from_zk` substitutions in dynamic disk configuration (the `disk()` function). Disabled by default."})
-+        {"26.5", false, false, "New setting to allow `from_zk` substitutions in dynamic disk configuration (the `disk()` function). Disabled by default."}) \
-+    MAKE_OBSOLETE(M, Bool, ai_function_allow_insecure_endpoint, false, \
-+        {"26.12", false, false, "Obsolete setting: replaced by the named collection key `allow_insecure_endpoint`."}, \
-+        {"26.8", true, false, "AI functions now reject insecure (http) endpoints to remote hosts by default."})
-     /** The section above is for obsolete settings. Do not add anything there. */
- #endif /// __CLION_IDE__
- 
-```
-
-**File**: `src/Functions/FunctionBaseAI.cpp` (modified, +3/-4)
-```diff
-@@ -58,7 +58,6 @@ namespace Setting
-     extern const SettingsUInt64 ai_function_retry_initial_delay_ms;
-     extern const SettingsBool ai_function_throw_on_error;
-     extern const SettingsString ai_function_text_default_credentials;
--    extern const SettingsBool ai_function_allow_insecure_endpoint;
-     extern const SettingsBool use_ai_call_result_cache;
+@@ -60,9 +60,9 @@ void KeeperReadThreadPool::execute(size_t count, const CoordinationSettings & co
+         ++running_threads;
+         try
+         {
+-            pool->scheduleOrThrowOnError(attachedJob(ThreadName::KEEPER_READ, [this]
++            pool->scheduleOrThrowOnError(attachedJob(ThreadName::KEEPER_READ, [this, start_batch_idx = batch_idx]
+                 {
+-                    threadFunction();
++                    threadFunction(start_batch_idx);
+                 }));
+         }
+         catch (...)
+@@ -110,13 +110,12 @@ void KeeperReadThreadPool::execute(size_t count, const CoordinationSettings & co
+         std::rethrow_exception(std::exchange(first_exception, {}));
  }
  
-@@ -331,14 +330,14 @@ FunctionBaseAI::AIParams FunctionBaseAI::resolveAIParams(
-     context->getRemoteHostFilter().checkURL(endpoint_uri);
+-void KeeperReadThreadPool::threadFunction()
++void KeeperReadThreadPool::threadFunction(size_t seen_batch_idx)
+ {
+     try
+     {
+         std::unique_lock lock(mutex);
  
-     /// Refuse to send prompts and API keys over an unencrypted connection to a remote host.
--    /// Local hosts are exempt, the `ai_function_allow_insecure_endpoint` setting overrides the check.
-+    /// Local hosts are exempt, the `allow_insecure_endpoint` key of the collection overrides the check.
-     if (endpoint_uri.getScheme() != "https"
-         && !isLoopbackHost(endpoint_uri.getHost())
--        && !context->getSettingsRef()[Setting::ai_function_allow_insecure_endpoint])
-+        && !collection->getOrDefault<bool>("allow_insecure_endpoint", false))
-         throw Exception(ErrorCodes::BAD_ARGUMENTS,
-             "AI named collection '{}' uses an insecure endpoint: prompts and the API key would be sent to a "
-             "remote host over an unencrypted connection. Use an 'https://' endpoint, or set "
--            "'ai_function_allow_insecure_endpoint' to allow plaintext requests to remote hosts.",
-+            "'allow_insecure_endpoint = 1' in the named collection to allow plaintext requests to remote hosts.",
-             credentials);
- 
-     /// A function that does not declare `model` (i.e. `aiEmbed`, which takes it as an argument) must
+-        size_t seen_batch_idx = 0;
+         while (true)
+         {
+             if (running_threads > target_num_threads)
 ```
 
-**File**: `tests/queries/0_stateless/04614_ai_functions_insecure_endpoint.reference` (modified, +2/-1)
+**File**: `src/Coordination/KeeperReadThreadPool.h` (modified, +2/-1)
 ```diff
-@@ -4,6 +4,7 @@
- -- Loopback http endpoint is allowed (localhost and 127.0.0.1)
- 0
- 0
---- Setting ai_function_allow_insecure_endpoint permits a remote http endpoint
-+-- Collection key allow_insecure_endpoint permits a remote http endpoint
- 0
- 0
-+-- Query setting ai_function_allow_insecure_endpoint does not permit a remote http endpoint
+@@ -49,7 +49,8 @@ class KeeperReadThreadPool
+     std::exception_ptr first_exception;
+     ExecuteRequestsFunction execute_requests;
+ 
+-    void threadFunction();
++    /// `seen_batch_idx` is the value of `batch_idx` when the worker was scheduled: the batches up to it are not for this worker.
++    void threadFunction(size_t seen_batch_idx);
+ };
+ 
+ }
 ```
 
-**File**: `tests/queries/0_stateless/04614_ai_functions_insecure_endpoint.sql` (modified, +17/-5)
+**File**: `src/Coordination/tests/gtest_keeper_read_thread_pool.cpp` (added, +67/-0)
 ```diff
-@@ -5,8 +5,8 @@
- -- =============================================================================
- -- AI functions refuse a plaintext endpoint on a remote host by default, so prompts
- -- and API keys are not silently sent over an unencrypted connection. Loopback
---- endpoints stay allowed, and the `ai_function_allow_insecure_endpoint` setting
---- overrides the check.
-+-- endpoints stay allowed, and the `allow_insecure_endpoint` key of the named
-+-- collection overrides the check. The obsolete query setting `ai_function_allow_insecure_endpoint` does not.
- --
- -- The endpoint check runs in `resolveAIParams`, before the zero-row early
- -- return in `executeImpl`, so an empty source table exercises it without any
-@@ -21,6 +21,8 @@ DROP NAMED COLLECTION IF EXISTS ai_remote_https;
- DROP NAMED COLLECTION IF EXISTS ai_local_http;
- DROP NAMED COLLECTION IF EXISTS ai_local_ip_http;
- DROP NAMED COLLECTION IF EXISTS ai_embed_remote_http;
-+DROP NAMED COLLECTION IF EXISTS ai_remote_http_allowed;
-+DROP NAMED COLLECTION IF EXISTS ai_embed_remote_http_allowed;
- 
- CREATE NAMED COLLECTION ai_remote_http AS
-     provider = 'openai', endpoint = 'http://ai.example.com/v1/chat/completions', model = 'chat-model', api_key = 'fake-key';
-@@ -32,6 +34,10 @@ CREATE NAMED COLLECTION ai_local_ip_http AS
-     provider = 'openai', endpoint = 'http://127.0.0.1:1/v1/chat/completions', model = 'chat-model', api_key = 'fake-key';
- CREATE NAMED COLLECTION ai_embed_remote_http AS
-     provider = 'openai', endpoint = 'http://ai.example.com/v1/embeddings', api_key = 'fake-key';
-+CREATE NAMED COLLECTION ai_remote_http_allowed AS
-+    provider = 'openai', endpoint = 'http://ai.example.com/v1/chat/completions', model = 'chat-model', api_key = 'fake-key', allow_insecure_endpoint = 1;
-+CREATE NAMED COLLECTION ai_embed_remote_http_allowed AS
-+    provider = 'openai', endpoint = 'http://ai.example.com/v1/embeddings', api_key = 'fake-key', allow_insecure_endpoint = 1;
- 
- SELECT '-- Remote http endpoint is rejected by default';
- SELECT aiGenerate(x, map('credentials', 'ai_remote_http')) FROM tab; -- { serverError BAD_ARGUMENTS }
-@@ -44,10 +50,14 @@ SELECT '-- Loopback http endpoint is allowed (localhost and 127.0.0.1)';
- SELECT count() FROM (SELECT aiGenerate(x, map('credentials', 'ai_local_http')) AS r FROM tab);
- SELECT count() FROM (SELECT aiGenerate(x, map('credentials', 'ai_local_ip_http')) AS r FROM tab);
- 
--SELECT '-- Setting ai_function_allow_insecure_endpoint permits a remote http endpoint';
-+SELECT '-- Collection key allow_insecure_endpoint permits a remote http endpoint';
-+SELECT count() FROM (SELECT aiGenerate(x, map('credentials', 'ai_remote_http_allowed')) AS r FROM tab);
-+SELECT count() FROM (SELECT aiEmbed(x, 'embed-model', map('credentials', 'ai_embed_remote_http_allowed')) AS r FROM tab);
+@@ -0,0 +1,67 @@
++#include "config.h"
 +
-+SELECT '-- Query setting ai_function_allow_insecure_endpoint does not permit a remote http endpoint';
- SET ai_function_allow_insecure_endpoint = 1;
--SELECT count() FROM (SELECT aiGenerate(x, map('credentials', 'ai_remote_http')) AS r FROM tab);
--SELECT count() FROM (SELECT aiEmbed(x, 'embed-model', map('credentials', 'ai_embed_remote_http')) AS r FROM tab);
-+SELECT aiGenerate(x, map('credentials', 'ai_remote_http')) FROM tab; -- { serverError BAD_ARGUMENTS }
-+SELECT aiEmbed(x, 'embed-model', map('credentials', 'ai_embed_remote_http')) FROM tab; -- { serverError BAD_ARGUMENTS }
- SET ai_function_allow_insecure_endpoint = 0;
- 
- -- =============================================================================
-@@ -59,4 +69,6 @@ DROP NAMED COLLECTION ai_remote_https;
- DROP NAMED COLLECTION ai_local_http;
- DROP NAMED COLLECTION ai_local_ip_http;
- DROP NAMED COLLECTION ai_embed_remote_http;
-+DROP NAMED COLLECTION ai_remote_http_allowed;
-+DROP NAMED COLLECTION ai_embed_remote_http_allowed;
- DROP TABLE tab;
++#if USE_NURAFT
++
++#include <Coordination/CoordinationSettings.h>
++#include <Coordination/KeeperReadThreadPool.h>
++#include <Common/CurrentMetrics.h>
++
++#include <gtest/gtest.h>
++
++#include <atomic>
++#include <chrono>
++#include <thread>
++
++namespace CurrentMetrics
++{
++    extern const Metric KeeperReadThreadsActive;
++}
++
++namespace DB::CoordinationSetting
++{
++    extern const CoordinationSettingsUInt64 parallel_read_threads;
++    extern const CoordinationSettingsUInt64 parallel_read_chunk_size;
++    extern const CoordinationSettingsUInt64 parallel_read_min_batch;
++}
++
++/// Workers added by a reload of `parallel_read_threads` on a batch that runs inline (fewer requests than
++/// `parallel_read_min_batch`) must wait for the next batch, not take the finished one for a new one.
++TEST(KeeperReadThreadPool, ThreadsIncreasedOnInlineBatch)
++{
++    using namespace std::chrono_literals;
++
++    DB::CoordinationSettings settings;
++    settings[DB::CoordinationSetting::parallel_read_threads] = 2;
++    settings[DB::CoordinationSetting::parallel_read_chunk_size] = 1;
++    settings[DB::CoordinationSetting::parallel_read_min_batch] = 10;
++
++    std::atomic<size_t> processed = 0;
++    auto func = [&](size_t begin, size_t end)
++    {
++        if (begin == 0)
++            std::this_thread::sleep_for(5ms);
++        processed += end - begin;
++    };
++
++    const auto active_before = CurrentMetrics::get(CurrentMetrics::KeeperReadThreadsActive);
++
++    DB::KeeperReadThreadPool pool;
++    pool.execute(16, settings, func);
++    EXPECT_EQ(processed, 16);
++
++    settings[DB::CoordinationSetting::parallel_read_threads] = 6;
++    pool.execute(1, settings, func);
++    EXPECT_EQ(processed, 17);
++
++    /// Let the added workers start.
++    while (CurrentMetrics::get(CurrentMetrics::KeeperReadThreadsActive) < active_before + 6)
++        std::this_thread::sleep_for(1ms);
++    std::this_thread::sleep_for(50ms);
++
++    pool.execute(24, settings, func);
++    EXPECT_EQ(processed, 41);
++
++    pool.shutdown();
++}
++
++#endif
 ```
 
-**File**: `tests/queries/0_stateless/04628_ai_functions_compatibility_defaults.reference` (modified, +3/-4)
+---
+
+### Incident Patch 3: `a9198ba7` (2026-12-14)
+**Commit Message**: Merge pull request #140446 from groeneai/fix-02704-backup-bandwidth-clock-slew
+
+Leave a margin for clock slew in the duration checks of `02704_max_backup_bandwidth` and `02703_max_local_write_bandwidth`
+
+**File**: `tests/queries/0_stateless/02703_max_local_write_bandwidth.sh` (modified, +2/-1)
 ```diff
-@@ -1,7 +1,6 @@
- -- Current defaults
--false	0	3	8
-+0	3	8
- -- compatibility = 26.9 keeps the current defaults, which 26.8 already has
--false	0	3	8
-+0	3	8
- -- compatibility = 26.6 restores the legacy defaults
--true	0	0	1
--0
-+0	0	1
+@@ -12,11 +12,12 @@ $CLICKHOUSE_CLIENT -m -q "
+ 
+ query_id=$(random_str 10)
+ # writes 1e6*8 bytes with 1M bandwith it should take (8-1)/1=7 seconds
++# The throttler counts them on CLOCK_MONOTONIC_RAW, query_duration_ms on CLOCK_MONOTONIC, which NTP slews (on macOS by up to ~4%).
+ $CLICKHOUSE_CLIENT --query_id "$query_id" -q "insert into data select * from numbers(1e6) settings max_local_write_bandwidth='1M'"
+ $CLICKHOUSE_CLIENT -m -q "
+     SYSTEM FLUSH LOGS query_log;
+     SELECT
+-        query_duration_ms >= 7e3,
++        query_duration_ms >= 6e3,
+         ProfileEvents['WriteBufferFromFileDescriptorWriteBytes'] > 8e6,
+         ProfileEvents['QueryLocalWriteThrottlerBytes'] > 8e6
+         /* LocalWriteThrottlerSleepMicroseconds is too unreliable in debug build, but query_duration_ms is enough */
+```
+
+**File**: `tests/queries/0_stateless/02704_max_backup_bandwidth.reference` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-1	1
++1	1	1
+```
+
+**File**: `tests/queries/0_stateless/02704_max_backup_bandwidth.sh` (modified, +4/-2)
+```diff
+@@ -11,15 +11,17 @@ $CLICKHOUSE_CLIENT -m -q "
+ "
+ 
+ # reading 1e6*8 bytes with 1M bandwith it should take (8-1)/1=7 seconds
++# The throttler counts them on CLOCK_MONOTONIC_RAW, query_duration_ms on CLOCK_MONOTONIC, which NTP slews (on macOS by up to ~4%).
+ $CLICKHOUSE_CLIENT -q "insert into data select * from numbers(1e6)"
+ 
+ query_id=$(random_str 10)
+ $CLICKHOUSE_CLIENT --query_id "$query_id" -q "backup table data to Disk('backups', '$CLICKHOUSE_DATABASE/data/backup1') SETTINGS max_backup_bandwidth=1e6" > /dev/null
+ $CLICKHOUSE_CLIENT -m -q "
+     SYSTEM FLUSH LOGS query_log;
+     SELECT
+-        query_duration_ms >= 7e3,
+-        ProfileEvents['ReadBufferFromFileDescriptorReadBytes'] > 8e6
++        query_duration_ms >= 6e3,
++        ProfileEvents['ReadBufferFromFileDescriptorReadBytes'] > 8e6,
++        ProfileEvents['QueryBackupThrottlerBytes'] > 8e6
+     FROM system.query_log
+     WHERE event_date >= yesterday() AND event_time >= now() - 600 AND current_database = '$CLICKHOUSE_DATABASE' AND query_id = '$query_id' AND type != 'QueryStart'
+ "
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #140569** (2026-12-12): Backport #140066 to 26.8: distroless: bump base pin to fix glibc CVE-2026-136270 (@robot-ch-test-poll2)
-- **PR #140549** (2026-12-12): Backport #139264 to 26.11: Do not print hidden named collection values in AI function errors (@robot-ch-test-poll)
-- **PR #140545** (2026-12-12): Backport #139264 to 26.8: Do not print hidden named collection values in AI function errors (@robot-ch-test-poll)
-- **PR #140524** (2026-12-12): Cherry pick #131080 to 26.11: Authorize nested Buffer flushes as the originating user (@robot-clickhouse-ci-1)
-- **PR #140523** (2026-12-12): Cherry pick #131080 to 26.10: Authorize nested Buffer flushes as the originating user (@robot-clickhouse-ci-1)
-- **PR #140522** (2026-12-12): Cherry pick #131080 to 26.9: Authorize nested Buffer flushes as the originating user (@robot-clickhouse-ci-1)
+- **PR #141193** (2026-12-14): Backport #139739 to 26.11: Reserve the UUID of a temporary table before building its storage (@robot-ch-test-poll4)
+- **PR #141192** (2026-12-14): Backport #139739 to 26.10: Reserve the UUID of a temporary table before building its storage (@robot-ch-test-poll4)
+- **PR #141190** (2026-12-14): Backport #139739 to 26.8: Reserve the UUID of a temporary table before building its storage (@robot-ch-test-poll4)
+- **PR #141166** (2026-12-14): Backport #127255 to 26.9: Fix(Aggregate): Reject oversized groupArrayInsertAt states (@robot-clickhouse)
+- **PR #141165** (2026-12-14): Backport #127255 to 26.8: Fix(Aggregate): Reject oversized groupArrayInsertAt states (@robot-clickhouse)
+- **PR #141155** (2026-12-14): Backport #140866 to 26.11: Refuse a user name with a colon in HTTP Basic external authentication (@robot-clickhouse-ci-2)
 
 ---
 
@@ -1870,31 +1848,69 @@ Replace the `ai_function_allow_insecure_endpoint` setting with a named collectio
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. flaky test_keeper_restore_from_snapshot: wait for Keeper readiness in the fixtur
+## X. Empirical Invariant Guard in 04633_async_insert_select_accounting.sh
 
 **RULE**:
-When implementing operations in `tests/integration/test_keeper_restore_from_snapshot/test.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/queries/0_stateless/04633_async_insert_select_accounting.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ed59d498`: flaky test_keeper_restore_from_snapshot: wait for Keeper readiness in the fixtures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c324fc05`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration/test_keeper_restore_from_snapshot/test.py`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/queries/0_stateless/04633_async_insert_select_accounting.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        keeper_utils.wait_nodes(cluster, [node1, node2, node3])
+# A slow start can let the limit cut the query short before its block is queued, leaving no wait to
+# check. Retry such a run; any other unqueued run is asserted below.
+BREAK_PREFIX="test_04633_break_$RANDOM"
+for attempt in 1 2 3 4 5; do
+    BREAK_ID="${BREAK_PREFIX}_${attempt}"
+    ${CLICKHOUSE_CLIENT} --query_id="$BREAK_ID" -q "
+        INSERT INTO test_04633_break SELECT number FROM numbers(3)
+        SETTINGS async_insert = 1, wait_for_async_insert = 1,
+                 async_insert_use_adaptive_busy_timeout = 0,
+                 async_insert_busy_timeout_min_ms = 2000, async_insert_busy_timeout_max_ms = 2000,
+                 max_execution_time = 1, timeout_overflow_mode = 'break',
+                 $PINNED_SETTINGS_SQL
+    "
+    wait_for_log_rows query_log 1 "
+        SELECT count()
+        FROM system.query_log
+        WHERE event_date >= yesterday() AND event_time >= now() - 600
+          AND current_database = currentDatabase() AND type = 'QueryFinish'
+          AND query_id = '$BREAK_ID'
+    "
+    BREAK_STARTED_LATE=$(${CLICKHOUSE_CLIENT} -q "
+        SELECT ProfileEvents['AsyncInsertQuery'] = 0 AND ProfileEvents['OverflowBreak'] > 0
+        FROM system.query_log
+        W
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+BREAK_ID="test_04633_break_$RANDOM"
+${CLICKHOUSE_CLIENT} --query_id="$BREAK_ID" -q "
+    INSERT INTO test_04633_break SELECT number FROM numbers(3)
+    SETTINGS async_insert = 1, wait_for_async_insert = 1,
+             async_insert_use_adaptive_busy_timeout = 0,
+             async_insert_busy_timeout_min_ms = 2000, async_insert_busy_timeout_max_ms = 2000,
+             max_execution_time = 1, timeout_overflow_mode = 'break',
+             $PINNED_SETTINGS_SQL
+"
+wait_for_log_rows query_log 1 "
+    SELECT count()
+    FROM system.query_log
+    WHERE event_date >= yesterday() AND event_time >= now() - 600
+      AND current_database = currentDatabase() AND type = 'QueryFinish'
+      AND query_id = '$BREAK_ID'
+"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ed59d498` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c324fc05` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

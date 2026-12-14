@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T05:02:31.091Z",
+  "last_updated": "2026-12-14T05:15:40.407Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1760,14 +1760,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-jialinyyzz-humanizer",
-      "content_hash": "284c8bfa4a0392835532ee6c28e78c1ee7b6338c60b4a0ae40d0b03fa1405000",
-      "verified_at": "2026-12-12T09:42:33.664Z",
+      "content_hash": "1749f5f501a961beb58ce0741c9597be2978f82869cde479bf47e3eb91945782",
+      "verified_at": "2026-12-14T05:15:24.676Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T09:42:33.664Z"
+      "last_updated": "2026-12-14T05:15:24.676Z"
     },
     "autotrust/JEV-27B-VL": {
       "repository": "autotrust/JEV-27B-VL",
@@ -9231,14 +9231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clickhouse-clickhouse",
-      "content_hash": "698bed4917a02be2d343ad254ae5484804a9d8a9a9ed2d39343ccd989d41ed9f",
-      "verified_at": "2026-12-12T09:42:49.639Z",
+      "content_hash": "b5f91b4804f70864606bc6cc12ddb786c5fee9f94f38d158026ed5f3c2a6f8e7",
+      "verified_at": "2026-12-14T05:15:40.406Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T09:42:49.639Z"
+      "last_updated": "2026-12-14T05:15:40.406Z"
     },
     "dockview/dockview": {
       "repository": "dockview/dockview",

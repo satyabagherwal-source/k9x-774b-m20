@@ -85,8 +85,8 @@
     "sourceUrl": "https://huggingface.co/jialinyyzz/humanizer",
     "sourceVersion": "hf-jialinyyzz-humanizer",
     "license": "Open-Source",
-    "contentHash": "284c8bfa4a0392835532ee6c28e78c1ee7b6338c60b4a0ae40d0b03fa1405000",
-    "lastHarvestedAt": "2026-12-12T09:42:33.656Z",
+    "contentHash": "1749f5f501a961beb58ce0741c9597be2978f82869cde479bf47e3eb91945782",
+    "lastHarvestedAt": "2026-12-14T05:15:24.663Z",
     "learningId": "learn-huggingface-jialinyyzz-humanizer"
   },
   "hf-autotrust-jev-27b-vl": {
@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "678b82ca",
+    "sourceVersion": "5719ab85",
     "license": "Apache-2.0",
-    "contentHash": "698bed4917a02be2d343ad254ae5484804a9d8a9a9ed2d39343ccd989d41ed9f",
-    "lastHarvestedAt": "2026-12-12T09:42:49.631Z",
+    "contentHash": "b5f91b4804f70864606bc6cc12ddb786c5fee9f94f38d158026ed5f3c2a6f8e7",
+    "lastHarvestedAt": "2026-12-14T05:15:40.394Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {

@@ -18800,3 +18800,5 @@
 | `CYCLE-20261214-36DD` | `2026-12-14T05:02:20.161Z` | `mudler/locate-anything.cpp-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mudler-locate-anything.cpp-gguf-learnings.md` | Yes (`fe434699...`) |
 | `CYCLE-20261214-3C66` | `2026-12-14T05:02:27.678Z` | `mikepenz/AboutLibraries` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13920` | Yes (`b8a3a15c...`) |
 | `CYCLE-20261214-3ESK` | `2026-12-14T05:02:31.076Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13921` | Yes (`418704e0...`) |
+| `CYCLE-20261214-JZOX` | `2026-12-14T05:15:24.657Z` | `jialinyyzz/humanizer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md` | Yes (`1749f5f5...`) |
+| `CYCLE-20261214-KBTX` | `2026-12-14T05:15:40.389Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13922` | Yes (`b5f91b48...`) |

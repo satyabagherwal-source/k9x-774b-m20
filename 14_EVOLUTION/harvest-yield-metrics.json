@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T05:02:31.088Z",
-  "total_cycles_completed": 17721,
-  "total_learnings_persisted": 17721,
-  "total_rules_promoted": 15069,
+  "last_updated": "2026-12-14T05:15:40.402Z",
+  "total_cycles_completed": 17723,
+  "total_learnings_persisted": 17723,
+  "total_rules_promoted": 15070,
   "history": [
-    {
-      "timestamp": "2026-12-13T06:35:49.246Z",
-      "repository": "StarRocks/starrocks",
-      "learningId": "learn-github-starrocks-starrocks",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T06:46:40.640Z",
-      "repository": "convaiinnovations/laya",
-      "learningId": "learn-huggingface-convaiinnovations-laya",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T06:46:47.632Z",
       "repository": "react/react-native",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-14T05:02:31.088Z",
       "repository": "envoyproxy/envoy",
       "learningId": "learn-github-envoyproxy-envoy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T05:15:24.672Z",
+      "repository": "jialinyyzz/humanizer",
+      "learningId": "learn-huggingface-jialinyyzz-humanizer",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T05:15:40.402Z",
+      "repository": "ClickHouse/ClickHouse",
+      "learningId": "learn-github-clickhouse-clickhouse",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
