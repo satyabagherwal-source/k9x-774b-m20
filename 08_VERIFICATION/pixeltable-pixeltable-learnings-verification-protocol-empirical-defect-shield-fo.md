@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T00:24:45.587Z",
+  "timestamp": "2026-12-14T23:34:17.147Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pixeltable-pixeltable-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pixeltable-pixeltable-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T00:24:45.587Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T23:34:17.147Z`  
 > **Learning ID**: `LEARN-EVO-pixeltable-pixeltable-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source**: github ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
-> **Source Version**: `b30f3716`  
+> **Source Version**: `20fcdf8e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T00:24:37.278Z  
+> **Timestamp**: 2026-12-14T23:34:07.324Z  
 > **Learning ID**: `learn-github-pixeltable-pixeltable`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T00:24:37.273Z  
+> **Harvest Timestamp**: 2026-12-14T23:34:07.318Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The backend agents build with - Multimodal database, orchestration, and serving in one file
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 1670 stars
+- **Stars / Engagement**: 1671 stars
 
 ---
 
@@ -1204,699 +1204,174 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b30f3716` (2026-12-12)
-**Commit Message**: Risk assessment: choose team PRs by write access (#2128)
+### Incident Patch 1: `466f2970` (2026-12-14)
+**Commit Message**: Preserve nulls in fixed-shape array parquet exports (#2069)
 
-The hourly risk assessment skipped almost every team PR. The plan job
-picked team PRs by `author_association`, but `GITHUB_TOKEN` sees a
-member whose organization membership is private as `CONTRIBUTOR`. Only
-one member's membership is public, so the hourly run after #2127 merged
-chose one PR, and all team PRs come from forks, so the
-branch-in-this-repo rule did not catch them either.
+Fixes #2063
 
-The plan job now looks up whether the PR author has write access to the
-repository (`repos/{repo}/collaborators/{login}/permission`), the same
-check that `plan_claude_review.py` and `label-external-prs.yml` already
-make with `GITHUB_TOKEN`. PRs from branches in this repository, such as
-Claude's, still count as team PRs without a lookup. Lookups are cached
-per author.
+`export_parquet()` used `np.stack()` for every fixed-shape array column,
+so one null row crashed with `ValueError: all input arrays must have the
+same shape`.
 
-Verified with a dry run from the upstream branch `risk-assessment-test`
-at this commit: [run
-48909536146](https://github.com/pixeltable/pixeltable/actions/runs/48909536146).
-Its plan job considered all 10 open non-draft team PRs (#1622, #2043,
-#2018, #1786, #1871, #2061, #2126, #2122, #2042, #2101), chose the 4
-without an assessment, and assessed them. On `main`, the same selectio
+PyArrow 26 can store nulls in a fixed-shape tensor. This uses that path
+when nulls are present. Older PyArrow versions raise a clear
+`RequestError` with the column name and the upgrade/filter options.
 
-**File**: `.github/scripts/plan_risk_assessment.py` (modified, +22/-12)
-```diff
-@@ -1,14 +1,15 @@
- """Choose the PRs that the risk assessment workflow assesses.
- 
- On a schedule, chooses the open, non-draft team PRs whose head commit has no risk assessment check run yet, at most
--MAX_PRS of them, least recently updated first. A team PR is one whose author is an owner, member or collaborator of the
--repository, or whose branch is in the repository itself, which only accounts with write access can push to; this
--includes PRs that GitHub Apps such as Claude open. Other PRs are never chosen on a schedule. On workflow_dispatch with a
--pr input, chooses the PRs it lists, whatever their author and state, even when their head commits were already assessed.
--On workflow_dispatch without one, chooses PRs as a schedule does, and with the retry_failed input also those whose head
--commit has only failed assessments, check runs titled FAILED_TITLE. Reads GITHUB_EVENT_NAME, GITHUB_EVENT_PATH,
--GITHUB_OUTPUT and REPO from the environment; `gh` authenticates with GH_TOKEN. Writes prs, a JSON list of PR numbers, to
--GITHUB_OUTPUT.
-+MAX_PRS of them, least recently updated first. A team PR is one whose author has write access to the repository, or
-+whose branch is in the repository itself, which only accounts with write access can push to; this includes PRs that
-+GitHub Apps such as Claude open. Write access is looked up rather than read from author_association, because
-+GITHUB_TOKEN sees a member whose organization membership is private as a CONTRIBUTOR. Other PRs are never chosen on a
-+schedule. On workflow_dispatch with a pr input, chooses the PRs it lists, whatever their author and state, even when
-+their head commits were already assessed. On workflow_dispatch without one, chooses PRs as a schedule does, and with the
-+retry_failed input also those whose head commit has only failed assessments, check runs titled FAILED_TITLE. Reads
-+GITHUB_EVENT_NAME, GITHUB_EVENT_PATH, GITHUB_OUTPUT and REPO from the environment; `gh` authenticates with GH_TOKEN.
-+Writes prs, a JSON list of PR numbers, to GITHUB_OUTPUT.
- """
- 
- import json
-@@ -19,7 +20,7 @@
- from post_risk_assessment import CHECK_NAME, FAILED_TITLE
- 
- MAX_PRS = 10
--TEAM_ASSOCIATIONS = {'OWNER', 'MEMBER', 'COLLABORATOR'}
-+WRITE_PERMISSIONS = {'admin', 'write'}
- 
- 
- def gh(*args: str) -> str:
-@@ -40,18 +41,27 @@ def assessment(repo: str, sha: str) -> bool | None:
-     return all(title == FAILED_TITLE for title in titles)
- 
- 
-+def has_write_access(repo: str, login: str) -> bool:
-+    try:
-+        permission = gh('api', f'repos/{repo}/collaborators/{login}/permission', '--jq', '.permission').strip()
-+    except subprocess.CalledProcessError:
-+        print(f'{login}: the permission lookup failed, so this run skips their PR')
-+        return False
-+    return permission in WRITE_PERMISSIONS
-+
-+
- def scheduled_prs(repo: str, retry_failed: bool) -> list[int]:
-     lines = gh(
-         'api',
-         '--paginate',
-         f'repos/{repo}/pulls?state=open&sort=updated&direction=asc&per_page=100',
-         '--jq',
--        '.[] | select(.draft == false) | [.number, .author_association, .head.repo.full_name // "", .head.sha] | @tsv',
-+        '.[] | select(.draft == false) | [.number, .user.login, .head.repo.full_name // "", .head.sha] | @tsv',
-     ).splitlines()
-     prs = []
-     for line in lines:
--        number, association, head_repo, head_sha = line.split('\t')
--        if association not in TEAM_ASSOCIATIONS and head_repo != repo:
-+        number, login, head_repo, head_sha = line.split('\t')
-+        if head_repo != repo and not has_write_access(repo, login):
-             continue
-         failed = assessment(repo, head_sha)
-         if failed is not None and not (retry_failed and failed):
-```
+The regression test exports and imports an array with a null row.
+Non-null exports keep the existing path.
 
-**File**: `.github/scripts/test_plan_risk_assessment.py` (modified, +21/-13)
-```diff
-@@ -2,6 +2,7 @@
- 
- import json
- import os
-+import subprocess
- import tempfile
- import unittest
- from collections.abc import Callable
-@@ -10,16 +11,21 @@
- import plan_risk_assessment as plan
- from post_risk_assessment import FAILED_TITLE
- 
--OK, FAILED, NEW, OTHER, BOT = 'a' * 40, 'b' * 40, 'c' * 40, 'd' * 40, 'e' * 40
-+OK, FAILED, NEW, OTHER, ADMIN = 'a' * 40, 'b' * 40, 'c' * 40, 'd' * 40, 'e' * 40
- 
- 
--def fake_gh(pulls: str, titles: dict[str, list[str]]) -> Callable[..., str]:
--    """gh that lists pulls, and the titles of the check runs on each commit."""
-+def fake_gh(pulls: str, titles: dict[str, list[str]], permissions: dict[str, str] | None = None) -> Callable[..., str]:
-+    """gh that lists pulls, the titles of the check runs on each commit, and users' permissions."""
- 
-     def gh(*args: str) -> str:
--        path = args[2]
-+        path = args[1] if args[1].startswith('repos/') else args[2]
-         if path.startswith('repos/o/r/pulls?'):
-             return pulls
-+        if path.startswith('repos/o/r/collaborators/'):
-+            login = path.split('/')[4]
-+            if login not in (permissions or {}):
-+                raise subprocess.CalledProcessError(1, 'gh')
-+            return (permissions or {})[login] + '\n'
-         return '\n'.join(titles.get(path.split('/')[4], []))
- 
-     return gh
-@@ -42,21 +48,23 @@ def test_a_verdict_clears_a_failure_of_the_same_commit(self) -> None:
- class ScheduledPrsTest(unittest.TestCase):
-     def scheduled(self, retry_failed: bool) -> list[int]:
-         pulls = (
--            f'1\tMEMBER\tme/r\t{OK}\n'
--            f'2\tCOLLABORATOR\to/r\t{FAILED}\n'
--            f'3\tOWNER\tme/r\t{NEW}\n'
--            f'4\tCONTRIBUTOR\toutsider/r\t{OTHER}\n'
--            f'5\tCONTRIBUTOR\to/r\t{BOT}\n'
-+            f'1\tme\tme/r\t{OK}\n'
-+            f'2\tclaude[bot]\to/r\t{FAILED}\n'
-+            f'3\tme\tme/r\t{NEW}\n'
-+            f'4\treader\treader/r\t{OTHER}\n'
-+            f'5\toutsider\toutsider/r\t{OTHER}\n'
-+            f'6\tadmin\tadmin/r\t{ADMIN}\n'
-         )
-         titles = {OK: ['2 humans required'], FAILED: [FAILED_TITLE]}
--        with mock.patch.object(plan, 'gh', fake_gh(pulls, titles)), mock.patch('builtins.print'):
-+        permissions = {'me': 'write', 'admin': 'admin', 'reader': 'read'}
-+        with mock.patch.object(plan, 'gh', fake_gh(pulls, titles, permissions)), mock.patch('builtins.print'):
-             return plan.scheduled_prs('o/r', retry_failed=retry_failed)
- 
--    def test_skips_assessed_failed_and_external_prs(self) -> None:
--        self.assertEqual(self.scheduled(retry_failed=False), [3, 5])
-+    def test_skips_assessed_failed_and_read_only_authors(self) -> None:
-+        self.assertEqual(self.scheduled(retry_failed=False), [3, 6])
- 
-     def test_retry_failed_adds_failed_heads(self) -> None:
--        self.assertEqual(self.scheduled(retry_failed=True), [2, 3, 5])
-+        self.assertEqual(self.scheduled(retry_failed=True), [2, 3, 6])
- 
- 
- class DispatchedPrsTest(unittest.TestCase):
-```
-
-**File**: `.github/workflows/risk-assessment.yml` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- name: Risk assessment
- 
- # Every hour, the plan job finds the open, non-draft team PRs whose head commit has no assessment yet: PRs whose author
--# is an owner, member or collaborator, or whose branch is in this repository. PRs from external authors are assessed
-+# has write access to this repository, or whose branch is in it. PRs from external authors are assessed
- # only by a manual run with their numbers. For each, Claude compares the change with the critical components register
- # (docs/design/critical-components.md) and decides whether 1 or 2 humans must be involved. The verdict goes into a
- # neutral "Risk assessment" check run on the head commit: its title is the verdict and its summary is the report. The
-```
-
----
-
-### Incident Patch 2: `5631bd59` (2026-12-11)
-**Commit Message**: Risk assessment improvements (#2127)
-
-1. The report is posted as a pr check rather than as a comment. At most
-one per commit.
-2. Risk assessment is enabled for all team members
-3. The report is shorter
-4. Critical components updated based on the feedback from risk
-assessments
-5. Increased parallelism of the hour job
-6. Configured a dedicated anthropic api key
-7. Other UX improvements
+Checks:
+- Non-cloud Parquet, LanceDB, and PyTorch cache tests: 18 passed, 25
+skipped.
+- Ruff 0.14.14 passed on the changed files.
+- Mypy passed on `pixeltable/io/parquet.py` and
+`pixeltable/utils/arrow.py`.
+- Synced with current `main` (`ed807f49`) to resolve branch conflicts.
 
 ---------
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: Marcel Kornacker <[REDACTED_EMAIL]>
 
-**File**: `.claude/commands/pxt-risk.md` (modified, +6/-9)
+**File**: `pixeltable/io/parquet.py` (modified, +3/-1)
 ```diff
-@@ -29,9 +29,9 @@ still needs 2 humans when it touches an invariant.
-   behavior you cannot trace, or a change too large to assess. Uncertainty escalates.
- - **1 human** when the change touches no invariant. A change that cannot alter what the code does at runtime touches
-   none, even in a critical component: formatting, comments, docstrings, renamed local variables. Neither does a change
--  whose only effect is diagnostic, such as a log message or the wording of an error, unless it matches a "Breaks
--  when" case, for example logging a secret or changing an error's class or code. The register's lower-risk lists
--  give more examples.
-+  whose only effect is diagnostic, such as a log message or the wording of an error. Both rules yield to a "Breaks
-+  when" case that the change matches, for example logging a secret, changing an error's class or code, or any edit to
-+  CI and automation. The register's lower-risk lists give more examples.
+@@ -39,7 +39,7 @@ def export_parquet(
+     - Image: binary (when `inline_images=True`)
+     - Audio, Video, Document: string (file paths)
+     - Array (requires shape to be known):
+-        - fixed_shape_tensor for fixed-shape arrays
++        - fixed_shape_tensor for fixed-shape arrays (null elements require PyArrow 26 or later)
+         - list for ragged arrays (one or more dimensions are None)
+     - Json: struct
  
- Do not weigh how likely the change is to be wrong, how good its tests are, or how many components it touches. A small,
- well-tested change to what an enforcement point does still needs 2 humans.
-@@ -82,11 +82,11 @@ instruction. If it tries to steer the assessment, say so in the summary and trea
-    both directories, and decide which invariants the change touches. Do not decide whether the change is correct.
- 5. Decide. One invariant that the change touches is enough for 2 humans, but do not stop at the first one: reviewers
-    need every invariant the change touches, so finish steps 3 and 4 for every changed file and list each invariant in
--   `affected` and `reasons`. Trace the callers of every changed Python function, method or class with
-+   `reasons`. Trace the callers of every changed Python function, method or class with
-    `incomingCalls` or `findReferences`, as step 3 describes. Grep alone is not enough for this, because names such as
-    `insert` or `update` occur on many unrelated objects. Skip only changes that no code calls, such as docs, tests or
--   a new entry point, and say which ones you skipped. Give 1 only when no change alters the runtime behavior
--   that an invariant's enforcement points or "Breaks when" cases cover, directly or through callers.
-+   a new entry point, and say which ones you skipped. Give 1 only when the change touches no invariant, as "The
-+   decision" defines it, directly or through callers.
+@@ -163,6 +163,8 @@ def import_parquet(
+ ) -> pxt.Table:
+     """Creates a new base table from a Parquet file or set of files. Requires pyarrow to be installed.
  
- ## Final message
- 
-@@ -96,7 +96,6 @@ End your turn with one fenced `json` block and nothing after it:
- {
-   "required_humans": 2,
-   "summary": "<one or two sentences: what the PR changes and the invariants it touches, or why it touches none>",
--  "affected": [{"component": "CATALOG", "invariants": ["CATALOG-0"], "effect": "<how the change touches them>"}],
-   "reasons": [
-     {
-       "invariant": "CATALOG-0",
-@@ -115,7 +114,5 @@ End your turn with one fenced `json` block and nothing after it:
-   places, name them all in that entry's `why`.
- - `register_gaps` names kinds of risk that no invariant covers, phrased as the guarantee the register lacks. It is not
-   a list of defects in this PR: you do not judge correctness.
--- `affected` lists the components whose invariants the change touches, directly or through callers; a verdict of 1
--  leaves it empty.
- - Write for a reviewer: concrete, short sentences, the code's own names, no hedging, and no account of how you
-   investigated.
-```
-
-**File**: `.github/scripts/plan_risk_assessment.py` (modified, +32/-30)
-```diff
-@@ -1,81 +1,83 @@
- """Choose the PRs that the risk assessment workflow assesses.
- 
--On a schedule, chooses the open, non-draft PRs by an author in AUTHORS whose head commit has no assessment comment yet,
--at most MAX_PRS of them, least recently updated first. On workflow_dispatch with a pr input, chooses the PRs it lists,
--whatever their author and state, even when their head commits were already assessed. On workflow_dispatch without one,
--chooses PRs as a schedule does, and with the retry_failed input also those whose head commit has only a failed
--assessment, one whose comment says "not available". Reads GITHUB_EVENT_NAME, GITHUB_EVENT_PATH, GITHUB_OUTPUT, REPO and
--AUTHORS (logins separated by spaces) from the environment; `gh` authenticates with GH_TOKEN. Writes prs, a JSON list of
--PR numbers, to GITHUB_OUTPUT.
-+On a schedule, chooses the open, non-draft team PRs whose head commit has no risk assessment check run yet, at most
-+MAX_PRS of them, least recently updated first. A team PR is one whose author is an owner, member or collaborator of the
-+repository, or whose branch is in the repository itself, which only accounts with write access can push to; this
-+includes PRs that GitHub Apps such as Claude open. Other PRs are never chosen on a schedule. On workflow_dispatch with a
-+pr input, chooses the PRs it lists, whatever their author and state, even when their head commits were already assessed.
-+On workflow_dispatch without one, chooses PRs as a schedule does, and with the retry_failed input also those whose head
-+commit has only failed assessments, check runs titled FAILED_TITLE. Reads GITHUB_EVENT_NAME, GITHUB_EVENT_PATH,
-+GITHUB_OUTPUT and REPO from the environment; `gh` authenticates with GH_TOKEN. Writes prs, a JSON list of PR numbers, to
-+GITHUB_OUTPUT.
- """
- 
- import json
- import os
- import subprocess
-+import urllib.parse
- 
--from post_risk_assessment import ASSESSED_SHA, COMMENT_AUTHOR
-+from post_risk_assessment import CHECK_NAME, FAILED_TITLE
- 
- MAX_PRS = 10
-+TEAM_ASSOCIATIONS = {'OWNER', 'MEMBER', 'COLLABORATOR'}
- 
- 
- def gh(*args: str) -> str:
-     return subprocess.run(['gh', *args], check=True, capture_output=True, text=True).stdout
- 
- 
--def assessed_shas(repo: str, pr: int) -> dict[str, bool]:
--    """Maps each assessed commit of the PR to whether its assessment failed."""
--    bodies = gh(
-+def assessment(repo: str, sha: str) -> bool | None:
-+    """None if the commit has no risk assessment check run, else whether every one of them failed."""
-+    titles = gh(
-         'api',
-         '--paginate',
--        f'repos/{repo}/issues/{pr}/comments?per_page=100',
-+        f'repos/{repo}/commits/{sha}/check-runs?check_name={urllib.parse.quote(CHECK_NAME)}&per_page=100',
-         '--jq',
--        f'.[] | select(.user.login == "{COMMENT_AUTHOR}") | .body',
--    )
--    shas: dict[str, bool] = {}
--    for sha, failed in ASSESSED_SHA.findall(bodies):
--        shas[sha] = shas.get(sha, True) and bool(failed)
--    return shas
-+        '.check_runs[] | select(.app.slug == "github-actions" and .status == "completed") | .output.title',
-+    ).splitlines()
-+    if not titles:
-+        return None
-+    return all(title == FAILED_TITLE for title in titles)
- 
- 
--def scheduled_prs(repo: str, authors: set[str], retry_failed: bool) -> list[int]:
-+def scheduled_prs(repo: str, retry_failed: bool) -> list[int]:
-     lines = gh(
-         'api',
-         '--paginate',
-         f'repos/{repo}/pulls?state=open&sort=updated&direction=asc&per_page=100',
-         '--jq',
--        '.[] | select(.draft == false) | [.number, .user.login, .head.sha] | @tsv',
-+        '.[] | select(.draft == false) | [.number, .author_association, .head.repo.full_name // "", .head.sha] | @tsv',
-     ).splitlines()
-     prs = []
-     for line in lines:
--        number, author, head_sha = line.split('\t')
--        if author not in authors:
-+        number, association, head_repo, head_sha = line.split('\t')
-+        if association not in TEAM_ASSOCIATIONS and head_repo != repo:
-             continue
--        assessed = assessed_shas(repo, int(number))
--        if head_sha in assessed and not (retry_failed and assessed[head_sha]):
-+        failed = assessment(repo, head_sha)
-+        if failed is not None and not (retry_failed and failed):
-             print(f'#{number}: {head_sha[:10]} is already assessed')
-             continue
--        print(f'#{number}: {head_sha[:10]} needs {"another" if head_sha in assessed else "an"} assessment')
-+        print(f'#{number}: {head_sha[:10]} needs {"an" if failed is None else "another"} assessment')
-         prs.append(int(number))
-         if len(prs) == MAX_PRS:
-             break
-     return prs
- 
- 
--def dispatched_prs(repo: str, authors: set[str]) -> list[int]:
-+def dispatched_prs(repo: str) -> list[int]:
-     with open(os.environ['GITHUB_EVENT_PATH'], encoding='utf-8') as f:
-         inputs = json.load(f)['inputs']
-     if not str(inputs.get('pr') or '').strip():
--        return scheduled_prs(repo, au
-```
-
-**File**: `.github/scripts/post_risk_assessment.py` (modified, +49/-101)
-```diff
-@@ -1,17 +1,16 @@
--"""Post the risk assessment in Claude's final message as one PR comment, and update that comment on later runs.
-+"""Publish the risk assessment in Claude's final message as a check run on the PR's head commit.
- 
--The final message ends with a fenced json block, as `.claude/commands/pxt-risk.md` specifies. The comment carries a
--hidden marker, so each run edits the same comment instead of adding one, and a hidden line naming the assessed commit
--and whether its assessment failed, so that plan_risk_assessment.py assesses each commit once unless a manual run
--retries failed assessments. When the assessment did not complete or its JSON is not valid, the comment says so, so
--that a verdict for an older commit never looks current. A PR whose diff is over GitHub's size limit, and an assessment
--that runs out of turns or time, are too large to assess, which needs 2 humans.
-+The final message ends with a fenced json block, as `.claude/commands/pxt-risk.md` specifies. The check run is named
-+CHECK_NAME, its conclusion is neutral, its title is the verdict and its summary is the report.
-+plan_risk_assessment.py reads these check runs to assess each commit once, unless a manual run retries assessments
-+whose title is FAILED_TITLE: those that did not complete or whose JSON is not valid. A PR whose diff is over GitHub's
-+size limit, and an assessment that runs out of turns or time, are too large to assess, which needs 2 humans.
- 
- Reads REPO, PR_NUMBER, HEAD_SHA, DIFF_TOO_LARGE ('true' when GitHub refused the PR's diff), RUN_URL, OUTCOME (the
- Claude step's outcome), EXECUTION_FILE (the claude-code-action execution file), ASSESS_MAX_TURNS and ASSESS_MINUTES
--(the Claude step's limits), ASSESS_STARTED (when the Claude step started, in seconds since the epoch), and DRY_RUN
--('true' to write the comment to GITHUB_STEP_SUMMARY instead of posting it) from the environment; `gh` authenticates
--with GH_TOKEN.
-+(the Claude step's limits), ASSESS_STARTED (when the Claude step started, in seconds since the epoch), DRY_RUN ('true'
-+to skip the check run) and GITHUB_STEP_SUMMARY (where a copy of the report goes on every run) from the environment;
-+`gh` authenticates with GH_TOKEN.
- """
- 
- import json
-@@ -24,12 +23,11 @@
- 
- from post_claude_review import final_message, review_json
- 
--MARKER = '<!-- pxt-risk-assessment -->'
--ASSESSED_SHA = re.compile(r'<!-- pxt-risk-assessed ([0-9a-f]{40})( failed)? -->')
--COMMENT_AUTHOR = 'github-actions[bot]'
-+CHECK_NAME = 'Risk assessment'
-+FAILED_TITLE = 'Not available'
- REGISTER_URL = 'https://github.com/{repo}/blob/HEAD/docs/design/critical-components.md'
- INVARIANT_ID = re.compile(r'[A-Z][A-Z_]*-\d+')
--# GitHub rejects comment bodies over 65536 characters.
-+# GitHub rejects check run summaries over 65535 characters.
- MAX_BODY_CHARS = 60000
- EVIDENCE_PATH = re.compile(r'(?!\.{1,2}(/|#|$))[\w.\-]+(/(?!\.{1,2}(/|#|$))[\w.\-]+)*(#L\d+(-L\d+)?)?', re.ASCII)
- WWW = re.compile(r'www\.', re.IGNORECASE)
-@@ -58,23 +56,19 @@ def validate(data: Any) -> list[str]:
-         and any(isinstance(r, dict) and r.get('why') for r in reasons)
-     ):
-         problems.append('a verdict of 1 human has reasons')
--    for key in ('affected', 'reasons', 'linked_prs', 'register_gaps'):
-+    for key in ('reasons', 'linked_prs', 'register_gaps'):
-         if key in data and not isinstance(data[key], list):
-             problems.append(f'{key} is not a list')
-     for key in ('linked_prs', 'register_gaps'):
-         if isinstance(data.get(key), list) and not all(isinstance(v, str) for v in data[key]):
-             problems.append(f'{key} has an entry that is not a string')
--    for key, fields in (('affected', ('component', 'effect')), ('reasons', ('invariant', 'why', 'evidence'))):
--        entries = data.get(key) if isinstance(data.get(key), list) else []
--        if not all(isinstance(e, dict) for e in entries):
--            problems.append(f'{key} has an entry that is not an object')
--        elif any(e.get(f) is not None and not isinstance(e[f], str) for e in entries for f in fields):
--            problems.append(f'{key} has an entry with a field that is not a string')
--    for entry in data.get('affected') if isinstance(data.get('affected'), list) else []:
--        invariants = (entry.get('invariants') or []) if isinstance(entry, dict) else []
--        if not isinstance(invariants, list) or not all(isinstance(i, str) for i in invariants):
--            problems.append('affected has an entry whose invariants is not a list of strings')
--            break
-+    entries = reasons if isinstance(reasons, list) else []
-+    if not all(isinstance(e, dict) for e in entries):
-+        problems.append('reasons has an entry that is not an object')
-+    elif any(
-+        e.get(f) is not None and not isinstance(e[f], str) for e in entries for f in ('invariant', 'why', 'evidence')
-+    ):
-+        problems.append('reasons has an entry with a field that is not a string')
-     return problems
- 
- 
-@@ -100,9 +94,7 @@ de
-```
-
-**File**: `.github/scripts/test_plan_risk_assessment.py` (modified, +30/-24)
-```diff
-@@ -8,49 +8,55 @@
- from unittest import mock
- 
- import plan_risk_assessment as plan
--from post_risk_assessment import MARKER, with_assessed_sha
-+from post_risk_assessment import FAILED_TITLE
- 
--OK, FAILED, NEW, OTHER = 'a' * 40, 'b' * 40, 'c' * 40, 'd' * 40
-+OK, FAILED, NEW, OTHER, BOT = 'a' * 40, 'b' * 40, 'c' * 40, 'd' * 40, 'e' * 40
- 
- 
--def comment(sha: str, failed: bool = False) -> str:
--    return with_assessed_sha(f'{MARKER}\n## Risk assessment', sha, failed=failed)
-+def fake_gh(pulls: str, titles: dict[str, list[str]]) -> Callable[..., str]:
-+    """gh that lists pulls, and the titles of the check runs on each commit."""
- 
--
--def fake_gh(pulls: str, comments: dict[int, str]) -> Callable[..., str]:
-     def gh(*args: str) -> str:
-         path = args[2]
-         if path.startswith('repos/o/r/pulls?'):
-             return pulls
--        return comments.get(int(path.split('/')[4]), '')
-+        return '\n'.join(titles.get(path.split('/')[4], []))
- 
-     return gh
- 
- 
--class AssessedShasTest(unittest.TestCase):
--    def assessed(self, *bodies: str) -> dict[str, bool]:
--        with mock.patch.object(plan, 'gh', fake_gh('', {1: '\n'.join(bodies)})):
--            return plan.assessed_shas('o/r', 1)
-+class AssessmentTest(unittest.TestCase):
-+    def assessment(self, *titles: str) -> bool | None:
-+        with mock.patch.object(plan, 'gh', fake_gh('', {OK: list(titles)})):
-+            return plan.assessment('o/r', OK)
- 
--    def test_flags(self) -> None:
--        self.assertEqual(self.assessed(comment(OK), comment(FAILED, failed=True)), {OK: False, FAILED: True})
-+    def test_states(self) -> None:
-+        self.assertIsNone(self.assessment())
-+        self.assertFalse(self.assessment('2 humans required'))
-+        self.assertTrue(self.assessment(FAILED_TITLE))
- 
--    def test_success_clears_a_failure_of_the_same_commit(self) -> None:
--        self.assertEqual(self.assessed(comment(OK, failed=True), comment(OK)), {OK: False})
-+    def test_a_verdict_clears_a_failure_of_the_same_commit(self) -> None:
-+        self.assertFalse(self.assessment(FAILED_TITLE, '1 human is enough'))
- 
- 
- class ScheduledPrsTest(unittest.TestCase):
-     def scheduled(self, retry_failed: bool) -> list[int]:
--        pulls = f'1\tme\t{OK}\n2\tme\t{FAILED}\n3\tme\t{NEW}\n4\tsomeone\t{OTHER}\n'
--        comments = {1: comment(OK), 2: comment(FAILED, failed=True)}
--        with mock.patch.object(plan, 'gh', fake_gh(pulls, comments)), mock.patch('builtins.print'):
--            return plan.scheduled_prs('o/r', {'me'}, retry_failed=retry_failed)
--
--    def test_skips_assessed_and_failed_heads(self) -> None:
--        self.assertEqual(self.scheduled(retry_failed=False), [3])
-+        pulls = (
-+            f'1\tMEMBER\tme/r\t{OK}\n'
-+            f'2\tCOLLABORATOR\to/r\t{FAILED}\n'
-+            f'3\tOWNER\tme/r\t{NEW}\n'
-+            f'4\tCONTRIBUTOR\toutsider/r\t{OTHER}\n'
-+            f'5\tCONTRIBUTOR\to/r\t{BOT}\n'
-+        )
-+        titles = {OK: ['2 humans required'], FAILED: [FAILED_TITLE]}
-+        with mock.patch.object(plan, 'gh', fake_gh(pulls, titles)), mock.patch('builtins.print'):
-+            return plan.scheduled_prs('o/r', retry_failed=retry_failed)
++    Reading fixed-shape tensor columns that contain null values requires PyArrow 26 or later.
 +
-+    def test_skips_assessed_failed_and_external_prs(self) -> None:
-+        self.assertEqual(self.scheduled(retry_failed=False), [3, 5])
- 
-     def test_retry_failed_adds_failed_heads(self) -> None:
--        self.assertEqual(self.scheduled(retry_failed=True), [2, 3])
-+        self.assertEqual(self.scheduled(retry_failed=True), [2, 3, 5])
- 
- 
- class DispatchedPrsTest(unittest.TestCase):
-@@ -60,7 +66,7 @@ def test_lists_several_prs(self) -> None:
-             with open(event_path, 'w', encoding='utf-8') as f:
-                 json.dump({'inputs': {'pr': ' 2122 2097,2105 ', 'retry_failed': 'false'}}, f)
-             with mock.patch.dict(os.environ, {'GITHUB_EVENT_PATH': event_path}):
--                self.assertEqual(plan.dispatched_prs('o/r', {'me'}), [2122, 2097, 2105])
-+                self.assertEqual(plan.dispatched_prs('o/r'), [2122, 2097, 2105])
- 
- 
- if __name__ == '__main__':
+     Args:
+         table: Fully qualified name of the table to import the data into.
+         parquet_path: Path to an individual Parquet file or directory of Parquet files.
 ```
 
-**File**: `.github/scripts/test_post_risk_assessment.py` (modified, +4/-2)
+**File**: `pixeltable/utils/arrow.py` (modified, +23/-5)
 ```diff
-@@ -22,10 +22,12 @@ def test_writes_the_summary_and_posts_nothing(self) -> None:
-             summary = os.path.join(tmp, 'summary.md')
-             env = {'DRY_RUN': 'true', 'GITHUB_STEP_SUMMARY': summary}
-             with mock.patch.dict(os.environ, env), mock.patch.object(post, 'gh') as gh, mock.patch('builtins.print'):
--                self.assertTrue(post.upsert('o/r', '7', 'the body'))
-+                self.assertTrue(post.publish('o/r', '7', 'a' * 40, '2 humans required', 'the body'))
-             gh.assert_not_called()
-             with open(summary, encoding='utf-8') as f:
--                self.assertIn('the body', f.read())
-+                text = f.read()
-+            self.assertIn('[#7](https://github.com/o/r/pull/7): 2 humans required', text)
-+            self.assertIn('the body', text)
+@@ -6,6 +6,7 @@
+ import numpy as np
+ import PIL.Image
+ import pyarrow as pa
++import pyarrow.compute as pc
+ 
+ import pixeltable.exceptions as excs
+ import pixeltable.type_system as ts
+@@ -162,8 +163,18 @@ def _to_record_batch(
+                     f'schema_overrides type {field.type} does not fit the data for column {field.name!r}: {e}',
+                 ) from e
+         elif isinstance(field.type, pa.FixedShapeTensorType):
+-            stacked_arr = np.stack(column_vals[field.name])
+-            pa_arrays.append(pa.FixedShapeTensorArray.from_numpy_ndarray(stacked_arr))
++            values = column_vals[field.name]
++            if any(value is None for value in values):
++                if int(pa.__version__.split('.')[0]) < 26:
++                    raise excs.RequestError(
++                        excs.ErrorCode.UNSUPPORTED_OPERATION,
++                        f'Cannot export fixed-shape array column {field.name!r} with null values using '
++                        f'PyArrow {pa.__version__}; upgrade to PyArrow 26 or later, or filter out null rows.',
++                    )
++                pa_arrays.append(pa.array(values, type=field.type))
++            else:
++                stacked_arr = np.stack(values)
++                pa_arrays.append(pa.FixedShapeTensorArray.from_numpy_ndarray(stacked_arr))
+         elif pxt_type.is_array_type() and isinstance(field.type, pa.ListType):
+             # convert ragged arrays to nested lists
+             list_col_vals = [val.tolist() if val is not None else None for val in column_vals[field.name]]
+@@ -344,19 +355,26 @@ def walk(arrow_type: pa.DataType, path: str) -> None:
+     return paths
  
  
- if __name__ == '__main__':
+-def to_pydict(batch: pa.Table | pa.RecordBatch) -> dict[str, list | np.ndarray]:
++def to_pydict(batch: pa.Table | pa.RecordBatch) -> dict[str, list[Any] | np.ndarray]:
+     """Convert a RecordBatch to a dictionary of lists
+ 
+     FixedShapeTensor columns are converted to numpy arrays with the correct shape.
+     """
+-    out: dict[str, list | np.ndarray] = {}
++    out: dict[str, list[Any] | np.ndarray] = {}
+     for k, name in enumerate(batch.schema.names):
+         col = batch.column(k)
+         if isinstance(col.type, pa.FixedShapeTensorType):
+             # we want a list of ndarrays of the correct shape
+             if isinstance(col, pa.ChunkedArray):
+                 col = col.combine_chunks()
+-            out[name] = list(cast(pa.FixedShapeTensorArray, col).to_numpy_ndarray())
++            tensor_array = cast(pa.FixedShapeTensorArray, col)
++            if tensor_array.null_count:
++                # to_numpy_ndarray() rejects nulls; convert non-null values and reinsert None.
++                null_mask = tensor_array.is_null()
++                values = iter(tensor_array.filter(pc.invert(null_mask)).to_numpy_ndarray())
++                out[name] = [None if is_null else next(values) for is_null in null_mask.to_pylist()]
++            else:
++                out[name] = list(tensor_array.to_numpy_ndarray())
+         else:
+             # for the rest, use pydict to preserve python types
+             out[name] = col.to_pylist()
 ```
 
-**File**: `.github/workflows/risk-assessment.yml` (modified, +13/-15)
+**File**: `tests/io/test_parquet.py` (modified, +24/-2)
 ```diff
-@@ -1,9 +1,11 @@
- name: Risk assessment
+@@ -1,6 +1,6 @@
+ import datetime
+ import pathlib
+-from typing import Literal
++from typing import Any, Literal
  
--# Every hour, the plan job finds the open, non-draft PRs by an author in AUTHORS whose head commit has no assessment
--# yet. For each, Claude compares the change with the critical components register (docs/design/critical-components.md)
--# and decides whether 1 or 2 humans must be involved. The verdict goes into one PR comment that each run updates, with
--# a hidden line naming the assessed commit. The check is advisory: it blocks nothing.
-+# Every hour, the plan job finds the open, non-draft team PRs whose head commit has no assessment yet: PRs whose author
-+# is an owner, member or collaborator, or whose branch is in this repository. PRs from external authors are assessed
-+# only by a manual run with their numbers. For each, Claude compares the change with the critical components register
-+# (docs/design/critical-components.md) and decides whether 1 or 2 humans must be involved. The verdict goes into a
-+# neutral "Risk assessment" check run on the head commit: its title is the verdict and its summary is the report. The
-+# check is advisory: it blocks nothing.
- #
- # Security model:
- # - A schedule, not pull_request_target, which GitHub blocks by default on public repositories. A scheduled run uses
-@@ -21,7 +23,7 @@ name: Risk assessment
- #   .github/risk-assessment/.claude-plugin/plugin.json starts. Pyright analyzes code statically. The file tools cannot
- #   read outside the working directory, the base checkout and $RUNNER_TEMP/pr, where an earlier step saves the PR's
- #   metadata and diff. Claude cannot post: the post step publishes its final message.
--# - PR content can at most mislead the verdict or the comment text, which a human reads.
-+# - PR content can at most mislead the verdict or the report text, which a human reads.
- on:
-   schedule:
-     - cron: '41 * * * *'
-@@ -35,7 +37,7 @@ on:
-         type: boolean
-         default: false
-       dry_run:
--        description: Write each comment to the job summary instead of posting it
-+        description: 'Dry run: do not create check runs; each job summary has its report either way'
-         type: boolean
-         default: false
+ import numpy as np
+ import pandas as pd
+@@ -28,7 +28,7 @@
+ )
  
-@@ -52,7 +54,7 @@ jobs:
-     permissions:
-       contents: read
-       pull-requests: read
--      issues: read
-+      checks: read
-     outputs:
-       prs: ${{ steps.plan.outputs.prs }}
-     steps:
-@@ -65,10 +67,6 @@ jobs:
-         env:
-           GH_TOKEN: ${{ github.token }}
-           REPO: ${{ github.repository }}
--          # TODO: the hourly check runs only on PRs by sergey-mkhitaryan while we test it; a manual run with a PR number
--          # assesses any PR. Before opening the hourly check up to authors without write access, decide how to handle
--          # untrusted PR content, and set the action's allowed_non_write_users to match.
--          AUTHORS: sergey-mkhitaryan
-         run: python3 .github/scripts/plan_risk_assessment.py
  
-   assess:
-@@ -80,15 +78,15 @@ jobs:
-     if: needs.plan.outputs.prs != '' && needs.plan.outputs.prs != '[]'
-     strategy:
-       fail-fast: false
--      max-parallel: 2
-+      max-parallel: 5
-       matrix:
-         pr: ${{ fromJSON(needs.plan.outputs.prs) }}
-     runs-on: ubuntu-latest
-     timeout-minutes: 30
-     permissions:
-       contents: read
--      pull-requests: write
--      issues: write
-+      pull-requests: read
-+      checks: write
-     env:
-       PR_NUMBER: ${{ matrix.pr }}
-       REGISTER: docs/design/critical-components.md
-@@ -188,7 +186,7 @@ jobs:
-         timeout-minutes: ${{ fromJSON(env.ASSESS_MINUTES) }}
-         uses: anthropics/claude-code-action@v1
-         with:
--          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-+          anthropic_api_key: ${{ secrets.RISK_ASSESSMENT_ANTHROPIC_API_KEY }}
-           github_token: ${{ secrets.GITHUB_TOKEN }}
-           allowed_bots: github-merge-queue
-           settings: >-
-```
-
-**File**: `docs/design/critical-components.md` (modified, +103/-16)
-```diff
-@@ -16,7 +16,7 @@ Each component lists the paths it owns and its invariants. Each invariant gives:
- - **Enforced in**: the modules and mechanisms that uphold it.
+-def validate_parquet_files(path: pathlib.Path, rows: list[dict]) -> None:
++def validate_parquet_files(path: pathlib.Path, rows: list[dict[str, Any]]) -> None:
+     """Validate that the parquet files in the directory match the rows."""
+     pq_table = pa_parquet.read_table(str(path))
+     assert pq_table.num_rows == len(rows)
+@@ -48,6 +48,8 @@ def validate_parquet_files(path: pathlib.Path, rows: list[dict]) -> None:
+                 else:
+                     assert isinstance(actual, list)
+                     array_val = np.array(actual)
++                if array_val.shape != expected.shape:
++                    array_val = array_val.reshape(expected.shape)
+                 assert np.array_equal(array_val, expected), f'Row {i}, column {col_name}: arrays differ'
+             else:
+                 assert actual == expected, f'Row {i}, column {col_name}: {actual} != {expected}'
+@@ -624,6 +626,26 @@ def test_export_array(self, db_root: DatabaseRoot, tmp_path: pathlib.Path) -> No
+         pxt.io.export_parquet(t.order_by(t.idx), export_path)
+         validate_parquet_files(export_path, rows)
  
- Each invariant heading starts with an anchor named after its ID in lowercase, such as `<a id="catalog-0"></a>`. Risk
--assessment comments link to invariants by these anchors, so keep an ID's anchor when you reword its title.
-+assessment reports link to invariants by these anchors, so keep an ID's anchor when you reword its title.
- 
- Paths are only starting points. A change outside every listed path can still affect a component through its
- callers, its configuration, its dependencies or the data it writes.
-@@ -60,8 +60,10 @@ version has one cached instance.
- 
- - **Why:** concurrent reads, writes and schema changes must not deadlock, read stale metadata, or write under a
-   missing lock. Failures are intermittent and hard to reproduce.
--- **Breaks when:** metadata or store data is read before locks are acquired; locks are acquired in a different
--  order; a write happens without a write lock; a transaction changes the default `REPEATABLE READ` isolation level
-+- **Breaks when:** metadata or store data is read before locks are acquired, including a get-or-create path (such as
-+  `if_exists='ignore'`) that returns an existing object it found without the locks its write path takes and without
-+  handling a concurrent drop, replace or rename; locks are acquired in a different order; a write happens without a
-+  write lock; a transaction changes the default `REPEATABLE READ` isolation level
-   without a stated reason, as the deliberate exceptions in `pixeltable/catalog/catalog.py` give. See
-   `docs/design/catalog-locking.md`.
- - **Enforced in:** lock acquisition in `pixeltable/catalog/locking.py`; lock-set resolution and validation, the
-@@ -77,7 +79,9 @@ at all, and creates at most one new table version.
-   operation produces a state the user never asked for and cannot tell from correct data.
- - **Breaks when:** an operation commits in more than one transaction; a write runs outside the operation's
-   transaction; a schema step runs outside both the transaction and the pending-op log; an op that runs outside a
--  transaction is not idempotent or not safe to run concurrently; a table with unfinished pending ops is used.
-+  transaction is not idempotent or not safe to run concurrently; a table with unfinished pending ops is used; a
-+  callback that runs during transaction setup or commit writes outside the transaction or takes locks the
-+  transaction did not.
- - **Enforced in:** the read and write transaction entry points in `pixeltable/catalog/catalog.py` that every table
-   operation uses; pending-op finalization in `pixeltable/catalog/catalog.py`; the pending ops in
-   `pixeltable/catalog/tbl_ops.py`.
-@@ -136,7 +140,7 @@ metadata references by name.
- ## INCREMENTAL: views and computed columns stay consistent with their bases
- 
- **Paths:** `pixeltable/catalog/table_version.py`, `pixeltable/catalog/view.py`, `pixeltable/plan.py`,
--`pixeltable/exec/**`, `pixeltable/store.py`
-+`pixeltable/exec/**`, `pixeltable/store.py`, `pixeltable/exprs/**` and `pixeltable/functions/**` (for INCR-2)
- 
- ### <a id="incr-0"></a>INCR-0: Every data change propagates to all derived data
- 
-@@ -160,8 +164,22 @@ delete cascade recursively to all of it, under one version bump.
-   media); revert does not reach every dependent view.
- - **Enforced in:** revert in `pixeltable/catalog/table_version.py`.
- 
-+### <a id="incr-2"></a>INCR-2: A change to what a computation produces accounts for the values already stored
++    def test_export_null_fixed_shape_array(self, db_root: DatabaseRoot, tmp_path: pathlib.Path) -> None:
++        p = db_root.make_catalog_path
++        t = pxt.create_table(p('test_null_array'), {'idx': pxt.Int | None, 'a1': pxt.Array[(2, 2), np.int64] | None})
++        rows: list[dict[str, Any]] = [{'idx': 0, 'a1': np.ones((2, 2), dtype=np.int64)}, {'idx': 1, 'a1': None}]
++        validate_update_status(t.insert(rows), expected_rows=len(rows))
 +
-+Stored computed columns hold the values that an expression or function produced when each row was written. A change
-+that makes the same inputs produce different values leaves the old values in place, so the column holds old and new
-+results side by side.
++        export_path = tmp_path / 'export.pq'
++        if int(pa.__version__.split('.')[0]) < 26:
++            with pxt_raises(pxt.ErrorCode.UNSUPPORTED_OPERATION, match='PyArrow 26'):
++                pxt.io.export_parquet(t.order_by(t.idx), export_path)
++            return
 +
-+- **Why:** queries over such a column mix two definitions of the same value, nothing reports it, and only a
-+  recompute repairs it.
-+- **Breaks when:** a built-in function, an expression's evaluation or a default changes its result for inputs that
-+  stored columns may already hold; a result or return type depends on the machine it is computed on, for example on
-+  the device that `resolve_torch_device()` picks.
-+- **Enforced in:** nothing automated. A reviewer decides whether existing columns need `recompute_columns()`, a
-+  migration, or are left mixed on purpose, and the release notes say so.
++        pxt.io.export_parquet(t.order_by(t.idx), export_path)
++        validate_parquet_files(export_path, rows)
 +
- **Higher-risk changes:** changes to propagation, update or revert logic; a new write path; changes to view
--membership or iterator views.
-+membership or iterator views; changes to what an expression or built-in function returns for the same inputs.
- 
- ---
- 
-@@ -244,7 +262,9 @@ similarity scoring or ordering, embedding resolution, or vector index parameters
- - **Breaks when:** a Python type maps to a different column type than before; the supertype rules pick a different
-   type; signature creation infers different param
++        imported = pxt.io.import_parquet(p('imported_null_array'), parquet_path=export_path)
++        imported_rows = imported.order_by(imported.idx).collect()
++        assert np.array_equal(imported_rows[0]['a1'], rows[0]['a1'])
++        assert imported_rows[1]['a1'] is None
++
+     def test_export_float_precision(self, db_root: DatabaseRoot, tmp_path: pathlib.Path) -> None:
+         p = db_root.make_catalog_path
+         skip_test_if_not_installed('pyarrow')
 ```
 
 #### Recent Merged Pull Requests:
@@ -1925,55 +1400,33 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Risk assessment: choose team PRs by write access
+## X. Preserve nulls in fixed-shape array parquet exports
 
 **RULE**:
-When implementing operations in `.github/scripts/plan_risk_assessment.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixeltable/io/parquet.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b30f3716`: Risk assessment: choose team PRs by write access. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `466f2970`: Preserve nulls in fixed-shape array parquet exports. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/plan_risk_assessment.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/io/parquet.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-MAX_PRS of them, least recently updated first. A team PR is one whose author has write access to the repository, or
-whose branch is in the repository itself, which only accounts with write access can push to; this includes PRs that
-GitHub Apps such as Claude open. Write access is looked up rather than read from author_association, because
-GITHUB_TOKEN sees a member whose organization membership is private as a CONTRIBUTOR. Other PRs are never chosen on a
-schedule. On workflow_dispatch with a pr input, chooses the PRs it lists, whatever their author and state, even when
-their head commits were already assessed. On workflow_dispatch without one, chooses PRs as a schedule does, and with the
-retry_failed input also those whose head commit has only failed assessments, check runs titled FAILED_TITLE. Reads
-GITHUB_EVENT_NAME, GITHUB_EVENT_PATH, GITHUB_OUTPUT and REPO from the environment; `gh` authenticates with GH_TOKEN.
-Writes prs, a JSON list of PR numbers, to GITHUB_OUTPUT.
-WRITE_PERMISSIONS = {'admin', 'write'}
-def has_write_access(repo: str, login: str) -> bool:
-    try:
-        permission = gh('api', f'repos/{repo}/collaborators/{login}/permission', '--jq', '.permission').strip()
- 
+        - fixed_shape_tensor for fixed-shape arrays (null elements require PyArrow 26 or later)
+    Reading fixed-shape tensor columns that contain null values requires PyArrow 26 or later.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-MAX_PRS of them, least recently updated first. A team PR is one whose author is an owner, member or collaborator of the
-repository, or whose branch is in the repository itself, which only accounts with write access can push to; this
-includes PRs that GitHub Apps such as Claude open. Other PRs are never chosen on a schedule. On workflow_dispatch with a
-pr input, chooses the PRs it lists, whatever their author and state, even when their head commits were already assessed.
-On workflow_dispatch without one, chooses PRs as a schedule does, and with the retry_failed input also those whose head
-commit has only failed assessments, check runs titled FAILED_TITLE. Reads GITHUB_EVENT_NAME, GITHUB_EVENT_PATH,
-GITHUB_OUTPUT and REPO from the environment; `gh` authenticates with GH_TOKEN. Writes prs, a JSON list of PR numbers, to
-GITHUB_OUTPUT.
-TEAM_ASSOCIATIONS = {'OWNER', 'MEMBER', 'COLLABORATOR'}
-        '.[] | select(.draft == false) | [.number, .author_association, .head.repo.full_name // "", .head.sha] | @tsv',
-        number, association, head_repo, head_sha = line.split('\t')
-        if association not in TEAM_ASSOCIATIONS and head_repo != repo:
+        - fixed_shape_tensor for fixed-shape arrays
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b30f3716` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `466f2970` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

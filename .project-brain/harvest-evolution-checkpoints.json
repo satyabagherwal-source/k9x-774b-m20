@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T23:21:56.036Z",
+  "last_updated": "2026-12-14T23:34:18.465Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-14T21:38:12.565Z",
@@ -203,9 +203,9 @@
       "staged_for_review": 1
     },
     "microsoft-agent-governance-toolkit-learnings.md": {
-      "processed_at": "2026-12-12T06:08:39.161Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-14T23:34:15.006Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "rtk-ai-rtk-learnings.md": {
       "processed_at": "2026-12-14T18:03:30.008Z",
@@ -468,7 +468,7 @@
       "staged_for_review": 1
     },
     "flox-flox-learnings.md": {
-      "processed_at": "2026-12-11T05:30:42.744Z",
+      "processed_at": "2026-12-14T23:34:13.318Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1523,7 +1523,7 @@
       "staged_for_review": 0
     },
     "pixeltable-pixeltable-learnings.md": {
-      "processed_at": "2026-12-13T00:24:44.629Z",
+      "processed_at": "2026-12-14T23:34:16.685Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4888,7 +4888,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10857,
+  "total_dossiers_evaluated": 10860,
   "total_canonical_promoted": 969,
-  "total_staged_for_review": 8046
+  "total_staged_for_review": 8049
 }

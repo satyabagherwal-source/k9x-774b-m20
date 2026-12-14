@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T23:21:55.534Z",
+  "last_updated": "2026-12-14T23:34:17.670Z",
   "total_records": 4099,
   "domains": {
     "A": {
@@ -10589,8 +10589,8 @@
       "title": "Architecture Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-architecture-intelligence-microsoft-agent-gov.md",
       "repository": "microsoft/agent-governance-toolkit",
-      "content_hash": "e6fe396c438be49b37c49042778a39bfc2539e366e855cefcc86ab495f7e910b",
-      "created_at": "2026-12-12T06:08:01.254Z"
+      "content_hash": "b0b453873a0b909db6b0e3e272b661e920553f3008d8e856fb749d0ad29f5f2c",
+      "created_at": "2026-12-14T23:34:06.107Z"
     },
     "DOM-D-21095CB7": {
       "record_id": "DOM-D-21095CB7",
@@ -10649,8 +10649,8 @@
       "title": "Architecture Intelligence: microsoft-agent-governance-toolkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-learnings-architecture-intelligence-microsoft.md",
       "repository": "microsoft-agent-governance-toolkit-learnings",
-      "content_hash": "060a1d276b0a3070a508b32fe3d48b41d5c0c254f81e1763711fea9643d665ab",
-      "created_at": "2026-12-12T06:08:41.852Z"
+      "content_hash": "5c420e7aa0464a81f9696301fb9b16a760c679a4d3990ff4b654d25c51ee00bc",
+      "created_at": "2026-12-14T23:34:15.808Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants",
@@ -24008,8 +24008,8 @@
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "repository": "pixeltable/pixeltable",
-      "content_hash": "6a17b05992df65fca97cd08196da90cc9adc4ec09ace1711428f4bd17070a461",
-      "created_at": "2026-12-13T00:24:39.569Z"
+      "content_hash": "89d2a07e27e4ae252c9569fce8ad0e820f950a3497a84450c05e8718489ccc26",
+      "created_at": "2026-12-14T23:34:09.687Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -24017,8 +24017,8 @@
       "title": "Content & Information Intelligence: pixeltable-pixeltable-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-learnings-content-information-intelligence-pixeltable-pixe.md",
       "repository": "pixeltable-pixeltable-learnings",
-      "content_hash": "15a5ce59f833e0ea44a51b2a475f45b2a31e3592c1559d2bc0734d6bf08fff93",
-      "created_at": "2026-12-13T00:24:46.052Z"
+      "content_hash": "f81bb5f7fe3d2d93c2bd829b15a1e31c4e2964e3d414cbebf16bc7ff0a3976ba",
+      "created_at": "2026-12-14T23:34:17.670Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1017-uncensored-g": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1017-uncensored-g",
@@ -49280,8 +49280,8 @@
       "title": "Human & Need Intelligence: flox/flox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-flox-flox-human-need-intelligence-flox-flox-core-invariants.md",
       "repository": "flox/flox",
-      "content_hash": "554cda6e8ecd549c386eb12a5dc864fabe76285c51826847280307155b89c98f",
-      "created_at": "2026-11-27T17:01:41.772Z"
+      "content_hash": "8819001bc148a68333acc47f167eef6bd958499e85da29c5b1ea68fd39f989c8",
+      "created_at": "2026-12-14T23:33:57.760Z"
     },
     "domain_intelligence-human-need-intelligence-flox-flox-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-flox-flox-learnings-core-invariants",
@@ -49289,8 +49289,8 @@
       "title": "Human & Need Intelligence: flox-flox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-flox-flox-learnings-human-need-intelligence-flox-flox-learnings-core-invariants.md",
       "repository": "flox-flox-learnings",
-      "content_hash": "caf535606bdbf54aa2c64b7e10e47123f83c2eb3414704a2ec57865089205fb1",
-      "created_at": "2026-11-27T17:01:58.054Z"
+      "content_hash": "77979de8a19204caa215359f01da3cfeab8467c2dd7ecaf38bf33b456528ed90",
+      "created_at": "2026-12-14T23:34:14.391Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ai-sage-gigachat4-708b-a41b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ai-sage-gigachat4-708b-a41b-core-invariants",

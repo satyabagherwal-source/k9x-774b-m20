@@ -19003,3 +19003,6 @@
 | `CYCLE-20261214-X51P` | `2026-12-14T23:09:23.533Z` | `nitrictech/nitric` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14064` | Yes (`38c85688...`) |
 | `CYCLE-20261214-XARP` | `2026-12-14T23:09:30.949Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14065` | Yes (`444ea170...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T23:10:10.436Z` | `fallow-rs-fallow` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-1C659D54` [Domain D] | Yes (`5a41514a...`) |
+| `CYCLE-20261214-SQ1B` | `2026-12-14T23:33:57.071Z` | `flox/flox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14066` | Yes (`ee8ebb0c...`) |
+| `CYCLE-20261214-SWHZ` | `2026-12-14T23:34:05.447Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14067` | Yes (`0a9312af...`) |
+| `CYCLE-20261214-SZ93` | `2026-12-14T23:34:09.015Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14068` | Yes (`be69c289...`) |

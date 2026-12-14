@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T23:21:51.423Z",
-    "lastVerified": "2026-12-14T23:21:51.423Z",
+    "lastChecked": "2026-12-14T23:34:13.078Z",
+    "lastVerified": "2026-12-14T23:34:13.078Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -211,9 +211,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-14T22:41:48.960Z",
+    "lastChecked": "2026-12-14T23:34:05.319Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-14T22:41:48.960Z"
+    "lastVerified": "2026-12-14T23:34:05.319Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -264,11 +264,21 @@
     "lastVerified": "2026-12-14T06:45:52.542Z"
   },
   "microsoft-agent-governance-toolkit": {
-    "name": "agent-governance-toolkit",
+    "name": "microsoft/agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "lastChecked": "2026-12-14T16:50:48.864Z",
-    "revisionIdentifier": "4545eb14",
-    "lastVerified": "2026-12-14T16:50:48.864Z"
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-14T23:34:03.744Z",
+    "lastVerified": "2026-12-14T23:34:03.744Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-microsoft-agent-governance-toolkit",
+    "contentHash": "0a9312af2a7d9891fb4be29ff62a757b9a4f50b95fb468c8c39238f5d25a32ab",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -1862,11 +1872,21 @@
     "lastVerified": "2026-12-14T16:05:39.193Z"
   },
   "flox-flox": {
-    "name": "flox",
+    "name": "flox/flox",
     "officialUrl": "https://github.com/flox/flox",
-    "lastChecked": "2026-12-13T12:38:28.833Z",
-    "revisionIdentifier": "30a24c58",
-    "lastVerified": "2026-12-13T12:38:28.833Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-14T23:33:55.166Z",
+    "lastVerified": "2026-12-14T23:33:55.166Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-flox-flox",
+    "contentHash": "ee8ebb0cd0a44d47038fd2aa4a330ad94d1a035a5bd36e1a8e7322811b362970",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf": {
     "name": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -3565,11 +3585,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "pixeltable-pixeltable": {
-    "name": "pixeltable",
+    "name": "pixeltable/pixeltable",
     "officialUrl": "https://github.com/pixeltable/pixeltable",
-    "lastChecked": "2026-12-13T19:30:42.769Z",
-    "revisionIdentifier": "b30f3716",
-    "lastVerified": "2026-12-13T19:30:42.769Z"
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-14T23:34:07.318Z",
+    "lastVerified": "2026-12-14T23:34:07.318Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-pixeltable-pixeltable",
+    "contentHash": "be69c2898e15350fb0385143aed7454b624941fe8735ffcb62265622aa980aca",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "aome510-spotify-player": {
     "name": "spotify-player",
@@ -4175,9 +4205,9 @@
   "openyurtio-openyurt": {
     "name": "openyurt",
     "officialUrl": "https://github.com/openyurtio/openyurt",
-    "lastChecked": "2026-12-13T21:49:35.659Z",
+    "lastChecked": "2026-12-14T23:33:58.190Z",
     "revisionIdentifier": "5ff5a27b",
-    "lastVerified": "2026-12-13T21:49:35.659Z"
+    "lastVerified": "2026-12-14T23:33:58.190Z"
   },
   "cozodb-cozo": {
     "name": "cozo",
@@ -8536,5 +8566,19 @@
     "lastChecked": "2026-12-14T23:21:41.749Z",
     "revisionIdentifier": "6157c77e",
     "lastVerified": "2026-12-14T23:21:41.749Z"
+  },
+  "chris-c-thomas-oxideseo": {
+    "name": "OxideSEO",
+    "officialUrl": "https://github.com/chris-c-thomas/OxideSEO",
+    "lastChecked": "2026-12-14T23:33:52.852Z",
+    "revisionIdentifier": "88feb867f5",
+    "lastVerified": "2026-12-14T23:33:52.852Z"
+  },
+  "kudoleh-ios-clean-architecture-mvvm": {
+    "name": "iOS-Clean-Architecture-MVVM",
+    "officialUrl": "https://github.com/kudoleh/iOS-Clean-Architecture-MVVM",
+    "lastChecked": "2026-12-14T23:33:55.315Z",
+    "revisionIdentifier": "a68da3e3",
+    "lastVerified": "2026-12-14T23:33:55.315Z"
   }
 }

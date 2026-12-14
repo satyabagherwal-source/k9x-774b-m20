@@ -19036,3 +19036,6 @@ Every entry in this ledger must capture:
 | `learn-github-nitrictech-nitric` | `https://github.com/nitrictech/nitric` | `e77ab882` | Multi-dimensional audit evidence | 2026-12-14T23:09:23.538Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `d5562b1a` | Multi-dimensional audit evidence | 2026-12-14T23:09:30.954Z |
 | `learn-dom-d-1c659d54` | `project://fallow-rs-fallow` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | 2026-12-14T23:10:10.436Z |
+| `learn-github-flox-flox` | `https://github.com/flox/flox` | `88d69cab` | Multi-dimensional audit evidence | 2026-12-14T23:33:57.077Z |
+| `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `531d3c01` | Multi-dimensional audit evidence | 2026-12-14T23:34:05.453Z |
+| `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `20fcdf8e` | Multi-dimensional audit evidence | 2026-12-14T23:34:09.021Z |

@@ -2123,10 +2123,10 @@
     "repository": "microsoft/agent-governance-toolkit",
     "platform": "github",
     "sourceUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "sourceVersion": "4545eb14",
+    "sourceVersion": "531d3c01",
     "license": "MIT",
-    "contentHash": "0786e75846557d53211ced75915edfeed21e74ca0f11ba921085848e13f38bbb",
-    "lastHarvestedAt": "2026-12-12T06:08:00.900Z",
+    "contentHash": "0a9312af2a7d9891fb4be29ff62a757b9a4f50b95fb468c8c39238f5d25a32ab",
+    "lastHarvestedAt": "2026-12-14T23:34:05.453Z",
     "learningId": "learn-github-microsoft-agent-governance-toolkit"
   },
   "synalinks-synalinks-skills": {
@@ -3253,10 +3253,10 @@
     "repository": "flox/flox",
     "platform": "github",
     "sourceUrl": "https://github.com/flox/flox",
-    "sourceVersion": "30a24c58",
+    "sourceVersion": "88d69cab",
     "license": "GPL-2.0",
-    "contentHash": "4ca2b2a90d01c28c30a291c7bec4942d45a7719a4e3709543a00c733a2bfc119",
-    "lastHarvestedAt": "2026-12-11T05:30:29.348Z",
+    "contentHash": "ee8ebb0cd0a44d47038fd2aa4a330ad94d1a035a5bd36e1a8e7322811b362970",
+    "lastHarvestedAt": "2026-12-14T23:33:57.077Z",
     "learningId": "learn-github-flox-flox"
   },
   "wix-react-native-navigation": {
@@ -3713,10 +3713,10 @@
     "repository": "pixeltable/pixeltable",
     "platform": "github",
     "sourceUrl": "https://github.com/pixeltable/pixeltable",
-    "sourceVersion": "b30f3716",
+    "sourceVersion": "20fcdf8e",
     "license": "Apache-2.0",
-    "contentHash": "0acf64c77be1286045b40b1b5863d81947f78b7c28f7f74fdf90a944e3fce97f",
-    "lastHarvestedAt": "2026-12-13T00:24:38.946Z",
+    "contentHash": "be69c2898e15350fb0385143aed7454b624941fe8735ffcb62265622aa980aca",
+    "lastHarvestedAt": "2026-12-14T23:34:09.021Z",
     "learningId": "learn-github-pixeltable-pixeltable"
   },
   "honojs-hono": {

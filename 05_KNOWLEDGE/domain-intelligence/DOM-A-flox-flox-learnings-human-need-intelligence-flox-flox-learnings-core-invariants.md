@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T17:01:57.683Z",
+  "timestamp": "2026-12-14T23:34:13.881Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-flox-flox-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [flox-flox-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T17:01:57.683Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T23:34:13.881Z`  
 > **Learning ID**: `LEARN-EVO-flox-flox-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain A (Human & Need Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from flox-flox-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  
 > **Source**: github ([https://github.com/flox/flox](https://github.com/flox/flox))  
-> **Source Version**: `704cfbcb`  
+> **Source Version**: `88d69cab`  
 > **License**: GPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T17:01:40.048Z  
+> **Timestamp**: 2026-12-14T23:33:55.307Z  
 > **Learning ID**: `learn-github-flox-flox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/flox/flox](https://github.com/flox/flox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T17:01:39.910Z  
+> **Harvest Timestamp**: 2026-12-14T23:33:55.166Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Deterministic Foundation for your SDLC
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4221 stars
+- **Stars / Engagement**: 4231 stars
 
 ---
 
@@ -346,6 +346,7 @@ impl ClientHooks<RequestHooks> for crate::Client {
 
 use std::borrow::Cow;
 
+use flox_core::activate::context::AutoActivateFishMode;
 use flox_core::activate::vars::{FLOX_INVOCATION_TYPES_VAR, FLOX_INVOCATION_TYPES_WIRE_VAR};
 use flox_core::hook_actions::{PROMPT_HOOK_VERSION_ENV, prompt_hook_marker_value};
 use indoc::formatdoc;
@@ -447,7 +448,7 @@ pub fn zsh_hook(flox_bin: &str) -> String {
     )
 }
 
-pub fn fish_hook(flox_bin: &str) -> String {
+pub fn fish_hook(flox_bin: &str, auto_activate_fish_mode: Option<AutoActivateFishMode>) -> String {
     // Fish's command substitution (flox activate) collapses newlines to spaces,
     // so semicolons are required as statement delimiters to survive. The
     // newlines are kept for readability — fish treats them as whitespace.
@@ -477,13 +478,14 @@ pub fn fish_hook(flox_bin: &str) -> String {
     //   - disable_arrow: no PWD reaction; only prompt-based evaluation.
     let flox_bin = shell_escape::escape(Cow::Borrowed(flox_bin));
     let marker = prompt_hook_marker_value(true);
+    let mode = auto_activate_fish_mode.map_or_else(String::new, |mode| {
+        format!("set -gx FLOX_AUTO_ACTIVATE_FISH_MODE {mode};\n")
+    });
     formatdoc!(
         r#"
-        set -gx {PROMPT_HOOK_VERSION_ENV} {marker};
+        {mode}set -gx {PROMPT_HOOK_VERSION_ENV} {marker};
         function _flox_hook --on-event fish_prompt;
-            eval (command {flox_bin} hook-env --shell fish --shell-pid $fish_pid --invocation-types "${FLOX_INVOCATION_TYPES_VAR}" | string collect);
-            if test "$FLOX_AUTO_ACTIVATE_FISH_MODE" != "disable_arrow";
-                set -g _flox_pwd_hook_active 1
+    
 ```
 
 ### Core Architecture Module: `cli/flox-core/src/activate/context.rs`
@@ -1468,813 +1470,1310 @@ impl ActivateEnvironmentRef {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2f6e75b9` (2026-11-27)
-**Commit Message**: fix(activate): avoid repeated bash hooks and keep prompt callbacks (#4890)
+### Incident Patch 1: `314a5d2a` (2026-12-14)
+**Commit Message**: fix(check-for-upgrades): record a failed check's lockfile and error (#4980)
 
-## Proposed Changes
+Follow-up to #4903: a failed background upgrade check now records the
+checked lockfile and the error instead of a made-up result, and `flox
+list --all` shows "Upgrades: check failed".
 
-Every in-place activation registers `_flox_hook` in `PROMPT_COMMAND`
-again, including each one the hook performs on entering a directory.
-A hook that registration fails to find is added again, so each prompt
-runs `flox hook-env` more than once.
+**Risk: medium.** It changes a cache file that released CLIs read, but
+only for failed checks. Older CLIs discard the new record and check
+again. A failed record from 1.21.1 reads as "no upgrades" for up to 24
+hours.
 
-This fixes several distinct problems:
+**Decisions:**
+- Stores a failed check under `failed_check`, with the checked
+`lockfile` and the user-facing `error`. Successful records are
+unchanged. From the author. Undoing it would cost one extra check per
+written record.
 
-- **Bash before 5.1 (including macOS's 3.2):** keep the user's callback.
-These versions run only element zero of an array, so inserting the hook
-there displaced it.
-  Prefix element zero instead:
+Refs
+[DEV-484](https://linear.app/floxdotdev/issue/DEV-484/cli-background-upgrade-check-cooldown-never-engages-for-anonymous)
 
-  ```text
-  before: (user_prompt)
-  old:    (_flox_hook user_prompt)
-  new:    ("_flox_hook;user_prompt")
-  ```
+<details>
+<summary>Details for reviewers</summary>
 
-- **Bash before 5.1:** add the hook again if another element displaced
-it from element zero, where it no longer runs.
-- **Arrays on Bash 5.1+:** find the hook in any element.
-It is still added as its own element, which preserves `$_` and
-`PIPESTATUS`.
-- **VS Code:** find the hook in the text saved behind VS Code's prompt
-wrapper, while that wrapper is in place.
-- **bash-preexec:** find the hook between newlines.
-Its exact lines aren't matched because they differ in the copies other
-tools bundle.
-- **`hi
+**Behavior:** after a failed check of the current lockfile, `flox list
+--all` shows "Upgrades: check failed", the time of the check, and the
+`'flox upgrade --dry-run'` hint. A failure for an earlier lockfile shows
+"changed since check", as a successful check does. Activation still
+prints no upgrade notice after 
 
-**File**: `cli/flox-activations/src/gen_rc/bash.rs` (modified, +30/-6)
+**File**: `cli/flox-rust-sdk/src/providers/upgrade_checks.rs` (modified, +80/-50)
 ```diff
-@@ -426,11 +426,23 @@ mod tests {
-               trap - SIGINT;
-               return $_prev_exit;
-             };
--            if [[ ";${PROMPT_COMMAND[*]:-};" != *";_flox_hook;"* ]]; then
--              if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
--                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
-+            if ! (
-+              _flox_nl=$'\n';
-+              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )); then
-+                _flox_commands="${PROMPT_COMMAND:-}";
-               else
-+                builtin printf -v _flox_commands '%s;' "${PROMPT_COMMAND[@]:-}";
-+              fi;
-+              if [[ "${PROMPT_COMMAND:-}" == "__vsc_prompt_cmd_original" ]]; then
-+                _flox_commands="$_flox_commands;${__vsc_original_prompt_command:-}";
-+              fi;
-+              _flox_commands=";${_flox_commands//$_flox_nl/;};";
-+              [[ "${_flox_commands//; /;}" == *";_flox_hook;"* ]];
-+            ); then
-+              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )) || [[ "$(declare -p PROMPT_COMMAND 2>&1)" != "declare -a"* ]]; then
-                 PROMPT_COMMAND="_flox_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}";
-+              else
-+                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
-               fi;
-             fi;
-         "#]].assert_eq(&output);
-@@ -475,11 +487,23 @@ mod tests {
-               trap - SIGINT;
-               return $_prev_exit;
-             };
--            if [[ ";${PROMPT_COMMAND[*]:-};" != *";_flox_hook;"* ]]; then
--              if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
--                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
-+            if ! (
-+              _flox_nl=$'\n';
-+              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )); then
-+                _flox_commands="${PROMPT_COMMAND:-}";
-               else
-+                builtin printf -v _flox_commands '%s;' "${PROMPT_COMMAND[@]:-}";
-+              fi;
-+              if [[ "${PROMPT_COMMAND:-}" == "__vsc_prompt_cmd_original" ]]; then
-+                _flox_commands="$_flox_commands;${__vsc_original_prompt_command:-}";
-+              fi;
-+              _flox_commands=";${_flox_commands//$_flox_nl/;};";
-+              [[ "${_flox_commands//; /;}" == *";_flox_hook;"* ]];
-+            ); then
-+              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )) || [[ "$(declare -p PROMPT_COMMAND 2>&1)" != "declare -a"* ]]; then
-                 PROMPT_COMMAND="_flox_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}";
-+              else
-+                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
-               fi;
-             fi;
-         "#]].assert_eq(&output);
-```
-
-**File**: `cli/flox-activations/src/hook.rs` (modified, +43/-3)
-```diff
-@@ -55,6 +55,34 @@ use indoc::formatdoc;
- pub fn bash_hook(flox_bin: &str) -> String {
-     let flox_bin = shell_escape::escape(Cow::Borrowed(flox_bin));
-     let marker = prompt_hook_marker_value(true);
-+    // Before 5.1, Bash runs only element zero of a PROMPT_COMMAND array, so the
-+    // hook counts only there and is added by prefixing that element, which keeps
-+    // the user's callback running. Bash 5.1+ runs every element, so the hook
-+    // counts in any of them. There, it is added to an array as its own element,
-+    // which keeps `$_` and PIPESTATUS intact for the user's callbacks; a string
-+    // is prefixed.
-+    //
-+    // Every in-place activation registers again, including each one the hook
-+    // itself performs, so missing an existing hook adds calls to every prompt.
-+    // Two external integrations rewrite PROMPT_COMMAND after the hook registers,
-+    // so we hardcode an exception for each:
-+    //
-+    // 1. VS Code's shell integration moves element zero's text into
-+    //    `__vsc_original_prompt_command` and replaces it with the
-+    //    `__vsc_prompt_cmd_original` function, which runs that text. The saved
-+    //    text counts only while that function is still element zero.
-+    // 2. bash-preexec, which iTerm2 also bundles, joins commands with newlines,
-+    //    so newlines count as separators. Its own lines aren't matched because
-+    //    they differ between versions.
-+    //
-+    // Other layouts that hide the hook, such as Starship's or a command beside
-+    // VS Code's function, get one extra call per prompt. `_flox_hook` alone on a
-+    // line of quoted data counts as registered; we accept that to keep this
-+    // simple.
-+    //
-+    // The version test asks for old Bash, so that if it ever fails, Bash 5.1+ is
-+    // unaffected. The check runs in a subshell so that it leaves no variables
-+    // behind.
-     formatdoc!(
-         r#"
-         export {PROMPT_HOOK_VERSION_ENV}={marker};
-@@ -67,11 +95,23 @@ pub fn bash_hook(flox_bin: &str) -> String {
-           trap - SIGINT;
-           return $_prev_exit;
-         }};
--        if [[ ";${{PROMPT_COMMAND[*]:-}};" != *";_flox_hook;"* ]]; then
--          if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
--            PROMPT_COMMAND=(_flox_hook "${{PROMPT_COMMAND[@]}}");
-+        if ! (
-+          _flox_nl=$'\n';
-+          if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )); then
-+            _flox_commands="${{PROMPT_COMMAND:-}}";
-           else
-+            builtin printf -v _flox_commands '%s;' "${{PROMPT_COMMAND[@]:-}}";
-+          fi;
-+          if [[ "${{PROMPT_COMMAND:-}}" == "__vsc_prompt_cmd_original" ]]; then
-+            _flox_commands="$_flox_commands;${{__vsc_original_prompt_command:-}}";
-+          fi;
-+          _flox_commands=";${{_flox_commands//$_flox_nl/;}};";
-+          [[ "${{_flox_commands//; /;}}" == *";_flox_hook;"* ]];
-+        ); then
-+          if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )) || [[ "$(declare -p PROMPT_COMMAND 2>&1)" != "declare -a"* ]]; then
-             PROMPT_COMMAND="_flox_hook${{PROMPT_COMMAND:+;$PROMPT_COMMAND}}";
-+          else
-+            PROMPT_COMMAND=(_flox_hook "${{PROMPT_COMMAND[@]}}");
-           fi;
-         fi;
-         "#
-```
-
-**File**: `cli/tests/activate/hook-prompt-callback.bashrc` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+# rc file for hook-prompt-callback.exp: the user's own prompt callback reports
-+# the exit status it was run with, and the hook is installed by evaluating
-+# in-place activation twice. Activation builds the prompt from the PS1 it
-+# finds, or from FLOX_SAVE_BASH_PS1 when a surrounding Flox shell exported one.
-+unset FLOX_SAVE_BASH_PS1
-+PS1='callback> '
-+user_prompt() { printf 'USER:%s\n' "$?"; }
-+PROMPT_COMMAND=user_prompt
-+eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
-+eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
-```
-
-**File**: `cli/tests/activate/hook-prompt-callback.exp` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+# Start an interactive shell whose rc file installs the prompt hook next to a
-+# user prompt callback, from inside a second project. At the first prompt the
-+# hook must already have activated that project, and a failing command's exit
-+# status must still reach the user's callback after the hook ran.
-+
-+set timeout 30
-+set env(NO_COLOR) 1
-+set env(TERM) xterm-mono
-+set stty_init "cols 1000"
-+
-+cd $env(PROJECT2_DIR)
-+spawn $env(FLOX_SHELL) --noprofile --rcfile $env(PROMPT_RCFILE) -i
-+expect_after {
-+  timeout { exit 1 }
-+  eof { exit 2 }
-+}
-+
-+expect "callback> "
-+# The expansion happens in the shell, so the pattern cannot match the echoed
-+# command line.
-+send "echo PROJECT:\$FLOX_ENV_PROJECT\r"
-+expect -exact "PROJECT:$env(PROJECT2_REAL)\r\n"
-+
-+expect "callback> "
-+send "(exit 42)\r"
-+expect -exact "USER:42\r\n"
-+
-+send "exit\r"
-+expect eof
-```
-
-**File**: `cli/tests/hook.bats` (modified, +200/-0)
-```diff
-@@ -612,6 +612,206 @@ EOF
-   assert_output --partial "back:auto2"
+@@ -29,37 +29,52 @@ pub struct UpgradeInformation {
+     /// The last time the upgrade check was performed
+     #[serde(with = "time::serde::iso8601")]
+     pub last_checked: OffsetDateTime,
+-    /// The result of the last upgrade check
+-    pub upgrade_result: UpgradeResult,
+-    /// Whether the last upgrade check failed.
+-    ///
+-    /// A failed check is still recorded so that the check is not retried
+-    /// until `last_checked` has aged out.
+-    /// Its `upgrade_result` is the current lockfile upgraded to itself,
+-    /// so that it reports no upgrades.
+-    /// CLI versions that predate this field ignore it and read the record as
+-    /// a successful check that found no upgrades.
+-    /// The field is omitted when `false`,
+-    /// so that successful checks are written exactly as those versions write them.
+-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+-    pub check_failed: bool,
++    /// The outcome of the last upgrade check
++    #[serde(flatten)]
++    pub outcome: UpgradeCheckOutcome,
  }
  
-+# ---------------------------------------------------------------------------- #
-+# PROMPT_COMMAND registration must keep the user's own prompt callbacks.
-+# Bash 5.1+ runs every element of a PROMPT_COMMAND array; older Bash, such as
-+# macOS's /bin/bash 3.2, runs only element zero.
-+# ---------------------------------------------------------------------------- #
+ impl UpgradeInformation {
+-    /// Record a failed upgrade check of `lockfile`, checked now.
+-    pub fn failed_check(lockfile: Lockfile) -> Self {
+-        UpgradeInformation {
+-            last_checked: OffsetDateTime::now_utc(),
+-            upgrade_result: UpgradeResult {
+-                old_lockfile: Some(lockfile.clone()),
+-                new_lockfile: lockfile,
+-                store_path: None,
+-            },
+-            check_failed: true,
++    /// The lockfile that the check upgraded or failed to upgrade.
++    pub fn checked_lockfile(&self) -> Option<&Lockfile> {
++        match &self.outcome {
++            UpgradeCheckOutcome::Succeeded(upgrade_result) => upgrade_result.old_lockfile.as_ref(),
++            UpgradeCheckOutcome::Failed(failed_check) => Some(&failed_check.lockfile),
++        }
++    }
 +
-+# bats test_tags=hook:prompt-command:bash
-+@test "bash 5.1+: repeated in-place activation keeps PROMPT_COMMAND array entries and registers once" {
-+  if ! bash -c '(( BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1] >= 501 ))'; then
-+    skip "bash on PATH is older than 5.1"
-+  fi
-+  project_setup
-+  project2_setup
-+  export PROJECT_DIR PROJECT2_DIR
-+
-+  run --separate-stderr bash --noprofile --norc -c '
-+    set -e
-+    export FLOX_SHELL=$(command -v bash)
-+    user_prompt() { :; }
-+    user_tail() { :; }
-+    other_hook() { :; }
-+    PROMPT_COMMAND=(user_prompt user_tail)
-+    eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
-+    eval "$("$FLOX_BIN" activate -d "$PROJECT2_DIR")"
-+    echo "count:${#PROMPT_COMMAND[@]} 0:${PROMPT_COMMAND[0]} 1:${PROMPT_COMMAND[1]} 2:${PROMPT_COMMAND[2]}"
-+    # Another tool prepends its own element; Bash 5.1+ still runs the hook in
-+    # element one, so registration must not add it again.
-+    PROMPT_COMMAND=(other_hook "${PROMPT_COMMAND[@]}")
-+    eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
-+    echo "count:${#PROMPT_COMMAND[@]} 0:${PROMPT_COMMAND[0]} 1:${PROMPT_COMMAND[1]}"
-+  '
-+  assert_success
-+  assert_line "count:3 0:_flox_hook 1:user_prompt 2:user_tail"
-+  assert_line "count:4 0:other_hook 1:_flox_hook"
++    /// The result of the check, if it succeeded.
++    pub fn upgrade_result(&self) -> Option<&UpgradeResult> {
++        match &self.outcome {
++            UpgradeCheckOutcome::Succeeded(upgrade_result) => Some(upgrade_result),
++            UpgradeCheckOutcome::Failed(_) => None,
+         }
+     }
+ }
+ 
++/// The outcome of an upgrade check.
++///
++/// Each variant is written under its own key. A successful check keeps the
++/// `upgrade_result` key, so its record is unchanged from older CLI versions.
++/// Those versions fail to parse a failed check's record, discard it, and
++/// check again.
++#[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
++#[allow(clippy::large_enum_variant)] // a guard holds a single record
++pub enum UpgradeCheckOutcome {
++    #[serde(rename = "upgrade_result")]
++    Succeeded(UpgradeResult),
++    #[serde(rename = "failed_check")]
++    Failed(FailedUpgradeCheck),
 +}
 +
-+# Bash runs PROMPT_COMMAND only before an interactive prompt, so this test feeds
-+# commands on stdin to an interactive /bin/bash. It must stay pinned to Bash 3:
-+# when the suite has a controlling terminal, Bash 5 `-i` started from a
-+# background process group stops it (see activate.bats); Bash 3.2 does not.
-+# bats test_tags=hook:prompt-command:bash3
-+@test "bash 3: in-place activation keeps the user's PROMPT_COMMAND callback running" {
-+  if ! /bin/bash --version | grep -q "GNU bash, version 3"; then
-+    skip "No bash 3 at /bin/bash"
-+  fi
-+  project_setup
-+  export PROJECT_DIR
-+
-+  cat > "$BATS_TEST_TMPDIR/commands" <<'EOF'
-+export FLOX_SHELL=/bin/bash
-+user_prompt() { echo USER_PROMPT; }
-+PROMPT_COMMAND=(user_prompt)
-+eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
-+echo after-registration
-+echo "element0:${PROMPT_COMMAND[0]}"
-+EOF
-+  run --separate-stderr bash -c '/bin/bash --noprofile --norc -i < "$1"' _ "$BATS_TEST_TMPDIR/commands"
-+  assert_success
-+  assert_output --regexp "after-registration"$'\n'"USER_PROMPT"
-+  assert_line "element0:_flox_hook;user_prompt"
++#[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
++pub struct FailedUpgradeCheck {
++    /// The lockfile that the check failed to upgrade
++    pub lockfile: Lockfile,
++    /// Why the check failed, as it would be shown to the user
++    pub error: String,
 +}
 +
-+# bats test_tags=hook:prompt-command:bash3
-+@test "bash 3: repeated in-place activation registers once and re-registers when another element displaced the hook" {
-+  if ! /bin/bash --version | grep -q "GNU bash, version 3"; then
-+    skip "No bash 3 at /bin/bash"
-+  fi
-+  project_setup
-+  project2_setup
-+  export PROJECT_DIR PROJECT2_DIR
+ /// A guard for a file containing upgrade information,
+ /// located at [Self::upgrade_information_path].
+ /// A guard is created in an [Unlocked] state,
+@@ -310,12 +325,11 @@ mod tests {
+ 
+         *locked.info_mut() = Some(UpgradeInformation {
+             last_checked: OffsetDateTime::now_utc().replace_millisecond(0).unwrap(),
+-            upgrade_result: UpgradeResult {
++            outcome: UpgradeCheckOutcome::Succeeded(UpgradeResult {
+                 old_lockfile: None,
+                 new_lockfile: Lockfile::default(),
+                 store_path: None,
+-            },
+-            check_failed: false,
++            }),
+         });
+ 
+         drop(locked);
+@@ -332,12 +346,11 @@ mod tests {
+         let mut locked = guard.lock_if_unlocked().unwrap().unwrap();
+         let info = UpgradeInformation {
+             last_checked: OffsetDateTime::now_utc().replace_millisecond(0).unwrap(),
+-            upgrade_result: UpgradeResult {
++            outcome: UpgradeCheckOutcome::Succeeded(UpgradeResult {
+                 old_lockfile: None,
+                 new_lockfile: Lockfile::default(),
+                 store_path: None,
+-            },
+-            check_failed: false,
++            }),
+         };
+         let _ = locked.info_mut().insert(info.clone());
+         locked.commit().unwrap();
+@@ -348,8 +361,7 @@ mod tests {
+         assert_eq!(guard.info(), &Some(info));
+     }
+ 
+-    /// A record of a successful check as every CLI version writes it, and as
+-    /// versions without `check_failed` expect to read it.
++    /// A record of a successful check as every CLI version writes it.
+     fn successful_check_record(lockfile: &serde_json::Value) -> serde_json::Value {
+         serde_json::json!({
+             "last_checked": "+001970-01-01T00:00:00.000000000Z",
+@@ -364,17 +376,16 @@ mod tests {
+     fn successful_check(lockfile: Lockfile) -> UpgradeInformation {
+         UpgradeInformation {
+             last_checked: Off
+```
+
+**File**: `cli/flox/src/commands/activate.rs` (modified, +12/-10)
+```diff
+@@ -1043,11 +1043,16 @@ fn notify_upgrades_if_available(
+         return Ok(());
+     };
+ 
++    let Some(upgrade_result) = info.upgrade_result() else {
++        debug!("Not notifying user of upgrade, the last upgrade check failed");
++        return Ok(());
++    };
 +
-+  run --separate-stderr /bin/bash --noprofile --norc -c '
-+    set -e
-+    export FLOX_SHELL=/bin/bash
-+    user_prompt() { :; }
-+    other_hook() { :; }
-+    PROMPT_COMMAND=(user_prompt)
-+    eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
-+    eval "$("$FLOX_BIN" activate -d "$PROJECT2_DIR")"
-+    echo "count:${#PROMPT_COMMAND[@]} 0:${PROMPT_COMMAND[0]}"
-+    PROMPT_COMMAND=(other_hook "${PROMPT_COMMAND[@]}")
-+    eval "$("$FLOX_BIN" activate -d "$PROJECT2_DIR")"
-+    echo "count:${#PROMPT_COMMAND[@]} 0:${PROMPT_COMMAND[0]}"
-+  '
-+  assert_success
-+  assert_line "count:1 0:_flox_hook;user_prompt"
-+  assert_line "count:2 0:_flox_hook;other_hook"
-+}
+     notify_package_upgrades(
+         flox,
+         environment,
+         lockfile,
+-        &info.upgrade_result,
++        upgrade_result,
+         environment_select,
+     )?;
+ 
+@@ -1368,7 +1373,7 @@ mod upgrade_notification_tests {
+         new_named_path_environment_from_env_files,
+         new_path_environment_from_env_files,
+     };
+-    use flox_rust_sdk::providers::upgrade_checks::UpgradeInformation;
++    use flox_rust_sdk::providers::upgrade_checks::{UpgradeCheckOutcome, UpgradeInformation};
+     use flox_rust_sdk::utils::logging::test_helpers::test_subscriber_message_only;
+     use flox_test_utils::GENERATED_DATA;
+     use time::OffsetDateTime;
+@@ -1423,13 +1428,12 @@ mod upgrade_notification_tests {
+ 
+         let _ = locked.info_mut().insert(UpgradeInformation {
+             last_checked: OffsetDateTime::now_utc(),
+-            upgrade_result: UpgradeResult {
++            outcome: UpgradeCheckOutcome::Succeeded(UpgradeResult {
+                 old_lockfile: Some(environment.lockfile(flox).unwrap().into()),
+                 new_lockfile,
+ 
+                 store_path: None,
+-            },
+-            check_failed: false,
++            }),
+         });
+ 
+         locked.commit().unwrap();
+@@ -1568,13 +1572,12 @@ mod upgrade_notification_tests {
+ 
+             let _ = locked.info_mut().insert(UpgradeInformation {
+                 last_checked: OffsetDateTime::now_utc(),
+-                upgrade_result: UpgradeResult {
++                outcome: UpgradeCheckOutcome::Succeeded(UpgradeResult {
+                     old_lockfile: Some(old_lockfile),
+                     new_lockfile: environment.lockfile(&flox).unwrap().into(),
+ 
+                     store_path: None,
+-                },
+-                check_failed: false,
++                }),
+             });
+ 
+             locked.commit().unwrap();
+@@ -1622,8 +1625,7 @@ mod upgrade_notification_tests {
+ 
+             let _ = locked.info_mut().insert(UpgradeInformation {
+                 last_checked: OffsetDateTime::now_utc(),
+-                upgrade_result,
+-                check_failed: false,
++                outcome: UpgradeCheckOutcome::Succeeded(upgrade_result),
+             });
+ 
+             locked.commit().unwrap();
+```
+
+**File**: `cli/flox/src/commands/check_for_upgrades.rs` (modified, +63/-41)
+```diff
+@@ -13,14 +13,20 @@ use flox_rust_sdk::models::environment::{
+     UpgradeResult,
+ };
+ use flox_rust_sdk::providers::catalog::CatalogQoS;
+-use flox_rust_sdk::providers::upgrade_checks::{UpgradeInformation, UpgradeInformationGuard};
++use flox_rust_sdk::providers::upgrade_checks::{
++    FailedUpgradeCheck,
++    UpgradeCheckOutcome,
++    UpgradeInformation,
++    UpgradeInformationGuard,
++};
+ use serde::de::DeserializeOwned;
+ use time::{Duration, OffsetDateTime};
+ use tracing::{debug, info_span, instrument};
+ 
+ use super::UninitializedEnvironment;
+ use crate::subcommand_metric;
+ use crate::utils::detached::{DetachedCommand, LogFile};
++use crate::utils::errors::format_error;
+ 
+ /// By default check once a day
+ const DEFAULT_TIMEOUT_SECONDS: i64 = 24 * 60 * 60;
+@@ -120,10 +126,10 @@ fn check_for_package_upgrades(
+     // - has recently been fetched
+     // Otherwise, run a dry-upgrade of the environment and store the new information
+     if let Some(info) = upgrade_information.info() {
+-        let environment_lockfile = environment.lockfile(flox)?.into();
++        let environment_lockfile: Lockfile = environment.lockfile(flox)?.into();
+ 
+         let is_information_for_current_lockfile =
+-            info.upgrade_result.old_lockfile == Some(environment_lockfile);
++            info.checked_lockfile() == Some(&environment_lockfile);
+         let is_checked_recently = (OffsetDateTime::now_utc() - info.last_checked) < timeout;
+ 
+         if is_information_for_current_lockfile && is_checked_recently {
+@@ -161,22 +167,24 @@ fn check_for_package_upgrades(
+     // A failure is recorded too, so that a check that keeps failing, such as
+     // a resolve the catalog refuses, reruns once per `timeout` rather than on
+     // every activation.
+-    let (new_info, exit_branch) = match upgrade_result {
++    let (outcome, exit_branch) = match upgrade_result {
+         Ok(upgrade_result) => (
+-            UpgradeInformation {
+-                last_checked: OffsetDateTime::now_utc(),
+-                upgrade_result,
+-                check_failed: false,
+-            },
++            UpgradeCheckOutcome::Succeeded(upgrade_result),
+             ExitBranch::Checked,
+         ),
+         Err(err) => (
+-            UpgradeInformation::failed_check(current_lockfile),
++            UpgradeCheckOutcome::Failed(FailedUpgradeCheck {
++                lockfile: current_lockfile,
++                error: format_error(&err),
++            }),
+             ExitBranch::CheckFailed(err),
+         ),
+     };
+ 
+-    let _ = locked.info_mut().insert(new_info);
++    let _ = locked.info_mut().insert(UpgradeInformation {
++        last_checked: OffsetDateTime::now_utc(),
++        outcome,
++    });
+ 
+     locked.commit()?;
+ 
+@@ -288,12 +296,11 @@ mod tests {
+         let mut locked = upgrade_information.lock_if_unlocked().unwrap().unwrap();
+         let _ = locked.info_mut().insert(UpgradeInformation {
+             last_checked: OffsetDateTime::now_utc(),
+-            upgrade_result: UpgradeResult {
++            outcome: UpgradeCheckOutcome::Succeeded(UpgradeResult {
+                 old_lockfile: Some(environment.lockfile(&flox).unwrap().into()),
+                 new_lockfile: environment.lockfile(&flox).unwrap().into(),
+                 store_path: None,
+-            },
+-            check_failed: false,
++            }),
+         });
+         locked.commit().unwrap();
+ 
+@@ -369,13 +376,15 @@ mod tests {
+         // assert that the upgrade information was stored
+         let upgrade_information = UpgradeInformationGuard::read_in(cache_path).unwrap();
+ 
+-        assert!(upgrade_information.info().is_some());
+-        let info = upgrade_information.info().as_ref().unwrap();
+-        assert!(!info.check_failed);
+-        assert!(info.upgrade_result.old_lockfile.is_some());
++        let upgrade_result = upgrade_information
++            .info()
++            .as_ref()
++            .and_then(UpgradeInformation::upgrade_result)
++            .expect("a successful check was recorded");
++        assert!(upgrade_result.old_lockfile.is_some());
+         assert_ne!(
+-            &info.upgrade_result.new_lockfile,
+-            info.upgrade_result.old_lockfile.as_ref().unwrap()
++            &upgrade_result.new_lockfile,
++            upgrade_result.old_lockfile.as_ref().unwrap()
+         );
+     }
+ 
+@@ -423,26 +432,34 @@ mod tests {
+         );
+         let guard = UpgradeInformationGuard::read_in(&cache_path).unwrap();
+         let upgrades_available = guard.info().clone().unwrap();
+-        assert!(!upgrades_available.upgrade_result.diff().is_empty());
++        assert!(
++            !upgrades_available
++                .upgrade_result()
++                .unwrap()
++                .diff()
++                .is_empty()
++        );
+ 
+         let server = MockServer::start_async().await;
+         let resolve = refuse_resolves(&server);
+         flox.floxhub_client = FloxhubClient::new(client_config(&server.base_url())).unwrap();
+ 
+         let exit_branch =
+             check_f
+```
+
+**File**: `cli/flox/src/commands/list.rs` (modified, +63/-21)
+```diff
+@@ -72,8 +72,10 @@ enum UpgradesStatus {
+     ChangedSinceCheck,
+     /// Upgrades are available for other systems but not the current one.
+     OtherSystemsOnly,
+-    /// No background check has run yet, or the last one failed.
++    /// The cache file does not exist (no background check has run yet).
+     NotChecked,
++    /// The last background check of the current lockfile failed.
++    CheckFailed,
+     /// The cache exists and all packages are up to date.
+     None,
+ }
+@@ -378,6 +380,7 @@ impl List {
+                 UpgradesStatus::Available(_) => "available".to_string(),
+                 UpgradesStatus::None => "none".to_string(),
+                 UpgradesStatus::NotChecked => "not checked".to_string(),
++                UpgradesStatus::CheckFailed => "check failed".to_string(),
+                 UpgradesStatus::ChangedSinceCheck => "changed since check".to_string(),
+                 UpgradesStatus::OtherSystemsOnly => "other systems only".to_string(),
+             };
+@@ -486,6 +489,7 @@ impl List {
+                 hints.push("Upgrades available: 'flox upgrade'".to_string())
+             },
+             Some(UpgradesStatus::NotChecked)
++            | Some(UpgradesStatus::CheckFailed)
+             | Some(UpgradesStatus::OtherSystemsOnly)
+             | Some(UpgradesStatus::ChangedSinceCheck) => {
+                 hints.push("Upgrade status unknown: 'flox upgrade --dry-run'".to_string())
+@@ -513,15 +517,20 @@ impl List {
+             return Ok(None);
+         };
+ 
+-        let current_lockfile = environment.lockfile(flox)?.into();
++        let current_lockfile: Lockfile = environment.lockfile(flox)?.into();
+ 
+-        if Some(current_lockfile) != info.upgrade_result.old_lockfile {
++        if info.checked_lockfile() != Some(&current_lockfile) {
+             // todo: delete the info file?
+             debug!("Not using upgrade information; lockfile has changed since last check");
+             return Ok(None);
+         }
+ 
+-        Ok(Some(info.upgrade_result.diff_for_system(&flox.system)))
++        let Some(upgrade_result) = info.upgrade_result() else {
++            debug!("Not displaying upgrade information; the last upgrade check failed");
++            return Ok(None);
++        };
 +
-+# Prompt integrations rewrite PROMPT_COMMAND after the hook registers. Registers
-+# twice in each layout and prints the resulting PROMPT_COMMAND, with newlines
-+# shown as `|`.
-+# Usage: assert_registered_layouts <bash>
-+assert_registered_layouts() {
-+  project_setup
-+  export PROJECT_DIR
-+  cat > "$BATS_TEST_TMPDIR/layouts" <<'EOF_LAYOUTS'
-+set -eu
-+export FLOX_SHELL=$BASH
-+register() {
-+  eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
-+  eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
-+  echo "$1: ${PROMPT_COMMAND//$'\n'/|}"
-+}
-+# The first line differs between bash-preexec versions.
-+PROMPT_COMMAND=$'__bp_precmd_invoke_cmd "$_"\n_flox_hook\n__bp_interactive_mode'
-+register bash-preexec
-+PROMPT_COMMAND=$'__bp_precmd_invoke_cmd\n_flox_hook\n__bp_interactive_mode'
-+register old-bash-preexec
-+PROMPT_COMMAND='history -a; _flox_hook'
-+register space
-+# Only a whole command counts.
-+PROMPT_COMMAND=my_flox_hook
-+register similar-name
-+__vsc_original_prompt_command='_flox_hook;user_prompt'
-+PROMPT_COMMAND=__vsc_prompt_cmd_original
-+register vscode
-+# The saved commands no longer run once the wrapper is replaced.
-+PROMPT_COMMAND=user_prompt
-+register vscode-replaced
-+unset P
++        Ok(Some(upgrade_result.diff_for_system(&flox.system)))
+     }
+ 
+     /// Determine the upgrade status from the on-disk cache, without any
+@@ -540,24 +549,24 @@ impl List {
+             return Ok((UpgradesStatus::NotChecked, None));
+         };
+ 
+-        if info.check_failed {
+-            return Ok((UpgradesStatus::NotChecked, None));
+-        }
+-
+         let checked_at = info
+             .last_checked
+             .format(&Rfc3339)
+             .ok()
+             .map(|s| s.to_string());
+ 
+-        if info.upgrade_result.old_lockfile.as_ref() != Some(current_lockfile) {
++        if info.checked_lockfile() != Some(current_lockfile) {
+             debug!("Upgrade cache references a different lockfile");
+             return Ok((UpgradesStatus::ChangedSinceCheck, checked_at));
+         }
+ 
++        let Some(upgrade_result) = info.upgrade_result() else {
++            return Ok((UpgradesStatus::CheckFailed, checked_at));
++        };
++
+         // Call diff() once and inspect the full map, then extract the
+         // current-system slice without a second walk.
+-        let diff_all = info.upgrade_result.diff();
++        let diff_all = upgrade_result.diff();
+         let has_any = !diff_all.is_empty();
+         let diff_current: SingleSystemUpgradeDiff = diff_all
+             .into_iter()
+@@ -976,12 +985,17 @@ mod tests {
+         new_path_environment_from_env_files,
+         new_path_environment_in,
+     };
+-    use flox_rust_sdk::providers::upgrade_checks::UpgradeInformation;
++    use flox_rust_sdk::providers::upgrade_checks::{
++        FailedUpgradeCheck,
++        UpgradeCheckOutcome,
++        UpgradeInformation,
++    };
+     use flox_rust_sdk::utils::logging::test_helpers::test_subscriber_message_only;
+     use flox_test_utils::GENERATED_DATA;
+     use flox_test_utils::manifests::FORMER_DEFAULT_SYSTEMS;
+     use indoc::indoc;
+     use pretty_assertions::assert_eq;
++    use time::OffsetDateTime;
+     use tracing::instrument::WithSubscriber;
+ 
+     use super::*;
+@@ -1906,27 +1920,55 @@ mod tests {
+         );
+     }
+ 
++    /// Record a failed background check of `checked_lockfile`.
++    fn record_failed_check(environment: &mut ConcreteEnvironment, checked_lockfile: Lockfile) {
++        let guard = UpgradeInformationGuard::read_in(environment.cache_path().unwrap()).unwrap();
++        let mut locked = guard.lock_if_unlocked().unwrap().unwrap();
++        let _ = locked.info_mut().insert(UpgradeInformation {
++            last_checked: OffsetDateTime::UNIX_EPOCH,
++            outcome: UpgradeCheckOutcome::Failed(FailedUpgradeCheck {
++                lockfile: checked_lockfile,
++                error: "Log in to FloxHub.".to_string(),
++            }),
++        });
++        locked.commit().unwrap();
++    }
++
+     /// A fail
+```
+
+**File**: `cli/tests/activate.bats` (modified, +8/-2)
+```diff
+@@ -5467,10 +5467,16 @@ Setting PATH from .bashrc"
+     # process records the failure; the wait is what fails otherwise.
+     timeout 5s bash -c "while [ ! -f .flox/cache/upgrade-checks.json ]; do sleep 0.1; done"
+ 
+-    # The record is a failure that reports no upgrades.
+-    run jq '.check_failed and .upgrade_result.new_lockfile == .upgrade_result.old_lockfile' .flox/cache/upgrade-checks.json
++    # The record holds the lockfile that the check failed to upgrade and why.
++    run jq --slurpfile lockfile .flox/env/manifest.lock \
++      '.failed_check.lockfile == $lockfile[0] and (.failed_check.error | length > 0)' \
++      .flox/cache/upgrade-checks.json
+     assert_success
+     assert_output true
++
++    run "$FLOX_BIN" list --all
++    assert_success
++    assert_line "Upgrades:             check failed"
+ }
+ 
+ # =============================================================================
 ```
 
 ---
 
-### Incident Patch 2: `cb0e42ad` (2026-11-26)
-**Commit Message**: fix: preserve HOME when USER is unset (#4883)
+### Incident Patch 2: `a6afd47d` (2026-12-10)
+**Commit Message**: fix(check-for-upgrades): record a failed check's lockfile and error
 
-Fixes #4628
+A failed upgrade check was recorded as the current lockfile upgraded to
+itself, plus a `check_failed` flag. That stored a new lockfile that was
+never computed and dropped the reason for the failure.
+
+A failed check now records only the lockfile it failed to upgrade and
+the error, formatted as the user would see it, under a `failed_check`
+key. A successful check keeps its `upgrade_result` record unchanged.
+CLI versions without this change cannot parse a failed check's record,
+so they discard it and check again, as they did before.
+
+`flox list --all` now shows "Upgrades: check failed" after a failed
+check of the current lockfile, with the time of the check.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `cli/flox-rust-sdk/src/providers/upgrade_checks.rs` (modified, +80/-50)
+```diff
+@@ -29,37 +29,52 @@ pub struct UpgradeInformation {
+     /// The last time the upgrade check was performed
+     #[serde(with = "time::serde::iso8601")]
+     pub last_checked: OffsetDateTime,
+-    /// The result of the last upgrade check
+-    pub upgrade_result: UpgradeResult,
+-    /// Whether the last upgrade check failed.
+-    ///
+-    /// A failed check is still recorded so that the check is not retried
+-    /// until `last_checked` has aged out.
+-    /// Its `upgrade_result` is the current lockfile upgraded to itself,
+-    /// so that it reports no upgrades.
+-    /// CLI versions that predate this field ignore it and read the record as
+-    /// a successful check that found no upgrades.
+-    /// The field is omitted when `false`,
+-    /// so that successful checks are written exactly as those versions write them.
+-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+-    pub check_failed: bool,
++    /// The outcome of the last upgrade check
++    #[serde(flatten)]
++    pub outcome: UpgradeCheckOutcome,
+ }
+ 
+ impl UpgradeInformation {
+-    /// Record a failed upgrade check of `lockfile`, checked now.
+-    pub fn failed_check(lockfile: Lockfile) -> Self {
+-        UpgradeInformation {
+-            last_checked: OffsetDateTime::now_utc(),
+-            upgrade_result: UpgradeResult {
+-                old_lockfile: Some(lockfile.clone()),
+-                new_lockfile: lockfile,
+-                store_path: None,
+-            },
+-            check_failed: true,
++    /// The lockfile that the check upgraded or failed to upgrade.
++    pub fn checked_lockfile(&self) -> Option<&Lockfile> {
++        match &self.outcome {
++            UpgradeCheckOutcome::Succeeded(upgrade_result) => upgrade_result.old_lockfile.as_ref(),
++            UpgradeCheckOutcome::Failed(failed_check) => Some(&failed_check.lockfile),
++        }
++    }
++
++    /// The result of the check, if it succeeded.
++    pub fn upgrade_result(&self) -> Option<&UpgradeResult> {
++        match &self.outcome {
++            UpgradeCheckOutcome::Succeeded(upgrade_result) => Some(upgrade_result),
++            UpgradeCheckOutcome::Failed(_) => None,
+         }
+     }
+ }
+ 
++/// The outcome of an upgrade check.
++///
++/// Each variant is written under its own key. A successful check keeps the
++/// `upgrade_result` key, so its record is unchanged from older CLI versions.
++/// Those versions fail to parse a failed check's record, discard it, and
++/// check again.
++#[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
++#[allow(clippy::large_enum_variant)] // a guard holds a single record
++pub enum UpgradeCheckOutcome {
++    #[serde(rename = "upgrade_result")]
++    Succeeded(UpgradeResult),
++    #[serde(rename = "failed_check")]
++    Failed(FailedUpgradeCheck),
++}
++
++#[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
++pub struct FailedUpgradeCheck {
++    /// The lockfile that the check failed to upgrade
++    pub lockfile: Lockfile,
++    /// Why the check failed, as it would be shown to the user
++    pub error: String,
++}
++
+ /// A guard for a file containing upgrade information,
+ /// located at [Self::upgrade_information_path].
+ /// A guard is created in an [Unlocked] state,
+@@ -310,12 +325,11 @@ mod tests {
+ 
+         *locked.info_mut() = Some(UpgradeInformation {
+             last_checked: OffsetDateTime::now_utc().replace_millisecond(0).unwrap(),
+-            upgrade_result: UpgradeResult {
++            outcome: UpgradeCheckOutcome::Succeeded(UpgradeResult {
+                 old_lockfile: None,
+                 new_lockfile: Lockfile::default(),
+                 store_path: None,
+-            },
+-            check_failed: false,
++            }),
+         });
+ 
+         drop(locked);
+@@ -332,12 +346,11 @@ mod tests {
+         let mut locked = guard.lock_if_unlocked().unwrap().unwrap();
+         let info = UpgradeInformation {
+             last_checked: OffsetDateTime::now_utc().replace_millisecond(0).unwrap(),
+-            upgrade_result: UpgradeResult {
++            outcome: UpgradeCheckOutcome::Succeeded(UpgradeResult {
+                 old_lockfile: None,
+                 new_lockfile: Lockfile::default(),
+                 store_path: None,
+-            },
+-            check_failed: false,
++            }),
+         };
+         let _ = locked.info_mut().insert(info.clone());
+         locked.commit().unwrap();
+@@ -348,8 +361,7 @@ mod tests {
+         assert_eq!(guard.info(), &Some(info));
+     }
+ 
+-    /// A record of a successful check as every CLI version writes it, and as
+-    /// versions without `check_failed` expect to read it.
++    /// A record of a successful check as every CLI version writes it.
+     fn successful_check_record(lockfile: &serde_json::Value) -> serde_json::Value {
+         serde_json::json!({
+             "last_checked": "+001970-01-01T00:00:00.000000000Z",
+@@ -364,17 +376,16 @@ mod tests {
+     fn successful_check(lockfile: Lockfile) -> UpgradeInformation {
+         UpgradeInformation {
+             last_checked: Off
+```
+
+**File**: `cli/flox/src/commands/activate.rs` (modified, +12/-10)
+```diff
+@@ -1043,11 +1043,16 @@ fn notify_upgrades_if_available(
+         return Ok(());
+     };
+ 
++    let Some(upgrade_result) = info.upgrade_result() else {
++        debug!("Not notifying user of upgrade, the last upgrade check failed");
++        return Ok(());
++    };
++
+     notify_package_upgrades(
+         flox,
+         environment,
+         lockfile,
+-        &info.upgrade_result,
++        upgrade_result,
+         environment_select,
+     )?;
+ 
+@@ -1368,7 +1373,7 @@ mod upgrade_notification_tests {
+         new_named_path_environment_from_env_files,
+         new_path_environment_from_env_files,
+     };
+-    use flox_rust_sdk::providers::upgrade_checks::UpgradeInformation;
++    use flox_rust_sdk::providers::upgrade_checks::{UpgradeCheckOutcome, UpgradeInformation};
+     use flox_rust_sdk::utils::logging::test_helpers::test_subscriber_message_only;
+     use flox_test_utils::GENERATED_DATA;
+     use time::OffsetDateTime;
+@@ -1423,13 +1428,12 @@ mod upgrade_notification_tests {
+ 
+         let _ = locked.info_mut().insert(UpgradeInformation {
+             last_checked: OffsetDateTime::now_utc(),
+-            upgrade_result: UpgradeResult {
++            outcome: UpgradeCheckOutcome::Succeeded(UpgradeResult {
+                 old_lockfile: Some(environment.lockfile(flox).unwrap().into()),
+                 new_lockfile,
+ 
+                 store_path: None,
+-            },
+-            check_failed: false,
++            }),
+         });
+ 
+         locked.commit().unwrap();
+@@ -1568,13 +1572,12 @@ mod upgrade_notification_tests {
+ 
+             let _ = locked.info_mut().insert(UpgradeInformation {
+                 last_checked: OffsetDateTime::now_utc(),
+-                upgrade_result: UpgradeResult {
++                outcome: UpgradeCheckOutcome::Succeeded(UpgradeResult {
+                     old_lockfile: Some(old_lockfile),
+                     new_lockfile: environment.lockfile(&flox).unwrap().into(),
+ 
+                     store_path: None,
+-                },
+-                check_failed: false,
++                }),
+             });
+ 
+             locked.commit().unwrap();
+@@ -1622,8 +1625,7 @@ mod upgrade_notification_tests {
+ 
+             let _ = locked.info_mut().insert(UpgradeInformation {
+                 last_checked: OffsetDateTime::now_utc(),
+-                upgrade_result,
+-                check_failed: false,
++                outcome: UpgradeCheckOutcome::Succeeded(upgrade_result),
+             });
+ 
+             locked.commit().unwrap();
+```
+
+**File**: `cli/flox/src/commands/check_for_upgrades.rs` (modified, +63/-41)
+```diff
+@@ -13,14 +13,20 @@ use flox_rust_sdk::models::environment::{
+     UpgradeResult,
+ };
+ use flox_rust_sdk::providers::catalog::CatalogQoS;
+-use flox_rust_sdk::providers::upgrade_checks::{UpgradeInformation, UpgradeInformationGuard};
++use flox_rust_sdk::providers::upgrade_checks::{
++    FailedUpgradeCheck,
++    UpgradeCheckOutcome,
++    UpgradeInformation,
++    UpgradeInformationGuard,
++};
+ use serde::de::DeserializeOwned;
+ use time::{Duration, OffsetDateTime};
+ use tracing::{debug, info_span, instrument};
+ 
+ use super::UninitializedEnvironment;
+ use crate::subcommand_metric;
+ use crate::utils::detached::{DetachedCommand, LogFile};
++use crate::utils::errors::format_error;
+ 
+ /// By default check once a day
+ const DEFAULT_TIMEOUT_SECONDS: i64 = 24 * 60 * 60;
+@@ -120,10 +126,10 @@ fn check_for_package_upgrades(
+     // - has recently been fetched
+     // Otherwise, run a dry-upgrade of the environment and store the new information
+     if let Some(info) = upgrade_information.info() {
+-        let environment_lockfile = environment.lockfile(flox)?.into();
++        let environment_lockfile: Lockfile = environment.lockfile(flox)?.into();
+ 
+         let is_information_for_current_lockfile =
+-            info.upgrade_result.old_lockfile == Some(environment_lockfile);
++            info.checked_lockfile() == Some(&environment_lockfile);
+         let is_checked_recently = (OffsetDateTime::now_utc() - info.last_checked) < timeout;
+ 
+         if is_information_for_current_lockfile && is_checked_recently {
+@@ -161,22 +167,24 @@ fn check_for_package_upgrades(
+     // A failure is recorded too, so that a check that keeps failing, such as
+     // a resolve the catalog refuses, reruns once per `timeout` rather than on
+     // every activation.
+-    let (new_info, exit_branch) = match upgrade_result {
++    let (outcome, exit_branch) = match upgrade_result {
+         Ok(upgrade_result) => (
+-            UpgradeInformation {
+-                last_checked: OffsetDateTime::now_utc(),
+-                upgrade_result,
+-                check_failed: false,
+-            },
++            UpgradeCheckOutcome::Succeeded(upgrade_result),
+             ExitBranch::Checked,
+         ),
+         Err(err) => (
+-            UpgradeInformation::failed_check(current_lockfile),
++            UpgradeCheckOutcome::Failed(FailedUpgradeCheck {
++                lockfile: current_lockfile,
++                error: format_error(&err),
++            }),
+             ExitBranch::CheckFailed(err),
+         ),
+     };
+ 
+-    let _ = locked.info_mut().insert(new_info);
++    let _ = locked.info_mut().insert(UpgradeInformation {
++        last_checked: OffsetDateTime::now_utc(),
++        outcome,
++    });
+ 
+     locked.commit()?;
+ 
+@@ -288,12 +296,11 @@ mod tests {
+         let mut locked = upgrade_information.lock_if_unlocked().unwrap().unwrap();
+         let _ = locked.info_mut().insert(UpgradeInformation {
+             last_checked: OffsetDateTime::now_utc(),
+-            upgrade_result: UpgradeResult {
++            outcome: UpgradeCheckOutcome::Succeeded(UpgradeResult {
+                 old_lockfile: Some(environment.lockfile(&flox).unwrap().into()),
+                 new_lockfile: environment.lockfile(&flox).unwrap().into(),
+                 store_path: None,
+-            },
+-            check_failed: false,
++            }),
+         });
+         locked.commit().unwrap();
+ 
+@@ -369,13 +376,15 @@ mod tests {
+         // assert that the upgrade information was stored
+         let upgrade_information = UpgradeInformationGuard::read_in(cache_path).unwrap();
+ 
+-        assert!(upgrade_information.info().is_some());
+-        let info = upgrade_information.info().as_ref().unwrap();
+-        assert!(!info.check_failed);
+-        assert!(info.upgrade_result.old_lockfile.is_some());
++        let upgrade_result = upgrade_information
++            .info()
++            .as_ref()
++            .and_then(UpgradeInformation::upgrade_result)
++            .expect("a successful check was recorded");
++        assert!(upgrade_result.old_lockfile.is_some());
+         assert_ne!(
+-            &info.upgrade_result.new_lockfile,
+-            info.upgrade_result.old_lockfile.as_ref().unwrap()
++            &upgrade_result.new_lockfile,
++            upgrade_result.old_lockfile.as_ref().unwrap()
+         );
+     }
+ 
+@@ -423,26 +432,34 @@ mod tests {
+         );
+         let guard = UpgradeInformationGuard::read_in(&cache_path).unwrap();
+         let upgrades_available = guard.info().clone().unwrap();
+-        assert!(!upgrades_available.upgrade_result.diff().is_empty());
++        assert!(
++            !upgrades_available
++                .upgrade_result()
++                .unwrap()
++                .diff()
++                .is_empty()
++        );
+ 
+         let server = MockServer::start_async().await;
+         let resolve = refuse_resolves(&server);
+         flox.floxhub_client = FloxhubClient::new(client_config(&server.base_url())).unwrap();
+ 
+         let exit_branch =
+             check_f
+```
+
+**File**: `cli/flox/src/commands/list.rs` (modified, +63/-21)
+```diff
+@@ -72,8 +72,10 @@ enum UpgradesStatus {
+     ChangedSinceCheck,
+     /// Upgrades are available for other systems but not the current one.
+     OtherSystemsOnly,
+-    /// No background check has run yet, or the last one failed.
++    /// The cache file does not exist (no background check has run yet).
+     NotChecked,
++    /// The last background check of the current lockfile failed.
++    CheckFailed,
+     /// The cache exists and all packages are up to date.
+     None,
+ }
+@@ -378,6 +380,7 @@ impl List {
+                 UpgradesStatus::Available(_) => "available".to_string(),
+                 UpgradesStatus::None => "none".to_string(),
+                 UpgradesStatus::NotChecked => "not checked".to_string(),
++                UpgradesStatus::CheckFailed => "check failed".to_string(),
+                 UpgradesStatus::ChangedSinceCheck => "changed since check".to_string(),
+                 UpgradesStatus::OtherSystemsOnly => "other systems only".to_string(),
+             };
+@@ -486,6 +489,7 @@ impl List {
+                 hints.push("Upgrades available: 'flox upgrade'".to_string())
+             },
+             Some(UpgradesStatus::NotChecked)
++            | Some(UpgradesStatus::CheckFailed)
+             | Some(UpgradesStatus::OtherSystemsOnly)
+             | Some(UpgradesStatus::ChangedSinceCheck) => {
+                 hints.push("Upgrade status unknown: 'flox upgrade --dry-run'".to_string())
+@@ -513,15 +517,20 @@ impl List {
+             return Ok(None);
+         };
+ 
+-        let current_lockfile = environment.lockfile(flox)?.into();
++        let current_lockfile: Lockfile = environment.lockfile(flox)?.into();
+ 
+-        if Some(current_lockfile) != info.upgrade_result.old_lockfile {
++        if info.checked_lockfile() != Some(&current_lockfile) {
+             // todo: delete the info file?
+             debug!("Not using upgrade information; lockfile has changed since last check");
+             return Ok(None);
+         }
+ 
+-        Ok(Some(info.upgrade_result.diff_for_system(&flox.system)))
++        let Some(upgrade_result) = info.upgrade_result() else {
++            debug!("Not displaying upgrade information; the last upgrade check failed");
++            return Ok(None);
++        };
++
++        Ok(Some(upgrade_result.diff_for_system(&flox.system)))
+     }
+ 
+     /// Determine the upgrade status from the on-disk cache, without any
+@@ -540,24 +549,24 @@ impl List {
+             return Ok((UpgradesStatus::NotChecked, None));
+         };
+ 
+-        if info.check_failed {
+-            return Ok((UpgradesStatus::NotChecked, None));
+-        }
+-
+         let checked_at = info
+             .last_checked
+             .format(&Rfc3339)
+             .ok()
+             .map(|s| s.to_string());
+ 
+-        if info.upgrade_result.old_lockfile.as_ref() != Some(current_lockfile) {
++        if info.checked_lockfile() != Some(current_lockfile) {
+             debug!("Upgrade cache references a different lockfile");
+             return Ok((UpgradesStatus::ChangedSinceCheck, checked_at));
+         }
+ 
++        let Some(upgrade_result) = info.upgrade_result() else {
++            return Ok((UpgradesStatus::CheckFailed, checked_at));
++        };
++
+         // Call diff() once and inspect the full map, then extract the
+         // current-system slice without a second walk.
+-        let diff_all = info.upgrade_result.diff();
++        let diff_all = upgrade_result.diff();
+         let has_any = !diff_all.is_empty();
+         let diff_current: SingleSystemUpgradeDiff = diff_all
+             .into_iter()
+@@ -976,12 +985,17 @@ mod tests {
+         new_path_environment_from_env_files,
+         new_path_environment_in,
+     };
+-    use flox_rust_sdk::providers::upgrade_checks::UpgradeInformation;
++    use flox_rust_sdk::providers::upgrade_checks::{
++        FailedUpgradeCheck,
++        UpgradeCheckOutcome,
++        UpgradeInformation,
++    };
+     use flox_rust_sdk::utils::logging::test_helpers::test_subscriber_message_only;
+     use flox_test_utils::GENERATED_DATA;
+     use flox_test_utils::manifests::FORMER_DEFAULT_SYSTEMS;
+     use indoc::indoc;
+     use pretty_assertions::assert_eq;
++    use time::OffsetDateTime;
+     use tracing::instrument::WithSubscriber;
+ 
+     use super::*;
+@@ -1906,27 +1920,55 @@ mod tests {
+         );
+     }
+ 
++    /// Record a failed background check of `checked_lockfile`.
++    fn record_failed_check(environment: &mut ConcreteEnvironment, checked_lockfile: Lockfile) {
++        let guard = UpgradeInformationGuard::read_in(environment.cache_path().unwrap()).unwrap();
++        let mut locked = guard.lock_if_unlocked().unwrap().unwrap();
++        let _ = locked.info_mut().insert(UpgradeInformation {
++            last_checked: OffsetDateTime::UNIX_EPOCH,
++            outcome: UpgradeCheckOutcome::Failed(FailedUpgradeCheck {
++                lockfile: checked_lockfile,
++                error: "Log in to FloxHub.".to_string(),
++            }),
++        });
++        locked.commit().unwrap();
++    }
++
+     /// A fail
+```
+
+**File**: `cli/tests/activate.bats` (modified, +8/-2)
+```diff
+@@ -5467,10 +5467,16 @@ Setting PATH from .bashrc"
+     # process records the failure; the wait is what fails otherwise.
+     timeout 5s bash -c "while [ ! -f .flox/cache/upgrade-checks.json ]; do sleep 0.1; done"
+ 
+-    # The record is a failure that reports no upgrades.
+-    run jq '.check_failed and .upgrade_result.new_lockfile == .upgrade_result.old_lockfile' .flox/cache/upgrade-checks.json
++    # The record holds the lockfile that the check failed to upgrade and why.
++    run jq --slurpfile lockfile .flox/env/manifest.lock \
++      '.failed_check.lockfile == $lockfile[0] and (.failed_check.error | length > 0)' \
++      .flox/cache/upgrade-checks.json
+     assert_success
+     assert_output true
++
++    run "$FLOX_BIN" list --all
++    assert_success
++    assert_line "Upgrades:             check failed"
+ }
+ 
+ # =============================================================================
+```
+
+---
+
+### Incident Patch 3: `88d69cab` (2026-12-14)
+**Commit Message**: fix(build): compute a manifest build's version only when building it (ENT-513) (#4949)
 
 ## Proposed Changes
 
-Startup previously converted an absent `USER` to an empty string,
-treating it as a stale username and replacing both `USER` and an
-explicitly configured `HOME` with the effective user's passwd values.
-This breaks service invocations that deliberately supply a home
-directory without setting `USER`.
+`flox build` and `flox publish` now compute a manifest build's version
+only for the builds they build, and read `version.file` as a path
+instead of running it as part of a shell command. Review
+`package-builder/flox-build.mk`; the tests are in the `version_tests`
+module of `cli/flox-rust-sdk/src/providers/build.rs`.
 
-Keep the distinction between an absent and a stale `USER`. Set `USER` to
-the effective username in both cases, but only reset `HOME` when a
-previous username was present and did not match. This follows the
-issue's suggested fix and preserves the existing sudo/su behavior for
-stale usernames.
+Resolves ENT-513.
 
-Add subprocess-isolated regression tests for absent, matching, and stale
-`USER` values with a custom `HOME`. A focused harness that compiles the
-actual `set_user()` and these tests against the `nix` crate
-(substituting only the logging macro and error alias) shows the
-absent-USER case failing on main and all three passing with this change.
-The complete Nix-based CLI suite was not run because Nix is unavailable
-on the host.
+Before this change, building one package ran the `version.command` of
+every other manifest build in the manifest, including when the package
+was a Nix expression build. Separately, a `version.file` such as
+`"VERSION; touch marker"` ran `touch marker`, because the value was
+pasted unquoted into a shell command.
 
-## Release Notes
-Preserve an explicitly configured home directory when the USER
-environment varia
+<details>
+<summary>How the version is chosen and the file is read</summary>
 
-**File**: `cli/flox/src/main.rs` (modified, +58/-6)
+A build gets a version when it is among the requested packages or is
+reachable from them through `${build}` references. A referenced build is
+built as a prerequisite, so it needs its version for its store path.
+Nothing else in the CLI reads the version of a manifest build that is
+not built. `flox publish` takes the version from the build result, so it
+goes thro
+
+**File**: `cli/flox-rust-sdk/src/providers/build.rs` (modified, +196/-0)
 ```diff
-@@ -356,22 +356,27 @@ impl Display for Exit {
- }
- impl std::error::Error for Exit {}
- 
--/// Resets the `$USER`/`HOME` variables to match `euid`
-+/// Sets `$USER` to match `euid`, resetting `$HOME` only for a stale `$USER`.
- ///
- /// Files written by `sudo flox ...` / `su`,
- /// may write into your user's home (instead of /root).
- /// Resetting `$USER`/`$HOME` will solve that.
- fn set_user() -> Result<()> {
-     {
-         let effective_uid = nix::unistd::geteuid();
--        let user_var = env::var("USER").unwrap_or_default();
-+        let user_var = env::var("USER").ok();
-+        let home_var = env::var_os("HOME");
- 
-         if let Some(effective_user) = nix::unistd::User::from_uid(nix::unistd::geteuid())? {
--            if user_var != effective_user.name {
--                debug!(user_old = %user_var, user = %effective_user.name, home = ?effective_user.dir, "Resetting USER and HOME environment variables");
-+            if user_var.as_deref() != Some(effective_user.name.as_str()) {
-+                debug!(user_old = ?user_var, user = %effective_user.name, "Resetting USER environment variable");
-                 unsafe {
-                     env::set_var("USER", effective_user.name);
--                    env::set_var("HOME", effective_user.dir);
-+                    // An unset USER does not imply that HOME is stale,
-+                    // but make sure HOME is set if it is missing.
-+                    if user_var.is_some() || home_var.is_none() {
-+                        env::set_var("HOME", effective_user.dir);
-+                    }
-                 }
-             }
-         } else {
-@@ -383,12 +388,59 @@ fn set_user() -> Result<()> {
-             // Bottom line - don't abort or warn if we cannot find a passwd
-             // entry for the euid, but do log it in debug output so that we can
-             // diagnose whether it has contributed to user reported issues.
--            debug!(euid = %effective_uid, user = %user_var, "Unable to get passwd entry for USER and HOME check");
-+            debug!(euid = %effective_uid, user = ?user_var, "Unable to get passwd entry for USER and HOME check");
-         };
-         Ok(())
+@@ -4501,6 +4501,202 @@ mod tests {
      }
  }
  
 +#[cfg(test)]
-+mod set_user_tests {
-+    use super::*;
++mod version_tests {
++    use std::fs;
 +
-+    fn check_user_home(user: Option<&str>, home: Option<&str>, reset_home: bool) {
-+        let effective_user = nix::unistd::User::from_uid(nix::unistd::geteuid())
-+            .unwrap()
-+            .unwrap();
-+        let expected_home = if reset_home {
-+            effective_user.dir.into_os_string()
-+        } else {
-+            home.expect("HOME must be set when it is preserved").into()
-+        };
++    use indoc::{formatdoc, indoc};
 +
-+        temp_env::with_vars([("USER", user), ("HOME", home)], || {
-+            set_user().unwrap();
-+            assert_eq!(
-+                (env::var("USER").unwrap(), env::var_os("HOME").unwrap()),
-+                (effective_user.name, expected_home)
-+            );
-+        });
++    use crate::flox::test_helpers::flox_instance;
++    use crate::models::environment::Environment;
++    use crate::models::environment::path_environment::test_helpers::new_path_environment;
++    use crate::providers::build::test_helpers::{
++        assert_build_status,
++        assert_build_status_with_nix_expr,
++        prepare_nix_expressions_in,
++    };
++    use crate::providers::git::{GitCommandProvider, GitProvider};
++
++    #[test]
++    fn building_a_nix_expression_does_not_run_manifest_version_commands() {
++        let pname = "foo".to_string();
++        let (flox, tempdir) = flox_instance();
++        let marker = tempdir.path().join("version-command-ran");
++
++        let manifest = formatdoc! {r#"
++            version = 1
++
++            [build.bar]
++            command = """
++                echo bar > $out
++            """
++            version.command = "touch {}; echo 1.0.0"
++        "#, marker.display()};
++        let mut env = new_path_environment(&flox, &manifest);
++        let expressions_ref = prepare_nix_expressions_in(&tempdir, &[(&[&pname], indoc! {r#"
++            {runCommand}: runCommand "foo" {} "touch $out"
++            "#})]);
++
++        assert_build_status_with_nix_expr(
++            &flox,
++            &mut env,
++            &expressions_ref,
++            &pname,
++            None,
++            None,
++            true,
++        );
++
++        assert!(
++            !marker.exists(),
++            "building a Nix expression ran another build's version.command"
++        );
 +    }
 +
 +    #[test]
-+    fn unset_user_preserves_home() {
-+        check_user_home(None, Some("/flox-custom-home"), false);
++    fn building_a_manifest_build_does_not_run_other_version_commands() {
++        let (flox, tempdir) = flox_instance();
++        let marker = tempdir.path().join("version-command-ran");
++
++        let manifest = formatdoc! {r#"
++            version = 1
++
++            [build.foo]
++            command = """
++                echo foo > $out
++            """
++            version.command = "echo 2.0.0"
++
++            [build.bar]
++            command = """
++                echo bar > $out
++            """
++            version.command = "touch {}; echo 1.0.0"
++        "#, marker.display()};
++        let mut env = new_path_environment(&flox, &manifest);
++
++        let collected = assert_build_status(&flox, &mut env, "foo", None, true);
++
++        // The build being built still gets its version from its command.
++        assert_eq!(collected.build_results.unwrap()[0].version, "2.0.0");
++        assert!(
++            !marker.exists(),
++            "building one manifest build ran another's version.command"
++        );
 +    }
 +
 +    #[test]
-+    fn matching_user_preserves_home() {
-+        let user = nix::unistd::User::from_uid(nix::unistd::geteuid())
-+            .unwrap()
-+            .unwrap();
-+        check_user_home(Some(&user.name), Some("/flox-custom-home"), false);
++    fn building_a_manifest_build_runs_version_commands_of_builds_it_references() {
++        let (flox, tempdir) = flox_instance();
++        let marker = tempdir.path().join("version-command-ran");
++
++        let manifest = formatdoc! {r#"
++            version = 1
++
++            [build.foo]
++            command = """
++                cat ${{bar}} > $out
++            """
++
++            [build.bar]
++            command = """
++                echo bar > $out
++            """
++            version.command = "touch {}; echo 1.0.0"
++        "#, marker.display()};
++        let mut env = new_path_environment(&flox, &manifest);
++
++        assert_build_status(&flox, &mut env, "foo", None, true);
++
++        // `bar` is built as a prerequisite of `foo`, so it needs its version.
++        assert!(
++            marker.exists(),
++            "a referenced build did not get its version"
++        );
 +    }
 +
 +    #[test]
-+    fn stale_user_resets_home() {
-+        check_user_home(Some("flox-stale-user"), Some("/flox-custom-home"), true);
++    fn version_file_is_read_as_a_path_not_run_as_a_shell_command() {
++        let (flox, _tempdir) = flox_instance();
++        // Run by a shell, this would create `marker` in the environment's
++        // directory. Read as a path, it names the file written below.
++        let version_file = "VERSION; touch marker";
++
++        let manifest = formatdoc! {r#"
++            version = 1
++
++            [build.foo]
++            command = """
++                echo foo > $out
++            """
++            version.file = "{version_file}"
++        "#};
++        let mut env = new_path_environment(&flox, &manifest);
++        let env_path = env.parent_path().unwrap();
++        // A real file whose name is literally `VERSION; touch marker`.
++        fs::write(env_path.join(version_file), "3.1.4").unwrap();
++
++        let collected = assert_build_status(&flox, &mut env, "foo", None, true);
++
++        assert!(
++            !env_path.join("marker").exists(),
++            "version.file was run as a shell command"
++        );
++        assert_eq!(collected.build_results.unwrap()[0].version, "3.1.4");
 +    }
 +
-+    #[test]
-+    fn unset_user_and_home_sets_home() {
-+        check_user_home(None, None, true);
-+    }
-+}
-+
- /// Avoid SIGPIPE from killing the process
- ///
- /// SECURITY: This is safe because we are setting the signal handler to the default
++    /// Build `foo` with the given sandbox mode and return how many times its
++    /// `version.command` ran. The command appends a line to a log on every
++    /// run, where a `touch`ed marker could not tell one run from several.
++    fn versio
 ```
 
----
-
-### Incident Patch 3: `11c34676` (2026-11-25)
-**Commit Message**: fix(activate): avoid repeated bash hooks and keep prompt callbacks
-
-Every in-place activation registers _flox_hook in PROMPT_COMMAND again,
-including each one the hook performs on entering a directory. A hook that
-registration fails to find is added again, so each prompt runs
-`flox hook-env` more than once. Fix several distinct problems:
-
-- Bash before 5.1 (including macOS's 3.2): keep the user's callback. These
-  versions run only element zero of an array, so inserting the hook there
-  displaced it. Prefix element zero instead:
-
-      before: (user_prompt)
-      old:    (_flox_hook user_prompt)
-      new:    ("_flox_hook;user_prompt")
-
-- Bash before 5.1: add the hook again if another element displaced it from
-  element zero, where it no longer runs.
-- Arrays on Bash 5.1+: find the hook in any element. It is still added as
-  its own element, which preserves `$_` and PIPESTATUS.
-- VS Code: find the hook in the text saved behind VS Code's prompt wrapper,
-  while that wrapper is in place.
-- bash-preexec: find the hook between newlines. Its exact lines aren't
-  matched because they differ in the copies other tools bundle.
-- `history -a; $PROMPT_COMMAND`: find the hook after `; `.
-
-Know
-
-**File**: `cli/flox-activations/src/gen_rc/bash.rs` (modified, +30/-6)
+**File**: `cli/flox/doc/manifest.toml.md` (modified, +2/-0)
 ```diff
-@@ -426,11 +426,23 @@ mod tests {
-               trap - SIGINT;
-               return $_prev_exit;
-             };
--            if [[ ";${PROMPT_COMMAND[*]:-};" != *";_flox_hook;"* ]]; then
--              if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
--                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
-+            if ! (
-+              _flox_nl=$'\n';
-+              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )); then
-+                _flox_commands="${PROMPT_COMMAND:-}";
-               else
-+                builtin printf -v _flox_commands '%s;' "${PROMPT_COMMAND[@]:-}";
-+              fi;
-+              if [[ "${PROMPT_COMMAND:-}" == "__vsc_prompt_cmd_original" ]]; then
-+                _flox_commands="$_flox_commands;${__vsc_original_prompt_command:-}";
-+              fi;
-+              _flox_commands=";${_flox_commands//$_flox_nl/;};";
-+              [[ "${_flox_commands//; /;}" == *";_flox_hook;"* ]];
-+            ); then
-+              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )) || [[ "$(declare -p PROMPT_COMMAND 2>&1)" != "declare -a"* ]]; then
-                 PROMPT_COMMAND="_flox_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}";
-+              else
-+                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
-               fi;
-             fi;
-         "#]].assert_eq(&output);
-@@ -475,11 +487,23 @@ mod tests {
-               trap - SIGINT;
-               return $_prev_exit;
-             };
--            if [[ ";${PROMPT_COMMAND[*]:-};" != *";_flox_hook;"* ]]; then
--              if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
--                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
-+            if ! (
-+              _flox_nl=$'\n';
-+              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )); then
-+                _flox_commands="${PROMPT_COMMAND:-}";
-               else
-+                builtin printf -v _flox_commands '%s;' "${PROMPT_COMMAND[@]:-}";
-+              fi;
-+              if [[ "${PROMPT_COMMAND:-}" == "__vsc_prompt_cmd_original" ]]; then
-+                _flox_commands="$_flox_commands;${__vsc_original_prompt_command:-}";
-+              fi;
-+              _flox_commands=";${_flox_commands//$_flox_nl/;};";
-+              [[ "${_flox_commands//; /;}" == *";_flox_hook;"* ]];
-+            ); then
-+              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )) || [[ "$(declare -p PROMPT_COMMAND 2>&1)" != "declare -a"* ]]; then
-                 PROMPT_COMMAND="_flox_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}";
-+              else
-+                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
-               fi;
-             fi;
-         "#]].assert_eq(&output);
-```
-
-**File**: `cli/flox-activations/src/hook.rs` (modified, +43/-3)
-```diff
-@@ -55,6 +55,34 @@ use indoc::formatdoc;
- pub fn bash_hook(flox_bin: &str) -> String {
-     let flox_bin = shell_escape::escape(Cow::Borrowed(flox_bin));
-     let marker = prompt_hook_marker_value(true);
-+    // Before 5.1, Bash runs only element zero of a PROMPT_COMMAND array, so the
-+    // hook counts only there and is added by prefixing that element, which keeps
-+    // the user's callback running. Bash 5.1+ runs every element, so the hook
-+    // counts in any of them. There, it is added to an array as its own element,
-+    // which keeps `$_` and PIPESTATUS intact for the user's callbacks; a string
-+    // is prefixed.
-+    //
-+    // Every in-place activation registers again, including each one the hook
-+    // itself performs, so missing an existing hook adds calls to every prompt.
-+    // Two external integrations rewrite PROMPT_COMMAND after the hook registers,
-+    // so we hardcode an exception for each:
-+    //
-+    // 1. VS Code's shell integration moves element zero's text into
-+    //    `__vsc_original_prompt_command` and replaces it with the
-+    //    `__vsc_prompt_cmd_original` function, which runs that text. The saved
-+    //    text counts only while that function is still element zero.
-+    // 2. bash-preexec, which iTerm2 also bundles, joins commands with newlines,
-+    //    so newlines count as separators. Its own lines aren't matched because
-+    //    they differ between versions.
-+    //
-+    // Other layouts that hide the hook, such as Starship's or a command beside
-+    // VS Code's function, get one extra call per prompt. `_flox_hook` alone on a
-+    // line of quoted data counts as registered; we accept that to keep this
-+    // simple.
-+    //
-+    // The version test asks for old Bash, so that if it ever fails, Bash 5.1+ is
-+    // unaffected. The check runs in a subshell so that it leaves no variables
-+    // behind.
-     formatdoc!(
-         r#"
-         export {PROMPT_HOOK_VERSION_ENV}={marker};
-@@ -67,11 +95,23 @@ pub fn bash_hook(flox_bin: &str) -> String {
-           trap - SIGINT;
-           return $_prev_exit;
-         }};
--        if [[ ";${{PROMPT_COMMAND[*]:-}};" != *";_flox_hook;"* ]]; then
--          if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
--            PROMPT_COMMAND=(_flox_hook "${{PROMPT_COMMAND[@]}}");
-+        if ! (
-+          _flox_nl=$'\n';
-+          if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )); then
-+            _flox_commands="${{PROMPT_COMMAND:-}}";
-           else
-+            builtin printf -v _flox_commands '%s;' "${{PROMPT_COMMAND[@]:-}}";
-+          fi;
-+          if [[ "${{PROMPT_COMMAND:-}}" == "__vsc_prompt_cmd_original" ]]; then
-+            _flox_commands="$_flox_commands;${{__vsc_original_prompt_command:-}}";
-+          fi;
-+          _flox_commands=";${{_flox_commands//$_flox_nl/;}};";
-+          [[ "${{_flox_commands//; /;}}" == *";_flox_hook;"* ]];
-+        ); then
-+          if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )) || [[ "$(declare -p PROMPT_COMMAND 2>&1)" != "declare -a"* ]]; then
-             PROMPT_COMMAND="_flox_hook${{PROMPT_COMMAND:+;$PROMPT_COMMAND}}";
-+          else
-+            PROMPT_COMMAND=(_flox_hook "${{PROMPT_COMMAND[@]}}");
-           fi;
-         fi;
-         "#
-```
-
-**File**: `cli/tests/activate/hook-prompt-callback.bashrc` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+# rc file for hook-prompt-callback.exp: the user's own prompt callback reports
-+# the exit status it was run with, and the hook is installed by evaluating
-+# in-place activation twice. Activation builds the prompt from the PS1 it
-+# finds, or from FLOX_SAVE_BASH_PS1 when a surrounding Flox shell exported one.
-+unset FLOX_SAVE_BASH_PS1
-+PS1='callback> '
-+user_prompt() { printf 'USER:%s\n' "$?"; }
-+PROMPT_COMMAND=user_prompt
-+eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
-+eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
-```
-
-**File**: `cli/tests/activate/hook-prompt-callback.exp` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+# Start an interactive shell whose rc file installs the prompt hook next to a
-+# user prompt callback, from inside a second project. At the first prompt the
-+# hook must already have activated that project, and a failing command's exit
-+# status must still reach the user's callback after the hook ran.
-+
-+set timeout 30
-+set env(NO_COLOR) 1
-+set env(TERM) xterm-mono
-+set stty_init "cols 1000"
-+
-+cd $env(PROJECT2_DIR)
-+spawn $env(FLOX_SHELL) --noprofile --rcfile $env(PROMPT_RCFILE) -i
-+expect_after {
-+  timeout { exit 1 }
-+  eof { exit 2 }
-+}
-+
-+expect "callback> "
-+# The expansion happens in the shell, so the pattern cannot match the echoed
-+# command line.
-+send "echo PROJECT:\$FLOX_ENV_PROJECT\r"
-+expect -exact "PROJECT:$env(PROJECT2_REAL)\r\n"
-+
-+expect "callback> "
-+send "(exit 42)\r"
-+expect -exact "USER:42\r\n"
-+
-+send "exit\r"
-+expect eof
-```
-
-**File**: `cli/tests/hook.bats` (modified, +200/-0)
-```diff
-@@ -612,6 +612,206 @@ EOF
-   assert_output --partial "back:auto2"
- }
+@@ -957,6 +957,8 @@ VersionCommand ::= {
+     1. **as read from a file**: `version.file = "<path>"`
+     1. **as returned by a command**: `version.command = "<cmd> <args>"`
  
-+# ---------------------------------------------------------------------------- #
-+# PROMPT_COMMAND registration must keep the user's own prompt callbacks.
-+# Bash 5.1+ runs every element of a PROMPT_COMMAND array; older Bash, such as
-+# macOS's /bin/bash 3.2, runs only element zero.
-+# ---------------------------------------------------------------------------- #
++    If <path> is relative, it's treated as relative to the directory containing `.flox`.
 +
-+# bats test_tags=hook:prompt-command:bash
-+@test "bash 5.1+: repeated in-place activation keeps PROMPT_COMMAND array entries and registers once" {
-+  if ! bash -c '(( BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1] >= 501 ))'; then
-+    skip "bash on PATH is older than 5.1"
-+  fi
-+  project_setup
-+  project2_setup
-+  export PROJECT_DIR PROJECT2_DIR
+ `description`
+ :   The description string to attach to this build artifact.
+ 
+```
+
+**File**: `package-builder/flox-build.mk` (modified, +92/-68)
+```diff
+@@ -308,6 +308,11 @@ define COMMON_BUILD_VARS_template =
+   # rebuilds when necessary.
+   $(eval $(_pvarname)_buildScript = $($(_pvarname)_tmpBasename)/build.bash)
+ 
++  # For manifest builds only, we need to invoke the version command once and
++  # save the results of that command in a temporary file unique to the build.
++  $(eval $(_pvarname)_versionCommandScript = $($(_pvarname)_tmpBasename)/version-command)
++  $(eval $(_pvarname)_versionFile = $($(_pvarname)_tmpBasename)/version)
 +
-+  run --separate-stderr bash --noprofile --norc -c '
-+    set -e
-+    export FLOX_SHELL=$(command -v bash)
-+    user_prompt() { :; }
-+    user_tail() { :; }
-+    other_hook() { :; }
-+    PROMPT_COMMAND=(user_prompt user_tail)
-+    eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
-+    eval "$("$FLOX_BIN" activate -d "$PROJECT2_DIR")"
-+    echo "count:${#PROMPT_COMMAND[@]} 0:${PROMPT_COMMAND[0]} 1:${PROMPT_COMMAND[1]} 2:${PROMPT_COMMAND[2]}"
-+    # Another tool prepends its own element; Bash 5.1+ still runs the hook in
-+    # element one, so registration must not add it again.
-+    PROMPT_COMMAND=(other_hook "${PROMPT_COMMAND[@]}")
-+    eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
-+    echo "count:${#PROMPT_COMMAND[@]} 0:${PROMPT_COMMAND[0]} 1:${PROMPT_COMMAND[1]}"
-+  '
-+  assert_success
-+  assert_line "count:3 0:_flox_hook 1:user_prompt 2:user_tail"
-+  assert_line "count:4 0:other_hook 1:_flox_hook"
-+}
-+
-+# Bash runs PROMPT_COMMAND only before an interactive prompt, so this test feeds
-+# commands on stdin to an interactive /bin/bash. It must stay pinned to Bash 3:
-+# when the suite has a controlling terminal, Bash 5 `-i` started from a
-+# background process group stops it (see activate.bats); Bash 3.2 does not.
-+# bats test_tags=hook:prompt-command:bash3
-+@test "bash 3: in-place activation keeps the user's PROMPT_COMMAND callback running" {
-+  if ! /bin/bash --version | grep -q "GNU bash, version 3"; then
-+    skip "No bash 3 at /bin/bash"
-+  fi
-+  project_setup
-+  export PROJECT_DIR
-+
-+  cat > "$BATS_TEST_TMPDIR/commands" <<'EOF'
-+export FLOX_SHELL=/bin/bash
-+user_prompt() { echo USER_PROMPT; }
-+PROMPT_COMMAND=(user_prompt)
-+eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
-+echo after-registration
-+echo "element0:${PROMPT_COMMAND[0]}"
-+EOF
-+  run --separate-stderr bash -c '/bin/bash --noprofile --norc -i < "$1"' _ "$BATS_TEST_TMPDIR/commands"
-+  assert_success
-+  assert_output --regexp "after-registration"$'\n'"USER_PROMPT"
-+  assert_line "element0:_flox_hook;user_prompt"
-+}
-+
-+# bats test_tags=hook:prompt-command:bash3
-+@test "bash 3: repeated in-place activation registers once and re-registers when another element displaced the hook" {
-+  if ! /bin/bash --version | grep -q "GNU bash, version 3"; then
-+    skip "No bash 3 at /bin/bash"
-+  fi
-+  project_setup
-+  project2_setup
-+  export PROJECT_DIR PROJECT2_DIR
-+
-+  run --separate-stderr /bin/bash --noprofile --norc -c '
-+    set -e
-+    export FLOX_SHELL=/bin/bash
-+    user_prompt() { :; }
-+    other_hook() { :; }
-+    PROMPT_COMMAND=(user_prompt)
-+    eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
-+    eval "$("$FLOX_BIN" activate -d "$PROJECT2_DIR")"
-+    echo "count:${#PROMPT_COMMAND[@]} 0:${PROMPT_COMMAND[0]}"
-+    PROMPT_COMMAND=(other_hook "${PROMPT_COMMAND[@]}")
-+    eval "$("$FLOX_BIN" activate -d "$PROJECT2_DIR")"
-+    echo "count:${#PROMPT_COMMAND[@]} 0:${PROMPT_COMMAND[0]}"
-+  '
-+  assert_success
-+  assert_line "count:1 0:_flox_hook;user_prompt"
-+  assert_line "count:2 0:_flox_hook;other_hook"
-+}
-+
-+# Prompt integrations rewrite PROMPT_COMMAND after the hook registers. Registers
-+# twice in each layout and prints the resulting PROMPT_COMMAND, with newlines
-+# shown as `|`.
-+# Usage: assert_registered_layouts <bash>
-+assert_registered_layouts() {
-+  project_setup
-+  export PROJECT_DIR
-+  cat > "$BATS_TEST_TMPDIR/layouts" <<'EOF_LAYOUTS'
-+set -eu
-+export FLOX_SHELL=$BASH
-+register() {
-+  eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
-+  eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
-+  echo "$1: ${PROMPT_COMMAND//$'\n'/|}"
-+}
-+# The first line differs between bash-preexec versions.
-+PROMPT_COMMAND=$'__bp_precmd_invoke_cmd "$_"\n_flox_hook\n__bp_interactive_mode'
-+register bash-preexec
-+PROMPT_COMMAND=$'__bp_precmd_invoke_cmd\n_flox_hook\n__bp_interactive_mode'
-+register old-bash-preexec
-+PROMPT_COMMAND='history -a; _flox_hook'
-+register space
-+# Only a whole command counts.
-+PROMPT_COMMAND=my_flox_hook
-+register similar-name
-+__vsc_original_prompt_command='_flox_hook;user_prompt'
-+PROMPT_COMMAND=__vsc_prompt_cmd_original
-+register vscode
-+# The saved commands no longer run once the wrapper is replaced.
-+PROMPT_COMMAND=user_prompt
-+register vscode-replaced
-+unset P
+   # Perform post-build checks common to all build modes.
+   .INTERMEDIATE: $(_pvarname)_CHECK_RESULT_LINKS
+   $(_pvarname)_CHECK_RESULT_LINKS: $($(_pvarname)_buildJSON)
+@@ -426,11 +431,6 @@ QUOTED_ENV_DISALLOW_ARGS = \
+ define BUILD_local_template =
+   $(eval _virtualSandbox = $(filter-out null off,$(_sandbox)))
+ 
+-  # Set temp outpath of same strlen as eventual package storePath using the
+-  # 32-char hash previously derived from the package name, current working
+-  # directory and FLOX_ENV.
+-  $(eval $(_pvarname)_out = /tmp/store_$($(_pvarname)_hash)-$(_name))
+-
+   # Our aim in performing a manifest build is to replicate as closely as
+   # possible the experience of running those same build script commands
+   # from within an interactive `flox activate -m dev` shell (i.e. using
+@@ -460,30 +460,40 @@ define BUILD_local_template =
+   # files. An ordinary multi-target rule would run the recipe once per
+   # target, which the .PHONY marking would otherwise turn into two
+   # executions per invocation.
+-  .PHONY: $($(_pvarname)_out) $($(_pvarname)_logfile)
+-  $($(_pvarname)_out) $($(_pvarname)_logfile) &: $($(_pvarname)_buildScript)
++  .PHONY: $(_pvarname)_out $($(_pvarname)_logfile)
++  $(_pvarname)_out $($(_pvarname)_logfile) &: $($(_pvarname)_buildScript) $($(_pvarname)_versionFile)
+ 	@# $(if $(FLOX_INTERPRETER),,$$(error FLOX_INTERPRETER not defined))
+ 	@#
+ 	@# Create a copy of the "develop" environment at a storepath with the
+ 	@# same length as the "build-wrapper". N.B.: the "build-wrapper"
+ 	@# environment bears the name "environment-build-$(_pname)" and
+ 	@# strlen("environment") == strlen("developcopy").
+-	@#
+ 	$$(eval $(_pvarname)_develop_copy_env = \
+ 	  $$(shell $$(_nix) store add --name "developcopy-build-$(_pname)" $(FLOX_ENV)))
+ 	@#
+ 	@# Throw error if the temporary build wrapper env path is empty.
+-	@#
+ 	$$(if $$($(_pvarname)_develop_copy_env),, \
+ 	  $$(error could not create copy of develop environment in store))
+ 	@#
++	@# Read the version file to compute the temporary outpath for
++	@# the build, which is based on the package name and version.
++	$$(eval $(_pvarname)_version = $$(file < $($(_pvarname)_versionFile)))
++	$$(eval $(_pvarname)_name = $(_pname)-$$($(_pvarname)_version))
++	@#
++	@# Set temp outpath of same strlen as eventual package storePath using the
++	@# 32-char hash previously derived from the package name, current working
++	@# directory and FLOX_ENV.
++	$$(eval $(_pvarname)_tmp_out = /tmp/store_$($(_pvarname)_hash)-$$($(_pvarname)_name))
++	@#
+ 	@# Actually perform the build using the temporary build wrapper.
+ 	@#
+-	@echo "Building $(_name) in local mode"
+-	-$(_VV_) if [ -e "$($(_pvarname)_out)" ]; then \
+-	  $(_find) $($(_pvarname)_out) -type d -exec $(_chmod) +w {} \; && \
+-	  $(_rm) -rf $($(_pvarname)_out); \
++	@# Start by cleaning up after any previous build attempts.
++	@echo "Building $$($(_pvarname)_name) in local mode"
++	-$(_VV_) if [ -e "$$($(_pvarname)_tmp_out)" ]; then \
++	  $(_find) $$($(_pvarname)_tmp_out) -type d -exec $(_chmod) +w {} \; && \
++	  $(_rm) -rf $$($(_pvarname)_tmp_out); \
+ 	fi
++	@#
+ 	@# The virtual-sandbox preload is injected here, immediately before the
+ 	@# build script's bash, rather than on the front `env`. If it were set on
+ 	@# the front `env` it would be inherited by `activate` and the `t3` trace
+@@ -518,7 +528,7 @@ define BUILD_local_template =
+ 	@# --env-cache is provided by the CLI so that the interpreter's
+ 	@# profile.d scripts write generated state (e.g. pip.ini) to this
+ 	@# build's environment cache.
+-	$(_V_) $(_env) $$(QUOTED_ENV_DISALLOW_ARGS) out=$($(_pvarname)_out) \
++	$(_V_) $(_env) $$(QUOTED_ENV_DISALLOW_ARGS) out=$$($(_pvarname)_tmp_out) \
+ 	  $(FLOX_INTERPRETER)/activate --env $$($(_pvarname)_develop_copy_env) \
+ 	    --env-cache $(FLOX_ENV_CACHE) \
+ 	    --mode build --skip-hook-on-activate --env-project $(PWD) -- \
+@@ -530,30 +540,30 @@ define BUILD_local_template =
+ 	@# making sure to return the substituted output to the same location
+ 	@# in which it was built.
+ 	@#
+-	$(_VV_) if [ -d "$($(_pvarname)_out)" ]; then \
+-	  $(_mkdir) -p $($(_pvarname)_out).new && \
++	$(_VV_) if [ -d "$$($(_pvarname)_tmp_out)" ]; then \
++	  $(_mkdir) -p $$($(_pvarname)_tmp_out).new && \
+ 	  set -o pipefail && \
+-	    ( cd $($(_pvarname)_out) && $(_find) . -print0 | \
++	    ( cd $$($(_pvarname)_tmp_out) && $(_find) . -print0 | \
+ 	      $(_cpio) --null --create --format newc ) | \
+ 	    $(_sed) --binary "s%$$($(_pvarname)_develop_copy_env)%$$($(_pvarname)_build_wrapper_env
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4935** (2026-11-25): chore: revert accidentally merged commits (@mkenigs)
-- **PR #4934** (2026-11-27): feat(factory): Filter `factory list` by package instead of attr path (@dcarley)
-- **PR #4933** (2026-11-25): test(environment): Backdate lockfile mtime in lock write tests (@dcarley)
-- **PR #4922** (2026-11-24): feat(show,search): Warn about deprecated packages (@mkenigs)
-- **PR #4920** (2026-11-26): Community CI (#4883) (@ysndr)
-- **PR #4919** (closed): build: Update FloxHub API schemas to d70550f8 (@floxbot)
+- **PR #4980** (2026-12-14): fix(check-for-upgrades): record a failed check's lockfile and error (@mkenigs-agent[bot])
+- **PR #4978** (2026-12-10): docs(man): add meta descriptions to man pages (@Kaysahni)
+- **PR #4976** (2026-12-09): fix(auth): report Kerberos credentials in flox auth status (@gilmishal)
+- **PR #4970** (2026-12-10): fix(buildenv): also catch missing host locks for flakes and store-path packages (@mkenigs-agent[bot])
+- **PR #4969** (2026-12-09): fix(lock): keep include priority for former default systems (@mkenigs-agent[bot])
+- **PR #4968** (2026-12-08): chore(claude): run format hook from the project root (@ysndr)
 
 ---
 
@@ -2294,57 +2793,82 @@ Know
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. activate): avoid repeated bash hooks and keep prompt callbacks
+## X. check-for-upgrades): record a failed check's lockfile and error
 
 **RULE**:
-When implementing operations in `cli/flox-activations/src/gen_rc/bash.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cli/flox-rust-sdk/src/providers/upgrade_checks.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2f6e75b9`: activate): avoid repeated bash hooks and keep prompt callbacks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `314a5d2a`: check-for-upgrades): record a failed check's lockfile and error. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox-activations/src/gen_rc/bash.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox-rust-sdk/src/providers/upgrade_checks.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            if ! (
-              _flox_nl=$'\n';
-              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )); then
-                _flox_commands="${PROMPT_COMMAND:-}";
-                builtin printf -v _flox_commands '%s;' "${PROMPT_COMMAND[@]:-}";
-              fi;
-              if [[ "${PROMPT_COMMAND:-}" == "__vsc_prompt_cmd_original" ]]; then
-                _flox_commands="$_flox_commands;${__vsc_original_prompt_command:-}";
-              fi;
-              _flox_commands=";${_flox_commands//$_flox_nl/;};";
-              [[ "${_flox_commands//; /;}" == *";_flox_hook;"* ]];
-            ); then
-              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )) || [[ "$(declare -p PROMPT_COMMAND 2>&1)" != "declare -a"* ]]; then
-              else
-                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
-            if ! (
-              _flox_nl=$'\n';
-              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )); then
-                _flox_commands="${PROMPT_COMMAND:-}";
-                builtin printf -v _flox_commands '%s;' "${PROMPT_COMMAND[@]:-}";
-              fi;
-       
+    /// The outcome of the last upgrade check
+    #[serde(flatten)]
+    pub outcome: UpgradeCheckOutcome,
+    /// The lockfile that the check upgraded or failed to upgrade.
+    pub fn checked_lockfile(&self) -> Option<&Lockfile> {
+        match &self.outcome {
+            UpgradeCheckOutcome::Succeeded(upgrade_result) => upgrade_result.old_lockfile.as_ref(),
+            UpgradeCheckOutcome::Failed(failed_check) => Some(&failed_check.lockfile),
+        }
+    }
+
+    /// The result of the check, if it succeeded.
+    pub fn upgrade_result(&self) -> Option<&UpgradeResult> {
+        match &self.outcome {
+            UpgradeCheckOutcome::Succeeded(upgrade_result) => Some(upgrade_result),
+            UpgradeCheckOutcome::Failed(_) => None,
+/// The outcome of an upgrade check.
+///
+/// Each variant is written under its own key. A successful check keeps the
+/// `upgrade_result` key, so its record is unchanged from older CLI versions.
+/// Those versions fail to parse a failed check's record, discard it, and
+/// check again.
+#[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+#[allow(clippy::large_enum_variant)] // a guard holds a single record
+pub enum UpgradeCheckOutcome {
+    #[serde(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            if [[ ";${PROMPT_COMMAND[*]:-};" != *";_flox_hook;"* ]]; then
-              if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
-                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
-            if [[ ";${PROMPT_COMMAND[*]:-};" != *";_flox_hook;"* ]]; then
-              if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
-                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
+    /// The result of the last upgrade check
+    pub upgrade_result: UpgradeResult,
+    /// Whether the last upgrade check failed.
+    ///
+    /// A failed check is still recorded so that the check is not retried
+    /// until `last_checked` has aged out.
+    /// Its `upgrade_result` is the current lockfile upgraded to itself,
+    /// so that it reports no upgrades.
+    /// CLI versions that predate this field ignore it and read the record as
+    /// a successful check that found no upgrades.
+    /// The field is omitted when `false`,
+    /// so that successful checks are written exactly as those versions write them.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub check_failed: bool,
+    /// Record a failed upgrade check of `lockfile`, checked now.
+    pub fn failed_check(lockfile: Lockfile) -> Self {
+        UpgradeInformation {
+            last_checked: OffsetDateTime::now_utc(),
+            upgrade_result: UpgradeResult {
+                old_lockfile: Some(lockfile.clone()),
+                new_lockfile: lockfile,
+                store_path: None,
+            },
+            check_failed: true,
+            upgrade_result: UpgradeResult {
+            },
+ 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2f6e75b9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `314a5d2a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

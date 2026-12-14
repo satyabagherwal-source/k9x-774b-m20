@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T23:09:30.965Z",
+  "last_updated": "2026-12-14T23:34:09.031Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3321,14 +3321,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-microsoft-agent-governance-toolkit",
-      "content_hash": "0786e75846557d53211ced75915edfeed21e74ca0f11ba921085848e13f38bbb",
-      "verified_at": "2026-12-12T06:08:00.908Z",
+      "content_hash": "0a9312af2a7d9891fb4be29ff62a757b9a4f50b95fb468c8c39238f5d25a32ab",
+      "verified_at": "2026-12-14T23:34:05.462Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T06:08:00.908Z"
+      "last_updated": "2026-12-14T23:34:05.462Z"
     },
     "SynaLinks/synalinks-skills": {
       "repository": "SynaLinks/synalinks-skills",
@@ -5001,14 +5001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-flox-flox",
-      "content_hash": "4ca2b2a90d01c28c30a291c7bec4942d45a7719a4e3709543a00c733a2bfc119",
-      "verified_at": "2026-12-11T05:30:29.357Z",
+      "content_hash": "ee8ebb0cd0a44d47038fd2aa4a330ad94d1a035a5bd36e1a8e7322811b362970",
+      "verified_at": "2026-12-14T23:33:57.087Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T05:30:29.357Z"
+      "last_updated": "2026-12-14T23:33:57.087Z"
     },
     "wix/react-native-navigation": {
       "repository": "wix/react-native-navigation",
@@ -5691,14 +5691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pixeltable-pixeltable",
-      "content_hash": "0acf64c77be1286045b40b1b5863d81947f78b7c28f7f74fdf90a944e3fce97f",
-      "verified_at": "2026-12-13T00:24:38.954Z",
+      "content_hash": "be69c2898e15350fb0385143aed7454b624941fe8735ffcb62265622aa980aca",
+      "verified_at": "2026-12-14T23:34:09.030Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T00:24:38.954Z"
+      "last_updated": "2026-12-14T23:34:09.030Z"
     },
     "honojs/hono": {
       "repository": "honojs/hono",

@@ -4,22 +4,22 @@
 {
   "source_repository": "microsoft/agent-governance-toolkit",
   "source_url": "https://github.com/microsoft/agent-governance-toolkit",
-  "source_version": "1656992c",
+  "source_version": "531d3c01",
   "license": "MIT",
-  "timestamp": "2026-12-11T06:52:50.125Z",
+  "timestamp": "2026-12-14T23:34:05.795Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-microsoft-agent-governance-toolkit",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit) (Revision: `1656992c`).  
-> **License**: MIT | **Timestamp**: `2026-12-11T06:52:50.125Z`  
+> **Provenance**: Harvested from [microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit) (Revision: `531d3c01`).  
+> **License**: MIT | **Timestamp**: `2026-12-14T23:34:05.795Z`  
 > **Learning ID**: `learn-github-microsoft-agent-governance-toolkit`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `microsoft/agent-governance-toolkit` (Commit: `1656992c`)
+- **Target Repository**: `microsoft/agent-governance-toolkit` (Commit: `531d3c01`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T06:52:48.272Z  
+> **Harvest Timestamp**: 2026-12-14T23:34:03.744Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: AI Agent Governance Toolkit — Policy enforcement, zero-trust identity, execution sandboxing, and reliability engineering for autonomous AI agents. Covers 10/10 OWASP Agentic Top 10.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md, Dockerfile
-- **Stars / Engagement**: 6665 stars
+- **Stars / Engagement**: 6659 stars
 
 ---
 
@@ -416,79 +416,180 @@ export function writeHookOutput(payload) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8cad9d8d` (2026-12-10)
-**Commit Message**: fix(agentmesh-mcp): reject a sub-second nonce ttl in the message signer (#4713)
+### Incident Patch 1: `9702fd57` (2026-12-14)
+**Commit Message**: fix(agent-sre): do not report a skipped string rollback as rolled_back (#4606)
 
-A nonce_ttl under one second truncated to 0 in verify(), so each nonce
-expired as soon as it was stored and a replayed message verified.
-Require both the nonce ttl and the timestamp tolerance to be at least
-one second, as #4692 does for rate-limit windows.
+RunbookExecutor._rollback() only executes callable rollback actions.
+A string rollback action, which is the shape load_runbooks_from_yaml
+produces and every bundled runbook uses, was skipped but still marked
+the step StepStatus.ROLLED_BACK and counted towards the execution
+being ExecutionStatus.ROLLED_BACK. After a mid-runbook failure the
+audit record claimed the earlier steps were compensated when no
+rollback command had run.
 
-Fixes #4712
+Treat a string rollback action like a failed rollback, matching the
+handling added in #4478: the step keeps SUCCESS with the reason in
+its error field, a rollback_skipped event is emitted, a warning names
+the step and the action that was not run, and the execution stays
+FAILED. Callable rollbacks still mark the step ROLLED_BACK and steps
+with no rollback action are still skipped. String rollback actions
+are still not executed.
 
-Signed-off-by: Nishar Miya <[REDACTED_EMAIL]>
+Add regression tests for the string case, the warning, and a runbook
+mixing callable and string rollbacks.
+
+Fixes #4583
+
+Signed-off-by: MohammadHaroonAbuomar <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - **policy-engine: agent-control-spec 0.4.0-alpha.4 (#4224).** The engine now accepts both manifest contracts (`0.4.0-alpha.1`, `0.5.0-alpha.1`); `bundle_url` and `system_prompt_url` are accepted on a pinned chain and fetched by the bundled dispatchers at dispatch time; `acs_builder_set_url_fetch_limits` stores the limits and returns `0` instead of the former `-1` "unsupported"; `REMOVED_MANIFEST_FIELDS` is deprecated in favour of `UNSUPPORTED_MANIFEST_FIELDS`. See BREAKING_CHANGES.md for the consumer-side notes.
- 
- ### Fixed
-+- **`agentmesh-mcp` `McpMessageSigner` rejects a nonce TTL or timestamp tolerance under one second.** `new` only rejected zero, but `verify` uses both in whole seconds, so a `nonce_ttl` such as 500 ms truncated to `0`, each nonce expired as soon as it was stored, and a replayed message verified. Both values must now be at least one second; `new` returns `InvalidConfig` otherwise, as #4692 does for rate-limit windows (#4712).
+@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - **`agentmesh-mcp` `McpMessageSigner` rejects a nonce TTL or timestamp tolerance under one second.** `new` only rejected zero, but `verify` uses both in whole seconds, so a `nonce_ttl` such as 500 ms truncated to `0`, each nonce expired as soon as it was stored, and a replayed message verified. Both values must now be at least one second; `new` returns `InvalidConfig` otherwise, as #4692 does for rate-limit windows (#4712).
  - **`agent-os`: `agentos check --staged` now checks staged files with non-ASCII names.** `cmd_check` and `PolicyChecker.check_staged_files` read the staged file list from `git diff --cached --name-only` in text mode. With git's default `core.quotepath=true` a name such as `設定.py` came back as `"\350\250\255\345\256\232.py"`, which does not exist on disk, so the file was reported as "File not found" and not checked. With `core.quotepath=false` set, the UTF-8 output was decoded with the ANSI code page, which raised `UnicodeDecodeError` on Windows with a CJK code page. Both git calls now run with `-c core.quotepath=false` and decode the output as UTF-8.
  - **`agent-os`: OpenAI Agents governance hooks now see tool-call arguments.** `GovernanceRunHooks.on_tool_start` read `tool.args`, which an OpenAI Agents SDK `FunctionTool` does not have, while `on_tool_end` supplied empty arguments, so policies could not inspect the model-supplied arguments at either point for a `FunctionTool`. The hooks now read the arguments from `context.tool_arguments` (decoding JSON objects and keeping custom-tool or non-object input as text under `input`) and correlate pre- and post-tool checks by the SDK `tool_call_id`.
++- **`agent-sre` runbook executor no longer reports a step as rolled back when its rollback action was never run.** `RunbookExecutor._rollback` does not execute string rollback actions, which is the shape `load_runbooks_from_yaml` produces and every bundled runbook uses, yet after a mid-runbook failure it marked such steps `rolled_back` and reported the execution as `rolled_back` although no compensating command ran. A string rollback action is now treated like a failed rollback: the step keeps `success` with the reason recorded in `error`, a `rollback_skipped` event is emitted, a warning names the step and the action that was not run, and the execution stays `failed`. Callable rollbacks still mark the step `rolled_back`, and steps without a rollback action are still skipped. String rollback actions are still not executed (#4583).
  - **Conversation guardian no longer misses patterns hidden behind invisible characters (#4124).** Zero-width characters, soft hyphens, variation selectors and similar code points inserted inside a word let an escalation or offensive phrase pass the `agent-os` conversation guardian unchanged. The detectors now run over normalized views of each message with those characters removed, so the same phrases are caught at the same scores, while emoji, right-to-left and CJK text score as before.
+ - **`ACASandboxProvider.create_session` no longer returns a session when the egress policy could not be applied.** A failing `SandboxClient.set_egress_policy` call was only logged as a warning, and the sandbox, which Azure creates with default-allow egress, was registered and returned as `READY`. A session configured for deny-all or allowlisted egress could therefore run code with unrestricted outbound network access. The provider now deletes that sandbox and raises `RuntimeError`; if the delete fails as well, the sandbox ID is logged at error level for manual cleanup. Sessions created with `network_default="allow"` make no egress API call and behave as before.
+ - **Python `AgentControl.run_tool` no longer runs the tool when the manifest does not bind `post_tool_call`.** With `pre_tool_call` bound and `post_tool_call` not, `run_tool` (and so `protect_tool` and the MCP, LangChain, Semantic Kernel and Foundry adapters) executed the tool and only then raised `AgentControlBlocked` for `post_tool_call` with `runtime_error:intervention_point_unknown`, so the side effect happened while the caller was told the call was blocked, and a retry could repeat it. In enforce mode `run_tool` now checks, once the pre-check permits the call, that `post_tool_call` is bound in the merged manifest (a parent of an `extends` chain counts) and raises the same block with the same verdict and reason before calling the tool; a reserved tool-call budget slot is released. The fail-closed rule for an unbound point is unchanged. A custom runtime client that does not expose `policy_labels` keeps the previous order. The `run_tool` and `protect_tool` docstrings, the Python SDK README, the quickstart and the tutorial now say both points must be bound (#4424).
 ```
 
-**File**: `agent-governance-rust/agentmesh-mcp/src/mcp/signing.rs` (modified, +24/-2)
+**File**: `agent-governance-python/agent-sre/src/agent_sre/incidents/runbook_executor.py` (modified, +24/-5)
 ```diff
-@@ -92,8 +92,12 @@ impl McpMessageSigner {
-                 "message signing secret must not be empty",
-             ));
-         }
--        if timestamp_tolerance.is_zero() || nonce_ttl.is_zero() {
--            return Err(McpError::InvalidConfig("tolerances must be > 0"));
-+        // verify() works in whole seconds; a sub-second nonce_ttl would
-+        // truncate to 0, expire each nonce at once and accept replays.
-+        if timestamp_tolerance.as_secs() == 0 || nonce_ttl.as_secs() == 0 {
-+            return Err(McpError::InvalidConfig(
-+                "timestamp tolerance and nonce ttl must be at least one second",
-+            ));
-         }
-         Ok(Self {
-             secret,
-@@ -213,4 +217,22 @@ mod tests {
-             Err(McpError::ReplayDetected)
-         ));
-     }
-+    #[test]
-+    fn rejects_sub_second_tolerances() {
-+        // A 500ms nonce_ttl truncated to 0 and let a replayed message verify.
-+        for (tolerance, ttl) in [
-+            (Duration::from_secs(60), Duration::from_millis(500)),
-+            (Duration::from_millis(500), Duration::from_secs(120)),
-+        ] {
-+            let result = McpMessageSigner::new(
-+                b"message-secret".to_vec(),
-+                Arc::new(FixedClock::new(SystemTime::UNIX_EPOCH)),
-+                Arc::new(DeterministicNonceGenerator::from_values(vec!["n1".into()])),
-+                Arc::new(InMemoryNonceStore::default()),
-+                tolerance,
-+                ttl,
-+            );
-+            assert!(matches!(result, Err(McpError::InvalidConfig(_))));
+@@ -152,6 +152,12 @@ def _rollback(
+         execution is marked ``ROLLED_BACK`` only when every rollback
+         succeeded; if any rollback fails it stays ``FAILED`` and the
+         step keeps ``SUCCESS`` with the rollback error recorded.
++
++        A string rollback action (the shape the YAML loader produces) is
++        not executed. It is treated like a failed rollback: the step
++        keeps ``SUCCESS``, the reason is recorded in ``error``, a
++        ``rollback_skipped`` event is emitted and the execution stays
++        ``FAILED``, because no compensating action ran.
+         """
+         rolled_back = False
+         rollback_failed = False
+@@ -160,12 +166,25 @@ def _rollback(
+                 continue
+ 
+             self._emit_event("rollback_started", step=step, incident=incident)
++            if not callable(step.rollback_action):
++                reason = (
++                    "rollback not executed: string rollback actions are not run"
++                )
++                logger.warning(
++                    "Rollback action for step '%s' was not executed "
++                    "(string rollback actions are not run): %s",
++                    step.name,
++                    step.rollback_action,
++                )
++                self._emit_event(
++                    "rollback_skipped", step=step, incident=incident, error=reason
++                )
++                result.error = reason
++                rollback_failed = True
++                continue
++
+             try:
+-                if callable(step.rollback_action):
+-                    self._invoke_with_timeout(
+-                        step, incident, action=step.rollback_action
+-                    )
+-                # String rollback actions are logged but not executed
++                self._invoke_with_timeout(step, incident, action=step.rollback_action)
+                 self._emit_event("rollback_completed", step=step, incident=incident)
+                 result.status = StepStatus.ROLLED_BACK
+                 rolled_back = True
+```
+
+**File**: `agent-governance-python/agent-sre/tests/test_runbooks.py` (modified, +63/-0)
+```diff
+@@ -4,6 +4,7 @@
+ 
+ from __future__ import annotations
+ 
++import logging
+ from pathlib import Path
+ 
+ import pytest
+@@ -257,6 +258,68 @@ def _broken_rollback(incident: Incident) -> str:
+         events = [e["event"] for e in executor.event_log]
+         assert "rollback_failed" in events
+ 
++    def test_string_rollback_action_is_not_reported_as_rolled_back(self) -> None:
++        # The shape load_runbooks_from_yaml() produces: a command string
++        # that the executor does not run.
++        rb = Runbook(
++            id="rb-rollback-string",
++            name="String Rollback",
++            steps=[
++                RunbookStep(name="deploy", action=_ok_action, rollback_action="echo undo"),
++                RunbookStep(name="boom", action=_fail_action),
++            ],
++        )
++        executor = RunbookExecutor()
++        execution = executor.execute(rb, _make_incident())
++        assert execution.status == ExecutionStatus.FAILED
++        results = {r.step_name: r for r in execution.step_results}
++        assert results["deploy"].status == StepStatus.SUCCESS
++        assert "not executed" in results["deploy"].error
++        assert results["boom"].status == StepStatus.FAILED
++        events = [e["event"] for e in executor.event_log]
++        assert "rollback_skipped" in events
++        assert "rollback_completed" not in events
++
++    def test_string_rollback_action_logs_warning(self, caplog: pytest.LogCaptureFixture) -> None:
++        rb = Runbook(
++            id="rb-rollback-string-log",
++            name="String Rollback Log",
++            steps=[
++                RunbookStep(name="deploy", action=_ok_action, rollback_action="echo undo"),
++                RunbookStep(name="boom", action=_fail_action),
++            ],
++        )
++        with caplog.at_level(logging.WARNING, logger="agent_sre.incidents.runbook_executor"):
++            RunbookExecutor().execute(rb, _make_incident())
++        warnings = [r for r in caplog.records if r.levelno == logging.WARNING]
++        assert any("deploy" in r.getMessage() and "echo undo" in r.getMessage() for r in warnings)
++
++    def test_mixed_string_and_callable_rollback_leaves_execution_failed(self) -> None:
++        rb = Runbook(
++            id="rb-rollback-mixed",
++            name="Mixed Rollback",
++            steps=[
++                RunbookStep(name="callable", action=_ok_action, rollback_action=_rollback_action),
++                RunbookStep(name="string", action=_ok_action, rollback_action="echo undo"),
++                RunbookStep(name="none", action=_ok_action),
++                RunbookStep(name="boom", action=_fail_action),
++            ],
++        )
++        execution = RunbookExecutor().execute(rb, _make_incident())
++        # The callable rollback ran, but the string one did not, so the
++        # execution must not claim a full rollback.
++        assert execution.status == ExecutionStatus.FAILED
++        statuses = {r.step_name: r.status for r in execution.step_results}
++        assert statuses == {
++            "callable": StepStatus.ROLLED_BACK,
++            "string": StepStatus.SUCCESS,
++            "none": StepStatus.SUCCESS,
++            "boom": StepStatus.FAILED,
 +        }
-+    }
- }
++        results = {r.step_name: r for r in execution.step_results}
++        assert results["none"].error == ""
++        assert "not executed" in results["string"].error
++
+     def test_approval_callback_approved(self) -> None:
+         rb = Runbook(
+             id="rb-approve",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4735** (2026-12-14): chore(deps): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-python/agent-os/extensions/mcp-server (@dependabot[bot])
+- **PR #4718** (2026-12-12): docs: align community and support references with GitHub Discussions (@Knapp-Kevin)
 - **PR #4713** (2026-12-10): fix(agentmesh-mcp): reject a sub-second nonce ttl in the message signer (@miyannishar)
 - **PR #4709** (2026-12-08): chore(deps): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-python/agent-mesh/packages/mcp-proxy (@dependabot[bot])
 - **PR #4708** (2026-12-08): chore(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-python/agentmesh-integrations/mastra-agentmesh (@dependabot[bot])
 - **PR #4707** (2026-12-08): chore(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-typescript (@dependabot[bot])
-- **PR #4705** (2026-12-08): chore(deps): Bump ws from 8.21.0 to 8.23.0 in /agent-governance-typescript/agent-os-vscode (@dependabot[bot])
-- **PR #4704** (2026-12-08): chore(deps-dev): Update uvicorn requirement from <1.0,>=0.54.0 to >=0.55.0,<1.0 in /agent-governance-python/agent-sre (@dependabot[bot])
 
 ---
 
@@ -508,13 +609,13 @@ Signed-off-by: Nishar Miya <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. agentmesh-mcp): reject a sub-second nonce ttl in the message signer
+## X. agent-sre): do not report a skipped string rollback as rolled_back
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8cad9d8d`: agentmesh-mcp): reject a sub-second nonce ttl in the message signer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9702fd57`: agent-sre): do not report a skipped string rollback as rolled_back. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -522,7 +623,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **`agentmesh-mcp` `McpMessageSigner` rejects a nonce TTL or timestamp tolerance under one second.** `new` only rejected zero, but `verify` uses both in whole seconds, so a `nonce_ttl` such as 500 ms truncated to `0`, each nonce expired as soon as it was stored, and a replayed message verified. Both values must now be at least one second; `new` returns `InvalidConfig` otherwise, as #4692 does for rate-limit windows (#4712).
+- **`agent-sre` runbook executor no longer reports a step as rolled back when its rollback action was never run.** `RunbookExecutor._rollback` does not execute string rollback actions, which is the shape `load_runbooks_from_yaml` produces and every bundled runbook uses, yet after a mid-runbook failure it marked such steps `rolled_back` and reported the execution as `rolled_back` although no compensating command ran. A string rollback action is now treated like a failed rollback: the step keeps `success` with the reason recorded in `error`, a `rollback_skipped` event is emitted, a warning names the step and the action that was not run, and the execution stays `failed`. Callable rollbacks still mark the step `rolled_back`, and steps without a rollback action are still skipped. String rollback actions are still not executed (#4583).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -532,7 +633,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8cad9d8d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9702fd57` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

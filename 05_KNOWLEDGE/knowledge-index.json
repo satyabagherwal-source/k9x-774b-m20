@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T23:21:55.801Z",
+  "last_updated": "2026-12-14T23:34:18.212Z",
   "total_verified_learnings": 9320,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35722,
+  "total_items": 35730,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113414,10 +113414,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-architecture-intelligence-microsoft-agent-gov.md",
       "title": "Architecture Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "4545eb14",
-      "content_hash": "e6fe396c438be49b37c49042778a39bfc2539e366e855cefcc86ab495f7e910b",
+      "source_version": "531d3c01",
+      "content_hash": "b0b453873a0b909db6b0e3e272b661e920553f3008d8e856fb749d0ad29f5f2c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T06:08:01.254Z"
+      "persisted_at": "2026-12-14T23:34:06.107Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit",
@@ -113426,10 +113426,10 @@
       "relative_path": "12_DECISIONS/ADR-microsoft-agent-governance-toolkit-adr-subsystem-boundary-modular-decoupling-in-.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in microsoft/agent-governance-toolkit",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "4545eb14",
-      "content_hash": "d4e69c90f12865f4cb9606c416f715cd103aac930367fd7900bcdb11d6b8c83c",
+      "source_version": "531d3c01",
+      "content_hash": "e45e89ca6a12317a12fd9fd547151594eeaa5207085e609d537e7ba5df81664a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T06:08:01.641Z"
+      "persisted_at": "2026-12-14T23:34:06.398Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too",
@@ -113439,9 +113439,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for microsoft-agent-governance-toolkit-learnings",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "86dfab62e091f914e59b4e8234e32a158f28796d1803f1e918f55df845b3c74d",
+      "content_hash": "7a3d833edfa973f54d81510a83c3b4422f715a81fba5b3e30f6f6d98b92d46b2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T06:52:55.775Z"
+      "persisted_at": "2026-12-14T23:34:16.355Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari",
@@ -113463,9 +113463,9 @@
       "title": "Architecture Intelligence: microsoft-agent-governance-toolkit-learnings Core Invariants",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "060a1d276b0a3070a508b32fe3d48b41d5c0c254f81e1763711fea9643d665ab",
+      "content_hash": "5c420e7aa0464a81f9696301fb9b16a760c679a4d3990ff4b654d25c51ee00bc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T06:08:41.852Z"
+      "persisted_at": "2026-12-14T23:34:15.808Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit-": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit-",
@@ -113475,9 +113475,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in microsoft-agent-governance-toolkit-learnings",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "724f49a29daf5fd52a9bd5148e50c400de8425bc5868f146002896f0d3a42271",
+      "content_hash": "29482f91f7697db3631f0430dcba3c460af399d010ee513461ce91b1a210b6ba",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T06:08:42.136Z"
+      "persisted_at": "2026-12-14T23:34:16.098Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants",
@@ -219730,8 +219730,8 @@
       "slug": "microsoft-agent-governance-toolkit",
       "platform": "github",
       "source_url": "https://github.com/microsoft/agent-governance-toolkit",
-      "source_version": "4545eb14",
-      "content_hash": "0786e75846557d53211ced75915edfeed21e74ca0f11ba921085848e13f38bbb",
+      "source_version": "531d3c01",
+      "content_hash": "0a9312af2a7d9891fb4be29ff62a757b9a4f50b95fb468c8c39238f5d25a32ab",
       "dossier_path": "07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md",
       "promoted_rules": [
@@ -219784,6 +219784,11 @@
           "number": 13417,
           "title": "reject a sub-second nonce ttl in the message signer",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14067,
+          "title": "do not report a skipped string rollback as rolled_back",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219791,7 +219796,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T06:08:00.519Z",
+      "verified_at": "2026-12-14T23:34:05.074Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231687,8 +231692,8 @@
       "slug": "pixeltable-pixeltable",
       "platform": "github",
       "source_url": "https://github.com/pixeltable/pixeltable",
-      "source_version": "b30f3716",
-      "content_hash": "0acf64c77be1286045b40b1b5863d81947f78b7c28f7f74fdf90a944e3fce97f",
+      "source_version": "20fcdf8e",
+      "content_hash": "be69c2898e15350fb0385143aed7454b624941fe8735ffcb62265622aa980aca",
       "dossier_path": "07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
       "promoted_rules": [
@@ -231806,6 +231811,11 @@
           "number": 13772,
           "title": "Risk assessment: choose team PRs by write access",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14068,
+          "title": "Preserve nulls in fixed-shape array parquet exports",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231813,7 +231823,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T00:24:38.587Z",
+      "verified_at": "2026-12-14T23:34:08.652Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231867,10 +231877,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/pixeltable-pixeltable-agent-contract-pixeltable-pixeltable-autonomous-specialist.md",
       "title": "Agent Contract: pixeltable/pixeltable Autonomous Specialist Persona",
       "repository": "pixeltable/pixeltable",
-      "source_version": "b30f3716",
-      "content_hash": "4cb650f408ef60bdd3dcfbfd5ca64131fa23622e1fd6bc533522b20aacad68b9",
+      "source_version": "20fcdf8e",
+      "content_hash": "6fb85d047dfe8c121778a3a5076ac0eae690dec622614f4e304b37a228723937",
       "domain_letter": "I",
-      "persisted_at": "2026-12-13T00:24:39.844Z"
+      "persisted_at": "2026-12-14T23:34:10.040Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable",
@@ -231879,10 +231889,10 @@
       "relative_path": "08_VERIFICATION/pixeltable-pixeltable-verification-protocol-empirical-defect-shield-for-pixeltab.md",
       "title": "Verification Protocol: Empirical Defect Shield for pixeltable/pixeltable",
       "repository": "pixeltable/pixeltable",
-      "source_version": "b30f3716",
-      "content_hash": "458fa0269cab62dd8b25e1831afd7f3f0fde5aa9257227888b8ad0eac0cfa091",
+      "source_version": "20fcdf8e",
+      "content_hash": "050a4767e3788207af8228eb57fae4f39b29fd99418c5ee663014e7692ea8b84",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T00:24:40.087Z"
+      "persisted_at": "2026-12-14T23:34:10.297Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-aleph-alpha-kolibri-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-aleph-alpha-kolibri-1-learnings-core-invarian",
@@ -231940,9 +231950,9 @@
       "title": "Agent Contract: pixeltable-pixeltable-learnings Autonomous Specialist Persona",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "00117a1b237b3a224ddc8f4f84ac4e10e0e1b76df40b20b2e6f066e19c717fb2",
+      "content_hash": "234b91400ff9f9bb811e49635ac8b9d9bad9275cf906156ba84174c78b81348b",
       "domain_letter": "I",
-      "persisted_at": "2026-12-13T00:24:46.342Z"
+      "persisted_at": "2026-12-14T23:34:17.960Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable-learning",
@@ -231952,9 +231962,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pixeltable-pixeltable-learnings",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "95255ebf8850b45e07e10c13e8716944e833c850f946dffc0a8687a8306144de",
+      "content_hash": "629c4932237ba26f575d206b52fd0740d2a6e211a0ced57786fa52c1f8753d53",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T00:24:46.583Z"
+      "persisted_at": "2026-12-14T23:34:18.212Z"
     },
     "learn-huggingface-fermionresearch-phonon-2": {
       "learning_id": "learn-huggingface-fermionresearch-phonon-2",
@@ -255299,8 +255309,8 @@
       "slug": "flox-flox",
       "platform": "github",
       "source_url": "https://github.com/flox/flox",
-      "source_version": "30a24c58",
-      "content_hash": "4ca2b2a90d01c28c30a291c7bec4942d45a7719a4e3709543a00c733a2bfc119",
+      "source_version": "88d69cab",
+      "content_hash": "ee8ebb0cd0a44d47038fd2aa4a330ad94d1a035a5bd36e1a8e7322811b362970",
       "dossier_path": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "promoted_rules": [
@@ -255393,6 +255403,11 @@
           "number": 13403,
           "title": "DEV-484 start the cooldown when an upgrade check fails",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14066,
+          "title": "record a failed check's lockfile and error",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255400,7 +255415,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T05:30:29.030Z",
+      "verified_at": "2026-12-14T23:33:56.659Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255454,10 +255469,10 @@
       "relative_path": "08_VERIFICATION/flox-flox-verification-protocol-empirical-defect-shield-for-flox-flox.md",
       "title": "Verification Protocol: Empirical Defect Shield for flox/flox",
       "repository": "flox/flox",
-      "source_version": "30a24c58",
-      "content_hash": "4c0ad24c9016fa44256075ba65c795bb88cde34b1e8ea4ceba29c4355e2ecbf4",
+      "source_version": "88d69cab",
+      "content_hash": "461d76d4fed729d61a7bfab8b3f7b44eba40d16ea324a59228597e0ea564c2df",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T05:30:30.217Z"
+      "persisted_at": "2026-12-14T23:33:58.075Z"
     },
     "rule-8572": {
       "learning_id": "rule-8572",
@@ -255517,9 +255532,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for flox-flox-learnings",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "c751417c6e9febace6f90ac24073c20049cae0b89c512bfe59fbd70f3191240b",
+      "content_hash": "3fa898a9e352dab3237ae1caaa97952f05abe6d6336b6d2c7a2fb88d9bfd0667",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T05:30:44.198Z"
+      "persisted_at": "2026-12-14T23:34:14.688Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear",
@@ -264308,10 +264323,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "repository": "pixeltable/pixeltable",
-      "source_version": "b30f3716",
-      "content_hash": "6a17b05992df65fca97cd08196da90cc9adc4ec09ace1711428f4bd17070a461",
+      "source_version": "20fcdf8e",
+      "content_hash": "89d2a07e27e4ae252c9569fce8ad0e820f950a3497a84450c05e8718489ccc26",
       "domain_letter": "I",
-      "persisted_at": "2026-12-13T00:24:39.569Z"
+      "persisted_at": "2026-12-14T23:34:09.687Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -264321,9 +264336,9 @@
       "title": "Content & Information Intelligence: pixeltable-pixeltable-learnings Core Invariants",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "15a5ce59f833e0ea44a51b2a475f45b2a31e3592c1559d2bc0734d6bf08fff93",
+      "content_hash": "f81bb5f7fe3d2d93c2bd829b15a1e31c4e2964e3d414cbebf16bc7ff0a3976ba",
       "domain_letter": "I",
-      "persisted_at": "2026-12-13T00:24:46.052Z"
+      "persisted_at": "2026-12-14T23:34:17.670Z"
     },
     "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
@@ -380919,10 +380934,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-flox-flox-human-need-intelligence-flox-flox-core-invariants.md",
       "title": "Human & Need Intelligence: flox/flox Core Invariants",
       "repository": "flox/flox",
-      "source_version": "704cfbcb",
-      "content_hash": "554cda6e8ecd549c386eb12a5dc864fabe76285c51826847280307155b89c98f",
+      "source_version": "88d69cab",
+      "content_hash": "8819001bc148a68333acc47f167eef6bd958499e85da29c5b1ea68fd39f989c8",
       "domain_letter": "A",
-      "persisted_at": "2026-11-27T17:01:41.772Z"
+      "persisted_at": "2026-12-14T23:33:57.760Z"
     },
     "candidate_directive-translate-logical-expressions-of-rego-v2-in-filters": {
       "item_id": "candidate_directive-translate-logical-expressions-of-rego-v2-in-filters",
@@ -380982,9 +380997,9 @@
       "title": "Human & Need Intelligence: flox-flox-learnings Core Invariants",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "caf535606bdbf54aa2c64b7e10e47123f83c2eb3414704a2ec57865089205fb1",
+      "content_hash": "77979de8a19204caa215359f01da3cfeab8467c2dd7ecaf38bf33b456528ed90",
       "domain_letter": "A",
-      "persisted_at": "2026-11-27T17:01:58.054Z"
+      "persisted_at": "2026-12-14T23:34:14.391Z"
     },
     "candidate_directive-compile-translate-logical-expressions-of-rego-v2-in-filters": {
       "item_id": "candidate_directive-compile-translate-logical-expressions-of-rego-v2-in-filters",
@@ -499578,6 +499593,108 @@
       "content_hash": "1f5659d0e1752c5a0b4b851fcf0efb855b849f2396761cea5d3bd40f6e07ef5d",
       "domain_letter": "K",
       "persisted_at": "2026-12-14T23:10:18.287Z"
+    },
+    "rule-14066": {
+      "learning_id": "rule-14066",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14066,
+      "title": "record a failed check's lockfile and error",
+      "source_url": "https://github.com/flox/flox",
+      "source_version": "88d69cab",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T23:33:56.659Z"
+    },
+    "candidate_directive-record-a-failed-check-s-lockfile-and-error": {
+      "item_id": "candidate_directive-record-a-failed-check-s-lockfile-and-error",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SQB7-record-a-failed-check-s-lockfile-and-error.md",
+      "title": "record a failed check's lockfile and error",
+      "repository": "flox/flox",
+      "source_version": "88d69cab",
+      "content_hash": "4a7684abdb2cca00e3e67d7f0d0253192c375d5ef6e109236bbb07e49ce6f285",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-14T23:33:57.429Z"
+    },
+    "rule-14067": {
+      "learning_id": "rule-14067",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14067,
+      "title": "do not report a skipped string rollback as rolled_back",
+      "source_url": "https://github.com/microsoft/agent-governance-toolkit",
+      "source_version": "531d3c01",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T23:34:05.074Z"
+    },
+    "candidate_directive-do-not-report-a-skipped-string-rollback-as-rolled_back": {
+      "item_id": "candidate_directive-do-not-report-a-skipped-string-rollback-as-rolled_back",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SWRM-do-not-report-a-skipped-string-rollback-as-rolled_back.md",
+      "title": "do not report a skipped string rollback as rolled_back",
+      "repository": "microsoft/agent-governance-toolkit",
+      "source_version": "531d3c01",
+      "content_hash": "15ba24d6ef225c61c95c19d9b5ed560f6681135e8479079f565b4d1acf6c4d9a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T23:34:05.796Z"
+    },
+    "rule-14068": {
+      "learning_id": "rule-14068",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14068,
+      "title": "Preserve nulls in fixed-shape array parquet exports",
+      "source_url": "https://github.com/pixeltable/pixeltable",
+      "source_version": "20fcdf8e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T23:34:08.652Z"
+    },
+    "candidate_directive-preserve-nulls-in-fixed-shape-array-parquet-exports": {
+      "item_id": "candidate_directive-preserve-nulls-in-fixed-shape-array-parquet-exports",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T5O3-preserve-nulls-in-fixed-shape-array-parquet-exports.md",
+      "title": "Preserve nulls in fixed-shape array parquet exports",
+      "repository": "pixeltable-pixeltable-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3e67bbeb603d6c4f85d01cf1e16ff214a181c0534b49c1efac360fd2640322ec",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-14T23:34:17.332Z"
+    },
+    "candidate_directive-check-for-upgrades-record-a-failed-check-s-lockfile-and-error": {
+      "item_id": "candidate_directive-check-for-upgrades-record-a-failed-check-s-lockfile-and-error",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T35R-check-for-upgrades-record-a-failed-check-s-lockfile-and-error.md",
+      "title": "check-for-upgrades): record a failed check's lockfile and error",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3bfa9aca6a1850dced9da1b2deb273cd910b072ef11c2c01f6d5f9d01126296b",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-14T23:34:14.081Z"
+    },
+    "candidate_directive-agent-sre-do-not-report-a-skipped-string-rollback-as-rolled_back": {
+      "item_id": "candidate_directive-agent-sre-do-not-report-a-skipped-string-rollback-as-rolled_back",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T482-agent-sre-do-not-report-a-skipped-string-rollback-as-rolled_back.md",
+      "title": "agent-sre): do not report a skipped string rollback as rolled_back",
+      "repository": "microsoft-agent-governance-toolkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2a02e6939a2d2beab161f3c3f3088bb5dc5521401467d167a86d7b8df7405288",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T23:34:15.458Z"
     }
   },
   "ai-builder-brain": {
