@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T00:12:26.037Z",
+  "last_updated": "2026-12-14T00:24:49.215Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1400,14 +1400,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
-      "content_hash": "608f837af6f14923333f90f8de7263932a77f2f978f755eeace17f3b2747a36d",
-      "verified_at": "2026-12-12T04:23:13.643Z",
+      "content_hash": "2c1866c9fc5b0f4235fbbff0681baf21e8c4ef1600f4cfbd78389b536eeb91c2",
+      "verified_at": "2026-12-14T00:24:36.433Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T04:23:13.643Z"
+      "last_updated": "2026-12-14T00:24:36.433Z"
     },
     "Venastine-Research/Xing4.0-29B-A4B-GGUF": {
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "896f5b361042b7e2f390cc3cf5a0dc90d662fd62eb0df3c8cd0986ca317b3e90",
-      "verified_at": "2026-12-13T11:53:19.193Z",
+      "content_hash": "d6baee78ad90568b2823ed34c79a9717f58d9875f46fd55aa4d2ae3e95fbad3e",
+      "verified_at": "2026-12-14T00:24:49.214Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T11:53:19.193Z"
+      "last_updated": "2026-12-14T00:24:49.214Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",

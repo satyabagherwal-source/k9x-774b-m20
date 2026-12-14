@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T00:12:26.033Z",
-  "total_cycles_completed": 17674,
-  "total_learnings_persisted": 17674,
-  "total_rules_promoted": 15049,
+  "last_updated": "2026-12-14T00:24:49.211Z",
+  "total_cycles_completed": 17676,
+  "total_learnings_persisted": 17676,
+  "total_rules_promoted": 15050,
   "history": [
-    {
-      "timestamp": "2026-12-12T22:54:31.327Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T23:04:07.151Z",
-      "repository": "facebook/grog3d",
-      "learningId": "learn-huggingface-facebook-grog3d",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T23:04:17.007Z",
       "repository": "modelcontextprotocol/kotlin-sdk",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-14T00:12:26.033Z",
       "repository": "apache/shardingsphere",
       "learningId": "learn-github-apache-shardingsphere",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T00:24:36.429Z",
+      "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
+      "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T00:24:49.211Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-KF1R",
-    "timestamp": "2026-12-11T21:44:30.255Z",
-    "repository": "aws-amplify/amplify-js",
-    "learningId": "learn-github-aws-amplify-amplify-js",
-    "contentHash": "26170b6334f9b42dab71a4f59b374de004ce927885544b1f654d2c23537b5c3d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-KNK5",
-    "timestamp": "2026-12-11T21:44:41.285Z",
-    "repository": "matrixorigin/matrixone",
-    "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "f77df6015def92d358bdf541c328c2f05cdb3541aad889ead5127fdb635875ff",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-5E3S",
     "timestamp": "2026-12-11T22:00:48.808Z",
     "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -7490,6 +7460,36 @@
     "repository": "apache/shardingsphere",
     "learningId": "learn-github-apache-shardingsphere",
     "contentHash": "796e3a3cc0299299155bb24a368312a93b4a2c75664726ff1fd1eb3bb4a84096",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-60JL",
+    "timestamp": "2026-12-14T00:24:36.417Z",
+    "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
+    "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
+    "contentHash": "2c1866c9fc5b0f4235fbbff0681baf21e8c4ef1600f4cfbd78389b536eeb91c2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-6AEN",
+    "timestamp": "2026-12-14T00:24:49.199Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "d6baee78ad90568b2823ed34c79a9717f58d9875f46fd55aa4d2ae3e95fbad3e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

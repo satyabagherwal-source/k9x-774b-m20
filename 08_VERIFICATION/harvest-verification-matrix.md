@@ -18752,3 +18752,5 @@
 | `CYCLE-20261214-Q0LI` | `2026-12-14T00:12:09.990Z` | `Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md` | Yes (`6ebc171a...`) |
 | `CYCLE-20261214-Q8BH` | `2026-12-14T00:12:19.997Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13900` | Yes (`3de346dc...`) |
 | `CYCLE-20261214-QCYQ` | `2026-12-14T00:12:26.018Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13901` | Yes (`796e3a3c...`) |
+| `CYCLE-20261214-60JL` | `2026-12-14T00:24:36.417Z` | `pablodawson/MiniMax-H3-360-Orbit-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md` | Yes (`2c1866c9...`) |
+| `CYCLE-20261214-6AEN` | `2026-12-14T00:24:49.199Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13902` | Yes (`d6baee78...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T00:12:35.619Z",
+  "last_updated": "2026-12-14T00:24:58.477Z",
   "total_records": 4028,
   "domains": {
     "A": {
@@ -9771,8 +9771,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "a615cf6e96d16cd50fb62d67359e63ab814716d18581f0c67dc0f5f33f133727",
-      "created_at": "2026-12-13T11:53:19.812Z"
+      "content_hash": "d3e6ed1b556b004b9f5dea2205d4320ee2e4865ca71a937974a95d055b5f30ed",
+      "created_at": "2026-12-14T00:24:50.027Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9789,8 +9789,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "6e2f94a4752d841ef451f226050e3cb7e457a9c263a7e2406539358c2aff83c8",
-      "created_at": "2026-12-13T11:53:28.099Z"
+      "content_hash": "41c988ca1d519f211e95b3c56631ee4e8b609a80b26b685d7c0e8ccce3c86c53",
+      "created_at": "2026-12-14T00:24:56.737Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -16066,8 +16066,8 @@
       "title": "Research & Knowledge Intelligence: pablodawson/MiniMax-H3-360-Orbit-LoRA Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pablodawson-minimax-h3-360-orbit-lora-research-knowledge-intelligence-pabloda.md",
       "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
-      "content_hash": "dd20045e22577174ae8037ba4467e109d781f57ba927b73017873fd85fc2708f",
-      "created_at": "2026-12-12T04:23:14.092Z"
+      "content_hash": "afe2feda1e7bbf1b29725ccd36b98a44e9769ef7bef91ba2d02fb70edd09bba0",
+      "created_at": "2026-12-14T00:24:36.812Z"
     },
     "domain_intelligence-architecture-intelligence-matthart1983-netwatch-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-matthart1983-netwatch-core-invariants",
@@ -16195,8 +16195,8 @@
       "title": "Research & Knowledge Intelligence: hf-pablodawson-minimax-h3-360-orbit-lora-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pablodawson-minimax-h3-360-orbit-lora-learnings-research-knowledge-intelligen.md",
       "repository": "hf-pablodawson-minimax-h3-360-orbit-lora-learnings",
-      "content_hash": "e62f6510b4f34ef5986930152feb9529fbbd71895be1cd603fd7b09806976e29",
-      "created_at": "2026-12-12T04:23:33.183Z"
+      "content_hash": "9e115b8b69416d07bf0a76355237da4455cdf023283c186317d6e6a0b9698007",
+      "created_at": "2026-12-14T00:24:53.843Z"
     },
     "DOM-K-2852CE47": {
       "record_id": "DOM-K-2852CE47",
@@ -16819,8 +16819,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "36c31f2f12bd48b271d587b57c58934e1215f3bea76178b52541a7f3288268be",
-      "created_at": "2026-12-13T21:21:54.414Z"
+      "content_hash": "0b6ad1dac47dcf4397fd76e19bd6fddd6b5b05635e158df68beedf7c47f5db8a",
+      "created_at": "2026-12-14T00:24:58.477Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",

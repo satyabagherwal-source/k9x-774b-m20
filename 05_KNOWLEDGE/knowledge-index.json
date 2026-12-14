@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T00:12:36.081Z",
+  "last_updated": "2026-12-14T00:24:58.803Z",
   "total_verified_learnings": 9311,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35260,
+  "total_items": 35263,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "debef23d",
-      "content_hash": "a615cf6e96d16cd50fb62d67359e63ab814716d18581f0c67dc0f5f33f133727",
+      "source_version": "b9c52d87",
+      "content_hash": "d3e6ed1b556b004b9f5dea2205d4320ee2e4865ca71a937974a95d055b5f30ed",
       "domain_letter": "B",
-      "persisted_at": "2026-12-13T11:53:19.812Z"
+      "persisted_at": "2026-12-14T00:24:50.027Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "debef23d",
-      "content_hash": "72565569fdc14ebf78e6cc1e118cb5242f79811286c170153eb5a18683d7a4da",
+      "source_version": "b9c52d87",
+      "content_hash": "d1d54aecacd2c82ae8615cd32a2ef7a9782701d1dc505c349cc4ea7866954009",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T11:53:20.086Z"
+      "persisted_at": "2026-12-14T00:24:50.350Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e2f94a4752d841ef451f226050e3cb7e457a9c263a7e2406539358c2aff83c8",
+      "content_hash": "41c988ca1d519f211e95b3c56631ee4e8b609a80b26b685d7c0e8ccce3c86c53",
       "domain_letter": "B",
-      "persisted_at": "2026-12-13T11:53:28.099Z"
+      "persisted_at": "2026-12-14T00:24:56.737Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "533f86bf7f48162b66e5c32926ffb4d9576607f65ad6fb626ed564a34016587b",
+      "content_hash": "664a7ffbb85db793bf0f89aea76e4cdf829ab1e097db652ad7712e77f4e73521",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T11:53:28.362Z"
+      "persisted_at": "2026-12-14T00:24:57.062Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -215199,8 +215199,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "debef23d",
-      "content_hash": "896f5b361042b7e2f390cc3cf5a0dc90d662fd62eb0df3c8cd0986ca317b3e90",
+      "source_version": "b9c52d87",
+      "content_hash": "d6baee78ad90568b2823ed34c79a9717f58d9875f46fd55aa4d2ae3e95fbad3e",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215548,6 +215548,11 @@
           "number": 13860,
           "title": "update ghcr.io/renovatebot/renovate docker tag to v45.32.2",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13902,
+          "title": "update ghcr.io/renovatebot/renovate docker tag to v45.32.3",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215555,7 +215560,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T11:53:18.846Z",
+      "verified_at": "2026-12-14T00:24:48.734Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232756,7 +232761,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA",
       "source_version": "hf-pablodawson-minimax-h3-360-orbit-lora",
-      "content_hash": "608f837af6f14923333f90f8de7263932a77f2f978f755eeace17f3b2747a36d",
+      "content_hash": "2c1866c9fc5b0f4235fbbff0681baf21e8c4ef1600f4cfbd78389b536eeb91c2",
       "dossier_path": "07_PROJECT_LEARNING/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md",
       "promoted_rules": [],
@@ -232765,7 +232770,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T04:23:13.221Z",
+      "verified_at": "2026-12-14T00:24:36.024Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232782,9 +232787,9 @@
       "title": "Research & Knowledge Intelligence: pablodawson/MiniMax-H3-360-Orbit-LoRA Core Invariants",
       "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
       "source_version": "hf-pablodawson-minimax-h3-360-orbit-lora",
-      "content_hash": "dd20045e22577174ae8037ba4467e109d781f57ba927b73017873fd85fc2708f",
+      "content_hash": "afe2feda1e7bbf1b29725ccd36b98a44e9769ef7bef91ba2d02fb70edd09bba0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T04:23:14.092Z"
+      "persisted_at": "2026-12-14T00:24:36.812Z"
     },
     "learn-github-matthart1983-netwatch": {
       "learning_id": "learn-github-matthart1983-netwatch",
@@ -233360,9 +233365,9 @@
       "title": "Research & Knowledge Intelligence: hf-pablodawson-minimax-h3-360-orbit-lora-learnings Core Invariants",
       "repository": "hf-pablodawson-minimax-h3-360-orbit-lora-learnings",
       "source_version": "HEAD",
-      "content_hash": "e62f6510b4f34ef5986930152feb9529fbbd71895be1cd603fd7b09806976e29",
+      "content_hash": "9e115b8b69416d07bf0a76355237da4455cdf023283c186317d6e6a0b9698007",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T04:23:33.183Z"
+      "persisted_at": "2026-12-14T00:24:53.843Z"
     },
     "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-learnings-core-invariant": {
       "item_id": "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-learnings-core-invariant",
@@ -235140,9 +235145,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "36c31f2f12bd48b271d587b57c58934e1215f3bea76178b52541a7f3288268be",
+      "content_hash": "0b6ad1dac47dcf4397fd76e19bd6fddd6b5b05635e158df68beedf7c47f5db8a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T21:21:54.414Z"
+      "persisted_at": "2026-12-14T00:24:58.477Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -235152,9 +235157,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d51a04b52f1d2d2601abf719e7184b775fb29f543c4fd10891a5a611be407a0a",
+      "content_hash": "f3f6835be43b480c30e7c9d2c118bfc2bbe211542eb4a787db9eec534e5b152b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T21:21:54.797Z"
+      "persisted_at": "2026-12-14T00:24:58.803Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -454720,13 +454725,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-N1WS-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6HBK-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e86ac8fbd2fe87bb513af08f44fac9fa7184fef9e60879abe01835c5c8ab6b9",
+      "content_hash": "8223b19cfce196b63fd9984e44f702c4bab69e5401dc4cc525efa3c8fd07d138",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T21:21:54.028Z"
+      "persisted_at": "2026-12-14T00:24:58.160Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -492736,6 +492741,44 @@
       "content_hash": "fc1f37a55f8f79c34626ca1948722c60e8c76a5c370ac934ef3473e194a8a373",
       "domain_letter": "H",
       "persisted_at": "2026-12-14T00:12:33.189Z"
+    },
+    "rule-13902": {
+      "learning_id": "rule-13902",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13902,
+      "title": "update ghcr.io/renovatebot/renovate docker tag to v45.32.3",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "b9c52d87",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T00:24:48.734Z"
+    },
+    "candidate_directive-update-ghcr-io-renovatebot-renovate-docker-tag-to-v45-32-3": {
+      "item_id": "candidate_directive-update-ghcr-io-renovatebot-renovate-docker-tag-to-v45-32-3",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6AQN-update-ghcr-io-renovatebot-renovate-docker-tag-to-v45-32-3.md",
+      "title": "update ghcr.io/renovatebot/renovate docker tag to v45.32.3",
+      "repository": "cilium/cilium",
+      "source_version": "b9c52d87",
+      "content_hash": "75198e7ef8f11e21b73a961fff24da953b22afc2c94ea8ce081e4e3e6e0262eb",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-14T00:24:49.632Z"
+    },
+    "candidate_directive-deps-update-ghcr-io-renovatebot-renovate-docker-tag-to-v45-32-3": {
+      "item_id": "candidate_directive-deps-update-ghcr-io-renovatebot-renovate-docker-tag-to-v45-32-3",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6FXR-deps-update-ghcr-io-renovatebot-renovate-docker-tag-to-v45-32-3.md",
+      "title": "deps): update ghcr.io/renovatebot/renovate docker tag to v45.32.3",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0d0920e92f61061f8bf9e53b5b98829c59f051b8ee3c1265c0a8241f2761771c",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-14T00:24:56.367Z"
     }
   },
   "ai-builder-brain": {

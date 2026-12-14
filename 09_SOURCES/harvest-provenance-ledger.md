@@ -18785,3 +18785,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw` | `https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | `hf-infatos` | Multi-dimensional audit evidence | 2026-12-14T00:12:09.997Z |
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `192cb6e6` | Multi-dimensional audit evidence | 2026-12-14T00:12:20.004Z |
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `355bc5b6` | Multi-dimensional audit evidence | 2026-12-14T00:12:26.025Z |
+| `learn-huggingface-pablodawson-minimax-h3-360-orbit-lora` | `https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA` | `hf-pabloda` | Multi-dimensional audit evidence | 2026-12-14T00:24:36.422Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `b9c52d87` | Multi-dimensional audit evidence | 2026-12-14T00:24:49.204Z |

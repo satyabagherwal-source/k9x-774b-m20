@@ -1065,8 +1065,8 @@
     "sourceUrl": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA",
     "sourceVersion": "hf-pablodawson-minimax-h3-360-orbit-lora",
     "license": "Open-Source",
-    "contentHash": "608f837af6f14923333f90f8de7263932a77f2f978f755eeace17f3b2747a36d",
-    "lastHarvestedAt": "2026-12-12T04:23:13.632Z",
+    "contentHash": "2c1866c9fc5b0f4235fbbff0681baf21e8c4ef1600f4cfbd78389b536eeb91c2",
+    "lastHarvestedAt": "2026-12-14T00:24:36.422Z",
     "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora"
   },
   "hf-venastine-research-xing4.0-29b-a4b-gguf": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "debef23d",
+    "sourceVersion": "b9c52d87",
     "license": "Apache-2.0",
-    "contentHash": "896f5b361042b7e2f390cc3cf5a0dc90d662fd62eb0df3c8cd0986ca317b3e90",
-    "lastHarvestedAt": "2026-12-13T11:53:19.184Z",
+    "contentHash": "d6baee78ad90568b2823ed34c79a9717f58d9875f46fd55aa4d2ae3e95fbad3e",
+    "lastHarvestedAt": "2026-12-14T00:24:49.204Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
