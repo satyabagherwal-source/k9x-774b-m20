@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-23T04:58:34.121Z",
+  "timestamp": "2026-12-15T03:24:40.097Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kuberwastaken-claurst-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kuberwastaken-claurst-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-23T04:58:34.121Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T03:24:40.097Z`  
 > **Learning ID**: `LEARN-EVO-kuberwastaken-claurst-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kuberwastaken-claurst-learnings.md`  
 > **Source**: github ([https://github.com/Kuberwastaken/claurst](https://github.com/Kuberwastaken/claurst))  
-> **Source Version**: `62b1b79f`  
+> **Source Version**: `79ab519c`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-23T04:58:22.611Z  
+> **Timestamp**: 2026-12-15T03:24:28.464Z  
 > **Learning ID**: `learn-github-kuberwastaken-claurst`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuberwastaken-claurst-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuberwastaken/claurst](https://github.com/Kuberwastaken/claurst))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T04:58:22.605Z  
+> **Harvest Timestamp**: 2026-12-15T03:24:28.279Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Agentic Coding for Builders who Ship
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10345 stars
+- **Stars / Engagement**: 10369 stars
 
 ---
 
@@ -2398,88 +2398,13 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `31fd59c1` (2026-11-21)
-**Commit Message**: fix(core): price non-Claude models from llm-prices instead of reporting $0
+### Incident Patch 1: `79ab519c` (2026-12-14)
+**Commit Message**: chore: add GitHub Sponsors button [skip ci]
 
-**File**: `src-rust/Cargo.lock` (modified, +7/-0)
+**File**: `.github/FUNDING.yml` (added, +1/-0)
 ```diff
-@@ -878,6 +878,7 @@ dependencies = [
-  "glob",
-  "hex",
-  "indexmap 2.14.0",
-+ "llm-prices",
-  "nix 0.29.0",
-  "once_cell",
-  "parking_lot",
-@@ -2678,6 +2679,12 @@ version = "1.0.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "11d3d7f243d5c5a8b9bb5d6dd2b1602c0cb0b9db1621bafc7ed66e35ff9fe092"
- 
-+[[package]]
-+name = "llm-prices"
-+version = "1.8.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "8687beff4d5ceb2b1a5fc5f242df4f2c107ca92609f47d30fab584591157d9dd"
-+
- [[package]]
- name = "lock_api"
- version = "0.4.14"
-```
-
-**File**: `src-rust/crates/core/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -102,6 +102,7 @@ tokio-tungstenite = { workspace = true }
- futures = { workspace = true }
- rusqlite = { workspace = true }
- fslock = { workspace = true }
-+llm-prices = "1.8.0"
- # Optional: real audio capture for voice input (gated behind the `voice` feature)
- cpal = { version = "0.15", optional = true }
- 
-```
-
-**File**: `src-rust/crates/core/src/lib.rs` (modified, +24/-2)
-```diff
-@@ -5985,8 +5985,19 @@ pub mod cost {
-                 } else if model.contains("haiku") {
-                     Some(Self::HAIKU)
-                 } else {
--                    // Unknown model: no default pricing (issue #499).
--                    None
-+                    // Any other model: its published list price from llm-prices.
-+                    // Rows with a long-context tier get no flat rate, like Haiku 5.5.
-+                    llm_prices::lookup(model)
-+                        .filter(|p| p.long_context.is_none())
-+                        .and_then(|p| {
-+                            let input = p.input?;
-+                            Some(Self {
-+                                input_per_mtk: input,
-+                                output_per_mtk: p.output?,
-+                                cache_creation_per_mtk: p.cache_write("5m").unwrap_or(input),
-+                                cache_read_per_mtk: p.cache_read.unwrap_or(input),
-+                            })
-+                        })
-                 }
-             }
-         }
-@@ -7689,6 +7700,17 @@ mod tests {
-         assert_eq!(tracker.total_cost_usd(), 0.0);
-     }
- 
-+    #[test]
-+    fn non_claude_models_priced_from_llm_prices() {
-+        let gpt = cost::ModelPricing::for_model("gpt-4o").unwrap();
-+        assert_eq!((gpt.input_per_mtk, gpt.output_per_mtk), (2.5, 10.0));
-+        assert_eq!(gpt.cache_read_per_mtk, 1.25);
-+        let tracker = CostTracker::with_model("deepseek-chat");
-+        tracker.add_usage(1_000_000, 1_000_000, 0, 0);
-+        assert!((tracker.total_cost_usd() - 1.5).abs() < 1e-9);
-+        assert_eq!(cost::ModelPricing::for_model("not-a-real-model"), None);
-+    }
-+
-     #[test]
-     fn known_models_still_priced_normally() {
-         let tracker = CostTracker::with_model("claude-sonnet-4-5");
+@@ -0,0 +1 @@
++github: Kuberwastaken
 ```
 
 #### Recent Merged Pull Requests:
@@ -2508,27 +2433,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): price non-Claude models from llm-prices instead of reporting $0
+## X. add GitHub Sponsors button [skip ci]
 
 **RULE**:
-When implementing operations in `src-rust/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuberwastaken/claurst. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/FUNDING.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuberwastaken/claurst. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `31fd59c1`: core): price non-Claude models from llm-prices instead of reporting $0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `79ab519c`: add GitHub Sponsors button [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src-rust/Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/FUNDING.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "llm-prices",
-[[package]]
-name = "llm-prices"
-version = "1.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8687beff4d5ceb2b1a5fc5f242df4f2c107ca92609f47d30fab584591157d9dd"
-
+github: Kuberwastaken
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2538,7 +2457,7 @@ checksum = "8687beff4d5ceb2b1a5fc5f242df4f2c107ca92609f47d30fab584591157d9dd"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `31fd59c1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `79ab519c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

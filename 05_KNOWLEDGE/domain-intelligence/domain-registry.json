@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T03:13:20.784Z",
+  "last_updated": "2026-12-15T03:24:43.777Z",
   "total_records": 4105,
   "domains": {
     "A": {
@@ -9920,8 +9920,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "5c3876a6764539f58fdfe5948ab9b2c1075dc0aabec5aa8c12ca4aa180e6a12e",
-      "created_at": "2026-12-15T03:02:00.023Z"
+      "content_hash": "71ace133902151574772e1ece76dbf79da6c3bd90e52a1bf4a1efef3660c05d5",
+      "created_at": "2026-12-15T03:24:43.777Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10838,8 +10838,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "a2abebc30f766caabbcc0cb833b7c77abc7d2bc61d7fcec8e727bae53af6e353",
-      "created_at": "2026-12-15T03:01:57.923Z"
+      "content_hash": "b8e4468d8e576a60d575ed0ca8ae7986499d56ec475d98371e5a6f881f880820",
+      "created_at": "2026-12-15T03:24:42.353Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -41908,8 +41908,8 @@
       "title": "Content & Information Intelligence: Kuberwastaken/claurst Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-kuberwastaken-claurst-content-information-intelligence-kuberwastaken-claurst-cor.md",
       "repository": "Kuberwastaken/claurst",
-      "content_hash": "bd1865f47de3e64786d77fa444c22dc7670d363c091289202ddb79c966d93adb",
-      "created_at": "2026-11-23T04:58:24.056Z"
+      "content_hash": "d75f10fbf3b717c63a7bf5b5ac5c3dfdd6f4d4b0af08d83e0bed058b5e594160",
+      "created_at": "2026-12-15T03:24:30.706Z"
     },
     "domain_intelligence-content-information-intelligence-kuberwastaken-claurst-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kuberwastaken-claurst-learnings-core-invariants",
@@ -41917,8 +41917,8 @@
       "title": "Content & Information Intelligence: kuberwastaken-claurst-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-kuberwastaken-claurst-learnings-content-information-intelligence-kuberwastaken-c.md",
       "repository": "kuberwastaken-claurst-learnings",
-      "content_hash": "074c6d164694516c9b3161cc76daa6fa1eec467e41730d86a96d53ceac69a634",
-      "created_at": "2026-11-23T04:58:34.407Z"
+      "content_hash": "b4ab7deb4320ae46f471eacf28385fe1546a52d6fa3e38c9737dedc35afd365e",
+      "created_at": "2026-12-15T03:24:40.556Z"
     },
     "domain_intelligence-design-intelligence-black-forest-labs-flux-1-schnell-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-black-forest-labs-flux-1-schnell-core-invariants",

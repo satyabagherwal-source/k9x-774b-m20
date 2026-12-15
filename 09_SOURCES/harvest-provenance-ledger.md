@@ -19071,3 +19071,4 @@ Every entry in this ledger must capture:
 | `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `43682ed8` | Multi-dimensional audit evidence | 2026-12-15T02:21:44.141Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `84036a71` | Multi-dimensional audit evidence | 2026-12-15T02:33:28.640Z |
 | `learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb` | `https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB` | `hf-shinmeg` | Multi-dimensional audit evidence | 2026-12-15T03:01:41.327Z |
+| `learn-github-kuberwastaken-claurst` | `https://github.com/Kuberwastaken/claurst` | `79ab519c` | Multi-dimensional audit evidence | 2026-12-15T03:24:30.083Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T03:13:21.068Z",
+  "last_updated": "2026-12-15T03:24:44.268Z",
   "total_verified_learnings": 9321,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35796,
+  "total_items": 35798,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c3876a6764539f58fdfe5948ab9b2c1075dc0aabec5aa8c12ca4aa180e6a12e",
+      "content_hash": "71ace133902151574772e1ece76dbf79da6c3bd90e52a1bf4a1efef3660c05d5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T03:02:00.023Z"
+      "persisted_at": "2026-12-15T03:24:43.777Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4ff881d03585f323e85a231618b7aea7b0f4ba7e3fc8bb0138defe6927959bb1",
+      "content_hash": "28f115c8c1e496ffca47d21b74761d24f942ea8da761d3f542137af3997520f9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T03:02:00.718Z"
+      "persisted_at": "2026-12-15T03:24:44.268Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2abebc30f766caabbcc0cb833b7c77abc7d2bc61d7fcec8e727bae53af6e353",
+      "content_hash": "b8e4468d8e576a60d575ed0ca8ae7986499d56ec475d98371e5a6f881f880820",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T03:01:57.923Z"
+      "persisted_at": "2026-12-15T03:24:42.353Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "68ac24159cdf02773d8fc83a8c68e84b82b8da6758a86c7b4970e659171ce667",
+      "content_hash": "541a31658858d6cd3dd0e921a6c54a3776aa262189792e8dae12fb0cf1d23fcf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T03:01:58.294Z"
+      "persisted_at": "2026-12-15T03:24:42.624Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -343805,8 +343805,8 @@
       "slug": "kuberwastaken-claurst",
       "platform": "github",
       "source_url": "https://github.com/Kuberwastaken/claurst",
-      "source_version": "30f41829",
-      "content_hash": "6dc9afc527abf9e6704000a77fc8dbf5c532aea58b0cd17800bf38d4d27aa6cc",
+      "source_version": "79ab519c",
+      "content_hash": "42d7c07b515dd66411f363f2e151138c5577f1fab7187c782100a418031145db",
       "dossier_path": "07_PROJECT_LEARNING/kuberwastaken-claurst-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kuberwastaken-claurst-learnings.md",
       "promoted_rules": [
@@ -343829,6 +343829,11 @@
           "number": 13469,
           "title": "Fixed-Point Integer Representation for Concurrent Financial Metrics",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14093,
+          "title": "add GitHub Sponsors button [skip ci]",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -343836,7 +343841,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T10:02:58.977Z",
+      "verified_at": "2026-12-15T03:24:29.703Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -343878,10 +343883,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-kuberwastaken-claurst-content-information-intelligence-kuberwastaken-claurst-cor.md",
       "title": "Content & Information Intelligence: Kuberwastaken/claurst Core Invariants",
       "repository": "Kuberwastaken/claurst",
-      "source_version": "62b1b79f",
-      "content_hash": "bd1865f47de3e64786d77fa444c22dc7670d363c091289202ddb79c966d93adb",
+      "source_version": "79ab519c",
+      "content_hash": "d75f10fbf3b717c63a7bf5b5ac5c3dfdd6f4d4b0af08d83e0bed058b5e594160",
       "domain_letter": "I",
-      "persisted_at": "2026-11-23T04:58:24.056Z"
+      "persisted_at": "2026-12-15T03:24:30.706Z"
     },
     "agent_contract-agent-contract-kuberwastaken-claurst-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-kuberwastaken-claurst-autonomous-specialist-persona",
@@ -343890,10 +343895,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/kuberwastaken-claurst-agent-contract-kuberwastaken-claurst-autonomous-specialist.md",
       "title": "Agent Contract: Kuberwastaken/claurst Autonomous Specialist Persona",
       "repository": "Kuberwastaken/claurst",
-      "source_version": "62b1b79f",
-      "content_hash": "ed5fb7bf22ea4af397a11606c048bf6645533a9420325179a1a1462858d32bd9",
+      "source_version": "79ab519c",
+      "content_hash": "3123b6bef09f12a7799b92324646c5c099113992cf03aefa3f2750fa7fca3a41",
       "domain_letter": "I",
-      "persisted_at": "2026-11-23T04:58:24.228Z"
+      "persisted_at": "2026-12-15T03:24:30.984Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kuberwastaken-claurst": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kuberwastaken-claurst",
@@ -343902,10 +343907,10 @@
       "relative_path": "08_VERIFICATION/kuberwastaken-claurst-verification-protocol-empirical-defect-shield-for-kuberwas.md",
       "title": "Verification Protocol: Empirical Defect Shield for Kuberwastaken/claurst",
       "repository": "Kuberwastaken/claurst",
-      "source_version": "30f41829",
-      "content_hash": "fff374e3606752024b09c4a28b64fee857022151f5cdbdca2a394c52f7b02f8c",
+      "source_version": "79ab519c",
+      "content_hash": "aadd793066ea63d4aaa1b8b99564c7767e68591047a14e41abcb870f9dab890d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T10:03:00.709Z"
+      "persisted_at": "2026-12-15T03:24:31.223Z"
     },
     "candidate_directive-core-price-non-claude-models-from-llm-prices-instead-of-reporting-0": {
       "item_id": "candidate_directive-core-price-non-claude-models-from-llm-prices-instead-of-reporting-0",
@@ -343927,9 +343932,9 @@
       "title": "Content & Information Intelligence: kuberwastaken-claurst-learnings Core Invariants",
       "repository": "kuberwastaken-claurst-learnings",
       "source_version": "HEAD",
-      "content_hash": "074c6d164694516c9b3161cc76daa6fa1eec467e41730d86a96d53ceac69a634",
+      "content_hash": "b4ab7deb4320ae46f471eacf28385fe1546a52d6fa3e38c9737dedc35afd365e",
       "domain_letter": "I",
-      "persisted_at": "2026-11-23T04:58:34.407Z"
+      "persisted_at": "2026-12-15T03:24:40.556Z"
     },
     "agent_contract-agent-contract-kuberwastaken-claurst-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-kuberwastaken-claurst-learnings-autonomous-specialist-persona",
@@ -343939,9 +343944,9 @@
       "title": "Agent Contract: kuberwastaken-claurst-learnings Autonomous Specialist Persona",
       "repository": "kuberwastaken-claurst-learnings",
       "source_version": "HEAD",
-      "content_hash": "c205ac65352c4a18f67671a1da1477ebba6351c0ddcc7394f756f6cbaeed6ab6",
+      "content_hash": "19cf22a59319fc4e31e27e844208214b1a0462bd8df2e83a36a0a7bf51a9af06",
       "domain_letter": "I",
-      "persisted_at": "2026-11-23T04:58:34.581Z"
+      "persisted_at": "2026-12-15T03:24:40.816Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kuberwastaken-claurst-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kuberwastaken-claurst-learning",
@@ -343951,9 +343956,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kuberwastaken-claurst-learnings",
       "repository": "kuberwastaken-claurst-learnings",
       "source_version": "HEAD",
-      "content_hash": "a14e71c00e053b3bdf0d9da6a860aed2a872953288475718f5ed33e0f65732f6",
+      "content_hash": "3c870d9bfda79aef0b1bb8a5cd7ee2d736c50491ebac8b9bb6c0480601a86ac5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T10:03:35.434Z"
+      "persisted_at": "2026-12-15T03:24:41.047Z"
     },
     "rule-10021": {
       "learning_id": "rule-10021",
@@ -464827,9 +464832,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f7982429e28aa6dbe211a1a337a0633ecc014ce5fdda0b7c77ec0d37dc77eb6",
+      "content_hash": "2a7ff9d95b0c9b1e3cf7be6593bcd2a1303942e64de6af85e921827e9c158c33",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T03:02:00.390Z"
+      "persisted_at": "2026-12-15T03:24:44.038Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -491608,13 +491613,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-89L2-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1I0D-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "35002a6c7891e1bab3bfcea053f08b8aebc842a291ef168973bce626652742d9",
+      "content_hash": "92a1f5f1cb1e54b3c3f39c7f2269340015bbb0d254f065d6cdf7a2dd6c953f6c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T03:01:59.559Z"
+      "persisted_at": "2026-12-15T03:24:43.505Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
@@ -493145,13 +493150,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-880X-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1GW5-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec3c735abd041ad737bf3497f7413387b8e83987d996905bbc87b102179d6ce6",
+      "content_hash": "eacf73113050a8a0e8c7de3e82e2a1351a6317816d6cca8fce1db9bc3184dace",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T03:01:57.539Z"
+      "persisted_at": "2026-12-15T03:24:42.054Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -500663,6 +500668,32 @@
       "content_hash": "0970612f6963f912a6aa95c538c77840b20427ece2f5968f64f477c53644fb0e",
       "domain_letter": "D",
       "persisted_at": "2026-12-15T03:01:55.976Z"
+    },
+    "rule-14093": {
+      "learning_id": "rule-14093",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14093,
+      "title": "add GitHub Sponsors button [skip ci]",
+      "source_url": "https://github.com/Kuberwastaken/claurst",
+      "source_version": "79ab519c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T03:24:29.703Z"
+    },
+    "candidate_directive-add-github-sponsors-button-skip-ci": {
+      "item_id": "candidate_directive-add-github-sponsors-button-skip-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1FIJ-add-github-sponsors-button-skip-ci.md",
+      "title": "add GitHub Sponsors button [skip ci]",
+      "repository": "kuberwastaken-claurst-learnings",
+      "source_version": "HEAD",
+      "content_hash": "222ad537c72b26e1cd1dc75ba3781f4ae4a96abe0b7b75321dc23d0f86bb4f9e",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-15T03:24:40.269Z"
     }
   },
   "ai-builder-brain": {

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-WU83",
-    "timestamp": "2026-12-12T18:25:52.900Z",
-    "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
-    "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
-    "contentHash": "577a3b5c6d0ba8f197dc6f6d8f909787e052cbe0e21726cb58d42c42d40f3325",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-WVMV",
     "timestamp": "2026-12-12T18:25:54.727Z",
     "repository": "matthart1983/netwatch",
@@ -7492,6 +7477,21 @@
     "contentHash": "1ab5e5822fa219db9408e7a5adf4ae91ba417748830ce867ff8cbbf01125ece9",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-17NH",
+    "timestamp": "2026-12-15T03:24:30.077Z",
+    "repository": "Kuberwastaken/claurst",
+    "learningId": "learn-github-kuberwastaken-claurst",
+    "contentHash": "42d7c07b515dd66411f363f2e151138c5577f1fab7187c782100a418031145db",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
