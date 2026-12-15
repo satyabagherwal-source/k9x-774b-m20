@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T22:54:17.886Z",
-  "total_cycles_completed": 18102,
-  "total_learnings_persisted": 18102,
-  "total_rules_promoted": 15424,
+  "last_updated": "2026-12-15T23:08:23.340Z",
+  "total_cycles_completed": 18103,
+  "total_learnings_persisted": 18103,
+  "total_rules_promoted": 15425,
   "history": [
-    {
-      "timestamp": "2026-12-14T23:34:05.459Z",
-      "repository": "microsoft/agent-governance-toolkit",
-      "learningId": "learn-github-microsoft-agent-governance-toolkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T23:34:09.027Z",
       "repository": "pixeltable/pixeltable",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-15T22:54:17.886Z",
       "repository": "infiniflow/infinity",
       "learningId": "learn-github-infiniflow-infinity",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T23:08:23.340Z",
+      "repository": "QwikDev/qwik",
+      "learningId": "learn-github-qwikdev-qwik",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

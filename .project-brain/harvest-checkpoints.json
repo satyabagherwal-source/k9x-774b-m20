@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T22:54:17.890Z",
+  "last_updated": "2026-12-15T23:08:23.345Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -15186,14 +15186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-qwikdev-qwik",
-      "content_hash": "aa0131edc9904a98b5a0baacd1118240fd8845688d2d9d6db65cfd5ea7605a5e",
-      "verified_at": "2026-12-07T17:07:42.742Z",
+      "content_hash": "66f8b592b81c390e14c675910150dd7f43094c1ab2ab540856fd5d483f4dffeb",
+      "verified_at": "2026-12-15T23:08:23.344Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T17:07:42.742Z"
+      "last_updated": "2026-12-15T23:08:23.344Z"
     },
     "TypeWhisper/typewhisper-mac": {
       "repository": "TypeWhisper/typewhisper-mac",

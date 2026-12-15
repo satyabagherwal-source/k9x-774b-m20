@@ -4,24 +4,24 @@
 {
   "source_repository": "QwikDev/qwik",
   "source_url": "https://github.com/QwikDev/qwik",
-  "source_version": "5b80fdec",
+  "source_version": "06cb7ae7",
   "license": "MIT",
-  "timestamp": "2026-11-28T10:36:11.025Z",
+  "timestamp": "2026-12-15T23:08:23.786Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-qwikdev-qwik",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [QwikDev/qwik](https://github.com/QwikDev/qwik) (Revision: `5b80fdec`).  
-> **License**: MIT | **Timestamp**: `2026-11-28T10:36:11.025Z`  
+> **Provenance**: Harvested from [QwikDev/qwik](https://github.com/QwikDev/qwik) (Revision: `06cb7ae7`).  
+> **License**: MIT | **Timestamp**: `2026-12-15T23:08:23.786Z`  
 > **Learning ID**: `learn-github-qwikdev-qwik`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from QwikDev/qwik:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/qwikdev-qwik-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/QwikDev/qwik](https://github.com/QwikDev/qwik))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T10:36:09.914Z  
+> **Harvest Timestamp**: 2026-12-15T23:08:21.038Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Instant-loading web apps, without effort
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 22075 stars
+- **Stars / Engagement**: 22083 stars
 
 ---
 
@@ -112,7 +112,8 @@ type Manifest = {
   preloader?: string;
   bundleGraphAsset?: string;
   bundles: Record<string, { origins?: string[]; symbols?: string[]; imports?: string[] }>;
-  symbols: Record<string, { ctxName?: string; ctxKind?: string }>;
+  symbols: Record<string, { ctxName?: string; ctxKind?: string; displayName?: string }>;
+  mapping: Record<string, string>;
 };
 
 let manifest: Manifest | undefined;
@@ -332,6 +333,20 @@ export const VISIBLE_TASK_RUNS_COMPUTED = overPreloading('visible-task-computed'
 export const VISIBLE_TASK_RUNS_TASK = overPreloading('visible-task-task');
 export const VISIBLE_TASK_RUNS_TASK_CALLING_QRL = overPreloading('visible-task-task-calling-qrl');
 
+export const CONDITIONAL_CHAIN: Fixture = {
+  id: 'conditional-chain',
+  path: '/conditional-chain/',
+  sources: ['src/components/fixtures/conditional-chain/', 'src/routes/conditional-chain/'],
+  expected: '2 items',
+};
+
+export const READ_ONLY_STORE: Fixture = {
+  id: 'read-only-store',
+  path: '/read-only-store/',
+  sources: ['src/components/fixtures/read-only-store/', 'src/routes/read-only-store/'],
+  expected: 'theme: light',
+};
+
 export const IMPORT_CHAIN: Fixture = {
   id: 'harness/import-chain',
   path: '/harness/import-chain/',
@@ -344,6 +359,13 @@ export const VISIBLE_ABOVE: Fixture = {
   path: '/visible/above/',
   sources: ['src/components/fixtures/visible/above.tsx', 'src/routes/visible/above/'],
   expected: '4',
+};
+
+export const PRIORITY: Fixture = {
+  id: 'priority',
+  path: '/priority/',
+  sources: ['src/components/fixtures/priority/page-load.tsx', 'src/routes/priority/'],
+  expected: '1',
 };
 
 export const VISIBLE_BELOW: Fixture = {
@@ -375,8 +397,6 @@ export const CLICKABLE_ON_ALL_AT_ONCE: Fixture[] = [...MATRIX, USER_IMPORT, MODA
   (fixture) => ({ ...fixture, path: '/all-at-once/' })
 );
 
-const NEVER_UPDATES =
-  'never shows its result on main: a sync computed reading an async computed prop stays at 0';
 const JSX_ONLY =
   'one round trip on main: the signal is only read in JSX, so the click only needs its handler';
 const COMPUTEDS_WITH_HANDLER =
@@ -389,11 +409,6 @@ const TASKS_FOUND_LEVEL_BY_LEVEL =
   "over the 2-round-trip cap on main: each component's tasks are only found once the level above has run";
 const RENDER_FOUND_AFTER_TASK =
   "over the 2-round-trip cap on main: the modal's task loads first, and its render chunk is only found once the task has run";
-
-export const NEVER_SHOWS_RESULT: Record<string, string> = {
-  'tree/mixed-computed-chain': NEVER_UPDATES,
-  'tree-context/mixed-computed-chain': NEVER_UPDATES,
-};
 
 export type RoundTripsOnMain = { roundTrips: number; reason: string };
 
@@ -409,6 +424,8 @@ export const ROUND_TRIPS_ON_MAIN: Record<string, RoundTripsOnMain> = {
   'tree-context/visible-task-chain': { roundTrips: 1, reason: NO_HANDLER_TO_FETCH },
   'single/async-computed-chain': { roundTrips: 1, reason: COMPUTEDS_WITH_HANDLER },
   'single/mixed-computed-chain': { roundTrips: 1, reason: COMPUTEDS_WITH_HANDLER },
+  'tree/mixed-computed-chain': { roundTrips: 1, reason: COMPUTEDS_WITH_HANDLER },
+  'tree-context/mixed-computed-chain': { roundTrips: 1, reason: COMPUTEDS_WITH_HANDLER },
   'single/store-chain': { roundTrips: 1, reason: TASKS_WITH_HANDLER },
   'single/task-chain': { roundTrips: 1, reason: TASKS_WITH_HANDLER },
   'single/all': { roundTrips: 1, reason: TASKS_WITH_HANDLER },
@@ -428,7 +445,7 @@ export const NAVIGATION_SOURCES = ['src/components/fixtures/navigation/', 'src/r
 ### Core Architecture Module: `e2e/preloader-e2e/utils/gate.ts`
 ```
 import type { Locator, Page, Request, Route } from '@playwright/test';
-import { chunkHoldsSegmentsFrom, labelRequest, ORIGIN } from './app';
+import { chunkHoldsSegmentsFrom, getManifest, labelRequest, ORIGIN } from './app';
 
 export const FILLER = 'src/components/filler/';
 
@@ -506,8 +523,8 @@ export const chunksHintedAtHighestPriority = (page: Page) =>
     return hints.filter((hint) => hint.priority === 1).flatMap((hint) => hint.item);
   });
 
-export const recordSpeculativePreloads = (page: Page) =>
-  page.addInitScript(() => {
+export const recordSpeculativePreloads = (page: Page, preloaderFile = getManifest().preloader!) =>
+  page.addInitScript((preloaderFile) => {
     const win = window as PreloaderWindow;
     win.__preloaderLinks = [];
     win.__speculativeInFlight = 0;
@@ -515,7 +532,9 @@ export const recordSpeculativePreloads = (page: Page) =>
     const appendChild = Node.prototype.appendChild;
     Node.prototype.appendChild = function <T extends Node>(this: Node, node: T): T {
       if (node instanceof HTMLLinkElement && /preload/i.test(node.rel)) {
-        const speculative = node.getAttribute('fetchpriority') === 'low';
+        const speculative =
+          node.getAttribute('fetchpriority') === 'low' &&
+          new Error().stack!.includes(preloaderFile);
         win.__preloaderLinks!.push({ href: node.href, speculative });
         if (speculative) {
           win.__speculativeInFlight!++;
@@ -530,7 +549,7 @@ export const recordSpeculativePreloads = (page: Page) =>
       }
       return appendChild.call(this, node) as T;
     };
-  });
+  }, preloaderFile);
 
 export const maxSpeculativeInFlight = (page: Page) =>
   page.evaluate(() => (window as PreloaderWindow).__maxSpeculativeInFlight ?? 0);
@@ -728,14 +747,7 @@ export const formatRoundTrips = (
 export const collectUntilQuiet = async (page: Page, gate: Gate, action: () => Promise<unknown>) => {
   gate.mode = 'hold';
   await action();
-  const urls: string[] = [];
-  for (;;) {
-    await settle(page, gate);
-    const routes = gate.held.splice(0);
-    if (!routes.length) {
-      return urls;
-    }
-    u
+  const urls: strin
 ```
 
 ### Core Architecture Module: `e2e/preloader-e2e/utils/long-tasks.ts`
@@ -743,6 +755,7 @@ export const collectUntilQuiet = async (page: Page, gate: Gate, action: () => Pr
 import type { Browser, Page } from '@playwright/test';
 
 const LONG_TASK_MS = 50;
+const PRELOADER_LIMIT_MS = LONG_TASK_MS / 2;
 const MID_TIER_PHONE_INDEX = 400;
 const SLOW_NETWORK = {
   offline: false,
@@ -939,11 +952,7 @@ export const findLongTasks = (
 };
 
 export const longTasksFromThePreloader = (tasks: LongTask[]) =>
-  tasks.filter(
-    (task) =>
-      task.preloaderMs >= LONG_TASK_MS ||
-      (task.preloaderMs > 0 && task.durationMs - task.preloaderMs < LONG_TASK_MS)
-  );
+  tasks.filter((task) => task.preloaderMs >= PRELOADER_LIMIT_MS);
 
 export const traceLongTasks = async (
   browser: Browser,
@@ -1393,11 +1402,11 @@ export const EventsLifecycle = component$(() => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #9402** (2026-11-09): **[🐞] v2 rc.4 dev server breaks on StackBlitz: createOptimizer is not a constructor**
-  *Symptoms*: ### Which component is affected?  Qwik Rollup / Vite plugin  ### Describe the bug  Since `2.0.0-rc.4`, the dev server fails on StackBlitz (WebContainer), which breaks qwik.new. Every request fails with:  ``` [vite] (ssr) Error when evaluating SSR module src/entry.ssr: _qwik_dev_optimizer.createOptimizer is not a constructor   Plugin: vite-plugin-qwik   File: /home/projects/.../node_modules/@qwik.dev/core/dist/core.mjs       at e.split (.../@qwik.dev/core/dist/optimizer.mjs:647:11)       at e._splitChunk (.../@qwik.dev/core/dist/optimizer.mjs:1102:13)       ...       at e.replace (.../@qwik.dev/core/dist/optimizer.mjs:1190:38)       at Object._e [as transform] (.../@qwik.dev/core/dist/optimizer.mjs:1641:6) ```  The same project works on plain Node (24.21.0, Linux).  **Cause:** an identifier collision in the minified `dist/optimizer.mjs`, which trips a scoping bug in WebContainer's module handling.  - `packages/qwik-vite/src/index.ts:15` has `export { createOptimizer } from '@qwik.dev/optimizer'`, which ends up as `import { createOptimizer as e } from "@qwik.dev/optimizer"` at the top of the bundle. - The same bundle inlines `magic-string`, whose classes are minified to named class expressions: `_e = class e { … split(t) { … new e(t, this.end, i) … } }`.  This is valid JS, and `new e()` should resolve to the class. WebContainer resolves it to the import instead, so the first `MagicString` chunk split throws. That is why a `createOptimizer` error comes out of a `magic-string` st
+- **Issue #9771** (2026-12-15): **[🐞] Minor, dev only: Click-to-Source notice sets aria-hidden as a property**
+  *Symptoms*: **Which component is affected?** Qwik Vite plugin (dev tools)  A tiny one I tripped over while chasing a flaky dev-mode test. It's dev only and very low impact, so please feel free to close it if it isn't worth the churn. I've included the one-line fix in case it's handy.  **What happens**  In `packages/qwik-vite/src/plugins/dev/click-to-component.js`, line 10 sets `popup['aria-hidden'] = 'true'`. That creates a plain JS property rather than the attribute, so the "Click-to-Source: Alt" notice stays in the accessibility tree until it fades out, about 3 s after load. The overlay a few lines down already uses `setAttribute`, and the original markup (before 6019cbc62) had `aria-hidden="true"`, so I think it just slipped through in that refactor.  **Impact (small)**  - Dev server only. Production and preview builds never include the notice. - It isn't announced on its own (no live region), so a screen reader user would only hit it by reaching the end of the page in those first few seconds. - Whole-page accessibility snapshots (for example Playwright `ariaSnapshot`) against a dev server can include it or not depending on timing. That's how we noticed it. We've already adjusted our tests, so nothing on our side is waiting on this.  **Fix**  ```diff -      popup['aria-hidden'] = 'true'; +      popup.setAttribute('aria-hidden', 'true'); ```  Quick check on any dev page: `document.getElementById('qwik-inspector-info-popup').getAttribute('aria-hidden')` returns `null` today and `"true"`
 
-- **Issue #9041** (2026-10-26): **router: visible `<Link>` prefetch skips bundles for dynamic and catch-all routes**
-  *Symptoms*: # What is it?  - Bug  # Description  A visible `<Link>` (`prefetchBundles="visible"`, the default) preloads nothing for dynamic routes. `link-prefetch.ts` calls `preloadRouteBundles(url.pathname)`, so the preloader gets `products/123/`, but the bundle graph keys routes by name (`products/[id]/`, see `get-route-imports.ts`). Static routes work because their pathname is their route name. Link clicks and SPA navigation go through `prefetchRoute()`, which resolves the route name first. 48fb84ed0 had moved the visible path to `prefetchRoute()` too, but the merge with the shared-observer refactor (4ba1ad594) only carried over the data branch.  Catch-all routes miss even through `prefetchRoute()`. The build keys `docs/[...slug]/index.tsx` as `docs/[...slug]` with no trailing slash, because `normalizePathname` treats a last segment containing `.` as a file name. `prefetchRoute()` calls `ensureSlash` and looks up `docs/[...slug]/`, so Link clicks and SPA navigation miss catch-all bundles too. Other routes whose last segment contains a dot, and maybe every route with `trailingSlash: false`, likely hit the same mismatch (not checked).  Reproduced on a production build of the `qwikrouter-test.prod` e2e app with temporary `[id]`, `[...slug]` and static routes: only the static link's bundles loaded. #9040 (closed, untested) switched the observer to `prefetchRoute()`. With it, `[id]` links loaded their route module and component bundle, but `[...slug]` links only got their route module. `pr
+- **Issue #9716** (2026-12-08): **[🐞] `createDOM`'s `userEvent` gives events no `target`, and a `target` in the payload throws**
+  *Symptoms*: ### Which component is affected?  Qwik Runtime  ### Describe the bug  `userEvent()` from `@qwik.dev/core/testing` (and `trigger`) builds a plain `Event` and calls the handlers itself, without dispatching it through the DOM. So:  1. `event.target` is `null` in every handler. 2. A `target` in the payload throws `TypeError: Cannot set property target of #<Event> which has only a getter`: `trigger` copies the payload onto the event with `Object.assign`, and `target` is a getter on `Event.prototype`. Qwik 1's `trigger` accepted it.  So a test can't check a handler that reads `event.target`, such as a `focusout` handler that compares `event.target` with `event.relatedTarget`.  Expected: `event.target` is the element the event fired on, as in a browser, and a `target` in the payload replaces it.  ### Reproduction  ```tsx import { component$, useSignal } from '@qwik.dev/core'; import { createDOM } from '@qwik.dev/core/testing'; import { expect, it } from 'vitest';  const SaveButton = component$(() => {   const targetId = useSignal('');   return (     <button       id="save"       onClick$={(event) => {         targetId.value = (event.target as Element | null)?.id ?? 'no target';       }}     >       {targetId.value}     </button>   ); });  it('gives a click the element it fired on as its target', async () => {   const { render, screen, userEvent } = await createDOM();   await render(<SaveButton />);   await userEvent('#save', 'click');   expect(screen.querySelector('#save')?.textCont
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1414,508 +1423,663 @@ export const EventsLifecycle = component$(() => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `72487b50` (2026-11-25)
-**Commit Message**: Merge pull request #9593 from QwikDev/fix-docs-playground-bundler-worker
+### Incident Patch 1: `050f12e6` (2026-12-14)
+**Commit Message**: fix(qwikloader): keep pending handlers from delaying other clicks (#9754)
 
-fix(docs): restore the playground's bundler after the lockfile dedupe
+* fix(qwikloader): keep pending handlers from delaying other clicks
 
-**File**: `packages/docs/package.json` (modified, +1/-1)
+Keep deferred events in order while chunks load. Once a handler starts, only later handlers in the same dispatch need to wait for its result.
+
+* fix(testing): preserve ready handler order during event propagation
+
+Awaiting every resolved QRL let a parent read child state between two synchronous handlers. Defer the first chunk lookup and await later lookups only when they are pending.
+
+* docs(agents): clarify when to rebuild core for router tests
+
+* fix(testing): preserve microtasks between lazy event handlers
+
+Resolve chunks in propagation order so trigger() matches loader timing without blocking other elements on pending handler results.
+
+* test(qwikloader): clarify the event order test name
+
+* test(qwikloader): distinguish repeated clicks from handlers within one click
+
+**File**: `.agents/skills/qwik-core-development/SKILL.md` (modified, +3/-1)
 ```diff
-@@ -20,7 +20,7 @@
-     "@qwik.dev/partytown": "0.13.2",
-     "@qwik.dev/react": "workspace:*",
-     "@qwik.dev/router": "workspace:*",
--    "@rolldown/browser": "1.2.2",
-+    "@rolldown/browser": "1.2.19",
-     "@shikijs/colorized-brackets": "3.21.0",
-     "@shikijs/langs": "3.21.0",
-     "@shikijs/rehype": "3.21.0",
+@@ -13,7 +13,9 @@ Use this skill for `packages/qwik/**` work. Keep the normal repo-wide instructio
+ 2. Read the smallest relevant source and tests before making changes.
+ 3. Find the invariant that must stay true across SSR, resume, client render, and serialization when
+    the touched code crosses those boundaries.
+-4. After implementation changes, immediately run the closest focused Vitest file with `pnpm vitest run <path>`. Do not use `pnpm test.unit`.
++4. Run the closest focused Vitest file with `pnpm vitest run <path>`. After editing
++   `packages/qwik/src/testing/`, run `pnpm build.core.dev` before testing Router consumers.
++   Core tests resolve `@qwik.dev/core/testing` to source, but Router tests use the last build.
+ 5. If touching Rust optimizer code, load `qwik-optimizer-development` instead of treating the change as TypeScript-only.
+ 
+ ## When to Load Detailed Notes
 ```
 
-**File**: `packages/docs/src/repl/bundler/repl-bundler-worker.ts` (modified, +18/-2)
+**File**: `.agents/skills/qwik-core-development/references/core-notes.md` (modified, +1/-1)
 ```diff
-@@ -2,7 +2,7 @@ import { rolldown, type OutputAsset, type OutputChunk } from '@rolldown/browser'
- // Browser builds of the TS optimizer's runtime deps, bundled into this worker by vite.
- // Rolldown embeds the same oxc version, so reusing its parser saves 4.5MB of extra wasm.
- // `/experimental` re-exports these as deprecated aliases; move to `/utils` once that
--// subpath ships a `browser` condition (absent as of @rolldown/browser 1.2.2).
-+// subpath ships a `browser` condition (absent as of @rolldown/browser 1.2.19).
- import * as rolldownOxc from '@rolldown/browser/experimental';
- import * as oxcWalker from 'oxc-walker';
- import * as magicRegexp from 'magic-regexp';
-@@ -134,9 +134,25 @@ function getDepShimUrl(specifier: string, mod: Record<string, unknown>): string
-   return url;
+@@ -309,7 +309,7 @@ Use e2e only when unit/spec tests cannot cover the behavior, such as real browse
+ streaming, navigation, or integration with fixture apps. For Qwik e2e, load
+ `qwik-e2e-verification`.
+ 
+-Never use `pnpm test.unit` for agent verification in this repo.
++Reserve `pnpm test.unit` for the PR checks in `AGENTS.md`.
+ 
+ ## Catch (experimental `catchBoundary`)
+ 
+```
+
+**File**: `.changeset/independent-click-handlers.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'@qwik.dev/core': patch
++---
++
++fix: prevent pending async handlers from delaying clicks and link navigation on other elements
+```
+
+**File**: `e2e/qwik-e2e/apps/e2e/src/components/events/events.tsx` (modified, +1/-4)
+```diff
+@@ -109,10 +109,7 @@ const EventsParent = component$(() => {
+         <div
+           id="hover-order-red"
+           style="width:80px;height:80px;background:#d44"
+-          onMouseLeave$={$(async () => {
+-            await new Promise<void>((resolve) => {
+-              setTimeout(resolve, 60);
+-            });
++          onMouseLeave$={$(() => {
+             store.hoverOrderLog = store.hoverOrderLog
+               ? `${store.hoverOrderLog}|red mouse out`
+               : 'red mouse out';
+```
+
+**File**: `e2e/qwik-e2e/tests/qwikrouter/nav.e2e.ts` (modified, +21/-0)
+```diff
+@@ -1,4 +1,5 @@
+ import { expect, test, type Locator, type Page } from '@playwright/test';
++import { waitForQwikloader } from '../e2e-helpers';
+ import {
+   assertPage,
+   getScrollHeight,
+@@ -81,6 +82,26 @@ test.describe('nav', () => {
+       await expect(increment).toHaveText('Click me 1');
+     });
+ 
++    test('a Link navigates while another button is still fetching data', async ({ page }) => {
++      await page.goto('/qwikrouter-test/products/hat/');
++      await waitForQwikloader(page);
++      let release!: () => void;
++      const pending = new Promise<void>((resolve) => (release = resolve));
++      await page.route('**/products/hat/', async (route) => {
++        await pending;
++        await route.continue();
++      });
++      try {
++        const request = page.waitForRequest('**/products/hat/');
++        await page.getByRole('button', { name: /fetch/ }).click();
++        await request;
++        await page.locator('[data-test-link="products-jacket"]').click();
++        await expect(page.locator('h1')).toHaveText('Product: jacket', { timeout: 5000 });
++      } finally {
++        release();
++      }
++    });
++
+     test('should update history and render immediately during SPA nav', async ({ page }) => {
+       let releaseRoute!: () => void;
+       let markRouteRequested!: () => void;
+```
+
+**File**: `packages/qwik/src/core/tests/events.spec.tsx` (modified, +83/-72)
+```diff
+@@ -1,26 +1,11 @@
+ import { domRender, ssrRenderToDom, trigger } from '@qwik.dev/core/testing';
+ import { describe, expect, it, onTestFinished } from 'vitest';
+-import {
+-  $,
+-  component$,
+-  Fragment as Component,
+-  inlinedQrl,
+-  useSignal,
+-  type QRL,
+-} from '@qwik.dev/core';
++import { $, component$, Fragment as Component, useSignal } from '@qwik.dev/core';
+ import { ErrorProvider } from '../../testing/rendering.unit-util';
+ 
+ const debug = false; //true;
+ Error.stackTraceLimit = 100;
+ 
+-const delayQrl = <T extends Function>(qrl: QRL<T>): QRL<T> => {
+-  return inlinedQrl(
+-    Promise.resolve((qrl as any).resolve()),
+-    'd_' + (qrl as any).$symbol$,
+-    (qrl as any).$captures$ as any
+-  ) as any;
+-};
+-
+ const settlesWithin = (promise: Promise<unknown>, ms = 50) =>
+   Promise.race([
+     promise.then(() => 'settled'),
+@@ -387,7 +372,7 @@ describe.each([
+     expect(await settlesWithin(trigger(document.body, '#no-handler', 'click'))).toBe('settled');
+   });
+ 
+-  it("a deferred handler keeps event order: a click's second handler runs after an earlier click's pending handler", async () => {
++  it('a second button runs both click handlers while the first button is still pending', async () => {
+     (globalThis as any).logs = [];
+     holdPendingClick();
+     const Cmp = component$(() => {
+@@ -403,7 +388,9 @@ describe.each([
+           <button
+             id="deferred"
+             onClick$={[
+-              $(async () => {}),
++              $(async () => {
++                (globalThis as any).logs.push('first');
++              }),
+               $(() => {
+                 (globalThis as any).logs.push('deferred');
+               }),
+@@ -417,69 +404,93 @@ describe.each([
+     const pending = trigger(document.body, '#pending', 'click');
+     const deferred = trigger(document.body, '#deferred', 'click');
+ 
+-    expect(await settlesWithin(deferred)).toBe('still pending');
+-    expect((globalThis as any).logs).toEqual([]);
++    expect(await settlesWithin(deferred)).toBe('settled');
++    expect((globalThis as any).logs).toEqual(['first', 'deferred']);
+ 
+     (globalThis as any).releasePendingClick();
+-    await Promise.all([pending, deferred]);
+-    expect((globalThis as any).logs).toEqual(['pending', 'deferred']);
++    await pending;
++    expect((globalThis as any).logs).toEqual(['first', 'deferred', 'pending']);
+     (globalThis as any).logs = undefined;
+   });
+-});
+-
+-// delayed handlers can be only for ssr
+-it('preserves mouseleave and mouseover execution order when delayed qrls resolve out of order', async () => {
+-  (globalThis as any).logs = [];
+-  (globalThis as any).leavePromise = new Promise<void>((resolve) => {
+-    (globalThis as any).resolveLeave = resolve;
+-  });
+-  (globalThis as any).overPromise = new Promise<void>((resolve) => {
+-    (globalThis as any).resolveOver = resolve;
+-  });
+ 
+-  const leaveQrl = delayQrl(
+-    $(async () => {
+-      await (globalThis as any).leavePromise;
+-      (globalThis as any).logs.push('red mouse out');
+-    })
+-  );
+-  const overQrl = delayQrl(
+-    $(async () => {
+-      await (globalThis as any).overPromise;
+-      (globalThis as any).logs.push('blue mouse in');
+-    })
+-  );
+-
+-  const Cmp = component$(() => {
+-    return (
+-      <div>
+-        <div onMouseLeave$={leaveQrl}></div>
+-        <div onMouseOver$={overQrl}></div>
++  it('awaits handlers in the same onClick$ array in order', async () => {
++    holdPendingClick();
++    const Cmp = component$(() => (
++      <div
++        onClick$={(_, parent) => {
++          parent.setAttribute('seen', 'true');
++        }}
++      >
++        <button
++          onClick$={[
++            $(() => (globalThis as any).pendingClick),
++            $((_, button) => {
++              button.textContent = 'done';
++            }),
++          ]}
++        />
+       </div>
+-    );
++    ));
++
++    const { document } = await render(<Cmp />, { debug });
++    const button = document.querySelector('button')!;
++    const click = trigger(document.body, button, 'click');
++    await expect.poll(() => button.parentElement!.getAttribute('seen')).toBe('true');
++    expect(await settlesWithin(click)).toBe('still pending');
++    expect(button.textContent).toBe('');
++
++    (globalThis as any).releasePendingClick();
++    await click;
++    expect(button.textContent).toBe('done');
+   });
++});
++
++it('runs both synchronous child click handlers before the parent reads their result', async () => {
++  const Cmp = component$(() => (
++    <div
++      onClick$={(event, parent) => {
++        parent.setAttribute('seen', (event.target as Element).textContent!);
++      }}
++    >
++      <button
++        onClick$={[
++          $((_, button) => {
++            button.textContent = 'first';
++          }),
++          $((_, button) => {
++            button.textContent += ' second';
++          }),
++        ]}
++      />
++    </div>
++  ));
++
++  const { document } = await ssrRenderToDom(<Cmp />, { debug });
++  expect(document.querySelector('button')!.getAttribute('q-e:c
+```
+
+**File**: `packages/qwik/src/core/tests/use-resource.spec.tsx` (modified, +17/-18)
+```diff
+@@ -370,24 +370,23 @@ describe.each([
+       </Component>
+     );
+     await trigger(container.element, 'button', 'click');
+-    await waitForDrain(container);
+-    await waitForDrain(container);
+-
+-    expect(vNode).toMatchVDOM(
+-      <Component ssr-required>
+-        <Fragment ssr-required>
+-          <button>
+-            <Signal ssr-required>1</Signal>
+-          </button>
+-          <InlineComponent ssr-required>
+-            <Fragment ssr-required>
+-              <div>11</div>
+-              <input value="11" />
+-            </Fragment>
+-          </InlineComponent>
+-        </Fragment>
+-      </Component>
+-    );
++    await expect
++      .poll(() => vNode)
++      .toMatchVDOM(
++        <Component ssr-required>
++          <Fragment ssr-required>
++            <button>
++              <Signal ssr-required>1</Signal>
++            </button>
++            <InlineComponent ssr-required>
++              <Fragment ssr-required>
++                <div>11</div>
++                <input value="11" />
++              </Fragment>
++            </InlineComponent>
++          </Fragment>
++        </Component>
++      );
+   });
+ 
+   it('should track subscription', async () => {
+```
+
+**File**: `packages/qwik/src/qwikloader.behavior.unit.ts` (modified, +117/-41)
+```diff
+@@ -49,7 +49,9 @@ function createEventTarget() {
+   };
  }
  
-+type OxcTransform = (
-+  filename: string,
-+  sourceText: string,
-+  options?: { cwd?: string },
-+  ...rest: any[]
-+) => unknown;
+-function bootLoader(document: any, window: any) {
++const importHandler = (href: string) => import(/* @vite-ignore */ href.replace('%2C', ','));
 +
-+// Workaround for rolldown/rolldown#11956: transform falls back to process.cwd(), missing here.
-+const withRootCwd = <Transform extends OxcTransform>(transform: Transform) =>
-+  ((filename, sourceText, options, ...rest) =>
-+    transform(filename, sourceText, { cwd: '/', ...options }, ...rest)) as Transform;
++function bootLoader(document: any, window: any, load: typeof importHandler) {
+   const loaderScript = qwikLoader.replace(/\bimport\(/g, '__import__(');
+   const CustomEventImpl = class<T = unknown> {
+     type: string;
+@@ -84,18 +86,10 @@ function bootLoader(document: any, window: any) {
+     'performance',
+     '__import__',
+     loaderScript
+-  )(
+-    window,
+-    document,
+-    CustomEventImpl,
+-    IntersectionObserverImpl,
+-    CSSImpl,
+-    { now: () => 1 },
+-    (href: string) => import(/* @vite-ignore */ href.replace('%2C', ','))
+-  );
++  )(window, document, CustomEventImpl, IntersectionObserverImpl, CSSImpl, { now: () => 1 }, load);
+ }
+ 
+-function createLoaderEnvironment(initialEvents: QwikEventItem[]) {
++function createLoaderEnvironment(initialEvents: QwikEventItem[], load = importHandler) {
+   const doc = createEventTarget() as any;
+   doc.readyState = 'loading';
+   doc.baseURI = 'http://qwik.dev/';
+@@ -107,7 +101,7 @@ function createLoaderEnvironment(initialEvents: QwikEventItem[]) {
+   win.requestIdleCallback = undefined;
+   win.setTimeout = vi.fn();
+ 
+-  bootLoader(doc, win);
++  bootLoader(doc, win, load);
+ 
+   return { doc, win };
+ }
+@@ -1053,39 +1047,121 @@ describe('qwikloader behavior', () => {
+     }
+   });
+ 
+-  test('keeps browser event order while an earlier async click handler is still running', async () => {
+-    const { doc } = createLoaderEnvironment(['e:click']);
++  test('preserves event order when chunks load out of order', async () => {
+     const logs: string[] = [];
+-    const previousLogs = (globalThis as any).__qwikLoaderStopLogs;
+-    let finishFirst!: () => void;
++    let loadLeave!: () => void;
++    const leave = new Promise<void>((resolve) => (loadLeave = resolve));
++    let finishLeave!: () => void;
++    const pending = new Promise<void>((resolve) => (finishLeave = resolve));
++    const load = vi.fn(async (href: string) => {
++      if (href.endsWith('leave.js')) {
++        await leave;
++        return {
++          run: async () => {
++            logs.push('leave');
++            await pending;
++            logs.push('finished');
++          },
++        };
++      }
++      return { run: () => logs.push('over') };
++    });
++    const { doc } = createLoaderEnvironment(['e:mouseleave', 'e:mouseover'], load);
+     const container = createMockElement(null, { 'q:container': 'resumed', 'q:base': './' });
+-    const first = createMockElement(
+-      container,
+-      {},
+-      () =>
+-        new Promise<void>((resolve) => {
+-          finishFirst = () => {
+-            logs.push('first');
+-            resolve();
+-          };
+-        }),
+-      'e:click'
+-    );
+-    const second = createMockElement(container, { 'q-e:click': stopLogHandlerQrl('second') });
++    const red = createMockElement(container, { 'q-e:mouseleave': 'leave.js#run#' });
++    const blue = createMockElement(container, { 'q-e:mouseover': 'over.js#run#' });
+ 
+-    (globalThis as any).__qwikLoaderStopLogs = logs;
+-    try {
+-      getSingleListener(doc, 'click').handler(createMockEvent(first));
+-      getSingleListener(doc, 'click').handler(createMockEvent(second));
+-      await new Promise((resolve) => setTimeout(resolve, 50));
+-      expect(logs).toEqual([]);
++    getSingleListener(doc, 'mouseleave').handler(createMockEvent(red, 'mouseleave'));
++    getSingleListener(doc, 'mouseover').handler(createMockEvent(blue, 'mouseover'));
++    await flushQueuedTasks();
++    expect(load).toHaveBeenCalledTimes(2);
++    expect(logs).toEqual([]);
+ 
+-      finishFirst();
+-      await vi.waitFor(() => {
+-        expect(logs).toEqual(['first', 'second']);
++    loadLeave();
++    await vi.waitFor(() => expect(logs).toEqual(['leave', 'over']));
++    finishLeave();
++    await vi.waitFor(() => expect(logs).toEqual(['leave', 'over', 'finished']));
++  });
 +
- const TS_OPTIMIZER_DEPS: Record<string, Record<string, unknown>> = {
-   'oxc-parser': rolldownOxc,
--  'oxc-transform': rolldownOxc,
-+  'oxc-transform': {
-+    ...rolldownOxc,
-+    transform: withRootCwd(rolldownOxc.transform),
-+    transformSync: withRootCwd(rolldownOxc.transformSync),
-+  },
-   'oxc-walker': oxcWalker,
-   'magic-regexp': magicRegexp,
-   'magic-string': magicString,
-```
-
-**File**: `pnpm-lock.yaml` (modified, +8/-40)
-```diff
-@@ -553,8 +553,8 @@ importers:
-         specifier: workspace:*
-         version: link:../qwik-router
-       '@rolldown/browser':
--        specifier: 1.2.2
--        version: 1.2.2
-+        specifier: 1.2.19
-+        version: 1.2.19
-       '@shikijs/colorized-brackets':
-         specifier: 3.21.0
-         version: 3.21.0
-@@ -1444,27 +1444,18 @@ packages:
-   '@emnapi/core@1.11.3':
-     resolution: {integrity: sha512-zLpS5asjEb7lq8jYLq37N6XKaE41DIexlY1rF/z4/tIl3wo13Sqm28fRyfIsKZD+NZ8mM5RoKkpW/rBcuoSZSg==}
- 
--  '@emnapi/core@2.0.0-alpha.3':
--    resolution: {integrity: sha512-AZypUeJ/yByuxyS7BlSNRDOMLMlROYtjYdIAuBmJssVz1UJDSeYxLrdizhXCFYhedC5bqd/ASy8EuNXbVVXp9g==}
--
-   '@emnapi/core@2.0.0-beta.2':
-     resolution: {integrity: sha512-MzCVoWtcg4Pm2B3je5mMvYMvj3MmBKw+fU7vbsJc9/iT8ip6/eYIHo/Dsm/mr+wsHB6SEyJDuxB09Yy6r/8+4A==}
- 
-   '@emnapi/runtime@1.11.3':
-     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
- 
--  '@emnapi/runtime@2.0.0-alpha.3':
--    resolution: {integrity: sha512-hFPAhMUjJD9BSyCANEISPOogeXC9Zo9ZQl7L6vKnaVsMkCtzznaW/naYypeyl0Gv5rYfWYsZbpixTMpjDJzQeA==}
--
-   '@emnapi/runtime@2.0.0-beta.2':
-     resolution: {integrity: sha512-JcrSPzPvZuNZvJqPTF9Fw25LbOJ8avzFVlaf2grmH4Cku0oGP47tRgqPZadcfj3YoZMHkFVnCYFbQM8I+i5QEw==}
- 
-   '@emnapi/wasi-threads@1.2.3':
-     resolution: {integrity: sha512-ELEBe8PsLvvJ6QMr0zLt8ffvOHW/dc1m3CEzNMg7aJUv3bMaoDtw2TXyDAwkYBuroxxuHEwhRTLJSe5sya547g==}
- 
--  '@emnapi/wasi-threads@2.0.1':
--    resolution: {integrity: sha512-9DsSk+o5NBX0CCJT8s0EROGSGxjR/tKu6aBTaVyq+SjAEQH4XcdcRxPBRzsBLizTTJ49MJjF+jgu3qnO9GLQcQ==}
--
-   '@emnapi/wasi-threads@2.2.0':
-     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
- 
-@@ -3538,8 +3529,8 @@ packages:
-     cpu: [x64]
-     os: [win32]
- 
--  '@rolldown/browser@1.2.2':
--    resolution: {integrity: sha512-TKVAciHZYpn/LRl0cDvywum9AwBhqUWUJDSWFjACmKzu1ZpR7fWXyqCk7Qc61QBhMym7ukWgnPH+QsKhCYpgeA==}
-+  '@rolldown/browser@1.2.19':
-+    resolution: {integrity: sha512-boe+5DV221aE0NUZpt6I2SuKTKkEGxPVopSaqcRwU8l9jB0sMucZfnmm+/kqwtfh9ZGeim1dmkuChngG+W4ZGg==}
-     hasBin: true
- 
-   '@rolldown/pluginutils@1.0.1':
-@@ -10006,42 +9997,26 @@ snapshots:
-       '@emnapi/wasi-threads': 1.2.3
-       tslib: 2.8.1
- 
--  '@emnapi/core@2.0.0-alpha.3':
--    dependencies:
--      '@emnapi/wasi-threads': 2.0.1
--      tslib: 2.8.1
--
-   '@emnapi/core@2.0.0-beta.2':
-     dependencies:
-       '@emnapi/wasi-threads': 2.2.0
-       tslib: 2.8.1
--    optional: true
- 
-   '@emnapi/runtime@1.11.3':
-     dependencies:
-       tslib: 2.8.1
- 
--  '@emnapi/runtime@2.0.0-alpha.3':
--    dependencies:
--      tslib: 2.8.1
--
-   '@emnapi/runtime@2.0.0-beta.2':
-     dependencies:
-       tslib: 2.8.1
--    optional: true
- 
-   '@emnapi/wasi-threads@1.2.3':
-     dependencies:
-       tslib: 2.8.1
- 
--  '@emnapi/wasi-threads@2.0.1':
--    dependencies:
--      tslib: 2.8.1
--
-   '@emnapi/wasi-threads@2.2.0':
-     dependencies:
-       tslib: 2.8.1
--    optional: true
- 
-   '@emotion/babel-plugin@11.13.5(supports-color@10.2.2)':
-     dependencies:
-@@ -10999,18 +10974,11 @@ snapshots:
-       '@tybys/wasm-util': 0.10.3
-     optional: true
- 
--  '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-alpha.3)(@emnapi/runtime@2.0.0-alpha.3)':
--    dependencies:
--      '@emnapi/core': 2.0.0-alpha.3
--      '@emnapi/runtime': 2.0.0-alpha.3
--      '@tybys/wasm-util': 0.10.3
--
-   '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)':
-     dependencies:
-       '@emnapi/core': 2.0.0-beta.2
-       '@emnapi/runtime': 2.0.0-beta.2
-       '@tybys/wasm-util': 0.10.3
--    optional: true
- 
-   '@neon-rs/load@0.0.4': {}
- 
-@@ -11622,11 +11590,11 @@ snapshots:
-   '@rolldown/binding-win32-x64-msvc@1.3.2':
-     optional: true
- 
--  '@rolldown/browser@1.2.2':
-+  '@rolldown/browser@1.2.19':
-     dependencies:
--      '@emnapi/core': 2.0.0-alpha.3
--      '@emnapi/runtime': 2.0.0-alpha.3
--      '@napi-rs/wasm-runtime': 1.2.6(@emnapi/core@2.0.0-alpha.3)(@emnapi/runtime@2.0.0-alpha.3)
-+      '@emnapi/core': 2.0.0-beta.2
-+      '@emnapi/runtime': 2.0.0-beta.2
-+      '@napi-rs/wasm-runtime': 1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)
- 
-   '@rolldown/pluginutils@1.0.1': {}
- 
++  test('a second click on the same button can finish before the first click', async () => {
++    const { doc } = createLoaderEnvironment(['e:click']);
++    let finish!: () => void;
++    const pending = new Promise<void>((resolve) => (finish = resolve));
++    const completed: number[] = [];
++    const button = createMockElement(null, {});
++    button._qDispatch = {
++      'e:click': [
++        async (event: MouseEvent) => {
++          if (event.detail === 1) {
++            await pending;
++          }
++        },
++        (event: MouseEvent) => completed.push(event.detail),
++      ],
++    };
++    const click = getSingleListener(doc, 'click').handler;
++
++    click(createMockEvent(button, 'click', { detail: 1 }));
++    click(createMockEvent(button, 'click', { detail: 2 }));
++    await flushQueuedTasks();
++    expect(completed).toEqual([2]);
++
++    finish();
++    await flushQueuedTasks();
++    expect(completed).toEqual([2, 1]);
++  });
++
++  test('sync$ can prevent default while anoth
 ```
 
 ---
 
-### Incident Patch 2: `3a0077a3` (2026-11-24)
-**Commit Message**: fix(docs): bump the playground's Rolldown instead of pinning its wasm runtime
+### Incident Patch 2: `09b4f6ae` (2026-12-13)
+**Commit Message**: perf(docs): reuse the REPL's transform of unchanged core between builds
 
-@rolldown/browser 1.2.19 uses the emnapi and wasm runtime versions the
-lockfile already holds, so the override goes. Its transform reads
-process.cwd() when given no cwd, which the worker doesn't have.
+Core became a Qwik library, so every REPL build ran the optimizer over it
+again, adding about 2.5s to each edit.
 
-**File**: `packages/docs/package.json` (modified, +1/-1)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_017cSLFeJ8yAcbfRq8QbpJuk
+
+**File**: `packages/docs/src/repl/bundler/repl-bundler-worker.ts` (modified, +2/-0)
 ```diff
-@@ -20,7 +20,7 @@
-     "@qwik.dev/partytown": "0.13.2",
-     "@qwik.dev/react": "workspace:*",
-     "@qwik.dev/router": "workspace:*",
--    "@rolldown/browser": "1.2.2",
-+    "@rolldown/browser": "1.2.19",
-     "@shikijs/colorized-brackets": "3.21.0",
-     "@shikijs/langs": "3.21.0",
-     "@shikijs/rehype": "3.21.0",
+@@ -11,6 +11,7 @@ import * as pathe from 'pathe';
+ import type { PkgUrls, ReplInputOptions, ReplModuleOutput, ReplResult } from '../types';
+ import { replCss, replMinify, replResolver, replWorkerQrlChunks } from './rolldown-plugins';
+ import { QWIK_PKG_NAME_V1 } from '../repl-constants';
++import { cacheTransforms } from './transform-cache';
+ 
+ // Worker message types
+ interface MessageBase {
+@@ -212,6 +213,7 @@ async function loadOptimizer(rustOptimizer: boolean) {
+ 
+     qwikOptimizerModule = await import(/* @vite-ignore */ optimizerDeps['/dist/index.mjs']);
+   }
++  qwikOptimizerModule = cacheTransforms(qwikOptimizerModule!);
+ 
+   // A worker has no import map, so shim the entry's bare imports.
+   const optimizerEntryUrl = qwikDeps['/dist/optimizer.mjs'];
 ```
 
-**File**: `packages/docs/src/repl/bundler/repl-bundler-worker.ts` (modified, +18/-2)
+**File**: `packages/docs/src/repl/bundler/transform-cache.ts` (added, +40/-0)
 ```diff
-@@ -2,7 +2,7 @@ import { rolldown, type OutputAsset, type OutputChunk } from '@rolldown/browser'
- // Browser builds of the TS optimizer's runtime deps, bundled into this worker by vite.
- // Rolldown embeds the same oxc version, so reusing its parser saves 4.5MB of extra wasm.
- // `/experimental` re-exports these as deprecated aliases; move to `/utils` once that
--// subpath ships a `browser` condition (absent as of @rolldown/browser 1.2.2).
-+// subpath ships a `browser` condition (absent as of @rolldown/browser 1.2.19).
- import * as rolldownOxc from '@rolldown/browser/experimental';
- import * as oxcWalker from 'oxc-walker';
- import * as magicRegexp from 'magic-regexp';
-@@ -134,9 +134,25 @@ function getDepShimUrl(specifier: string, mod: Record<string, unknown>): string
-   return url;
- }
- 
-+type OxcTransform = (
-+  filename: string,
-+  sourceText: string,
-+  options?: { cwd?: string },
-+  ...rest: any[]
-+) => unknown;
+@@ -0,0 +1,40 @@
++import type { TransformOutput } from '@qwik.dev/optimizer';
 +
-+// Workaround for rolldown/rolldown#11956: transform falls back to process.cwd(), missing here.
-+const withRootCwd = <Transform extends OxcTransform>(transform: Transform) =>
-+  ((filename, sourceText, options, ...rest) =>
-+    transform(filename, sourceText, { cwd: '/', ...options }, ...rest)) as Transform;
++type OptimizerModule = typeof import('@qwik.dev/optimizer');
 +
- const TS_OPTIMIZER_DEPS: Record<string, Record<string, unknown>> = {
-   'oxc-parser': rolldownOxc,
--  'oxc-transform': rolldownOxc,
-+  'oxc-transform': {
-+    ...rolldownOxc,
-+    transform: withRootCwd(rolldownOxc.transform),
-+    transformSync: withRootCwd(rolldownOxc.transformSync),
-+  },
-   'oxc-walker': oxcWalker,
-   'magic-regexp': magicRegexp,
-   'magic-string': magicString,
++const MIN_CACHED_LENGTH = 50_000;
++
++/**
++ * Every build transforms core again, which takes seconds, so reuse transforms of unchanged input.
++ * The optimizer's output depends only on its options, which include the code.
++ */
++export const cacheTransforms = (optimizerModule: OptimizerModule, maxSize = 8): OptimizerModule => {
++  const cache = new Map<string, TransformOutput>();
++  return {
++    ...optimizerModule,
++    createOptimizer: async (...args) => {
++      const optimizer = await optimizerModule.createOptimizer(...args);
++      const transformModules = optimizer.transformModules.bind(optimizer);
++      optimizer.transformModules = async (opts) => {
++        // App files transform in milliseconds; caching them would crowd out core.
++        if (opts.input.every((input) => input.code.length < MIN_CACHED_LENGTH)) {
++          return transformModules(opts);
++        }
++        const key = JSON.stringify(opts);
++        let output = cache.get(key);
++        if (output) {
++          cache.delete(key);
++        } else {
++          output = await transformModules(opts);
++          if (cache.size >= maxSize) {
++            cache.delete(cache.keys().next().value!);
++          }
++        }
++        cache.set(key, output);
++        // The plugin may change the modules it gets.
++        return structuredClone(output);
++      };
++      return optimizer;
++    },
++  };
++};
 ```
 
-**File**: `pnpm-lock.yaml` (modified, +8/-48)
+**File**: `packages/docs/src/repl/bundler/transform-cache.unit.ts` (added, +81/-0)
 ```diff
-@@ -8,7 +8,6 @@ overrides:
-   '@builder.io/qwik': link:./packages/qwik
-   '@builder.io/qwik-city': link:./packages/qwik-router
-   '@fastify/static': 10.1.2
--  '@rolldown/browser>@napi-rs/wasm-runtime': 1.2.3
-   adm-zip: 0.6.1
-   body-parser@1: 1.20.9
-   body-parser@2: 2.4.0
-@@ -554,8 +553,8 @@ importers:
-         specifier: workspace:*
-         version: link:../qwik-router
-       '@rolldown/browser':
--        specifier: 1.2.2
--        version: 1.2.2
-+        specifier: 1.2.19
-+        version: 1.2.19
-       '@shikijs/colorized-brackets':
-         specifier: 3.21.0
-         version: 3.21.0
-@@ -1445,27 +1444,18 @@ packages:
-   '@emnapi/core@1.11.3':
-     resolution: {integrity: sha512-zLpS5asjEb7lq8jYLq37N6XKaE41DIexlY1rF/z4/tIl3wo13Sqm28fRyfIsKZD+NZ8mM5RoKkpW/rBcuoSZSg==}
- 
--  '@emnapi/core@2.0.0-alpha.3':
--    resolution: {integrity: sha512-AZypUeJ/yByuxyS7BlSNRDOMLMlROYtjYdIAuBmJssVz1UJDSeYxLrdizhXCFYhedC5bqd/ASy8EuNXbVVXp9g==}
--
-   '@emnapi/core@2.0.0-beta.2':
-     resolution: {integrity: sha512-MzCVoWtcg4Pm2B3je5mMvYMvj3MmBKw+fU7vbsJc9/iT8ip6/eYIHo/Dsm/mr+wsHB6SEyJDuxB09Yy6r/8+4A==}
- 
-   '@emnapi/runtime@1.11.3':
-     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
- 
--  '@emnapi/runtime@2.0.0-alpha.3':
--    resolution: {integrity: sha512-hFPAhMUjJD9BSyCANEISPOogeXC9Zo9ZQl7L6vKnaVsMkCtzznaW/naYypeyl0Gv5rYfWYsZbpixTMpjDJzQeA==}
--
-   '@emnapi/runtime@2.0.0-beta.2':
-     resolution: {integrity: sha512-JcrSPzPvZuNZvJqPTF9Fw25LbOJ8avzFVlaf2grmH4Cku0oGP47tRgqPZadcfj3YoZMHkFVnCYFbQM8I+i5QEw==}
- 
-   '@emnapi/wasi-threads@1.2.3':
-     resolution: {integrity: sha512-ELEBe8PsLvvJ6QMr0zLt8ffvOHW/dc1m3CEzNMg7aJUv3bMaoDtw2TXyDAwkYBuroxxuHEwhRTLJSe5sya547g==}
- 
--  '@emnapi/wasi-threads@2.0.1':
--    resolution: {integrity: sha512-9DsSk+o5NBX0CCJT8s0EROGSGxjR/tKu6aBTaVyq+SjAEQH4XcdcRxPBRzsBLizTTJ49MJjF+jgu3qnO9GLQcQ==}
--
-   '@emnapi/wasi-threads@2.2.0':
-     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
- 
-@@ -2521,13 +2511,6 @@ packages:
-   '@napi-rs/triples@1.2.0':
-     resolution: {integrity: sha512-HAPjR3bnCsdXBsATpDIP5WCrw0JcACwhhrwIAQhiR46n+jm+a2F8kBsfseAuWtSyQ+H3Yebt2k43B5dy+04yMA==}
- 
--  '@napi-rs/wasm-runtime@1.2.3':
--    resolution: {integrity: sha512-UMduMbqO5s5zF2NkNacMT/yK5Y5QiKvWr2+50bzIIxFDwVJ2h49b+oyjaCGPhJxd2/gC2x39EHv/gHVuu36x2Q==}
--    engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
--    peerDependencies:
--      '@emnapi/core': ^1.7.1 || ^2.0.0-alpha.4
--      '@emnapi/runtime': ^1.7.1 || ^2.0.0-alpha.4
--
-   '@napi-rs/wasm-runtime@1.2.6':
-     resolution: {integrity: sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==}
-     engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
-@@ -3546,8 +3529,8 @@ packages:
-     cpu: [x64]
-     os: [win32]
- 
--  '@rolldown/browser@1.2.2':
--    resolution: {integrity: sha512-TKVAciHZYpn/LRl0cDvywum9AwBhqUWUJDSWFjACmKzu1ZpR7fWXyqCk7Qc61QBhMym7ukWgnPH+QsKhCYpgeA==}
-+  '@rolldown/browser@1.2.19':
-+    resolution: {integrity: sha512-boe+5DV221aE0NUZpt6I2SuKTKkEGxPVopSaqcRwU8l9jB0sMucZfnmm+/kqwtfh9ZGeim1dmkuChngG+W4ZGg==}
-     hasBin: true
- 
-   '@rolldown/pluginutils@1.0.1':
-@@ -10014,42 +9997,26 @@ snapshots:
-       '@emnapi/wasi-threads': 1.2.3
-       tslib: 2.8.1
- 
--  '@emnapi/core@2.0.0-alpha.3':
--    dependencies:
--      '@emnapi/wasi-threads': 2.0.1
--      tslib: 2.8.1
--
-   '@emnapi/core@2.0.0-beta.2':
-     dependencies:
-       '@emnapi/wasi-threads': 2.2.0
-       tslib: 2.8.1
--    optional: true
- 
-   '@emnapi/runtime@1.11.3':
-     dependencies:
-       tslib: 2.8.1
- 
--  '@emnapi/runtime@2.0.0-alpha.3':
--    dependencies:
--      tslib: 2.8.1
--
-   '@emnapi/runtime@2.0.0-beta.2':
-     dependencies:
-       tslib: 2.8.1
--    optional: true
- 
-   '@emnapi/wasi-threads@1.2.3':
-     dependencies:
-       tslib: 2.8.1
- 
--  '@emnapi/wasi-threads@2.0.1':
--    dependencies:
--      tslib: 2.8.1
--
-   '@emnapi/wasi-threads@2.2.0':
-     dependencies:
-       tslib: 2.8.1
--    optional: true
- 
-   '@emotion/babel-plugin@11.13.5(supports-color@10.2.2)':
-     dependencies:
-@@ -11000,12 +10967,6 @@ snapshots:
- 
-   '@napi-rs/triples@1.2.0': {}
- 
--  '@napi-rs/wasm-runtime@1.2.3(@emnapi/core@2.0.0-alpha.3)(@emnapi/runtime@2.0.0-alpha.3)':
--    dependencies:
--      '@emnapi/core': 2.0.0-alpha.3
--      '@emnapi/runtime': 2.0.0-alpha.3
--      '@tybys/wasm-util': 0.10.3
--
-   '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)':
-     dependencies:
-       '@emnapi/core': 1.11.3
-@@ -11018,7 +10979,6 @@ snapshots:
-       '@emnapi/core': 2.0.0-beta.2
-       '@emnapi/runtime': 2.0.0-beta.2
-       '@tybys/wasm-util': 0.10.3
--    optional: true
- 
-   '@neon-rs/load@0.0.4': {}
- 
-@@ -11630,11 +11590,11 @@ snapshots:
-   '@rolldown/binding-win32-x64-msvc@1.3.2':
-     optional: true
- 
--  '@rolldown/browser@1.2.2':
-+  '@rolldown/browser@1.2.19':
-     dependencies:
--      '@emnapi/core': 2.0.0-alpha.3
--      '
-```
-
-**File**: `pnpm-workspace.yaml` (modified, +0/-1)
-```diff
-@@ -45,7 +45,6 @@ overrides:
-   '@builder.io/qwik': link:./packages/qwik
-   '@builder.io/qwik-city': link:./packages/qwik-router
-   '@fastify/static': 10.1.2
--  '@rolldown/browser>@napi-rs/wasm-runtime': 1.2.3
-   adm-zip: 0.6.1
-   body-parser@1: 1.20.9
-   body-parser@2: 2.4.0
+@@ -0,0 +1,81 @@
++import { describe, expect, test, vi } from 'vitest';
++import type { TransformModulesOptions, TransformOutput } from '@qwik.dev/optimizer';
++import { cacheTransforms } from './transform-cache';
++
++// Inputs as large as core; app files are small enough to transform every time.
++const core = 'core'.padEnd(60_000);
++const edit = (n: number) => `edit ${n}`.padEnd(60_000);
++
++const transformOpts = (code: string, isServer = false) =>
++  ({ input: [{ path: 'core.qwik.mjs', code }], isServer }) as TransformModulesOptions;
++
++const createOptimizerModule = () => {
++  const transformModules = vi.fn(
++    async (opts: TransformModulesOptions) =>
++      ({ modules: [{ code: `out:${opts.input[0].code.trim()}` }] }) as unknown as TransformOutput
++  );
++  const optimizerModule = {
++    createOptimizer: async () => ({ sys: {}, transformModules }),
++  } as unknown as typeof import('@qwik.dev/optimizer');
++  return { optimizerModule, transformModules };
++};
++
++describe('cacheTransforms', () => {
++  test('reuses a transform across optimizers: a second build of unchanged core skips the optimizer', async () => {
++    const { optimizerModule, transformModules } = createOptimizerModule();
++    const cached = cacheTransforms(optimizerModule);
++
++    const first = await (await cached.createOptimizer({})).transformModules(transformOpts(core));
++    const second = await (await cached.createOptimizer({})).transformModules(transformOpts(core));
++
++    expect(transformModules).toHaveBeenCalledTimes(1);
++    expect(second).toEqual(first);
++  });
++
++  test('transforms again when the input changes: edited code or another target', async () => {
++    const { optimizerModule, transformModules } = createOptimizerModule();
++    const optimizer = await cacheTransforms(optimizerModule).createOptimizer({});
++
++    await optimizer.transformModules(transformOpts(edit(1)));
++    await optimizer.transformModules(transformOpts(edit(2)));
++    await optimizer.transformModules(transformOpts(edit(2), true));
++
++    expect(transformModules).toHaveBeenCalledTimes(3);
++  });
++
++  test('hands out copies: changing a returned module leaves the cached one intact', async () => {
++    const { optimizerModule } = createOptimizerModule();
++    const optimizer = await cacheTransforms(optimizerModule).createOptimizer({});
++
++    const first = await optimizer.transformModules(transformOpts(core));
++    first.modules[0].code = 'changed';
++    const second = await optimizer.transformModules(transformOpts(core));
++
++    expect(second.modules[0].code).toBe('out:core');
++  });
++
++  test('transforms small inputs every time: an app file skips the cache', async () => {
++    const { optimizerModule, transformModules } = createOptimizerModule();
++    const optimizer = await cacheTransforms(optimizerModule).createOptimizer({});
++
++    await optimizer.transformModules(transformOpts('export const app = 1;'));
++    await optimizer.transformModules(transformOpts('export const app = 1;'));
++
++    expect(transformModules).toHaveBeenCalledTimes(2);
++  });
++
++  test('keeps a bounded number of transforms: the least recently used one is dropped', async () => {
++    const { optimizerModule, transformModules } = createOptimizerModule();
++    const optimizer = await cacheTransforms(optimizerModule, 2).createOptimizer({});
++
++    await optimizer.transformModules(transformOpts(core));
++    await optimizer.transformModules(transformOpts(edit(1)));
++    await optimizer.transformModules(transformOpts(core));
++    await optimizer.transformModules(transformOpts(edit(2)));
++    await optimizer.transformModules(transformOpts(core));
++    expect(transformModules).toHaveBeenCalledTimes(3);
++
++    await optimizer.transformModules(transformOpts(edit(1)));
++    expect(transformModules).toHaveBeenCalledTimes(4);
++  });
++});
 ```
 
 ---
 
-### Incident Patch 3: `0f580c0a` (2026-11-24)
-**Commit Message**: fix(docs): restore the playground's bundler after the lockfile dedupe
+### Incident Patch 3: `81dea0fe` (2026-12-13)
+**Commit Message**: fix(docs): build input that changes while a REPL build runs
 
-@rolldown/browser@1.2.2 pins emnapi 2.0.0-alpha.3 but accepts any
-@napi-rs/wasm-runtime 1.x. Deduping the lockfile moved it to 1.2.6, which
-needs emnapi 2.0.0-beta.2, so the bundler worker died at startup.
+A build request made during SSR found the build running and was dropped;
+only the preview reload happened to pick it up.
 
-**File**: `pnpm-lock.yaml` (modified, +15/-7)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_017cSLFeJ8yAcbfRq8QbpJuk
+
+**File**: `packages/docs/src/repl/repl-instance.ts` (modified, +4/-4)
 ```diff
-@@ -8,6 +8,7 @@ overrides:
-   '@builder.io/qwik': link:./packages/qwik
-   '@builder.io/qwik-city': link:./packages/qwik-router
-   '@fastify/static': 10.1.2
-+  '@rolldown/browser>@napi-rs/wasm-runtime': 1.2.3
-   adm-zip: 0.6.1
-   body-parser@1: 1.20.9
-   body-parser@2: 2.4.0
-@@ -2520,6 +2521,13 @@ packages:
-   '@napi-rs/triples@1.2.0':
-     resolution: {integrity: sha512-HAPjR3bnCsdXBsATpDIP5WCrw0JcACwhhrwIAQhiR46n+jm+a2F8kBsfseAuWtSyQ+H3Yebt2k43B5dy+04yMA==}
- 
-+  '@napi-rs/wasm-runtime@1.2.3':
-+    resolution: {integrity: sha512-UMduMbqO5s5zF2NkNacMT/yK5Y5QiKvWr2+50bzIIxFDwVJ2h49b+oyjaCGPhJxd2/gC2x39EHv/gHVuu36x2Q==}
-+    engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
-+    peerDependencies:
-+      '@emnapi/core': ^1.7.1 || ^2.0.0-alpha.4
-+      '@emnapi/runtime': ^1.7.1 || ^2.0.0-alpha.4
-+
-   '@napi-rs/wasm-runtime@1.2.6':
-     resolution: {integrity: sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==}
-     engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
-@@ -10992,19 +11000,19 @@ snapshots:
- 
-   '@napi-rs/triples@1.2.0': {}
- 
-+  '@napi-rs/wasm-runtime@1.2.3(@emnapi/core@2.0.0-alpha.3)(@emnapi/runtime@2.0.0-alpha.3)':
-+    dependencies:
-+      '@emnapi/core': 2.0.0-alpha.3
-+      '@emnapi/runtime': 2.0.0-alpha.3
-+      '@tybys/wasm-util': 0.10.3
-+
-   '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)':
-     dependencies:
-       '@emnapi/core': 1.11.3
-       '@emnapi/runtime': 1.11.3
-       '@tybys/wasm-util': 0.10.3
-     optional: true
- 
--  '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-alpha.3)(@emnapi/runtime@2.0.0-alpha.3)':
--    dependencies:
--      '@emnapi/core': 2.0.0-alpha.3
--      '@emnapi/runtime': 2.0.0-alpha.3
--      '@tybys/wasm-util': 0.10.3
+@@ -87,10 +87,6 @@ export class ReplInstance {
+           isLoading: false,
+         };
+       });
 -
-   '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)':
-     dependencies:
-       '@emnapi/core': 2.0.0-beta.2
-@@ -11626,7 +11634,7 @@ snapshots:
-     dependencies:
-       '@emnapi/core': 2.0.0-alpha.3
-       '@emnapi/runtime': 2.0.0-alpha.3
--      '@napi-rs/wasm-runtime': 1.2.6(@emnapi/core@2.0.0-alpha.3)(@emnapi/runtime@2.0.0-alpha.3)
-+      '@napi-rs/wasm-runtime': 1.2.3(@emnapi/core@2.0.0-alpha.3)(@emnapi/runtime@2.0.0-alpha.3)
+-      if (this.dirtyBundle) {
+-        setTimeout(() => this.ensureBuilt(), 50);
+-      }
+     }
+   }
  
-   '@rolldown/pluginutils@1.0.1': {}
- 
-```
-
-**File**: `pnpm-workspace.yaml` (modified, +1/-0)
-```diff
-@@ -45,6 +45,7 @@ overrides:
-   '@builder.io/qwik': link:./packages/qwik
-   '@builder.io/qwik-city': link:./packages/qwik-router
-   '@fastify/static': 10.1.2
-+  '@rolldown/browser>@napi-rs/wasm-runtime': 1.2.3
-   adm-zip: 0.6.1
-   body-parser@1: 1.20.9
-   body-parser@2: 2.4.0
+@@ -132,6 +128,10 @@ export class ReplInstance {
+         })
+         .finally(() => {
+           this.buildPromise = null;
++          // Requests made during the build found it running and were dropped.
++          if (this.dirtyBundle && this.input.version) {
++            setTimeout(() => this.ensureBuilt(), 50);
++          }
+           clearTimeout(showLoader);
+           this.store.isLoading = false;
+           console.log(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9622** (2026-11-26): docs(skills): name planned tests by their rule, then a concrete case (@maiieul)
-- **PR #9621** (2026-11-26): docs(skills): keep each planned test name standing on its own (@maiieul)
-- **PR #9617** (closed): perf(preloader): load a visible task's chunk with core (@maiieul)
-- **PR #9616** (2026-11-26): fix(preloader): list visible task chunks for the preloader (@maiieul)
-- **PR #9615** (closed): fix(core): keep provider computed signals active after context consumers unmount (@zhengdaodeguL)
-- **PR #9607** (2026-11-25): docs(skills): let a change regroup a file's old tests into describe blocks (@maiieul)
+- **PR #9775** (2026-12-15): ci: give the triage token write access to pull requests (@maiieul)
+- **PR #9773** (2026-12-15): fix(qwik-vite): hide the Click-to-Source notice from screen readers (@rapporian)
+- **PR #9769** (2026-12-15): docs(agents): title, label and group a tracker (@maiieul)
+- **PR #9768** (2026-12-14): docs(agents): mark a tracked issue with its tracker (@maiieul)
+- **PR #9759** (2026-12-14): docs(agents): lay out trackers in the issues skill (@maiieul)
+- **PR #9758** (2026-12-14): ci: triage new issues and fork PRs in a workflow (@maiieul)
 
 ---
 
@@ -1935,31 +2099,33 @@ needs emnapi 2.0.0-beta.2, so the bundler worker died at startup.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in package.json
+## X. qwikloader): keep pending handlers from delaying other clicks
 
 **RULE**:
-When implementing operations in `packages/docs/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in QwikDev/qwik. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.agents/skills/qwik-core-development/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in QwikDev/qwik. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `72487b50`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `050f12e6`: qwikloader): keep pending handlers from delaying other clicks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/docs/package.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/qwik-core-development/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    "@rolldown/browser": "1.2.19",
+4. Run the closest focused Vitest file with `pnpm vitest run <path>`. After editing
+   `packages/qwik/src/testing/`, run `pnpm build.core.dev` before testing Router consumers.
+   Core tests resolve `@qwik.dev/core/testing` to source, but Router tests use the last build.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    "@rolldown/browser": "1.2.2",
+4. After implementation changes, immediately run the closest focused Vitest file with `pnpm vitest run <path>`. Do not use `pnpm test.unit`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `72487b50` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `050f12e6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

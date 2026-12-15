@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T22:54:21.688Z",
-    "lastVerified": "2026-12-15T22:54:21.688Z",
+    "lastChecked": "2026-12-15T23:08:29.504Z",
+    "lastVerified": "2026-12-15T23:08:29.504Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -322,8 +322,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T22:15:23.542Z",
-    "lastVerified": "2026-12-15T22:15:23.542Z",
+    "lastChecked": "2026-12-15T23:08:29.494Z",
+    "lastVerified": "2026-12-15T23:08:29.494Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -971,12 +971,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "rustls-rustls": {
-    "name": "rustls/rustls",
+    "name": "rustls",
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T16:05:23.675Z",
-    "lastVerified": "2026-12-15T16:05:23.675Z",
+    "lastChecked": "2026-12-15T23:08:24.754Z",
+    "lastVerified": "2026-12-15T23:08:24.754Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -985,7 +985,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "8f38b3d3"
   },
   "influxdata-influxdb": {
     "name": "influxdb",
@@ -2461,9 +2462,9 @@
   "caviraoss-longmemory": {
     "name": "LongMemory",
     "officialUrl": "https://github.com/CaviraOSS/LongMemory",
-    "lastChecked": "2026-12-14T18:03:25.867Z",
+    "lastChecked": "2026-12-15T23:08:27.247Z",
     "revisionIdentifier": "81686fc9",
-    "lastVerified": "2026-12-14T18:03:25.867Z"
+    "lastVerified": "2026-12-15T23:08:27.247Z"
   },
   "1jehuang-jcode": {
     "name": "1jehuang/jcode",
@@ -3708,9 +3709,9 @@
   "go-chassis-go-chassis": {
     "name": "go-chassis",
     "officialUrl": "https://github.com/go-chassis/go-chassis",
-    "lastChecked": "2026-12-14T20:38:21.242Z",
+    "lastChecked": "2026-12-15T23:08:22.026Z",
     "revisionIdentifier": "6bcf5150",
-    "lastVerified": "2026-12-14T20:38:21.242Z"
+    "lastVerified": "2026-12-15T23:08:22.026Z"
   },
   "dingodb-dingo": {
     "name": "dingo",
@@ -7383,9 +7384,9 @@
   "atanunq-viu": {
     "name": "viu",
     "officialUrl": "https://github.com/atanunq/viu",
-    "lastChecked": "2026-12-14T07:57:20.988Z",
+    "lastChecked": "2026-12-15T23:08:14.494Z",
     "revisionIdentifier": "5733be5f",
-    "lastVerified": "2026-12-14T07:57:20.988Z"
+    "lastVerified": "2026-12-15T23:08:14.494Z"
   },
   "hf-conwayresearch-underdog-saluki-27b-1.0": {
     "name": "LoyalAI/Underdog-Saluki-27B-1.0",
@@ -10935,5 +10936,29 @@
     "lastChecked": "2026-12-15T22:54:02.494Z",
     "revisionIdentifier": "192a9617",
     "lastVerified": "2026-12-15T22:54:02.494Z"
+  },
+  "qwikdev-qwik": {
+    "name": "QwikDev/qwik",
+    "officialUrl": "https://github.com/QwikDev/qwik",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-15T23:08:21.038Z",
+    "lastVerified": "2026-12-15T23:08:21.038Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-qwikdev-qwik",
+    "contentHash": "66f8b592b81c390e14c675910150dd7f43094c1ab2ab540856fd5d483f4dffeb",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 12,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "exyte-chat": {
+    "name": "Chat",
+    "officialUrl": "https://github.com/exyte/Chat",
+    "lastChecked": "2026-12-15T23:08:19.506Z",
+    "revisionIdentifier": "a1191692",
+    "lastVerified": "2026-12-15T23:08:19.506Z"
   }
 }
