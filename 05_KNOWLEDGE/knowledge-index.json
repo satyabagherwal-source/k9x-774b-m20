@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T14:36:08.016Z",
+  "last_updated": "2026-12-15T14:53:18.582Z",
   "total_verified_learnings": 9324,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36028,
+  "total_items": 36030,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -247884,9 +247884,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "6480ec6e96d430d0b061ea269f02c66a8d036114e10e029d5fc9609b2fea400d",
+      "content_hash": "0978670256675fc572f33ee1cc809c6746b97a8d9113d7f5c761d8c7b51c946d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T14:07:31.934Z"
+      "persisted_at": "2026-12-15T14:53:18.582Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -458888,8 +458888,8 @@
       "slug": "rerun-io-rerun",
       "platform": "github",
       "source_url": "https://github.com/rerun-io/rerun",
-      "source_version": "a95b99cd",
-      "content_hash": "7ec073f4bddb8c292ea350cebf207778f14f9d3869bdfce05e63fcef00a5b2a6",
+      "source_version": "1a67e810",
+      "content_hash": "02181cce666f9598d3f7f3f9f66f78caa170acc2deb4af6c4df26edd19d5d11c",
       "dossier_path": "07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
       "promoted_rules": [
@@ -458927,6 +458927,11 @@
           "number": 13932,
           "title": "Run RRD backward-compatibility tests per example",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14179,
+          "title": "`TableEntry.append` hanging and dropping reader errors",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -458934,7 +458939,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T07:44:20.509Z",
+      "verified_at": "2026-12-15T14:53:08.809Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -458988,10 +458993,10 @@
       "relative_path": "08_VERIFICATION/rerun-io-rerun-verification-protocol-empirical-defect-shield-for-rerun-io-rerun.md",
       "title": "Verification Protocol: Empirical Defect Shield for rerun-io/rerun",
       "repository": "rerun-io/rerun",
-      "source_version": "a95b99cd",
-      "content_hash": "f0ffeafd85a8a030bd2e80d21649a91040e95b8e48643cb4f0031303ee64e38d",
+      "source_version": "1a67e810",
+      "content_hash": "2b339a3dd6c4920a72cf1bd4d378dc667bfbe7bf9ec8493f3414b8be205ee9bd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T07:44:22.272Z"
+      "persisted_at": "2026-12-15T14:53:10.368Z"
     },
     "rule-12979": {
       "learning_id": "rule-12979",
@@ -459039,9 +459044,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rerun-io-rerun-learnings",
       "repository": "rerun-io-rerun-learnings",
       "source_version": "HEAD",
-      "content_hash": "770c3cd4a05bbf4111dbad535c4253df92eee091d4591e075d73cc95cd1d413c",
+      "content_hash": "7f929a09b03b7545d81a655e6d3c3f3fb3b06dd7a59100eb21e135b8479b8aef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T21:12:55.504Z"
+      "persisted_at": "2026-12-15T14:53:15.451Z"
     },
     "candidate_directive-deps-dev-update-uvicorn-requirement": {
       "item_id": "candidate_directive-deps-dev-update-uvicorn-requirement",
@@ -467941,10 +467946,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-research-knowledge-intelligence-rerun-io-rerun-core-invariants.md",
       "title": "Research & Knowledge Intelligence: rerun-io/rerun Core Invariants",
       "repository": "rerun-io/rerun",
-      "source_version": "a95b99cd",
-      "content_hash": "3e3f2c315b5185b908b04be808849caf8d60247a8d37373719164cf475caf687",
+      "source_version": "1a67e810",
+      "content_hash": "b5830a7486c2f1360a737d7976e32ec4b47983eb1e6e4dd66f45dd79c2322d28",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T07:44:21.825Z"
+      "persisted_at": "2026-12-15T14:53:10.076Z"
     },
     "candidate_directive-docs-fix-typos-in-installation-web-and-text-pages": {
       "item_id": "candidate_directive-docs-fix-typos-in-installation-web-and-text-pages",
@@ -467966,9 +467971,9 @@
       "title": "Research & Knowledge Intelligence: rerun-io-rerun-learnings Core Invariants",
       "repository": "rerun-io-rerun-learnings",
       "source_version": "HEAD",
-      "content_hash": "d525c984ee6403968e6a9b177f1d3368fa23573882318ea100ce556522a792e4",
+      "content_hash": "cd1da53a0876700293c5257388fe319d4f7fdbc6727006a268f99e22d43abb63",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T21:12:55.213Z"
+      "persisted_at": "2026-12-15T14:53:15.165Z"
     },
     "rule-13226": {
       "learning_id": "rule-13226",
@@ -485212,13 +485217,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4SI3-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MZ2G-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a5e87c0cb5d60dbeb8b1b8be94ede926947585536f2e4b8bf75cb39d86d5dcb",
+      "content_hash": "b80035e58fc6c3a224f27b94c9908ade105da6d83bfb791c02f905b38a5e149d",
       "domain_letter": "M",
-      "persisted_at": "2026-12-15T11:23:10.539Z"
+      "persisted_at": "2026-12-15T14:53:16.169Z"
     },
     "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant": {
       "item_id": "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant",
@@ -504100,6 +504105,32 @@
       "content_hash": "a1df4bafc90205de4a96f8f5783c6ce6120d176d4cd1029eb2b6919a0a3e7da6",
       "domain_letter": "K",
       "persisted_at": "2026-12-15T14:36:04.417Z"
+    },
+    "rule-14179": {
+      "learning_id": "rule-14179",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14179,
+      "title": "`TableEntry.append` hanging and dropping reader errors",
+      "source_url": "https://github.com/rerun-io/rerun",
+      "source_version": "1a67e810",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T14:53:08.809Z"
+    },
+    "candidate_directive-tableentry-append-hanging-and-dropping-reader-errors": {
+      "item_id": "candidate_directive-tableentry-append-hanging-and-dropping-reader-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MXZZ-tableentry-append-hanging-and-dropping-reader-errors.md",
+      "title": "`TableEntry.append` hanging and dropping reader errors",
+      "repository": "rerun-io-rerun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9263b3673201ed0248625e450c47c9629920e428c6a584d3b5d2a133724bb181",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-15T14:53:14.784Z"
     }
   },
   "ai-builder-brain": {

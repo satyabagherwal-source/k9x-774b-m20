@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T14:36:06.825Z",
+  "updated_at": "2026-12-15T14:53:14.305Z",
   "stats": {
-    "total_discovered": 18675,
-    "approved_pending_harvest": 17766,
+    "total_discovered": 18680,
+    "approved_pending_harvest": 17771,
     "harvested_count": 0,
     "rejected_count": 909,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17705,
+      "COMMUNITY_AND_EXPERT": 17710,
       "OFFICIAL_DOCUMENTATION": 553,
       "STANDARDS_AND_SPECIFICATIONS": 235,
       "ENGINEERING_BLOGS": 10,
@@ -404517,6 +404517,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
         "fileName": "nats-io-nats-server-learnings.md"
+      }
+    },
+    "SRC-B9324E5849DD": {
+      "id": "SRC-B9324E5849DD",
+      "url": "https://github.com/rerun-io/rerun/actions/runs/49324405997/job/151777442988?pr=13072",
+      "title": "https://github.com/rerun-io/rerun/actions/runs/49324405997/job/151777442988?pr=13072",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T14:53:13.566Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
+        "fileName": "rerun-io-rerun-learnings.md"
+      }
+    },
+    "SRC-5A6D2C63DC6F": {
+      "id": "SRC-5A6D2C63DC6F",
+      "url": "https://github.com/rerun-io/rerun/issues/11603",
+      "title": "https://github.com/rerun-io/rerun/issues/11603",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T14:53:13.744Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
+        "fileName": "rerun-io-rerun-learnings.md"
+      }
+    },
+    "SRC-ECB15A2ADCC7": {
+      "id": "SRC-ECB15A2ADCC7",
+      "url": "https://github.com/rerun-io/reality/pull/5983",
+      "title": "https://github.com/rerun-io/reality/pull/5983",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T14:53:13.992Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
+        "fileName": "rerun-io-rerun-learnings.md"
+      }
+    },
+    "SRC-308888589DAD": {
+      "id": "SRC-308888589DAD",
+      "url": "https://github.com/rerun-io/reality/pull/5970",
+      "title": "https://github.com/rerun-io/reality/pull/5970",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T14:53:14.149Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
+        "fileName": "rerun-io-rerun-learnings.md"
+      }
+    },
+    "SRC-092B8D5074EC": {
+      "id": "SRC-092B8D5074EC",
+      "url": "https://github.com/rerun-io/reality/pull/5980",
+      "title": "https://github.com/rerun-io/reality/pull/5980",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T14:53:14.305Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
+        "fileName": "rerun-io-rerun-learnings.md"
       }
     }
   }

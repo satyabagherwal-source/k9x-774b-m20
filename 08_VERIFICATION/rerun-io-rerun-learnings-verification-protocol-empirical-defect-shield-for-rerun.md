@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T21:12:54.728Z",
+  "timestamp": "2026-12-15T14:53:14.586Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rerun-io-rerun-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rerun-io-rerun-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T21:12:54.728Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T14:53:14.586Z`  
 > **Learning ID**: `LEARN-EVO-rerun-io-rerun-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rerun-io-rerun-learnings.md`  
 > **Source**: github ([https://github.com/rerun-io/rerun](https://github.com/rerun-io/rerun))  
-> **Source Version**: `89cd17cd`  
+> **Source Version**: `1a67e810`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T21:12:45.913Z  
+> **Timestamp**: 2026-12-15T14:53:07.439Z  
 > **Learning ID**: `learn-github-rerun-io-rerun`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rerun-io-rerun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rerun-io/rerun](https://github.com/rerun-io/rerun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T21:12:45.907Z  
+> **Harvest Timestamp**: 2026-12-15T14:53:07.276Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The interface to robotics data.   Rerun SDK is an open-source toolkit for robotics data, from collection to training and deployment. It includes the Rerun Viewer and Rerun DB local to inspect and query your data.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 11968 stars
+- **Stars / Engagement**: 12001 stars
 
 ---
 
@@ -1035,6 +1035,9 @@ pub enum Error {
     #[error("Expected list with {expected} elements, got {actual}")]
     UnexpectedListValueLength { expected: usize, actual: usize },
 
+    #[error("Index [{index}] is out of bounds for fixed-size list of length {length}")]
+    IndexOutOfBounds { index: u64, length: u64 },
+
     #[error("Fixed-size list contains unexpected value type: expected {expected}, got {actual}")]
     UnexpectedFixedSizeListValueType { expected: String, actual: DataType },
 
@@ -1055,15 +1058,15 @@ pub enum Error {
     NoFieldNames,
 
     #[error(
-        "`pack` path `{path}` is nullable and must be acknowledged with `!` (e.g. `{path}!`), since a null shadows the whole entry"
+        "`pack` path `{path_expr}` is nullable and must be acknowledged with `!` (e.g. `{path_expr}!`), since a null shadows the whole entry"
     )]
-    PackPathNullable { path: String },
+    PackPathNullable { path_expr: String },
 
     #[error(
-        "`pack` path `{path}` has type {actual_type}, but expected {expected_type} (inferred from the first path); all paths must share the same datatype"
+        "`pack` path `{path_expr}` has type {actual_type}, but expected {expected_type} (inferred from the first path); all paths must share the same datatype"
     )]
     PackPathTypeMismatch {
-        path: String,
+        path_expr: String,
         actual_type: DataType,
         expected_type: DataType,
     },
@@ -1112,7 +1115,7 @@ impl From<crate::selector::Error> for Error {
 ```
 //! Index-based access to list arrays.
 
-use arrow::array::{Array as _, ArrayRef, ListArray, UInt64Array};
+use arrow::array::{Array as _, ArrayRef, FixedSizeListArray, ListArray, UInt64Array};
 use arrow::buffer::NullBuffer;
 
 use super::{error::Error, transform::Transform};
@@ -1206,6 +1209,68 @@ impl Transform for GetIndexList {
         result = arrow::array::make_array(new_data);
 
         Ok(Some(result))
+    }
+}
+
+/// Extracts a single element at a specific index from a fixed-size list array.
+///
+/// Returns the element at the given index from each row.
+///
+/// Unlike [`GetIndexList`], an out-of-bounds index is an error rather than a null:
+/// the length is part of the type, so no row can ever hold that index.
+///
+/// # Example
+///
+/// - `[[1, 2, 3], [4, 5, 6]]` with index 1 → `[2, 5]`
+/// - `null` → `null` (null rows produce null results)
+#[derive(Clone, Debug)]
+pub struct GetIndexFixedSizeList {
+    index: u64,
+}
+
+impl GetIndexFixedSizeList {
+    /// Create a new index extractor for the given index.
+    pub fn new(index: u64) -> Self {
+        Self { index }
+    }
+}
+
+impl Transform for GetIndexFixedSizeList {
+    type Source = FixedSizeListArray;
+    type Target = ArrayRef;
+
+    fn transform(&self, source: &FixedSizeListArray) -> Result<Option<ArrayRef>, Error> {
+        let values = source.values();
+        let value_length = source.value_length() as u64;
+
+        if value_length <= self.index {
+            return Err(Error::IndexOutOfBounds {
+                index: self.index,
+                length: value_length,
+            });
+        }
+
+        // Row `i` occupies `values[i * value_length..(i + 1) * value_length]`.
+        let indices: UInt64Array = (0..source.len() as u64)
+            .map(|row| row * value_length + self.index)
+            .collect();
+
+        // We explicitly allow `take` here because we care about nulls.
+        #[expect(clippy::disallowed_methods)]
+        let result = arrow::compute::take(values.as_ref(), &indices, None)?;
+
+        let Some(row_nulls) = source.nulls() else {
+            return Ok(Some(result));
+        };
+
+        // Null rows produce null results, on top of nulls already present in `values`.
+        let data = result
+            .to_data()
+            .into_builder()
+            .nulls(NullBuffer::union(Some(row_nulls), result.nulls()))
+            .build()?;
+
+        Ok(Some(arrow::array::make_array(data)))
     }
 }
 
@@ -1634,7 +1699,7 @@ pub use self::{
     transform::{Then, Transform},
 };
 
-pub(crate) use self::index::GetIndexList;
+pub(crate) use self::index::{GetIndexFixedSizeList, GetIndexList};
 
 ```
 
@@ -1644,14 +1709,11 @@ pub(crate) use self::index::GetIndexList;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13064** (2026-12-09): **Update README heading to the new messaging**
-  *Symptoms*: ### Related  * Same wording update as the rerun.com site (About, Careers, Examples)  ### Why  The README still uses the old positioning ("The data layer for physical AI"). This brings it in line with the messaging now used on rerun.com.  ### What  * Heading: "The data layer for physical AI" becomes "Build on robotics native foundations"  The rest of the README, including links, is unchanged. README-only change, so `exclude from changelog`.  ### Agent  🤖 This PR was opened by a coding agent.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
-  **Post-Mortem & Fix Analysis**:
-  > Emil, could you merge this? README heading only, same wording Moritz approved for the website (rerun-io/landing#1596). I can't merge into main myself.
-  > @rerun-bot reality-sync
+- **Issue #13080** (2026-12-14): **Only run Rust lints in contrib CI**
+  *Symptoms*: ### Related * Fixes the failing "Setup software rasterizer" step in the contrib checks, e.g. https://github.com/rerun-io/rerun/actions/runs/49324405997/job/151777442988?pr=13072  ### Why  Simplifies the contrib CI to run only lints, since we anyway run the real CI on `reality`.  ### What The contrib `rs-lints` job now only runs `rs-check --only base_checks wasm`: `cargo check --locked`, `cargo fmt`, `cargo clippy`, and the wasm32 clippy runs. Tests and docs are dropped, so the job no longer needs the Vulkan SDK or the software rasterizer. This should take it from ~52 min to roughly 9 min.  ### Agent 🤖 This PR was opened by a coding agent (Claude Opus 5.5). 
 
-- **Issue #13063** (2026-12-07): **Bump sysinfo, libloading and convert_case**
-  *Symptoms*: Label: exclude from changelog  ### Related  * Part of #11467  ### Why  Several workspace dependencies are a major version behind, which #11467 asks to clean up. This is the first, small batch: crates whose new versions don't add duplicate versions of any crate to the dependency tree (`cargo deny check bans` passes).  ### What  * `sysinfo` 0.39.6 → 0.40.5 * `libloading` 0.8 → 0.9 * `convert_case` 0.11 → 0.12  `sysinfo 0.4` now returns a Result, so this require code changes. I tried to follow the code style guidelines. We don't unwrap or expect and we don't let errors pass through silently.   `Cargo.lock` contains only the changes these bumps need.  **Checked locally on macOS:** * `cargo clippy` and `cargo nextest` for `re_memory`, `re_audio` and `re_case`. * `cargo deny check bans` * `cargo hakari verify`  **Not checked yet:** * On linux * I did not build the full workspace.  I left out the other outdated crates because they either have blockers noted in `Cargo.toml`, or would introduce duplicate versions. For example, `mcap` 0.26 needs `zstd` 0.14 while `arrow-ipc` needs 0.13.  ### Agent  🤖 Used Claude to identify crates and break down the work. Opened the PR and the sysinfo changes are mine. 
+- **Issue #13079** (2026-12-14): **remove unused common::v1alpha1::RerunChunk**
+  *Symptoms*: RerunChunk  is not used anywhere, DataframePart is used. FetchChunks() returns ArrowMsgs  See  https://github.com/rerun-io/rerun/issues/11603#issue-3535358714 <!-- Thank you for filing a pull request! We kindly ask you to:  1. Fill out this pull request template below, to make the review smoother. 2. Enable edits to your branch by our maintainers. This helps us to get your branch ready to merge. See here for more details: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/allowing-changes-to-a-pull-request-branch-created-from-a-fork -->  ### Related  <!-- Include links to any related issues/PRs in a bulleted list, for example: * Closes #1234 * Part of #1337 -->  ### Why  <!-- Explain why this change is needed: what problem it solves, or what would go wrong without it. This context helps reviewers today and readers of the history later.  This section explains the problem that motivates the change, the `What` section explains how it solves the problem. -->  ### What  <!-- Make sure the PR title and labels are set to maximize their usefulness for the CHANGELOG, and our `git log`. Every PR needs exactly one of these changelog labels:  * `exclude from changelog`: not user-facing — kept out of the changelog. * `🪳 bug`: a bug fix — auto-added to the changelog from this PR's title. * `📉 performance`: a performance improvement — auto-added to the changelog from this PR's title. * `include in changelog`: a
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1668,552 +1730,1481 @@ pub(crate) use self::index::GetIndexList;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `01308e18` (2026-12-09)
-**Commit Message**: Enable native AV1 decoding on Linux ARM64
+### Incident Patch 1: `1a67e810` (2026-12-15)
+**Commit Message**: Fix `TableEntry.append` hanging and dropping reader errors
 
 ### Related
 
-* Supersedes rerun-io/reality#3487.
-* Addresses rerun-io/rerun#7755.
+* Follow-up to #6037
 
 ### Why
 
-We [disabled native AV1 on Linux ARM64 in
-2024](https://github.com/rerun-io/rerun/pull/7769) after the [release
-CLI build failed](https://github.com/rerun-io/rerun/issues/7755):
-`re_rav1d` 0.1.2 passed `-march=armv8.6-a`, but CI’s GCC only recognized
-architectures through `armv8.5-a`.
-That failure was in a plain Cargo build, before [Buildkite adopted
-`cargo zigbuild` for Linux releases to target glibc
-2.28](https://github.com/rerun-io/reality/pull/2705).
+`TableEntry.append(reader)` handed the reader to the gRPC request as a
+blocking iterator.
+The HTTP/2 client polls a request body on the task that sends every
+request of the connection, so nothing else could be sent on that
+connection while `append` waited for the reader's next batch.
+A reader that still had a request to send to the same server never got
+that batch.
 
-With the exclusion removed, native `cargo build` works with GCC 15.2 and
-`re_rav1d` 0.1.3 without extra flags.
-The Buildkite Linux ARM64 release build uses Zig 0.16.0: without the
-assembler flag below, it fails to assemble the decoder rather than
-building a slower version.
+Since #6037 the Python SDK uses one connection per server, so
+`destination.append(source.to_arrow_reader())` hangs, and
+`test_read_arrow_into_table` fails intermittently on `main`.
+
+<details>
+<summary>Details</summary>
+
+In the flaky test, the reader's `FetchChunks` request ran into its 5 min
+deadline.
+The error was logged and dropped, so `append` returned normally and left
+an empty table.
+With the previous pool of 4 connections, requests went to the
+least-loaded connection, which hid the problem.
+
+</details>
 
 ### What
 
-Enable `re_rav1d` when the `av1` feature is on for a native target,
-including Linux ARM64.
+`write_table` pulls the reader on a blocking thread and feeds the
+request through a channel.
 
-For Linux ARM64 Zig builds, set
-`CFLAGS_aarch64_unknown_linux_gnu="-Wa,-march=armv8.6-a+i8mm"`, matching
-the macOS ARM64 setting.
-`-Wa,` enables the assembler to build the optimized dot-product and i8mm
-routines without raising 
+**Behavior change:** when the reader fails, `append`, `overwrite` and
+`upsert` raise `ValueError` instead of
 
-**File**: `crates/utils/re_video/Cargo.toml` (modified, +1/-6)
+**File**: `crates/data_flow/re_redap_client/src/connection_client/tables.rs` (modified, +7/-0)
 ```diff
-@@ -72,11 +72,7 @@ image = { workspace = true, default-features = false, features = ["png"] }
- bytemuck.workspace = true
- tiff.workspace = true
- 
--# We enable re_rav1d on native, UNLESS we're on Linux Arm64
--# See https://github.com/rerun-io/rerun/issues/7755
--[target.'cfg(all(not(target_arch = "wasm32"), not(all(target_os = "linux", target_arch = "aarch64"))))'.dependencies]
--
--
-+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
- # If this package fails to build, install `nasm` locally, or build through `pixi`.
- # NOTE: we use `dav1d` as an alias for our own re_rav1d crate
- # See https://github.com/rerun-io/re_rav1d/pull/2
-@@ -85,7 +81,6 @@ dav1d = { workspace = true, optional = true, default-features = false, features
-   "bitdepth_8",
- ] }
- 
--[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
- image = { workspace = true, default-features = false, features = ["jpeg"] }
- 
- # web
-```
-
-**File**: `crates/utils/re_video/build.rs` (modified, +1/-2)
-```diff
-@@ -1,8 +1,7 @@
- fn main() {
-     cfg_aliases::cfg_aliases! {
-         native: { not(target_arch = "wasm32") },
--        linux_arm64: { all(target_os = "linux", target_arch = "aarch64") },
--        with_dav1d: { all(feature = "av1", native, not(linux_arm64)) }, // https://github.com/rerun-io/rerun/issues/7755
-+        with_dav1d: { all(feature = "av1", native) },
-         with_ffmpeg: { all(feature= "ffmpeg", native) }
+@@ -139,6 +139,13 @@ where
+             .collect())
      }
- }
-```
-
-**File**: `crates/utils/re_video/src/decode/mod.rs` (modified, +0/-12)
-```diff
-@@ -134,11 +134,6 @@ pub enum DecodeError {
-     #[error("To enabled native AV1 decoding, compile Rerun with the `nasm` feature enabled.")]
-     Dav1dWithoutNasm,
  
--    #[error(
--        "Rerun does not yet support native AV1 decoding on Linux ARM64. See https://github.com/rerun-io/rerun/issues/7755"
--    )]
--    NoDav1dOnLinuxArm64,
--
-     #[error("Image decode error: {0}")]
-     ImageDecoder(#[size_bytes(ignore)] String),
- 
-@@ -170,7 +165,6 @@ impl DecodeError {
-             Self::WaitingForCodecDetails
-             | Self::UnsupportedCodec(_)
-             | Self::Dav1dWithoutNasm
--            | Self::NoDav1dOnLinuxArm64
-             | Self::RvlDecoder(_) => false,
- 
-             // Issue with AV1 decoding.
-@@ -208,7 +202,6 @@ impl DecodeError {
- 
-             Self::UnsupportedCodec(_)
-             | Self::Dav1dWithoutNasm
--            | Self::NoDav1dOnLinuxArm64
-             | Self::BadBitsPerComponent(_)
-             | Self::RvlDecoder(_) => VideoPlaybackIssueSeverity::Error,
-         }
-@@ -318,11 +311,6 @@ pub fn new_decoder(
-             match &video.codec {
-                 #[cfg(feature = "av1")]
-                 crate::VideoCodec::AV1 => {
--                    #[cfg(linux_arm64)]
--                    {
--                        return Err(DecodeError::NoDav1dOnLinuxArm64);
--                    }
--
-                     #[cfg(with_dav1d)]
-                     {
-                         re_log::trace!("Decoding AV1…");
-```
-
-**File**: `docs/content/changelog/upcoming/av1-linux-arm64.md` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+---
-+title: Native AV1 decoding on Linux ARM64
-+type: misc
-+---
-+
-+### Native AV1 decoding on Linux ARM64
-+
-+The native viewer on Linux ARM64 now includes the [AV1 software decoder](../log/media.md#av1).
-```
-
-**File**: `docs/content/log/media.md` (modified, +1/-9)
-```diff
-@@ -106,7 +106,7 @@ Codec support varies in the web & native viewer:
- 
- |            | Browser | Native |
- | ---------- | ------- | ------ |
--| AV1        | ✅      | 🟧     |
-+| AV1        | ✅      | ✅     |
- | H.264/avc  | ✅      | ✅     |
- | H.265/hevc | 🟧      | ✅     |
- | VP8        | ✅      | ✅     |
-@@ -126,14 +126,6 @@ In cases where encoding time matters, we recommend H.264/avc.
- 
- AV1 is supported out of the box using a software decoder paired with gpu based image conversion.
- 
--Current limitations:
--* [#7755](https://github.com/rerun-io/rerun/issues/7755): AV1 is supported on all native builds except on Linux ARM.
--
--<!--
--Discoverable for scripts/zombie_todos.py:
--TODO(#7755): fix above if ticket is outdated.
---->
--
- ##### H.264/avc, H.265/hevc, VP8 & VP9
- 
- H.264/avc, H.265/hevc, VP8, and VP9 are supported via a separately installed `FFmpeg` binary, requiring a minimum version of `5.1`.
-```
-
----
-
-### Incident Patch 2: `de662044` (2026-12-09)
-**Commit Message**: Fix SDK dropping all later data after a gRPC flush timed out
-
-### Related
-
-* Found while working on
-[RR-3869](RR-3869)
-
-### Why
-
-When a `flush` gave up (on timeout, or when the viewer wasn't up within
-`connect_timeout_on_flush`), the client later reached that flush, closed
-the stream, and silently dropped everything logged after it.
-For example: flush before the viewer runs, then start the viewer, and
-nothing logged after the flush shows up.
-
-### What
-
-Ignore the missing reply, and keep streaming.
-
-### Testing
-
-A regression test enqueues a flush that nobody waits for, then checks
-that a later message still reaches a real `re_grpc_server`. It fails
-without the fix.
-
-### Agent
-
-🛂 Created with the `create-pr` skill
-
-Source-Ref: 48cada0f17d6c1d0752a743f4a170836eb14e591
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -10213,6 +10213,7 @@ dependencies = [
-  "re_byte_size",
-  "re_chunk",
-  "re_error",
-+ "re_grpc_server",
-  "re_log",
-  "re_log_channel",
-  "re_log_encoding",
-```
-
-**File**: `crates/data_flow/re_grpc_client/Cargo.toml` (modified, +5/-0)
-```diff
-@@ -59,5 +59,10 @@ tonic = { workspace = true, default-features = false, features = [
- tonic-web-wasm-client.workspace = true
- tonic = { workspace = true, default-features = false }
- 
-+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
-+re_grpc_server.workspace = true
-+
-+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
-+
- [target.'cfg(rerun_workspace_hack)'.dependencies]
- re_workspace_hack.workspace = true
-```
-
-**File**: `crates/data_flow/re_grpc_client/src/write.rs` (modified, +33/-2)
-```diff
-@@ -481,9 +481,8 @@ async fn message_proxy_client(
-                             // we know we've sent all messages before that flush through already.
-                             re_log::trace!("Flush requested");
-                             if re_quota_channel::send_crossbeam(&on_done, ()).is_err() {
--                                // Flush channel may already be closed for non-blocking flush, so this isn't an error.
-+                                // The flusher stopped waiting (e.g. it timed out), so this isn't an error.
-                                 re_log::debug!("Failed to respond to flush: flush report channel was closed");
--                                break;
-                             }
-                         }
- 
-@@ -622,4 +621,36 @@ mod tests {
-             sender.join().unwrap();
-         });
-     }
-+
-+    /// Checks that a flush whose caller stopped waiting (e.g. after a timeout) does not end the stream.
-+    #[tokio::test(flavor = "multi_thread")]
-+    async fn abandoned_flush_does_not_end_stream() {
-+        let listener = re_grpc_server::ServerListener::bind(
-+            "127.0.0.1:0".parse().unwrap(),
-+            re_grpc_server::IfPortInUse::Fail,
-+        )
-+        .unwrap();
-+        let addr = listener.local_addr();
-+        let uri = format!("rerun+http://{addr}/proxy").parse().unwrap();
-+        let (log_rx, _proxy) = re_grpc_server::spawn_with_recv(
-+            listener,
-+            re_grpc_server::ServerOptions::default(),
-+            re_grpc_server::shutdown::never(),
-+        );
-+        let client = Client::new(uri, Options::default());
-+
-+        let (on_done, on_done_rx) = crossbeam::channel::bounded(1);
-+        drop(on_done_rx);
-+        client.send_cmd_blocking(Cmd::Flush { on_done }).unwrap();
-+
-+        client.send_blocking(test_log_msg());
-+        client.flush_blocking(Duration::from_secs(10)).unwrap();
-+        let received = log_rx.recv_timeout(Duration::from_secs(10)).unwrap();
-+        assert!(matches!(
-+            received.into_data(),
-+            Some(re_log_channel::DataSourceMessage::LogMsg(
-+                LogMsg::SetStoreInfo(_)
-+            ))
-+        ));
-+    }
- }
-```
-
----
-
-### Incident Patch 3: `19bc11e7` (2026-12-09)
-**Commit Message**: Fix `write_segments()` on a blueprint dataset
-
-### Related
-
-* PR stack: **this PR** → #5773
-* Follow-up to #5594
-
-### Why
-
-Since #5594, `write_segments()` called on a blueprint dataset
-(`dataset.blueprint_dataset()`) always looks for a recording.
-An optimized upload of an `.rbl` fails with "no Recording store found",
-and a chunk source is stored as a recording, which a blueprint dataset
-refuses to register.
-#5594 landed after 0.45, so this was never released.
-
-### What
-
-`CatalogClient::write_segment{,_path}` take the kind of store that the
-dataset registers.
-The Python binding already knows it from its dataset handle, so the
-write makes no extra request to look it up.
-
-Worth a look: the client trusts that argument, and does not check it
-against the dataset.
-The alternative was to resolve the dataset inside `write_segment`, at
-the cost of one request per write.
-
-### Testing
-
-New e2e test, run against Rerun DB Local: a file and a chunk source,
-each optimized and not.
-Three of the four legs fail without the fix; the unoptimized file write
-is a control that already worked.
-
-### Compatibility
-
-`write_segment` and `write_segment_path` of the `re_catalog_client`
-crate gain an argument.
-No
-
-**File**: `crates/store_app/re_catalog_client/src/write.rs` (modified, +10/-2)
-```diff
-@@ -147,11 +147,12 @@ impl CatalogClient {
-     ///
-     /// Generates a fresh `{storage_prefix}/{write_id}.rrd` key in catalog storage.
-     /// Keep the file unchanged until the upload finishes.
--    /// See [`Self::write_segment`] for `segment_id`.
-+    /// See [`Self::write_segment`] for `store_kind` and `segment_id`.
-     #[cfg(not(target_arch = "wasm32"))]
-     pub async fn write_segment_path(
-         &self,
-         dataset_id: EntryId,
-+        store_kind: StoreKind,
-         path: PathBuf,
-         upload: Upload,
-         storage_prefix: Option<&ObjectKey>,
-@@ -164,6 +165,7 @@ impl CatalogClient {
-             std::fs::File::open(&path).map_err(|source| WriteError::Open { source, path })?;
-         self.write_segment(
-             dataset_id,
-+            store_kind,
-             file,
-             upload,
-             storage_prefix,
-@@ -182,12 +184,18 @@ impl CatalogClient {
-     /// Dropping the future stops local work but does not cancel submitted registration.
-     /// Wait on the returned handle to confirm registration.
-     ///
-+    /// `store_kind` must be the kind of store that the dataset registers, which is
-+    /// [`DatasetKind::store_kind`](re_protos::common::v1alpha1::ext::DatasetKind::store_kind).
-+    /// It is not checked against the dataset: [`Upload::Optimized`] uploads a store of that kind,
-+    /// which a dataset of another kind then fails to register.
++    /// Write the batches of `stream` to a table entry.
 +    ///
-     /// With `segment_id`, the recording is registered as that segment instead of its recording
-     /// id, which requires a server advertising
-     /// [`re_protos::capabilities::CATALOG_WRITE_SEGMENT_ID_OVERRIDE`].
-     pub async fn write_segment(
++    /// `insert_mode` decides how the new rows combine with the rows already in the table.
++    ///
++    /// `stream` must never block when polled.
++    /// It may be polled on the task that sends every request of the connection, so a stream that
++    /// blocks on another request to the same server never gets the response.
+     #[tracing::instrument(level = "info", skip_all)]
+     pub async fn write_table(
+         &mut self,
+```
+
+**File**: `crates/store_app/re_catalog_client/src/table.rs` (modified, +2/-0)
+```diff
+@@ -55,6 +55,8 @@ impl CatalogClient {
+     /// Write the batches of `stream` to a table entry.
+     ///
+     /// `insert_mode` decides how the new rows combine with the rows already in the table.
++    ///
++    /// `stream` must never block when polled: see [`re_redap_client::ConnectionClient::write_table`].
+     pub async fn write_table(
          &self,
-         dataset_id: EntryId,
-+        store_kind: StoreKind,
-         source: impl AsyncReadAt + 'static,
-         upload: Upload,
-         storage_prefix: Option<&ObjectKey>,
-@@ -201,7 +209,7 @@ impl CatalogClient {
-             dataset_id,
-             source,
-             upload,
--            StoreKind::Recording,
-+            store_kind,
-             key,
-             storage_location,
-             layer,
+         stream: impl Stream<Item = RecordBatch> + Send + 'static,
 ```
 
-**File**: `crates/store_app/re_catalog_tools/src/write.rs` (modified, +1/-0)
+**File**: `rerun_py/rerun_sdk/rerun/catalog/_entry.py` (modified, +6/-0)
 ```diff
-@@ -167,6 +167,7 @@ async fn upload_recording(
-     let write = catalog
-         .write_segment_path(
-             dataset_id,
-+            re_log_types::StoreKind::Recording,
-             path.to_owned(),
-             Upload::Verbatim,
-             None,
-```
-
-**File**: `rerun_py/rerun_sdk/rerun/catalog/_entry.py` (modified, +1/-0)
-```diff
-@@ -994,6 +994,7 @@ def write_segments(
-         """
-         Upload a recording or finite chunk source and register it as a dataset segment.
+@@ -2713,6 +2713,8 @@ def append(
+         batches
+             Arrow data to append to the table. Can be a RecordBatchReader, a single RecordBatch, a list of
+             RecordBatches, or a list of lists of RecordBatches (as returned by `datafusion.DataFrame.collect()`).
++            If reading from a RecordBatchReader fails, a `ValueError` is raised, and the batches read before the
++            failure are already written.
+         **named_params
+             Each named parameter corresponds to a column in the table.
  
-+        On a blueprint dataset, a file registers its blueprint instead of its recording.
-         [`register()`][rerun.catalog.DatasetEntry.register] explains how each server handles multi-recording files.
-         To add a layer from a segment handle, use [`Segment.write_layer()`][rerun.catalog.Segment.write_layer].
+@@ -2732,6 +2734,8 @@ def overwrite(
+         batches
+             Arrow data to overwrite the table with. Can be a RecordBatchReader, a single RecordBatch, a list of
+             RecordBatches, or a list of lists of RecordBatches (as returned by `datafusion.DataFrame.collect()`).
++            If reading from a RecordBatchReader fails, a `ValueError` is raised, and the batches read before the
++            failure are already written.
+ 
+         **named_params
+             Each named parameter corresponds to a column in the table.
+@@ -2760,6 +2764,8 @@ def upsert(
+         batches
+             Arrow data to upsert into the table. Can be a RecordBatchReader, a single RecordBatch, a list of
+             RecordBatches, or a list of lists of RecordBatches (as returned by `datafusion.DataFrame.collect()`).
++            If reading from a RecordBatchReader fails, a `ValueError` is raised, and the batches read before the
++            failure are already written.
+         **named_params
+             Each named parameter corresponds to a column in the table
  
 ```
 
-**File**: `rerun_py/src/catalog/dataset_entry.rs` (modified, +21/-8)
+**File**: `rerun_py/src/catalog/connection_handle.rs` (modified, +32/-14)
 ```diff
-@@ -18,7 +18,9 @@ use re_protos::cloud::v1alpha1::DatasetQueryScope;
+@@ -1,12 +1,14 @@
+ use arrow::array::RecordBatch;
+ use arrow::datatypes::SchemaRef;
++use arrow::error::ArrowError;
+ use arrow::ffi_stream::ArrowArrayStreamReader;
++use futures::SinkExt as _;
++use futures::channel::mpsc;
+ use itertools::Itertools as _;
+-use pyo3::exceptions::{PyOSError, PyValueError};
++use pyo3::exceptions::{PyOSError, PyRuntimeError, PyValueError};
+ use pyo3::{PyResult, Python};
+ 
+ use re_catalog_client::{CatalogClient, DatasetSelection, RegistrationHandle, StageOpt};
+-use re_log::external::log::warn;
+ use re_log_types::{EntryId, EntryName, StoreId};
+ use re_protos::cloud::v1alpha1::ext as cloud_ext;
  use re_protos::cloud::v1alpha1::ext::{
-     DatasetDetails, DatasetEntry, EntryDetails, ObjectKey, StorageLocationAlias,
- };
--use re_protos::common::v1alpha1::ext::{DatasetHandle, IfDuplicateBehavior, SegmentId};
-+use re_protos::common::v1alpha1::ext::{
-+    DatasetHandle, DatasetKind, IfDuplicateBehavior, SegmentId,
-+};
- use re_redap_client::{DatasetSchema, SegmentChunkProvider};
- use re_types_core::LayerName;
- 
-@@ -877,7 +879,7 @@ impl PyDatasetEntryInternal {
-         let application_id = self_.entry_id().to_string();
-         Self::write_impl(
-             self_,
--            |kind| {
-+            |store_kind| {
-                 let mut stream: Box<dyn ChunkStream> =
-                     if let Ok(lazy) = chunks.cast::<PyLazyChunkStreamInternal>() {
-                         lazy.borrow().compile_inner()?
-@@ -886,10 +888,6 @@ impl PyDatasetEntryInternal {
-                             chunks.try_iter()?.into_any().unbind(),
-                         ))
-                     };
--                let store_kind = match kind {
--                    WriteKind::Blueprint => StoreKind::Blueprint,
--                    WriteKind::Asset | WriteKind::Segment => StoreKind::Recording,
--                };
-                 let version = python_version(py);
-                 let (data, count) = py
-                     .detach(|| -> anyhow::Result<_> {
-@@ -1284,7 +1282,7 @@ impl PyDatasetEntryInternal {
-         F: Future<Output = Result<R, WriteError>> + Send + 'static,
-     >(
-         self_: PyRef<'_, Self>,
--        prepare_source: impl FnOnce(&WriteKind) -> PyResult<F>,
-+        prepare_source: impl FnOnce(StoreKind) -> PyResult<F>,
-         storage_prefix: Option<&str>,
-         kind: &str,
-         layer: String,
-@@ -1300,7 +1298,8 @@ impl PyDatasetEntryInternal {
-         let segment_id = segment_id.map(SegmentId::new);
-         let prefix = storage_prefix.map(parse_storage_prefix).transpose()?;
-         let location = parse_storage_location(storage_location)?;
--        let source = prepare_source(&kind)?;
-+        let store_kind = kind.store_kind(self_.dataset_handle.dataset_kind);
-+        let source = prepare_source(store_kind)?;
-         let client = self_.client.borrow(self_.py());
-         let operation = client
-             .connection()
-@@ -1347,6 +1346,7 @@ impl PyDatasetEntryInternal {
-                         client
-                             .write_segment(
-                                 id,
-+                                store_kind,
-                                 source,
-                                 upload,
-                                 prefix,
-@@ -1381,6 +1381,19 @@ impl WriteKind {
-             ))),
-         }
-     }
+@@ -396,25 +398,41 @@ impl PyConnectionHandle {
+         &self,
+         py: Python<'_>,
+         entry_id: EntryId,
+-        stream: ArrowArrayStreamReader,
++        reader: ArrowArrayStreamReader,
+         insert_mode: PyTableInsertModeInternal,
+     ) -> PyResult<()> {
+         wait_for_future(py, async {
+-            // Since the errors occur during streaming, we cannot let this method
+-            // fail without doing a collect operation. Instead, we log a warning to
+-            // the user.
+-            let stream = futures::stream::iter(stream.filter_map(move |rb| match rb {
+-                Ok(rb) => Some(rb),
+-                Err(err) => {
+-                    warn!("write_table input stream contains an error. {err}");
+-                    None
++            let (mut batches_tx, batches_rx) = mpsc::channel(0);
 +
-+    /// The kind of store that a write of this kind to a dataset of `dataset_kind` registers.
-+    ///
-+    /// Asset and blueprint writes register into the associated asset or blueprint dataset, not
-+    /// into the dataset itself.
-+    fn store_kind(&self, dataset_kind: DatasetKind) -> StoreKind {
-+        match self {
-+            Self::Asset => DatasetKind::Asset,
-+            Self::Blueprint => DatasetKind::Blueprint,
-+            Self::Segment => dataset_kind,
-+        }
-+        .store_kind()
-+    }
- }
++            // `reader` blocks until its next batch is ready, which may depend on another request
++            // to the same server. The HTTP/2 client first polls the body of a request on the task
++            // that sends every request of the connection, so the body must never wait on `reader`.
++            let read = tokio::task::spawn_blocking(move || {
++                for batch in reader {
++                    let sent = futures::executor::block_on(batches_tx.send(batch?));
++                    if sent.is_err() || batches_tx.is_closed() {
++                        break;
++                    }
+                 }
+-            }));
++                Ok::<(), ArrowError>(())
++            });
  
- /// Parse the Python `scope` string into the corresponding `DatasetQueryScope`.
++            // When the write fails, `read` is left to end on its own: it only does so once
++            // `reader` returns from its current batch, which can take arbitrarily long.
+             self.inner
+-                .write_table(stream, entry_id, insert_mode.into())
++                .write_table(batches_rx, entry_id, insert_mode.into())
+                 .await
+-                .map_err(to_py_err)
++                .map_err(to_py_err)?;
++
++            read.await
++                .map_err(|err| {
++                    PyRuntimeError::new_err(format!("Failed to read the batches to write: {err}"))
++                })?
++                .map_err(|err| {
++                    PyValueError::new_err(format!(
++                        "Failed to read the batches to write (those read before the failure were written): {err}"
++                    ))
++                })
+         })
+     }
+ 
 ```
 
-**File**: `rerun_py/tests/e2e_redap_tests/test_write_segment.py` (modified, +23/-0)
+**File**: `rerun_py/src/catalog/dataset_selection.rs` (modified, +2/-2)
 ```diff
-@@ -7,6 +7,7 @@
- import rerun as rr
- import rerun.blueprint as rrb
- from rerun.catalog import NotFoundError, OnDuplicateSegmentLayer
-+from rerun.chunk import RrdReader
+@@ -357,8 +357,8 @@ async fn ordered_record_batch_stream(
+ /// interface that the Arrow C stream exports to pyarrow.
+ ///
+ /// The stream is polled by a task on the SDK runtime, and `next` waits on a channel without
+-/// entering any tokio runtime. Consumers may therefore pull from a tokio worker thread, as
+-/// `TableEntry.append` does, where blocking on a runtime would panic.
++/// entering any tokio runtime. It therefore does not panic on a tokio worker thread, where
++/// blocking on a runtime would, but it does block the calling task until the next batch arrives.
+ ///
+ /// Dropping the reader aborts the task, which drops the stream and cancels the query.
+ struct BlockingRecordBatchReader {
+```
+
+**File**: `rerun_py/tests/e2e_redap_tests/test_dataset_read_arrow.py` (modified, +1/-1)
+```diff
+@@ -130,7 +130,7 @@ def test_read_arrow_close_mid_stream_stops_the_query(entry_factory: EntryFactory
+ 
+ @pytest.mark.local_only
+ def test_read_arrow_into_table(entry_factory: EntryFactory, tmp_path: Path) -> None:
+-    # `TableEntry.append` pulls the reader from a tokio worker thread.
++    # `TableEntry.append` pulls the reader while its query may still have requests to send.
+     selection = scalar_dataset_selection(entry_factory, tmp_path, "read_arrow_into_table", 2, 1000)
+ 
+     reader = selection.read_arrow(index="frame")
+```
+
+**File**: `rerun_py/tests/e2e_redap_tests/test_table_write.py` (modified, +31/-0)
+```diff
+@@ -8,6 +8,7 @@
  
  if TYPE_CHECKING:
-     from collections.abc import Iterable
-@@ -109,6 +110,28 @@ def test_write_blueprint_default(entry_factory: EntryFactory, tmp_path: Path) ->
-     assert dataset.default_blueprint() is None
+     import pathlib
++    from collections.abc import Iterator
  
+     from syrupy import SnapshotAssertion
  
-+@pytest.mark.parametrize("source_kind", ["file", "chunks"])
-+@pytest.mark.parametrize("optimize", [False, True])
-+def test_write_segments_to_blueprint_dataset(
-+    entry_factory: EntryFactory, tmp_path: Path, source_kind: str, optimize: bool
-+) -> None:
-+    """A blueprint dataset registers the blueprint of a file, and stores a chunk source as a blueprint."""
-+    path = tmp_path / "blueprint.rbl"
-+    rrb.Blueprint(rrb.Spatial2DView()).save("rerun_example_write", path)
-+    reader = RrdReader(path)
-+    [blueprint] = reader.blueprints()
-+
-+    blueprint_dataset = entry_factory.create_dataset("blueprint_segments").blueprint_dataset()
-+    assert blueprint_dataset is not None
-+    source = path if source_kind == "file" else reader.stream(store=blueprint)
-+    result = blueprint_dataset.write_segments(source, segment_id="layout", optimize=optimize).wait(timeout_secs=30)
-+
-+    assert result.segment_ids == ["layout"]
-+    assert set(blueprint_dataset.segment("layout").schema().entity_paths()) == set(
-+        reader.store(store=blueprint).schema().entity_paths()
-+    )
+@@ -189,3 +190,33 @@ def test_write_to_registered_table(entry_factory: EntryFactory, tmp_path: pathli
+ 
+     # Verify the write succeeded
+     assert ctx.table(table_name).count() == original_count + 1
 +
 +
- def test_write_invalid_prefix(entry_factory: EntryFactory) -> None:
-     dataset = entry_factory.create_dataset("write_invalid_prefix")
-     with pytest.raises(ValueError, match="invalid storage_prefix"):
++@pytest.mark.local_only
++def test_append_reader_of_another_table(entry_factory: EntryFactory, tmp_path: pathlib.Path) -> None:
++    """Appending a reader that still has requests to send to the same server copies its rows."""
++    schema = pa.schema([("id", pa.int32())])
++    source = entry_factory.create_table("source", schema, (tmp_path / "source").as_uri())
++    source.append(id=[1, 2, 3])
++    destination = entry_factory.create_table("destination", schema, (tmp_path / "destination").as_uri())
++
++    # `to_arrow_reader()` only starts scanning `source` when `append` pulls its first batch.
++    destination.append(source.to_arrow_reader())
++
++    assert sorted(pa.table(destination.reader())["id"].to_pylist()) == [1, 2, 3]
++
++
++@pytest.mark.local_only
++def test_append_raises_when_the_reader_fails(entry_factory: EntryFactory, tmp_path: pathlib.Path) -> None:
++    """An error from the reader passed to `append` is raised, after the batches read before it are written."""
++    schema = pa.schema([("id", pa.int32())])
++    table = entry_factory.create_table("test_table", schema, tmp_path.absolute().as_uri())
++
++    def batches() -> Iterator[pa.RecordBatch]:
++        yield pa.RecordBatch.from_pydict({"id": [1, 2, 3]}, schema=schema)
++        raise RuntimeError("the reader failed")
++
++    with pytest.raises(ValueError, match="the reader failed"):
++        table.append(pa.RecordBatchReader.from_batches(schema, batches()))
++
++    assert pa.table(table.reader())["id"].to_pylist() == [1, 2, 3]
 ```
 
-**File**: `tests/rust/re_integration_test/src/test_data.rs` (modified, +2/-1)
+---
+
+### Incident Patch 2: `94bc60a1` (2026-12-15)
+**Commit Message**: Read older segments after a struct gains a non-nullable child
+
+### Related
+
+* Follow-up to #1673, which taught reads to widen batches to a dataset's
+merged schema
+
+### Why
+
+A dataset's schema is the merge of its segments' schemas.
+When a newer segment adds a **non-nullable** child to a struct column
+(e.g. a field added to a ROS message), arrow's `Field::try_merge` keeps
+that child non-nullable in the merged schema.
+Older segments have no value for it, so every read of that column on an
+older segment fails with:
+
+```
+Found unmasked nulls for non-nullable StructArray field "source"
+```
+
+#1673 handled added children that are nullable; this covers the
+non-nullable ones.
+
+### What
+
+Merging schemas now marks a struct child that only one side has as
+nullable, at any depth (including structs inside lists).
+Children that every side has keep their nullability, so unchanged
+schemas merge exactly as before.
+
+The rule lives in one helper, `re_arrow_util::try_merge_field`, so
+clients and servers agree on the merged schema. Every merge that builds
+a dataset or segment schema goes through it:
+
+* `merge_schema_fields` / `SchemaFieldsMerger`, used by clients and
+servers
+* the OSS server's cached dat
+
+**File**: `crates/store/re_chunk_index/src/raw_rrd_manifest.rs` (modified, +2/-2)
 ```diff
-@@ -7,7 +7,7 @@ use re_protos::EntryName;
- use re_protos::cloud::v1alpha1::ext::{DataSource, DatasetDetails, TableDetails, TableEntry};
- use re_protos::cloud::v1alpha1::{EntryFilter, EntryKind};
- use re_protos::common::v1alpha1::ext::IfDuplicateBehavior;
--use re_sdk::external::re_log_types::EntryId;
-+use re_sdk::external::re_log_types::{EntryId, StoreKind};
- use re_sdk::external::re_tuid;
- use re_sdk::time::TimeType;
- use re_sdk::{RecordingStreamBuilder, TimeCell};
-@@ -160,6 +160,7 @@ async fn register_rrds(
-         let registration = catalog_client
-             .write_segment_path(
-                 entry.details.id,
-+                StoreKind::Recording,
-                 path.to_path_buf(),
-                 Upload::Verbatim,
-                 None,
+@@ -365,7 +365,7 @@ impl RawRrdManifest {
+     /// Unlike [`Self::concat`] — which requires identical schemas and `store_id`s — this allows
+     /// each input to carry its own schema. Fields that exist in some manifests but not others are
+     /// padded with nulls during merging. Sorbet schemas are unified via
+-    /// [`arrow::datatypes::Schema::try_merge`] and the hash is recomputed.
++    /// [`re_arrow_util::merge_schemas`] and the hash is recomputed.
+     ///
+     /// The resulting manifest's `store_id` is set to the provided value — the individual inputs'
+     /// `store_id`s are ignored, since this method is designed for cases where the inputs come from
+@@ -413,7 +413,7 @@ impl RawRrdManifest {
+ 
+         let (sorbet_schemas, data_batches): (Vec<_>, Vec<_>) = parts.into_iter().unzip();
+ 
+-        let sorbet_schema = arrow::datatypes::Schema::try_merge(sorbet_schemas)
++        let sorbet_schema = re_arrow_util::merge_schemas(sorbet_schemas)
+             .map_err(ChunkIndexError::ArrowDeserialization)?;
+         let sorbet_schema_sha256 = Self::compute_sorbet_schema_sha256(&sorbet_schema)
+             .map_err(ChunkIndexError::ArrowSerialization)?;
+```
+
+**File**: `crates/store_app/re_dataframe/src/utils.rs` (modified, +42/-6)
+```diff
+@@ -14,12 +14,12 @@ use re_arrow_util::format_field_datatype;
+ ///
+ /// # Schema-widening contract (RR-4429)
+ ///
+-/// The table below lists only the cases arrow's `Field::try_merge` used at registration
+-/// would accept. Anything `try_merge` rejects cannot reach here.
++/// The table below lists only the cases [`re_arrow_util::try_merge_field`], used to merge
++/// dataset schemas, would accept. Anything it rejects cannot reach here.
+ ///
+ /// | Case                                        | Read-side widener |
+ /// |---------------------------------------------|-------------------|
+-/// | Struct child added (`{a,b}` → `{a,b,c}`)    | adapt (null-pad)  |
++/// | Struct child added (`{a,b}` → `{a,b,c}`)    | adapt (null-pad; the merge makes `c` nullable) |
+ /// | Nullability widening (non-null → nullable)  | adapt (re-wrap)   |
+ /// | `DataType::Null` → typed, at any depth      | adapt (typed null-array) |
+ /// | `List` / `LargeList` inner widened          | adapt (recurse)   |
+@@ -116,8 +116,8 @@ fn widen_struct(
+         .map_err(|err| schema_mismatch(path, &err.to_string()))?;
+     let struct_len = struct_array.len();
+ 
+-    // Assumes target children are a superset of source children (guaranteed by
+-    // `Schema::try_merge`, which only ever widens).
++    // Assumes target children are a superset of source children, and that a child missing from
++    // the source is nullable (both guaranteed by `re_arrow_util::try_merge_field`).
+     let mut widened_children = Vec::with_capacity(target_fields.len());
+     for t_child in target_fields {
+         let child_path = format!("{path}.{}", t_child.name());
+@@ -256,6 +256,41 @@ mod tests {
+         assert_eq!(widened.column_by_name("c").unwrap().null_count(), 2);
+     }
+ 
++    #[test]
++    fn align_older_struct_to_merged_schema_with_added_non_nullable_child() {
++        let old_fields = Fields::from(vec![Field::new("a", DataType::Int32, false)]);
++        let new_fields = Fields::from(vec![
++            Field::new("a", DataType::Int32, false),
++            Field::new("source", DataType::Utf8, false),
++        ]);
++        let before_change = new_schema(vec![Field::new(
++            "s",
++            DataType::Struct(old_fields.clone()),
++            true,
++        )]);
++        let after_change = new_schema(vec![Field::new("s", DataType::Struct(new_fields), true)]);
++        let merged =
++            Arc::new(re_arrow_util::merge_schema_fields([&after_change, &before_change]).unwrap());
++
++        let old_struct = StructArray::try_new(
++            old_fields,
++            vec![Arc::new(Int32Array::from(vec![1, 2])) as ArrayRef],
++            None,
++        )
++        .unwrap();
++        let batch = rb(
++            Arc::new(before_change),
++            vec![Arc::new(old_struct) as ArrayRef],
++        );
++
++        let aligned = align_record_batch_to_schema(&batch, &merged).unwrap();
++        let widened = aligned
++            .column(0)
++            .try_downcast_array_ref::<StructArray>()
++            .unwrap();
++        assert_eq!(widened.column_by_name("source").unwrap().null_count(), 2);
++    }
++
+     #[test]
+     fn align_widens_list_inner_nullability_non_null_to_nullable() {
+         let source_inner_non_null = Arc::new(Field::new("item", DataType::Int32, false));
+@@ -402,7 +437,8 @@ mod tests {
+     }
+ }
+ 
+-/// Executable documentation of arrow's `Schema::try_merge` expectations.
++/// Executable documentation of arrow's `Schema::try_merge` expectations, which
++/// [`re_arrow_util::try_merge_field`] builds on.
+ ///
+ /// The aligner above relies on these invariants: it only adapts cases `try_merge` actually
+ /// emits, and every other shape is assumed unreachable. If arrow-rs ever changes one of these
+```
+
+**File**: `crates/store_app/re_db_local/src/store/dataset.rs` (modified, +9/-6)
+```diff
+@@ -610,12 +610,15 @@ impl Dataset {
+             }
+         }
+         // Keep the merged schema so we can refresh the cache below.
+-        let merged_schema =
+-            Schema::try_merge([current_schema.clone(), new_layer_schema]).map_err(|err| {
+-                Error::SchemaConflict(format!(
+-                    "schema incompatibility on segment '{segment_id}', layer '{layer_name}': {err}"
+-                ))
+-            })?;
++        let merged_schema = re_arrow_util::merge_schema_fields([
++            &current_schema,
++            &new_layer_schema,
++        ])
++        .map_err(|err| {
++            Error::SchemaConflict(format!(
++                "schema incompatibility on segment '{segment_id}', layer '{layer_name}': {err}"
++            ))
++        })?;
+ 
+         let source = Arc::new(Source::new(
+             store_slot_id,
+```
+
+**File**: `crates/utils/re_arrow_util/src/lib.rs` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@ pub use self::format::{
+     RecordBatchFormatOpts, format_field_datatype, format_record_batch, format_record_batch_opts,
+     format_record_batch_with_width,
+ };
+-pub use self::schemas::{SchemaFieldsMerger, merge_schema_fields};
++pub use self::schemas::{SchemaFieldsMerger, merge_schema_fields, merge_schemas, try_merge_field};
+ pub use self::string_view::*;
+ #[cfg(feature = "test")]
+ pub use self::test_extensions::*;
+```
+
+**File**: `crates/utils/re_arrow_util/src/schemas.rs` (modified, +305/-7)
+```diff
+@@ -1,9 +1,89 @@
+ use std::borrow::Borrow;
++use std::sync::Arc;
+ 
+-use arrow::datatypes::{Schema, SchemaBuilder};
++use arrow::datatypes::{DataType, Field, FieldRef, Fields, Schema};
+ use arrow::error::ArrowError;
+ 
+-/// Merges schemas field by field, widening fields as [`arrow::datatypes::Field::try_merge`] allows.
++/// Merges `from` into `into`, widening as [`Field::try_merge`] allows.
++///
++/// A struct child that only one side has comes out nullable, at any depth: rows from the side
++/// that lacks it are read back with nulls there.
++/// [`Field::try_merge`] keeps such a child as the other side declares it, possibly non-nullable.
++///
++/// On error, `into` is unchanged.
++pub fn try_merge_field(into: &mut FieldRef, from: &Field) -> Result<(), ArrowError> {
++    if into.as_ref() == from {
++        return Ok(());
++    }
++
++    let mut merged = into.as_ref().clone();
++    merged.try_merge(from)?;
++    if let Some(data_type) =
++        nullable_one_sided_children(merged.data_type(), into.data_type(), from.data_type())
++    {
++        merged.set_data_type(data_type);
++    }
++    *into = Arc::new(merged);
++    Ok(())
++}
++
++/// `merged` with every struct child that only one of `lhs` and `rhs` has marked nullable, or `None`
++/// if no child needs it.
++fn nullable_one_sided_children(
++    merged: &DataType,
++    lhs: &DataType,
++    rhs: &DataType,
++) -> Option<DataType> {
++    match (merged, lhs, rhs) {
++        (DataType::Struct(merged), DataType::Struct(lhs), DataType::Struct(rhs)) => {
++            let mut changed = false;
++            let children: Fields = merged
++                .iter()
++                .map(|child| {
++                    let new_child = if let (Some((_, lhs)), Some((_, rhs))) =
++                        (lhs.find(child.name()), rhs.find(child.name()))
++                    {
++                        nullable_one_sided_children(
++                            child.data_type(),
++                            lhs.data_type(),
++                            rhs.data_type(),
++                        )
++                        .map(|data_type| child.as_ref().clone().with_data_type(data_type))
++                    } else {
++                        (!child.is_nullable()).then(|| child.as_ref().clone().with_nullable(true))
++                    };
++                    if let Some(new_child) = new_child {
++                        changed = true;
++                        Arc::new(new_child)
++                    } else {
++                        child.clone()
++                    }
++                })
++                .collect();
++            changed.then_some(DataType::Struct(children))
++        }
++
++        (DataType::List(merged), DataType::List(lhs), DataType::List(rhs)) => {
++            nullable_one_sided_children(merged.data_type(), lhs.data_type(), rhs.data_type()).map(
++                |data_type| {
++                    DataType::List(Arc::new(merged.as_ref().clone().with_data_type(data_type)))
++                },
++            )
++        }
++
++        (DataType::LargeList(merged), DataType::LargeList(lhs), DataType::LargeList(rhs)) => {
++            nullable_one_sided_children(merged.data_type(), lhs.data_type(), rhs.data_type()).map(
++                |data_type| {
++                    DataType::LargeList(Arc::new(merged.as_ref().clone().with_data_type(data_type)))
++                },
++            )
++        }
++
++        _ => None,
++    }
++}
++
++/// Merges schemas field by field, widening fields as [`try_merge_field`] allows.
+ ///
+ /// Fields keep the order in which they are first seen, so the order of `schemas` decides the order
+ /// of the result.
+@@ -23,11 +103,21 @@ pub fn merge_schema_fields<S: Borrow<Schema>>(
+     Ok(merger.finish())
+ }
+ 
++/// Merges fields as [`merge_schema_fields`] does, and top-level metadata as
++/// [`Schema::try_merge`] does.
++///
++/// Fails on conflicting metadata values for the same key, as [`Schema::try_merge`] does.
++pub fn merge_schemas(schemas: Vec<Schema>) -> Result<Schema, ArrowError> {
++    let fields = merge_schema_fields(&schemas)?;
++    let metadata = Schema::try_merge(schemas)?.metadata;
++    Ok(fields.with_metadata(metadata))
++}
++
+ /// Streaming version of [`merge_schema_fields`].
+ #[derive(Default)]
+ #[must_use]
+ pub struct SchemaFieldsMerger {
+-    builder: SchemaBuilder,
++    fields: Vec<FieldRef>,
+ }
+ 
+ impl SchemaFieldsMerger {
+@@ -36,23 +126,27 @@ impl SchemaFieldsMerger {
+     /// Consumes the merger because a failed merge may leave some fields of `schema` merged.
+     pub fn try_merge(mut self, schema: &Schema) -> Result<Self, ArrowError> {
+         for field in schema.fields() {
+-            self.builder.try_merge(field)?;
++            if let Some(existing) = self.fields.iter_mut().find(|f| f.name() == field.name()) {
++                if !Arc::ptr_eq(existing, field) {
++                    try_merge_field(existing, field)?;
++                }
++            } else {
++                self.fields.push(Arc::clone(field));
++            }
+         }
+        
+```
+
+**File**: `rerun_py/tests/e2e_redap_tests/test_registration.py` (modified, +28/-0)
+```diff
+@@ -1322,3 +1322,31 @@ def test_schema_compatibility_contract(
+     df = dataset.filter_contents("/data").reader(index="log_time").collect()
+     n_rows = sum(batch.num_rows for batch in df)
+     assert n_rows > 0, f"expected at least one row after adaptation, got zero for case {case}"
++
++
++@pytest.mark.local_only
++def test_read_older_segment_after_struct_gains_non_nullable_child(entry_factory: EntryFactory, tmp_path: Path) -> None:
++    """Rows from a segment without a struct child read back as nulls once a later segment adds it non-nullable."""
++    before = pa.struct([pa.field("a", pa.int32(), nullable=False)])
++    after = pa.struct([
++        pa.field("a", pa.int32(), nullable=False),
++        pa.field("source", pa.string(), nullable=False),
++    ])
++
++    uris = []
++    for name, data in [
++        ("before", pa.array([{"a": 1}], type=before)),
++        ("after", pa.array([{"a": 2, "source": "x"}], type=after)),
++    ]:
++        path = tmp_path / f"{name}.rrd"
++        with rr.RecordingStream("rerun_example_schema_contract", recording_id=name) as rec:
++            rec.save(path)
++            rec.log("/data", rr.AnyValues(value=data))
++        uris.append(path.as_uri())
++
++    dataset = entry_factory.create_dataset("test_struct_gains_non_nullable_child")
++    for uri in uris:
++        dataset.register([uri]).wait()
++
++    table = pa.Table.from_batches(dataset.filter_contents("/data").reader(index="log_time").collect())
++    assert table.num_rows == 2
+```
+
+---
+
+### Incident Patch 3: `0cb4f0bb` (2026-12-14)
+**Commit Message**: Wait for conditions in the `re_agent_ui` tests
+
+### Related
+
+* Follows https://github.com/rerun-io/reality/pull/5983
+* Needed by https://github.com/rerun-io/reality/pull/5970
+* The same for the other crates:
+https://github.com/rerun-io/reality/pull/5980
+
+### Why
+
+`TESTING.md` asks tests to wait for a condition, not for a fixed number
+of frames.
+The `re_agent_ui` integration tests had 189 literal
+`harness.run_steps(N)` calls, which is most of what the new
+`fixed_test_wait` rule in https://github.com/rerun-io/reality/pull/5970
+finds.
+This PR removes them, so that the rule can land without a baseline.
+
+### What
+
+Test code only.
+
+* Most waits are now `harness.run()`, which waits until the UI settles
+(and also runs the accessibility checks).
+* Waits during a running turn, where a loading indicator repaints
+forever, now step until the condition they wait for holds.
+* Two fixed frame counts stay, each with its reason:
+`run_with_loading_indicator` (the indicator's snapshot depends on the
+number of frames) and the 20 frames of `settings_menu_width_is_stable`.
+
+One snapshot changes: `python_environment_question` showed a stale hover
+highlight from the frame before the UI settled.
+
+Where to l
+
+**File**: `crates/ui_tools/re_agent_ui/tests/integration/agent_panel_snapshots.rs` (modified, +91/-76)
+```diff
+@@ -30,10 +30,33 @@ fn harness(panel: AgentPanel) -> egui_kittest::Harness<'static, AgentPanel> {
+     )
+ }
+ 
++/// Runs a fixed number of steps, for a test that snapshots a loading indicator.
++///
++/// The indicator repaints every frame, so the harness never settles, and
++/// [`egui_kittest::Harness::run`] would panic.
++///
++/// The indicator is animated by time, and the harness advances time by a fixed amount per step.
++/// So a snapshot of the indicator depends on every wait since the harness was built,
++/// including the waits before the indicator shows.
++fn run_with_loading_indicator(harness: &mut egui_kittest::Harness<'_, AgentPanel>) {
++    // The default `max_steps` of the harness.
++    harness.run_steps(4);
++}
++
+ fn snapshot(name: &str, panel: AgentPanel) {
+     let mut harness = harness(panel);
+-    // `run` would never settle: the chat shows spinners while the agent is busy.
+-    harness.run_steps(4);
++    // Some of the panels show a loading indicator, e.g. while the agent is busy.
++    run_with_loading_indicator(&mut harness);
++    harness.snapshot(name);
++}
++
++/// Snapshots the composer's settings menu with its submenu for `setting` open.
++///
++/// `summary` is part of the settings button's text, e.g. the current model.
++fn snapshot_settings_submenu(name: &str, panel: AgentPanel, summary: &str, setting: &str) {
++    let mut harness = harness(panel);
++    harness.run();
++    super::open_settings_submenu(&mut harness, summary, setting);
+     harness.snapshot(name);
+ }
+ 
+@@ -112,7 +135,7 @@ fn mode_config_option() -> SessionConfigOption {
+ #[test]
+ fn clicking_the_custom_command_selects_it() {
+     let mut harness = harness(panel());
+-    harness.run_steps(2);
++    harness.run();
+     assert_eq!(
+         harness.state().settings().profile_id,
+         AgentProfileId::new("claude")
+@@ -121,9 +144,9 @@ fn clicking_the_custom_command_selects_it() {
+     harness
+         .get_by_label("Other agents and custom command")
+         .click();
+-    harness.run_steps(4);
++    harness.run();
+     harness.get_by_role(egui::Role::TextInput).click();
+-    harness.run_steps(2);
++    harness.run();
+     assert_eq!(
+         harness.state().settings().profile_id,
+         AgentProfileId::CUSTOM
+@@ -150,7 +173,7 @@ fn first_run_without_agents(available_model_apis: Vec<ModelApiProvider>) -> Agen
+ #[test]
+ fn setup_screen_without_agents_or_keys() {
+     let mut harness = harness(first_run_without_agents(Vec::new()));
+-    harness.run_steps(4);
++    harness.run();
+     assert_eq!(
+         harness.state().settings().profile_id,
+         ModelApiProvider::Anthropic.profile_id()
+@@ -163,11 +186,11 @@ fn setup_screen_without_agents_or_keys() {
+ #[test]
+ fn setup_screen_local_card_without_agents() {
+     let mut harness = harness(first_run_without_agents(Vec::new()));
+-    harness.run_steps(2);
++    harness.run();
+     harness
+         .get_by_label("A coding agent on this machine")
+         .click();
+-    harness.run_steps(4);
++    harness.run();
+     assert_eq!(
+         harness.state().settings().profile_id,
+         AgentProfileId::CUSTOM
+@@ -179,13 +202,13 @@ fn setup_screen_local_card_without_agents() {
+ #[test]
+ fn picking_an_agent_that_is_not_installed() {
+     let mut harness = harness(first_run_without_agents(Vec::new()));
+-    harness.run_steps(2);
++    harness.run();
+     harness
+         .get_by_label("A coding agent on this machine")
+         .click();
+-    harness.run_steps(2);
++    harness.run();
+     harness.get_by_label("Antigravity CLI").click();
+-    harness.run_steps(4);
++    harness.run();
+     assert_eq!(
+         harness.state().settings().profile_id,
+         AgentProfileId::new("antigravity")
+@@ -221,11 +244,11 @@ fn setup_screen_agent_needs_setup() {
+         ..settings()
+     };
+     let mut harness = harness(AgentPanel::with_agents(settings, None, agents, Vec::new()));
+-    harness.run_steps(2);
++    harness.run();
+     harness
+         .get_by_label("A coding agent on this machine")
+         .click();
+-    harness.run_steps(4);
++    harness.run();
+     assert_eq!(
+         harness.state().settings().profile_id,
+         AgentProfileId::new("claude")
+@@ -258,7 +281,7 @@ fn saved_agent_no_longer_found() {
+         agents,
+         Vec::new(),
+     ));
+-    harness.run_steps(4);
++    harness.run();
+     assert!(
+         harness
+             .get_by_label("Finish setup to start")
+@@ -272,7 +295,7 @@ fn saved_agent_no_longer_found() {
+ #[test]
+ fn setup_screen_without_agents_with_a_key() {
+     let mut harness = harness(first_run_without_agents(vec![ModelApiProvider::OpenAi]));
+-    harness.run_steps(4);
++    harness.run();
+     assert_eq!(
+         harness.state().settings().profile_id,
+         ModelApiProvider::OpenAi.profile_id()
+@@ -285,12 +308,12 @@ fn setup_screen_without_agents_with_a_key() {
+ #[test]
+ fn picking_the_model_api_card_without_a_key() {
+     let mut harness = harness(panel());
+-    harness.run_steps(2);
++    harness.run();
+ 
+     harness
+         .get_by_label("A model API wi
+```
+
+**File**: `crates/ui_tools/re_agent_ui/tests/integration/chat_input.rs` (modified, +32/-33)
+```diff
+@@ -38,25 +38,24 @@ fn permission_shortcuts_require_chat_input_focus() {
+                 },
+                 (panel, String::new()),
+             );
+-        harness.run_steps(3);
++        harness.run();
+         harness.get_by_label("Other input").focus();
+-        harness.run_steps(2);
++        harness.run();
+         harness.key_press(key);
+-        harness.run_steps(3);
++        harness.run();
+         assert_eq!(
+             harness.state().0.session().pending_permissions().len(),
+             1,
+             "{key:?} outside the chat must leave the permission pending",
+         );
+ 
+         harness.get_by_role(Role::MultilineTextInput).focus();
+-        harness.run_steps(2);
++        harness.run();
+         harness.key_press(key);
+-        harness.run_steps(3);
+-        assert_eq!(
+-            harness.state().0.session().pending_permissions().len(),
+-            0,
+-            "{key:?} in the chat must answer the permission",
++        re_ui::testing::step_until(
++            "the key in the chat answers the permission",
++            &mut harness,
++            |harness| harness.state().0.session().pending_permissions().is_empty(),
+         );
+     }
+ }
+@@ -129,12 +128,12 @@ fn slash_command_popup_keeps_focus_in_the_input() {
+             },
+             ready_panel(),
+         );
+-    harness.run_steps(2);
++    harness.run();
+ 
+     let input = harness.get_by_role(Role::MultilineTextInput);
+     input.focus();
+     input.type_text("/");
+-    harness.run_steps(3);
++    harness.run();
+ 
+     let input = harness.get_by_role(Role::MultilineTextInput);
+     assert!(input.accesskit_node().is_focused(), "input lost focus");
+@@ -152,15 +151,15 @@ fn escape_keeps_focus_in_the_input() {
+             },
+             ready_panel(),
+         );
+-    harness.run_steps(2);
++    harness.run();
+ 
+     let input = harness.get_by_role(Role::MultilineTextInput);
+     input.focus();
+     input.type_text("hi");
+-    harness.run_steps(2);
++    harness.run();
+ 
+     harness.key_press(egui::Key::Escape);
+-    harness.run_steps(3);
++    harness.run();
+ 
+     let input = harness.get_by_role(Role::MultilineTextInput);
+     assert!(input.accesskit_node().is_focused(), "input lost focus");
+@@ -177,15 +176,15 @@ fn requested_input_focus_is_applied() {
+             },
+             ready_panel(),
+         );
+-    harness.run_steps(2);
++    harness.run();
+ 
+     harness.get_by_label("Manual").focus();
+-    harness.run_steps(2);
++    harness.run();
+     let input = harness.get_by_role(Role::MultilineTextInput);
+     assert!(!input.accesskit_node().is_focused());
+ 
+     harness.state_mut().request_input_focus();
+-    harness.run_steps(2);
++    harness.run();
+     let input = harness.get_by_role(Role::MultilineTextInput);
+     assert!(input.accesskit_node().is_focused());
+ }
+@@ -200,14 +199,14 @@ fn settings_menu_opens_agent_setup() {
+             },
+             ready_panel(),
+         );
+-    harness.run_steps(2);
++    harness.run();
+     assert!(harness.query_by_label_contains("Start Claude").is_none());
+ 
+     harness.get_by_label("Manual").click();
+-    harness.run_steps(2);
++    harness.run();
+     harness.get_by_label("Claude Code");
+     harness.get_by_label("Agent setup").click();
+-    harness.run_steps(2);
++    harness.run();
+     assert!(harness.query_by_label_contains("Start Claude").is_some());
+ }
+ 
+@@ -254,11 +253,11 @@ fn mode_picker_requests_the_clicked_mode() {
+             },
+             panel,
+         );
+-    harness.run_steps(2);
++    harness.run();
+ 
+     super::open_settings_submenu(&mut harness, "Manual", "Mode");
+     harness.get_by_label("Accept edits").click();
+-    harness.run_steps(2);
++    harness.run();
+ 
+     assert_eq!(
+         harness
+@@ -294,13 +293,13 @@ fn enter_while_busy_queues_and_escape_takes_it_back() {
+             },
+             panel,
+         );
+-    harness.run_steps(2);
++    harness.run();
+ 
+     let input = harness.get_by_role(Role::MultilineTextInput);
+     input.focus();
+     input.type_text("also fix the tests");
+     harness.key_press(egui::Key::Enter);
+-    harness.run_steps(2);
++    harness.run();
+ 
+     let session = harness.state().session();
+     assert_eq!(session.queued_prompts().len(), 1);
+@@ -309,7 +308,7 @@ fn enter_while_busy_queues_and_escape_takes_it_back() {
+     assert_eq!(input.accesskit_node().value(), Some(String::new()));
+ 
+     harness.key_press(egui::Key::Escape);
+-    harness.run_steps(3);
++    harness.run();
+ 
+     let session = harness.state().session();
+     assert!(session.queued_prompts().is_empty());
+@@ -331,19 +330,19 @@ fn send_button_needs_input() {
+             },
+             ready_panel(),
+         );
+-    harness.run_steps(2);
++    harness.run();
+     assert!(harness.get_by_label("Send").accesskit_node().is_disabled());
+ 
+     let input = harness.get_by_role(Role::MultilineTextInput);
+     input.focus();
+     input.type_text("  ");
+-    harness.run_steps(2);
++    harness.run();
+     assert!(harness.get_by_label("Send").accesskit_node().is_disab
+```
+
+**File**: `crates/ui_tools/re_agent_ui/tests/integration/config_options.rs` (modified, +9/-9)
+```diff
+@@ -55,16 +55,16 @@ fn config_only_modes_and_uncategorized_options_are_selectable() {
+         Vec2::new(re_agent_ui::RECOMMENDED_WIDTH, 800.0),
+     )
+     .build_ui_state(|ui, panel| panel.ui(ui), panel);
+-    harness.run_steps(3);
++    harness.run();
+     harness.get_by_label("Luna Build");
+     assert!(harness.query_by_label_contains("English").is_none());
+     super::open_settings_submenu(&mut harness, "Build", "Session mode");
+     harness.get_by_label("Plan").click();
+-    harness.run_steps(2);
++    harness.run();
+     super::open_settings_submenu(&mut harness, "Build", "Answer language");
+     harness.snapshot("chat_generic_config_options");
+     harness.get_by_label("French").click();
+-    harness.run_steps(2);
++    harness.run();
+     let saved = serde_json::to_string(harness.state().settings()).expect("serialize settings");
+     let restored: AgentSettings = serde_json::from_str(&saved).expect("restore settings");
+     let preferences = restored
+@@ -93,7 +93,7 @@ fn config_only_modes_and_uncategorized_options_are_selectable() {
+                 .category(SessionConfigOptionCategory::Mode),
+             ]),
+         )));
+-    harness.run_steps(2);
++    harness.run();
+     assert!(harness.query_by_label_contains("English").is_none());
+     harness.get_by_label("Plan");
+ }
+@@ -115,12 +115,12 @@ fn boolean_options_use_checkboxes() {
+         Vec2::new(re_agent_ui::RECOMMENDED_WIDTH, 800.0),
+     )
+     .build_ui_state(|ui, panel| panel.ui(ui), panel);
+-    harness.run_steps(3);
++    harness.run();
+     harness.get_by_label("Settings").click();
+-    harness.run_steps(2);
++    harness.run();
+     harness.snapshot("chat_boolean_config_option");
+     harness.get_by_label("Auto compact").click();
+-    harness.run_steps(2);
++    harness.run();
+ 
+     let saved = serde_json::to_value(harness.state().settings()).expect("save settings");
+     assert_eq!(
+@@ -165,10 +165,10 @@ fn model_api_selections_are_scoped_to_the_provider() {
+         Vec2::new(re_agent_ui::RECOMMENDED_WIDTH, 800.0),
+     )
+     .build_ui_state(|ui, panel| panel.ui(ui), panel);
+-    harness.run_steps(3);
++    harness.run();
+     super::open_settings_submenu(&mut harness, "Opus", "Model");
+     harness.get_by_label("Sonnet").click();
+-    harness.run_steps(2);
++    harness.run();
+     let saved = serde_json::to_value(harness.state().settings()).expect("save settings");
+     let restored: AgentSettings = serde_json::from_value(saved).expect("restore settings");
+     assert_eq!(
+```
+
+**File**: `crates/ui_tools/re_agent_ui/tests/integration/conversation_list.rs` (modified, +18/-14)
+```diff
+@@ -27,15 +27,17 @@ fn harness() -> egui_kittest::Harness<'static, AgentPanel> {
+             },
+             panel,
+         );
+-    harness.run_steps(2);
++    harness.run();
+     back_to_list(&mut harness);
+     harness
+ }
+ 
+ /// Leaves the new conversation that the panel shows after the last one was started.
+ fn back_to_list(harness: &mut egui_kittest::Harness<'static, AgentPanel>) {
+     harness.get_by_label("Back to conversations").click();
+-    harness.run_steps(2);
++    re_ui::testing::step_until("the conversation list shows", harness, |harness| {
++        harness.query_by_label("Back to conversations").is_none()
++    });
+ }
+ 
+ #[test]
+@@ -46,11 +48,11 @@ fn clicking_a_row_opens_it_and_back_returns_to_the_list() {
+     harness
+         .get_by_role_and_label(egui::accesskit::Role::Button, "First question")
+         .click();
+-    harness.run_steps(2);
++    harness.run();
+     assert_eq!(harness.state().transcript().items.len(), 1);
+ 
+     harness.get_by_label("Back to conversations").click();
+-    harness.run_steps(2);
++    harness.run();
+     assert!(harness.query_by_label("Back to conversations").is_none());
+     harness.get_by_role_and_label(egui::accesskit::Role::Button, "Second question");
+ }
+@@ -63,9 +65,9 @@ fn closing_a_row_removes_it() {
+     harness
+         .get_by_role_and_label(egui::accesskit::Role::Button, "First question")
+         .hover();
+-    harness.run_steps(2);
++    harness.run();
+     harness.get_by_label("Close conversation").click();
+-    harness.run_steps(2);
++    harness.run();
+ 
+     assert!(harness.query_by_label("First question").is_none());
+     harness.get_by_role_and_label(egui::accesskit::Role::Button, "Second question");
+@@ -76,14 +78,14 @@ fn the_add_button_opens_a_new_conversation() {
+     let mut harness = harness();
+     // Past its setup screen, the draft offers an input.
+     connect_shown_conversation(harness.state_mut());
+-    harness.run_steps(2);
++    harness.run();
+     harness.get_by_label("More options").focus();
+-    harness.run_steps(2);
++    harness.run();
+     let input = harness.get_by_role(egui::accesskit::Role::MultilineTextInput);
+     assert!(!input.accesskit_node().is_focused());
+ 
+     harness.get_by_label("New conversation").click();
+-    harness.run_steps(2);
++    harness.run();
+ 
+     harness.get_by_label("Back to conversations");
+     let input = harness.get_by_role(egui::accesskit::Role::MultilineTextInput);
+@@ -113,14 +115,16 @@ fn closing_a_running_conversation_reports_its_turn() {
+             },
+             panel,
+         );
+-    harness.run_steps(2);
++    harness.run();
+     back_to_list(&mut harness);
+     harness
+         .get_by_role_and_label(egui::accesskit::Role::Button, "Running question")
+         .hover();
+-    harness.run_steps(2);
++    re_ui::testing::step_until("the close button shows", &mut harness, |harness| {
++        harness.query_by_label("Close conversation").is_some()
++    });
+     harness.get_by_label("Close conversation").click();
+-    harness.run_steps(2);
++    harness.run();
+ 
+     let turns = harness.state_mut().take_reports().turns;
+     assert_eq!(turns.len(), 1);
+@@ -136,10 +140,10 @@ fn draft_startup_error_shows_above_the_list() {
+         .state_mut()
+         .session_mut()
+         .report_error("Working directory not found");
+-    harness.run_steps(2);
++    harness.run();
+ 
+     harness.get_by_label("Working directory not found");
+     harness.get_by_label("Agent setup…").click();
+-    harness.run_steps(2);
++    harness.run();
+     harness.get_by_label("Choose your agent");
+ }
+```
+
+**File**: `crates/ui_tools/re_agent_ui/tests/integration/copy_response.rs` (modified, +12/-13)
+```diff
+@@ -65,15 +65,12 @@ fn panel(turn_in_progress: bool) -> AgentPanel {
+ }
+ 
+ fn harness(panel: AgentPanel) -> egui_kittest::Harness<'static, AgentPanel> {
+-    let mut harness = re_ui::testing::new_harness(re_ui::testing::TestOptions::Gui, SIZE)
+-        .build_ui_state(
+-            |ui, panel: &mut AgentPanel| {
+-                panel.ui(ui);
+-            },
+-            panel,
+-        );
+-    harness.run_steps(2);
+-    harness
++    re_ui::testing::new_harness(re_ui::testing::TestOptions::Gui, SIZE).build_ui_state(
++        |ui, panel: &mut AgentPanel| {
++            panel.ui(ui);
++        },
++        panel,
++    )
+ }
+ 
+ #[test]
+@@ -83,11 +80,12 @@ fn hovering_a_finished_turn_offers_to_copy_its_answer() {
+     assert!(harness.query_by_label("Copy response").is_none());
+ 
+     harness.get_by_label_contains(ANSWER).hover();
+-    harness.run_steps(2);
++    harness.run();
+     harness.snapshot("copy_response");
+ 
+     harness.get_by_label("Copy response").click();
+-    harness.run_steps(1);
++    // One step: the copy command is only in the output of the frame that handled the click.
++    harness.step();
+     let copied: Vec<&str> = harness
+         .output()
+         .platform_output
+@@ -116,7 +114,7 @@ fn a_finished_turn_shows_how_long_it_took() {
+     harness.get_by_label("Worked for 1m 5s");
+ 
+     harness.get_by_label_contains(ANSWER).hover();
+-    harness.run_steps(2);
++    harness.run();
+     harness.snapshot("turn_duration");
+ }
+ 
+@@ -132,6 +130,7 @@ fn a_short_turn_shows_no_duration() {
+ fn there_is_nothing_to_copy_while_the_turn_runs() {
+     let mut harness = harness(panel(true));
+     harness.get_by_label_contains(ANSWER).hover();
+-    harness.run_steps(2);
++    // Not `run`: the running turn shows a loading indicator, so the harness never settles.
++    harness.run_ok();
+     assert!(harness.query_by_label("Copy response").is_none());
+ }
+```
+
+**File**: `crates/ui_tools/re_agent_ui/tests/integration/elicitation.rs` (modified, +36/-26)
+```diff
+@@ -34,6 +34,16 @@ fn harness(request: CreateElicitationRequest) -> egui_kittest::Harness<'static,
+     )
+ }
+ 
++/// Steps until the open question is answered.
++///
++/// Not [`egui_kittest::Harness::run`]: the answered turn goes on, and its loading indicator
++/// repaints every frame, so the harness never settles.
++fn step_until_answered(harness: &mut egui_kittest::Harness<'static, AgentPanel>) {
++    re_ui::testing::step_until("the question is answered", harness, |harness| {
++        harness.state().session().pending_elicitations().is_empty()
++    });
++}
++
+ fn last_answer_note(session: &AgentSession) -> &str {
+     let Some(TranscriptItem::Note {
+         text,
+@@ -65,15 +75,15 @@ fn python_environment_choice_and_follow_up() {
+             "required": ["environment"]
+         }),
+     ));
+-    harness.run_steps(4);
++    harness.run();
+     assert!(harness.get_by_label("Send").accesskit_node().is_disabled());
+     harness
+         .get_by_label("Use an existing Python environment")
+         .click();
+-    harness.run_steps(2);
++    harness.run();
+     harness.snapshot("python_environment_question");
+     harness.get_by_label("Send").click();
+-    harness.run_steps(2);
++    step_until_answered(&mut harness);
+     let session = harness.state_mut().session_mut();
+     assert!(session.pending_elicitations().is_empty());
+     assert_eq!(
+@@ -85,14 +95,14 @@ fn python_environment_choice_and_follow_up() {
+         "properties": {"interpreter": {"type": "string", "title": "Interpreter path or run command", "minLength": 1}},
+         "required": ["interpreter"]
+     })));
+-    harness.run_steps(3);
++    harness.run();
+     assert!(harness.get_by_label("Send").accesskit_node().is_disabled());
+     let input = harness.get_by_role(Role::TextInput);
+     input.focus();
+     input.type_text("/home/user/project/.venv/bin/python");
+-    harness.run_steps(2);
++    harness.run();
+     harness.get_by_label("Send").click();
+-    harness.run_steps(2);
++    step_until_answered(&mut harness);
+     let session = harness.state_mut().session_mut();
+     assert!(session.pending_elicitations().is_empty());
+     assert_eq!(
+@@ -117,9 +127,9 @@ fn recommended_choice_is_preselected() {
+             "required": ["environment"]
+         }),
+     ));
+-    harness.run_steps(4);
++    harness.run();
+     harness.get_by_label("Send").click();
+-    harness.run_steps(2);
++    step_until_answered(&mut harness);
+     let session = harness.state_mut().session_mut();
+     assert!(session.pending_elicitations().is_empty());
+     assert_eq!(
+@@ -144,18 +154,18 @@ fn multi_select_and_custom_answer() {
+             "required": ["streams"]
+         }),
+     ));
+-    harness.run_steps(3);
++    harness.run();
+     harness.get_by_label("Camera").click();
+-    harness.run_steps(2);
++    harness.run();
+     harness.get_by_label("Lidar").click();
+-    harness.run_steps(2);
++    harness.run();
+     harness.snapshot("multi_select_question");
+     let input = harness.get_by_role(Role::TextInput);
+     input.focus();
+     input.type_text("Also inspect the robot pose");
+-    harness.run_steps(2);
++    harness.run();
+     harness.get_by_label("Send").click();
+-    harness.run_steps(2);
++    step_until_answered(&mut harness);
+     let session = harness.state_mut().session_mut();
+     assert!(session.pending_elicitations().is_empty());
+     assert_eq!(
+@@ -172,9 +182,9 @@ fn skipping_a_question_does_not_cancel_the_turn() {
+             "type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]
+         }),
+     ));
+-    harness.run_steps(3);
++    harness.run();
+     harness.get_by_label("Skip").click();
+-    harness.run_steps(2);
++    step_until_answered(&mut harness);
+     let session = harness.state_mut().session_mut();
+     assert!(session.pending_elicitations().is_empty());
+     assert!(session.turn_in_progress());
+@@ -199,18 +209,18 @@ fn custom_answer_without_selecting_an_option() {
+             }
+         }),
+     ));
+-    harness.run_steps(3);
++    harness.run();
+     assert!(harness.get_by_label("Send").accesskit_node().is_disabled());
+     let input = harness.get_by_role(Role::TextInput);
+     input.focus();
+     input.type_text("   ");
+-    harness.run_steps(2);
++    harness.run();
+     assert!(harness.get_by_label("Send").accesskit_node().is_disabled());
+     let input = harness.get_by_role(Role::TextInput);
+     input.type_text("Run Python inside my Docker container");
+-    harness.run_steps(2);
++    harness.run();
+     harness.get_by_label("Send").click();
+-    harness.run_steps(2);
++    step_until_answered(&mut harness);
+     let session = harness.state_mut().session_mut();
+     assert!(session.pending_elicitations().is_empty());
+     assert_eq!(
+@@ -228,12 +238,12 @@ fn enter_in_a_text_field_sends_the_answer() {
+             "properties": {"url": {"type": "string", "title": "URL"}}
+         }),
+     ));
+-    harness.run_steps(3);
++    harness.run();
+     let input = harness.get_by_role(Role::TextInput);
+     input.focus();
+-    ha
+```
+
+**File**: `crates/ui_tools/re_agent_ui/tests/integration/feedback_button.rs` (modified, +13/-14)
+```diff
+@@ -62,23 +62,20 @@ fn panel(feedback_enabled: bool) -> AgentPanel {
+ }
+ 
+ fn harness(panel: AgentPanel) -> egui_kittest::Harness<'static, AgentPanel> {
+-    let mut harness = re_ui::testing::new_harness(re_ui::testing::TestOptions::Gui, SIZE)
+-        .build_ui_state(
+-            |ui, panel: &mut AgentPanel| {
+-                re_ui::apply_style_and_install_loaders(ui.ctx());
+-                panel.ui(ui);
+-            },
+-            panel,
+-        );
+-    harness.run_steps(2);
+-    harness
++    re_ui::testing::new_harness(re_ui::testing::TestOptions::Gui, SIZE).build_ui_state(
++        |ui, panel: &mut AgentPanel| {
++            re_ui::apply_style_and_install_loaders(ui.ctx());
++            panel.ui(ui);
++        },
++        panel,
++    )
+ }
+ 
+ const FEEDBACK_LABEL: &str = "Send feedback…";
+ 
+ fn open_menu(harness: &mut egui_kittest::Harness<'static, AgentPanel>) {
+     harness.get_by_label("More options").click();
+-    harness.run_steps(2);
++    harness.run();
+ }
+ 
+ #[test]
+@@ -89,10 +86,10 @@ fn the_feedback_click_is_reported_only_in_the_frame_it_happened() {
+     harness.snapshot("feedback_button");
+ 
+     harness.get_by_label(FEEDBACK_LABEL).click();
+-    harness.run_steps(1);
++    harness.step();
+     assert!(harness.state().feedback_requested());
+ 
+-    harness.run_steps(1);
++    harness.step();
+     assert!(!harness.state().feedback_requested());
+ }
+ 
+@@ -101,7 +98,9 @@ fn there_is_no_feedback_button_while_the_turn_runs() {
+     let mut panel = panel(true);
+     panel.session_mut().begin_test_turn();
+     let mut harness = harness(panel);
+-    open_menu(&mut harness);
++    harness.get_by_label("More options").click();
++    // Not `run`: a running turn shows a loading indicator, so the harness never settles.
++    harness.run_ok();
+     assert!(harness.query_by_label(FEEDBACK_LABEL).is_none());
+ }
+ 
+```
+
+**File**: `crates/ui_tools/re_agent_ui/tests/integration/model_selection.rs` (modified, +12/-12)
+```diff
+@@ -61,7 +61,7 @@ fn grouped_models_resolve_aliases_and_recommend_reruns_default() {
+         Vec2::new(re_agent_ui::RECOMMENDED_WIDTH, 800.0),
+     )
+     .build_ui_state(|ui, panel| panel.ui(ui), panel);
+-    harness.run_steps(3);
++    harness.run();
+     super::open_settings_submenu(&mut harness, "Opus 5.5", "Model");
+     assert!(
+         harness
+@@ -71,7 +71,7 @@ fn grouped_models_resolve_aliases_and_recommend_reruns_default() {
+     harness.get_by_label("Automatic");
+     harness.get_by_label("recommended");
+     harness.get_by_label("Sonnet 5.5").click();
+-    harness.run_steps(2);
++    harness.run();
+     assert_eq!(
+         harness
+             .state()
+@@ -108,10 +108,10 @@ fn model_menu_recommends_the_newest_matching_version() {
+         Vec2::new(re_agent_ui::RECOMMENDED_WIDTH, 800.0),
+     )
+     .build_ui_state(|ui, panel| panel.ui(ui), panel);
+-    harness.run_steps(3);
++    harness.run();
+     super::open_settings_submenu(&mut harness, "openai/GPT-5.6 Terra", "Model");
+     harness.get_by_label("recommended").click();
+-    harness.run_steps(2);
++    harness.run();
+     assert_eq!(
+         launched_model(harness.state()),
+         Some(SessionConfigValueId::new("new"))
+@@ -161,10 +161,10 @@ fn selected_model_is_preserved_for_new_conversations_and_after_settings_reload()
+         },
+         panel,
+     );
+-    harness.run_steps(3);
++    harness.run();
+     super::open_settings_submenu(&mut harness, "Opus 5.5", "Model");
+     harness.get_by_label("Opus 5.5 Fast").click();
+-    harness.run_steps(2);
++    harness.run();
+     assert_eq!(
+         harness
+             .state()
+@@ -181,7 +181,7 @@ fn selected_model_is_preserved_for_new_conversations_and_after_settings_reload()
+     harness.state_mut().settings_mut().profile_id = AgentProfileId::new("codex");
+     super::open_settings_submenu(&mut harness, "Opus 5.5", "Model");
+     harness.get_by_label("Opus 5.5 Thinking").click();
+-    harness.run_steps(2);
++    harness.run();
+     assert_eq!(
+         harness
+             .state()
+@@ -272,36 +272,36 @@ fn effort_picker_follows_the_agents_config_options() {
+         },
+         panel,
+     );
+-    harness.run_steps(3);
++    harness.run();
+     harness.get_by_label("Opus 5.5");
+     assert!(harness.query_by_label_contains("High").is_none());
+ 
+     harness
+         .state_mut()
+         .session_mut()
+         .handle_event(AgentEvent::Update(model_and_effort("haiku", None)));
+-    harness.run_steps(3);
++    harness.run();
+     assert!(harness.query_by_label_contains("Haiku 4.5").is_some());
+     assert!(harness.query_by_label_contains("High").is_none());
+ 
+     harness
+         .state_mut()
+         .session_mut()
+         .handle_event(AgentEvent::Update(model_and_effort("opus", Some("low"))));
+-    harness.run_steps(3);
++    harness.run();
+     harness.get_by_label("Opus 5.5");
+     super::open_settings_submenu(&mut harness, "Opus 5.5", "Effort");
+     harness.get_by_label("Low");
+     harness.key_press(egui::Key::Escape);
+     harness.key_press(egui::Key::Escape);
+-    harness.run_steps(2);
++    harness.run();
+     harness
+         .state_mut()
+         .session_mut()
+         .handle_event(AgentEvent::Update(model_and_effort(
+             "opus",
+             Some("default"),
+         )));
+-    harness.run_steps(3);
++    harness.run();
+     harness.get_by_label("Opus 5.5");
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13064** (2026-12-09): Update README heading to the new messaging (@Rich-1234)
-- **PR #13063** (closed): Bump sysinfo, libloading and convert_case (@michele-xilo)
-- **PR #13057** (2026-12-04): Compile `re_protos` descriptors with `protox` instead of a bundled `protoc` (@jeongseok-meta)
-- **PR #13055** (closed): Accept numpy scalars as `Pinhole(focal_length=...)` in the Python SDK (@faisalhacks)
-- **PR #13052** (closed): Bump protoc-bin-vendored to 3.3.0 (@jeongseok-meta)
-- **PR #13050** (closed): Release 0.45.0 (@Wumpf)
+- **PR #13080** (2026-12-14): Only run Rust lints in contrib CI (@MichaelGrupp)
+- **PR #13079** (2026-12-14): remove unused common::v1alpha1::RerunChunk (@AnastasiaTamazlykar)
+- **PR #13078** (2026-12-14): Document that Safari only plays AV1 with a hardware decoder (@shanmukhram)
+- **PR #13074** (2026-12-14): Detect a running Viewer on Windows when it listens on `0.0.0.0` (@shanmukhram)
+- **PR #13073** (closed): Return the CLI's exit code from `python -m rerun_cli` (@jeongseok-meta)
+- **PR #13072** (2026-12-14): Accept hex and `0`/`1` literals in ROS 2 message constants (@Manoj7ar)
 
 ---
 
@@ -2233,36 +3224,37 @@ No
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Enable native AV1 decoding on Linux ARM64
+## X. `TableEntry.append` hanging and dropping reader errors
 
 **RULE**:
-When implementing operations in `crates/utils/re_video/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rerun-io/rerun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/data_flow/re_redap_client/src/connection_client/tables.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rerun-io/rerun. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `01308e18`: Enable native AV1 decoding on Linux ARM64. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1a67e810`: `TableEntry.append` hanging and dropping reader errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/utils/re_video/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/data_flow/re_redap_client/src/connection_client/tables.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+    /// Write the batches of `stream` to a table entry.
+    ///
+    /// `insert_mode` decides how the new rows combine with the rows already in the table.
+    ///
+    /// `stream` must never block when polled.
+    /// It may be polled on the task that sends every request of the connection, so a stream that
+    /// blocks on another request to the same server never gets the response.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-# We enable re_rav1d on native, UNLESS we're on Linux Arm64
-# See https://github.com/rerun-io/rerun/issues/7755
-[target.'cfg(all(not(target_arch = "wasm32"), not(all(target_os = "linux", target_arch = "aarch64"))))'.dependencies]
-
-
-[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `01308e18` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1a67e810` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

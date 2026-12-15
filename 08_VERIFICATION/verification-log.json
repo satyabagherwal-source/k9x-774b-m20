@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-MJLZ",
-    "timestamp": "2026-12-13T05:57:42.983Z",
-    "repository": "trinodb/trino",
-    "learningId": "learn-github-trinodb-trino",
-    "contentHash": "6361fd65db6216d0fbb52aaadac40b03cea4c4c8a6f792fb288334a4086af945",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-ZCN1",
     "timestamp": "2026-12-13T06:35:40.093Z",
     "repository": "JuulLabs/kable",
@@ -7490,6 +7475,21 @@
     "repository": "nats-io/nats-server",
     "learningId": "learn-github-nats-io-nats-server",
     "contentHash": "7ab2acccfada39cab2d4166a9272ea12864d0bf28a4978fa9c39c4b67482581c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-MTSH",
+    "timestamp": "2026-12-15T14:53:09.329Z",
+    "repository": "rerun-io/rerun",
+    "learningId": "learn-github-rerun-io-rerun",
+    "contentHash": "02181cce666f9598d3f7f3f9f66f78caa170acc2deb4af6c4df26edd19d5d11c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

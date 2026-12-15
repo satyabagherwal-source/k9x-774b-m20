@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T14:36:07.731Z",
+  "last_updated": "2026-12-15T14:53:18.582Z",
   "total_records": 4124,
   "domains": {
     "A": {
@@ -19774,8 +19774,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "6480ec6e96d430d0b061ea269f02c66a8d036114e10e029d5fc9609b2fea400d",
-      "created_at": "2026-12-15T14:07:31.934Z"
+      "content_hash": "0978670256675fc572f33ee1cc809c6746b97a8d9113d7f5c761d8c7b51c946d",
+      "created_at": "2026-12-15T14:53:18.582Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -66002,8 +66002,8 @@
       "title": "Research & Knowledge Intelligence: rerun-io/rerun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-research-knowledge-intelligence-rerun-io-rerun-core-invariants.md",
       "repository": "rerun-io/rerun",
-      "content_hash": "3e3f2c315b5185b908b04be808849caf8d60247a8d37373719164cf475caf687",
-      "created_at": "2026-12-14T07:44:21.825Z"
+      "content_hash": "b5830a7486c2f1360a737d7976e32ec4b47983eb1e6e4dd66f45dd79c2322d28",
+      "created_at": "2026-12-15T14:53:10.076Z"
     },
     "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants",
@@ -66011,8 +66011,8 @@
       "title": "Research & Knowledge Intelligence: rerun-io-rerun-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-learnings-research-knowledge-intelligence-rerun-io-rerun-learning.md",
       "repository": "rerun-io-rerun-learnings",
-      "content_hash": "d525c984ee6403968e6a9b177f1d3368fa23573882318ea100ce556522a792e4",
-      "created_at": "2026-12-09T21:12:55.213Z"
+      "content_hash": "cd1da53a0876700293c5257388fe319d4f7fdbc6727006a268f99e22d43abb63",
+      "created_at": "2026-12-15T14:53:15.165Z"
     },
     "DOM-D-72F2DA95": {
       "record_id": "DOM-D-72F2DA95",

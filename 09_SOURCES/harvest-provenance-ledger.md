@@ -19166,3 +19166,4 @@ Every entry in this ledger must capture:
 | `learn-github-walidboulanouar-freefall` | `https://github.com/walidboulanouar/freefall` | `98e1c327` | Multi-dimensional audit evidence | 2026-12-15T14:35:50.459Z |
 | `learn-github-hmlongco-factory` | `https://github.com/hmlongco/Factory` | `1d76e44c` | Multi-dimensional audit evidence | 2026-12-15T14:35:54.340Z |
 | `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `db1a5960` | Multi-dimensional audit evidence | 2026-12-15T14:35:58.930Z |
+| `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `1a67e810` | Multi-dimensional audit evidence | 2026-12-15T14:53:09.336Z |

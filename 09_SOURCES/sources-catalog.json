@@ -14493,10 +14493,10 @@
     "repository": "rerun-io/rerun",
     "platform": "github",
     "sourceUrl": "https://github.com/rerun-io/rerun",
-    "sourceVersion": "a95b99cd",
+    "sourceVersion": "1a67e810",
     "license": "Apache-2.0",
-    "contentHash": "7ec073f4bddb8c292ea350cebf207778f14f9d3869bdfce05e63fcef00a5b2a6",
-    "lastHarvestedAt": "2026-12-14T07:44:20.952Z",
+    "contentHash": "02181cce666f9598d3f7f3f9f66f78caa170acc2deb4af6c4df26edd19d5d11c",
+    "lastHarvestedAt": "2026-12-15T14:53:09.336Z",
     "learningId": "learn-github-rerun-io-rerun"
   },
   "hf-jesdga-qwen4-35b-a3b-basalt": {
