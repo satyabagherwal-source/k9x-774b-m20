@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T06:48:11.254Z",
+  "last_updated": "2026-12-15T07:00:01.703Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-15T06:48:09.301Z",
@@ -228,7 +228,7 @@
       "staged_for_review": 0
     },
     "envoyproxy-envoy-learnings.md": {
-      "processed_at": "2026-12-14T05:02:36.890Z",
+      "processed_at": "2026-12-15T06:59:59.494Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -868,7 +868,7 @@
       "staged_for_review": 1
     },
     "actix-actix-web-learnings.md": {
-      "processed_at": "2026-12-13T20:32:31.908Z",
+      "processed_at": "2026-12-15T06:59:54.929Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1343,7 +1343,7 @@
       "staged_for_review": 1
     },
     "joreilly-confetti-learnings.md": {
-      "processed_at": "2026-12-08T13:07:06.685Z",
+      "processed_at": "2026-12-15T06:59:57.669Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4898,7 +4898,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10965,
+  "total_dossiers_evaluated": 10968,
   "total_canonical_promoted": 972,
-  "total_staged_for_review": 8151
+  "total_staged_for_review": 8154
 }

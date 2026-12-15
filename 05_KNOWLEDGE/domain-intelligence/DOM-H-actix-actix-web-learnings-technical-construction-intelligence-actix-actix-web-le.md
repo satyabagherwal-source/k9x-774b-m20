@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T20:32:34.117Z",
+  "timestamp": "2026-12-15T06:59:56.550Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-actix-actix-web-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [actix-actix-web-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T20:32:34.117Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T06:59:56.550Z`  
 > **Learning ID**: `LEARN-EVO-actix-actix-web-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source**: github ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
-> **Source Version**: `53ac7826`  
+> **Source Version**: `9ece96c6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T20:32:14.203Z  
+> **Timestamp**: 2026-12-15T06:59:41.869Z  
 > **Learning ID**: `learn-github-actix-actix-web`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T20:32:14.195Z  
+> **Harvest Timestamp**: 2026-12-15T06:59:41.702Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Actix Web is a powerful, pragmatic, and extremely fast web framework for Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 25038 stars
+- **Stars / Engagement**: 25039 stars
 
 ---
 
@@ -1571,14 +1571,17 @@ impl Files {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4547** (2026-12-13): **feat(http): add helpers for header parameter values and comma-delimited lists**
-  *Symptoms*: ## PR Type  Feature  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Add two helpers to `actix_http::header` for the value after `=` in a header parameter. Use them when the value can be a token or a quoted string, as in `filename=report.pdf` and `filename="my report.pdf"`. Extended parameters such as `filename*` already have `parse_extended_value` and `ExtendedValue`.  - `parse_parameter_value` borrows tokens, decodes quoted strings and returns `None` for malformed input. Pass a single UTF-8 value without surrounding whitespace. - `display_parameter_value` adds quotes when needed and escapes double quotes and backslashes without a temporary string. Callers must exclude ASCII control characters other than horizontal tabs.  Typed headers such as the one in actix/actix-web-lab#641 can now reuse the validation and escaping rules from #4537 and #4543.  `CacheDirective` now uses both helpers. Its parsing and formatting behavior is unchanged.  `display_comma_delimited(&parts)` lets callers include a header list in a format string. It delegates to `fmt_comma_delimited` and writes each item directly, so callers can use `write!(f, "Allow: {}", display_comma_delimited(&methods))` without building an intermediate string.  Rustdoc search aliases make the parameter, token
+- **Issue #4550** (2026-12-15): **fix(files): return 404 for invalid path misses**
+  *Symptoms*: ## PR Type  Bug Fix  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [ ] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  `Files` returned 500 for paths that were too long or used a file as a directory. It now treats these errors as path misses and returns 404 when no default handler is configured. Multi-root lookup continues after these misses, and configured fallback handlers still handle them.
   **Post-Mortem & Fix Analysis**:
-  > <!-- codesmith:proof --> ### <picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light.svg"><img alt="Matches" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light-3x.png" align="top" width="22" height="22"></picture> New header helpers format and parse parameter values and comma lists <img src="https://backend.blacksmith.sh/api/proof-report-pixel.gif?installation_model_id=430666&amp;pr_number=4547&amp;published_at=1797187495&amp;repository=actix%2Factix-web&amp;run_id=01a270b8-3862-7065-9164-2f41df0c0b90&amp;signature=ec9a53101d827401ea4b8f55a2733f766783b555a28868da491ce7b83104fc20" width="1" height="1" alt="">  <!-- Proof results for coding agents (blacksmith:proof-data) run 01a270b8-3862-7065-9164-2f41df0c0b90: finished, conclu
-  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/48984f1db09ae5cc2b94c9a116b03a563067b959">48984f1</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:t3/assess-header-utilities">t3/assess-header-uti...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/2cd50f988dcf5af3279335d03b1e7ebd83a59dbd">2cd50f9</a></th> <th scope="col">+/-</th> </tr> <tr> <td>88%</td> <td>88%</td> <td>0%</td> </tr> </table>  <details> <summary>View coverage of the 5 most impacted files.</summary>  <table> <tr> <th scope="col">File</th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/48984f1db09ae5cc2b94c9a116b03a563067b959">48984f1</a></th> <th scope="col"><span id="cc-branch
+  > <!-- codesmith:proof --> ### <picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light.svg"><img alt="Matches" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light-3x.png" align="top" width="22" height="22"></picture> Invalid path misses return 404 instead of 500 <img src="https://backend.blacksmith.sh/api/proof-report-pixel.gif?installation_model_id=430666&amp;pr_number=4550&amp;published_at=1797298723&amp;repository=actix%2Factix-web&amp;run_id=01a27756-e577-734f-a437-898116bec966&amp;signature=3b1e9a70049d86cb6a1246ae8fa9a272abb44cd150f92e394a3e93bbb9550be4" width="1" height="1" alt="">  <!-- Proof results for coding agents (blacksmith:proof-data) run 01a27756-e577-734f-a437-898116bec966: finished, conclusion success, tested co
+  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/018cefaa9a5c7f61ebbf998a9039bc3487f7d183">018cefa</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:files-path-misses">files-path-misses</span> <a id="cc-sha-link" href="/actix/actix-web/commit/d3034e57591b1878fd5862aceab4bd36a0125c45">d3034e5</a></th> <th scope="col">+/-</th> </tr> <tr> <td>88%</td> <td>88%</td> <td>0%</td> </tr> </table>  <details> <summary>View coverage of the 3 most impacted files.</summary>  <table> <tr> <th scope="col">File</th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/018cefaa9a5c7f61ebbf998a9039bc3487f7d183">018cefa</a></th> <th scope="col"><span id="cc-branch-badge" title="
 
-- **Issue #4545** (2026-12-13): **fix(web): prefer valid entity tags over wildcards across field lines**
-  *Symptoms*: ## PR Type  Bug Fix  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Alternative to #4425, stacked on #4539. Uses the byte-oriented entity-tag parser from #4536.  Two `If-Match: *` lines currently parse as `Any`, but joining them into `If-Match: *, *` produces `Items([])`. A wildcard on the first line also hides valid entity tags on later lines. Both problems affect `If-None-Match` too.  Parse all field lines and keep valid entity tags in order. If no tags parse and at least one member is an unquoted `*`, return `Any`. This preserves the wildcard when a sender repeats it, while giving specific tags precedence regardless of field-line boundaries.  | Combined field value | Result for either header | | --- | --- | | `*, *` | `Any` | | `*, foo` | `Any` because `foo` is unquoted | | `*, "a"` or `"a", *` | Only the tag `"a"` | | `"*"` | The literal tag `"*"` |  [RFC 9110 §5.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-5.2) defines the combined field value. [§13.1.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1) and [§13.1.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2) explicitly disallow repeated and mixed wildcards. This PR chooses a recovery policy under [§2.4](https://www.rfc-editor.org/rfc/rfc9110.html#section-2.4). Valid
+- **Issue #4549** (2026-12-15): **fix(files): reject weak ETags in If-Range tests**
+  *Symptoms*: ## PR Type  Bug Fix  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [ ] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Add a regression case for a weak `If-Range` ETag whose opaque value matches the file’s current strong ETag. Verify that the server returns the full file with `200 OK` and no `Content-Range` header.
+  **Post-Mortem & Fix Analysis**:
+  > <!-- codesmith:proof --> ### <picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light.svg"><img alt="Matches" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light-3x.png" align="top" width="22" height="22"></picture> Weak If-Range ETag matching the current strong ETag returns full 200 without Content-Range <img src="https://backend.blacksmith.sh/api/proof-report-pixel.gif?installation_model_id=430666&amp;pr_number=4549&amp;published_at=1797298597&amp;repository=actix%2Factix-web&amp;run_id=01a27756-f10c-72f3-b070-9c29fe41191a&amp;signature=4a4c36e63538119e756f199fc87ad00a2f5ec9c7d483f1ea57c73039877669f3" width="1" height="1" alt="">  <!-- Proof results for coding agents (blacksmith:proof-data) run 01a27756-f10c-72f3-b070-9c29fe41
+  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/018cefaa9a5c7f61ebbf998a9039bc3487f7d183">018cefa</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:files-weak-if-range">files-weak-if-range</span> <a id="cc-sha-link" href="/actix/actix-web/commit/7cd00f24872a392bec4e372274d399de8b649d4d">7cd00f2</a></th> <th scope="col">+/-</th> </tr> <tr> <td>88%</td> <td>88%</td> <td>0%</td> </tr> </table>  <details> <summary>View coverage of the 3 most impacted files.</summary>  <table> <tr> <th scope="col">File</th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/018cefaa9a5c7f61ebbf998a9039bc3487f7d183">018cefa</a></th> <th scope="col"><span id="cc-branch-badge" tit
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1595,590 +1598,374 @@ impl Files {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8a7a1abf` (2026-12-12)
-**Commit Message**: build(deps): bump taiki-e/install-action from 2.90.11 to 2.90.17 (#4512)
+### Incident Patch 1: `9ece96c6` (2026-12-15)
+**Commit Message**: fix(files): return 404 for invalid path misses (#4550)
 
-Bumps [taiki-e/install-action](https://github.com/taiki-e/install-action) from 2.90.11 to 2.90.17.
-- [Release notes](https://github.com/taiki-e/install-action/releases)
-- [Changelog](https://github.com/taiki-e/install-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/taiki-e/install-action/compare/v2.90.11...v2.90.17)
-
----
-updated-dependencies:
-- dependency-name: taiki-e/install-action
-  dependency-version: 2.90.14
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/actions.lock` (modified, +9/-9)
+**File**: `actix-files/CHANGES.md` (modified, +2/-0)
 ```diff
-@@ -9,24 +9,24 @@ workflows:
-         - 'actions/download-artifact@v8.0.2'
-         - 'actions/upload-artifact@v7.0.2'
-         - 'codspeedhq/action@v5.8.1'
--        - 'taiki-e/install-action@v2.90.11'
-+        - 'taiki-e/install-action@v2.90.17'
-         - 'useblacksmith/checkout@v1.8.3'
-     '.github/workflows/ci-post-merge.yml':
-         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
-         - 'ilammy/setup-nasm@v1.5.2'
-         - 'rui314/setup-mold@v1'
--        - 'taiki-e/install-action@v2.90.11'
-+        - 'taiki-e/install-action@v2.90.17'
-         - 'useblacksmith/checkout@v1.8.3'
-     '.github/workflows/ci.yml':
-         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
-         - 'ilammy/setup-nasm@v1.5.2'
-         - 'rui314/setup-mold@v1'
--        - 'taiki-e/install-action@v2.90.11'
-+        - 'taiki-e/install-action@v2.90.17'
-         - 'useblacksmith/checkout@v1.8.3'
-     '.github/workflows/coverage.yml':
-         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
-         - 'actions/upload-code-coverage@v1.4.4'
--        - 'taiki-e/install-action@v2.90.11'
-+        - 'taiki-e/install-action@v2.90.17'
-         - 'useblacksmith/checkout@v1.8.3'
-     '.github/workflows/labeler.yml':
-         - 'actions/labeler@v7.0.0'
-@@ -36,7 +36,7 @@ workflows:
-         - 'embarkstudios/cargo-deny-action@v2.1.5'
-         - 'giraffate/clippy-action@v1.0.1'
-         - 'taiki-e/cache-cargo-install-action@v3.0.8'
--        - 'taiki-e/install-action@v2.90.11'
-+        - 'taiki-e/install-action@v2.90.17'
-         - 'useblacksmith/checkout@v1.8.3'
-         - 'zizmorcore/zizmor-action@v0.9.2'
-     '.github/workflows/release.yml':
-@@ -47,7 +47,7 @@ workflows:
-         - 'release-plz/action@v0.5.149'
-     '.github/workflows/semver-checks.yml':
-         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
--        - 'taiki-e/install-action@v2.90.11'
-+        - 'taiki-e/install-action@v2.90.17'
-         - 'useblacksmith/checkout@v1.8.3'
- dependencies:
-     'actions-rust-lang/setup-rust-toolchain@v2.0.1':
-@@ -176,9 +176,9 @@ dependencies:
-         commit: 'sha1-43dc658ea8a4fa76c68a84c0acd17c34169b6e2a'
-         owner_id: 43724913
-         repo_id: 442947557
--    'taiki-e/install-action@v2.90.11':
--        ref: 'v2.90.11'
--        commit: 'sha1-073e1fd0bc889c9aee68dbaaa927cde1b5653a83'
-+    'taiki-e/install-action@v2.90.17':
-+        ref: 'v2.90.17'
-+        commit: 'sha1-9f78f439ff4ba5688fff80825994fe9316579347'
-         owner_id: 43724913
-         repo_id: 442947557
-     'useblacksmith/checkout@v1.8.3':
+@@ -2,6 +2,8 @@
+ 
+ ## Unreleased
+ 
++- Fix `Files` returning 500 instead of 404 for overly long paths and paths that use a file as a directory.
++
+ ## 0.7.8
+ 
+ - Always respond with 200 OK when serving zero-length files, ignoring `Range` headers.
 ```
 
-**File**: `.github/workflows/bench.yml` (modified, +2/-2)
+**File**: `actix-files/src/lib.rs` (modified, +51/-5)
 ```diff
-@@ -32,7 +32,7 @@ jobs:
-           cache: true
- 
-       - name: Install cargo-codspeed and cargo-ci-cache-clean
--        uses: taiki-e/install-action@v2.90.11
-+        uses: taiki-e/install-action@v2.90.17
-         with:
-           tool: cargo-codspeed,cargo-ci-cache-clean
- 
-@@ -77,7 +77,7 @@ jobs:
-           cache: false
- 
-       - name: Install cargo-codspeed
--        uses: taiki-e/install-action@v2.90.11
-+        uses: taiki-e/install-action@v2.90.17
-         with:
-           tool: cargo-codspeed
- 
-```
-
-**File**: `.github/workflows/ci-post-merge.yml` (modified, +2/-2)
-```diff
-@@ -57,7 +57,7 @@ jobs:
-           toolchain: ${{ matrix.version.version }}
- 
-       - name: Install just, cargo-hack, cargo-nextest, cargo-ci-cache-clean
--        uses: taiki-e/install-action@v2.90.11
-+        uses: taiki-e/install-action@v2.90.17
-         with:
-           tool: just,cargo-hack,cargo-nextest,cargo-ci-cache-clean
- 
-@@ -97,7 +97,7 @@ jobs:
-           cache-key: feature-powerset-${{ matrix.partition }}
- 
-       - name: Install just, cargo-hack
--        uses: taiki-e/install-action@v2.90.11
-+        uses: taiki-e/install-action@v2.90.17
-         with:
-           tool: just,cargo-hack
- 
-```
-
-**File**: `.github/workflows/ci.yml` (modified, +2/-2)
-```diff
-@@ -60,7 +60,7 @@ jobs:
-           toolchain: ${{ env.TOOLCHAIN }}
- 
-       - name: Install just, cargo-hack, cargo-nextest, cargo-ci-cache-clean
--        uses: taiki-e/install-action@v2.90.11
-+        uses: taiki-e/install-action@v2.90.17
-         with:
-           tool: just,cargo-hack,cargo-nextest,cargo-ci-cache-clean
- 
-@@ -135,7 +135,7 @@ jobs:
-           toolchain: nightly
- 
-       - name: Install just
--        uses: taiki-e/install-action@v2.90.11
-+        uses: taiki-e/install-action@v2.90.17
-         with:
-           tool: just
- 
-```
-
-**File**: `.github/workflows/coverage.yml` (modified, +1/-1)
-```diff
-@@ -32,7 +32,7 @@ jobs:
-           components: llvm-tools
- 
-       - name: Install just, cargo-llvm-cov, cargo-nextest
--        uses: taiki-e/install-action@v2.90.11
-+        uses: taiki-e/install-action@v2.90.17
-         with:
-           tool: just,cargo-llvm-cov,cargo-nextest
- 
-```
-
-**File**: `.github/workflows/lint.yml` (modified, +1/-1)
-```diff
-@@ -143,7 +143,7 @@ jobs:
-           toolchain: ${{ vars.RUST_VERSION_EXTERNAL_TYPES }}
- 
-       - name: Install just
--        uses: taiki-e/install-action@v2.90.11
-+        uses: taiki-e/install-action@v2.90.17
-         with:
-           tool: just
- 
-```
-
-**File**: `.github/workflows/semver-checks.yml` (modified, +1/-1)
-```diff
-@@ -31,7 +31,7 @@ jobs:
-           toolchain: stable
- 
-       - name: Install cargo-semver-checks
--        uses: taiki-e/install-action@v2.90.11
-+        uses: taiki-e/install-action@v2.90.17
-         with:
-           tool: cargo-semver-checks
- 
-```
-
----
-
-### Incident Patch 2: `709fb418` (2026-12-13)
-**Commit Message**: fix(web): prefer valid entity tags over wildcards across field lines (#4545)
-
-Parse all If-Match and If-None-Match members before deciding whether the field is a wildcard. Recover repeated wildcards as Any when no entity tags parse.
-
-**File**: `actix-web/CHANGES.md` (modified, +1/-0)
-```diff
-@@ -5,6 +5,7 @@
- - Preserve opaque entity-tag bytes and literal backslashes in `ETag`, `IfMatch`, `IfNoneMatch`, and `IfRange` when parsing, comparing, and serializing header values.
- - Validate `CacheDirective` names and unquoted arguments as HTTP tokens. Quote and escape extension arguments when necessary.
- - Preserve UTF-8 in quoted `Accept` and `CacheControl` parameters and retain valid list members when other members contain invalid UTF-8.
-+- Parse repeated wildcards consistently in `IfMatch` and `IfNoneMatch`. Valid entity tags take precedence over wildcards across all field lines.
- 
- ## 4.23.0
- 
-```
-
-**File**: `actix-web/src/http/header/entity.rs` (modified, +95/-3)
-```diff
-@@ -165,8 +165,12 @@ impl EntityTag {
-         Ok(Self { weak, tag, raw })
+@@ -1243,6 +1243,28 @@ mod tests {
+         assert_eq!(resp.status(), StatusCode::NOT_FOUND);
      }
  
--    pub(super) fn parse_list<'a>(headers: impl Iterator<Item = &'a HeaderValue>) -> Vec<Self> {
-+    /// Returns `None` only when a wildcard occurs without any valid entity tags.
-+    pub(super) fn parse_list<'a>(
-+        headers: impl Iterator<Item = &'a HeaderValue>,
-+    ) -> Option<Vec<Self>> {
-         let mut tags = Vec::new();
-+        let mut wildcard = false;
- 
-         for header in headers {
-             // Backslashes are literal in opaque tags (RFC 9110 §8.8.3).
-@@ -179,10 +183,22 @@ impl EntityTag {
-                 byte == b',' && !quoted
-             });
- 
--            tags.extend(items.filter_map(|item| Self::from_bytes(item.trim_ascii()).ok()));
-+            for item in items {
-+                let item = item.trim_ascii();
++    #[tokio::test(flavor = "local")]
++    async fn test_static_files_path_miss_file_as_parent() {
++        assert_static_files_path_miss("/Cargo.toml/child").await;
++    }
 +
-+                if item == b"*" {
-+                    wildcard = true;
-+                } else if let Ok(tag) = Self::from_bytes(item) {
-+                    tags.push(tag);
-+                }
-+            }
-         }
++    #[tokio::test(flavor = "local")]
++    async fn test_static_files_path_miss_name_too_long() {
++        assert_static_files_path_miss(&format!("/{}", "a".repeat(4096))).await;
++    }
++
++    async fn assert_static_files_path_miss(uri: &str) {
++        let service = Files::new("/", ".").new_service(()).await.unwrap();
++        let req = TestRequest::with_uri(uri).to_srv_request();
++        let resp = test::call_service(&service, req).await;
++        assert_eq!(resp.status(), StatusCode::NOT_FOUND);
++
++        let app = test::init_service(App::new().default_service(Files::new("/", "."))).await;
++        let req = TestRequest::with_uri(uri).to_request();
++        let resp = test::call_service(&app, req).await;
++        assert_eq!(resp.status(), StatusCode::NOT_FOUND);
++    }
++
+     #[tokio::test(flavor = "local")]
+     async fn test_static_files_accepts_borrowed_os_string_directory() {
+         let dir = OsString::from(".");
+@@ -1331,6 +1353,26 @@ mod tests {
+         assert_eq!(test::read_body(resp).await, Bytes::from_static(b"fallback"));
+     }
  
--        tags
-+        if wildcard && tags.is_empty() {
-+            None
-+        } else {
-+            Some(tags)
++    #[cfg(unix)]
++    #[tokio::test(flavor = "local")]
++    async fn test_static_files_multiple_directories_long_symlink_target_falls_back() {
++        let first_dir = tempfile::tempdir().unwrap();
++        let second_dir = tempfile::tempdir().unwrap();
++
++        std::os::unix::fs::symlink("a".repeat(512), first_dir.path().join("asset")).unwrap();
++        fs::write(second_dir.path().join("asset"), "second").unwrap();
++
++        let service = Files::new("/", [first_dir.path(), second_dir.path()])
++            .new_service(())
++            .await
++            .unwrap();
++
++        let req = TestRequest::with_uri("/asset").to_srv_request();
++        let resp = test::call_service(&service, req).await;
++        assert_eq!(resp.status(), StatusCode::OK);
++        assert_eq!(test::read_body(resp).await, "second");
++    }
++
+     #[tokio::test(flavor = "local")]
+     async fn test_static_files_multiple_directories_default_handler() {
+         let first_dir = tempfile::tempdir().unwrap();
+@@ -1489,12 +1531,16 @@ mod tests {
+             .new_service(())
+             .await
+             .unwrap();
+-        let req = TestRequest::with_uri("/missing").to_srv_request();
+-        let resp = test::call_service(&st, req).await;
+ 
+-        assert_eq!(resp.status(), StatusCode::OK);
+-        let bytes = test::read_body(resp).await;
+-        assert_eq!(bytes, web::Bytes::from_static(b"default content"));
++        let long_path = format!("/{}", "a".repeat(4096));
++        for uri in ["/missing", "/Cargo.toml/child", &long_path] {
++            let req = TestRequest::with_uri(uri).to_srv_request();
++            let resp = test::call_service(&st, req).await;
++
++            assert_eq!(resp.status(), StatusCode::OK);
++            let bytes = test::read_body(resp).await;
++            assert_eq!(bytes, web::Bytes::from_static(b"default content"));
 +        }
      }
  
-     pub(super) fn list_value(tags: &[Self]) -> Result<HeaderValue, InvalidHeaderValue> {
-@@ -234,7 +250,83 @@ impl TryIntoHeaderValue for EntityTag {
- 
- #[cfg(test)]
- mod tests {
-+    use actix_http::test::TestRequest;
-+
-     use super::EntityTag;
-+    use crate::http::header::{Header, IfMatch, IfNoneMatch, IF_MATCH, IF_NONE_MATCH};
-+
-+    fn parse_conditions(lines: &[&str]) -> (IfMatch, IfNoneMatch) {
-+        let mut req = TestRequest::default();
-+
-+        for &line in lines {
-+            req.append_header((IF_MATCH, line));
-+            req.append_header((IF_NONE_MATCH, line));
-+        }
-+
-+        let req = req.finish();
-+
-+        (
-+            IfMatch::parse(&req).unwrap(),
-+            IfNoneMatch::parse(&req).unwrap(),
-+        )
-+    }
-+
-+    #[test]
-+    fn wildcard_matches_any_without_valid_tags() {
-+        for lines in [
-+            &["*", "*"][..],
-+            &["*, *"],
-+            &[" *\t,\t* "],
-+            &["*, foo"],
-+            &["foo", "*"],
-+        ] {
-+            assert_eq!(
-+                parse_conditions(lines),
-+                (IfMatch::Any, IfNoneMatch::Any),
-+                "{lines:?}"
-+            );
-+        }
-+    }
-+
-+    #[test]
-+    fn valid_entity_tags_take_precedence_over_wildcards() {
-+        for lines in [
-+            &["*", "\"a\""][..],
-+            &["\"a\"", "*"],
-+            &["*, \"a\""],
-+            &["\"a\", *"],
-+            &["*, foo", "\"a\", *"],
-+        ] {
-+            let tags = vec![EntityTag::new_strong("a".to_owned())];
-+
-+            assert_eq!(
-+                parse_conditions(lines),
-+                (IfMatch::Items(tags.clone()), IfNoneMatch::Items(tags)),
-+                "{lines:?}"
-+            );
-+        }
-+    }
-+
-+    #[test]
-+    fn quoted_asterisks_are_entity_tags() {
-+        let tags = vec![
-+            EntityTag::new_strong("*".to_owned()),
-+            EntityTag::new_weak("a,*,b".to_owned()),
-+        ];
-+
-+        assert_eq!(
-+            parse_conditions(&[r#"*, "*""#, r#"W/"a,*,b", *"#]),
-+            (IfMatch::Items(tags.clone()), IfNoneMatch::Items(tags))
-+        );
-+    }
-+
-+    #[test]
-+    fn invalid_members_without_a_wildcard_keep_the_empty_list() {
-+        assert_eq!(
-+            parse_conditions(&["*foo, foo"]),
-+            (IfMatch::Items(vec![]), IfNoneMatch::Items(vec![]))
-+        );
-+    }
- 
-     #[test]
-     fn test_etag_parse_success() {
+     #[tokio::test(flavor = "local")]
 ```
 
-**File**: `actix-web/src/http/header/macros.rs` (modified, +8/-13)
+**File**: `actix-files/src/service.rs` (modified, +12/-16)
 ```diff
-@@ -232,10 +232,13 @@ macro_rules! common_header {
-         $(#[$attrs])*
-         #[derive(Clone, Debug, PartialEq, Eq)]
-         pub enum $id {
--            /// Any value is a match
-+            /// Matches any current representation.
-+            ///
-+            /// A wildcard must stand alone. For malformed lists, the parser uses `Any` only
-+            /// if it finds an unquoted `*` and no valid entity tags across all field lines.
-             Any,
+@@ -211,6 +211,13 @@ impl FilesService {
+     }
+ }
  
--            /// Only the listed items are a match
-+            /// Matches only the listed entity tags. A quoted `"*"` is a literal entity tag.
-             Items(Vec<$item>),
-         }
- 
-@@ -247,17 +250,9 @@ macro_rules! common_header {
- 
-             #[inline]
-             fn parse<M: $crate::HttpMessage>(msg: &M) -> Result<Self, $crate::error::ParseError> {
--                let is_any = msg
--                    .headers()
--                    .get(Self::name())
--                    .is_some_and(|hdr| hdr.as_bytes().trim_ascii() == b"*");
--
--                if is_any {
--                    Ok($id::Any)
--                } else {
--                    let headers = msg.headers().get_all(Self::name());
--                    Ok($id::Items(<$item>::parse_list(headers)))
--                }
-+                let headers = msg.headers().get_all(Self::name());
++fn is_path_miss(err: &io::Error) -> bool {
++    matches!(
++        err.kind(),
++        io::ErrorKind::NotFound | io::ErrorKind::NotADirectory | io::ErrorKind::InvalidFilename
++    )
++}
 +
-+                Ok(<$item>::parse_list(headers).map_or(Self::Any, Self::Items))
+ impl Service<ServiceRequest> for FilesService {
+     type Response = ServiceResponse<BoxBody>;
+     type Error = Error;
+@@ -278,10 +285,7 @@ impl Service<ServiceRequest> for FilesService {
+                 }
+ 
+                 if let Err(err) = resolved {
+-                    if matches!(
+-                        err.kind(),
+-                        io::ErrorKind::NotFound | io::ErrorKind::NotADirectory
+-                    ) {
++                    if is_path_miss(&err) {
+                         last_miss = Some(err);
+                         continue;
+                     }
+@@ -322,12 +326,7 @@ impl Service<ServiceRequest> for FilesService {
+                             // fallback to the uncompressed version
+                             match this.open_named_file(directory, &named_path) {
+                                 Ok(named_file) => return Ok(this.serve_named_file(req, named_file)),
+-                                Err(err)
+-                                    if matches!(
+-                                        err.kind(),
+-                                        io::ErrorKind::NotFound | io::ErrorKind::NotADirectory
+-                                    ) =>
+-                                {
++                                Err(err) if is_path_miss(&err) => {
+                                     if this.show_index && first_index_listing.is_none() {
+                                         first_index_listing =
+                                             Some((directory.to_path_buf(), path.clone()));
+@@ -352,12 +351,7 @@ impl Service<ServiceRequest> for FilesService {
+                 } else {
+                     match NamedFile::open(&path) {
+                         Ok(named_file) => return Ok(this.serve_named_file(req, named_file)),
+-                        Err(err)
+-                            if matches!(
+-                                err.kind(),
+-                                io::ErrorKind::NotFound | io::ErrorKind::NotADirectory
+-                            ) =>
+-                        {
++                        Err(err) if is_path_miss(&err) => {
+                             last_miss = Some(err);
+                         }
+                         Err(err) => return this.handle_err(err, req).await,
+@@ -376,7 +370,9 @@ impl Service<ServiceRequest> for FilesService {
+                 ));
              }
-         }
  
++            // Only NotFound maps to a 404 when there is no default handler.
+             let err = last_miss
++                .filter(|err| err.kind() == io::ErrorKind::NotFound)
+                 .unwrap_or_else(|| io::Error::new(io::ErrorKind::NotFound, "No such file"));
+             this.handle_err(err, req).await
+         })
 ```
 
 ---
 
-### Incident Patch 3: `a7a5940a` (2026-12-13)
-**Commit Message**: fix(http): parse list header members independently (#4539)
+### Incident Patch 2: `6e5a0363` (2026-12-15)
+**Commit Message**: fix(files): reject weak ETags in If-Range tests (#4549)
 
-**File**: `actix-http/CHANGES.md` (modified, +1/-0)
+**File**: `actix-files/src/lib.rs` (modified, +11/-4)
 ```diff
-@@ -4,6 +4,7 @@
+@@ -820,18 +820,25 @@ mod tests {
+         let resp = file.respond_to(&req);
+         assert_eq!(resp.status(), StatusCode::PARTIAL_CONTENT);
  
- - Add `header::is_token()` to validate HTTP tokens directly from bytes.
- - Allow UTF-8 in quoted parameters of `QualityItem` values.
-+- Fix `header::from_comma_delimited()` rejecting a whole field when one element contains non-ASCII bytes. Skip individual elements with invalid UTF-8 and trim only spaces and tabs.
+-        // a validator that no longer matches must yield the whole current representation
+-        for stale in ["\"stale\"", "W/\"stale\"", "not a validator"] {
++        // A weak ETag cannot satisfy If-Range even when its opaque value matches.
++        let weak_etag = format!("W/{etag}");
++
++        for validator in [
++            weak_etag.as_str(),
++            "\"stale\"",
++            "W/\"stale\"",
++            "not a validator",
++        ] {
+             let file = NamedFile::open("Cargo.toml").unwrap();
+             let content = fs::read("Cargo.toml").unwrap();
  
- ## 3.22.6
+             let req = TestRequest::default()
+                 .insert_header((header::RANGE, "bytes=0-9"))
+-                .insert_header((header::IF_RANGE, stale))
++                .insert_header((header::IF_RANGE, validator))
+                 .to_http_request();
  
+             let resp = file.respond_to(&req);
+-            assert_eq!(resp.status(), StatusCode::OK, "If-Range: {stale}");
++            assert_eq!(resp.status(), StatusCode::OK, "If-Range: {validator}");
+             assert!(!resp.headers().contains_key(header::CONTENT_RANGE));
+ 
+             let body = body::to_bytes(resp.into_body()).await.unwrap();
 ```
 
-**File**: `actix-http/src/header/utils.rs` (modified, +43/-34)
-```diff
-@@ -31,6 +31,10 @@ pub fn is_token(value: &[u8]) -> bool {
- /// A comma inside a quoted string does not delimit list elements. See [RFC 9110 §5.6.1] and
- /// [RFC 9110 §5.6.4].
- ///
-+/// Field values can contain obs-text ([RFC 9110 §5.5]). Each element is parsed separately.
-+/// Empty elements, invalid UTF-8, and elements rejected by `T` are skipped.
-+///
-+/// [RFC 9110 §5.5]: https://www.rfc-editor.org/info/rfc9110/#section-5.5
- /// [RFC 9110 §5.6.1]: https://www.rfc-editor.org/info/rfc9110/#section-5.6.1
- /// [RFC 9110 §5.6.4]: https://www.rfc-editor.org/info/rfc9110/#section-5.6.4
- #[inline]
-@@ -43,16 +47,13 @@ where
-     let mut result = Vec::with_capacity(size_guess);
- 
-     for h in all {
--        let s = h.to_str().map_err(|_| ParseError::Header)?;
--
-         result.extend(
--            split_list_elements(s)
--                .filter_map(|x| match x.trim() {
--                    "" => None,
--                    y => Some(y),
--                })
--                .filter_map(|x| x.trim().parse().ok()),
--        )
-+            split_list_elements(h.as_bytes())
-+                .filter_map(|item| std::str::from_utf8(item).ok())
-+                .map(|item| item.trim_matches([' ', '\t']))
-+                .filter(|item| !item.is_empty())
-+                .filter_map(|item| item.parse().ok()),
-+        );
-     }
- 
-     Ok(result)
-@@ -62,33 +63,24 @@ where
- ///
- /// A backslash inside a quoted string escapes the next character (a quoted-pair), so an
- /// escaped double quote does not end the quoted string.
--fn split_list_elements(value: &str) -> impl Iterator<Item = &str> {
--    let mut rest = Some(value);
--
--    std::iter::from_fn(move || {
--        let value = rest?;
--        let mut in_quoted_string = false;
--        let mut escaped = false;
--
--        for (idx, byte) in value.bytes().enumerate() {
--            if escaped {
--                escaped = false;
--                continue;
--            }
--
--            match byte {
--                b'\\' if in_quoted_string => escaped = true,
--                b'"' => in_quoted_string = !in_quoted_string,
--                b',' if !in_quoted_string => {
--                    rest = Some(&value[idx + 1..]);
--                    return Some(&value[..idx]);
--                }
--                _ => {}
--            }
-+fn split_list_elements(value: &[u8]) -> impl Iterator<Item = &[u8]> {
-+    let mut quoted = false;
-+    let mut escaped = false;
-+
-+    value.split(move |&byte| {
-+        if escaped {
-+            escaped = false;
-+            return false;
-+        }
-+
-+        match byte {
-+            b'\\' if quoted => escaped = true,
-+            b'"' => quoted = !quoted,
-+            b',' if !quoted => return true,
-+            _ => {}
-         }
- 
--        rest = None;
--        Some(value)
-+        false
-     })
- }
- 
-@@ -193,4 +185,21 @@ mod tests {
-         let res: Vec<String> = from_comma_delimited(headers.iter()).unwrap();
-         assert_eq!(res, [r#"a="x\", y""#, "b"]);
-     }
-+
-+    #[test]
-+    fn comma_delimited_parsing_accepts_obs_text() {
-+        let headers = [
-+            HeaderValue::from_bytes("\"é\", 1".as_bytes()).unwrap(),
-+            HeaderValue::from_bytes(b"\"\xE9,3\", 2").unwrap(),
-+        ];
-+        let res: Vec<String> = from_comma_delimited(headers.iter()).unwrap();
-+        assert_eq!(res, ["\"é\"", "1", "2"]);
-+    }
-+
-+    #[test]
-+    fn comma_delimited_parsing_keeps_commas_with_obs_text() {
-+        let headers = [HeaderValue::from_bytes("\"a,é\", \"b\"".as_bytes()).unwrap()];
-+        let res: Vec<String> = from_comma_delimited(headers.iter()).unwrap();
-+        assert_eq!(res, ["\"a,é\"", "\"b\""]);
-+    }
- }
-```
+---
+
+### Incident Patch 3: `018cefaa` (2026-12-15)
+**Commit Message**: fix(web): reject signed byte positions in Range and Content-Range (#4503)
+
+RFC 9110 defines first-byte-pos, last-byte-pos, suffix-length and
+complete-length as 1*DIGIT, but u64::from_str also accepts a leading '+',
+so `bytes=+5-7` and `bytes 0-+499/+500` parsed successfully.
+
+Parse those fields with a helper that requires ASCII digits, matching the
+check actix-files already performs and the Content-Length guard in the
+HTTP/1 decoder.
+
+Co-authored-by: Rob Ede <[REDACTED_EMAIL]>
 
 **File**: `actix-web/CHANGES.md` (modified, +1/-0)
 ```diff
-@@ -4,6 +4,7 @@
+@@ -2,6 +2,7 @@
  
- - Preserve opaque entity-tag bytes and literal backslashes in `ETag`, `IfMatch`, `IfNoneMatch`, and `IfRange` when parsing, comparing, and serializing header values.
- - Validate `CacheDirective` names and unquoted arguments as HTTP tokens. Quote and escape extension arguments when necessary.
-+- Preserve UTF-8 in quoted `Accept` and `CacheControl` parameters and retain valid list members when other members contain invalid UTF-8.
+ ## Unreleased
  
- ## 4.23.0
++- The `Range` and `ContentRange` typed headers now reject byte positions and complete lengths with a leading `+`.
+ - Add `Logger::log_level_fn` and `Logger::error_log_level_fn` methods to select access-log and response-error log levels from the response status code.
  
+ ## 4.23.1
 ```
 
-**File**: `actix-web/src/http/header/accept.rs` (modified, +12/-0)
+**File**: `actix-web/src/http/header/content_range.rs` (modified, +23/-4)
 ```diff
-@@ -79,6 +79,18 @@ common_header! {
-     (Accept, header::ACCEPT) => (QualityItem<Mime>)*
+@@ -3,7 +3,10 @@ use std::{
+     str::FromStr,
+ };
  
-     test_parse_and_format {
-+        #[test]
-+        fn accepts_obs_text_in_quoted_parameters() {
-+            let raw = r#"text/plain;foo="café"; q=0.5"#;
-+            let req = test::TestRequest::default()
-+                .insert_header((header::ACCEPT, raw.as_bytes()))
-+                .finish();
+-use super::{HeaderValue, InvalidHeaderValue, TryIntoHeaderValue, Writer, CONTENT_RANGE};
++use super::{
++    range::parse_byte_pos, HeaderValue, InvalidHeaderValue, TryIntoHeaderValue, Writer,
++    CONTENT_RANGE,
++};
+ use crate::error::ParseError;
+ 
+ crate::http::header::common_header! {
+@@ -67,6 +70,22 @@ crate::http::header::common_header! {
+         crate::http::header::common_header_test!(test_bytes_many_dashes,
+             [b"bytes 1-2-3/500"],
+             None::<ContentRange>);
 +
-+            let parsed = Accept::parse(&req).unwrap();
-+            assert_eq!(parsed.preference().get_param("foo").unwrap(), "café");
-+            assert_eq!(parsed.try_into_value().unwrap().as_bytes(), raw.as_bytes());
++        crate::http::header::common_header_test!(test_signed_first_byte_pos,
++            [b"bytes +0-499/500"],
++            None::<ContentRange>);
++
++        crate::http::header::common_header_test!(test_signed_last_byte_pos,
++            [b"bytes 0-+499/500"],
++            None::<ContentRange>);
++
++        crate::http::header::common_header_test!(test_signed_complete_length,
++            [b"bytes 0-499/+500"],
++            None::<ContentRange>);
++
++        crate::http::header::common_header_test!(test_signed_unsatisfied_length,
++            [b"bytes */+500"],
++            None::<ContentRange>);
+     }
+ }
+ 
+@@ -123,16 +142,16 @@ impl FromStr for ContentRangeSpec {
+                 let instance_length = if instance_length == "*" {
+                     None
+                 } else {
+-                    Some(instance_length.parse().map_err(|_| ParseError::Header)?)
++                    Some(parse_byte_pos(instance_length)?)
+                 };
+ 
+                 let range = if range == "*" {
+                     None
+                 } else {
+                     let (first_byte, last_byte) =
+                         range.split_once('-').ok_or(ParseError::Header)?;
+-                    let first_byte = first_byte.parse().map_err(|_| ParseError::Header)?;
+-                    let last_byte = last_byte.parse().map_err(|_| ParseError::Header)?;
++                    let first_byte = parse_byte_pos(first_byte)?;
++                    let last_byte = parse_byte_pos(last_byte)?;
+                     if last_byte < first_byte {
+                         return Err(ParseError::Header);
+                     }
+```
+
+**File**: `actix-web/src/http/header/range.rs` (modified, +34/-9)
+```diff
+@@ -8,6 +8,19 @@ use actix_http::{error::ParseError, header, HttpMessage};
+ 
+ use super::{Header, HeaderName, HeaderValue, InvalidHeaderValue, TryIntoHeaderValue, Writer};
+ 
++/// Parses a byte position or a suffix length, which [RFC 9110 §14.1.1] defines as `1*DIGIT`.
++///
++/// `u64::from_str` additionally accepts a leading `+`, which the grammar does not allow.
++///
++/// [RFC 9110 §14.1.1]: https://www.rfc-editor.org/info/rfc9110/#section-14.1.1
++pub(super) fn parse_byte_pos(val: &str) -> Result<u64, ParseError> {
++    if val.is_empty() || !val.bytes().all(|byte| byte.is_ascii_digit()) {
++        return Err(ParseError::Header);
++    }
++
++    val.parse().map_err(|_| ParseError::Header)
++}
++
+ /// `Range` header, defined
+ /// in [RFC 7233 §3.1](https://www.rfc-editor.org/info/rfc7233/#section-3.1)
+ ///
+@@ -248,17 +261,11 @@ impl FromStr for ByteRangeSpec {
+         let (start, end) = s.split_once('-').ok_or(ParseError::Header)?;
+ 
+         match (start, end) {
+-            ("", end) => end
+-                .parse()
+-                .or(Err(ParseError::Header))
+-                .map(ByteRangeSpec::Last),
++            ("", end) => parse_byte_pos(end).map(ByteRangeSpec::Last),
+ 
+-            (start, "") => start
+-                .parse()
+-                .or(Err(ParseError::Header))
+-                .map(ByteRangeSpec::From),
++            (start, "") => parse_byte_pos(start).map(ByteRangeSpec::From),
+ 
+-            (start, end) => match (start.parse(), end.parse()) {
++            (start, end) => match (parse_byte_pos(start), parse_byte_pos(end)) {
+                 (Ok(start), Ok(end)) if start <= end => Ok(ByteRangeSpec::FromTo(start, end)),
+                 _ => Err(ParseError::Header),
+             },
+@@ -380,6 +387,24 @@ mod tests {
+         assert_eq!(r.ok(), None);
+     }
+ 
++    #[test]
++    fn test_parse_rejects_signed_byte_positions() {
++        for raw in [
++            "bytes=+1-2",
++            "bytes=1-+2",
++            "bytes=+1-+2",
++            "bytes=+1-",
++            "bytes=-+2",
++        ] {
++            let r: Result<Range, ParseError> = Header::parse(&req(raw));
++            assert!(r.is_err(), "Range {raw:?} should be rejected, got {r:?}");
 +        }
 +
-         // Tests from the RFC
-          crate::http::header::common_header_test!(
-             test1,
-```
-
-**File**: `actix-web/src/http/header/allow.rs` (modified, +9/-0)
-```diff
-@@ -48,6 +48,15 @@ crate::http::header::common_header! {
-     (Allow, header::ALLOW) => (Method)*
- 
-     test_parse_and_format {
-+        #[test]
-+        fn trims_only_http_whitespace() {
-+            let req = test::TestRequest::default()
-+                .insert_header((header::ALLOW, "GET\u{a0}, \tPOST\t".as_bytes()))
-+                .finish();
++        // as with any other invalid spec, a malformed element is dropped from a list
++        let r: Range = Header::parse(&req("bytes=1-2,+3-4")).unwrap();
++        assert_eq!(r, Range::Bytes(vec![ByteRangeSpec::FromTo(1, 2)]));
++    }
 +
-+            assert_eq!(Allow::parse(&req).unwrap(), Allow(vec![Method::POST]));
-+        }
-+
-         // from the RFC
- 
-         crate::http::header::common_header_test!(
-```
-
-**File**: `actix-web/src/http/header/cache_control.rs` (modified, +9/-0)
-```diff
-@@ -47,6 +47,15 @@ common_header! {
-     (CacheControl, header::CACHE_CONTROL) => (CacheDirective)+
- 
-     test_parse_and_format {
-+        common_header_test!(
-+            quoted_utf8_argument,
-+            [r#"example="café", no-store"#.as_bytes()],
-+            Some(CacheControl(vec![
-+                CacheDirective::Extension("example".into(), Some("café".into())),
-+                CacheDirective::NoStore,
-+            ]))
-+        );
-+
-         #[test]
-         fn extension_arguments_preserve_quoted_text() {
-             for raw in [r#"example="café""#, r#"foo="a, \"b\"\\""#, r#"empty="""#] {
+     #[test]
+     fn test_fmt() {
+         let range = Range::Bytes(vec![
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4550** (2026-12-15): fix(files): return 404 for invalid path misses (@robjtede)
+- **PR #4549** (2026-12-15): fix(files): reject weak ETags in If-Range tests (@robjtede)
+- **PR #4548** (closed): feat(http): add named Charset variants and parse Shift_JIS (@Twiink)
 - **PR #4547** (2026-12-13): feat(http): add helpers for header parameter values and comma-delimited lists (@robjtede)
 - **PR #4545** (2026-12-13): fix(web): prefer valid entity tags over wildcards across field lines (@robjtede)
 - **PR #4544** (2026-12-13): docs(http): flag list parser error handling for v5 (@robjtede)
-- **PR #4543** (2026-12-13): perf(web): format cache directive arguments without a temporary string (@robjtede)
-- **PR #4541** (2026-12-13): feat(http): add header::is_token for HTTP token validation (@robjtede)
-- **PR #4539** (2026-12-13): fix(http): parse list header members independently (@robjtede)
 
 ---
 
@@ -2198,47 +1985,32 @@ Parse all If-Match and If-None-Match members before deciding whether the field i
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump taiki-e/install-action from 2.90.11 to 2.90.17
+## X. files): return 404 for invalid path misses
 
 **RULE**:
-When implementing operations in `.github/workflows/actions.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `actix-files/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8a7a1abf`: build(deps): bump taiki-e/install-action from 2.90.11 to 2.90.17. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9ece96c6`: files): return 404 for invalid path misses. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/actions.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `actix-files/CHANGES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        - 'taiki-e/install-action@v2.90.17'
-        - 'taiki-e/install-action@v2.90.17'
-        - 'taiki-e/install-action@v2.90.17'
-        - 'taiki-e/install-action@v2.90.17'
-        - 'taiki-e/install-action@v2.90.17'
-        - 'taiki-e/install-action@v2.90.17'
-    'taiki-e/install-action@v2.90.17':
-        ref: 'v2.90.17'
-        commit: 'sha1-9f78f439ff4ba5688fff80825994fe9316579347'
+- Fix `Files` returning 500 instead of 404 for overly long paths and paths that use a file as a directory.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        - 'taiki-e/install-action@v2.90.11'
-        - 'taiki-e/install-action@v2.90.11'
-        - 'taiki-e/install-action@v2.90.11'
-        - 'taiki-e/install-action@v2.90.11'
-        - 'taiki-e/install-action@v2.90.11'
-        - 'taiki-e/install-action@v2.90.11'
-    'taiki-e/install-action@v2.90.11':
-        ref: 'v2.90.11'
-        commit: 'sha1-073e1fd0bc889c9aee68dbaaa927cde1b5653a83'
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8a7a1abf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9ece96c6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

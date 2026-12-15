@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source**: github ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
-> **Source Version**: `50c8e1be`  
+> **Source Version**: `58b1c791`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T05:02:29.602Z  
+> **Timestamp**: 2026-12-15T06:59:49.016Z  
 > **Learning ID**: `learn-github-envoyproxy-envoy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T05:02:29.598Z  
+> **Harvest Timestamp**: 2026-12-15T06:59:49.011Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29375 stars
+- **Stars / Engagement**: 29377 stars
 
 ---
 
@@ -1046,817 +1046,375 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `50c8e1be` (2026-12-14)
-**Commit Message**: stats: test and fix a race for histogram destruction (#49937)
-
-Commit Message: fix histogram use-after-free in
-ThreadLocalStoreImpl::shutdownThreading()
-Additional Description: When iterating on #49906 , Copilot found this
-pre-existing race. This PR breaks it out as a separate fix.
-
-Fixes a use-after-free in `ThreadLocalStoreImpl::shutdownThreading()`
-when `ParentHistogramImpl` instances are released during shutdown.
-
-Previously, `shutdownThreading()` set `shutting_down_ = true` without
-holding `hist_mutex_` and then cleared
-`central_cache_entries_to_cleanup_` before locking `hist_mutex_` to mark
-and clear `histogram_set_`:
-
-1. `shutting_down_ = true` is written before `hist_mutex_` is acquired.
-2. Either `central_cache_entries_to_cleanup_.clear()` (on the main
-thread) or a concurrent thread dropping the last reference to a
-`ParentHistogramImpl` enters
-`ThreadLocalStoreImpl::decHistogramRefCount()`, observes `shutting_down_
-== true`, skips `histogram_set_.erase()`, and frees the
-`ParentHistogramImpl`.
-3. `shutdownThreading()` then acquires `hist_mutex_` and iterates
-`histogram_set_`, calling `histogram->setShuttingDown(true)` on the
-freed pointer.
-
-This change moves the `hist_mutex
-
-**File**: `source/common/stats/thread_local_store.cc` (modified, +19/-10)
-```diff
-@@ -28,6 +28,7 @@ namespace Stats {
- const char ThreadLocalStoreImpl::DeleteScopeSync[] = "delete-scope";
- const char ThreadLocalStoreImpl::IterateScopeSync[] = "iterate-scope";
- const char ThreadLocalStoreImpl::MainDispatcherCleanupSync[] = "main-dispatcher-cleanup";
-+const char ThreadLocalStoreImpl::ShutdownThreadingSync[] = "shutdown-threading";
- 
- ThreadLocalStoreImpl::ThreadLocalStoreImpl(Allocator& alloc)
-     : alloc_(alloc), tag_producer_(std::make_unique<TagProducerImpl>()),
-@@ -284,9 +285,25 @@ void ThreadLocalStoreImpl::initializeThreading(Event::Dispatcher& main_thread_di
- }
- 
- void ThreadLocalStoreImpl::shutdownThreading() {
--  // This will block both future cache fills as well as cache flushes.
--  shutting_down_ = true;
-   ASSERT(!tls_.has_value() || tls_->isShutdown());
-+  sync_.syncPoint(ShutdownThreadingSync);
-+
-+  // Set shutting_down_ and mark/clear histogram_set_ together under hist_mutex_
-+  // so neither central_cache_entries_to_cleanup_.clear() below nor a concurrent
-+  // thread releasing the final ParentHistogramImpl reference can observe
-+  // shutting_down_ == true, skip erasing from histogram_set_, and free the
-+  // histogram before the loop below marks it as shutting down.
-+  {
-+    Thread::LockGuard lock(hist_mutex_);
-+    // This will block both future cache fills as well as cache flushes.
-+    shutting_down_ = true;
-+    for (ParentHistogramImpl* histogram : histogram_set_) {
-+      histogram->setShuttingDown(true);
-+    }
-+    histogram_set_.clear();
-+    sinked_histograms_.clear();
-+    histograms_to_cleanup_.clear();
-+  }
- 
-   // We can't call runOnAllThreads here as global threading has already been shutdown. It is okay
-   // to simply clear the scopes and central cache entries here as they will be cleaned up during
-@@ -296,14 +313,6 @@ void ThreadLocalStoreImpl::shutdownThreading() {
-     scopes_to_cleanup_.clear();
-     central_cache_entries_to_cleanup_.clear();
-   }
--
--  Thread::LockGuard lock(hist_mutex_);
--  for (ParentHistogramImpl* histogram : histogram_set_) {
--    histogram->setShuttingDown(true);
--  }
--  histogram_set_.clear();
--  sinked_histograms_.clear();
--  histograms_to_cleanup_.clear();
- }
- 
- void ThreadLocalStoreImpl::mergeHistograms(PostMergeCb merge_complete_cb) {
-```
-
-**File**: `source/common/stats/thread_local_store.h` (modified, +1/-0)
-```diff
-@@ -166,6 +166,7 @@ class ThreadLocalStoreImpl : Logger::Loggable<Logger::Id::stats>, public StoreRo
-   static const char DeleteScopeSync[];
-   static const char IterateScopeSync[];
-   static const char MainDispatcherCleanupSync[];
-+  static const char ShutdownThreadingSync[];
- 
-   explicit ThreadLocalStoreImpl(Allocator& alloc);
-   ~ThreadLocalStoreImpl() override;
-```
-
-**File**: `test/common/stats/BUILD` (modified, +1/-0)
-```diff
-@@ -413,6 +413,7 @@ envoy_cc_test(
-         "//test/mocks/stats:stats_mocks",
-         "//test/test_common:logging_lib",
-         "//test/test_common:test_time_lib",
-+        "//test/test_common:thread_factory_for_test_lib",
-         "//test/test_common:utility_lib",
-         "@envoy_api//envoy/config/metrics/v3:pkg_cc_proto",
-     ],
-```
-
-**File**: `test/common/stats/thread_local_store_test.cc` (modified, +65/-0)
-```diff
-@@ -29,6 +29,7 @@
- #include "test/mocks/stats/mocks.h"
- #include "test/mocks/thread_local/mocks.h"
- #include "test/test_common/logging.h"
-+#include "test/test_common/thread_factory_for_test.h"
- #include "test/test_common/utility.h"
- 
- #include "absl/strings/str_split.h"
-@@ -3823,5 +3824,69 @@ TEST_F(ThreadLocalStoreExplicitTagsTest, TagStatCreationMatrixOnTaggedScope) {
-   ASSERT_EQ(2, c4.tags().size());
- }
- 
-+// Regression test for shutdownThreading() setting shutting_down_ before
-+// marking/clearing histogram_set_: if central_cache_entries_to_cleanup_.clear()
-+// drops the last reference to a ParentHistogramImpl, decHistogramRefCount()
-+// observes shutting_down_ == true, skips erasing from histogram_set_, and frees
-+// the histogram before the subsequent histogram_set_ loop calls setShuttingDown().
-+TEST_F(StatsThreadLocalStoreTest, ShutdownThreadingPendingScopeHistogramRelease) {
-+  std::vector<Event::PostCb> posted_callbacks;
-+  ON_CALL(main_thread_dispatcher_, post(_)).WillByDefault([&](Event::PostCb cb) {
-+    posted_callbacks.push_back(std::move(cb));
-+  });
-+
-+  // Create a histogram in a temporary scope before initializeThreading() so its
-+  // sole reference is held by the scope's CentralCacheEntry (not in TLS cache).
-+  ScopeSharedPtr temp_scope = store_->createScope("pending_shutdown.");
-+  temp_scope->histogramFromString("h", Histogram::Unit::Unspecified);
-+  ASSERT_EQ(1, store_->histograms().size());
-+
-+  store_->initializeThreading(main_thread_dispatcher_, tls_);
-+
-+  // Dropping temp_scope queues its CentralCacheEntry in
-+  // central_cache_entries_to_cleanup_ and posts clearScopesFromCaches(), which
-+  // has not run yet when shutdownThreading() executes.
-+  temp_scope.reset();
-+  ASSERT_EQ(1, posted_callbacks.size());
-+
-+  tls_.shutdownGlobalThreading();
-+  store_->shutdownThreading();
-+  tls_.shutdownThread();
-+}
-+
-+// Regression test verifying that a worker releasing the final reference to a
-+// ParentHistogramImpl while shutdownThreading() is paused just before acquiring
-+// hist_mutex_ cannot observe shutting_down_ == true and free the histogram
-+// without removing it from histogram_set_.
-+TEST_F(StatsThreadLocalStoreTest, ShutdownThreadingConcurrentHistogramRelease) {
-+  ON_CALL(main_thread_dispatcher_, post(_)).WillByDefault([](Event::PostCb) {});
-+
-+  ParentHistogramSharedPtr sole_histogram;
-+  {
-+    ScopeSharedPtr temp_scope = store_->createScope("concurrent_shutdown.");
-+    temp_scope->histogramFromString("h", Histogram::Unit::Unspecified);
-+    ASSERT_EQ(1, store_->histograms().size());
-+    sole_histogram = store_->histograms()[0];
-+  }
-+  ASSERT_EQ(1, sole_histogram.use_count());
-+
-+  store_->initializeThreading(main_thread_dispatcher_, tls_);
-+  tls_.shutdownGlobalThreading();
-+
-+  store_->sync().enable();
-+  store_->sync().waitOn(ThreadLocalStoreImpl::ShutdownThreadingSync);
-+
-+  Thread::ThreadFactory& thread_factory = Thread::threadFactoryForTest();
-+  Thread::ThreadPtr worker = thread_factory.createThread([&]() {
-+    store_->sync().barrierOn(ThreadLocalStoreImpl::ShutdownThreadingSync);
-+    sole_histogram.reset();
-+    store_->sync().signal(ThreadLocalStoreImpl::ShutdownThreadingSync);
-+  });
-+
-+  store_->shutdownThreading();
-+  worker->join();
-+  tls_.shutdownThread();
-+}
-+
- } // namespace Stats
- } // namespace Envoy
-```
-
----
-
-### Incident Patch 2: `aedd5713` (2026-12-13)
-**Commit Message**: golang: fix use-after-free when Go calls back while the stream is destroyed (#50040)
-
-Commit Message: golang: fix use-after-free when Go calls back while the
-stream is destroyed
-
-Additional Description:
-
-When Go calls back into Envoy from a goroutine, e.g. `Continue()`, the
-filter checked which thread it was on and posted to the worker thread
-through `ProcessorState::isThreadSafe()` and
-`ProcessorState::getDispatcher()`. Both are
-`getFilterCallbacks()->dispatcher()`, which dereferences the filter
-callbacks owned by the stream. The cgo wrapper keeps the `Filter` alive
-for the call, but not the stream. If the worker thread ran `onDestroy()`
-and freed the stream between the `hasDestroyed()` check and the post,
-e.g. on a downstream reset, the Go thread read freed memory. `mutex_`
-was not held across the two.
-
-This affected `continueStatus`, `sendLocalReply`, `addData`,
-`injectData`, `setHeader`, `removeHeader`, `setTrailer`, `removeTrailer`
-and `setUpstreamOverrideHost`.
-
-The change:
-
-- `Filter::isThreadSafe()` compares thread ids, so it dereferences
-nothing. `offThreadMutex()` uses it too.
-- Posts that were not already under `mutex_` go through
-`Filter::postToWorker()`, which holds `m
-
-**File**: `changelogs/current/bug_fixes/golang__off-thread-dispatcher-use-after-free.rst` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+Fixed a use-after-free in the Go HTTP filter when a goroutine called back into Envoy, for example
-+to continue the filter chain, while the stream was being destroyed on the worker thread. The filter
-+looked up the dispatcher through the stream's filter callbacks, which could already be freed, and
-+nothing stopped the stream from being destroyed between the filter's destroy check and its post to
-+the worker thread.
-```
-
-**File**: `contrib/golang/filters/http/source/golang_filter.cc` (modified, +38/-38)
-```diff
-@@ -392,7 +392,7 @@ bool Filter::doTrailer(ProcessorState& state, Http::HeaderMap& trailers) {
- /*** APIs for go call C ***/
- 
- void Filter::continueStatusInternal(ProcessorState& state, GolangStatus status) {
--  ASSERT(state.isThreadSafe());
-+  ASSERT(isThreadSafe());
-   auto saved_state = state.filterState();
- 
-   auto done = state.handleGolangStatus(status);
-@@ -470,7 +470,7 @@ void Filter::sendLocalReplyInternal(
-     ProcessorState& state, Http::Code response_code, absl::string_view body_text,
-     std::function<void(Http::ResponseHeaderMap& headers)> modify_headers,
-     Grpc::Status::GrpcStatus grpc_status, absl::string_view details) {
--  ASSERT(state.isThreadSafe());
-+  ASSERT(isThreadSafe());
-   ENVOY_LOG(debug, "sendLocalReply Internal, state: {}, response code: {}", state.stateStr(),
-             int(response_code));
- 
-@@ -501,9 +501,9 @@ Filter::sendLocalReply(ProcessorState& state, Http::Code response_code, std::str
-   // would re-enter the C++ state machine before handle*GolangStatus consumes the
-   // returned status, tripping its ASSERT (see #44704).
-   auto weak_ptr = weak_from_this();
--  state.getDispatcher().post([this, &state, weak_ptr, response_code, body_text, modify_headers,
--                              grpc_status, details] {
--    if (!weak_ptr.expired() && !hasDestroyed()) {
-+  postToWorker([this, &state, weak_ptr, response_code, body_text, modify_headers, grpc_status,
-+                details] {
-+    if (auto self = weak_ptr.lock(); self != nullptr && !hasDestroyed()) {
-       sendLocalReplyInternal(state, response_code, body_text, modify_headers, grpc_status, details);
-     } else {
-       ENVOY_LOG(debug, "golang filter has gone or destroyed in sendLocalReply");
-@@ -540,8 +540,8 @@ CAPIStatus Filter::continueStatus(ProcessorState& state, GolangStatus status) {
-   // would re-enter the C++ state machine before handle*GolangStatus consumes the
-   // returned status, tripping its ASSERT (see #44704).
-   auto weak_ptr = weak_from_this();
--  state.getDispatcher().post([this, &state, weak_ptr, status] {
--    if (!weak_ptr.expired() && !hasDestroyed()) {
-+  postToWorker([this, &state, weak_ptr, status] {
-+    if (auto self = weak_ptr.lock(); self != nullptr && !hasDestroyed()) {
-       continueStatusInternal(state, status);
-     } else {
-       ENVOY_LOG(debug, "golang filter has gone or destroyed in continueStatus event");
-@@ -573,7 +573,7 @@ CAPIStatus Filter::addData(ProcessorState& state, absl::string_view data, bool i
-   // Off the worker thread, we cannot touch the filter-chain buffer directly, so post a copy of
-   // the data to the dispatcher; the lambda re-checks hasDestroyed() under acquire ordering since
-   // onDestroy may have run between post and dispatch.
--  if (state.isThreadSafe()) {
-+  if (isThreadSafe()) {
-     Buffer::OwnedImpl buffer;
-     buffer.add(data);
-     state.addData(buffer, is_streaming);
-@@ -582,8 +582,8 @@ CAPIStatus Filter::addData(ProcessorState& state, absl::string_view data, bool i
- 
-   auto weak_ptr = weak_from_this();
-   auto data_str = std::string(data);
--  state.getDispatcher().post([this, weak_ptr, &state, data_str, is_streaming] {
--    if (!weak_ptr.expired() && !hasDestroyed()) {
-+  postToWorker([this, weak_ptr, &state, data_str, is_streaming] {
-+    if (auto self = weak_ptr.lock(); self != nullptr && !hasDestroyed()) {
-       Buffer::OwnedImpl buffer;
-       buffer.add(data_str);
-       state.addData(buffer, is_streaming);
-@@ -615,15 +615,15 @@ CAPIStatus Filter::injectData(ProcessorState& state, absl::string_view data) {
-     return CAPIStatus::CAPIInvalidPhase;
-   }
- 
--  if (state.isThreadSafe()) {
-+  if (isThreadSafe()) {
-     ENVOY_LOG(error, "injectData is not supported when calling inside the callback context");
-     return CAPIStatus::CAPIInvalidScene;
-   }
- 
-   auto data_to_write = std::make_shared<Buffer::OwnedImpl>(data);
-   auto weak_ptr = weak_from_this();
--  state.getDispatcher().post([this, &state, weak_ptr, data_to_write] {
--    if (!weak_ptr.expired() && !hasDestroyed()) {
-+  postToWorker([this, &state, weak_ptr, data_to_write] {
-+    if (auto self = weak_ptr.lock(); self != nullptr && !hasDestroyed()) {
-       ENVOY_LOG(debug, "golang filter inject data to filter chain, length: {}",
-                 data_to_write->length());
-       state.injectDataToFilterChain(*data_to_write, false);
-@@ -737,7 +737,7 @@ CAPIStatus Filter::setHeader(ProcessorState& state, absl::string_view key, absl:
-     return CAPIStatus::CAPIInvalidPhase;
-   }
- 
--  if (state.isThreadSafe()) {
-+  if (isThreadSafe()) {
-     // it's safe to write header in the safe thread.
-     switch (act) {
-     case HeaderAdd:
-@@ -760,8 +760,8 @@ CAPIStatus Filter::setHeader(ProcessorState& state, absl::string_view key, absl:
-     // dispatch a callback to write header in the envoy safe thread, to make the write operation
-     // safety. otherwise, there might be race between reading in the envoy worker thread and writing
-     // in the Go thread.
--    state.getDispatche
-```
-
-**File**: `contrib/golang/filters/http/source/golang_filter.h` (modified, +28/-8)
-```diff
-@@ -2,6 +2,7 @@
- 
- #include <atomic>
- #include <optional>
-+#include <thread>
- 
- #include "envoy/access_log/access_log.h"
- #include "envoy/http/filter.h"
-@@ -279,6 +280,7 @@ class Filter : public Http::StreamFilter,
-     decoding_state_.setDecoderFilterCallbacks(callbacks);
-     // We initializes dispatcher as soon as it is available.
-     dispatcher_ = &callbacks.dispatcher();
-+    worker_thread_id_ = std::this_thread::get_id();
-   }
- 
-   // Http::StreamEncoderFilter
-@@ -356,7 +358,19 @@ class Filter : public Http::StreamFilter,
-   bool hasDestroyed() { return has_destroyed_.load(std::memory_order_acquire); };
-   const StreamInfo::StreamInfo& streamInfo() const { return decoding_state_.streamInfo(); }
-   StreamInfo::StreamInfo& streamInfo() { return decoding_state_.streamInfo(); }
--  bool isThreadSafe() { return decoding_state_.isThreadSafe(); };
-+  // Whether the caller is on the worker thread of this stream. This is called from Go threads, so
-+  // it must not dereference anything that the worker thread may be destroying at the same time:
-+  // neither the filter callbacks, which are owned by the stream, nor the dispatcher.
-+  bool isThreadSafe() const { return std::this_thread::get_id() == worker_thread_id_; };
-+  // Posts to the worker thread, usually from a Go thread. mutex_ is held across the destroy check
-+  // and the post, so that onDestroy() on the worker thread waits for it: the worker thread, and so
-+  // its dispatcher, cannot go away in between. Nothing is posted once the filter is destroyed.
-+  void postToWorker(Event::PostCb cb) ABSL_LOCKS_EXCLUDED(mutex_) {
-+    Thread::LockGuard lock(mutex_);
-+    if (!hasDestroyed()) {
-+      dispatcher_->post(std::move(cb));
-+    }
-+  }
-   // Lock for CAPI methods guarded by mutex_, null on the worker thread. See mutex_ below.
-   Thread::BasicLockable* offThreadMutex() { return isThreadSafe() ? nullptr : &mutex_; }
-   Event::Dispatcher& getDispatcher() { return *dispatcher_; }
-@@ -410,9 +424,10 @@ class Filter : public Http::StreamFilter,
-   DecodingProcessorState& decoding_state_;
-   EncodingProcessorState& encoding_state_;
- 
--  Event::Dispatcher* dispatcher_;
-+  Event::Dispatcher* dispatcher_{nullptr};
-+  std::thread::id worker_thread_id_;
- 
--  // mutex_ has two distinct roles:
-+  // mutex_ has three distinct roles:
-   //
-   // 1. Serialises off-thread Go callers that write to req_->strValue (getStringValue,
-   //    getDynamicMetadata, getStringFilterState, getStringProperty, getSecret) so that
-@@ -433,14 +448,19 @@ class Filter : public Http::StreamFilter,
-   //    and committed to the deref, so the lock acquisition in onDestroy is what actually
-   //    serialises the two sides.
-   //
--  // Only off-thread callers take mutex_ (see offThreadMutex()). On the worker thread, onDestroy()
--  // cannot run concurrently with a CAPI call, and the Go side already serialises every
--  // req_->strValue writer under httpRequest.mutex.
-+  // 3. Fences the destroy check and the post to the worker thread in postToWorker(). A Go
-+  //    thread that has seen the filter as not destroyed must be able to post before the
-+  //    worker thread, and its dispatcher, can go away. onDestroy() waits on mutex_ for it.
-+  //
-+  // For roles 1 and 2 only off-thread callers take mutex_ (see offThreadMutex()). On the worker
-+  // thread, onDestroy() cannot run concurrently with a CAPI call, and the Go side already
-+  // serialises every req_->strValue writer under httpRequest.mutex. postToWorker() always takes
-+  // it, as it does not know which thread it is on; it must not be called with mutex_ held.
-   //
-   // The bare destroy-flag check (`if (hasDestroyed()) return CAPIFilterIsDestroy;`) does
-   // NOT require this mutex; see has_destroyed_ below. CAPI methods whose only Envoy-side
--  // work is either Filter-owned (e.g. doDataList buffers) or runs on the worker thread
--  // (via dispatcher.post or under isThreadSafe()) do not need to take mutex_ at all.
-+  // work is either Filter-owned (e.g. doDataList buffers) or runs inline on the worker thread
-+  // (under isThreadSafe()) do not need to take mutex_ at all.
-   Thread::MutexBasicLockable mutex_{};
-   // Set exactly once by onDestroy() while holding mutex_ (acq_rel exchange), read lock-free
-   // by hasDestroyed() (acquire load) from any thread. Concurrent cgo callers from Go bail
-```
-
-**File**: `contrib/golang/filters/http/source/processor_state.h` (modified, +2/-1)
-```diff
-@@ -101,8 +101,9 @@ class ProcessorState : public processState,
-   }
-   bool isProcessingHeader() { return filterState() == FilterState::ProcessingHeader; }
- 
-+  // Only safe on the worker thread: this dereferences the filter callbacks, which are owned by the
-+  // stream. Code that may run on a Go thread must use Filter::isThreadSafe() instead.
-   bool isThreadSafe() { return getFilterCallbacks()->dispatcher().isThreadSafe(); };
--  Event::Dispatcher& getDispatcher() { return getFilterCallbacks()->dispatcher(); }
- 
-   /* data buffer */
-   // add data to state buffer
-```
-
-**File**: `contrib/golang/filters/http/test/golang_filter_test.cc` (modified, +69/-0)
-```diff
-@@ -1,5 +1,6 @@
- #include <cstdint>
- #include <memory>
-+#include <thread>
- 
- #include "envoy/config/core/v3/base.pb.h"
- 
-@@ -336,6 +337,74 @@ TEST_F(GolangHttpFilterTest, ContinueStatusFromInsideHeaderCgoCallbackPostsToDis
-   delete filter->testReq();
- }
- 
-+// A Go thread that continues the filter must not go through the stream's filter callbacks to
-+// find the dispatcher: they are owned by the stream, which the worker thread may be destroying.
-+TEST_F(GolangHttpFilterTest, ContinueStatusFromGoThreadDoesNotUseFilterCallbacks) {
-+  auto dso_lib = std::make_shared<NiceMock<Dso::MockHttpFilterDsoImpl>>();
-+  ON_CALL(*dso_lib, envoyGoFilterNewHttpPluginConfig(_)).WillByDefault(Return(1));
-+
-+  const auto yaml = R"EOF(
-+    library_id: test
-+    library_path: test
-+    plugin_name: test
-+    )EOF";
-+  envoy::extensions::filters::http::golang::v3alpha::Config proto_config;
-+  TestUtility::loadFromYaml(yaml, proto_config);
-+  NiceMock<Server::Configuration::MockFactoryContext> mock_context;
-+  auto config = std::make_shared<FilterConfig>(proto_config, dso_lib, "", mock_context);
-+  ASSERT_TRUE(config->newGoPluginConfig().ok());
-+
-+  NiceMock<Http::MockStreamDecoderFilterCallbacks> mock_callbacks;
-+  NiceMock<Http::MockStreamEncoderFilterCallbacks> mock_enc_callbacks;
-+  NiceMock<Envoy::Network::MockConnection> mock_connection;
-+  auto addr = (*Network::Address::PipeInstance::create("/test/test.sock")).release();
-+  Network::Address::InstanceConstSharedPtr addr_ptr(addr);
-+  ON_CALL(mock_callbacks, connection())
-+      .WillByDefault(Return(OptRef<const Network::Connection>{mock_connection}));
-+  mock_connection.stream_info_.downstream_connection_info_provider_->setRemoteAddress(addr_ptr);
-+  mock_connection.stream_info_.downstream_connection_info_provider_->setLocalAddress(addr_ptr);
-+
-+  auto filter = std::make_shared<TestFilter>(config, dso_lib, 0);
-+  filter->setDecoderFilterCallbacks(mock_callbacks);
-+  filter->setEncoderFilterCallbacks(mock_enc_callbacks);
-+
-+  // Go keeps processing the headers, as it would in a goroutine.
-+  EXPECT_CALL(*dso_lib, envoyGoFilterOnHttpHeader(_, _, _, _))
-+      .WillOnce(Return(static_cast<uint64_t>(GolangStatus::Running)));
-+  Http::TestRequestHeaderMapImpl request_headers{{":path", "/"}};
-+  EXPECT_EQ(Http::FilterHeadersStatus::StopIteration,
-+            filter->decodeHeaders(request_headers, false));
-+
-+  // Capture the post rather than running it inline.
-+  Event::PostCb captured_post;
-+  EXPECT_CALL(mock_callbacks.dispatcher_, post(_)).WillOnce([&captured_post](Event::PostCb cb) {
-+    captured_post = std::move(cb);
-+  });
-+  EXPECT_CALL(mock_callbacks, dispatcher()).Times(0);
-+  EXPECT_CALL(mock_enc_callbacks, dispatcher()).Times(0);
-+
-+  CAPIStatus status = CAPIStatus::CAPIInternalFailure;
-+  std::thread go_thread([&filter, &status] {
-+    status = filter->continueStatus(filter->testDecodingState(), GolangStatus::Continue);
-+  });
-+  go_thread.join();
-+
-+  EXPECT_EQ(CAPIStatus::CAPIOK, status);
-+  EXPECT_TRUE(captured_post != nullptr);
-+  testing::Mock::VerifyAndClearExpectations(&mock_callbacks);
-+  testing::Mock::VerifyAndClearExpectations(&mock_enc_callbacks);
-+
-+  // Once the filter is destroyed, nothing more is posted.
-+  filter->onDestroy();
-+  std::thread late_go_thread([&filter, &status] {
-+    status = filter->continueStatus(filter->testDecodingState(), GolangStatus::Continue);
-+  });
-+  late_go_thread.join();
-+  EXPECT_EQ(CAPIStatus::CAPIFilterIsDestroy, status);
-+
-+  delete filter->testReq();
-+}
-+
- } // namespace
- } // namespace Golang
- } // namespace HttpFilters
-```
-
----
-
-### Incident Patch 3: `92364e19` (2026-12-13)
-**Commit Message**: dynamic_modules: reset the stream after a panic in a Rust HTTP filter event hook (#50092)
+### Incident Patch 1: `617875db` (2026-12-15)
+**Commit Message**: dynamic_modules: keep the last pressure when a rust synchronous resource monitor panics (#50105)
 
 ## Description
 
-This PR makes the Rust SDK's `CatchUnwind` wrapper of an HTTP filter
-reset the stream after a panic in a callout stream complete or reset
-hook, or in a downstream watermark hook. Today the wrapper only marks
-the filter failed there and leaves the stream to a later hook that
-returns a status, so a stream that runs no such hook, such as one whose
-filter waits for a callout stream after the whole request arrived, stays
-open until a timeout. A configuration that disables its later hooks
-through #49904 hits the same gap, so this PR should merge before that
-one.
+A Rust synchronous feedback resource monitor that panics reports a
+pressure of 0, which Envoy reads as no pressure, so load shed points
+stop shedding on that trigger. A failed refresh of a polled monitor
+keeps the last pressure instead.
 
-The wrapper schedules the reset rather than resetting from inside the
-hook, since a watermark hook runs inside the codec's write of the
-stream, and a callout stream complete or reset hook runs before the
-module's send or reset of the callout returns, which a watermark hook
-can make. A hook that returns a status and runs such a nested hook that
-panics now ends the stream itself, and the wrapper drops a scheduled
-reset once it ends the stream another way. This change was split out of
-#49904 at review. This PR was written with
+This PR makes the Rust SDK report, on a panic, the pressure that the
+monitor last returned on the main thread, which Envoy asks at every
+overload manager refresh. Only the main thread records it, so workers
+checking load shed points never write shared state. Synchronous feedback
+has not shipped in a release yet, so the release note joins its existing
+entry. A monitor that panics before it has returned anything still
+reports 0, and the SDK doc says so.
 
-**File**: `changelogs/current/minor_behavior_changes/dynamic_modules__rust-sdk-catch-unwind-event-hook-panic-resets.rst` (added, +11/-0)
+This PR was written with AI assistance.
+
+---
+
+**Commit Message:** dynamic_modules: keep the last pressure when a rust
+synchronous resource monitor panics
+**Risk Level:** Low
+**Testing:** Added Tests
+**Docs Changes:** N/A
+**Release Notes:** Added
+
+---------
+
+Signed-off-by: Rohit Agrawal <[REDACTED_EMAIL]>
+
+**File**: `changelogs/current/new_features/dynamic_modules__add-resource-monitor-support.rst` (modified, +3/-1)
 ```diff
-@@ -0,0 +1,11 @@
-+Changed the Rust SDK's ``CatchUnwind`` wrapper of a dynamic modules HTTP filter to reset the stream
-+after a panic in the filter's HTTP callout stream complete or reset hook, or in a downstream
-+watermark hook. It used to only mark the filter failed there and rely on a later hook that returns
-+a status, such as the request body or response headers hook, to fail the stream, and a stream that
-+runs no such hook, such as one whose filter waits for a callout stream after the whole request
-+arrived, stayed open until a timeout. The reset runs from the next scheduled event of the filter,
-+so it does not run from inside the hook that panicked. A hook that returns a status and runs a
-+nested hook that panics and resets the stream or schedules a reset now sends the 500 response or
-+resets the stream itself, rather than returning the filter's own status. The reset needs the
-+wrapper's own scheduled event, so the wrapper must be the filter that Envoy calls rather than a
-+part of another filter.
+@@ -15,4 +15,6 @@ load shed points with a trigger on the resource ask it for the pressure each tim
+ whether to shed load, and tell it about the load they accept. The Rust SDK exposes this through the
+ ``synchronous_feedback_resource_monitor:`` arm of ``declare_all_init_functions!``,
+ ``SynchronousFeedbackResourceMonitor::resource_usage`` and
+-``SynchronousFeedbackResourceMonitor::on_load_accepted``.
++``SynchronousFeedbackResourceMonitor::on_load_accepted``. When ``resource_usage`` panics, the Rust
++SDK reports the pressure that the most recent call on the main thread returned, or 0 before one
++returns.
 ```
 
-**File**: `docs/root/intro/arch_overview/advanced/dynamic_modules.rst` (modified, +9/-0)
+**File**: `source/extensions/dynamic_modules/sdk/rust/src/lib_test.rs` (modified, +59/-10)
 ```diff
-@@ -181,6 +181,15 @@ stream complete and callout callbacks, so a module that releases a resource in o
- rely on it after a panic. A panic in a notification callback, such as a watermark or the local
- reply callback, is only logged, and the filter keeps running.
- 
-+With the wrapper, a panic in an HTTP filter's callout stream complete or reset callback, or in a
-+downstream watermark callback, resets the stream, unlike the guard alone, which only logs a panic
-+in a watermark callback. The wrapper schedules the reset rather than resetting from inside the
-+callback, since a watermark callback runs inside the codec's write of the stream, and a callout
-+stream complete or reset callback runs before the module's send or reset of the callout returns,
-+which a watermark callback can make. The next scheduled event of the filter carries it out, so the
-+wrapper must be the filter that Envoy calls. A status-returning callback that runs a nested
-+callback that resets the stream or schedules a reset ends the stream itself.
-+
- Getting started
- --------------------------
- 
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/rust/src/catch_unwind.rs` (modified, +116/-38)
-```diff
-@@ -8,7 +8,22 @@
- ///
- /// Subsequent callbacks on a poisoned wrapper are not forwarded to the filter:
- /// - Status-returning callbacks fail closed (apply the same fail-closed action as a panic).
--/// - Late async, event, and cleanup callbacks are silently skipped.
-+/// - Late async, event, and cleanup callbacks are silently skipped, except that the next scheduled
-+///   event carries out a stream reset that a panic scheduled.
-+///
-+/// An HTTP filter that panics in an asynchronous or event hook ends the stream, so the stream fails
-+/// closed even when no later hook that returns a status runs to fail it, such as when the filter
-+/// waits for a callout stream after the whole request arrived. A panic in `on_http_callout_done`,
-+/// `on_scheduled` or a callout stream headers, data or trailers hook resets the stream from that
-+/// hook. A panic in a callout stream complete or reset hook, or in a downstream watermark hook,
-+/// schedules the reset instead, which the next scheduled event of the poisoned wrapper carries out,
-+/// since a watermark hook runs inside the codec's write of the stream, and a callout stream
-+/// complete or reset hook runs before the module's send or reset of the callout returns, which a
-+/// watermark hook can make. A hook that returns a status and runs a nested hook that resets the
-+/// stream or schedules a reset ends the stream itself, as a panic in its own call does, and
-+/// whenever the wrapper ends the stream itself, it drops a reset that is still scheduled. Envoy
-+/// drops the reset once the stream has completed. The reset needs the wrapper's own
-+/// `on_scheduled`, so the wrapper must be the filter that Envoy calls rather than a part of one.
- ///
- /// The filter is borrowed in place for each callback rather than moved out, so synchronous
- /// re-entrancy (Envoy calling back into the same wrapper while a callback is still on the stack,
-@@ -36,6 +51,11 @@ pub struct CatchUnwind<F> {
-   filter: F,
-   // Cell so the `&self` HTTP hooks can still mark the wrapper poisoned.
-   poisoned: std::cell::Cell<bool>,
-+  // Set when a panic scheduled a stream reset that the next `on_scheduled` carries out.
-+  reset_scheduled: std::cell::Cell<bool>,
-+  // Set once the wrapper reset the stream itself, from the hook that panicked or from a scheduled
-+  // event.
-+  stream_reset: std::cell::Cell<bool>,
+@@ -17466,24 +17466,73 @@ fn test_resource_monitor_refresh_factory_is_optional() {
+ fn new_synchronous_feedback_config_ptr(
+   monitor: Box<dyn resource_monitor::SynchronousFeedbackResourceMonitor>,
+ ) -> *const std::ffi::c_void {
+-  wrap_into_c_void_ptr!(resource_monitor::ModuleResourceMonitor::SynchronousFeedback(monitor))
++  wrap_into_c_void_ptr!(resource_monitor::ModuleResourceMonitor::new_synchronous_feedback(monitor))
  }
  
- enum CatchError {
-@@ -48,6 +68,8 @@ impl<F> CatchUnwind<F> {
-     Self {
-       filter,
-       poisoned: std::cell::Cell::new(false),
-+      reset_scheduled: std::cell::Cell::new(false),
-+      stream_reset: std::cell::Cell::new(false),
+ #[test]
+-fn test_resource_monitor_get_resource_usage_recovers_from_panic() {
+-  struct PanicMonitor;
+-  impl resource_monitor::SynchronousFeedbackResourceMonitor for PanicMonitor {
++fn test_resource_monitor_get_resource_usage_keeps_last_pressure_on_panic() {
++  // Each call takes the next outcome, where `None` panics.
++  struct ScriptedMonitor(std::sync::Mutex<std::collections::VecDeque<Option<f64>>>);
++  impl resource_monitor::SynchronousFeedbackResourceMonitor for ScriptedMonitor {
+     fn resource_usage(&self) -> f64 {
+-      panic!("intentional panic in resource_usage");
++      let outcome = self.0.lock().unwrap().pop_front().unwrap();
++      outcome.expect("intentional panic in resource_usage")
      }
    }
  
-@@ -77,23 +99,38 @@ impl<F> CatchUnwind<F> {
-     }
-   }
- 
--  /// `&self` counterpart to [`catch`](Self::catch), used by the HTTP filter hooks.
-+  /// `&self` counterpart to [`catch`](Self::catch), used by the request and response headers, body
-+  /// and trailers hooks, each of which applies its fail-closed action on `Err`.
-+  ///
-+  /// A call that returns normally after a nested hook of the same wrapper reset the stream or
-+  /// scheduled a reset fails closed too, so the status hook ends the stream itself rather than
-+  /// returning the filter's own status for a stream that is ending. Since every `Err` ends the
-+  /// stream, it also drops a reset that is still scheduled, which would otherwise reset the stream
-+  /// a second time.
-   fn catch_ref<R>(&self, name: &str, f: impl FnOnce(&F) -> R) -> Result<R, ()> {
--    if self.poisoned.get() {
--      return Err(());
--    }
--    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| f(&self.filter))) {
--      Ok(val) => Ok(val),
--      Err(panic) => {
--        crate::envoy_log_error!(
--          "{}: caught panic: {}",
--          name,
--          crate::panic_payload_to_string(panic)
--        );
--        self.poisoned.set(true);
--        Err(())
--      },
-+    let result = if self.poisoned.get() {
-+      Err(())
-+    } else {
-+      match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| f(&self.filter))) {
-+        // The wrapper resets or schedules a reset only once it is poisoned, which it was not on
-+        // entry, so either one here comes from a nested hook of this call.
-+        Ok(_) if self.reset_scheduled.get() || self.stream_reset.get() => Err(()),
-+        Ok(val) => Ok(val),
-+        Err(panic) => {
-+          crate::envoy_log_error!(
-+            "{}: caught panic: {}",
-+            name,
-+            crate::panic_payload_to_string(panic)
-+          );
-+          self.poisoned.set(true);
-+          Err(())
-+        },
-+      }
-+    };
-+    if result.is_err() {
-+      self.reset_scheduled.set(false);
-     }
-+    result
-   }
- 
-   /// `&self` counterpart to [`catch_or_skip`](Self::catch_or_skip), used by the HTTP filter hooks.
-@@ -151,7 +188,7 @@ use crate::buffer::EnvoyBuffer;
- // ---------------------------------------------------------------------------
- // HttpFilter
- // ---------------------------------------------------------------------------
--use crate::h
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/rust/src/lib_test.rs` (modified, +391/-0)
-```diff
-@@ -7560,6 +7560,397 @@ fn test_catch_unwind_http_scheduled_after_poison_is_skipped() {
-   );
- }
- 
-+// A panic in a callout stream end hook or a downstream watermark hook schedules a stream reset,
-+// since those hooks can run inside the stream's own teardown or write, so the stream fails closed
-+// even when no later hook runs to fail it. The scheduled event resets the stream once.
-+#[test]
-+fn test_catch_unwind_http_event_hook_panic_schedules_the_reset() {
-+  struct PanicFilter;
-+  impl<EHF: EnvoyHttpFilter> HttpFilter<EHF> for PanicFilter {
-+    fn on_http_stream_complete(&self, _envoy_filter: &mut EHF, _stream_handle: u64) {
-+      panic!("intentional panic in on_http_stream_complete");
-+    }
-+    fn on_http_stream_reset(
-+      &self,
-+      _envoy_filter: &mut EHF,
-+      _stream_handle: u64,
-+      _reset_reason: abi::envoy_dynamic_module_type_http_stream_reset_reason,
-+    ) {
-+      panic!("intentional panic in on_http_stream_reset");
-+    }
-+    fn on_downstream_above_write_buffer_high_watermark(&self, _envoy_filter: &mut EHF) {
-+      panic!("intentional panic in on_downstream_above_write_buffer_high_watermark");
-+    }
-+    fn on_downstream_below_write_buffer_low_watermark(&self, _envoy_filter: &mut EHF) {
-+      panic!("intentional panic in on_downstream_below_write_buffer_low_watermark");
-+    }
-+  }
-+
-+  type Hook = fn(&CatchUnwind<PanicFilter>, &mut MockEnvoyHttpFilter);
-+  let hooks: [Hook; 4] = [
-+    |w, e| HttpFilter::on_http_stream_complete(w, e, 1),
-+    |w, e| {
-+      HttpFilter::on_http_stream_reset(
-+        w,
-+        e,
-+        1,
-+        abi::envoy_dynamic_module_type_http_stream_reset_reason::LocalReset,
-+      )
-+    },
-+    |w, e| HttpFilter::on_downstream_above_write_buffer_high_watermark(w, e),
-+    |w, e| HttpFilter::on_downstream_below_write_buffer_low_watermark(w, e),
+-  let config_ptr = new_synchronous_feedback_config_ptr(Box::new(PanicMonitor));
++  // A panic before any call returned reports 0, a later panic reports the last returned pressure,
++  // and every returned pressure replaces the one a panic reports.
++  let steps = [
++    (None, 0.0),
++    (Some(0.6), 0.6),
++    (None, 0.6),
++    (None, 0.6),
++    (Some(0.3), 0.3),
++    (None, 0.3),
 +  ];
-+  for hook in hooks {
-+    let wrapper = CatchUnwind::new(PanicFilter);
-+    let mut envoy_filter = MockEnvoyHttpFilter::default();
-+    // The mock expects no reset yet, so a reset from inside the hook fails the test.
-+    envoy_filter.expect_new_scheduler().times(1).returning(|| {
-+      let mut scheduler = MockEnvoyHttpFilterScheduler::new();
-+      scheduler.expect_commit().times(1).return_const(());
-+      Box::new(scheduler)
-+    });
-+    hook(&wrapper, &mut envoy_filter);
-+    // The wrapper is poisoned, so the same hook again neither calls the filter nor schedules.
-+    hook(&wrapper, &mut envoy_filter);
-+    envoy_filter.checkpoint();
-+
-+    envoy_filter.expect_reset_stream().times(1).return_const(());
-+    HttpFilter::on_scheduled(&wrapper, &mut envoy_filter, 0);
-+    // The reset runs once, and a later event on the poisoned wrapper is skipped.
-+    HttpFilter::on_scheduled(&wrapper, &mut envoy_filter, 0);
-+    envoy_filter.checkpoint();
++  let config_ptr = new_synchronous_feedback_config_ptr(Box::new(ScriptedMonitor(
++    std::sync::Mutex::new(steps.iter().map(|(outcome, _)| *outcome).collect()),
++  )));
++  for (index, (outcome, expected_pressure)) in steps.iter().enumerate() {
++    let pressure = unsafe {
++      resource_monitor::envoy_dynamic_module_on_resource_monitor_get_resource_usage(config_ptr)
++    };
++    assert_eq!(pressure, *expected_pressure, "step {index}: {outcome:?}");
++  }
++  unsafe {
++    resource_monitor::envoy_dynamic_module_on_resource_monitor_config_destroy(config_ptr);
 +  }
 +}
 +
-+// A status hook whose call poisons the wrapper through a nested hook, such as a callout stream
-+// reset hook that a module's reset of its callout runs inline and that panics, fails the stream
-+// closed itself, rather than returning the filter's own status and leaving the stream to the reset
-+// that the nested hook scheduled.
 +#[test]
-+fn test_catch_unwind_http_status_hook_fails_closed_when_a_nested_hook_panics() {
-+  thread_local! {
-+    static WRAPPER_PTR: std::cell::Cell<*const std::ffi::c_void> =
-+      const { std::cell::Cell::new(std::ptr::null()) };
-+  }
-+  struct NestedPanicFilter;
-+  impl HttpFilter<MockEnvoyHttpFilter> for NestedPanicFilter {
-+    fn on_request_headers(
-+      &self,
-+      envoy_filter: &mut MockEnvoyHttpFilter,
-+      _end_of_stream: bool,
-+    ) -> abi::envoy_dynamic_module_type_on_http_filter_request_headers_status {
-+      let wrapper =
-+        unsafe { &*(WRAPPER_PTR.with(|p| p.get()) as *const CatchUnwind<NestedPanicFilter>) };
-+      HttpFilter::on_http_stream_reset(
-+        wrapper,
-+        envoy_filter,
-+        1,
-+        abi::envoy_dynamic_module_type_http_stream_reset_reason::LocalReset,
-+      );
-+      abi::envoy_dynamic_module_type_on_http_filter_request_headers_status::Continue
-+    }
-+    fn on_http_stream_reset(
-+      &self,
-+      _envoy_filter: &mut MockEnvoyHttpFilter,
-+      _stream_handle: u64,
-+      _reset_reason: abi::envoy_dynamic_module_type_http_stream_reset_reason,
-+    ) {
-+      panic!("intentional panic in on_http_stream_reset");
++fn test_resource_monitor_get_resource_usage_keeps_main_thread_pressure_on_panic() {
++  // Each call takes the next outcome, where `None` panics.
++  struct ScriptedMonitor(std::sync::Mutex<std::collections::VecDeque<Option<f64>>>);
++  impl resource_monitor::SynchronousFeedbackResourceMonitor for ScriptedMonitor {
++    fn resource_usage(&self) -> f64 {
++      let outcome = self.0.lock().unwrap().pop_front().unwrap();
++      outcome.expect("intentional panic in resource_usage")
 +    }
 +  }
 +
-+  let wrapper = CatchUnwind::new(NestedPanicFilter);
-+  WRAPPER_PTR.with(|p| p.set(&wrapper as *const CatchUnwind<NestedPanicFilter> as *const _));
-+  let mut envoy_filter = MockEnvoyHttpFilter::default();
-+  envoy_filter.expect_new_scheduler().times(1).returning(|| {
-+    let mut scheduler = MockEnvoyHttpFilterScheduler::new();
-+    scheduler.expect_commit().times(1).return_const(());
-+    Box::new(scheduler)
-+  });
-+  envoy_filter
-+    .expect_send_response()
-+    .withf(|status, _, _, _| *status == 500)
-+    .times(1)
-+    .return_const(());
-+  assert_eq!(
-+    HttpFilter::on_request_headers(&wrapper, &mut envoy_filter, false),
-+  
++  // The test thread creates the monitor, so it stands for Envoy's main thread.
++  let config_ptr = new_synchronous_feedback_config_ptr(Box::new(ScriptedMonitor(
++    std::sync::Mutex::new([Some(0.6), Some(0.9), None].into_iter().collect()),
++  )));
++  let get_resource_usage = |config_ptr: usize| unsafe {
++    resource_monitor::envoy_dynamic_module_on_resource_monitor_get_resource_usage(
++      config_ptr as *const std::ffi::c_void,
++    )
++  };
++  assert_eq!(get_resource_usage(config_ptr as usize), 0.6);
++  let worker_config_ptr = config_ptr as usize;
++  let worker_pressure = std::thread::spawn(move || get_resource_usage(worker_config_ptr))
++    .join()
++    .unwrap();
++  assert_eq!(worker_pressure, 0.9);
++  // A pressure returned on another thread does not replace the one a panic reports.
++  assert_eq!(get_resource_usage(config_ptr as usize), 0.6);
+   unsafe {
+-    assert_eq!(
+-      resource_monitor::envoy_dynamic_module_on_resource_monitor_get_resource_usage(config_ptr),
+-      0.0
+-    );
+     resource_monitor::envoy_dynamic_module_on_resource_monitor_config_destroy(config_ptr);
+   }
+ }
+```
+
+**File**: `source/extensions/dynamic_modules/sdk/rust/src/resource_monitor.rs` (modified, +54/-5)
+```diff
+@@ -15,8 +15,16 @@ use crate::{
+ };
+ #[cfg(any(test, feature = "mock"))]
+ use mockall::*;
++use std::cell::Cell;
+ use std::ffi::c_void;
+ use std::ptr;
++use std::sync::atomic::{AtomicU64, Ordering};
++
++thread_local! {
++  // Set on the thread that creates the monitors, which is Envoy's main thread. Has no destructor,
++  // so that reading it never registers one.
++  static ON_MONITOR_CONFIG_THREAD: Cell<bool> = const { Cell::new(false) };
++}
+ 
+ /// The outcome of [`ResourceMonitor::update_resource_usage`].
+ #[derive(Debug, Clone, Copy, PartialEq)]
+@@ -65,6 +73,10 @@ pub trait ResourceMonitor: Send + Sync {
+ pub trait SynchronousFeedbackResourceMonitor: Send + Sync {
+   /// Returns the pressure of the resource, which is the ratio of its usage to its limit. Envoy
+   /// treats a negative or NaN pressure as 0, and a pressure above 1 as 1.
++  ///
++  /// When this method panics, Envoy gets the pressure that the most recent call on Envoy's main
++  /// thread returned, which Envoy makes at each refresh of the overload manager, or 0 before such
++  /// a call returns. That pressure stays in effect until a call returns again.
+   fn resource_usage(&self) -> f64;
+ 
+   /// Called when a load shed point with a trigger on the resource decides not to shed load, with
+@@ -75,7 +87,24 @@ pub trait SynchronousFeedbackResourceMonitor: Send + Sync {
+ /// The resource monitor that a module configuration holds.
+ pub(crate) enum ModuleResourceMonitor {
+   Refresh(Box<dyn ResourceMonitor>),
+-  SynchronousFeedback(Box<dyn SynchronousFeedbackResourceMonitor>),
++  SynchronousFeedback {
++    monitor: Box<dyn SynchronousFeedbackResourceMonitor>,
++    /// The bits of the `f64` pressure that `monitor` last returned on the main thread, which a
++    /// panic reports again.
++    last_resource_pressure_bits: AtomicU64,
++  },
++}
++
++impl ModuleResourceMonitor {
++  pub(crate) fn new_synchronous_feedback(
++    monitor: Box<dyn SynchronousFeedbackResourceMonitor>,
++  ) -> Self {
++    ON_MONITOR_CONFIG_THREAD.with(|on_config_thread| on_config_thread.set(true));
++    Self::SynchronousFeedback {
++      monitor,
++      last_resource_pressure_bits: AtomicU64::new(0.0f64.to_bits()),
++    }
++  }
+ }
+ 
+ /// The Envoy-side resource monitor configuration handle backed by an opaque Envoy pointer.
+@@ -238,7 +267,7 @@ pub fn envoy_dynamic_module_on_resource_monitor_config_new_impl(
+     if !envoy_config.enable_synchronous_feedback() {
+       return ptr::null();
+     }
+-    return crate::wrap_into_c_void_ptr!(ModuleResourceMonitor::SynchronousFeedback(monitor));
++    return crate::wrap_into_c_void_ptr!(ModuleResourceMonitor::new_synchronous_feedback(monitor));
+   }
+   match new_fn.and_then(|factory| factory(name, config, envoy_config)) {
+     Some(monitor) => crate::wrap_into_c_void_ptr!(ModuleResourceMonitor::Refresh(monitor)),
+@@ -299,11 +328,31 @@ ffi_export! {
+   ) -> f64 {
+     // Envoy only calls this hook for a monitor with synchronous feedback.
+     match &*(config_ptr as *const ModuleResourceMonitor) {
+-      ModuleResourceMonitor::SynchronousFeedback(monitor) => monitor.resource_usage(),
++      ModuleResourceMonitor::SynchronousFeedback {
++        monitor,
++        last_resource_pressure_bits,
++      } => {
++        let resource_pressure = monitor.resource_usage();
++        // Every worker calls this on each load shed decision, so only the main thread, which calls
++        // it at each refresh, writes the shared value.
++        if ON_MONITOR_CONFIG_THREAD.with(Cell::get) {
++          last_resource_pressure_bits.store(resource_pressure.to_bits(), Ordering::Relaxed);
++        }
++        resource_pressure
++      },
+       ModuleResourceMonitor::Refresh(_) => 0.0,
+     }
+   }
+-  on_panic = 0.0
++  // Envoy reads 0 as no pressure, which would release every trigger and overload action on the
++  // resource, so a panic keeps the last pressure, as a failed refresh does, though Envoy cannot
++  // count it as a failed update.
++  on_panic = match &*(config_ptr as *const ModuleResourceMonitor) {
++    ModuleResourceMonitor::SynchronousFeedback {
++      last_resource_pressure_bits,
++      ..
++    } => f64::from_bits(last_resource_pressure_bits.load(Ordering::Relaxed)),
++    ModuleResourceMonitor::Refresh(_) => 0.0,
++  }
+ }
+ 
+ ffi_export! {
+@@ -316,7 +365,7 @@ ffi_export! {
+     load_shed_point_name: abi::envoy_dynamic_module_type_envoy_buffer,
+   ) {
+     // Envoy only calls this hook for a monitor with synchronous feedback.
+-    if let ModuleResourceMonitor::SynchronousFeedback(monitor) =
++    if let ModuleResourceMonitor::SynchronousFeedback { monitor, .. } =
+       &*(config_ptr as *const ModuleResourceMonitor)
+     {
+       monitor.on_load_accepted(EnvoyBuffer::new_from_raw(
+```
+
+---
+
+### Incident Patch 2: `7d84c186` (2026-12-14)
+**Commit Message**: test: deflake ExtProcSidestreamPushbackDeadlockTest.FullDuplexWithPassThroughServerFc3On (#50107)
+
+Commit Message: test: deflake
+ExtProcSidestreamPushbackDeadlockTest.FullDuplexWithPassThroughServerFc3On
+Additional Description:
+
+This has failed twice on main: on 11 December in `cto.jemalloc` at
+13d94534, and on 14 December in
+[`cto.noadmin`](https://github.com/envoyproxy/envoy/actions/runs/49249868661)
+at 7ea89e9a.
+
+```
+ext_proc_sidestream_pushback_deadlock_integration_test.cc:195: Failure
+Expected equality of these values:
+  1
+  counterValue(kPushbackSkipped)
+    Which is: 0
+```
+
+The test waits for the upstream to be paused, and then reads the counter
+of skipped push-backs once. The filter increments that one a little
+later, after it has handled the response body that paused the upstream,
+so it could still be 0. Wait for it instead.
+
+- [Reproduced at
+13d94534](https://github.com/envoyproxy/envoy/actions/runs/49252009454):
+the failing case alone, 9 failures in 1000 runs.
+- [With this
+change](https://github.com/envoyproxy/envoy/actions/runs/49258320566):
+the whole test target, no failures in 1000 runs.
+
+Both with the options of the `cto.jemalloc` job.
+
+Risk Level: low, test only
+Tes
+
+**File**: `test/extensions/filters/http/ext_proc/ext_proc_sidestream_pushback_deadlock_integration_test.cc` (modified, +2/-1)
+```diff
+@@ -192,7 +192,8 @@ class ExtProcSidestreamPushbackDeadlockTest : public ExtProcIntegrationTest {
+         });
+     verifyUpstreamAndSidestreamFlowControlPaused(/*expect_sidestream_paused=*/false);
+     if (flow_control_3_enabled) {
+-      EXPECT_EQ(1, counterValue(kPushbackSkipped));
++      // Recorded just after the upstream is paused, once the response body is handled.
++      test_server_->waitForCounter(std::string(kPushbackSkipped), testing::Eq(1));
+     } else {
+       EXPECT_EQ(0, counterValue(kPushbackSkipped));
+     }
+```
+
+---
+
+### Incident Patch 3: `1a12b5a9` (2026-12-14)
+**Commit Message**: test: Fix and speed up the gzip compressor_fuzz_test (#50110)
+
+Commit Message: test: Fix and speed up the gzip compressor_fuzz_test
+Additional Description:
+
+This timed out on main on 12 December, in
+[`asan`](https://github.com/envoyproxy/envoy/actions/runs/49029834135)
+at 78f23b94, where one corpus file, `testcase-6170333611884544`, took
+294.8 of the 300 seconds. It turned out that the test also wasn't
+checking the output for inputs with many chunks.
+
+**Not checking:** the decompressor limits the length of the output
+buffer to a multiple of the current input, to stop compression bombs.
+The test gave it the same buffer for every chunk, so with many chunks
+nearly all of them went over the limit, or failed to decompress as
+earlier ones had been cut short. These are counted as data errors, and
+the test skipped comparing the output with the input if there were any.
+For that corpus file it was about 98% of 173,859 chunks.
+
+**Slow:** the output buffer grew to 223MB for that file, where the input
+is 228KB. In debug builds `OwnedImpl::length()` adds up all of the
+slices, and the decompressor calls it at each step.
+
+This gives the decompressor an empty buffer for each chunk, as the
+decompres
+
+**File**: `test/extensions/compression/gzip/compressor_fuzz_test.cc` (modified, +12/-6)
+```diff
+@@ -32,7 +32,10 @@ DEFINE_PROTO_FUZZER(
+ 
+   ZlibCompressorImpl compressor;
+   Stats::IsolatedStoreImpl stats_store;
+-  Decompressor::ZlibDecompressorImpl decompressor{*stats_store.rootScope(), "test", 4096, 100};
++  // Deflate can't reach this ratio, so that no valid output is taken for a compression bomb.
++  constexpr uint64_t max_inflate_ratio = 2000;
++  Decompressor::ZlibDecompressorImpl decompressor{*stats_store.rootScope(), "test", 4096,
++                                                  max_inflate_ratio};
+ 
+   ZlibCompressorImpl::CompressionLevel target_compression_level;
+   switch (input.compression_level()) {
+@@ -84,12 +87,15 @@ DEFINE_PROTO_FUZZER(
+     const bool last_chunk = i == input.data_chunks_size() - 1;
+     compressor.compress(buffer, last_chunk ? Envoy::Compression::Compressor::State::Finish
+                                            : Envoy::Compression::Compressor::State::Flush);
+-    decompressor.decompress(buffer, full_output);
+-  }
+-  if (stats_store.counterFromString("test.zlib_data_error").value() == 0) {
+-    RELEASE_ASSERT(full_input.toString() == full_output.toString(), "");
+-    RELEASE_ASSERT(compressor.checksum() == decompressor.checksum(), "");
++    // The decompressor limits the size of the output buffer relative to this input, so it needs to
++    // be given an empty one each time.
++    Buffer::OwnedImpl output;
++    decompressor.decompress(buffer, output);
++    full_output.move(output);
+   }
++  RELEASE_ASSERT(stats_store.counterFromString("test.zlib_data_error").value() == 0, "");
++  RELEASE_ASSERT(full_input.toString() == full_output.toString(), "");
++  RELEASE_ASSERT(compressor.checksum() == decompressor.checksum(), "");
+ }
+ 
+ } // namespace Fuzz
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50092** (2026-12-13): dynamic_modules: reset the stream after a panic in a Rust HTTP filter event hook (@agrawroh)
-- **PR #50077** (2026-12-11): mcp: Fix Content-Length mismatch when rewriting trace context before end_stream (@dmcardle)
-- **PR #50073** (2026-12-11): ci/report: Fix the JUnit upload when there is only one artifact (@phlax)
-- **PR #50066** (2026-12-11): ci/report: Upload the CI site's data in two jobs, and fetch less to make it (@phlax)
-- **PR #50065** (2026-12-11): test: keep the days until a cert expires from failing across midnight (@phlax)
-- **PR #50058** (closed): http: let a filter name a load shed point that skips it under overload (@codefromthecrypt)
+- **PR #50135** (2026-12-14): zstd: bump to 1.6.0 (@sschepens)
+- **PR #50131** (2026-12-15): Revert "apm: rename BufferManager to IngestionBufferManager" (@tyxia)
+- **PR #50127** (2026-12-15): dynamic_modules: skip an empty append to a buffered body (@agrawroh)
+- **PR #50124** (2026-12-15): dynamic_modules: keep a stopped HTTP stream resumable after metadata (@agrawroh)
+- **PR #50123** (2026-12-15): dns_resolver: apply the lookup family fallback in the hickory resolver (@agrawroh)
+- **PR #50120** (2026-12-14): docs: Add a diagram of the overload manager (@phlax)
 
 ---
 
@@ -1876,55 +1434,30 @@ reset once it ends the stream another way. This change was split out of
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stats: test and fix a race for histogram destruction
+## X. dynamic_modules: keep the last pressure when a rust synchronous resource monitor
 
 **RULE**:
-When implementing operations in `source/common/stats/thread_local_store.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelogs/current/new_features/dynamic_modules__add-resource-monitor-support.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `50c8e1be`: stats: test and fix a race for histogram destruction. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `617875db`: dynamic_modules: keep the last pressure when a rust synchronous resource monitor panics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `source/common/stats/thread_local_store.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/new_features/dynamic_modules__add-resource-monitor-support.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-const char ThreadLocalStoreImpl::ShutdownThreadingSync[] = "shutdown-threading";
-  sync_.syncPoint(ShutdownThreadingSync);
-
-  // Set shutting_down_ and mark/clear histogram_set_ together under hist_mutex_
-  // so neither central_cache_entries_to_cleanup_.clear() below nor a concurrent
-  // thread releasing the final ParentHistogramImpl reference can observe
-  // shutting_down_ == true, skip erasing from histogram_set_, and free the
-  // histogram before the loop below marks it as shutting down.
-  {
-    Thread::LockGuard lock(hist_mutex_);
-    // This will block both future cache fills as well as cache flushes.
-    shutting_down_ = true;
-    for (ParentHistogramImpl* histogram : histogram_set_) {
-      histogram->setShuttingDown(true);
-    }
-    histogram_set_.clear();
-    sinked_histograms_.clear();
-    histograms_to_cleanup_.clear();
-  }
+``SynchronousFeedbackResourceMonitor::on_load_accepted``. When ``resource_usage`` panics, the Rust
+SDK reports the pressure that the most recent call on the main thread returned, or 0 before one
+returns.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  // This will block both future cache fills as well as cache flushes.
-  shutting_down_ = true;
-
-  Thread::LockGuard lock(hist_mutex_);
-  for (ParentHistogramImpl* histogram : histogram_set_) {
-    histogram->setShuttingDown(true);
-  }
-  histogram_set_.clear();
-  sinked_histograms_.clear();
-  histograms_to_cleanup_.clear();
+``SynchronousFeedbackResourceMonitor::on_load_accepted``.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `50c8e1be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `617875db` are properly handled with clean fallback behavior.

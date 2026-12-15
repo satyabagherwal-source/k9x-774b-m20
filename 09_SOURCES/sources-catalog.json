@@ -5193,10 +5193,10 @@
     "repository": "actix/actix-web",
     "platform": "github",
     "sourceUrl": "https://github.com/actix/actix-web",
-    "sourceVersion": "53ac7826",
+    "sourceVersion": "9ece96c6",
     "license": "Apache-2.0",
-    "contentHash": "729e359720bd0b39b1c4f25135dfa94b0ea85701e24c9ca22bea6740925a9576",
-    "lastHarvestedAt": "2026-12-13T20:32:16.345Z",
+    "contentHash": "5edeb23d70380a68a9729653d0c8b7e0868ac622822e87400c87d8451fe84519",
+    "lastHarvestedAt": "2026-12-15T06:59:43.632Z",
     "learningId": "learn-github-actix-actix-web"
   },
   "wix-react-native-ui-lib": {
@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "50c8e1be",
+    "sourceVersion": "58b1c791",
     "license": "Apache-2.0",
-    "contentHash": "418704e082d573c371a9cb016fa38fd4d615e461a86d0f2c5d41e50a565cf1b9",
-    "lastHarvestedAt": "2026-12-14T05:02:31.082Z",
+    "contentHash": "d648fdcaf87b4bae882214cc4072e9a3ed731b6187f779c45f4e0d4a7830c0a2",
+    "lastHarvestedAt": "2026-12-15T06:59:50.728Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {
@@ -8883,10 +8883,10 @@
     "repository": "joreilly/Confetti",
     "platform": "github",
     "sourceUrl": "https://github.com/joreilly/Confetti",
-    "sourceVersion": "5ddbb39b",
+    "sourceVersion": "2c740c1f",
     "license": "Apache-2.0",
-    "contentHash": "55498c67c178198ebb659e105092683cd771d644c9837c7ebd4df831105e2723",
-    "lastHarvestedAt": "2026-12-08T13:06:51.052Z",
+    "contentHash": "b4cee485d781ca14ba0f7490dfd387bc8c962a4877ce146da6e168fd47a52c2c",
+    "lastHarvestedAt": "2026-12-15T06:59:47.235Z",
     "learningId": "learn-github-joreilly-confetti"
   },
   "m0ntydad0n-pseo-engine-oss": {

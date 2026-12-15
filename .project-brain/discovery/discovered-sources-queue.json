@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T06:36:15.316Z",
+  "updated_at": "2026-12-15T07:00:00.273Z",
   "stats": {
-    "total_discovered": 18505,
-    "approved_pending_harvest": 17616,
+    "total_discovered": 18514,
+    "approved_pending_harvest": 17625,
     "harvested_count": 0,
     "rejected_count": 889,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17538,
+      "COMMUNITY_AND_EXPERT": 17546,
       "OFFICIAL_DOCUMENTATION": 551,
-      "STANDARDS_AND_SPECIFICATIONS": 234,
+      "STANDARDS_AND_SPECIFICATIONS": 235,
       "ENGINEERING_BLOGS": 10,
       "SECURITY_ADVISORIES": 152,
       "LEGAL_AND_REGULATORY": 3,
@@ -400917,6 +400917,204 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chrisbanes-skills-learnings.md",
         "fileName": "chrisbanes-skills-learnings.md"
+      }
+    },
+    "SRC-0C2FE88ED37D": {
+      "id": "SRC-0C2FE88ED37D",
+      "url": "https://backend.blacksmith.sh/api/proof-report-pixel.gif?installation_model_id=430666&amp%3Bpr_number=4550&amp%3Bpublished_at=1797298723&amp%3Brepository=actix%2Factix-web&amp%3Brun_id=01a27756-e577-734f-a437-898116bec966&amp%3Bsignature=3b1e9a70049d86cb6a1246ae8fa9a272abb44cd150f92e394a3e93bbb9550be4",
+      "title": "https://backend.blacksmith.sh/api/proof-report-pixel.gif?installation_model_id=430666&amp%3Bpr_number=4550&amp%3Bpublished_at=1797298723&amp%3Brepository=actix%2Factix-web&amp%3Brun_id=01a27756-e577-734f-a437-898116bec966&amp%3Bsignature=3b1e9a70049d86cb6a1246ae8fa9a272abb44cd150f92e394a3e93bbb9550be4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T06:59:55.573Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
+        "fileName": "actix-actix-web-learnings.md"
+      }
+    },
+    "SRC-93222455C129": {
+      "id": "SRC-93222455C129",
+      "url": "https://backend.blacksmith.sh/api/proof-report-pixel.gif?installation_model_id=430666&amp%3Bpr_number=4549&amp%3Bpublished_at=1797298597&amp%3Brepository=actix%2Factix-web&amp%3Brun_id=01a27756-f10c-72f3-b070-9c29fe41191a&amp%3Bsignature=4a4c36e63538119e756f199fc87ad00a2f5ec9c7d483f1ea57c73039877669f3",
+      "title": "https://backend.blacksmith.sh/api/proof-report-pixel.gif?installation_model_id=430666&amp%3Bpr_number=4549&amp%3Bpublished_at=1797298597&amp%3Brepository=actix%2Factix-web&amp%3Brun_id=01a27756-f10c-72f3-b070-9c29fe41191a&amp%3Bsignature=4a4c36e63538119e756f199fc87ad00a2f5ec9c7d483f1ea57c73039877669f3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T06:59:55.795Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
+        "fileName": "actix-actix-web-learnings.md"
+      }
+    },
+    "SRC-199AE1224595": {
+      "id": "SRC-199AE1224595",
+      "url": "https://www.rfc-editor.org/info/rfc7233",
+      "title": "https://www.rfc-editor.org/info/rfc7233",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T06:59:55.963Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
+        "fileName": "actix-actix-web-learnings.md"
+      }
+    },
+    "SRC-462EAA4C5CAC": {
+      "id": "SRC-462EAA4C5CAC",
+      "url": "https://claude.ai/code/session_017xSuvnnCbPgPjd8YuuBKbv",
+      "title": "https://claude.ai/code/session_017xSuvnnCbPgPjd8YuuBKbv",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T06:59:57.875Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
+        "fileName": "joreilly-confetti-learnings.md"
+      }
+    },
+    "SRC-820031EE4E8B": {
+      "id": "SRC-820031EE4E8B",
+      "url": "https://claude.ai/code/session_017xSuvpppesRGppyjQ3cPc8",
+      "title": "https://claude.ai/code/session_017xSuvpppesRGppyjQ3cPc8",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T06:59:58.027Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
+        "fileName": "joreilly-confetti-learnings.md"
+      }
+    },
+    "SRC-81BBD323F76B": {
+      "id": "SRC-81BBD323F76B",
+      "url": "https://github.com/envoyproxy/envoy/actions/runs/49249868661",
+      "title": "https://github.com/envoyproxy/envoy/actions/runs/49249868661",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T06:59:59.764Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-4EE8A7AA8BE6": {
+      "id": "SRC-4EE8A7AA8BE6",
+      "url": "https://github.com/envoyproxy/envoy/actions/runs/49252009454",
+      "title": "https://github.com/envoyproxy/envoy/actions/runs/49252009454",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T06:59:59.918Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-31D927E0D958": {
+      "id": "SRC-31D927E0D958",
+      "url": "https://github.com/envoyproxy/envoy/actions/runs/49258320566",
+      "title": "https://github.com/envoyproxy/envoy/actions/runs/49258320566",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T07:00:00.110Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-377A27065124": {
+      "id": "SRC-377A27065124",
+      "url": "https://github.com/envoyproxy/envoy/actions/runs/49029834135",
+      "title": "https://github.com/envoyproxy/envoy/actions/runs/49029834135",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T07:00:00.273Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T06:48:10.406Z",
+  "last_updated": "2026-12-15T07:00:01.128Z",
   "total_records": 4107,
   "domains": {
     "A": {
@@ -11623,8 +11623,8 @@
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "repository": "actix/actix-web",
-      "content_hash": "0ecf584fa3fd04cb86c443b638ccc07e76988c2e1bdb59afbccddcdd6ee273eb",
-      "created_at": "2026-12-13T20:32:17.217Z"
+      "content_hash": "62b8b5a3c146ff38ed447113387b9d6728d8c2d8a8d21e1742c9e46aa725295b",
+      "created_at": "2026-12-15T06:59:44.428Z"
     },
     "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants",
@@ -11692,8 +11692,8 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-learnings-technical-construction-intelligence-actix-actix-web-le.md",
       "repository": "actix-actix-web-learnings",
-      "content_hash": "133191c92ca8f4f6451736a260380e17a6b32c1fb1accdbb8956ffe78e907369",
-      "created_at": "2026-12-13T20:32:34.756Z"
+      "content_hash": "0d2bf4aa6ca828a04e8fede8f637197c0b85cf553d2317d3e641dd432f63a0ce",
+      "created_at": "2026-12-15T06:59:57.042Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -12559,8 +12559,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "c8606810bdfa7738c46bc3184c13895592acd831bf8b0bf213d3af351791703b",
-      "created_at": "2026-12-14T05:02:31.682Z"
+      "content_hash": "87ca02b42af2ed705e7506beeec15aff067bc8fa6881ebcb279abb37cb2355d9",
+      "created_at": "2026-12-15T06:59:51.468Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -12679,8 +12679,8 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-learnings-technical-construction-intelligence-envoyproxy-envoy-.md",
       "repository": "envoyproxy-envoy-learnings",
-      "content_hash": "cf5b6c940b7f2ba28c3a670300cae32496940094c318da15b7c4c2b18375606a",
-      "created_at": "2026-12-14T05:02:37.607Z"
+      "content_hash": "08ea727292e7ef12d2a3e25185677110b5754d71f6b5319e5dcb0ac46a90d751",
+      "created_at": "2026-12-15T07:00:01.128Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants",
@@ -37609,8 +37609,8 @@
       "title": "Architecture Intelligence: joreilly/Confetti Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-confetti-architecture-intelligence-joreilly-confetti-core-invariants.md",
       "repository": "joreilly/Confetti",
-      "content_hash": "f31574f60b3347023aef78796ad13fbbff36b11c5c6116c50ce04eb1517c8d1d",
-      "created_at": "2026-12-08T13:06:51.778Z"
+      "content_hash": "5123ad4cec2267630efb2f195c22df92257ccaa08d5c0b0180447b845b0390d2",
+      "created_at": "2026-12-15T06:59:48.035Z"
     },
     "domain_intelligence-design-intelligence-kianuni-erosion-cn-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-kianuni-erosion-cn-learnings-core-invariants",
@@ -37627,8 +37627,8 @@
       "title": "Architecture Intelligence: joreilly-confetti-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-confetti-learnings-architecture-intelligence-joreilly-confetti-learning.md",
       "repository": "joreilly-confetti-learnings",
-      "content_hash": "7b9cf7ec6f32f147bbe1929b6aa96b635ae287630711718f6f3dbcaa61aa1700",
-      "created_at": "2026-12-08T13:07:07.524Z"
+      "content_hash": "07b462d3094a6534b227a0b05646468ac650b3379c7795a2bfc26b079002ebe0",
+      "created_at": "2026-12-15T06:59:58.870Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy4-core-invariants",

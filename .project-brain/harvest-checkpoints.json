@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T06:48:01.710Z",
+  "last_updated": "2026-12-15T06:59:50.740Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7911,14 +7911,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-actix-actix-web",
-      "content_hash": "729e359720bd0b39b1c4f25135dfa94b0ea85701e24c9ca22bea6740925a9576",
-      "verified_at": "2026-12-13T20:32:16.356Z",
+      "content_hash": "5edeb23d70380a68a9729653d0c8b7e0868ac622822e87400c87d8451fe84519",
+      "verified_at": "2026-12-15T06:59:43.643Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T20:32:16.356Z"
+      "last_updated": "2026-12-15T06:59:43.643Z"
     },
     "wix/react-native-ui-lib": {
       "repository": "wix/react-native-ui-lib",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "418704e082d573c371a9cb016fa38fd4d615e461a86d0f2c5d41e50a565cf1b9",
-      "verified_at": "2026-12-14T05:02:31.091Z",
+      "content_hash": "d648fdcaf87b4bae882214cc4072e9a3ed731b6187f779c45f4e0d4a7830c0a2",
+      "verified_at": "2026-12-15T06:59:50.739Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T05:02:31.091Z"
+      "last_updated": "2026-12-15T06:59:50.739Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",
@@ -13371,14 +13371,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-joreilly-confetti",
-      "content_hash": "55498c67c178198ebb659e105092683cd771d644c9837c7ebd4df831105e2723",
-      "verified_at": "2026-12-08T13:06:51.063Z",
+      "content_hash": "b4cee485d781ca14ba0f7490dfd387bc8c962a4877ce146da6e168fd47a52c2c",
+      "verified_at": "2026-12-15T06:59:47.245Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T13:06:51.063Z"
+      "last_updated": "2026-12-15T06:59:47.245Z"
     },
     "m0ntydad0n/pseo-engine-oss": {
       "repository": "m0ntydad0n/pseo-engine-oss",

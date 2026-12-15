@@ -19065,3 +19065,6 @@
 | `CYCLE-20261215-VOU7` | `2026-12-15T06:36:09.727Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14118` | Yes (`44af8423...`) |
 | `CYCLE-20261215-AVXG` | `2026-12-15T06:47:58.756Z` | `kamgurgul/cpu-info` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14119` | Yes (`a5f9857a...`) |
 | `CYCLE-20261215-AY73` | `2026-12-15T06:48:01.695Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14120` | Yes (`0cfaff50...`) |
+| `CYCLE-20261215-PZT7` | `2026-12-15T06:59:43.627Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14121` | Yes (`5edeb23d...`) |
+| `CYCLE-20261215-Q2L9` | `2026-12-15T06:59:47.229Z` | `joreilly/Confetti` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14122` | Yes (`b4cee485...`) |
+| `CYCLE-20261215-Q5AB` | `2026-12-15T06:59:50.723Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14123` | Yes (`d648fdca...`) |

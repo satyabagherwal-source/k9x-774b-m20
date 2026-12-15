@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-HKCB",
-    "timestamp": "2026-12-12T20:33:58.331Z",
-    "repository": "NeuralNomadsAI/CodeNomad",
-    "learningId": "learn-github-neuralnomadsai-codenomad",
-    "contentHash": "2949c8af706ee5c876faa37b72320936f478db2eacd5baf7b0c478fa293661e5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-W8JV",
-    "timestamp": "2026-12-12T20:45:22.891Z",
-    "repository": "Maatify/php-seo",
-    "learningId": "learn-github-maatify-php-seo",
-    "contentHash": "ba1f899c584a3e951100b954b21fc1c7dce30b083e6ea16d906ace8e23086440",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-A6DY",
-    "timestamp": "2026-12-12T20:56:13.270Z",
-    "repository": "davo20019/seo-analysis",
-    "learningId": "learn-github-davo20019-seo-analysis",
-    "contentHash": "c00116eddac6212bc3d08b2f43fc93999605de292e636aa00b8e9bf5f7167588",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-A9BA",
     "timestamp": "2026-12-12T20:56:17.062Z",
     "repository": "PeerDB-io/peerdb",
@@ -7490,6 +7445,51 @@
     "repository": "temporalio/temporal",
     "learningId": "learn-github-temporalio-temporal",
     "contentHash": "0cfaff506db5570de82f5e8d23fb7cff36d7f9136cc40b5926fcc655a56ebf2e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-PZT7",
+    "timestamp": "2026-12-15T06:59:43.627Z",
+    "repository": "actix/actix-web",
+    "learningId": "learn-github-actix-actix-web",
+    "contentHash": "5edeb23d70380a68a9729653d0c8b7e0868ac622822e87400c87d8451fe84519",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-Q2L9",
+    "timestamp": "2026-12-15T06:59:47.229Z",
+    "repository": "joreilly/Confetti",
+    "learningId": "learn-github-joreilly-confetti",
+    "contentHash": "b4cee485d781ca14ba0f7490dfd387bc8c962a4877ce146da6e168fd47a52c2c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-Q5AB",
+    "timestamp": "2026-12-15T06:59:50.723Z",
+    "repository": "envoyproxy/envoy",
+    "learningId": "learn-github-envoyproxy-envoy",
+    "contentHash": "d648fdcaf87b4bae882214cc4072e9a3ed731b6187f779c45f4e0d4a7830c0a2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

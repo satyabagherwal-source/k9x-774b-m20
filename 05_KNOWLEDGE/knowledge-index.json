@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T06:48:10.982Z",
+  "last_updated": "2026-12-15T07:00:01.432Z",
   "total_verified_learnings": 9322,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35863,
+  "total_items": 35872,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114950,10 +114950,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "repository": "actix/actix-web",
-      "source_version": "53ac7826",
-      "content_hash": "0ecf584fa3fd04cb86c443b638ccc07e76988c2e1bdb59afbccddcdd6ee273eb",
+      "source_version": "9ece96c6",
+      "content_hash": "62b8b5a3c146ff38ed447113387b9d6728d8c2d8a8d21e1742c9e46aa725295b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T20:32:17.217Z"
+      "persisted_at": "2026-12-15T06:59:44.428Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web",
@@ -114962,10 +114962,10 @@
       "relative_path": "08_VERIFICATION/actix-actix-web-verification-protocol-empirical-defect-shield-for-actix-actix-we.md",
       "title": "Verification Protocol: Empirical Defect Shield for actix/actix-web",
       "repository": "actix/actix-web",
-      "source_version": "53ac7826",
-      "content_hash": "df5f35759cb4112fe1844033c535ed677100a86646a4b041c6ae266cc6a7671d",
+      "source_version": "9ece96c6",
+      "content_hash": "7691b84f8978a70db26d96a4fd754643151f0eefe1238681b491f4692625faf2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T20:32:17.585Z"
+      "persisted_at": "2026-12-15T06:59:44.806Z"
     },
     "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523": {
       "item_id": "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523",
@@ -115047,9 +115047,9 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "133191c92ca8f4f6451736a260380e17a6b32c1fb1accdbb8956ffe78e907369",
+      "content_hash": "0d2bf4aa6ca828a04e8fede8f637197c0b85cf553d2317d3e641dd432f63a0ce",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T20:32:34.756Z"
+      "persisted_at": "2026-12-15T06:59:57.042Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings",
@@ -115059,9 +115059,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for actix-actix-web-learnings",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0ca2255b82e8cecd72c0c3a672c0dd1fdd4baacf81188b8fd352f2e1ec32c22",
+      "content_hash": "9584271eb7ddaa4df63a84f50daa2dc33b730bfa942f4fbe5b2a2f33fd46b94b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T20:32:35.103Z"
+      "persisted_at": "2026-12-15T06:59:57.348Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -217595,8 +217595,8 @@
       "slug": "envoyproxy-envoy",
       "platform": "github",
       "source_url": "https://github.com/envoyproxy/envoy",
-      "source_version": "50c8e1be",
-      "content_hash": "418704e082d573c371a9cb016fa38fd4d615e461a86d0f2c5d41e50a565cf1b9",
+      "source_version": "58b1c791",
+      "content_hash": "d648fdcaf87b4bae882214cc4072e9a3ed731b6187f779c45f4e0d4a7830c0a2",
       "dossier_path": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "promoted_rules": [
@@ -217739,6 +217739,11 @@
           "number": 13921,
           "title": "test and fix a race for histogram destruction",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14123,
+          "title": "keep the last pressure when a rust synchronous resource monitor",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217746,7 +217751,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T05:02:30.773Z",
+      "verified_at": "2026-12-15T06:59:50.359Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217788,10 +217793,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "repository": "envoyproxy/envoy",
-      "source_version": "50c8e1be",
-      "content_hash": "c8606810bdfa7738c46bc3184c13895592acd831bf8b0bf213d3af351791703b",
+      "source_version": "58b1c791",
+      "content_hash": "87ca02b42af2ed705e7506beeec15aff067bc8fa6881ebcb279abb37cb2355d9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T05:02:31.682Z"
+      "persisted_at": "2026-12-15T06:59:51.468Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy",
@@ -217800,10 +217805,10 @@
       "relative_path": "08_VERIFICATION/envoyproxy-envoy-verification-protocol-empirical-defect-shield-for-envoyproxy-en.md",
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy/envoy",
       "repository": "envoyproxy/envoy",
-      "source_version": "50c8e1be",
-      "content_hash": "6e79153c5de9a5a2bbe5d3923895e8e64e0b66f1ae331097c58383ddf37d53f2",
+      "source_version": "58b1c791",
+      "content_hash": "43407e7534d55ee49400c968c01242e7bdbefc817c16734a1eddc7431cba7c27",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T05:02:31.931Z"
+      "persisted_at": "2026-12-15T06:59:51.854Z"
     },
     "learn-github-aleo-labs-protocol-snarkos": {
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
@@ -218299,9 +218304,9 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf5b6c940b7f2ba28c3a670300cae32496940094c318da15b7c4c2b18375606a",
+      "content_hash": "08ea727292e7ef12d2a3e25185677110b5754d71f6b5319e5dcb0ac46a90d751",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T05:02:37.607Z"
+      "persisted_at": "2026-12-15T07:00:01.128Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings",
@@ -218311,9 +218316,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy-envoy-learnings",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf81723f8721e85e27b27ecb43c728699843b023a992a46ef8f9724e68d82e4b",
+      "content_hash": "bb8eac04502d3d18c34ed426334cbfa3624b13d3a342a89609f38506ddc665e3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T05:02:37.848Z"
+      "persisted_at": "2026-12-15T07:00:01.432Z"
     },
     "learn-huggingface-google-bert-bert-base-uncased": {
       "learning_id": "learn-huggingface-google-bert-bert-base-uncased",
@@ -263135,8 +263140,8 @@
       "slug": "actix-actix-web",
       "platform": "github",
       "source_url": "https://github.com/actix/actix-web",
-      "source_version": "53ac7826",
-      "content_hash": "729e359720bd0b39b1c4f25135dfa94b0ea85701e24c9ca22bea6740925a9576",
+      "source_version": "9ece96c6",
+      "content_hash": "5edeb23d70380a68a9729653d0c8b7e0868ac622822e87400c87d8451fe84519",
       "dossier_path": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "promoted_rules": [
@@ -263214,6 +263219,11 @@
           "number": 13884,
           "title": "build(deps): bump taiki-e/install-action from 2.90.11 to 2.90.17",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14121,
+          "title": "return 404 for invalid path misses",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -263221,7 +263231,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T20:32:15.898Z",
+      "verified_at": "2026-12-15T06:59:43.231Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271996,8 +272006,8 @@
       "slug": "joreilly-confetti",
       "platform": "github",
       "source_url": "https://github.com/joreilly/Confetti",
-      "source_version": "5ddbb39b",
-      "content_hash": "55498c67c178198ebb659e105092683cd771d644c9837c7ebd4df831105e2723",
+      "source_version": "2c740c1f",
+      "content_hash": "b4cee485d781ca14ba0f7490dfd387bc8c962a4877ce146da6e168fd47a52c2c",
       "dossier_path": "07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
       "promoted_rules": [
@@ -272025,6 +272035,11 @@
           "number": 12928,
           "title": "sync phone sign-in/sign-out with Wear and add Wear Google sign-in fallback",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14122,
+          "title": "phone owns the conference and sign-in; changes on either device apply to",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -272032,7 +272047,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T13:06:50.662Z",
+      "verified_at": "2026-12-15T06:59:46.859Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272086,10 +272101,10 @@
       "relative_path": "08_VERIFICATION/joreilly-confetti-verification-protocol-empirical-defect-shield-for-joreilly-con.md",
       "title": "Verification Protocol: Empirical Defect Shield for joreilly/Confetti",
       "repository": "joreilly/Confetti",
-      "source_version": "5ddbb39b",
-      "content_hash": "ad8eab6093eac8b623b7d20a28e81eee0f8956c2687fbee7d7e76a3cfa8b4c43",
+      "source_version": "2c740c1f",
+      "content_hash": "8862177244d4f01715f61d1d84355d169592031a77f1498e11873fabd4c52e07",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T13:06:52.078Z"
+      "persisted_at": "2026-12-15T06:59:48.413Z"
     },
     "rule-8720": {
       "learning_id": "rule-8720",
@@ -272149,9 +272164,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for joreilly-confetti-learnings",
       "repository": "joreilly-confetti-learnings",
       "source_version": "HEAD",
-      "content_hash": "a4e433fa24334a4668f0e807a08af5d7968f9b9adface22c9bb49c625df2afa1",
+      "content_hash": "1b6c2897da884033033bcf7f961960b54f98548a17c3c56a0d7699211344c04c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T13:07:07.822Z"
+      "persisted_at": "2026-12-15T06:59:59.174Z"
     },
     "candidate_directive-listpack-update-size-before-shrinking-allocation": {
       "item_id": "candidate_directive-listpack-update-size-before-shrinking-allocation",
@@ -323538,10 +323553,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-confetti-architecture-intelligence-joreilly-confetti-core-invariants.md",
       "title": "Architecture Intelligence: joreilly/Confetti Core Invariants",
       "repository": "joreilly/Confetti",
-      "source_version": "5ddbb39b",
-      "content_hash": "f31574f60b3347023aef78796ad13fbbff36b11c5c6116c50ce04eb1517c8d1d",
+      "source_version": "2c740c1f",
+      "content_hash": "5123ad4cec2267630efb2f195c22df92257ccaa08d5c0b0180447b845b0390d2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T13:06:51.778Z"
+      "persisted_at": "2026-12-15T06:59:48.035Z"
     },
     "rule-9557": {
       "learning_id": "rule-9557",
@@ -323639,9 +323654,9 @@
       "title": "Architecture Intelligence: joreilly-confetti-learnings Core Invariants",
       "repository": "joreilly-confetti-learnings",
       "source_version": "HEAD",
-      "content_hash": "7b9cf7ec6f32f147bbe1929b6aa96b635ae287630711718f6f3dbcaa61aa1700",
+      "content_hash": "07b462d3094a6534b227a0b05646468ac650b3379c7795a2bfc26b079002ebe0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T13:07:07.524Z"
+      "persisted_at": "2026-12-15T06:59:58.870Z"
     },
     "candidate_directive-ui-fix-function-signatures-in-the-codemirror-promql-lint-table": {
       "item_id": "candidate_directive-ui-fix-function-signatures-in-the-codemirror-promql-lint-table",
@@ -501677,6 +501692,120 @@
       "content_hash": "4773ebace2769b2c329300790ef1263271457c2a3954e90cb76aeb7e493055b0",
       "domain_letter": "G",
       "persisted_at": "2026-12-15T06:48:08.342Z"
+    },
+    "rule-14121": {
+      "learning_id": "rule-14121",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14121,
+      "title": "return 404 for invalid path misses",
+      "source_url": "https://github.com/actix/actix-web",
+      "source_version": "9ece96c6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T06:59:43.231Z"
+    },
+    "candidate_directive-return-404-for-invalid-path-misses": {
+      "item_id": "candidate_directive-return-404-for-invalid-path-misses",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q04N-return-404-for-invalid-path-misses.md",
+      "title": "return 404 for invalid path misses",
+      "repository": "actix/actix-web",
+      "source_version": "9ece96c6",
+      "content_hash": "b9381e37598d0768f69adddd598077b337658c2bf80785db5009bfbdbf152dd9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T06:59:44.040Z"
+    },
+    "rule-14122": {
+      "learning_id": "rule-14122",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14122,
+      "title": "phone owns the conference and sign-in; changes on either device apply to",
+      "source_url": "https://github.com/joreilly/Confetti",
+      "source_version": "2c740c1f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T06:59:46.859Z"
+    },
+    "candidate_directive-phone-owns-the-conference-and-sign-in-changes-on-either-device-apply-to": {
+      "item_id": "candidate_directive-phone-owns-the-conference-and-sign-in-changes-on-either-device-apply-to",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q2X7-phone-owns-the-conference-and-sign-in-changes-on-either-device-apply-to.md",
+      "title": "phone owns the conference and sign-in; changes on either device apply to",
+      "repository": "joreilly/Confetti",
+      "source_version": "2c740c1f",
+      "content_hash": "ad6c6e91e89ce1267ede5eb8c2f958c6d9957b1f97b4dcde2493618c7a9630cb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T06:59:47.660Z"
+    },
+    "rule-14123": {
+      "learning_id": "rule-14123",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14123,
+      "title": "keep the last pressure when a rust synchronous resource monitor",
+      "source_url": "https://github.com/envoyproxy/envoy",
+      "source_version": "58b1c791",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T06:59:50.359Z"
+    },
+    "candidate_directive-keep-the-last-pressure-when-a-rust-synchronous-resource-monitor": {
+      "item_id": "candidate_directive-keep-the-last-pressure-when-a-rust-synchronous-resource-monitor",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q5LK-keep-the-last-pressure-when-a-rust-synchronous-resource-monitor.md",
+      "title": "keep the last pressure when a rust synchronous resource monitor",
+      "repository": "envoyproxy/envoy",
+      "source_version": "58b1c791",
+      "content_hash": "da0f9549dd42638e4279ee7fc0cc56368d8d7f2571862b063545bc91ca8e4ab0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T06:59:51.130Z"
+    },
+    "candidate_directive-files-return-404-for-invalid-path-misses": {
+      "item_id": "candidate_directive-files-return-404-for-invalid-path-misses",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q9WX-files-return-404-for-invalid-path-misses.md",
+      "title": "files): return 404 for invalid path misses",
+      "repository": "actix-actix-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7a62897fe355b491d7842060906aa15f84ddb8346dd9fdf88e3bb5481a8af9f3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T06:59:56.723Z"
+    },
+    "candidate_directive-wear-phone-owns-the-conference-and-sign-in-changes-on-either-device-apply-to": {
+      "item_id": "candidate_directive-wear-phone-owns-the-conference-and-sign-in-changes-on-either-device-apply-to",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QB9P-wear-phone-owns-the-conference-and-sign-in-changes-on-either-device-apply-to.md",
+      "title": "wear): phone owns the conference and sign-in; changes on either device apply to",
+      "repository": "joreilly-confetti-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2c1b735ed9783412d684a2f320ec57c4b5e79641b27893d9010fe844789348cb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T06:59:58.499Z"
+    },
+    "candidate_directive-dynamic_modules-keep-the-last-pressure-when-a-rust-synchronous-resource-monitor": {
+      "item_id": "candidate_directive-dynamic_modules-keep-the-last-pressure-when-a-rust-synchronous-resource-monitor",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QD0M-dynamic_modules-keep-the-last-pressure-when-a-rust-synchronous-resource-monitor.md",
+      "title": "dynamic_modules: keep the last pressure when a rust synchronous resource monitor",
+      "repository": "envoyproxy-envoy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "902f9eb9bb71fa20424c6abc32dddf85a5e08569393569e47e883458c4e5da64",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T07:00:00.743Z"
     }
   },
   "ai-builder-brain": {

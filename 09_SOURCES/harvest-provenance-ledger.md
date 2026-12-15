@@ -19098,3 +19098,6 @@ Every entry in this ledger must capture:
 | `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `1c336c19` | Multi-dimensional audit evidence | 2026-12-15T06:36:09.732Z |
 | `learn-github-kamgurgul-cpu-info` | `https://github.com/kamgurgul/cpu-info` | `6953bf18` | Multi-dimensional audit evidence | 2026-12-15T06:47:58.762Z |
 | `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `8375b914` | Multi-dimensional audit evidence | 2026-12-15T06:48:01.700Z |
+| `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `9ece96c6` | Multi-dimensional audit evidence | 2026-12-15T06:59:43.632Z |
+| `learn-github-joreilly-confetti` | `https://github.com/joreilly/Confetti` | `2c740c1f` | Multi-dimensional audit evidence | 2026-12-15T06:59:47.235Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `58b1c791` | Multi-dimensional audit evidence | 2026-12-15T06:59:50.728Z |
