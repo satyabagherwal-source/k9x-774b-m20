@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T01:36:49.283Z",
+  "last_updated": "2026-12-15T01:47:27.735Z",
   "total_verified_learnings": 9320,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35776,
+  "total_items": 35779,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -247704,9 +247704,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "2bfa817c1b886cff32b3487a652e515ac40a6b043e24bcef1ccada6f2c39b588",
+      "content_hash": "ba07f98e730b1fa1e4edcd5104c76643ab6bdad7e47f5753158467af8d5875c4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T23:21:54.221Z"
+      "persisted_at": "2026-12-15T01:47:27.735Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -258028,8 +258028,8 @@
       "slug": "clementtsang-bottom",
       "platform": "github",
       "source_url": "https://github.com/ClementTsang/bottom",
-      "source_version": "6d799b5d",
-      "content_hash": "996ec7630bf5714fcfbbe07aac6816f1626b4b5e91f3ab66680ac6ce5a14efb7",
+      "source_version": "744d547c",
+      "content_hash": "2a1c53d3a7fe15df84eb19602db62c8416f16f41666ca74afe1c38ce7ec3b9dc",
       "dossier_path": "07_PROJECT_LEARNING/clementtsang-bottom-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clementtsang-bottom-learnings.md",
       "promoted_rules": [
@@ -258112,6 +258112,11 @@
           "number": 13162,
           "title": "add a group column for unix systems",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14088,
+          "title": "bump signpath version",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258119,7 +258124,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T19:54:10.354Z",
+      "verified_at": "2026-12-15T01:47:13.622Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258161,10 +258166,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-architecture-intelligence-clementtsang-bottom-core-invariant.md",
       "title": "Architecture Intelligence: ClementTsang/bottom Core Invariants",
       "repository": "ClementTsang/bottom",
-      "source_version": "6d799b5d",
-      "content_hash": "cba1066b618e7ae9e5128ee03391fda1cdf924ba8cc8ec23420c37ddd37bf064",
+      "source_version": "744d547c",
+      "content_hash": "a021d24f2045d1d3228617bf50bf9b48e98133cf9978f85a4ea3944834f0fa07",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T19:54:11.852Z"
+      "persisted_at": "2026-12-15T01:47:14.813Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom",
@@ -258173,10 +258178,10 @@
       "relative_path": "08_VERIFICATION/clementtsang-bottom-verification-protocol-empirical-defect-shield-for-clementtsa.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClementTsang/bottom",
       "repository": "ClementTsang/bottom",
-      "source_version": "6d799b5d",
-      "content_hash": "828a96bea8fd1c3e3248c72d21d30784178cd58d1b57a9b287111e9402039110",
+      "source_version": "744d547c",
+      "content_hash": "0a69314e49e461893cb9aa1d797902304afd14dcc07d5fcdda5c2e70d1ec3856",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T19:54:12.308Z"
+      "persisted_at": "2026-12-15T01:47:15.164Z"
     },
     "candidate_directive-other-set-unused_dependencies-lint-to-deny": {
       "item_id": "candidate_directive-other-set-unused_dependencies-lint-to-deny",
@@ -258198,9 +258203,9 @@
       "title": "Architecture Intelligence: clementtsang-bottom-learnings Core Invariants",
       "repository": "clementtsang-bottom-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b4c9946e808a5a1a2c04a680664f4a1ebdf696b2b1b8061c444f4de766cdbb5",
+      "content_hash": "c9fcb60e8f829f748baf423e8c61e66ae5d00ae0de419b28687fdacffaed6e43",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T19:54:28.070Z"
+      "persisted_at": "2026-12-15T01:47:24.578Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom-learnings",
@@ -258210,9 +258215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clementtsang-bottom-learnings",
       "repository": "clementtsang-bottom-learnings",
       "source_version": "HEAD",
-      "content_hash": "5251d196c06096672491d5d23b8fc341f7f6473c8876a7e6f06057fdc25ae7dc",
+      "content_hash": "9d011481357f307bc01c6bf0ec18ee26c281868c37ae5d24718bc93bde93fb40",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T19:54:28.494Z"
+      "persisted_at": "2026-12-15T01:47:24.844Z"
     },
     "learn-huggingface-burner22-numbat": {
       "learning_id": "learn-huggingface-burner22-numbat",
@@ -484777,13 +484782,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-D6LJ-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KDED-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "bb80b8c66c33597abf7732079479706b6be59b8a8fb1b105c1fb7bbcf800bb95",
+      "content_hash": "03302a6593ca55f75aed56bb0d84bb77452ee1f703135681b0d84b51a36a3a06",
       "domain_letter": "M",
-      "persisted_at": "2026-12-14T23:21:52.039Z"
+      "persisted_at": "2026-12-15T01:47:25.525Z"
     },
     "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant": {
       "item_id": "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant",
@@ -500373,6 +500378,44 @@
       "content_hash": "42f241c3c1c8f1ba20840bbd45369ea46fc3f84620e4067c88f36d54895ad95e",
       "domain_letter": "G",
       "persisted_at": "2026-12-15T01:36:45.020Z"
+    },
+    "rule-14088": {
+      "learning_id": "rule-14088",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14088,
+      "title": "bump signpath version",
+      "source_url": "https://github.com/ClementTsang/bottom",
+      "source_version": "744d547c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T01:47:13.622Z"
+    },
+    "candidate_directive-bump-signpath-version": {
+      "item_id": "candidate_directive-bump-signpath-version",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K4V9-bump-signpath-version.md",
+      "title": "bump signpath version",
+      "repository": "ClementTsang/bottom",
+      "source_version": "744d547c",
+      "content_hash": "dcd2cdedb22ed1564982f0aa8fa06cbf1aab61e07233a5252657550a2f75212d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T01:47:14.470Z"
+    },
+    "candidate_directive-ci-bump-signpath-version": {
+      "item_id": "candidate_directive-ci-bump-signpath-version",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KCEQ-ci-bump-signpath-version.md",
+      "title": "ci: bump signpath version",
+      "repository": "clementtsang-bottom-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d52e7364cc578cf82c236499cc8c715632c77e6ae01b3c3abdcbfc363afc5b27",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T01:47:24.243Z"
     }
   },
   "ai-builder-brain": {

@@ -3893,10 +3893,10 @@
     "repository": "ClementTsang/bottom",
     "platform": "github",
     "sourceUrl": "https://github.com/ClementTsang/bottom",
-    "sourceVersion": "6d799b5d",
+    "sourceVersion": "744d547c",
     "license": "MIT",
-    "contentHash": "996ec7630bf5714fcfbbe07aac6816f1626b4b5e91f3ab66680ac6ce5a14efb7",
-    "lastHarvestedAt": "2026-12-11T19:54:10.876Z",
+    "contentHash": "2a1c53d3a7fe15df84eb19602db62c8416f16f41666ca74afe1c38ce7ec3b9dc",
+    "lastHarvestedAt": "2026-12-15T01:47:14.117Z",
     "learningId": "learn-github-clementtsang-bottom"
   },
   "jhen0409-react-native-debugger": {

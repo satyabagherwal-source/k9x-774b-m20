@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T01:36:11.311Z",
-  "total_cycles_completed": 17925,
-  "total_learnings_persisted": 17925,
-  "total_rules_promoted": 15250,
+  "last_updated": "2026-12-15T01:47:14.123Z",
+  "total_cycles_completed": 17926,
+  "total_learnings_persisted": 17926,
+  "total_rules_promoted": 15251,
   "history": [
-    {
-      "timestamp": "2026-12-14T05:40:29.029Z",
-      "repository": "autotrust/GEV-26B-Decide",
-      "learningId": "learn-huggingface-autotrust-gev-26b-decide",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T05:40:37.955Z",
       "repository": "fabio-rovai/open-ontologies",
@@ -1403,6 +1396,13 @@
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T01:47:14.123Z",
+      "repository": "ClementTsang/bottom",
+      "learningId": "learn-github-clementtsang-bottom",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

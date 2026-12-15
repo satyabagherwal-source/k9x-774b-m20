@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T01:36:48.383Z",
+  "last_updated": "2026-12-15T01:47:25.947Z",
   "directives": [
     {
       "id": "CD-001",
@@ -138632,14 +138632,14 @@
       "staged_date": "2026-12-12"
     },
     {
-      "id": "CD-D6LJ",
+      "id": "CD-KDED",
       "directive_title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-D6LJ-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-KDED-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "status": "STAGED_FOR_HUMAN_REVIEW",
       "reason": "Human approval authorization required before canonical promotion",
-      "date_staged": "2026-12-14",
+      "date_staged": "2026-12-15",
       "domain_letter": "M"
     },
     {
@@ -149159,6 +149159,46 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-12AE2C-stream-popover-fix-missing-archive-icon-.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-K4V9",
+      "directive_title": "bump signpath version",
+      "source_repo": "ClementTsang/bottom",
+      "source_commit": "744d547c",
+      "staged_file": "11_INBOX/candidate-directives/CD-K4V9-bump-signpath-version.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-KCEQ",
+      "directive_title": "ci: bump signpath version",
+      "source_repo": "clementtsang-bottom-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KCEQ-ci-bump-signpath-version.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-595582",
+      "directive_title": "Project Learning Record (Full-Spectrum Forensic Harvest): zvec-ai/zvec-grep",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-595582-project-learning-record-full-spectrum-fo.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-REV-CDA6D3",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CDA6D3-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-15"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T01:36:48.723Z",
+  "last_updated": "2026-12-15T01:47:27.735Z",
   "total_records": 4103,
   "domains": {
     "A": {
@@ -19753,8 +19753,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "2bfa817c1b886cff32b3487a652e515ac40a6b043e24bcef1ccada6f2c39b588",
-      "created_at": "2026-12-14T23:21:54.221Z"
+      "content_hash": "ba07f98e730b1fa1e4edcd5104c76643ab6bdad7e47f5753158467af8d5875c4",
+      "created_at": "2026-12-15T01:47:27.735Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -22265,8 +22265,8 @@
       "title": "Architecture Intelligence: ClementTsang/bottom Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-architecture-intelligence-clementtsang-bottom-core-invariant.md",
       "repository": "ClementTsang/bottom",
-      "content_hash": "cba1066b618e7ae9e5128ee03391fda1cdf924ba8cc8ec23420c37ddd37bf064",
-      "created_at": "2026-12-11T19:54:11.852Z"
+      "content_hash": "a021d24f2045d1d3228617bf50bf9b48e98133cf9978f85a4ea3944834f0fa07",
+      "created_at": "2026-12-15T01:47:14.813Z"
     },
     "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants",
@@ -22274,8 +22274,8 @@
       "title": "Architecture Intelligence: clementtsang-bottom-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-learnings-architecture-intelligence-clementtsang-bottom-lear.md",
       "repository": "clementtsang-bottom-learnings",
-      "content_hash": "1b4c9946e808a5a1a2c04a680664f4a1ebdf696b2b1b8061c444f4de766cdbb5",
-      "created_at": "2026-12-11T19:54:28.070Z"
+      "content_hash": "c9fcb60e8f829f748baf423e8c61e66ae5d00ae0de419b28687fdacffaed6e43",
+      "created_at": "2026-12-15T01:47:24.578Z"
     },
     "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants",

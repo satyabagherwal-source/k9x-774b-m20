@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T01:36:15.772Z",
-    "lastVerified": "2026-12-15T01:36:15.772Z",
+    "lastChecked": "2026-12-15T01:47:23.211Z",
+    "lastVerified": "2026-12-15T01:47:23.211Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -133,8 +133,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T01:02:15.488Z",
-    "lastVerified": "2026-12-15T01:02:15.488Z",
+    "lastChecked": "2026-12-15T01:47:23.202Z",
+    "lastVerified": "2026-12-15T01:47:23.202Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1024,12 +1024,12 @@
     "lastVerified": "2026-12-14T09:24:03.165Z"
   },
   "provablehq-snarkos": {
-    "name": "aleo-labs-protocol/snarkOS",
+    "name": "snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T19:39:10.910Z",
-    "lastVerified": "2026-12-14T19:39:10.910Z",
+    "lastChecked": "2026-12-15T01:47:18.213Z",
+    "lastVerified": "2026-12-15T01:47:18.213Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -1038,7 +1038,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "03305a6e"
   },
   "clockworklabs-spacetimedb": {
     "name": "SpacetimeDB",
@@ -2618,11 +2619,21 @@
     "lastVerified": "2026-12-14T19:15:05.482Z"
   },
   "clementtsang-bottom": {
-    "name": "bottom",
+    "name": "ClementTsang/bottom",
     "officialUrl": "https://github.com/ClementTsang/bottom",
-    "lastChecked": "2026-12-13T15:21:08.411Z",
-    "revisionIdentifier": "6d799b5d",
-    "lastVerified": "2026-12-13T15:21:08.411Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-15T01:47:12.257Z",
+    "lastVerified": "2026-12-15T01:47:12.257Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-clementtsang-bottom",
+    "contentHash": "2a1c53d3a7fe15df84eb19602db62c8416f16f41666ca74afe1c38ce7ec3b9dc",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf": {
     "name": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
@@ -4285,9 +4296,9 @@
   "cozodb-cozo": {
     "name": "cozo",
     "officialUrl": "https://github.com/cozodb/cozo",
-    "lastChecked": "2026-12-13T21:49:41.038Z",
+    "lastChecked": "2026-12-15T01:47:20.710Z",
     "revisionIdentifier": "481af058",
-    "lastVerified": "2026-12-13T21:49:41.038Z"
+    "lastVerified": "2026-12-15T01:47:20.710Z"
   },
   "webrtc-rs-webrtc": {
     "name": "webrtc-rs/webrtc",
@@ -4924,9 +4935,9 @@
   "orange-cyberdefense-goad": {
     "name": "GOAD",
     "officialUrl": "https://github.com/Orange-Cyberdefense/GOAD",
-    "lastChecked": "2026-12-13T23:58:38.694Z",
+    "lastChecked": "2026-12-15T01:47:16.001Z",
     "revisionIdentifier": "74af01eb",
-    "lastVerified": "2026-12-13T23:58:38.694Z"
+    "lastVerified": "2026-12-15T01:47:16.001Z"
   },
   "cockroachdb-cockroach": {
     "name": "cockroach",
@@ -8824,5 +8835,19 @@
     "lastChecked": "2026-12-15T01:34:47.136Z",
     "revisionIdentifier": "525cd241",
     "lastVerified": "2026-12-15T01:34:47.136Z"
+  },
+  "alfa546-crawler": {
+    "name": "Crawler",
+    "officialUrl": "https://github.com/alfa546/Crawler",
+    "lastChecked": "2026-12-15T01:47:10.736Z",
+    "revisionIdentifier": "8d10a017",
+    "lastVerified": "2026-12-15T01:47:10.736Z"
+  },
+  "ehpanda-team-ehpanda": {
+    "name": "EhPanda",
+    "officialUrl": "https://github.com/EhPanda-Team/EhPanda",
+    "lastChecked": "2026-12-15T01:47:13.182Z",
+    "revisionIdentifier": "95aa506a",
+    "lastVerified": "2026-12-15T01:47:13.182Z"
   }
 }
