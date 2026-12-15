@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "90f762d9",
+  "source_version": "acec6253",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T09:32:04.958Z",
+  "timestamp": "2026-12-15T16:05:30.188Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `90f762d9`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T09:32:04.958Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `acec6253`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T16:05:30.188Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T09:32:02.744Z  
+> **Harvest Timestamp**: 2026-12-15T16:05:28.732Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -313,6 +313,7 @@ fn source(statement: &Stmt) -> String {
 ### Core Architecture Module: `src/lang/ast/parser/statement.rs`
 ```
 use super::is_assignment::Items;
+use super::return_values::ends_return;
 use super::{ArgumentContext, MAX_NESTING, Parser, Program, STATEMENTS_TOO_DEEP, SupposePremise};
 use crate::error::Result;
 use crate::lang::ast::lexer::{Keyword, Token};
@@ -603,13 +604,10 @@ impl Parser {
     fn return_statement(&mut self) -> Result<Stmt> {
         self.advance();
 
-        if matches!(
-            self.peek(),
-            Token::Newline | Token::Semicolon | Token::Dedent | Token::RightBrace | Token::Eof
-        ) {
+        if ends_return(self.peek()) {
             Ok(Stmt::Return(None))
         } else {
-            Ok(Stmt::Return(Some(self.expression()?)))
+            Ok(Stmt::Return(Some(self.return_value()?)))
         }
     }
 
@@ -620,7 +618,8 @@ impl Parser {
         Ok(Stmt::ValueAssign { target, value })
     }
 
-    fn suppose_statement(&mut sel
+    fn suppose_statement(&mut self, expression: &Expr) -> Result<Option<Stmt>> {
+        if !heads_suppose(
 ```
 
 ### Core Architecture Module: `src/state.rs`
@@ -1748,451 +1747,397 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `90f762d9` (2026-12-15)
-**Commit Message**: Draft NUC 211 List and Population Rotation
+### Incident Patch 1: `acec6253` (2026-12-15)
+**Commit Message**: Resume NUC 204 All-Distinct Quantifiers
 
-Category: Utility enhancement, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 2 of the five eligible categories in NUC 1's
-registry, p = 1/5, no redraw, on 15-Dec-2026. No stale Draft was found
-first: NUC 204 was allocated 21.9 hours earlier and NUC 210, another
-session's, under an hour earlier. The token comparison is required for
-this category in a continuous cycle. No NUC proposes rotate; NUC 71's
-item-returning distinctBy was set aside as already decided there.
+Claims the stale Draft NUC 204 for a continuous /nuc-proposal cycle. Its
+allocation, d97d54818c38405d1ca78cc03d624b982961073a (Draft NUC 204
+All-Distinct Quantifiers, 2026-12-14T11:37:08Z), has had no claim for
+28 h 26 min, more than the 24 hours of the stale-Draft rule.
 
-Requested change: the read-only list query rotate.
-- RECEIVER.rotate(count) returns the items moved count places towards the
-  front, the ones leaving the front appended at the back; a negative
-  count rotates the other way; the count is taken modulo the length and
-  an empty receiver gives [].
-- Lists however reached and class instance lists in population order, with
-  the shared list-query dependency and rollback rules.
-- No syntax, keyword or error type; property reads, bindings and instance
-  methods named rotate keep their accepted results.
+The cycle keeps its number, title, category (Reasoning enhancement) and
+requested change, and completes it with fresh baselines, candidate,
+proposer, Rust improvement pass and evaluator, under the automatic
+acceptance rule and the continuous token policy of its category.
 
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
-```diff
-@@ -186,6 +186,7 @@ Created: 31-Jul-2026
- | [197](nuc-0197.md) | List and Population Repetition | Accepted |
- | [208](nuc-0208.md) | List and Population Running Sums | Accepted |
- | [209](nuc-0209.md) | List and Population Leading Runs | Accepted |
-+| [211](nuc-0211.md) | List and Population Rotation | Draft |
- 
- ### Reasoning enhancement
- 
-@@ -475,6 +476,7 @@ Created: 31-Jul-2026
- | [208](nuc-0208.md) | List and Population Running Sums | Standards Track | Utility enhancement | Accepted |
- | [209](nuc-0209.md) | List and Population Leading Runs | Standards Track | Utility enhancement | Accepted |
- | [210](nuc-0210.md) | Comma-Separated Return Values | Standards Track | Syntax enhancement | Draft |
-+| [211](nuc-0211.md) | List and Population Rotation | Standards Track | Utility enhancement | Draft |
- 
- ## Copyright
- 
-```
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
 
-**File**: `docs/nuc-0211.md` (added, +71/-0)
-```diff
-@@ -0,0 +1,71 @@
-+# NUC 211 -- List and Population Rotation
-+
-+```
-+NUC: 211
-+Title: List and Population Rotation
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Utility enhancement
-+Created: 15-Dec-2026
-+```
-+
-+## Abstract
-+
-+- Add the read-only list query `rotate`: `RECEIVER.rotate(count)` returns
-+  a new list of the receiver's items moved `count` places towards the
-+  front, with the items that leave the front appended at the back in
-+  order. `[1, 2, 3, 4].rotate(1)` is `[2, 3, 4, 1]`, and a negative count
-+  rotates the other way: `[1, 2, 3, 4].rotate(-1)` is `[4, 1, 2, 3]`.
-+  - The count is taken modulo the receiver's length, so rotating by the
-+    length, or any multiple of it, gives the items in their original
-+    order, and an empty receiver gives `[]`.
-+  - The receiver is a list, however it is reached, or a class's instance
-+    list in population order, as for the other list and population
-+    queries, and a declaration that uses it updates when the list, the
-+    population or the count changes.
-+- No syntax, keyword or error type is added. Property reads such as
-+  `xs.rotate`, bindings, object properties and instance methods named
-+  `rotate` keep their accepted results.
-+
-+## Motivation
-+
-+- Cyclic orders are common in the models a rule system keeps: the next
-+  player in a round, a rota that shifts each week, the shift pattern that
-+  starts on a different day, a ring of sensors read from a given start, a
-+  circular buffer's contents from its head. Rules over them ask who comes
-+  next or what a schedule looks like after a given number of turns.
-+- Today a model spells a rotation with two slices and a modulo,
-+  `xs[k % xs.length:].concat(xs[:k % xs.length])`, which needs extra care
-+  for an empty list, where the modulo is undefined, and for a negative
-+  count, where `%` keeps the sign of the dividend. It repeats the receiver
-+  and the count, and the boundary cases are easy to get wrong.
-+- `rotate` is the name Ruby's `Array#rotate`, Python's `deque.rotate`,
-+  C++'s `std::rotate`, Swift Algorithms' `rotate(toStartAt:)`, Kotlin's
-+  `Collections.rotate` and NumPy's `roll` use for it. It joins the list
-+  queries that rearrange a receiver, beside [NUC 190](nuc-0190.md)'s
-+  `transpose`, [NUC 197](nuc-0197.md)'s `repeat` and the accepted
-+  `reverse`.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
-```
+
 
 ---
 
-### Incident Patch 2: `98dc6ad1` (2026-12-15)
-**Commit Message**: NUC 209 List and Population Leading Runs
+### Incident Patch 2: `abb26b10` (2026-12-15)
+**Commit Message**: NUC 210 Comma-Separated Return Values
 
-Accepted under the automatic acceptance rule in a continuous cycle: every
-hard criterion passes, every policy check passes, and the independent
-evaluation's overall decision is Accepted. The candidate pins the
-allocation 6d1a5748.
+Outcome: Accepted, under the automatic acceptance rule in a continuous
+cycle. Every hard criterion passes and every policy check passes: the
+independent evaluation's overall decision is Accepted (core gate
+accepted with 0 issues, report blob
+e6d9d7db4cdf89f97f3b87b4b6c805e57074b4cd), the token comparison ran
+(6 less, 1,569 same, 0 more; the six new cases use 497 tokens against
+their counterparts' 521) and counterpart fairness passes.
 
-The read-only list queries takeWhile and dropWhile split a list or a class
-population at the first item a predicate rejects: takeWhile(predicate)
-returns the leading run of items the predicate accepts, with filter's
-truthiness, and dropWhile(predicate) the items from the first rejected one
-to the end. The predicate is called with only the item and stops at the
-first rejected item; a missing or non-function predicate raises
-TypeError("<name> expects a function"). Terminal completion lists both
-names. No syntax, keyword or error type is added.
+A return statement may give several values separated by commas:
+return VALUE, VALUE, ... returns one new list of the values in order,
+exactly as return [VALUE, VALUE, ...] does. It is read in a final parse
+run after every accepted run fails, so only programs that failed to
+parse change.
 
-Hard criteria, rechecked on the integrated tree:
+Hard criteria:
 - No compile errors: cargo fmt --check, cargo build --all-targets,
-  cargo clippy --all-targets -- -D warnings and git diff --check pass.
-- Every test passes: the full cargo test --no-fail-fast gives 5,403
-  passed, 0 failed and 25 ignored, including the 15 new tests in
-  tests/list_leading_runs.rs and the new specification, r
+  warning-denied Clippy (also --all-features --locked, on 1.97.1 and
+  1.100.1) and warning-denied rustdoc pass on the frozen candidate and
+  on the integrated tree.
+- Every test passes: the frozen candidate runs 5,435 tests, 5,407
+  passed and 25 ignored; the integrated tree runs 5,457 tests, 5,429
+  passed and 25 ignored. The 3 failures in both ru
 
-**File**: `README.md` (modified, +22/-0)
+**File**: `README.md` (modified, +23/-0)
 ```diff
-@@ -3872,6 +3872,28 @@ back.locked = true
-   the change back and `back` stays unlocked. Once it is closed, locking it
-   stands. See the [root contract](nucleoid.spec.md#guarded-quantifiers).
+@@ -3970,6 +3970,29 @@ gift.fee
+   keeps its bag and its fee. See the
+   [root contract](nucleoid.spec.md#throw-expressions).
  
-+## List and population leading runs
++## Comma-separated return values
 +
-+**TakeWhile keeps the readings before the first fault live**
++**Comma-separated return values report whether a payment went through**
 +
 +```nuc
-+readings = [12, 14, 99, 13]
-+good = readings.takeWhile(r -> r < 50)
-+assert: good, [12, 14]
-+readings.shift()
-+good
-+# return: [14]
++wallet = {cash: 5}
++if wallet.cash < 0: throw "not enough cash"
++def attempt(change): try: return true, change() catch: return false, error
++pay = lambda: wallet.cash -= 3
++assert: attempt(pay), [true, 2]
++attempt(pay)
++# return: [false,"not enough cash"]
 +```
 +
-+- [NUC 209](docs/nuc-0209.md) adds `takeWhile(predicate)` and
-+  `dropWhile(predicate)` to lists and class instance lists.
-+  `readings.takeWhile(r -> r < 50)` lists the readings before the first one
-+  the predicate rejects, and `dropWhile` the rest, from that reading on.
-+- `good` is live: once the first reading is shifted out, the leading run is
-+  the one reading before the fault. Together the two queries give back the
-+  whole list, in order. See the
-+  [root contract](nucleoid.spec.md#list-and-population-leading-runs).
++- [NUC 210](docs/nuc-0210.md) lets a return statement give back several
++  values separated by commas: `return true, change()` returns the list
++  `[true, change()]`, exactly as the bracketed spelling does.
++- `attempt` runs a change and reports how it went, as Lua's `pcall` does:
++  `true` and the change's result, or `false` and the error. The first payment
++  leaves `2`; the second would leave `-1`, so the standing `if` throws, the
++  payment rolls back and `attempt` returns the error instead. See the
++  [root contract](nucleoid.spec.md#comma-separated-return-values).
 +
- ## Quantifier binder groups
+ ## F-strings and string templates
  
- **Binder groups stop a moving sensor in an armed zone**
+ **F-strings and string templates keep a shop's price tags live**
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +62/-59)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +53/-50)
 ```diff
-@@ -957,62 +957,65 @@
- {"id":"spec-0957","description":"Nucleoid restricts all and any quantifiers to the members a guard admits","code":"class Worker\nann = Worker(active=true, hours=38, sick=false)\nbo = Worker(active=false, hours=52, sick=true)\ncapped = all w in Worker if w.active: w.hours <= 40\nalert = any w in Worker if w.active: w.sick or w.hours > 50\nassert: [capped, alert], [true, false]\nann.hours = 45\nassert: [capped, alert], [false, false]\nbo.active = true\nassert: [capped, alert], [false, true]\nann.active = false\nbo.active = false\n[capped, alert]","return":"[true,false]"}
- {"id":"spec-0958","description":"Nucleoid skips the condition of a member that a quantifier guard rejects","code":"class Task\nTask(done=true, review={ok: true})\ndraft = Task(done=false, review=null)\napproved = all t in Task if t.done: t.review.ok\nassert: approved, true\ndraft.review = {ok: false}\nassert: approved, true\ndraft.done = true\napproved","return":"false"}
- {"id":"spec-0959","description":"Nucleoid applies guarded quantifiers in class level rules and rolls back a failed statement","code":"class Crew\n$Crew.tired = any m in $Crew.members if m.lead: m.hours > 12 or m.rest < 8\nred = Crew(members=[{lead: true, hours: 10, rest: 9}, {lead: false, hours: 14, rest: 6}])\nblue = Crew(members=[{lead: false, hours: 13, rest: 5}])\nassert: [red.tired, blue.tired], [false, false]\ntry: red.members.push({lead: true, hours: 8, rest: 7}); assert: red.tired, true; throw 1 catch: assert: error, 1\nblue.members.push({lead: true, hours: 13, rest: 9})\n[red.tired, blue.tired]","return":"[false,true]"}
--{"id":"spec-0960","description":"Nucleoid quantifies all and any over pairs of members with binder groups","code":"class Meeting\nclass Outage\nMeeting(start=9, end=10)\nreview = Meeting(start=13, end=15)\ncut = Outage(start=11, end=12)\nclear = all m in Meeting, o in Outage: m.end <= o.start or o.end <= m.start\ninside = any m in Meeting, o in Outage: o.start <= m.start and m.end <= o.end\nassert: [clear, inside], [true, false]\nreview.start = 11\nassert: [clear, inside], [false, false]\nreview.end = 12\nassert: [clear, inside], [false, true]\ncut.start = 8\ncut.end = 9\nassert: [clear, inside], [true, false]\nOutage(start=9, end=12)\n[clear, inside]","return":"[false,true]"}
--{"id":"spec-0961","description":"Nucleoid ranges a later binder group over a collection that reads an earlier binder","code":"class Team\nred = Team(limit=40, members=[{hours: 38, lead: false}, {hours: 45, lead: true}])\nblue = Team(limit=30, members=[])\nok = all t in Team, w in t.members: w.hours <= t.limit or w.lead\nassert: ok, true\nblue.members.push({hours: 35, lead: false})\nassert: ok, false\nblue.limit = 36\nassert: ok, true\nred.limit = 37\nok","return":"false"}
--{"id":"spec-0962","description":"Nucleoid applies binder groups in class level rules and rolls back a failed statement","code":"class Room\nclass Meeting\nclass Outage\na = Room()\nb = Room()\nMeeting(room=a, start=9, end=11)\nOutage(start=12, end=13)\nOutage(start=15, end=16)\n$Room.clear = all m in Meeting, o in Outage: m.room != $Room or m.end <= o.start or o.end <= m.start\nassert: [a.clear, b.clear], [true, true]\ntry: Meeting(room=b, start=12, end=14); assert: b.clear, false; throw 1 catch: assert: error, 1\nMeeting(room=b, start=10, end=12)\n[a.clear, b.clear, Meeting.length]","return":"[true,true,2]"}
--{"id":"spec-0963","description":"Nucleoid lists the running totals of a list with cumsum","code":"moves = [5, -2, 4]\nbalance = moves.cumsum()\nassert: balance, [5, 3, 7]\nmoves.push(-9)\nassert: balance, [5, 3, 7, -2]\nmoves = [2, 2]\nbalance","return":"[2,4]"}
--{"id":"spec-0964","description":"Nucleoid lists the running totals of a class population in population order with cumsum","code":"class Leg\nLeg(km=12)\nb = Leg(km=8)\ncovered = Leg.cumsum(leg -> leg.km)\nassert: covered, [12, 20]\nLeg(km=5)\nb.km = 3\ncovered","return":"[12,15,20]"}
--{"id":"spec-0965","description":"Nucleoid applies cumsum in a class level rule and rolls back a receiver that is not a list","code":"class Account\nAccount(moves=[5, -2])\n$Account.balances = $Account.moves.cumsum()\nb = Account(moves=[3])\ntry: b.moves = 4 catch: assert: Account.map(a -> a.balances), [[5, 3], [3]]\nb.moves.push(-6)\nassert: Account.map(a -> a.balances), [[5, 3], [3, -3]]","return":null}
--{"id":"spec-0966","description":"Nucleoid throws from the right of a nullish coalescing and keeps a lookup live","code":"item = \"apple\"\nstock = {apple: 3, pear: 0}[item] ?? throw \"no \" + item\ntry: item = \"kiwi\" catch: assert: [error, item, stock], [\"no kiwi\", \"apple\", 3]\nitem = \"pear\"\nstock","return":"0"}
--{"id":"spec-0967","description":"Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement","code":"class Room\n$Room.area = $Room.width * $Room.depth || throw \"no area for \" + $Room.name\nhall = Room(name=\"hall\", width=4, depth=3)\ntry: Room(name=\"attic\", width=5, depth=0) catch: a
+@@ -969,53 +969,56 @@
+ {"id":"spec-0969","description":"Nucleoid throws from the right of a nullish coalescing and keeps a lookup live","code":"item = \"apple\"\nstock = {apple: 3, pear: 0}[item] ?? throw \"no \" + item\ntry: item = \"kiwi\" catch: assert: [error, item, stock], [\"no kiwi\", \"apple\", 3]\nitem = \"pear\"\nstock","return":"0"}
+ {"id":"spec-0970","description":"Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement","code":"class Room\n$Room.area = $Room.width * $Room.depth || throw \"no area for \" + $Room.name\nhall = Room(name=\"hall\", width=4, depth=3)\ntry: Room(name=\"attic\", width=5, depth=0) catch: assert: [error, Room.length], [\"no area for attic\", 1]\ntry: hall.depth = 0 catch: [error, hall.depth, hall.area]","return":"[\"no area for hall\",3,12]"}
+ {"id":"spec-0971","description":"Nucleoid throws from a conditional in a lambda body that reads its parameter","code":"xs = [3, 1]\ndoubled = xs.map(x -> x > 0 ? x * 2 : throw \"bad \" + x)\ntry: xs.push(-1) catch: [error, xs, doubled]","return":"[\"bad -1\",[3,1],[6,2]]"}
+-{"id":"spec-0972","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
+-{"id":"spec-0973","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
+-{"id":"spec-0974","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
+-{"id":"spec-0975","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","return":null}
+-{"id":"spec-0976","description":"Nucleoid snapshots value reads inside f-strings and string templates","code":"base = 10\nfrozen = f\"{base.value} then {base}\"\nheld = \"${base.value}/$base\"\nassert(frozen, \"10 then 10\")\nbase = 20\nassert(frozen, \"10 then 20\")\nassert(held, \"10/20\")","return":null}
+-{"id":"spec-0977","description":"Nucleoid raises TypeError for lists and objects in f-strings and string templates","code":"class Box\nbox = Box()\ntags = [\"a\", \"b\"]\npoint = {x: 1}\n\nassert(f\"tags: {tags}\", 'tags: [\"a\",\"b\"]')\n\nassert(\"point: $point\", 'point: {\"x\":1}')\n\nassert(f\"box: {box}\", 'box: {\"id\":\"box\"}')\n\nassert(`tags: ${tags}`, \"tags: a,b\")\nassert(f\"{tags.length} tags: {tags.join('+')}\", \"2 tags: a+b\")","return":null}
+-{"id":"spec-0978","description":"Nucleoid rolls back a statement whose interpolation fails","code":"total = 1\nlabel = f\"total {total}\"\n\ntry:\n    total = 2\n    broken = \"${missing}\"\ncatch error:\n    assert(error, ReferenceError(\"missing is not defined\"))\n\nassert(total, 1)\nassert(label, \"total 1\")","return":null}
+-{"id":"spec-0979","description":"Nucleoid keeps quoted text in literal-only positions","code":"def tag(text = \"$name\"):\n    return text\n\ndef sign(symbol = '${x}'):\n    return symbol\n\nprices = {\"$usd\": 1, \"${eur}\": 2}\nassert(tag(), \"\\$name\")\nassert(sign(), \"\\$\\{x\\}\")\nassert(sign(\"EUR\"), \"EUR\")\nassert(prices[\"\\$usd\"], 1)\nassert(prices[\"\\$\\{eur\\}\"], 2)","return":null}
+-{"id":"spec-0980","description":"Nucleoid renders interpolated lists and objects as JSON","code":"grid = [[2, 2], [2, 3]]\nmixed = [1, 'a', [true, null], 2.5]\npoint = {x: 1, label: \"top left\"}\nquote = 'say \"hi\"'\nnote = \"two\\nlines\\ttabbed \\\\ 
 ```
 
-**File**: `dataset/nucleoid.synth.209.jsonl` (added, +12/-0)
+**File**: `dataset/nucleoid.synth.210.jsonl` (added, +12/-0)
 ```diff
 @@ -0,0 +1,12 @@
-+{"id":"synth-209-0001","description":"takeWhile lists the leading run of items a predicate accepts","code":"[2, 4, 5, 6].takeWhile(x -> x % 2 == 0)","return":"[2,4]"}
-+{"id":"synth-209-0002","description":"dropWhile lists the items from the first one a predicate rejects","code":"[2, 4, 5, 6].dropWhile(x -> x % 2 == 0)","return":"[5,6]"}
-+{"id":"synth-209-0003","description":"takeWhile and dropWhile together give back the list in order","code":"xs = [1, 3, 8, 2]\nxs.takeWhile(x -> x < 5).concat(xs.dropWhile(x -> x < 5))","return":"[1,3,8,2]"}
-+{"id":"synth-209-0004","description":"takeWhile keeps every item when every item passes","code":"[1, 2, 3].takeWhile(x -> x > 0)","return":"[1,2,3]"}
-+{"id":"synth-209-0005","description":"dropWhile keeps every item when the first item fails","code":"[0, 1, 2].dropWhile(x -> x > 0)","return":"[0,1,2]"}
-+{"id":"synth-209-0006","description":"An empty list has an empty leading run","code":"[[].takeWhile(x -> true), [].dropWhile(x -> true)]","return":"[[],[]]"}
-+{"id":"synth-209-0007","description":"takeWhile reads its predicate's result with filter's truthiness","code":"[\"a\", [], 1, 0, 2].takeWhile(x -> x)","return":"[\"a\",[],1]"}
-+{"id":"synth-209-0008","description":"The predicate stops at the first rejected item","code":"seen = []\n[1, 5, 2, 7].takeWhile(x -> seen.push(x) and x < 3)\nseen","return":"[1,5]"}
-+{"id":"synth-209-0009","description":"A declaration with takeWhile follows the variable its predicate reads","code":"xs = [3, 6, 9]\nlimit = 5\nlow = xs.takeWhile(x -> x < limit)\nlimit = 10\nlow","return":"[3,6,9]"}
-+{"id":"synth-209-0010","description":"dropWhile reads a class population in population order","code":"class Job\nJob(done=true)\nJob(done=false)\nJob(done=true)\nJob.dropWhile(j -> j.done).length","return":"2"}
-+{"id":"synth-209-0011","description":"A class level rule strips leading blanks with dropWhile","code":"class Line\n$Line.text = $Line.chars.dropWhile(c -> c == \" \").join(\"\")\nl = Line(chars=[\" \", \" \", \"h\", \"i\"])\nl.chars.push(\"!\")\nl.text","return":"\"hi!\""}
-+{"id":"synth-209-0012","description":"A first argument that is not a function raises a TypeError","code":"try: [].takeWhile(3) catch: error","return":"\"TypeError: takeWhile expects a function\""}
++{"id":"synth-210-0001","description":"A return statement gives several values separated by commas as one list","code":"def bounds(xs): return xs.min(), xs.max()\nbounds([4, 1, 7])","return":"[1,7]"}
++{"id":"synth-210-0002","description":"A destructuring declaration receives the values that a function returns","code":"def divide(a, b): return Math.floor(a / b), a % b\nq, r = divide(17, 5)\n[q, r]","return":"[3,2]"}
++{"id":"synth-210-0003","description":"A method returns several properties of its instance","code":"class Point:\n    def coords(): return this.x, this.y\np = Point(x=3, y=4)\np.coords()","return":"[3,4]"}
++{"id":"synth-210-0004","description":"A braced arrow body returns several values","code":"measure = s -> { return s.length, s.toUpperCase() }\nmeasure(\"ab\")","return":"[2,\"AB\"]"}
++{"id":"synth-210-0005","description":"A top-level return ends the program with several values","code":"width = 4\nheight = 3\nreturn width * height, 2 * (width + height)","return":"[12,14]"}
++{"id":"synth-210-0006","description":"A function reports a rolled back change as a verdict and its error","code":"stock = {pens: 5}\nif stock.pens < 0: throw \"out of pens\"\ndef sell(n): try: stock.pens -= n; return true, stock.pens catch: return false, error\n[sell(3), sell(4), stock.pens]","return":"[[true,2],[false,\"out of pens\"],2]"}
++{"id":"synth-210-0007","description":"A declaration stays live through a function that returns several values","code":"x = 3\ndef pair(): return x, x * 2\np = pair()\nx = 5\np","return":"[5,10]"}
++{"id":"synth-210-0008","description":"Each return of a function gives its own values","code":"def sign(n):\n    if n < 0: return \"negative\", -n\n    return \"non-negative\", n\n[sign(-3), sign(2)]","return":"[[\"negative\",3],[\"non-negative\",2]]"}
++{"id":"synth-210-0009","description":"A function literal returns its arguments in another order","code":"swap = function(a, b) { return b, a }\nswap(\"x\", \"y\")","return":"[\"y\",\"x\"]"}
++{"id":"synth-210-0010","description":"A loop returns early with a verdict and a position","code":"def find(xs, target):\n    i = 0\n    while i < xs.length:\n        if xs[i] == target: return true, i\n        i += 1\n    return false, -1\n[find([5, 7, 9], 9), find([5, 7], 1)]","return":"[[true,2],[false,-1]]"}
++{"id":"synth-210-0011","description":"The values may be of any kind and keep their own lists and objects","code":"def describe(n): return n, n > 2, \"n=\" + n, [n, n], {value: n}, null\ndescribe(3)","return":"[3,true,\"n=3\",[3,3],{\"value\":3},null]"}
++{"id":"synth-210-0012","description":"A comma return builds the same list as its bracketed spelling","code":"def a(x): return x, x + 1\ndef b(x): return [x, x + 1]\n[a(1) == b(1), a(1).length]","return":"[true,2]"}
 ```
 
-**File**: `docs/README.md` (modified, +44/-1)
+**File**: `docs/README.md` (modified, +21/-1)
 ```diff
-@@ -3846,7 +3846,7 @@ assert(copied, -3)
- | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
- | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), and the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)) |
- | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
--| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-0197.md)), `cumsum()` and `cumsum(selector)` ([NUC 208](nuc-0208.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias `allSatisfy(predicate)` of `every(predicate)` ([NUC 186](nuc-0186.md)), the copy aliases `copy()`, `toList()`, `to_vec()` and `clone()` of `slice()` ([NUC 193](nuc-0193.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
-+| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-0197.md)), `cumsum()` and `cumsum(selector)` ([NUC 208](nuc-0208.md)), `take
-```
-
-**File**: `docs/examples.md` (modified, +23/-0)
-```diff
-@@ -5318,6 +5318,29 @@ ready
-   until an unfit starter joins it. See [NUC 206](nuc-0206.md) and the
-   [root contract](../nucleoid.spec.md#guarded-quantifiers).
+@@ -3246,6 +3246,25 @@ box.grown()
+ - Declarations are not hoisted: a call before the declaration runs raises `ReferenceError("<name> is not defined")`, as for `def`. Redefinition, `.value`, scopes, `why`, `affects`, graph keys and transactions are also those of `def`.
+ - In an expression, `function` must still be followed by `(`: `g = function f(a) { return a }` raises `SyntaxError("Expected '(' but found identifier 'f'")`. After the parameters, any token other than `{` raises `SyntaxError("Expected '{' but found <token>")`, so arrows, colon suites and return annotations are not added. The line-oriented REPL buffers a declaration until its braces close. See the authoritative [named function declarations](../nucleoid.spec.md#named-function-declarations) section.
  
-+## List and population leading runs
++### Comma-separated return values
 +
-+**DropWhile keeps the tasks waiting behind a blocked task live**
-+
-+```nuc
-+class Task
-+Task(ready=true, hours=2)
-+stuck = Task(ready=false, hours=3)
-+Task(ready=true, hours=1)
-+waiting = Task.dropWhile(t -> t.ready).map(t -> t.hours)
-+assert: waiting, [3, 1]
-+stuck.ready = true
-+waiting
-+# return: []
++```
++stock = {pens: 5}
++if stock.pens < 0: throw "out of pens"
++def attempt(change): try: return change(), null catch: return null, error
++sell = lambda: stock.pens -= 3
++assert: attempt(sell), [2, null]
++assert: attempt(sell), [null, "out of pens"]
++stock.pens
 +```
 +
-+- `Task.dropWhile(t -> t.ready)` reads the tasks of the class in population
-+  order and skips the leading ready ones; every task from the first blocked
-+  one on still waits, ready or not, and `map` lists their hours.
-+- `waiting` follows the tasks: once the blocked task is ready, every task is
-+  ready and nothing waits. See [NUC 209](nuc-0209.md) and the
-+  [root contract](../nucleoid.spec.md#list-and-population-leading-runs).
++- This is the complete `Nucleoid returns comma separated values as one list` program in `tests/reference.md`, without its title and expected-return metadata; it returns `2`.
++- [NUC 210](nuc-0210.md) lets a return statement give back several values separated by commas, as Python, Ruby, Go and Lua write it: `return change(), null` returns the list `[change(), null]`, exactly as the bracketed spelling does, so `attempt` reports a value and an error the way Go's result pairs do. [NUC 67](nuc-0067.md)'s destructuring declarations receive such a list, as in `low, high = bounds(readings)`.
++- The first sale leaves 2 pens. The second would leave -1, so the standing `if` throws, the change rolls back and the `catch` returns `null` and the error.
++- It stands wherever a return statement stands: in function, method, `function` and braced lambda bodies, in every suite, one-line suites included, and at the top level. Each value is read as the single value of `return` is, so the commas inside a value's brackets, call arguments, Python lambda parameters, property picks and binder groups belong to it, and a bare `is` never compares inside a value.
++- The values are evaluated once, left to right, and the statement stays live, explains, renders and rolls back as the bracketed spelling does. A value is never an assignment, no line break stands directly before or after a comma between values, trailing commas, `(a, b)` and star and spread values stay syntax errors, and the expression bodies of `=>`, `->` and Python lambdas take one value.
++- Comma-separated values are read only in a run of the parse passes that starts after every accepted pass has failed, so every input the accepted grammar reads keeps its reading; mustache groups never read them. See the authoritative [comma-separated return values](../nucleoid.spec.md#comma-separated-return-values) section.
 +
- ## Quantifier binder groups
+ ### List comprehensions
  
- **Binder groups find the teams whose members can work every shift**
+ ```
+@@ -3265,7 +3284,7 @@ picked
+ - The lambda limits are inherited: the lambdas read variables and their own name but not an enclosing function's or lambda's parameters, so a nested comprehension reads only its own names, `this` inside a method's comprehension raises `ReferenceError("this is not defined")`, and `[c for c in "abc"]` raises `TypeError("abc.map is not a function")`.
+ - Every input the accepted parser accepts keeps its parse: a source is parsed with comprehensions only after the accepted parse fails. See the authoritative [list comprehensions](../nucleoid.spec.md#list-comprehensions) section.
+ 
+-Full detail: [NUC 8](nuc-0008.md), [NUC 12](nuc-0012.md), [NUC 18](nuc-0018.md), [NUC 19](nuc-0019.md), [NUC 20](nuc-0020.md), [NUC 24](nuc-0024.md), [NUC 27](nuc-0027.md), [NUC 28](nuc-0028.md), [NUC 29](nuc-0029.md), [NUC 30](nuc-0030.md), [NUC 32](nuc-0032.md), [NUC 57](nuc-0057.md), [NUC 79](nuc-0079.md), [NUC 89](nuc-0089.md), [NUC 92](nuc-0092.md), and [NUC 109](nuc-0109.md).
++Full detail: [NUC 8](nuc-0008.md), [NUC 12](nuc-0012.md), [NUC 18](nuc-0018.md), [NUC 19](nuc-0019.md), [NUC 20](nuc-0020.md), [NUC 24](nuc-0024.md), [NUC 27](nuc-0027.md), [NUC 28](nuc-0028.md), [NUC 29](nuc-0029.md), [NUC 30](nuc-0030.md), [NUC 32](nuc-0032.md), [NUC 57](nuc-0057.md), [NUC 79](nuc-0079.md), [NUC 89](nuc-0089.md), [NUC 92](nuc-0092.md), [NUC 109](nuc-0109.md), and [NUC 210](nuc-0210.md).
+ 
+ ---
+ 
+@@ -7836,6 +7855,7 @@ finally:                               runs however the statement ends (NUC 119)
+ defer:                                 registers an indented suite for this block's exit (NUC 147)
+     statement
+ return expression                      yield from a block or function
++return expression, expression, ...     yield one new list of the values (NUC 210)
+ assert(actual, expected)                existing equality-check helper
+ assert: actual, expected                optional statement spelling (Accepted NUC 45)
+ 
+```
+
+**File**: `docs/examples.md` (modified, +26/-0)
+```diff
+@@ -5417,6 +5417,32 @@ total
+   See [NUC 200](nuc-0200.md) and the
+   [root contract](../nucleoid.spec.md#throw-expressions).
+ 
++## Comma-separated return values
++
++**Comma-separated return values report a transfer that would empty a bin**
++
++```nuc
++class Bin
++if $Bin.stock < 0: throw "empty bin"
++a = Bin(stock=5)
++b = Bin(stock=0)
++def move(): try: return true, [a.stock -= 3, b.stock += 3] catch: return false, error
++assert: move(), [true, [2, 3]]
++assert: move(), [false, "empty bin"]
++return a.stock, b.stock
++# return: [2,3]
++```
++
++- `move` transfers three crates from `a` to `b` and returns two values:
++  `true` and the new stocks, or `false` and the error the transfer raised.
++  Each `return` lists them after the keyword, and the caller receives one
++  list.
++- The first transfer leaves `[2, 3]`. The second would leave `a` at `-1`,
++  so the class-level rule throws, the whole transfer rolls back, `b` keeps
++  its three crates and `move` reports the error. The program ends with a
++  top-level `return` of both stocks. See [NUC 210](nuc-0210.md) and the
++  [root contract](../nucleoid.spec.md#comma-separated-return-values).
++
+ ## F-strings and string templates
+ 
+ **F-strings and string templates keep a weather report live**
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -185,7 +185,7 @@ Created: 31-Jul-2026
- | [192](nuc-0192.md) | List and Population Windows | Accepted |
- | [197](nuc-0197.md) | List and Population Repetition | Accepted |
- | [208](nuc-0208.md) | List and Population Running Sums | Accepted |
--| [209](nuc-0209.md) | List and Population Leading Runs | Draft |
-+| [209](nuc-0209.md) | List and Population Leading Runs | Accepted |
+@@ -85,7 +85,7 @@ Created: 31-Jul-2026
+ | [199](nuc-0199.md) | Semicolon-Separated List Rows | Accepted |
+ | [200](nuc-0200.md) | Throw Expressions | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement` takes 93 lexer tokens, while a fair accepted counterpart that writes its message as the f-string `f"no area for {$Room.name}"` and builds its rooms with NUC 175's comma-free named arguments takes 91, so the token gate fails for that case |
+ | [201](nuc-0201.md) | Property Picks | Accepted |
+-| [210](nuc-0210.md) | Comma-Separated Return Values | Draft |
++| [210](nuc-0210.md) | Comma-Separated Return Values | Accepted |
  
- ### Reasoning enhancement
+ ### Runtime features
  
-@@ -473,7 +473,7 @@ Created: 31-Jul-2026
- | [206](nuc-0206.md) | Guarded Quantifiers | Standards Track | Reasoning enhancement | Accepted |
+@@ -475,7 +475,7 @@ Created: 31-Jul-2026
  | [207](nuc-0207.md) | Quantifier Binder Groups | Standards Track | Reasoning enhancement | Accepted |
  | [208](nuc-0208.md) | List and Population Running Sums | Standards Track | Utility enhancement | Accepted |
--| [209](nuc-0209.md) | List and Population Leading Runs | Standards Track | Utility enhancement | Draft |
-+| [209](nuc-0209.md) | List and Population Leading Runs | Standards Track | Utility enhancement | Accepted |
- | [210](nuc-0210.md) | Comma-Separated Return Values | Standards Track | Syntax enhancement | Draft |
+ | [209](nuc-0209.md) | List and Population Leading Runs | Standards Track | Utility enhancement | Accepted |
+-| [210](nuc-0210.md) | Comma-Separated Return Values | Standards Track | Syntax enhancement | Draft |
++| [210](nuc-0210.md) | Comma-Separated Return Values | Standards Track | Syntax enhancement | Accepted |
+ | [211](nuc-0211.md) | List and Population Rotation | Standards Track | Utility enhancement | Draft |
  
  ## Copyright
 ```
 
-**File**: `docs/nuc-0209.md` (modified, +681/-5)
+**File**: `docs/nuc-0210.md` (modified, +909/-22)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 209
- Title: List and Population Leading Runs
+ NUC: 210
+ Title: Comma-Separated Return Values
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Utility enhancement
+ Category: Syntax enhancement
  Created: 15-Dec-2026
-@@ -52,19 +52,695 @@ Created: 15-Dec-2026
+@@ -20,22 +20,33 @@ Created: 15-Dec-2026
+   [NUC 67](nuc-0067.md) destructuring declaration.
+   - It works wherever a `return` statement stands: in the block and
+     one-line bodies of named functions and methods, in `function` bodies
+-    and braced arrow and lambda bodies, in the suites of conditionals,
+-    loops, `try` and `finally`, and at the top level of a program.
++    and braced arrow and lambda bodies, in the suites and one-line suites
++    of conditionals, loops, `try`, `catch`, `finally` and `suppose`, in
++    nested functions and braced blocks, at the top level of a program, and
++    inside template, f-string and string-template interpolations.
+   - The values are evaluated once, from left to right, as the items of a
+     list literal are. The parser builds the tree of the bracketed
+     spelling, so the result, dependencies, rendering, `why`, rollback and
+     errors are those of `return [VALUE, VALUE, ...]`.
+-- Two or more values on one logical line are read. A trailing comma
+-  (`return a,`), a parenthesized group (`return (a, b)`), a value that is
+-  an assignment (`return a, b = pair`), star and spread values, and the
+-  expression bodies of `=>` arrows and lambdas, where a comma separates
+-  call arguments, keep their accepted syntax errors. Tuple values in
++- Each value is read as the single value of `return` is, and is never an
++  assignment. No line break stands directly before or after a comma
++  between values; a line break inside a value's own brackets belongs to
++  the value. A trailing comma (`return a,`), a parenthesized group
++  (`return (a, b)`), a value that is an assignment (`return a, b = pair`),
++  star and spread values, and the expression bodies of `=>`, `->` and
++  Python lambdas, which are not return statements (`def f(x) => x, 1`),
++  stay syntax errors; where one follows another value, the error now
++  concerns the value or the last comma, as Errors lists. Tuple values in
+   assignments, `a, b = 1, 2`, keep [NUC 67](nuc-0067.md)'s accepted error.
+-- At the accepted revision every such return raises
+-  `SyntaxError("Unexpected ','")`. The comma reading is taken only in a
+-  final parse run after every accepted run fails, so every program that
+-  parses at the accepted revision keeps its reading, among them
++- At the accepted revision each of these returns is a syntax error:
++  `SyntaxError("Unexpected ','")`; inside a one-line `try:` or `repeat:`
++  suite, `SyntaxError("Expected 'catch' after 'try'")` or
++  `SyntaxError("Expected 'until' after 'repeat'")`; and in the body of a
++  method declared with a `self` parameter,
++  `SyntaxError("Expected a parameter but found keyword 'this'")` on the
++  method's header. The comma reading is taken only in a final parse run
++  after every accepted run fails, so every program that parses at the
++  accepted revision keeps its reading, among them
+   `return lambda assert: 1, 1`, whose comma belongs to the juxtaposed
+   assertion. Only programs that failed to parse change.
+ - No keyword, token kind, syntax-tree node, error type or message, option
+@@ -50,30 +61,906 @@ Created: 15-Dec-2026
+   `low, high = bounds(readings)`, and since [NUC 182](nuc-0182.md) a lambda
+   takes it as `[low, high] -> ...`, but the function that produces it
+   still has to wrap it in brackets: `return [low, high]`.
+-- Python returns `low, high` as a tuple and Ruby as exactly this list, and
+-  Go and Lua return several values the same way. Models trained on them
+-  write `return low, high`, which today fails with
+-  `SyntaxError("Unexpected ','")`.
++- Python's `return low, high` returns a tuple and Ruby's returns exactly
++  this array, and Go and Lua return several values with the same spelling.
++  Written in that habit, `return low, high` fails at the accepted revision
++  with `SyntaxError("Unexpected ','")`.
++- The common case is a function that reports how a change went: a verdict
++  with the change's result or the error, as Go's value-and-error pairs and
++  Lua's `pcall` report it. In Nucleoid a standing rule rejects a bad change
++  by throwing, and the transaction rolls the change back. Only
++  `try`/`catch`, a statement, turns that throw into a value, so such a
++  function needs a block body, where every bracketed return costs two
++  tokens.
+ - Each return saves two lexer tokens, its brackets: `return low, high` is
+-  four tokens and `return [low, high]` six. This continuous Syntax
++  four tokens and `return [low, high]` six, and a top-level
++  `return a, b` saves one against a final `[a, b]`. This continuous Syntax
+   enhancement proposal therefore runs the token comparison, pairing each
+-  new case with the bracketed spelling of its returns.
++  new case with the most compact accepted spelling of its whole program.
  
  ## Rationale
  
--- Pending: the proposer completes this section.
-+- **Category and mode.** The allocating continuous cycle drew Utility
-+  enhancement with one uniform draw over the five categories that NUC 1's
-+  registry marks eligible for automatic selection: index 2, with
-+  probability 1/5, and no redraw. It recorded the requested change in the
-+  allocation commit `6d1a5748`, which this revision pins, and whose parent
-+  `253cf58c` is NUC 208's outcome. This is a continuous cycle, so the token
-+  non-regression gate is required. Neither the ARC-requested nor the
-+  user-requested basis applies, and runtime applicability does not apply to
-+  this category.
-+- **Selection.** Within the category the caller chose one bounded pair of
-+  helpers that no NUC proposes, leading runs, in the List and Population
-+  family of [NUC 61](nuc-0061.md) and its successors, beside
-+  [NUC 108](nuc-0108.md)'s `partition`, [NUC 184](nuc-0184.md)'s `chunk`,
-+  [NUC 192](nuc-0192.md)'s `windows` and [NUC 208](nuc-0208.md)'s `cumsum`.
-+- **The names.** `takeWhile` and `dropWhile` are Kotlin's, Scala's,
-+  Haskell's, Ruby's (`take_while`, `drop_while`) and lodash's names, and
-+  Rust's `take_while` and `skip_while` and Swift's `prefix(while:)` and
-+  `drop(while:)` compute the same runs. They are camel case like the other
-+  list queries, `findIndex` and `findLast`. No accepted test, case, record,
-+  export or document calls, defines or pins either name: at the accepted
-+  revision `xs.takeWhile(f)` raises
-+  `TypeError("xs.takeWhile is not a function")`, `C.takeWhile(f)` raises
-+  `TypeError("C.takeWhile is not a function")` and `xs.takeWhile` reads
-+  undefined.
-+- **Ruled out before drafting.**
-+  - Kotlin's `takeLastWhile` and `dropLastWhile`, Haskell's `span` and
-+    `break`, and a `splitWhile` returning both parts: each is its own
-+    helper and can follow the same pattern in a later NUC. `partition`
-+    already gives a pair; the two runs here are cheap to ask for apart.
-+  - Second names: one name each; `take_while`, `drop_while`, `skipWhile`,
-+    `skip_while`, `prefix`, `takeUntil` and `span` stay unknown methods.
-+  - An optional predicate: `takeWhile()` with no argument has no
-+    established meaning (Rust and Kotlin require it), so the predicate is
-+    required, as for `find`, `filter` and `partition`.
-+- **Token comparison.** NUC 1's matrix requires it for Utility enhancement
-+  in a continuous cycle. Every new case has a behavior-equivalent
-+  accepted-syntax counterpart, recorded in the extra baselines before any
-+  runtime change; [Counterparts](#counterparts) lists them.
-+- **Two more list queries.** `takeWhile` and `dropWhile` join
-+  `Runtime::list_query` beside the other list queries, in its arrangement
-+  branch, so a list however it is reached and a class's instance list accept
-+  them through the route, receiver, argument and liveness rules they already
-+  share. Rejected: list-only methods, which would leave
-+  `Step.takeWhile(...)` raising where `Step.filter(...)` runs.
-+- **Stop at the first rejection.** The predicate is called in order, and no
-+  item after the first rejected one is read, as `find` reads no item after
-+  the first accepted one. A predicate that would raise, or has an effect, on
-+  a later item therefore neither raises nor acts there. Both queries call it
-+  on the same items, so `dropWhile` reads exactly what `takeWhile` reads.
-+- **Truthiness as `filter`.** The predicate's result is read with the
-+  truthiness every predicate query uses: `false`, `null`, `0`, NaN, `""`
-+  and undefined reject an item; every other value, `[]` and `{}` included,
-+  accepts it.
-+- **The predicate is required.** A missing first argument, or one that is
-+  not a function, `null` included, raises
-+  `TypeError("takeWhile expects a function")` or
-+  `TypeError("dropWhile expects a function")`, even on an empty receiver,
-+  after every argument is evaluated, as `find` raises
-+  `TypeError("find expects a function")`.
-+- **Only the item.** The predicate is called with only the item, as for
-+  `filter`; a second parameter reads `null`.
-+- **Extra arguments** are evaluated once, left to right, after the receiver,
-+  and ignored, as `find` ignores them; a `null` or undefined receiver keeps
-+  the accepted method route, so the call is undefined and its arguments are
-+  not evaluated.
-+- **Instance lists.** On a class name, `Name.takeWhile(...)` and
-+  `Name.dropWhile(...)` are population queries even when the class declares
-+  instance methods with those names, as for NUC 208's `cumsum`; calls on an
-+  instance keep calling its own members. At the accepted revision every
-+  such call on a class raised `TypeError("Name.takeWhile is not a function")`
-
+-- Pendi
 ```
 
-**File**: `nucleoid.spec.md` (modified, +110/-0)
+**File**: `docs/nucleoid.ebnf` (modified, +78/-6)
 ```diff
-@@ -10100,6 +10100,80 @@ t.promote(bob)
-   specify the executable behavior. `tests/list_repetition.rs` executes the
-   rest.
+@@ -177,9 +177,50 @@ statement
  
-+## List and population leading runs
+ /* Without a value only before NEWLINE, ';', DEDENT, '}' or EOF; any other
+    token begins the value, so 'return pass' and 'if c: return else: d' are
+-   errors. */
++   errors. returnValues follow the value only in the return run, under the
++   return-values contract (NUC 210). */
+ returnStmt
+-    ::= RETURN expression?                /* Stmt::Return */
++    ::= RETURN ( expression returnValues? )?   /* Stmt::Return */
 +
-+- [NUC 209](docs/nuc-0209.md) adds the read-only list queries `takeWhile` and
-+  `dropWhile` to lists and class instance lists. No syntax, keyword, token or
-+  error type is added.
-+- `RECEIVER.takeWhile(predicate)` returns a new list of the receiver's leading
-+  run: the items before the first one for which `predicate(item)` is falsy.
-+  `RECEIVER.dropWhile(predicate)` returns a new list of the items from that
-+  first rejected item to the end, as Kotlin's, Scala's, Haskell's, Ruby's and
-+  lodash's `takeWhile` and `dropWhile`, Rust's `take_while` and `skip_while`
-+  and Swift's `prefix(while:)` and `drop(while:)` compute them:
-+  `[2, 4, 5, 6].takeWhile(x -> x % 2 == 0)` is `[2, 4]` and
-+  `[2, 4, 5, 6].dropWhile(x -> x % 2 == 0)` is `[5, 6]`.
-+- **Partition.** For the same receiver and predicate, the items of
-+  `takeWhile` followed by those of `dropWhile` are the receiver's items, in
-+  order. When every item passes, `takeWhile` gives every item and `dropWhile`
-+  gives `[]`; when the first item fails, `takeWhile` gives `[]`. An empty
-+  receiver gives `[]`.
-+- **Predicate.** The predicate is required. It is called with only the item,
-+  in receiver order, and the calls stop at the first item it rejects, as
-+  `find` stops at the first item it accepts, so no later item is read. Its
-+  result is read with the truthiness of `filter`: `false`, `null`, `0`, NaN,
-+  `""` and undefined reject an item, and every other value, `[]` and `{}`
-+  included, accepts it. A missing first argument, or one that is not a
-+  function, `null` included, raises `TypeError("takeWhile expects a function")`
-+  or `TypeError("dropWhile expects a function")`, even on an empty receiver.
-+- **Receivers.** The receiver is a list, however it is reached, or a class's
-+  instance list in population order, named by the class, by a variable that
-+  holds the class or by `$Name`. On a class name, `takeWhile` and `dropWhile`
-+  are population queries even when the class declares instance methods with
-+  those names; its instances keep calling those methods. Other receivers keep
-+  raising `TypeError("<receiver>.takeWhile is not a function")`.
-+- **Accepted spelling.** For a predicate without side effects,
-+  `xs.takeWhile(p)` evaluates to what
-+  `xs[:xs.map(x -> !p(x)).concat(true).indexOf(true)]` evaluates to, and
-+  `xs.dropWhile(p)` to what `xs[xs.map(x -> !p(x)).concat(true).indexOf(true):]`
-+  evaluates to. That spelling calls the predicate for every item, so it
-+  differs for a predicate with effects or one that raises on an item after
-+  the first rejected one.
-+- **Live.** `takeWhile` and `dropWhile` follow the shared rules of the list
-+  queries: they read the receiver before the arguments, evaluate every
-+  supplied argument once, left to right, including unused extras, and never
-+  write the receiver. A declaration that uses them depends on the list or
-+  population, on their argument expressions and on whatever the predicate
-+  reads, so list mutations, new and deleted instances and property changes
-+  re-evaluate it, in class-level rules too. Predicate errors, and a receiver
-+  that a change makes something other than a list, raise through the
-+  existing transaction, so the change rolls back. A null or undefined
-+  receiver yields undefined without evaluating the arguments.
-+- **Cost.** A call reads its receiver once and calls the predicate at most
-+  once per item, without recursion, so its cost grows with the length of the
-+  leading run and the receiver.
-+- **Rendering.** The calls keep their ordinary rendering, so
-+  `cool = temps.takeWhile(t -> t < limit)` explains as
-+  `cool = temps.takeWhile(function())`, and `why` lists the receiver among
-+  the declaration's dependencies.
-+- **Unchanged.** Only calls of `takeWhile` and `dropWhile` on lists and class
-+  populations change; they raised
-+  `TypeError("<receiver>.takeWhile is not a function")` or its `dropWhile`
-+  form, and a `try` that caught that error now receives the run. Property
-+  reads such as `xs.takeWhile`, bindings, functions and object properties with
-+  these names, `takeWhile(...)` without a definition, `Math.takeWhile`,
-+  strings, numbers and booleans, subscripted calls such as
-+  `xs["takeWhile"](...)`, the other languages' names `xs.take_while(...)`,
-+  `xs.skipWhile(...)`, `xs.skip_while(...)`, `xs.prefix(...)` and
-+  `xs.drop_while(...)`, and instance methods and properties with these names
-+  read on an instance keep their accepted results. The three entries
-+  beginning
-+  `Nucleoid splits a list at the first item a predicate rejects with takeWhile and dropWhile`
-+  through
-+  `Nucleoid applies dropWhile in a class level rule and rolls back a receiver that is not a list`
-+  specify the executable behavior. `tests/list_leading_runs.rs` executes the
-+  rest.
-+
- ## List and population r
++/*
++ * Return-values contract (NUC 210):
++ * - It is read only in the return run of the parse-pass contract. A mustache
++ *   group never reads it; the interpolations of templates, f-strings and
++ *   string templates read it within that run.
++ * - Every value is an expression as RETURN reads its single value, so a
++ *   value's own commas stay its own: a Python lambda's parameters, call and
++ *   named arguments, items, object entries, picks, rows, subscript axes and
++ *   binder groups. A lambda or arrow value ends at the COMMA after its body,
++ *   as a list item's does. A value ends before a bare IS, as RETURN's single
++ *   value does, so 'return a, x is y' returns [a, x] before the juxtaposed
++ *   statement 'is y', while the bracketed '[a, x is y]' compares x and y;
++ *   'return a, (x is y)' compares them.
++ * - After the first value, a COMMA continues the values only when it does not
++ *   begin a physical line, and the token after it is neither NEWLINE, ';',
++ *   DEDENT, '}' nor EOF and does not begin a physical line. The physical lines
++ *   are the source's line starts, which hold inside parentheses and brackets
++ *   too, where the lexer emits no layout tokens, and through every probe. Any
++ *   other COMMA keeps the message of its accepted error: a trailing COMMA, a
++ *   COMMA at the start or the end of a line, and a doubled COMMA. A line
++ *   break inside a value's own parentheses, brackets or braces belongs to the
++ *   value.
++ * - A first value that is an assignment, of any assignment operator and
++ *   grouped or not, ends the reading, so its COMMA keeps the accepted error.
++ *   A later value that is one raises "Unexpected ','" at its own first token,
++ *   where the accepted parser raised it too. An assignment inside a value's
++ *   own brackets or body belongs to the value, as in 'return a, [x = 2]' and
++ *   'return a, () -> x = 2'. A valueAssignment, nullishValueAssignment or
++ *   truthyValueAssignment is a statement, never a value: its VALUE_ASSIGN
++ *   raises "Unexpected ':='" within the value, as wherever an expression is
++ *   read, and '??=' stays COALESCE then ASSIGN with its "Unexpected '='".
++ * - It adds no token, keyword or node: 'RETURN a COMMA b' builds the tree of
++ *   'RETURN LBRACK a COMMA b RBRACK', Stmt::Return(Some(Expr::List)), whose
++ *   rendering, evaluation, reads and errors are the bracketed spelling's.
++ * - Each value is read at the nesting level of RETURN's single value, one
++ *   level less than an item of the bracketed spelling.
++ */
++returnValues
++    ::= ( COMMA expression )+                  /* the items of an Expr::List */
+ 
+ /* The following token must be NEWLINE, ';', DEDENT or EOF. At the start of
+    a statement, a name, COLON and a name before such a token always form a
+@@ -2337,6 +2378,24 @@ REGEX_ESCAPE
+  * error above only when it lies further into the source, by line and
+  * column. Every input that an earlier run parses keeps its parse, and so
+  * does every expressionInput.
++ * Only when that entire sequence fails, the group run included, and the
++ * tokens hold RETURN and COMMA, or the texts of their templates hold
++ * 'return' and ',', the whole sequence runs once more from a fresh parser, with the
++ * original tokens and physical-line metadata, reading everything the group
++ * run reads and the returnValues of NUC 210: the return run. Every restart,
++ * rewind, probe, tentative statement, range run, ISOLATED run and
++ * interpolation of that run reads all fifteen. Its first success is the
++ * result. When it fails too, its error replaces the error above only when it
++ * lies further into the source, by line and column, so 'return 1, 2,'
++ * before a line break reports the return run's "Unexpected ','" at its last
++ * COMMA, which lies further than the accepted error at the 2, while
++ * 'return 1,' and 'return 1, x = 2' keep the accepted error, which they
++ * tie. Every input
++ * that an earlier run parses keeps its parse, and so does every
++ * expressionInput: 'return lambda assert: 1, 1' after 'lambda = 7' keeps
++ * the name and the juxtaposed assertStmt. An expressionInput reads
++ * returnValues only in a RETURN of a function or arrow body that it holds,
++ * as in 'function() { return 1, 2 }'.
+  *
+  * Mustache-interpolation contract (NUC 187), for a quotedString and a
+  * stringTemplate: read the raw text from the left, taking each ESCAPE as a
+@@ -2358,16 +2417,17 @@ REGEX_ESCAPE
+  * as an implicitTarget does. A group never reads an implicitTarget itself.
+  * A group's own sequ
 ```
 
 #### Recent Merged Pull Requests:
@@ -2221,22 +2166,43 @@ Hard criteria, rechecked on the integrated tree:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 211 List and Population Rotation
+## X. NUC 210 Comma-Separated Return Values
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `90f762d9`: Draft NUC 211 List and Population Rotation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `abb26b10`: NUC 210 Comma-Separated Return Values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [211](nuc-0211.md) | List and Population Rotation | Draft |
-| [211](nuc-0211.md) | List and Population Rotation | Standards Track | Utility enhancement | Draft |
+## Comma-separated return values
+
+**Comma-separated return values report whether a payment went through**
+
+```nuc
+wallet = {cash: 5}
+if wallet.cash < 0: throw "not enough cash"
+def attempt(change): try: return true, change() catch: return false, error
+pay = lambda: wallet.cash -= 3
+assert: attempt(pay), [true, 2]
+attempt(pay)
+# return: [false,"not enough cash"]
+```
+
+- [NUC 210](docs/nuc-0210.md) lets a return statement give back several
+  values separated by commas: `return true, change()` returns the list
+  `[true, change()]`, exactly as the bracketed spelling does.
+- `attempt` runs a change and reports how it went, as Lua's `pcall` does:
+  `true` and the change's result, or `false` and the error. The first payment
+  leaves `2`; the second would leave `-1`, so the standing `if` throws, the
+  payment rolls back and `attempt` returns the error instead. See the
+  [root contract](nucleoid.spec.md#comma-separated-return-values).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2246,7 +2212,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `90f762d9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `abb26b10` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

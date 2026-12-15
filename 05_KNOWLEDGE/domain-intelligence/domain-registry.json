@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T15:53:07.239Z",
-  "total_records": 4126,
+  "last_updated": "2026-12-15T16:05:44.931Z",
+  "total_records": 4128,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1377,
+      "total": 1379,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1492,7 +1492,9 @@
         "DOM-D-02D5EA94",
         "DOM-D-1C608839",
         "domain_intelligence-research-knowledge-intelligence-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-",
-        "domain_intelligence-research-knowledge-intelligence-hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gg"
+        "domain_intelligence-research-knowledge-intelligence-hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gg",
+        "domain_intelligence-research-knowledge-intelligence-openuncensored-deepseek-v4-1-flash-1214-uncensor",
+        "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-deepseek-v4-1-flash-1214-uncen"
       ]
     },
     "E": {
@@ -17205,8 +17207,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "c3a13a11c6b564d9c4d09dc2c940cc3a681856c7eb20843d0bf9ac1656725556",
-      "created_at": "2026-12-15T09:32:05.354Z"
+      "content_hash": "623dbc5f6701288e98a59d824f1489ad3f20677444b8ed78528357ec929b4c7d",
+      "created_at": "2026-12-15T16:05:30.513Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -26384,8 +26386,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "cb6f5fb25ca3e4f07cf09a0152d32d46a04428eb41c82f69f6b11880af33b626",
-      "created_at": "2026-12-11T20:26:38.216Z"
+      "content_hash": "902e73262cec2376e506cd5e23f8b92b36a42cf8d2b257fdc9fffe4dc0efb161",
+      "created_at": "2026-12-15T16:05:26.775Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -26402,8 +26404,8 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-learnings-technical-construction-intelligence-rustls-rustls-learni.md",
       "repository": "rustls-rustls-learnings",
-      "content_hash": "f494f2d7a99659e5a7e714e2d3f1945d17e485320588aa1fc96af12c976fd996",
-      "created_at": "2026-12-11T20:26:45.033Z"
+      "content_hash": "bc21490eb4c8e0acc2095a99c25dd557314d579b3ce66186253333f9ca73333e",
+      "created_at": "2026-12-15T16:05:44.931Z"
     },
     "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants",
@@ -26840,8 +26842,8 @@
       "title": "Technical Construction Intelligence: axios/axios Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-axios-axios-technical-construction-intelligence-axios-axios-core-invariants.md",
       "repository": "axios/axios",
-      "content_hash": "3ba56eebbe7a9e618b363406fd00c317163aee9e992a003d1b90cea0f8050161",
-      "created_at": "2026-12-07T11:32:24.091Z"
+      "content_hash": "4e73b6589f7987ade4879cbda351a4518f94ece182aee72180e79e15a8d84d3e",
+      "created_at": "2026-12-15T16:05:18.667Z"
     },
     "domain_intelligence-technical-construction-intelligence-axios-axios-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-axios-axios-learnings-core-invariants",
@@ -26849,8 +26851,8 @@
       "title": "Technical Construction Intelligence: axios-axios-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-axios-axios-learnings-technical-construction-intelligence-axios-axios-learnings-.md",
       "repository": "axios-axios-learnings",
-      "content_hash": "d2c8c636a161b29f68de3441fe5da51e2a8ee6e440aa7ad2741fb67cfe2aae03",
-      "created_at": "2026-12-07T11:32:39.067Z"
+      "content_hash": "1c7e9e9c2b08a594d26ded10e02feb1cbc1eb9f9a8806bf2065af30b37cc7db9",
+      "created_at": "2026-12-15T16:05:41.054Z"
     },
     "domain_intelligence-quality-verification-intelligence-fallow-rs-fallow-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-fallow-rs-fallow-core-invariants",
@@ -73357,6 +73359,24 @@
       "repository": "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings",
       "content_hash": "99399fd588eb3255a2a142ed9aaa25820ad8a098ae5765505c67769900f5f401",
       "created_at": "2026-12-15T15:21:00.016Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-openuncensored-deepseek-v4-1-flash-1214-uncensor": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-openuncensored-deepseek-v4-1-flash-1214-uncensor",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-deepseek-v4-1-flash-1214-uncensored-research-knowledge-intelli.md",
+      "repository": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+      "content_hash": "5e65d80f44e66771f674953492951854790773e616e664169b3d5dadd94a72c3",
+      "created_at": "2026-12-15T16:05:10.655Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-deepseek-v4-1-flash-1214-uncen": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-deepseek-v4-1-flash-1214-uncen",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-openuncensored-deepseek-v4.1-flash-1214-uncensored-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-deepseek-v4-1-flash-1214-uncensored-learnings-research-knowled.md",
+      "repository": "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored-learnings",
+      "content_hash": "141276d960f6a1d8d94bb9b97b02dfc4693221ad46e18902c844662ea4444e4f",
+      "created_at": "2026-12-15T16:05:34.616Z"
     }
   }
 }

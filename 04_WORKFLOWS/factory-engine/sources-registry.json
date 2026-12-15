@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T15:52:53.881Z",
-    "lastVerified": "2026-12-15T15:52:53.881Z",
+    "lastChecked": "2026-12-15T16:05:33.757Z",
+    "lastVerified": "2026-12-15T16:05:33.757Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -314,27 +314,26 @@
   "pathwaycom-llm-app": {
     "name": "llm-app",
     "officialUrl": "https://github.com/pathwaycom/llm-app",
-    "lastChecked": "2026-12-14T09:24:08.170Z",
+    "lastChecked": "2026-12-15T16:05:21.462Z",
     "revisionIdentifier": "53c6382b",
-    "lastVerified": "2026-12-14T09:24:08.171Z"
+    "lastVerified": "2026-12-15T16:05:21.462Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T15:07:11.265Z",
-    "lastVerified": "2026-12-15T15:07:11.265Z",
+    "lastChecked": "2026-12-15T16:05:28.732Z",
+    "lastVerified": "2026-12-15T16:05:28.732Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "e7f505d073d9dc36f84789218be67c8fe0c1b68c46d0f351c953b3c140f4ceea",
-    "promotedRulesCount": 1,
+    "contentHash": "f35cee120386dda2c34f497bfef9e5223a8d6c1f494d0156bbc633d0414ffa34",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "90f762d9"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -950,11 +949,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "rustls-rustls": {
-    "name": "rustls",
+    "name": "rustls/rustls",
     "officialUrl": "https://github.com/rustls/rustls",
-    "lastChecked": "2026-12-15T07:10:09.092Z",
-    "revisionIdentifier": "96b105bc",
-    "lastVerified": "2026-12-15T07:10:09.092Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-15T16:05:23.675Z",
+    "lastVerified": "2026-12-15T16:05:23.675Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rustls-rustls",
+    "contentHash": "260b644949712e1beab2f6829b7f8a51cef2493e1a1a586b50471a79263e95db",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "influxdata-influxdb": {
     "name": "influxdb",
@@ -1936,9 +1945,9 @@
   "fission-fission": {
     "name": "fission",
     "officialUrl": "https://github.com/fission/fission",
-    "lastChecked": "2026-12-14T12:41:47.869Z",
+    "lastChecked": "2026-12-15T16:05:16.299Z",
     "revisionIdentifier": "8152c961",
-    "lastVerified": "2026-12-14T12:41:47.869Z"
+    "lastVerified": "2026-12-15T16:05:16.299Z"
   },
   "trufflesecurity-trufflehog": {
     "name": "trufflehog",
@@ -10178,5 +10187,46 @@
     "lastChecked": "2026-12-15T15:52:36.339Z",
     "revisionIdentifier": "4d5e732c",
     "lastVerified": "2026-12-15T15:52:36.339Z"
+  },
+  "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored": {
+    "name": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+    "officialUrl": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-15T16:05:09.044Z",
+    "lastVerified": "2026-12-15T16:05:09.044Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored",
+    "contentHash": "a723a0f8e8d6a46d0b7348c0f3335d5da1aa82d6904a095178d3cc0b383b3c85",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "axios-axios": {
+    "name": "axios/axios",
+    "officialUrl": "https://github.com/axios/axios",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-15T16:05:15.926Z",
+    "lastVerified": "2026-12-15T16:05:15.926Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-axios-axios",
+    "contentHash": "c9aed5242999e39d5e5c42b34cd8b0e06fb382d94e2f3c0b28f32807244f5d3f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "blackjacx-wwdc": {
+    "name": "WWDC",
+    "officialUrl": "https://github.com/Blackjacx/WWDC",
+    "lastChecked": "2026-12-15T16:05:13.776Z",
+    "revisionIdentifier": "4973be7a",
+    "lastVerified": "2026-12-15T16:05:13.776Z"
   }
 }

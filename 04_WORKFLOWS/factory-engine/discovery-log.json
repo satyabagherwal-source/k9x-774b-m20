@@ -24235,5 +24235,17 @@
     "downloads": 1655161,
     "qualityScore": 6330,
     "discoveredAt": "2026-12-15T15:18:20.801Z"
+  },
+  {
+    "name": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+    "fullName": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+    "url": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored (333 likes, 1966 downloads)",
+    "likes": 333,
+    "downloads": 1966,
+    "qualityScore": 5296,
+    "discoveredAt": "2026-12-15T16:02:54.257Z"
   }
 ]

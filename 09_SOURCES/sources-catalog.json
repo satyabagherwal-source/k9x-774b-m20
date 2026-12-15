@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "90f762d9",
+    "sourceVersion": "acec6253",
     "license": "Apache-2.0",
-    "contentHash": "e7f505d073d9dc36f84789218be67c8fe0c1b68c46d0f351c953b3c140f4ceea",
-    "lastHarvestedAt": "2026-12-15T09:32:04.543Z",
+    "contentHash": "f35cee120386dda2c34f497bfef9e5223a8d6c1f494d0156bbc633d0414ffa34",
+    "lastHarvestedAt": "2026-12-15T16:05:29.649Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2693,10 +2693,10 @@
     "repository": "rustls/rustls",
     "platform": "github",
     "sourceUrl": "https://github.com/rustls/rustls",
-    "sourceVersion": "96b105bc",
+    "sourceVersion": "8f38b3d3",
     "license": "NOASSERTION",
-    "contentHash": "67a8692a6160a60a768ac2cc49f6efe5d0bebefda39bc3c353659c220632b2ae",
-    "lastHarvestedAt": "2026-12-11T20:26:37.628Z",
+    "contentHash": "260b644949712e1beab2f6829b7f8a51cef2493e1a1a586b50471a79263e95db",
+    "lastHarvestedAt": "2026-12-15T16:05:25.583Z",
     "learningId": "learn-github-rustls-rustls"
   },
   "liyupi-yu-ai-agent": {
@@ -9593,10 +9593,10 @@
     "repository": "axios/axios",
     "platform": "github",
     "sourceUrl": "https://github.com/axios/axios",
-    "sourceVersion": "1ac7a189",
+    "sourceVersion": "d0b4227c",
     "license": "MIT",
-    "contentHash": "935769afed456472c433ce223028999e3d1105425335e3d5405214667aa234ad",
-    "lastHarvestedAt": "2026-12-07T11:32:23.154Z",
+    "contentHash": "c9aed5242999e39d5e5c42b34cd8b0e06fb382d94e2f3c0b28f32807244f5d3f",
+    "lastHarvestedAt": "2026-12-15T16:05:17.874Z",
     "learningId": "learn-github-axios-axios"
   },
   "jasonjmcghee-rem": {
@@ -14908,5 +14908,15 @@
     "contentHash": "91ae6a14f1acd522ed6ed33ed93fe8e1656e14eef099fd1d5c67eebf1b023627",
     "lastHarvestedAt": "2026-12-15T15:20:36.311Z",
     "learningId": "learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf"
+  },
+  "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored": {
+    "repository": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+    "sourceVersion": "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored",
+    "license": "Open-Source",
+    "contentHash": "a723a0f8e8d6a46d0b7348c0f3335d5da1aa82d6904a095178d3cc0b383b3c85",
+    "lastHarvestedAt": "2026-12-15T16:05:10.216Z",
+    "learningId": "learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored"
   }
 }

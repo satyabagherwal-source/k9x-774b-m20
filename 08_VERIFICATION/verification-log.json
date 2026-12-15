@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-VGUI",
-    "timestamp": "2026-12-13T07:56:37.770Z",
-    "repository": "Qwen/Qwen3.8-27B",
-    "learningId": "learn-huggingface-qwen-qwen3-8-27b",
-    "contentHash": "a760baa421d2d80b97441627b676ecdfacdd0b197639b5bc7cc7f9083a3b7d31",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-VMQ8",
-    "timestamp": "2026-12-13T07:56:45.392Z",
-    "repository": "expo/expo",
-    "learningId": "learn-github-expo-expo",
-    "contentHash": "4aaa80bc8354e4b8b719a6478e9345087acbe6857fef6149473604f3a381b5ef",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-E7UO",
-    "timestamp": "2026-12-13T08:11:12.576Z",
-    "repository": "dkhamsing/open-source-ios-apps",
-    "learningId": "learn-github-dkhamsing-open-source-ios-apps",
-    "contentHash": "faa829fe3dd0dd8929c75032ae044a45eed0adc7a2fb4a9020fd5145d4ae065e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-EPGY",
-    "timestamp": "2026-12-13T08:11:35.410Z",
-    "repository": "black-forest-labs/FLUX.1-dev",
-    "learningId": "learn-huggingface-black-forest-labs-flux-1-dev",
-    "contentHash": "c66eba765219aa4283cb49f2295b3a9c52a77cdd787e7ea3cf5f578b0cf0a041",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-X0XN",
     "timestamp": "2026-12-13T08:25:50.075Z",
     "repository": "deepseek-ai/DeepSeek-R1",
@@ -7492,6 +7432,66 @@
     "contentHash": "e3ded1fcea7e2c312861745aa1982c0521ccf31ec3ca18291ed6e8df2485187a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-7FSZ",
+    "timestamp": "2026-12-15T16:05:10.211Z",
+    "repository": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+    "learningId": "learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored",
+    "contentHash": "a723a0f8e8d6a46d0b7348c0f3335d5da1aa82d6904a095178d3cc0b383b3c85",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-7LPP",
+    "timestamp": "2026-12-15T16:05:17.869Z",
+    "repository": "axios/axios",
+    "learningId": "learn-github-axios-axios",
+    "contentHash": "c9aed5242999e39d5e5c42b34cd8b0e06fb382d94e2f3c0b28f32807244f5d3f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-7RM5",
+    "timestamp": "2026-12-15T16:05:25.517Z",
+    "repository": "rustls/rustls",
+    "learningId": "learn-github-rustls-rustls",
+    "contentHash": "260b644949712e1beab2f6829b7f8a51cef2493e1a1a586b50471a79263e95db",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-7USS",
+    "timestamp": "2026-12-15T16:05:29.644Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "f35cee120386dda2c34f497bfef9e5223a8d6c1f494d0156bbc633d0414ffa34",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

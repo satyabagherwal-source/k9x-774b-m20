@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T15:53:04.125Z",
+  "updated_at": "2026-12-15T16:05:43.866Z",
   "stats": {
-    "total_discovered": 18734,
-    "approved_pending_harvest": 17825,
+    "total_discovered": 18772,
+    "approved_pending_harvest": 17863,
     "harvested_count": 0,
     "rejected_count": 909,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17763,
+      "COMMUNITY_AND_EXPERT": 17801,
       "OFFICIAL_DOCUMENTATION": 553,
       "STANDARDS_AND_SPECIFICATIONS": 235,
       "ENGINEERING_BLOGS": 10,
@@ -405815,6 +405815,842 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
         "fileName": "meilisearch-meilisearch-learnings.md"
+      }
+    },
+    "SRC-CC9849D55B6D": {
+      "id": "SRC-CC9849D55B6D",
+      "url": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+      "title": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:34.113Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-openuncensored-deepseek-v4.1-flash-1214-uncensored-learnings.md",
+        "fileName": "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored-learnings.md"
+      }
+    },
+    "SRC-935735D14674": {
+      "id": "SRC-935735D14674",
+      "url": "https://github.com/conventional-changelog/commitlint/tree/HEAD/@commitlint/cli",
+      "title": "https://github.com/conventional-changelog/commitlint/tree/HEAD/@commitlint/cli",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:35.354Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-4944BA6A672C": {
+      "id": "SRC-4944BA6A672C",
+      "url": "https://github.com/conventional-changelog/commitlint/tree/HEAD/@commitlint/config-conventional",
+      "title": "https://github.com/conventional-changelog/commitlint/tree/HEAD/@commitlint/config-conventional",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:35.544Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-A5940DB6BB1A": {
+      "id": "SRC-A5940DB6BB1A",
+      "url": "https://github.com/rollup/plugins/tree/HEAD/packages/alias",
+      "title": "https://github.com/rollup/plugins/tree/HEAD/packages/alias",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:35.702Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-43A58BFF80AB": {
+      "id": "SRC-43A58BFF80AB",
+      "url": "https://github.com/rollup/plugins/tree/HEAD/packages/babel",
+      "title": "https://github.com/rollup/plugins/tree/HEAD/packages/babel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:35.883Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-424B5B06F06C": {
+      "id": "SRC-424B5B06F06C",
+      "url": "https://github.com/rollup/plugins/tree/HEAD/packages/commonjs",
+      "title": "https://github.com/rollup/plugins/tree/HEAD/packages/commonjs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:36.040Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-51991421078E": {
+      "id": "SRC-51991421078E",
+      "url": "https://github.com/rollup/plugins/tree/HEAD/packages/json",
+      "title": "https://github.com/rollup/plugins/tree/HEAD/packages/json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:36.219Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-45F9909314C4": {
+      "id": "SRC-45F9909314C4",
+      "url": "https://github.com/rollup/plugins/tree/HEAD/packages/terser",
+      "title": "https://github.com/rollup/plugins/tree/HEAD/packages/terser",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:36.374Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-CF6E956E2BB6": {
+      "id": "SRC-CF6E956E2BB6",
+      "url": "https://github.com/BridgeAR",
+      "title": "https://github.com/BridgeAR",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:36.983Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-7C73701A944F": {
+      "id": "SRC-7C73701A944F",
+      "url": "https://redirect.github.com/actions/setup-node/pull/1627",
+      "title": "https://redirect.github.com/actions/setup-node/pull/1627",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:37.173Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-F887C74493A9": {
+      "id": "SRC-F887C74493A9",
+      "url": "https://github.com/v-gowridurgad",
+      "title": "https://github.com/v-gowridurgad",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:37.329Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-451A6CEAC0C4": {
+      "id": "SRC-451A6CEAC0C4",
+      "url": "https://redirect.github.com/actions/setup-node/pull/1668",
+      "title": "https://redirect.github.com/actions/setup-node/pull/1668",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:37.510Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-095BA2D8FBA1": {
+      "id": "SRC-095BA2D8FBA1",
+      "url": "https://github.com/v-priyagupta108",
+      "title": "https://github.com/v-priyagupta108",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:37.667Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-98B35B947A94": {
+      "id": "SRC-98B35B947A94",
+      "url": "https://redirect.github.com/actions/setup-node/pull/1674",
+      "title": "https://redirect.github.com/actions/setup-node/pull/1674",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:37.846Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-757DC813A217": {
+      "id": "SRC-757DC813A217",
+      "url": "https://github.com/EnesKartal",
+      "title": "https://github.com/EnesKartal",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:38.004Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-190DFF3D9CE6": {
+      "id": "SRC-190DFF3D9CE6",
+      "url": "https://redirect.github.com/actions/setup-node/pull/1669",
+      "title": "https://redirect.github.com/actions/setup-node/pull/1669",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:38.196Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-9DB126BF36A4": {
+      "id": "SRC-9DB126BF36A4",
+      "url": "https://github.com/dependab",
+      "title": "https://github.com/dependab",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:38.359Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-3D58B224DD36": {
+      "id": "SRC-3D58B224DD36",
+      "url": "https://github.com/axios/axios/pull/11473",
+      "title": "https://github.com/axios/axios/pull/11473",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:38.675Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-22615CCA2FEF": {
+      "id": "SRC-22615CCA2FEF",
+      "url": "https://github.com/axios/axios/issues/11533",
+      "title": "https://github.com/axios/axios/issues/11533",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:38.840Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-31DF53ED3C57": {
+      "id": "SRC-31DF53ED3C57",
+      "url": "https://github.com/axios/axios/pull/11534",
+      "title": "https://github.com/axios/axios/pull/11534",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:39.002Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-5BE5E49C6B81": {
+      "id": "SRC-5BE5E49C6B81",
+      "url": "https://github.com/axios/axios/pull/11351",
+      "title": "https://github.com/axios/axios/pull/11351",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:39.327Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-5C5070ECCE72": {
+      "id": "SRC-5C5070ECCE72",
+      "url": "https://github.com/axios/axios/issues/6993",
+      "title": "https://github.com/axios/axios/issues/6993",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:39.496Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-49A34CAC2BC7": {
+      "id": "SRC-49A34CAC2BC7",
+      "url": "https://github.com/axios/axios/pull/11532",
+      "title": "https://github.com/axios/axios/pull/11532",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:39.675Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-EAF35647D4A2": {
+      "id": "SRC-EAF35647D4A2",
+      "url": "https://github.com/axios/axios/pull/11362",
+      "title": "https://github.com/axios/axios/pull/11362",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:39.828Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-2BD4CFB26C9A": {
+      "id": "SRC-2BD4CFB26C9A",
+      "url": "https://github.com/axios/axios/issues/11145",
+      "title": "https://github.com/axios/axios/issues/11145",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:40.007Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-9A048AAFB4BE": {
+      "id": "SRC-9A048AAFB4BE",
+      "url": "https://github.com/cloudflare/workerd/issues/902",
+      "title": "https://github.com/cloudflare/workerd/issues/902",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:40.169Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
+      }
+    },
+    "SRC-5D6D00E2BA63": {
+      "id": "SRC-5D6D00E2BA63",
+      "url": "https://redirect.github.com/rust-itertools/itertools",
+      "title": "https://redirect.github.com/rust-itertools/itertools",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:41.977Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-32107E36F9D5": {
+      "id": "SRC-32107E36F9D5",
+      "url": "https://redirect.github.com/rust-itertools/itertools/blob/HEAD/CHANGELOG.md",
+      "title": "https://redirect.github.com/rust-itertools/itertools/blob/HEAD/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:42.135Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-F8F5101929D9": {
+      "id": "SRC-F8F5101929D9",
+      "url": "https://redirect.github.com/rust-itertools/itertools/issues/1088",
+      "title": "https://redirect.github.com/rust-itertools/itertools/issues/1088",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:42.332Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-47B6AB2D0DF4": {
+      "id": "SRC-47B6AB2D0DF4",
+      "url": "https://app.codecov.io/gh/rustls/rustls/pull/3535?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/rustls/rustls/pull/3535?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:42.554Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-9ADD6BBF76B2": {
+      "id": "SRC-9ADD6BBF76B2",
+      "url": "https://app.codecov.io/gh/rustls/rustls/commit/96b105bced9febea2b8cf08c729e3c2fb0e019d9?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/rustls/rustls/commit/96b105bced9febea2b8cf08c729e3c2fb0e019d9?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:42.735Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-41E39D832BA8": {
+      "id": "SRC-41E39D832BA8",
+      "url": "https://app.codecov.io/gh/rustls/rustls/commit/8e4e0f2c3cb1b043f8061b027461d6509ed6b145?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/rustls/rustls/commit/8e4e0f2c3cb1b043f8061b027461d6509ed6b145?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:42.888Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-3FBFDABF292A": {
+      "id": "SRC-3FBFDABF292A",
+      "url": "https://bench.rustls.dev/comparisons/96b105bced9febea2b8cf08c729e3c2fb0e019d9:8e4e0f2c3cb1b043f8061b027461d6509ed6b145/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap256_chacha_server",
+      "title": "https://bench.rustls.dev/comparisons/96b105bced9febea2b8cf08c729e3c2fb0e019d9:8e4e0f2c3cb1b043f8061b027461d6509ed6b145/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap256_chacha_server",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:43.042Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-196CD62A8B2D": {
+      "id": "SRC-196CD62A8B2D",
+      "url": "https://bench.rustls.dev/comparisons/96b105bced9febea2b8cf08c729e3c2fb0e019d9:8e4e0f2c3cb1b043f8061b027461d6509ed6b145/cacheg",
+      "title": "https://bench.rustls.dev/comparisons/96b105bced9febea2b8cf08c729e3c2fb0e019d9:8e4e0f2c3cb1b043f8061b027461d6509ed6b145/cacheg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:43.225Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-760599526D09": {
+      "id": "SRC-760599526D09",
+      "url": "https://github.com/rustls/rustls/issues/2400",
+      "title": "https://github.com/rustls/rustls/issues/2400",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:43.376Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-592B653801AF": {
+      "id": "SRC-592B653801AF",
+      "url": "https://bench.rustls.dev/comparisons/96b105bced9febea2b8cf08c729e3c2fb0e019d9:6b7a0d34e8bafdfcb09facce7f0f8998ad1e3990/cachegrind-diff/transfer_no_resume_aws_lc_rs_1.2_rsa_aes_server",
+      "title": "https://bench.rustls.dev/comparisons/96b105bced9febea2b8cf08c729e3c2fb0e019d9:6b7a0d34e8bafdfcb09facce7f0f8998ad1e3990/cachegrind-diff/transfer_no_resume_aws_lc_rs_1.2_rsa_aes_server",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:43.555Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-F9801839D24C": {
+      "id": "SRC-F9801839D24C",
+      "url": "https://bench.rustls.dev/comparisons/96b105bced9febea2b8cf08c729e3c2fb0e019d9:6b7a0d34e8bafdfcb09facce7f0f8998ad1e3990/cachegrind-diff/transfer_no_resume_aws_lc_rs_1.3_ecdsap256_aes_server",
+      "title": "https://bench.rustls.dev/comparisons/96b105bced9febea2b8cf08c729e3c2fb0e019d9:6b7a0d34e8bafdfcb09facce7f0f8998ad1e3990/cachegrind-diff/transfer_no_resume_aws_lc_rs_1.3_ecdsap256_aes_server",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:43.710Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-489E0271E379": {
+      "id": "SRC-489E0271E379",
+      "url": "https://bench.ru/",
+      "title": "https://bench.ru/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:05:43.866Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
       }
     }
   }

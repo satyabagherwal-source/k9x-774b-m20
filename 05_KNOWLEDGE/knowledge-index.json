@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T15:53:07.976Z",
-  "total_verified_learnings": 9325,
+  "last_updated": "2026-12-15T16:05:45.242Z",
+  "total_verified_learnings": 9326,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36054,
+  "total_items": 36064,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -236861,8 +236861,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "90f762d9",
-      "content_hash": "e7f505d073d9dc36f84789218be67c8fe0c1b68c46d0f351c953b3c140f4ceea",
+      "source_version": "acec6253",
+      "content_hash": "f35cee120386dda2c34f497bfef9e5223a8d6c1f494d0156bbc633d0414ffa34",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -237457,7 +237457,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T09:32:04.158Z",
+      "verified_at": "2026-12-15T16:05:29.262Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237499,10 +237499,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "90f762d9",
-      "content_hash": "c3a13a11c6b564d9c4d09dc2c940cc3a681856c7eb20843d0bf9ac1656725556",
+      "source_version": "acec6253",
+      "content_hash": "623dbc5f6701288e98a59d824f1489ad3f20677444b8ed78528357ec929b4c7d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T09:32:05.354Z"
+      "persisted_at": "2026-12-15T16:05:30.513Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -237511,10 +237511,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "90f762d9",
-      "content_hash": "d0c46ac63b61ac872e471762fbb5bb4bab18c6c00439deb07b8535f3f20ab481",
+      "source_version": "acec6253",
+      "content_hash": "38b5097f566e0b243d84ab9aea6c0e2ce2b7556533e66ce5e2e2a363f15632ed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T09:32:05.748Z"
+      "persisted_at": "2026-12-15T16:05:30.874Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -276224,8 +276224,8 @@
       "slug": "rustls-rustls",
       "platform": "github",
       "source_url": "https://github.com/rustls/rustls",
-      "source_version": "96b105bc",
-      "content_hash": "67a8692a6160a60a768ac2cc49f6efe5d0bebefda39bc3c353659c220632b2ae",
+      "source_version": "8f38b3d3",
+      "content_hash": "260b644949712e1beab2f6829b7f8a51cef2493e1a1a586b50471a79263e95db",
       "dossier_path": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "promoted_rules": [
@@ -276373,6 +276373,11 @@
           "number": 13550,
           "title": "Revert \"reject a second ClientHello that drops pre_shared_key\"",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14190,
+          "title": "seal records by appending onto `out`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -276380,7 +276385,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T20:26:37.304Z",
+      "verified_at": "2026-12-15T16:05:25.083Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276422,10 +276427,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "repository": "rustls/rustls",
-      "source_version": "96b105bc",
-      "content_hash": "cb6f5fb25ca3e4f07cf09a0152d32d46a04428eb41c82f69f6b11880af33b626",
+      "source_version": "8f38b3d3",
+      "content_hash": "902e73262cec2376e506cd5e23f8b92b36a42cf8d2b257fdc9fffe4dc0efb161",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T20:26:38.216Z"
+      "persisted_at": "2026-12-15T16:05:26.775Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls",
@@ -276434,10 +276439,10 @@
       "relative_path": "08_VERIFICATION/rustls-rustls-verification-protocol-empirical-defect-shield-for-rustls-rustls.md",
       "title": "Verification Protocol: Empirical Defect Shield for rustls/rustls",
       "repository": "rustls/rustls",
-      "source_version": "96b105bc",
-      "content_hash": "12caed9a8e572749829919e6c90b501a1c2afe0a6a6cebb3853d4f11169ff1f7",
+      "source_version": "8f38b3d3",
+      "content_hash": "2aa926359ded8226a00e7effa7f18263e68d82c2df32eab6417d515546873a9f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T20:26:38.465Z"
+      "persisted_at": "2026-12-15T16:05:27.131Z"
     },
     "rule-8768": {
       "learning_id": "rule-8768",
@@ -276497,9 +276502,9 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "f494f2d7a99659e5a7e714e2d3f1945d17e485320588aa1fc96af12c976fd996",
+      "content_hash": "bc21490eb4c8e0acc2095a99c25dd557314d579b3ce66186253333f9ca73333e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T20:26:45.033Z"
+      "persisted_at": "2026-12-15T16:05:44.931Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings",
@@ -276509,9 +276514,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rustls-rustls-learnings",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "35555d1b059bb89f2ad336f3b958566b719a78ae7a2f4218fc07c8dee84827a9",
+      "content_hash": "3eb7b7caedfeb9999385f379460a06ebee7b48d15771bebc634b33c23a89ef58",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T20:26:45.289Z"
+      "persisted_at": "2026-12-15T16:05:45.242Z"
     },
     "candidate_directive-sql-respect-query-block-scope-in-sql-completion": {
       "item_id": "candidate_directive-sql-respect-query-block-scope-in-sql-completion",
@@ -279310,8 +279315,8 @@
       "slug": "axios-axios",
       "platform": "github",
       "source_url": "https://github.com/axios/axios",
-      "source_version": "1ac7a189",
-      "content_hash": "935769afed456472c433ce223028999e3d1105425335e3d5405214667aa234ad",
+      "source_version": "d0b4227c",
+      "content_hash": "c9aed5242999e39d5e5c42b34cd8b0e06fb382d94e2f3c0b28f32807244f5d3f",
       "dossier_path": "07_PROJECT_LEARNING/axios-axios-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/axios-axios-learnings.md",
       "promoted_rules": [
@@ -279344,6 +279349,11 @@
           "number": 12741,
           "title": "bump cross-spawn from 7.0.6 to 7.1.2 in /docs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14189,
+          "title": "report timeout while the response body is downloading",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -279351,7 +279361,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T11:32:22.662Z",
+      "verified_at": "2026-12-15T16:05:17.311Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279393,10 +279403,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-axios-axios-technical-construction-intelligence-axios-axios-core-invariants.md",
       "title": "Technical Construction Intelligence: axios/axios Core Invariants",
       "repository": "axios/axios",
-      "source_version": "c3ce6ee3",
-      "content_hash": "6493aef173667bb4c003be72912a05717c76135ef10ae2cfc8a9a0f19aec9cf7",
+      "source_version": "d0b4227c",
+      "content_hash": "4e73b6589f7987ade4879cbda351a4518f94ece182aee72180e79e15a8d84d3e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T04:44:19.201Z"
+      "persisted_at": "2026-12-15T16:05:18.667Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-axios-axios": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-axios-axios",
@@ -279405,10 +279415,10 @@
       "relative_path": "08_VERIFICATION/axios-axios-verification-protocol-empirical-defect-shield-for-axios-axios.md",
       "title": "Verification Protocol: Empirical Defect Shield for axios/axios",
       "repository": "axios/axios",
-      "source_version": "c3ce6ee3",
-      "content_hash": "53ac2abc40caad397b07ee43588cb9b9439c10f9527c80187d92f3650597b392",
+      "source_version": "d0b4227c",
+      "content_hash": "621d5fdbdaf1532882aa10a733192a6e7cf6b6c24276443b15c52740bb15745c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T04:44:19.430Z"
+      "persisted_at": "2026-12-15T16:05:19.167Z"
     },
     "rule-8805": {
       "learning_id": "rule-8805",
@@ -279456,9 +279466,9 @@
       "title": "Technical Construction Intelligence: axios-axios-learnings Core Invariants",
       "repository": "axios-axios-learnings",
       "source_version": "HEAD",
-      "content_hash": "d2c8c636a161b29f68de3441fe5da51e2a8ee6e440aa7ad2741fb67cfe2aae03",
+      "content_hash": "1c7e9e9c2b08a594d26ded10e02feb1cbc1eb9f9a8806bf2065af30b37cc7db9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T11:32:39.067Z"
+      "persisted_at": "2026-12-15T16:05:41.054Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-axios-axios-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-axios-axios-learnings",
@@ -279468,9 +279478,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for axios-axios-learnings",
       "repository": "axios-axios-learnings",
       "source_version": "HEAD",
-      "content_hash": "36f88f14c96a6847585b48f5e4ed00c3c0b4657a31d18c19c4a7865d2b172cf8",
+      "content_hash": "6a31632952632ce11aea5e5f6b45c8f122806c1099f44777d2d0fdfb87bd483d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T11:32:39.453Z"
+      "persisted_at": "2026-12-15T16:05:41.364Z"
     },
     "rule-8806": {
       "learning_id": "rule-8806",
@@ -504502,6 +504512,145 @@
       "content_hash": "71df0051ad756154bf2d9f4f5a0fcc6a42d6ea1b4c39fe65627b45647c3d9950",
       "domain_letter": "G",
       "persisted_at": "2026-12-15T15:53:01.830Z"
+    },
+    "learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored": {
+      "learning_id": "learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+      "repository": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+      "slug": "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+      "source_version": "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored",
+      "content_hash": "a723a0f8e8d6a46d0b7348c0f3335d5da1aa82d6904a095178d3cc0b383b3c85",
+      "dossier_path": "07_PROJECT_LEARNING/hf-openuncensored-deepseek-v4.1-flash-1214-uncensored-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-openuncensored-deepseek-v4.1-flash-1214-uncensored-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-15T16:05:09.726Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-openuncensored-deepseek-v4-1-flash-1214-uncensor": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-openuncensored-deepseek-v4-1-flash-1214-uncensor",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-deepseek-v4-1-flash-1214-uncensored-research-knowledge-intelli.md",
+      "title": "Research & Knowledge Intelligence: OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored Core Invariants",
+      "repository": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+      "source_version": "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored",
+      "content_hash": "5e65d80f44e66771f674953492951854790773e616e664169b3d5dadd94a72c3",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-15T16:05:10.655Z"
+    },
+    "rule-14189": {
+      "learning_id": "rule-14189",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14189,
+      "title": "report timeout while the response body is downloading",
+      "source_url": "https://github.com/axios/axios",
+      "source_version": "d0b4227c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T16:05:17.311Z"
+    },
+    "candidate_directive-report-timeout-while-the-response-body-is-downloading": {
+      "item_id": "candidate_directive-report-timeout-while-the-response-body-is-downloading",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7M1A-report-timeout-while-the-response-body-is-downloading.md",
+      "title": "report timeout while the response body is downloading",
+      "repository": "axios/axios",
+      "source_version": "d0b4227c",
+      "content_hash": "100cdc382b1017a758023418a80a6b5cc33a9c05a0bff1d4336bc28b6da5b850",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T16:05:18.288Z"
+    },
+    "rule-14190": {
+      "learning_id": "rule-14190",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14190,
+      "title": "seal records by appending onto `out`",
+      "source_url": "https://github.com/rustls/rustls",
+      "source_version": "8f38b3d3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T16:05:25.083Z"
+    },
+    "candidate_directive-seal-records-by-appending-onto-out": {
+      "item_id": "candidate_directive-seal-records-by-appending-onto-out",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7RZB-seal-records-by-appending-onto-out.md",
+      "title": "seal records by appending onto `out`",
+      "repository": "rustls/rustls",
+      "source_version": "8f38b3d3",
+      "content_hash": "56a6dfe7a0c4fc30b0ef4800fc3580afffac43705c691f51053586e5c5226dcb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T16:05:25.993Z"
+    },
+    "candidate_directive-nuc-210-comma-separated-return-values": {
+      "item_id": "candidate_directive-nuc-210-comma-separated-return-values",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7V7W-nuc-210-comma-separated-return-values.md",
+      "title": "NUC 210 Comma-Separated Return Values",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "acec6253",
+      "content_hash": "2c1df0d62e87c5895c42486a362f11e6616d2a3a2b85c6ca42678409c9e75f8e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T16:05:30.189Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-deepseek-v4-1-flash-1214-uncen": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-deepseek-v4-1-flash-1214-uncen",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-deepseek-v4-1-flash-1214-uncensored-learnings-research-knowled.md",
+      "title": "Research & Knowledge Intelligence: hf-openuncensored-deepseek-v4.1-flash-1214-uncensored-learnings Core Invariants",
+      "repository": "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored-learnings",
+      "source_version": "HEAD",
+      "content_hash": "141276d960f6a1d8d94bb9b97b02dfc4693221ad46e18902c844662ea4444e4f",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-15T16:05:34.616Z"
+    },
+    "candidate_directive-http-report-timeout-while-the-response-body-is-downloading": {
+      "item_id": "candidate_directive-http-report-timeout-while-the-response-body-is-downloading",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-83AL-http-report-timeout-while-the-response-body-is-downloading.md",
+      "title": "http): report timeout while the response body is downloading",
+      "repository": "axios-axios-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e5c47a35566b18ee548eb5adaa3967aa2718c1861d15cdcac3b6cf86b8187285",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T16:05:40.654Z"
+    },
+    "candidate_directive-rustls-aws-lc-rs-seal-records-by-appending-onto-out": {
+      "item_id": "candidate_directive-rustls-aws-lc-rs-seal-records-by-appending-onto-out",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-868Q-rustls-aws-lc-rs-seal-records-by-appending-onto-out.md",
+      "title": "rustls-aws-lc-rs: seal records by appending onto `out`",
+      "repository": "rustls-rustls-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e4e572d12eac261f152fa5c10b0cc404d706781389f085346f6f19c1386e4dc7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T16:05:44.474Z"
     }
   },
   "ai-builder-brain": {

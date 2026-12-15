@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T15:52:49.682Z",
+  "last_updated": "2026-12-15T16:05:29.753Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "e7f505d073d9dc36f84789218be67c8fe0c1b68c46d0f351c953b3c140f4ceea",
-      "verified_at": "2026-12-15T09:32:04.554Z",
+      "content_hash": "f35cee120386dda2c34f497bfef9e5223a8d6c1f494d0156bbc633d0414ffa34",
+      "verified_at": "2026-12-15T16:05:29.752Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T09:32:04.554Z"
+      "last_updated": "2026-12-15T16:05:29.752Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4176,14 +4176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustls-rustls",
-      "content_hash": "67a8692a6160a60a768ac2cc49f6efe5d0bebefda39bc3c353659c220632b2ae",
-      "verified_at": "2026-12-11T20:26:37.636Z",
+      "content_hash": "260b644949712e1beab2f6829b7f8a51cef2493e1a1a586b50471a79263e95db",
+      "verified_at": "2026-12-15T16:05:25.596Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T20:26:37.636Z"
+      "last_updated": "2026-12-15T16:05:25.596Z"
     },
     "liyupi/yu-ai-agent": {
       "repository": "liyupi/yu-ai-agent",
@@ -14436,14 +14436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-axios-axios",
-      "content_hash": "935769afed456472c433ce223028999e3d1105425335e3d5405214667aa234ad",
-      "verified_at": "2026-12-07T11:32:23.167Z",
+      "content_hash": "c9aed5242999e39d5e5c42b34cd8b0e06fb382d94e2f3c0b28f32807244f5d3f",
+      "verified_at": "2026-12-15T16:05:17.884Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T11:32:23.167Z"
+      "last_updated": "2026-12-15T16:05:17.884Z"
     },
     "jasonjmcghee/rem": {
       "repository": "jasonjmcghee/rem",
@@ -22574,6 +22574,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-15T15:20:36.323Z"
+    },
+    "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored": {
+      "repository": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored",
+      "content_hash": "a723a0f8e8d6a46d0b7348c0f3335d5da1aa82d6904a095178d3cc0b383b3c85",
+      "verified_at": "2026-12-15T16:05:10.227Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-15T16:05:10.227Z"
     }
   },
   "repos": {

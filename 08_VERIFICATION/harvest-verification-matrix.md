@@ -19147,3 +19147,7 @@
 | `CYCLE-20261215-8M3F` | `2026-12-15T15:38:05.403Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14187` | Yes (`4baf7e0a...`) |
 | `CYCLE-20261215-RD4O` | `2026-12-15T15:52:40.248Z` | `nodejs/undici` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14188` | Yes (`d489c22f...`) |
 | `CYCLE-20261215-RKE7` | `2026-12-15T15:52:49.663Z` | `meilisearch/meilisearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9092` | Yes (`e3ded1fc...`) |
+| `CYCLE-20261215-7FSZ` | `2026-12-15T16:05:10.211Z` | `OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openuncensored-deepseek-v4.1-flash-1214-uncensored-learnings.md` | Yes (`a723a0f8...`) |
+| `CYCLE-20261215-7LPP` | `2026-12-15T16:05:17.869Z` | `axios/axios` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14189` | Yes (`c9aed524...`) |
+| `CYCLE-20261215-7RM5` | `2026-12-15T16:05:25.517Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14190` | Yes (`260b6449...`) |
+| `CYCLE-20261215-7USS` | `2026-12-15T16:05:29.644Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`f35cee12...`) |

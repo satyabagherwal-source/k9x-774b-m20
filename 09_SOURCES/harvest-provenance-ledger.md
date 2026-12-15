@@ -19180,3 +19180,7 @@ Every entry in this ledger must capture:
 | `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `b20ace64` | Multi-dimensional audit evidence | 2026-12-15T15:38:05.407Z |
 | `learn-github-nodejs-undici` | `https://github.com/nodejs/undici` | `68fb0860` | Multi-dimensional audit evidence | 2026-12-15T15:52:40.254Z |
 | `learn-github-meilisearch-meilisearch` | `https://github.com/meilisearch/meilisearch` | `2044d3f2` | Multi-dimensional audit evidence | 2026-12-15T15:52:49.669Z |
+| `learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored` | `https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2026-12-15T16:05:10.216Z |
+| `learn-github-axios-axios` | `https://github.com/axios/axios` | `d0b4227c` | Multi-dimensional audit evidence | 2026-12-15T16:05:17.874Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `8f38b3d3` | Multi-dimensional audit evidence | 2026-12-15T16:05:25.583Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `acec6253` | Multi-dimensional audit evidence | 2026-12-15T16:05:29.649Z |
