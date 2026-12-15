@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T01:59:09.214Z",
+  "last_updated": "2026-12-15T02:08:20.716Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6111,14 +6111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-o2sh-onefetch",
-      "content_hash": "5bcd6a31943c33af48211c3559cea53a3a24d7bf7d2d8dc778aa0ce8fa48f316",
-      "verified_at": "2026-12-13T15:49:34.197Z",
+      "content_hash": "ce4d3ac63abcd3b22188a6a807102376e52f36cad594fa322a73ff532d169468",
+      "verified_at": "2026-12-15T02:08:20.715Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T15:49:34.197Z"
+      "last_updated": "2026-12-15T02:08:20.715Z"
     },
     "RunanywhereAI/runanywhere-sdks": {
       "repository": "RunanywhereAI/runanywhere-sdks",

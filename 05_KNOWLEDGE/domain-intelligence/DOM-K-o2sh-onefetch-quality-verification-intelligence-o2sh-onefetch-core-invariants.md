@@ -4,23 +4,23 @@
 {
   "source_repository": "o2sh/onefetch",
   "source_url": "https://github.com/o2sh/onefetch",
-  "source_version": "d1043280",
+  "source_version": "846f7c0a",
   "license": "MIT",
-  "timestamp": "2026-12-11T08:58:07.511Z",
+  "timestamp": "2026-12-15T02:08:21.132Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-o2sh-onefetch",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [o2sh/onefetch](https://github.com/o2sh/onefetch) (Revision: `d1043280`).  
-> **License**: MIT | **Timestamp**: `2026-12-11T08:58:07.511Z`  
+> **Provenance**: Harvested from [o2sh/onefetch](https://github.com/o2sh/onefetch) (Revision: `846f7c0a`).  
+> **License**: MIT | **Timestamp**: `2026-12-15T02:08:21.132Z`  
 > **Learning ID**: `learn-github-o2sh-onefetch`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), E (Creative Intelligence)
+- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), E (Creative Intelligence), A (Human & Need Intelligence)
 - **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T08:58:03.412Z  
+> **Harvest Timestamp**: 2026-12-15T02:08:19.477Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Command-line Git information tool
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12106 stars
+- **Stars / Engagement**: 12109 stars
 
 ---
 
@@ -315,12 +315,12 @@ fn token<'a, R>(s: &'a str, predicate: impl FnOnce(char) -> Option<R>) -> ParseR
 
 // Parsers
 
-/// Parses a color indicator of the format `{n}` where `n` is a digit.
+/// Parses a color indicator of the format `{n}` where `n` is a decimal number.
 fn color_token<'a>(s: &'a str) -> ParseResult<'a, Token> {
-    let (s, ()) = token(s, succeed_when(|c| c == '{'))?;
-    let (s, color_index) = token(s, |c| c.to_digit(10))?;
-    let (s, ()) = token(s, succeed_when(|c| c == '}'))?;
-    Some((s, Token::Color(color_index)))
+    let s = s.strip_prefix('{')?;
+    let (number, rest) = s.split_once('}')?;
+    let color_index = number.parse::<u32>().ok()?;
+    Some((rest, Token::Color(color_index)))
 }
 
 /// Parses a space.
@@ -374,6 +374,23 @@ mod test {
     }
 
     #[test]
+    fn color_indicator_parses_multi_digit() {
+        assert_eq!(color_token("{10} "), Some((" ", Token::Color(10))));
+        assert_eq!(color_token("{15}rest"), Some(("rest", Token::Color(15))));
+        assert_eq!(
+            Tokens("{10}ab").render(0, 2),
+            Line::from(vec![ascii("ab", Some(10))])
+        );
+    }
+
+    #[test]
+    fn color_indicator_handles_non_numeric_value() {
+        assert_eq!(color_token("{a} "), None);
+        assert_eq!(color_token("{1b} "), None);
+        assert_eq!(color_token("{10c}"), None);
+    }
+
+    #[test]
     fn leading_spaces_counts_correctly() {
         assert_eq!(Tokens("").leading_spaces(), 0);
         assert_eq!(Tokens("     ").leading_spaces(), 5);
@@ -386,22 +403,7 @@ mod test {
     }
 
     #[test]
-    fn render() {
-        assert_eq!(Tokens("").render(0, 0), Line::default());
-        assert_eq!(Tokens("     ").render(0, 0), Line::default());
-        assert_eq!(
-            Tokens("     ").render(0, 5),
-            Line::from(vec![ascii("     ", None)])
-        );
-        assert_eq!(
-            Tokens("     ").render(1, 5),
-            Line::from(vec![ascii("    ", None)])
-        );
-        assert_eq!(
-            Tokens("     ").render(3, 5),
-            Line::from(vec![ascii("  ", None)])
-        );
-        assert_eq!(
+    fn
 ```
 
 ### Core Architecture Module: `src/render/colors.rs`
@@ -1191,181 +1193,234 @@ mod test {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `40519053` (2026-12-10)
-**Commit Message**: refactor(printer): drop test-only PartialEq and Debug on PrinterKind
-
-The tests now check the kind with `matches!` instead.
+### Incident Patch 1: `413c4bef` (2026-12-14)
+**Commit Message**: docs(architecture): restate domains, dependency rules and data/render design
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `src/render/printer.rs` (modified, +4/-30)
+**File**: `ARCHITECTURE.md` (modified, +59/-105)
 ```diff
-@@ -211,32 +211,6 @@ impl PrinterKind {
-     }
- }
+@@ -8,141 +8,95 @@ At build time, `build.rs` generates the `Language` enum:
+ ```
+ languages.yaml ──────────────┐
+                              ├──► build.rs ──► $OUT_DIR/language.rs ──► language::Language
+-src/language/language.tera ──┘    (tera)       (included by language)   (used by data and render)
++src/language/language.tera ──┘    (tera)
+ ```
  
--impl PartialEq for PrinterKind {
--    fn eq(&self, other: &Self) -> bool {
--        matches!(
--            (self, other),
--            (PrinterKind::Plain, PrinterKind::Plain)
--                | (PrinterKind::Json, PrinterKind::Json)
--                | (PrinterKind::Yaml, PrinterKind::Yaml)
--                | (PrinterKind::Ascii { .. }, PrinterKind::Ascii { .. })
--                | (PrinterKind::Image { .. }, PrinterKind::Image { .. })
--        )
--    }
--}
+ At run time:
+ 
+ ```
+ command line ──► cli ─────┐
+-                          ├──► options ──┬── InfoOptions ───► data::build_info ──► Info ──┐
+-config file ──► config ───┘              │                     (language)                 ▼
+-                                         └── RenderOptions ─────────────────────► render::Printer ──► stdout
+-                                                                                  (info lines, logo, image)
++                          ├──► options ──┬── InfoOptions ───► data ──► Info ──┐
++config file ──► config ───┘              │                                    ▼
++                                         └── RenderOptions ───────────────► render ──► stdout
+ ```
+ 
+-## Modules
++## Domains
+ 
+-| Module      | Role                                                                                       |
+-| ----------- | ------------------------------------------------------------------------------------------ |
+-| `cli`       | The clap definition of the command line.                                                   |
+-| `config`    | The config file: `Config`, read on its own, apart from the command line.                   |
+-| `options`   | Merges `Cli` and `Config` into `data::InfoOptions` (what to collect) and `render::RenderOptions` (how to print it). The only module that reads them, apart from `main`. |
+-| `data`      | Collects data. `build_info` returns an `Info`: a title and a list of `Field`s. `data::git` holds the repository queries shared by the fields, notably the single commit-graph traversal. |
+-| `dates`     | Date helpers shared by `data` and `render`: the current time, RFC 3339 formatting, and how dates are written in JSON/YAML. |
+-| `language`  | The `Language` enum, generated by `build.rs` from `languages.yaml` and `src/language/language.tera`. |
+-| `render`    | Prints an `Info`: the info lines beside the ascii art or an image, or JSON/YAML.           |
++| Domain     | Role                                                                                |
++| ---------- | ----------------------------------------------------------------------------------- |
++| `options`  | Merges the command line and the config file into `InfoOptions` and `RenderOptions`. |
++| `data`     | Collects the information about the repository into an `Info`.                       |
++| `render`   | Prints an `Info`: beside the ascii art or an image, or as JSON/YAML.                |
++| `language` | The supported languages, shared by `data` and `render`.                             |
+ 
+-Dependencies only go one way:
++`data` and `render` are a backend and a frontend. `data` fetches the
++information from the repository and normalizes it into an `Info`, which is its
++API. `render` only displays that `Info` to the user, in a pleasing way.
+ 
+-- `data` must not depend on `cli`, `options`, `render`, or colors.
+-- `render` must not depend on `cli` or `options`. (`cli` uses a few `render`
+-  types as flag values, such as `SerializationFormat` and `ImageProtocol`.)
+-- `dates` and `language` are shared by `data` and `render`, and depend on
+-  neither. (`Language` carries both data, such as its tokei mapping, and
+-  display information, such as its logo and colors.)
++### Dependencies
+ 
+-Everything is one crate, so the compiler doesn't enforce these rules; keep
+-them in mind when reviewing imports in these modules.
++- Dependencies follow the diagram, left to right: a domain never uses one that
++  comes after it. In particular, `data` must not depend on `render`.
++- `data` and `render` only meet through `Info`: `data` never formats or colors
++  anything, and `render` never reads the repository.
++- `data` and `render` never see the command line or the config file, only
++  their own options struct.
+ 
+-## Options
 -
--impl std::fmt::Debug for PrinterKind {
--    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
--        let name = match self {
--            PrinterKind::Plain => "Plain",
--            PrinterKind::Json => "Json",
--            PrinterKind::Yaml => "Yaml",
--            PrinterKind::Ascii { .. } => "Ascii",
--            PrinterKind::Image { .. } => "Image",
--        };
--        write!(f, "PrinterKind::{name}")
--    }
--}
--
- #[cfg(test)]
- mod tests {
-     use super::*;
-@@ -251,7 +225,7 @@ mod tests {
+-Options come from two inputs: the command line (`Cli`) and the config file
+-(`Config`). `options::new` takes each option from the arguments, else the
+-config, else a default const in `options.rs`. Neither `Cli` nor `Config` holds
+-defaults, so an option the user didn't set is `None` (or `false` for a flag).
++Everything is one crate, so the compiler doesn't enforce these rules; check
++them when reviewing imports.
  
-         let printer = Printer::new(Info::default(), &options).unwrap();
+-`Cli` and `Config` are only read by `options.rs` (and `Cli` by `main` for
+-`--languages`, `--package-managers`, `--generate` and `--config`). The merged
+-options are split into two structs, one per stage:
++## Options
  
--        assert_eq!(printer.kind, PrinterKind::Json);
-+        assert!(matches!(printer.kind, PrinterKind::Json));
-     }
- 
-     #[test]
-@@ -263,7 +237,7 @@ mod tests {
- 
-         let printer = Printer::new(Info::default(), &options).unwrap();
- 
--        assert_eq!(printer.kind, PrinterKind::Yaml);
-+        assert!(matches!(printer.kind, PrinterKind::Yaml));
-     }
- 
-     #[test]
-@@ -279,14 +253,14 @@ mod tests {
- 
-         let printer = Printer::new(info, &options).unwrap();
- 
--        assert_eq!(printer.kind, PrinterKind::Plain);
-+        assert!(matches!(printer.kind, PrinterKind::Plain));
-     }
- 
-     #[test]
-     fn test_create_plain_printer_when_no_main_language_no_ascii_input() {
-         let printer = Printer::new(Info::default(), &RenderOptions::default()).unwrap();
- 
--        assert_eq!(printer.kind, PrinterKind::Plain);
-+        assert!(matches!(printer.kind, PrinterKind::Plain));
-     }
- 
-     #[test]
+-| Struct          | Defined in      | Read by                | Holds            |
+-| --------------- | --------------- | ---------------------- | ---------------- |
+-| `InfoOptions`   | `data/mod.rs`   | `dat
 ```
 
 ---
 
-### Incident Patch 2: `8b15c3cf` (2026-12-10)
-**Commit Message**: fix(ascii): trim leading blank rows like trailing ones (#1959)
+### Incident Patch 2: `b3e7325d` (2026-12-14)
+**Commit Message**: fix(license): match license file names case-insensitively (#1970)
+
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/data/fields/licenses.rs` (modified, +15/-3)
+```diff
+@@ -78,9 +78,12 @@ impl Detector {
+ }
+ 
+ fn is_license_file<S: AsRef<str>>(file_name: S) -> bool {
+-    LICENSE_FILES
+-        .iter()
+-        .any(|&name| file_name.as_ref().starts_with(name))
++    let file_name = file_name.as_ref().as_bytes();
++    LICENSE_FILES.iter().any(|name| {
++        file_name
++            .get(..name.len())
++            .is_some_and(|prefix| prefix.eq_ignore_ascii_case(name.as_bytes()))
++    })
+ }
+ 
+ #[derive(Serialize)]
+@@ -116,6 +119,15 @@ mod test {
+         assert!(!is_license_file("NOT_LICENSE"));
+     }
+ 
++    #[test]
++    fn test_is_license_file_ignores_case() {
++        for file_name in ["license", "License.md", "license.txt", "Copying", "licence"] {
++            assert!(is_license_file(file_name), "{file_name}");
++        }
++        assert!(!is_license_file("not_license"));
++        assert!(!is_license_file("copyright-notice"));
++    }
++
+     #[test]
+     fn test_license_aliases_are_reported() -> Result<()> {
+         let detector = Detector::new()?;
+```
+
+---
+
+### Incident Patch 3: `e7d48770` (2026-12-13)
+**Commit Message**: fix(render): size the title underline by display width (#1969)
 
 Co-authored-by: passionworkeer <[REDACTED_EMAIL]>
 
-**File**: `src/render/ascii.rs` (modified, +12/-1)
+**File**: `Cargo.lock` (modified, +7/-0)
 ```diff
-@@ -44,7 +44,10 @@ pub struct AsciiArt<'a> {
- }
- impl<'a> AsciiArt<'a> {
-     pub fn new(input: &'a str) -> AsciiArt<'a> {
--        let mut lines: Vec<_> = input.lines().skip_while(|line| line.is_empty()).collect();
-+        let mut lines: Vec<_> = input
-+            .lines()
-+            .skip_while(|line| Tokens(line).is_empty())
-+            .collect();
-         while let Some(line) = lines.last() {
-             if Tokens(line).is_empty() {
-                 lines.pop();
-@@ -404,4 +407,12 @@ mod test {
-             Tokens("{1}{5} {9} a").collect::<Vec<_>>()
+@@ -2411,6 +2411,7 @@ dependencies = [
+  "time-humanize",
+  "tokei",
+  "toml 1.2.3+spec-1.1.0",
++ "unicode-width",
+  "winresource",
+ ]
+ 
+@@ -3608,6 +3609,12 @@ version = "1.14.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "8d309bcbf7a8c8c9b320728bfe9b8c49c0f177e26fd5bff47528db4cb7df8ddc"
+ 
++[[package]]
++name = "unicode-width"
++version = "0.2.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ca718471876992059f251e33aafc334346ada08042b7661dd1fe313a9bced557"
++
+ [[package]]
+ name = "unsafe-libyaml"
+ version = "0.2.11"
+```
+
+**File**: `Cargo.toml` (modified, +1/-0)
+```diff
+@@ -70,6 +70,7 @@ time = { version = "0.3.55", features = ["formatting"] }
+ time-humanize = "0.1.3"
+ tokei = { version = "15.0.0", default-features = false }
+ toml = "1.2.3"
++unicode-width = "0.2.3"
+ 
+ [dev-dependencies]
+ criterion = "0.8.2"
+```
+
+**File**: `src/render/info.rs` (modified, +11/-0)
+```diff
+@@ -175,6 +175,17 @@ mod test {
          );
      }
-+
-+    #[test]
-+    fn leading_blank_rows_are_trimmed_like_trailing_ones() {
-+        let with_leading: Vec<Line> = AsciiArt::new("  \n{0}ab").collect();
-+        let without: Vec<Line> = AsciiArt::new("{0}ab").collect();
-+        assert_eq!(with_leading.len(), 1);
-+        assert_eq!(with_leading, without);
-+    }
- }
-```
-
----
-
-### Incident Patch 3: `cd0e7f4d` (2026-12-09)
-**Commit Message**: fix(project): strip only the .git suffix when deriving the repository name (#1957)
-
-Co-authored-by: passionworkeer <[REDACTED_EMAIL]>
-Co-authored-by: Spenser Black <[REDACTED_EMAIL]>
-
-**File**: `src/data/fields/project.rs` (modified, +16/-3)
-```diff
-@@ -32,17 +32,16 @@ fn get_repo_name(repo_url: &str, manifest: Option<&Manifest>) -> Result<String>
-     let url = gix::url::parse(repo_url)?;
-     let path = gix::path::from_bstr(url.path.as_bstr())?;
-     let repo_name = path
--        .with_extension("")
-         .file_name()
-         .map(OsStr::to_string_lossy)
--        .map(std::borrow::Cow::into_owned)
-         .unwrap_or_default();
-+    let repo_name = repo_name.strip_suffix(".git").unwrap_or(repo_name.as_ref());
- 
-     if repo_name.is_empty() {
-         let repo_name_from_manifest = manifest.and_then(|m| m.name.clone()).unwrap_or_default();
-         Ok(repo_name_from_manifest)
-     } else {
--        Ok(repo_name)
-+        Ok(repo_name.to_owned())
-     }
- }
- 
-@@ -63,6 +62,20 @@ fn get_number_of_remote_branches(repo: &Repository) -> Result<usize> {
- mod test {
-     use super::*;
  
 +    #[test]
-+    fn test_get_repo_name_strips_only_git_suffix() -> Result<()> {
++    fn test_title_lines_wide_characters() {
 +        assert_eq!(
-+            get_repo_name("https://github.com/o2sh/onefetch.git", None)?,
-+            "onefetch"
++            title_lines(&title("张三", "")),
++            vec![
++                Line::from(vec![Segment::new("张三", Style::Title)]),
++                Line::from(vec![Segment::new("----", Style::Underline)]),
++            ]
 +        );
-+        assert_eq!(
-+            get_repo_name("https://github.com/o2sh/foo.bar", None)?,
-+            "foo.bar"
-+        );
-+
-+        Ok(())
 +    }
 +
      #[test]
-     fn test_get_repo_name_when_no_remote() -> Result<()> {
-         let repo_name = get_repo_name("", None)?;
+     fn test_title_lines_unknown() {
+         assert!(title_lines(&title("", "")).is_empty());
+```
+
+**File**: `src/render/style.rs` (modified, +2/-4)
+```diff
+@@ -2,6 +2,7 @@
+ //! output they are (`Style`). `colors.rs` decides what each `Style` looks like.
+ 
+ use crate::language::Language;
++use unicode_width::UnicodeWidthStr;
+ 
+ /// Everything that can be colored.
+ #[derive(Clone, Copy, Debug, PartialEq)]
+@@ -70,10 +71,7 @@ impl Line {
+     }
+ 
+     pub fn width(&self) -> usize {
+-        self.0
+-            .iter()
+-            .map(|segment| segment.text.chars().count())
+-            .sum()
++        self.0.iter().map(|segment| segment.text.width()).sum()
+     }
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1959** (2026-12-10): fix(ascii): trim leading blank rows like trailing ones (@passionworkeer)
-- **PR #1958** (2026-12-09): fix(project): skip symbolic refs when counting branches (@o2sh)
-- **PR #1957** (2026-12-09): fix(project): strip only the .git suffix when deriving the repository name (@passionworkeer)
-- **PR #1956** (2026-12-08): fix: convert ssh:// remote URLs with --http-url (@Mahan-Imanian)
-- **PR #1953** (2026-12-05): chore(deps): Lock file maintenance (@renovate[bot])
-- **PR #1952** (2026-12-05): chore(deps): Lock file maintenance (@renovate[bot])
+- **PR #1970** (2026-12-14): fix(license): match license file names case-insensitively (@v3rysp3d)
+- **PR #1969** (2026-12-13): fix(render): size the title underline by display width (@passionworkeer)
+- **PR #1967** (2026-12-13): fix(render): apply the number separator to pending counts (@passionworkeer)
+- **PR #1965** (2026-12-12): chore(deps): Lock file maintenance (@renovate[bot])
+- **PR #1964** (2026-12-12): chore(deps): Lock file maintenance (@renovate[bot])
+- **PR #1963** (2026-12-12): chore(deps): Update dependency @sveltejs/adapter-auto to v10 (@renovate[bot])
 
 ---
 
@@ -1385,63 +1440,57 @@ Co-authored-by: Spenser Black <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. printer): drop test-only PartialEq and Debug on PrinterKind
+## X. docs(architecture): restate domains, dependency rules and data/render design
 
 **RULE**:
-When implementing operations in `src/render/printer.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ARCHITECTURE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `40519053`: printer): drop test-only PartialEq and Debug on PrinterKind. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `413c4bef`: docs(architecture): restate domains, dependency rules and data/render design. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/render/printer.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ARCHITECTURE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        assert!(matches!(printer.kind, PrinterKind::Json));
-        assert!(matches!(printer.kind, PrinterKind::Yaml));
-        assert!(matches!(printer.kind, PrinterKind::Plain));
-        assert!(matches!(printer.kind, PrinterKind::Plain));
+src/language/language.tera ──┘    (tera)
+                          ├──► options ──┬── InfoOptions ───► data ──► Info ──┐
+config file ──► config ───┘              │                                    ▼
+                                         └── RenderOptions ───────────────► render ──► stdout
+## Domains
+| Domain     | Role                                                                                |
+| ---------- | ----------------------------------------------------------------------------------- |
+| `options`  | Merges the command line and the config file into `InfoOptions` and `RenderOptions`. |
+| `data`     | Collects the information about the repository into an `Info`.                       |
+| `render`   | Prints an `Info`: beside the ascii art or an image, or as JSON/YAML.                |
+| `language` | The supported languages, shared by `data` and `render`.                             |
+`data` and `render` are a backend and a frontend. `data` fetches the
+information from the repository and normalizes it into an `Info`, which is its
+API. `render` only displays that `Info` to the user, in a pleasing way.
+### Dependencies
+- Dependencies follow the diagram, left to right: a
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-impl PartialEq for PrinterKind {
-    fn eq(&self, other: &Self) -> bool {
-        matches!(
-            (self, other),
-            (PrinterKind::Plain, PrinterKind::Plain)
-                | (PrinterKind::Json, PrinterKind::Json)
-                | (PrinterKind::Yaml, PrinterKind::Yaml)
-                | (PrinterKind::Ascii { .. }, PrinterKind::Ascii { .. })
-                | (PrinterKind::Image { .. }, PrinterKind::Image { .. })
-        )
-    }
-}
-
-impl std::fmt::Debug for PrinterKind {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let name = match self {
-            PrinterKind::Plain => "Plain",
-            PrinterKind::Json => "Json",
-            PrinterKind::Yaml => "Yaml",
-            PrinterKind::Ascii { .. } => "Ascii",
-            PrinterKind::Image { .. } => "Image",
-        };
-        write!(f, "PrinterKind::{name}")
-    }
-}
-
-        assert_eq!(printer.kind, PrinterKind::Json);
-        assert_eq!(printer.kind, PrinterKind::Yaml);
-        assert_eq!(printer.kind, PrinterKind::Plain);
-        assert_eq!(printer.kind, PrinterKind::Plain);
+src/language/language.tera ──┘    (tera)       (included by language)   (used by data and render)
+                          ├──► options ──┬── InfoOptions ───► data::build_info ──► Info ──┐
+config file ──► config ───┘              │                     (language)                 ▼
+                                         └── RenderOptions ─────────────────────► render::Printer ──► stdout
+                                                                                  (info lines, logo, image)
+## Modules
+| Module      | Role                                                                                       |
+| ----------- | ------------------------------------------------------------------------------------------ |
+| `cli`       | The clap definition of the command line.                                                   |
+| `config`    | The config file: `Config`, read on its own, apart from the command line.                   |
+| `options`   | Merges `Cli` and `Config` into `data::InfoOptions` (what to collect) and `render::RenderOptions` (how to print it). The only module that reads them, apart from `main`. |
+| `data`      | Collects data. `build_info` returns an `Info`: a tit
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `40519053` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `413c4bef` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

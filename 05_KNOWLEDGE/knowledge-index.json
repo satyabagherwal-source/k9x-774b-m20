@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T01:59:20.491Z",
+  "last_updated": "2026-12-15T02:08:32.737Z",
   "total_verified_learnings": 9320,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35782,
+  "total_items": 35783,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "236c2939ce96e4cd3e22a9a4df2b345c25780be01cdf0517cbd29195fb492a75",
+      "content_hash": "398e4367e21cb0421859e8fa3d15e8f37dc0c122ef3d301c764c72fee8ca7ae9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T01:59:19.859Z"
+      "persisted_at": "2026-12-15T02:08:32.066Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3084fb0352fc684801e55e6cf6496fcb203b2a07902cd92121adc1dd93de099",
+      "content_hash": "4b87448c2b0d35fedf57abc0505b069e8a2a403f1c8805ada843cc81ff7455f7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T01:59:20.491Z"
+      "persisted_at": "2026-12-15T02:08:32.737Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7cea7104f7770882c5f2b6ca42f361af761d83fd486408de2a00d9cc4a009ba1",
+      "content_hash": "9e4959a175a8d9ee38cc3eb130bc560b1eb0beaa577c8288233445f3dea3df20",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T01:59:17.891Z"
+      "persisted_at": "2026-12-15T02:08:30.321Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae175158c3dfeab84e9fa1c651efaf8a6da2ec627b7f2080730eee99e59b16c0",
+      "content_hash": "f6a359955b753810c93dce2a08b503e0d1eaaa187b1ec56e596e8fe0f1c7c091",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T01:59:18.315Z"
+      "persisted_at": "2026-12-15T02:08:30.645Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -305071,8 +305071,8 @@
       "slug": "o2sh-onefetch",
       "platform": "github",
       "source_url": "https://github.com/o2sh/onefetch",
-      "source_version": "a1b03e41",
-      "content_hash": "5bcd6a31943c33af48211c3559cea53a3a24d7bf7d2d8dc778aa0ce8fa48f316",
+      "source_version": "846f7c0a",
+      "content_hash": "ce4d3ac63abcd3b22188a6a807102376e52f36cad594fa322a73ff532d169468",
       "dossier_path": "07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
       "promoted_rules": [
@@ -305132,7 +305132,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T15:49:33.834Z",
+      "verified_at": "2026-12-15T02:08:20.151Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -309681,10 +309681,10 @@
       "relative_path": "08_VERIFICATION/o2sh-onefetch-verification-protocol-empirical-defect-shield-for-o2sh-onefetch.md",
       "title": "Verification Protocol: Empirical Defect Shield for o2sh/onefetch",
       "repository": "o2sh/onefetch",
-      "source_version": "b5d32e8c",
-      "content_hash": "81fc8734499bf2a84b0f3a497a814930491f5df05e04b2d511643e54728c289b",
+      "source_version": "846f7c0a",
+      "content_hash": "c9930b66a8f6d2b8176a40b7c6c28fe1bb2161098d46df3da56ff910e21b36c9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T05:04:28.938Z"
+      "persisted_at": "2026-12-15T02:08:21.959Z"
     },
     "learn-github-rustcrypto-hashes": {
       "learning_id": "learn-github-rustcrypto-hashes",
@@ -309832,9 +309832,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for o2sh-onefetch-learnings",
       "repository": "o2sh-onefetch-learnings",
       "source_version": "HEAD",
-      "content_hash": "5366dd97767b2978ada052261380e3fc642b6acb6f6c9337fed5fe9c39e769c6",
+      "content_hash": "cb8b535c69c93efa79733d1eeecb75258d16ec18390cd82407aaa77432af8084",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T05:04:47.458Z"
+      "persisted_at": "2026-12-15T02:08:28.647Z"
     },
     "candidate_directive-sha2-refactor-riscv_zknh-backends": {
       "item_id": "candidate_directive-sha2-refactor-riscv_zknh-backends",
@@ -464812,9 +464812,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "640d84a21cc023a8ab4961679513b62b4535795308732d2c564bf53a91933833",
+      "content_hash": "1db9b6d498d4872624f9dbaa37b23486b8e5d9e7af6560214c185854cd944b5f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T01:59:20.224Z"
+      "persisted_at": "2026-12-15T02:08:32.466Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -475718,10 +475718,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-o2sh-onefetch-quality-verification-intelligence-o2sh-onefetch-core-invariants.md",
       "title": "Quality & Verification Intelligence: o2sh/onefetch Core Invariants",
       "repository": "o2sh/onefetch",
-      "source_version": "d1043280",
-      "content_hash": "c6e3f4b65f0275e3600dce1551a798b572007805378a67bf1053568987b555ee",
+      "source_version": "846f7c0a",
+      "content_hash": "6ac1c8800fe7cb96f466efceaf2551b4f9b1147f29f178e2cdb65b82a231c50a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T08:58:07.870Z"
+      "persisted_at": "2026-12-15T02:08:21.545Z"
     },
     "rule-13446": {
       "learning_id": "rule-13446",
@@ -475847,9 +475847,9 @@
       "title": "Quality & Verification Intelligence: o2sh-onefetch-learnings Core Invariants",
       "repository": "o2sh-onefetch-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5a7ada34925e01085d4cce06cc6ec8c63a31a3858cb0da2354b52f976534bc3",
+      "content_hash": "5956f5a9aad07c6944deae62e8edf3b0fc6bb5fd6a32cd27323b380865053b7e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T08:59:33.774Z"
+      "persisted_at": "2026-12-15T02:08:28.344Z"
     },
     "candidate_directive-decoupled-frame-rate-upsampling-invariant-in-flow-matching-neural-vocoders": {
       "item_id": "candidate_directive-decoupled-frame-rate-upsampling-invariant-in-flow-matching-neural-vocoders",
@@ -491593,13 +491593,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZO99-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BIDR-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "11f1045180ba46831c3ca568bea78df02a0cc6cf7c27d7054bf6909e4386afee",
+      "content_hash": "238543773d071b199d2f1834247e7074454cdbe482ab4aeedd8e7e681331c0c8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T01:59:19.443Z"
+      "persisted_at": "2026-12-15T02:08:31.701Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
@@ -493130,13 +493130,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZMQ3-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BH0B-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a4cd630385410ab8a6c7d9db210a29478b01f8c4f8e903288f7efd178bf29e8",
+      "content_hash": "c9a4b3de9447b4c1ff48d2142a1fc5d156ac3da6f666cddd798a95bce20a3c1a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T01:59:17.452Z"
+      "persisted_at": "2026-12-15T02:08:29.916Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -500459,6 +500459,18 @@
       "content_hash": "174d95b2c71153544284b205a4f82d2472284c3544b46cc9d494a83cc08c53e3",
       "domain_letter": "H",
       "persisted_at": "2026-12-15T01:59:15.594Z"
+    },
+    "candidate_directive-docs-architecture-restate-domains-dependency-rules-and-data-render-design": {
+      "item_id": "candidate_directive-docs-architecture-restate-domains-dependency-rules-and-data-render-design",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BFHE-docs-architecture-restate-domains-dependency-rules-and-data-render-design.md",
+      "title": "docs(architecture): restate domains, dependency rules and data/render design",
+      "repository": "o2sh-onefetch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4cd898eac032bed2e3a2ccbfd2f68297e006afd723863a73fea3114c0fd17736",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-15T02:08:27.941Z"
     }
   },
   "ai-builder-brain": {
