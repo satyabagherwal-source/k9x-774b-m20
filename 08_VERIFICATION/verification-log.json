@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-LR8J",
-    "timestamp": "2026-12-13T02:41:08.899Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "74a0f0b579b784ed3f21acbbb79f86217de320ab56255578e0fbae4c1089c3d9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-ZU00",
-    "timestamp": "2026-12-13T02:52:05.664Z",
-    "repository": "Kuddev/pebrel",
-    "learningId": "learn-github-kuddev-pebrel",
-    "contentHash": "e629859a6b598e4b281578fbff33fd7c52d40e3fc0b8f56c329bab574ea34f75",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-ZWAN",
-    "timestamp": "2026-12-13T02:52:08.639Z",
-    "repository": "melbahja/seo",
-    "learningId": "learn-github-melbahja-seo",
-    "contentHash": "7f6c036029adf0ef9845f23f55ae8a8b58564422e6866414bcc5c41b1932aefb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-ZYQF",
-    "timestamp": "2026-12-13T02:52:11.799Z",
-    "repository": "EhPanda-Team/EhPanda",
-    "learningId": "learn-github-ehpanda-team-ehpanda",
-    "contentHash": "b3287113ef353fc8f93e294035c0a0448a0308c551dd90a753e8b5fa47249a54",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-02WF",
     "timestamp": "2026-12-13T02:52:17.199Z",
     "repository": "freenet/freenet-core",
@@ -7492,6 +7432,66 @@
     "contentHash": "a50704fa9135b8adc869272f9db0585ebd2a37a3351de917ba4738dda7b3e714",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-FYAU",
+    "timestamp": "2026-12-15T11:59:50.886Z",
+    "repository": "ntex-rs/ntex",
+    "learningId": "learn-github-ntex-rs-ntex",
+    "contentHash": "35e1b3fb7854e668d4bed71fc82e7ab8966d435b84ad6eb0b3a8fd386b959b10",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-G0LT",
+    "timestamp": "2026-12-15T11:59:53.873Z",
+    "repository": "RevenueCat/purchases-ios",
+    "learningId": "learn-github-revenuecat-purchases-ios",
+    "contentHash": "24991bce256ba638cebf563650d884f4e8260294582adeb0f263433480d78b59",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-G258",
+    "timestamp": "2026-12-15T11:59:55.868Z",
+    "repository": "Kong/kubernetes-ingress-controller",
+    "learningId": "learn-github-kong-kubernetes-ingress-controller",
+    "contentHash": "35da631a166448d08bd5a5d2b152eecb714e0e3f22679dbdca1ca7f816523bcd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-G674",
+    "timestamp": "2026-12-15T12:00:01.120Z",
+    "repository": "tickernelz/opencode-mem",
+    "learningId": "learn-github-tickernelz-opencode-mem",
+    "contentHash": "c139a2d1135e3aee93b596c71fa01c6175d62c308e0a5d0e9be09b62a78eb20a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

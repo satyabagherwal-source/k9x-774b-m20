@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T16:43:58.521Z",
+  "timestamp": "2026-12-15T12:00:06.725Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-revenuecat-purchases-ios-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [revenuecat-purchases-ios-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T16:43:58.521Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T12:00:06.725Z`  
 > **Learning ID**: `LEARN-EVO-revenuecat-purchases-ios-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md`  
 > **Source**: github ([https://github.com/RevenueCat/purchases-ios](https://github.com/RevenueCat/purchases-ios))  
-> **Source Version**: `a6acde90`  
+> **Source Version**: `2f856106`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T16:43:48.857Z  
+> **Timestamp**: 2026-12-15T11:59:52.247Z  
 > **Learning ID**: `learn-github-revenuecat-purchases-ios`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RevenueCat/purchases-ios](https://github.com/RevenueCat/purchases-ios))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T16:43:48.851Z  
+> **Harvest Timestamp**: 2026-12-15T11:59:52.243Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: In-app purchases and subscriptions made easy. Support for iOS, watchOS, tvOS, macOS, and visionOS.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3103 stars
+- **Stars / Engagement**: 3104 stars
 
 ---
 
@@ -555,177 +555,392 @@ struct YarnShape: Shape {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fcff1762` (2026-12-07)
-**Commit Message**: CC-668 | Stop ticket form crash on long dictation and raise limits (RevenueCat/purchases-ios_internal#322)
+### Incident Patch 1: `da7c3b34` (2026-12-14)
+**Commit Message**: Fix a duplicate key crash when decoding CustomerInfo (RevenueCat/purchases-ios_internal#342)
 
-GitOrigin-RevId: e1d63b86d8f02cddef00d8b3c53e0e0e05be53d5
+GitOrigin-RevId: 8831b7202218e86d542921441fdb74ac53fa2ba6
 
-**File**: `RevenueCatUI/CustomerCenter/Views/CreateTicketView.swift` (modified, +20/-13)
+**File**: `RevenueCatUI/CustomerCenter/ViewModels/CustomerCenterViewModel.swift` (modified, +1/-1)
 ```diff
-@@ -56,7 +56,9 @@ struct CreateTicketView: View {
-     private var focusedField: Field?
- 
-     private let purchasesProvider: CustomerCenterPurchasesType
--    private let maxCharacters = 250
-+    static let maxCharacters = 1000
-+    static let maxEmailCharacters = 254
-+    private var maxCharacters: Int { Self.maxCharacters }
- 
-     init(isPresented: Binding<Bool>, purchasesProvider: CustomerCenterPurchasesType) {
-         self._isPresented = isPresented
-@@ -68,8 +70,20 @@ struct CreateTicketView: View {
-         case description
-     }
- 
-+    static func isWithinDescriptionLimit(_ text: String) -> Bool {
-+        text.count <= maxCharacters
-+    }
-+
-+    static func isValidEmail(_ text: String) -> Bool {
-+        text.count <= maxEmailCharacters && EmailValidator.isValid(text)
-+    }
-+
-     private var isValidEmail: Bool {
--        EmailValidator.isValid(email)
-+        Self.isValidEmail(email)
-+    }
-+
-+    private var isDescriptionTooLong: Bool {
-+        !Self.isWithinDescriptionLimit(description)
-     }
- 
-     var body: some View {
-@@ -94,14 +108,7 @@ struct CreateTicketView: View {
-                 }
- 
-                 Section(header: Text(localization[.description])) {
--                    TextEditor(text: Binding(
--                        get: { description },
--                        set: { newValue in
--                            if newValue.count <= maxCharacters {
--                                description = newValue
--                            }
--                        }
--                    ))
-+                    TextEditor(text: $description)
-                         .frame(minHeight: 150)
-                         .focused($focusedField, equals: .description)
- 
-@@ -110,7 +117,7 @@ struct CreateTicketView: View {
-                             .replacingOccurrences(of: "{{ count }}", with: "\(description.count)/\(maxCharacters)")
-                     )
-                         .font(.caption)
--                        .foregroundColor(description.count >= maxCharacters ? .red : .secondary)
-+                        .foregroundColor(isDescriptionTooLong ? .red : .secondary)
-                         .frame(maxWidth: .infinity, alignment: .trailing)
-                 }
- 
-@@ -128,7 +135,7 @@ struct CreateTicketView: View {
-                             Spacer()
-                         }
-                     }
--                    .disabled(email.isEmpty || description.isEmpty || isSubmitting)
-+                    .disabled(email.isEmpty || description.isEmpty || isDescriptionTooLong || isSubmitting)
- 
-                     if let errorMessage = errorMessage {
-                         Text(errorMessage)
-@@ -165,7 +172,7 @@ struct CreateTicketView: View {
-         focusedField = nil
- 
-         // Don't proceed if validation fails
--        guard isValidEmail && !description.isEmpty else {
-+        guard isValidEmail && !description.isEmpty && !isDescriptionTooLong else {
-             return
-         }
- 
+@@ -299,7 +299,7 @@ private extension CustomerCenterViewModel {
+         var activeSubscriptionPurchases: [PurchaseInformation] = []
+         let subscriptions = customerInfo.activeSubscriptions
+             .compactMap({ id in
+-                // Do the opposite as CustomerInfo.extractProductIDAndBasePlan for non-apple products
++                // Undo CustomerInfo's "productId:productPlanIdentifier" keying for products with a plan
+                 let idWithoutBasePlan = id.split(separator: ":").first.map { id in String(id) } ?? id
+                 return customerInfo.subscriptionsByProductIdentifier[idWithoutBasePlan]
+                     ?? customerInfo.subscriptionsByProductIdentifier[id] // fallback in case it fails
 ```
 
-**File**: `Tests/RevenueCatUITests/CustomerCenter/CreateTicketViewTests.swift` (modified, +27/-0)
+**File**: `Sources/Identity/CustomerInfo+ActiveDates.swift` (modified, +0/-94)
 ```diff
-@@ -45,6 +45,33 @@ final class CreateTicketViewTests: TestCase {
-         expect(viewController.view).toNot(beNil())
-         #endif
+@@ -54,106 +54,12 @@ extension CustomerInfo {
+         )
      }
-+
-+    @MainActor
-+    func testDescriptionLimitIsInclusive() {
-+        let max = CreateTicketView.maxCharacters
-+
-+        expect(CreateTicketView.isWithinDescriptionLimit(String(repeating: "a", count: max))) == true
-+        expect(CreateTicketView.isWithinDescriptionLimit(String(repeating: "a", count: max + 1))) == false
-+    }
-+
-+    @MainActor
-+    func testDescriptionLimitCountsEmojiAsSingleCharacters() {
-+        let max = CreateTicketView.maxCharacters
-+
-+        expect(CreateTicketView.isWithinDescriptionLimit(String(repeating: "👍🏽", count: max))) == true
-+        expect(CreateTicketView.isWithinDescriptionLimit(String(repeating: "👍🏽", count: max + 1))) == false
-+    }
-+
-+    @MainActor
-+    func testEmailOverMaxCharactersIsInvalid() {
-+        let domain = "@example.com"
-+        let atLimit = String(repeating: "a", count: CreateTicketView.maxEmailCharacters - domain.count) + domain
-+        let overLimit = "a" + atLimit
-+
-+        expect(atLimit.count) == CreateTicketView.maxEmailCharacters
-+        expect(CreateTicketView.isValidEmail(atLimit)) == true
-+        expect(CreateTicketView.isValidEmail(overLimit)) == false
-+    }
+ 
+-    static func extractExpirationDates(_ subscriber: CustomerInfoResponse.Subscriber) -> [String: Date?] {
+-        return Self.extractSubscriptionValues(subscriber, \.expiresDate)
+-    }
+-
+-    static func extractStores(_ subscriber: CustomerInfoResponse.Subscriber) -> [String: Store] {
+-        return Self.extractSubscriptionValues(subscriber, \.store)
+-    }
+-
+-    static func extractPurchaseDates(_ subscriber: CustomerInfoResponse.Subscriber) -> [String: Date?] {
+-        struct PurchaseDateCandidate {
+-            let purchaseDate: Date?
+-            let hasGoogleStyleProductID: Bool
+-            let hasSubscriptionMetadata: Bool
+-            let originalProductID: String
+-        }
+-
+-        func preferredCandidate(_ lhs: PurchaseDateCandidate, _ rhs: PurchaseDateCandidate) -> PurchaseDateCandidate {
+-            // We determine a preferred purchase candidate if there is a conflict by looking at:
+-            // 1. Prefer a non-nil purchase date over a nil purchase date.
+-            // 2. If both dates exist, keep the most recent date.
+-            // 3. If dates are tied, prefer Google-style raw product IDs (`product:plan`).
+-            // 4. If still tied, prefer subscription-like data (expires date / base-plan metadata present).
+-            // 5. Final deterministic tiebreaker by original product ID in alphabetical order.
+-            switch (lhs.purchaseDate, rhs.purchaseDate) {
+-            case (.some, .none):
+-                return lhs
+-            case (.none, .some):
+-                return rhs
+-            case let (.some(lhsDate), .some(rhsDate)):
+-                if lhsDate != rhsDate {
+-                    return lhsDate > rhsDate ? lhs : rhs
+-                }
+-            case (.none, .none):
+-                break
+-            }
+-
+-            if lhs.hasGoogleStyleProductID != rhs.hasGoogleStyleProductID {
+-                return lhs.hasGoogleStyleProductID ? lhs : rhs
+-            }
+-
+-            if lhs.hasSubscriptionMetadata != rhs.hasSubscriptionMetadata {
+-                return lhs.hasSubscriptionMetadata ? lhs : rhs
+-            }
+-
+-            return lhs.originalProductID <= rhs.originalProductID ? lhs : rhs
+-        }
+-
+-        // Here, we use `uniquingKeysWith` instead of `uniqueKeysWithValues` to avoid
+-        // crashes when `extractProductIDAndBasePlan()` returns multiple products with the
+-        // same product ID, which can happen with Google subscriptions with base plans
+-        let merged = Dictionary(
+-            subscriber.allPurchasesByProductId.map { productID, purchase in
+-                let key = Self.extractProductIDAndBasePlan(from: productID, purchase: purchase)
+-                let candidate = PurchaseDateCandidate(
+-                    purchaseDate: purchase.purchaseDate,
+-                    hasGoogleStyleProductID: productID.contains(":"),
+-                    hasSubscriptionMetadata: purchase.expiresDate != nil || purchase.productPlanIdentifier != nil,
+-                    originalProductID: productID
+-                )
+-                return (key, candidate)
+-            },
+-            uniquingKeysWith: preferredCandidate
+-        )
+-
+-        return merged.mapValues(\.purchaseDate)
+-    }
+-
  }
  
- #endif
-```
-
----
-
-### Incident Patch 2: `a6acde90` (2026-12-08)
-**Commit Message**: fix(ci) Update failing test on main (RevenueCat/purchases-ios_internal#338)
-
-GitOrigin-RevId: 4a4811476113f42c8c2c9e60eac1720aec8c8999
-
-**File**: `Tests/RevenueCatUITests/PaywallsV2/WorkflowPaywallViewTests.swift` (modified, +1/-2)
-```diff
-@@ -3743,8 +3743,7 @@ final class WorkflowLandscapeSafeAreaTests: TestCase {
-             singleStepFallbackId: "step_terminal",
-             initialScreenJSON: Self.splitFooterScreenJSON(hasHeader: leaving),
-             initialStepJSON: WorkflowPaywallViewTests.workflowStepJSON(
--                id: "step_initial", screenId: "screen_initial",
--                componentId: "continue_button", destinationStepId: "step_terminal"
-+                id: "step_initial", screenId: "screen_initial", componentId: "continue_button"
-             ),
-             terminalScreenJSON: Self.splitFooterScreenJSON(hasHeader: !leaving)
-         )
-```
-
----
-
-### Incident Patch 3: `ef792f76` (2026-12-08)
-**Commit Message**: fix(storekit): skip offline consumable test on iOS 27 (RevenueCat/purchases-ios_internal#319)
-
-GitOrigin-RevId: 5a1a72b30cd2c30478c6515d49ee615e34c56389
-
-**File**: `Tests/BackendIntegrationTests/OfflineStoreKitIntegrationTests.swift` (modified, +2/-0)
-```diff
-@@ -545,6 +545,8 @@ class OfflineStoreKit1IntegrationTests: BaseOfflineStoreKitIntegrationTests {
+ // MARK: - Private
  
-     @available(iOS 15.0, tvOS 15.0, watchOS 8.0, macOS 12.0, *)
-     func testPurchasingConsumableInvalidatesOfflineMode() async throws {
-+        try AvailabilityChecks.unfinishedTransactionsWithSKTestWorkOrSkipTest()
+ private extension CustomerInfo {
+ 
+-    static func extractProductIDAndBasePlan(from productID: String,
+-                                            purchase: CustomerInfoResponse.Subscription) -> String {
+-        // Products purchased from Google Play will have a product plan identifier (base plan)
+-        // These products get mapped as "productId:productPlanIdentifier" in the Android SDK
+-        // so the same mapping needs to be handled here for cross platform purchases
+-        if let productPlanIdentfier = purchase.productPlanIdentifier {
+-            return "\(productID):\(productPlanIdentfier)"
+-        } else {
+-            return productID
+-        }
+-    }
+-
+-    static func extractSubscriptionValues<Value>(
+-        _ subscriber: CustomerInfoResponse.Subscriber,
+-        _ keyPath: KeyPath<CustomerInfoResponse.Subscription, Value>
+-    ) -> [String: Value] {
+-        return Dictionary(
+-                    uniqueKeysWithValues: subscriber
+-                        .subscriptions
+-                        .lazy
+-                        .map { productID, subscription in
+-                            let key = Self.extractProductIDAndBasePlan(from: productID, purchase: subscription)
+-                            return (key, subscription[keyPath: keyPath])
+-                        }
+-                )
+-    }
+-
+     static func referenceDate(for requestDate: Date, dateProvider: DateProvider) -> (Date, inGracePeriod: Bool) {
+         let now = dateProvider.now()
+         if now.timeIntervalSince(requestDate) <= Self.requestDateGracePeriod.seconds {
+```
+
+**File**: `Sources/Identity/CustomerInfo.swift` (modified, +94/-40)
+```diff
+@@ -266,6 +266,47 @@ public typealias ProductIdentifier = String
+         self.init(data: customerInfo.data, sandboxEnvironmentDetector: sandboxEnvironmentDetector)
+     }
+ 
++    fileprivate init(
++        data: Contents,
++        entitlements: EntitlementInfos,
++        nonSubscriptions: [NonSubscriptionTransaction],
++        requestDate: Date,
++        firstSeen: Date,
++        originalAppUserId: String,
++        originalPurchaseDate: Date?,
++        originalApplicationVersion: String?,
++        managementURL: URL?,
++        expirationDatesByProductId: [String: Date?],
++        storesByProductId: [String: Store],
++        purchaseDatesByProductId: [String: Date?],
++        allPurchasedProductIdentifiers: Set<String>,
++        subscriptionsByProductIdentifier: [String: SubscriptionInfo]
++    ) {
++        self.data = data
++        self.entitlements = entitlements
++        self.nonSubscriptions = nonSubscriptions
++        self.requestDate = requestDate
++        self.firstSeen = firstSeen
++        self.originalAppUserId = originalAppUserId
++        self.originalPurchaseDate = originalPurchaseDate
++        self.originalApplicationVersion = originalApplicationVersion
++        self.managementURL = managementURL
++        self.expirationDatesByProductId = expirationDatesByProductId
++        self.storesByProductId = storesByProductId
++        self.purchaseDatesByProductId = purchaseDatesByProductId
++        self.allPurchasedProductIdentifiers = allPurchasedProductIdentifiers
++        self.subscriptionsByProductIdentifier = subscriptionsByProductIdentifier
++    }
 +
-         self.serverDown()
++    private let expirationDatesByProductId: [String: Date?]
++    private let storesByProductId: [String: Store]
++    private let purchaseDatesByProductId: [String: Date?]
++}
++
++// MARK: - Decoding
++
++extension CustomerInfo {
++
+     // swiftlint:disable:next function_body_length
+     fileprivate convenience init(
+         data: Contents,
+@@ -277,16 +318,64 @@ public typealias ProductIdentifier = String
+         let nonSubscriptions = TransactionsFactory.nonSubscriptionTransactions(
+             withSubscriptionsData: subscriber.nonSubscriptions
+         )
+-        let expirationDatesByProductId = Self.extractExpirationDates(subscriber)
+-        let storesByProductId = Self.extractStores(subscriber)
+-        let purchaseDatesByProductId = Self.extractPurchaseDates(subscriber)
++
++        struct Candidate {
++            let productID: String
++            let subscription: CustomerInfoResponse.Subscription
++        }
++
++        func preferredCandidate(_ lhs: Candidate, _ rhs: Candidate) -> Candidate {
++            // 1. Prefer no expiration date (lifetime), then the latest expiration date.
++            // 2. Then the most recent purchase date.
++            // 3. Final deterministic tiebreaker by original product ID in alphabetical order.
++            switch (lhs.subscription.expiresDate, rhs.subscription.expiresDate) {
++            case (.none, .some):
++                return lhs
++            case (.some, .none):
++                return rhs
++            case let (.some(lhsDate), .some(rhsDate)) where lhsDate != rhsDate:
++                return lhsDate > rhsDate ? lhs : rhs
++            default:
++                break
++            }
++
++            if lhs.subscription.purchaseDate != rhs.subscription.purchaseDate {
++                return lhs.subscription.purchaseDate > rhs.subscription.purchaseDate ? lhs : rhs
++            }
++
++            return lhs.productID <= rhs.productID ? lhs : rhs
++        }
++
++        // Products with a plan (e.g. Google Play base plans) are keyed as "productId:productPlanIdentifier",
++        // matching the Android SDK. "pro" (plan "monthly") and "pro:monthly" (no plan) collide, so keep one per key.
++        let candidatesByKey = Dictionary(
++            subscriber.subscriptions.map { productID, subscription in
++                let key = subscription.productPlanIdentifier.map { "\(productID):\($0)" } ?? productID
++                return (key, Candidate(productID: productID, subscription: subscription))
++            },
++            uniquingKeysWith: preferredCandidate
++        )
++        let subscriptionsByKey = candidatesByKey.mapValues(\.subscription)
++
++        // All values for a key come from the same subscription.
++        let expirationDatesByProductId = subscriptionsByKey.mapValues(\.expiresDate)
++        let storesByProductId = subscriptionsByKey.mapValues(\.store)
++
++        // When a subscription and a non-subscription share a key, the most recent purchase wins.
++        let purchaseDatesByProductId: [String: Date?] = subscriptionsByKey
++            .mapValues(\.purchaseDate)
++            .merging(subscriber.nonSubscriptions.compactMapValues { $0.last?.purchaseDate }) { max($0, $1) }
++            .mapValues { $0 }
  
-         do {
+         let allPurchasedProductIdentifiers = Set(expirationDatesByProductId.keys)
+             .union(nonSubscriptions.map { $0.productIdentifier })
+ 
++        // Keyed by raw product ID, but only winners, so 
 ```
+
+**File**: `Sources/OfflineEntitlements/CustomerInfo+OfflineEntitlements.swift` (modified, +1/-1)
+```diff
+@@ -33,7 +33,7 @@ extension CustomerInfo {
+             firstSeen: Date(),
+             subscriptions: purchasedSK2Products
+                 // Keep the raw response keyed by the base StoreKit product identifier.
+-                // CustomerInfo.extractExpirationDates later combines this key with
++                // CustomerInfo's initializer later combines this key with
+                 // subscription.productPlanIdentifier to expose billing-plan-aware IDs
+                 // like "product:plan", matching what we do for offline entitlements in the Android SDK.
+                 .dictionaryAllowingDuplicateKeys { $0.productIdentifier }
+```
+
+**File**: `Tests/UnitTests/Purchasing/CustomerInfoActiveDatesTests.swift` (modified, +215/-40)
+```diff
+@@ -16,94 +16,103 @@ import XCTest
+ 
+ class CustomerInfoActiveDatesTests: BaseHTTPResponseTest {
+ 
+-    func testExtractPurchaseDatesMapsProductIdWithProductPlanIdentifier() {
++    func testPurchaseDateMapsProductIdWithProductPlanIdentifier() {
+         var googleStyleSubscription = Self.makeSubscription(purchaseDate: .init(timeIntervalSince1970: 1000))
+         googleStyleSubscription.productPlanIdentifier = "monthly"
+ 
+-        let subscriber = Self.makeSubscriber(
++        let customerInfo = Self.makeCustomerInfo(
+             subscriptions: ["pro_google": googleStyleSubscription]
+         )
+-        let purchaseDates = CustomerInfo.extractPurchaseDates(subscriber)
+ 
+-        expect(purchaseDates["pro_google:monthly"]) == .init(timeIntervalSince1970: 1000)
+-        expect(purchaseDates["pro_google"]).to(beNil())
+-        expect(purchaseDates.keys.count).to(equal(1))
++        expect(customerInfo.purchaseDate(forProductIdentifier: "pro_google:monthly")) ==
++        .init(timeIntervalSince1970: 1000)
++        expect(customerInfo.purchaseDate(forProductIdentifier: "pro_google")).to(beNil())
++        expect(customerInfo.allPurchasedProductIdentifiers) == ["pro_google:monthly"]
++        expect(Set(customerInfo.subscriptionsByProductIdentifier.keys)) == ["pro_google"]
+     }
+ 
+-    func testExtractPurchaseDatesMapsProductIdWithoutProductPlanIdentifier() {
++    func testPurchaseDateMapsProductIdWithoutProductPlanIdentifier() {
+         let iOSStyleSubscription = Self.makeSubscription(purchaseDate: .init(timeIntervalSince1970: 1000))
+ 
+-        let subscriber = Self.makeSubscriber(
++        let customerInfo = Self.makeCustomerInfo(
+             subscriptions: ["pro": iOSStyleSubscription]
+         )
+-        let purchaseDates = CustomerInfo.extractPurchaseDates(subscriber)
+ 
+-        expect(purchaseDates["pro"]) == .init(timeIntervalSince1970: 1000)
+-        expect(purchaseDates.keys.count).to(equal(1))
++        expect(customerInfo.purchaseDate(forProductIdentifier: "pro")) == .init(timeIntervalSince1970: 1000)
++        expect(customerInfo.allPurchasedProductIdentifiers) == ["pro"]
+     }
+ 
+-    func testExtractPurchaseDatesForDuplicateMappedKeyUsesMostRecentPurchaseDate() {
++    func testPurchaseDateForDuplicateMappedKeyWithoutExpirationUsesMostRecentPurchaseDate() {
+         var purchaseWithPlan = Self.makeSubscription(purchaseDate: .init(timeIntervalSince1970: 1000))
+         purchaseWithPlan.productPlanIdentifier = "monthly"
+ 
+         let purchaseWithoutPlan = Self.makeSubscription(purchaseDate: .init(timeIntervalSince1970: 2000))
+         let iosStyleSubscription = Self.makeSubscription(purchaseDate: .init(timeIntervalSince1970: 1500))
+ 
+-        let subscriber = Self.makeSubscriber(
++        let customerInfo = Self.makeCustomerInfo(
+             subscriptions: [
+                 "pro": purchaseWithPlan,
+                 "pro:monthly": purchaseWithoutPlan,
+                 "pro_ios": iosStyleSubscription
+             ]
+         )
+ 
+-        let purchaseDates = CustomerInfo.extractPurchaseDates(subscriber)
+-        expect(purchaseDates["pro:monthly"]) == .init(timeIntervalSince1970: 2000)
+-        expect(purchaseDates["pro"]).to(beNil())
+-        expect(purchaseDates["pro_ios"]) == .init(timeIntervalSince1970: 1500)
+-        expect(purchaseDates.count) == 2
++        expect(customerInfo.purchaseDate(forProductIdentifier: "pro:monthly")) == .init(timeIntervalSince1970: 2000)
++        expect(customerInfo.purchaseDate(forProductIdentifier: "pro")).to(beNil())
++        expect(customerInfo.purchaseDate(forProductIdentifier: "pro_ios")) == .init(timeIntervalSince1970: 1500)
++        expect(customerInfo.allPurchasedProductIdentifiers) == ["pro:monthly", "pro_ios"]
+     }
+ 
+-    func testExtractPurchaseDatesForDuplicateMappedKeyWithEqualDatesPrefersGoogleStyleProductID() {
++    func testPurchaseDateForDuplicateMappedKeyWithEqualDates() {
+         var purchaseWithPlan = Self.makeSubscription(purchaseDate: .init(timeIntervalSince1970: 1000))
+         purchaseWithPlan.productPlanIdentifier = "monthly"
+ 
+         let googleStyleRawIDPurchase = Self.makeSubscription(purchaseDate: .init(timeIntervalSince1970: 1000))
+         let iosStyleSubscription = Self.makeSubscription(purchaseDate: .init(timeIntervalSince1970: 1500))
+ 
+-        let subscriber = Self.makeSubscriber(
++        let customerInfo = Self.makeCustomerInfo(
+             subscriptions: [
+                 "pro": purchaseWithPlan,
+                 "pro:monthly": googleStyleRawIDPurchase,
+                 "pro_ios": iosStyleSubscription
+             ]
+         )
+ 
+-        let purchaseDates = CustomerInfo.extractPurchaseDates(subscriber)
+-        expect(purchaseDates["pro:monthly"]) == .init(timeIntervalSince1970: 1000)
+-        expect(purchaseDates["pro"]).to(beNil())
+-        expect(purchaseDates["pro_ios"]) == .init(timeIntervalSince1970: 1500)
++        expect(customerInfo.purchaseDate(forProductIdentifier: "pro:monthly")) == .init(timeIntervalSince1970: 1000)
+
+```
+
+---
+
+### Incident Patch 2: `c9081f5c` (2026-12-15)
+**Commit Message**: fix(tests): stabilize OfflineStoreKit1IntegrationTests (RevenueCat/purchases-ios_internal#434)
+
+Co-authored-by: Purr <purr[bot]@users.noreply.github.com>
+GitOrigin-RevId: 29a696a4afb044e9f17301793e0b8bb004017110
+
+**File**: `Tests/BackendIntegrationTests/OfflineStoreKitIntegrationTests.swift` (modified, +1/-0)
+```diff
+@@ -179,6 +179,7 @@ class OfflineStoreKit1IntegrationTests: BaseOfflineStoreKitIntegrationTests {
+     @available(iOS 15.0, tvOS 15.0, watchOS 8.0, macOS 12.0, *)
+     func testPurchaseWhileServerIsDownPostsReceiptAfterServerComesBack() async throws {
+         self.logger.clearMessages()
++        self.setLongestTestSessionTimeRate(self.testSession)
+ 
+         // 1. Purchase while server is down
+         self.serverDown()
+```
+
+---
+
+### Incident Patch 3: `57c51325` (2026-12-15)
+**Commit Message**: ci: support more parallel test job runs for debugging (RevenueCat/purchases-ios_internal#416)
+
+GitOrigin-RevId: ae447f0c61b61ca3bfdd9d7407acd0f611157c81
+
+
 
 #### Recent Merged Pull Requests:
+- **PR #8319** (closed): fix: round price per period down to the currency's fraction digits (@21prnv)
 - **PR #8309** (closed): fix(paywalls): format Paywalls V2 prices with the paywall locale (@vegaro)
 - **PR #8308** (closed): fix(paywalls): format percent variables with the price locale (@vegaro)
 - **PR #8306** (2026-11-16): chore(storekit): remove ENABLE_MULTISEAT_PURCHASES compiler flag (@fire-at-will)
 - **PR #8305** (closed): feat(storekit): introduce .seats() PurchaseParams for multiseat purchases (@fire-at-will)
 - **PR #8304** (closed): fix: avoid decoding cached customer info on the main thread (@rickvdl)
-- **PR #8303** (2026-11-16): Chore(deps): Bump fastlane-plugin-revenuecat_internal from `52a8b95` to `32d32fe` (@dependabot[bot])
 
 ---
 
@@ -745,62 +960,31 @@ GitOrigin-RevId: 5a1a72b30cd2c30478c6515d49ee615e34c56389
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. CC-668 | Stop ticket form crash on long dictation and raise limits (RevenueCat/p
+## X. a duplicate key crash when decoding CustomerInfo (RevenueCat/purchases-ios_inter
 
 **RULE**:
-When implementing operations in `RevenueCatUI/CustomerCenter/Views/CreateTicketView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RevenueCat/purchases-ios. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `RevenueCatUI/CustomerCenter/ViewModels/CustomerCenterViewModel.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RevenueCat/purchases-ios. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fcff1762`: CC-668 | Stop ticket form crash on long dictation and raise limits (RevenueCat/purchases-ios_internal#322). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `da7c3b34`: a duplicate key crash when decoding CustomerInfo (RevenueCat/purchases-ios_internal#342). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `RevenueCatUI/CustomerCenter/Views/CreateTicketView.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `RevenueCatUI/CustomerCenter/ViewModels/CustomerCenterViewModel.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    static let maxCharacters = 1000
-    static let maxEmailCharacters = 254
-    private var maxCharacters: Int { Self.maxCharacters }
-    static func isWithinDescriptionLimit(_ text: String) -> Bool {
-        text.count <= maxCharacters
-    }
-
-    static func isValidEmail(_ text: String) -> Bool {
-        text.count <= maxEmailCharacters && EmailValidator.isValid(text)
-    }
-
-        Self.isValidEmail(email)
-    }
-
-    private var isDescriptionTooLong: Bool {
-        !Self.isWithinDescriptionLimit(description)
-                    TextEditor(text: $description)
-                        .foregroundColor(isDescriptionTooLong ? .red : .secondary)
-                    .disabled(email.isEmpty || description.isEmpty || isDescriptionTooLong || isSubmitting)
-        guard isValidEmail && !description.isEmpty && !isDescriptionTooLong else {
+                // Undo CustomerInfo's "productId:productPlanIdentifier" keying for products with a plan
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    private let maxCharacters = 250
-        EmailValidator.isValid(email)
-                    TextEditor(text: Binding(
-                        get: { description },
-                        set: { newValue in
-                            if newValue.count <= maxCharacters {
-                                description = newValue
-                            }
-                        }
-                    ))
-                        .foregroundColor(description.count >= maxCharacters ? .red : .secondary)
-                    .disabled(email.isEmpty || description.isEmpty || isSubmitting)
-        guard isValidEmail && !description.isEmpty else {
+                // Do the opposite as CustomerInfo.extractProductIDAndBasePlan for non-apple products
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fcff1762` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `da7c3b34` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

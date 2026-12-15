@@ -19141,3 +19141,7 @@ Every entry in this ledger must capture:
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `da660f9f` | Multi-dimensional audit evidence | 2026-12-15T11:23:02.768Z |
 | `learn-github-lxml-lxml` | `https://github.com/lxml/lxml` | `bedd5205` | Multi-dimensional audit evidence | 2026-12-15T11:40:54.512Z |
 | `learn-dom-d-02d5ea94` | `project://lxml-lxml` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lxml-lxml-learnings.md` | 2026-12-15T11:41:33.458Z |
+| `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `d2ce0514` | Multi-dimensional audit evidence | 2026-12-15T11:59:50.892Z |
+| `learn-github-revenuecat-purchases-ios` | `https://github.com/RevenueCat/purchases-ios` | `2f856106` | Multi-dimensional audit evidence | 2026-12-15T11:59:53.879Z |
+| `learn-github-kong-kubernetes-ingress-controller` | `https://github.com/Kong/kubernetes-ingress-controller` | `8b8ee782` | Multi-dimensional audit evidence | 2026-12-15T11:59:55.874Z |
+| `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `9d2f49d1` | Multi-dimensional audit evidence | 2026-12-15T12:00:01.126Z |

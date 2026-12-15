@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T11:41:40.884Z",
+  "last_updated": "2026-12-15T12:00:08.761Z",
   "total_records": 4118,
   "domains": {
     "A": {
@@ -13089,8 +13089,8 @@
       "title": "Architecture Intelligence: ntex-rs/ntex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-architecture-intelligence-ntex-rs-ntex-core-invariants.md",
       "repository": "ntex-rs/ntex",
-      "content_hash": "7712d072281a3c27fdf2a7c2491f57a244782651093ad93d6453e214a4c4ea3e",
-      "created_at": "2026-12-09T22:42:09.468Z"
+      "content_hash": "03ea31540e217054a3bce0c9d2f1a02ac10f9fafffb330c3fe42898095afbb38",
+      "created_at": "2026-12-15T11:59:51.551Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants",
@@ -13125,8 +13125,8 @@
       "title": "Architecture Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-learnings-architecture-intelligence-ntex-rs-ntex-learnings-core-inv.md",
       "repository": "ntex-rs-ntex-learnings",
-      "content_hash": "c1fdde596f792440597d21edbfb8e7d20234a7309f704c73a0b5d63ba94be448",
-      "created_at": "2026-12-09T22:42:24.815Z"
+      "content_hash": "66c7bc94fa1c52237a4bf198f1b52a7dd89791e521b0be63177fdcbefb0acc1d",
+      "created_at": "2026-12-15T12:00:05.927Z"
     },
     "DOM-D-B528111D": {
       "record_id": "DOM-D-B528111D",
@@ -26003,8 +26003,8 @@
       "title": "Architecture Intelligence: RevenueCat/purchases-ios Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-revenuecat-purchases-ios-architecture-intelligence-revenuecat-purchases-ios-core.md",
       "repository": "RevenueCat/purchases-ios",
-      "content_hash": "e9271cc1d194f75996fbcabe917d14719feb34d1945c2de4f63de40e9ea158ac",
-      "created_at": "2026-12-08T16:43:51.318Z"
+      "content_hash": "4369013541ca1b7977e67898f4bdb4b2c7aaeeb2902f6d3b4dae042026c56e60",
+      "created_at": "2026-12-15T11:59:54.590Z"
     },
     "domain_intelligence-content-information-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-facebook-folly-learnings-core-invariants",
@@ -26021,8 +26021,8 @@
       "title": "Architecture Intelligence: revenuecat-purchases-ios-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-revenuecat-purchases-ios-learnings-architecture-intelligence-revenuecat-purchase.md",
       "repository": "revenuecat-purchases-ios-learnings",
-      "content_hash": "716154d3a4029718abea4cbeab5807dc152f3a875f4509241d63ac2f83941c1f",
-      "created_at": "2026-12-08T16:43:59.083Z"
+      "content_hash": "92ada1aa5d605c8ae0c1ed3f627a1385d0f2624619f46309e62e10d0da11f5bc",
+      "created_at": "2026-12-15T12:00:07.196Z"
     },
     "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants",
@@ -29891,8 +29891,8 @@
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "repository": "tickernelz/opencode-mem",
-      "content_hash": "ad9fef1d00e3491178ed12964c5f5cb31b7dcc92bac9f00c356de89aeb4f95d2",
-      "created_at": "2026-12-12T10:45:20.701Z"
+      "content_hash": "b78a01ccc8fe73ab1bf7ae1414ac08e508a054442a09d0bcd452e176f684f790",
+      "created_at": "2026-12-15T12:00:01.755Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l",
@@ -37995,8 +37995,8 @@
       "title": "Architecture Intelligence: Kong/kubernetes-ingress-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kong-kubernetes-ingress-controller-architecture-intelligence-kong-kubernetes-ing.md",
       "repository": "Kong/kubernetes-ingress-controller",
-      "content_hash": "83f4b48fccc2b055a179a80bfda5d44d0613e212307f30f634366cbe782fe5ce",
-      "created_at": "2026-12-14T08:42:53.268Z"
+      "content_hash": "a3435c077c7803bfa6e2cc15fd5eed2d58d1d6368f66ade670cbcf575ecffbdf",
+      "created_at": "2026-12-15T11:59:56.496Z"
     },
     "domain_intelligence-architecture-intelligence-kong-kubernetes-ingress-controller-learnings-core-inva": {
       "record_id": "domain_intelligence-architecture-intelligence-kong-kubernetes-ingress-controller-learnings-core-inva",
@@ -38004,8 +38004,8 @@
       "title": "Architecture Intelligence: kong-kubernetes-ingress-controller-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kong-kubernetes-ingress-controller-learnings-architecture-intelligence-kong-kube.md",
       "repository": "kong-kubernetes-ingress-controller-learnings",
-      "content_hash": "c05989dbf8d12eb49a61565b019a2536eef6d380b5faa99576bad86bdd95d39e",
-      "created_at": "2026-12-14T08:45:14.215Z"
+      "content_hash": "411b02f4a912d3c3094542855c248a10b6bb520ec4b3dcf8e11980adf24c3fa2",
+      "created_at": "2026-12-15T12:00:08.761Z"
     },
     "domain_intelligence-architecture-intelligence-archivebox-archivebox-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-archivebox-archivebox-core-invariants",

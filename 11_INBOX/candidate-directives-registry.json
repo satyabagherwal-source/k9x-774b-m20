@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T11:41:40.425Z",
+  "last_updated": "2026-12-15T12:00:08.462Z",
   "directives": [
     {
       "id": "CD-001",
@@ -151110,6 +151110,79 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-084171-docs-fix-typos-in-readme.md",
       "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-G9P1",
+      "directive_title": "ntex-rt loom tests with generator 0.8.14",
+      "source_repo": "ntex-rs-ntex-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-G9P1-ntex-rt-loom-tests-with-generator-0-8-14.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-GAN9",
+      "directive_title": "a duplicate key crash when decoding CustomerInfo (RevenueCat/purchases-ios_inter",
+      "source_repo": "revenuecat-purchases-ios-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GAN9-a-duplicate-key-crash-when-decoding-customerinfo-revenuecat-purchases-ios_inter.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-G2EJ",
+      "directive_title": "add KSAI workflow",
+      "source_repo": "Kong/kubernetes-ingress-controller",
+      "source_commit": "8b8ee782",
+      "staged_file": "11_INBOX/candidate-directives/CD-G2EJ-add-ksai-workflow.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-G6GS",
+      "directive_title": "Empirical Invariant Guard in bun.lock",
+      "source_repo": "tickernelz/opencode-mem",
+      "source_commit": "9d2f49d1",
+      "staged_file": "11_INBOX/candidate-directives/CD-G6GS-empirical-invariant-guard-in-bun-lock.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-703627",
+      "directive_title": "ntex-rt loom tests with generator 0.8.14",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ntex-rs-ntex",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-703627-ntex-rt-loom-tests-with-generator-0-8-14.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-REV-392AEE",
+      "directive_title": "a duplicate key crash when decoding CustomerInfo (RevenueCat/purchases-ios_inter",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "revenuecat-purchases-ios",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-392AEE-a-duplicate-key-crash-when-decoding-cust.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-GBV2",
+      "directive_title": "ci: add KSAI workflow",
+      "source_repo": "kong-kubernetes-ingress-controller-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GBV2-ci-add-ksai-workflow.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "A"
     }
   ]
 }

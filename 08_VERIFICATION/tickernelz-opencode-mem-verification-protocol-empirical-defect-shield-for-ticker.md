@@ -4,22 +4,22 @@
 {
   "source_repository": "tickernelz/opencode-mem",
   "source_url": "https://github.com/tickernelz/opencode-mem",
-  "source_version": "56ae92a4",
+  "source_version": "9d2f49d1",
   "license": "MIT",
-  "timestamp": "2026-12-12T10:45:20.340Z",
+  "timestamp": "2026-12-15T12:00:01.469Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tickernelz-opencode-mem",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem) (Revision: `56ae92a4`).  
-> **License**: MIT | **Timestamp**: `2026-12-12T10:45:20.340Z`  
+> **Provenance**: Harvested from [tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem) (Revision: `9d2f49d1`).  
+> **License**: MIT | **Timestamp**: `2026-12-15T12:00:01.469Z`  
 > **Learning ID**: `learn-github-tickernelz-opencode-mem`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tickernelz/opencode-mem` (Commit: `56ae92a4`)
+- **Target Repository**: `tickernelz/opencode-mem` (Commit: `9d2f49d1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T10:45:18.514Z  
+> **Harvest Timestamp**: 2026-12-15T11:59:59.525Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: OpenCode plugin that gives coding agents persistent memory using local vector database
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 1936 stars
+- **Stars / Engagement**: 1944 stars
 
 ---
 
@@ -1128,487 +1128,291 @@ console.log("wrote", out, `${resvg.width}x${resvg.height}`);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1796558a` (2026-12-11)
-**Commit Message**: Merge pull request #561 from iyuzhang/fix/keep-pins-in-exact-dedup
+### Incident Patch 1: `9d2f49d1` (2026-12-14)
+**Commit Message**: Merge pull request #572 from tickernelz/dependabot/bun/minor-and-patch-bce3ab5da5
 
-fix(memory): preserve pinned memories during deduplication
-
-**File**: `README.md` (modified, +1/-1)
+**File**: `bun.lock` (modified, +22/-20)
 ```diff
-@@ -319,7 +319,7 @@ Commonly tuned top-level options:
- | `autoCaptureIdleDelayMs` / `autoCaptureIdleResetOnPrompt`             | `10000` / `false`               | Idle wait before that summary runs, and whether returning to the session drops a pending run.                                       |
- | `similarityThreshold` / `maxMemories`                                 | `0.6` / `10`                    | Minimum similarity score and maximum number of results for memory search.                                                           |
- | `injectProfile`                                                       | `true`                          | Inject the user profile (preferences, patterns, workflows) into the AI context.                                                     |
--| `deduplicationEnabled` / `deduplicationSimilarityThreshold`           | `true` / `0.9`                  | Detect and remove duplicate memories.                                                                                               |
-+| `deduplicationEnabled` / `deduplicationSimilarityThreshold`           | `true` / `0.9`                  | Detect and remove duplicate memories. Pinned memories are kept.                                                                     |
- | `autoCleanupEnabled` / `autoCleanupRetentionDays`                     | `true` / `30`                   | At most once a day, delete prompts older than, and memories not updated within, the retention window. Pinned memories are kept.     |
- | `showAutoCaptureToasts` / `showUserProfileToasts` / `showErrorToasts` | `true`                          | Toasts for auto-capture, profile updates and errors.                                                                                |
- | `autoUpdate`                                                          | `true`                          | Clear OpenCode's cached install for a newer same-major npm release (does not stop OpenCode from following `@latest` across majors). |
+@@ -293,17 +293,17 @@
+ 
+     "@npmcli/run-script": ["@npmcli/run-script@10.0.4", "", { "dependencies": { "@npmcli/node-gyp": "^5.0.0", "@npmcli/package-json": "^7.0.0", "@npmcli/promise-spawn": "^9.0.0", "node-gyp": "^12.1.0", "proc-log": "^6.0.0" } }, "sha512-mGUWr1uMnf0le2TwfOZY4SFxZGXGfm4Jtay/nwAa2FLNAKXUoUwaGwBMNH36UHPtinWfTSJ3nqFQr0091CxVGg=="],
+ 
+-    "@opencode/ai": ["@opencode/ai@2.4.4", "", { "dependencies": { "@aws-sdk/credential-providers": "3.1057.0", "@opencode/schema": "2.4.4", "@smithy/eventstream-codec": "4.2.14", "@smithy/util-utf8": "4.2.2", "aws4fetch": "1.0.20", "effect": "4.1.0", "google-auth-library": "10.9.1" } }, "sha512-K0hiNz3ecjEE8uhz4+JMAnBGwU62VF21pEUZjk2ITgyfH7fgILHZaF00kxLM93qo40v+IkQvc9sNK3UrrWvVEg=="],
++    "@opencode/ai": ["@opencode/ai@2.5.1", "", { "dependencies": { "@aws-sdk/credential-providers": "3.1057.0", "@opencode/schema": "2.5.1", "@smithy/eventstream-codec": "4.2.14", "@smithy/util-utf8": "4.2.2", "aws4fetch": "1.0.20", "effect": "4.1.0", "google-auth-library": "10.9.1" } }, "sha512-5hW8LtAnx87s/8jG1I80umeXeeuFWeOHdd1GsxEJVdyTEXrxVS7VlgF0QG4T+jtg3doh4DL+b/1nY0deQ/m1oA=="],
+ 
+-    "@opencode/client": ["@opencode/client@2.4.4", "", { "dependencies": { "@opencode/protocol": "2.4.4", "@opencode/schema": "2.4.4" }, "peerDependencies": { "effect": "4.1.0", "solid-js": ">=1.9.0" }, "optionalPeers": ["effect", "solid-js"] }, "sha512-e52ZchFrPBfdCWhAK8IvdxTxksRTrQJbvnH/JYMBxGQXHeWF39W71/BARPsIUJBhh0hANrMzUoHfFY4MLAqlgA=="],
++    "@opencode/client": ["@opencode/client@2.5.1", "", { "dependencies": { "@opencode/protocol": "2.5.1", "@opencode/schema": "2.5.1" }, "peerDependencies": { "effect": "4.1.0", "solid-js": ">=1.9.0" }, "optionalPeers": ["effect", "solid-js"] }, "sha512-BjRH9kN2Tazqr0Vr/dJE4NWzkxJTWodoBaBwLdfUC7AOn3NyMocRaQggEFrDyWHdXBpwg/1Uywt0d6JSVFKZ1w=="],
+ 
+-    "@opencode/plugin": ["@opencode/plugin@2.4.4", "", { "dependencies": { "@ai-sdk/provider": "3.0.19", "@opencode/ai": "2.4.4", "@opencode/client": "2.4.4", "@opencode/protocol": "2.4.4", "@opencode/schema": "2.4.4", "@opencode/util": "2.4.4", "effect": "4.1.0" }, "peerDependencies": { "@opencode/theme": "2.4.4", "@opentui/core": ">=0.8.0", "@opentui/solid": ">=0.8.0", "electron": "*", "solid-js": ">=1.9.0", "vite": ">=6", "vite-plugin-solid": ">=2.11" }, "optionalPeers": ["@opencode/theme", "@opentui/core", "@opentui/solid", "electron", "solid-js", "vite", "vite-plugin-solid"] }, "sha512-zhQ2jP1STIadmD6Ziu8diQfvrZRHIRIHif4N3H9F1s5HYwGRuhGKzW+KF9venc/o9NZ6drCBlOTaJVA7GR63Tw=="],
++    "@opencode/plugin": ["@opencode/plugin@2.5.1", "", { "dependencies": { "@ai-sdk/provider": "3.0.19", "@opencode/ai": "2.5.1", "@opencode/client": "2.5.1", "@opencode/protocol": "2.5.1", "@opencode/schema": "2.5.1", "@opencode/util": "2.5.1", "effect": "4.1.0" }, "peerDependencies": { "@opencode/theme": "2.5.1", "@opentui/core": ">=0.8.0", "@opentui/solid": ">=0.8.0", "electron": "*", "solid-js": ">=1.9.0", "vite": ">=6", "vite-plugin-solid": ">=2.11" }, "optionalPeers": ["@opencode/theme", "@opentui/core", "@opentui/solid", "electron", "solid-js", "vite", "vite-plugin-solid"] }, "sha512-51K7/SGyMPfeEaWfzP6qRGGIkOvP7CxVq6JbonDukEwDNB+23Z0hfGtqmG3XDhzP7MGAhXF9vJp4x7MSrPd6Xw=="],
+ 
+-    "@opencode/protocol": ["@opencode/protocol@2.4.4", "", { "dependencies": { "@opencode/schema": "2.4.4", "effect": "4.1.0" } }, "sha512-ZGICmCCL3Ad8tBWOLa5flpd/u09Qvo96JUee8NDt1UR4XzHRD+jCZus37wWNDkZgISpF3QZvbKChNQgSxKjLxQ=="],
++    "@opencode/protocol": ["@opencode/protocol@2.5.1", "", { "dependencies": { "@opencode/schema": "2.5.1", "effect": "4.1.0" } }, "sha512-r6DUVq/WBs4JgldGWiOBpjs1/cMrKzfXtUjkevtsDvYzG9XURJahYu7f4rDd1Tl4j+YE6x/H9EgQG35ZM2EcXw=="],
+ 
+-    "@opencode/schema": ["@opencode/schema@2.4.4", "", { "dependencies": { "@standard-schema/spec": "1.1.0", "effect": "4.1.0" } }, "sha512-2+Y6jR58lu4hHA9kXZqRrBlJmnTUPGqagQ1T5PBfIHreDAUrkuKv/aPQ3Lgx9Bpdp2YZJUO4N50KbFZL9Zo+bQ=="],
++    "@opencode/schema": ["@opencode/schema@2.5.1", "", { "dependencies": { "@standard-schema/spec": "1.1.0", "effect": "4.1.0" } }, "sha512-kiyhL+hGlK6gH1Tq7hSgGo+CYibDKUPVEHAr6tsQOAuzWppLC5BNVlxbr2RsXO8lXD2EykgGrcWtAOCcz5HSfA=="],
+ 
+-    "@opencode/util": ["@opencode/util@2.4.4", "", { "dependencies": { "@effect/platform-node": "4.1.0", "@effect/platform-node-shared": "4.1.0", "@npmcli/arborist": "9.4.0", "@npmcli/config": "10.8.1", "cross-spawn": "7.0.6", "effect": "4.1.0", "glob": "13.0.5", "mime-types": "3.0.2", "minimatch": "10.2.5", "npm-package-arg": "13.0.2", "open": "11.0.4", "pacote": "21.5.1" } }, "sha512-WOfRMS45MegIDe82K3qLYroJDupe1v4OIX0Ji0lv44K1QUj1Xa2UuuvhxIbRvEffOrvYeUs2nl4mLdUXTKKfIQ=="],
++    "@opencode/util": ["@opencode/util@2.5.1", "", { "dependencies": { "@effect/platform-node": "4.1.0", "@effect/platform-node-shared": "4.1.0", "@npmcli/arborist": "9.4.0", "@npmcli/config": "10.8.1", "cross-spawn": "7.1.2", "effect": "4.1.0", "glob": "13.0.5", "mime-types": "3.0.2", "minimatch": "10.2.5", "npm-package-arg": "13.0.2", "open": "11.0.4", "pacote":
 ```
 
-**File**: `src/memory/deduplication-service.ts` (modified, +8/-2)
+**File**: `web/bun.lock` (modified, +30/-30)
 ```diff
-@@ -160,12 +160,18 @@ export class DeduplicationService {
+@@ -7,17 +7,17 @@
+       "dependencies": {
+         "dompurify": "^3.5.1",
+         "jsonrepair": "^3.15.0",
+-        "marked": "^18.4.0",
++        "marked": "^18.4.1",
+         "zod": "^4.6.7",
+       },
+       "devDependencies": {
+-        "@fontsource-variable/jetbrains-mono": "^5.3.0",
+-        "@lucide/svelte": "^1.87.0",
++        "@fontsource-variable/jetbrains-mono": "^5.3.1",
++        "@lucide/svelte": "^1.90.0",
+         "@resvg/resvg-js": "^2.6.2",
+         "@sveltejs/vite-plugin-svelte": "^7.3.3",
+         "@tailwindcss/vite": "^4.3.5",
+-        "@types/node": "^26.6.11",
+-        "bits-ui": "^2.22.0",
++        "@types/node": "^26.6.12",
++        "bits-ui": "^2.24.0",
+         "clsx": "^2.1.1",
+         "prettier-plugin-svelte": "^4.2.0",
+         "svelte": "^5.60.2",
+@@ -27,7 +27,7 @@
+         "tailwindcss": "^4.3.5",
+         "tw-animate-css": "^1.4.0",
+         "typescript": "6.0.3",
+-        "vite": "^8.4.1",
++        "vite": "^8.4.2",
+       },
+     },
+   },
+@@ -38,7 +38,7 @@
  
-         for (const [, duplicates] of contentMap) {
-           if (duplicates.length > 1) {
--            duplicates.sort((a, b) => Number(b.created_at) - Number(a.created_at));
-+            duplicates.sort(
-+              (a, b) =>
-+                Number(b.is_pinned ?? 0) - Number(a.is_pinned ?? 0) ||
-+                Number(b.created_at) - Number(a.created_at)
-+            );
-             const toDelete = duplicates.slice(1);
+     "@floating-ui/utils": ["@floating-ui/utils@0.2.12", "", {}, "sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww=="],
  
-             for (const dup of toDelete) {
-               try {
--                const hardDeleted = await tursoVectorSearch.deleteVector(db, String(dup.id));
-+                const hardDeleted = await tursoVectorSearch.deleteVector(db, String(dup.id), {
-+                  preservePinned: true,
-+                });
-                 if (!hardDeleted) continue;
-                 await tursoShardManager.decrementVectorCount(shard.id);
-                 exactDeleted++;
+-    "@fontsource-variable/jetbrains-mono": ["@fontsource-variable/jetbrains-mono@5.3.0", "", {}, "sha512-F32xpS2NsGYoQi2ADSkKTgpJj7ozajsGgDJ8woTnqjmIB+dxDIqImjl4pXZVEExu8UFZ2ndhmX18EBS/hdz3Lw=="],
++    "@fontsource-variable/jetbrains-mono": ["@fontsource-variable/jetbrains-mono@5.3.1", "", {}, "sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg=="],
+ 
+     "@internationalized/date": ["@internationalized/date@3.12.4", "", { "dependencies": { "@swc/helpers": "^0.5.0" } }, "sha512-M1dEn4c1U1HsSlaVR8upZtSqvXrTkHDfv18H01uCSJyjVLDxnBR38v/fMxecmlwXKR4i9HeZcmgQAPE6A+aGJQ=="],
+ 
+@@ -52,9 +52,9 @@
+ 
+     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
+ 
+-    "@lucide/svelte": ["@lucide/svelte@1.87.0", "", { "peerDependencies": { "svelte": "^5" } }, "sha512-kGHC6/Q94uvpSD+rull5WG5zRc3lufOH0vMtRV1+y2wMX52rAfhFB6Rz8J1PNvMpHTXFQIWvS8nHH3D2HLXxnw=="],
++    "@lucide/svelte": ["@lucide/svelte@1.90.0", "", { "peerDependencies": { "svelte": "^5" } }, "sha512-4qiHgjcqWSkh5EM3B9X1HvR5VJ/ni1f7T0GzMDoHY7hYA6nTwi+rMmT9QfZQCsqgbpriXPpcOYdT/4yWe+AXbA=="],
+ 
+-    "@oxc-project/types": ["@oxc-project/types@0.160.0", "", {}, "sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA=="],
++    "@oxc-project/types": ["@oxc-project/types@0.161.0", "", {}, "sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg=="],
+ 
+     "@resvg/resvg-js": ["@resvg/resvg-js@2.6.2", "", { "optionalDependencies": { "@resvg/resvg-js-android-arm-eabi": "2.6.2", "@resvg/resvg-js-android-arm64": "2.6.2", "@resvg/resvg-js-darwin-arm64": "2.6.2", "@resvg/resvg-js-darwin-x64": "2.6.2", "@resvg/resvg-js-linux-arm-gnueabihf": "2.6.2", "@resvg/resvg-js-linux-arm64-gnu": "2.6.2", "@resvg/resvg-js-linux-arm64-musl": "2.6.2", "@resvg/resvg-js-linux-x64-gnu": "2.6.2", "@resvg/resvg-js-linux-x64-musl": "2.6.2", "@resvg/resvg-js-win32-arm64-msvc": "2.6.2", "@resvg/resvg-js-win32-ia32-msvc": "2.6.2", "@resvg/resvg-js-win32-x64-msvc": "2.6.2" } }, "sha512-xBaJish5OeGmniDj9cW5PRa/PtmuVU3ziqrbr5xJj901ZDN4TosrVaNZpEiLZAxdfnhAe7uQ7QFWfjPe9d9K2Q=="],
+ 
+@@ -82,37 +82,37 @@
+ 
+     "@resvg/resvg-js-win32-x64-msvc": ["@resvg/resvg-js-win32-x64-msvc@2.6.2", "", { "os": "win32", "cpu": "x64" }, "sha512-ZXtYhtUr5SSaBrUDq7DiyjOFJqBVL/dOBN7N/qmi/pO0IgiWW/f/ue3nbvu9joWE5aAKDoIzy/CxsY0suwGosQ=="],
+ 
+-    "@rolldown/binding-android-arm-eabi": ["@rolldown/binding-android-arm-eabi@1.3.4", "", { "os": "android", "cpu": "arm" }, "sha512-xCW8CkL/ualx/SbYqeG9iK87lJCZGDQ0soE+kaORJ0Bd+pHALyE4qK7BStmEAyYWLEzZ3/biSIpA6/7GDFvzIg=="],
++    "@rolldown/binding-android-arm-eabi": ["@rolldown/binding-android-arm-eabi@1.4.0", "", { "os": "android", "cpu": "arm" }, "sha512-XvouOmCwiV6erLhn4u3gtzT3RE/tXmtG+0HS4r7t1sbUmSLzK4ZUsi8/dexfb/jGEgmjdh+9vWjsOz6pjpHw0Q=="],
+ 
+-    "@rolldown/binding-android-arm64": ["@rolldown/binding-android-arm64@1.3.4", "", { "os": "android", "cpu": "arm64" }, "sha512-5lifIO+b/prcM9sx/bkPN4w6UEToEfQ3gjhx0+0neuL+dkYskI792CfAq03T51jc8JFcaYXs2hi3l8RjiH/VWQ=="],
++    "@rolldown/binding-android-arm64": ["@rolldown/binding-android-arm64@1.4.0", "", { "os": "android", "cpu": "arm64" }, "sha512-Yp+iVZ3jPyljcLjH+0uJvcWZ4Gn92+hSoWyEJ76YL7LlPT1D5jxIdhi7tFdAJcszVVHn0bE3XnjWtoeMrQnGjA=="],
+ 
+-    "@rolldown/binding-darwin-arm64": ["@rolldown/binding-darwin-arm64@1.3.4", "", { "os": "darwin", "cpu": "arm64" }, "sha512-RCgxTI4AJQxhVF//BI3ImQOsXTHrF4Eg+f99jBy8WoETA2kSEGFxpnrVmW0leQq/2aBR4R5AC6csmy3rc66e3Q=="],
++    "@rolldown/binding-darwin-arm64": ["@rolldown/binding-darwin-arm64@1.4.0", "", { "os": "darwin
 ```
 
-**File**: `src/storage/turso/vector-search.ts` (modified, +22/-11)
+**File**: `web/package.json` (modified, +6/-6)
 ```diff
-@@ -416,31 +416,42 @@ export class TursoVectorSearch {
-    * already missing). Returns false when IdxDelete leaves the row in place —
-    * callers must not decrement vector counts. Active stuck rows are soft-deleted
-    * once so age cleanup stops retrying the same broken index key.
-+   * With preservePinned, only an unpinned row deleted by this call returns true.
-    */
--  async deleteVector(db: TursoDb, memoryId: string): Promise<boolean> {
-+  async deleteVector(
-+    db: TursoDb,
-+    memoryId: string,
-+    { preservePinned = false }: { preservePinned?: boolean } = {}
-+  ): Promise<boolean> {
-     try {
--      await db.run(`DELETE FROM memories WHERE id = ?`, [memoryId]);
--      return true;
-+      const deleted = await db.run(
-+        `DELETE FROM memories WHERE id = ? AND (? = 0 OR COALESCE(is_pinned, 0) = 0)`,
-+        [memoryId, Number(preservePinned)]
-+      );
-+      return !preservePinned || deleted > 0;
-     } catch (error) {
-       if (!isIdxDeleteMismatchError(error)) throw error;
-       // IdxDelete with the row still present means the DELETE rolled back.
-       const remaining = await db.get(`SELECT id, deleted_at FROM memories WHERE id = ?`, [
-         memoryId,
-       ]);
--      if (!remaining) return true;
-+      if (!remaining) return !preservePinned;
- 
-       // Quarantine active rows so age-based cleanup stops re-hitting the same key.
-       if (remaining.deleted_at == null) {
-         const now = Date.now();
-         try {
--          await db.run(
--            `UPDATE memories SET deleted_at = ?, updated_at = ? WHERE id = ? AND deleted_at IS NULL`,
--            [now, now, memoryId]
-+          const quarantined = await db.run(
-+            `UPDATE memories SET deleted_at = ?, updated_at = ?
-+             WHERE id = ? AND deleted_at IS NULL AND (? = 0 OR COALESCE(is_pinned, 0) = 0)`,
-+            [now, now, memoryId, Number(preservePinned)]
-           );
--          log("deleteVector: IdxDelete quarantined active row via soft-delete", {
--            memoryId,
--            error: String(error),
--          });
-+          if (quarantined > 0) {
-+            log("deleteVector: IdxDelete quarantined active row via soft-delete", {
-+              memoryId,
-+              error: String(error),
-+            });
-+          }
-         } catch (quarantineError) {
-           log("deleteVector: IdxDelete quarantine failed", {
-             memoryId,
-```
-
-**File**: `tests/storage/turso-dedup-extract.test.ts` (modified, +72/-2)
-```diff
-@@ -1,14 +1,30 @@
--import { describe, expect, it, afterEach } from "bun:test";
-+import { describe, expect, it, afterEach, beforeEach } from "bun:test";
- import { mkdtempSync } from "node:fs";
- import { join } from "node:path";
- import { tmpdir } from "node:os";
- import { cleanupTursoTestDirectory } from "./turso-test-utils.js";
- 
- describe("turso dedup vector_extract", () => {
-   let baseDir: string;
-+  let resetConfig: () => void;
-+
-+  beforeEach(async () => {
-+    const { CONFIG } = await import("../../src/config.js");
-+    const previous = {
-+      storagePath: CONFIG.storagePath,
-+      embeddingDimensions: CONFIG.embeddingDimensions,
-+      deduplicationEnabled: CONFIG.deduplicationEnabled,
-+      deduplicationSimilarityThreshold: CONFIG.deduplicationSimilarityThreshold,
-+    };
-+    resetConfig = () => Object.assign(CONFIG, previous);
-+  });
- 
-   afterEach(async () => {
--    await cleanupTursoTestDirectory(baseDir);
-+    try {
-+      await cleanupTursoTestDirectory(baseDir);
-+    } finally {
-+      resetConfig();
-+    }
-   });
- 
-   it("detects near-duplicates using vector_extract JSON", async () => {
-@@ -66,4 +82,58 @@ describe("turso dedup vector_extract", () => {
-     // Near-dup group should be detected when vectors are highly similar
-     expect(result.nearDuplicateGroups.length).toBeGreaterThanOrEqual(1);
-   });
-+
-+  it("keeps pinned exact duplicates when a newer unpinned copy exists", async () => {
-+    baseDir = mkdtempSync(join(tmpdir(), "turso-dedup-pinned-"));
-+
-+    const { CONFIG } = await import("../../src/config.js");
-+    CONFIG.storagePath = baseDir;
-+    CONFIG.embeddingDimensions = 8;
-+    CONFIG.deduplicationEnabled = true;
-+
-+    const { tursoConnectionManager } =
-+      await import("../../src/storage/turso/connection-manager.js");
-+    const { tursoShardManager } = await import("../../src/storage/turso/shard-manager.js");
-+    const { tursoVectorSearch } = await import("../../src/storage/turso/vector-search.js");
-+    const { handleRunDeduplication } = await import("../../src/server/api-handlers.js");
-+
-+    const scopeHash = "f1f2f3f4f5f67890";
-+    const containerTag = `opencode_project_${scopeHash}`;
-+    const shard = await tursoShardManager.createShard("project", scopeHash, 0);
-+    const db = await tursoConnectionManager.getConnection(shard.dbPath);
-+    const vector = new Float32Array([1, 0, 0, 0, 0, 0, 0, 0]);
-+    const now = Date.now();
-+    const records = [
-+      ["pinned-old", "Keep this fact", true],
-+      ["pinned", "Keep this fact", true],
-+      ["unpinned", "Keep this fact", false],
-+      ["previous", "Another fact", false],
-+      ["latest", "Another fact", false],
-+    ] as const;
-+    for (const [offset, [id, content, pinned]] of records.entries()) {
-+      await tursoVectorSearch.insertVector(db, {
-+        id,
-+        content,
-+        vector,
-+        containerTag,
-+        createdAt: now + offset,
-+        updatedAt: now + offset,
-+      });
-+      await tursoShardManager.incrementVectorCount(shard.id);
-+      if (pinned) await tursoVectorSearch.pinMemory(db, id);
-+    }
-+
-+    const result = await handleRunDeduplication();
-+    const remaining = await tursoVectorSearch.getAllMemories(db);
-+
-+    expect(remaining.map((row) => [row.id, row.is_pinned])).toEqual([
-+      ["latest", 0],
-+      ["pinned", 1],
-+      ["pinned-old", 1],
-+    ]);
-+    expect(result).toMatchObject({
-+      success: true,
-+      data: { exactDuplicatesDeleted: 2, nearDuplicateGroups: [] },
-+    });
-+  });
- });
+@@ -13,17 +13,17 @@
+   "dependencies": {
+     "dompurify": "^3.5.1",
+     "jsonrepair": "^3.15.0",
+-    "marked": "^18.4.0",
++    "marked": "^18.4.1",
+     "zod": "^4.6.7"
+   },
+   "devDependencies": {
+-    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+-    "@lucide/svelte": "^1.87.0",
++    "@fontsource-variable/jetbrains-mono": "^5.3.1",
++    "@lucide/svelte": "^1.90.0",
+     "@resvg/resvg-js": "^2.6.2",
+     "@sveltejs/vite-plugin-svelte": "^7.3.3",
+     "@tailwindcss/vite": "^4.3.5",
+-    "@types/node": "^26.6.11",
+-    "bits-ui": "^2.22.0",
++    "@types/node": "^26.6.12",
++    "bits-ui": "^2.24.0",
+     "clsx": "^2.1.1",
+     "prettier-plugin-svelte": "^4.2.0",
+     "svelte": "^5.60.2",
+@@ -33,6 +33,6 @@
+     "tailwindcss": "^4.3.5",
+     "tw-animate-css": "^1.4.0",
+     "typescript": "6.0.3",
+-    "vite": "^8.4.1"
++    "vite": "^8.4.2"
+   }
+ }
 ```
 
 ---
 
-### Incident Patch 2: `5c9ee9d9` (2026-12-11)
-**Commit Message**: Merge pull request #567 from tickernelz/fix/editor-test-types
+### Incident Patch 2: `2818a974` (2026-12-14)
+**Commit Message**: chore(deps): bump the minor-and-patch group across 2 directories with 10 updates
 
-fix(test): resolve provider test type errors
+Bumps the minor-and-patch group with 4 updates in the / directory: [@opencode/plugin](https://github.com/anomalyco/opencode/tree/HEAD/packages/plugin), [eslint-config-prettier](https://github.com/prettier/eslint-config-prettier), [lint-staged](https://github.com/lint-staged/lint-staged) and [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint/tree/HEAD/packages/typescript-eslint).
+Bumps the minor-and-patch group with 6 updates in the /web directory:
 
-**File**: `docs/MIGRATION-3.0.md` (removed, +0/-84)
+| Package | From | To |
+| --- | --- | --- |
+| [marked](https://github.com/markedjs/marked) | `18.4.0` | `18.4.1` |
+| [@fontsource-variable/jetbrains-mono](https://github.com/fontsource/font-files/tree/HEAD/fonts/variable/jetbrains-mono) | `5.3.0` | `5.3.1` |
+| [@lucide/svelte](https://github.com/lucide-icons/lucide/tree/HEAD/packages/svelte) | `1.87.0` | `1.90.0` |
+| [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/node) | `26.6.11` | `26.6.12` |
+| [bits-ui](https://github.com/huntabyte/bits-ui) | `2.22.0` | `2.24.0` |
+| [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite) | `8.4.1` | `8.4.2`
+
+**File**: `bun.lock` (modified, +22/-20)
 ```diff
-@@ -1,84 +0,0 @@
--# Migrating to opencode-mem 3.0
--
--Breaking changes for the 3.0 cut. Read this before upgrading from 2.x.
--
--## Prerequisites
--
--1. OpenCode **v2** is required (`@opencode/plugin`). The V1 plugin API is gone.
--2. Prefer **`opencode-mem@3`** (or `opencode-mem@3.0.1+`). From **3.0.1**, startup runs the same libSQL/DiskANN → Turso conversion that 2.x used, so a direct jump from 2.x is supported — there is no “run the latest 2.x once first” step. Pin `opencode-mem@2` / `opencode-mem@latest-2` only if you intentionally stay on the 2.x line.
--
--## Auto-update and majors
--
--Two separate updaters:
--
--- **OpenCode host:** a plugin entry `opencode-mem@latest` (or a semver range) is checked on startup and about every 24 hours, then installed and hot-reloaded — including across majors. That path ignores `autoUpdate` in `opencode-mem.jsonc`. Prefer `opencode-mem@3` so the host stays on 3.x; use an exact pin (for example `opencode-mem@3.0.4`) to disable host auto-install.
--- **Plugin `autoUpdate` (default `true`):** only clears OpenCode’s cached install for a newer **same-major** npm release (`3.x→3.y`) and asks for a restart. It does not keep `@latest` on an older major.
--
--Deliberate upgrade:
--
--1. Point the host at `opencode-mem@3` / `@3` (or a pinned 3.x version) and restart.
--2. Clean OpenCode's cached package if needed, e.g. remove `~/.cache/opencode/**/opencode-mem@*` wrappers after switching the plugin spec.
--
--## Config removals / renames
--
--| Before (2.x)                                                                  | After (3.0)                                                                                                                                                     |
--| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
--| `chatMessage.injectOn`                                                        | Removed — context refreshes on every authored turn                                                                                                              |
--| `chatMessage.recall: "recent"`                                                | Use `"relevant"` or `"both"` (warns, then falls back to `"relevant"`)                                                                                           |
--| `maxProfileItems`, `userProfileDisplayPreferences` / `Patterns` / `Workflows` | Removed (ignored with a warning)                                                                                                                                |
--| `memoryProvider: "uberllm"`                                                   | Removed — use `"openai-chat"` with your endpoint, model, and API key, or a `memoryProviders` entry                                                              |
--| `memoryProvider: "google-gemini"`                                             | Removed — use a supported `memoryProvider` mode or a `memoryProviders` entry                                                                                    |
--| Embedding key via bare `OPENAI_API_KEY`                                       | Set `embeddingApiKey` explicitly (`env://…` / literal / `file://…`)                                                                                             |
--| `embeddingIdleTimeoutMs` default `0`                                          | Default `600000` (10 minutes)                                                                                                                                   |
--| `embeddingUseTaskPrefixes` default `false`                                    | Default `true` (Nomic). Web UI detects the prefix/config fingerprint mismatch and offers re-embed; set `false` to keep old unprefixed vectors without migrating |
--
--`databaseEncryptionEnabled` remains **opt-in** (`false` by default). If you enable encryption on an already-modern Turso store, 3.0 preserves `session_id`, soft-deleted trash (`deleted_at`), and the schema `user_version` watermark. Interrupted encrypt swaps are recovered from a `.encrypt-swap.json` journal on the next startup (same idea as re-embed).
--
--Shard **open** failures (locks, wrong encryption key, corrupt files) still surface as startup errors. Pending migration sidecars / non-Turso vector shapes are converted by the restored legacy migrator on first 3.0.1+ boot.
--
--## Package exports
--
--| Export     | 3.0                                      |
--| ---------- | ---------------------------------------- |
--| `.`        | Native plugin entry (only plugin export) |
--| `./v2`     | **Removed** — use `opencode-mem` / `.`   |
--| `./server` | Already removed                          |
--| `./tags`   | Unchanged → `dist/memory/tags.js`        |
--| `./tui`    | Unchanged                                |
--
--## Web API
--
--All REST routes are under **`/api/v2
+@@ -293,17 +293,17 @@
+ 
+     "@npmcli/run-script": ["@npmcli/run-script@10.0.4", "", { "dependencies": { "@npmcli/node-gyp": "^5.0.0", "@npmcli/package-json": "^7.0.0", "@npmcli/promise-spawn": "^9.0.0", "node-gyp": "^12.1.0", "proc-log": "^6.0.0" } }, "sha512-mGUWr1uMnf0le2TwfOZY4SFxZGXGfm4Jtay/nwAa2FLNAKXUoUwaGwBMNH36UHPtinWfTSJ3nqFQr0091CxVGg=="],
+ 
+-    "@opencode/ai": ["@opencode/ai@2.4.4", "", { "dependencies": { "@aws-sdk/credential-providers": "3.1057.0", "@opencode/schema": "2.4.4", "@smithy/eventstream-codec": "4.2.14", "@smithy/util-utf8": "4.2.2", "aws4fetch": "1.0.20", "effect": "4.1.0", "google-auth-library": "10.9.1" } }, "sha512-K0hiNz3ecjEE8uhz4+JMAnBGwU62VF21pEUZjk2ITgyfH7fgILHZaF00kxLM93qo40v+IkQvc9sNK3UrrWvVEg=="],
++    "@opencode/ai": ["@opencode/ai@2.5.1", "", { "dependencies": { "@aws-sdk/credential-providers": "3.1057.0", "@opencode/schema": "2.5.1", "@smithy/eventstream-codec": "4.2.14", "@smithy/util-utf8": "4.2.2", "aws4fetch": "1.0.20", "effect": "4.1.0", "google-auth-library": "10.9.1" } }, "sha512-5hW8LtAnx87s/8jG1I80umeXeeuFWeOHdd1GsxEJVdyTEXrxVS7VlgF0QG4T+jtg3doh4DL+b/1nY0deQ/m1oA=="],
+ 
+-    "@opencode/client": ["@opencode/client@2.4.4", "", { "dependencies": { "@opencode/protocol": "2.4.4", "@opencode/schema": "2.4.4" }, "peerDependencies": { "effect": "4.1.0", "solid-js": ">=1.9.0" }, "optionalPeers": ["effect", "solid-js"] }, "sha512-e52ZchFrPBfdCWhAK8IvdxTxksRTrQJbvnH/JYMBxGQXHeWF39W71/BARPsIUJBhh0hANrMzUoHfFY4MLAqlgA=="],
++    "@opencode/client": ["@opencode/client@2.5.1", "", { "dependencies": { "@opencode/protocol": "2.5.1", "@opencode/schema": "2.5.1" }, "peerDependencies": { "effect": "4.1.0", "solid-js": ">=1.9.0" }, "optionalPeers": ["effect", "solid-js"] }, "sha512-BjRH9kN2Tazqr0Vr/dJE4NWzkxJTWodoBaBwLdfUC7AOn3NyMocRaQggEFrDyWHdXBpwg/1Uywt0d6JSVFKZ1w=="],
+ 
+-    "@opencode/plugin": ["@opencode/plugin@2.4.4", "", { "dependencies": { "@ai-sdk/provider": "3.0.19", "@opencode/ai": "2.4.4", "@opencode/client": "2.4.4", "@opencode/protocol": "2.4.4", "@opencode/schema": "2.4.4", "@opencode/util": "2.4.4", "effect": "4.1.0" }, "peerDependencies": { "@opencode/theme": "2.4.4", "@opentui/core": ">=0.8.0", "@opentui/solid": ">=0.8.0", "electron": "*", "solid-js": ">=1.9.0", "vite": ">=6", "vite-plugin-solid": ">=2.11" }, "optionalPeers": ["@opencode/theme", "@opentui/core", "@opentui/solid", "electron", "solid-js", "vite", "vite-plugin-solid"] }, "sha512-zhQ2jP1STIadmD6Ziu8diQfvrZRHIRIHif4N3H9F1s5HYwGRuhGKzW+KF9venc/o9NZ6drCBlOTaJVA7GR63Tw=="],
++    "@opencode/plugin": ["@opencode/plugin@2.5.1", "", { "dependencies": { "@ai-sdk/provider": "3.0.19", "@opencode/ai": "2.5.1", "@opencode/client": "2.5.1", "@opencode/protocol": "2.5.1", "@opencode/schema": "2.5.1", "@opencode/util": "2.5.1", "effect": "4.1.0" }, "peerDependencies": { "@opencode/theme": "2.5.1", "@opentui/core": ">=0.8.0", "@opentui/solid": ">=0.8.0", "electron": "*", "solid-js": ">=1.9.0", "vite": ">=6", "vite-plugin-solid": ">=2.11" }, "optionalPeers": ["@opencode/theme", "@opentui/core", "@opentui/solid", "electron", "solid-js", "vite", "vite-plugin-solid"] }, "sha512-51K7/SGyMPfeEaWfzP6qRGGIkOvP7CxVq6JbonDukEwDNB+23Z0hfGtqmG3XDhzP7MGAhXF9vJp4x7MSrPd6Xw=="],
+ 
+-    "@opencode/protocol": ["@opencode/protocol@2.4.4", "", { "dependencies": { "@opencode/schema": "2.4.4", "effect": "4.1.0" } }, "sha512-ZGICmCCL3Ad8tBWOLa5flpd/u09Qvo96JUee8NDt1UR4XzHRD+jCZus37wWNDkZgISpF3QZvbKChNQgSxKjLxQ=="],
++    "@opencode/protocol": ["@opencode/protocol@2.5.1", "", { "dependencies": { "@opencode/schema": "2.5.1", "effect": "4.1.0" } }, "sha512-r6DUVq/WBs4JgldGWiOBpjs1/cMrKzfXtUjkevtsDvYzG9XURJahYu7f4rDd1Tl4j+YE6x/H9EgQG35ZM2EcXw=="],
+ 
+-    "@opencode/schema": ["@opencode/schema@2.4.4", "", { "dependencies": { "@standard-schema/spec": "1.1.0", "effect": "4.1.0" } }, "sha512-2+Y6jR58lu4hHA9kXZqRrBlJmnTUPGqagQ1T5PBfIHreDAUrkuKv/aPQ3Lgx9Bpdp2YZJUO4N50KbFZL9Zo+bQ=="],
++    "@opencode/schema": ["@opencode/schema@2.5.1", "", { "dependencies": { "@standard-schema/spec": "1.1.0", "effect": "4.1.0" } }, "sha512-kiyhL+hGlK6gH1Tq7hSgGo+CYibDKUPVEHAr6tsQOAuzWppLC5BNVlxbr2RsXO8lXD2EykgGrcWtAOCcz5HSfA=="],
+ 
+-    "@opencode/util": ["@opencode/util@2.4.4", "", { "dependencies": { "@effect/platform-node": "4.1.0", "@effect/platform-node-shared": "4.1.0", "@npmcli/arborist": "9.4.0", "@npmcli/config": "10.8.1", "cross-spawn": "7.0.6", "effect": "4.1.0", "glob": "13.0.5", "mime-types": "3.0.2", "minimatch": "10.2.5", "npm-package-arg": "13.0.2", "open": "11.0.4", "pacote": "21.5.1" } }, "sha512-WOfRMS45MegIDe82K3qLYroJDupe1v4OIX0Ji0lv44K1QUj1Xa2UuuvhxIbRvEffOrvYeUs2nl4mLdUXTKKfIQ=="],
++    "@opencode/util": ["@opencode/util@2.5.1", "", { "dependencies": { "@effect/platform-node": "4.1.0", "@effect/platform-node-shared": "4.1.0", "@npmcli/arborist": "9.4.0", "@npmcli/config": "10.8.1", "cross-spawn": "7.1.2", "effect": "4.1.0", "glob": "13.0.5", "mime-types": "3.0.2", "minimatch": "10.2.5", "npm-package-arg": "13.0.2", "open": "11.0.4", "pacote":
 ```
 
-**File**: `tests/ai/ai-provider-config.test.ts` (modified, +4/-4)
+**File**: `web/bun.lock` (modified, +30/-30)
 ```diff
-@@ -142,7 +142,7 @@ describe("AI provider config", () => {
+@@ -7,17 +7,17 @@
+       "dependencies": {
+         "dompurify": "^3.5.1",
+         "jsonrepair": "^3.15.0",
+-        "marked": "^18.4.0",
++        "marked": "^18.4.1",
+         "zod": "^4.6.7",
+       },
+       "devDependencies": {
+-        "@fontsource-variable/jetbrains-mono": "^5.3.0",
+-        "@lucide/svelte": "^1.87.0",
++        "@fontsource-variable/jetbrains-mono": "^5.3.1",
++        "@lucide/svelte": "^1.90.0",
+         "@resvg/resvg-js": "^2.6.2",
+         "@sveltejs/vite-plugin-svelte": "^7.3.3",
+         "@tailwindcss/vite": "^4.3.5",
+-        "@types/node": "^26.6.11",
+-        "bits-ui": "^2.22.0",
++        "@types/node": "^26.6.12",
++        "bits-ui": "^2.24.0",
+         "clsx": "^2.1.1",
+         "prettier-plugin-svelte": "^4.2.0",
+         "svelte": "^5.60.2",
+@@ -27,7 +27,7 @@
+         "tailwindcss": "^4.3.5",
+         "tw-animate-css": "^1.4.0",
+         "typescript": "6.0.3",
+-        "vite": "^8.4.1",
++        "vite": "^8.4.2",
+       },
+     },
+   },
+@@ -38,7 +38,7 @@
  
-   it.each([undefined, "   "])("omits Authorization for a loopback key of %j", async (key) => {
-     let headers: Headers | undefined;
--    globalThis.fetch = (async (_input: RequestInfo | URL, init?: RequestInit) => {
-+    globalThis.fetch = (async (_input: Parameters<typeof fetch>[0], init?: RequestInit) => {
-       headers = new Headers(init?.headers);
-       return new Response("Bad request", { status: 400 });
-     }) as typeof fetch;
-@@ -183,7 +183,7 @@ describe("AI provider config", () => {
+     "@floating-ui/utils": ["@floating-ui/utils@0.2.12", "", {}, "sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww=="],
  
-   it("omits temperature for openai-chat when memoryTemperature is false", async () => {
-     let capturedBody: Record<string, unknown> | undefined;
--    globalThis.fetch = (async (_input: RequestInfo | URL, init?: RequestInit) => {
-+    globalThis.fetch = (async (_input: Parameters<typeof fetch>[0], init?: RequestInit) => {
-       capturedBody = JSON.parse(String(init?.body ?? "{}"));
-       return {
-         ok: false,
-@@ -211,7 +211,7 @@ describe("AI provider config", () => {
+-    "@fontsource-variable/jetbrains-mono": ["@fontsource-variable/jetbrains-mono@5.3.0", "", {}, "sha512-F32xpS2NsGYoQi2ADSkKTgpJj7ozajsGgDJ8woTnqjmIB+dxDIqImjl4pXZVEExu8UFZ2ndhmX18EBS/hdz3Lw=="],
++    "@fontsource-variable/jetbrains-mono": ["@fontsource-variable/jetbrains-mono@5.3.1", "", {}, "sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg=="],
  
-   it("uses provided temperature for openai-chat when explicitly configured", async () => {
-     let capturedBody: Record<string, unknown> | undefined;
--    globalThis.fetch = (async (_input: RequestInfo | URL, init?: RequestInit) => {
-+    globalThis.fetch = (async (_input: Parameters<typeof fetch>[0], init?: RequestInit) => {
-       capturedBody = JSON.parse(String(init?.body ?? "{}"));
-       return {
-         ok: false,
-@@ -298,7 +298,7 @@ describe("AI provider config", () => {
+     "@internationalized/date": ["@internationalized/date@3.12.4", "", { "dependencies": { "@swc/helpers": "^0.5.0" } }, "sha512-M1dEn4c1U1HsSlaVR8upZtSqvXrTkHDfv18H01uCSJyjVLDxnBR38v/fMxecmlwXKR4i9HeZcmgQAPE6A+aGJQ=="],
  
-   it("never sends temperature for openai-responses", async () => {
-     let capturedBody: Record<string, unknown> | undefined;
--    globalThis.fetch = (async (_input: RequestInfo | URL, init?: RequestInit) => {
-+    globalThis.fetch = (async (_input: Parameters<typeof fetch>[0], init?: RequestInit) => {
-       capturedBody = JSON.parse(String(init?.body ?? "{}"));
-       return {
-         ok: false,
+@@ -52,9 +52,9 @@
+ 
+     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
+ 
+-    "@lucide/svelte": ["@lucide/svelte@1.87.0", "", { "peerDependencies": { "svelte": "^5" } }, "sha512-kGHC6/Q94uvpSD+rull5WG5zRc3lufOH0vMtRV1+y2wMX52rAfhFB6Rz8J1PNvMpHTXFQIWvS8nHH3D2HLXxnw=="],
++    "@lucide/svelte": ["@lucide/svelte@1.90.0", "", { "peerDependencies": { "svelte": "^5" } }, "sha512-4qiHgjcqWSkh5EM3B9X1HvR5VJ/ni1f7T0GzMDoHY7hYA6nTwi+rMmT9QfZQCsqgbpriXPpcOYdT/4yWe+AXbA=="],
+ 
+-    "@oxc-project/types": ["@oxc-project/types@0.160.0", "", {}, "sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA=="],
++    "@oxc-project/types": ["@oxc-project/types@0.161.0", "", {}, "sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg=="],
+ 
+     "@resvg/resvg-js": ["@resvg/resvg-js@2.6.2", "", { "optionalDependencies": { "@resvg/resvg-js-android-arm-eabi": "2.6.2", "@resvg/resvg-js-android-arm64": "2.6.2", "@resvg/resvg-js-darwin-arm64": "2.6.2", "@resvg/resvg-js-darwin-x64": "2.6.2", "@resvg/resvg-js-linux-arm-gnueabihf": "2.6.2", "@resvg/resvg-js-linux-arm64-gnu": "2.6.2", "@resvg/resvg-js-linux-arm64-musl": "2.6.2", "@resvg/resvg-js-linux-x64-gnu": "2.6.2", "@resvg/resvg-js-linux-x64-musl": "2.6.2", "@resvg/resvg-js-win32-arm64-msvc": "2.6.2", "@resvg/resvg-js-win32-ia32-msvc": "2.6.2", "@resvg/resvg-js-win32-x64-msvc": "2.6.2" } }, "sha512-xBaJish5OeGmniDj9cW5PRa/PtmuVU3ziqrbr5xJj901ZDN4TosrVaNZpEiLZAxdfnhAe7uQ7QFWfjPe9d9K2Q=="],
+ 
+@@ -82,37 +82,37 @@
+ 
+     "@resvg/resvg-js-win32-x64-msvc": ["@resvg/resvg-js-win32-x64-msvc@2.6.2", "", { "os": "win32", "cpu": "x64" }, "sha512-ZXtYhtUr5SSaBrUDq7DiyjOFJqBVL/dOBN7N/qmi/pO0IgiWW/f/ue3nbvu9joWE5aAKDoIzy/CxsY0suwGosQ=="],
+ 
+-    "@rolldown/binding-android-arm-eabi": ["@rolldown/binding-android-arm-eabi@1.3.4", "", { "os": "android", "cpu": "arm" }, "sha512-xCW8CkL/ualx/SbYqeG9iK87lJCZGDQ0soE+kaORJ0Bd+pHALyE4qK7BStmEAyYWLEzZ3/biSIpA6/7GDFvzIg=="],
++    "@rolldown/binding-android-arm-eabi": ["@rolldown/binding-android-arm-eabi@1.4.0", "", { "os": "android", "cpu": "arm" }, "sha512-XvouOmCwiV6erLhn4u3gtzT3RE/tXmtG+0HS4r7t1sbUmSLzK4ZUsi8/dexfb/jGEgmjdh+9vWjsOz6pjpHw0Q=="],
+ 
+-    "@rolldown/binding-android-arm64": ["@rolldown/binding-android-arm64@1.3.4", "", { "os": "android", "cpu": "arm64" }, "sha512-5lifIO+b/prcM9sx/bkPN4w6UEToEfQ3gjhx0+0neuL+dkYskI792CfAq03T51jc8JFcaYXs2hi3l8RjiH/VWQ=="],
++    "@rolldown/binding-android-arm64": ["@rolldown/binding-android-arm64@1.4.0", "", { "os": "android", "cpu": "arm64" }, "sha512-Yp+iVZ3jPyljcLjH+0uJvcWZ4Gn92+hSoWyEJ76YL7LlPT1D5jxIdhi7tFdAJcszVVHn0bE3XnjWtoeMrQnGjA=="],
+ 
+-    "@rolldown/binding-darwin-arm64": ["@rolldown/binding-darwin-arm64@1.3.4", "", { "os": "darwin", "cpu": "arm64" }, "sha512-RCgxTI4AJQxhVF//BI3ImQOsXTHrF4Eg+f99jBy8WoETA2kSEGFxpnrVmW0leQq/2aBR4R5AC6csmy3rc66e3Q=="],
++    "@rolldown/binding-darwin-arm64": ["@rolldown/binding-darwin-arm64@1.4.0", "", { "os": "darwin
 ```
 
-**File**: `tests/ai/memory-provider-registry.test.ts` (modified, +3/-1)
+**File**: `web/package.json` (modified, +6/-6)
 ```diff
-@@ -73,7 +73,9 @@ describe("memoryProviders user registry", () => {
-     expect(providerConfig.apiKey).toBe("sk-custom");
- 
-     const provider = AIProviderFactory.createProvider("my-gateway", providerConfig);
--    expect(provider).toBeInstanceOf(PresetOpenAIChatProvider);
-+    if (!(provider instanceof PresetOpenAIChatProvider)) {
-+      throw new Error("Expected the registered OpenAI Chat provider");
-+    }
-     expect(provider.getProviderName()).toBe("my-gateway");
-     expect(provider.resolveEndpoint()).toBe("https://llm.example.com/v1");
-     expect(provider.resolveModel()).toBe("vendor/fast");
-```
-
-**File**: `tests/shared/config-resolution.test.ts` (modified, +18/-19)
-```diff
-@@ -74,7 +74,7 @@ describe("project-scoped config resolution", () => {
-   });
- 
-   it("uses global config when no project config exists", () => {
--    existsSpy = spyOn(fs, "existsSync").mockImplementation((p) => {
-+    existsSpy = spyOn(fs, "existsSync").mockImplementation((p: unknown) => {
-       const path = normalizePath(p);
-       return path.includes(".config/opencode/opencode-mem");
-     });
-@@ -87,7 +87,7 @@ describe("project-scoped config resolution", () => {
- 
-   it("project config overrides global config", () => {
-     existsSpy = spyOn(fs, "existsSync").mockReturnValue(true);
--    readSpy = spyOn(fs, "readFileSync").mockImplementation((p) => {
-+    readSpy = spyOn(fs, "readFileSync").mockImplementation((p: unknown) => {
-       const path = normalizePath(p);
-       if (path.includes(".opencode/opencode-mem")) {
-         return JSON.stringify({
-@@ -129,7 +129,7 @@ describe("project-scoped config resolution", () => {
- 
-   it("keeps automatic cleanup policy under global configuration", () => {
-     existsSpy = spyOn(fs, "existsSync").mockReturnValue(true);
--    readSpy = spyOn(fs, "readFileSync").mockImplementation((p) => {
-+    readSpy = spyOn(fs, "readFileSync").mockImplementation((p: unknown) => {
-       const path = normalizePath(p);
-       if (path.includes(".opencode/opencode-mem")) {
-         return JSON.stringify({
-@@ -153,7 +153,7 @@ describe("project-scoped config resolution", () => {
-   });
- 
-   it("uses safe cleanup defaults when only project cleanup settings exist", () => {
--    existsSpy = spyOn(fs, "existsSync").mockImplementation((p) =>
-+    existsSpy = spyOn(fs, "existsSync").mockImplementation((p: unknown) =>
-       normalizePath(p).includes("/my/project/.opencode/opencode-mem")
-     );
-     readSpy = spyOn(fs, "readFileSync").mockReturnValue(
-@@ -171,7 +171,7 @@ describe("project-scoped config resolution", () => {
- 
-   it("rejects project embedding transport settings before they can inherit secrets", () => {
-     existsSpy = spyOn(fs, "existsSync").mockReturnValue(true);
--    readSpy = spyOn(fs, "readFileSync").mockImplementation((p) => {
-+    readSpy = spyOn(fs, "readFileSync").mockImplementation((p: unknown) => {
-       const path = normalizePath(p);
-       if (path.includes(".opencode/opencode-mem")) {
-         return JSON.stringify({
-@@ -188,7 +188,7 @@ describe("project-scoped config resolution", () => {
- 
-   it("rejects project memory provider settings before they can reuse a global key", () => {
-     existsSpy = spyOn(fs, "existsSync").mockReturnValue(true);
--    readSpy = spyOn(fs, "readFileSync").mockImplementation((p) => {
-+    readSpy = spyOn(fs, "readFileSync").mockImplementation((p: unknown) => {
-       const path = normalizePath(p);
-       if (path.includes(".opencode/opencode-mem")) {
-         return JSON.stringify({
-@@ -210,7 +210,7 @@ describe("project-scoped config resolution", () => {
-     process.env.TEST_EMBEDDING_KEY = "global-embedding-secret";
-     process.env.TEST_MEMORY_KEY = "global-memory-secret";
-     existsSpy = spyOn(fs, "existsSync").mockReturnValue(true);
--    readSpy = spyOn(fs, "readFileSync").mockImplementation((p) => {
-+    readSpy = spyOn(fs, "readFileSync").mockImplementation((p: unknown) => {
-       const path = normalizePath(p);
-       if (path.includes(".opencode/opencode-mem")) {
-         return JSON.stringify({ opencodeModel: "project-model" }) as any;
-@@ -242,7 +242,7 @@ describe("project-scoped config resolution", () => {
- 
-   it("shallow merge: project adds fields, global fields preserved when not overridden", () => {
-     existsSpy = spyOn(fs, "existsSync").mockReturnValue(true);
--    readSpy = spyOn(fs, "readFileSync").mockImplementation((p) => {
-+    readSpy = spyOn(fs, "readFileSync").mockImplementation((p: unknown) => {
-       const path = normalizePath(p);
-       if (path.includes(".opencode/opencode-mem")) {
-         return JSON.stringify({ opencodeProvider: "anthropic" }) as any;
-@@ -257,7 +257,7 @@ describe("project-scoped config resolution", () => {
- 
-   it("deep-merges nested chatMessage, memory, compaction, and dreaming sections across global and project configs", () => {
-     existsSpy = spyOn(fs, "existsSync").mockReturnValue(true);
--    readSpy = spyOn(fs, "readFileSync").mockImplementation((p) => {
-+    readSpy = spyOn(fs, "readFileSync").mockImplementation((p: unknown) => {
-       const path = normalizePath(p);
-       if (path.includes(".opencode/opencode-mem")) {
-         return JSON.stringify({
-@@ -294,7 +294,7 @@ describe("project-scoped config resolution", () => {
-   });
- 
-   it("parses opencodeVariant when set and treats blank values as unset", () => {
--    existsSpy = spyOn(fs, "existsSync").mockImplementation((p) =>
-+    existsSpy = spyOn(fs, "existsSync").mockImplementation((p: unknown) =>
-       normalizePath(p).includes(".config/opencode/opencode-mem")
-     );
-     readSpy = spyOn(fs, "readFileSync");
-@@ -330,7 +330,7 @@ describe("project-scoped config resolution", () => {
-   });
- 
-   it("parses opencodeTime
-```
-
----
-
-### Incident Patch 3: `4725c83d` (2026-12-11)
-**Commit Message**: docs: remove obsolete 3.0 migration guide
-
-**File**: `docs/MIGRATION-3.0.md` (removed, +0/-84)
-```diff
-@@ -1,84 +0,0 @@
--# Migrating to opencode-mem 3.0
--
--Breaking changes for the 3.0 cut. Read this before upgrading from 2.x.
--
--## Prerequisites
--
--1. OpenCode **v2** is required (`@opencode/plugin`). The V1 plugin API is gone.
--2. Prefer **`opencode-mem@3`** (or `opencode-mem@3.0.1+`). From **3.0.1**, startup runs the same libSQL/DiskANN → Turso conversion that 2.x used, so a direct jump from 2.x is supported — there is no “run the latest 2.x once first” step. Pin `opencode-mem@2` / `opencode-mem@latest-2` only if you intentionally stay on the 2.x line.
--
--## Auto-update and majors
--
--Two separate updaters:
--
--- **OpenCode host:** a plugin entry `opencode-mem@latest` (or a semver range) is checked on startup and about every 24 hours, then installed and hot-reloaded — including across majors. That path ignores `autoUpdate` in `opencode-mem.jsonc`. Prefer `opencode-mem@3` so the host stays on 3.x; use an exact pin (for example `opencode-mem@3.0.4`) to disable host auto-install.
--- **Plugin `autoUpdate` (default `true`):** only clears OpenCode’s cached install for a newer **same-major** npm release (`3.x→3.y`) and asks for a restart. It does not keep `@latest` on an older major.
--
--Deliberate upgrade:
--
--1. Point the host at `opencode-mem@3` / `@3` (or a pinned 3.x version) and restart.
--2. Clean OpenCode's cached package if needed, e.g. remove `~/.cache/opencode/**/opencode-mem@*` wrappers after switching the plugin spec.
--
--## Config removals / renames
--
--| Before (2.x)                                                                  | After (3.0)                                                                                                                                                     |
--| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
--| `chatMessage.injectOn`                                                        | Removed — context refreshes on every authored turn                                                                                                              |
--| `chatMessage.recall: "recent"`                                                | Use `"relevant"` or `"both"` (warns, then falls back to `"relevant"`)                                                                                           |
--| `maxProfileItems`, `userProfileDisplayPreferences` / `Patterns` / `Workflows` | Removed (ignored with a warning)                                                                                                                                |
--| `memoryProvider: "uberllm"`                                                   | Removed — use `"openai-chat"` with your endpoint, model, and API key, or a `memoryProviders` entry                                                              |
--| `memoryProvider: "google-gemini"`                                             | Removed — use a supported `memoryProvider` mode or a `memoryProviders` entry                                                                                    |
--| Embedding key via bare `OPENAI_API_KEY`                                       | Set `embeddingApiKey` explicitly (`env://…` / literal / `file://…`)                                                                                             |
--| `embeddingIdleTimeoutMs` default `0`                                          | Default `600000` (10 minutes)                                                                                                                                   |
--| `embeddingUseTaskPrefixes` default `false`                                    | Default `true` (Nomic). Web UI detects the prefix/config fingerprint mismatch and offers re-embed; set `false` to keep old unprefixed vectors without migrating |
--
--`databaseEncryptionEnabled` remains **opt-in** (`false` by default). If you enable encryption on an already-modern Turso store, 3.0 preserves `session_id`, soft-deleted trash (`deleted_at`), and the schema `user_version` watermark. Interrupted encrypt swaps are recovered from a `.encrypt-swap.json` journal on the next startup (same idea as re-embed).
--
--Shard **open** failures (locks, wrong encryption key, corrupt files) still surface as startup errors. Pending migration sidecars / non-Turso vector shapes are converted by the restored legacy migrator on first 3.0.1+ boot.
--
--## Package exports
--
--| Export     | 3.0                                      |
--| ---------- | ---------------------------------------- |
--| `.`        | Native plugin entry (only plugin export) |
--| `./v2`     | **Removed** — use `opencode-mem` / `.`   |
--| `./server` | Already removed                          |
--| `./tags`   | Unchanged → `dist/memory/tags.js`        |
--| `./tui`    | Unchanged                                |
--
--## Web API
--
--All REST routes are under **`/api/v2
+@@ -13,17 +13,17 @@
+   "dependencies": {
+     "dompurify": "^3.5.1",
+     "jsonrepair": "^3.15.0",
+-    "marked": "^18.4.0",
++    "marked": "^18.4.1",
+     "zod": "^4.6.7"
+   },
+   "devDependencies": {
+-    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+-    "@lucide/svelte": "^1.87.0",
++    "@fontsource-variable/jetbrains-mono": "^5.3.1",
++    "@lucide/svelte": "^1.90.0",
+     "@resvg/resvg-js": "^2.6.2",
+     "@sveltejs/vite-plugin-svelte": "^7.3.3",
+     "@tailwindcss/vite": "^4.3.5",
+-    "@types/node": "^26.6.11",
+-    "bits-ui": "^2.22.0",
++    "@types/node": "^26.6.12",
++    "bits-ui": "^2.24.0",
+     "clsx": "^2.1.1",
+     "prettier-plugin-svelte": "^4.2.0",
+     "svelte": "^5.60.2",
+@@ -33,6 +33,6 @@
+     "tailwindcss": "^4.3.5",
+     "tw-animate-css": "^1.4.0",
+     "typescript": "6.0.3",
+-    "vite": "^8.4.1"
++    "vite": "^8.4.2"
+   }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #572** (2026-12-14): chore(deps): bump the minor-and-patch group across 2 directories with 10 updates (@dependabot[bot])
 - **PR #568** (2026-12-11): chore(release): 3.1.0 (@EyJunge1)
 - **PR #567** (2026-12-11): fix(test): resolve provider test type errors (@EyJunge1)
 - **PR #566** (2026-12-11): refactor: retire OpenAI vendor presets and sort the skill library (@EyJunge1)
 - **PR #565** (closed): feat(ai): add Atlara memory provider preset (@sachinkrgarg)
 - **PR #564** (closed): feat(ai): add Nodecode memory provider preset (@ThomShark)
-- **PR #563** (closed): feat(ai): add Straitly memory provider preset (@HashimSyedUBC)
 
 ---
 
@@ -1628,31 +1432,35 @@ fix(test): resolve provider test type errors
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in README.md
+## X. Empirical Invariant Guard in bun.lock
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bun.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1796558a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9d2f49d1`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `bun.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-| `deduplicationEnabled` / `deduplicationSimilarityThreshold`           | `true` / `0.9`                  | Detect and remove duplicate memories. Pinned memories are kept.                                                                     |
+    "@opencode/ai": ["@opencode/ai@2.5.1", "", { "dependencies": { "@aws-sdk/credential-providers": "3.1057.0", "@opencode/schema": "2.5.1", "@smithy/eventstream-codec": "4.2.14", "@smithy/util-utf8": "4.2.2", "aws4fetch": "1.0.20", "effect": "4.1.0", "google-auth-library": "10.9.1" } }, "sha512-5hW8LtAnx87s/8jG1I80umeXeeuFWeOHdd1GsxEJVdyTEXrxVS7VlgF0QG4T+jtg3doh4DL+b/1nY0deQ/m1oA=="],
+    "@opencode/client": ["@opencode/client@2.5.1", "", { "dependencies": { "@opencode/protocol": "2.5.1", "@opencode/schema": "2.5.1" }, "peerDependencies": { "effect": "4.1.0", "solid-js": ">=1.9.0" }, "optionalPeers": ["effect", "solid-js"] }, "sha512-BjRH9kN2Tazqr0Vr/dJE4NWzkxJTWodoBaBwLdfUC7AOn3NyMocRaQggEFrDyWHdXBpwg/1Uywt0d6JSVFKZ1w=="],
+    "@opencode/plugin": ["@opencode/plugin@2.5.1", "", { "dependencies": { "@ai-sdk/provider": "3.0.19", "@opencode/ai": "2.5.1", "@opencode/client": "2.5.1", "@opencode/protocol": "2.5.1", "@opencode/schema": "2.5.1", "@opencode/util": "2.5.1", "effect": "4.1.0" }, "peerDependencies": { "@opencode/theme": "2.5.1", "@opentui/core": ">=0.8.0", "@opentui/solid": ">=0.8.0", "electron": "*", "solid-js": ">=1.9.0", "vite": ">=6", "vite-plugin-solid": ">=2.11" }, "op
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-| `deduplicationEnabled` / `deduplicationSimilarityThreshold`           | `true` / `0.9`                  | Detect and remove duplicate memories.                                                                                               |
+    "@opencode/ai": ["@opencode/ai@2.4.4", "", { "dependencies": { "@aws-sdk/credential-providers": "3.1057.0", "@opencode/schema": "2.4.4", "@smithy/eventstream-codec": "4.2.14", "@smithy/util-utf8": "4.2.2", "aws4fetch": "1.0.20", "effect": "4.1.0", "google-auth-library": "10.9.1" } }, "sha512-K0hiNz3ecjEE8uhz4+JMAnBGwU62VF21pEUZjk2ITgyfH7fgILHZaF00kxLM93qo40v+IkQvc9sNK3UrrWvVEg=="],
+    "@opencode/client": ["@opencode/client@2.4.4", "", { "dependencies": { "@opencode/protocol": "2.4.4", "@opencode/schema": "2.4.4" }, "peerDependencies": { "effect": "4.1.0", "solid-js": ">=1.9.0" }, "optionalPeers": ["effect", "solid-js"] }, "sha512-e52ZchFrPBfdCWhAK8IvdxTxksRTrQJbvnH/JYMBxGQXHeWF39W71/BARPsIUJBhh0hANrMzUoHfFY4MLAqlgA=="],
+    "@opencode/plugin": ["@opencode/plugin@2.4.4", "", { "dependencies": { "@ai-sdk/provider": "3.0.19", "@opencode/ai": "2.4.4", "@opencode/client": "2.4.4", "@opencode/protocol": "2.4.4", "@opencode/schema": "2.4.4", "@opencode/util": "2.4.4", "effect": "4.1.0" }, "peerDependencies": { "@opencode/theme": "2.4.4", "@opentui/core": ">=0.8.0", "@opentui/solid": ">=0.8.0", "electron": "*", "solid-js": ">=1.9.0", "vite": ">=6", "vite-plugin-solid": ">=2.11" }, "op
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1796558a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9d2f49d1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

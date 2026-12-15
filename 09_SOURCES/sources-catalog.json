@@ -1413,10 +1413,10 @@
     "repository": "tickernelz/opencode-mem",
     "platform": "github",
     "sourceUrl": "https://github.com/tickernelz/opencode-mem",
-    "sourceVersion": "56ae92a4",
+    "sourceVersion": "9d2f49d1",
     "license": "MIT",
-    "contentHash": "26d0111ac3b13039e06e389eacf00de59e296bc1ff6a7e5b387a3b4c088ca26a",
-    "lastHarvestedAt": "2026-12-12T10:45:19.872Z",
+    "contentHash": "c139a2d1135e3aee93b596c71fa01c6175d62c308e0a5d0e9be09b62a78eb20a",
+    "lastHarvestedAt": "2026-12-15T12:00:01.126Z",
     "learningId": "learn-github-tickernelz-opencode-mem"
   },
   "hf-autotrust-jev-35b-nvfp4": {
@@ -5793,10 +5793,10 @@
     "repository": "ntex-rs/ntex",
     "platform": "github",
     "sourceUrl": "https://github.com/ntex-rs/ntex",
-    "sourceVersion": "92e1c1d4",
+    "sourceVersion": "d2ce0514",
     "license": "Apache-2.0",
-    "contentHash": "cb095bc9e2770c91b430f884ccfb230e49b5d981ef22fa6f6737a9c4964001a5",
-    "lastHarvestedAt": "2026-12-13T23:58:37.514Z",
+    "contentHash": "35e1b3fb7854e668d4bed71fc82e7ab8966d435b84ad6eb0b3a8fd386b959b10",
+    "lastHarvestedAt": "2026-12-15T11:59:50.892Z",
     "learningId": "learn-github-ntex-rs-ntex"
   },
   "learnapollo-learnapollo": {
@@ -6993,10 +6993,10 @@
     "repository": "Kong/kubernetes-ingress-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/Kong/kubernetes-ingress-controller",
-    "sourceVersion": "57746563",
+    "sourceVersion": "8b8ee782",
     "license": "Apache-2.0",
-    "contentHash": "eea029033a3f3366ab033af434440b81d01f8f462deb94f57a5c5d223c1babd4",
-    "lastHarvestedAt": "2026-12-14T08:42:51.686Z",
+    "contentHash": "35da631a166448d08bd5a5d2b152eecb714e0e3f22679dbdca1ca7f816523bcd",
+    "lastHarvestedAt": "2026-12-15T11:59:55.874Z",
     "learningId": "learn-github-kong-kubernetes-ingress-controller"
   },
   "hf-comfy-org-z_image_turbo": {
@@ -9213,10 +9213,10 @@
     "repository": "RevenueCat/purchases-ios",
     "platform": "github",
     "sourceUrl": "https://github.com/RevenueCat/purchases-ios",
-    "sourceVersion": "a6acde90",
+    "sourceVersion": "2f856106",
     "license": "MIT",
-    "contentHash": "14fe9c69bd665184ba314a16db84c1b624c80db91078cfba44ddf79bd3e01d37",
-    "lastHarvestedAt": "2026-12-08T16:43:50.573Z",
+    "contentHash": "24991bce256ba638cebf563650d884f4e8260294582adeb0f263433480d78b59",
+    "lastHarvestedAt": "2026-12-15T11:59:53.879Z",
     "learningId": "learn-github-revenuecat-purchases-ios"
   },
   "hf-reflection-beam-1.0-501b-a23b": {

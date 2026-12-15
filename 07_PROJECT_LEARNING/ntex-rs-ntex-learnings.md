@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source**: github ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
-> **Source Version**: `92e1c1d4`  
+> **Source Version**: `d2ce0514`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T23:58:35.967Z  
+> **Timestamp**: 2026-12-15T11:59:49.246Z  
 > **Learning ID**: `learn-github-ntex-rs-ntex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T23:58:35.962Z  
+> **Harvest Timestamp**: 2026-12-15T11:59:46.530Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: framework for composable networking services 
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2575 stars
+- **Stars / Engagement**: 2576 stars
 
 ---
 
@@ -2084,7 +2084,7 @@ use crate::TlsConfig;
 /// Runs a handshake with a deadline, preserving its original result.
 ///
 /// Zero disables the deadline. The deadline starts on the first poll.
-/// Expiration returns `TimedOut`; dropping the returned future drops the
+/// Expiration returns `TimedOut`. Dropping the returned future drops the
 /// handshake, so no separate background handshake is left running.
 pub(crate) fn with_timeout<F, R>(timeout: Millis, fut: F) -> WithTimeout<F>
 where
@@ -2136,7 +2136,7 @@ where
 /// Runs a client handshake with timeout and configuration-scoped diagnostics.
 ///
 /// Maps TLS and timeout errors into `ConnectError` and attaches the TLS service
-/// identity. Transport establishment must already have completed.
+/// identity. The transport must already be established.
 pub(crate) fn connect<'a, F, R>(cfg: &Cfg<TlsConfig>, host: &'a str, fut: F) -> TlsConnect<'a, F>
 where
     F: Future<Output = io::Result<R>>,
@@ -2187,15 +2187,17 @@ where
 
 /// Drives a handshake performed by the filter.
 ///
-/// The filter processes handshake records as they are read and written,
-/// `state` returns `true` while negotiation is in progress and `false` on success.
-/// The callback must release backend state borrows before returning.
+/// The filter processes handshake records as they are read and written. The
+/// `state` callback returns `true` while negotiation is in progress and `false`
+/// on success. It must release backend state borrows before returning.
 ///
-/// Flushes pending output before checking state, and attempts a full alert flush
-/// before returning a reported handshake error. A read carrying EOF gets one
-/// final state check because it may also contain the last handshake flight.
-/// This helper imposes neither a timeout nor a handshake-capacity limit; see
-/// [`accept_slot`].
+/// Pending output is flushed before each state check. Before returning a
+/// handshake error reported by `state`, the helper tries to flush the whole
+/// alert. A read carrying EOF gets one final state check, because it may also
+/// contain the last handshake flight.
+///
+/// This helper applies neither a timeout nor a handshake-capacity limit. See
+/// [`accept_slot`] for the limit.
 pub(crate) async fn handshake<F>(
     io: &Io<F>,
     state: impl Fn() -> io::Result<bool>,
@@ -2228,10 +2230,10 @@ pub(crate) async fn handshake<F>(
             return Err(io::Error::new(io::ErrorKind::UnexpectedEof, "disconnected"));
         }
         // The read that reports eof may also carry the peer's last handshake
-        // flight, so the handshake state is checked once more before the eof
-        // is treated as a failure. If `process_read_buf` completed the handshake
-        // and then reported an unauthenticated transport EOF, the handshake
-        // itself succeeded and the error surfaces to subsequent reads.
+        // flight, so check the handshake state once more before treating the
+        // eof as a failure. If `process_read_buf` completed the handshake and
+        // then reported an unauthenticated transport EOF, the handshake itself
+        // succeeded, and the error surfaces on later reads.
         match io.read_notify().await {
             Ok(Some(())) => {}
             Ok(None) => eof = true,
@@ -2251,17 +2253,17 @@ pub(crate) async fn handshake<F>(
 /// Takes a slot of the per-thread handshake limit, waiting while it is full.
 ///
 /// Used by the server handshake functions, which acceptor services call too.
-/// The slot is taken in the poll that observes free capacity; cancelling the
+/// The slot is taken in the poll that observes free capacity. Cancelling the
 /// wait takes nothing.
 pub(crate) async fn accept_slot() -> CounterGuard {
     match crate::MAX_SSL_ACCEPT_COUNTER.with(|c| c.try_get().ok_or_else(|| c.clone())) {
         Ok(guard) => guard,
-        // the clone registers its own waker, concurrent waiters don't overwrite each other
+        // the clone registers its own waker, so concurrent waiters don't overwrite each other
         Err(conns) => conns.acquire().await,
     }
 }
 
-/// Maps exactly `h2` to HTTP/2; absent or other ALPN values fall back to HTTP/1.
+/// Maps exactly `h2` to HTTP/2. Other ALPN values, or no value, fall back to HTTP/1.
 pub(crate) fn http_protocol(alpn: Option<&[u8]>) -> HttpProtocol {
     if alpn == Some(crate::ALPN_H2.as_bytes()) {
         HttpProtocol::Http2
@@ -2272,8 +2274,8 @@ pub(crate) fn http_protocol(alpn: Option<&[u8]>) -> HttpProtocol {
 
 /// Encodes ALPN protocols in wire format (length-prefixed).
 ///
-/// Each protocol must be 1 to 255 bytes long and the list at most 65535 bytes;
-/// otherwise fails with `InvalidInput`.
+/// Each protocol must be 1 to 255 bytes long, and the encoded list at most
+/// 65535 bytes. Otherwise this fails with `InvalidInput`.
 pub(crate) fn alpn_wire(protocols: &[Vec<u8>]) -> io::Result<Vec<u8>> {
     let mut wire = Vec::new();
     for proto in protocols {
@@ -2301,7 +2303,8 @@ pub(crate) fn alpn_wire(protocols: &[Vec<u8>]) -> io::Result<Vec<u8>> {
 /// Strips the port and IPv6 brackets from a connect host.
 ///
 /// Accepts `host`, `host:port`, `[v6]`, `[v6]:port` and a bare `v6` address.
-/// This is syntactic normalization, not hostname, port, or certificate validation.
+/// This only normalizes the syntax. It does not validate the host name, port,
+/// or certificate.
 pub(crate) fn server_name(host: &str) -> &str {
     if let Some(rest) = host.strip_prefix('[') {
         rest.split_once(']').map_or(host, |(ip, _)| ip)
@@ -2356,8 +2359,8 @@ pub(crate) mod testing {
         }
     }
 
-    /// Registers an io for handshake callbacks, which must be `Send + Sync`
-    /// and therefore refer to it by the returned index.
+    /// Registers an io for handshake callbacks and returns its index. The
+    /// callbacks must be `Send + Sync`, so they refer to the io by this index.
     pub(crate) fn callback_io(io: IoRef) -> usize {
         CALLBACK_IO.with_borrow_mut(|ios| {
             ios.push(io);
@@ -2365,8 +2368,7 @@ pub(crate) mod testing {
         })
     }
 
-    /// Queries a registered io from a handshake callback and records whether
-    /// the always-available `HttpProtocol` i
+    /// Queries a registered io fr
 ```
 
 
@@ -2396,789 +2398,119 @@ pub(crate) mod testing {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6995a38d` (2026-12-12)
-**Commit Message**: iocp: Shut down the reactor when a task or a handler panics
+### Incident Patch 1: `1f864dfb` (2026-12-14)
+**Commit Message**: Fix ntex-rt loom tests with generator 0.8.14
 
-The runtime catches the panic of a task or a completion handler, and the
-IOCP reactor was then dropped without its shutdown, with operations still
-in flight, so the kernel could complete them into freed memory. A handler
-panic also dropped the handlers taken for the dispatch, and a panicking
-handler factory left the reactor without handlers, so the next
-registration panicked.
+generator 0.8.14 force-unwinds suspended generators on drop even while
+panicking. When the expected panic in task_loom_shared_cell_access ended
+the loom model, the writer's suspended guard was unwound outside the
+model and aborted the process. Catch the conflict panic inside the model
+instead, and keep the writer inside the write until the conflicting
+access has been attempted so every schedule exercises the conflict.
 
-The handlers are now taken through a guard that puts them back when
-unwinding, and `Driver::run()` catches a panic of its loop, runs the
-shutdown and resumes the panic. A panic during the shutdown aborts, since
-unwinding out of it would drop handlers with operations in flight. As with
-io-uring, completions dequeued in the same batch after a panicking handler
-are not dispatched: the shutdown waits for them up to its timeout, then
-leaks their memory.
+task_loom_panicking_future_drop had under ~100 bytes of headroom on
+loom's 32 KiB default stack and overflows with 0.8.14. Run it on a loom
+thread with a larger stack.
 
-Document why the stream ops stay live across a dispatch that drops the
-stream's handle: the io task is dropped without its shutdown only when its
-poll panics or the runtime is dropped, and in both cases the reactor
-dispatches nothing more to the io layer. The SAFETY comments of the read
-and write complet
-
-**File**: `ntex-net/CHANGES.md` (modified, +5/-0)
+**File**: `ntex-rt/tests/rt/task_loom_shared.rs` (modified, +28/-8)
 ```diff
-@@ -20,6 +20,11 @@
-   then. A connect never completed, and a stream could start a send that the
-   kernel still owned when its memory was freed
+@@ -3,12 +3,14 @@ use super::*;
+ /// STATEMENT: Loom tracks overlapping mutable accesses throughout a shared-cell callback.
+ ///
+ /// HOW:
+-/// - Hold one mutable access open while another thread attempts to write the same cell.
+-/// - Check that the model rejects the conflicting accesses with its write-tracking panic.
++/// - Hold one mutable access open in a second thread until the main thread has attempted
++///   to write the same cell, in every schedule Loom explores.
++/// - Catch the conflicting access's panic and check its write-tracking message.
++/// - Join the writer and confirm the cell holds only the writer's value.
+ #[test]
+-#[should_panic(expected = "currently writing to cell")]
+ fn task_loom_shared_cell_access() {
+-    use loom::sync::atomic::Ordering;
++    use loom::sync::atomic::{AtomicBool, Ordering};
++    use std::panic::{AssertUnwindSafe, catch_unwind};
  
-+* iocp: Run the reactor shutdown when a task or a completion handler panics.
-+  The runtime catches the panic, and the reactor was dropped with operations
-+  in flight, so the kernel could complete them into freed memory. A panicking
-+  handler factory also left the reactor without handlers
-+
- * iocp: Keep the stream and connect handlers per reactor instead of per
-   thread. With several IOCP reactors on one thread, for example outside a
-   `System`, a reactor used the handlers of another: its connects never
-```
-
-**File**: `ntex-net/src/iocp/ops.rs` (modified, +13/-5)
-```diff
-@@ -409,9 +409,17 @@ impl ReadOperation {
-         if let Some((ctx, err)) = failed {
-             ctx.with_read_buf(|_| Poll::Ready(Err(err)));
-         } else {
--            // SAFETY: the op stays live, its item is freed only once
--            // `StreamCtl` is dropped, and `optr` is its kernel header. No
--            // borrow of the op is held.
-+            // `read()` does not take the completion as readiness, a blocking
-+            // socket is re-checked with another zero-byte recv first. This
-+            // costs one call per input on the blocking fallback only, and a
-+            // recv cancelled from outside reports no input, so reading after
-+            // it would block the reactor.
-+            //
-+            // SAFETY: `optr` is the op's kernel header, and no borrow of the
-+            // op is held. The op stays live even if the read drops the
-+            // stream's `Handle`: the item is freed only once `StreamCtl` is
-+            // dropped too, which does not happen while a stream that is not
-+            // closing is dispatched, see `StreamOpsStorage::drop_stream()`.
-             unsafe { Self::read(this, optr.cast()) };
-         }
-         None
-@@ -593,8 +601,8 @@ impl WriteOperation {
-         };
+     struct Shared(SharedCell<usize>);
  
-         let status = ctx.update_write_status(st);
--        // SAFETY: the op stays live, its item is freed only once `StreamCtl`
--        // is dropped, and the io task that owns it does not run from here.
-+        // SAFETY: the op stays live even if the write drops the stream's
-+        // `Handle`, as for a read completion, see `ReadOperation::completed()`.
-         // No borrow of the op is held.
-         if unsafe { (*this).resume(status) } {
-             // SAFETY: as above, `optr` is the op's kernel header
-```
-
-**File**: `ntex-net/src/iocp/reactor.rs` (modified, +204/-53)
-```diff
-@@ -1,4 +1,6 @@
-+use std::ops::{Deref, DerefMut};
- use std::os::windows::io::{AsRawHandle, AsRawSocket, FromRawHandle, OwnedHandle, RawHandle};
-+use std::panic::{self, AssertUnwindSafe};
- use std::sync::{Arc, OnceLock, atomic::AtomicU8, atomic::Ordering};
- use std::time::{Duration, Instant};
- use std::{cell::Cell, cell::OnceCell, fmt, io, mem, net, ptr};
-@@ -61,6 +63,48 @@ pub(crate) trait Handler {
-     fn cleanup(&mut self) {}
- }
+@@ -17,19 +19,37 @@ fn task_loom_shared_cell_access() {
  
-+#[allow(clippy::box_collection)]
-+type Handlers = Box<Vec<Box<dyn Handler>>>;
-+
-+/// Handlers taken out of the reactor, put back when dropped.
-+///
-+/// Handlers own the memory of their in-flight operations. Put back while
-+/// unwinding, they are released by the reactor shutdown once the kernel is
-+/// done with it, instead of being dropped with the panic.
-+struct TakenHandlers<'a> {
-+    slot: &'a Cell<Option<Handlers>>,
-+    handlers: Option<Handlers>,
-+}
-+
-+impl<'a> TakenHandlers<'a> {
-+    /// Returns `None` if the handlers are taken already, by a registration
-+    /// or a dispatch that is in progress.
-+    fn new(slot: &'a Cell<Option<Handlers>>) -> Option<Self> {
-+        let handlers = Some(slot.take()?);
-+        Some(Self { slot, handlers })
-+    }
-+}
-+
-+impl Deref for TakenHandlers<'_> {
-+    type Target = Vec<Box<dyn Handler>>;
-+
-+    fn deref(&self) -> &Self::Target {
-+        self.handlers.as_ref().unwrap()
-+    }
-+}
-+
-+impl DerefMut for TakenHandlers<'_> {
-+    fn deref_mut(&mut self) -> &mut Self::Target {
-+        self.handlers.as_mut().unwrap()
-+    }
-+}
-+
-+impl Drop for TakenHandlers<'_> {
-+    fn drop(&mut self) {
-+        self.slot.set(self.handlers.take());
-+    }
-+}
-+
- /// IOCP reactor api.
- pub(crate) struct ReactorApi {
-     hnd: u32,
-@@ -104,8 +148,7 @@ pub struct Reactor {
-     hid: Cell<u32>,
-     #[allow(clippy::struct_field_names)]
-     reactor: Arc<ReactorInner>,
--    #[allow(clippy::box_collection, clippy::type_complexity)]
--    handlers: Cell<Option<Box<Vec<Box<dyn Handler>>>>>,
-+    handlers: Cell<Option<Handlers>>,
-     /// The reactor has shut down, see [`Reactor::check_running()`]
-     stopped: Cell<bool>,
-     /// Registered on first use, see [`StreamOps::get()`]. The ops belong to
-@@ -144,16 +187,14 @@ impl Reactor {
-     where
-         F: FnOnce(ReactorApi) -> Box<dyn Handler>,
-     {
--        let mut handlers = self
--            .handlers
--            .take()
-+        let mut handlers = TakenHandlers::new(&self.handlers)
-             .expect("Cannot register an IOCP handler during registration or dispatch");
-         let hnd = self.hid.get() + 1;
-         handlers.push(f(ReactorApi {
-             hnd,
-             reactor: self.reactor.clone(),
-         }));
--        self.handlers.set(Some(handlers));
-+        drop(handlers);
-         self.hid.set(hnd);
-     }
- }
-@@ -258,48 +299,55 @@ impl ntex_rt::Driver for Reactor {
-         // the reactor sends scheduled writes after running tasks
-         let writes = ntex_io::DriverWrites::enable();
- 
--        let result = loop {
--            let timeout = match crate::helpers::poll(rt, &writes) {
--                PollResult::Pending(Some(timeout)) => {
--                    // round up, a shorter wait would poll before the timers are due
--                    let ms = timeout.as_nanos().div_ceil(1_000_000);
--                    u32::try_from(ms).unwrap_or(INFINITE - 1).min(INFINITE - 1)
--                }
--                PollResult::Pending(None) => INFINITE,
--                PollResult::PollAgain => 0,
--                PollResult::Ready => break Ok(()),
--            };
--
--            let result = syscall!(
--                BOOL,
--                GetQueuedCompletionStatusEx(
--                    self.reactor.port.as_raw_handle().cast(),
--                    events.as_mut_ptr().cast(),
--                    512,
--                    &raw mut recv_count,
--                    timeout,
--                    0
--                )
--            );
--            // tasks woken until the runtime is polled do not need to notify
--            rt.awake();
--
--            if let Err(err) = result {
--                if err.raw_os_error() != Some(WAIT_TIMEOUT.cast_signed()) {
--                    break Err(err);
-+        // A panic of a task or a handler must not skip the shutdown, which
-+        // releases handlers only after the kernel is done with their memory.
-+        let result = panic::catch_unwind(AssertUnwindSafe(|| {
-+            loop {
-+                let timeout = match crate::helpers::poll(rt, &writes) {
-+                    PollResult::Pending(Some(timeout)) => {
-+                        // round up, a shorter wait would poll before the timers are due
-+                        let ms = timeout.as_nanos().div_ceil(1_000_000);
-+                        u32::try_from(ms).unwrap_or(INFINITE - 1).min(INFINITE - 1)
-+                    }
-+                    PollResult::Pending(None) => INFINITE,
-+                    PollResult::PollAgain => 0,
-+                    PollResult::Ready => break Ok(()),
-+        
-```
-
-**File**: `ntex-net/src/iocp/stream.rs` (modified, +16/-1)
-```diff
-@@ -469,7 +469,8 @@ impl Handler for StreamOpsHandler {
-                 .map(|item| (item.ops.read_ptr(), item.ops.read_overlapped()))
+     loom::model(|| {
+         let cell = Arc::new(Shared(SharedCell::new(0)));
+-        let entered = Arc::new(loom::sync::atomic::AtomicBool::new(false));
+-        let (other, entered2) = (cell.clone(), entered.clone());
++        let entered = Arc::new(AtomicBool::new(false));
++        let attempted = Arc::new(AtomicBool::new(false));
++        let (other, entered2, attempted2) = (cell.clone(), entered.clone(), attempted.clone());
+         let writer = loom::thread::spawn(move || {
+             other.0.with_mut(|p| {
+                 entered2.store(true, Ordering::Release);
+-                loom::thread::yield_now();
++                while !attempted2.load(Ordering::Acquire) {
++                    loom::thread::yield_now();
++                }
+                 unsafe { *p = 1 };
+             });
          });
-         if let Some((op, overlapped)) = op {
--            // SAFETY: see `StreamCtl::read()`
-+            // SAFETY: as in `StreamCtl::read()`. The item is not closing, so
-+            // its `StreamCtl` is alive, see `StreamOpsStorage::drop_stream()`.
-             unsafe { ops::ReadOperation::notified(op, overlapped) };
+         while !entered.load(Ordering::Acquire) {
+             loom::thread::yield_now();
          }
-     }
-@@ -777,6 +778,20 @@ impl StreamItem {
+-        cell.0.with_mut(|p| unsafe { *p = 2 });
++
++        // The panic is caught here: letting it end the model would unwind the
++        // writer's suspended access outside the model, which aborts.
++        let err = catch_unwind(AssertUnwindSafe(|| {
++            cell.0.with_mut(|p| unsafe { *p = 2 });
++        }))
++        .expect_err("conflicting write must be rejected");
++        let msg = err
++            .downcast_ref::<&str>()
++            .copied()
++            .or_else(|| err.downcast_ref::<String>().map(String::as_str));
++        assert_eq!(msg, Some("currently writing to cell"));
++
++        attempted.store(true, Ordering::Release);
+         writer.join().unwrap();
++        // SAFETY: the writer is joined, so no other access to the cell remains.
++        assert_eq!(cell.0.with_mut(|p| unsafe { *p }), 1);
+     });
  }
- 
- impl StreamOpsStorage {
-+    /// Marks the io task's handle dropped. The item is freed once the
-+    /// `Handle` is dropped too and no operation is in flight.
-+    ///
-+    /// The ops are not paused here. A dispatch that reaches the io layer can
-+    /// drop the `Handle`, so it relies on `StreamCtl` staying alive. Tasks
-+    /// are not polled from a dispatch, and the io task is dropped only:
-+    /// - after its `shutdown()` started the close, completions are then
-+    ///   handled without the io layer and notifications skip the item,
-+    /// - when its poll panics. ntex-rt does not catch task panics, the
-+    ///   panic ends the reactor's run loop, and the reactor shuts down
-+    ///   without dispatching to the io layer again, see `Driver::run()`,
-+    /// - when the runtime is dropped, after the reactor has shut down.
-+    ///
-+    /// A runtime that catches the panics of its tasks would break this.
-     fn drop_stream(&mut self, id: usize) {
-         // Dropping while `StreamOps` handling event. The item is gone if
-         // `cleanup()` already released it.
 ```
 
----
-
-### Incident Patch 2: `ef791950` (2026-12-12)
-**Commit Message**: Fix aliasing of the IOCP read op when a read ends the connection
-
-ReadOperation::read() took &mut self and kept it while IoContext calls
-ran filters, woke tasks and terminated the connection. A read that
-fails, after a peer reset for example, terminates the connection, which
-drops the stream's handle during the read. Its drop reads the op: the
-trace log in drop_weak_stream() takes its tag, and release_if_done()
-checks is_pending() in every build. Both alias the live &mut, which is
-undefined behavior.
-
-read() and notified() now take a raw pointer, like
-WriteOperation::write(), and borrow the op only to update its flags,
-never across an IoContext call. The socket, the fixed blocking and
-notify flags and a clone of the context are taken up front, so the recv
-closure does not touch the op. completed() ends its borrow before it
-reports an error through a cloned context or resumes the read.
-
-A test-only recv override fails the next recv without a syscall, which
-Miri cannot make. miri_read_reset_handle_drop_does_not_alias reads the
-op from the handle's drop during a reset read. Miri reports the
-protected &mut self of the old read() and passes with this change,
-under both stacked and tree 
-
-**File**: `ntex-net/CHANGES.md` (modified, +4/-0)
+**File**: `ntex-rt/tests/rt/tests.rs` (modified, +11/-2)
 ```diff
-@@ -6,6 +6,10 @@
-   as errors instead of zero-byte transfers or successful connects, and a send
-   to a shut down socket as `BrokenPipe`
- 
-+* iocp: Fix undefined behavior when a read terminates the connection, for
-+  example after a peer reset: the read held a mutable borrow of its operation
-+  while the stream's handle, dropped by the termination, read it
-+
- ## [4.14.1] - 2026-12-04
- 
- * The io-uring, polling and IOCP reactors send the writes that connections
-```
-
-**File**: `ntex-net/src/iocp/ops.rs` (modified, +186/-60)
-```diff
-@@ -5,11 +5,16 @@ use windows_sys::Win32::{
-     Foundation::{ERROR_IO_PENDING, ERROR_NOT_FOUND, ERROR_OPERATION_ABORTED, GetLastError},
-     Networking::WinSock::{
-         SOCKET_ERROR, WSABUF, WSAECONNABORTED, WSAECONNRESET, WSAENETRESET, WSAETIMEDOUT,
--        WSAEWOULDBLOCK, WSARecv, WSASend, recv,
-+        WSAEWOULDBLOCK, WSARecv, WSASend,
-     },
-     System::IO::{CancelIoEx, OVERLAPPED},
- };
- 
-+#[cfg(test)]
-+use tests::recv;
-+#[cfg(not(test))]
-+use windows_sys::Win32::Networking::WinSock::recv;
-+
- use ntex_bytes::{BufMut, BytePages};
- use ntex_io::{IoContext, IoTaskStatus};
- use ntex_rt::syscall;
-@@ -141,16 +146,19 @@ impl ReadOperation {
-     }
- 
-     /// Input is available, reads it unless reading is paused or closing.
--    pub(crate) fn notified(&mut self, overlapped: *mut OVERLAPPED) {
-+    ///
-+    /// # Safety
-+    ///
-+    /// Same as for [`read`](Self::read).
-+    pub(crate) unsafe fn notified(this: *mut Self, overlapped: *mut OVERLAPPED) {
-+        // SAFETY: the caller guarantees `this` is live and not borrowed, the
-+        // borrow ends before the read
-+        let rd = unsafe { &*this };
-         #[cfg(feature = "trace")]
--        log::trace!(
--            "{}: RcvNotify({}) {:?}",
--            self.ctx.tag(),
--            self.io,
--            self.flags
--        );
--        if !self.flags.intersects(Flags::PAUSED | Flags::CLOSING) {
--            self.read(overlapped);
-+        log::trace!("{}: RcvNotify({}) {:?}", rd.ctx.tag(), rd.io, rd.flags);
-+        if !rd.flags.intersects(Flags::PAUSED | Flags::CLOSING) {
-+            // SAFETY: guaranteed by the caller
-+            unsafe { Self::read(this, overlapped) };
-         }
-     }
- 
-@@ -237,28 +245,48 @@ impl ReadOperation {
-     ///
-     /// `overlapped` is the read op's kernel header, null for a socket read
-     /// through notifications, which never waits with a recv.
--    pub(crate) fn read(&mut self, overlapped: *mut OVERLAPPED) {
--        self.flags.remove(Flags::PAUSED);
--        if self.flags.contains(Flags::WAITING) {
--            return;
--        }
-+    ///
-+    /// `IoContext` calls run filters and wake tasks, and can terminate the
-+    /// connection, which drops its handle. These can access the op, so it is
-+    /// never borrowed across them, as for [`WriteOperation::write_with`].
-+    ///
-+    /// # Safety
-+    ///
-+    /// `this` must point to a live read op that is not borrowed for the
-+    /// duration of the call, and `overlapped` must be its kernel header, or
-+    /// null if it has none.
-+    pub(crate) unsafe fn read(this: *mut Self, overlapped: *mut OVERLAPPED) {
-+        let (io, ctx, blocking, notify) = {
-+            // SAFETY: the caller guarantees `this` is live and not borrowed,
-+            // the borrow ends before anything else runs
-+            let rd = unsafe { &mut *this };
-+            rd.flags.remove(Flags::PAUSED);
-+            if rd.flags.contains(Flags::WAITING) {
-+                return;
-+            }
- 
--        #[cfg(feature = "trace")]
--        log::trace!("{}: Rcv({})", self.ctx.tag(), self.io);
-+            #[cfg(feature = "trace")]
-+            log::trace!("{}: Rcv({})", rd.ctx.tag(), rd.io);
-+
-+            // both are fixed once the stream is registered
-+            let blocking = rd.flags.contains(Flags::BLOCKING);
-+            let notify = rd.flags.contains(Flags::NOTIFY);
-+            (rd.io, rd.ctx.clone(), blocking, notify)
-+        };
- 
-         // A blocking socket is only read once it has been reported readable
--        let mut readable = !self.flags.contains(Flags::BLOCKING);
-+        let mut readable = !blocking;
-         loop {
-             if readable {
-                 // a read that fills the buffer is likely to leave more input
-                 // behind, a shorter one most likely drained the socket
-                 let mut drained = false;
-                 let mut ended = Flags::empty();
--                let st = self.ctx.with_read_buf(|buf| {
-+                let st = ctx.with_read_buf(|buf| {
-                     let chunk = buf.chunk_mut();
-                     let len = i32::try_from(chunk.len()).unwrap_or(i32::MAX);
-                     // SAFETY: The live socket writes at most `len` bytes into this borrowed spare chunk.
--                    let res = unsafe { recv(self.io as _, chunk.as_mut_ptr(), len, 0) };
-+                    let res = unsafe { recv(io as _, chunk.as_mut_ptr(), len, 0) };
-                     if res == SOCKET_ERROR {
-                         let err = io::Error::last_os_error();
-                         if err.raw_os_error() == Some(WSAEWOULDBLOCK) {
-@@ -275,27 +303,29 @@ impl ReadOperation {
-                         let size = usize::try_from(res).unwrap_or_default();
-                         // a queued FIN raises no edge after a short read, so a
-                         // notified socket is read until it would block
--                        drained = res < len && !self.flags.contains(Flags::NOTIFY);
-+                        drained = res < le
-```
-
-**File**: `ntex-net/src/iocp/stream.rs` (modified, +9/-6)
-```diff
-@@ -243,8 +243,9 @@ struct StreamItem {
-     addr: Option<net::SocketAddr>,
-     // Boxed so that a reference to the item does not cover them: a recv that
-     // completes immediately runs the read filters inside `ReadOperation::read()`,
--    // and a write they issue borrows the item while that `&mut` is live. This
--    // also keeps their addresses stable while the slab grows and moves items.
-+    // and a write they issue borrows the item while the read is in progress.
-+    // This also keeps their addresses stable while the slab grows and moves
-+    // items.
-     ops: OpPairBox<ops::ReadOperation, ops::WriteOperation>,
-     close: Option<pool::Sender<io::Result<()>>>,
- }
-@@ -459,7 +460,7 @@ impl Handler for StreamOpsHandler {
-         });
-         if let Some((op, overlapped)) = op {
-             // SAFETY: see `StreamCtl::read()`
--            unsafe { (*op).notified(overlapped) };
-+            unsafe { ops::ReadOperation::notified(op, overlapped) };
-         }
-     }
- 
-@@ -676,9 +677,11 @@ impl StreamCtl {
-             // stable. It is only freed once this handle is dropped or the
-             // reactor stops. A close only starts from `shutdown()`, never from
-             // within the read.
--            // A write issued from within the read borrows the item, which does
--            // not overlap the boxed payload. Neither borrow covers the header.
--            unsafe { (*op).read(overlapped) };
-+            // No borrow of the op is taken here, and the read holds none while
-+            // it runs filters, wakes tasks or terminates the connection, so the
-+            // stream's handle and a write issued from within the read can
-+            // access the item.
-+            unsafe { ops::ReadOperation::read(op, overlapped) };
-         }
-     }
- 
-```
-
----
-
-### Incident Patch 3: `92e1c1d4` (2026-12-13)
-**Commit Message**: Drop futures spawned without a runtime instead of panicking
-
-spawn(), spawn_detached(), rt::spawn(), rt::spawn_detached() and
-spawn_sendable() no longer panic when no runtime is active on the
-current thread. The future is dropped without running, a warning with
-the caller's location is logged, and the returned handle is finished
-and resolves to JoinError.
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -64,7 +64,7 @@ ntex-io = "4.10.1"
- ntex-macros = "4.8.0"
- ntex-net = "4.14.2"
- ntex-router = "2.3.0"
--ntex-rt = "4.11.0"
-+ntex-rt = "4.12.0"
- ntex-server = "4.8.1"
- ntex-service = "5.10.2"
- ntex-tls = "4.12.0"
-```
-
-**File**: `docs/4-runtime.md` (modified, +5/-2)
-```diff
-@@ -79,8 +79,11 @@ async fn main() {
- ```
- 
- Neither the future nor its result needs to be `Send`. The future must be
--`'static`, so use `async move` when it captures owned values. Calling `spawn()`
--outside a running ntex runtime panics.
-+`'static`, so use `async move` when it captures owned values. Outside a running
-+runtime, `spawn()` does not panic: it drops the future without running it and
-+logs a warning, and awaiting the returned handle gives a `JoinError`. With the
-+Tokio backend, calling it inside a Tokio runtime but outside a `LocalSet` still
-+panics; ntex systems always run one.
- 
- Await the returned [`JoinHandle`] when you need the task's output. If you no
- longer need the work, call `cancel()`. Use `is_finished()` to check whether it
-```
-
-**File**: `ntex-rt/CHANGES.md` (modified, +8/-0)
-```diff
-@@ -1,5 +1,13 @@
- # Changes
- 
-+## [4.12.0] - 2026-12-14
-+
-+* `spawn()`, `spawn_detached()`, `rt::spawn()`, `rt::spawn_detached()` and
-+  `spawn_sendable()` no longer panic without a runtime on the current thread.
-+  They drop the future without running it and log a warning, and the returned
-+  handle resolves to `JoinError`. With the `tokio` feature this applies outside
-+  any Tokio runtime; inside one, spawning outside a `LocalSet` still panics
-+
- ## [4.11.0] - 2026-12-03
- 
- * Add a precise timer wheel with 1 ms precision at any delay,
-```
-
-**File**: `ntex-rt/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "ntex-rt"
--version = "4.11.0"
-+version = "4.12.0"
- authors = ["ntex contributors <team@ntex.rs>"]
- description = "ntex runtime"
- keywords = ["network", "framework", "async", "futures"]
-```
-
-**File**: `ntex-rt/src/handle.rs` (modified, +24/-8)
-```diff
-@@ -13,15 +13,22 @@ pub(crate) type SpawnLocation = &'static Location<'static>;
- /// the handle detaches the task unless [`cancel_on_drop`](Self::cancel_on_drop)
- /// is enabled.
- /// Awaiting it yields the task's output, or an error if no output is available,
--/// for example after cancellation, a task panic, or runtime shutdown.
-+/// for example after cancellation, a task panic, runtime shutdown, or spawning
-+/// without a runtime.
- #[derive(Debug)]
- pub struct JoinHandle<T> {
--    task: Task<T>,
-+    // `None` if the future was dropped because no runtime was active
-+    task: Option<Task<T>>,
- }
- 
- impl<T> JoinHandle<T> {
-     pub(crate) fn new(task: Task<T>) -> Self {
--        JoinHandle { task }
-+        JoinHandle { task: Some(task) }
-+    }
-+
-+    /// Returns a finished handle without a task, it resolves to [`JoinError`].
-+    pub(crate) fn empty() -> Self {
-+        JoinHandle { task: None }
-     }
- 
-     /// Requests cancellation when this handle is dropped instead of detaching the task.
-@@ -31,7 +38,9 @@ impl<T> JoinHandle<T> {
-     /// method still overrides this setting.
-     #[must_use]
-     pub fn cancel_on_drop(self) -> Self {
--        self.task.set_cancel_on_drop(true);
-+        if let Some(task) = &self.task {
-+            task.set_cancel_on_drop(true);
-+        }
-         self
-     }
- 
-@@ -40,7 +49,9 @@ impl<T> JoinHandle<T> {
-     /// The future is dropped when the runtime next processes the task, or
-     /// during runtime shutdown. A running poll is not interrupted.
-     pub fn cancel(self) {
--        self.task.cancel();
-+        if let Some(task) = self.task {
-+            task.cancel();
-+        }
-     }
- 
-     /// Detaches the task so it continues running independently.
-@@ -51,20 +62,25 @@ impl<T> JoinHandle<T> {
-         note = "Drop the handle instead if cancel_on_drop() is not enabled"
-     )]
-     pub fn detach(self) {
--        self.task.set_cancel_on_drop(false);
-+        if let Some(task) = &self.task {
-+            task.set_cancel_on_drop(false);
-+        }
-     }
- 
-     /// Returns `true` if the task completed or was closed without an output.
-     pub fn is_finished(&self) -> bool {
--        self.task.is_finished()
-+        self.task.as_ref().is_none_or(Task::is_finished)
-     }
- }
- 
- impl<T> Future for JoinHandle<T> {
-     type Output = Result<T, JoinError>;
- 
-     fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
--        self.task.poll_join(cx).map(|out| out.ok_or(JoinError))
-+        match &mut self.task {
-+            Some(task) => task.poll_join(cx).map(|out| out.ok_or(JoinError)),
-+            None => Poll::Ready(Err(JoinError)),
-+        }
-     }
- }
- 
-```
-
-**File**: `ntex-rt/src/lib.rs` (modified, +3/-1)
-```diff
-@@ -5,7 +5,9 @@
- //! thread, allowing tasks to use types that are not `Send`.
- //!
- //! Use [`System::build()`] to configure a system, [`spawn()`] to start a local
--//! task, and [`spawn_blocking()`] for blocking work.
-+//! task, and [`spawn_blocking()`] for blocking work. Without a runtime on the
-+//! current thread, [`spawn()`] drops the future without running it, and its
-+//! handle resolves to [`JoinError`].
- //!
- //! Local [`JoinHandle`]s are neither `Send` nor `Sync`, even for `Send` outputs.
- //! They detach on drop by default. Use [`JoinHandle::cancel_on_drop()`] to
-```
-
-**File**: `ntex-rt/src/rt/mod.rs` (modified, +20/-10)
-```diff
-@@ -3,8 +3,9 @@
- //! This module always uses the native scheduler, regardless of which runtime
- //! backend is selected at the crate root. Its spawning functions and handles
- //! are re-exported at the crate root when neither `tokio` nor `compio` is enabled.
--//! The free spawning functions require an active [`Runtime`], not an active
--//! [`System`](crate::System).
-+//! The free spawning functions use the active [`Runtime`], not the active
-+//! [`System`](crate::System). Without one, they drop the future without
-+//! running it.
- //!
- //! A [`Driver`] supplies the event loop and interprets the [`PollResult`]
- //! returned by [`Runtime::poll`]. [`Runtime::block_on`] installs the native
-@@ -87,18 +88,23 @@ pub fn now() -> Instant {
- /// the join handle is held, the task stays pending instead. The Tokio and
- /// Compio adapters keep such tasks until the runtime shuts down.
+@@ -2345,11 +2345,20 @@ fn task_loom_reentrant_lifecycle() {
+ /// STATEMENT: Panicking future destructors preserve cleanup and join failure under Loom instrumentation.
  ///
--/// # Panics
--///
--/// Panics if no native runtime is active on the current thread.
-+/// Without a native runtime on the current thread, or while the runtime shuts
-+/// down, the future is dropped without running, a warning is logged, and the
-+/// returned handle is finished and resolves to [`JoinError`].
- #[track_caller]
- pub fn spawn<F>(fut: F) -> JoinHandle<F::Output>
- where
-     F: Future + 'static,
- {
-     let location = Location::caller();
-+    if !CURRENT_RUNTIME.is_set() {
-+        crate::task::no_runtime(location);
-+        drop(fut);
-+        return JoinHandle::empty();
-+    }
-     let fut = crate::task::wrap(fut);
-     // SAFETY: The current runtime is owner-local, and the wrapped future is `'static`.
--    Runtime::with_current(|rt| unsafe { rt.spawn_at(fut, location) })
-+    CURRENT_RUNTIME.with(|rt| unsafe { rt.spawn_at(fut, location) })
+ /// HOW:
+-/// - Run `panic_in_future_drop` inside `loom::model`.
++/// - Run `panic_in_future_drop` inside `loom::model`, on a Loom thread with a large stack.
+ /// - Reuse its ready and cancelled paths, drop-count checks, and failed-join assertions.
+ #[test]
+ fn task_loom_panicking_future_drop() {
+-    loom::model(panic_in_future_drop);
++    // Unwinding the drop panics needs about 32 KiB, Loom's default thread stack.
++    // Loom 0.7.3 counts the size in words, later versions in bytes; this fits both.
++    loom::model(|| {
++        loom::thread::Builder::new()
++            .stack_size(256 * 1024)
++            .spawn(panic_in_future_drop)
++            .unwrap()
++            .join()
++            .unwrap();
++    });
  }
  
- /// Spawns a future on the current thread without a join handle.
-@@ -108,18 +114,22 @@ where
- /// does not create a join handle. Without a handle, the task is cancelled as
- /// soon as it is pending and no clone of its waker is stored, see [`spawn()`].
- ///
--/// # Panics
--///
--/// Panics if no native runtime is active on the current thread.
-+/// Without a native runtime on the current thread, or while the runtime shuts
-+/// down, the future is dropped without running and a warning is logged.
- #[track_caller]
- pub fn spawn_detached<F>(fut: F)
- where
-     F: Future + 'static,
- {
-     let location = Location::caller();
-+    if !CURRENT_RUNTIME.is_set() {
-+        crate::task::no_runtime(location);
-+        drop(fut);
-+        return;
-+    }
-     let fut = crate::task::wrap(fut);
-     // SAFETY: The current runtime is owner-local, and the wrapped future is `'static`.
--    Runtime::with_current(|rt| unsafe { rt.spawn_detached_at(fut, location) });
-+    CURRENT_RUNTIME.with(|rt| unsafe { rt.spawn_detached_at(fut, location) });
- }
- 
- /// Log target of the scheduler, also used by its submodules.
-```
-
-**File**: `ntex-rt/src/rt_compio.rs` (modified, +27/-14)
-```diff
-@@ -1,3 +1,4 @@
-+use std::panic::Location;
- use std::sync::{Arc, atomic::AtomicU64, atomic::Ordering};
- use std::task::{Context, Poll, ready};
- use std::time::{Duration, Instant};
-@@ -117,12 +118,10 @@ pub fn set_stopping(stopping: bool) {
- /// without one no task callbacks are applied.
- ///
- /// If the runtime is shutting down, the future is dropped without running and
--/// the returned handle resolves to [`JoinError`].
--///
--/// # Panics
--///
--/// Panics if no Compio runtime is active when a task must be spawned.
-+/// the returned handle resolves to [`JoinError`]. Outside a Compio runtime,
-+/// the future is dropped the same way and a warning is logged.
- #[inline]
-+#[track_caller]
- pub fn spawn<F>(f: F) -> JoinHandle<F::Output>
- where
-     F: Future + 'static,
-@@ -132,20 +131,25 @@ where
-         return JoinHandle::new(None);
-     }
- 
--    JoinHandle::new(Some(compio_runtime::spawn(crate::task::wrap(f))))
-+    match compio_runtime::Runtime::try_with_current(|rt| rt.spawn(crate::task::wrap(f))) {
-+        Ok(task) => JoinHandle::new(Some(task)),
-+        Err(spawn) => {
-+            crate::task::no_runtime(Location::caller());
-+            drop(spawn);
-+            JoinHandle::new(None)
-+        }
-+    }
- }
- 
- #[inline]
-+#[track_caller]
- /// Spawns a future on the current thread without a join handle.
- ///
- /// Like [`spawn()`], this applies registered task callbacks and supports
- /// non-`Send` futures and outputs. The output is discarded on completion, and no
- /// ntex join handle is returned. If the runtime is shutting down, the future
--/// is dropped without running.
--///
--/// # Panics
--///
--/// Panics if no Compio runtime is active when a task must be spawned.
-+/// is dropped without running. Outside a Compio runtime, the future is dropped
-+/// the same way and a warning is logged.
- pub fn spawn_detached<F>(f: F)
- where
-     F: Future + 'static,
-@@ -154,7 +158,14 @@ where
-         drop(f);
-         return;
-     }
--    compio_runtime::spawn(crate::task::wrap(f)).detach();
-+
-+    match compio_runtime::Runtime::try_with_current(|rt| rt.spawn(crate::task::wrap(f))) {
-+        Ok(task) => task.detach(),
-+        Err(spawn) => {
-+            crate::task::no_runtime(Location::caller());
-+            drop(spawn);
-+        }
-+    }
- }
- 
- /// Error returned when a Compio-backed task ends without an output.
-@@ -176,7 +187,8 @@ impl std::error::Error for JoinError {}
- ///
- /// Returned by [`spawn()`]. Dropping the handle detaches the task unless
- /// [`cancel_on_drop`](Self::cancel_on_drop) is enabled.
--/// Awaiting it returns the task output or [`JoinError`] if the task ends without one.
-+/// Awaiting it returns the task output or [`JoinError`] if the task ends without one,
-+/// including when it was spawned outside a Compio runtime.
- #[derive(Debug)]
- pub struct JoinHandle<T> {
-     task: Option<compio_runtime::JoinHandle<T>>,
-@@ -225,7 +237,8 @@ impl<T> JoinHandle<T> {
-         self.cancel_on_drop = false;
-     }
- 
--    /// Returns `true` if the task has finished or was rejected during shutdown.
-+    /// Returns `true` if the task has finished, or was rejected during shutdown
-+    /// or because no Compio runtime was active.
-     pub fn is_finished(&self) -> bool {
-         match &self.task {
-             Some(t) => t.is_finished(),
+ /// STATEMENT: Future-drop panics clean up other fields exactly once and leave handles failed and finished.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1273** (2026-12-13): Drop futures spawned without a runtime instead of panicking (@fafhrd91)
-- **PR #1272** (2026-12-13): x509: expose `OpensslCaCerts` (under the `openssl` feature) to use Op… (@fafhrd91)
-- **PR #1271** (closed): Srv backlog (@fafhrd91)
-- **PR #1270** (2026-12-13): Request large listen backlogs with SOMAXCONN_HINT on Windows (@fafhrd91)
-- **PR #1269** (2026-12-13): Rename the secure TLS APIs to tls (@fafhrd91)
-- **PR #1268** (2026-12-12): Iocp hardening (@fafhrd91)
+- **PR #1281** (2026-12-15): Add a client maximum TLS version and keep Windows PKCS#12 chains (@fafhrd91)
+- **PR #1280** (2026-12-15): Io undecoded input (@fafhrd91)
+- **PR #1278** (2026-12-15): Windows uds server support (@fafhrd91)
+- **PR #1277** (2026-12-14): Serve an RSA and an ECDSA identity from one ntex-tls server (@fafhrd91)
+- **PR #1276** (2026-12-14): Fix ntex-rt loom tests with generator 0.8.14 (@fafhrd91)
+- **PR #1275** (2026-12-14): Tls hardening (@fafhrd91)
 
 ---
 
@@ -3198,32 +2530,57 @@ and resolves to JoinError.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. iocp: Shut down the reactor when a task or a handler panics
+## X. ntex-rt loom tests with generator 0.8.14
 
 **RULE**:
-When implementing operations in `ntex-net/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ntex-rt/tests/rt/task_loom_shared.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6995a38d`: iocp: Shut down the reactor when a task or a handler panics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1f864dfb`: ntex-rt loom tests with generator 0.8.14. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex-net/CHANGES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex-rt/tests/rt/task_loom_shared.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-* iocp: Run the reactor shutdown when a task or a completion handler panics.
-  The runtime catches the panic, and the reactor was dropped with operations
-  in flight, so the kernel could complete them into freed memory. A panicking
-  handler factory also left the reactor without handlers
+/// - Hold one mutable access open in a second thread until the main thread has attempted
+///   to write the same cell, in every schedule Loom explores.
+/// - Catch the conflicting access's panic and check its write-tracking message.
+/// - Join the writer and confirm the cell holds only the writer's value.
+    use loom::sync::atomic::{AtomicBool, Ordering};
+    use std::panic::{AssertUnwindSafe, catch_unwind};
+        let entered = Arc::new(AtomicBool::new(false));
+        let attempted = Arc::new(AtomicBool::new(false));
+        let (other, entered2, attempted2) = (cell.clone(), entered.clone(), attempted.clone());
+                while !attempted2.load(Ordering::Acquire) {
+                    loom::thread::yield_now();
+                }
 
+        // The panic is caught here: letting it end the model would unwind the
+        // writer's suspended access outside the model, which aborts.
+        let err = catch_unwind(AssertUnwindSafe(|| {
+            cell.0.with_mut(|p| unsafe { *p = 2 });
+        }))
+        .expect_err("conflicting write must be rejected");
+        let msg = err
+            .downcast_ref::<&str>()
+            .copied()
+            .or_else(|| err.downcast_ref::<St
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+/// - Hold one mutable access open while another thread attempts to write the same cell.
+/// - Check that the model rejects the conflicting accesses with its write-tracking panic.
+#[should_panic(expected = "currently writing to cell")]
+    use loom::sync::atomic::Ordering;
+        let entered = Arc::new(loom::sync::atomic::AtomicBool::new(false));
+        let (other, entered2) = (cell.clone(), entered.clone());
+                loom::thread::yield_now();
+        cell.0.with_mut(|p| unsafe { *p = 2 });
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6995a38d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1f864dfb` are properly handled with clean fallback behavior.

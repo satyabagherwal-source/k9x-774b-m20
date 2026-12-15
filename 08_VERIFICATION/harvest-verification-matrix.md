@@ -19108,3 +19108,7 @@
 | `CYCLE-20261215-4MI4` | `2026-12-15T11:23:02.764Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14160` | Yes (`6dc78cb8...`) |
 | `CYCLE-20261215-RLGR` | `2026-12-15T11:40:54.507Z` | `lxml/lxml` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/lxml-lxml-learnings.md` | Yes (`a50704fa...`) |
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T11:41:33.458Z` | `lxml-lxml` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-02D5EA94` [Domain D] | Yes (`5313a2dc...`) |
+| `CYCLE-20261215-FYAU` | `2026-12-15T11:59:50.886Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14161` | Yes (`35e1b3fb...`) |
+| `CYCLE-20261215-G0LT` | `2026-12-15T11:59:53.873Z` | `RevenueCat/purchases-ios` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14162` | Yes (`24991bce...`) |
+| `CYCLE-20261215-G258` | `2026-12-15T11:59:55.868Z` | `Kong/kubernetes-ingress-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14163` | Yes (`35da631a...`) |
+| `CYCLE-20261215-G674` | `2026-12-15T12:00:01.120Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14164` | Yes (`c139a2d1...`) |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T11:41:41.220Z",
+  "last_updated": "2026-12-15T12:00:09.025Z",
   "total_verified_learnings": 9323,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35973,
+  "total_items": 35982,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -219950,8 +219950,8 @@
       "slug": "ntex-rs-ntex",
       "platform": "github",
       "source_url": "https://github.com/ntex-rs/ntex",
-      "source_version": "92e1c1d4",
-      "content_hash": "cb095bc9e2770c91b430f884ccfb230e49b5d981ef22fa6f6737a9c4964001a5",
+      "source_version": "d2ce0514",
+      "content_hash": "35e1b3fb7854e668d4bed71fc82e7ab8966d435b84ad6eb0b3a8fd386b959b10",
       "dossier_path": "07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
       "promoted_rules": [
@@ -220004,6 +220004,11 @@
           "number": 13899,
           "title": "Shut down the reactor when a task or a handler panics",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14161,
+          "title": "ntex-rt loom tests with generator 0.8.14",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220011,7 +220016,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T23:58:37.188Z",
+      "verified_at": "2026-12-15T11:59:50.555Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220053,10 +220058,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-architecture-intelligence-ntex-rs-ntex-core-invariants.md",
       "title": "Architecture Intelligence: ntex-rs/ntex Core Invariants",
       "repository": "ntex-rs/ntex",
-      "source_version": "6ec30544",
-      "content_hash": "7712d072281a3c27fdf2a7c2491f57a244782651093ad93d6453e214a4c4ea3e",
+      "source_version": "d2ce0514",
+      "content_hash": "03ea31540e217054a3bce0c9d2f1a02ac10f9fafffb330c3fe42898095afbb38",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T22:42:09.468Z"
+      "persisted_at": "2026-12-15T11:59:51.551Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex",
@@ -220065,10 +220070,10 @@
       "relative_path": "08_VERIFICATION/ntex-rs-ntex-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex.md",
       "title": "Verification Protocol: Empirical Defect Shield for ntex-rs/ntex",
       "repository": "ntex-rs/ntex",
-      "source_version": "92e1c1d4",
-      "content_hash": "a243292358fdd1b864f4b0e83d2728c920073750caf87d129a75d17f2605a1c9",
+      "source_version": "d2ce0514",
+      "content_hash": "062495e6dc9671f9a6a5197b735960776d9155993d166af13710e68946afab02",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T23:58:38.448Z"
+      "persisted_at": "2026-12-15T11:59:51.903Z"
     },
     "learn-github-callstack-react-native-paper": {
       "learning_id": "learn-github-callstack-react-native-paper",
@@ -220475,9 +220480,9 @@
       "title": "Architecture Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "repository": "ntex-rs-ntex-learnings",
       "source_version": "HEAD",
-      "content_hash": "c1fdde596f792440597d21edbfb8e7d20234a7309f704c73a0b5d63ba94be448",
+      "content_hash": "66c7bc94fa1c52237a4bf198f1b52a7dd89791e521b0be63177fdcbefb0acc1d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T22:42:24.815Z"
+      "persisted_at": "2026-12-15T12:00:05.927Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex-learnings",
@@ -220487,9 +220492,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ntex-rs-ntex-learnings",
       "repository": "ntex-rs-ntex-learnings",
       "source_version": "HEAD",
-      "content_hash": "e34e6094c72af18c1cca4965956250f417b676823582d58da490b5de94444f10",
+      "content_hash": "dce068476fe1a87687d9e19c2775d4b62407f3cc47637762f51ad0ae7a1b9c57",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T23:58:47.311Z"
+      "persisted_at": "2026-12-15T12:00:06.186Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-t5-t5-small-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-t5-t5-small-learnings-core-invariants",
@@ -273853,8 +273858,8 @@
       "slug": "revenuecat-purchases-ios",
       "platform": "github",
       "source_url": "https://github.com/RevenueCat/purchases-ios",
-      "source_version": "a6acde90",
-      "content_hash": "14fe9c69bd665184ba314a16db84c1b624c80db91078cfba44ddf79bd3e01d37",
+      "source_version": "2f856106",
+      "content_hash": "24991bce256ba638cebf563650d884f4e8260294582adeb0f263433480d78b59",
       "dossier_path": "07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md",
       "promoted_rules": [
@@ -273897,6 +273902,11 @@
           "number": 12951,
           "title": "CC-668 | Stop ticket form crash on long dictation and raise limits (RevenueCat/p",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14162,
+          "title": "a duplicate key crash when decoding CustomerInfo (RevenueCat/purchases-ios_inter",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -273904,7 +273914,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T16:43:50.209Z",
+      "verified_at": "2026-12-15T11:59:53.479Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273946,10 +273956,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-revenuecat-purchases-ios-architecture-intelligence-revenuecat-purchases-ios-core.md",
       "title": "Architecture Intelligence: RevenueCat/purchases-ios Core Invariants",
       "repository": "RevenueCat/purchases-ios",
-      "source_version": "a6acde90",
-      "content_hash": "e9271cc1d194f75996fbcabe917d14719feb34d1945c2de4f63de40e9ea158ac",
+      "source_version": "2f856106",
+      "content_hash": "4369013541ca1b7977e67898f4bdb4b2c7aaeeb2902f6d3b4dae042026c56e60",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T16:43:51.318Z"
+      "persisted_at": "2026-12-15T11:59:54.590Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios",
@@ -273958,10 +273968,10 @@
       "relative_path": "08_VERIFICATION/revenuecat-purchases-ios-verification-protocol-empirical-defect-shield-for-reven.md",
       "title": "Verification Protocol: Empirical Defect Shield for RevenueCat/purchases-ios",
       "repository": "RevenueCat/purchases-ios",
-      "source_version": "a6acde90",
-      "content_hash": "31a2f038024517609c86e2b2a969af9f4901899d91be43e680850353f338e341",
+      "source_version": "2f856106",
+      "content_hash": "23e247cdd585bdd55288fd44da2ae349793014ecc8edd40a464869ae110b955e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T16:43:51.639Z"
+      "persisted_at": "2026-12-15T11:59:54.885Z"
     },
     "learn-github-qdrant-qdrant": {
       "learning_id": "learn-github-qdrant-qdrant",
@@ -274064,9 +274074,9 @@
       "title": "Architecture Intelligence: revenuecat-purchases-ios-learnings Core Invariants",
       "repository": "revenuecat-purchases-ios-learnings",
       "source_version": "HEAD",
-      "content_hash": "716154d3a4029718abea4cbeab5807dc152f3a875f4509241d63ac2f83941c1f",
+      "content_hash": "92ada1aa5d605c8ae0c1ed3f627a1385d0f2624619f46309e62e10d0da11f5bc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T16:43:59.083Z"
+      "persisted_at": "2026-12-15T12:00:07.196Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios-learn",
@@ -274076,9 +274086,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for revenuecat-purchases-ios-learnings",
       "repository": "revenuecat-purchases-ios-learnings",
       "source_version": "HEAD",
-      "content_hash": "bbe429721b4af527c6e0086c5039029cb0b98e6246dcf3653d2202b72ead67af",
+      "content_hash": "9e463a91a4369e4276b5724c4c18ae5718eb552e88794e1c1cb64ca515c96543",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T16:43:59.369Z"
+      "persisted_at": "2026-12-15T12:00:07.454Z"
     },
     "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants",
@@ -293615,8 +293625,8 @@
       "slug": "tickernelz-opencode-mem",
       "platform": "github",
       "source_url": "https://github.com/tickernelz/opencode-mem",
-      "source_version": "56ae92a4",
-      "content_hash": "26d0111ac3b13039e06e389eacf00de59e296bc1ff6a7e5b387a3b4c088ca26a",
+      "source_version": "9d2f49d1",
+      "content_hash": "c139a2d1135e3aee93b596c71fa01c6175d62c308e0a5d0e9be09b62a78eb20a",
       "dossier_path": "07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
       "promoted_rules": [
@@ -293654,6 +293664,11 @@
           "number": 12891,
           "title": "harden hot-reload handoff and GUI after major updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14164,
+          "title": "Empirical Invariant Guard in bun.lock",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -293661,7 +293676,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T10:45:19.459Z",
+      "verified_at": "2026-12-15T12:00:00.792Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293703,10 +293718,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "repository": "tickernelz/opencode-mem",
-      "source_version": "56ae92a4",
-      "content_hash": "ad9fef1d00e3491178ed12964c5f5cb31b7dcc92bac9f00c356de89aeb4f95d2",
+      "source_version": "9d2f49d1",
+      "content_hash": "b78a01ccc8fe73ab1bf7ae1414ac08e508a054442a09d0bcd452e176f684f790",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T10:45:20.701Z"
+      "persisted_at": "2026-12-15T12:00:01.755Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem",
@@ -293715,10 +293730,10 @@
       "relative_path": "08_VERIFICATION/tickernelz-opencode-mem-verification-protocol-empirical-defect-shield-for-ticker.md",
       "title": "Verification Protocol: Empirical Defect Shield for tickernelz/opencode-mem",
       "repository": "tickernelz/opencode-mem",
-      "source_version": "56ae92a4",
-      "content_hash": "fee308ac97e56422b9b1ea8db794436c6a1bb49d11244cb66e4ca5d2aead6e5b",
+      "source_version": "9d2f49d1",
+      "content_hash": "0bed3a58bf5044f0eb922498d39cf2d19dc2812987a118a59baf9af714073471",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T10:45:21.047Z"
+      "persisted_at": "2026-12-15T12:00:02.076Z"
     },
     "candidate_directive-add-min-count-privacy-threshold-default-5": {
       "item_id": "candidate_directive-add-min-count-privacy-threshold-default-5",
@@ -325359,8 +325374,8 @@
       "slug": "kong-kubernetes-ingress-controller",
       "platform": "github",
       "source_url": "https://github.com/Kong/kubernetes-ingress-controller",
-      "source_version": "57746563",
-      "content_hash": "eea029033a3f3366ab033af434440b81d01f8f462deb94f57a5c5d223c1babd4",
+      "source_version": "8b8ee782",
+      "content_hash": "35da631a166448d08bd5a5d2b152eecb714e0e3f22679dbdca1ca7f816523bcd",
       "dossier_path": "07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md",
       "promoted_rules": [
@@ -325388,6 +325403,11 @@
           "number": 13944,
           "title": "Cross-Namespace Secret Reference Isolation via Admission Indexing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14163,
+          "title": "add KSAI workflow",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -325395,7 +325415,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T08:42:51.263Z",
+      "verified_at": "2026-12-15T11:59:55.495Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -325437,10 +325457,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kong-kubernetes-ingress-controller-architecture-intelligence-kong-kubernetes-ing.md",
       "title": "Architecture Intelligence: Kong/kubernetes-ingress-controller Core Invariants",
       "repository": "Kong/kubernetes-ingress-controller",
-      "source_version": "57746563",
-      "content_hash": "83f4b48fccc2b055a179a80bfda5d44d0613e212307f30f634366cbe782fe5ce",
+      "source_version": "8b8ee782",
+      "content_hash": "a3435c077c7803bfa6e2cc15fd5eed2d58d1d6368f66ade670cbcf575ecffbdf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T08:42:53.268Z"
+      "persisted_at": "2026-12-15T11:59:56.496Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kong-kubernetes-ingress-contro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kong-kubernetes-ingress-contro",
@@ -325450,9 +325470,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kong-kubernetes-ingress-controller-learnings",
       "repository": "kong-kubernetes-ingress-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "35addbc2b297af9858660c83355a2b0a6e83dde58c43c882f68a92facd369e1e",
+      "content_hash": "d28a6b40f8136f2e03e033f063b2268095fd55065da671a388be73dc682b0c60",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T08:45:14.667Z"
+      "persisted_at": "2026-12-15T12:00:09.025Z"
     },
     "rule-9590": {
       "learning_id": "rule-9590",
@@ -325514,9 +325534,9 @@
       "title": "Architecture Intelligence: kong-kubernetes-ingress-controller-learnings Core Invariants",
       "repository": "kong-kubernetes-ingress-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "c05989dbf8d12eb49a61565b019a2536eef6d380b5faa99576bad86bdd95d39e",
+      "content_hash": "411b02f4a912d3c3094542855c248a10b6bb520ec4b3dcf8e11980adf24c3fa2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T08:45:14.215Z"
+      "persisted_at": "2026-12-15T12:00:08.761Z"
     },
     "candidate_directive-cli-preserve-agent-tuis-during-remote-approvals": {
       "item_id": "candidate_directive-cli-preserve-agent-tuis-during-remote-approvals",
@@ -503298,6 +503318,122 @@
       "content_hash": "3b46065afb74b9505e01c447ce4e3f93a77661bf82b94ba0898ec03cbac59b8b",
       "domain_letter": "H",
       "persisted_at": "2026-12-15T11:23:09.351Z"
+    },
+    "rule-14161": {
+      "learning_id": "rule-14161",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14161,
+      "title": "ntex-rt loom tests with generator 0.8.14",
+      "source_url": "https://github.com/ntex-rs/ntex",
+      "source_version": "d2ce0514",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T11:59:50.555Z"
+    },
+    "candidate_directive-ntex-rt-loom-tests-with-generator-0-8-14": {
+      "item_id": "candidate_directive-ntex-rt-loom-tests-with-generator-0-8-14",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G9P1-ntex-rt-loom-tests-with-generator-0-8-14.md",
+      "title": "ntex-rt loom tests with generator 0.8.14",
+      "repository": "ntex-rs-ntex-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fc46ec35f62d736ff370c0c9f70a2d039dd940520ba23c8b9406278794ddbebf",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T12:00:05.654Z"
+    },
+    "rule-14162": {
+      "learning_id": "rule-14162",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14162,
+      "title": "a duplicate key crash when decoding CustomerInfo (RevenueCat/purchases-ios_inter",
+      "source_url": "https://github.com/RevenueCat/purchases-ios",
+      "source_version": "2f856106",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T11:59:53.479Z"
+    },
+    "candidate_directive-a-duplicate-key-crash-when-decoding-customerinfo-revenuecat-purchases-ios_inter": {
+      "item_id": "candidate_directive-a-duplicate-key-crash-when-decoding-customerinfo-revenuecat-purchases-ios_inter",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GAN9-a-duplicate-key-crash-when-decoding-customerinfo-revenuecat-purchases-ios_inter.md",
+      "title": "a duplicate key crash when decoding CustomerInfo (RevenueCat/purchases-ios_inter",
+      "repository": "revenuecat-purchases-ios-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d188b54e084cbacffa72e88da6866180c3c13b9d5802444516c6ddeb7e0b7aa9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T12:00:06.885Z"
+    },
+    "rule-14163": {
+      "learning_id": "rule-14163",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14163,
+      "title": "add KSAI workflow",
+      "source_url": "https://github.com/Kong/kubernetes-ingress-controller",
+      "source_version": "8b8ee782",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T11:59:55.495Z"
+    },
+    "candidate_directive-add-ksai-workflow": {
+      "item_id": "candidate_directive-add-ksai-workflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G2EJ-add-ksai-workflow.md",
+      "title": "add KSAI workflow",
+      "repository": "Kong/kubernetes-ingress-controller",
+      "source_version": "8b8ee782",
+      "content_hash": "f22736e972977c558845f19713788e8bb19eda7928a60ea64f5aab798737f0d1",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-15T11:59:56.205Z"
+    },
+    "rule-14164": {
+      "learning_id": "rule-14164",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14164,
+      "title": "Empirical Invariant Guard in bun.lock",
+      "source_url": "https://github.com/tickernelz/opencode-mem",
+      "source_version": "9d2f49d1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T12:00:00.792Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-bun-lock": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-bun-lock",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G6GS-empirical-invariant-guard-in-bun-lock.md",
+      "title": "Empirical Invariant Guard in bun.lock",
+      "repository": "tickernelz/opencode-mem",
+      "source_version": "9d2f49d1",
+      "content_hash": "0d91fc028d6d0083317ed73f78a2e89b7276144a6affa95ddf7509240f58845b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-15T12:00:01.469Z"
+    },
+    "candidate_directive-ci-add-ksai-workflow": {
+      "item_id": "candidate_directive-ci-add-ksai-workflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GBV2-ci-add-ksai-workflow.md",
+      "title": "ci: add KSAI workflow",
+      "repository": "kong-kubernetes-ingress-controller-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1672d792fcca2b409550afed8077774fc1011f97faaafee413ec9a00f3ee8238",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-15T12:00:08.462Z"
     }
   },
   "ai-builder-brain": {
