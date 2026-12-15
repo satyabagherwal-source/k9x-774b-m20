@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T01:47:27.735Z",
+  "last_updated": "2026-12-15T01:59:19.859Z",
   "total_records": 4103,
   "domains": {
     "A": {
@@ -9918,8 +9918,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "f631c45dcece79ded23668e2fcadd32d376197138e6acba407ea0985536904ad",
-      "created_at": "2026-12-15T01:36:48.723Z"
+      "content_hash": "236c2939ce96e4cd3e22a9a4df2b345c25780be01cdf0517cbd29195fb492a75",
+      "created_at": "2026-12-15T01:59:19.859Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10497,8 +10497,8 @@
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "repository": "gocd/gocd",
-      "content_hash": "95877703dff79242cb6fa3af992fb2d69b0c10aa2bdd65b33ffd8d14706455fc",
-      "created_at": "2026-12-14T00:12:20.931Z"
+      "content_hash": "cda6210eff0012043ca8a60872dd66b3f26523d42644ea02242c438fc05426f1",
+      "created_at": "2026-12-15T01:59:09.992Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -10575,8 +10575,8 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-learnings-technical-construction-intelligence-gocd-gocd-learnings-core.md",
       "repository": "gocd-gocd-learnings",
-      "content_hash": "6bf041d4a111df621a2df3c104be5dcfb319c3853cba364b4c18e48771d0d833",
-      "created_at": "2026-12-14T00:12:33.716Z"
+      "content_hash": "ab019781ddc32ac416878d545aab3a3e0eb10e6eaf9f8f2a4e9a7d51f56df7ae",
+      "created_at": "2026-12-15T01:59:15.940Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -10836,8 +10836,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "4838e2ea2a7cd854ab7d00c535e2e24c8e82c5deaa792e9bb49b36619e7f75ea",
-      "created_at": "2026-12-15T01:36:47.058Z"
+      "content_hash": "7cea7104f7770882c5f2b6ca42f361af761d83fd486408de2a00d9cc4a009ba1",
+      "created_at": "2026-12-15T01:59:17.891Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",

@@ -19031,3 +19031,4 @@
 | `CYCLE-20261215-5X5Y` | `2026-12-15T01:36:11.302Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14085, Rule 14086, Rule 14087` | Yes (`5355c01b...`) |
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T01:36:42.388Z` | `bitterbot-ai-bitterbot-desktop` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-BDB0F47D` [Domain H] | Yes (`ece86387...`) |
 | `CYCLE-20261215-K4LD` | `2026-12-15T01:47:14.113Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14088` | Yes (`2a1c53d3...`) |
+| `CYCLE-20261215-ZGCU` | `2026-12-15T01:59:09.198Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14089` | Yes (`72a96199...`) |

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-JYN1",
-    "timestamp": "2026-12-12T17:47:52.477Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "ab6b0573f2fa09d13be2b8b416de445c7ab3c1169a7bce195ace703268e42b99",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-K02N",
     "timestamp": "2026-12-12T17:47:54.335Z",
     "repository": "langchain4j/langchain4j",
@@ -7490,6 +7475,21 @@
     "repository": "ClementTsang/bottom",
     "learningId": "learn-github-clementtsang-bottom",
     "contentHash": "2a1c53d3a7fe15df84eb19602db62c8416f16f41666ca74afe1c38ce7ec3b9dc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-ZGCU",
+    "timestamp": "2026-12-15T01:59:09.198Z",
+    "repository": "gocd/gocd",
+    "learningId": "learn-github-gocd-gocd",
+    "contentHash": "72a9619932af58ce1154255a93b288486c85845325940602d073a503bc55a077",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

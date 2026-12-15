@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T01:47:14.123Z",
-  "total_cycles_completed": 17926,
-  "total_learnings_persisted": 17926,
-  "total_rules_promoted": 15251,
+  "last_updated": "2026-12-15T01:59:09.210Z",
+  "total_cycles_completed": 17927,
+  "total_learnings_persisted": 17927,
+  "total_rules_promoted": 15252,
   "history": [
-    {
-      "timestamp": "2026-12-14T05:40:37.955Z",
-      "repository": "fabio-rovai/open-ontologies",
-      "learningId": "learn-github-fabio-rovai-open-ontologies",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T05:40:44.527Z",
       "repository": "tursodatabase/turso",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-15T01:47:14.123Z",
       "repository": "ClementTsang/bottom",
       "learningId": "learn-github-clementtsang-bottom",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T01:59:09.210Z",
+      "repository": "gocd/gocd",
+      "learningId": "learn-github-gocd-gocd",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

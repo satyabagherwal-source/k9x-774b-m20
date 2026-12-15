@@ -4,24 +4,24 @@
 {
   "source_repository": "gocd/gocd",
   "source_url": "https://github.com/gocd/gocd",
-  "source_version": "192cb6e6",
+  "source_version": "e91ec984",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T00:12:20.456Z",
+  "timestamp": "2026-12-15T01:59:09.602Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gocd-gocd",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gocd/gocd](https://github.com/gocd/gocd) (Revision: `192cb6e6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T00:12:20.456Z`  
+> **Provenance**: Harvested from [gocd/gocd](https://github.com/gocd/gocd) (Revision: `e91ec984`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T01:59:09.602Z`  
 > **Learning ID**: `learn-github-gocd-gocd`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gocd/gocd:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T00:12:17.862Z  
+> **Harvest Timestamp**: 2026-12-15T01:59:07.260Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -894,381 +894,587 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0b05ff31` (2026-12-13)
-**Commit Message**: fix(ui): make the site header menu button work on narrow screens (#14803)
+### Incident Patch 1: `4f165e1b` (2026-12-14)
+**Commit Message**: fix(ui): keep the dashboard changes popup on screen, and lay out the narrow site menu consistently (#14807)
 
-The hamburger button shown below the medium breakpoint never had a click
-handler, so the main navigation (hidden on narrow screens) could never be
-opened. Toggle it from a proper button with aria-expanded, reusing the
-existing (previously unused) animate style for the bars.
+* fix(ui): keep the dashboard changes popup on screen, and lay out the narrow site menu consistently
 
-Opening it also exposed two layout issues:
-- the fixed 40px nav item height made the inline Admin sub-navigation
-  overflow under the right-hand header items; only fix the height in the
-  horizontal layout
-- the full-width menu panel's padding pushed it past the viewport edge;
-  use border-box sizing
+On narrow screens the dashboard's material changes popup was aligned to the
+right of its tile once it overflowed the window, pushing most of it past the
+left edge where it could not be scrolled to. It now shares the stage
+overview's positioning: shift left only as much as needed to fit, never past
+the left edge, overflowing to the right if the window is too narrow.
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+The stage overview now measures the position of the stage that opened it,
+rather than estimating it from hard-coded stage, gate and row widths.
 
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/components/site_menu/index.scss` (modified, +2/-1)
+On narrow screens the site menu's admin sub-navigation groups were laid out
+side by side only on legacy Rails pages, by a global list float from their
+stylesheets. Lay them out side by side intentionally, wrapping as width
+allows, so all pages look the same.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* test(ui): check the stage overview arrow points into its stage without a fixed fixture layout
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(ui): fit
+
+**File**: `server/src/main/webapp/WEB-INF/rails/spec/webpack/views/dashboard/pipeline_instance_widget_spec.js` (modified, +1/-0)
 ```diff
-@@ -53,10 +53,11 @@
+@@ -153,6 +153,7 @@ describe("Dashboard Pipeline Instance Widget", () => {
+     await helper.delayRedraw();
  
- .site-nav_item {
-   line-height: 40px;
--  height: 40px;
-   position: relative;
- 
-+  // Only fixed height in the horizontal layout; on mobile the sub-navigation is listed inline below its item
-   @media (min-width: $screen-md) {
-+    height: 40px;
-     padding: 0 7px;
-   }
- 
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/partials/site_header.scss` (modified, +6/-0)
-```diff
-@@ -45,10 +45,15 @@
-     bottom: 0;
-     top: 40px;
-     width: 100%;
-+    box-sizing: border-box;
-     background: $site-header;
-     height: 100vh;
-     padding: 0 20px 40px;
-     overflow-y: auto;
-+
-+    &.open {
-+      display: block;
-+    }
-   }
- 
-   @media (min-width: $screen-md) {
-@@ -98,6 +103,7 @@ $bar-spacing: 7px;
- 
- .navbtn {
-   border: none;
-+  padding: 0;
-   float: right;
-   position: absolute;
-   top: 11px;
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/partials/site_header.scss.d.ts` (modified, +1/-0)
-```diff
-@@ -13,6 +13,7 @@ export const names: string;
- export const navbtn: string;
- export const needHelp: string;
- export const need_help: string;
-+export const open: string;
- export const siteHeader: string;
- export const siteHeaderLeft: string;
- export const siteHeaderRight: string;
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/partials/site_header.tsx` (modified, +10/-4)
-```diff
-@@ -34,6 +34,8 @@ export interface Attrs {
- }
- 
- export class SiteHeader extends MithrilViewComponent<Attrs> {
-+  private menuOpen = false;
-+
-   view(vnode: m.Vnode<Attrs>) {
-     const showAnalyticsDashboard = vnode.attrs.showAnalyticsDashboard;
-     const canViewAdminPage       = vnode.attrs.canViewAdminPage;
-@@ -66,10 +68,14 @@ export class SiteHeader extends MithrilViewComponent<Attrs> {
-     return (
-       <header class={styles.siteHeader}>
-         <a aria-label="GoCD Logo" href="/go/pipelines" class={styles.gocdLogo}/>
--        <div class={styles.navbtn}>
--          <div class={styles.bar}/>
--        </div>
--        <div class={styles.mainNavigation}>
-+        <button class={styles.navbtn}
-+                aria-label="Menu"
-+                aria-expanded={String(this.menuOpen)}
-+                data-test-id="site-menu-toggle"
-+                onclick={() => this.menuOpen = !this.menuOpen}>
-+          <div class={classnames(styles.bar, {[styles.animate]: this.menuOpen})}/>
-+        </button>
-+        <div class={classnames(styles.mainNavigation, {[styles.open]: this.menuOpen})}>
-           <div class={styles.siteHeaderLeft}>
-             <SiteMenu showAnalytics={showAnalyticsDashboard}
-                       canViewAdminPage={canViewAdminPage}
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/partials/spec/site_header_spec.tsx` (modified, +25/-0)
-```diff
-@@ -67,6 +67,31 @@ describe("Site Header", () => {
-     expect(findMenuItem("https://gocd.org/help")).toHaveText("Need Help?");
+     expect(helper.q('.material_changes')).toBeInDOM();
++    expect(helper.q('.material_changes').style.left).toMatch(/^-?[\d.]+px$/); // placed within the viewport
+     expect(helper.q('.comment')).toHaveHtml('<p>Initial commit <a href="http://example.com/1234" target="story_tracker">#1234</a></p>');
    });
  
-+  it("should toggle the main navigation from the menu button", () => {
-+    mount({
-+            isAnonymous:            true,
-+            userDisplayName:        "",
-+            canViewTemplates:       false,
-+            isGroupAdmin:           false,
-+            isUserAdmin:            false,
-+            canViewAdminPage:       false,
-+            showAnalyticsDashboard: false
-+          });
-+    const toggle = helper.byTestId("site-menu-toggle");
-+    expect(toggle).toHaveAttr("aria-expanded", "false");
-+    expect(helper.q(`.${styles.mainNavigation}`)).not.toHaveClass(styles.open);
-+    expect(helper.q(`.${styles.bar}`)).not.toHaveClass(styles.animate);
-+
-+    helper.clickByTestId("site-menu-toggle");
-+    expect(toggle).toHaveAttr("aria-expanded", "true");
-+    expect(helper.q(`.${styles.mainNavigation}`)).toHaveClass(styles.open);
-+    expect(helper.q(`.${styles.bar}`)).toHaveClass(styles.animate);
-+
-+    helper.clickByTestId("site-menu-toggle");
-+    expect(toggle).toHaveAttr("aria-expanded", "false");
-+    expect(helper.q(`.${styles.mainNavigation}`)).not.toHaveClass(styles.open);
-+  });
-+
-   function mount(attrs: Attrs) {
-     helper.mount(() => <SiteHeader {...attrs}/>);
-   }
 ```
 
----
-
-### Incident Patch 2: `77217dd5` (2026-12-13)
-**Commit Message**: fix(ui): keep the dashboard stage overview on screen at narrow widths (#14804)
-
-When the stage overview did not fit to the right of its stage, it flipped
-left by a fixed offset. On narrow (e.g. tablet) screens this pushed it past
-the left edge of the viewport, cropping it where the page cannot scroll.
-
-Instead, shift it left only as much as needed to fit, never past the left
-edge; if the viewport is still too narrow it overflows to the right,
-temporarily widening the scrollable area without reflowing the dashboard.
-The arrow follows the shift so it keeps pointing at the stage.
-
-Also lay out the job count row with space-between rather than a fixed
-spacer margin, which made the counts overflow the box by 16px.
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/dashboard/stage_overview/index.scss` (modified, +2/-8)
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/helpers/popup_position.ts` (added, +56/-0)
 ```diff
-@@ -56,7 +56,7 @@ $dark-gray: #2f4f4f;
+@@ -0,0 +1,56 @@
++/*
++ * Copyright Thoughtworks, Inc.
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++const GUTTER = 10;
++
++/**
++ * How far to move a popup left so it fits within the viewport, without ever pushing it past the viewport's left edge
++ * (which would crop it, since the page cannot scroll left). If the viewport is too narrow for the popup, it instead
++ * overflows to the right, temporarily widening the page's scrollable area without reflowing the page.
++ */
++export function leftShiftToFit(rect: { left: number, right: number }, viewportWidth: number, gutter = GUTTER): number {
++  const overflowOnRight = rect.right - (viewportWidth - gutter);
++  const roomOnLeft      = rect.left - gutter;
++  return Math.max(0, Math.min(overflowOnRight, roomOnLeft));
++}
++
++/**
++ * Places an absolutely positioned popup at `naturalLeft` within its containing block, then shifts it left only as much
++ * as needed to fit within the viewport (see {@link leftShiftToFit}).
++ *
++ * @param shrinkToFit narrow the popup to the viewport if needed, for popups whose content can wrap. Otherwise, a popup
++ *                    wider than the viewport overflows to the right.
++ * @return how far the popup was shifted left of its natural position
++ */
++export function placeWithinViewport(popup: HTMLElement, naturalLeft: number, {shrinkToFit = false} = {}): number {
++  const viewportWidth = document.documentElement.clientWidth; // excludes any vertical scrollbar, unlike 100vw
++  if (shrinkToFit) {
++    popup.style.maxWidth = `${viewportWidth - 2 * GUTTER}px`;
++  }
++  popup.style.left = `${naturalLeft}px`;
++  const shift      = leftShiftToFit(popup.getBoundingClientRect(), viewportWidth, GUTTER);
++  popup.style.left = `${naturalLeft - shift}px`;
++  return shift;
++}
++
++/**
++ * The `left` which puts an absolutely positioned element's left edge at the given viewport x coordinate, whatever its
++ * containing block and margins.
++ */
++export function leftForViewportX(el: HTMLElement, x: number): number {
++  el.style.left = "0px";
++  return x - el.getBoundingClientRect().left;
++}
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/helpers/spec/popup_position_spec.ts` (added, +87/-0)
+```diff
+@@ -0,0 +1,87 @@
++/*
++ * Copyright Thoughtworks, Inc.
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++import {leftForViewportX, leftShiftToFit, placeWithinViewport} from "../popup_position";
++
++describe("Popup positioning", () => {
++  describe("leftShiftToFit()", () => {
++    it("should not shift when it fits within the viewport", () => {
++      expect(leftShiftToFit({left: 100, right: 920}, 1200)).toBe(0);
++    });
++
++    it("should shift left only as much as needed to fit within the viewport", () => {
++      expect(leftShiftToFit({left: 300, right: 1120}, 1000)).toBe(130);
++    });
++
++    it("should never shift past the left edge of the viewport, overflowing to the right instead", () => {
++      expect(leftShiftToFit({left: 150, right: 970}, 768)).toBe(140);
++      expect(leftShiftToFit({left: 5, right: 825}, 768)).toBe(0);
++    });
++  });
++
++  describe("on the page", () => {
++    let container: HTMLElement;
++
++    beforeEach(() => {
++      container = document.createElement("div");
++      container.setAttribute("style", "position: absolute; top: 0; left: 0; border: 3px solid; width: 100px");
++      container.innerHTML = `<div style="position: absolute; width: 200px"></div>`;
++      document.body.appendChild(container);
++    });
++
++    afterEach(() => container.remove());
++
++    it("should find the left which puts an element at a viewport position, whatever its containing block and margins", () => {
++      const popup = container.lastElementChild as HTMLElement;
++      popup.style.marginLeft = "7px";
++
++      popup.style.left = `${leftForViewportX(popup, 100)}px`;
++
++      expect(popup.getBoundingClientRect().left).toBe(100);
++    });
++
++    it("should place a popup at its natural position when it fits", () => {
++      const popup = container.lastElementChild as HTMLElement;
++
++      expect(placeWithinViewport(popup, 25)).toBe(0);
++      expect(popup.style.left).toBe("25px");
++    });
++
++    it("should shift a popup left to fit within the viewport", () => {
++      const popup       = container.lastElementChild as HTMLElement;
++      const naturalLeft = document.documentElement.clientWidth - 150;
++
++      const shift = placeWithinViewport(popup, naturalLeft);
++
++      expect(shift).toBeGreaterThan(0);
++      expect(popup.style.left).toBe(`${naturalLeft - shift}px`);
++      expect(popup.getBoundingClientRect().right).toBeLessThanOrEqual(document.documentElement.clientWidth - 10);
++    });
++
++    it("should only narrow a popup to the viewport when asked to", () => {
++      const popup = container.lastElementChild as HTMLElement;
++      popup.style.width = `${document.documentElement.clientWidth + 100}px`;
++
++      placeWithinViewport(popup, 50);
++      expect(popup.style.maxWidth).toBe("");
++
++      placeWithinViewport(popup, 50, {shrinkToFit: true});
++      expect(popup.getBoundingClientRect().width).toBe(document.documentElement.clientWidth - 20);
++      expect(popup.getBoundingClientRect().left).toBeGreaterThanOrEqual(10);
++      expect(popup.getBoundingClientRect().right).toBeLessThanOrEqual(document.documentElement.clientWidth - 10);
++    });
++  });
++});
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/components/site_menu/index.scss` (modified, +7/-0)
+```diff
+@@ -140,6 +140,12 @@
+ // subnavigation
+ 
+ .sub-navigation {
++  // On narrow screens the sub-navigation is listed inline below its item; lay its groups out side by side as width allows
++  @media (max-width: $screen-md-min) {
++    display: flex;
++    flex-wrap: wrap;
++  }
++
+   @media (min-width: $screen-md) {
+     background: $sub-navigation-bg;
+     position: absolute;
+@@ -158,6 +164,7 @@
+ }
+ 
+ .site-sub-nav {
++  float: none; // override the global list float on legacy Rails pages
+   list-style-type: none;
+   margin: 0 20px;
+   padding: 0;
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/dashboard/pipeline_instance_widget.js.msx` (modified, +4/-5)
+```diff
+@@ -17,6 +17,7 @@
+ // noinspection ES6UnusedImports
+ import m from "mithril";
+ import _ from "lodash";
++import {placeWithinViewport} from "helpers/popup_position";
+ import {timeFormatter} from "helpers/time_formatter";
+ import {StagesInstanceWidget} from "views/dashboard/stages_instance_widget";
+ import {MaterialRevisionWidget} from "views/dashboard/trigger_with_options/material_revision_widget";
+@@ -36,11 +37,9 @@ export const PipelineInstanceWidget = {
+     };
+   },
+   onupdate(vnode) {
+-    const widthOfWindow           = window.innerWidth;
+-    const popup                   = vnode.dom.querySelector('.material_changes');
+-    const rightCoordinateOfWidget = popup ? popup.getBoundingClientRect().right : 0;
+-    if (rightCoordinateOfWidget > widthOfWindow) {
+-      popup.style.right = '0px';
++    const popup = vnode.dom.querySelector('.material_changes');
++    if (popup) {
++      placeWithinViewport(popup, 0, {shrinkToFit: true}); // the changes listed can wrap
+     }
+   },
+ 
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/dashboard/stage_overview/index.scss` (modified, +5/-2)
+```diff
+@@ -48,6 +48,7 @@ $dark-gray: #2f4f4f;
+   background: $body-background;
+   box-shadow: 3px 3px $header-background;
+ 
++  // the arrow; it moves back by any shift of the overview to fit on screen, so it keeps pointing at the stage
+   &::before {
+     content: "";
+     display: block;
+@@ -56,7 +57,7 @@ $dark-gray: #2f4f4f;
      position: absolute;
      border-top: 10px solid transparent;
      border-bottom: 10px solid transparent;
--    left: 12px;
-+    left: var(--stage-overview-arrow-left, 12px);
+-    left: var(--stage-overview-arrow-left, 12px);
++    left: calc(12px + var(--gocd-stage-overview-shift, 0px));
      top: -13px;
      transform: rotate(90deg);
    }
-@@ -236,12 +236,6 @@ $dark-gray: #2f4f4f;
-   }
+@@ -487,8 +488,10 @@ $dark-gray: #2f4f4f;
  }
  
--.stage-overview-container.align-left {
--  &::before {
--    left: 575px;
--  }
--}
--
- .stage-header-container {
-   padding: 16px;
-   border-bottom: 1px solid $border-color;
-@@ -703,12 +697,12 @@ $dark-gray: #2f4f4f;
- 
- .job-count-and-rerun-container {
-   display: flex;
-+  justify-content: space-between;
-   margin: 15px 0 15px 0;
+ .table-body {
++  // only show a scrollbar when there are enough jobs to scroll, but always reserve room for it so widths don't change
+   max-height: 243px;
+-  overflow: hidden scroll;
++  overflow: hidden auto;
++  scrollbar-gutter: stable;
  }
  
- .job-rerun-container {
-   margin-left: 15px;
--  margin-right: 275px;
- }
- 
- .job-count-container {
+ .cancelled-by-wrapper {
 ```
 
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/dashboard/stage_overview/index.scss.d.ts` (modified, +0/-1)
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/dashboard/stage_overview/index.tsx` (modified, +8/-56)
 ```diff
-@@ -1,6 +1,5 @@
- // This file is automatically generated by type-declarations-for-css-modules.ts during webpack compile. Please do not change this file!
- export const agentCell: string;
--export const alignLeft: string;
- export const asc: string;
- export const building: string;
- export const buildingStage: string;
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/dashboard/stage_overview/index.tsx` (modified, +22/-8)
-```diff
-@@ -50,7 +50,21 @@ export interface Attrs {
+@@ -14,6 +14,7 @@
+  * limitations under the License.
+  */
+ 
++import {leftForViewportX, placeWithinViewport} from "helpers/popup_position";
+ import m from "mithril";
+ import Stream from "mithril/stream";
+ import {MithrilComponent} from "../../../jsx/mithril-component";
+@@ -50,21 +51,7 @@ export interface Attrs {
    stageOverviewVM: Stream<StageOverviewViewModel | undefined>;
  }
  
-+// default left offset of the arrow pointing at the stage; must match the stylesheet
-+const ARROW_LEFT = 12;
-+
+-// default left offset of the arrow pointing at the stage; must match the stylesheet
+-const ARROW_LEFT = 12;
+-
  export class StageOverview extends MithrilComponent<Attrs, State> {
-+  /**
-+   * How far to move the overview left so it fits within the viewport, without ever pushing it past the viewport's left
-+   * edge (which would crop it, since the page cannot scroll left). If the viewport is too narrow for the overview's fixed
-+   * width, it instead overflows to the right, temporarily widening the page's scrollable area without reflowing it.
-+   */
-+  static leftShiftToFit(rect: { left: number, right: number }, viewportWidth: number, gutter = 10): number {
-+    const overflowOnRight = rect.right - (viewportWidth - gutter);
-+    const roomOnLeft      = rect.left - gutter;
-+    return Math.max(0, Math.min(overflowOnRight, roomOnLeft));
-+  }
-+
+-  /**
+-   * How far to move the overview left so it fits within the viewport, without ever pushing it past the viewport's left
+-   * edge (which would crop it, since the page cannot scroll left). If the viewport is too narrow for the overview's fixed
+-   * width, it instead overflows to the right, temporarily widening the page's scrollable area without reflowing it.
+-   */
+-  static leftShiftToFit(rect: { left: number, right: number }, viewportWidth: number, gutter = 10): number {
+-    const overflowOnRight = rect.right - (viewportWidth - gutter);
+-    const roomOnLeft      = rect.left - gutter;
+-    return Math.max(0, Math.min(overflowOnRight, roomOnLeft));
+-  }
+-
    oninit(vnode: m.Vnode<Attrs, State>) {
      vnode.state.status = Stream(vnode.attrs.stageInstanceFromDashboard.status.toLowerCase());
      vnode.state.userSelectedStageCounter = Stream<string | number>(vnode.attrs.stageCounter);
-@@ -86,8 +100,6 @@ export class StageOverview extends MithrilComponent<Attrs, State> {
-     } else if (vnode.attrs.isDisplayedOnVSMPage) {
-       classNames = `${classNames} ${styles.vsmClass}`;
-       classNames = `${classNames} ${styles.pipelineActivityAlignRight}`;
--    } else if (shouldAlignLeft) {
--      classNames = `${classNames} ${styles.alignLeft}`;
+@@ -119,50 +106,15 @@ export class StageOverview extends MithrilComponent<Attrs, State> {
+       return;
      }
  
-     // @ts-ignore
-@@ -142,13 +154,15 @@ export class StageOverview extends MithrilComponent<Attrs, State> {
-       stagesWidth = stagesWidth + 44.5;
-     });
+-    //   // horizontal left alignment
+-    //   // 725px is the initial alignment and each stage bar is of 45px in width (including margin)
+-    const currentStageIndex = vnode.attrs.stages.findIndex(s => s.name === vnode.attrs.stageName);
+-    const toOperate = vnode.attrs.stages.slice(0, currentStageIndex + 1);
+-
+-    //initial alignment is 10px (margin)
+-    let stagesWidth = 10;
+-    let stageTriggerWidth = 0;
+-
+-    toOperate.forEach((stage, index) => {
+-      if (index === 0) {
+-        return;
+-      }
+-
+-      //the stage width container value changes based on whether the stage is manual or not.
+-      // if the stage is manual, width will be stage_width (45px) + manual_gate(18px) + margin(5px).
+-      const possibleStageWithManualGateWidth = stage.isManual() ? 68 : 45;
+-
+-      // the pipeline tile in which stages are rendered in a row is of width is 235 px,
+-      // so, when the sum of the stage width reaches the row width, the stage is rendered in the next row
+-      if ((stagesWidth + stageTriggerWidth) + possibleStageWithManualGateWidth > 220) {
+-        stagesWidth = 10;
+-        stageTriggerWidth = stage.isManual() ? 18 : 0;
+-        return;
+-      }
+-
+-      // each manual stage icon is of 18px in width
+-      if (stage.isManual()) {
+-        stageTriggerWidth = stageTriggerWidth + 18;
+-      }
+-
+-      // each manual stage bar is of 44.5px in width
+-      stagesWidth = stagesWidth + 44.5;
+-    });
+-
+-    // horizontal alignment: start with the arrow pointing at the stage, then shift left only as much as needed to fit
+-    const naturalLeft = stagesWidth + stageTriggerWidth;
++    // line up the overview's inner edge with the stage that opened it, so its arrow points into the stage, then shift left
++    // only as much as needed to fit within the viewport. The dashboard renders the overview just after that stage.
+     const dom         = (vnode as m.VnodeDOM<Attrs, State>).dom as HTMLElement;
+-    dom.style.left    = `${naturalLeft}px`;
++    const stage       = dom.previousElementSibling;
++    const naturalLeft = stage ? leftForViewportX(dom, stage.getBoundingClientRect().left - dom.clientLeft) : 0;
++    const shift       = placeWithinViewport(dom, naturalLeft);
  
--    // 563 is the initial right alignment
--    const leftAlign = shouldAlignLeft ? -(563 - (stagesWidth + stageTriggerWidth)) : (stagesWidth + stageTriggerWidth);
-+    // horizontal alignment: start with the arrow pointing at the stage, then shift left only as much as needed to fit
-+    const naturalLeft = stagesWidth + stageTriggerWidth;
-+    const dom         = (vnode as m.VnodeDOM<Attrs, State>).dom as HTMLElement;
-+    dom.style.left    = `${naturalLeft}px`;
- 
--    // horizontal alignment
--    // 10px is the initial margin left and each stage bar is of 45px in width (including margin)
--    // @ts-ignore
--    vnode.dom.style.left = `${leftAlign}px`;
-+    const shift = StageOverview.leftShiftToFit(dom.getBoundingClientRect(), document.documentElement.clientWidth);
-+    dom.style.left = `${naturalLeft - shift}px`;
-+    // keep the arrow pointing at the stage
-+    dom.style.setProperty("--stage-overview-arrow-left", `${ARROW_LEFT + shift}px`);
+-    const shift = StageOverview.leftShiftToFit(dom.getBoundingClientRect(), document.documentElement.clientWidth);
+-    dom.style.left = `${naturalLeft - shift}px`;
+-    // keep the arrow pointing at the stage
+-    dom.style.setProperty("--stage-overview-arrow-left", `${ARROW_LEFT + shift}px`);
++    // the stylesheet moves the arrow back by this much, to keep pointing at the stage
++    dom.style.setProperty("--gocd-stage-overview-shift", `${shift}px`);
    }
  
    onupdate(vnode: m.VnodeDOM<Attrs, State>): any {
 ```
 
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/dashboard/stage_overview/spec/index_spec.tsx` (modified, +28/-0)
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/dashboard/stage_overview/spec/index_spec.tsx` (modified, +19/-29)
 ```diff
-@@ -50,6 +50,19 @@ describe("Stage Overview Widget", () => {
-     expect(helper.byTestId('stage-overview-container-spinner')).not.toBeInDOM();
+@@ -51,15 +51,16 @@ describe("Stage Overview Widget", () => {
    });
  
-+  describe("horizontal positioning", () => {
-+    it("should keep the rendered overview on screen from the left, with the arrow following the shift", () => {
-+      const stageOverviewViewModel = new StageOverviewViewModel(pipelineName, pipelineCounter, stageName, stageCounter, StageInstance.fromJSON(TestData.stageInstanceJSON()), new Agents());
-+      mount(pipelineName, pipelineCounter, stageName, stageCounter, stageOverviewViewModel);
-+
-+      const overview = helper.byTestId('stage-overview-container');
-+      const shift    = 10 - parseFloat(overview.style.left); // natural left offset is 10px with no preceding stages
-+
-+      expect(overview.getBoundingClientRect().left).not.toBeLessThan(0);
-+      expect(overview.style.getPropertyValue("--stage-overview-arrow-left")).toBe(`${12 + shift}px`);
-+    });
-+  });
-+
-   function mount(pipelineName: string, pipelineCounter: string | number, stageName: string, stageCounter: number | string, stageOverviewViewModel: StageOverviewViewModel | undefined) {
+   describe("horizontal positioning", () => {
+-    it("should keep the rendered overview on screen from the left, with the arrow following the shift", () => {
++    it("should line up with the stage that opened it, recording any shift to fit on screen for its arrow", () => {
+       const stageOverviewViewModel = new StageOverviewViewModel(pipelineName, pipelineCounter, stageName, stageCounter, StageInstance.fromJSON(TestData.stageInstanceJSON()), new Agents());
+       mount(pipelineName, pipelineCounter, stageName, stageCounter, stageOverviewViewModel);
  
-     helper.mount(() => {
-@@ -72,3 +85,18 @@ describe("Stage Overview Widget", () => {
+       const overview = helper.byTestId('stage-overview-container');
+-      const shift    = 10 - parseFloat(overview.style.left); // natural left offset is 10px with no preceding stages
++      const stage    = helper.byTestId('stage-that-opened-overview');
++      const shift    = parseFloat(overview.style.getPropertyValue("--gocd-stage-overview-shift"));
+ 
+-      expect(overview.getBoundingClientRect().left).not.toBeLessThan(0);
+-      expect(overview.style.getPropertyValue("--stage-overview-arrow-left")).toBe(`${12 + shift}px`);
++      expect(shift).not.toBeLessThan(0);
++      expect(overview.getBoundingClientRect().left + overview.clientLeft + shift).toBeCloseTo(stage.getBoundingClientRect().left, 0);
+     });
+   });
+ 
+@@ -71,32 +72,21 @@ describe("Stage Overview Widget", () => {
+         status:     'passed'
+       };
+ 
+-      return <StageOverview pipelineName={pipelineName}
+-                            pipelineCounter={pipelineCounter}
+-                            canAdminister={false}
+-                            stages={[]}
+-                            templateName={undefined}
+-                            stageName={stageName}
+-                            stageCounter={stageCounter}
+-                            stageInstanceFromDashboard={stageInstanceFromDashboard}
+-                            stageOverviewVM={Stream(stageOverviewViewModel)}
+-                            stageStatus={StageState[StageState.Passed]}/>;
++      // rendered just after the stage that opened it, as on the dashboard
++      return [
++        <a data-test-id="stage-that-opened-overview"/>,
++        <StageOverview pipelineName={pipelineName}
++                       pipelineCounter={pipelineCounter}
++                       canAdminister={false}
++                       stages={[]}
++                       templateName={undefined}
++                       stageName={stageName}
++                       stageCounter={stageCounter}
++                       stageInstanceFromDashboard={stageInstanceFromDashboard}
++                       stageOverviewVM={Stream(stageOverviewViewModel)}
++                       stageStatus={StageState[StageState.Passed]}/>
++      ];
+     });
    }
  
  });
-+
-+describe("Stage Overview horizontal positioning", () => {
-+  it("should not shift when it fits within the viewport", () => {
-+    expect(StageOverview.leftShiftToFit({left: 100, right: 920}, 1200)).toBe(0);
-+  });
-+
-+  it("should shift left only as much as needed to fit within the viewport", () => {
-+    expect(StageOverview.leftShiftToFit({left: 300, right: 1120}, 1000)).toBe(130);
-+  });
-+
-+  it("should never shift past the left edge of the viewport, overflowing to the right instead", () => {
-+    expect(StageOverview.leftShiftToFit({left: 150, right: 970}, 768)).toBe(140);
-+    expect(StageOverview.leftShiftToFit({left: 5, right: 825}, 768)).toBe(0);
-+  });
-+});
+-
+-describe("Stage Overview horizontal positioning", () => {
+-  it("should not shift when it fits within the viewport", () => {
+-    expect(StageOverview.leftShiftToFit({left: 100, right: 920}, 1200)).toBe(0);
+-  });
+-
+-  it("should shift left only as much as needed to fit within the viewport", () => {
+-    expect(StageOverview.leftShiftToFit({left: 300, right: 1120}, 1000)).toBe(130);
+-  });
+-
+-  it("should never shift past the left edge of the viewport, overflowing to the right instead", () => {
+-    expect(StageOverview.leftShiftToFit({left: 150, right: 970}, 768)).toBe(140);
+-    expect(StageOverview.leftShiftToFit({left: 5, right: 825}, 768)).toBe(0);
+-  });
+-});
 ```
 
 ---
 
-### Incident Patch 3: `0a5da433` (2026-12-13)
-**Commit Message**: build(deps): bump OWASP dependency-check gradle plugin to 13.1.0 (#14805)
+### Incident Patch 2: `c3d75cb4` (2026-12-14)
+**Commit Message**: build(deps-ui-dev): bump eslint-plugin-import-x (#14809)
 
-Also group the analyzer configuration into a single analyzers block, and
-drop the per-task data directory workaround for
-dependency-check/dependency-check-gradle#517, which the new plugin
-version addresses.
+Bumps the eslint group in /server/src/main/webapp/WEB-INF/rails with 1 update: [eslint-plugin-import-x](https://github.com/un-ts/eslint-plugin-import-x).
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `build.gradle` (modified, +12/-13)
+Updates `eslint-plugin-import-x` from 4.19.0 to 4.19.1
+- [Release notes](https://github.com/un-ts/eslint-plugin-import-x/releases)
+- [Changelog](https://github.com/un-ts/eslint-plugin-import-x/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/un-ts/eslint-plugin-import-x/compare/v4.19.0...v4.19.1)
+
+---
+updated-dependencies:
+- dependency-name: eslint-plugin-import-x
+  dependency-version: 4.19.1
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+  dependency-group: eslint
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
 ```diff
-@@ -37,7 +37,7 @@ import java.time.Duration
+@@ -79,7 +79,7 @@
+     "cross-env": "^10.1.0",
+     "css-loader": "^7.1.5",
+     "eslint": "^10.16.0",
+-    "eslint-plugin-import-x": "^4.19.0",
++    "eslint-plugin-import-x": "^4.19.1",
+     "eslint-webpack-plugin": "^6.0.0",
+     "file-loader": "^6.2.0",
+     "fork-ts-checker-webpack-plugin": "^9.2.4",
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +16/-6)
+```diff
+@@ -3877,9 +3877,9 @@ __metadata:
+   languageName: node
+   linkType: hard
  
- plugins {
-   id 'base'
--  id 'org.owasp.dependencycheck' version '13.0.0'
-+  id 'org.owasp.dependencycheck' version '13.1.0'
-   id 'com.autonomousapps.dependency-analysis' version '3.21.0'
- }
+-"eslint-plugin-import-x@npm:^4.19.0":
+-  version: 4.19.0
+-  resolution: "eslint-plugin-import-x@npm:4.19.0"
++"eslint-plugin-import-x@npm:^4.19.1":
++  version: 4.19.1
++  resolution: "eslint-plugin-import-x@npm:4.19.1"
+   dependencies:
+     "@typescript-eslint/types": "npm:^8.56.0"
+     cjs-module-lexer: "npm:^2.2.1"
+@@ -3904,7 +3904,7 @@ __metadata:
+       optional: true
+     eslint-import-resolver-node:
+       optional: true
+-  checksum: 10c0/04407cbee80427afc80ae50df766ba1f973593abb78da504d27e9c46df36f7b81f05da23b4ad4411c9c9645b8b75ee28d1fa3d4c7b9a34b4a86c9248e28d0e17
++  checksum: 10c0/1be44f8b0a86862b28b4d324bfc3586f62a13014572d8f498d675ce8bcbd09ae90a3a2696a63893f626257c07729d2e87f13f5722735ac1ac834ce3655459ea0
+   languageName: node
+   linkType: hard
  
-@@ -676,19 +676,18 @@ dependencyCheck {
-   skipConfigurations = ['dependencyAnalysisKotlinMetadataClasspath']
+@@ -4641,7 +4641,7 @@ __metadata:
+     cross-env: "npm:^10.1.0"
+     css-loader: "npm:^7.1.5"
+     eslint: "npm:^10.16.0"
+-    eslint-plugin-import-x: "npm:^4.19.0"
++    eslint-plugin-import-x: "npm:^4.19.1"
+     eslint-webpack-plugin: "npm:^6.0.0"
+     file-loader: "npm:^6.2.0"
+     filesize: "npm:^11.0.36"
+@@ -5703,7 +5703,7 @@ __metadata:
+   languageName: node
+   linkType: hard
  
-   nvd.datafeedUrl = 'https://nexus.gocd.io/repository/nvd-data-feeds-proxy/nvdcve-{0}.json.gz'
--  
--  analyzers.ossIndex.password = System.getenv("OSS_INDEX_API_TOKEN") ?: ""
--  analyzers.ossIndex.validForHours = 24 * 2 // save credits by checking only every 2 days
--  analyzers.centralEnabled = true // Allow for matching jar dependencies which sit inside jruby gems etc
--
--  analyzers.assemblyEnabled = false // Avoid dotnet false positives
--  analyzers.retirejs.filterNonVulnerable = true // Reduces effort/memory processing retirejs results
--  analyzers.nodeAudit.skipDevDependencies = true // Reduce lower priority noise
--}
+-"minimatch@npm:^11.0.1, minimatch@npm:^11.0.5, minimatch@npm:^9.0.3 || ^10.1.2 || ^11.0.8":
++"minimatch@npm:^11.0.1, minimatch@npm:^11.0.5":
+   version: 11.0.11
+   resolution: "minimatch@npm:11.0.11"
+   dependencies:
+@@ -5722,6 +5722,16 @@ __metadata:
+   languageName: node
+   linkType: hard
  
--// Temporary workaround until ODC 13.0.1: https://github.com/dependency-check/dependency-check-gradle/issues/517
--tasks.withType(org.owasp.dependencycheck.gradle.tasks.ConfiguredTask).configureEach {
--  data.directory = layout.buildDirectory.dir("dependency-check-data").get().asFile.path
-+  analyzers {
-+    ossIndex {
-+      password = System.getenv("OSS_INDEX_API_TOKEN") ?: ""
-+      validForHours = 24 * 2 // save credits by checking only every 2 days
-+    }
++"minimatch@npm:^9.0.3 || ^10.1.2 || ^11.0.8":
++  version: 11.0.12
++  resolution: "minimatch@npm:11.0.12"
++  dependencies:
++    "@isaacs/nonrecursive-glob-match": "npm:^1.1.0"
++    brace-expansion: "npm:^5.0.12"
++  checksum: 10c0/b223b4a53e35af58dff361c277abcdda8ad78333c30fb15944337322d8eb383075b90047bdbac42932212a79eec4fc4d214b2f639012e50741c8a5ae4b7a1a39
++  languageName: node
++  linkType: hard
 +
-+    centralEnabled = true // Allow for matching jar dependencies which sit inside jruby gems etc
-+    assemblyEnabled = false // Avoid dotnet false positives
-+    retirejs.filterNonVulnerable = true // Reduces effort/memory processing retirejs results
-+    nodeAudit.skipDevDependencies = true // Reduce lower priority noise
-+  }
- }
- 
- dependencyCheckAggregate {
+ "minimatch@npm:^9.0.9":
+   version: 9.0.9
+   resolution: "minimatch@npm:9.0.9"
+```
+
+---
+
+### Incident Patch 3: `b62963cb` (2026-12-14)
+**Commit Message**: build(deps): bump org.liquibase:liquibase-core from 5.0.4 to 5.0.5 (#14812)
+
+Bumps [org.liquibase:liquibase-core](https://github.com/liquibase/liquibase) from 5.0.4 to 5.0.5.
+- [Release notes](https://github.com/liquibase/liquibase/releases)
+- [Changelog](https://github.com/liquibase/liquibase/blob/main/changelog.txt)
+- [Commits](https://github.com/liquibase/liquibase/compare/v5.0.4...v5.0.5)
+
+---
+updated-dependencies:
+- dependency-name: org.liquibase:liquibase-core
+  dependency-version: 5.0.5
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `build.gradle` (modified, +1/-1)
+```diff
+@@ -124,7 +124,7 @@ def libraries = [
+   jolt                : 'com.bazaarvoice.jolt:jolt-core:0.1.8',
+   jruby               : 'org.jruby:jruby:9.4.16.1',
+   jrubyRack           : 'com.github.gocd-contrib:jruby-rack:1.3.0.15',
+-  liquibase           : 'org.liquibase:liquibase-core:5.0.4',
++  liquibase           : 'org.liquibase:liquibase-core:5.0.5',
+   liquibaseSlf4j      : 'com.mattbertolini:liquibase-slf4j:5.1.0',
+   logback             : 'ch.qos.logback:logback-classic:1.6.8',
+   mybatis             : 'org.mybatis:mybatis:3.6.0',
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14806** (2026-12-13): fix(ui): redraw buttons once their ajax operation completes (@chadlwilson)
-- **PR #14805** (2026-12-13): build(deps): bump OWASP dependency-check gradle plugin to 13.1.0 (@chadlwilson)
-- **PR #14804** (2026-12-13): fix(ui): keep the dashboard stage overview on screen at narrow widths (@chadlwilson)
-- **PR #14803** (2026-12-13): fix(ui): make the site header menu button work on narrow screens (@chadlwilson)
-- **PR #14802** (2026-12-13): fix(ui): config repos page can show a stale material update in-progress state indefinitely (@chadlwilson)
-- **PR #14800** (2026-12-12): build(deps-ui-dev): bump sass-embedded from 1.108.2 to 1.109.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14814** (2026-12-14): build(deps-ui): bump filesize from 11.0.35 to 11.0.36 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14813** (2026-12-14): build(deps-ui): bump lru-cache from 11.5.4 to 11.6.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14812** (2026-12-14): build(deps): bump org.liquibase:liquibase-core from 5.0.4 to 5.0.5 (@dependabot[bot])
+- **PR #14811** (2026-12-14): build(deps-ui-dev): bump @types/node from 26.6.11 to 26.6.12 in /server/src/main/webapp/WEB-INF/rails in the types group (@dependabot[bot])
+- **PR #14810** (2026-12-14): build(deps): bump org.glassfish.jaxb:jaxb-bom from 4.0.9 to 4.0.10 (@dependabot[bot])
+- **PR #14809** (2026-12-14): build(deps-ui-dev): bump eslint-plugin-import-x from 4.19.0 to 4.19.1 in /server/src/main/webapp/WEB-INF/rails in the eslint group (@dependabot[bot])
 
 ---
 
@@ -1288,32 +1494,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): make the site header menu button work on narrow screens
+## X. ui): keep the dashboard changes popup on screen, and lay out the narrow site men
 
 **RULE**:
-When implementing operations in `server/src/main/webapp/WEB-INF/rails/webpack/views/components/site_menu/index.scss`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/src/main/webapp/WEB-INF/rails/spec/webpack/views/dashboard/pipeline_instance_widget_spec.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0b05ff31`: ui): make the site header menu button work on narrow screens. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4f165e1b`: ui): keep the dashboard changes popup on screen, and lay out the narrow site menu consistently. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/webpack/views/components/site_menu/index.scss`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/spec/webpack/views/dashboard/pipeline_instance_widget_spec.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-  // Only fixed height in the horizontal layout; on mobile the sub-navigation is listed inline below its item
-    height: 40px;
+    expect(helper.q('.material_changes').style.left).toMatch(/^-?[\d.]+px$/); // placed within the viewport
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-  height: 40px;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0b05ff31` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4f165e1b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

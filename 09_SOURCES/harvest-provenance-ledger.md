@@ -19064,3 +19064,4 @@ Every entry in this ledger must capture:
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `3ac2d86a` | Multi-dimensional audit evidence | 2026-12-15T01:36:11.306Z |
 | `learn-dom-h-bdb0f47d` | `project://bitterbot-ai-bitterbot-desktop` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md` | 2026-12-15T01:36:42.388Z |
 | `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `744d547c` | Multi-dimensional audit evidence | 2026-12-15T01:47:14.117Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `e91ec984` | Multi-dimensional audit evidence | 2026-12-15T01:59:09.203Z |
