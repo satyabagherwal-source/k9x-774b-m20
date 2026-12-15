@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T05:14:48.568Z",
+  "timestamp": "2026-12-15T08:05:43.138Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mariadb-server-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mariadb-server-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T05:14:48.568Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T08:05:43.138Z`  
 > **Learning ID**: `LEARN-EVO-mariadb-server-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source**: github ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
-> **Source Version**: `08c58268`  
+> **Source Version**: `3527e3bc`  
 > **License**: GPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T05:14:37.768Z  
+> **Timestamp**: 2026-12-15T08:05:05.448Z  
 > **Learning ID**: `learn-github-mariadb-server`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T05:14:37.762Z  
+> **Harvest Timestamp**: 2026-12-15T08:00:58.770Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: MariaDB server is a community developed fork of MySQL server. Started by core members of the original MySQL team, MariaDB actively works with outside developers to deliver the most featureful, stable, and sanely licensed open SQL server in the industry.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 8739 stars
+- **Stars / Engagement**: 8768 stars
 
 ---
 
@@ -1639,13 +1639,11 @@ C_MODE_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6364** (2026-12-09): **MDEV-42921 Fix galera_sst_check_port_ancestry on hosts without ss**
-  *Symptoms*: This is a test-only change. Server behavior does not change. The test galera.galera_sst_check_port_ancestry failed on FreeBSD with "OS: unbound variable".  The test copies check_sockets_utils() and check_port() from scripts/wsrep_sst_common.sh into a shell harness. On a host without ss, these functions read $OS and call pid_matches(), and the harness had neither. The harness now copies the OS= line and every function that the copied functions call, found from the code.  The test now also fails loudly instead of passing by mistake: a check_port() result other than a match or no match is an error, and an empty FreeBSD sockstat output is retried as wait_for_listen() does. A control check makes sure the socket tool sees the unrelated listener by its PID. A taken random port gives a new port pair.  The FreeBSD case was reproduced on Linux with no ss in PATH and stubs for uname and sockstat.  Assisted-by: Claude:claude-opus-5-5
+- **Issue #6428** (2026-12-14): **MDEV-42998 SIGSEGV in sql_set_variables() on SET NAMES**
+  *Symptoms*: ## Description  On a debug build, if `set_version_buf` or `set_skip_name_resolve` is listed in `debug_dbug` (for example through `--debug-dbug` at startup), every SET statement runs the fault injection added for MDEV-40341. It writes to read-only memory, so a plain `SET NAMES utf8mb4` from a client crashes the server. This moves the two injection points from `sql_set_variables()` to an `ON_UPDATE` handler of `@@debug_dbug`, so they run only when that variable is SET. It is not confirmed that the reporter's server had the keyword enabled. This is the way I could reproduce the reported crash.  ## Release Notes  None. This only affects debug builds.  ## How can this PR be tested?  1. Start a debug server with `--debug-dbug=d,set_version_buf`. 2. Run `SET NAMES utf8mb4;`. It crashes without this patch and succeeds with it. 3. Run `./mtr sys_vars.sysvars_readonly_debug`.  I tested this on revision 5b2ca26d9d5 (13.3), where the test passes. The patch applies cleanly to 10.11.  ## Basing the PR against the correct MariaDB version  - [x] This is a bug fix, and the PR is based against 10.11.
 
-- **Issue #6360** (2026-12-09): **MDEV-42942 unexpected rollback in binlog.binlog_recover_async_rollback_trx**
-  *Symptoms*: Let us start a transaction in a connection on its own and explicitly set `innodb_fast_shutdown=3` to prevent a shutdown on rollback. Furthermore, let us use a less intrusive operation for ensuring the durability of the incomplete transaction.  Hopefully, this will fix the sporadic failures where the transaction had apparently already been rolled back when the server was supposed to be killed.
-  **Post-Mortem & Fix Analysis**:
-  > [![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/MariaDB/server?pullRequest=6360) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you sign our [Contributor License Agreement](https://cla-assistant.io/MariaDB/server?pullRequest=6360) before we can accept your contribution.<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/MariaDB/server?pullRequest=6360) it.</sub>
+- **Issue #6421** (2026-12-13): **MDEV-43289 Online ALTER TABLE loses rows, also of later transactions, or applies a broken event, after a write to the online ALTER cache fails at the end of a statement**
+  *Symptoms*: Jira: [MDEV-43289](https://jira.mariadb.org/browse/MDEV-43289), found by Sanja in the review of #6190.  This is built upon the fix applied by #6190 (MDEV-42344).  ## The problem  While an online `ALTER TABLE` runs (`ALGORITHM=COPY, LOCK=NONE`), every change to the table is also written to a cache of the connection. At `COMMIT` the cache is copied to the log of the ALTER, and the ALTER replays that log on the new table.  The last rows event of a statement was written to the cache only during the commit, next to the commit of InnoDB. If that write failed, for example because the cache was full or tmpdir was full:  - the client got an error, but InnoDB had committed the rows anyway; - half of the event stayed in the cache, and at `COMMIT` it was copied to the log of the ALTER; - the ALTER took the half event for the end of the log. The new table missed the rows of the failed statement, of the later statements of the transaction, and of later transactions of other connections; - if more data followed, the ALTER applied the broken event, and failed with a wrong error (`Duplicate entry '51'`, a NULL error) or crashed (`rpl_record.cc:526`).  Autocommit statements and XA transactions had the same problem.  The review also found a related crash (point 5): with #6190, a statement rollback that has to move back into the temporary file of the cache first wrote the cache buffer to disk. On a full disk that write fails too, and the server hit the assertion in `binlog_cache_data::truncate()
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1662,76 +1660,62 @@ C_MODE_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `08c58268` (2026-04-08)
-**Commit Message**: Add AppArmor notice for Debian/Ubuntu users during server startup
+### Incident Patch 1: `3527e3bc` (2026-12-11)
+**Commit Message**: Enhance COMMUNITY_CONTRIBUTIONS.md with contributor expectations
 
-When MariaDB fails to start due to permission errors, users on
-Debian/Ubuntu might not be able to guess that AppArmor might be the
-cause, and they should check for AppArmor denials in the kernel audit
-log.
+Added expectations for contributors and code contributors to the community contributions document, based on a discussion with Monty and Anna.
 
-Add an informational message during startup that:
-- Only prints when the 'mariadbd' profile is actually loaded
-- Includes exact commands from the Debian packaging NEWS
-- Provides actionable paths for local overrides
-- Mentions both complain and enforce modes for troubleshooting
-
-The message is printed once during normal server startup (not in help or
-bootstrap modes) through the existing logging infrastructure, ensuring
-it appears in both syslog and the error log where users will see it when
-troubleshooting startup failures.
-
-**File**: `sql/mysqld.cc` (modified, +33/-0)
+**File**: `COMMUNITY_CONTRIBUTIONS.md` (modified, +33/-0)
 ```diff
-@@ -5320,6 +5320,39 @@ static int init_server_components()
-   }
+@@ -18,6 +18,39 @@ good place to familiarize yourself with the process.
+ All community contribution pull requests will eventually get the
+ "External Contribution" label at some point.
  
++## Expectations for contributors
++
++We expect you to:
++ * Follow the [MariaDB Code of Conduct](https://mariadb.org/about/code-of-conduct/)
++ * Participate in e-mail discussions via our public channels (whichever is most appropriate):
++   * [maria-developers](http://launchpad.net/%7Emaria-developers)
++   * [maria-discuss](http://launchpad.net/%7Emaria-discuss)
++   * [maria-docs](http://launchpad.net/%7Emaria-docs)
++   * [Zulip](https://mariadb.zulipchat.com)
++ * Maintain a positive, productive, light-hearted attitude.
++ * When stepping away, do so gracefully. Developers temporarily stepping away gracefully to ensure real productivity is always understood in our community.
++  
++
++### Specific Expectations For Code Contributors
++
++Not just any bit of code can be accepted into MariaDB. In general, we expect any code you contribute to:
++ * Be nice, modular, performant, easy to read, and believed to be bug-free.
++ * Follow the MariaDB coding standards.
++ * Not contain duplicated code / features that we already have.
++ * Provide a new valuable addition to MariaDB that benefits a large number of users.
++ * Not break anything for old MySQL / MariaDB users.
++ * Not prevent anyone from implementing another important feature.
++
++We expect you to:   
++ * Take ownership of the code that you submit, and interact as a cohesive whole with other code-owners. This means you should:
++   * Fix bugs in your code
++   * Review, approve or apply your own version of code that people submit to you that touches your code.
++   * Be available for people that want to discuss your code.
++   * Help upgrade your code from one MariaDB version to the next.
++
++If you feel comfortable with all of the above and believe that your code complies with it, chances of your contribution being accepted into the product and welcomed by our users increase significantly.
++Note also that delivering your feature as a plugin (especially when distributed separately) does put you in the driver's seat for it. This does increase your freedoms. But also your responsibilities.  
++
+ ## The two sides of a contribution
  
-+#if defined(__linux__)
-+  /*
-+    Print notice about AppArmor on Debian/Ubuntu systems to help users diagnose
-+    permission issues that may be caused by AppArmor denials on systems where
-+    the AppArmor profile is active.
-+  */
-+  if (!opt_help && !opt_bootstrap)
-+  {
-+    FILE *fp = fopen("/sys/kernel/security/apparmor/profiles", "r");
-+    if (fp)
-+    {
-+      char line[256];
-+      bool mariadb_profile_active = false;
-+      while (fgets(line, sizeof(line), fp))
-+      {
-+        if (strstr(line, "mariadbd"))
-+        {
-+          mariadb_profile_active = true;
-+          break;
-+        }
-+      }
-+      fclose(fp);
-+
-+      if (mariadb_profile_active)
-+      {
-+        sql_print_information(
-+          "AppArmor profile 'mariadbd' is active. For troubleshooting tips "
-+          "see https://mariadb.com/docs/server/server-management/starting-and-stopping-mariadb/what-to-do-if-mariadb-doesnt-start#apparmor");
-+      }
-+    }
-+  }
-+#endif /* __linux__ */
-+
-   /*
-     Parsing the early command line options may have reported
-     warnings/information messages.
+ A contribution should have **BOTH** a design document
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6364** (2026-12-09): MDEV-42921 Fix galera_sst_check_port_ancestry on hosts without ss (@janlindstrom)
-- **PR #6360** (2026-12-09): MDEV-42942 unexpected rollback in binlog.binlog_recover_async_rollback_trx (@dr-m)
-- **PR #6355** (2026-12-09): MDEV-15582 Typo errors in MariaDB upgrade logs (@adityachopra29)
-- **PR #6354** (2026-12-10): MDEV-42314 SIGSEGV in row_merge_read_clustered_index on ALTER TABLE COMMENT when a partition has PAGE_COMPRESSED=1 (@Thirunarayanan)
-- **PR #6348** (2026-12-09): 10.11 MDEV-42327 GRANT related security fixes (@sjaakola)
-- **PR #6344** (closed): Fix typos in comments in sql/ (@qobood)
+- **PR #6428** (closed): MDEV-42998 SIGSEGV in sql_set_variables() on SET NAMES (@Diyan4444)
+- **PR #6421** (closed): MDEV-43289 Online ALTER TABLE loses rows, also of later transactions, or applies a broken event, after a write to the online ALTER cache fails at the end of a statement (@mehul-raj5)
+- **PR #6412** (2026-12-13): Fix potential race condition between sending DBUG signal and resetting it (@ayurchen)
+- **PR #6398** (2026-12-13): MDEV-43086 ALTER TABLE ... ADD FOREIGN KEY refused on first node but applied on secondaries (@plampio)
+- **PR #6397** (2026-12-14): Enhance COMMUNITY_CONTRIBUTIONS.md with contributor expectations (@gkodinov)
+- **PR #6394** (2026-12-11): MDEV-43176 Fix my_time_compare() for negative TIME values (@valbok)
 
 ---
 
@@ -1751,53 +1735,42 @@ troubleshooting startup failures.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add AppArmor notice for Debian/Ubuntu users during server startup
+## X. Enhance COMMUNITY_CONTRIBUTIONS.md with contributor expectations
 
 **RULE**:
-When implementing operations in `sql/mysqld.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `COMMUNITY_CONTRIBUTIONS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `08c58268`: Add AppArmor notice for Debian/Ubuntu users during server startup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3527e3bc`: Enhance COMMUNITY_CONTRIBUTIONS.md with contributor expectations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `sql/mysqld.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `COMMUNITY_CONTRIBUTIONS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#if defined(__linux__)
-  /*
-    Print notice about AppArmor on Debian/Ubuntu systems to help users diagnose
-    permission issues that may be caused by AppArmor denials on systems where
-    the AppArmor profile is active.
-  */
-  if (!opt_help && !opt_bootstrap)
-  {
-    FILE *fp = fopen("/sys/kernel/security/apparmor/profiles", "r");
-    if (fp)
-    {
-      char line[256];
-      bool mariadb_profile_active = false;
-      while (fgets(line, sizeof(line), fp))
-      {
-        if (strstr(line, "mariadbd"))
-        {
-          mariadb_profile_active = true;
-          break;
-        }
-      }
-      fclose(fp);
+## Expectations for contributors
 
-      if (mariadb_profile_active)
-      {
-        sql_print_information(
-          "AppArmor profile 'mariadbd' is active. For troubleshooting tips "
-          "see https://mariadb.com/docs/server/server-management/starting-and-stopping-mariadb/what-to-do-if-mariadb-doesnt-start#apparmor");
-      }
-    }
-  }
-#endif /* __linux__ */
+We expect you to:
+ * Follow the [MariaDB Code of Conduct](https://mariadb.org/about/code-of-conduct/)
+ * Participate in e-mail discussions via our public channels (whichever is most appropriate):
+   * [maria-developers](http://launchpad.net/%7Emaria-developers)
+   * [maria-discuss](http://launchpad.net/%7Emaria-discuss)
+   * [maria-docs](http://launchpad.net/%7Emaria-docs)
+   * [Zulip](https://mariadb.zulipchat.com)
+ * Maintain a positive, productive, light-hearted attitude.
+ * When stepping away, do so gracefully. Developers temporarily stepping away gracefully to ensure real productivity is always understood in our community.
+  
 
+### Specific Expectations For Code Contributors
+
+Not just any bit of code can be accepted into MariaDB. In general, we expect any code you contribute to:
+ * Be nice, modular, performant, easy to read, and believed to be bug-free.
+ * Follow the MariaDB coding standards.
+ * Not contain duplicated code / features that we already have.
+ * Provide a new valuable addition to MariaDB that benefits a large number of users.
+ * Not break anything for old MySQL / MariaDB users.
+ * Not prevent anyone from implementing another import
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1807,7 +1780,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `08c58268` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3527e3bc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

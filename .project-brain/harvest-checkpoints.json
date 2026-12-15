@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T07:49:13.514Z",
+  "last_updated": "2026-12-15T08:05:06.376Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8856,14 +8856,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mariadb-server",
-      "content_hash": "16ca2520958f197ca0d37e1cc0783bb585a1d080047f400c1b24f12c737a021b",
-      "verified_at": "2026-12-12T07:54:03.871Z",
+      "content_hash": "8ad1e113429b2b0430e26ce8701a2c190eadbe5c59641fce3f201c67c4fcc8d5",
+      "verified_at": "2026-12-15T08:05:06.375Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T07:54:03.871Z"
+      "last_updated": "2026-12-15T08:05:06.375Z"
     },
     "NG-ZORRO/ng-zorro-antd": {
       "repository": "NG-ZORRO/ng-zorro-antd",
@@ -13701,14 +13701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-scrapy-plugins-scrapy-playwright",
-      "content_hash": "d12f4cdb934a688198adfb95f3445b268942b7a2d6826cb17ed66a1f187349ff",
-      "verified_at": "2026-12-07T05:04:14.558Z",
+      "content_hash": "1ada7224bb0804cccb2c798307e036e36036cdd3ae1fe3599aca32cb3f7a65ca",
+      "verified_at": "2026-12-15T08:04:17.294Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T05:04:14.558Z"
+      "last_updated": "2026-12-15T08:04:17.294Z"
     },
     "rechsteiner/Parchment": {
       "repository": "rechsteiner/Parchment",

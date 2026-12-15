@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T07:49:22.616Z",
+  "last_updated": "2026-12-15T08:05:46.483Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-15T07:26:54.698Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-15T07:49:20.501Z",
+      "processed_at": "2026-12-15T08:05:44.226Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1848,7 +1848,7 @@
       "staged_for_review": 0
     },
     "mariadb-server-learnings.md": {
-      "processed_at": "2026-12-10T05:14:47.698Z",
+      "processed_at": "2026-12-15T08:05:42.039Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4518,8 +4518,8 @@
       "staged_for_review": 1
     },
     "scrapy-plugins-scrapy-playwright-learnings.md": {
-      "processed_at": "2026-12-07T05:04:21.157Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-15T08:05:38.395Z",
+      "promoted_canonical": 1,
       "staged_for_review": 1
     },
     "valeriansaliou-sonic-learnings.md": {
@@ -4898,7 +4898,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10980,
-  "total_canonical_promoted": 972,
-  "total_staged_for_review": 8166
+  "total_dossiers_evaluated": 10983,
+  "total_canonical_promoted": 973,
+  "total_staged_for_review": 8169
 }

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-9KAW",
-    "timestamp": "2026-12-12T22:19:43.496Z",
-    "repository": "iii-hq/iii",
-    "learningId": "learn-github-iii-hq-iii",
-    "contentHash": "6188b40bcea941ce4570a345bfe7d689e9d27ecf27580f0a808a81f8a6389e3a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-3JAI",
-    "timestamp": "2026-12-12T22:43:01.866Z",
-    "repository": "max-sixty/worktrunk",
-    "learningId": "learn-github-max-sixty-worktrunk",
-    "contentHash": "13397a9ec9964262bd602d8e3e90a15a4f6606f55290e79e1aed23a340e60a08",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-3SIM",
     "timestamp": "2026-12-12T22:43:13.822Z",
     "repository": "matrixorigin/matrixone",
@@ -7492,6 +7462,36 @@
     "contentHash": "b52af7a08fe73c0dbaa4172f70c3d7d469e02e84be54e60e602f00f69722bc1a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-10QN",
+    "timestamp": "2026-12-15T08:04:17.279Z",
+    "repository": "scrapy-plugins/scrapy-playwright",
+    "learningId": "learn-github-scrapy-plugins-scrapy-playwright",
+    "contentHash": "1ada7224bb0804cccb2c798307e036e36036cdd3ae1fe3599aca32cb3f7a65ca",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-22JQ",
+    "timestamp": "2026-12-15T08:05:06.278Z",
+    "repository": "MariaDB/server",
+    "learningId": "learn-github-mariadb-server",
+    "contentHash": "8ad1e113429b2b0430e26ce8701a2c190eadbe5c59641fce3f201c67c4fcc8d5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

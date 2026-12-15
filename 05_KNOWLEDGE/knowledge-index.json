@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T07:49:22.324Z",
+  "last_updated": "2026-12-15T08:05:46.202Z",
   "total_verified_learnings": 9322,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35889,
+  "total_items": 35898,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -247814,9 +247814,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd5256039d2d4e41b30e25bf876172459f10b0c13fc49107a6aae70c245a35aa",
+      "content_hash": "342381f444d5472f548897f1c8773f515d57305bb8781fa21342fe3c75d48fde",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T07:49:22.324Z"
+      "persisted_at": "2026-12-15T08:05:46.202Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -271139,8 +271139,8 @@
       "slug": "mariadb-server",
       "platform": "github",
       "source_url": "https://github.com/MariaDB/server",
-      "source_version": "1ef842e9",
-      "content_hash": "16ca2520958f197ca0d37e1cc0783bb585a1d080047f400c1b24f12c737a021b",
+      "source_version": "3527e3bc",
+      "content_hash": "8ad1e113429b2b0430e26ce8701a2c190eadbe5c59641fce3f201c67c4fcc8d5",
       "dossier_path": "07_PROJECT_LEARNING/mariadb-server-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mariadb-server-learnings.md",
       "promoted_rules": [
@@ -271215,7 +271215,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T07:54:03.491Z",
+      "verified_at": "2026-12-15T08:05:05.894Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271257,10 +271257,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mariadb-server-architecture-intelligence-mariadb-server-core-invariants.md",
       "title": "Architecture Intelligence: MariaDB/server Core Invariants",
       "repository": "MariaDB/server",
-      "source_version": "1ef842e9",
-      "content_hash": "36eafbceec423fda8461c37bafe51c59c8fcd8ca5a170c70790492e29f201f95",
+      "source_version": "3527e3bc",
+      "content_hash": "a3e773bfe82c5908d7235d7de6f834e76606e3e37375edd45a8865ac4b3f0bc3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T07:54:04.500Z"
+      "persisted_at": "2026-12-15T08:05:06.993Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mariadb-server": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mariadb-server",
@@ -271269,10 +271269,10 @@
       "relative_path": "08_VERIFICATION/mariadb-server-verification-protocol-empirical-defect-shield-for-mariadb-server.md",
       "title": "Verification Protocol: Empirical Defect Shield for MariaDB/server",
       "repository": "MariaDB/server",
-      "source_version": "1ef842e9",
-      "content_hash": "ceba5ce29aad7c0a01f3db1783d1fec569f893f00d69e8073052524f29e34682",
+      "source_version": "3527e3bc",
+      "content_hash": "7a6083fdc7e210011a5bf17b13b6ed6a947df0ae572ee9dbd6c2504a60039142",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T07:54:04.782Z"
+      "persisted_at": "2026-12-15T08:05:07.262Z"
     },
     "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant",
@@ -271306,9 +271306,9 @@
       "title": "Architecture Intelligence: mariadb-server-learnings Core Invariants",
       "repository": "mariadb-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d90bd79e46be675d056f65c56b9d2744bd37f894d3f58d1479a91f7ddc2851d",
+      "content_hash": "3857c19df8e05f8d48d3e2863e7c3a7fa8549460a9e25c75f7bf7fb287f2757b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T05:14:49.128Z"
+      "persisted_at": "2026-12-15T08:05:43.625Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mariadb-server-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mariadb-server-learnings",
@@ -271318,9 +271318,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mariadb-server-learnings",
       "repository": "mariadb-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "191961779da3dc95f4a7ef0dbc0909423d988a229adea31c67bc51c180c27291",
+      "content_hash": "feb2668cca19b712d05deef9541331f72ebde535fac767e7da5ef2299b2a7249",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T05:14:49.460Z"
+      "persisted_at": "2026-12-15T08:05:43.919Z"
     },
     "rule-8714": {
       "learning_id": "rule-8714",
@@ -448035,14 +448035,29 @@
       "slug": "scrapy-plugins-scrapy-playwright",
       "platform": "github",
       "source_url": "https://github.com/scrapy-plugins/scrapy-playwright",
-      "source_version": "f3fdcb71",
-      "content_hash": "d12f4cdb934a688198adfb95f3445b268942b7a2d6826cb17ed66a1f187349ff",
+      "source_version": "dd0fd459",
+      "content_hash": "1ada7224bb0804cccb2c798307e036e36036cdd3ae1fe3599aca32cb3f7a65ca",
       "dossier_path": "07_PROJECT_LEARNING/scrapy-plugins-scrapy-playwright-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/scrapy-plugins-scrapy-playwright-learnings.md",
       "promoted_rules": [
         {
           "number": 12700,
           "title": "Omit CDP endpoints from connection logs",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14130,
+          "title": "Invariant Object Truthiness Protocol",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14131,
+          "title": "Dual Event Synchronization with Strict Timeout Escalation",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14132,
+          "title": "Thread-Safe Cross-Event-Loop Future Resolution",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -448051,7 +448066,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T05:04:14.227Z",
+      "verified_at": "2026-12-15T08:04:16.942Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -448093,10 +448108,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapy-plugins-scrapy-playwright-technical-construction-intelligence-scrapy-plug.md",
       "title": "Technical Construction Intelligence: scrapy-plugins/scrapy-playwright Core Invariants",
       "repository": "scrapy-plugins/scrapy-playwright",
-      "source_version": "f3fdcb71",
-      "content_hash": "0a06b0a816d06ec0eaec2cb4b67cbdb4ae9dea8f3603397ac60d17277f4589ed",
+      "source_version": "dd0fd459",
+      "content_hash": "8975c593b45955ae5e16a82db3ea4bc84c5ed28c6f73bc2e7a366d7efbc272a9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T05:04:15.134Z"
+      "persisted_at": "2026-12-15T08:04:18.491Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-scrapy-plugins-scrapy-playwrig": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-scrapy-plugins-scrapy-playwrig",
@@ -448106,9 +448121,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for scrapy-plugins-scrapy-playwright-learnings",
       "repository": "scrapy-plugins-scrapy-playwright-learnings",
       "source_version": "HEAD",
-      "content_hash": "c06557d70bd49a9e5f92007af566165c13a740d9436ad29f33edb473b75fec4f",
+      "content_hash": "42b1c9548199bd15a00a6bc959e0e2ba7983078382ed486d68a939a017472940",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T05:04:23.300Z"
+      "persisted_at": "2026-12-15T08:05:41.728Z"
     },
     "domain_intelligence-technical-construction-intelligence-scrapy-plugins-scrapy-playwright-learnings-c": {
       "item_id": "domain_intelligence-technical-construction-intelligence-scrapy-plugins-scrapy-playwright-learnings-c",
@@ -448118,9 +448133,9 @@
       "title": "Technical Construction Intelligence: scrapy-plugins-scrapy-playwright-learnings Core Invariants",
       "repository": "scrapy-plugins-scrapy-playwright-learnings",
       "source_version": "HEAD",
-      "content_hash": "108e8fecd60a0a6cfca17cc8810325b78e1e2ace465a4acf4359f5fce2b5d8c5",
+      "content_hash": "3006ecfe2a0eac041ddded28d3196dc8aad730dde7a187f3051e6e2afd11ccee",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T05:04:23.057Z"
+      "persisted_at": "2026-12-15T08:05:41.165Z"
     },
     "rule-12701": {
       "learning_id": "rule-12701",
@@ -502052,6 +502067,120 @@
       "content_hash": "f5d3d2e174f2961c9ecee004e7a104ccf72bcce20572e897a309df40b31abb63",
       "domain_letter": "M",
       "persisted_at": "2026-12-15T07:49:19.604Z"
+    },
+    "rule-14130": {
+      "learning_id": "rule-14130",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14130,
+      "title": "Invariant Object Truthiness Protocol",
+      "source_url": "https://github.com/scrapy-plugins/scrapy-playwright",
+      "source_version": "dd0fd459",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T08:04:16.942Z"
+    },
+    "rule-14131": {
+      "learning_id": "rule-14131",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14131,
+      "title": "Dual Event Synchronization with Strict Timeout Escalation",
+      "source_url": "https://github.com/scrapy-plugins/scrapy-playwright",
+      "source_version": "dd0fd459",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T08:04:16.942Z"
+    },
+    "rule-14132": {
+      "learning_id": "rule-14132",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14132,
+      "title": "Thread-Safe Cross-Event-Loop Future Resolution",
+      "source_url": "https://github.com/scrapy-plugins/scrapy-playwright",
+      "source_version": "dd0fd459",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T08:04:16.942Z"
+    },
+    "candidate_directive-invariant-object-truthiness-protocol": {
+      "item_id": "candidate_directive-invariant-object-truthiness-protocol",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2RYO-invariant-object-truthiness-protocol.md",
+      "title": "Invariant Object Truthiness Protocol",
+      "repository": "scrapy-plugins-scrapy-playwright-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3af832543819a93ed78161df3bb21dd5fa02a22b3e95ceb7c19d34af255e977d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-15T08:05:39.218Z"
+    },
+    "candidate_directive-dual-event-synchronization-with-strict-timeout-escalation": {
+      "item_id": "candidate_directive-dual-event-synchronization-with-strict-timeout-escalation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2RYP-dual-event-synchronization-with-strict-timeout-escalation.md",
+      "title": "Dual Event Synchronization with Strict Timeout Escalation",
+      "repository": "scrapy-plugins-scrapy-playwright-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8c530df334e6963ce6a3e5e8d47f2a0fe343f76f250a088a6d368ee96c626f15",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T08:05:40.538Z"
+    },
+    "candidate_directive-thread-safe-cross-event-loop-future-resolution": {
+      "item_id": "candidate_directive-thread-safe-cross-event-loop-future-resolution",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2RYP-thread-safe-cross-event-loop-future-resolution.md",
+      "title": "Thread-Safe Cross-Event-Loop Future Resolution",
+      "repository": "scrapy-plugins-scrapy-playwright-learnings",
+      "source_version": "HEAD",
+      "content_hash": "26f00101d93a7e1c8f96b073dabf62544709fa8b9d7ffc2d8ddfee696cd96a90",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T08:05:40.855Z"
+    },
+    "agent_contract-agent-contract-scrapy-plugins-scrapy-playwright-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-scrapy-plugins-scrapy-playwright-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/scrapy-plugins-scrapy-playwright-agent-contract-scrapy-plugins-scrapy-playwright.md",
+      "title": "Agent Contract: scrapy-plugins/scrapy-playwright Autonomous Specialist Persona",
+      "repository": "scrapy-plugins/scrapy-playwright",
+      "source_version": "dd0fd459",
+      "content_hash": "b2b9c0ad936f8df27a7a944413b4a3f4ecab4d1a655102c0dd64bc146255679b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T08:04:18.796Z"
+    },
+    "candidate_directive-enhance-community_contributions-md-with-contributor-expectations": {
+      "item_id": "candidate_directive-enhance-community_contributions-md-with-contributor-expectations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2V4F-enhance-community_contributions-md-with-contributor-expectations.md",
+      "title": "Enhance COMMUNITY_CONTRIBUTIONS.md with contributor expectations",
+      "repository": "mariadb-server-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5175c1895c1a9af4fe1393f716075083a91b92586a15abb26735a6b9ae9e5e37",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T08:05:43.311Z"
+    },
+    "agent_contract-agent-contract-scrapy-plugins-scrapy-playwright-learnings-autonomous-specialist-": {
+      "item_id": "agent_contract-agent-contract-scrapy-plugins-scrapy-playwright-learnings-autonomous-specialist-",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/scrapy-plugins-scrapy-playwright-learnings-agent-contract-scrapy-plugins-scrapy-.md",
+      "title": "Agent Contract: scrapy-plugins-scrapy-playwright-learnings Autonomous Specialist Persona",
+      "repository": "scrapy-plugins-scrapy-playwright-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c19240d5ecdfe7b4e606692a9f1f7875152f37533501c0f74aa1105ae9478c76",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T08:05:41.462Z"
     }
   },
   "ai-builder-brain": {

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T07:49:13.511Z",
-  "total_cycles_completed": 17971,
-  "total_learnings_persisted": 17971,
-  "total_rules_promoted": 15294,
+  "last_updated": "2026-12-15T08:05:06.369Z",
+  "total_cycles_completed": 17973,
+  "total_learnings_persisted": 17973,
+  "total_rules_promoted": 15297,
   "history": [
-    {
-      "timestamp": "2026-12-14T10:04:44.934Z",
-      "repository": "facebook/sam3",
-      "learningId": "learn-huggingface-facebook-sam3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T10:20:38.898Z",
-      "repository": "astral-sh/ruff",
-      "learningId": "learn-github-astral-sh-ruff",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T10:21:09.645Z",
       "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
@@ -1403,6 +1389,20 @@
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T08:04:17.291Z",
+      "repository": "scrapy-plugins/scrapy-playwright",
+      "learningId": "learn-github-scrapy-plugins-scrapy-playwright",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T08:05:06.369Z",
+      "repository": "MariaDB/server",
+      "learningId": "learn-github-mariadb-server",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

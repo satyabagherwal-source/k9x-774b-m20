@@ -19109,3 +19109,6 @@ Every entry in this ledger must capture:
 | `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `235f84c6` | Multi-dimensional audit evidence | 2026-12-15T07:37:08.784Z |
 | `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `44fecf29` | Multi-dimensional audit evidence | 2026-12-15T07:49:03.677Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `1b07817e` | Multi-dimensional audit evidence | 2026-12-15T07:49:13.505Z |
+| `learn-github-scrapy-plugins-scrapy-playwright` | `https://github.com/scrapy-plugins/scrapy-playwright` | `dd0fd459` | Multi-dimensional audit evidence | 2026-12-15T08:04:17.285Z |
+| `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `3527e3bc` | Multi-dimensional audit evidence | 2026-12-15T08:05:06.284Z |
+| `learn-dom-d-d8d55741` | `project://scrapy-plugins-scrapy-playwright` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-playwright-learnings.md` | 2026-12-15T08:05:38.339Z |

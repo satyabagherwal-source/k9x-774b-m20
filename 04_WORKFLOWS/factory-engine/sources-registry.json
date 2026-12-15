@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T07:49:17.229Z",
-    "lastVerified": "2026-12-15T07:49:17.229Z",
+    "lastChecked": "2026-12-15T08:05:10.038Z",
+    "lastVerified": "2026-12-15T08:05:10.038Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -293,8 +293,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T07:10:14.035Z",
-    "lastVerified": "2026-12-15T07:10:14.035Z",
+    "lastChecked": "2026-12-15T08:00:55.090Z",
+    "lastVerified": "2026-12-15T08:00:55.090Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1204,9 +1204,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-15T02:08:22.538Z",
+    "lastChecked": "2026-12-15T08:00:50.109Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-15T02:08:22.538Z"
+    "lastVerified": "2026-12-15T08:00:50.109Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -4286,9 +4286,9 @@
   "telemt-telemt": {
     "name": "telemt",
     "officialUrl": "https://github.com/telemt/telemt",
-    "lastChecked": "2026-12-13T21:49:28.162Z",
+    "lastChecked": "2026-12-15T08:00:40.118Z",
     "revisionIdentifier": "dac7aeee",
-    "lastVerified": "2026-12-13T21:49:28.162Z"
+    "lastVerified": "2026-12-15T08:00:40.118Z"
   },
   "hf-meta-llama-meta-llama-3-8b-instruct": {
     "name": "meta-llama/Meta-Llama-3-8B-Instruct",
@@ -6065,11 +6065,21 @@
     "lastVerified": "2026-12-15T05:49:39.159Z"
   },
   "mariadb-server": {
-    "name": "server",
+    "name": "MariaDB/server",
     "officialUrl": "https://github.com/MariaDB/server",
-    "lastChecked": "2026-12-14T03:47:41.826Z",
-    "revisionIdentifier": "1ef842e9",
-    "lastVerified": "2026-12-14T03:47:41.826Z"
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-15T08:00:58.770Z",
+    "lastVerified": "2026-12-15T08:00:58.770Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mariadb-server",
+    "contentHash": "8ad1e113429b2b0430e26ce8701a2c190eadbe5c59641fce3f201c67c4fcc8d5",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "domcyrus-rustnet": {
     "name": "domcyrus/rustnet",
@@ -6723,12 +6733,12 @@
     "lastVerified": "2026-12-14T06:08:07.745Z"
   },
   "dosco-deeporg": {
-    "name": "dosco/deeporg",
+    "name": "deeporg",
     "officialUrl": "https://github.com/dosco/deeporg",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-14T06:08:14.398Z",
-    "lastVerified": "2026-12-14T06:08:14.398Z",
+    "lastChecked": "2026-12-15T08:00:47.611Z",
+    "lastVerified": "2026-12-15T08:00:47.611Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dosco-deeporg",
@@ -6737,7 +6747,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "1684e70d"
   },
   "tickernelz-opencode-mem": {
     "name": "opencode-mem",
@@ -9519,5 +9530,29 @@
     "lastChecked": "2026-12-15T07:49:01.001Z",
     "revisionIdentifier": "f5330cb5",
     "lastVerified": "2026-12-15T07:49:01.001Z"
+  },
+  "scrapy-plugins-scrapy-playwright": {
+    "name": "scrapy-plugins/scrapy-playwright",
+    "officialUrl": "https://github.com/scrapy-plugins/scrapy-playwright",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-15T08:00:47.443Z",
+    "lastVerified": "2026-12-15T08:00:47.443Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-scrapy-plugins-scrapy-playwright",
+    "contentHash": "1ada7224bb0804cccb2c798307e036e36036cdd3ae1fe3599aca32cb3f7a65ca",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gonzalezreal-swift-markdown-ui": {
+    "name": "swift-markdown-ui",
+    "officialUrl": "https://github.com/gonzalezreal/swift-markdown-ui",
+    "lastChecked": "2026-12-15T08:00:45.066Z",
+    "revisionIdentifier": "8371aeb3",
+    "lastVerified": "2026-12-15T08:00:45.066Z"
   }
 }

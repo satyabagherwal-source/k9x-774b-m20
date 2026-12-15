@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source**: github ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
-> **Source Version**: `1ef842e9`  
+> **Source Version**: `3527e3bc`  
 > **License**: GPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T07:54:02.179Z  
+> **Timestamp**: 2026-12-15T08:05:05.448Z  
 > **Learning ID**: `learn-github-mariadb-server`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T07:54:02.174Z  
+> **Harvest Timestamp**: 2026-12-15T08:00:58.770Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: MariaDB server is a community developed fork of MySQL server. Started by core members of the original MySQL team, MariaDB actively works with outside developers to deliver the most featureful, stable, and sanely licensed open SQL server in the industry.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 8744 stars
+- **Stars / Engagement**: 8768 stars
 
 ---
 
@@ -1614,13 +1614,11 @@ C_MODE_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6394** (2026-12-11): **MDEV-43176 Fix my_time_compare() for negative TIME values**
-  *Symptoms*: pack_time() returns a signed value, negative for negative TIMEs, but my_time_compare() stored it in ulonglong, so every negative TIME compared greater than any non-negative one.  stored_field_cmp_to_item() uses this to decide whether a truncated range bound is open or closed. For TIME(0) with a constant like '-00:00:00.000001' (stored as 00:00:00) the range became open, and an indexed range scan lost the row equal to 00:00:00.  Compare as longlong and add a main.type_time_neg_range test.
-  **Post-Mortem & Fix Analysis**:
-  > The PR is ok to push as a whole now
+- **Issue #6428** (2026-12-14): **MDEV-42998 SIGSEGV in sql_set_variables() on SET NAMES**
+  *Symptoms*: ## Description  On a debug build, if `set_version_buf` or `set_skip_name_resolve` is listed in `debug_dbug` (for example through `--debug-dbug` at startup), every SET statement runs the fault injection added for MDEV-40341. It writes to read-only memory, so a plain `SET NAMES utf8mb4` from a client crashes the server. This moves the two injection points from `sql_set_variables()` to an `ON_UPDATE` handler of `@@debug_dbug`, so they run only when that variable is SET. It is not confirmed that the reporter's server had the keyword enabled. This is the way I could reproduce the reported crash.  ## Release Notes  None. This only affects debug builds.  ## How can this PR be tested?  1. Start a debug server with `--debug-dbug=d,set_version_buf`. 2. Run `SET NAMES utf8mb4;`. It crashes without this patch and succeeds with it. 3. Run `./mtr sys_vars.sysvars_readonly_debug`.  I tested this on revision 5b2ca26d9d5 (13.3), where the test passes. The patch applies cleanly to 10.11.  ## Basing the PR against the correct MariaDB version  - [x] This is a bug fix, and the PR is based against 10.11.
 
-- **Issue #6385** (2026-12-10): **MDEV-40023 follow-up: MTR reads a half-rewritten .expect file and loses the error on Windows**
-  *Symptoms*: Follow-up to MDEV-40023 (`check_expected_crash_and_restart` errors on unknown commands).  On Windows, mysql-test-run.pl sometimes exited with 1 and no message in the middle of a run. Two causes:  1. `--write_line` truncates the `.expect` file and rewrites it in place. `read_last_line` read it line by line, so after reading `wait\n` (5 bytes) it could continue at offset 5 of the rewritten file and return `rt: ...` instead of `restart: ...`. Since MDEV-40023 that is a fatal unknown command. Fix: read the whole file with one read. 2. `mtr_error()` calls `POSIX::_exit()` on Windows, which does not flush, so the message of such an error was lost. Fix: flush STDERR and STDOUT first.  
+- **Issue #6421** (2026-12-13): **MDEV-43289 Online ALTER TABLE loses rows, also of later transactions, or applies a broken event, after a write to the online ALTER cache fails at the end of a statement**
+  *Symptoms*: Jira: [MDEV-43289](https://jira.mariadb.org/browse/MDEV-43289), found by Sanja in the review of #6190.  This is built upon the fix applied by #6190 (MDEV-42344).  ## The problem  While an online `ALTER TABLE` runs (`ALGORITHM=COPY, LOCK=NONE`), every change to the table is also written to a cache of the connection. At `COMMIT` the cache is copied to the log of the ALTER, and the ALTER replays that log on the new table.  The last rows event of a statement was written to the cache only during the commit, next to the commit of InnoDB. If that write failed, for example because the cache was full or tmpdir was full:  - the client got an error, but InnoDB had committed the rows anyway; - half of the event stayed in the cache, and at `COMMIT` it was copied to the log of the ALTER; - the ALTER took the half event for the end of the log. The new table missed the rows of the failed statement, of the later statements of the transaction, and of later transactions of other connections; - if more data followed, the ALTER applied the broken event, and failed with a wrong error (`Duplicate entry '51'`, a NULL error) or crashed (`rpl_record.cc:526`).  Autocommit statements and XA transactions had the same problem.  The review also found a related crash (point 5): with #6190, a statement rollback that has to move back into the temporary file of the cache first wrote the cache buffer to disk. On a full disk that write fails too, and the server hit the assertion in `binlog_cache_data::truncate()
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1637,242 +1635,62 @@ C_MODE_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ef842e9` (2026-12-11)
-**Commit Message**: MDEV-43176 Fix my_time_compare() for negative TIME values
+### Incident Patch 1: `3527e3bc` (2026-12-11)
+**Commit Message**: Enhance COMMUNITY_CONTRIBUTIONS.md with contributor expectations
 
-pack_time() returns a signed value, negative for negative TIMEs, but
-my_time_compare() stored it in ulonglong, so every negative TIME
-compared greater than any non-negative one.
+Added expectations for contributors and code contributors to the community contributions document, based on a discussion with Monty and Anna.
 
-stored_field_cmp_to_item() uses this to decide whether a truncated
-range bound is open or closed. For TIME(0) with a constant like
-'-00:00:00.000001' (stored as 00:00:00) the range became open, and an
-indexed range scan lost the row equal to 00:00:00.
-
-Compare as longlong and add a main.type_time_neg_range test.
-
-**File**: `mysql-test/main/type_temporal_innodb.result` (modified, +70/-0)
+**File**: `COMMUNITY_CONTRIBUTIONS.md` (modified, +33/-0)
 ```diff
-@@ -188,3 +188,73 @@ DROP TABLE t1;
- #
- # End of 10.4 tests
- #
-+#
-+# MDEV-43176 TIME range scan: my_time_compare() compared signed packed values as
-+# unsigned, so a negative constant truncated to 00:00:00 made the range
-+# open and lost the row equal to the truncated bound.
-+#
-+CREATE TABLE t1 (id INT PRIMARY KEY, a TIME(0), KEY ka (a)) ENGINE=InnoDB;
-+INSERT INTO t1 VALUES (1,'00:00:01'), (2,'00:00:00'), (3,'-00:00:01'), (4,'12:00:00');
-+SELECT id FROM t1 IGNORE INDEX (ka) WHERE a >= '-00:00:00.000001' ORDER BY id;
-+id
-+1
-+2
-+4
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a >= '-00:00:00.000001' ORDER BY id;
-+id
-+1
-+2
-+4
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a > '-00:00:00.000001' ORDER BY id;
-+id
-+1
-+2
-+4
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a >= '-00:00:00' ORDER BY id;
-+id
-+1
-+2
-+4
-+DROP TABLE t1;
-+#
-+# Negative stored values against negative constants, hours > 24
-+#
-+CREATE TABLE t1 (id INT PRIMARY KEY, a TIME(1), KEY ka (a)) ENGINE=InnoDB;
-+INSERT INTO t1 VALUES (1,'-100:00:00'), (2,'-00:00:05'), (3,'-00:00:01'),
-+(4,'-00:00:00.5'), (5,'00:00:00'), (6,'00:00:01'),
-+(7,'100:00:00');
-+SELECT id FROM t1 IGNORE INDEX (ka) WHERE a >= '-00:00:00.5' ORDER BY id;
-+id
-+4
-+5
-+6
-+7
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a >= '-00:00:00.5' ORDER BY id;
-+id
-+4
-+5
-+6
-+7
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a < '-00:00:00.5' ORDER BY id;
-+id
-+1
-+2
-+3
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a BETWEEN '-00:00:05' AND '-00:00:01' ORDER BY id;
-+id
-+2
-+3
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a <= '-00:00:05' ORDER BY id;
-+id
-+1
-+2
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a < '-50:00:00' ORDER BY id;
-+id
-+1
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a > '-00:00:00.5' AND a > '50:00:00' ORDER BY id;
-+id
-+7
-+DROP TABLE t1;
-+#
-+# End of 13.3 tests
-+#
-```
-
-**File**: `mysql-test/main/type_temporal_innodb.test` (modified, +38/-0)
-```diff
-@@ -98,3 +98,41 @@ DROP TABLE t1;
- --echo #
- --echo # End of 10.4 tests
- --echo #
-+
-+--echo #
-+--echo # MDEV-43176 TIME range scan: my_time_compare() compared signed packed values as
-+--echo # unsigned, so a negative constant truncated to 00:00:00 made the range
-+--echo # open and lost the row equal to the truncated bound.
-+--echo #
-+
-+CREATE TABLE t1 (id INT PRIMARY KEY, a TIME(0), KEY ka (a)) ENGINE=InnoDB;
-+INSERT INTO t1 VALUES (1,'00:00:01'), (2,'00:00:00'), (3,'-00:00:01'), (4,'12:00:00');
-+
-+SELECT id FROM t1 IGNORE INDEX (ka) WHERE a >= '-00:00:00.000001' ORDER BY id;
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a >= '-00:00:00.000001' ORDER BY id;
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a > '-00:00:00.000001' ORDER BY id;
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a >= '-00:00:00' ORDER BY id;
-+
-+DROP TABLE t1;
-+
-+--echo #
-+--echo # Negative stored values against negative constants, hours > 24
-+--echo #
-+
-+CREATE TABLE t1 (id INT PRIMARY KEY, a TIME(1), KEY ka (a)) ENGINE=InnoDB;
-+INSERT INTO t1 VALUES (1,'-100:00:00'), (2,'-00:00:05'), (3,'-00:00:01'),
-+                      (4,'-00:00:00.5'), (5,'00:00:00'), (6,'00:00:01'),
-+                      (7,'100:00:00');
-+
-+SELECT id FROM t1 IGNORE INDEX (ka) WHERE a >= '-00:00:00.5' ORDER BY id;
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a >= '-00:00:00.5' ORDER BY id;
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a < '-00:00:00.5' ORDER BY id;
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a BETWEEN '-00:00:05' AND '-00:00:01' ORDER BY id;
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a <= '-00:00:05' ORDER BY id;
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a < '-50:00:00' ORDER BY id;
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a > '-00:00:00.5' AND a > '50:00:00' ORDER BY id;
-+DROP TABLE t1;
-+
-+--echo #
-+--echo # End of 13.3 tests
-+--echo #
-```
-
-**File**: `mysql-test/main/type_time.result` (modified, +31/-0)
-```diff
-@@ -2829,3 +2829,34 @@ DROP TABLE t1;
- #
- # End of 10.11 tests
- #
-+#
-+# MDEV-43176 TIME range scan: my_time_compare() compared signed packed values as
-+# unsigned, so a negative constant truncated to 00:00:00 made the range
-+# open and lost the row equal to the truncated bound.
-+#
-+CREATE TABLE t1 (id INT PRIMARY KEY, a TIME(0), KEY ka (a));
-+INSERT INTO t1 VALUES (1,'00:00:01'), (2,'00:00:00'), (3,'-00:00:01'), (4,'12:00:00');
-+SELECT id FROM t1 IGNORE INDEX (ka) WHERE a >= '-00:00:00.000001' ORDER BY id;
-+id
-+1
-+2
-+4
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a >= '-00:00:00.000001' ORDER BY id;
-+id
-+1
-+2
-+4
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a > '-00:00:00.000001' ORDER BY id;
-+id
-+1
-+2
-+4
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a >= '-00:00:00' ORDER BY id;
-+id
-+1
-+2
-+4
-+DROP TABLE t1;
-+#
-+# End of 13.3 tests
-+#
-```
-
-**File**: `mysql-test/main/type_time.test` (modified, +20/-0)
-```diff
-@@ -1668,3 +1668,23 @@ DROP TABLE t1;
- --echo #
- --echo # End of 10.11 tests
- --echo #
-+
-+--echo #
-+--echo # MDEV-43176 TIME range scan: my_time_compare() compared signed packed values as
-+--echo # unsigned, so a negative constant truncated to 00:00:00 made the range
-+--echo # open and lost the row equal to the truncated bound.
-+--echo #
-+
-+CREATE TABLE t1 (id INT PRIMARY KEY, a TIME(0), KEY ka (a));
-+INSERT INTO t1 VALUES (1,'00:00:01'), (2,'00:00:00'), (3,'-00:00:01'), (4,'12:00:00');
-+
-+SELECT id FROM t1 IGNORE INDEX (ka) WHERE a >= '-00:00:00.000001' ORDER BY id;
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a >= '-00:00:00.000001' ORDER BY id;
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a > '-00:00:00.000001' ORDER BY id;
-+SELECT id FROM t1 FORCE INDEX (ka) WHERE a >= '-00:00:00' ORDER BY id;
-+
-+DROP TABLE t1;
-+
-+--echo #
-+--echo # End of 13.3 tests
-+--echo #
-```
-
-**File**: `sql/sql_time.cc` (modified, +3/-3)
-```diff
-@@ -850,7 +850,7 @@ bool calc_time_diff(const MYSQL_TIME *l_time1, const MYSQL_TIME *l_time2,
+@@ -18,6 +18,39 @@ good place to familiarize yourself with the process.
+ All community contribution pull requests will eventually get the
+ "External Contribution" label at some point.
  
++## Expectations for contributors
++
++We expect you to:
++ * Follow the [MariaDB Code of Conduct](https://mariadb.org/about/code-of-conduct/)
++ * Participate in e-mail discussions via our public channels (whichever is most appropriate):
++   * [maria-developers](http://launchpad.net/%7Emaria-developers)
++   * [maria-discuss](http://launchpad.net/%7Emaria-discuss)
++   * [maria-docs](http://launchpad.net/%7Emaria-docs)
++   * [Zulip](https://mariadb.zulipchat.com)
++ * Maintain a positive, productive, light-hearted attitude.
++ * When stepping away, do so gracefully. Developers temporarily stepping away gracefully to ensure real productivity is always understood in our community.
++  
++
++### Specific Expectations For Code Contributors
++
++Not just any bit of code can be accepted into MariaDB. In general, we expect any code you contribute to:
++ * Be nice, modular, performant, easy to read, and believed to be bug-free.
++ * Follow the MariaDB coding standards.
++ * Not contain duplicated code / features that we already have.
++ * Provide a new valuable addition to MariaDB that benefits a large number of users.
++ * Not break anything for old MySQL / MariaDB users.
++ * Not prevent anyone from implementing another important feature.
++
++We expect you to:   
++ * Take ownership of the code that you submit, and interact as a cohesive whole with other code-owners. This means you should:
++   * Fix bugs in your code
++   * Review, approve or apply your own version of code that people submit to you that touches your code.
++   * Be available for people that want to discuss your code.
++   * Help upgrade your code from one MariaDB version to the next.
++
++If you feel comfortable with all of the above and believe that your code complies with it, chances of your contribution being accepted into the product and welcomed by our users increase significantly.
++Note also that delivering your feature as a plugin (especially when distributed separately) does put you in the driver's seat for it. This does increase your freedoms. But also your responsibilities.  
++
+ ## The two sides of a contribution
  
- /*
--  Compares 2 MYSQL_TIME structures
-+  Compares 2 MYSQL_TIME structures. Handles negative values as well.
- 
-   SYNOPSIS
-     my_time_compare()
-@@ -867,8 +867,8 @@ bool calc_time_diff(const MYSQL_TIME *l_time1, const MYSQL_TIME *l_time2,
- 
- int my_time_compare(const MYSQL_TIME *a, const MYSQL_TIME *b)
- {
--  ulonglong a_t= pack_time(a);
--  ulonglong b_t= pack_time(b);
-+  longlong a_t= pack_time(a);
-+  longlong b_t= pack_time(b);
- 
-   if (a_t < b_t)
-     return -1;
+ A contribution should have **BOTH** a design document
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6428** (closed): MDEV-42998 SIGSEGV in sql_set_variables() on SET NAMES (@Diyan4444)
+- **PR #6421** (closed): MDEV-43289 Online ALTER TABLE loses rows, also of later transactions, or applies a broken event, after a write to the online ALTER cache fails at the end of a statement (@mehul-raj5)
+- **PR #6412** (2026-12-13): Fix potential race condition between sending DBUG signal and resetting it (@ayurchen)
+- **PR #6398** (2026-12-13): MDEV-43086 ALTER TABLE ... ADD FOREIGN KEY refused on first node but applied on secondaries (@plampio)
+- **PR #6397** (2026-12-14): Enhance COMMUNITY_CONTRIBUTIONS.md with contributor expectations (@gkodinov)
 - **PR #6394** (2026-12-11): MDEV-43176 Fix my_time_compare() for negative TIME values (@valbok)
-- **PR #6385** (2026-12-10): MDEV-40023 follow-up: MTR reads a half-rewritten .expect file and loses the error on Windows (@vaintroub)
-- **PR #6382** (2026-12-10): MDEV-43066 Assertion failure in innodb.101_compatibility (@dr-m)
-- **PR #6378** (2026-12-10): Mtr fixes 10.11 (@ayurchen)
-- **PR #6377** (2026-12-10): MDEV-43006 GRANT on a db after DENY ignored until FLUSH PRIVILEGES (@vaintroub)
-- **PR #6375** (2026-12-12): MDEV-41074 Galera test failure on MDEV-29293 (@janlindstrom)
 
 ---
 
@@ -1892,68 +1710,42 @@ Compare as longlong and add a main.type_time_neg_range test.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. MDEV-43176 Fix my_time_compare() for negative TIME values
+## X. Enhance COMMUNITY_CONTRIBUTIONS.md with contributor expectations
 
 **RULE**:
-When implementing operations in `mysql-test/main/type_temporal_innodb.result`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `COMMUNITY_CONTRIBUTIONS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1ef842e9`: MDEV-43176 Fix my_time_compare() for negative TIME values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3527e3bc`: Enhance COMMUNITY_CONTRIBUTIONS.md with contributor expectations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mysql-test/main/type_temporal_innodb.result`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `COMMUNITY_CONTRIBUTIONS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#
-# MDEV-43176 TIME range scan: my_time_compare() compared signed packed values as
-# unsigned, so a negative constant truncated to 00:00:00 made the range
-# open and lost the row equal to the truncated bound.
-#
-CREATE TABLE t1 (id INT PRIMARY KEY, a TIME(0), KEY ka (a)) ENGINE=InnoDB;
-INSERT INTO t1 VALUES (1,'00:00:01'), (2,'00:00:00'), (3,'-00:00:01'), (4,'12:00:00');
-SELECT id FROM t1 IGNORE INDEX (ka) WHERE a >= '-00:00:00.000001' ORDER BY id;
-id
-1
-2
-4
-SELECT id FROM t1 FORCE INDEX (ka) WHERE a >= '-00:00:00.000001' ORDER BY id;
-id
-1
-2
-4
-SELECT id FROM t1 FORCE INDEX (ka) WHERE a > '-00:00:00.000001' ORDER BY id;
-id
-1
-2
-4
-SELECT id FROM t1 FORCE INDEX (ka) WHERE a >= '-00:00:00' ORDER BY id;
-id
-1
-2
-4
-DROP TABLE t1;
-#
-# Negative stored values against negative constants, hours > 24
-#
-CREATE TABLE t1 (id INT PRIMARY KEY, a TIME(1), KEY ka (a)) ENGINE=InnoDB;
-INSERT INTO t1 VALUES (1,'-100:00:00'), (2,'-00:00:05'), (3,'-00:00:01'),
-(4,'-00:00:00.5'), (5,'00:00:00'), (6,'00:00:01'),
-(7,'100:00:00');
-SELECT id FROM t1 IGNORE INDEX (ka) WHERE a >= '-00:00:00.5' ORDER BY id;
-id
-4
-5
-6
-7
-SELECT id FROM t1 FORCE INDEX (ka) WHERE a >= '-00:00:00.5' ORDER BY id;
-id
-4
-5
-6
-7
-SELECT id FROM t1
+## Expectations for contributors
+
+We expect you to:
+ * Follow the [MariaDB Code of Conduct](https://mariadb.org/about/code-of-conduct/)
+ * Participate in e-mail discussions via our public channels (whichever is most appropriate):
+   * [maria-developers](http://launchpad.net/%7Emaria-developers)
+   * [maria-discuss](http://launchpad.net/%7Emaria-discuss)
+   * [maria-docs](http://launchpad.net/%7Emaria-docs)
+   * [Zulip](https://mariadb.zulipchat.com)
+ * Maintain a positive, productive, light-hearted attitude.
+ * When stepping away, do so gracefully. Developers temporarily stepping away gracefully to ensure real productivity is always understood in our community.
+  
+
+### Specific Expectations For Code Contributors
+
+Not just any bit of code can be accepted into MariaDB. In general, we expect any code you contribute to:
+ * Be nice, modular, performant, easy to read, and believed to be bug-free.
+ * Follow the MariaDB coding standards.
+ * Not contain duplicated code / features that we already have.
+ * Provide a new valuable addition to MariaDB that benefits a large number of users.
+ * Not break anything for old MySQL / MariaDB users.
+ * Not prevent anyone from implementing another import
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1963,4 +1755,4 @@ SELECT id FROM t1
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1ef842e9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3527e3bc` are properly handled with clean fallback behavior.

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T07:49:20.478Z",
+  "last_updated": "2026-12-15T08:05:44.206Z",
   "directives": [
     {
       "id": "CD-001",
@@ -150482,6 +150482,77 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-15822A-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-2RYO",
+      "directive_title": "Invariant Object Truthiness Protocol",
+      "source_repo": "scrapy-plugins-scrapy-playwright-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2RYO-invariant-object-truthiness-protocol.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-2RYP",
+      "directive_title": "Thread-Safe Cross-Event-Loop Future Resolution",
+      "source_repo": "scrapy-plugins-scrapy-playwright-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2RYP-thread-safe-cross-event-loop-future-resolution.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-1104",
+      "directive_title": "Thread-Safe Cross-Event-Loop Future Resolution",
+      "source_repo": "scrapy-plugins/scrapy-playwright",
+      "source_commit": "dd0fd459",
+      "staged_file": "11_INBOX/candidate-directives/CD-1104-thread-safe-cross-event-loop-future-resolution.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-2V4F",
+      "directive_title": "Enhance COMMUNITY_CONTRIBUTIONS.md with contributor expectations",
+      "source_repo": "mariadb-server-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2V4F-enhance-community_contributions-md-with-contributor-expectations.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-AD36FE",
+      "directive_title": "Unbounded Wait Hangs on `net::ERR_ABORTED` (BUG-PLAYWRIGHT-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "scrapy-plugins-scrapy-playwright",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AD36FE-unbounded-wait-hangs-on-net-err-aborted-.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-REV-52E673",
+      "directive_title": "Enhance COMMUNITY_CONTRIBUTIONS.md with contributor expectations",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mariadb-server",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-52E673-enhance-community-contributions-md-with-.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-REV-A14405",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A14405-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-15"
     }
   ]

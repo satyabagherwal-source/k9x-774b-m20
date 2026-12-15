@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-15T01:36:42.385Z",
+  "updated_at": "2026-12-15T08:05:38.334Z",
   "statistics": {
-    "total_nodes": 985,
+    "total_nodes": 986,
     "total_edges": 354,
     "domain_distribution": {
-      "D": 502,
+      "D": 503,
       "M": 1,
       "H": 244,
       "J": 30,
@@ -21952,6 +21952,28 @@
       ],
       "created_at": "2026-12-15T01:36:42.385Z",
       "updated_at": "2026-12-15T01:36:42.385Z"
+    },
+    "DOM-D-D8D55741": {
+      "id": "DOM-D-D8D55741",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Empty File Downloads Degrade to Blank Page Responses (BUG-PLAYWRIGHT-01)",
+      "summary": "`Download.__bool__` evaluated `bool(self.body) or bool(self.exception)`. For an empty file, `self.body` is `b\"\"` which evaluates to `False`. -> Do not check data payload length to determine the presence or validity of an operational result; verify the identifier or execution status f",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://scrapy-plugins-scrapy-playwright/scrapy-plugins-scrapy-playwright-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-15T08:05:10.203Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (scrapy-plugins-scrapy-playwright)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-15T08:05:38.334Z",
+      "updated_at": "2026-12-15T08:05:38.334Z"
     }
   },
   "edges": [

@@ -19076,3 +19076,6 @@
 | `CYCLE-20261215-246K` | `2026-12-15T07:37:08.780Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/startrail-org-leann-learnings.md` | Yes (`87ed7814...`) |
 | `CYCLE-20261215-HFSN` | `2026-12-15T07:49:03.671Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14128` | Yes (`5f00682c...`) |
 | `CYCLE-20261215-HNDO` | `2026-12-15T07:49:13.500Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14129` | Yes (`b52af7a0...`) |
+| `CYCLE-20261215-10QN` | `2026-12-15T08:04:17.279Z` | `scrapy-plugins/scrapy-playwright` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14130, Rule 14131, Rule 14132` | Yes (`1ada7224...`) |
+| `CYCLE-20261215-22JQ` | `2026-12-15T08:05:06.278Z` | `MariaDB/server` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/mariadb-server-learnings.md` | Yes (`8ad1e113...`) |
+| `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T08:05:38.339Z` | `scrapy-plugins-scrapy-playwright` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-D8D55741` [Domain D] | Yes (`5b7f7c58...`) |

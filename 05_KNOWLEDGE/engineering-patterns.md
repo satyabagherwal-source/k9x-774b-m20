@@ -1106680,3 +1106680,318 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `1b07817e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14130. Invariant Object Truthiness Protocol (Harvested from scrapy-plugins/scrapy-playwright)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Invariant Object Truthiness Protocol",
+  "source": "scrapy-plugins/scrapy-playwright",
+  "source_url": "https://github.com/scrapy-plugins/scrapy-playwright",
+  "source_version": "dd0fd459",
+  "license": "BSD-3-Clause",
+  "extracted_at": "2026-12-15T08:04:14.790Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-scrapy-plugins-scrapy-playwright",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [scrapy-plugins/scrapy-playwright](https://github.com/scrapy-plugins/scrapy-playwright) (Revision: `dd0fd459`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+A data-transfer object or domain wrapper MUST NOT implement `__bool__` based on payload size or container length if an empty payload (`len == 0` or `b""`) represents a valid, successful domain state. Truthiness MUST evaluate identity, lifecycle completion, or execution state—never content payload.
+
+**WHY**:
+In Python, implementing `__bool__` on a container/data class by checking `bool(self.body)` causes an empty response body (e.g., HTTP 200 with an empty file `0 bytes`) to evaluate to `False`. Downstream conditionals expecting an optional object (`if download:`) will misinterpret a valid zero-byte download as nonexistent (`None`), causing silent fallback to erroneous defaults or discarded payloads.
+
+**WHEN TO APPLY**:
+Apply to all DTOs, response models, stream buffers, and result wrappers in data acquisition pipelines, caching layers, and protocol parsers.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+# Compliant: Identity and terminal status determine truthiness, not payload length
+from dataclasses import dataclass, field
+from typing import Optional
+
+@dataclass
+class DownloadResult:
+    url: Optional[str] = None
+    body: bytes = field(default_factory=bytes)
+    exception: Optional[Exception] = None
+    _completed: bool = False
+
+    def mark_completed(self, url: str, body: bytes) -> None:
+        self.url = url
+        self.body = body
+        self._completed = True
+
+    def mark_failed(self, exception: Exception) -> None:
+        self.exception = exception
+        self._completed = True
+
+    def __bool__(self) -> bool:
+        # Evaluates True if an operation executed and resolved (even if body is b"")
+        # or if an exception occurred.
+        return self._completed or (self.url is not None) or (self.exception is not None)
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# Non-Compliant: Anti-pattern that corrupts 0-byte valid downloads
+@dataclass
+class BrokenDownload:
+    url: str = ""
+    body: bytes = b""
+    exception: Optional[Exception] = None
+
+    def __bool__(self) -> bool:
+        # FATAL: An empty file (body = b"") evaluates to False!
+        # Downstream code doing `if download:` treats empty files as missing.
+        return bool(self.body) or bool(self.exception)
+```
+
+**VERIFICATION METHOD**:
+Enforce via unit tests verifying that boundary payloads with `b""` evaluate `bool(obj) is True`:
+```python
+def test_download_truthiness_invariant():
+    dl = DownloadResult()
+    assert not bool(dl), "Uninitialized download must be falsy"
+    dl.mark_completed(url="https://example.com/empty.txt", body=b"")
+    assert bool(dl), "Download with empty byte payload MUST evaluate to truthy"
+```
+
+---
+
+
+---
+
+## 14131. Dual Event Synchronization with Strict Timeout Escalation (Harvested from scrapy-plugins/scrapy-playwright)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dual Event Synchronization with Strict Timeout Escalation",
+  "source": "scrapy-plugins/scrapy-playwright",
+  "source_url": "https://github.com/scrapy-plugins/scrapy-playwright",
+  "source_version": "dd0fd459",
+  "license": "BSD-3-Clause",
+  "extracted_at": "2026-12-15T08:04:15.633Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-scrapy-plugins-scrapy-playwright",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [scrapy-plugins/scrapy-playwright](https://github.com/scrapy-plugins/scrapy-playwright) (Revision: `dd0fd459`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When coordinating asynchronous operations across divergent signaling mechanisms (such as an HTTP abort signal vs. an asynchronous event bus listener), any synchronization point awaiting an event flag MUST enforce an explicit timeout and fallback transition. A system MUST NOT execute an unbounded `await event.wait()` under assumptions of indirect causality.
+
+**WHY**:
+In headless browser automation, operations like `page.goto()` can abort (`net::ERR_ABORTED`) for non-download reasons (e.g., client-side script cancels, redirects, anti-bot scripts, CSP violations). Assuming that every navigation abort triggers a subsequent `download` event creates an indefinite hang (deadlock) if the event emitter never triggers the listener.
+
+**WHEN TO APPLY**:
+Any event-driven async subsystem coordinating two or more independent event channels (e.g., CDP streams, WebSockets, subprocess IPC, message queues).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import asyncio
+from typing import Optional
+from playwright.async_api import Page, Response, Error as PlaywrightError
+
+async def navigate_and_await_signal(
+    page: Page,
+    url: str,
+    event: asyncio.Event,
+    timeout: float = 30.0,
+) -> Optional[Response]:
+    """
+    Guarantees completion even if net::ERR_ABORTED is raised without
+    a corresponding event trigger.
+    """
+    try:
+        return await page.goto(url, timeout=timeout * 1000)
+    except PlaywrightError as err:
+        is_abort = "net::ERR_ABORTED" in err.message or "Download is starting" in err.message
+        if not is_abort:
+            raise
+
+        # Enforce bounded waiting to prevent indefinite hangs
+        try:
+            await asyncio.wait_for(event.wait(), timeout=timeout)
+        except asyncio.TimeoutError:
+            raise TimeoutError(
+                f"Navigation aborted for '{url}', but expected follow-up event did "
+                f"not fire within {timeout}s: {err.message}"
+            ) from err
+        return None
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# Non-Compliant: Unbounded wait on dependent event
+async def broken_navigate(page: Page, url: str, download_ready: asyncio.Event):
+    try:
+        await page.goto(url)
+    except PlaywrightError as err:
+        if "net::ERR_ABORTED" in err.message:
+            # FATAL: If net::ERR_ABORTED was caused by an aborted iframe or JS redirect,
+            # download_ready.set() is never called -> task hangs FOREVER.
+            await download_ready.wait()
+```
+
+**VERIFICATION METHOD**:
+Implement a mock test where `page.goto` raises `net::ERR_ABORTED` but no download event is emitted. The assertion must verify that the method raises a timeout or abort exception within the bounded window rather than hanging the test runner.
+
+---
+
+
+---
+
+## 14132. Thread-Safe Cross-Event-Loop Future Resolution (Harvested from scrapy-plugins/scrapy-playwright)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Thread-Safe Cross-Event-Loop Future Resolution",
+  "source": "scrapy-plugins/scrapy-playwright",
+  "source_url": "https://github.com/scrapy-plugins/scrapy-playwright",
+  "source_version": "dd0fd459",
+  "license": "BSD-3-Clause",
+  "extracted_at": "2026-12-15T08:04:16.428Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-scrapy-plugins-scrapy-playwright",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [scrapy-plugins/scrapy-playwright](https://github.com/scrapy-plugins/scrapy-playwright) (Revision: `dd0fd459`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When bridging tasks between two distinct event loops running on separate OS threads, completion states (results or exceptions) MUST be dispatched using thread-safe callback hooks provided by the target loop (`loop.call_soon_threadsafe` or `reactor.callFromThread`). A coroutine or task running in Thread B MUST NOT directly touch or resolve a `Future` or `Deferred` owned by Thread A.
+
+**WHY**:
+Asyncio `Future` and Twisted `Deferred` instances are explicitly **not thread-safe**. Mutating their internal callbacks, states, or result pointers across thread boundaries causes race conditions, corrupted internal callback chains, and missed event loop ticks, leading to silent unhandled exceptions or hung coroutines.
+
+**WHEN TO APPLY**:
+Cross-engine integrations: Twisted + Asyncio, Qt (QEventLoop) + Asyncio, or multi-threaded asyncio architectures.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import asyncio
+from typing import Any, Awaitable
+from twisted.internet import reactor
+from twisted.internet.defer import Deferred
+from twisted.python.failure import Failure
+
+async def cross_thread_worker(
+    coro: Awaitable[Any],
+    target_deferred: Deferred,
+) -> None:
+    """
+    Safely executes an Awaitable on Thread B and resolves a Twisted Deferred on Thread A.
+    """
+    try:
+        result = await coro
+    except Exception as exc:
+        # Thread-safe dispatch back to Twisted Reactor on Thread A
+        reactor.callFromThread(target_deferred.errback, Failure(exc))
+    else:
+        # Thread-safe dispatch back to Twisted Reactor on Thread A
+        reactor.callFromThread(target_deferred.callback, result)
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# Non-Compliant: Direct resolution across thread boundaries
+async def unsafe_worker(coro: Awaitable[Any], target_deferred: Deferred) -> None:
+    try:
+        result = await coro
+        # FATAL: Calling deferred.callback directly from Thread B corrupts
+        # Twisted's internal state on Thread A.
+        target_deferred.callback(result)
+    except Exception as exc:
+        target_deferred.errback(exc)
+```
+
+**VERIFICATION METHOD**:
+Run multi-threaded loop integration tests under Python's thread sanitizer or stress test harness with 1,000 rapid concurrent dispatches, verifying no `RuntimeError: Non-thread-safe operation invoked on an event loop other than the current one`.
+
+---

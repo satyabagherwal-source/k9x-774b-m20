@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T07:49:19.160Z",
+  "updated_at": "2026-12-15T08:05:42.876Z",
   "stats": {
-    "total_discovered": 18528,
-    "approved_pending_harvest": 17629,
+    "total_discovered": 18536,
+    "approved_pending_harvest": 17634,
     "harvested_count": 0,
-    "rejected_count": 899,
+    "rejected_count": 902,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17560,
+      "COMMUNITY_AND_EXPERT": 17568,
       "OFFICIAL_DOCUMENTATION": 551,
       "STANDARDS_AND_SPECIFICATIONS": 235,
       "ENGINEERING_BLOGS": 10,
@@ -401353,6 +401353,161 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
         "fileName": "freenet-freenet-core-learnings.md"
+      }
+    },
+    "SRC-9451534E58E6": {
+      "id": "SRC-9451534E58E6",
+      "url": "https://example.com/empty.txt",
+      "title": "https://example.com/empty.txt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T08:05:38.536Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-playwright-learnings.md",
+        "fileName": "scrapy-plugins-scrapy-playwright-learnings.md"
+      }
+    },
+    "SRC-C4072B60D2E5": {
+      "id": "SRC-C4072B60D2E5",
+      "url": "https://target.com/",
+      "title": "https://target.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T08:05:38.685Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-playwright-learnings.md",
+        "fileName": "scrapy-plugins-scrapy-playwright-learnings.md"
+      }
+    },
+    "SRC-74B15079B26C": {
+      "id": "SRC-74B15079B26C",
+      "url": "https://jira.mariadb.org/browse/MDEV-43289",
+      "title": "https://jira.mariadb.org/browse/MDEV-43289",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T08:05:42.175Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mariadb-server-learnings.md",
+        "fileName": "mariadb-server-learnings.md"
+      }
+    },
+    "SRC-0D496DBE9A71": {
+      "id": "SRC-0D496DBE9A71",
+      "url": "https://mariadb.org/about/code-of-conduct",
+      "title": "https://mariadb.org/about/code-of-conduct",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T08:05:42.316Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mariadb-server-learnings.md",
+        "fileName": "mariadb-server-learnings.md"
+      }
+    },
+    "SRC-C2DB6E3A4D9A": {
+      "id": "SRC-C2DB6E3A4D9A",
+      "url": "http://launchpad.net/%7Emaria-developers",
+      "title": "http://launchpad.net/%7Emaria-developers",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T08:05:42.455Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mariadb-server-learnings.md",
+        "fileName": "mariadb-server-learnings.md"
+      }
+    },
+    "SRC-9A473FC8DEDF": {
+      "id": "SRC-9A473FC8DEDF",
+      "url": "http://launchpad.net/%7Emaria-discuss",
+      "title": "http://launchpad.net/%7Emaria-discuss",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T08:05:42.596Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mariadb-server-learnings.md",
+        "fileName": "mariadb-server-learnings.md"
+      }
+    },
+    "SRC-D59B4DD5DB8E": {
+      "id": "SRC-D59B4DD5DB8E",
+      "url": "http://launchpad.net/%7Emaria-docs",
+      "title": "http://launchpad.net/%7Emaria-docs",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T08:05:42.736Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mariadb-server-learnings.md",
+        "fileName": "mariadb-server-learnings.md"
+      }
+    },
+    "SRC-A433C0EBD30B": {
+      "id": "SRC-A433C0EBD30B",
+      "url": "https://mariadb.zulipchat.com/",
+      "title": "https://mariadb.zulipchat.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T08:05:42.876Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mariadb-server-learnings.md",
+        "fileName": "mariadb-server-learnings.md"
       }
     }
   }
