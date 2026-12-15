@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T16:12:37.888Z",
+  "timestamp": "2026-12-15T14:36:07.240Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nats-io-nats-server-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nats-io-nats-server-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T16:12:37.888Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T14:36:07.240Z`  
 > **Learning ID**: `LEARN-EVO-nats-io-nats-server-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nats-io-nats-server-learnings.md`  
 > **Source**: github ([https://github.com/nats-io/nats-server](https://github.com/nats-io/nats-server))  
-> **Source Version**: `01e4ab57`  
+> **Source Version**: `db1a5960`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T16:11:52.541Z  
+> **Timestamp**: 2026-12-15T14:35:57.197Z  
 > **Learning ID**: `learn-github-nats-io-nats-server`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats-server](https://github.com/nats-io/nats-server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T16:11:52.536Z  
+> **Harvest Timestamp**: 2026-12-15T14:35:57.192Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: High-Performance server for NATS.io, the cloud and edge native messaging system.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 21422 stars
+- **Stars / Engagement**: 21358 stars
 
 ---
 
@@ -2751,1634 +2751,505 @@ func (l *Logger) Tracef(format string, v ...any) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e6b5c4f7` (2026-12-11)
-**Commit Message**: [FIXED] Stream imports and reloads racing an account claims update (#9023)
+### Incident Patch 1: `db1a5960` (2026-12-14)
+**Commit Message**: [FIXED] `consumer.checkPending` panic on redelivery count overflow
 
-`updateAccountClaimsWithRefresh` moved `a.imports.streams` aside and set
-it to `nil` while it rebuilt the stream imports, so a SUB processed
-during the update got no shadow subscriptions for them, and kept missing
-them after the update. Each update, including a nested one (resolving an
-import can update the same account again), now builds its own list and
-swaps it in when done, comparing against the list it replaces. Lists
-still being built are also checked when an export changes, an activation
-expires or a reload revalidates imports, so those changes aren't lost.
+Signed-off-by: Daniele Sciascia <[REDACTED_EMAIL]>
 
-Also fixes a reload rolling back a claims update, moved here from
-https://github.com/nats-io/nats-server/pull/9024 since it shares the
-root cause. Reapplying the loaded accounts' claims after a reload
-checked that they hadn't changed outside the claim-update lock, so an
-update landing in between was rolled back to the older JWT. An update
-also only stored `claimJWT` once done, after releasing the lock to
-resolve its imports, so a reload in that window reapplied the older JWT,
-or kept trusting a signing key the update removed. `claimJWT` is now
-st
-
-**File**: `server/accounts.go` (modified, +71/-33)
+**File**: `server/consumer.go` (modified, +1/-1)
 ```diff
-@@ -21,6 +21,7 @@ import (
+@@ -6361,7 +6361,7 @@ func (o *consumer) checkPending() {
+ 			}
+ 			// This will be the index for the next backoff, will set to last element if needed.
+ 			nbi := dc + 1
+-			if dc+1 >= len(o.cfg.BackOff) {
++			if dc >= len(o.cfg.BackOff)-1 {
+ 				dc = len(o.cfg.BackOff) - 1
+ 				nbi = dc
+ 			}
+```
+
+**File**: `server/jetstream_consumer_test.go` (modified, +13/-0)
+```diff
+@@ -23,6 +23,7 @@ import (
+ 	"encoding/json"
+ 	"errors"
  	"fmt"
- 	"io"
- 	"io/fs"
-+	"iter"
- 	"math"
++	"math"
  	"math/rand/v2"
- 	"net/http"
-@@ -429,11 +430,32 @@ type exportMap struct {
- // importMap tracks the imported streams and services.
- // For services we will also track the response mappings as well.
- type importMap struct {
--	streams  []*streamImport
-+	streams []*streamImport
-+	// Stream imports that claims updates are still building, so export changes reach them too.
-+	building []*[]*streamImport
- 	services map[string][]*serviceImport
- 	rrMap    map[string]respEntries
+ 	"net/url"
+ 	os "os"
+@@ -993,6 +994,18 @@ func TestJetStreamConsumerIsFilterSubsetOf(t *testing.T) {
+ 	}
  }
  
-+// allStreamImports iterates over the current stream imports and those still being built.
-+// Lock should be held.
-+func (a *Account) allStreamImports() iter.Seq[*streamImport] {
-+	return func(yield func(*streamImport) bool) {
-+		for _, si := range a.imports.streams {
-+			if !yield(si) {
-+				return
-+			}
-+		}
-+		for _, b := range a.imports.building {
-+			for _, si := range *b {
-+				if !yield(si) {
-+					return
-+				}
-+			}
-+		}
++func TestJetStreamConsumerCheckPendingNoPanicOnRedeliveryCountOverflow(t *testing.T) {
++	o := &consumer{
++		mset:    &stream{store: &memStore{}},
++		cfg:     ConsumerConfig{AckWait: time.Second, BackOff: []time.Duration{time.Second, time.Hour}},
++		pending: map[uint64]*Pending{1: {Sequence: 1, Timestamp: time.Now().Add(-time.Minute).UnixNano()}},
++		rdc:     map[uint64]uint64{1: math.MaxInt},
++		ptmr:    time.NewTimer(time.Hour),
 +	}
++	defer o.ptmr.Stop()
++	o.checkPending()
 +}
 +
- // addRespEntry records an outstanding response entry under reply.
- // Lock should be held on the owning account.
- func (im *importMap) addRespEntry(reply string, sre *serviceRespEntry) {
-@@ -2850,10 +2872,10 @@ func (a *Account) addRespServiceImport(dest *Account, to string, osi *serviceImp
- 
- // AddStreamImportWithClaim will add in the stream import from a specific account with optional token.
- func (a *Account) AddStreamImportWithClaim(account *Account, from, prefix string, imClaim *jwt.Import) error {
--	return a.addStreamImportWithClaim(account, from, prefix, false, imClaim)
-+	return a.addStreamImportWithClaim(account, from, prefix, false, imClaim, nil)
- }
- 
--func (a *Account) addStreamImportWithClaim(account *Account, from, prefix string, allowTrace bool, imClaim *jwt.Import) error {
-+func (a *Account) addStreamImportWithClaim(account *Account, from, prefix string, allowTrace bool, imClaim *jwt.Import, streams *[]*streamImport) error {
- 	if account == nil {
- 		return ErrMissingAccount
- 	}
-@@ -2876,7 +2898,7 @@ func (a *Account) addStreamImportWithClaim(account *Account, from, prefix string
- 		}
- 	}
- 
--	return a.addMappedStreamImportWithClaim(account, from, prefix+from, allowTrace, imClaim)
-+	return a.addMappedStreamImportWithClaim(account, from, prefix+from, allowTrace, imClaim, streams)
- }
- 
- // AddMappedStreamImport helper for AddMappedStreamImportWithClaim
-@@ -2886,10 +2908,10 @@ func (a *Account) AddMappedStreamImport(account *Account, from, to string) error
- 
- // AddMappedStreamImportWithClaim will add in the stream import from a specific account with optional token.
- func (a *Account) AddMappedStreamImportWithClaim(account *Account, from, to string, imClaim *jwt.Import) error {
--	return a.addMappedStreamImportWithClaim(account, from, to, false, imClaim)
-+	return a.addMappedStreamImportWithClaim(account, from, to, false, imClaim, nil)
- }
- 
--func (a *Account) addMappedStreamImportWithClaim(account *Account, from, to string, allowTrace bool, imClaim *jwt.Import) error {
-+func (a *Account) addMappedStreamImportWithClaim(account *Account, from, to string, allowTrace bool, imClaim *jwt.Import, streams *[]*streamImport) error {
- 	if account == nil {
- 		return ErrMissingAccount
- 	}
-@@ -2932,22 +2954,26 @@ func (a *Account) addMappedStreamImportWithClaim(account *Account, from, to stri
- 	}
- 
- 	a.mu.Lock()
--	if a.isStreamImportDuplicate(account, from) {
-+	// Add to the current stream imports, unless a claims update builds its own.
-+	if streams == nil {
-+		streams = &a.imports.streams
-+	}
-+	if a.isStreamImportDuplicate(*streams, account, from) {
- 		a.mu.Unlock()
- 		return ErrStreamImportDuplicate
- 	}
- 	if imClaim != nil {
- 		allowTrace = imClaim.AllowTrace
- 	}
- 	si := &streamImport{account, from, to, tr, nil, imClaim, usePub, false, allowTrace}
--	a.imports.streams = append(a.imports.streams, si)
-+	*streams = append(*streams, si)
- 	a.mu.Unlock()
- 	if imClaim != nil && imClaim.Token != _EMPTY_ && account.getSignerGen() != signerGen {
- 		if !account.checkStreamImportAuthorized(a, from, imClaim) {
- 			a.mu.Lock()
--			for i, im := range a.imports.streams {
-+			for i, im := range *streams {
- 				if im == si {
--					a.imports.streams = append(a.imports.streams[:i], a.imports.streams[i+1:]...)
-+					*streams = append((*streams)[:i], (*streams)[i+1:]...)
- 					break
- 				}
- 			}
-@@ -2960,8 +2986,8 @@ func (a *Account) addMappedStreamImportWithClaim(account *Account, from, to stri
- 
- // isStreamImportDuplicate checks for duplicate.
- // Lock should be held.
--func (a *Account) isStreamImportDuplicate(acc *Account, from string) bool {
--	for _, si := range a.imports.streams {
-+func (a *Account) isStreamImportDuplicate(streams []*streamImport, acc *Account, from string) bool {
-+	for _, si := range streams {
- 		if si.acc == acc && si.from == from {
- 			return true
- 		}
-@@ -2971,7 +2997,7 @@ func (a *Account) isStreamImportDuplicate(acc *Account, from string) bool {
- 
- // AddStreamImport will add in the stream import from a specific account.
- func (
-```
-
-**File**: `server/jwt_test.go` (modified, +544/-0)
-```diff
-@@ -2438,6 +2438,161 @@ func TestJWTUserSigningKey(t *testing.T) {
- 	}
- }
- 
-+func TestJWTAccountClaimsRefreshSkipsReplacedClaims(t *testing.T) {
-+	s := opTrustBasicSetup()
-+	defer s.Shutdown()
-+	buildMemAccResolver(s)
-+
-+	akp, _ := nkeys.CreateAccount()
-+	apub, _ := akp.PublicKey()
-+	ac := jwt.NewAccountClaims(apub)
-+	snapshotJWT, err := ac.Encode(oKp)
-+	require_NoError(t, err)
-+	addAccountToMemResolver(s, apub, snapshotJWT)
-+	acc, err := s.LookupAccount(apub)
-+	require_NoError(t, err)
-+	snapshot, _, err := s.verifyAccountClaims(snapshotJWT)
-+	require_NoError(t, err)
-+
-+	// A claim update lands after a reload took its snapshot.
-+	ac.Exports.Add(&jwt.Export{Subject: "foo", Type: jwt.Stream})
-+	newerJWT, err := ac.Encode(oKp)
-+	require_NoError(t, err)
-+	require_NoError(t, s.updateAccountWithClaimJWT(acc, newerJWT))
-+
-+	// Reapplying the snapshot must not roll the update back.
-+	require_NoError(t, s.updateAccountClaimsWithRefresh(acc, snapshot, snapshotJWT, false, true))
-+	acc.mu.RLock()
-+	claimJWT, exports := acc.claimJWT, len(acc.exports.streams)
-+	acc.mu.RUnlock()
-+	require_Equal(t, claimJWT, newerJWT)
-+	require_Len(t, exports, 1)
-+}
-+
-+// Blocks each Fetch of the gated account until it is released, in the order of the calls.
-+type gatedFetchAccResolver struct {
-+	AccountResolver
-+	mu      sync.Mutex
-+	acc     string
-+	gated   bool
-+	gates   []chan struct{}
-+	blocked chan struct{}
-+}
-+
-+func (r *gatedFetchAccResolver) Fetch(name string) (string, error) {
-+	r.mu.Lock()
-+	if r.gated && name == r.acc {
-+		gate := make(chan struct{})
-+		r.gates = append(r.gates, gate)
-+		r.mu.Unlock()
-+		r.blocked <- struct{}{}
-+		<-gate
-+	} else {
-+		r.mu.Unlock()
-+	}
-+	return r.AccountResolver.Fetch(name)
-+}
-+
-+func (r *gatedFetchAccResolver) release(call int) {
-+	r.mu.Lock()
-+	defer r.mu.Unlock()
-+	close(r.gates[call])
-+}
-+
-+func TestJWTAccountClaimsRefreshOverlapsClaimsUpdate(t *testing.T) {
-+	for _, test := range []struct {
-+		name            string
-+		snapshotBefore  bool // the reload took its snapshot before the update started
-+		updateEndsFirst bool
-+	}{
-+		{name: "snapshot before update", snapshotBefore: true},
-+		{name: "snapshot during update, update ends first", updateEndsFirst: true},
-+		{name: "snapshot during update, reload ends first"},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			_, missingAcc, _ := NewJwtAccountClaim("missing")
-+			resolver := &gatedFetchAccResolver{AccountResolver: &MemAccResolver{}, acc: missingAcc, blocked: make(chan struct{}, 2)}
-+			opPub, err := oKp.PublicKey()
-+			require_NoError(t, err)
-+			opts := DefaultOptions()
-+			opts.TrustedKeys = []string{opPub}
-+			opts.AccountResolver = resolver
-+			s := RunServer(opts)
-+			defer s.Shutdown()
-+
-+			skp, err := nkeys.CreateAccount()
-+			require_NoError(t, err)
-+			skPub, err := skp.PublicKey()
-+			require_NoError(t, err)
-+
-+			// The import from the missing account is where a claims update blocks.
-+			_, apub, ac := NewJwtAccountClaim("acc")
-+			ac.Imports.Add(&jwt.Import{Type: jwt.Stream, Subject: "foo.>", Account: missingAcc})
-+			ac.SigningKeys.Add(skPub)
-+			snapshotJWT, err := ac.Encode(oKp)
-+			require_NoError(t, err)
-+			require_NoError(t, resolver.Store(apub, snapshotJWT))
-+			acc, err := s.LookupAccount(apub)
-+			require_NoError(t, err)
-+
-+			// The update removes the signing key, then blocks while it resolves the import.
-+			ac.SigningKeys = jwt.SigningKeys{}
-+			newerJWT, err := ac.Encode(oKp)
-+			require_NoError(t, err)
-+			resolver.mu.Lock()
-+			resolver.gated = true
-+			resolver.mu.Unlock()
-+			updated := make(chan error, 1)
-+			go func() { updated <- s.updateAccountWithClaimJWT(acc, newerJWT) }()
-+			<-resolver.blocked
-+
-+			// A reload reapplies the claims it found, unless they were replaced since.
-+			claimJWT := snapshotJWT
-+			if !test.snapshotBefore {
-+				acc.mu.RLock()
-+				claimJWT = acc.claimJWT
-+				acc.mu.RUnlock()
-+				require_Equal(t, claimJWT, newerJWT)
-+			}
-+			snapshot, _, err := s.verifyAccountClaims(claimJWT)
-+			require_NoError(t, err)
-+			reloaded := make(chan error, 1)
-+			go func() { reloaded <- s.updateAccountClaimsWithRefresh(acc, snapshot, claimJWT, false, true) }()
-+
-+			if test.snapshotBefore {
-+				select {
-+				case err := <-reloaded:
-+					require_NoError(t, err)
-+				case <-resolver.blocked:
-+					t.Fatal("reload reapplied the replaced claims")
-+				}
-+				resolver.release(0)
-+				require_NoError(t, <-updated)
-+			} else {
-+				<-resolver.blocked
-+				if test.updateEndsFirst {
-+					resolver.release(0)
-+					require_NoError(t, <-updated)
-+					resolver.release(1)
-+					require_NoError(t, <-reloaded)
-+				} else {
-+					resolver.release(1)
-+					require_NoError(t, <-reloaded)
-+					resolver.release(0)
-+					require_NoError(t, <-updated)
-+				}
-+			}
-+
-+			acc.mu.RLock()
-+			claimJWT = acc.claimJWT
-+			_, signerValid := acc.hasIssuerNoLock(skPub)
-+			acc.mu.RUnlock()
-+			require_Equal(t, claimJWT, newerJWT)
-+			require_False(t, signerValid)
-+		})
-+	}
-+}
-+
- func TestJWTAccountImportSignerRemov
-```
-
-**File**: `server/opts.go` (modified, +2/-2)
-```diff
-@@ -4150,13 +4150,13 @@ func parseAccounts(v any, opts *Options, errors *[]error, warnings *[]error) err
- 			continue
- 		}
- 		if stream.pre != _EMPTY_ {
--			if err := stream.acc.addStreamImportWithClaim(ta, stream.sub, stream.pre, stream.atrc, nil); err != nil {
-+			if err := stream.acc.addStreamImportWithClaim(ta, stream.sub, stream.pre, stream.atrc, nil, nil); err != nil {
- 				msg := fmt.Sprintf("Error adding stream import %q: %v", stream.sub, err)
- 				*errors = append(*errors, &configErr{tk, msg})
- 				continue
- 			}
- 		} else {
--			if err := stream.acc.addMappedStreamImportWithClaim(ta, stream.sub, stream.to, stream.atrc, nil); err != nil {
-+			if err := stream.acc.addMappedStreamImportWithClaim(ta, stream.sub, stream.to, stream.atrc, nil, nil); err != nil {
- 				msg := fmt.Sprintf("Error adding stream import %q: %v", stream.sub, err)
- 				*errors = append(*errors, &configErr{tk, msg})
- 				continue
-```
-
-**File**: `server/reload.go` (modified, +8/-10)
-```diff
-@@ -792,13 +792,16 @@ func (s *Server) enforceAllowedAlgorithmsAfterReload() {
- 				// Re-enabling a previously expired account still requires full verification
- 				// (including an active non-expired operator), failing safe when expired.
- 				if ac, _, err := s.verifyAccountClaims(claimJWT); err == nil && ac != nil {
--					// Skip if a newer claim update landed after our snapshot.
-+					// Skip if a newer claim update landed after our snapshot, checked under
-+					// the claim-update lock so one can't land in between.
-+					acc.cmu.Lock()
- 					acc.mu.RLock()
- 					unchanged := acc.claimJWT == claimJWT
- 					acc.mu.RUnlock()
- 					if unchanged {
- 						acc.checkExpiration(&ac.ClaimsData)
- 					}
-+					acc.cmu.Unlock()
- 				}
- 			}
- 		}
-@@ -864,7 +867,7 @@ func (s *Server) revalidateAllCrossAccountImports() {
- 	s.accounts.Range(func(_, v any) bool {
- 		acc := v.(*Account)
- 		acc.mu.RLock()
--		for _, im := range acc.imports.streams {
-+		for im := range acc.allStreamImports() {
- 			if im != nil && im.acc != nil && im.acc != acc {
- 				exporters[im.acc] = struct{}{}
- 			}
-@@ -893,7 +896,7 @@ func (s *Server) revalidateAllCrossAccountImports() {
- 				return true
- 			}
- 			acc.mu.Lock()
--			for _, im := range acc.imports.streams {
-+			for im := range acc.allStreamImports() {
- 				if im != nil && im.acc == expAcc {
- 					var valid bool
- 					if !expAllowed {
-@@ -993,13 +996,8 @@ func (s *Server) enforceTrustedOperatorsAfterReload() {
- 				acc.expired.Store(true)
- 			} else if aIssuer != _EMPTY_ && s.isTrustedIssuer(aIssuer) {
- 				if ac, _, err := s.verifyAccountClaims(claimJWT); err == nil && ac != nil {
--					// Skip if a newer claim update landed after our snapshot.
--					acc.mu.RLock()
--					unchanged := acc.claimJWT == claimJWT
--					acc.mu.RUnlock()
--					if unchanged {
--						_ = s.updateAccountClaimsWithRefresh(acc, ac, claimJWT, false)
--					}
-+					// Skipped if a newer claim update landed after our snapshot.
-+					_ = s.updateAccountClaimsWithRefresh(acc, ac, claimJWT, false, true)
- 				}
- 			}
- 		} else if acc == sysAcc {
-```
-
-**File**: `server/server.go` (modified, +1/-1)
-```diff
-@@ -2801,7 +2801,7 @@ func (s *Server) updateAccountWithClaimJWT(acc *Account, claimJWT string) error
- 	}
- 	accClaims, _, err := s.verifyAccountClaims(claimJWT)
- 	if err == nil && accClaims != nil {
--		return s.updateAccountClaimsWithRefresh(acc, accClaims, claimJWT, true)
-+		return s.updateAccountClaimsWithRefresh(acc, accClaims, claimJWT, true, false)
- 	}
- 	return err
- }
+ func TestJetStreamConsumerBackOff(t *testing.T) {
+ 	s := RunBasicJetStreamServer(t)
+ 	defer s.Shutdown()
 ```
 
 ---
 
-### Incident Patch 2: `01e4ab57` (2026-12-11)
-**Commit Message**: [FIXED] Post-quantum follow-ups for reload, imports, resolvers and auth callout (#9024)
+### Incident Patch 2: `49777e3b` (2026-12-07)
+**Commit Message**: Fix auth callouts with invalid sentinel
 
-Follow-up of https://github.com/nats-io/nats-server/pull/9004:
+Signed-off-by: Neil Twigg <[REDACTED_EMAIL]>
 
-- **Imports**: a reload invalidates the imports from an account it
-expires, but a claims update that renewed the account didn't recheck
-them. When a reload revoked a stream import, JetStream kept storing
-messages through it, since rebuilding the import subscriptions skipped
-internal clients. Revalidating imports on reload also visited every
-account per exporter, now only the importing ones.
-- **Resolvers**: the config check for a reload (`-t` with
-`--test_reload`) created a resolver for the new options and never closed
-it, and `NewDirAccResolver` and `NewCacheDirAccResolver` leaked their
-store when an option failed.
-- **allowed_algorithms**: lowercase ML-DSA names were accepted, while
-the jwt library matches them case-sensitively. A config-mode X-Wing
-`auth_callout` `xkey` makes the server sign callout requests with an
-ML-DSA key, but wasn't rejected when `allowed_algorithms` held no ML-DSA
-algorithm.
-- **max_connect_line**: cloned options kept the default derived for the
-old options, so a reload adding or removing PQ algorithms th
-
-**File**: `server/accounts.go` (modified, +10/-3)
+**File**: `server/auth.go` (modified, +7/-1)
 ```diff
-@@ -3593,7 +3593,9 @@ func (a *Account) hasIssuerWithGen(issuer string) (jwt.Scope, bool, uint64) {
- 	return scope, ok, gen
+@@ -724,10 +724,16 @@ func (s *Server) processClientOrLeafAuthentication(c *client, opts *Options, isR
+ 		// to the auth callout service.
+ 		if juc != nil && !acc.hasExternalAuth() {
+ 			if !authorized {
+-				s.sendAccountAuthErrorEvent(c, c.acc, reason)
++				s.sendAccountAuthErrorEvent(c, acc, reason)
+ 			}
+ 			return
+ 		}
++		// In operator mode, a JWT is a sentinel for the account's auth callout.
++		// It must pass local validation before any credentials are delegated.
++		if juc != nil && !authorized {
++			s.sendAccountAuthErrorEvent(c, acc, reason)
++			return
++		}
+ 		// Check config-mode. The global account is a condition since users that
+ 		// are not found in the config are implicitly bound to the global account.
+ 		// This means those users should be implicitly delegated to auth callout
+```
+
+**File**: `server/auth_callout.go` (modified, +5/-0)
+```diff
+@@ -61,6 +61,11 @@ func (s *Server) processClientOrLeafCallout(c *client, opts *Options, proxyRequi
+ 		}
+ 	} else {
+ 		acc = c.acc
++		if isOperatorMode && !acc.hasExternalAuth() {
++			errStr = fmt.Sprintf("%s not mapped to an external authorization account", c.kindString())
++			s.Warnf(errStr)
++			return false, errStr
++		}
+ 	}
+ 	if acc == nil {
+ 		// FIX for https://github.com/nats-io/nats-server/issues/7841
+```
+
+**File**: `server/auth_callout_test.go` (modified, +66/-0)
+```diff
+@@ -1318,6 +1318,72 @@ func createBasicAccount(t *testing.T, name string, accKp nkeys.KeyPair, addDeny
+ 	return genCredsFile(t, ujwt, seed)
  }
  
--func (a *Account) checkIssuerStillValid(issuer string, gen uint64) bool {
-+// signersUnchangedSince reports whether the account's signing keys and their scopes are unchanged
-+// since gen was read. Any signer change fails it, not only one to the signer in use.
-+func (a *Account) signersUnchangedSince(gen uint64) bool {
- 	a.mu.RLock()
- 	defer a.mu.RUnlock()
- 	return a.signerGen == gen
-@@ -3773,7 +3775,10 @@ func (s *Server) updateAccountClaimsWithRefresh(a *Account, ac *jwt.AccountClaim
- 	}
- 
- 	s.Debugf("Updating account claims: %s/%s", a.Name, ac.Name)
-+	wasExpired := a.expired.Load()
- 	a.checkExpiration(ac.Claims())
-+	// A reload invalidates the imports from an account it expires, so recheck them once it's renewed.
-+	renewed := wasExpired && !a.expired.Load()
- 
- 	a.mu.Lock()
- 	if ac.Issuer != _EMPTY_ {
-@@ -4083,7 +4088,7 @@ func (s *Server) updateAccountClaimsWithRefresh(a *Account, ac *jwt.AccountClaim
- 		}
- 	}
- 	// Now check if stream exports have changed.
--	if !a.checkStreamExportsEqual(old) || signersChanged {
-+	if !a.checkStreamExportsEqual(old) || signersChanged || renewed {
- 		clients := map[*client]struct{}{}
- 		// We need to check all accounts that have an import claim from this account.
- 		awcsti := map[string]struct{}{}
-@@ -4118,7 +4123,7 @@ func (s *Server) updateAccountClaimsWithRefresh(a *Account, ac *jwt.AccountClaim
- 		}
- 	}
- 	// Now check if service exports have changed.
--	if !a.checkServiceExportsEqual(old) || signersChanged {
-+	if !a.checkServiceExportsEqual(old) || signersChanged || renewed {
- 		// We must only allow one goroutine to go through here, otherwise we could deadlock
- 		// due to locking two accounts in succession.
- 		s.mu.Lock()
-@@ -5242,6 +5247,7 @@ func NewDirAccResolver(path string, limit int64, syncInterval time.Duration, del
- 
- 	res := &DirAccResolver{store, nil, syncInterval, DEFAULT_ACCOUNT_FETCH_TIMEOUT}
- 	if err := res.apply(opts...); err != nil {
-+		store.Close()
- 		return nil, err
- 	}
- 	return res, nil
-@@ -5328,6 +5334,7 @@ func NewCacheDirAccResolver(path string, limit int64, ttl time.Duration, opts ..
- 	}
- 	res := &CacheDirAccResolver{DirAccResolver{store, nil, 0, DEFAULT_ACCOUNT_FETCH_TIMEOUT}, ttl}
- 	if err := res.apply(opts...); err != nil {
-+		store.Close()
- 		return nil, err
- 	}
- 	return res, nil
-```
-
-**File**: `server/auth.go` (modified, +18/-6)
-```diff
-@@ -1207,8 +1207,8 @@ func (s *Server) processClientOrLeafAuthentication(c *client, opts *Options, isR
- 			return false
- 		}
- 		// Recheck signer if active account signers changed while auth was in flight.
--		if !acc.checkIssuerStillValid(juc.Issuer, signerGen) {
--			c.Debugf("User JWT issuer is no longer valid")
-+		if !acc.signersUnchangedSince(signerGen) {
-+			c.Debugf("Account signing keys changed while the user JWT was verified")
- 			return false
- 		}
- 
-@@ -1840,11 +1840,23 @@ func validateAuth(o *Options) error {
- 			return fmt.Errorf("invalid permissions for nkey %q: %w", u.Nkey, err)
- 		}
- 	}
--	if o.AuthCallout != nil && o.AuthCallout.Issuer != _EMPTY_ && len(o.AllowedAlgorithms) > 0 {
-+	if o.AuthCallout != nil && len(o.AllowedAlgorithms) > 0 {
- 		allowed := allowedKeyAlgsFromList(o.AllowedAlgorithms)
--		if alg := nkeys.Algorithm(o.AuthCallout.Issuer); alg != nkeys.AlgUnknown {
--			if _, ok := allowed[alg]; !ok {
--				return fmt.Errorf("auth_callout issuer %q uses disallowed algorithm %q", o.AuthCallout.Issuer, alg)
-+		if o.AuthCallout.Issuer != _EMPTY_ {
-+			if alg := nkeys.Algorithm(o.AuthCallout.Issuer); alg != nkeys.AlgUnknown {
-+				if _, ok := allowed[alg]; !ok {
-+					return fmt.Errorf("auth_callout issuer %q uses disallowed algorithm %q", o.AuthCallout.Issuer, alg)
-+				}
-+			}
++func TestAuthCalloutOperatorModeInvalidSentinelDoesNotCallout(t *testing.T) {
++	_, spub := createKey(t)
++	sysClaim := jwt.NewAccountClaims(spub)
++	sysJWT, err := sysClaim.Encode(oKp)
++	require_NoError(t, err)
++
++	akp, apub := createKey(t)
++	authUser, authCreds := createAuthServiceUser(t, akp)
++	defer removeFile(t, authCreds)
++	authClaim := jwt.NewAccountClaims(apub)
++	authClaim.EnableExternalAuthorization(authUser)
++	authJWT, err := authClaim.Encode(oKp)
++	require_NoError(t, err)
++
++	sentinel, err := nkeys.CreateUser()
++	require_NoError(t, err)
++	sentinelPub, err := sentinel.PublicKey()
++	require_NoError(t, err)
++	sentinelClaim := jwt.NewUserClaims(sentinelPub)
++	sentinelClaim.Pub.Deny.Add(">")
++	sentinelClaim.Sub.Deny.Add(">")
++	sentinelJWT, err := sentinelClaim.Encode(akp)
++	require_NoError(t, err)
++
++	conf := fmt.Sprintf(`
++		listen: 127.0.0.1:-1
++		operator: %s
++		system_account: %s
++		resolver: MEM
++		resolver_preload: {
++			%s: %s
++			%s: %s
 +		}
-+		// An X-Wing xkey makes the server sign callout requests with an ML-DSA key.
-+		if nkeys.Algorithm(o.AuthCallout.XKey) == nkeys.AlgXWingMLDSA44 {
-+			var pqAllowed bool
-+			for alg := range allowed {
-+				pqAllowed = pqAllowed || alg.IsPostQuantum()
-+			}
-+			if !pqAllowed {
-+				return fmt.Errorf("auth_callout xkey %q requires an ML-DSA algorithm in allowed_algorithms", o.AuthCallout.XKey)
- 			}
- 		}
- 	}
++	`, ojwt, spub, apub, authJWT, spub, sysJWT)
++
++	var callouts atomic.Uint32
++	at := NewAuthTest(t, conf, func(_ *nats.Msg) {
++		callouts.Add(1)
++	}, nats.UserCredentials(authCreds))
++	defer at.Cleanup()
++
++	globalRequests := make(chan struct{}, 1)
++	sub, err := at.srv.gacc.subscribeInternal(AuthCalloutSubject, func(_ *subscription, _ *client, _ *Account, _, _ string, _ []byte) {
++		globalRequests <- struct{}{}
++	})
++	require_NoError(t, err)
++	defer at.srv.gacc.unsubscribeInternal(sub)
++
++	other, _ := createKey(t)
++	_, err = at.NewClient(
++		nats.UserJWT(
++			func() (string, error) { return sentinelJWT, nil },
++			func(nonce []byte) ([]byte, error) { return other.Sign(nonce) },
++		),
++		nats.UserInfo("victim", "password"),
++		nats.Token("token"),
++	)
++	require_Error(t, err)
++	require_Equal(t, callouts.Load(), uint32(0))
++	select {
++	case <-globalRequests:
++		t.Fatal("Invalid sentinel triggered an auth callout in the global account")
++	case <-time.After(250 * time.Millisecond):
++	}
++}
++
+ func createScopedUser(t *testing.T, accKp nkeys.KeyPair, sk nkeys.KeyPair) (creds string) {
+ 	t.Helper()
+ 	ukp, _ := nkeys.CreatePairWithAlg(nkeys.PrefixByteUser, sk.Algorithm())
 ```
 
-**File**: `server/auth_callout.go` (modified, +2/-4)
+---
+
+### Incident Patch 3: `a8c64455` (2026-12-15)
+**Commit Message**: [FIXED] Post-quantum upgrade fixes for callout, deleted accounts, varz (#9038)
+
+- **Auth callout**: in operator mode, `processClientOrLeafCallout`
+required `issuer_account` whenever a response wasn't signed by the
+callout account itself. Callout services that sign with a signing key
+and leave it unset worked on 2.14 and 2.15.3, so every user of one was
+refused after an upgrade; the Go (`synadia-io/callout.go`), Java
+(`jwt-utils`) and .NET (`NATS.Jwt`, `Synadia.AuthCallout`) helpers all
+leave `issuer_account` to the caller. Ed25519 signing keys may leave it
+unset again; PQ signers still have to name the account, and the error
+now says so.
+- **Deleted accounts**: `removeCb` only disables a deleted account and
+keeps its `claimJWT`, so an operator reload reapplied it and the account
+accepted connections again, and an `allowed_algorithms` reload
+re-enabled it through `checkExpiration`. Accounts the resolver deleted
+are now marked `removed`, which both reload paths skip until new claims
+arrive.
+- **Resolver tombstones**: after an upgrade, `.jwt.deleted` files
+written by 2.14/2.15 hold the account JWT, not a delete proof.
+`packWalk` sent them as tombstones on every sync and peers logged
+`
+
+**File**: `server/accounts.go` (modified, +11/-2)
 ```diff
-@@ -140,7 +140,6 @@ func (s *Server) processClientOrLeafCallout(c *client, opts *Options, proxyRequi
- 	s.mu.RUnlock()
- 	respCh := make(chan string, 1)
- 	var replied atomic.Bool
--	var raccIssuer string
- 	var raccGen, targetGen uint64
+@@ -98,7 +98,9 @@ type Account struct {
+ 	jsLimits     map[string]JetStreamAccountLimits
+ 	nrgAccount   string
+ 	limits
+-	expired        atomic.Bool
++	expired atomic.Bool
++	// Set when the resolver deleted the account, until a claims update applies new claims.
++	removed        atomic.Bool
+ 	incomplete     bool
+ 	signingKeys    map[string]jwt.Scope
+ 	signingKeyPubs map[string]string
+@@ -3787,7 +3789,8 @@ func (s *Server) updateAccountClaimsWithRefresh(a *Account, ac *jwt.AccountClaim
+ 		a.mu.RLock()
+ 		replaced := a.claimJWT != rawClaimJWT
+ 		a.mu.RUnlock()
+-		if replaced {
++		// The claims of an account the resolver deleted aren't reapplied.
++		if replaced || a.removed.Load() {
+ 			a.cmu.Unlock()
+ 			return nil
+ 		}
+@@ -3847,6 +3850,8 @@ func (s *Server) updateAccountClaimsWithRefresh(a *Account, ac *jwt.AccountClaim
+ 		// Stored before cmu is released below, so claims reapplied meanwhile aren't older ones.
+ 		a.claimJWT = rawClaimJWT
+ 	}
++	// New claims bring back an account the resolver deleted.
++	a.removed.Store(false)
+ 	// Clone to update, only select certain fields.
+ 	old := &Account{
+ 		Name:        a.Name,
+@@ -5064,6 +5069,10 @@ func removeCb(s *Server, pubKey string) {
+ 	}
+ 	a := v.(*Account)
+ 	s.Debugf("Disable account %s due to remove", pubKey)
++	// Under the claim-update lock, so a reload reapplying the old claims either finishes first or sees it.
++	a.cmu.Lock()
++	a.removed.Store(true)
++	a.cmu.Unlock()
+ 	a.mu.Lock()
+ 	// lock out new clients
+ 	a.msubs = 0
+```
+
+**File**: `server/auth_callout.go` (modified, +9/-4)
+```diff
+@@ -206,13 +206,18 @@ func (s *Server) processClientOrLeafCallout(c *client, opts *Options, proxyRequi
+ 			return nil, _EMPTY_, errors.New("auth callout violation: auth callout response is not for server")
+ 		}
  
- 	decodeResponse := func(rc *client, rmsg []byte, acc *Account) (*jwt.UserClaims, string, error) {
-@@ -217,7 +216,6 @@ func (s *Server) processClientOrLeafCallout(c *client, opts *Options, proxyRequi
+-		// Always verify outer response issuer authorization (even when encrypted),
+-		// enforcing the unified 2-step rule in operator mode.
++		// Always verify outer response issuer authorization (even when encrypted).
+ 		if isOperatorMode {
+-			if (cr.IssuerAccount == _EMPTY_ && cr.Issuer != account) ||
+-				(cr.IssuerAccount != _EMPTY_ && cr.IssuerAccount != account) {
++			// A key other than the account must name the account as issuer account.
++			// Ed25519 signing keys may leave it unset, as callout services did before PQ support.
++			if cr.IssuerAccount == _EMPTY_ {
++				if cr.Issuer != account && nkeys.Algorithm(cr.Issuer) != nkeys.AlgEd25519 {
++					return nil, _EMPTY_, fmt.Errorf("auth callout response signed by %q must set issuer_account to the callout account %q", cr.Issuer, account)
++				}
++			} else if cr.IssuerAccount != account {
+ 				return nil, _EMPTY_, fmt.Errorf("auth callout response issuer account %q is not the callout account", cr.IssuerAccount)
+ 			}
++			// The signer must be the callout account or one of its unscoped signing keys.
  			if scope, ok, gen := acc.hasIssuerWithGen(cr.Issuer); !ok || scope != nil {
  				return nil, _EMPTY_, errors.New("auth callout signing key is unknown")
  			} else {
--				raccIssuer = cr.Issuer
- 				raccGen = gen
- 			}
- 		} else if opts.AuthCallout == nil || cr.Issuer != canonicalKeyID(opts.AuthCallout.Issuer) {
-@@ -465,9 +463,9 @@ func (s *Server) processClientOrLeafCallout(c *client, opts *Options, proxyRequi
- 			return
- 		}
- 		if isOperatorMode {
--			if !racc.checkIssuerStillValid(raccIssuer, raccGen) || !targetAcc.checkIssuerStillValid(arc.Issuer, targetGen) {
-+			if !racc.signersUnchangedSince(raccGen) || !targetAcc.signersUnchangedSince(targetGen) {
- 				c.authViolation()
--				respCh <- "Auth callout signing key is no longer valid"
-+				respCh <- "Auth callout signing keys changed during the callout"
- 				return
- 			}
- 		}
 ```
 
-**File**: `server/auth_callout_test.go` (modified, +296/-40)
+**File**: `server/auth_callout_test.go` (modified, +25/-6)
 ```diff
-@@ -5308,7 +5308,6 @@ func TestAuthCalloutPQDualXKeyAndCutover(t *testing.T) {
- 	// Auth service users: one classical Ed25519 + one PQ ML-DSA-44.
- 	svcEd, _ := nkeys.CreatePairWithAlg(nkeys.PrefixByteUser, nkeys.AlgEd25519)
- 	svcEdPub, _ := svcEd.PublicKey()
--	svcEdSeed, _ := svcEd.Seed()
- 	svcPQ, _ := nkeys.CreatePairWithAlg(nkeys.PrefixByteUser, nkeys.AlgMLDSA44)
- 	svcPQPub, _ := svcPQ.PublicKey()
- 	svcPQID, _ := svcPQ.ID()
-@@ -5370,7 +5369,6 @@ func TestAuthCalloutPQDualXKeyAndCutover(t *testing.T) {
- 	require_NoError(t, err)
- 	svcCredsFile := filepath.Join(t.TempDir(), "svc.creds")
- 	require_NoError(t, os.WriteFile(svcCredsFile, svcCreds, 0600))
--	_ = svcEdSeed
+@@ -4223,10 +4223,12 @@ func TestAuthCalloutOperatorModeResponseIssuerAccountRequiresKnownSigner(t *test
+ 	`, ojwt, spub, apub, authJwt, spub, sysJwt)
  
- 	ncSvc, err := nats.Connect(s.ClientURL(), pqUserCredentials(t, svcCredsFile))
- 	require_NoError(t, err)
-@@ -5557,18 +5555,21 @@ func TestAuthCalloutNegativeSignerChecks(t *testing.T) {
- 	// Operator-mode negative checks for both classical Ed25519 and PQ ML-DSA-44,
- 	// covering plaintext and encrypted responses:
- 	// 1. Scoped signing key rejected
--	// 2. Account identity key rejected under operator StrictSigningKeyUsage
-+	// 2. Account identity key rejected under operator or account StrictSigningKeyUsage
- 	// 3. Unknown signing key rejected (including when encrypted)
- 	for _, alg := range []struct {
--		name      string
--		alg       nkeys.Alg
--		xkeyAlg   nkeys.Alg
--		encrypted bool
-+		name          string
-+		alg           nkeys.Alg
-+		xkeyAlg       nkeys.Alg
-+		encrypted     bool
-+		accountStrict bool
+ 	const (
+-		accountToken      = "--ACCOUNT--"
+-		signingKeyToken   = "--SK--"
+-		forgedToken       = "--FORGED--"
+-		wrongAccountToken = "--WRONG-ACCOUNT--"
++		accountToken                   = "--ACCOUNT--"
++		signingKeyToken                = "--SK--"
++		signingKeyNoIssuerAccountToken = "--SK-NO-ISSUER-ACCOUNT--"
++		forgedToken                    = "--FORGED--"
++		forgedNoIssuerAccountToken     = "--FORGED-NO-ISSUER-ACCOUNT--"
++		wrongAccountToken              = "--WRONG-ACCOUNT--"
+ 	)
+ 
+ 	// A key that is neither the AUTH account nor one of its signing keys.
+@@ -4245,10 +4247,15 @@ func TestAuthCalloutOperatorModeResponseIssuerAccountRequiresKnownSigner(t *test
+ 		case signingKeyToken:
+ 			cr.IssuerAccount = apub
+ 			signer = skKp
++		case signingKeyNoIssuerAccountToken:
++			// Services built before PQ support sign with a signing key without setting the issuer account.
++			signer = skKp
+ 		case forgedToken:
+ 			// Asserts the AUTH account as issuer but is signed by an unknown key.
+ 			cr.IssuerAccount = apub
+ 			signer = forgedKp
++		case forgedNoIssuerAccountToken:
++			signer = forgedKp
+ 		case wrongAccountToken:
+ 			// Signed by the AUTH account but asserts another account as issuer.
+ 			cr.IssuerAccount = otherPub
+@@ -4264,9 +4271,10 @@ func TestAuthCalloutOperatorModeResponseIssuerAccountRequiresKnownSigner(t *test
+ 	ucreds := createBasicAccountUser(t, akp)
+ 	defer removeFile(t, ucreds)
+ 
+-	// Responses signed by the account or its signing key are accepted.
++	// Responses signed by the account or its signing key are accepted, with or without the issuer account.
+ 	ac.Connect(nats.UserCredentials(ucreds), nats.Token(accountToken)).Close()
+ 	ac.Connect(nats.UserCredentials(ucreds), nats.Token(signingKeyToken)).Close()
++	ac.Connect(nats.UserCredentials(ucreds), nats.Token(signingKeyNoIssuerAccountToken)).Close()
+ 
+ 	l := &captureWarnLogger{warn: make(chan string, 10)}
+ 	ac.srv.SetLogger(l, false, false)
+@@ -4276,6 +4284,7 @@ func TestAuthCalloutOperatorModeResponseIssuerAccountRequiresKnownSigner(t *test
  	}{
--		{"ed25519_plain", nkeys.AlgEd25519, nkeys.AlgX25519, false},
--		{"ed25519_encrypted", nkeys.AlgEd25519, nkeys.AlgX25519, true},
--		{"mldsa44_plain", nkeys.AlgMLDSA44, nkeys.AlgXWingMLDSA44, false},
--		{"mldsa44_encrypted", nkeys.AlgMLDSA44, nkeys.AlgXWingMLDSA44, true},
-+		{"ed25519_plain", nkeys.AlgEd25519, nkeys.AlgX25519, false, false},
-+		{"ed25519_encrypted", nkeys.AlgEd25519, nkeys.AlgX25519, true, false},
-+		{"mldsa44_plain", nkeys.AlgMLDSA44, nkeys.AlgXWingMLDSA44, false, false},
-+		{"mldsa44_encrypted", nkeys.AlgMLDSA44, nkeys.AlgXWingMLDSA44, true, false},
-+		{"ed25519_plain_account_strict", nkeys.AlgEd25519, nkeys.AlgX25519, false, true},
-+		{"mldsa44_encrypted_account_strict", nkeys.AlgMLDSA44, nkeys.AlgXWingMLDSA44, true, true},
+ 		// A response signed by an unknown key must be rejected, even if it asserts the AUTH account.
+ 		{forgedToken, "signing key is unknown"},
++		{forgedNoIssuerAccountToken, "signing key is unknown"},
+ 		// A response asserting another account as issuer must be rejected.
+ 		{wrongAccountToken, fmt.Sprintf("issuer account %q is not the callout account", otherPub)},
  	} {
- 		t.Run(alg.name, func(t *testing.T) {
- 			if alg.encrypted && fips140.Enabled() {
-@@ -5589,7 +5590,7 @@ func TestAuthCalloutNegativeSignerChecks(t *testing.T) {
- 			oc := jwt.NewOperatorClaims(opPub)
- 			oc.Name = "OP-STRICT"
- 			oc.SystemAccount = sysID
--			oc.StrictSigningKeyUsage = true
-+			oc.StrictSigningKeyUsage = !alg.accountStrict
- 			oc.SigningKeys.Add(opSKPub)
- 			_, err = oc.Encode(opKP)
- 			require_NoError(t, err)
-@@ -5639,6 +5640,7 @@ func TestAuthCalloutNegativeSignerChecks(t *testing.T) {
- 			ac.Authorization.AuthUsers.Add(svcUserID)
- 			ac.Authorization.AllowedAccounts.Add(accID)
- 			ac.Authorization.XKey = xpub
-+			ac.StrictSigningKeyUsage = alg.accountStrict
- 			acJWT, err := ac.Encode(opSK)
- 			require_NoError(t, err)
+@@ -5462,16 +5471,26 @@ func TestAuthCalloutPQDualXKeyAndCutover(t *testing.T) {
+ 	require_NoError(t, err)
+ 	nc2.Close()
  
-@@ -5745,38 +5747,39 @@ func TestAuthCalloutNegativeSignerChecks(t *testing.T) {
- 			require_NoError(t, err)
- 			ncOK.Close()
- 
--			// Case 1: scoped signing key rejected.
--			mu.Lock()
--			respSigner = scopedSK
--			respIssAcc = accID
--			mu.Unlock()
--			ncBad, err := nats.Connect(s.ClientURL(), nats.NoReconnect())
--			if ncBad != nil {
--				ncBad.Close()
-+			logger := &captureWarnLogger{warn: make(chan string, 100)}
-+			s.SetLogger(logger, false, false)
-+			requireRejected := func(signer nkeys.KeyPair, issAcc string) {
-+				t.Helper()
-+				mu.Lock()
-+				respSigner = signer
-+				respIssAcc = issAcc
-+				mu.Unlock()
-+				ncBad, err := nats.Connect(s.ClientURL(), nats.NoReconnect())
-+				if ncBad != nil {
-+					ncBad.Close()
-+				}
-+				require_Error(t, err)
-+				for {
-+					select {
-+					case w := <-logger.warn:
-+						if w == "Auth callout signing key is unknown" {
-+							return
-+						}
-+					case <-time.After(time.Second):
-+						t.Fatal("Expected the auth callout signing key to be rejected as unknown")
-+					}
-+				}
- 			}
--			require_Error(t, err)
- 
--			// Case 2: account identity key rejected under operator StrictSigningKeyUsage.
--			mu.Lock()
--			respSigner = accKP
--			respIssAcc = ""
--			mu.Unlock()
--			ncBad, err = nats.Connect(s.ClientURL(), nats.NoReconnect())
--			if ncBad != nil {
--				ncBad.Close()
--			}
--			require_Error(t, err)
-+			// Case 1: scoped signing key rejected.
-+			requireRejected(scopedSK, accID)
-+
-+			// Case 2: account identity key rejected under operator or account StrictSigningKeyUsage.
-+			requireRejected(accKP, "")
- 
- 			// Case 3: unknown key rejected (even when encrypted).
--			mu.Lock()
--			respSigner = unknownKP
--			respIssAcc = accID
--			mu.Unlock()
--			ncBad, err = nats.Connect(s.ClientURL(), nats.NoReconnect())
--			if ncBad != nil {
--				ncBad.Close()
--			}
--			require_Error(t, err)
-+			requireRejected(unknownKP, accID)
- 		})
+-	// Outer response signed by P1 without IssuerAccount = A_old must be rejected.
++	// Outer response signed by P1 without IssuerAccount = A_old must be rejected, saying what to set.
+ 	mu.Lock()
+ 	respSigner = accP1
+ 	respIssAccount = ""
+ 	mu.Unlock()
++	l := &captureWarnLogger{warn: make(chan string, 10)}
++	s.SetLogger(l, false, false)
+ 	ncBad, err := nats.Connect(s.ClientURL(), nats.NoReconnect())
+ 	if ncBad != nil {
+ 		ncBad.Close()
  	}
- 
-@@ -6035,6 +6038,180 @@ func TestAuthCalloutAltServerIDSystemRequests(t *testing.T) {
- 
-```
-
-**File**: `server/client_test.go` (modified, +63/-14)
-```diff
-@@ -5374,6 +5374,23 @@ func TestMaxConnectLineDefaults(t *testing.T) {
- 	oAllowedPQ.AllowedAlgorithms = []string{"ML-DSA-44", "ed25519-nkey"}
- 	setBaselineOptions(oAllowedPQ)
- 	require_Equal(t, oAllowedPQ.MaxConnectLine, int32(MAX_CONNECT_LINE_SIZE))
-+
-+	// 7. A trusted proxy with a PQ key defaults max_connect_line to 64 KiB, with an Ed25519 key it doesn't.
-+	for _, tc := range []struct {
-+		alg      nkeys.Alg
-+		expected int32
-+	}{
-+		{nkeys.AlgEd25519, MAX_CONTROL_LINE_SIZE},
-+		{nkeys.AlgMLDSA87, MAX_CONNECT_LINE_SIZE},
-+	} {
-+		proxyKP, err := nkeys.CreatePairWithAlg(nkeys.PrefixByteUser, tc.alg)
-+		require_NoError(t, err)
-+		proxyPub, _ := proxyKP.PublicKey()
-+		oProxy := DefaultOptions()
-+		oProxy.Proxies = &ProxiesConfig{Trusted: []*ProxyConfig{{Key: proxyPub}}}
-+		setBaselineOptions(oProxy)
-+		require_Equal(t, oProxy.MaxConnectLine, tc.expected)
-+	}
- }
- 
- func TestMaxConnectLineEnforcementAndReload(t *testing.T) {
-@@ -5391,16 +5408,25 @@ func TestMaxConnectLineEnforcementAndReload(t *testing.T) {
- 	s, opts := RunServerWithConfig(conf)
- 	defer s.Shutdown()
- 
--	sendConnect := func(addr string, payloadLen int, splitAt int, isRoute bool) string {
-+	var sendConnectOn func(conn net.Conn, br *bufio.Reader, payloadLen int, splitAt int, isRoute bool) string
-+	dial := func(addr string) (net.Conn, *bufio.Reader) {
- 		conn, err := net.DialTimeout("tcp", addr, 2*time.Second)
- 		require_NoError(t, err)
--		defer conn.Close()
- 		require_NoError(t, conn.SetDeadline(time.Now().Add(2*time.Second)))
- 		br := bufio.NewReader(conn)
- 		infoLine, err := br.ReadString('\n')
- 		require_NoError(t, err)
- 		require_True(t, strings.HasPrefix(infoLine, "INFO "))
-+		return conn, br
-+	}
- 
-+	sendConnect := func(addr string, payloadLen int, splitAt int, isRoute bool) string {
-+		conn, br := dial(addr)
-+		defer conn.Close()
-+		return sendConnectOn(conn, br, payloadLen, splitAt, isRoute)
-+	}
-+	sendConnectOn = func(conn net.Conn, br *bufio.Reader, payloadLen int, splitAt int, isRoute bool) string {
-+		var err error
- 		prefix := `CONNECT {"verbose":false,"pedantic":false,"name":"`
- 		if isRoute {
- 			prefix = `CONNECT {"verbose":false,"pedantic":false,"cluster":"mccl-test","name":"`
-@@ -5445,19 +5471,42 @@ func TestMaxConnectLineEnforcementAndReload(t *testing.T) {
- 	routeOver := sendConnect(routeAddr, 4500, 0, true)
- 	require_Contains(t, routeOver, "maximum control line exceeded")
- 
--	// Reload max_connect_line higher (2048) and verify previously rejected client CONNECT now succeeds.
--	newConf := fmt.Sprintf(`
--		port: %d
--		max_control_line: 256
--		max_connect_line: 2048
--		cluster {
--			name: "mccl-test"
--			listen: 127.0.0.1:%d
--		}
--	`, opts.Port, opts.Cluster.Port)
--	require_NoError(t, os.WriteFile(conf, []byte(newConf), 0600))
--	require_NoError(t, s.Reload())
-+	// A CONNECT without a newline is rejected once it's over the limit.
-+	conn, br := dial(clientAddr)
-+	_, err := conn.Write([]byte(`CONNECT {"name":"` + strings.Repeat("a", 1200)))
+ 	require_Error(t, err)
++	accP1ID, err := accP1.ID()
 +	require_NoError(t, err)
-+	line, _ := br.ReadString('\n')
-+	require_Contains(t, line, "maximum control line exceeded")
-+	conn.Close()
-+
-+	reloadMaxConnectLine := func(mccl int) {
-+		t.Helper()
-+		newConf := fmt.Sprintf(`
-+			port: %d
-+			max_control_line: 256
-+			max_connect_line: %d
-+			cluster {
-+				name: "mccl-test"
-+				listen: 127.0.0.1:%d
-+			}
-+		`, opts.Port, mccl, opts.Cluster.Port)
-+		require_NoError(t, os.WriteFile(conf, []byte(newConf), 0600))
-+		require_NoError(t, s.Reload())
++	select {
++	case w := <-l.warn:
++		require_Contains(t, w, fmt.Sprintf("signed by %q must set issuer_account to the callout account %q", accP1ID, accOldPub))
++	case <-time.After(time.Second):
++		t.Fatal("Expected a warning for the missing issuer account")
 +	}
-+
-+	// Reload max_connect_line higher (2048) and verify previously rejected client CONNECT now succeeds,
-+	// also on a connection that was accepted before the reload.
-+	preAuth, preAuthBr := dial(clientAddr)
-+	defer preAuth.Close()
-+	reloadMaxConnectLine(2048)
-+	require_Equal(t, sendConnectOn(preAuth, preAuthBr, 1500, 600, false), "PONG\r\n")
  
- 	require_Equal(t, sendConnect(clientAddr, 1500, 600, false), "PONG\r\n")
- 	require_Contains(t, sendConnect(clientAddr, 2200, 0, false), "maximum control line exceeded")
-+
-+	// Lowering it applies to connections accepted before the reload too.
-+	preAuth2, preAuth2Br := dial(clientAddr)
-+	defer preAuth2.Close()
-+	reloadMaxConnectLine(1024)
-+	require_Contains(t, sendConnectOn(preAuth2, preAuth2Br, 1500, 0, false), "maximum control line exceeded")
- }
+ 	// Outer response signed by a scoped UserScope signing key must be rejected.
+ 	mu.Lock()
 ```
 
-**File**: `server/dirstore.go` (modified, +3/-14)
+**File**: `server/dirstore.go` (modified, +7/-0)
 ```diff
-@@ -705,19 +705,6 @@ func (store *DirJWTStore) save(publicKey string, theJWT string) error {
- 	return err
- }
- 
--func (store *DirJWTStore) readFile(path string) ([]byte, error) {
--	rel, err := filepath.Rel(store.directory, path)
--	if err != nil {
--		return nil, err
--	}
--	root, err := os.OpenRoot(store.directory)
--	if err != nil {
--		return nil, err
--	}
--	defer root.Close()
--	return root.ReadFile(rel)
--}
--
- // Assumes the lock is NOT held, and only updates if the jwt is new, or the one on disk is older
- // When changed, invokes jwt changed callback
- func (store *DirJWTStore) saveIfNewer(publicKey string, theJWT string) error {
-@@ -764,7 +751,9 @@ func (store *DirJWTStore) saveUnlessOlder(publicKey string, theJWT string, updat
+@@ -296,6 +296,7 @@ func (store *DirJWTStore) packWalk(maxJWTs int, tombstones bool, cb func(partial
  	store.Lock()
- 	var verifiedUntrusted []byte
- 	for {
--		existing, err := store.readFile(path)
-+		// Not through os.Root, which refuses symlinks out of the store that load and write follow.
-+		// pathForKey already keeps the path inside the store.
-+		existing, err := os.ReadFile(path)
- 		if errors.Is(err, os.ErrNotExist) {
- 			break
- 		}
-```
-
-**File**: `server/dirstore_test.go` (modified, +45/-4)
-```diff
-@@ -403,6 +403,40 @@ func TestMergeOnlyOnNewer(t *testing.T) {
- 	require_Equal(t, newerJWT, fromStore)
- }
- 
-+func TestDirStoreSaveIfNewerThroughSymlink(t *testing.T) {
-+	t.Parallel()
-+	dir, outside := t.TempDir(), t.TempDir()
-+
-+	dirStore, err := NewDirJWTStore(dir, false, false)
-+	require_NoError(t, err)
-+	defer dirStore.Close()
-+
-+	accountKey, err := nkeys.CreateAccount()
-+	require_NoError(t, err)
-+	pubKey, err := accountKey.PublicKey()
-+	require_NoError(t, err)
-+
-+	account := jwt.NewAccountClaims(pubKey)
-+	olderJWT, err := account.Encode(accountKey)
-+	require_NoError(t, err)
-+	time.Sleep(time.Second)
-+	newerJWT, err := account.Encode(accountKey)
-+	require_NoError(t, err)
-+
-+	// The JWT file links to a file outside the store directory.
-+	target := filepath.Join(outside, pubKey+fileExtension)
-+	require_NoError(t, os.WriteFile(target, []byte(olderJWT), defaultFilePerms))
-+	require_NoError(t, os.Symlink(target, dirStore.pathForKey(pubKey)))
-+	fromStore, err := dirStore.LoadAcc(pubKey)
-+	require_NoError(t, err)
-+	require_Equal(t, fromStore, olderJWT)
-+
-+	require_NoError(t, dirStore.saveIfNewer(pubKey, newerJWT))
-+	fromStore, err = dirStore.LoadAcc(pubKey)
-+	require_NoError(t, err)
-+	require_Equal(t, fromStore, newerJWT)
-+}
-+
- func TestDirStoreMergeTieBreak(t *testing.T) {
- 	accKey, err := nkeys.CreateAccount()
- 	require_NoError(t, err)
-@@ -1268,6 +1302,8 @@ func TestDirStoreClassicalAndPQRoundTrip(t *testing.T) {
- 	}{
- 		{"ed25519", nkeys.AlgEd25519},
- 		{"mldsa44", nkeys.AlgMLDSA44},
-+		{"mldsa65", nkeys.AlgMLDSA65},
-+		{"mldsa87", nkeys.AlgMLDSA87},
- 	} {
- 		t.Run(tc.name, func(t *testing.T) {
- 			opKP, err := nkeys.CreatePairWithAlg(nkeys.PrefixByteOperator, tc.alg)
-@@ -1291,17 +1327,22 @@ func TestDirStoreClassicalAndPQRoundTrip(t *testing.T) {
- 			require_NoError(t, err)
- 			defer s2.Close()
- 
--			require_NoError(t, s1.SaveAcc(accID, acJWT))
--			got, err := s1.LoadAcc(accID)
--			require_NoError(t, err)
--			require_Equal(t, got, acJWT)
-+			// The full public key and the ID name the same stored JWT.
-+			require_NoError(t, s1.SaveAcc(accPub, acJWT))
-+			for _, key := range []string{accID, accPub} {
-+				got, err := s1.LoadAcc(key)
-+				require_NoError(t, err)
-+				require_Equal(t, got, acJWT)
-+			}
-+			require_NotEqual(t, s1.Hash(), [sha256.Size]byte{})
- 
- 			pack, err := s1.Pack(-1)
- 			require_NoError(t, err)
- 			require_NoError(t, s2.Merge(pack))
- 			got2, err := s2.LoadAcc(accID)
- 			require_NoError(t, err)
- 			require_Equal(t, got2, acJWT)
-+			require_Equal(t, s2.Hash(), s1.Hash())
- 
- 			require_NoError(t, s1.delete(accID, time.Now().UTC().Unix()+5, nil))
- 			var delPacks []string
-```
-
-**File**: `server/events.go` (modified, +76/-21)
-```diff
-@@ -26,6 +26,7 @@ import (
- 	"net/http"
- 	"runtime"
- 	"runtime/debug"
-+	"slices"
- 	"strconv"
- 	"strings"
- 	"sync"
-@@ -144,7 +145,7 @@ type internal struct {
- 	inboxPre       string
- 	remoteStatsSub *subscription
- 	lastStatsz     time.Time
--	altServerIDs   map[string]struct{}
-+	altServerIDs   map[string][]*subscription
- }
- 
- // ServerStatsMsg is sent periodically with stats updates.
-@@ -241,6 +242,8 @@ type ServerID struct {
- 	Name string `json:"name"`
- 	Host string `json:"host"`
- 	ID   string `json:"id"`
-+	// AltIDs are the other server IDs that sign auth callout requests, which address this server too.
-+	AltIDs []string `json:"alt_ids,omitempty"`
- }
- 
- // Type for our server capabilities.
-@@ -1299,7 +1302,7 @@ func (s *Server) initEventTracking() {
- 		s.Errorf("Error setting up internal tracking: %v", err)
- 		return
- 	}
--	if err := s.subscribeServerDirectHandlers(s.info.ID, true); err != nil {
-+	if _, err := s.subscribeServerDirectHandlers(s.info.ID, true); err != nil {
- 		s.Errorf("Error setting up %v", err)
- 		return
- 	}
-@@ -1442,7 +1445,23 @@ func (s *Server) initEventTracking() {
- 	}
- }
- 
--func (s *Server) subscribeServerDirectHandlers(serverID string, includePing bool) error {
-+// subscribeServerDirectHandlers returns the subscriptions it made, or none if one of them failed.
-+func (s *Server) subscribeServerDirectHandlers(serverID string, includePing bool) (subs []*subscription, err error) {
-+	defer func() {
-+		if err != nil {
-+			for _, sub := range subs {
-+				s.sysUnsubscribe(sub)
-+			}
-+			subs = nil
-+		}
-+	}()
-+	subscribe := func(subject string, cb msgHandler) error {
-+		sub, err := s.sysSubscribe(subject, cb)
-+		if err == nil {
-+			subs = append(subs, sub)
-+		}
-+		return err
-+	}
- 	monSrvc := map[string]sysMsgHandler{
- 		"IDZ":    s.idzReq,
- 		"STATSZ": s.statszReq,
-@@ -1520,29 +1539,29 @@ func (s *Server) subscribeServerDirectHandlers(serverID string, includePing bool
- 			h = s.noInlineCallback(req)
- 		}
- 		subject := fmt.Sprintf(serverDirectReqSubj, serverID, name)
--		if _, err := s.sysSubscribe(subject, h); err != nil {
--			return fmt.Errorf("internal tracking: %w", err)
-+		if err := subscribe(subject, h); err != nil {
-+			return subs, fmt.Errorf("internal tracking: %w", err)
- 		}
- 		if includePing {
- 			subject = fmt.Sprintf(serverPingReqSubj, name)
--			if _, err := s.sysSubscribe(subject, h); err != nil {
--				return fmt.Errorf("internal tracking: %w", err)
-+			if err := subscribe(subject, h); err != nil {
-+				return subs, fmt.Errorf("internal tracking: %w", err)
+ 	dir := store.directory
+ 	exp := store.expiration
++	verifyDelete := store.verifyDelete
+ 	store.Unlock()
+ 	add := func(line string) {
+ 		packMsg = append(packMsg, line)
+@@ -338,6 +339,12 @@ func (store *DirJWTStore) packWalk(maxJWTs int, tombstones bool, cb func(partial
+ 				return err
  			}
- 		}
- 	}
- 	// Listen for requests to reload the server configuration.
--	if _, err := s.sysSubscribe(fmt.Sprintf(serverReloadReqSubj, serverID), s.noInlineCallback(s.reloadConfig)); err != nil {
--		return fmt.Errorf("server reload handler: %w", err)
-+	if err := subscribe(fmt.Sprintf(serverReloadReqSubj, serverID), s.noInlineCallback(s.reloadConfig)); err != nil {
-+		return subs, fmt.Errorf("server reload handler: %w", err)
- 	}
- 	// Client connection kick
--	if _, err := s.sysSubscribe(fmt.Sprintf(clientKickReqSubj, serverID), s.noInlineCallback(s.kickClient)); err != nil {
--		return fmt.Errorf("client kick service: %w", err)
-+	if err := subscribe(fmt.Sprintf(clientKickReqSubj, serverID), s.noInlineCallback(s.kickClient)); err != nil {
-+		return subs, fmt.Errorf("client kick service: %w", err)
- 	}
- 	// Client connection LDM
--	if _, err := s.sysSubscribe(fmt.Sprintf(clientLDMReqSubj, serverID), s.noInlineCallback(s.ldmClient)); err != nil {
--		return fmt.Errorf("client LDM service: %w", err)
-+	if err := subscribe(fmt.Sprintf(clientLDMReqSubj, serverID), s.noInlineCallback(s.ldmClient)); err != nil {
-+		return subs, fmt.Errorf("client LDM service: %w", err)
- 	}
--	return nil
-+	return subs, nil
- }
- 
- // ensureAltServerIDSubscribed registers $SYS.REQ.SERVER.<altID>.* aliases for an
-@@ -1553,26 +1572,56 @@ func (s *Server) ensureAltServerIDSubscribed(altID string) {
- 		return
- 	}
- 	s.mu.Lock()
--	if altID == s.info.ID || s.sys == nil {
-+	// A caller may still hold a key that was replaced since, its ID is no longer subscribed.
-+	if altID == s.info.ID || s.sys == nil || (altID != s.legacyPub && altID != s.pqPub) {
- 		s.mu.Unlock()
- 		return
- 	}
- 	if s.sys.altServerIDs == nil {
--		s.sys.altServerIDs = make(map[string]struct{})
-+		s.sys.altServerIDs = make(map[string][]*subscription)
- 	}
- 	if _, ok := s.sys.altServerIDs[altID]; ok {
- 		s.mu.Unlock()
- 		return
- 	}
--	s.sys.altServerIDs[altID] = struct{}{}
-+	// Reserved before subscribing, so concurrent callers don't subscribe it twice.
-+	s.sys.altServerIDs[altID] = nil
- 	s.mu.Unlock()
- 
--	if err := s.subscribeServerDirectHandlers(altID, false); err != nil {
--		s.mu.Lock()
--		if s.sys != nil {
-+	subs, err := s.subscribeServerDirectHandlers(altID, false)
-+	var reserved bool
-+	s.mu.Lock()
-+	if s.sys != nil {
-+		_, reserved = s.sys.altServerIDs[altID]
-+		if err != nil {
- 			delete(s.sys.altServerIDs, altID)
-+		} else if reserved {
-+			s.sys.altServerIDs[altID] = subs
- 		}
--		s.mu.Unlock()
-+	}
-+	
-```
-
----
-
-### Incident Patch 3: `00e50dfb` (2026-12-11)
-**Commit Message**: [FIXED] Trusted operator expiry on reload and in healthz (#9022)
-
-Follow-up of https://github.com/nats-io/nats-server/pull/9004. A reload
-skipped the operator expiry check only when every trusted operator was
-unchanged, so renewing one operator while another was expired was
-rejected for the expired one. It also required an unchanged operator to
-be self-signed, even though only a changed one is verified against the
-active operator's key. Only operators identical to the active ones are
-now exempt from the expiry check, and only changed ones need to be
-self-signed.
- 
-Also adds an opt-in `/healthz?operators-valid=true` check that reports
-once no trusted operator is valid anymore, naming the operator that
-expired last, since logins and account updates then fail until a renewed
-operator JWT is reloaded. It's opt-in since a restart can't recover from
-it, the server won't start with an expired operator.
-
-**File**: `server/jwt.go` (modified, +9/-2)
-```diff
-@@ -18,6 +18,8 @@ import (
- 	"fmt"
- 	"net"
- 	"os"
-+	"reflect"
-+	"slices"
- 	"strings"
- 	"time"
- 
-@@ -239,7 +241,9 @@ func firstBlockingValidationIssue(vr *jwt.ValidationResults, includeTimeChecks b
- 	return nil
- }
- 
--func validateTrustedOperatorsWithTimeCheck(o *Options, checkTime bool) error {
-+// validateTrustedOperatorsWithTimeCheck validates the trusted operators.
-+// An operator unchanged from activeOps is not rejected for its expiry or not-before time.
-+func validateTrustedOperatorsWithTimeCheck(o *Options, activeOps []*jwt.OperatorClaims) error {
- 	if len(o.TrustedOperators) == 0 {
- 		// if we have no operator, default sentinel shouldn't be set
- 		if o.DefaultSentinel != _EMPTY_ {
-@@ -331,7 +335,10 @@ func validateTrustedOperatorsWithTimeCheck(o *Options, checkTime bool) error {
- 		opCopy.OperatorServiceURLs = nil
- 		vr := jwt.CreateValidationResults()
- 		opCopy.Validate(vr)
--		if issue := firstBlockingValidationIssue(vr, checkTime); issue != nil {
-+		unchanged := slices.ContainsFunc(activeOps, func(active *jwt.OperatorClaims) bool {
-+			return reflect.DeepEqual(active, opc)
-+		})
-+		if issue := firstBlockingValidationIssue(vr, !unchanged); issue != nil {
- 			return fmt.Errorf("operator %s is not valid: %v", opc.Subject, issue)
- 		}
- 		if _, ok := allowedKeyAlgs[nkeys.Algorithm(opc.Issuer)]; !ok {
-```
-
-**File**: `server/monitor.go` (modified, +20/-0)
-```diff
-@@ -3044,6 +3044,7 @@ type HealthzOptions struct {
- 	JSServerOnly         bool   `json:"js-server-only,omitempty"`
- 	JSMetaOnly           bool   `json:"js-meta-only,omitempty"`
- 	LeafRemotesConnected bool   `json:"leaf-remotes-connected,omitempty"`
-+	OperatorsValid       bool   `json:"operators-valid,omitempty"`
- 	Account              string `json:"account,omitempty"`
- 	Stream               string `json:"stream,omitempty"`
- 	Consumer             string `json:"consumer,omitempty"`
-@@ -3625,6 +3626,10 @@ func (s *Server) HandleHealthz(w http.ResponseWriter, r *http.Request) {
- 	if err != nil {
- 		return
- 	}
-+	operatorsValid, err := decodeBool(w, r, "operators-valid")
-+	if err != nil {
-+		return
-+	}
- 
- 	includeDetails, err := decodeBool(w, r, "details")
- 	if err != nil {
-@@ -3637,6 +3642,7 @@ func (s *Server) HandleHealthz(w http.ResponseWriter, r *http.Request) {
- 		JSServerOnly:         jsServerOnly,
- 		JSMetaOnly:           jsMetaOnly,
- 		LeafRemotesConnected: leafRemotesConnected,
-+		OperatorsValid:       operatorsValid,
- 		Account:              r.URL.Query().Get("account"),
- 		Stream:               r.URL.Query().Get("stream"),
- 		Consumer:             r.URL.Query().Get("consumer"),
-@@ -3747,6 +3753,20 @@ func (s *Server) healthz(opts *HealthzOptions) *HealthStatus {
- 		}
- 	}
- 
-+	// If requested, make sure a trusted operator is still valid, opt-in since a restart can't recover from it.
-+	if opts.OperatorsValid {
-+		if err := s.expiredTrustedOperatorsError(); err != nil {
-+			health.StatusCode = http.StatusServiceUnavailable
-+			health.Status = na
-+			if !details {
-+				health.Error = err.Error()
-+			} else {
-+				health.Errors = append(health.Errors, HealthzError{Type: HealthzErrorConn, Error: err.Error()})
-+			}
-+			return health
-+		}
-+	}
-+
- 	// If JSServerOnly is true, then do not check further accounts, streams and consumers.
- 	if opts.JSServerOnly {
- 		return health
-```
-
-**File**: `server/monitor_test.go` (modified, +118/-0)
-```diff
-@@ -7305,6 +7305,124 @@ func TestMonitorHealthzLeafRemotes(t *testing.T) {
- 	checkStatus("?leaf-remotes-connected=true", http.StatusOK)
- }
- 
-+func TestMonitorHealthzExpiredTrustedOperator(t *testing.T) {
-+	for _, withJS := range []bool{false, true} {
-+		t.Run(fmt.Sprintf("jetstream=%v", withJS), func(t *testing.T) {
-+			opKP, err := nkeys.CreatePairWithAlg(nkeys.PrefixByteOperator, nkeys.AlgEd25519)
-+			require_NoError(t, err)
-+			opPub, _ := opKP.PublicKey()
-+			sysKP, err := nkeys.CreatePairWithAlg(nkeys.PrefixByteAccount, nkeys.AlgEd25519)
-+			require_NoError(t, err)
-+			sysPub, _ := sysKP.PublicKey()
-+			sysJWT, err := jwt.NewAccountClaims(sysPub).Encode(opKP)
-+			require_NoError(t, err)
-+
-+			js := _EMPTY_
-+			if withJS {
-+				js = fmt.Sprintf("jetstream: {store_dir: %q}", t.TempDir())
-+			}
-+			render := func(expires int64) []byte {
-+				t.Helper()
-+				oc := jwt.NewOperatorClaims(opPub)
-+				oc.SystemAccount = sysPub
-+				oc.Expires = expires
-+				opJWT, err := oc.Encode(opKP)
-+				require_NoError(t, err)
-+				return fmt.Appendf(nil, `
-+					listen: 127.0.0.1:-1
-+					http: 127.0.0.1:-1
-+					%s
-+					operator: %q
-+					system_account: %q
-+					resolver: MEMORY
-+					resolver_preload: {
-+						%s: %q
-+					}
-+				`, js, opJWT, sysPub, sysPub, sysJWT)
-+			}
-+
-+			exp := time.Now().Add(2 * time.Second).Unix()
-+			conf := createConfFile(t, render(exp))
-+			s, _ := RunServerWithConfig(conf)
-+			defer s.Shutdown()
-+
-+			get := func(query string) (int, HealthStatus) {
-+				t.Helper()
-+				resp, err := http.Get(fmt.Sprintf("http://%s/healthz%s", s.MonitorAddr(), query))
-+				require_NoError(t, err)
-+				defer resp.Body.Close()
-+				var hs HealthStatus
-+				require_NoError(t, json.NewDecoder(resp.Body).Decode(&hs))
-+				return resp.StatusCode, hs
-+			}
-+			checkStatus := func(query string, expected int) {
-+				t.Helper()
-+				checkFor(t, 10*time.Second, 50*time.Millisecond, func() error {
-+					if code, hs := get(query); code != expected {
-+						return fmt.Errorf("status %d, expected %d: %s", code, expected, hs.Error)
-+					}
+ 			pubKey := strings.TrimSuffix(filepath.Base(path), fileExtension+deletedSuffix)
++			// Peers refuse a tombstone that isn't a valid delete proof, like the deleted JWT older versions kept.
++			if verifyDelete != nil {
++				if _, err := verifyDelete(pubKey, string(jwtBytes)); err != nil {
 +					return nil
-+				})
++				}
 +			}
-+			checkStatus(_EMPTY_, http.StatusOK)
-+			checkStatus("?operators-valid=true", http.StatusOK)
-+
-+			// Once expired, only the opt-in check reports it.
-+			for time.Now().Unix() <= exp {
-+				time.Sleep(100 * time.Millisecond)
-+			}
-+			for _, query := range []string{"?operators-valid=true", "?operators-valid=true&js-server-only=true"} {
-+				code, hs := get(query)
-+				require_Equal(t, code, http.StatusServiceUnavailable)
-+				require_Contains(t, hs.Error, "JWT expired at")
-+			}
-+			code, hs := get("?operators-valid=true&details=true")
-+			require_Equal(t, code, http.StatusServiceUnavailable)
-+			require_Equal(t, len(hs.Errors), 1)
-+			require_Equal(t, hs.Errors[0].Type, HealthzErrorConn)
-+			for _, query := range []string{_EMPTY_, "?js-server-only=true", "?js-enabled-only=true", "?js-meta-only=true"} {
-+				code, _ = get(query)
-+				require_Equal(t, code, http.StatusOK)
-+			}
-+
-+			// Reloading a renewed operator recovers.
-+			changeCurrentConfigContentWithNewContent(t, conf, render(0))
-+			require_NoError(t, s.Reload())
-+			code, _ = get("?operators-valid=true")
-+			require_Equal(t, code, http.StatusOK)
-+		})
-+	}
-+}
-+
-+func TestMonitorHealthzExpiredTrustedOperatorsReportsLastExpired(t *testing.T) {
-+	now := time.Now()
-+	op := func(name string, nbf, exp time.Duration) *jwt.OperatorClaims {
-+		oc := jwt.NewOperatorClaims(name)
-+		if nbf != 0 {
-+			oc.NotBefore = now.Add(nbf).Unix()
-+		}
-+		if exp != 0 {
-+			oc.Expires = now.Add(exp).Unix()
-+		}
-+		return oc
-+	}
-+	check := func(expected string, ops ...*jwt.OperatorClaims) {
-+		t.Helper()
-+		s := &Server{opts: &Options{TrustedOperators: ops}}
-+		err := s.expiredTrustedOperatorsError()
-+		if expected == _EMPTY_ {
-+			require_NoError(t, err)
-+			return
-+		}
-+		require_Error(t, err)
-+		require_Contains(t, err.Error(), expected)
-+	}
-+	check(`"B" JWT expired at`, op("A", 0, -2*time.Hour), op("B", 0, -time.Hour), op("C", 0, -3*time.Hour))
-+	check(`"B" JWT is not valid before`, op("A", 2*time.Hour, 0), op("B", time.Hour, 0))
-+	check(`"A" JWT expired at`, op("A", 0, -time.Hour), op("B", time.Hour, 0))
-+	check(_EMPTY_, op("A", 0, -time.Hour), op("B", 0, time.Hour))
-+}
-+
- func TestMonitorHealthzLeafRemotesMultipleAndDisabled(t *testing.T) {
- 	// None of these remotes can complete a connection.
- 	a, b, c := monitorHealthzStalledRemoteURL(t), monitorHealthzStalledRemoteURL(t), monitorHealthzStalledRemoteURL(t)
-```
-
-**File**: `server/opts.go` (modified, +6/-1)
-```diff
-@@ -6748,7 +6748,12 @@ func ConfigureOptions(fs *flag.FlagSet, args []string, printVersion, printHelp,
- 	if opts.CheckConfig {
- 		copts := opts.Clone()
- 		setBaselineOptions(copts)
--		if err = validateOptionsWithOperatorTimeCheck(copts, opts.CheckReloadTo == _EMPTY_); err != nil {
-+		// When checking a reload, these are the options of a server that's already running.
-+		var activeOps []*jwt.OperatorClaims
-+		if opts.CheckReloadTo != _EMPTY_ {
-+			activeOps = copts.TrustedOperators
-+		}
-+		if err = validateOptionsWithOperatorTimeCheck(copts, activeOps); err != nil {
- 			return nil, err
- 		}
- 		// Check whether a server running with these options can reload the config file.
-```
-
-**File**: `server/reload.go` (modified, +7/-49)
-```diff
-@@ -1109,11 +1109,11 @@ func validateTrustedOperatorsReload(oldOpts, newOpts *Options) error {
- 		if canonicalKeyID(oldOp.SystemAccount) != canonicalKeyID(newOp.SystemAccount) {
- 			return fmt.Errorf("system_account changed for operator %q", oldOp.Subject)
- 		}
--		if !newOp.IsSelfSigned() {
--			return fmt.Errorf("updated operator %q must be self-signed", newOp.Subject)
--		}
- 		// Verify any changed same-subject operator directly against the active operator's public key.
- 		if !reflect.DeepEqual(oldOp, newOp) {
-+			if !newOp.IsSelfSigned() {
-+				return fmt.Errorf("updated operator %q must be self-signed", newOp.Subject)
-+			}
- 			oldPub := oldOp.SubjectPublicKey()
- 			if oldPub == _EMPTY_ {
- 				return fmt.Errorf("missing active operator public key for %q", oldOp.Subject)
-@@ -2103,7 +2103,7 @@ func prepareReloadOptions(curOpts, newOpts *Options) *Options {
- // Both options are changed by the check and should not be re-used.
- func CheckReload(curOpts, newOpts *Options) error {
- 	setBaselineOptions(curOpts)
--	if err := validateOptionsWithOperatorTimeCheck(curOpts, false); err != nil {
-+	if err := validateOptionsWithOperatorTimeCheck(curOpts, curOpts.TrustedOperators); err != nil {
- 		return err
- 	}
- 	return checkReload(curOpts, newOpts)
-@@ -2194,13 +2194,9 @@ func checkReloadOptions(s *Server, curOpts, newOpts *Options) ([]option, error)
- 	// effects of calling validateOptions(), in that some default values
- 	// may be set, etc... but that should be ok since the current options
- 	// went through the same process on startup/previous reload.
--	// Allow unrelated reloads (e.g. TLS cert rotation) to proceed when the
--	// trusted operators themselves are unchanged, even if an operator is expired.
--	checkOperatorTime := true
--	if curOpts != nil && len(curOpts.TrustedOperators) > 0 && sameTrustedOperators(curOpts.TrustedOperators, newOpts.TrustedOperators) {
--		checkOperatorTime = false
--	}
--	if err := validateOptionsWithOperatorTimeCheck(newOpts, checkOperatorTime); err != nil {
-+	// Allow unrelated reloads (e.g. TLS cert rotation), and renewing one operator,
-+	// while an unchanged operator is expired.
-+	if err := validateOptionsWithOperatorTimeCheck(newOpts, curOpts.TrustedOperators); err != nil {
- 		return nil, err
- 	}
- 	if err := validateResolverPreloadsForOpts(newOpts); err != nil {
-@@ -2209,44 +2205,6 @@ func checkReloadOptions(s *Server, curOpts, newOpts *Options) ([]option, error)
- 	return diffOptions(s, curOpts, newOpts)
- }
- 
--// sameTrustedOperators reports whether a and b contain the same operator claims
--// regardless of slice order, without mutating either slice (imposeOrder sorts
--// TrustedOperators in place during diffOptions).
--func sameTrustedOperators(a, b []*jwt.OperatorClaims) bool {
--	if len(a) != len(b) {
--		return false
--	}
--	if len(a) == 0 {
--		return true
--	}
--	sa := append([]*jwt.OperatorClaims(nil), a...)
--	sb := append([]*jwt.OperatorClaims(nil), b...)
--	cmpOp := func(x, y *jwt.OperatorClaims) int {
--		if x == nil || y == nil {
--			if x == y {
--				return 0
--			}
--			if x == nil {
--				return -1
--			}
--			return 1
--		}
--		if c := cmp.Compare(x.Issuer, y.Issuer); c != 0 {
--			return c
--		}
--		if c := cmp.Compare(x.Subject, y.Subject); c != 0 {
--			return c
--		}
--		if c := cmp.Compare(x.IssuedAt, y.IssuedAt); c != 0 {
--			return c
--		}
--		return cmp.Compare(x.ID, y.ID)
--	}
--	slices.SortFunc(sa, cmpOp)
--	slices.SortFunc(sb, cmpOp)
--	return reflect.DeepEqual(sa, sb)
--}
--
- // For the purpose of comparing, impose a order on slice data types where order does not matter
- func imposeOrder(value any) error {
- 	switch value := value.(type) {
-```
-
-**File**: `server/reload_test.go` (modified, +292/-3)
-```diff
-@@ -9506,7 +9506,7 @@ func TestReloadTrustedOperatorUpdatesVarzAndAllowsUnrelatedReloadWhenExpired(t *
- 
- 	// Wait until operator is expired.
- 	checkFor(t, 5*time.Second, 100*time.Millisecond, func() error {
--		if time.Now().UTC().Unix() < ocExp.Expires {
-+		if time.Now().UTC().Unix() <= ocExp.Expires {
- 			return fmt.Errorf("waiting for operator expiry")
+ 			add(fmt.Sprintf("%s%s|%s", packTombstonePrefix, pubKey, string(jwtBytes)))
  		}
  		return nil
-@@ -9517,6 +9517,15 @@ func TestReloadTrustedOperatorUpdatesVarzAndAllowsUnrelatedReloadWhenExpired(t *
- 	require_NoError(t, s.Reload())
- 	require_Equal(t, s.getOpts().MaxPayload, int32(2*1024*1024))
- 
-+	// Populate the cached /varz before the renewal, like a monitoring scrape would.
-+	httpVarz := func() *Varz {
-+		rr := httptest.NewRecorder()
-+		s.HandleVarz(rr, httptest.NewRequest("GET", "/varz", nil))
-+		var hv Varz
-+		require_NoError(t, json.Unmarshal(rr.Body.Bytes(), &hv))
-+		return &hv
-+	}
-+	httpVarz()
- 	// Renew operator with a new JWT and verify /varz reflects the updated operator JWT & claim.
- 	ocRenew := jwt.NewOperatorClaims(opPub)
- 	ocRenew.Name = "OP-RENEWED"
-@@ -9526,14 +9535,294 @@ func TestReloadTrustedOperatorUpdatesVarzAndAllowsUnrelatedReloadWhenExpired(t *
- 	require_NoError(t, os.WriteFile(opFile, []byte(opRenewJWT), 0600))
- 	require_NoError(t, s.Reload())
- 
--	v, err := s.Varz(nil)
--	require_NoError(t, err)
-+	v := httpVarz()
- 	require_Len(t, len(v.TrustedOperatorsJwt), 1)
- 	require_Equal(t, v.TrustedOperatorsJwt[0], opRenewJWT)
- 	require_Len(t, len(v.TrustedOperatorsClaim), 1)
- 	require_Equal(t, v.TrustedOperatorsClaim[0].Name, "OP-RENEWED")
- }
- 
-+func TestConfigReloadRenewOperatorWhileAnotherIsExpired(t *testing.T) {
-+	opA, err := nkeys.CreatePairWithAlg(nkeys.PrefixByteOperator, nkeys.AlgEd25519)
-+	require_NoError(t, err)
-+	opAPub, _ := opA.PublicKey()
-+	opB, err := nkeys.CreatePairWithAlg(nkeys.PrefixByteOperator, nkeys.AlgMLDSA44)
-+	require_NoError(t, err)
-+	opBPub, _ := opB.PublicKey()
-+	sysKP, err := nkeys.CreatePairWithAlg(nkeys.PrefixByteAccount, nkeys.AlgEd25519)
-+	require_NoError(t, err)
-+	sysPub, _ := sysKP.PublicKey()
-+
-+	exp := time.Now().Add(2 * time.Second).Unix()
-+	encodeOp := func(kp nkeys.KeyPair, pub, name string, expires int64) string {
-+		t.Helper()
-+		oc := jwt.NewOperatorClaims(pub)
-+		oc.Name = name
-+		oc.SystemAccount = sysPub
-+		oc.Expires = expires
-+		opJWT, err := oc.Encode(kp)
-+		require_NoError(t, err)
-+		return opJWT
-+	}
-+	opAJWT := encodeOp(opA, opAPub, "OP-A", exp)
-+	opBJWT := encodeOp(opB, opBPub, "OP-B", exp)
-+
-+	sysJWT, err := jwt.NewAccountClaims(sysPub).Encode(opA)
-+	require_NoError(t, err)
-+	accAKP, err := nkeys.CreateAccount()
-+	require_NoError(t, err)
-+	accAPub, _ := accAKP.PublicKey()
-+	accAJWT, err := jwt.NewAccountClaims(accAPub).Encode(opA)
-+	require_NoError(t, err)
-+	accBKP, err := nkeys.CreateAccount()
-+	require_NoError(t, err)
-+	accBPub, _ := accBKP.PublicKey()
-+	accBJWT, err := jwt.NewAccountClaims(accBPub).Encode(opB)
-+	require_NoError(t, err)
-+
-+	render := func(opBJWT string) []byte {
-+		return fmt.Appendf(nil, `
-+			listen: 127.0.0.1:-1
-+			operators: [%q, %q]
-+			system_account: %q
-+			resolver: MEMORY
-+			resolver_preload: {
-+				%s: %q
-+				%s: %q
-+				%s: %q
-+			}
-+		`, opAJWT, opBJWT, sysPub, sysPub, sysJWT, accAPub, accAJWT, accBPub, accBJWT)
-+	}
-+
-+	conf := createConfFile(t, render(opBJWT))
-+	defer removeFile(t, conf)
-+	s, _ := RunServerWithConfig(conf)
-+	defer s.Shutdown()
-+
-+	ncA := natsConnect(t, s.ClientURL(), createUserCreds(t, s, accAKP), nats.NoReconnect())
-+	defer ncA.Close()
-+	ncB := natsConnect(t, s.ClientURL(), createUserCreds(t, s, accBKP), nats.NoReconnect())
-+	defer ncB.Close()
-+
-+	for time.Now().Unix() <= exp {
-+		time.Sleep(100 * time.Millisecond)
-+	}
-+
-+	// Replacing OP-B by another expired JWT is rejected.
-+	changeCurrentConfigContentWithNewContent(t, conf, render(encodeOp(opB, opBPub, "OP-B2", exp)))
-+	err = s.Reload()
-+	require_Error(t, err)
-+	require_Contains(t, err.Error(), fmt.Sprintf("operator %s is not valid", canonicalKeyID(opBPub)), "expired")
-+
-+	// Renewing OP-B succeeds while the unchanged OP-A stays expired, also on later reloads.
-+	changeCurrentConfigContentWithNewContent(t, conf, render(encodeOp(opB, opBPub, "OP-B", 0)))
-+	require_NoError(t, s.Reload())
-+	require_NoError(t, s.Reload())
-+
-+	// Existing connections under both operators survive.
-+	require_NoError(t, ncA.Flush())
-+	require_NoError(t, ncB.Flush())
-+
-+	// New logins work under the renewed OP-B, but not under the expired OP-A.
-+	nc, err := nats.Connect(s.ClientURL(), createUserCreds(t, s, accBKP))
-+	require_NoError(t, err)
-+	nc.Close()
-+	_, err = nats.Connect(s.ClientURL(), createUserCreds(t, s, accAKP))
-+	require_True(t, errors.Is(err, nats.ErrAuthorization))
-+}
-+
-+func TestConfigReloadUnrelatedWhileSameSubjectOperatorIsExpired(t *testing.T) {
-+	opKP, err := nkeys.CreateOperator()
-+	require_NoError(t, err)
-+	opPub, _ := opKP.PublicKey()
-+	sysKP, err := nkeys.CreateAccount()
-+	require_NoError(t, err)
-+	sysPub, _ := sysKP.PublicKey()
-+
-+	encodeOp := func(name string, e
 ```
 
-**File**: `server/server.go` (modified, +35/-3)
+**File**: `server/jwt_test.go` (modified, +14/-0)
 ```diff
-@@ -1253,10 +1253,12 @@ func validatePinnedCerts(pinned PinnedCertSet) error {
- }
+@@ -9446,12 +9446,18 @@ func TestJWTAccountNATSResolverSyncKeepsDeletedAccount(t *testing.T) {
+ 	accKp, accPub := createKey(t)
+ 	accJwt := encodeClaim(t, jwt.NewAccountClaims(accPub), accPub)
+ 	accCreds := newUser(t, accKp)
++	_, oldPub := createKey(t)
++	oldJwt := encodeClaim(t, jwt.NewAccountClaims(oldPub), oldPub)
  
- func validateOptions(o *Options) error {
--	return validateOptionsWithOperatorTimeCheck(o, true)
-+	return validateOptionsWithOperatorTimeCheck(o, nil)
- }
- 
--func validateOptionsWithOperatorTimeCheck(o *Options, checkOperatorTime bool) error {
-+// validateOptionsWithOperatorTimeCheck validates the options like validateOptions,
-+// but an operator unchanged from activeOps may be expired or not yet valid.
-+func validateOptionsWithOperatorTimeCheck(o *Options, activeOps []*jwt.OperatorClaims) error {
- 	if o.LameDuckDuration > 0 && o.LameDuckGracePeriod >= o.LameDuckDuration {
- 		return fmt.Errorf("lame duck grace period (%v) should be strictly lower than lame duck duration (%v)",
- 			o.LameDuckGracePeriod, o.LameDuckDuration)
-@@ -1272,7 +1274,7 @@ func validateOptionsWithOperatorTimeCheck(o *Options, checkOperatorTime bool) er
- 		return err
+ 	dirs := []string{t.TempDir(), t.TempDir(), t.TempDir()}
+ 	for _, dir := range dirs {
+ 		writeJWT(t, dir, syspub, sysJwt)
+ 		writeJWT(t, dir, accPub, accJwt)
  	}
- 	// Check that the trust configuration is correct.
--	if err := validateTrustedOperatorsWithTimeCheck(o, checkOperatorTime); err != nil {
-+	if err := validateTrustedOperatorsWithTimeCheck(o, activeOps); err != nil {
- 		return err
- 	}
- 	// Check on leaf nodes which will require a system
-@@ -2132,6 +2134,36 @@ func (s *Server) resolveOperatorKeyWithTimeCheckLocked(issuerID string, checkTim
- 	return _EMPTY_, false
- }
- 
-+// expiredTrustedOperatorsError returns an error once no trusted operator is valid anymore.
-+// Logins and account updates then fail until a renewed operator JWT is reloaded.
-+func (s *Server) expiredTrustedOperatorsError() error {
-+	ops := s.getOpts().TrustedOperators
-+	if len(ops) == 0 {
-+		return nil
++	// An older version deleted this account on S1 and S2 by renaming its JWT, which isn't a delete proof.
++	for _, dir := range dirs[:2] {
++		require_NoError(t, os.WriteFile(filepath.Join(dir, oldPub+fileExtension+deletedSuffix), []byte(oldJwt), 0600))
 +	}
-+	now := time.Now().Unix()
-+	// Report the operator that expired last, or else the one that becomes valid first.
-+	var expired, notYetValid *jwt.OperatorClaims
-+	for _, op := range ops {
-+		switch {
-+		case op.Expires > 0 && now >= op.Expires:
-+			if expired == nil || op.Expires > expired.Expires {
-+				expired = op
-+			}
-+		case op.NotBefore > now:
-+			if notYetValid == nil || op.NotBefore < notYetValid.NotBefore {
-+				notYetValid = op
-+			}
-+		default:
-+			return nil
+ 	conf := func(name, dir, routes string) string {
+ 		return createConfFile(t, []byte(fmt.Sprintf(`
+ 			listen: 127.0.0.1:-1
+@@ -9510,6 +9516,8 @@ func TestJWTAccountNATSResolverSyncKeepsDeletedAccount(t *testing.T) {
+ 	// S3 comes back with the deleted account still on disk.
+ 	s3, _ = RunServerWithConfig(conf3)
+ 	defer s3.Shutdown()
++	l := &captureErrorLogger{errCh: make(chan string, 100)}
++	s3.SetLogger(l, false, false)
+ 	checkClusterFormed(t, s1, s2, s3)
+ 
+ 	// Sync must apply the delete on S3, and not bring the account back on S1 and S2.
+@@ -9525,6 +9533,12 @@ func TestJWTAccountNATSResolverSyncKeepsDeletedAccount(t *testing.T) {
+ 		_, err = nats.Connect(s.ClientURL(), nats.UserCredentials(accCreds), nats.NoReconnect())
+ 		require_Error(t, err)
+ 	}
++	// The sync that applied the delete didn't send the older version's tombstone, which S3 would refuse.
++	for len(l.errCh) > 0 {
++		if e := <-l.errCh; strings.Contains(e, "Merging resulted in error") {
++			t.Fatalf("Unexpected error: %s", e)
 +		}
 +	}
-+	if expired != nil {
-+		return fmt.Errorf("trusted operator %q JWT expired at %s", expired.Subject, time.Unix(expired.Expires, 0).UTC().Format(time.RFC3339))
-+	}
-+	return fmt.Errorf("trusted operator %q JWT is not valid before %s", notYetValid.Subject, time.Unix(notYetValid.NotBefore, 0).UTC().Format(time.RFC3339))
-+}
-+
- func (s *Server) resolveOperatorKey(issuerID string) (string, bool) {
- 	s.mu.RLock()
- 	defer s.mu.RUnlock()
+ }
+ 
+ func TestJWTAccountLimitsMaxPayloadAsyncInfo(t *testing.T) {
+```
+
+**File**: `server/monitor.go` (modified, +0/-1)
+```diff
+@@ -1854,7 +1854,6 @@ func (s *Server) updateVarzConfigReloadableFields(v *Varz) {
+ 	v.TrustedOperatorsClaim = opts.TrustedOperators
+ 	v.AllowedAlgorithms = nil
+ 	// Shown as accepted, with "ed25519" expanded to also include "ed25519-nkey".
+-	// Read from the policy, since a reload sorts opts.AllowedAlgorithms in place to compare it.
+ 	var expandedAlgs []string
+ 	if p := s.allowedPolicy.Load(); p != nil {
+ 		expandedAlgs = p.algs
+```
+
+**File**: `server/monitor_test.go` (modified, +4/-3)
+```diff
+@@ -394,13 +394,14 @@ func TestMonitorVarzAlgorithms(t *testing.T) {
+ 
+ 		changeCurrentConfigContentWithNewContent(t, conf, []byte(`
+ 			listen: 127.0.0.1:-1
+-			allowed_algorithms: ["ML-DSA-65", "ed25519-nkey"]
++			allowed_algorithms: ["ed25519-nkey", "ML-DSA-65"]
+ 		`))
+ 		require_NoError(t, s.Reload())
+ 		v, err = s.Varz(nil)
+ 		require_NoError(t, err)
+-		// A reload sorts list options to compare them.
+-		require_Equal(t, strings.Join(v.AllowedAlgorithms, ","), "ML-DSA-65,ed25519-nkey")
++		// Shown in the configured order, though a reload sorts list options to compare them.
++		require_Equal(t, strings.Join(v.AllowedAlgorithms, ","), "ed25519-nkey,ML-DSA-65")
++		require_Equal(t, strings.Join(s.getOpts().AllowedAlgorithms, ","), "ed25519-nkey,ML-DSA-65")
+ 		// The server's own key is kept through a reload.
+ 		require_Equal(t, strings.Join(v.KeyAlgorithms, ","), "ed25519")
+ 	})
+```
+
+**File**: `server/reload.go` (modified, +8/-2)
+```diff
+@@ -798,7 +798,8 @@ func (s *Server) enforceAllowedAlgorithmsAfterReload() {
+ 					acc.mu.RLock()
+ 					unchanged := acc.claimJWT == claimJWT
+ 					acc.mu.RUnlock()
+-					if unchanged {
++					// An account the resolver deleted stays expired.
++					if unchanged && !acc.removed.Load() {
+ 						acc.checkExpiration(&ac.ClaimsData)
+ 					}
+ 					acc.cmu.Unlock()
+@@ -2286,6 +2287,11 @@ func diffOptions(s *Server, oldOpts, newOpts *Options) ([]option, error) {
+ 			oldValue = oldConfig.Field(i).Interface()
+ 			newValue = newConfig.Field(i).Interface()
+ 		)
++		// Compared sorted, but kept in the configured order, which varz shows.
++		if optName == "allowedalgorithms" {
++			oldValue = slices.Clone(oldValue.([]string))
++			newValue = slices.Clone(newValue.([]string))
++		}
+ 		if err := imposeOrder(oldValue); err != nil {
+ 			return nil, err
+ 		}
+@@ -2423,7 +2429,7 @@ func diffOptions(s *Server, oldOpts, newOpts *Options) ([]option, error) {
+ 			}
+ 			diffOpts = append(diffOpts, &trustedOperatorsOption{})
+ 		case "allowedalgorithms":
+-			diffOpts = append(diffOpts, &allowedAlgorithmsOption{newValue: newValue.([]string)})
++			diffOpts = append(diffOpts, &allowedAlgorithmsOption{newValue: newOpts.AllowedAlgorithms})
+ 		case "maxpayload":
+ 			diffOpts = append(diffOpts, &maxPayloadOption{newValue: newValue.(int32)})
+ 		case "pinginterval":
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9041** (2026-12-15): Update dependencies (@neilalexander)
+- **PR #9038** (2026-12-15): [FIXED] Post-quantum upgrade fixes for callout, deleted accounts, varz (@MauriceVanVeen)
+- **PR #9036** (2026-12-15): [TEST] Overlapping claims updates with the older one ending first (@MauriceVanVeen)
+- **PR #9031** (2026-12-13): Refuse older account claim updates in memory and serialize overlapping updates (#9029) (@derekcollison)
 - **PR #9024** (2026-12-11): [FIXED] Post-quantum follow-ups for reload, imports, resolvers and auth callout (@MauriceVanVeen)
 - **PR #9023** (2026-12-11): [FIXED] Stream imports and reloads racing an account claims update (@MauriceVanVeen)
-- **PR #9022** (2026-12-11): [FIXED] Trusted operator expiry on reload and in healthz (@MauriceVanVeen)
-- **PR #9020** (2026-12-10): Update nkeys to v0.5.1 and jwt/v2 to v2.9.1 for RFC 9964 ML-DSA JWTs (@derekcollison)
-- **PR #9019** (2026-12-10): [IMPROVED] Avoid consumer flusher polling on shutdown (@sciascid)
-- **PR #9016** (2026-12-10): Refuse an account claims update with an older JWT (@derekcollison)
 
 ---
 
@@ -4398,70 +3269,31 @@ it, the server won't start with an expired operator.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [FIXED] Stream imports and reloads racing an account claims update
+## X. [FIXED] `consumer.checkPending` panic on redelivery count overflow
 
 **RULE**:
-When implementing operations in `server/accounts.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats-server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/consumer.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats-server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e6b5c4f7`: [FIXED] Stream imports and reloads racing an account claims update. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `db1a5960`: [FIXED] `consumer.checkPending` panic on redelivery count overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/accounts.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/consumer.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"iter"
-	streams []*streamImport
-	// Stream imports that claims updates are still building, so export changes reach them too.
-	building []*[]*streamImport
-// allStreamImports iterates over the current stream imports and those still being built.
-// Lock should be held.
-func (a *Account) allStreamImports() iter.Seq[*streamImport] {
-	return func(yield func(*streamImport) bool) {
-		for _, si := range a.imports.streams {
-			if !yield(si) {
-				return
-			}
-		}
-		for _, b := range a.imports.building {
-			for _, si := range *b {
-				if !yield(si) {
-					return
-				}
-			}
-		}
-	}
-}
-
-	return a.addStreamImportWithClaim(account, from, prefix, false, imClaim, nil)
-func (a *Account) addStreamImportWithClaim(account *Account, from, prefix string, allowTrace bool, imClaim *jwt.Import, streams *[]*streamImport) error {
-	return a.addMappedStreamImportWithClaim(account, from, prefix+from, allowTrace, imClaim, streams)
-	return a.addMappedStreamImportWithClaim(account, from, to, false, imClaim, nil)
-func (a *Account) addMappedStreamImportWithClaim(account *Account, from, to string, allowTrace bool, imClaim *jwt.Import, streams *[]*streamImport) error {
-	// Add to the current stream imports, unless a cla
+			if dc >= len(o.cfg.BackOff)-1 {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	streams  []*streamImport
-	return a.addStreamImportWithClaim(account, from, prefix, false, imClaim)
-func (a *Account) addStreamImportWithClaim(account *Account, from, prefix string, allowTrace bool, imClaim *jwt.Import) error {
-	return a.addMappedStreamImportWithClaim(account, from, prefix+from, allowTrace, imClaim)
-	return a.addMappedStreamImportWithClaim(account, from, to, false, imClaim)
-func (a *Account) addMappedStreamImportWithClaim(account *Account, from, to string, allowTrace bool, imClaim *jwt.Import) error {
-	if a.isStreamImportDuplicate(account, from) {
-	a.imports.streams = append(a.imports.streams, si)
-			for i, im := range a.imports.streams {
-					a.imports.streams = append(a.imports.streams[:i], a.imports.streams[i+1:]...)
-func (a *Account) isStreamImportDuplicate(acc *Account, from string) bool {
-	for _, si := range a.imports.streams {
+			if dc+1 >= len(o.cfg.BackOff) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e6b5c4f7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `db1a5960` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

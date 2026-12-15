@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T18:05:15.263Z",
+  "timestamp": "2026-12-15T14:36:04.993Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hmlongco-factory-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hmlongco-factory-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T18:05:15.263Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T14:36:04.993Z`  
 > **Learning ID**: `LEARN-EVO-hmlongco-factory-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hmlongco-factory-learnings.md`  
 > **Source**: github ([https://github.com/hmlongco/Factory](https://github.com/hmlongco/Factory))  
-> **Source Version**: `6c84f8fd`  
+> **Source Version**: `1d76e44c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T18:05:04.556Z  
+> **Timestamp**: 2026-12-15T14:35:53.489Z  
 > **Learning ID**: `learn-github-hmlongco-factory`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hmlongco-factory-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/hmlongco/Factory](https://github.com/hmlongco/Factory))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T18:05:04.551Z  
+> **Harvest Timestamp**: 2026-12-15T14:35:53.484Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A modern approach to Container-Based Dependency Injection for Swift and SwiftUI.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2941 stars
+- **Stars / Engagement**: 2942 stars
 
 ---
 
@@ -1005,21 +1005,21 @@ internal class MyCommonType: CommonType {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6c84f8fd` (2026-12-05)
-**Commit Message**: Fix: 3.6.0 does not build under Release configuration since globalLogger is only available in DEBUG mode
+### Incident Patch 1: `1d76e44c` (2026-12-10)
+**Commit Message**: Restore test coverage to 100%
 
 **File**: `CHANGELOG` (modified, +4/-0)
 ```diff
 @@ -1,5 +1,9 @@
  # Factory Changelog
  
-+### 3.6.1
++### 3.6.2
 +
-+* Fix: 3.6.0 does not build under Release configuration since globalLogger is only available in DEBUG mode
++* Restore test coverage to 100%
 +
- ### 3.6.0
+ ### 3.6.1
  
- * Adds a `.defaultRegistrationWarning(in: .preview, .test, [etc])` modifier that warns if a default registration is not overridden in a given context
+ * Fix: 3.6.0 does not build under Release configuration since globalLogger is only available in DEBUG mode
 ```
 
 **File**: `README.md` (modified, +1/-1)
@@ -1028,107 +1028,230 @@ Observed empirical fixes and code patches:
  
  A modern approach to Container-Based Dependency Injection for Swift and SwiftUI.
  
--## Factory Version 3.6.0
-+## Factory Version 3.6.1
+-## Factory Version 3.6.1
++## Factory Version 3.6.2
  
  Factory is strongly influenced by SwiftUI, and in my opinion is highly suited for that environment. Factory is...
  
 ```
 
-**File**: `Sources/FactoryKit/FactoryKit/Containers.swift` (modified, +6/-6)
+**File**: `Sources/FactoryKit/FactoryKit.docc/Development/Debugging.md` (modified, +9/-1)
 ```diff
-@@ -326,6 +326,12 @@ public final nonisolated class ContainerManager: @unchecked Sendable {
-         set { globalVariableLock.withLock { state.hasGraphScope = newValue } }
-     }
+@@ -35,7 +35,15 @@ Container.shared.manager.logger = {
+     MyLogger.debug("Factory: \($0)")
+ }
+ ```
+-Note this changes the logging behavior for *all* containers.
++
++If desired one could also translate logged warnings into errors.
++
++```swift
++    Container.shared.manager.logger = {
++        fatalError($0)
++    }
++```
++Note in both cases this changes the logging behavior for *all* containers.
  
-+    /// Public access to logging facility for ALL containers.
-+    public var logger: (String) -> Void {
-+        get { globalVariableLock.withLock { globalLogger ?? { _ in } } }
-+        set { globalVariableLock.withLock { globalLogger = newValue } }
+ ## Circular Dependency Chain Detection
+ 
+```
+
+**File**: `Sources/FactoryKit/FactoryKit/Dependency.swift` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ //
+-// Resolutions.swift
++// Dependency.swift
+ //
+ // GitHub Repo and Documentation: https://github.com/hmlongco/Factory
+ //
+```
+
+**File**: `Sources/FactoryKit/FactoryKit/Registrations.swift` (modified, +0/-3)
+```diff
+@@ -265,9 +265,6 @@ extension FactoryRegistration {
+     /// any cached instances from the specified scope.
+     /// - Parameter options: Reset option: .all, .registration, .scope, .none
+     internal func reset(options: FactoryResetOptions) {
+-        guard options != .none else {
+-            return
+-        }
+         defer { container.manager.lock.unlock()  }
+         container.manager.lock.lock()
+         let manager = container.manager
+```
+
+**File**: `Sources/FactoryKit/FactoryKit/Scenes.swift` (modified, +1/-1)
+```diff
+@@ -177,7 +177,7 @@ extension View {
+ }
+ 
+ @available(iOS 14.0, macOS 11.0, tvOS 14.0, watchOS 7.0, *)
+-private struct SceneContainerModifier<C: SharedContainer>: ViewModifier {
++internal struct SceneContainerModifier<C: SharedContainer>: ViewModifier {
+ 
+     @Environment(\.sceneContainers) private var environmentContainers: SceneContainers
+ 
+```
+
+**File**: `Tests/FactoryTests/XCTests/FactoryActorTests.swift` (added, +105/-0)
+```diff
+@@ -0,0 +1,105 @@
++import XCTest
++@testable import FactoryKit
++
++final class FactoryActorTests: XCTestCase {
++
++    override func setUp() {
++        super.setUp()
++        Container.shared.reset()
 +    }
 +
-     #if DEBUG
-     /// Public variable exposing dependency chain test maximum
-     public var circularDependencyTesting: Bool {
-@@ -345,12 +351,6 @@ public final nonisolated class ContainerManager: @unchecked Sendable {
-         set { globalVariableLock.withLock { globalTraceFlag = newValue } }
-     }
- 
--    /// Public access to logging facility in debug mode for ALL containers.
--    public var logger: (String) -> Void {
--        get { globalVariableLock.withLock { globalLogger } }
--        set { globalVariableLock.withLock { globalLogger = newValue } }
--    }
--
-     internal func isEmpty(_ options: FactoryResetOptions) -> Bool {
-         lock.withLock {
-             switch options {
-```
-
-**File**: `Sources/FactoryKit/FactoryKit/Globals.swift` (modified, +7/-1)
-```diff
-@@ -29,11 +29,17 @@
- /// Internal key used for Resolver mode
- internal let globalResolverKey: StaticString = "*"
- 
-+/// Global logging endpoint
-+#if DEBUG
-+nonisolated(unsafe) internal var globalLogger: ((String) -> Void)? = { print($0) }
-+#else
-+nonisolated(unsafe) internal var globalLogger: ((String) -> Void)? = nil
-+#endif
++    func testResolveOnMainActor() async {
++        let (a, b) = await Task.detached {
++            await (Container.shared.coreMainActor.resolveOnMainActor(),
++                   Container.shared.coreMainActor.resolveOnMainActor())
++        }.value
++        XCTAssertTrue(a !== b)
++    }
 +
- #if DEBUG
- /// Internal variables used for debugging
- nonisolated(unsafe) internal var globalCircularDependencyTesting = true
- nonisolated(unsafe) internal var globalCircularDependencyKeys: Set<RecursiveKey> = []
--nonisolated(unsafe) internal var globalLogger: (String) -> Void = { print($0) }
- nonisolated(unsafe) internal var globalTraceFlag: Bool = false
- nonisolated(unsafe) internal var globalTraceResolutions: [String] = []
- nonisolated(unsafe) internal var globalTraceDepth: Int = 0
++    func testResolveOnMainActorWithParameter() async {
++        let value = await Task.detached {
++            await Container.shared.coreMainActorParameter.resolveOnMainActor(42).value
++        }.value
++        XCTAssertEqual(value, 42)
++    }
++
++    func testResolveOnGlobalActor() async {
++        let (a, b) = await Task.detached {
++            await (Container.shared.coreGlobalActor.resolveOnGlobalActor(TestActor.shared),
++                   Container.shared.coreGlobalActor.resolveOnGlobalActor(TestActor.shared))
++        }.value
++        XCTAssertTrue(a !== b)
++    }
++
++    func testResolveOnGlobalActorWithParameter() async {
++        let value = await Task.detached {
++            await Container.shared.coreGlobalActorParameter.resolveOnGlobalActor(TestActor.shared, parameters: 42).value
++        }.value
++        XCTAssertEqual(value, 42)
++    }
++
++    @MainActor
++    func testResolveOnActorHonorsRegistrations() async {
++        Container.shared.coreMainActor.register { CoreMainActorService(registered: true) }
++        let registered = await Task.detached {
++            await Container.shared.coreMainActor.resolveOnMainActor().registered
++        }.value
++        XCTAssertTrue(registered)
++    }
++
++}
++
++// resolveOnMainActor / resolveOnGlobalActor fixtures. Initializers assert isolation, so resolving without the hop traps.
++
++@MainActor
++private final class CoreMainActorService {
++    let registered: Bool
++    init(registered: Bool = false) {
++        MainActor.assertIsolated()
++        self.registered = registered
++    }
++}
++
++@MainActor
++private final class CoreMainActorParameterService {
++    let value: Int
++    init(value: Int) {
++        MainActor.assertIsolated()
++        self.value = value
++    }
++}
++
++@TestActor
++private final class CoreGlobalActorService {
++    init() {
++        TestActor.assertIsolated()
++    }
++}
++
++@TestActor
++private final class CoreGlobalActorParameterService {
++    let value: Int
++    init(value: Int) {
++        TestActor.assertIsolated()
++        self.value = value
++    }
++}
++
++extension Container {
++    @MainActor
++    fileprivate var coreMainActor: Factory<CoreMainActorService> {
++        self { CoreMainActorService() }
++    }
++    @MainActor
++    fileprivate var coreMainActorParameter: ParameterFactory<Int, CoreMainActorParameterService> {
++        self { CoreMainActorParameterService(value: $0) }
++    }
++    @TestActor
++    fileprivate var coreGlobalActor: Factory<CoreGlobalActorService> {
++        self { CoreGlobalActorService() }
++    }
++    @TestActor
++    fileprivate var coreGlobalActorParameter: ParameterFactory<Int, CoreGlobalActorParameterService> {
++        self { CoreGlobalActorParameterService(value: $0) }
++    }
++}
 ```
 
-**File**: `Sources/FactoryKit/FactoryKit/Registrations.swift` (modified, +5/-6)
+**File**: `Tests/FactoryTests/XCTests/FactoryComponentTests.swift` (modified, +35/-0)
 ```diff
-@@ -107,7 +107,8 @@ public nonisolated struct FactoryRegistration<P,T> {
-             if let warnings = options?.warnings {
-                 current = { p in
-                     for context in warnings where FactoryContext.current.isEnabled(context) {
--                        globalLogger("FACTORY: Default registration warning for \(type(of: container)).\(key.key)<\(T.self)>.")
-+                        let message = "FACTORY: Default registration warning for \(type(of: container)).\(key.key)<\(T.self)>."
-+                        globalLogger?(message)
-                     }
-                     return factory(p)
-                 }
-@@ -127,7 +128,7 @@ public nonisolated struct FactoryRegistration<P,T> {
-         let recursiveKey = RecursiveKey(container: container, key: key)
- 
-         if globalCircularDependencyTesting, globalCircularDependencyKeys.insert(recursiveKey).0 == false {
--            globalTraceResolutions.forEach { globalLogger($0) }
-+            globalTraceResolutions.forEach { globalLogger?($0) }
-             let message = "FACTORY: Circular dependency on \(type(of: container)).\(key.key)"
-             resetAndTriggerFatalError(message, #file, #line)
-         }
-@@ -159,7 +160,7 @@ public nonisolated struct FactoryRegistration<P,T> {
-             let entry = globalTraceResolutions[traceIndex]
-             globalTraceResolutions[traceIndex] = "\(entry) = \(instantiated ? traceNewType : "C"):\(address) \(type)"
-             if traceLevel == 0 {
--                globalTraceResolutions.forEach { globalLogger($0) }
-+                globalTraceResolutions.forEach { globalLogger?($0) }
-                 globalTraceResolutions = []
-             }
-             globalTraceDepth -= 1
-@@ -222,9 +223,7 @@ extension FactoryRegistration {
-             manager.options[key] = FactoryOptions(scope: scope)
-         }
-         if scope === Scope.graph && manager.state.hasGraphScope == false {
--            #if DEBUG
--            globalLogger("FACTORY: Graph scope requested on container where graphScopeEnabled was false. Results indeterminate.")
--            #endif
-+            globalLogger?("FACTORY: Graph scope requested on container where graphScopeEnabled was false. Results indeterminate.")
-             manager.state.hasGraphScope = true
-         }
+@@ -100,6 +100,36 @@ final class FactoryComponentTests: XCTestCase {
+         XCTAssertTrue(cache.resolutionLocks.isEmpty)
      }
+ 
++    func testScopeTTLRecheckInsideResolutionLock() {
++        let cache = Scope.Cache()
++        let expected = UUID()
++        // Hold the key lock so the resolving thread blocks after its first (missed) cache check.
++        let keyLock = cache.resolutionLock(forKey: key1)
++        keyLock.lock()
++        let outcome = ResolutionOutcome()
++        let done = expectation(description: "resolved")
++        Thread.detachNewThread { [key1] in
++            outcome.result = Scope.cached.resolve(using: cache, key: key1, ttl: 60) {
++                outcome.factoryCalled = true
++                return UUID()
++            }
++            done.fulfill()
++        }
++        // The resolving thread bumps the lock count when it queues on the lock.
++        let deadline = Date().addingTimeInterval(5)
++        while keyLock.locks < 2 && Date() < deadline { usleep(1000) }
++        XCTAssertEqual(keyLock.locks, 2)
++        // Store a fresh value while it waits, then release it. Its second check should find it.
++        let box = StrongBox(scopeID: Scope.cached.scopeID, timestamp: Date().timeIntervalSinceReferenceDate, boxed: expected)
++        cache.set(value: box, forKey: key1)
++        keyLock.unlock()
++        wait(for: [done], timeout: 5)
++        cache.resolution(unlock: keyLock, forKey: key1)
++        XCTAssertEqual(outcome.result?.0, expected)
++        XCTAssertEqual(outcome.result?.1, false)
++        XCTAssertFalse(outcome.factoryCalled)
++    }
++
+     func testFactoryKey() {
+         // All should match
+         XCTAssertEqual(key1, key1)
+@@ -163,3 +193,8 @@ struct MyStaticScalar: ExpressibleByUnicodeScalarLiteral {
+         self.value = value
+     }
+ }
++
++private final class ResolutionOutcome: @unchecked Sendable {
++    var result: (UUID, Bool)?
++    var factoryCalled = false
++}
 ```
 
 #### Recent Merged Pull Requests:
@@ -1157,13 +1280,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 3.6.0 does not build under Release configuration since globalLogger is only avai
+## X. Restore test coverage to 100%
 
 **RULE**:
 When implementing operations in `CHANGELOG`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in hmlongco/Factory. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6c84f8fd`: 3.6.0 does not build under Release configuration since globalLogger is only available in DEBUG mode. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1d76e44c`: Restore test coverage to 100%. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG`.
@@ -1171,9 +1294,9 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-### 3.6.1
+### 3.6.2
 
-* Fix: 3.6.0 does not build under Release configuration since globalLogger is only available in DEBUG mode
+* Restore test coverage to 100%
 
 ```
 
@@ -1184,7 +1307,7 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6c84f8fd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1d76e44c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

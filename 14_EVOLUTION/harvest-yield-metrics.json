@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T14:07:22.738Z",
-  "total_cycles_completed": 18016,
-  "total_learnings_persisted": 18016,
-  "total_rules_promoted": 15346,
+  "last_updated": "2026-12-15T14:35:58.937Z",
+  "total_cycles_completed": 18019,
+  "total_learnings_persisted": 18019,
+  "total_rules_promoted": 15348,
   "history": [
-    {
-      "timestamp": "2026-12-14T14:47:43.191Z",
-      "repository": "goodrain/rainbond",
-      "learningId": "learn-github-goodrain-rainbond",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T14:48:08.773Z",
-      "repository": "meta-models/Muse-Spark-Open-816B-A42B",
-      "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T15:03:54.347Z",
-      "repository": "black-forest-labs/flux-3-image-klein-comfy",
-      "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T15:03:59.071Z",
       "repository": "tuist/tuist",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-15T14:07:22.738Z",
       "repository": "smallstep/cli",
       "learningId": "learn-github-smallstep-cli",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T14:35:50.467Z",
+      "repository": "walidboulanouar/freefall",
+      "learningId": "learn-github-walidboulanouar-freefall",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T14:35:54.443Z",
+      "repository": "hmlongco/Factory",
+      "learningId": "learn-github-hmlongco-factory",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T14:35:58.937Z",
+      "repository": "nats-io/nats-server",
+      "learningId": "learn-github-nats-io-nats-server",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

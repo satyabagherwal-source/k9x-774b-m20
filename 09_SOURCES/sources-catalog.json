@@ -7263,10 +7263,10 @@
     "repository": "nats-io/nats-server",
     "platform": "github",
     "sourceUrl": "https://github.com/nats-io/nats-server",
-    "sourceVersion": "1d46c491",
+    "sourceVersion": "db1a5960",
     "license": "Apache-2.0",
-    "contentHash": "ed5cf6a7c3728b6c547997ee32afef5be5f3f53d0f7cef77fe4a919102939588",
-    "lastHarvestedAt": "2026-12-13T10:48:41.849Z",
+    "contentHash": "7ab2acccfada39cab2d4166a9272ea12864d0bf28a4978fa9c39c4b67482581c",
+    "lastHarvestedAt": "2026-12-15T14:35:58.930Z",
     "learningId": "learn-github-nats-io-nats-server"
   },
   "str4d-rage": {
@@ -9353,10 +9353,10 @@
     "repository": "hmlongco/Factory",
     "platform": "github",
     "sourceUrl": "https://github.com/hmlongco/Factory",
-    "sourceVersion": "6c84f8fd",
+    "sourceVersion": "1d76e44c",
     "license": "MIT",
-    "contentHash": "2b10d18b09dc0f51d354033a93425bcac82d01718351dca1f2507ccef719abde",
-    "lastHarvestedAt": "2026-12-08T18:05:05.293Z",
+    "contentHash": "59cac8ffa0222fc911e655e3f49490024331b1beda642c404bd41faad3e6cf23",
+    "lastHarvestedAt": "2026-12-15T14:35:54.340Z",
     "learningId": "learn-github-hmlongco-factory"
   },
   "fb55-htmlparser2": {
@@ -14888,5 +14888,15 @@
     "contentHash": "c2dc042deaa8de159ed7552d045eba1bae61841ecb97d3c62874529e13727799",
     "lastHarvestedAt": "2026-12-15T04:29:18.819Z",
     "learningId": "learn-github-beautifulrem-tdl-next"
+  },
+  "walidboulanouar-freefall": {
+    "repository": "walidboulanouar/freefall",
+    "platform": "github",
+    "sourceUrl": "https://github.com/walidboulanouar/freefall",
+    "sourceVersion": "98e1c327",
+    "license": "MIT",
+    "contentHash": "9bc43ded585da0cd449290ca8086167b2f3768dd15aea0f57ca27e8f0662ab74",
+    "lastHarvestedAt": "2026-12-15T14:35:50.459Z",
+    "learningId": "learn-github-walidboulanouar-freefall"
   }
 }

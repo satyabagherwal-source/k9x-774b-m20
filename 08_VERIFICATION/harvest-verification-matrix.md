@@ -19130,3 +19130,6 @@
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T13:51:16.422Z` | `kividbio-kividb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-1C608839` [Domain D] | Yes (`672528ce...`) |
 | `CYCLE-20261215-ZR7N` | `2026-12-15T14:07:13.283Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14176` | Yes (`1c309d15...`) |
 | `CYCLE-20261215-ZYHX` | `2026-12-15T14:07:22.725Z` | `smallstep/cli` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`6b030064...`) |
+| `CYCLE-20261215-0K6T` | `2026-12-15T14:35:50.453Z` | `walidboulanouar/freefall` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14177` | Yes (`9bc43ded...`) |
+| `CYCLE-20261215-0N6L` | `2026-12-15T14:35:54.333Z` | `hmlongco/Factory` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hmlongco-factory-learnings.md` | Yes (`59cac8ff...`) |
+| `CYCLE-20261215-0QQ4` | `2026-12-15T14:35:58.924Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14178` | Yes (`7ab2accc...`) |

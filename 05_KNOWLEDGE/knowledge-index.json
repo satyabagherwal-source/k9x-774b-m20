@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T14:07:31.934Z",
-  "total_verified_learnings": 9323,
+  "last_updated": "2026-12-15T14:36:08.016Z",
+  "total_verified_learnings": 9324,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36018,
+  "total_items": 36028,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -226728,8 +226728,8 @@
       "slug": "nats-io-nats-server",
       "platform": "github",
       "source_url": "https://github.com/nats-io/nats-server",
-      "source_version": "1d46c491",
-      "content_hash": "ed5cf6a7c3728b6c547997ee32afef5be5f3f53d0f7cef77fe4a919102939588",
+      "source_version": "db1a5960",
+      "content_hash": "7ab2acccfada39cab2d4166a9272ea12864d0bf28a4978fa9c39c4b67482581c",
       "dossier_path": "07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
       "promoted_rules": [
@@ -226832,6 +226832,11 @@
           "number": 13849,
           "title": "Refuse older account claim updates in memory and serialize overlapping updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14178,
+          "title": "[FIXED] `consumer.checkPending` panic on redelivery count overflow",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226839,7 +226844,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T10:48:41.467Z",
+      "verified_at": "2026-12-15T14:35:58.563Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226881,10 +226886,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "repository": "nats-io/nats-server",
-      "source_version": "1d46c491",
-      "content_hash": "16580711fd4b7a34911d7063943f2f8b222c61126cb9a8c706463e10bc2be854",
+      "source_version": "db1a5960",
+      "content_hash": "a52694c7dd17173d1cf74831dc642f8c89ddf75d7ad97257ca7703e5433dbfe7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T10:48:42.528Z"
+      "persisted_at": "2026-12-15T14:35:59.596Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server",
@@ -226893,10 +226898,10 @@
       "relative_path": "08_VERIFICATION/nats-io-nats-server-verification-protocol-empirical-defect-shield-for-nats-io-na.md",
       "title": "Verification Protocol: Empirical Defect Shield for nats-io/nats-server",
       "repository": "nats-io/nats-server",
-      "source_version": "1d46c491",
-      "content_hash": "88786af2cc8364b7c10770c855875e6a2add01aaa98a87b34523074bc58cbd56",
+      "source_version": "db1a5960",
+      "content_hash": "7bf80450a6f9d7b5ec7f28826e5755d1f792e8d95de5686fdab2cd1a7ef25c8f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T10:48:42.804Z"
+      "persisted_at": "2026-12-15T14:35:59.948Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meituan-longcat-longcat-2-5-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meituan-longcat-longcat-2-5-learnings-core-in",
@@ -226930,9 +226935,9 @@
       "title": "Technical Construction Intelligence: nats-io-nats-server-learnings Core Invariants",
       "repository": "nats-io-nats-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a285e34e23e154ed98f94570340136890f8fc32bd4908ed12d5a2f4dc688e7c",
+      "content_hash": "7071cb441e13f98f5d5dbf5e5525ed82f5f4ef209934b744bbd703e2a40e2d3c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T16:12:38.462Z"
+      "persisted_at": "2026-12-15T14:36:07.731Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server-learnings",
@@ -226942,9 +226947,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nats-io-nats-server-learnings",
       "repository": "nats-io-nats-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e63711981e9fe29d0b3eaba359132e915d9e017e57546f44675bb3dfc7569b1",
+      "content_hash": "e0970d38f7b078759120c32e8de10c2dbefaee4d47da557eafd46a9061665a82",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T16:12:38.797Z"
+      "persisted_at": "2026-12-15T14:36:08.016Z"
     },
     "learn-huggingface-meta-llama-meta-llama-3-8b-instruct": {
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
@@ -439090,8 +439095,8 @@
       "slug": "hmlongco-factory",
       "platform": "github",
       "source_url": "https://github.com/hmlongco/Factory",
-      "source_version": "6c84f8fd",
-      "content_hash": "2b10d18b09dc0f51d354033a93425bcac82d01718351dca1f2507ccef719abde",
+      "source_version": "1d76e44c",
+      "content_hash": "59cac8ffa0222fc911e655e3f49490024331b1beda642c404bd41faad3e6cf23",
       "dossier_path": "07_PROJECT_LEARNING/hmlongco-factory-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hmlongco-factory-learnings.md",
       "promoted_rules": [
@@ -439106,7 +439111,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T18:05:04.981Z",
+      "verified_at": "2026-12-15T14:35:53.939Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -439160,10 +439165,10 @@
       "relative_path": "08_VERIFICATION/hmlongco-factory-verification-protocol-empirical-defect-shield-for-hmlongco-fact.md",
       "title": "Verification Protocol: Empirical Defect Shield for hmlongco/Factory",
       "repository": "hmlongco/Factory",
-      "source_version": "6c84f8fd",
-      "content_hash": "1ba5ec7ad3890f257bcbf4a0441b5c8b23aaad85157c4d8fb6e1647ebd1cdeab",
+      "source_version": "1d76e44c",
+      "content_hash": "e8463703efe56d428b8c017e6d166e50ebcdae36d066d8574ab7631906413887",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T18:05:06.213Z"
+      "persisted_at": "2026-12-15T14:35:55.445Z"
     },
     "rule-12465": {
       "learning_id": "rule-12465",
@@ -439211,9 +439216,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmlongco-factory-learnings",
       "repository": "hmlongco-factory-learnings",
       "source_version": "HEAD",
-      "content_hash": "f0965109f9a29f9847a79c299b3a4931c35ac2af067761ee435a6767ddca5085",
+      "content_hash": "d0564300001bd51c5457934437ab13e3469866301277afe3caa7c895c7c7c503",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T18:05:15.949Z"
+      "persisted_at": "2026-12-15T14:36:05.781Z"
     },
     "rule-12466": {
       "learning_id": "rule-12466",
@@ -458255,10 +458260,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-hmlongco-factory-deployment-operations-intelligence-hmlongco-factory-core-invari.md",
       "title": "Deployment & Operations Intelligence: hmlongco/Factory Core Invariants",
       "repository": "hmlongco/Factory",
-      "source_version": "6c84f8fd",
-      "content_hash": "235b2bcc689737c604c1351eb5d03ad88fc81c5ba68035f55e8f71b4f6d09ddc",
+      "source_version": "1d76e44c",
+      "content_hash": "826f057fdcdfc02aef16f9a212a6a914d2c06632d7ae9fb7d5c5635e9f7b9f85",
       "domain_letter": "L",
-      "persisted_at": "2026-12-08T18:05:05.966Z"
+      "persisted_at": "2026-12-15T14:35:55.125Z"
     },
     "rule-12962": {
       "learning_id": "rule-12962",
@@ -458294,9 +458299,9 @@
       "title": "Deployment & Operations Intelligence: hmlongco-factory-learnings Core Invariants",
       "repository": "hmlongco-factory-learnings",
       "source_version": "HEAD",
-      "content_hash": "bef33fde6169aa8284dd9cfe6ee358cab8a8b1168accd9cd42ccb0c289ed5fdd",
+      "content_hash": "dc411355478f28c22efc75e252ed9c8cde8ff7dd21fa68d756a44fa14158d788",
       "domain_letter": "L",
-      "persisted_at": "2026-12-08T18:05:15.683Z"
+      "persisted_at": "2026-12-15T14:36:05.488Z"
     },
     "candidate_directive-build-enable-stack-clash-protection-on-linux": {
       "item_id": "candidate_directive-build-enable-stack-clash-protection-on-linux",
@@ -503950,6 +503955,151 @@
       "content_hash": "11df8146b621e51fe0fb43378d3bba84d5ec005b460ba5c2344b639be7052c27",
       "domain_letter": "G",
       "persisted_at": "2026-12-15T14:07:28.953Z"
+    },
+    "learn-github-walidboulanouar-freefall": {
+      "learning_id": "learn-github-walidboulanouar-freefall",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "walidboulanouar/freefall",
+      "repository": "walidboulanouar/freefall",
+      "slug": "walidboulanouar-freefall",
+      "platform": "github",
+      "source_url": "https://github.com/walidboulanouar/freefall",
+      "source_version": "98e1c327",
+      "content_hash": "9bc43ded585da0cd449290ca8086167b2f3768dd15aea0f57ca27e8f0662ab74",
+      "dossier_path": "07_PROJECT_LEARNING/walidboulanouar-freefall-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/walidboulanouar-freefall-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 14177,
+          "title": "Hardening fixes from the community, instant commands, and the Freefall website",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-15T14:35:50.093Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-14177": {
+      "learning_id": "rule-14177",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14177,
+      "title": "Hardening fixes from the community, instant commands, and the Freefall website",
+      "source_url": "https://github.com/walidboulanouar/freefall",
+      "source_version": "98e1c327",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T14:35:50.093Z"
+    },
+    "candidate_directive-hardening-fixes-from-the-community-instant-commands-and-the-freefall-website": {
+      "item_id": "candidate_directive-hardening-fixes-from-the-community-instant-commands-and-the-freefall-website",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0UGX-hardening-fixes-from-the-community-instant-commands-and-the-freefall-website.md",
+      "title": "Hardening fixes from the community, instant commands, and the Freefall website",
+      "repository": "walidboulanouar-freefall-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a939c8d1e6afc2dd8830f080f778ddfdab830a0907ef03748f60fa4637c3eca6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T14:36:03.778Z"
+    },
+    "domain_intelligence-architecture-intelligence-walidboulanouar-freefall-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-walidboulanouar-freefall-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-walidboulanouar-freefall-architecture-intelligence-walidboulanouar-freefall-core.md",
+      "title": "Architecture Intelligence: walidboulanouar/freefall Core Invariants",
+      "repository": "walidboulanouar/freefall",
+      "source_version": "98e1c327",
+      "content_hash": "ee5d4b8c03188798eac6c004f1654bb6fb67213cdc1214174deb16b1d7a9a469",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T14:35:51.136Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-walidboulanouar-freefall": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-walidboulanouar-freefall",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/walidboulanouar-freefall-verification-protocol-empirical-defect-shield-for-walid.md",
+      "title": "Verification Protocol: Empirical Defect Shield for walidboulanouar/freefall",
+      "repository": "walidboulanouar/freefall",
+      "source_version": "98e1c327",
+      "content_hash": "d2d5f8df8ad8011e95f2943031bd84904ba7722bd7323689c58062d61e9aefdd",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-15T14:35:51.495Z"
+    },
+    "candidate_directive-restore-test-coverage-to-100": {
+      "item_id": "candidate_directive-restore-test-coverage-to-100",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0VJQ-restore-test-coverage-to-100.md",
+      "title": "Restore test coverage to 100%",
+      "repository": "hmlongco-factory-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8d7a9d8ef27f7d4753315d8e95ec69047cc813d30129e197af2f426de4cee2ec",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-15T14:36:05.180Z"
+    },
+    "rule-14178": {
+      "learning_id": "rule-14178",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14178,
+      "title": "[FIXED] `consumer.checkPending` panic on redelivery count overflow",
+      "source_url": "https://github.com/nats-io/nats-server",
+      "source_version": "db1a5960",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T14:35:58.563Z"
+    },
+    "candidate_directive-fixed-consumer-checkpending-panic-on-redelivery-count-overflow": {
+      "item_id": "candidate_directive-fixed-consumer-checkpending-panic-on-redelivery-count-overflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0XA6-fixed-consumer-checkpending-panic-on-redelivery-count-overflow.md",
+      "title": "[FIXED] `consumer.checkPending` panic on redelivery count overflow",
+      "repository": "nats-io-nats-server-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ff55ded421facdd29dcfc1e4028a417bae26bcb1712a99461558a45d4795179e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T14:36:07.428Z"
+    },
+    "domain_intelligence-architecture-intelligence-walidboulanouar-freefall-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-walidboulanouar-freefall-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-walidboulanouar-freefall-learnings-architecture-intelligence-walidboulanouar-fre.md",
+      "title": "Architecture Intelligence: walidboulanouar-freefall-learnings Core Invariants",
+      "repository": "walidboulanouar-freefall-learnings",
+      "source_version": "HEAD",
+      "content_hash": "75babf858d09ed3b159bc4fd188ec788e042225442fd423cde745de0fd80e040",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T14:36:04.088Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-walidboulanouar-freefall-learn": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-walidboulanouar-freefall-learn",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/walidboulanouar-freefall-learnings-verification-protocol-empirical-defect-shield.md",
+      "title": "Verification Protocol: Empirical Defect Shield for walidboulanouar-freefall-learnings",
+      "repository": "walidboulanouar-freefall-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a1df4bafc90205de4a96f8f5783c6ce6120d176d4cd1029eb2b6919a0a3e7da6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-15T14:36:04.417Z"
     }
   },
   "ai-builder-brain": {

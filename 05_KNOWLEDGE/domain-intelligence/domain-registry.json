@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T14:07:31.934Z",
-  "total_records": 4122,
+  "last_updated": "2026-12-15T14:36:07.731Z",
+  "total_records": 4124,
   "domains": {
     "A": {
       "total": 40,
@@ -1696,7 +1696,7 @@
       ]
     },
     "G": {
-      "total": 643,
+      "total": 645,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2340,7 +2340,9 @@
         "domain_intelligence-architecture-intelligence-beautifulrem-tdl-next-core-invariants",
         "domain_intelligence-architecture-intelligence-beautifulrem-tdl-next-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-oblador-hush-core-invariants",
-        "domain_intelligence-architecture-intelligence-oblador-hush-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-oblador-hush-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-walidboulanouar-freefall-core-invariants",
+        "domain_intelligence-architecture-intelligence-walidboulanouar-freefall-learnings-core-invariants"
       ]
     },
     "H": {
@@ -14536,8 +14538,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "repository": "nats-io/nats-server",
-      "content_hash": "16580711fd4b7a34911d7063943f2f8b222c61126cb9a8c706463e10bc2be854",
-      "created_at": "2026-12-13T10:48:42.528Z"
+      "content_hash": "a52694c7dd17173d1cf74831dc642f8c89ddf75d7ad97257ca7703e5433dbfe7",
+      "created_at": "2026-12-15T14:35:59.596Z"
     },
     "DOM-D-3A6226D8": {
       "record_id": "DOM-D-3A6226D8",
@@ -14647,8 +14649,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats-server-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-learnings-technical-construction-intelligence-nats-io-nats-s.md",
       "repository": "nats-io-nats-server-learnings",
-      "content_hash": "8a285e34e23e154ed98f94570340136890f8fc32bd4908ed12d5a2f4dc688e7c",
-      "created_at": "2026-12-11T16:12:38.462Z"
+      "content_hash": "7071cb441e13f98f5d5dbf5e5525ed82f5f4ef209934b744bbd703e2a40e2d3c",
+      "created_at": "2026-12-15T14:36:07.731Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria",
@@ -64013,8 +64015,8 @@
       "title": "Deployment & Operations Intelligence: hmlongco/Factory Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-hmlongco-factory-deployment-operations-intelligence-hmlongco-factory-core-invari.md",
       "repository": "hmlongco/Factory",
-      "content_hash": "235b2bcc689737c604c1351eb5d03ad88fc81c5ba68035f55e8f71b4f6d09ddc",
-      "created_at": "2026-12-08T18:05:05.966Z"
+      "content_hash": "826f057fdcdfc02aef16f9a212a6a914d2c06632d7ae9fb7d5c5635e9f7b9f85",
+      "created_at": "2026-12-15T14:35:55.125Z"
     },
     "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-learnings-core-invariants",
@@ -64022,8 +64024,8 @@
       "title": "Deployment & Operations Intelligence: hmlongco-factory-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-hmlongco-factory-learnings-deployment-operations-intelligence-hmlongco-factory-l.md",
       "repository": "hmlongco-factory-learnings",
-      "content_hash": "bef33fde6169aa8284dd9cfe6ee358cab8a8b1168accd9cd42ccb0c289ed5fdd",
-      "created_at": "2026-12-08T18:05:15.683Z"
+      "content_hash": "dc411355478f28c22efc75e252ed9c8cde8ff7dd21fa68d756a44fa14158d788",
+      "created_at": "2026-12-15T14:36:05.488Z"
     },
     "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-core-in": {
       "record_id": "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-core-in",
@@ -73317,6 +73319,24 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-15T13:51:16.337Z"
+    },
+    "domain_intelligence-architecture-intelligence-walidboulanouar-freefall-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-walidboulanouar-freefall-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: walidboulanouar/freefall Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-walidboulanouar-freefall-architecture-intelligence-walidboulanouar-freefall-core.md",
+      "repository": "walidboulanouar/freefall",
+      "content_hash": "ee5d4b8c03188798eac6c004f1654bb6fb67213cdc1214174deb16b1d7a9a469",
+      "created_at": "2026-12-15T14:35:51.136Z"
+    },
+    "domain_intelligence-architecture-intelligence-walidboulanouar-freefall-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-walidboulanouar-freefall-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: walidboulanouar-freefall-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-walidboulanouar-freefall-learnings-architecture-intelligence-walidboulanouar-fre.md",
+      "repository": "walidboulanouar-freefall-learnings",
+      "content_hash": "75babf858d09ed3b159bc4fd188ec788e042225442fd423cde745de0fd80e040",
+      "created_at": "2026-12-15T14:36:04.088Z"
     }
   }
 }

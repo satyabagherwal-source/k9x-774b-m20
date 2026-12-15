@@ -24208,5 +24208,20 @@
     "qualityScore": 1671,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-15T04:26:34.816Z"
+  },
+  {
+    "name": "freefall",
+    "fullName": "walidboulanouar/freefall",
+    "url": "https://github.com/walidboulanouar/freefall",
+    "type": "github",
+    "domain": "mobile-cross-platform",
+    "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+    "stars": 2878,
+    "forks": 517,
+    "openIssues": 92,
+    "language": "Python",
+    "qualityScore": 2028,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-15T14:33:39.836Z"
   }
 ]

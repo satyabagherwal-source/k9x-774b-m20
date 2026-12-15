@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-5HY0",
-    "timestamp": "2026-12-13T05:44:27.672Z",
-    "repository": "arangodb/arangodb",
-    "learningId": "learn-github-arangodb-arangodb",
-    "contentHash": "2d35b2e9c718b3e3fd2156e44d409cee21a06dda161d3347f7f5174b1373b524",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-MB8A",
-    "timestamp": "2026-12-13T05:57:32.122Z",
-    "repository": "tmolavi/siteprobe",
-    "learningId": "learn-github-tmolavi-siteprobe",
-    "contentHash": "3951397437df864f00b66c41833ac5ab663a5e2d9c7a73234f672d4af275e407",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-MD3J",
-    "timestamp": "2026-12-13T05:57:34.543Z",
-    "repository": "yshrsmz/BuildKonfig",
-    "learningId": "learn-github-yshrsmz-buildkonfig",
-    "contentHash": "669ef7658bebd5ed18d8d34351a9534113bced48ec7d99b7f5266e3561369ef1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-MJLZ",
     "timestamp": "2026-12-13T05:57:42.983Z",
     "repository": "trinodb/trino",
@@ -7490,6 +7445,51 @@
     "repository": "smallstep/cli",
     "learningId": "learn-github-smallstep-cli",
     "contentHash": "6b0300649c6f5612e996a3a60e7c8b5d9caa91953fb5e96859b5e63ac0b23fde",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-0K6T",
+    "timestamp": "2026-12-15T14:35:50.453Z",
+    "repository": "walidboulanouar/freefall",
+    "learningId": "learn-github-walidboulanouar-freefall",
+    "contentHash": "9bc43ded585da0cd449290ca8086167b2f3768dd15aea0f57ca27e8f0662ab74",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-0N6L",
+    "timestamp": "2026-12-15T14:35:54.333Z",
+    "repository": "hmlongco/Factory",
+    "learningId": "learn-github-hmlongco-factory",
+    "contentHash": "59cac8ffa0222fc911e655e3f49490024331b1beda642c404bd41faad3e6cf23",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-0QQ4",
+    "timestamp": "2026-12-15T14:35:58.924Z",
+    "repository": "nats-io/nats-server",
+    "learningId": "learn-github-nats-io-nats-server",
+    "contentHash": "7ab2acccfada39cab2d4166a9272ea12864d0bf28a4978fa9c39c4b67482581c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

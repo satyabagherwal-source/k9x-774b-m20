@@ -19163,3 +19163,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-1c608839` | `project://kividbio-kividb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kividbio-kividb-learnings.md` | 2026-12-15T13:51:16.422Z |
 | `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `7902c96a` | Multi-dimensional audit evidence | 2026-12-15T14:07:13.289Z |
 | `learn-github-smallstep-cli` | `https://github.com/smallstep/cli` | `b685c866` | Multi-dimensional audit evidence | 2026-12-15T14:07:22.732Z |
+| `learn-github-walidboulanouar-freefall` | `https://github.com/walidboulanouar/freefall` | `98e1c327` | Multi-dimensional audit evidence | 2026-12-15T14:35:50.459Z |
+| `learn-github-hmlongco-factory` | `https://github.com/hmlongco/Factory` | `1d76e44c` | Multi-dimensional audit evidence | 2026-12-15T14:35:54.340Z |
+| `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `db1a5960` | Multi-dimensional audit evidence | 2026-12-15T14:35:58.930Z |
