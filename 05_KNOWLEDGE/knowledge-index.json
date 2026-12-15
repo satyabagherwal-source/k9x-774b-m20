@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T02:33:39.081Z",
+  "last_updated": "2026-12-15T02:48:32.120Z",
   "total_verified_learnings": 9320,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "398e4367e21cb0421859e8fa3d15e8f37dc0c122ef3d301c764c72fee8ca7ae9",
+      "content_hash": "c2a3d5d33122208ee64b59d0ce359166ed3abd2996f300bfff2697e4bec1e07a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T02:08:32.066Z"
+      "persisted_at": "2026-12-15T02:48:27.433Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b87448c2b0d35fedf57abc0505b069e8a2a403f1c8805ada843cc81ff7455f7",
+      "content_hash": "4bbaf986fb46dcfb67c376dd7959a076f3fc4bf5131d9b0cd3bdf7b3d7cf0e71",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T02:08:32.737Z"
+      "persisted_at": "2026-12-15T02:48:28.088Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -247709,9 +247709,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd3528376522e03f119ca310e9ea576e77ce97668f7b7b8c3eb12625c240680e",
+      "content_hash": "81bd7aaf53d2bceb3c43fde8a6bbeed40f0cb116dbbc3813663fb33fcee51491",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T02:33:39.081Z"
+      "persisted_at": "2026-12-15T02:48:32.120Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -464827,9 +464827,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "1db9b6d498d4872624f9dbaa37b23486b8e5d9e7af6560214c185854cd944b5f",
+      "content_hash": "938d9b43b0de4766ad414f8c5ceca53aef4ac536e85f168cea4d7e2360931bfa",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T02:08:32.466Z"
+      "persisted_at": "2026-12-15T02:48:27.782Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -484802,13 +484802,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7RQO-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QW4X-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "92d9904f7ea56b84a0dd0f237b17b1736f48ac4aabb3dc29e975bc07b305cfb0",
+      "content_hash": "6ec02a191bd72b63f81b5923d641ff59447b62fdca6c0e5bce5b0614d176146e",
       "domain_letter": "M",
-      "persisted_at": "2026-12-15T02:33:36.824Z"
+      "persisted_at": "2026-12-15T02:48:28.977Z"
     },
     "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant": {
       "item_id": "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant",
@@ -491608,13 +491608,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BIDR-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QUMZ-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "238543773d071b199d2f1834247e7074454cdbe482ab4aeedd8e7e681331c0c8",
+      "content_hash": "45d47e75a889e5b8b78b16c217784527e214721ad2801bb2323d7ade44000de0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T02:08:31.701Z"
+      "persisted_at": "2026-12-15T02:48:27.037Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
