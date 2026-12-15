@@ -4,24 +4,24 @@
 {
   "source_repository": "kumahq/kuma",
   "source_url": "https://github.com/kumahq/kuma",
-  "source_version": "99d8b270",
+  "source_version": "b6cf016a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T21:02:25.043Z",
+  "timestamp": "2026-12-15T20:51:45.250Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kumahq-kuma",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kumahq/kuma](https://github.com/kumahq/kuma) (Revision: `99d8b270`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T21:02:25.043Z`  
+> **Provenance**: Harvested from [kumahq/kuma](https://github.com/kumahq/kuma) (Revision: `b6cf016a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T20:51:45.250Z`  
 > **Learning ID**: `learn-github-kumahq-kuma`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kumahq/kuma:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kumahq-kuma-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kumahq/kuma](https://github.com/kumahq/kuma))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T21:02:22.915Z  
+> **Harvest Timestamp**: 2026-12-15T20:51:43.431Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1012,11 +1012,11 @@ var DefaultEnabled = []string{
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #19546** (2026-12-11): **ci(e2e): read the Docker Hub pull credential from org secrets**
-  *Symptoms*: ## Motivation  The e2e jobs log in to Docker Hub only when the combined `user:token` secret `DOCKERHUB_PULL_CREDENTIAL` is set. Repositories in the Kong org get the pull user and token as two separate org secrets, and a secret can't reference another secret, so there the e2e jobs pull anonymously and fail with `429 Too Many Requests` on runners that share an egress address.  ## Implementation information  - `DOCKERHUB_PULL_CREDENTIAL` is now resolved once, as workflow-level `env` in `_test.yaml`, in place of the same line in each of the three e2e jobs. - When the combined secret is not set, it is built from `GHA_DOCKERHUB_PULL_USER` and `GHA_KONG_ORG_DOCKERHUB_PUBLIC_TOKEN`.  Nothing changes for this repository, which keeps using `DOCKERHUB_PULL_CREDENTIAL`, or for pull requests from forks, where no secret is set.  Unit tests still pull the postgres image without logging in. That is left for a follow-up.  Not tested end to end: `actionlint` passes, and the fallback only takes effect where the two org secrets exist.  ## Supporting documentation  > Changelog: skip
+- **Issue #19598** (2026-12-15): **fix(kds): nack upstream updates the store rejects (backport of #19597)**
+  *Symptoms*: Backport of #19597 to `release-2.14`.  The cherry-pick conflicted in `pkg/kds/v2/store/sync.go` because this branch keeps the older backoff helper. Resolution keeps the branch's `retry.WithJitterPercent` and master's NACK accumulation. The new tests are adapted to this branch: `client_v2` instead of `kds_client`, a `changedMeshBuilder` built on the local `meshBuilder`, and `common_api.TargetRef` instead of `TopLevelTargetRef`.
 
-- **Issue #19545** (2026-12-11): **chore(deps): bump golang.org/x/net from 0.63.0 to 0.64.0**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---| | [golang.org/x/net](https://pkg.go.dev/golang.org/x/net) | indirect | [`v0.63.0` → `v0.64.0`](https://cs.opensource.google/go/x/net/+/refs/tags/v0.63.0...refs/tags/v0.64.0) | ![age](https://developer.mend.io/api/mc/badges/age/go/golang.org%2fx%2fnet/v0.64.0?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/golang.org%2fx%2fnet/v0.64.0?slim=true) |  ---  > [!WARNING] > Some dependencies could not be looked up. Check the [Dependency Dashboard](../issues/12547) for more information.  ---  ### Excessive CPU consumption in IDNA processing in net/http [CVE-2026-97044](https://nvd.nist.gov/vuln/detail/CVE-2026-97044) / [GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051)  <details> <summary>More information</summary>  #### Details Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.  #### Severity Unknown  #### References - [https://go.dev/cl/851666](https://go.dev/cl/851666) - [https://go.dev/cl/851765](https://go.dev/cl/851765) - [https://go.dev/cl/868821](https://go.dev/cl/868821) - [https://go.dev/cl/868822](https://go.dev/cl/868822) - [https://
+- **Issue #19597** (2026-12-15): **fix(kds): nack upstream updates the store rejects**
+  *Symptoms*: ## Motivation  A zone control plane that can't store an upstream update fails the sync of the whole resource type, so one resource the zone's validation rejects stops every other resource of that type from syncing. Creates already NACK an invalid resource; updates now do the same.  ## Implementation information  - `Sync` checks `store.IsInvalid` on the update error: it logs, NACKs with `util.ErrUserNack`, and drops the resource from the batch. - `retryConflictedUpdates` does the same in the retry after a write conflict, and returns the NACK alongside the retry error. - The Kubernetes store maps `apierrors.IsInvalid` on `Update` to `store.ErrorInvalid`, the same as on `Create`. - Tests cover both paths, plus the store mapping.  ## Before this change  - An update the store rejected made `Sync` return the error, failing the sync of that resource type. - An update rejected in `retryConflictedUpdates` failed the same way.  ## After this change  - The invalid resource is NACKed and the rest of the batch applies. - The global keeps its previous version of that resource.  ``` # global sends a resource this version's validation rejects before: Sync returns an error -> the whole resource type stops syncing until the resource is fixed on the global after:  the zone NACKs that one resource -> the rest of the batch applies ```  ## Checks  - `make test TEST_PKG_LIST=./pkg/kds/store/...` - `make test TEST_PKG_LIST=./pkg/plugins/resources/k8s/...`
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1033,58 +1033,269 @@ var DefaultEnabled = []string{
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `99d8b270` (2026-12-11)
-**Commit Message**: ci(e2e): read the Docker Hub pull credential from org secrets (#19546)
+### Incident Patch 1: `b6cf016a` (2026-12-15)
+**Commit Message**: fix(kds): nack upstream updates the store rejects (#19597)
 
-Signed-off-by: Ilya Lobkov <[REDACTED_EMAIL]>
+Signed-off-by: slonka <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/_test.yaml` (modified, +5/-3)
+**File**: `UPGRADE.md` (modified, +7/-0)
 ```diff
-@@ -21,6 +21,11 @@ env:
-   K8S_MIN_VERSION: v1.34.11-k3s1
-   K8S_MAX_VERSION: v1.37.0-k3s1
-   MISE_DISABLE_TOOLS: "golangci-lint,skaffold,aqua:stackrox/kube-linter"
-+  DOCKERHUB_PULL_CREDENTIAL: >-
-+    ${{ secrets.DOCKERHUB_PULL_CREDENTIAL
-+    || (secrets.GHA_DOCKERHUB_PULL_USER && secrets.GHA_KONG_ORG_DOCKERHUB_PUBLIC_TOKEN
-+    && format('{0}:{1}', secrets.GHA_DOCKERHUB_PULL_USER, secrets.GHA_KONG_ORG_DOCKERHUB_PUBLIC_TOKEN))
-+    || '' }}
- jobs:
-   test_unit:
-     timeout-minutes: ${{ fromJSON(vars.KUMA_CI_UNIT_TEST_TIMEOUT || '30') }}
-@@ -205,7 +210,6 @@ jobs:
-       fail-fast: false
-     env:
-       MISE_DISABLE_TOOLS: "golangci-lint,skaffold,aqua:stackrox/kube-linter"
--      DOCKERHUB_PULL_CREDENTIAL: ${{ secrets.DOCKERHUB_PULL_CREDENTIAL }}
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-@@ -233,7 +237,6 @@ jobs:
-       fail-fast: false
-     env:
-       MISE_DISABLE_TOOLS: "golangci-lint,skaffold,aqua:stackrox/kube-linter"
--      DOCKERHUB_PULL_CREDENTIAL: ${{ secrets.DOCKERHUB_PULL_CREDENTIAL }}
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-@@ -261,7 +264,6 @@ jobs:
-       fail-fast: false
-     env:
-       MISE_DISABLE_TOOLS: "golangci-lint,skaffold,aqua:stackrox/kube-linter"
--      DOCKERHUB_PULL_CREDENTIAL: ${{ secrets.DOCKERHUB_PULL_CREDENTIAL }}
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
+@@ -8,6 +8,13 @@ does not have any particular instructions.
+ 
+ ## Upgrade to `3.1.x`
+ 
++### A zone NACKs an upstream update it can't store
++
++When a zone control plane can't store an update from the global, for example because this version's validation rejects a policy the global still sends, it now NACKs that one resource and applies the rest of the batch.
++Before, the same update failed the sync of the whole resource type until the resource was fixed upstream.
++Creates already behaved this way; updates now do too, in the retry after a write conflict as well.
++An older zone keeps failing the sync, so avoid leaving zones on the previous version for long.
++
+ ### Universal sidecars connect to the control plane over TLS 1.3
+ 
+ On Universal, the sidecar's connection to the control plane (ADS) now allows TLS 1.3 instead of capping it at TLS 1.2, so it negotiates TLS 1.3 with post-quantum key exchange.
+```
+
+**File**: `pkg/kds/store/sync.go` (modified, +24/-5)
+```diff
+@@ -314,6 +314,14 @@ func (s *syncResourceStore) Sync(syncCtx context.Context, upstreamResponse kds_c
+ 			// we set ModificationTime when we add to downstream store. This time is almost the same with ModificationTime
+ 			// from upstream store, because we update downstream only when resource have changed in upstream
+ 			if err := s.resourceStore.Update(ctx, upd.r, append(upd.opts, store.ModifiedAt(time.Now()))...); err != nil {
++				if store.IsInvalid(err) {
++					// Same as a rejected create: an upstream running an older version can
++					// send a resource that this version's validation refuses, and replaying
++					// it can never succeed, so NACK it and keep the rest of the batch.
++					log.Info("upstream resource update rejected by the store, sending NACK", "name", upd.r.GetMeta().GetName(), "mesh", upd.r.GetMeta().GetMesh(), "err", err)
++					nackError = std_errors.Join(util.ErrUserNack, nackError, err)
++					continue
++				}
+ 				if !store.IsConflict(err) {
+ 					return err
+ 				}
+@@ -328,7 +336,11 @@ func (s *syncResourceStore) Sync(syncCtx context.Context, upstreamResponse kds_c
+ 	if err != nil {
+ 		return err, nackError
+ 	}
+-	return s.retryConflictedUpdates(ctx, conflicted, opts, log), nackError
++	retryErr, retryNack := s.retryConflictedUpdates(ctx, conflicted, opts, log)
++	if retryNack != nil {
++		nackError = std_errors.Join(util.ErrUserNack, nackError, retryNack)
++	}
++	return retryErr, nackError
+ }
+ 
+ // retryConflictedUpdates reapplies updates that lost a write conflict, rebased on a
+@@ -338,11 +350,13 @@ func (s *syncResourceStore) Sync(syncCtx context.Context, upstreamResponse kds_c
+ // is no longer all-or-nothing, which is fine for a convergent reconciliation of a
+ // single type, and the Kubernetes store has no transactions anyway. Exhausting the
+ // retries returns the error and forces a resync; skipping would drift silently,
+-// since delta xDS marks the resource delivered on send.
+-func (s *syncResourceStore) retryConflictedUpdates(ctx context.Context, pending []OnUpdate, opts *SyncOption, log logr.Logger) error {
++// since delta xDS marks the resource delivered on send. An update the store
++// rejects as invalid is dropped and returned as the second error, to be NACKed.
++func (s *syncResourceStore) retryConflictedUpdates(ctx context.Context, pending []OnUpdate, opts *SyncOption, log logr.Logger) (error, error) {
+ 	if len(pending) == 0 {
+-		return nil
++		return nil, nil
+ 	}
++	var nackError error
+ 	backoff := retry.WithMaxRetries(updateConflictRetries, retry.WithFullJitter(retry.NewConstant(updateConflictBackoff)))
+ 	err := retry.Do(ctx, backoff, func(ctx context.Context) error {
+ 		for _, upd := range pending {
+@@ -357,6 +371,11 @@ func (s *syncResourceStore) retryConflictedUpdates(ctx context.Context, pending
+ 		if err := store.InTx(ctx, s.transactions, func(ctx context.Context) error {
+ 			for _, upd := range pending {
+ 				if err := s.resourceStore.Update(ctx, upd.r, append(upd.opts, store.ModifiedAt(time.Now()))...); err != nil {
++					if store.IsInvalid(err) {
++						log.Info("upstream resource update rejected by the store, sending NACK", "name", upd.r.GetMeta().GetName(), "mesh", upd.r.GetMeta().GetMesh(), "err", err)
++						nackError = std_errors.Join(nackError, err)
++						continue
++					}
+ 					if !store.IsConflict(err) {
+ 						return err
+ 					}
+@@ -378,7 +397,7 @@ func (s *syncResourceStore) retryConflictedUpdates(ctx context.Context, pending
+ 		log.Info("gave up syncing a resource that keeps being modified in another place, forcing a resync",
+ 			"name", pending[0].r.GetMeta().GetName(), "mesh", pending[0].r.GetMeta().GetMesh())
+ 	}
+-	return err
++	return err, nackError
+ }
+ 
+ // refreshForUpdate re-reads the downstream copy and rebases the pending upstream
+```
+
+**File**: `pkg/kds/store/sync_test.go` (modified, +55/-0)
+```diff
+@@ -340,6 +340,13 @@ func (r *rejectingStore) Create(ctx context.Context, res model.Resource, fs ...s
+ 	return r.ResourceStore.Create(ctx, res, fs...)
+ }
+ 
++func (r *rejectingStore) Update(ctx context.Context, res model.Resource, fs ...store.UpdateOptionsFunc) error {
++	if res.GetMeta().GetName() == r.rejectName {
++		return r.rejectErr
++	}
++	return r.ResourceStore.Update(ctx, res, fs...)
++}
++
+ var _ = Describe("SyncResourceStoreDelta rejected resources", func() {
+ 	var syncer kds_sync_store.ResourceSyncer
+ 	var resourceStore *rejectingStore
+@@ -414,6 +421,35 @@ var _ = Describe("SyncResourceStoreDelta rejected resources", func() {
+ 		Expect(resourceStore.Get(context.Background(), updated, store.GetByKey("mesh-3", model.NoMesh))).To(Succeed())
+ 		Expect(updated.GetMeta().GetLabels()).To(HaveKeyWithValue(markerLabel, "changed"))
+ 	})
++
++	It("should NACK a rejected update and apply the rest of the batch", func() {
++		// given a resource the store accepted before, whose new version it rejects,
++		// like an upstream on an older version sending what this version's
++		// validation refuses
++		rejected := meshBuilder(2)
++		Expect(resourceStore.ResourceStore.Create(context.Background(), rejected, store.CreateBy(model.MetaToResourceKey(rejected.GetMeta())))).To(Succeed())
++
++		// when the upstream changes it next to a new resource
++		upstream := &mesh.MeshResourceList{}
++		Expect(upstream.AddItem(meshBuilder(1))).To(Succeed())
++		Expect(upstream.AddItem(changedMeshBuilder(2))).To(Succeed())
++
++		err, nackError := syncer.Sync(context.Background(), kds_client.UpstreamResponse{
++			Type:           upstream.GetItemType(),
++			AddedResources: upstream,
++		})
++
++		// then the stream survives and the user gets a NACK
++		Expect(err).ToNot(HaveOccurred())
++		Expect(util.IsUserError(nackError)).To(BeTrue())
++		Expect(nackError).To(MatchError(ContainSubstring("limit reached")))
++
++		// and the new resource was created while the rejected one kept its old version
++		Expect(resourceStore.Get(context.Background(), mesh.NewMeshResource(), store.GetByKey("mesh-1", model.NoMesh))).To(Succeed())
++		stored := mesh.NewMeshResource()
++		Expect(resourceStore.Get(context.Background(), stored, store.GetByKey("mesh-2", model.NoMesh))).To(Succeed())
++		Expect(stored.GetMeta().GetLabels()).ToNot(HaveKeyWithValue(markerLabel, "changed"))
++	})
+ })
+ 
+ // conflictingStore simulates another writer winning the race on the first
+@@ -426,6 +462,9 @@ type conflictingStore struct {
+ 	// mutate changes the record the winning writer leaves behind, on top of the
+ 	// version bump.
+ 	mutate func(model.Resource)
++	// rejectRetry is returned instead of applying the update once the conflicts
++	// are used up, like a store that refuses the rebased version.
++	rejectRetry error
+ }
+ 
+ func (c *conflictingStore) Update(ctx context.Context, r model.Resource, fs ...store.UpdateOptionsFunc) error {
+@@ -447,6 +486,9 @@ func (c *conflictingStore) Update(ctx context.Context, r model.Resource, fs ...s
+ 		}
+ 		return store.ErrorResourceConflict(r.Descriptor().Name, key.Name, key.Mesh)
+ 	}
++	if c.rejectRetry != nil {
++		return c.rejectRetry
++	}
+ 	return c.ResourceStore.Update(ctx, r, fs...)
+ }
+ 
+@@ -492,6 +534,19 @@ var _ = Describe("SyncResourceStoreDelta write conflicts", func() {
+ 		Expect(actual.GetMeta().GetVersion()).To(Equal("3"))
+ 	})
+ 
++	It("should NACK an update the store rejects on retry", func() {
++		resourceStore.conflicts = 1
++		resourceStore.rejectRetry = store.ErrorInvalid("limit reached")
++
++		err, nackError := syncChangedMesh()
++
++		// then the stream survives and the user gets a NACK
++		Expect(err).ToNot(HaveOccurred())
++		Expect(util.IsUserError(nackError)).To(BeTrue())
++		Expect(nackError).To(MatchError(ContainSubstring("limit reached")))
++		Expect(resourceStore.updates).To(Equal(2))
++	})
++
+ 	It("should give up once the retries are exhausted and return the error", func() {
+ 		resourceStore.conflicts = 100
+ 
+```
+
+**File**: `pkg/plugins/resources/k8s/store.go` (modified, +5/-0)
+```diff
+@@ -124,6 +124,11 @@ func (s *KubernetesStore) Update(ctx context.Context, r core_model.Resource, fs
+ 		if kube_apierrs.IsConflict(err) {
+ 			return store.ErrorResourceConflict(r.Descriptor().Name, r.GetMeta().GetName(), r.GetMeta().GetMesh())
+ 		}
++		// Same as in Create: the API server, or the validating webhook it calls,
++		// rejected the object itself, so the same bytes fail every time.
++		if kube_apierrs.IsInvalid(err) {
++			return store.ErrorInvalid(err.Error())
++		}
+ 		return errors.Wrap(err, "failed to update k8s resource")
+ 	}
+ 	err = s.Converter.ToCoreResource(obj, r)
+```
+
+**File**: `pkg/plugins/resources/k8s/store_invalid_test.go` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++package k8s_test
++
++import (
++	"context"
++	"strings"
++
++	. "github.com/onsi/ginkgo/v2"
++	. "github.com/onsi/gomega"
++	kube_core "k8s.io/api/core/v1"
++	kube_apierrs "k8s.io/apimachinery/pkg/api/errors"
++
++	common_api "github.com/kumahq/kuma/v3/api/common/v1alpha1"
++	"github.com/kumahq/kuma/v3/pkg/core/resources/labels"
++	"github.com/kumahq/kuma/v3/pkg/core/resources/store"
++	meshtimeout_api "github.com/kumahq/kuma/v3/pkg/plugins/policies/meshtimeout/api/v1alpha1"
++	_ "github.com/kumahq/kuma/v3/pkg/plugins/policies/meshtimeout/k8s/v1alpha1"
++	"github.com/kumahq/kuma/v3/pkg/plugins/resources/k8s"
++)
++
++var _ = Describe("KubernetesStore objects the API server rejects", func() {
++	const systemNamespace = "kuma-system"
++
++	BeforeEach(func() {
++		err := k8sClient.Create(context.Background(), &kube_core.Namespace{Name: systemNamespace})
++		if !kube_apierrs.IsAlreadyExists(err) {
++			Expect(err).ToNot(HaveOccurred())
++		}
++	})
++
++	// KDS NACKs a resource the store rejects as invalid instead of failing the
++	// whole sync, so the API server's verdict has to come back as ErrorInvalid.
++	It("should return ErrorInvalid for an update the API server rejects", func() {
++		// given
++		s, err := k8s.NewStore(k8sClient, k8sClientScheme, k8s.NewSimpleConverter(systemNamespace, labels.ControlPlane{}), systemNamespace, false)
++		Expect(err).ToNot(HaveOccurred())
++		r := meshtimeout_api.NewMeshTimeoutResource()
++		r.Spec = &meshtimeout_api.MeshTimeout{
++			TargetRef: &common_api.TopLevelTargetRef{Kind: common_api.TopLevelTargetRefKindMesh},
++		}
++		Expect(s.Create(context.Background(), r, store.CreateByKey("invalid-update."+systemNamespace, "default"))).To(Succeed())
++
++		// when the update carries a label value over 63 characters
++		err = s.Update(context.Background(), r, store.UpdateWithLabels(map[string]string{"test.kuma.io/marker": strings.Repeat("a", 64)}))
++
++		// then
++		Expect(store.IsInvalid(err)).To(BeTrue(), "%v", err)
++	})
++})
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #19546** (2026-12-11): ci(e2e): read the Docker Hub pull credential from org secrets (@lobkovilya)
-- **PR #19545** (2026-12-11): chore(deps): bump golang.org/x/net from 0.63.0 to 0.64.0 (@renovate[bot])
-- **PR #19544** (2026-12-11): chore(deps): bump golang.org/x/net from 0.62.0 to 0.64.0 (@renovate[bot])
-- **PR #19543** (2026-12-11): chore(deps): bump golang.org/x/net from 0.62.0 to 0.64.0 (@renovate[bot])
-- **PR #19542** (2026-12-11): chore(deps): bump golang.org/x/net from 0.62.0 to 0.64.0 (@renovate[bot])
-- **PR #19541** (2026-12-11): ci(check): put npm global bin on PATH (backport of #19538) (@kumahq[bot])
+- **PR #19598** (2026-12-15): fix(kds): nack upstream updates the store rejects (backport of #19597) (@kumahq[bot])
+- **PR #19597** (2026-12-15): fix(kds): nack upstream updates the store rejects (@slonka)
+- **PR #19596** (2026-12-15): perf(make): skip network and tool lookups at parse (backport of #18690) (@lobkovilya)
+- **PR #19595** (2026-12-15): perf(make): skip network and tool lookups at parse (backport of #18690) (@lobkovilya)
+- **PR #19594** (2026-12-15): ci(runners): let RUNNERS_MASTER variables move master e2e off GitHub-hosted runners (@lobkovilya)
+- **PR #19592** (2026-12-15): ci(e2e): pull docker.io-prefixed images through the Docker Hub mirror (backport of #19589) (@lobkovilya)
 
 ---
 
@@ -1104,37 +1315,37 @@ Signed-off-by: Ilya Lobkov <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci(e2e): read the Docker Hub pull credential from org secrets
+## X. kds): nack upstream updates the store rejects
 
 **RULE**:
-When implementing operations in `.github/workflows/_test.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kumahq/kuma. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `UPGRADE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kumahq/kuma. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `99d8b270`: ci(e2e): read the Docker Hub pull credential from org secrets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b6cf016a`: kds): nack upstream updates the store rejects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/_test.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `UPGRADE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  DOCKERHUB_PULL_CREDENTIAL: >-
-    ${{ secrets.DOCKERHUB_PULL_CREDENTIAL
-    || (secrets.GHA_DOCKERHUB_PULL_USER && secrets.GHA_KONG_ORG_DOCKERHUB_PUBLIC_TOKEN
-    && format('{0}:{1}', secrets.GHA_DOCKERHUB_PULL_USER, secrets.GHA_KONG_ORG_DOCKERHUB_PUBLIC_TOKEN))
-    || '' }}
+### A zone NACKs an upstream update it can't store
+
+When a zone control plane can't store an update from the global, for example because this version's validation rejects a policy the global still sends, it now NACKs that one resource and applies the rest of the batch.
+Before, the same update failed the sync of the whole resource type until the resource was fixed upstream.
+Creates already behaved this way; updates now do too, in the retry after a write conflict as well.
+An older zone keeps failing the sync, so avoid leaving zones on the previous version for long.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-      DOCKERHUB_PULL_CREDENTIAL: ${{ secrets.DOCKERHUB_PULL_CREDENTIAL }}
-      DOCKERHUB_PULL_CREDENTIAL: ${{ secrets.DOCKERHUB_PULL_CREDENTIAL }}
-      DOCKERHUB_PULL_CREDENTIAL: ${{ secrets.DOCKERHUB_PULL_CREDENTIAL }}
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `99d8b270` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b6cf016a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

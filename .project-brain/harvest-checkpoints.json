@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T20:36:14.567Z",
+  "last_updated": "2026-12-15T20:54:36.695Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5121,14 +5121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kumahq-kuma",
-      "content_hash": "7ccfdfe3b7b8869c22f6a7c662ccf12c734c9ae144be9196323af8bbee2328f3",
-      "verified_at": "2026-12-14T18:16:05.171Z",
+      "content_hash": "4ea960f76440103becdfea7b48ae47ab8e16f4243a105469c48483f0a090fbca",
+      "verified_at": "2026-12-15T20:51:44.773Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T18:16:05.171Z"
+      "last_updated": "2026-12-15T20:51:44.773Z"
     },
     "cilium/cilium": {
       "repository": "cilium/cilium",
@@ -10746,14 +10746,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zvec-ai-zvec-grep",
-      "content_hash": "d4cfb47ab2fd4e777bfce7137ab0a8164e161f94641b1e1bae51a96ba594c800",
-      "verified_at": "2026-12-12T11:31:43.456Z",
+      "content_hash": "e0ba03fda6c284ad9228efca6b1e9a65fd73dde30dc7aff03c47f32df31242c5",
+      "verified_at": "2026-12-15T20:54:36.694Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T11:31:43.456Z"
+      "last_updated": "2026-12-15T20:54:36.694Z"
     },
     "JetBrains/kotlinconf-app": {
       "repository": "JetBrains/kotlinconf-app",
@@ -10986,14 +10986,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-alibaba-zvec",
-      "content_hash": "49a4601f5c103bc1c4f9fff2e5993f7249748114ed6b3a168ade6af918c9669a",
-      "verified_at": "2026-12-14T15:04:10.826Z",
+      "content_hash": "85948e28cfbe0911016951d48df51d2a74a9c4421df05f44c7ee35e3dd282b5f",
+      "verified_at": "2026-12-15T20:51:49.575Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T15:04:10.826Z"
+      "last_updated": "2026-12-15T20:51:49.575Z"
     },
     "zenbu-labs/terminal-browser": {
       "repository": "zenbu-labs/terminal-browser",
@@ -14691,14 +14691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mikelikesdesign-swiftui-experiments",
-      "content_hash": "7deed8688855e6829da2f3ef768eb6b307a309a75ebed174fa0cb548be054694",
-      "verified_at": "2026-12-08T22:55:09.940Z",
+      "content_hash": "0ad901a461c270ef03a3d0644b80d95b81016613242b44baab3f592fef344bd1",
+      "verified_at": "2026-12-15T20:51:42.661Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T22:55:09.940Z"
+      "last_updated": "2026-12-15T20:51:42.661Z"
     },
     "jsonld-java/jsonld-java": {
       "repository": "jsonld-java/jsonld-java",
@@ -14991,14 +14991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sveltejs-svelte",
-      "content_hash": "95563db55e81aaf9b405654f8c070dc5716e4d933e1c470d9aee1af883b56e60",
-      "verified_at": "2026-12-07T15:12:25.314Z",
+      "content_hash": "b2811d155ceb0f81c72fc9b47b7cab0318720509f07fbe88933566ce8b3f6a65",
+      "verified_at": "2026-12-15T20:51:42.215Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T15:12:25.314Z"
+      "last_updated": "2026-12-15T20:51:42.215Z"
     },
     "solidjs/solid": {
       "repository": "solidjs/solid",

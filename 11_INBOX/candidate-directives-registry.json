@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T20:36:23.500Z",
+  "last_updated": "2026-12-15T20:54:47.550Z",
   "directives": [
     {
       "id": "CD-001",
@@ -152739,6 +152739,70 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F524CC-deps-pin-vendor-jian-8430e18-for-large-d.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-JW8T",
+      "directive_title": "discard deferred commits in deselected branch managers",
+      "source_repo": "sveltejs-svelte-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JW8T-discard-deferred-commits-in-deselected-branch-managers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-FZKX",
+      "directive_title": "nack upstream updates the store rejects",
+      "source_repo": "kumahq/kuma",
+      "source_commit": "b6cf016a",
+      "staged_file": "11_INBOX/candidate-directives/CD-FZKX-nack-upstream-updates-the-store-rejects.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-G3A6",
+      "directive_title": "export guards of inline function statics on ELF",
+      "source_repo": "alibaba/zvec",
+      "source_commit": "4bda9089",
+      "staged_file": "11_INBOX/candidate-directives/CD-G3A6-export-guards-of-inline-function-statics-on-elf.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-JSW8",
+      "directive_title": "Static Native C-Runtime Dependency Isolation Invariant",
+      "source_repo": "zvec-ai-zvec-grep-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JSW8-static-native-c-runtime-dependency-isolation-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-JSW9",
+      "directive_title": "Immediate Deserialization Buffer Release Invariant",
+      "source_repo": "zvec-ai-zvec-grep-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JSW9-immediate-deserialization-buffer-release-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-EBD6FF",
+      "directive_title": "discard deferred commits in deselected branch managers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sveltejs-svelte",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EBD6FF-discard-deferred-commits-in-deselected-b.md",
       "staged_date": "2026-12-15"
     }
   ]

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T20:36:23.784Z",
-  "total_records": 4142,
+  "last_updated": "2026-12-15T20:55:27.384Z",
+  "total_records": 4143,
   "domains": {
     "A": {
       "total": 44,
@@ -118,7 +118,7 @@
       ]
     },
     "D": {
-      "total": 1384,
+      "total": 1385,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1503,7 +1503,8 @@
         "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1214-gguf-core-invar",
         "DOM-D-C5F0289C",
         "domain_intelligence-research-knowledge-intelligence-hf-unsloth-deepseek-v4-1-flash-1214-gguf-learnin",
-        "DOM-D-7F68AB7E"
+        "DOM-D-7F68AB7E",
+        "DOM-D-081D6BB4"
       ]
     },
     "E": {
@@ -9912,8 +9913,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "d09c24f0dd2a70602cad7737e78aeabbcd63d2cf9658eb62c3813ae298250a2d",
-      "created_at": "2026-12-04T12:13:09.942Z"
+      "content_hash": "243c86f457c72c30e96a0794faca084b9210c2e001f8fc8940dea3b1ab9aa622",
+      "created_at": "2026-12-15T20:54:44.353Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -16015,8 +16016,8 @@
       "title": "Technical Construction Intelligence: zvec-ai/zvec-grep Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-technical-construction-intelligence-zvec-ai-zvec-grep-core-inv.md",
       "repository": "zvec-ai/zvec-grep",
-      "content_hash": "fcedcd3740a9187724027c3ed4c29bafb049c94fce28b21bdfcfc5ce48c01142",
-      "created_at": "2026-12-03T07:54:18.139Z"
+      "content_hash": "a0f2abc0036329300d3b7e6a8fa44c0fdd9d89d3ca3b7d172515ad031640ed1a",
+      "created_at": "2026-12-15T20:54:38.394Z"
     },
     "domain_intelligence-architecture-intelligence-openbmb-minicpm-ocr-1-0-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-openbmb-minicpm-ocr-1-0-core-invariants",
@@ -27713,8 +27714,8 @@
       "title": "Technical Construction Intelligence: sveltejs/svelte Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sveltejs-svelte-technical-construction-intelligence-sveltejs-svelte-core-invaria.md",
       "repository": "sveltejs/svelte",
-      "content_hash": "eb3387f8333683aeb340e7e205752311b8c60b3fb8425ff4da8173d59f4a8d73",
-      "created_at": "2026-12-07T15:12:25.935Z"
+      "content_hash": "12ac3883f9953afdc9928a8fd736e5c211674d6279439b4ee17973ecc4f19bc6",
+      "created_at": "2026-12-15T20:51:43.203Z"
     },
     "domain_intelligence-research-knowledge-intelligence-materializeinc-materialize-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-materializeinc-materialize-core-invariants",
@@ -27740,8 +27741,8 @@
       "title": "Technical Construction Intelligence: sveltejs-svelte-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sveltejs-svelte-learnings-technical-construction-intelligence-sveltejs-svelte-le.md",
       "repository": "sveltejs-svelte-learnings",
-      "content_hash": "3a0af958f08b3a88acceb3946c3c5fa6662bc5e919c3cba99f0adc58510ecda9",
-      "created_at": "2026-12-07T15:13:42.675Z"
+      "content_hash": "d479344576b4a624b9bda1efcb18718adb78facd2183a8a158180cc48677662d",
+      "created_at": "2026-12-15T20:54:47.943Z"
     },
     "domain_intelligence-research-knowledge-intelligence-materializeinc-materialize-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-materializeinc-materialize-learnings-core-invari",
@@ -43172,8 +43173,8 @@
       "title": "Architecture Intelligence: kumahq/kuma Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-architecture-intelligence-kumahq-kuma-core-invariants.md",
       "repository": "kumahq/kuma",
-      "content_hash": "dd900ccc5573f88553fa47fb7ffdcecf595b952ce00447276a5834aa270e7e05",
-      "created_at": "2026-12-11T21:02:25.798Z"
+      "content_hash": "3e54dcf3bc71ebb58d42804c600b5106fe010f96ccf5ee89e1d8109777a8ad3c",
+      "created_at": "2026-12-15T20:51:45.647Z"
     },
     "domain_intelligence-architecture-intelligence-kumahq-kuma-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kumahq-kuma-learnings-core-invariants",
@@ -50480,8 +50481,8 @@
       "title": "Architecture Intelligence: mikelikesdesign/SwiftUI-experiments Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mikelikesdesign-swiftui-experiments-architecture-intelligence-mikelikesdesign-sw.md",
       "repository": "mikelikesdesign/SwiftUI-experiments",
-      "content_hash": "817264a523dc06cb0daa2de218527b7fd5857863e3362f112ecc83bb045ce3b9",
-      "created_at": "2026-12-08T22:55:10.502Z"
+      "content_hash": "2811bc8dae89e10ab797ec224b66a96688872c7c1f0fa604d5ca225819af3a42",
+      "created_at": "2026-12-15T20:51:43.171Z"
     },
     "domain_intelligence-architecture-intelligence-mikelikesdesign-swiftui-experiments-learnings-core-inv": {
       "record_id": "domain_intelligence-architecture-intelligence-mikelikesdesign-swiftui-experiments-learnings-core-inv",
@@ -50489,8 +50490,8 @@
       "title": "Architecture Intelligence: mikelikesdesign-swiftui-experiments-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mikelikesdesign-swiftui-experiments-learnings-architecture-intelligence-mikelike.md",
       "repository": "mikelikesdesign-swiftui-experiments-learnings",
-      "content_hash": "e05b22a413cd629aecb790327cc079e01729c0f99cbe8af19f403a23fd977d3a",
-      "created_at": "2026-12-08T22:55:15.798Z"
+      "content_hash": "dee5de30e65025a0d091d1a508ddda38b97fafad542ff914f50cc728821c5466",
+      "created_at": "2026-12-15T20:55:27.384Z"
     },
     "domain_intelligence-technical-construction-intelligence-devexpress-testcafe-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-devexpress-testcafe-core-invariants",
@@ -57424,8 +57425,8 @@
       "title": "Quality & Verification Intelligence: alibaba/zvec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-alibaba-zvec-quality-verification-intelligence-alibaba-zvec-core-invariants.md",
       "repository": "alibaba/zvec",
-      "content_hash": "46df5878072b3c66801169b21b4f3136c0816b2813ff1834c50192c049313d8a",
-      "created_at": "2026-12-04T03:33:25.347Z"
+      "content_hash": "7a047a6dce3aae7afa465597e6a3f557bea192d0f9956db73ff01988402a3f2d",
+      "created_at": "2026-12-15T20:51:50.445Z"
     },
     "domain_intelligence-quality-verification-intelligence-alibaba-zvec-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-alibaba-zvec-learnings-core-invariants",
@@ -73707,6 +73708,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-15T19:55:43.708Z"
+    },
+    "DOM-D-081D6BB4": {
+      "record_id": "DOM-D-081D6BB4",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): mikelikesdesign/SwiftUI-experiments",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md`  \n> **Source**: github ([https://github.com/mikelikesdesign/SwiftUI-experiments](https://github.com/mikelikesdesign/SwiftUI-experiments))  \n> **Source Version**: `2e4daf05`  \n> **License**: MIT",
+      "content_hash": "97e828ae7a1806cb5eec790333bd3f742749e5cdad2df066ac1c5591c1d3e459",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md`  \n> **Source**: github ([https://g -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md`  \n> **Source**: github ([https://g",
+      "provenance": {
+        "source_uri": "project://mikelikesdesign-swiftui-experiments/mikelikesdesign-swiftui-experiments-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-15T20:54:48.628Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (mikelikesdesign-swiftui-experiments)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of mikelikesdesign-swiftui-experiments"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-15T20:55:26.494Z"
     }
   }
 }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T15:13:42.251Z",
+  "timestamp": "2026-12-15T20:54:47.353Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sveltejs-svelte-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sveltejs-svelte-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T15:13:42.251Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T20:54:47.353Z`  
 > **Learning ID**: `LEARN-EVO-sveltejs-svelte-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
 - **Confidence Rating**: 90%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sveltejs-svelte-learnings.md`  
 > **Source**: github ([https://github.com/sveltejs/svelte](https://github.com/sveltejs/svelte))  
-> **Source Version**: `09b3f114`  
+> **Source Version**: `a3e90573`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T15:12:23.729Z  
+> **Timestamp**: 2026-12-15T20:51:40.035Z  
 > **Learning ID**: `learn-github-sveltejs-svelte`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sveltejs-svelte-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sveltejs/svelte](https://github.com/sveltejs/svelte))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T15:12:23.724Z  
+> **Harvest Timestamp**: 2026-12-15T20:51:37.816Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: web development for the rest of us
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 90310 stars
+- **Stars / Engagement**: 90173 stars
 
 ---
 
@@ -915,24 +915,27 @@ export default function fragment(parser) {
 
 ### Core Architecture Module: `packages/svelte/src/compiler/phases/1-parse/state/tag.js`
 ```
-/** @import { ArrowFunctionExpression, Expression, Identifier, Pattern, VariableDeclaration } from 'estree' */
+/** @import { Expression, Identifier, Pattern, VariableDeclaration } from 'estree' */
 /** @import { AST } from '#compiler' */
 /** @import { Parser } from '../index.js' */
 import { walk } from 'zimmerframe';
 import * as e from '../../../errors.js';
 import { create_fragment, ExpressionMetadata } from '../../nodes.js';
-import { parse_expression_at, parse_statement_at } from '../acorn.js';
+import {
+	parse_each_expression_at,
+	parse_parameters_at,
+	parse_statement_at,
+	parse_type_parameters_at
+} from '../acorn.js';
 import read_pattern from '../read/context.js';
 import read_expression, { get_loose_identifier } from '../read/expression.js';
-import { find_matching_bracket, match_bracket } from '../utils/bracket.js';
+import { find_matching_bracket } from '../utils/bracket.js';
 
 const regex_whitespace_with_closing_curly_brace = /\s*}/y;
 const regex_supported_declaration = /(?:let|const)\b/y;
 const regex_unsupported_declaration = /(?:var|interface|enum)\b/y;
 // `type` is a contextual keyword; this is just a shape hint, confirmed by parsing.
 const regex_maybe_type_declaration = /type\b/y;
-
-const pointy_bois = { '<': '>' };
 
 /** @param {Parser} parser */
 export default function tag(parser) {
@@ -1002,12 +1005,10 @@ function read_declaration(parser) {
 		return null;
 	}
 
-	const initial_comment_count = parser.root.comments.length;
-
 	/** @type {import('estree').Statement | import('estree').VariableDeclaration} */
 	let declaration;
 	try {
-		declaration = parse_statement_at(parser, parser.template, start);
+		declaration = parse_statement_at(parser, start);
 	} catch (error) {
 		if (!parser.loose) throw error;
 
@@ -1041,7 +1042,7 @@ function read_declaration(parser) {
 
 	if (declaration.type !== 'VariableDeclaration') {
 		if (declaration.type === 'ExpressionStatement') {
-			parser.root.comments.length = initial_comment_count; // Else they show up duplicated
+			discard_comments(parser, start);
 			return null;
 		} else {
 			// This is a TSTypeAliasDeclaration
@@ -1062,6 +1063,15 @@ function read_declaration(parser) {
 	parser.eat('}', true);
 
 	return declaration;
+}
+
+/**
+ * Forgets the comments from `index` onwards, for when the parser goes back to read it again
+ * @param {Parser} parser
+ * @param {number} index
+ */
+function discard_comments({ root: { comments } }, index) {
+	while (comments.length > 0 && comments[comments.length - 1].start >= index) comments.pop();
 }
 
 /** @param {Parser} parser */
@@ -1098,43 +1108,7 @@ function open(parser) {
 	if (parser.eat('each')) {
 		parser.require_whitespace();
 
-		const template = parser.template;
-		let end = parser.template.length;
-
-		/** @type {Expression | undefined} */
-		let expression;
-
-		// we have to do this loop because `{#each x as { y = z }}` fails to parse —
-		// the `as { y = z }` is treated as an Expression but it's actually a Pattern.
-		// the 'fix' is to backtrack and hide everything from the `as` onwards, until
-		// we get a valid expression
-		while (!expression) {
-			try {
-				expression = read_expression(parser, undefined, true);
-			} catch (err) {
-				end = /** @type {any} */ (err).position[0] - 2;
-
-				while (end > start && parser.template.slice(end, end + 2) !== 'as') {
-					end -= 1;
-				}
-
-				if (end <= start) {
-					if (parser.loose) {
-						expression = get_loose_identifier(parser);
-						if (expression) {
-							break;
-						}
-					}
-					throw err;
-				}
-
-				// @ts-expect-error parser.template is meant to be readonly, this is a special case
-				parser.template = template.slice(0, end);
-			}
-		}
-
-		// @ts-expect-error
-		parser.template = template;
+		let expression = read_expression(parser, undefined, parse_each_expression_at);
 
 		parser.allow_whitespace();
 
@@ -1171,6 +1145,7 @@ function open(parser) {
 				while (parser.template.slice(end, end + 2) !== 'as') end -= 1;
 
 				parser.index = end;
+				discard_comments(parser, end);
 			}
 		}
 
@@ -1304,7 +1279,39 @@ function open(parser) {
 			if (parser.template.slice(parser.index - 6, parser.index) === ' then ') {
 				const prev_index = parser.index;
 				block.value = read_pattern(parser);
-				parser.e
+				parser.eat('}', true);
+				block.expression = {
+					type: 'Identifier',
+					name: '',
+					start: expression.start,
+					end: prev_index - 6
+				};
+				block.then = block.pending;
+				block.pending = null;
+			} else if (parser.template.slice(parser.index - 7, parser.index) === ' catch ') {
+				const prev_index = parser.index;
+				block.error = read_pattern(parser);
+				parser.eat('}', true);
+				block.expression = {
+					type: 'Identifier',
+					name: '',
+					start: expression.start,
+					end: prev_index - 7
+				};
+				block.catch = block.pending;
+				block.pending = null;
+			} else {
+				parser.eat('}', true); // rerun to produce the parser error
+			}
+		}
+
+		parser.stack.push(block);
+
+		return;
+	}
+
+	if (parser.eat('key')) {
+		parser.require_whitespace()
 ```
 
 ### Core Architecture Module: `packages/svelte/src/compiler/phases/1-parse/state/text.js`
@@ -1337,9 +1344,6 @@ export default function text(parser) {
 
 ### Core Architecture Module: `packages/svelte/src/compiler/phases/1-parse/utils/bracket.js`
 ```
-/** @import { Parser } from '../index.js' */
-import * as e from '../../../errors.js';
-
 /**
  * @param {number} num
  * @returns {number} Infinity if {@link num} is negative, else {@link num}.
@@ -1490,85 +1494,6 @@ const default_brackets = {
 	'(': ')',
 	'[': ']'
 };
-
-const default_close = new Set(Object.values(default_brackets));
-
-/**
- * @param {Parser} parser
- * @param {number} start
- * @param {Record<string, string>} brackets
- */
-export function match_bracket(parser, start, brackets = default_brackets) {
-	const close = brackets === default_brackets ? default_close : new Set(Object.values(brackets));
-	const bracket_stack = [];
-
-	let i = start;
-
-	while (i < parser.template.length) {
-		let char = parser.template[i++];
-
-		if (char === "'" || char === '"' || char === '`') {
-			i = match_quote(parser, i, char);
-			continue;
-		}
-
-		// the `>` in an arrow function type (e.g. `T extends () => void`) doesn't close
-		// the type parameter list
-		if (char === '>' && close.has('>') && parser.template[i - 2] === '=') {
-			continue;
-		}
-
-		if (char in brackets) {
-			bracket_stack.push(char);
-		} else if (close.has(char)) {
-			const popped = /** @type {string} */ (bracket_stack.pop());
-			const expected = /** @type {string} */ (brackets[popped]);
-
-			if (char !== expected) {
-				e.expected_token(i - 1, expected);
-			}
-
-			if (bracket_stack.length === 0) {
-				return i;
-			}
-		}
-	}
-
-	e.unexpected_eof(parser.template.length);
-}
-
-/**
- * @param {Parser} parser
- * @param {number} start
- * @param {string} quote
- */
-function match_quote(parser, start, quote) {
-	let is_escaped = false;
-	let i = start;
-
-	while (i < parser.template.length) {
-		const char = parser.template[i++];
-
-		if (is_escaped) {
-			is_escaped = false;
-			continue;
-		}
-
-		if (char === quote) {
-			return i;
-		}
-
-		if (char === '\\') {
-			is_escaped = true;
-		}
-
-		if (quote === '`' && char === '$' && parser.template[i] === '{') {
-			i = match_bracket(parser, i);
-		}
-	}
-
-	e.unterminated_string_constant(start);
-}
 
 ```
 
@@ -1979,534 +1904,520 @@ export default {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9aac3110` (2026-12-03)
-**Commit Message**: fix: release pending async initialization on branch teardown (#19353)
+### Incident Patch 1: `75b480ae` (2026-12-15)
+**Commit Message**: fix: discard deferred commits in deselected branch managers (#19588)
 
-Fixes https://github.com/sveltejs/svelte/issues/19352
+Fixes https://github.com/sveltejs/svelte/issues/19587
 
-Removing an `{#if}` branch while an awaited `{@const}` is initializing
-leaves `$effect.pending()` at 2, even after the user promise settles.
-Teardown rejects the expression's individual runs as obsolete, but the
-initialization promise remains unresolved. Its script runner and
-dependent template blocker therefore never release their pending work.
+An effect can eagerly rerun a nested block and queue its commit, then a
+later effect in the same flush can deselect its enclosing branch. If
+that ancestor has an outro, the nested branch remains onscreen but
+inert. Its deferred commit can then resume it—or append its speculative
+replacement—despite the ancestor's removal. Replaying an intro in this
+state can read props through a parent getter whose guarded value is now
+null.
 
-[The batch-view refactor](https://github.com/sveltejs/svelte/pull/19030)
-separated async expressions from their initialization promises and
-introduced result buffering so scripts consume their first values in the
-correct batch view. Ignoring obsolete individual runs remains necessary:
-a live expression can still receive a replacement result. However,
-permanent destruction must terminate initialization, consistent with
-[the distinction between stale and obsolete
-work](https://github.com/sveltejs/svelte/pull/18180).
+[#19030](https://github.com/sveltejs/svelte/pull/19030) intentionally
+defers eager block commits in normal mode as well as async mode,
+preserving teardown views and batch isolation. Resuming retained
+offscreen branches also remains necessary for the behavior fixed by
+[#18291](https://github.com/sveltejs/svelte/pull/18291). Removing either
+mechanism would address the symptom by breaking valid behavior.
 
-Teardown now rejects the outstanding initialization callback and drains
-already-settled buffered results, which cannot be released by rejecting
-their promises. Draining happens outside teardown's batch vi
+Capture the controlling effect when BranchManager selects a branch, and
+check the committing batch's ancestor-aware selection before
+reconciliation. A deselected manager discards that batch's selection
+using the existing cleanup, retaining
 
-**File**: `.changeset/async-initialization-teardown.md` (added, +5/-0)
+**File**: `.changeset/calm-branches-rest.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +'svelte': patch
 +---
 +
-+fix: release pending async initialization when its branch is destroyed
++fix: prevent deferred block updates from replaying intros or replacing content during a parent outro
 ```
 
-**File**: `packages/svelte/src/internal/client/reactivity/deriveds.js` (modified, +11/-2)
+**File**: `packages/svelte/src/internal/client/dom/blocks/branches.js` (modified, +20/-5)
 ```diff
-@@ -113,7 +113,7 @@ export const OBSOLETE = Symbol('obsolete');
-  * @param {() => V | Promise<V>} fn
-  * @param {string} [label]
-  * @param {string} [location] If provided, print a warning if the value is not read immediately after update
-- * @param {(error: unknown) => void} [onready] Called when the first result is captured; receives its error, if any
-+ * @param {(error: unknown) => void} [onready] Called when the first result is captured or the expression is destroyed; receives its error, if any
-  * @returns {Source<V>}
-  */
- /*#__NO_SIDE_EFFECTS__*/
-@@ -147,7 +147,8 @@ export function async_expression(fn, label, location, onready) {
- 	 * @param {boolean} [continued]
+@@ -1,6 +1,7 @@
+ /** @import { Effect, TemplateNode } from '#client' */
+ /** @import { Renderer } from '../../custom-renderer/types.js' */
+ /** @import { Batch } from '../../reactivity/batch.js' */
++import { active_effect } from '../../runtime.js';
+ import { current_batch } from '../../reactivity/batch.js';
+ import {
+ 	branch,
+@@ -10,7 +11,8 @@ import {
+ 	resume_effect
+ } from '../../reactivity/effects.js';
+ import { HMR_ANCHOR } from '../../constants.js';
+-import { EFFECT_OFFSCREEN } from '#client/constants';
++import { DIRTY, EFFECT_OFFSCREEN } from '#client/constants';
++import { set_signal_status } from '../../reactivity/status.js';
+ import { hydrate_node, hydrating } from '../hydration.js';
+ import {
+ 	create_anchor,
+@@ -82,6 +84,9 @@ export class BranchManager {
  	 */
- 	function flush_waiting(continued = false) {
--		var fns = /** @type {Array<() => void>} */ (waiting);
-+		var fns = waiting;
-+		if (fns === null) return;
- 		waiting = continued ? null : [];
- 		if (continued) resolver = null;
- 		for (const fn of fns) fn();
-@@ -306,9 +307,17 @@ export function async_expression(fn, label, location, onready) {
- 	});
+ 	#renderer = null;
  
- 	teardown(() => {
-+		// Unlike a superseded run, a destroyed expression cannot supply a first value.
-+		onready?.(OBSOLETE);
-+		onready = undefined;
++	/** @type {((batch: Batch) => void) | null} */
++	#oncommit = null;
 +
- 		for (const d of deferreds) {
- 			d.reject(OBSOLETE);
+ 	/**
+ 	 * @param {TemplateNode} anchor
+ 	 * @param {boolean} transition
+@@ -93,12 +98,21 @@ export class BranchManager {
+ 	}
+ 
+ 	/**
++	 * @param {Effect | null} block The controlling block for deferred commits
+ 	 * @param {Batch} batch
+ 	 */
+-	#commit = (batch) => {
++	#commit(block, batch) {
+ 		// if this batch was made obsolete, bail
+ 		if (!this.#batches.has(batch)) return;
+ 
++		// A later eager block run may have deselected an ancestor before we commit.
++		if (block && batch.is_skipped(block)) {
++			// If the outro reverses, rerun the block even if its inputs haven't changed.
++			set_signal_status(block, DIRTY);
++			this.#discard(batch);
++			return;
++		}
++
+ 		var previous_renderer = custom_renderers_flag ? push_renderer(this.#renderer) : null;
+ 
+ 		try {
+@@ -175,7 +189,7 @@ export class BranchManager {
+ 		} finally {
+ 			if (custom_renderers_flag) pop_renderer(previous_renderer);
  		}
-+
-+		// Settled results may still be waiting for the initialization script to continue.
-+		// Release them outside the teardown's batch view, like the rejected runs above.
-+		if (waiting !== null) queueMicrotask(() => flush_waiting(true));
- 	});
+-	};
++	}
  
- 	return signal;
+ 	/**
+ 	 * @param {Batch} batch
+@@ -252,10 +266,11 @@ export class BranchManager {
+ 				}
+ 			}
+ 
+-			batch.oncommit(this.#commit);
++			this.#oncommit ??= this.#commit.bind(this, active_effect);
++			batch.oncommit(this.#oncommit);
+ 			batch.ondiscard(this.#discard);
+ 		} else {
+-			this.#commit(batch);
++			this.#commit(null, batch);
+ 
+ 			// Sync mode only (remove once non-async mode is removed): an earlier eager block run
+ 			// during `flush_queued_effects` ran with `defer = true` and may have skipped this branch
 ```
 
-**File**: `packages/svelte/tests/runtime-runes/samples/async-const-pending-teardown-buffered/_config.js` (added, +35/-0)
-```diff
-@@ -0,0 +1,35 @@
-+import { tick } from 'svelte';
-+import { test } from '../../test';
-+
-+export default test({
-+	mode: ['client', 'hydrate'],
-+	async test({ assert, target }) {
-+		await tick();
-+		const [show, update, hide, first, second] = target.querySelectorAll('button');
-+		const [output] = target.querySelectorAll('output');
-+		assert.htmlEqual(output.innerHTML, 'pending: 0');
-+
-+		show.click();
-+		await tick();
-+		update.click();
-+		await tick();
-+
-+		// The later batch's result must wait for the initialization script's first value.
-+		second.click();
-+		await tick();
-+		assert.notEqual(output.textContent, 'pending: 0');
-+
-+		hide.click();
-+		await tick();
-+		await tick();
-+		assert.htmlEqual(output.innerHTML, 'pending: 0');
-+		assert.equal(target.querySelector('p'), null);
-+
-+		// Teardown must release pending work even while the first promise is unresolved.
-+		// Its eventual settlement must not decrement again or resurrect the branch.
-+		first.click();
-+		await tick();
-+		assert.htmlEqual(output.innerHTML, 'pending: 0');
-+		assert.equal(target.querySelector('p'), null);
-+	}
-+});
-```
-
-**File**: `packages/svelte/tests/runtime-runes/samples/async-const-pending-teardown-buffered/main.svelte` (added, +25/-0)
-```diff
-@@ -0,0 +1,25 @@
-+<script lang="ts">
-+	let a = $state(false);
-+	let b = $state(false);
-+	let version = $state(0);
-+	const deferreds: Array<PromiseWithResolvers<number>> = [];
-+
-+	function push(value: number) {
-+		const d = Promise.withResolvers<number>();
-+		deferreds[value] = d;
-+		return d.promise;
-+	}
-+</script>
-+
-+<button onclick={() => (a = true)}>show</button>
-+<button onclick={() => { b = true; version++; }}>update</button>
-+<button onclick={() => { a = b = false; }}>hide</button>
-+<button onclick={() => deferreds[0].resolve(0)}>resolve first</button>
-+<button onclick={() => deferreds[1].resolve(1)}>resolve second</button>
-+
-+<output>pending: {$effect.pending()}</output>
-+
-+{#if b || a}
-+	{@const value = await push(version)}
-+	<p>{value}</p>
-+{/if}
-```
-
-**File**: `packages/svelte/tests/runtime-runes/samples/async-const-pending-teardown/_config.js` (added, +21/-0)
+**File**: `packages/svelte/tests/runtime-runes/samples/key-deferred-commit-outro/_config.js` (added, +21/-0)
 ```diff
 @@ -0,0 +1,21 @@
-+import { tick } from 'svelte';
++import { flushSync } from 'svelte';
 +import { test } from '../../test';
 +
 +export default test({
-+	mode: ['client'],
-+	compileOptions: { dev: false },
-+	async test({ assert, target }) {
-+		await tick();
-+		const [run] = target.querySelectorAll('button');
++	test({ assert, target, raf }) {
++		const [hide, show] = target.querySelectorAll('button');
 +		const [output] = target.querySelectorAll('output');
-+		assert.htmlEqual(output.innerHTML, 'pending: 0');
++		const [p] = output.querySelectorAll('p');
++		raf.tick(100);
 +
-+		run.click();
-+		await tick();
-+		await tick();
-+		await tick();
++		// Don't replay the intro (item is null) or insert the new branch during the outro.
++		flushSync(() => hide.click());
++		assert.equal(output.textContent, 'old');
 +
-+		assert.htmlEqual(output.innerHTML, 'pending: 0');
-+		assert.equal(target.querySelector('p'), null);
++		// Reversing the outro must apply the change without another write to `changed`.
++		flushSync(() => show.click());
++		raf.tick(500);
++		assert.equal(output.querySelector('p'), p);
++		assert.equal(output.textContent, 'new');
 +	}
 +});
 ```
 
-**File**: `packages/svelte/tests/runtime-runes/samples/async-const-pending-teardown/main.svelte` (added, +22/-0)
+**File**: `packages/svelte/tests/runtime-runes/samples/key-deferred-commit-outro/main.svelte` (added, +32/-0)
 ```diff
-@@ -0,0 +1,22 @@
+@@ -0,0 +1,32 @@
 +<script lang="ts">
-+	import { tick } from 'svelte';
++	import { fade } from 'svelte/transition';
 +
-+	let show = $state(false);
-+	const deferred = Promise.withResolvers<number>();
++	let item = $state<{ duration: number } | null>({ duration: 100 });
++	let hide = $state(false);
++	let changed = $state(false);
 +
-+	async function run() {
-+		show = true;
-+		await tick();
-+		show = false;
-+		await tick();
-+		deferred.resolve(1);
-+	}
++	// Queue both nested blocks, then start their parent's outro in the same flush.
++	$effect(() => {
++		if (hide) {
++			item = { duration: 100 };
++			changed = true;
++		}
++	});
++
++	$effect(() => {
++		if (hide) item = null;
++	});
 +</script>
 +
-+<button onclick={run}>Run</button>
-+<output>pending: {$effect.pending()}</output>
++<button onclick={() => (hide = true)}>hide</button>
++<button onclick={() => (item = { duration: 100 })}>show</button>
 +
-+{#if show}
-+	{@const value = await deferred.promise}
-+	<p>{value}</p>
-+{/if}
-```
-
----
-
-### Incident Patch 2: `ba40277f` (2026-12-03)
-**Commit Message**: fix: preserve await block context for synchronous thenables (#19556)
-
-Fixes https://github.com/sveltejs/svelte/issues/19555
-
-A synchronously settling thenable invokes the `{#await}` settlement
-handler while its parent branch is still being created. That handler
-assumes an asynchronous continuation: it replaces the current batch,
-clears the rendering context, and internally calls `flushSync()`. A
-following sibling async expression consequently starts without a batch
-and crashes in `merge_target`.
-
-Independent await-state batching from
-[#18243](https://github.com/sveltejs/svelte/pull/18243) still serves
-deferred settlement, and the fork-owned values introduced by
-[#19030](https://github.com/sveltejs/svelte/pull/19030) must remain
-isolated. Rather than changing those contracts, synchronous settlement
-now writes and selects its branch directly in the running effect's
-context, using the owning batch's capture path where applicable.
-Deferred settlement retains its existing batching, flushing, stale-run
-guards, and error routing from
-[#19028](https://github.com/sveltejs/svelte/pull/19028).
-
-Initial hydration needs one exception: synchronous settlement waits a
-native microtask so that the 
-
-**File**: `.changeset/quiet-thenables-render.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'svelte': patch
-+---
-+
-+fix: preserve rendering context when await blocks receive synchronous thenables
-```
-
-**File**: `packages/svelte/src/internal/client/dom/blocks/await.js` (modified, +25/-0)
-```diff
-@@ -145,17 +145,40 @@ export function await_block(node, get_input, pending_fn, then_fn, catch_fn) {
- 		if (is_promise(input)) {
- 			var restore = capture();
- 			var resolved = false;
-+			var sync = true;
- 
- 			/**
- 			 * @param {(set: (source: Source, value: any) => void) => void} fn
- 			 */
- 			const resolve = (fn) => {
- 				if ((effect.f & DESTROYED) !== 0 || !is_latest(run, batch)) return;
- 
-+				if (sync && hydrating) {
-+					// Wait until hydration is complete before switching from the server's pending branch.
-+					queueMicrotask(() => resolve(fn));
-+					return;
-+				}
-+
- 				resolved = true;
- 
- 				var target = owner(batch);
- 
-+				// A synchronous thenable settles inside the running block, not in a continuation.
-+				// Keep its context and batch intact for the rest of the branch being created.
-+				if (sync) {
-+					try {
-+						fn(
-+							target === null
-+								? internal_set
-+								: (source, v) => /** @type {Batch} */ (target).capture(source, v, source.equals(v))
-+						);
-+					} catch (error) {
-+						invoke_error_boundary(error, effect);
-+					}
-+
-+					return;
-+				}
-+
- 				if (target !== null) {
- 					var previous = current_batch;
- 					restore(target);
-@@ -220,6 +243,8 @@ export function await_block(node, get_input, pending_fn, then_fn, catch_fn) {
- 				}
- 			);
- 
-+			sync = false;
-+
- 			if (hydrating) {
- 				branches.ensure(PENDING, pending_fn);
- 			} else {
-```
-
-**File**: `packages/svelte/tests/runtime-runes/samples/async-await-sync-thenable/_config.js` (added, +36/-0)
-```diff
-@@ -0,0 +1,36 @@
-+import { tick } from 'svelte';
-+import { test } from '../../test';
-+
-+export default test({
-+	async test({ assert, target }) {
-+		await tick();
-+		const [open, reject, close] = target.querySelectorAll('button');
-+		const [div] = target.querySelectorAll('div');
-+
-+		assert.htmlEqual(div.innerHTML, '<p>cached</p><output>child</output>');
-+		close.click();
-+		await tick();
-+		assert.htmlEqual(div.innerHTML, '');
-+
-+		for (const button of [open, reject]) {
-+			button.click();
-+			await tick();
-+			assert.htmlEqual(
-+				div.innerHTML,
-+				`<p>${button === open ? 'cached' : 'rejected'}</p><output>child</output>`
-+			);
-+
-+			// Rerunning the block must preserve the caller's context too.
-+			(button === open ? reject : open).click();
-+			await tick();
-+			assert.htmlEqual(
-+				div.innerHTML,
-+				`<p>${button === open ? 'rejected' : 'cached'}</p><output>child</output>`
-+			);
-+
-+			close.click();
-+			await tick();
-+			assert.htmlEqual(div.innerHTML, '');
-+		}
-+	}
-+});
-```
-
-**File**: `packages/svelte/tests/runtime-runes/samples/async-await-sync-thenable/main.svelte` (added, +25/-0)
-```diff
-@@ -0,0 +1,25 @@
-+<script lang="ts">
-+	let open = $state(true);
-+	let fail = $state(false);
-+	const cached = {
-+		then(resolve: ((value: string) => void) | null, reject: (error: string) => void) {
-+			if (fail) reject('rejected');
-+			else resolve?.('cached');
-+		}
-+	};
-+</script>
-+
-+<button onclick={() => { fail = false; open = true; }}>Open</button>
-+<button onclick={() => { fail = true; open = true; }}>Reject</button>
-+<button onclick={() => (open = false)}>Close</button>
-+
-+<div>
-+	{#if open}
-+		{#await cached then value}
-+			<p>{value}</p>
-+		{:catch error}
-+			<p>{error}</p>
-+		{/await}
-+		<output>{await Promise.resolve('child')}</output>
++<output>
++	{#if item}
++		<div out:fade>
++			{#key item.duration}
++				<p in:fade={{ duration: item.duration }}>{#if changed}new{:else}old{/if}</p>
++			{/key}
++		</div>
 +	{/if}
-+</div>
++</output>
 ```
 
 ---
 
-### Incident Patch 3: `fde8db74` (2026-12-04)
-**Commit Message**: fix: prevent reentrant effect teardown during updates (#19577)
+### Incident Patch 2: `828711dd` (2026-12-14)
+**Commit Message**: fix: preserve dependency tracking across untracked nested reads (#19507)
 
-When an effect's cleanup calls its own `$effect.root` disposer during an
-update, Svelte can invoke the same cleanup twice even though the effect
-body ran only once. After the cleanup returns, the update also tries to
-call the destroyed effect's reaction function, which has already been
-cleared.
+Fixes https://github.com/sveltejs/svelte/issues/19506
 
-The same re-entry can prevent a `<svelte:boundary>` fallback from
-rendering. If a cleanup throws during an update, the boundary destroys
-the failing branch. That destruction invokes the same cleanup again, and
-the second exception can escape before the boundary reports the original
-error or renders its fallback.
+A keyed each block can permanently unsubscribe from its collection when
+removing an item runs a teardown that reads a derived. The teardown
+temporarily clears `active_reaction`, but evaluating the derived
+advances the read-version counter. When the suspended block resumes and
+rereads its collection, it records the same dependency twice. A
+subsequent run removes the duplicate and inadvertently removes its only
+subscription, leaving the list stale while other expressions continue
+updating.
 
-This change clears the stored teardown before invoking it and stops the
-update if cleanup destroyed the effect. Unhandled cleanup errors still
-propagate. If the effect survives and is scheduled again, the previous
-cleanup is no longer retried.
+The version-based deduplication introduced by
+[#17503](https://github.com/sveltejs/svelte/pull/17503) refreshes the
+outer reaction’s read stamps after nested evaluations, avoiding per-read
+array/Set deduplication. It used the tracking context to identify that
+outer reaction, overlooking evaluations inside temporarily untracked
+contexts. The teardown-derived evaluations introduced by
+[#19030](https://github.com/sveltejs/svelte/pull/19030) expose this
+distinction during normal-mode each commits.
 
-### Regression coverage
+Track the executing reaction independently of the tracking context, and
+refre
 
-- **Root disposal:** A state update triggers a cleanup that destroys its
-own root. On the baseline, one effect run produces two cleanup calls.
-With the fix, the cleanup runs once and a second update produces no
-further output.
-- **Error boundary:** A cle
-
-**File**: `.changeset/effect-root-teardown.md` (added, +5/-0)
+**File**: `.changeset/tidy-reactions-return.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +'svelte': patch
 +---
 +
-+fix: prevent an effect teardown from running twice when it destroys its own root
++fix: preserve reaction dependencies across untracked nested reads
 ```
 
-**File**: `packages/svelte/src/internal/client/reactivity/effects.js` (modified, +3/-0)
+**File**: `packages/svelte/src/internal/client/runtime.js` (modified, +34/-27)
 ```diff
-@@ -459,6 +459,9 @@ export function branch(fn) {
- export function execute_effect_teardown(effect) {
- 	var teardown = effect.teardown;
- 	if (teardown !== null) {
-+		// Destroying the effect from its own teardown must not call it again.
-+		effect.teardown = null;
+@@ -95,6 +95,13 @@ let teardown_run = { v: undefined, wv: 0, e: false, assigned: false };
+ /** @type {null | Reaction} */
+ export let active_reaction = null;
+ 
++/**
++ * The reaction whose dependencies are being collected. Unlike `active_reaction`, this
++ * stays set when tracking is temporarily disabled (for example, during a teardown).
++ * @type {null | Reaction}
++ */
++let updating_reaction = null;
 +
- 		const previously_destroying_effect = is_destroying_effect;
- 		const previous_teardown_version = teardown_version;
- 		const previous_teardown_context = teardown_context;
-```
-
-**File**: `packages/svelte/src/internal/client/runtime.js` (modified, +4/-0)
-```diff
-@@ -1341,6 +1341,10 @@ export function update_effect(effect) {
+ export let untracking = false;
+ 
+ /** @param {null | Reaction} reaction */
+@@ -651,6 +658,7 @@ export function update_reaction(reaction) {
+ 	var previous_view_read_versions = view_read_versions;
+ 	var previous_untracked_writes = untracked_writes;
+ 	var previous_reaction = active_reaction;
++	var previous_updating_reaction = updating_reaction;
+ 	var previous_sources = current_sources;
+ 	var previous_component_context = component_context;
+ 	var previous_untracking = untracking;
+@@ -665,6 +673,7 @@ export function update_reaction(reaction) {
+ 	active_reaction = (flags & (BRANCH_EFFECT | ROOT_EFFECT)) === 0 ? reaction : null;
+ 
+ 	current_sources = null;
++	updating_reaction = reaction;
+ 	set_component_context(reaction.ctx);
+ 	untracking = false;
+ 	update_version = ++read_version;
+@@ -702,33 +711,11 @@ export function update_reaction(reaction) {
+ 			}
  		}
  
- 		execute_effect_teardown(effect);
-+
-+		// A teardown may have destroyed this effect or one of its ancestors.
-+		if ((effect.f & DESTROYED) !== 0) return;
-+
- 		var teardown = update_reaction(effect);
- 		effect.teardown = typeof teardown === 'function' ? teardown : null;
+-		// If we are returning to an previous reaction then
+-		// we need to increment the read version to ensure that
+-		// any dependencies in this reaction aren't marked with
+-		// the same version
+-		if (previous_reaction !== null && previous_reaction !== reaction) {
+-			read_version++;
+-
+-			// update the `rv` of the previous reaction's deps — both existing and new —
+-			// so that they are not added again
+-			if (previous_reaction.deps !== null) {
+-				for (let i = 0; i < previous_skipped_deps; i += 1) {
+-					previous_reaction.deps[i].rv = read_version;
+-				}
+-			}
+-
+-			if (previous_deps !== null) {
+-				for (const dep of previous_deps) {
+-					dep.rv = read_version;
+-				}
+-			}
+-
+-			if (untracked_writes !== null) {
+-				if (previous_untracked_writes === null) {
+-					previous_untracked_writes = untracked_writes;
+-				} else {
+-					previous_untracked_writes.push(.../** @type {Source[]} */ (untracked_writes));
+-				}
++		if (previous_reaction !== null && previous_reaction !== reaction && untracked_writes !== null) {
++			if (previous_untracked_writes === null) {
++				previous_untracked_writes = untracked_writes;
++			} else {
++				previous_untracked_writes.push(.../** @type {Source[]} */ (untracked_writes));
+ 			}
+ 		}
  
+@@ -763,12 +750,32 @@ export function update_reaction(reaction) {
+ 			});
+ 		}
+ 
++		// A nested run advances the read version even if tracking was temporarily
++		// disabled. Refresh the suspended run's reads so that they aren't added again,
++		// and so that values read only by the nested run can still become dependencies.
++		if (previous_updating_reaction !== null && previous_updating_reaction !== reaction) {
++			read_version++;
++
++			if (previous_updating_reaction.deps !== null) {
++				for (let i = 0; i < previous_skipped_deps; i += 1) {
++					previous_updating_reaction.deps[i].rv = read_version;
++				}
++			}
++
++			if (previous_deps !== null) {
++				for (const dep of previous_deps) {
++					dep.rv = read_version;
++				}
++			}
++		}
++
+ 		reaction.f ^= REACTION_IS_UPDATING;
+ 		new_deps = previous_deps;
+ 		skipped_deps = previous_skipped_deps;
+ 		view_read_versions = previous_view_read_versions;
+ 		untracked_writes = previous_untracked_writes;
+ 		active_reaction = previous_reaction;
++		updating_reaction = previous_updating_reaction;
+ 		current_sources = previous_sources;
+ 		set_component_context(previous_component_context);
+ 		untracking = previous_untracking;
 ```
 
-**File**: `packages/svelte/tests/runtime-runes/samples/effect-root-teardown-destroys-root/_config.js` (added, +13/-0)
+**File**: `packages/svelte/tests/runtime-runes/samples/derived-throw-untrack/_config.js` (added, +13/-0)
 ```diff
 @@ -0,0 +1,13 @@
 +import { flushSync } from 'svelte';
 +import { test } from '../../test';
 +
 +export default test({
-+	test({ assert, target, logs }) {
++	test({ assert, target }) {
 +		const [button] = target.querySelectorAll('button');
++		const [output] = target.querySelectorAll('output');
 +
++		assert.htmlEqual(output.innerHTML, '0');
 +		flushSync(() => button.click());
-+		flushSync(() => button.click());
-+
-+		assert.deepEqual(logs, ['run', 0, 'cleanup']);
++		assert.htmlEqual(output.innerHTML, '1');
 +	}
 +});
 ```
 
-**File**: `packages/svelte/tests/runtime-runes/samples/effect-root-teardown-destroys-root/main.svelte` (added, +16/-0)
+**File**: `packages/svelte/tests/runtime-runes/samples/derived-throw-untrack/main.svelte` (added, +22/-0)
 ```diff
-@@ -0,0 +1,16 @@
+@@ -0,0 +1,22 @@
 +<script lang="ts">
++	import { untrack } from 'svelte';
++
 +	let count = $state(0);
++	let value = $state(-1);
 +
-+	const destroy = $effect.root(() => {
-+		$effect(() => {
-+			console.log('run', count);
-+
-+			return () => {
-+				console.log('cleanup');
-+				destroy();
-+			};
-+		});
++	const throwing = $derived.by(() => {
++		throw new Error(String(count));
 +	});
-+</script>
-+
-+<button onclick={() => count++}>update</button>
-```
-
-**File**: `packages/svelte/tests/runtime-runes/samples/error-boundary-effect-teardown-update/Child.svelte` (added, +13/-0)
-```diff
-@@ -0,0 +1,13 @@
-+<script lang="ts">
-+	let count = $state(0);
 +
 +	$effect(() => {
-+		console.log(count);
-+		return () => {
-+			console.log('cleanup');
-+			throw new Error('boom');
-+		};
++		try {
++			untrack(() => throwing);
++		} catch {
++			// The derived already read count, but the effect must track it independently.
++			value = count;
++		}
 +	});
 +</script>
 +
-+<button onclick={() => count++}>update</button>
++<button onclick={() => count++}>increment</button>
++<output>{value}</output>
 ```
 
-**File**: `packages/svelte/tests/runtime-runes/samples/error-boundary-effect-teardown-update/_config.js` (added, +13/-0)
+**File**: `packages/svelte/tests/runtime-runes/samples/nested-untracked-derived-read/_config.js` (added, +25/-0)
 ```diff
-@@ -0,0 +1,13 @@
+@@ -0,0 +1,25 @@
++import { flushSync } from 'svelte';
++import { test } from '../../test';
++
++export default test({
++	test({ assert, target }) {
++		const [a, b, toggle] = target.querySelectorAll('button');
++		const [sum, list] = target.querySelectorAll('output');
++
++		// The effect must track b even though the teardown already read it.
++		assert.htmlEqual(sum.innerHTML, '0');
++		flushSync(() => b.click());
++		assert.htmlEqual(sum.innerHTML, '1');
++		flushSync(() => a.click());
++		assert.htmlEqual(sum.innerHTML, '3');
++		flushSync(() => b.click());
++		assert.htmlEqual(sum.innerHTML, '4');
++
++		// Removing an item must not unsubscribe the block from shown.
++		assert.equal(list.textContent, '123');
++		flushSync(() => toggle.click());
++		assert.equal(list.textContent, '23');
++		flushSync(() => toggle.click());
++		assert.equal(list.textContent, '123');
++	}
++});
+```
+
+**File**: `packages/svelte/tests/runtime-runes/samples/nested-untracked-derived-read/main.svelte` (added, +36/-0)
+```diff
+@@ -0,0 +1,36 @@
++<script lang="ts">
++	let a = $state(0);
++	let b = $state(0);
++	let sum = $state(0);
++	const inner = $derived(b * 2);
++
++	$effect(() => {
++		const first = a;
++		const cleanup = $effect.root(() => () => {
++			inner;
++		});
++		cleanup();
++
++		sum = first + a + b;
++	});
++
++	let hidden = $state(false);
++	let count = $state(3);
++	const list = $derived(hidden ? [2, 3] : [1, 2, 3]);
++	const shown = $derived(list.slice(-count));
++
++	$effect(() => {
++		count = list.length;
++	});
++</script>
++
++<button onclick={() => a++}>a</button>
++<button onclick={() => b++}>b</button>
++<button onclick={() => (hidden = !hidden)}>toggle</button>
++
++<output>{sum}</output>
++<output>
++	{#each shown as item (item)}
++		<span {@attach () => () => list}>{item}</span>
++	{/each}
++</output>
+```
+
+---
+
+### Incident Patch 3: `635d020b` (2026-12-15)
+**Commit Message**: fix: don't replay an effect that threw while async work is pending (#19259)
+
+When a block effect throws during traversal and the batch still has
+blocking async work, `#process` keeps the batch so it can commit once
+that work finishes (#18264). The effect that threw stayed in
+`#dirty_reactions`, so every later pass over the batch replayed it, and
+a deterministic error like a duplicate key threw again and got the batch
+discarded before the async result rendered. The fix removes the effect
+from `#dirty_reactions` when it throws.
+`async-each-key-duplicate-pending` fails on main, and the two
+`async-error-while-pending` samples pass on main to keep the #18264
+behavior covered.
+
+### Before submitting the PR, please make sure you do the following
+
+- [x] It's really useful if your PR references an issue where it is
+discussed ahead of time. In many cases, features are absent for a
+reason. For large changes, please create an RFC:
+https://github.com/sveltejs/rfcs
+- [x] Prefix your PR title with `feat:`, `fix:`, `chore:`, or `docs:`.
+- [x] This message body should clearly illustrate what problems it
+solves.
+- [x] Ideally, include a test that fails without this PR but passes with
+it.
+- [x] If th
+
+**File**: `packages/svelte/tests/runtime-runes/samples/async-each-key-duplicate-pending/_config.js` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
 +import { flushSync, tick } from 'svelte';
 +import { test } from '../../test';
 +
 +export default test({
-+	async test({ assert, target, logs }) {
-+		const [button] = target.querySelectorAll('button');
-+		flushSync(() => button.click());
-+		await tick();
++	mode: ['client'],
 +
-+		assert.deepEqual(logs, [0, 'cleanup', 'Error: boom']);
-+		assert.htmlEqual(target.innerHTML, '<p>caught</p>');
++	async test({ assert, target }) {
++		await tick();
++		const [add] = target.querySelectorAll('button');
++		assert.htmlEqual(target.innerHTML, '<button>add</button><p>1</p><span>1</span>');
++
++		assert.throws(() => flushSync(() => add.click()), /each_key_duplicate/);
++
++		// The pending length update should commit without retrying the failed each block.
++		await tick();
++		assert.htmlEqual(target.innerHTML, '<button>add</button><p>2</p><span>1</span>');
 +	}
 +});
 ```
 
-**File**: `packages/svelte/tests/runtime-runes/samples/error-boundary-effect-teardown-update/main.svelte` (added, +11/-0)
+**File**: `packages/svelte/tests/runtime-runes/samples/async-each-key-duplicate-pending/main.svelte` (added, +14/-0)
 ```diff
-@@ -0,0 +1,11 @@
-+<script lang="ts">
-+	import Child from './Child.svelte';
+@@ -0,0 +1,14 @@
++<script>
++	let items = $state([1]);
 +</script>
 +
-+<svelte:boundary onerror={(error) => console.log(String(error))}>
-+	<Child />
++<button onclick={() => items.push(1)}>add</button>
 +
-+	{#snippet failed()}
-+		<p>caught</p>
-+	{/snippet}
++<svelte:boundary>
++	<p>{await items.length}</p>
++	{#snippet pending()}{/snippet}
 +</svelte:boundary>
++
++{#each items as item (item)}
++	<span>{item}</span>
++{/each}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #19593** (closed): fix: allow `role="separator"` on `<button>` without a11y warning (@ghost)
-- **PR #19589** (2026-12-06): chore: fix typos in comments (@JayPokale)
-- **PR #19586** (2026-12-05): chore: resolve formatting errors in #19584 (@sveltebot-app[bot])
-- **PR #19582** (2026-12-07): fix: scope keyframe names followed by `!important` with no space (@YouKnowChatta)
-- **PR #19577** (2026-12-04): fix: prevent reentrant effect teardown during updates (@MonchiLin)
-- **PR #19575** (closed): fix: don't throw when `customElements` is not declared (@KubesDavid)
+- **PR #19724** (2026-12-15): fix: prevent DOM clobbering in FLIP ancestor traversal (@Rich-Harris)
+- **PR #19723** (2026-12-15): chore: remove unnecessary RENDER_EFFECT flag (@Rich-Harris)
+- **PR #19720** (2026-12-15): chore: fix bitmask collision (@Rich-Harris)
+- **PR #19715** (2026-12-15): fix: support `let:` directives on `<svelte:element>` (@wfatih)
+- **PR #19695** (2026-12-15): fix: defer `$state.eager` dirty checks until after pending updates (@Rich-Harris)
+- **PR #19686** (2026-12-14): fix: let acorn read patterns, types and snippet parameters from the template (@Nic-Polumeyv)
 
 ---
 
@@ -2526,16 +2437,16 @@ further output.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release pending async initialization on branch teardown
+## X. discard deferred commits in deselected branch managers
 
 **RULE**:
-When implementing operations in `.changeset/async-initialization-teardown.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sveltejs/svelte. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/calm-branches-rest.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sveltejs/svelte. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9aac3110`: release pending async initialization on branch teardown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `75b480ae`: discard deferred commits in deselected branch managers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/async-initialization-teardown.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/calm-branches-rest.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
@@ -2544,7 +2455,7 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 'svelte': patch
 ---
 
-fix: release pending async initialization when its branch is destroyed
+fix: prevent deferred block updates from replaying intros or replacing content during a parent outro
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2554,7 +2465,7 @@ fix: release pending async initialization when its branch is destroyed
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9aac3110` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `75b480ae` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

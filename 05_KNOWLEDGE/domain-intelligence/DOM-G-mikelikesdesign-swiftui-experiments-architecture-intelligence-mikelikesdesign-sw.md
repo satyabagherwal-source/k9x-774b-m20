@@ -4,24 +4,24 @@
 {
   "source_repository": "mikelikesdesign/SwiftUI-experiments",
   "source_url": "https://github.com/mikelikesdesign/SwiftUI-experiments",
-  "source_version": "1474851c",
+  "source_version": "2e4daf05",
   "license": "MIT",
-  "timestamp": "2026-12-08T22:55:10.234Z",
+  "timestamp": "2026-12-15T20:51:43.169Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mikelikesdesign-swiftui-experiments",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mikelikesdesign/SwiftUI-experiments](https://github.com/mikelikesdesign/SwiftUI-experiments) (Revision: `1474851c`).  
-> **License**: MIT | **Timestamp**: `2026-12-08T22:55:10.234Z`  
+> **Provenance**: Harvested from [mikelikesdesign/SwiftUI-experiments](https://github.com/mikelikesdesign/SwiftUI-experiments) (Revision: `2e4daf05`).  
+> **License**: MIT | **Timestamp**: `2026-12-15T20:51:43.169Z`  
 > **Learning ID**: `learn-github-mikelikesdesign-swiftui-experiments`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: F (Design Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mikelikesdesign/SwiftUI-experiments:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mikelikesdesign/SwiftUI-experiments](https://github.com/mikelikesdesign/SwiftUI-experiments))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T22:55:09.167Z  
+> **Harvest Timestamp**: 2026-12-15T20:51:39.259Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Examples with SwiftUI and other Apple frameworks that showcase various interactions, animations and more
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2086 stars
+- **Stars / Engagement**: 2090 stars
 
 ---
 
@@ -1320,512 +1320,222 @@ struct bouncy_gridApp: App {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1474851c` (2026-12-08)
-**Commit Message**: Add swipe rows experiment and demo
+### Incident Patch 1: `5ae03b9b` (2026-12-15)
+**Commit Message**: Fix walk charts bugs and simplify the pager
 
-**File**: `README.md` (modified, +7/-0)
+- Replace the UIKit page controller with SwiftUI paging, so pages are no
+  longer retained and charts don't flash when returning to a page
+- Keep charts readable in dark mode
+- Correct the goal day, axis labels and missing Jul 31 label
+- Share one page layout and animation across all five pages
+- Support larger text, Reduce Motion and landscape
+- Remove the unused SwiftUICharts package
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `walk charts/walk charts.xcodeproj/project.pbxproj` (modified, +0/-24)
 ```diff
-@@ -217,6 +217,13 @@ A 3D cube style swipe interaction inspired by Instagram's story feature
+@@ -11,7 +11,6 @@
+ 		9079BD4B2C513679001F1495 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9079BD4A2C513679001F1495 /* ContentView.swift */; };
+ 		9079BD4D2C513679001F1495 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9079BD4C2C513679001F1495 /* Assets.xcassets */; };
+ 		9079BD502C513679001F1495 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9079BD4F2C513679001F1495 /* Preview Assets.xcassets */; };
+-		90A50D822C83322D00CF37ED /* SwiftUICharts in Frameworks */ = {isa = PBXBuildFile; productRef = 90A50D812C83322D00CF37ED /* SwiftUICharts */; };
+ /* End PBXBuildFile section */
  
- [Code](https://github.com/mikelikesdesign/SwiftUI-experiments/tree/main/swipe%20interaction) | [Demo](https://x.com/mikelikesdesign/status/1998347143484989790?s=20)
+ /* Begin PBXFileReference section */
+@@ -27,7 +26,6 @@
+ 			isa = PBXFrameworksBuildPhase;
+ 			buildActionMask = 2147483647;
+ 			files = (
+-				90A50D822C83322D00CF37ED /* SwiftUICharts in Frameworks */,
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 		};
+@@ -86,7 +84,6 @@
+ 			);
+ 			name = "walk charts";
+ 			packageProductDependencies = (
+-				90A50D812C83322D00CF37ED /* SwiftUICharts */,
+ 			);
+ 			productName = "walk charts";
+ 			productReference = 9079BD452C513679001F1495 /* walk charts.app */;
+@@ -116,9 +113,6 @@
+ 				Base,
+ 			);
+ 			mainGroup = 9079BD3C2C513679001F1495;
+-			packageReferences = (
+-				90A50D802C83322D00CF37ED /* XCRemoteSwiftPackageReference "SwiftUICharts" */,
+-			);
+ 			productRefGroup = 9079BD462C513679001F1495 /* Products */;
+ 			projectDirPath = "";
+ 			projectRoot = "";
+@@ -353,24 +347,6 @@
+ 		};
+ /* End XCConfigurationList section */
  
-+## swipe rows
-+Swipe left on a task, drag up or down to select more rows, then lift to delete them together
-+
-+![Dragging across multiple task rows to delete them in one swipe](swipe-rows/swipe-rows.gif)
-+
-+[Code](swipe-rows/) | [Demo](https://x.com/mikelikesdesign/status/2128457146723664258)
-+
- ## text alignment
- Inspired by Instagram's text alignment feature
+-/* Begin XCRemoteSwiftPackageReference section */
+-		90A50D802C83322D00CF37ED /* XCRemoteSwiftPackageReference "SwiftUICharts" */ = {
+-			isa = XCRemoteSwiftPackageReference;
+-			repositoryURL = "https://github.com/willdale/SwiftUICharts.git";
+-			requirement = {
+-				kind = upToNextMajorVersion;
+-				minimumVersion = 2.10.2;
+-			};
+-		};
+-/* End XCRemoteSwiftPackageReference section */
+-
+-/* Begin XCSwiftPackageProductDependency section */
+-		90A50D812C83322D00CF37ED /* SwiftUICharts */ = {
+-			isa = XCSwiftPackageProductDependency;
+-			package = 90A50D802C83322D00CF37ED /* XCRemoteSwiftPackageReference "SwiftUICharts" */;
+-			productName = SwiftUICharts;
+-		};
+-/* End XCSwiftPackageProductDependency section */
+ 	};
+ 	rootObject = 9079BD3D2C513679001F1495 /* Project object */;
+ }
+```
+
+**File**: `walk charts/walk charts.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved` (removed, +0/-14)
+```diff
+@@ -1,14 +0,0 @@
+-{
+-  "pins" : [
+-    {
+-      "identity" : "swiftuicharts",
+-      "kind" : "remoteSourceControl",
+-      "location" : "https://github.com/willdale/SwiftUICharts.git",
+-      "state" : {
+-        "revision" : "53a3a2f16730af6709283f83a9dc75a3dde252ff",
+-        "version" : "2.10.2"
+-      }
+-    }
+-  ],
+-  "version" : 2
+-}
+```
+
+**File**: `walk charts/walk charts/ContentView.swift` (modified, +339/-589)
+```diff
+@@ -8,709 +8,459 @@
+ import SwiftUI
+ import Charts
  
-```
-
-**File**: `swipe-rows/swipe-rows.xcodeproj/project.pbxproj` (added, +275/-0)
-```diff
-@@ -0,0 +1,275 @@
-+// !$*UTF8*$!
-+{
-+	archiveVersion = 1;
-+	classes = {
-+	};
-+	objectVersion = 77;
-+	objects = {
+-class PageVisibilityManager: ObservableObject {
+-    @Published var visiblePageIndex: Int = 0
+-    @Published var animationTrigger: UUID = UUID()
+-    
+-    func pageBecameVisible(_ index: Int) {
+-        visiblePageIndex = index
+-        animationTrigger = UUID()
+-    }
+-}
+-
+ struct ContentView: View {
+-    @StateObject private var pageVisibilityManager = PageVisibilityManager()
+-    @State private var currentPage = 0
+-    
++    @State private var pager = PagerState(offset: 0, pageHeight: 0)
 +
-+/* Begin PBXFileReference section */
-+		B5D0000000000000000000A1 /* swipe-rows.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "swipe-rows.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-+/* End PBXFileReference section */
+     var body: some View {
+-        VerticalPageViewController(
+-            pages: [
+-                AnyView(FirstPage(pageIndex: 0, visibilityManager: pageVisibilityManager)),
+-                AnyView(AreaChartPage(pageIndex: 1, visibilityManager: pageVisibilityManager)),
+-                AnyView(SecondPage(pageIndex: 2, visibilityManager: pageVisibilityManager)),
+-                AnyView(DonutChartPage(pageIndex: 3, visibilityManager: pageVisibilityManager)),
+-                AnyView(ThirdPage(pageIndex: 4, visibilityManager: pageVisibilityManager))
+-            ],
+-            currentPage: $currentPage,
+-            pageChanged: { newPage in
+-                pageVisibilityManager.pageBecameVisible(newPage)
++        GeometryReader { geometry in
++            let insets = geometry.safeAreaInsets
++            let pageHeight = geometry.size.height + insets.top + insets.bottom
 +
-+/* Begin PBXFileSystemSynchronizedRootGroup section */
-+		B5D0000000000000000000B1 /* swipe-rows */ = {
-+			isa = PBXFileSystemSynchronizedRootGroup;
-+			path = "swipe-rows";
-+			sourceTree = "<group>";
-+		};
-+/* End PBXFileSystemSynchronizedRootGroup section */
-+
-+/* Begin PBXFrameworksBuildPhase section */
-+		B5D0000000000000000000C2 /* Frameworks */ = {
-+			isa = PBXFrameworksBuildPhase;
-+			buildActionMask = 2147483647;
-+			files = (
-+			);
-+			runOnlyForDeploymentPostprocessing = 0;
-+		};
-+/* End PBXFrameworksBuildPhase section */
-+
-+/* Begin PBXGroup section */
-+		B5D0000000000000000000D1 = {
-+			isa = PBXGroup;
-+			children = (
-+				B5D0000000000000000000B1 /* swipe-rows */,
-+				B5D0000000000000000000D2 /* Products */,
-+			);
-+			sourceTree = "<group>";
-+		};
-+		B5D0000000000000000000D2 /* Products */ = {
-+			isa = PBXGroup;
-+			children = (
-+				B5D0000000000000000000A1 /* swipe-rows.app */,
-+			);
-+			name = Products;
-+			sourceTree = "<group>";
-+		};
-+/* End PBXGroup section */
-+
-+/* Begin PBXNativeTarget section */
-+		B5D0000000000000000000E1 /* swipe-rows */ = {
-+			isa = PBXNativeTarget;
-+			buildConfigurationList = B5D0000000000000000000F4 /* Build configuration list for PBXNativeTarget "swipe-rows" */;
-+			buildPhases = (
-+				B5D0000000000000000000C1 /* Sources */,
-+				B5D0000000000000000000C2 /* Frameworks */,
-+				B5D0000000000000000000C3 /* Resources */,
-+			);
-+			buildRules = (
-+			);
-+			dependencies = (
-+			);
-+			fileSystemSynchronizedGroups = (
-+				B5D0000000000000000000B1 /* swipe-rows */,
-+			);
-+			name = "swipe-rows";
-+			packageProductDependencies = (
-+			);
-+			productName = "swipe-rows";
-+			productReference = B5D0000000000000000000A1 /* swipe-rows.app */;
-+			productType = "com.apple.product-type.application";
-+		};
-+/* End PBXNativeTarget section */
-+
-+/* Begin PBXProject section */
-+		B5D0000000000000000000E0 /* Project object */ = {
-+			isa = PBXProject;
-+			attributes = {
-+				BuildIndependentTargetsInParallel = 1;
-+				LastSwiftUpdateCheck = 2600;
-+				LastUpgradeCheck = 2600;
-+				TargetAttributes = {
-+					B5D0000000000000000000E1 = {
-+						CreatedOnToolsVersion = 26.0;
-+					};
-+				};
-+			};
-+			buildConfigurationList = B5D0000000000000000000F1 /* Build configuration list for PBXProject "swipe-rows" */;
-+			developmentRegion = en;
-+			hasScannedForEncodings = 0;
-+			knownRegions = (
-+				en,
-+				Base,
-+			);
-+			mainGroup = B5D0000000000000000000D1;
-+			minimizedProjectReferenceProxies = 1;
-+			preferredProjectObjectVersion = 77;
-+			productRefGroup = B5D0000000000000000000D2 /* Products */;
-+			projectDirPath = "";
-+			projectRoot = "";
-+			targets = (
-+				B5D0000000000000000000E1 /* swipe-rows */,
-+			);
-+		};
-+/* End PBXProject section */
-+
-+/* Begin PBXResourcesBuildPhase section */
-+		B5D0000000000000000000C3 /* Resources */ = {
-+			isa = PBXResourcesBuildPhase;
-+			buildActionMask = 2147483647;
-+			files = (
-+			);
-+			runOnlyForDeploymentPostprocessing = 0;
-+		};
-+/* End PBXResourcesBuildPhase section */
-+
-+/* Begin PBXSourcesBuildPhase section */
-+		B5D0000000000000000000C1 /* Sources */ = {
-+			isa = PBXSourcesBuildPhase;
-+			buildActionMask = 2147483647;
-+			files = (
-+			);
-+			runOnlyForDeploymentPostprocessing = 0;
-+		};
-+/* End PBXSourcesBuildPhase section */
-+
-+/* Begin XCBuildConfiguration section */
-+		B5D0000000000000000000F2 /* Debug */ = {
-+			isa = XCBuildConfiguration;
-+			buildSettings = {
-+				ALWAYS_SEARCH_USER_PATHS = NO;
-+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-+				CLANG_ANALYZER_NONNULL = YES;
-+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-+				CLANG_ENABLE_MODULES = YES;
-+				CLANG_ENABLE_OBJC_ARC = YES;
-+				CLANG_ENABLE_OBJC_WEAK = YES;
-+				COPY_PHASE_STRIP = NO;
-+				DEBUG_INFORMATION_FORMAT = dwarf;
-+				ENABLE_STRICT_OBJC_MSGSEND = YES;
-+				ENABLE_TESTABILITY = YES;
-+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-+				GCC_C_LANGUAGE_STANDARD = gnu17;
-+				GCC_DYNAMIC_NO_PIC = NO;
-+				GCC_NO_COMMON_BLOCKS = YES;
-+				GCC_OPTIMIZATION_LEVEL = 0;
-+				GCC_PREPROCESSOR_DEFINITIONS = (
-+					"DEBUG=1",
-+					"$(inherited)",
-+				);
-+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
-+				MTL_FAST_MATH = YES;
-+				ONLY_ACTIVE_ARCH = YES;
-+				SDKROOT = iphoneos;
-+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
-+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-+			};
-+			name = Debug;
-+		};
-+		B5D0000000000000000000F3 /* Release */ = {
-+			isa = XCBuildConfiguration;
-+			buildSettings = {
-+				ALWAYS_SEARCH_USER_PATHS = NO;
-+				ASSETC
-```
-
-**File**: `swipe-rows/swipe-rows/ActionBar.swift` (added, +54/-0)
-```diff
-@@ -0,0 +1,54 @@
-+//
-+//  ActionBar.swift
-+//  swipe rows
-+//
-+//  A bar of things to do, floating on glass over the foot of the list.
-+//  The buttons are there to be looked at: they press, and do nothing.
-+//
-+
-+import UIKit
-+
-+final class ActionBar: UIView {
-+    static let height: CGFloat = 58
-+    static let width: CGFloat = 236
-+
-+    private let glass: UIVisualEffectView
-+    private var buttons: [UIButton] = []
-+
-+    override init(frame: CGRect) {
-+        let effect = UIGlassEffect(style: .regular)
-+        effect.isInteractive = true
-+        glass = UIVisualEffectView(effect: effect)
-+        super.init(frame: frame)
-+
-+        glass.cornerConfiguration = .capsule()
-+        addSubview(glass)
-+
-+        for name in ["plus", "magnifyingglass", "person"] {
-+            var look = UIButton.Configuration.plain()
-+            look.image = UIImage(
-+                systemName: name, withConfiguration: UIImage.SymbolConfiguration(pointSize: 20, weight: .medium)
-+            )
-+            look.baseForegroundColor = .label
-+            let button = UIButton(configuration: look)
-+            glass.contentView.addSubview(button)
-+            buttons.append(button)
++            ScrollViewReader { scrollProxy in
++                ScrollView(.vertical) {
++                    VStack(spacing: 0) {
++                        Group {
++                            MonthlyStepsPage().id(0)
++                            ProgressPage().id(1)
++                            GoalPage().id(2)
++                            ActivitiesPage().id(3)
++                            ForecastPage().id(4)
++                        }
++                        .frame(height: pageHeight)
++                    }
++                    .onGeometryChange(for: PagerState.self) { proxy in
++                        PagerState(offset: -proxy.frame(in: .scrollView(axis: .vertical)).minY, pageHeight: pageHeight)
++                    } action: { new in
++                        if new.pageHeight != pager.pageHeight {
++                            // Rotating resizes every page, so line the current one up again.
++                            let page = pager.page
++                            Task { scrollProxy.scrollTo(page, anchor: .top) }
++                        }
++                        pager = new
++                    }
++                }
++                .scrollTargetBehavior(.paging)
++                .scrollIndicators(.hidden)
++                .ignoresSafeArea()
++                .environment(\.pageInsets, insets)
+             }
+-        )
+-        .edgesIgnoringSafeArea(.all)
 +        }
-+    }
-+
-+    @available(*, unavailable)
-+    required init?(coder: NSCoder) {
-+        fatalError("init(coder:) has not been implemented")
-+    }
-+
-+    override func layoutSubviews() {
-+        super.layoutSubviews()
-+        glass.frame = bounds
-+        let inset: CGFloat = 10
-+        let each = (bounds.width - inset * 2) / CGFloat(buttons.count)
-+        for (index, button) in buttons.enumerated() {
-+            button.bounds = CGRect(x: 0, y: 0, width: min(each, bounds.height), height: min(each, bounds.height))
-+            button.center = CGPoint(x: inset + each * (CGFloat(index) + 0.5), y: bounds.midY)
-+        }
-+    }
++        // Pages can't scroll internally, so stop growing text before it pushes content off the page.
++        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
++        // Every page has a fixed light background, so keep the axis labels and status bar dark.
++        .preferredColorScheme(.light)
+     }
+ }
+ 
+-struct VerticalPageViewController: UIViewControllerRepresentable {
+-    var pages: [AnyView]
+-    @Binding var currentPage: Int
+-    var pageChanged: (Int) -> Void
++private struct PagerState: Equatable {
++    let page: Int
++    let pageHeight: CGFloat
+ 
+-    func makeCoordinator() -> Coordinator {
+-        Coordinator(self)
++    init(offset: CGFloat, pageHeight: CGFloat) {
++        self.page = pageHeight > 0 ? Int((offset / pageHeight).rounded()) : 0
++        self.pageHeight = pageHeight
+     }
 +}
-```
-
-**File**: `swipe-rows/swipe-rows/Assets.xcassets/AccentColor.colorset/Contents.json` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+{
-+  "colors" : [
-+    {
-+      "idiom" : "universal"
-+    }
-+  ],
-+  "info" : {
-+    "author" : "xcode",
-+    "version" : 1
-+  }
-+}
-```
-
-**File**: `swipe-rows/swipe-rows/Assets.xcassets/AppIcon.appiconset/Contents.json` (added, +35/-0)
-```diff
-@@ -0,0 +1,35 @@
-+{
-+  "images" : [
-+    {
-+      "idiom" : "universal",
-+      "platform" : "ios",
-+      "size" : "1024x1024"
-+    },
-+    {
-+      "appearances" : [
-+        {
-+          "appearance" : "luminosity",
-+          "value" : "dark"
-+        }
-+      ],
-+      "idiom" : "universal",
-+      "platform" : "ios",
-+      "size" : "1024x1024"
-+    },
-+    {
-+      "appearances" : [
-+        {
-+          "appearance" : "luminosity",
-+          "value" : "tinted"
-+        }
-+      ],
-+      "idiom" : "universal",
-+      "platform" : "ios",
-+      "size" : "1024x1024"
-+    }
-+  ],
-+  "info" : {
-+    "author" : "xcode",
-+    "version" : 1
-+  }
-+}
-```
-
-**File**: `swipe-rows/swipe-rows/Assets.xcassets/Contents.json` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+{
-+  "info" : {
-+    "author" : "xcode",
-+    "version" : 1
-+  }
-+}
-```
-
-**File**: `swipe-rows/swipe-rows/InboxViewController.swift` (added, +290/-0)
-```diff
-@@ -0,0 +1,290 @@
-+//
-+//  InboxViewController.swift
-+//  swipe rows
-+//
-+//  A list of messages. Swiping one to the left slides it off, as it does
-+//  everywhere, and letting go deletes it. Here the thumb can stay down once
-+//  the message is well across, and carry on up or down the list: each
-+//  message it passes slides off beside the first, and they all go together
-+//  when it lifts. Going back over them sets them down again, and bringing
-+//  the thumb back to the right lets go of them all.
-+//
-+
-+import UIKit
-+
-+final class InboxViewController: UIViewController, UIGestureRecognizerDelegate {
-+    private enum Metrics {
-+        static let header: CGFloat = 62
-+        /// How far across, as a part of the width, a message has to be slid
-+        /// before it is held, and how far back before it is let go.
-+        static let holds: CGFloat = 0.34
-+        static let slack: CGFloat = 26
-+        /// How quickly the others close on the first, and how quickly they leave.
-+        static let follow: Double = 18
-+        static let leave: Double = 13
-+        /// A flick this fast to the left deletes without being held; moving
-+        /// this fast to the right when lifting keeps everything.
-+        static let flick: CGFloat = -900
-+        static let refusal: CGFloat = 300
-+        /// How few are left before more arrive.
-+        static let few = 7
-+    }
-+
-+    private enum Phase {
-+        case still, sliding, returning, leaving
-+    }
-+
-+    private let scroll = UIScrollView()
-+    private let cap = UIView()
-+    private let bar = ActionBar()
-+    private let heading = UILabel()
-+    /// What shows where messages have been slid aside.
-+    private let wipe = UIView()
-+    private let bin = UIImageView()
-+    private let count = UILabel()
-+
-+    private var rows: [RowView] = []
-+    private let swipe = UIPanGestureRecognizer()
-+    private var phase = Phase.still
-+    /// The message that was swiped, the one the thumb has got to, how far
-+    /// the thumb has gone across, and whether that is far enough to hold.
-+    private var first = 0
-+    private var reached = 0
-+    private var pull: CGFloat = 0
-+    private var isHeld = false
-+    private var wipeTop: CGFloat = 0
-+    private var wipeBottom: CGFloat = 0
-+    private var link: CADisplayLink?
-+
-+    override func viewDidLoad() {
-+        super.viewDidLoad()
-+        view.backgroundColor = .systemBackground
-+
-+        scroll.alwaysBounceVertical = true
-+        view.addSubview(scroll)
-+
-+        heading.text = "Tasks"
-+        heading.font = .systemFont(ofSize: 34, weight: .bold)
-+        scroll.addSubview(heading)
-+
-+        wipe.backgroundColor = .systemRed
-+        wipe.clipsToBounds = true
-+        wipe.isHidden = true
-+        scroll.addSubview(wipe)
-+
-+        bin.image = UIImage(
-+            systemName: "trash.fill", withConfiguration: UIImage.SymbolConfiguration(pointSize: 20, weight: .medium)
-+        )
-+        bin.tintColor = .white
-+        bin.contentMode = .center
-+        bin.bounds = CGRect(x: 0, y: 0, width: 40, height: 30)
-+        wipe.addSubview(bin)
-+
-+        count.font = .monospacedDigitSystemFont(ofSize: 15, weight: .semibold)
-+        count.textColor = .white
-+        count.textAlignment = .center
-+        count.bounds = CGRect(x: 0, y: 0, width: 44, height: 20)
-+        wipe.addSubview(count)
-+
-+        cap.backgroundColor = .systemBackground
-+        view.addSubview(cap)
-+        view.addSubview(bar)
-+
-+        fill()
-+
-+        swipe.addTarget(self, action: #selector(slide(_:)))
-+        swipe.maximumNumberOfTouches = 1
-+        swipe.delegate = self
-+        scroll.addGestureRecognizer(swipe)
-+        scroll.panGestureRecognizer.require(toFail: swipe)
-+    }
-+
-+    override func viewDidLayoutSubviews() {
-+        super.viewDidLayoutSubviews()
-+        scroll.frame = view.bounds
-+        cap.frame = CGRect(x: 0, y: 0, width: view.bounds.width, height: view.safeAreaInsets.top)
-+        // The bar floats a little above the foot of the screen, and the
-+        // list can be scrolled clear of it.
-+        let foot = max(view.safeAreaInsets.bottom - 8, 14)
-+        bar.frame = CGRect(
-+            x: (view.bounds.width - ActionBar.width) / 2, y: view.bounds.maxY - foot - ActionBar.height,
-+            width: ActionBar.width, height: ActionBar.height
-+        )
-+        scroll.contentInset.bottom = ActionBar.height + 18
-+        scroll.verticalScrollIndicatorInsets.bottom = ActionBar.height + 18
-+        heading.frame = CGRect(x: 20, y: 6, width: view.bounds.width - 40, height: 44)
-+        if phase == .still { arrange() }
-+    }
-+
-+    // MARK: The list
-+
-+    private func fill() {
-+        rows.forEach { $0.removeFromSuperview() }
-+        rows = Mail.inbox.map { RowView(message: $0) }
-+        rows.forEach(scroll.addSubview)
-+        arrange()
-+    }
-+
-+    private func top(of index: Int) -> CGFloat {
-+        Metrics.header + CGFloat(index) * RowView.height
-+    }
-+
-+    /// Puts every message in its place down the 
-```
-
-**File**: `swipe-rows/swipe-rows/Mail.swift` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+//
-+//  Mail.swift
-+//  swipe rows
-+//
-+//  A list with plenty in it that nobody needs to keep: updates from coding
-+//  agents at work on an iOS app.
-+//
-+
-+import Foundation
-+
-+struct Message {
-+    /// The task, and what the agent has to say about it.
-+    let sender: String
-+    let opening: String
-+    let when: String
-+    var isUnread = false
-+}
-+
-+enum Mail {
-+    static let inbox: [Message] = [
-+        Message(sender: "Migrate settings to SwiftUI", opening: "Should the colour picker stay in UIKit behind a wrapper, or be rebuilt? Waiting on you.", when: "5m", isUnread: true),
-+        Message(sender: "Fix list scrolling hitch", opening: "Row identity was changing on every update. It is stable now and scrolling is smooth.", when: "20m", isUnread: true),
-+        Message(sender: "Bump deployment target", opening: "Updated the min version and removed the availability checks that no longer do anything.", when: "1h"),
-+        Message(sender: "Dark mode for onboarding", opening: "Replaced the hard-coded colours with asset catalogue colours. Screenshots attached.", when: "1h"),
-+        Message(sender: "Swift Testing migration", opening: "Working through the old test cases. Nothing is failing that passed before.", when: "2h"),
-+        Message(sender: "Dynamic Type audit", opening: "Some screens clipped at the largest sizes. Most are fixed; the tab bar needs a design decision.", when: "3h", isUnread: true),
-+        Message(sender: "Bump deployment target", opening: "Every scheme compiles with no new warnings.", when: "1d"),
-+        Message(sender: "Share extension crash", opening: "The extension reads shared storage before it exists on a fresh install. A fix is on the branch.", when: "1d", isUnread: true),
-+        Message(sender: "Replace NavigationView", opening: "Every screen now uses NavigationStack, and deep links go through one path.", when: "1d"),
-+        Message(sender: "Swift Testing migration", opening: "Converted the networking tests. Parameterised cases made the file much shorter.", when: "1d"),
-+        Message(sender: "Localise new strings", opening: "Moved the remaining strings into the string catalogue, with comments for translators.", when: "1d"),
-+        Message(sender: "Widget timeline refresh", opening: "The widget asked for a reload on every launch. It now reloads only when the data changes.", when: "2d"),
-+        Message(sender: "Swift Testing migration", opening: "Plan: models first, then networking, then the view models. UI tests stay as they are.", when: "2d"),
-+        Message(sender: "Diffable data source", opening: "The collection view no longer reloads everything. Inserts and deletes animate as they should.", when: "2d"),
-+        Message(sender: "Lint pass", opening: "Cleared the warnings, mostly unused imports and force unwraps in the tests.", when: "2d"),
-+        Message(sender: "Bump deployment target", opening: "Checking which availability checks and fallbacks can go.", when: "3d"),
-+        Message(sender: "Keyboard avoidance in chat", opening: "The composer sat under the keyboard on iPad. It follows the keyboard layout guide now.", when: "3d"),
-+        Message(sender: "App Intents for shortcuts", opening: "Added intents for a new entry, search, and opening today. They show in Spotlight.", when: "3d"),
-+        Message(sender: "Observable migration", opening: "Some view models are shared with the watch app. Move those as well, or leave them for now?", when: "4d"),
-+        Message(sender: "Lint pass", opening: "Running the linter over the whole project before touching anything.", when: "4d"),
-+        Message(sender: "Image cache memory", opening: "Capped the cache and downsample on decode. The gallery uses far less memory.", when: "5d"),
-+        Message(sender: "Localise new strings", opening: "Looking for strings that are still written into the views.", when: "5d"),
-+        Message(sender: "Dark mode for onboarding", opening: "Listing every colour the onboarding screens use.", when: "6d"),
-+        Message(sender: "Launch time", opening: "Moved the database open off the main thread. Cold launch is noticeably quicker.", when: "6d"),
-+        Message(sender: "Replace NavigationView", opening: "No warnings left about deprecated navigation.", when: "1w"),
-+        Message(sender: "Accessibility labels", opening: "Icon buttons that had no label are all named, and the custom slider is adjustable.", when: "1w"),
-+    ]
-+}
+ 
+-    func makeUIViewController(context: Context) -> UIPageViewController {
+-        let pageViewController = UIPageViewController(
+-            transitionStyle: .scroll,
+-            navigationOrientation: .vertical)
+-        pageViewController.dataSource = context.coordinator
+-        pageViewController.delegate = context.coordinator
+-        let initialController = context.coordinator.createController(for: currentPage)
+-        pageViewController.setViewControllers(
+-            [initialController],
+-            direction: .forward,
+-            animated: true)
+-        return pageViewController
+-    }
++// MARK: - Shared page layout
+ 
+-    func updateUIViewController(_ pageViewController: UIPageViewController, context: Context) {
+-        context.coordinator.parent = self
+-        if let currentVC = pageViewController.viewControllers?.first,
+-           let currentIndex = context.coordinator.getIndex(for: currentVC),
+-           currentIndex != currentPage {
+-            let newController = context.coordinator.createController(for: currentPage)
+-            pageViewController.setViewControllers(
+-                [newController],
+-                direction: currentPage > currentIndex ? .forward : .reverse,
+-                animated: true)
+-        }
+-    }
++extension EnvironmentValues {
++    /// Safe area insets that e
 ```
 
 #### Recent Merged Pull Requests:
@@ -1843,43 +1553,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Add swipe rows experiment and demo
-
-**RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mikelikesdesign/SwiftUI-experiments. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `1474851c`: Add swipe rows experiment and demo. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```swift
-// Verified production-grade fix pattern:
-## swipe rows
-Swipe left on a task, drag up or down to select more rows, then lift to delete them together
-
-![Dragging across multiple task rows to delete them in one swipe](swipe-rows/swipe-rows.gif)
-
-[Code](swipe-rows/) | [Demo](https://x.com/mikelikesdesign/status/2128457146723664258)
-
-```
-
-**NEGATIVE CONSTRAINT**:
-```swift
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1474851c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

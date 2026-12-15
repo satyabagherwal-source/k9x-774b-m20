@@ -19229,3 +19229,9 @@ Every entry in this ledger must capture:
 | `learn-github-seaql-sea-orm` | `https://github.com/SeaQL/sea-orm` | `84f933dc` | Multi-dimensional audit evidence | 2026-12-15T20:24:40.649Z |
 | `learn-github-google-closure-compiler` | `https://github.com/google/closure-compiler` | `93c3946a` | Multi-dimensional audit evidence | 2026-12-15T20:36:12.244Z |
 | `learn-github-wzh4869-appports` | `https://github.com/wzh4869/AppPorts` | `3d3951a3` | Multi-dimensional audit evidence | 2026-12-15T20:36:14.557Z |
+| `learn-github-sveltejs-svelte` | `https://github.com/sveltejs/svelte` | `a3e90573` | Multi-dimensional audit evidence | 2026-12-15T20:51:42.203Z |
+| `learn-github-mikelikesdesign-swiftui-experiments` | `https://github.com/mikelikesdesign/SwiftUI-experiments` | `2e4daf05` | Multi-dimensional audit evidence | 2026-12-15T20:51:42.648Z |
+| `learn-github-kumahq-kuma` | `https://github.com/kumahq/kuma` | `b6cf016a` | Multi-dimensional audit evidence | 2026-12-15T20:51:44.652Z |
+| `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `4bda9089` | Multi-dimensional audit evidence | 2026-12-15T20:51:49.563Z |
+| `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `b750627e` | Multi-dimensional audit evidence | 2026-12-15T20:54:36.683Z |
+| `learn-dom-d-081d6bb4` | `project://mikelikesdesign-swiftui-experiments` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md` | 2026-12-15T20:55:26.571Z |

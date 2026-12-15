@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kumahq-kuma-learnings.md`  
 > **Source**: github ([https://github.com/kumahq/kuma](https://github.com/kumahq/kuma))  
-> **Source Version**: `bc6eb026`  
+> **Source Version**: `b6cf016a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T18:16:03.697Z  
+> **Timestamp**: 2026-12-15T20:51:43.442Z  
 > **Learning ID**: `learn-github-kumahq-kuma`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kumahq-kuma-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kumahq/kuma](https://github.com/kumahq/kuma))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T18:16:03.693Z  
+> **Harvest Timestamp**: 2026-12-15T20:51:43.431Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -998,11 +998,11 @@ var DefaultEnabled = []string{
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #19589** (2026-12-14): **ci(e2e): pull docker.io-prefixed images through the Docker Hub mirror**
-  *Symptoms*: ## Motivation  With a Docker Hub mirror configured (#19550), e2e images that name the registry explicitly, such as `docker.io/smallstep/step-cli:0.30.2` from the SPIRE Helm chart, are still pulled from Docker Hub. `DockerHubImage` sees `docker.io` as a registry host and leaves the reference alone, so on self-hosted runners behind a shared egress IP the SPIRE preload gets rate limited and the suite fails.  ## Implementation information  `DockerHubImage` drops a leading `docker.io/` before it applies the mirror prefix. Without a mirror the reference is returned unchanged, as before. The preloaded image keeps its original name in the cluster, so the chart finds it.  ## Supporting documentation  Follow-up to #19550.  > Changelog: skip 
+- **Issue #19598** (2026-12-15): **fix(kds): nack upstream updates the store rejects (backport of #19597)**
+  *Symptoms*: Backport of #19597 to `release-2.14`.  The cherry-pick conflicted in `pkg/kds/v2/store/sync.go` because this branch keeps the older backoff helper. Resolution keeps the branch's `retry.WithJitterPercent` and master's NACK accumulation. The new tests are adapted to this branch: `client_v2` instead of `kds_client`, a `changedMeshBuilder` built on the local `meshBuilder`, and `common_api.TargetRef` instead of `TopLevelTargetRef`.
 
-- **Issue #19588** (2026-12-14): **chore(lint): fix golangci-lint 2.16.0 findings**
-  *Symptoms*: ## Motivation  The `check` job fails on master and on every open PR. golangci-lint 2.16.0, bumped in #19573, reports 14 new findings across gosec, nolintlint and unparam.  ## Implementation information  - gosec G302/G306: `os.ModeNamedPipe` and `os.ModeTemporary` were passed where a permission is expected. The files already exist at that point (created by `Mkfifo` and `workDir.Open` with 0o600), so the value was ignored. The access log pipe now uses `os.Open`, and the TLS files are written with 0o600. File modes do not change. - nolintlint: drop five `//nolint:unparam` directives in the dnsproxy tests that 2.16.0 no longer needs. - unparam: drop test helper parameters that always got the same value, and use the value inside the helper.  ## Supporting documentation  Follow-up to #19573.  > Changelog: skip
+- **Issue #19597** (2026-12-15): **fix(kds): nack upstream updates the store rejects**
+  *Symptoms*: ## Motivation  A zone control plane that can't store an upstream update fails the sync of the whole resource type, so one resource the zone's validation rejects stops every other resource of that type from syncing. Creates already NACK an invalid resource; updates now do the same.  ## Implementation information  - `Sync` checks `store.IsInvalid` on the update error: it logs, NACKs with `util.ErrUserNack`, and drops the resource from the batch. - `retryConflictedUpdates` does the same in the retry after a write conflict, and returns the NACK alongside the retry error. - The Kubernetes store maps `apierrors.IsInvalid` on `Update` to `store.ErrorInvalid`, the same as on `Create`. - Tests cover both paths, plus the store mapping.  ## Before this change  - An update the store rejected made `Sync` return the error, failing the sync of that resource type. - An update rejected in `retryConflictedUpdates` failed the same way.  ## After this change  - The invalid resource is NACKed and the rest of the batch applies. - The global keeps its previous version of that resource.  ``` # global sends a resource this version's validation rejects before: Sync returns an error -> the whole resource type stops syncing until the resource is fixed on the global after:  the zone NACKs that one resource -> the rest of the batch applies ```  ## Checks  - `make test TEST_PKG_LIST=./pkg/kds/store/...` - `make test TEST_PKG_LIST=./pkg/plugins/resources/k8s/...`
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1019,506 +1019,269 @@ var DefaultEnabled = []string{
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `db4c9379` (2026-12-14)
-**Commit Message**: ci(e2e): pull docker.io-prefixed images through the Docker Hub mirror (#19589)
+### Incident Patch 1: `b6cf016a` (2026-12-15)
+**Commit Message**: fix(kds): nack upstream updates the store rejects (#19597)
 
-Signed-off-by: Ilya Lobkov <[REDACTED_EMAIL]>
+Signed-off-by: slonka <[REDACTED_EMAIL]>
 
-**File**: `test/framework/utils/utils.go` (modified, +1/-0)
+**File**: `UPGRADE.md` (modified, +7/-0)
 ```diff
-@@ -330,6 +330,7 @@ func DockerHubImage(image string) string {
- 	}
+@@ -8,6 +8,13 @@ does not have any particular instructions.
  
- 	mirror = strings.TrimSuffix(mirror, "/") + "/"
-+	image = strings.TrimPrefix(image, "docker.io/")
+ ## Upgrade to `3.1.x`
  
- 	first, _, hasNamespace := strings.Cut(image, "/")
- 	switch {
++### A zone NACKs an upstream update it can't store
++
++When a zone control plane can't store an update from the global, for example because this version's validation rejects a policy the global still sends, it now NACKs that one resource and applies the rest of the batch.
++Before, the same update failed the sync of the whole resource type until the resource was fixed upstream.
++Creates already behaved this way; updates now do too, in the retry after a write conflict as well.
++An older zone keeps failing the sync, so avoid leaving zones on the previous version for long.
++
+ ### Universal sidecars connect to the control plane over TLS 1.3
+ 
+ On Universal, the sidecar's connection to the control plane (ADS) now allows TLS 1.3 instead of capping it at TLS 1.2, so it negotiates TLS 1.3 with post-quantum key exchange.
 ```
 
-**File**: `test/framework/utils/utils_test.go` (modified, +3/-0)
+**File**: `pkg/kds/store/sync.go` (modified, +24/-5)
 ```diff
-@@ -284,6 +284,7 @@ var _ = Describe("DockerHubImage", func() {
- 		},
- 		Entry("official image", "debian:13.8"),
- 		Entry("namespaced image", "rancher/k3s:v1.37.0-k3s1"),
-+		Entry("image with the docker.io registry", "docker.io/smallstep/step-cli:0.30.2"),
- 		Entry("other registry", "ghcr.io/spiffe/spire-server:1.16.0"),
- 	)
- 
-@@ -296,6 +297,8 @@ var _ = Describe("DockerHubImage", func() {
- 		Entry("official image", "debian:13.8", "mirror.example.com/dockerhub/library/debian:13.8"),
- 		Entry("official image pinned by digest", "postgres:latest@sha256:4ea9", "mirror.example.com/dockerhub/library/postgres:latest@sha256:4ea9"),
- 		Entry("namespaced image", "rancher/k3s:v1.37.0-k3s1", "mirror.example.com/dockerhub/rancher/k3s:v1.37.0-k3s1"),
-+		Entry("namespaced image with the docker.io registry", "docker.io/smallstep/step-cli:0.30.2", "mirror.example.com/dockerhub/smallstep/step-cli:0.30.2"),
-+		Entry("official image with the docker.io registry", "docker.io/debian:13.8", "mirror.example.com/dockerhub/library/debian:13.8"),
- 		Entry("other registry", "ghcr.io/spiffe/spire-server:1.16.0", "ghcr.io/spiffe/spire-server:1.16.0"),
- 		Entry("registry with a port", "localhost:5000/kuma-cp:dev", "localhost:5000/kuma-cp:dev"),
- 	)
-```
-
----
-
-### Incident Patch 2: `276bc6a6` (2026-12-14)
-**Commit Message**: chore(lint): fix golangci-lint 2.16.0 findings (#19588)
-
-Signed-off-by: Lukasz Dziedziak <[REDACTED_EMAIL]>
-
-**File**: `app/kuma-dp/pkg/dataplane/accesslogs/streamer.go` (modified, +1/-1)
-```diff
-@@ -52,7 +52,7 @@ func (s *accessLogStreamer) Start(stop <-chan struct{}) error {
+@@ -314,6 +314,14 @@ func (s *syncResourceStore) Sync(syncCtx context.Context, upstreamResponse kds_c
+ 			// we set ModificationTime when we add to downstream store. This time is almost the same with ModificationTime
+ 			// from upstream store, because we update downstream only when resource have changed in upstream
+ 			if err := s.resourceStore.Update(ctx, upd.r, append(upd.opts, store.ModifiedAt(time.Now()))...); err != nil {
++				if store.IsInvalid(err) {
++					// Same as a rejected create: an upstream running an older version can
++					// send a resource that this version's validation refuses, and replaying
++					// it can never succeed, so NACK it and keep the rest of the batch.
++					log.Info("upstream resource update rejected by the store, sending NACK", "name", upd.r.GetMeta().GetName(), "mesh", upd.r.GetMeta().GetMesh(), "err", err)
++					nackError = std_errors.Join(util.ErrUserNack, nackError, err)
++					continue
++				}
+ 				if !store.IsConflict(err) {
+ 					return err
+ 				}
+@@ -328,7 +336,11 @@ func (s *syncResourceStore) Sync(syncCtx context.Context, upstreamResponse kds_c
  	if err != nil {
- 		return errors.Wrapf(err, "error creating fifo %s", s.address)
+ 		return err, nackError
  	}
--	fd, err := os.OpenFile(s.address, os.O_CREATE, os.ModeNamedPipe)
-+	fd, err := os.Open(s.address)
- 	if err != nil {
- 		return errors.Wrapf(err, "error opening fifo %s", s.address)
+-	return s.retryConflictedUpdates(ctx, conflicted, opts, log), nackError
++	retryErr, retryNack := s.retryConflictedUpdates(ctx, conflicted, opts, log)
++	if retryNack != nil {
++		nackError = std_errors.Join(util.ErrUserNack, nackError, retryNack)
++	}
++	return retryErr, nackError
+ }
+ 
+ // retryConflictedUpdates reapplies updates that lost a write conflict, rebased on a
+@@ -338,11 +350,13 @@ func (s *syncResourceStore) Sync(syncCtx context.Context, upstreamResponse kds_c
+ // is no longer all-or-nothing, which is fine for a convergent reconciliation of a
+ // single type, and the Kubernetes store has no transactions anyway. Exhausting the
+ // retries returns the error and forces a resync; skipping would drift silently,
+-// since delta xDS marks the resource delivered on send.
+-func (s *syncResourceStore) retryConflictedUpdates(ctx context.Context, pending []OnUpdate, opts *SyncOption, log logr.Logger) error {
++// since delta xDS marks the resource delivered on send. An update the store
++// rejects as invalid is dropped and returned as the second error, to be NACKed.
++func (s *syncResourceStore) retryConflictedUpdates(ctx context.Context, pending []OnUpdate, opts *SyncOption, log logr.Logger) (error, error) {
+ 	if len(pending) == 0 {
+-		return nil
++		return nil, nil
  	}
++	var nackError error
+ 	backoff := retry.WithMaxRetries(updateConflictRetries, retry.WithFullJitter(retry.NewConstant(updateConflictBackoff)))
+ 	err := retry.Do(ctx, backoff, func(ctx context.Context) error {
+ 		for _, upd := range pending {
+@@ -357,6 +371,11 @@ func (s *syncResourceStore) retryConflictedUpdates(ctx context.Context, pending
+ 		if err := store.InTx(ctx, s.transactions, func(ctx context.Context) error {
+ 			for _, upd := range pending {
+ 				if err := s.resourceStore.Update(ctx, upd.r, append(upd.opts, store.ModifiedAt(time.Now()))...); err != nil {
++					if store.IsInvalid(err) {
++						log.Info("upstream resource update rejected by the store, sending NACK", "name", upd.r.GetMeta().GetName(), "mesh", upd.r.GetMeta().GetMesh(), "err", err)
++						nackError = std_errors.Join(nackError, err)
++						continue
++					}
+ 					if !store.IsConflict(err) {
+ 						return err
+ 					}
+@@ -378,7 +397,7 @@ func (s *syncResourceStore) retryConflictedUpdates(ctx context.Context, pending
+ 		log.Info("gave up syncing a resource that keeps being modified in another place, forcing a resync",
+ 			"name", pending[0].r.GetMeta().GetName(), "mesh", pending[0].r.GetMeta().GetMesh())
+ 	}
+-	return err
++	return err, nackError
+ }
+ 
+ // refreshForUpdate re-reads the downstream copy and rebases the pending upstream
 ```
 
-**File**: `app/kuma-dp/pkg/dataplane/dnsproxy/component_test.go` (modified, +5/-5)
+**File**: `pkg/kds/store/sync_test.go` (modified, +55/-0)
 ```diff
-@@ -56,7 +56,7 @@ var _ = Describe("components", func() {
- 		wg.Wait()
+@@ -340,6 +340,13 @@ func (r *rejectingStore) Create(ctx context.Context, res model.Resource, fs ...s
+ 	return r.ResourceStore.Create(ctx, res, fs...)
+ }
+ 
++func (r *rejectingStore) Update(ctx context.Context, res model.Resource, fs ...store.UpdateOptionsFunc) error {
++	if res.GetMeta().GetName() == r.rejectName {
++		return r.rejectErr
++	}
++	return r.ResourceStore.Update(ctx, res, fs...)
++}
++
+ var _ = Describe("SyncResourceStoreDelta rejected resources", func() {
+ 	var syncer kds_sync_store.ResourceSyncer
+ 	var resourceStore *rejectingStore
+@@ -414,6 +421,35 @@ var _ = Describe("SyncResourceStoreDelta rejected resources", func() {
+ 		Expect(resourceStore.Get(context.Background(), updated, store.GetByKey("mesh-3", model.NoMesh))).To(Succeed())
+ 		Expect(updated.GetMeta().GetLabels()).To(HaveKeyWithValue(markerLabel, "changed"))
  	})
- 	It("works with no local table", func() {
--		f := func(req *dns.Msg) (*dns.Msg, error) { //nolint:unparam
-+		f := func(req *dns.Msg) (*dns.Msg, error) {
- 			response := new(dns.Msg)
- 			response.SetRcode(req, dns.RcodeSuccess)
- 			response.Authoritative = true
-@@ -76,7 +76,7 @@ var _ = Describe("components", func() {
- 		Expect(res.Answer[0].String()).To(ContainSubstring("17.0.0.1"))
- 	})
- 	It("serves queries over TCP", func() {
--		f := func(req *dns.Msg) (*dns.Msg, error) { //nolint:unparam
-+		f := func(req *dns.Msg) (*dns.Msg, error) {
- 			response := new(dns.Msg)
- 			response.SetRcode(req, dns.RcodeSuccess)
- 			response.Authoritative = true
-@@ -96,7 +96,7 @@ var _ = Describe("components", func() {
- 		Expect(res.Answer[0].String()).To(ContainSubstring("17.0.0.1"))
- 	})
- 	It("failing upstream", func() {
--		f := func(req *dns.Msg) (*dns.Msg, error) { //nolint:unparam
-+		f := func(req *dns.Msg) (*dns.Msg, error) {
- 			response := new(dns.Msg)
- 			response.SetRcode(req, dns.RcodeServerFailure)
- 			response.Authoritative = true
-@@ -128,7 +128,7 @@ var _ = Describe("components", func() {
- 		Expect(res).To(HaveField("Rcode", Equal(dns.RcodeServerFailure)))
- 	})
- 	It("hit the map", func() {
--		f := func(req *dns.Msg) (*dns.Msg, error) { //nolint:unparam
-+		f := func(req *dns.Msg) (*dns.Msg, error) {
- 			if req.Question[0].Name == "example.com." {
- 				Fail("should never call upstream for something in the map")
- 			}
-@@ -282,7 +282,7 @@ var _ = Describe("components", func() {
- 		Expect(startErr).To(HaveOccurred())
- 	})
- 	It("proxies a record type it does not answer from the local map", func() {
--		f := func(req *dns.Msg) (*dns.Msg, error) { //nolint:unparam
-+		f := func(req *dns.Msg) (*dns.Msg, error) {
- 			response := new(dns.Msg)
- 			response.SetRcode(req, dns.RcodeSuccess)
- 			response.Answer = []dns.RR{
-```
-
-**File**: `pkg/core/bootstrap/autoconfig.go` (modified, +2/-2)
-```diff
-@@ -208,7 +208,7 @@ func saveKeyPair(pair tls.KeyPair, dir workDir) (string, string, error) {
- 			autoconfigureLog.Error(err, "failed to close TLS cert file")
++
++	It("should NACK a rejected update and apply the rest of the batch", func() {
++		// given a resource the store accepted before, whose new version it rejects,
++		// like an upstream on an older version sending what this version's
++		// validation refuses
++		rejected := meshBuilder(2)
++		Expect(resourceStore.ResourceStore.Create(context.Background(), rejected, store.CreateBy(model.MetaToResourceKey(rejected.GetMeta())))).To(Succeed())
++
++		// when the upstream changes it next to a new resource
++		upstream := &mesh.MeshResourceList{}
++		Expect(upstream.AddItem(meshBuilder(1))).To(Succeed())
++		Expect(upstream.AddItem(changedMeshBuilder(2))).To(Succeed())
++
++		err, nackError := syncer.Sync(context.Background(), kds_client.UpstreamResponse{
++			Type:           upstream.GetItemType(),
++			AddedResources: upstream,
++		})
++
++		// then the stream survives and the user gets a NACK
++		Expect(err).ToNot(HaveOccurred())
++		Expect(util.IsUserError(nackError)).To(BeTrue())
++		Expect(nackError).To(MatchError(ContainSubstring("limit reached")))
++
++		// and the new resource was created while the rejected one kept its old version
++		Expect(resourceStore.Get(context.Background(), mesh.NewMeshResource(), store.GetByKey("mesh-1", model.NoMesh))).To(Succeed())
++		stored := mesh.NewMeshResource()
++		Expect(resourceStore.Get(context.Background(), stored, store.GetByKey("mesh-2", model.NoMesh))).To(Succeed())
++		Expect(stored.GetMeta().GetLabels()).ToNot(HaveKeyWithValue(markerLabel, "changed"))
++	})
+ })
+ 
+ // conflictingStore simulates another writer winning the race on the first
+@@ -426,6 +462,9 @@ type conflictingStore struct {
+ 	// mutate changes the record the winning writer leaves behind, on top of the
+ 	// version bump.
+ 	mutate func(model.Resource)
++	// rejectRetry is returned instead of applying the update once the conflicts
++	// are used up, like a store that refuses the rebased version.
++	rejectRetry error
+ }
+ 
+ func (c *conflictingStore) Update(ctx context.Context, r model.Resource, fs ...store.UpdateOptionsFunc) error {
+@@ -447,6 +486,9 @@ func (c *conflictingStore) Update(ctx context.Context, r model.Resource, fs ...s
  		}
- 	}()
--	if err := os.WriteFile(crtFile.Name(), pair.CertPEM, os.ModeTemporary); err != nil { // #nosec G703 -- path from dir.Open, not user input
-+	if err := os.WriteFile(crtFile.Name(), pair.CertPEM, 0o600); err != nil { // #nosec G703 -- path from dir.Open, not user input
- 		return "", "", errors.Wrapf(err, "failed to save TLS cert into a file %q", crtFile.Name())
+ 		return store.ErrorResourceConflict(r.Descriptor().Name, key.Name, key.Mesh)
  	}
++	if c.rejectRetry != nil {
++		return c.rejectRetry
++	}
+ 	return c.ResourceStore.Update(ctx, r, fs...)
+ }
  
-@@ -221,7 +221,7 @@ func saveKeyPair(pair tls.KeyPair, dir workDir) (string, string, error) {
- 			autoconfigureLog.Error(err, "failed to close TLS key file")
+@@ -492,6 +534,19 @@ var _ = Describe("SyncResourceStoreDelta write conflicts", func() {
+ 		Expect(actual.GetMeta().GetVersion()).To(Equal("3"))
+ 	})
+ 
++	It("should NACK an update the store rejects on retry", func() {
++		resourceStore.conflicts = 1
++		resourceStore.rejectRetry = store.ErrorInvalid("limit reached")
++
++		err, nackError := syncChangedMesh()
++
++		// then the stream survives and the user gets a NACK
++		Expect(err).ToNot(HaveOccurred())
++		Expect(util.IsUserError(nackError)).To(BeTrue())
++		Expect(nackError).To(MatchError(ContainSubstring("limit reached")))
++		Expect(resourceStore.updates).To(Equal(2))
++	})
++
+ 	It("should give up once the retries are exhausted and return the error", func() {
+ 		resourceStore.conflicts = 100
+ 
+```
+
+**File**: `pkg/plugins/resources/k8s/store.go` (modified, +5/-0)
+```diff
+@@ -124,6 +124,11 @@ func (s *KubernetesStore) Update(ctx context.Context, r core_model.Resource, fs
+ 		if kube_apierrs.IsConflict(err) {
+ 			return store.ErrorResourceConflict(r.Descriptor().Name, r.GetMeta().GetName(), r.GetMeta().GetMesh())
  		}
- 	}()
--	if err := os.WriteFile(keyFile.Name(), pair.KeyPEM, os.ModeTemporary); err != nil { // #nosec G703 -- path from dir.Open, not user input
-+	if err := os.WriteFile(keyFile.Name(), pair.KeyPEM, 0o600); err != nil { // #nosec G703 -- path from dir.Open, not user input
- 		return "", "", errors.Wrapf(err, "failed to save TLS key into a file %q", keyFile.Name())
++		// Same as in Create: the API server, or the validating webhook it calls,
++		// rejected the object itself, so the same bytes fail every time.
++		if kube_apierrs.IsInvalid(err) {
++			return store.ErrorInvalid(err.Error())
++		}
+ 		return errors.Wrap(err, "failed to update k8s resource")
  	}
- 
+ 	err = s.Converter.ToCoreResource(obj, r)
 ```
 
-**File**: `pkg/core/resources/apis/meshservice/generate/generator_test.go` (modified, +6/-7)
+**File**: `pkg/plugins/resources/k8s/store_invalid_test.go` (added, +48/-0)
 ```diff
-@@ -555,13 +555,12 @@ var _ = Describe("MeshService generator", func() {
- 			).To(Succeed())
- 		})
- 
--		createDataplane := func(name, workload string, labels map[string]string, inbounds ...*builders.InboundBuilder) {
-+		createDataplane := func(name, workload string, inbounds ...*builders.InboundBuilder) {
- 			dp := builders.Dataplane().WithAddress("192.168.0.1").WithoutInbounds()
- 			for _, inbound := range inbounds {
- 				dp.AddInbound(inbound)
- 			}
- 			allLabels := map[string]string{}
--			maps.Copy(allLabels, labels)
- 			if workload != "" {
- 				allLabels[metadata.KumaWorkload] = workload
- 			}
-@@ -574,7 +573,7 @@ var _ = Describe("MeshService generator", func() {
- 		}
- 
- 		It("should not generate MeshService for Dataplane without kuma.io/workload label", func() {
--			createDataplane("dp-1", "", nil,
-+			createDataplane("dp-1", "",
- 				builders.Inbound().WithPort(80).WithServicePort(8080).WithName("http"),
- 			)
- 
-@@ -586,7 +585,7 @@ var _ = Describe("MeshService generator", func() {
- 		})
- 
- 		It("should not generate MeshService for invalid kuma.io/workload label", func() {
--			createDataplane("dp-1", "Invalid_Workload", nil,
-+			createDataplane("dp-1", "Invalid_Workload",
- 				builders.Inbound().WithPort(80).WithServicePort(8080).WithName("http"),
- 			)
- 
-@@ -598,7 +597,7 @@ var _ = Describe("MeshService generator", func() {
- 		})
- 
- 		It("should generate one MeshService per workload with a port per inbound", func() {
--			createDataplane("dp-1", "backend", nil,
-+			createDataplane("dp-1", "backend",
- 				builders.Inbound().WithPort(80).WithServicePort(8080).WithName("http"),
- 				builders.Inbound().WithPort(90).WithServicePort(9090).WithName("grpc"),
- 			)
-@@ -629,10 +628,10 @@ var _ = Describe("MeshService generator", func() {
- 		})
- 
- 		It("should generate a single MeshService for many Dataplanes of one workload", func() {
--			createDataplane("dp-1", "backend", nil,
-+			createDataplane("dp-1", "backend",
- 				builders.Inbound().WithPort(80).WithServicePort(8080).WithName("http"),
- 			)
--			createDataplane("dp-2", "backend", nil,
-+			createDataplane("dp-2", "backend",
- 				builders.Inbound().WithPort(80).WithServicePort(8080).WithName("http"),
- 			)
- 
-```
-
-**File**: `pkg/core/resources/manager/manager_test.go` (modified, +6/-7)
-```diff
-@@ -32,7 +32,7 @@ var _ = Describe("Resource Manager", func() {
- 		return resManager.Create(context.Background(), &meshRes, store.CreateByKey(name, model.NoMesh))
- 	}
- 
--	createSampleResource := func(mesh string) (*meshexternalservice_api.MeshExternalServiceResource, error) {
-+	createSampleResource := func(mesh string) error {
- 		esRes := meshexternalservice_api.MeshExternalServiceResource{
- 			Spec: &meshexternalservice_api.MeshExternalService{
- 				Match: meshexternalservice_api.Match{
-@@ -46,8 +46,7 @@ var _ = Describe("Resource Manager", func() {
- 				}},
- 			},
- 		}
--		err := resManager.Create(context.Background(), &esRes, store.CreateByKey("tr-1", mesh))
--		return &esRes, err
-+		return resManager.Create(context.Background(), &esRes, store.CreateByKey("tr-1", mesh))
- 	}
- 
- 	Describe("Create()", func() {
-@@ -57,7 +56,7 @@ var _ = Describe("Resource Manager", func() {
- 			Expect(err).ToNot(HaveOccurred())
- 
- 			// when
--			_, err = createSampleResource("mesh-1")
-+			err = createSampleResource("mesh-1")
- 
- 			// then
- 			Expect(err).ToNot(HaveOccurred())
-@@ -67,7 +66,7 @@ var _ = Describe("Resource Manager", func() {
- 			// given no mesh for resource
- 
- 			// when
--			_, err := createSampleResource("mesh-1")
-+			err := createSampleResource("mesh-1")
- 
- 			// then
- 			Expect(err.Error()).To(Equal("mesh of name mesh-1 is not found"))
-@@ -79,9 +78,9 @@ var _ = Describe("Resource Manager", func() {
- 			// setup
- 			Expect(createSampleMesh("mesh-1")).To(Succeed())
- 			Expect(createSampleMesh("mesh-2")).To(Succeed())
--			_, err := createSampleResource("mesh-1")
-+			err := createSampleResource("mesh-1")
- 			Expect(err).ToNot(HaveOccurred())
--			_, err = createSampleResource("mesh-2")
-+			err = createSampleResource("mesh-2")
- 			Expect(err).ToNot(HaveOccurred())
- 
- 			dpKey := model.ResourceKey{
-```
-
-**File**: `pkg/intercp/envoyadmin/forwarding_kds_client_test.go` (modified, +7/-7)
-```diff
-@@ -64,7 +64,7 @@ var _ = Describe("Forwarding KDS Client", func() {
- 		Expect(err).ToNot(HaveOccurred())
- 	})
- 
--	createZoneInsightConnectedToGlobal := func(insight string, globalInstanceID string, offline bool) {
-+	createZoneInsightConnectedToGlobal := func(globalInstanceID string, offline bool) {
- 		zoneInsight := system.NewZoneInsightResource()
- 		zoneInsight.Spec.EnvoyAdminStreams = &system_proto.EnvoyAdminStreams{
- 			ConfigDumpGlobalInstanceId: globalInstanceID,
-@@ -80,7 +80,7 @@ var _ = Describe("Forwarding KDS Client", func() {
- 			subscription.DisconnectTime = util_proto.MustTimestampProto(t1.Add(1 * time.Hour))
- 		}
- 		zoneInsight.Spec.Subscriptions = append(zoneInsight.Spec.Subscriptions, subscription)
--		err := resManager.Create(context.Background(), zoneInsight, core_store.CreateByKey(insight, model.NoMesh))
-+		err := resManager.Create(context.Background(), zoneInsight, core_store.CreateByKey("east", model.NoMesh))
- 		Expect(err).ToNot(HaveOccurred())
- 	}
- 
-@@ -93,7 +93,7 @@ var _ = Describe("Forwarding KDS Client", func() {
- 	DescribeTable("when request for config dump is executed",
- 		func(given testCase) {
- 			// given
--			createZoneInsightConnectedToGlobal("east", given.globalInstanceID, false)
-+			createZoneInsightConnectedToGlobal(given.globalInstanceID, false)
- 
- 			// when
- 			_, err := forwardingClient.ConfigDump(context.Background(), dp, false)
-@@ -118,7 +118,7 @@ var _ = Describe("Forwarding KDS Client", func() {
- 	DescribeTable("when request for stats is executed",
- 		func(given testCase) {
- 			// given
--			createZoneInsightConnectedToGlobal("east", given.globalInstanceID, false)
-+			createZoneInsightConnectedToGlobal(given.globalInstanceID, false)
- 
- 			// when
- 			_, err := forwardingClient.Stats(context.Background(), dp, mesh_proto.AdminOutputFormat_TEXT, false)
-@@ -142,7 +142,7 @@ var _ = Describe("Forwarding KDS Client", func() {
- 
- 	It("forwarded stats request preserves Format and UsedOnly", func() {
- 		// given
--		createZoneInsightConnectedToGlobal("east", otherInstanceID, false)
-+		createZoneInsightConnectedToGlobal(otherInstanceID, false)
- 
- 		// when
- 		_, err := forwardingClient.Stats(context.Background(), dp, mesh_proto.AdminOutputFormat_JSON, true)
-@@ -157,7 +157,7 @@ var _ = Describe("Forwarding KDS Client", func() {
- 	DescribeTable("when request for clusters is executed",
- 		func(given testCase) {
- 			// given
--			createZoneInsightConnectedToGlobal("east", given.globalInstanceID, false)
-+			createZoneInsightConnectedToGlobal(given.globalInstanceID, false)
- 
- 			// when
- 			_, err := forwardingClient.Clusters(context.Background(), dp, mesh_proto.AdminOutputFormat_TEXT)
-@@ -181,7 +181,7 @@ var _ = Describe("Forwarding KDS Client", func() {
- 
- 	It("should return an error when zone is offline", func() {
- 		// given
--		createZoneInsightConnectedToGlobal("east", thisInstanceID, true)
-+		createZoneInsightConnectedToGlobal(thisInstanceID, true)
- 
- 		// when
- 		_, err := forwardingClient.Clusters(context.Background(), dp, mesh_proto.AdminOutputFormat_TEXT)
-```
-
-**File**: `pkg/kds/auth/auth_test.go` (modified, +8/-8)
-```diff
-@@ -47,8 +47,8 @@ var _ = Describe("Zone Token authentication", func() {
- 		return metadata.NewIncomingContext(context.Background(), md)
- 	}
- 
--	generate := func(zoneName string, scope ...string) string {
--		token, err := issuer.Generate(context.Background(), zone.Identity{Zone: zoneName, Scope: scope}, time.Hour)
-+	generate := func(scope ...string) string {
-+		token, err := issuer.Generate(context.Background(), zone.Identity{Zone: "zone-1", Scope: scope}, time.Hour)
- 		Expect(err).ToNot(HaveOccurred())
- 		return token
- 	}
-@@ -91,26 +91,26 @@ var _ = Describe("Zone Token authentication", func() {
- 	})
- 
- 	It("should accept a token issued for the zone with cp scope", func() {
--		Expect(authenticate(incomingCtx("zone-1", generate("zone-1", zone.CPScope)))).To(Succeed())
-+		Expect(authenticate(incomingCtx("zone-1", generate(zone.CPScope)))).To(Succeed())
- 	})
- 
- 	It("should accept a token with cp among other scopes", func() {
--		Expect(authenticate(incomingCtx("zone-1", generate("zone-1", "other", zone.CPScope)))).To(Succeed())
-+		Expect(authenticate(incomingCtx("zone-1", generate("other", zone.CPScope)))).To(Succeed())
- 	})
- 
- 	It("should accept a token with Bearer prefix", func() {
--		Expect(authenticate(incomingCtx("zone-1", "Bearer "+generate("zone-1", zone.CPScope)))).To(Succeed())
-+		Expect(authenticate(incomingCtx("zone-1", "Bearer "+generate(zone.CPScope)))).To(Succeed())
- 	})
- 
- 	It("should reject a token issued for another zone", func() {
--		err := authenticate(incomingCtx("zone-2", generate("zone-1", zone.CPScope)))
-+		err := authenticate(incomingCtx("zone-2", generate(zone.CPScope)))
- 
- 		Expect(err).To(MatchError(status.Error(codes.PermissionDenied, `token is signed for "zone-1" zone, but connected CP advertised as "zone-2"`)))
- 	})
- 
- 	DescribeTable("should reject a token without cp scope",
- 		func(scope []string) {
--			err := authenticate(incomingCtx("zone-1", generate("zone-1", scope...)))
-+			err := authenticate(incomingCtx("zone-1", generate(scope...)))
- 
- 			Expect(status.Code(err)).To(Equal(codes.PermissionDenied))
- 			Expect(err).To(MatchError(ContainSubstring("cp is out of token's scope")))
-@@ -134,7 +134,7 @@ var _ = Describe("Zone Token authentication", func() {
- 	})
- 
- 	It("should reject a request with many tokens", func() {
--		token := generate("zone-1", zone.CPScope)
-+		token := generate(zone.CPScope)
- 
- 		err := authenticate(incomingCtx("zone-1", token, token))
- 
-```
-
-**File**: `pkg/plugins/runtime/k8s/controllers/gatewayapi/grpc_route_controller_test.go` (modified, +6/-6)
-```diff
-@@ -46,10 +46,10 @@ var _ = Describe("GRPCRouteReconciler", func() {
- 		}
- 	}
- 
--	newGRPCRoute := func(namespace, name string, parentRefs ...gatewayapi.ParentReference) *gatewayapi.GRPCRoute {
-+	newGRPCRoute := func(name string, parentRefs ...gatewayapi.ParentReference) *gatewayapi.GRPCRoute {
- 		return &gatewayapi.GRPCRoute{
- 			Name:      name,
--			Namespace: namespace,
-+			Namespace: "kuma-demo",
- 			Spec: gatewayapi.GRPCRouteSpec{
- 				ParentRefs: parentRefs,
- 				Rules: []gatewayapi.GRPCRouteRule{{
-@@ -103,7 +103,7 @@ var _ = Describe("GRPCRouteReconciler", func() {
- 	})
- 
- 	It("generates a MeshHTTPRoute and reports Accepted and ResolvedRefs on its parent", func() {
--		route := newGRPCRoute("kuma-demo", "my-route", newServiceParentRef("backend"))
-+		route := newGRPCRoute("my-route", newServiceParentRef("backend"))
- 		client := newClient(service, route)
- 		grpcReconciler.Client = client
- 
-@@ -127,7 +127,7 @@ var _ = Describe("GRPCRouteReconciler", func() {
- 	})
- 
- 	It("reports a missing parent service and unresolved backend refs in status", func() {
--		route := newGRPCRoute("kuma-demo", "missing-parent", newServiceParentRef("missing-parent"))
-+		route := newGRPCRoute("missing-parent", newServiceParentRef("missing-parent"))
- 		client := newClient(route)
- 		grpcReconciler.Client = client
- 
-@@ -148,7 +148,7 @@ var _ = Describe("GRPCRouteReconciler", func() {
- 	})
- 
- 	It("reports unsupported extension filters and removes generated routes", func() {
--		route := newGRPCRoute("kuma-demo", "extension-filter", newServiceParentRef("backend"))
-+		route := newGRPCRoute("extension-filter", newServiceParentRef("backend"))
- 		extensionGroup := gatewayapi.Group("example.com")
- 		extensionKind := gatewayapi.Kind("AuthFilter")
- 		route.Spec.Rules[0].Filters = []gatewayapi.GRPCRouteFilter{{
-@@ -207,7 +207,7 @@ var _ = Describe("GRPCRouteReconciler", func() {
- 				}},
- 			},
- 		}
--		grpcRoute := newGRPCRoute("kuma-demo", "shared", parentRef)
-+		grpcRoute := newGRPCRoute("shared", parentRef)
- 
- 		client := newClient(service, httpRoute, grpcRoute)
- 		httpReconciler.Client = client
-```
-
----
-
-### Incident Patch 3: `c34084b1` (2026-12-14)
-**Commit Message**: chore(deps): bump kumahq/kuma-gui to e9da98b8df5f054f611f31af9704001b3fb1c54e (#19527)
-
-Signed-off-by: GitHub <[REDACTED_EMAIL]>
-Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
-
-**File**: `app/kuma-ui/pkg/resources/data/assets/App-CH8IvBzn.js` (renamed, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--import{d as B,r as m,o as k,c as X,a as A,b as u,w as d,e as l,t as w,n as oe,_ as O,u as ae,f as re,g as ne,h as ie,i as le,j as f,k as v,l as T,m as C,p as se,q as ce,s as q,v as de,x as ue,y as S,z as pe}from"./index-CojWqsI3.js";const fe=""+new URL("product-logo-CDoXkXpC.png",import.meta.url).href,ve={class:"app-navigator"},ge=B({__name:"AppNavigator",props:{active:{type:Boolean,default:!1},label:{default:""},to:{default:()=>({})}},setup(e){const o=e;return(r,a)=>{const i=m("XAction");return k(),X("li",ve,[A(r.$slots,"default",{},()=>[u(i,{class:oe({"is-active":o.active}),to:o.to},{default:d(()=>[l(w(o.label),1)]),_:1},8,["class","to"])],!0)])}}}),L=O(ge,[["__scopeId","data-v-b1ed9f4d"]]);var H=window.document,N=window.Math,z=window.HTMLElement,D=window.XMLHttpRequest,U=function(e,o){for(var r=0,a=e.length;r<a;r++)o(e[r])},K=function(e){return function(o,r,a){var i=e.createElement(o);if(r!=null)for(var n in r){var t=r[n];t!=null&&(i[n]!=null?i[n]=t:i.setAttribute(n,t))}return a!=null&&U(a,function(c){i.appendChild(typeof c=="string"?e.createTextNode(c):c)}),i}},j=K(H),he=function(e){var o;return function(){o||(o=1,e.apply(this,arguments))}},V=function(e,o){return{}.hasOwnProperty.call(e,o)},I=function(e){return(""+e).toLowerCase()},me="github-buttons",be="2.33.1",we="https://"+("unpkg.com/"+me+"@"+be+"/dist")+"/buttons.html",_="github.com",ke="https://api."+_,ee=D&&"prototype"in D&&"withCredentials"in D.prototype,_e=ee&&z&&"attachShadow"in z.prototype&&!("prototype"in z.prototype.attachShadow),y=function(e,o,r){e.addEventListener?e.addEventListener(o,r,!1):e.attachEvent("on"+o,r)},P=function(e,o,r){e.removeEventListener?e.removeEventListener(o,r,!1):e.detachEvent("on"+o,r)},ye=function(e,o,r){var a=function(){return P(e,o,a),r.apply(this,arguments)};y(e,o,a)},xe=function(e,o,r){if(e.readyState!=null){var a="readystatechange",i=function(){if(o.test(e.readyState))return P(e,a,i),r.apply(this,arguments)};y(e,a,i)}},Ae=function(e){var o={href:e.href,title:e.title,"aria-label":e.getAttribute("aria-label")};return U(["icon","color-scheme","text","size","show-count"],function(r){var a="data-"+r;o[a]=e.getAttribute(a)}),o["data-text"]==null&&(o["data-text"]=e.textContent||e.innerText),o},Me="body{margin:0}a{text-decoration:none;outline:0}.widget{display:inline-block;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;font-size:0;line-height:0;white-space:nowrap}.btn,.social-count{position:relative;display:inline-block;display:inline-flex;height:14px;padding:2px 5px;font-size:11px;font-weight:600;line-height:14px;vertical-align:bottom;cursor:pointer;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;background-repeat:repeat-x;background-position:-1px -1px;background-size:110% 110%;border:1px solid}.btn{border-radius:.25em}.btn:not(:last-child){border-radius:.25em 0 0 .25em}.social-count{border-left:0;border-radius:0 .25em .25em 0}.widget-lg .btn,.widget-lg .social-count{height:16px;padding:5px 10px;font-size:12px;line-height:16px}.octicon{display:inline-block;vertical-align:text-top;fill:currentColor;overflow:visible}",Ce=`.btn:focus-visible,.social-count:focus-visible{outline:2px solid #0969da;outline-offset:-2px}.btn{color:#25292e;background-color:#ebf0f4;border-color:#d1d9e0;background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg'%3e%3clinearGradient id='o' x2='0' y2='1'%3e%3cstop stop-color='%23f6f8fa'/%3e%3cstop offset='90%25' stop-color='%23ebf0f4'/%3e%3c/linearGradient%3e%3crect width='100%25' height='100%25' fill='url(%23o)'/%3e%3c/svg%3e");background-image:-moz-linear-gradient(top, #f6f8fa, #ebf0f4 90%);background-image:linear-gradient(180deg, #f6f8fa, #ebf0f4 90%);filter:progid:DXImageTransform.Microsoft.Gradient(startColorstr='#FFF6F8FA', endColorstr='#FFEAEFF3')}:root .btn{filter:none}.btn:hover,.btn:focus{background-color:#e5eaee;background-position:0 -0.5em;border-color:#d1d9e0;background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg'%3e%3clinearGradient id='o' x2='0' y2='1'%3e%3cstop stop-color='%23eff2f5'/%3e%3cstop offset='90%25' stop-color='%23e5eaee'/%3e%3c/linearGradient%3e%3crect width='100%25' height='100%25' fill='url(%23o)'/%3e%3c/svg%3e");background-image:-moz-linear-gradient(top, #eff2f5, #e5eaee 90%);background-image:linear-gradient(180deg, #eff2f5, #e5eaee 90%);filter:progid:DXImageTransform.Microsoft.Gradient(startColorstr='#FFEFF2F5', endColorstr='#FFE4E9ED')}:root .btn:hover,:root .btn:focus{filter:none}.btn:active{background-color:#e6eaef;border-color:#d1d9e0;background-image:none;filter:none}.social-count{color:#25292e;background-color:#fff;border-color:#d1d9e0}.social-count:hover,.social-count:focus{color:#0969da}.octicon-heart{color:#bf3989}`,Ee=".btn:focus-visible,.social-count:focus-visible{outline:2px solid #0349b4;outline-offset:-2px}.btn{color:#25292e;background-color:#e0e6eb;border-color:#454c54;background-image:none;filter:non
-```
-
-**File**: `app/kuma-ui/pkg/resources/data/assets/ConfigurationDetailView-BQJ4umpf.js` (renamed, +1/-1)
-```diff
-@@ -1 +1 @@
--import{d as _,o as f,l as C,w as t,b as n,e as x,k as h,v as b,j as w,r as o}from"./index-CojWqsI3.js";const y=_({__name:"ConfigurationDetailView",setup(R){return(V,r)=>{const i=o("RouteTitle"),s=o("XCodeBlock"),d=o("DataLoader"),l=o("XCard"),u=o("AppView"),p=o("RouteView");return f(),C(p,{name:"configuration-view",params:{codeSearch:"",codeFilter:!1,codeRegExp:!1}},{default:t(({route:e,t:c,uri:m})=>[n(u,{breadcrumbs:[{to:{name:"configuration-view"},text:c("configuration.routes.item.breadcrumbs")}]},{title:t(()=>[w("h1",null,[n(i,{title:c("configuration.routes.item.title")},null,8,["title"])])]),default:t(()=>[r[0]||(r[0]=x()),n(l,null,{default:t(()=>[n(d,{src:m(h(b),"/config",{})},{default:t(({data:[g]})=>[n(s,{"data-testid":"code-block-configuration",language:"json",code:JSON.stringify(g,null,2),"is-searchable":"",query:e.params.codeSearch,"is-filter-mode":e.params.codeFilter,"is-reg-exp-mode":e.params.codeRegExp,onQueryChange:a=>e.update({codeSearch:a}),onFilterModeChange:a=>e.update({codeFilter:a}),onRegExpModeChange:a=>e.update({codeRegExp:a})},null,8,["code","query","is-filter-mode","is-reg-exp-mode","onQueryChange","onFilterModeChange","onRegExpModeChange"])]),_:2},1032,["src"])]),_:2},1024)]),_:2},1032,["breadcrumbs"])]),_:1})}}});export{y as default};
-+import{d as _,o as f,l as C,w as t,b as n,e as x,k as h,v as b,j as w,r as o}from"./index-DDZa3A1Z.js";const y=_({__name:"ConfigurationDetailView",setup(R){return(V,r)=>{const i=o("RouteTitle"),s=o("XCodeBlock"),d=o("DataLoader"),l=o("XCard"),u=o("AppView"),p=o("RouteView");return f(),C(p,{name:"configuration-view",params:{codeSearch:"",codeFilter:!1,codeRegExp:!1}},{default:t(({route:e,t:c,uri:m})=>[n(u,{breadcrumbs:[{to:{name:"configuration-view"},text:c("configuration.routes.item.breadcrumbs")}]},{title:t(()=>[w("h1",null,[n(i,{title:c("configuration.routes.item.title")},null,8,["title"])])]),default:t(()=>[r[0]||(r[0]=x()),n(l,null,{default:t(()=>[n(d,{src:m(h(b),"/config",{})},{default:t(({data:[g]})=>[n(s,{"data-testid":"code-block-configuration",language:"json",code:JSON.stringify(g,null,2),"is-searchable":"",query:e.params.codeSearch,"is-filter-mode":e.params.codeFilter,"is-reg-exp-mode":e.params.codeRegExp,onQueryChange:a=>e.update({codeSearch:a}),onFilterModeChange:a=>e.update({codeFilter:a}),onRegExpModeChange:a=>e.update({codeRegExp:a})},null,8,["code","query","is-filter-mode","is-reg-exp-mode","onQueryChange","onFilterModeChange","onRegExpModeChange"])]),_:2},1032,["src"])]),_:2},1024)]),_:2},1032,["breadcrumbs"])]),_:1})}}});export{y as default};
-```
-
-**File**: `app/kuma-ui/pkg/resources/data/assets/ConnectionInboundSummaryClustersView-BbAcjxd_.js` (renamed, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--import{d as T,r as o,o as i,l,w as t,b as s,e as m,k as V,P as E,c as F,I as N,J as v}from"./index-CojWqsI3.js";const D=T({__name:"ConnectionInboundSummaryClustersView",props:{routeName:{},data:{},overview:{}},setup(u){const n=u;return(B,r)=>{const _=o("RouteTitle"),f=o("XAction"),g=o("XCodeBlock"),y=o("DataCollection"),d=o("DataLoader"),C=o("AppView"),x=o("RouteView");return i(),l(x,{params:{codeSearch:"",codeFilter:!1,codeRegExp:!1,proxyType:"",mesh:"",proxy:"",connection:""},name:n.routeName},{default:t(({route:e,uri:h})=>[s(_,{render:!1,title:"Clusters"}),r[1]||(r[1]=m()),s(C,null,{default:t(()=>[s(d,{data:[n.overview]},{default:t(({data:[R]})=>[s(d,{src:h(V(E),"/connections/clusters/for/:proxyType/:name/:mesh",{proxyType:{ingresses:"zone-ingress",egresses:"zone-egress"}[e.params.proxyType]??"dataplane",name:R.id,mesh:e.params.mesh||"*"})},{default:t(({data:[k],refresh:w})=>[(i(!0),F(N,null,v(["stat_prefix"in n.data?n.data.stat_prefix:("clusterName"in n.data?n.data.clusterName:e.params.connection).replace("_",":")],c=>(i(),l(y,{key:typeof c,items:k.split(`
-+import{d as T,r as o,o as i,l,w as t,b as s,e as m,k as V,P as E,c as F,I as N,J as v}from"./index-DDZa3A1Z.js";const D=T({__name:"ConnectionInboundSummaryClustersView",props:{routeName:{},data:{},overview:{}},setup(u){const n=u;return(B,r)=>{const _=o("RouteTitle"),f=o("XAction"),g=o("XCodeBlock"),y=o("DataCollection"),d=o("DataLoader"),C=o("AppView"),x=o("RouteView");return i(),l(x,{params:{codeSearch:"",codeFilter:!1,codeRegExp:!1,proxyType:"",mesh:"",proxy:"",connection:""},name:n.routeName},{default:t(({route:e,uri:h})=>[s(_,{render:!1,title:"Clusters"}),r[1]||(r[1]=m()),s(C,null,{default:t(()=>[s(d,{data:[n.overview]},{default:t(({data:[R]})=>[s(d,{src:h(V(E),"/connections/clusters/for/:proxyType/:name/:mesh",{proxyType:{ingresses:"zone-ingress",egresses:"zone-egress"}[e.params.proxyType]??"dataplane",name:R.id,mesh:e.params.mesh||"*"})},{default:t(({data:[k],refresh:w})=>[(i(!0),F(N,null,v(["stat_prefix"in n.data?n.data.stat_prefix:("clusterName"in n.data?n.data.clusterName:e.params.connection).replace("_",":")],c=>(i(),l(y,{key:typeof c,items:k.split(`
- `),predicate:p=>p.startsWith(`${c}`)},{default:t(({items:p})=>[s(g,{language:"json",code:p.map(a=>a.replace(`${c}::`,"")).join(`
- `),"is-searchable":"",query:e.params.codeSearch,"is-filter-mode":e.params.codeFilter,"is-reg-exp-mode":e.params.codeRegExp,onQueryChange:a=>e.update({codeSearch:a}),onFilterModeChange:a=>e.update({codeFilter:a}),onRegExpModeChange:a=>e.update({codeRegExp:a})},{"primary-actions":t(()=>[s(f,{action:"refresh",appearance:"primary",onClick:w},{default:t(()=>[...r[0]||(r[0]=[m(`
-                     Refresh
-```
-
-**File**: `app/kuma-ui/pkg/resources/data/assets/ConnectionInboundSummaryStatsView-C_F-BYlA.js` (renamed, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--import{d as R,r as o,o as $,l as C,w as r,b as n,e as p,k as A,P as w,aa as k}from"./index-CojWqsI3.js";const V=R({__name:"ConnectionInboundSummaryStatsView",props:{data:{},networking:{},routeName:{},overview:{}},setup(i){const a=i,e=k(()=>({...a.data,proxyResourceName:"stat_prefix"in a.data?a.data.stat_prefix:"",listenerAddress:"listenerAddress"in a.data?a.data.listenerAddress:"",clusterName:"clusterName"in a.data?a.data.clusterName:"",port:"port"in a.data?a.data.port.toString():"",servicePort:"servicePort"in a.data?a.data.servicePort:"",name:"name"in a.data?a.data.name:""}));return(S,l)=>{const u=o("RouteTitle"),m=o("XAction"),v=o("XCodeBlock"),g=o("DataCollection"),d=o("DataLoader"),x=o("AppView"),_=o("RouteView");return $(),C(_,{params:{codeSearch:"",codeFilter:!1,codeRegExp:!1,mesh:"",proxy:"",proxyType:"",connection:""},name:a.routeName},{default:r(({route:t,uri:y})=>[n(u,{render:!1,title:"Stats"}),l[1]||(l[1]=p()),n(x,null,{default:r(()=>[n(d,{data:[a.overview]},{default:r(({data:[h]})=>[n(d,{src:y(A(w),"/connections/stats/for/:proxyType/:name/:mesh/:socketAddress",{proxyType:{ingresses:"zone-ingress",egresses:"zone-egress"}[t.params.proxyType]??"dataplane",name:h.id,mesh:t.params.mesh||"*",socketAddress:a.networking.inboundAddress})},{default:r(({data:[f],refresh:N})=>[n(g,{items:f.raw.split(`
-+import{d as R,r as o,o as $,l as C,w as r,b as n,e as p,k as A,P as w,aa as k}from"./index-DDZa3A1Z.js";const V=R({__name:"ConnectionInboundSummaryStatsView",props:{data:{},networking:{},routeName:{},overview:{}},setup(i){const a=i,e=k(()=>({...a.data,proxyResourceName:"stat_prefix"in a.data?a.data.stat_prefix:"",listenerAddress:"listenerAddress"in a.data?a.data.listenerAddress:"",clusterName:"clusterName"in a.data?a.data.clusterName:"",port:"port"in a.data?a.data.port.toString():"",servicePort:"servicePort"in a.data?a.data.servicePort:"",name:"name"in a.data?a.data.name:""}));return(S,l)=>{const u=o("RouteTitle"),m=o("XAction"),v=o("XCodeBlock"),g=o("DataCollection"),d=o("DataLoader"),x=o("AppView"),_=o("RouteView");return $(),C(_,{params:{codeSearch:"",codeFilter:!1,codeRegExp:!1,mesh:"",proxy:"",proxyType:"",connection:""},name:a.routeName},{default:r(({route:t,uri:y})=>[n(u,{render:!1,title:"Stats"}),l[1]||(l[1]=p()),n(x,null,{default:r(()=>[n(d,{data:[a.overview]},{default:r(({data:[h]})=>[n(d,{src:y(A(w),"/connections/stats/for/:proxyType/:name/:mesh/:socketAddress",{proxyType:{ingresses:"zone-ingress",egresses:"zone-egress"}[t.params.proxyType]??"dataplane",name:h.id,mesh:t.params.mesh||"*",socketAddress:a.networking.inboundAddress})},{default:r(({data:[f],refresh:N})=>[n(g,{items:f.raw.split(`
- `),predicate:c=>[`listener.${e.value.listenerAddress?.length>0?e.value.listenerAddress:t.params.connection}`,`cluster.${e.value.name}.`,`cluster.${e.value.clusterName}.`,`http.${e.value.name}.`,`http.${e.value.clusterName}.`,`tcp.${e.value.name}.`,`cluster.${e.value.proxyResourceName}.`,`listener.${e.value.proxyResourceName}`,`cluster.${e.value.proxyResourceName}.`,`http.${e.value.proxyResourceName}.`,`http.${e.value.proxyResourceName}.`,`tcp.${e.value.proxyResourceName}.`].some(s=>c.startsWith(s))&&(!c.includes(".rds.")||c.includes(`_${e.value.port}`)||c.includes(`${e.value.servicePort}`))},{default:r(({items:c})=>[n(v,{language:"json",code:c.map(s=>s.replace(`${e.value.listenerAddress?.length>0?e.value.listenerAddress:e.value.proxyResourceName.length?e.value.proxyResourceName:t.params.connection}.`,"").replace(e.value.name.length?`${e.value.name}.`:"","").replace(e.value.clusterName.length?`${e.value.clusterName}.`:"","")).join(`
- `),"is-searchable":"",query:t.params.codeSearch,"is-filter-mode":t.params.codeFilter,"is-reg-exp-mode":t.params.codeRegExp,onQueryChange:s=>t.update({codeSearch:s}),onFilterModeChange:s=>t.update({codeFilter:s}),onRegExpModeChange:s=>t.update({codeRegExp:s})},{"primary-actions":r(()=>[n(m,{action:"refresh",appearance:"primary",onClick:N},{default:r(()=>[...l[0]||(l[0]=[p(`
-                   Refresh
-```
-
-**File**: `app/kuma-ui/pkg/resources/data/assets/ConnectionInboundSummaryView-Df9hJRJT.js` (renamed, +1/-1)
-```diff
-@@ -1,2 +1,2 @@
--import{d as C,r as n,o as l,l as m,w as t,b as s,e as c,K as X,J as x,t as d,x as b,j as B,m as N}from"./index-CojWqsI3.js";const T=C({__name:"ConnectionInboundSummaryView",props:{data:{},overview:{},networking:{},routeName:{}},setup(u){const r=u;return($,o)=>{const _=n("XBadge"),w=n("XLayout"),v=n("XAction"),f=n("XTabs"),y=n("RouterView"),g=n("AppView"),V=n("DataCollection"),k=n("RouteView");return l(),m(k,{name:r.routeName,params:{inactive:Boolean,proxyType:"",connection:""}},{default:t(({route:a,t:p})=>[s(V,{items:r.data,predicate:r.networking.type==="gateway"?e=>!0:a.params.proxyType===""?e=>`${e.name}`===a.params.connection:e=>`${e.socketAddress.replace(":","_")}`===a.params.connection,find:!0},{default:t(({items:e})=>[s(g,null,{title:t(()=>[s(w,{variant:"y-stack",size:"small"},{default:t(()=>[B("h2",null,`
-+import{d as C,r as n,o as l,l as m,w as t,b as s,e as c,K as X,J as x,t as d,x as b,j as B,m as N}from"./index-DDZa3A1Z.js";const T=C({__name:"ConnectionInboundSummaryView",props:{data:{},overview:{},networking:{},routeName:{}},setup(u){const r=u;return($,o)=>{const _=n("XBadge"),w=n("XLayout"),v=n("XAction"),f=n("XTabs"),y=n("RouterView"),g=n("AppView"),V=n("DataCollection"),k=n("RouteView");return l(),m(k,{name:r.routeName,params:{inactive:Boolean,proxyType:"",connection:""}},{default:t(({route:a,t:p})=>[s(V,{items:r.data,predicate:r.networking.type==="gateway"?e=>!0:a.params.proxyType===""?e=>`${e.name}`===a.params.connection:e=>`${e.socketAddress.replace(":","_")}`===a.params.connection,find:!0},{default:t(({items:e})=>[s(g,null,{title:t(()=>[s(w,{variant:"y-stack",size:"small"},{default:t(()=>[B("h2",null,`
-               Inbound `+d(a.params.connection.replace("localhost","").replace("_",":")),1),o[0]||(o[0]=c()),e[0]?.state?(l(),m(_,{key:0,appearance:p(`common.status.appearance.${e[0].state}`,void 0,{defaultMessage:"neutral"})},{default:t(()=>[c(d(p(`http.api.value.${e[0].state}`)),1)]),_:2},1032,["appearance"])):N("",!0)]),_:2},1024)]),default:t(()=>[o[1]||(o[1]=c()),s(f,{selected:a.child()?.name},X({_:2},[x(a.children,({name:i})=>({name:`${i}-tab`,fn:t(()=>[s(v,{to:{name:i,query:{inactive:a.params.inactive}}},{default:t(()=>[c(d(p(`connections.routes.item.navigation.${i.split("-")[5]}`)),1)]),_:2},1032,["to"])])}))]),1032,["selected"]),o[2]||(o[2]=c()),s(y,null,{default:t(i=>[(l(),m(b(i.Component),{data:e[0],overview:r.overview,networking:r.networking},null,8,["data","overview","networking"]))]),_:2},1024)]),_:2},1024)]),_:2},1032,["items","predicate"])]),_:1},8,["name"])}}});export{T as default};
-```
-
-**File**: `app/kuma-ui/pkg/resources/data/assets/ConnectionInboundSummaryXdsConfigView-bK5JzffQ.js` (renamed, +1/-1)
-```diff
-@@ -1 +1 @@
--import{d as w,r as o,o as R,l as k,w as a,b as n,e as d,k as p,P as T,Y as V,t as b}from"./index-CojWqsI3.js";const E=w({__name:"ConnectionInboundSummaryXdsConfigView",props:{data:{},routeName:{},overview:{}},setup(m){const t=m;return(v,r)=>{const l=o("RouteTitle"),u=o("XAction"),_=o("XCodeBlock"),i=o("DataLoader"),g=o("AppView"),f=o("RouteView");return R(),k(f,{params:{codeSearch:"",codeFilter:!1,codeRegExp:!1,proxyType:"",mesh:"",proxy:"",connection:""},name:t.routeName},{default:a(({t:c,route:e,uri:x})=>[n(l,{render:!1,title:c("connections.routes.item.navigation.xds")},null,8,["title"]),r[0]||(r[0]=d()),n(g,null,{default:a(()=>[n(i,{data:[t.overview]},{default:a(({data:[y]})=>[n(i,{src:x(p(T),"/connections/xds/for/:proxyType/:name/:mesh/inbound/:inbound",{mesh:e.params.mesh||"*",name:y.id,inbound:"stat_prefix"in t.data?t.data.stat_prefix:`${t.data.port}`,proxyType:{ingresses:"zone-ingress",egresses:"zone-egress"}[e.params.proxyType]??"dataplane"})},{default:a(({data:[h],refresh:C})=>[n(_,{language:"yaml",code:p(V).stringify(h),"is-searchable":"",query:e.params.codeSearch,"is-filter-mode":e.params.codeFilter,"is-reg-exp-mode":e.params.codeRegExp,onQueryChange:s=>e.update({codeSearch:s}),onFilterModeChange:s=>e.update({codeFilter:s}),onRegExpModeChange:s=>e.update({codeRegExp:s})},{"primary-actions":a(()=>[n(u,{action:"refresh",appearance:"primary",onClick:C},{default:a(()=>[d(b(c("common.refresh")),1)]),_:2},1032,["onClick"])]),_:2},1032,["code","query","is-filter-mode","is-reg-exp-mode","onQueryChange","onFilterModeChange","onRegExpModeChange"])]),_:2},1032,["src"])]),_:2},1032,["data"])]),_:2},1024)]),_:1},8,["name"])}}});export{E as default};
-+import{d as w,r as o,o as R,l as k,w as a,b as n,e as d,k as p,P as T,Y as V,t as b}from"./index-DDZa3A1Z.js";const E=w({__name:"ConnectionInboundSummaryXdsConfigView",props:{data:{},routeName:{},overview:{}},setup(m){const t=m;return(v,r)=>{const l=o("RouteTitle"),u=o("XAction"),_=o("XCodeBlock"),i=o("DataLoader"),g=o("AppView"),f=o("RouteView");return R(),k(f,{params:{codeSearch:"",codeFilter:!1,codeRegExp:!1,proxyType:"",mesh:"",proxy:"",connection:""},name:t.routeName},{default:a(({t:c,route:e,uri:x})=>[n(l,{render:!1,title:c("connections.routes.item.navigation.xds")},null,8,["title"]),r[0]||(r[0]=d()),n(g,null,{default:a(()=>[n(i,{data:[t.overview]},{default:a(({data:[y]})=>[n(i,{src:x(p(T),"/connections/xds/for/:proxyType/:name/:mesh/inbound/:inbound",{mesh:e.params.mesh||"*",name:y.id,inbound:"stat_prefix"in t.data?t.data.stat_prefix:`${t.data.port}`,proxyType:{ingresses:"zone-ingress",egresses:"zone-egress"}[e.params.proxyType]??"dataplane"})},{default:a(({data:[h],refresh:C})=>[n(_,{language:"yaml",code:p(V).stringify(h),"is-searchable":"",query:e.params.codeSearch,"is-filter-mode":e.params.codeFilter,"is-reg-exp-mode":e.params.codeRegExp,onQueryChange:s=>e.update({codeSearch:s}),onFilterModeChange:s=>e.update({codeFilter:s}),onRegExpModeChange:s=>e.update({codeRegExp:s})},{"primary-actions":a(()=>[n(u,{action:"refresh",appearance:"primary",onClick:C},{default:a(()=>[d(b(c("common.refresh")),1)]),_:2},1032,["onClick"])]),_:2},1032,["code","query","is-filter-mode","is-reg-exp-mode","onQueryChange","onFilterModeChange","onRegExpModeChange"])]),_:2},1032,["src"])]),_:2},1032,["data"])]),_:2},1024)]),_:1},8,["name"])}}});export{E as default};
-```
-
-**File**: `app/kuma-ui/pkg/resources/data/assets/ConnectionOutboundSummaryClustersView-Bs7wjpHG.js` (renamed, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--import{d as T,r as a,o as p,l,w as n,b as t,e as m,k as V,P as E,c as F,I as v,J as B}from"./index-CojWqsI3.js";const M=T({__name:"ConnectionOutboundSummaryClustersView",props:{routeName:{},overview:{}},setup(u){const i=u;return(A,s)=>{const _=a("RouteTitle"),g=a("XAction"),f=a("XCodeBlock"),y=a("DataCollection"),d=a("DataLoader"),C=a("AppView"),h=a("RouteView");return p(),l(h,{params:{codeSearch:"",codeFilter:!1,codeRegExp:!1,proxyType:"",mesh:"",proxy:"",connection:""},name:i.routeName},{default:n(({route:e,uri:x})=>[t(_,{render:!1,title:"Clusters"}),s[1]||(s[1]=m()),t(C,null,{default:n(()=>[t(d,{data:[i.overview]},{default:n(({data:[R]})=>[t(d,{src:x(V(E),"/connections/clusters/for/:proxyType/:name/:mesh",{proxyType:{ingresses:"zone-ingress",egresses:"zone-egress"}[e.params.proxyType]??"dataplane",name:R.id,mesh:e.params.mesh||"*"})},{default:n(({data:[k],refresh:w})=>[(p(!0),F(v,null,B([e.params.connection],r=>(p(),l(y,{key:typeof r,items:k.split(`
-+import{d as T,r as a,o as p,l,w as n,b as t,e as m,k as V,P as E,c as F,I as v,J as B}from"./index-DDZa3A1Z.js";const M=T({__name:"ConnectionOutboundSummaryClustersView",props:{routeName:{},overview:{}},setup(u){const i=u;return(A,s)=>{const _=a("RouteTitle"),g=a("XAction"),f=a("XCodeBlock"),y=a("DataCollection"),d=a("DataLoader"),C=a("AppView"),h=a("RouteView");return p(),l(h,{params:{codeSearch:"",codeFilter:!1,codeRegExp:!1,proxyType:"",mesh:"",proxy:"",connection:""},name:i.routeName},{default:n(({route:e,uri:x})=>[t(_,{render:!1,title:"Clusters"}),s[1]||(s[1]=m()),t(C,null,{default:n(()=>[t(d,{data:[i.overview]},{default:n(({data:[R]})=>[t(d,{src:x(V(E),"/connections/clusters/for/:proxyType/:name/:mesh",{proxyType:{ingresses:"zone-ingress",egresses:"zone-egress"}[e.params.proxyType]??"dataplane",name:R.id,mesh:e.params.mesh||"*"})},{default:n(({data:[k],refresh:w})=>[(p(!0),F(v,null,B([e.params.connection],r=>(p(),l(y,{key:typeof r,items:k.split(`
- `),predicate:c=>c.startsWith(`${r}::`)},{default:n(({items:c})=>[t(f,{language:"json",code:c.map(o=>o.replace(`${r}::`,"")).join(`
- `),"is-searchable":"",query:e.params.codeSearch,"is-filter-mode":e.params.codeFilter,"is-reg-exp-mode":e.params.codeRegExp,onQueryChange:o=>e.update({codeSearch:o}),onFilterModeChange:o=>e.update({codeFilter:o}),onRegExpModeChange:o=>e.update({codeRegExp:o})},{"primary-actions":n(()=>[t(g,{action:"refresh",appearance:"primary",onClick:w},{default:n(()=>[...s[0]||(s[0]=[m(`
-                     Refresh
-```
-
-**File**: `app/kuma-ui/pkg/resources/data/assets/ConnectionOutboundSummaryStatsView-cp685jlW.js` (renamed, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--import{d as w,r as a,o as k,l as R,w as n,b as t,e as d,k as A,P as T}from"./index-CojWqsI3.js";const v=w({__name:"ConnectionOutboundSummaryStatsView",props:{networking:{},routeName:{},overview:{}},setup(i){const r=i;return(V,s)=>{const m=a("RouteTitle"),l=a("XAction"),u=a("XCodeBlock"),_=a("DataCollection"),p=a("DataLoader"),g=a("AppView"),f=a("RouteView");return k(),R(f,{params:{codeSearch:"",codeFilter:!1,codeRegExp:!1,mesh:"",proxy:"",proxyType:"",connection:""},name:r.routeName},{default:n(({route:e,uri:x})=>[t(m,{render:!1,title:"Stats"}),s[1]||(s[1]=d()),t(g,null,{default:n(()=>[t(p,{data:[r.overview]},{default:n(({data:[y]})=>[t(p,{src:x(A(T),"/connections/stats/for/:proxyType/:name/:mesh/:socketAddress",{proxyType:{ingresses:"zone-ingress",egresses:"zone-egress"}[e.params.proxyType]??"dataplane",name:y.id,mesh:e.params.mesh||"*",socketAddress:r.networking.inboundAddress})},{default:n(({data:[C],refresh:h})=>[t(_,{items:C.raw.split(`
-+import{d as w,r as a,o as k,l as R,w as n,b as t,e as d,k as A,P as T}from"./index-DDZa3A1Z.js";const v=w({__name:"ConnectionOutboundSummaryStatsView",props:{networking:{},routeName:{},overview:{}},setup(i){const r=i;return(V,s)=>{const m=a("RouteTitle"),l=a("XAction"),u=a("XCodeBlock"),_=a("DataCollection"),p=a("DataLoader"),g=a("AppView"),f=a("RouteView");return k(),R(f,{params:{codeSearch:"",codeFilter:!1,codeRegExp:!1,mesh:"",proxy:"",proxyType:"",connection:""},name:r.routeName},{default:n(({route:e,uri:x})=>[t(m,{render:!1,title:"Stats"}),s[1]||(s[1]=d()),t(g,null,{default:n(()=>[t(p,{data:[r.overview]},{default:n(({data:[y]})=>[t(p,{src:x(A(T),"/connections/stats/for/:proxyType/:name/:mesh/:socketAddress",{proxyType:{ingresses:"zone-ingress",egresses:"zone-egress"}[e.params.proxyType]??"dataplane",name:y.id,mesh:e.params.mesh||"*",socketAddress:r.networking.inboundAddress})},{default:n(({data:[C],refresh:h})=>[t(_,{items:C.raw.split(`
- `),predicate:c=>c.includes(`.${e.params.connection}.`)},{default:n(({items:c})=>[t(u,{language:"json",code:c.map(o=>o.replace(`${e.params.connection}.`,"")).join(`
- `),"is-searchable":"",query:e.params.codeSearch,"is-filter-mode":e.params.codeFilter,"is-reg-exp-mode":e.params.codeRegExp,onQueryChange:o=>e.update({codeSearch:o}),onFilterModeChange:o=>e.update({codeFilter:o}),onRegExpModeChange:o=>e.update({codeRegExp:o})},{"primary-actions":n(()=>[t(l,{action:"refresh",appearance:"primary",onClick:h},{default:n(()=>[...s[0]||(s[0]=[d(`
-                   Refresh
+@@ -0,0 +1,48 @@
++package k8s_test
++
++import (
++	"context"
++	"strings"
++
++	. "github.com/onsi/ginkgo/v2"
++	. "github.com/onsi/gomega"
++	kube_core "k8s.io/api/core/v1"
++	kube_apierrs "k8s.io/apimachinery/pkg/api/errors"
++
++	common_api "github.com/kumahq/kuma/v3/api/common/v1alpha1"
++	"github.com/kumahq/kuma/v3/pkg/core/resources/labels"
++	"github.com/kumahq/kuma/v3/pkg/core/resources/store"
++	meshtimeout_api "github.com/kumahq/kuma/v3/pkg/plugins/policies/meshtimeout/api/v1alpha1"
++	_ "github.com/kumahq/kuma/v3/pkg/plugins/policies/meshtimeout/k8s/v1alpha1"
++	"github.com/kumahq/kuma/v3/pkg/plugins/resources/k8s"
++)
++
++var _ = Describe("KubernetesStore objects the API server rejects", func() {
++	const systemNamespace = "kuma-system"
++
++	BeforeEach(func() {
++		err := k8sClient.Create(context.Background(), &kube_core.Namespace{Name: systemNamespace})
++		if !kube_apierrs.IsAlreadyExists(err) {
++			Expect(err).ToNot(HaveOccurred())
++		}
++	})
++
++	// KDS NACKs a resource the store rejects as invalid instead of failing the
++	// whole sync, so the API server's verdict has to come back as ErrorInvalid.
++	It("should return ErrorInvalid for an update the API server rejects", func() {
++		// given
++		s, err := k8s.NewStore(k8sClient, k8sClientScheme, k8s.NewSimpleConverter(systemNamespace, labels.ControlPlane{}), systemNamespace, false)
++		Expect(err).ToNot(HaveOccurred())
++		r := meshtimeout_api.NewMeshTimeoutResource()
++		r.Spec = &meshtimeout_api.MeshTimeout{
++			TargetRef: &common_api.TopLevelTargetRef{Kind: common_api.TopLevelTargetRefKindMesh},
++		}
++		Expect(s.Create(context.Background(), r, store.CreateByKey("invalid-update."+systemNamespace, "default"))).To(Succeed())
++
++		// when the update carries a label value over 63 characters
++		err = s.Update(context.Background(), r, store.UpdateWithLabels(map[string]string{"test.kuma.io/marker": strings.Repeat("a", 64)}))
++
++		// then
++		Expect(store.IsInvalid(err)).To(BeTrue(), "%v", err)
++	})
++})
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #19589** (2026-12-14): ci(e2e): pull docker.io-prefixed images through the Docker Hub mirror (@lobkovilya)
-- **PR #19588** (2026-12-14): chore(lint): fix golangci-lint 2.16.0 findings (@lukidzi)
-- **PR #19587** (2026-12-14): ci(e2e): pull Docker Hub images through an optional registry mirror (backport of #19550, #19584) (@lobkovilya)
-- **PR #19586** (2026-12-14): ci(e2e): pull Docker Hub images through an optional registry mirror (backport of #19550, #19584) (@lobkovilya)
-- **PR #19585** (2026-12-14): ci(e2e): pull Docker Hub images through an optional registry mirror (backport of #19550, #19584) (@lobkovilya)
-- **PR #19584** (2026-12-14): ci(e2e): support a Docker Hub mirror role in another account (@lobkovilya)
+- **PR #19598** (2026-12-15): fix(kds): nack upstream updates the store rejects (backport of #19597) (@kumahq[bot])
+- **PR #19597** (2026-12-15): fix(kds): nack upstream updates the store rejects (@slonka)
+- **PR #19596** (2026-12-15): perf(make): skip network and tool lookups at parse (backport of #18690) (@lobkovilya)
+- **PR #19595** (2026-12-15): perf(make): skip network and tool lookups at parse (backport of #18690) (@lobkovilya)
+- **PR #19594** (2026-12-15): ci(runners): let RUNNERS_MASTER variables move master e2e off GitHub-hosted runners (@lobkovilya)
+- **PR #19592** (2026-12-15): ci(e2e): pull docker.io-prefixed images through the Docker Hub mirror (backport of #19589) (@lobkovilya)
 
 ---
 
@@ -1538,21 +1301,27 @@ Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci(e2e): pull docker.io-prefixed images through the Docker Hub mirror
+## X. kds): nack upstream updates the store rejects
 
 **RULE**:
-When implementing operations in `test/framework/utils/utils.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kumahq/kuma. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `UPGRADE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kumahq/kuma. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `db4c9379`: ci(e2e): pull docker.io-prefixed images through the Docker Hub mirror. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b6cf016a`: kds): nack upstream updates the store rejects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/framework/utils/utils.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `UPGRADE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	image = strings.TrimPrefix(image, "docker.io/")
+### A zone NACKs an upstream update it can't store
+
+When a zone control plane can't store an update from the global, for example because this version's validation rejects a policy the global still sends, it now NACKs that one resource and applies the rest of the batch.
+Before, the same update failed the sync of the whole resource type until the resource was fixed upstream.
+Creates already behaved this way; updates now do too, in the retry after a write conflict as well.
+An older zone keeps failing the sync, so avoid leaving zones on the previous version for long.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1562,4 +1331,4 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `db4c9379` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b6cf016a` are properly handled with clean fallback behavior.

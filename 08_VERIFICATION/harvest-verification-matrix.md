@@ -19196,3 +19196,9 @@
 | `CYCLE-20261215-H60Z` | `2026-12-15T20:24:40.643Z` | `SeaQL/sea-orm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14219` | Yes (`f78eba0c...`) |
 | `CYCLE-20261215-VZNZ` | `2026-12-15T20:36:12.239Z` | `google/closure-compiler` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14220` | Yes (`86c8f082...`) |
 | `CYCLE-20261215-W1G7` | `2026-12-15T20:36:14.551Z` | `wzh4869/AppPorts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14221` | Yes (`eac30052...`) |
+| `CYCLE-20261215-FX85` | `2026-12-15T20:51:42.197Z` | `sveltejs/svelte` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14222` | Yes (`b2811d15...`) |
+| `CYCLE-20261215-FXKI` | `2026-12-15T20:51:42.642Z` | `mikelikesdesign/SwiftUI-experiments` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md` | Yes (`0ad901a4...`) |
+| `CYCLE-20261215-FZ46` | `2026-12-15T20:51:44.646Z` | `kumahq/kuma` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kumahq-kuma-learnings.md` | Yes (`4ea960f7...`) |
+| `CYCLE-20261215-G2WL` | `2026-12-15T20:51:49.557Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14223` | Yes (`85948e28...`) |
+| `CYCLE-20261215-JNUT` | `2026-12-15T20:54:36.677Z` | `zvec-ai/zvec-grep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14224, Rule 14225, Rule 14226` | Yes (`e0ba03fd...`) |
+| `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T20:55:26.571Z` | `mikelikesdesign-swiftui-experiments` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-081D6BB4` [Domain D] | Yes (`97e828ae...`) |

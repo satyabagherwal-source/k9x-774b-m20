@@ -3333,10 +3333,10 @@
     "repository": "kumahq/kuma",
     "platform": "github",
     "sourceUrl": "https://github.com/kumahq/kuma",
-    "sourceVersion": "bc6eb026",
+    "sourceVersion": "b6cf016a",
     "license": "Apache-2.0",
-    "contentHash": "7ccfdfe3b7b8869c22f6a7c662ccf12c734c9ae144be9196323af8bbee2328f3",
-    "lastHarvestedAt": "2026-12-14T18:16:05.162Z",
+    "contentHash": "4ea960f76440103becdfea7b48ae47ab8e16f4243a105469c48483f0a090fbca",
+    "lastHarvestedAt": "2026-12-15T20:51:44.652Z",
     "learningId": "learn-github-kumahq-kuma"
   },
   "cilium-cilium": {
@@ -7133,10 +7133,10 @@
     "repository": "zvec-ai/zvec-grep",
     "platform": "github",
     "sourceUrl": "https://github.com/zvec-ai/zvec-grep",
-    "sourceVersion": "8391b0d8",
+    "sourceVersion": "b750627e",
     "license": "Apache-2.0",
-    "contentHash": "d4cfb47ab2fd4e777bfce7137ab0a8164e161f94641b1e1bae51a96ba594c800",
-    "lastHarvestedAt": "2026-12-12T11:31:43.442Z",
+    "contentHash": "e0ba03fda6c284ad9228efca6b1e9a65fd73dde30dc7aff03c47f32df31242c5",
+    "lastHarvestedAt": "2026-12-15T20:54:36.683Z",
     "learningId": "learn-github-zvec-ai-zvec-grep"
   },
   "jetbrains-kotlinconf-app": {
@@ -7293,10 +7293,10 @@
     "repository": "alibaba/zvec",
     "platform": "github",
     "sourceUrl": "https://github.com/alibaba/zvec",
-    "sourceVersion": "8507d62e",
+    "sourceVersion": "4bda9089",
     "license": "Apache-2.0",
-    "contentHash": "49a4601f5c103bc1c4f9fff2e5993f7249748114ed6b3a168ade6af918c9669a",
-    "lastHarvestedAt": "2026-12-14T15:04:10.817Z",
+    "contentHash": "85948e28cfbe0911016951d48df51d2a74a9c4421df05f44c7ee35e3dd282b5f",
+    "lastHarvestedAt": "2026-12-15T20:51:49.563Z",
     "learningId": "learn-github-alibaba-zvec"
   },
   "zenbu-labs-terminal-browser": {
@@ -9763,10 +9763,10 @@
     "repository": "mikelikesdesign/SwiftUI-experiments",
     "platform": "github",
     "sourceUrl": "https://github.com/mikelikesdesign/SwiftUI-experiments",
-    "sourceVersion": "1474851c",
+    "sourceVersion": "2e4daf05",
     "license": "MIT",
-    "contentHash": "7deed8688855e6829da2f3ef768eb6b307a309a75ebed174fa0cb548be054694",
-    "lastHarvestedAt": "2026-12-08T22:55:09.867Z",
+    "contentHash": "0ad901a461c270ef03a3d0644b80d95b81016613242b44baab3f592fef344bd1",
+    "lastHarvestedAt": "2026-12-15T20:51:42.648Z",
     "learningId": "learn-github-mikelikesdesign-swiftui-experiments"
   },
   "jsonld-java-jsonld-java": {
@@ -9963,10 +9963,10 @@
     "repository": "sveltejs/svelte",
     "platform": "github",
     "sourceUrl": "https://github.com/sveltejs/svelte",
-    "sourceVersion": "09b3f114",
+    "sourceVersion": "a3e90573",
     "license": "MIT",
-    "contentHash": "95563db55e81aaf9b405654f8c070dc5716e4d933e1c470d9aee1af883b56e60",
-    "lastHarvestedAt": "2026-12-07T15:12:25.305Z",
+    "contentHash": "b2811d155ceb0f81c72fc9b47b7cab0318720509f07fbe88933566ce8b3f6a65",
+    "lastHarvestedAt": "2026-12-15T20:51:42.203Z",
     "learningId": "learn-github-sveltejs-svelte"
   },
   "solidjs-solid": {

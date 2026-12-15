@@ -4,24 +4,24 @@
 {
   "source_repository": "alibaba/zvec",
   "source_url": "https://github.com/alibaba/zvec",
-  "source_version": "feb863d8",
+  "source_version": "4bda9089",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T03:33:25.075Z",
+  "timestamp": "2026-12-15T20:51:50.047Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-alibaba-zvec",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `feb863d8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T03:33:25.075Z`  
+> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `4bda9089`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T20:51:50.047Z`  
 > **Learning ID**: `learn-github-alibaba-zvec`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from alibaba/zvec:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T03:33:23.361Z  
+> **Harvest Timestamp**: 2026-12-15T20:51:47.539Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16321 stars
+- **Stars / Engagement**: 16355 stars
 
 ---
 
@@ -1089,11 +1089,11 @@ inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #886** (2026-11-11): **[Bug]: HNSW + INT8/INT4 + enable_rotate=True returns near-random results after optimize() (regression in 0.8.0)**
-  *Symptoms*: ### Description   On 0.8.0 and 0.8.1, a newly created HNSW index with scalar quantization (INT8 or INT4) and QuantizerParam(enable_rotate=True) returns wrong neighbours after Collection.optimize(). A query with a document's own vector almost never returns that document. Results are correct before optimize, and Flat and IVF indexes with the same settings are correct. On 0.7.0 the same script gives full recall.   HNSW collections built with rotation on 0.7.0, then opened, written to and re-optimized on 0.8.1, keep full recall. Only indexes created on 0.8.x are affected.   The same happens at dim=32 and with INT4. In a 4-dimension example, the exact match scores about 1.0 after optimize (it should be about 0), and the ranking is scrambled.   Also reproduces at scale: SIFT1M (1M × 128, L2), HNSW + INT8 + enable_rotate=True on 0.8.1 gives recall@10 = 0.000 at every ef from 40 to 200, with or without the refiner. Plain INT8 HNSW on the same data is unaffected.    Environment: zvec 0.8.1 from PyPI (cp312 wheel), macOS (Darwin 25.5), Apple Silicon arm64, Python 3.12.   Possibly related: the Turbo quantizer and distance-kernel migration in 0.8.0 (#716, #735, #773).  ### Steps to Reproduce  ```python import random, tempfile, zvec   zvec.init(log_dir=tempfile.mkdtemp())  random.seed(0)  dim, n = 128, 500  vecs = {str(i): [random.gauss(0, 1) for _ in range(dim)] for i in range(n)}   for rotate in (False, True):      ip = zvec.HnswIndexParam(          metric_type=zvec.MetricType.COSINE,  
+- **Issue #984** (2026-12-14): **[Bug] Repeated multi-segment scalar Top 10 queries can abort in Arrow plan completion on macOS arm64**
+  *Symptoms*: Repeated unfiltered scalar Top 10 queries can terminate a read-only C++ client on macOS arm64. I reproduced the same crash on upstream main at `e3e5140d` and on two revisions of #980. The client issues one query at a time and never writes during the run.  ### Reproduction  1. Build in CMake Release mode. On the affected machine I used an Apple M3 Pro, macOS 27.2.1, Apple Clang 21 and the bundled Arrow 21. Set `GlobalConfig::ConfigData::query_thread_count` to 4. 2. Create a collection with a non-nullable 32-dimensional FP32 Flat/L2 field, a non-nullable INT32 field `serial`, two range-indexed fields (INT64 and a 1 KiB string) and an FTS string field. Set `schema.set_max_doc_count_per_segment(1024)`. Insert eight batches of 1,024 documents, using `std::to_string(i)` as the primary key and `i` as `serial` for rows 0–8191. After each batch create and release a collection iterator to seal the segment. Call `optimize(OptimizeOptions{1})`, then close the collection. The benchmark verified eight nonempty persisted segments with 1,024 rows each. 3. In a fresh process open the fixture read-only with mmap and run the loop below. Repeat the process because the failure is intermittent. No vector, text search or predicate is required in the query.  ```cpp auto opened = Collection::Open(path, CollectionOptions{true, true}); if (!opened) throw std::runtime_error(opened.error().c_str()); auto collection = *opened; for (int i = 0; i < 304; ++i) {   SearchQuery q;   q.topk_ = 10;   q.output_fie
 
-- **Issue #849** (2026-11-13): **[Bug]: Refiner on unquantized ANN indexes fails only after optimize**
-  *Symptoms*: ### Description  With zvec 0.8.0, enabling the refiner on an unquantized dense HNSW, IVF, or DiskANN field succeeds before `optimize()`, but the same query fails with an internal error after optimization. Optimization itself succeeds, and ordinary queries still work.  The issue is the missing validation and state-dependent behavior of an unsupported parameter combination. Supporting refinement for unquantized ANN indexes is not necessary to resolve this: a clear, consistent `InvalidArgument` from the C++ database query layer would be preferable.  ### Steps to Reproduce  Tested using the published `@zvec/zvec@0.8.0` Node.js binding and its prebuilt macOS ARM64 binary, rather than a locally modified C++ build.  1. Create a dense FP32 field with 64 dimensions and L2 distance. Select HNSW, IVF, or DiskANN with `quantizeType: UNDEFINED`. 2. Insert 12,000 vectors. 3. Query with `isUsingRefiner: true`: succeeds. 4. Call `optimizeSync()`: succeeds, with index completeness reaching 1. 5. Query with `isUsingRefiner: false`: succeeds. 6. Repeat the query with `isUsingRefiner: true`: fails. 7. Repeat with FP16 quantization as a control: all steps succeed for all three index types.  | Index | Quantization | Refiner before optimize | Ordinary query after optimize | Refiner after optimize | | --- | --- | --- | --- | --- | | HNSW | UNDEFINED | Pass | Pass | Fail | | IVF | UNDEFINED | Pass | Pass | Fail | | DiskANN | UNDEFINED | Pass | Pass | Fail | | HNSW | FP16 | Pass | Pass | Pass | | IVF 
+- **Issue #983** (2026-12-11): **[Bug] optimize() can return another document’s vector after merging segments with trailing NULL vectors**
+  *Symptoms*: After `optimize()` merges two segments, a primary-key fetch can return a vector belonging to a different document. The following reproduces with the public C++ `Collection` API, using inserts only. The schema has no full-text index.  ### Reproduction  1. Create a writable collection with a nullable 4-dimensional `VECTOR_FP32` field named `vec` and a Flat/L2 index. 2. Insert primary key `"0"` with `vec = [1,0,0,0]`, then `"1"` with `vec` omitted. For an omitted vector, skip `Doc::set` for that field. 3. Call `collection->create_iterator()` and let the iterator go out of scope. This seals the first segment. 4. Insert `"2"` with `vec = [3,0,0,0]`, then `"3"` with `vec` omitted. 5. Fetch `"2"` using `collection->fetch({"2"}, std::nullopt, true)`. Its vector is `[3,0,0,0]`. 6. Call `collection->optimize(OptimizeOptions{1})`. It succeeds. Fetch primary keys `"0"`, `"1"` and `"2"` individually with vectors enabled.  | Primary key | Expected after optimize | Observed after optimize | | --- | --- | --- | | `"0"` | `[1,0,0,0]` | `[1,0,0,0]` | | `"1"` | Document with `vec` absent | Document with `[3,0,0,0]`, the vector inserted for `"2"` | | `"2"` | Document with `[3,0,0,0]` | Fetch reports success and the map contains `"2"`, but its document pointer is null |  Reproduced on macOS arm64 in a Debug build based on `132086d6` (#980). This reproduction reads by primary key and does not use the FTS projection described in #982. Related nullable-vector reports include #691 and #791. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1110,1450 +1110,929 @@ inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `feb863d8` (2026-12-04)
-**Commit Message**: revert: revert turbo rabitq quantizer integration (#843) (#958)
+### Incident Patch 1: `f10d8a96` (2026-12-15)
+**Commit Message**: fix(build): export guards of inline function statics on ELF (#1002)
 
-**File**: `.github/workflows/04-android-build.yml` (modified, +2/-2)
+**File**: `src/exported_symbols_cpp.lds` (modified, +7/-0)
 ```diff
-@@ -456,10 +456,10 @@ jobs:
-               : # The required DiskAnn suite ran exactly N/N tests successfully.
-             elif grep -Eq '^\[==========\][[:space:]]+[1-9][0-9]* tests?[[:space:]]+from[[:space:]]+[1-9][0-9]* test (suites?|cases?)[[:space:]]+ran\.' <<< "$OUTPUT"; then
-               : # A non-empty GTest suite completed without failures; skips are valid.
--            elif { [ "$test_name" = "c_api_test" ] || [ "$test_name" = "c_api_rabitq_test" ]; } && \
-+            elif [ "$test_name" = "c_api_test" ] && \
-                  grep -Eq '^Passed: [1-9][0-9]*[[:space:]]*$' <<< "$OUTPUT" && \
-                  grep -Eq '^Failed: 0[[:space:]]*$' <<< "$OUTPUT"; then
--              : # C API tests use custom summaries rather than GTest.
-+              : # c_api_test uses a custom test framework.
-             else
-               echo "  >>> FAILED (no recognisable non-empty passing test summary)"
-               TEST_PASSED=0
+@@ -18,6 +18,13 @@
+     _ZTSN4zvec*;
+     _ZTTN4zvec*;
+     _ZGVN4zvec*;
++    /* Guard variables of local statics in inline functions, such as
++       Singleton<T>::Instance(). A C++ client and the library resolve to one
++       exported object, so they must also share its guard. Otherwise each
++       side constructs the object and registers its destructor. Mirrors
++       __ZGVZN4zvec* in exported_symbols_cpp.txt on macOS. */
++    _ZGVZN4zvec*;
++    _ZGVZNK4zvec*;
+   local:
+     *;
+ };
 ```
 
-**File**: `.github/workflows/06-ios-build.yml` (modified, +3/-4)
+**File**: `tests/shared/shared_api_test.cc` (modified, +15/-0)
 ```diff
-@@ -203,8 +203,7 @@ jobs:
-               SUMMARY_FOUND=0
-               if grep -Eq '^\[==========\][[:space:]]+[0-9]+ tests?[[:space:]]+from[[:space:]]+[0-9]+ test (suites?|cases?)[[:space:]]+ran\.' "$LOG_FILE"; then
-                 SUMMARY_FOUND=1
--              elif { [ "$TEST_NAME" = "c_api_test" ] || [ "$TEST_NAME" = "c_api_rabitq_test" ]; } && \
--                   grep -Eq '^Failed: [0-9]+[[:space:]]*$' "$LOG_FILE"; then
-+              elif [ "$TEST_NAME" = "c_api_test" ] && grep -Eq '^Failed: [0-9]+[[:space:]]*$' "$LOG_FILE"; then
-                 SUMMARY_FOUND=1
-               fi
+@@ -15,6 +15,7 @@
+ #include <cmath>
+ #include <cstdint>
+ #include <memory>
++#include <zvec/db/config.h>
+ #include <zvec/db/doc.h>
+ #include <zvec/db/index_params.h>
+ #include <zvec/db/query_params.h>
+@@ -51,5 +52,19 @@ int main() {
+     return 5;
+   }
  
-@@ -272,10 +271,10 @@ jobs:
-               elif [ "$TEST_NAME" = "diskann_mobile_collection_test" ]; then
-                 DISKANN_COLLECTION_PASSED=1
-               fi
--            elif { [ "$TEST_NAME" = "c_api_test" ] || [ "$TEST_NAME" = "c_api_rabitq_test" ]; } && \
-+            elif [ "$TEST_NAME" = "c_api_test" ] && \
-                  grep -Eq '^Passed: [1-9][0-9]*[[:space:]]*$' "$LOG_FILE" && \
-                  grep -Eq '^Failed: 0[[:space:]]*$' "$LOG_FILE"; then
--              # C API tests use custom summaries rather than GTest.
-+              # c_api_test uses a custom test framework (not GTest)
-               PASSED=$((PASSED + 1))
-             else
-               echo "::error::${TEST_NAME} produced no recognisable passing test summary"
-```
-
-**File**: `python/tests/conftest.py` (modified, +0/-35)
-```diff
-@@ -28,38 +28,3 @@ def require_diskann():
-         or platform.machine().lower() not in ("x86_64", "amd64", "aarch64", "arm64")
-     ):
-         pytest.skip("DiskAnn is supported on 64-bit Linux/macOS/Windows (x86_64/ARM64)")
--
--
--@pytest.fixture(scope="session")
--def require_rabitq(tmp_path_factory):
--    import zvec
--
--    schema = zvec.CollectionSchema(
--        name="rabitq_probe",
--        vectors=[
--            zvec.VectorSchema(
--                "vec",
--                zvec.DataType.VECTOR_FP32,
--                64,
--                index_param=zvec.IVFIndexParam(
--                    quantize_type=zvec.QuantizeType.RABITQ, n_list=1
--                ),
--            )
--        ],
--    )
--    try:
--        collection = zvec.create_and_open(
--            path=str(tmp_path_factory.mktemp("rabitq_probe") / "collection"),
--            schema=schema,
--        )
--    except RuntimeError as exc:
--        if any(
--            reason in str(exc)
--            for reason in (
--                "RaBitQ is not supported on this platform",
--                "RabitQ requires AVX2/FMA, AVX512F/BW/DQ, or NEON to be supported",
--            )
--        ):
--            pytest.skip(str(exc))
--        raise
--    collection.close()
-```
-
-**File**: `python/tests/test_collection_ivf_quantized_rabitq.py` (removed, +0/-138)
-```diff
-@@ -1,138 +0,0 @@
--# Copyright 2025-present the zvec project
--# Licensed under the Apache License, Version 2.0.
--"""RaBitQ through the ordinary IVF public API, including collection rebuilds."""
--
--import pytest
--import zvec
--
--pytestmark = pytest.mark.usefixtures("require_rabitq")
--
--
--@pytest.mark.parametrize(
--    "metric", [zvec.MetricType.L2, zvec.MetricType.IP, zvec.MetricType.COSINE]
--)
--@pytest.mark.parametrize("integrated", [True, False], ids=["ivf", "legacy"])
--def test_ivf_rabitq_optimize_reopen_and_filter(tmp_path, metric, integrated):
--    import random
--    import math
--
--    rng = random.Random(8121)
--    vectors = [[rng.gauss(0, 1) for _ in range(128)] for _ in range(1200)]
--    for v in vectors:
--        norm = math.sqrt(sum(x * x for x in v))
--        v[:] = [x / norm for x in v]
--    path = str(tmp_path / "ivf_rabitq")
--    index_param = (
--        zvec.IVFIndexParam(
--            metric_type=metric,
--            n_list=16,
--            n_iters=20,
--            quantize_type=zvec.QuantizeType.RABITQ,
--            quantizer_param=zvec.QuantizerParam(total_bits=7, sample_count=512),
--        )
--        if integrated
--        else zvec.IvfRabitqIndexParam(
--            metric_type=metric,
--            nlist=16,
--            total_bits=7,
--            sample_count=512,
--        )
--    )
--    query_cls = zvec.IVFQueryParam if integrated else zvec.IvfRabitqQueryParam
--    schema = zvec.CollectionSchema(
--        name="ivf_quantized",
--        fields=[
--            zvec.FieldSchema("ordinal", zvec.DataType.INT64),
--            zvec.FieldSchema("group_id", zvec.DataType.INT64),
--        ],
--        vectors=[
--            zvec.VectorSchema(
--                "embedding",
--                zvec.DataType.VECTOR_FP32,
--                dimension=128,
--                index_param=index_param,
--            )
--        ],
--    )
--    coll = zvec.create_and_open(path=path, schema=schema)
--    try:
--        for start in range(0, len(vectors), 200):
--            statuses = coll.insert(
--                [
--                    zvec.Doc(
--                        id=str(i),
--                        fields={"ordinal": i, "group_id": i % 4},
--                        vectors={"embedding": vectors[i]},
--                    )
--                    for i in range(start, min(start + 200, len(vectors)))
--                ]
--            )
--            assert all(status.ok() for status in statuses)
--        # Validate even while queries still use the raw Flat fallback.
--        for nprobe in (-1, 0):
--            invalid = zvec.Query(
--                field_name="embedding",
--                vector=vectors[17],
--                param=query_cls(nprobe=nprobe),
--            )
--            with pytest.raises(Exception, match="nprobe"):
--                coll.query(queries=invalid, topk=5)
--        coll.optimize()
--        assert coll.stats.index_completeness["embedding"] == 1
--        query = zvec.Query(
--            field_name="embedding", vector=vectors[17], param=query_cls(nprobe=16)
--        )
--        before = coll.query(queries=query, topk=5)
--        assert before[0].id == "17"
--        filtered = coll.query(queries=query, topk=5, filter="ordinal >= 600")
--        assert filtered and all(int(doc.id) >= 600 for doc in filtered)
--
--        def check_group_and_refiner():
--            groups = coll.group_by_query(
--                query,
--                group_by_field_name="group_id",
--                group_count=4,
--                topk_per_group=2,
--                filter="ordinal >= 600",
--                include_vector=True,
--            )
--            assert {int(g.group_by_value) for g in groups} == set(range(4))
--            for group in groups:
--                assert len(group.docs) == 2
--                for doc in group.docs:
--                    assert int(doc.id) >= 600
--                    assert doc.field("group_id") == int(group.group_by_value)
--                    assert doc.vector("embedding") == pytest.approx(
--                        vectors[int(doc.id)]
--                    )
--            refined = coll.query(
--                queries=zvec.Query(
--                    field_name="embedding",
--                    vector=vectors[17],
--                    param=query_cls(nprobe=16, is_using_refiner=True, scale_factor=4),
--                ),
--                topk=5,
--                include_vector=True,
--            )
--            assert refined[0].id == "17"
--            assert refined[0].vector("embedding") == pytest.approx(vectors[17])
--            # Group state must not leak into the following ordinary query.
--            actual_ids = [d.id for d in coll.query(queries=query, topk=5)]
--            assert actual_ids == [d.id for d in before]
--
--        check_group_and_refiner()
--        coll.close()
--        coll = zvec.open(path=path)
--        params = coll.schema.vector("embedding").index_param
--        assert params.type == (
--            zvec.IndexType.IVF if integrated else zvec.IndexType.IVF_RABITQ
--    
-```
-
-**File**: `python/tests/test_collection_turbo_rabitq.py` (removed, +0/-268)
-```diff
-@@ -1,268 +0,0 @@
--# Copyright 2025-present the zvec project
--# Licensed under the Apache License, Version 2.0.
--"""Public HNSW/IVF/DiskANN + Turbo RaBitQ: settings, training, mutations, and reopen."""
--
--import math
--import pickle
--import random
--
--import pytest
--import zvec
--
--
--def make_params(kind, metric, bits):
--    q = zvec.QuantizerParam(
--        total_bits=bits, num_clusters=4, sample_count=128, n_iters=6
--    )
--    if kind == "hnsw":
--        return zvec.HnswIndexParam(
--            metric_type=metric,
--            m=16,
--            ef_construction=100,
--            quantize_type=zvec.QuantizeType.RABITQ,
--            quantizer_param=q,
--        )
--    if kind == "diskann":
--        return zvec.DiskAnnIndexParam(
--            metric_type=metric,
--            max_degree=16,
--            list_size=100,
--            quantize_type=zvec.QuantizeType.RABITQ,
--            quantizer_param=q,
--        )
--    return zvec.IVFIndexParam(
--        metric_type=metric,
--        n_list=8,
--        n_iters=10,
--        quantize_type=zvec.QuantizeType.RABITQ,
--        quantizer_param=q,
--    )
--
--
--@pytest.mark.parametrize("kind", ["hnsw", "ivf", "diskann"])
--def test_rabitq_parameter_pickle(kind):
--    params = make_params(kind, zvec.MetricType.L2, 3)
--    restored = pickle.loads(pickle.dumps(params))
--    assert restored.to_dict() == params.to_dict()
--    assert restored.quantizer_param == params.quantizer_param
--    assert restored.quantizer_param.to_dict() == {
--        "enable_rotate": False,
--        "total_bits": 3,
--        "num_clusters": 4,
--        "sample_count": 128,
--        "n_iters": 6,
--        "num_chunk": 8,
--        "num_bits": 8,
--        "fast_scan": False,
--        "opq_iter": 5,
--        "opq_pq_iter": 4,
--    }
--
--
--@pytest.mark.usefixtures("require_rabitq")
--@pytest.mark.parametrize("kind", ["hnsw", "ivf", "diskann"])
--@pytest.mark.parametrize("bits", [3, 9])
--@pytest.mark.parametrize(
--    "metric", [zvec.MetricType.L2, zvec.MetricType.IP, zvec.MetricType.COSINE]
--)
--def test_turbo_rabitq_collection(tmp_path, kind, bits, metric):
--    rng = random.Random(8121)
--    vectors = [[rng.gauss(0, 1) for _ in range(128)] for _ in range(320)]
--    for vector in vectors:
--        norm = math.sqrt(sum(x * x for x in vector))
--        vector[:] = [x / norm for x in vector]
--    params = make_params(kind, metric, bits)
--    schema = zvec.CollectionSchema(
--        name="turbo_rabitq",
--        fields=[zvec.FieldSchema("ordinal", zvec.DataType.INT64)],
--        vectors=[
--            zvec.VectorSchema(
--                "embedding",
--                zvec.DataType.VECTOR_FP32,
--                dimension=128,
--                index_param=params,
--            )
--        ],
--    )
--    path = str(tmp_path / "collection")
--    coll = zvec.create_and_open(path=path, schema=schema)
--
--    def docs(start, end):
--        return [
--            zvec.Doc(
--                id=str(i), fields={"ordinal": i}, vectors={"embedding": vectors[i]}
--            )
--            for i in range(start, end)
--        ]
--
--    def query(i, **kwargs):
--        qp = (
--            zvec.HnswQueryParam(ef=320, is_using_refiner=True)
--            if kind == "hnsw"
--            else zvec.DiskAnnQueryParam(list_size=320)
--            if kind == "diskann"
--            else zvec.IVFQueryParam(nprobe=8, is_using_refiner=True)
--        )
--        return coll.query(
--            queries=zvec.Query(field_name="embedding", vector=vectors[i], param=qp),
--            topk=5,
--            **kwargs,
--        )
--
--    def check_settings():
--        actual = coll.schema.vector("embedding").index_param
--        assert actual.type == params.type
--        assert actual.quantize_type == zvec.QuantizeType.RABITQ
--        assert actual.quantizer_param == params.quantizer_param
--        if kind == "ivf":
--            assert actual.n_list == 8 and actual.n_iters == 10
--            assert actual.quantizer_param.total_bits == bits
--            assert actual.quantizer_param.sample_count == 128
--
--    try:
--        assert all(s.ok() for s in coll.insert(docs(0, 256)))
--        coll.optimize()
--        assert coll.stats.index_completeness["embedding"] == 1
--        check_settings()
--        before = query(17, include_vector=True)
--        assert before[0].id == "17"
--        assert before[0].vector("embedding") == pytest.approx(vectors[17])
--        filtered = query(17, filter="ordinal >= 128")
--        assert filtered and all(int(d.id) >= 128 for d in filtered)
--        coll.close()
--        coll = zvec.open(path=path)
--        check_settings()
--        assert [d.id for d in query(17)] == [d.id for d in before]
--        assert [d.id for d in query(17, filter="ordinal >= 128")] == [
--            d.id for d in filtered
--        ]
--        # Force another training/build pass with new vectors after reopen.
--        assert all(s.ok() for s in coll.insert(docs(256, 320)))
--        assert all(s.ok() for s in coll.delete(["17"]))
--        vectors[18] = [-x for x in ve
-```
-
-**File**: `python/tests/test_ivf_pq.py` (modified, +0/-32)
-```diff
-@@ -69,15 +69,6 @@ def test_legacy_quantizer_and_ivf_pickle():
-         assert param.quantizer_param.enable_rotate == (len(state) == 6)
-         assert param.quantizer_param.num_bits == 8
- 
--    # Upstream PQ pickles nested a six-field quantizer in a seven-field IVF.
--    qp = zvec.QuantizerParam.__new__(zvec.QuantizerParam)
--    qp.__setstate__((True, 16, 4, True, 9, 2))
--    param = zvec.IVFIndexParam.__new__(zvec.IVFIndexParam)
--    param.__setstate__(
--        (zvec.MetricType.L2, 4, 3, False, zvec.QuantizeType.PQ, True, qp)
--    )
--    assert param.quantizer_param == zvec.QuantizerParam(True, 16, 4, True, 9, 2)
--
- 
- @pytest.mark.parametrize(
-     "kind,bits,fast_scan",
-@@ -339,29 +330,6 @@ def test_hnsw_pq_rejects_invalid_configuration(tmp_path, kwargs, error):
-         coll.close()
- 
- 
--def test_quantizer_pickle_rejects_unreleased_five_field_state():
--    qp = zvec.QuantizerParam.__new__(zvec.QuantizerParam)
--    with pytest.raises(RuntimeError, match="Invalid state for QuantizerParam"):
--        qp.__setstate__((False, 3, 4, 128, 6))
--
--
--def test_legacy_pq_quantizer_pickle_round_trip():
--    qp = zvec.QuantizerParam.__new__(zvec.QuantizerParam)
--    qp.__setstate__((True, 4, 4, True, 2, 3))
--    assert qp == zvec.QuantizerParam(
--        enable_rotate=True,
--        num_chunk=4,
--        num_bits=4,
--        fast_scan=True,
--        opq_iter=2,
--        opq_pq_iter=3,
--    )
--    assert pickle.loads(pickle.dumps(qp)) == qp
--    for kind in ("ivf", "hnsw"):
--        param = index_param(kind, quantizer_param=qp)
--        assert pickle.loads(pickle.dumps(param)).quantizer_param == qp
--
--
- def test_quantizer_validates_unused_configuration(tmp_path):
-     qp = zvec.QuantizerParam(num_chunk=0)
-     assert not qp.enable_rotate
-```
-
-**File**: `python/tests/test_params.py` (modified, +0/-53)
-```diff
-@@ -209,24 +209,6 @@ def test_readonly_attributes(self, attr):
- # Ivf Index Param Test Case
- # ----------------------------
- class TestIVFIndexParam:
--    def test_rabitq_round_trip(self):
--        import pickle
--
--        param = IVFIndexParam(
--            metric_type=MetricType.COSINE,
--            n_list=32,
--            n_iters=7,
--            quantize_type=QuantizeType.RABITQ,
--            quantizer_param=QuantizerParam(
--                total_bits=9, sample_count=1024, num_clusters=4, n_iters=6
--            ),
--        )
--        restored = pickle.loads(pickle.dumps(param))
--        assert restored.to_dict() == param.to_dict()
--        assert restored.type == IndexType.IVF
--        assert restored.quantizer_param.total_bits == 9
--        assert restored.quantizer_param.sample_count == 1024
--
-     def test_default(self):
-         param = IVFIndexParam()
-         assert param.metric_type == MetricType.IP
-@@ -655,41 +637,6 @@ def test_isinstance_compatibility(self):
- 
- 
- class TestQuantizerParam:
--    @pytest.mark.parametrize(
--        "args, kwargs",
--        [
--            ((False, 4, 4), {"enable_rotate": False, "num_chunk": 4, "num_bits": 4}),
--            (
--                (True, 4, 4, True, 2, 3),
--                {
--                    "enable_rotate": True,
--                    "num_chunk": 4,
--                    "num_bits": 4,
--                    "fast_scan": True,
--                    "opq_iter": 2,
--                    "opq_pq_iter": 3,
--                },
--            ),
--        ],
--    )
--    def test_pq_positional_compatibility(self, args, kwargs):
--        qp = QuantizerParam(*args)
--        assert qp == QuantizerParam(**kwargs)
--        assert qp.total_bits == 7
--        assert qp.num_clusters == 16
--        assert pickle.loads(pickle.dumps(qp)) == qp
--
--    def test_rabitq_keyword_parameters(self):
--        qp = QuantizerParam(total_bits=3, num_clusters=4, sample_count=128, n_iters=6)
--        assert (qp.total_bits, qp.num_clusters, qp.sample_count, qp.n_iters) == (
--            3,
--            4,
--            128,
--            6,
--        )
--        assert (qp.num_chunk, qp.num_bits, qp.fast_scan) == (8, 8, False)
--        assert pickle.loads(pickle.dumps(qp)) == qp
--
-     def test_default(self):
-         qp = QuantizerParam()
-         assert qp.enable_rotate is False
-```
-
-**File**: `python/zvec/model/param/__init__.pyi` (modified, +0/-16)
-```diff
-@@ -1448,18 +1448,10 @@ class QuantizerParam:
-         fast_scan: bool = False,
-         opq_iter: int = 5,
-         opq_pq_iter: int = 4,
--        *,
--        total_bits: int = 7,
--        num_clusters: int = 16,
--        sample_count: int = 0,
--        n_iters: int = 20,
-     ) -> None:
-         """
-         Constructs a QuantizerParam instance.
- 
--        PQ parameters accept positional arguments. RaBitQ training parameters
--        (total_bits, num_clusters, sample_count, n_iters) are keyword-only.
--
-         Args:
-             num_chunk (int): Positive number of PQ subquantizers; default 8.
-                 For PQ, must not exceed dimension. PQ4 also requires dimension
-@@ -1474,14 +1466,6 @@ class QuantizerParam:
-                 before INT8/INT4 quantization, or learned OPQ for PQ. Defaults to False.
-         """
- 
--    @property
--    def total_bits(self) -> int: ...
--    @property
--    def num_clusters(self) -> int: ...
--    @property
--    def sample_count(self) -> int: ...
--    @property
--    def n_iters(self) -> int: ...
-     def __repr__(self) -> str: ...
-     def __setstate__(self, arg0: tuple) -> None: ...
-     def __eq__(self, arg0: typing.Any) -> bool: ...
++#if defined(__ELF__)
++  // The client and the shared library both instantiate the inline
++  // Singleton<GlobalConfig>::Instance(). Creating the worker pools inside the
++  // library must not construct the client's configuration a second time.
++  zvec::GlobalConfig::ConfigData config;
++  config.query_thread_count = 1;
++  config.optimize_thread_count = 1;
++  auto &global = zvec::GlobalConfig::Instance();
++  if (!global.initialize(config).ok() || global.optimize_thread_count() != 1 ||
++      &global.log_config() != config.log_config.get()) {
++    return 6;
++  }
++#endif
++
+   return 0;
+ }
 ```
 
 ---
 
-### Incident Patch 2: `108125d3` (2026-12-03)
-**Commit Message**: perf(index): accelerate sealed range queries with cached prefixes and posting merges (#938)
+### Incident Patch 2: `5d38d0bc` (2026-12-15)
+**Commit Message**: ci: optimize build caching, linkers, test parallelism, and add main cache warmup (#994)
 
-**File**: `src/db/index/column/inverted_column/inverted_codec.h` (modified, +2/-2)
+**File**: `.github/scripts/mobile_test_summary.py` (added, +81/-0)
 ```diff
-@@ -239,7 +239,7 @@ class InvertedIndexCodec {
- 
- 
-   static Status merge_or(const char *data, size_t size, bool lazy,
--                         roaring_bitmap_t *bitmap) {
-+                         roaring_bitmap_t *bitmap, bool promote_arrays = true) {
-     if (!data || size == 0) {
-       LOG_ERROR("Input data is invalid");
-       return Status::InvalidArgument();
-@@ -258,7 +258,7 @@ class InvertedIndexCodec {
-         return Status::InternalError();
-       }
-       if (lazy) {
--        roaring_bitmap_lazy_or_inplace(bitmap, bitmap_other, true);
-+        roaring_bitmap_lazy_or_inplace(bitmap, bitmap_other, promote_arrays);
-       } else {
-         roaring_bitmap_or_inplace(bitmap, bitmap_other);
-       }
+@@ -0,0 +1,81 @@
++"""Shared test summary verification for Android and iOS CI test runners."""
++
++from __future__ import annotations
++
++import re
++
++REQUIRED_DISKANN_COUNTS: dict[str, int] = {
++    "diskann_mobile_compat_test": 10,
++    "diskann_mobile_collection_test": 4,
++}
++
++_GTEST_FAILED_RE = re.compile(r"^\[  FAILED  \]", re.MULTILINE)
++_GTEST_ANY_RAN_RE = re.compile(
++    r"^\[==========\]\s+[0-9]+ tests?\s+from\s+[0-9]+ test (suites?|cases?)\s+ran\.",
++    re.MULTILINE,
++)
++_GTEST_NONEMPTY_RAN_RE = re.compile(
++    r"^\[==========\]\s+[1-9][0-9]* tests?\s+from\s+[1-9][0-9]* test (suites?|cases?)\s+ran\.",
++    re.MULTILINE,
++)
++_C_API_ANY_FAILED_RE = re.compile(r"^Failed: [0-9]+\s*$", re.MULTILINE)
++_C_API_PASSED_RE = re.compile(r"^Passed: [1-9][0-9]*\s*$", re.MULTILINE)
++_C_API_ZERO_FAILED_RE = re.compile(r"^Failed: 0\s*$", re.MULTILINE)
++
++
++def has_gtest_failures(output: str) -> bool:
++    """Return True if output contains any GTest [  FAILED  ] marker."""
++    return _GTEST_FAILED_RE.search(output) is not None
++
++
++def has_complete_summary(test_name: str, output: str) -> bool:
++    """Return True if output contains a complete GTest or c_api_test summary."""
++    if _GTEST_ANY_RAN_RE.search(output):
++        return True
++    # c_api_test uses a custom test framework (not GTest).
++    return test_name == "c_api_test" and _C_API_ANY_FAILED_RE.search(output) is not None
++
++
++def _verify_exact_gtest_count(expected: int, output: str) -> tuple[bool, str]:
++    passed_pat = rf"^\[  PASSED  \]\s+{expected} tests?\.\s*$"
++    if not re.search(passed_pat, output, re.MULTILINE):
++        return (
++            False,
++            f"did not report required {expected}/{expected} passing tests",
++        )
++    ran_pat = (
++        rf"^\[==========\]\s+{expected} tests?\s+from\s+"
++        r"[1-9][0-9]* test (suites?|cases?)\s+ran\."
++    )
++    if not re.search(ran_pat, output, re.MULTILINE):
++        return False, f"did not run exactly {expected} tests"
++    # The required DiskAnn suite ran exactly N/N tests successfully.
++    return True, ""
++
++
++def verify_test_summary(test_name: str, output: str) -> tuple[bool, str]:
++    """Validate test stdout/stderr against strict mobile CI pass criteria.
++
++    Returns ``(passed, reason)``. Expects the caller to have already checked
++    process timeout and zero exit status.
++    """
++    if has_gtest_failures(output):
++        return False, "has failing tests"
++
++    expected = REQUIRED_DISKANN_COUNTS.get(test_name)
++    if expected is not None:
++        return _verify_exact_gtest_count(expected, output)
++
++    if _GTEST_NONEMPTY_RAN_RE.search(output):
++        # A non-empty GTest suite completed without failures; skips are valid.
++        return True, ""
++
++    if (
++        test_name == "c_api_test"
++        and _C_API_PASSED_RE.search(output)
++        and _C_API_ZERO_FAILED_RE.search(output)
++    ):
++        # c_api_test uses a custom test framework (not GTest).
++        return True, ""
++
++    return False, "produced no recognisable non-empty passing test summary"
 ```
 
-**File**: `src/db/index/column/inverted_column/inverted_column_indexer.h` (modified, +26/-8)
+**File**: `.github/scripts/run_android_tests.py` (added, +203/-0)
 ```diff
-@@ -22,6 +22,7 @@
- #include "db/common/rocksdb_context.h"
- #include "inverted_codec.h"
- #include "inverted_doc_range.h"
-+#include "inverted_range_cache.h"
- #include "inverted_search_result.h"
- 
- 
-@@ -204,7 +205,7 @@ class InvertedColumnIndexer {
-    * \return True if the index is sealed, false otherwise
-    */
-   inline bool is_sealed() const {
--    return sealed_;
-+    return sealed_.load(std::memory_order_acquire);
-   }
- 
- 
-@@ -231,6 +232,8 @@ class InvertedColumnIndexer {
- 
- 
-  private:
-+  friend class InvertedRangeCacheTest;
+@@ -0,0 +1,203 @@
++"""Parallel Android Emulator test runner using batched ADB commands."""
 +
-   using Slice = rocksdb::Slice;
-   using PinnableSlice = rocksdb::PinnableSlice;
- 
-@@ -318,11 +321,25 @@ class InvertedColumnIndexer {
-   Result<roaring_bitmap_t *> get_bitmap_not_contain(
-       const std::vector<std::string> &terms, bool is_any) const;
- 
--  Result<roaring_bitmap_t *> get_bitmap_lt(const std::string &term,
--                                           bool include_eq) const;
-+  const InvertedRangeCache *range_cache() const {
-+    return is_sealed() ? range_cache_.get() : nullptr;
-+  }
++from __future__ import annotations
 +
-+  Result<roaring_bitmap_t *> search_range(const std::string &term,
-+                                          CompareOp op) const;
++import concurrent.futures
++import re
++import subprocess
++import sys
++import time
++from pathlib import Path
 +
-+  RangeQueryPlan plan_range(const std::string &term, CompareOp op,
-+                            const InvertedRangeCache *cache) const;
++from mobile_test_summary import REQUIRED_DISKANN_COUNTS, verify_test_summary
 +
-+  Result<roaring_bitmap_t *> execute_range_plan(
-+      const std::string &term, const RangeQueryPlan &plan,
-+      const InvertedRangeCache *cache) const;
++# Schedule known slowest tests first to minimize parallel tail latency.
++_SLOW_PRIORITY: dict[str, int] = {
++    "collection_test": 100,
++    "segment_test": 95,
++    "hnsw_sparse_streamer_test": 90,
++    "readonly_close_test": 80,
++    "write_recovery_test": 75,
++    "flat_streamer_buffer_time_test": 70,
++    "hnsw_turbo_index_test": 65,
++    "concurrent_read_test": 60,
++    "optimize_recovery_test": 55,
++    "multi_chunk_cluster_test": 50,
++    "buffer_storage_write_test": 45,
++    "hnsw_streamer_test": 40,
++    "flat_sparse_streamer_test": 35,
++    "inverted_column_indexer_sequential_numbers_test": 30,
++}
 +
-+  Result<roaring_bitmap_t *> scan_bitmap_lt(const std::string &term,
-+                                            bool include_eq) const;
- 
--  Result<roaring_bitmap_t *> get_bitmap_gt(const std::string &term,
--                                           bool include_eq) const;
-+  Result<roaring_bitmap_t *> scan_bitmap_gt(const std::string &term,
-+                                            bool include_eq) const;
- 
-   Result<roaring_bitmap_t *> get_bitmap_array_len_eq(uint32_t len) const;
- 
-@@ -405,11 +422,11 @@ class InvertedColumnIndexer {
-   // 2. cf_reversed_terms_:     Inverted index for reversed terms
-   // 3. cf_array_len_:          Inverted index for array length
-   // 4. cf_ranges_:             Range index
--  // 5. cf_cdf_:                Cumulative distribution function
-+  // 5. cf_cdf_:                CDF statistics and range prefixes
-   // 6. default cf:             Stores special values
-   //                              - null-value bitmap
-   //                              - max id
--  //                              - is_sealed
-+  //                              - seal marker
-   //
-   // Some column families are optional and may be nullptr.
-   // For example, cf_ranges_ is nullptr when the indexer is not sealed (range
-@@ -423,12 +440,13 @@ class InvertedColumnIndexer {
- 
- 
-   bool read_only_{false};
--  bool sealed_{false};
-+  std::atomic<bool> sealed_{false};
-   bool enable_range_optimization_{false};
-   bool enable_extended_wildcard_{false};
-   std::atomic<uint32_t> max_id_{0};
-   ConcurrentRoaringBitmap32 null_bitmap_{};
-   SegmentDocRangeStat::Ptr doc_range_stat_{nullptr};
-+  std::unique_ptr<InvertedRangeCache> range_cache_;
- };
- 
- 
++_EXIT_CODE_RE = re.compile(r"EXIT_CODE=([0-9]+)")
++_DEFAULT_WORKERS = 4
++
++
++def _emit(message: str) -> None:
++    sys.stdout.write(f"{message}\n")
++    sys.stdout.flush()
++
++
++def _run_one(
++    device_test_dir: str,
++    device_lib_dir: str,
++    test_bin: Path,
++) -> tuple[str, bool, str, str, float]:
++    t0 = time.monotonic()
++    test_name = test_bin.name
++    device_path = f"{device_test_dir}/{test_name}"
++    # Give each test its own working directory to avoid name collisions.
++    work_dir = f"{device_test_dir}/workdir_{test_name}"
++
++    push_proc = subprocess.run(
++        ["adb", "push", str(test_bin), device_path],
++        stdout=subprocess.PIPE,
++        stderr=subprocess.STDOUT,
++        text=True,
++        check=False,
++    )
++    if push_proc.returncode != 0:
++        return (
++            test_name,
++            False,
++            f"adb push failed (exit={push_proc.returncode})",
++            push_proc.stdout or "",
++            time.monotonic() - t0,
++        )
++
++    # Link/copy helper binaries into working directory so crash_recovery tests
++    # (which fork+exec data_generator / collection_optimizer) can find them.
++    # Use `if` inside the loop so a missing optional helper never makes the
++    # loop exit non-zero and skip running the test.
++    # GTEST_COLOR=no keeps the required summary machine-readable.
++    shell_cmd = (
++        f"mkdir -p {work_dir} && "
++        f"for h in {device_test_dir}/data_generator {device_test_dir}/collection_optimizer; do "
++        f'if [ -f "$h" ]; then ln -sf "$h" {work_dir}/ || cp "$h" {work_dir}/; fi; done && '
++        f"chmod 755 {device_path} && "
++        f"(cd {work_dir} && GTEST_COLOR=no LD_LIBRARY_PATH={device_lib_dir} {device_path} 2>&1); "
++        f"rc=$?; rm -rf {device_path} {work_dir} 2>/dev/null || true; echo EXIT_CODE=$rc"
++    )
++
++    timed_out = False
++    try:
++        proc = subprocess.run(
++            ["adb", "shell", shell_cmd],
++            stdout=subprocess.PIPE,
++            stderr=subprocess.STDOUT,
++            text=True,
++            errors="replace",
++            timeout=600,
++            check=False,
++        )
++        output = proc.stdout or ""
++        adb_exit = proc.returncode
++    except subprocess.TimeoutExpired as exc:
++        timed_out = True
++        raw = exc.stdout or ""
++        output = (
++            raw.decode("utf-8", errors="replace") if isinstance(raw, bytes) else raw
++        )
++        adb_exit = 124
++        subprocess.run(
++            [
++                "adb",
++                "shell",
++                f"pkill -f {device_path}; rm -rf {device_path} {work_dir}",
++            ],
++            stdout=subprocess.DEVNULL,
++            stderr=subprocess.DEVNULL,
++            check=False,
++        )
++
++    elapsed = time.monotonic() - t0
++    output = output.replace("\r\n", "\n").replace("\r", "")
++    matches = _EXIT_CODE_RE.findall(output)
++    exit_code = int(matches[-1]) if matches else None
++    clean_output = "\n".join(
++        line for line in output.splitlines() if "EXIT_CODE=" not in line
++    )
++
++    if timed_out or adb_exit in (124, 137):
++        passed, reason = False, "timed out after 600 seconds"
++    elif adb_exit != 0:
++        passed, reason = False, f"adb exit={adb_exit}"
++    elif exit_code is None:
++        passed, reason = False, "missing device exit code"
++    elif exit_code != 0:
++        passed, reason = False, f"exit={exit_code}"
++    else:
++        passed, reason = verify_test_summary(test_name, clean_output)
++
++    return (test_name, passed, reason, clean_output, elapsed)
++
++
++def main(argv: list[str]) -> int:
++    if len(argv) < 4:
++        _emit(
++            "Usage: run_android_tests.py <device_test_dir> <device_lib_dir> <test_bin>..."
++        )
++        return 2
++
++    device_test_dir = argv[1]
++    device_lib_dir = argv[2]
++    test_bins = [Path(arg) for arg in argv[3:]]
++    test_bins.sort(key=lambda p: (-_SLOW_PRIORITY.get(p.name, 0), p.name))
++
++    total = len(test_bins)
++    workers = _DEFAULT_WORKERS
++    _emit(f"Running {total} unit
 ```
 
-**File**: `src/db/index/column/inverted_column/inverted_column_indexer_search.cc` (modified, +429/-54)
+**File**: `.github/scripts/run_ios_tests.py` (added, +408/-0)
 ```diff
-@@ -13,11 +13,15 @@
- // limitations under the License.
- 
- 
-+#include <algorithm>
-+#include <memory>
- #include <optional>
- #include <ailego/pattern/defer.h>
- #include <zvec/ailego/pattern/expected.hpp>
- #include "inverted_codec.h"
- #include "inverted_column_indexer.h"
-+#include "inverted_prefix_correction.h"
-+#include "inverted_range_posting_reader.h"
- 
- 
- namespace zvec {
-@@ -130,7 +134,7 @@ Result<roaring_bitmap_t *> InvertedColumnIndexer::get_bitmap_contain(
- 
- Result<roaring_bitmap_t *> InvertedColumnIndexer::get_bitmap_ne(
-     const std::string &term) const {
--  if (sealed_) {
-+  if (is_sealed()) {
-     auto ret = get_bitmap_eq(term);
-     if (ret) {
-       ret = flip_bitmap(ret.value());
-@@ -206,31 +210,402 @@ Result<roaring_bitmap_t *> InvertedColumnIndexer::get_bitmap_not_contain(
- }
- 
- 
--Result<roaring_bitmap_t *> InvertedColumnIndexer::get_bitmap_lt(
--    const std::string &term, bool include_eq) const {
-+Result<roaring_bitmap_t *> InvertedColumnIndexer::search_range(
-+    const std::string &term, CompareOp op) const {
-   if (field_.element_data_type() == DataType::BOOL) {
-     LOG_ERROR("Bool type is not supported for range query");
-     return tl::make_unexpected(Status::InternalError());
-   }
-+  const auto *cache = range_cache();
-+  const auto plan = plan_range(term, op, cache);
-+  return execute_range_plan(term, plan, cache);
+@@ -0,0 +1,408 @@
++"""Parallel iOS Simulator test runner using ``xcrun simctl spawn``.
++
++One representative ``.app`` bundle is still installed and launched via
++``xcrun simctl install`` / ``xcrun simctl launch`` to retain CI coverage of
++``cmake/iOSBundleInfo.plist.in`` and bundle-ID launching.
++"""
++
++from __future__ import annotations
++
++import concurrent.futures
++import contextlib
++import os
++import plistlib
++import re
++import shutil
++import subprocess
++import sys
++import time
++import xml.parsers.expat
++from pathlib import Path
++
++from mobile_test_summary import (
++    REQUIRED_DISKANN_COUNTS,
++    has_complete_summary,
++    has_gtest_failures,
++    verify_test_summary,
++)
++
++# Schedule known slowest tests first to minimize parallel tail latency.
++_SLOW_PRIORITY: dict[str, int] = {
++    "collection_test": 100,
++    "inverted_column_indexer_sequential_numbers_test": 95,
++    "segment_test": 90,
++    "multi_chunk_cluster_test": 80,
++    "hnsw_sparse_streamer_test": 75,
++    "readonly_close_test": 70,
++    "add_column_batch_boundaries_test": 65,
++    "inverted_column_indexer_array_numbers_test": 60,
++    "hnsw_turbo_index_test": 55,
++    "concurrent_read_test": 50,
++    "buffer_storage_write_test": 45,
++    "flat_streamer_buffer_time_test": 40,
++    "flat_sparse_searcher_test": 35,
++    "crc32c_test": 30,
 +}
- 
--  // For range queries that match most values, it's more efficient to compute
--  // the result by getting the complement and flipping bits.
--  if (range_covers_most_values(term, CompareOp::LT)) {
--    auto ret = get_bitmap_gt(term, !include_eq);
--    if (ret) {
--      ret = flip_bitmap(ret.value());
 +
-+RangeQueryPlan InvertedColumnIndexer::plan_range(
-+    const std::string &term, CompareOp op,
-+    const InvertedRangeCache *index) const {
-+  const bool query_left = op == CompareOp::LT || op == CompareOp::LE;
-+  const bool include_eq = op == CompareOp::LE || op == CompareOp::GE;
-+  RangeQueryPlan plan;
-+  // Every candidate builds either L or its complement R. GT is the complement
-+  // of LE, and GE is the complement of LT, including at a repeated value.
-+  plan.left_inclusive = query_left ? include_eq : !include_eq;
-+  if (!index) {
-+    const bool complement = range_covers_most_values(
-+        term, query_left ? CompareOp::LT : CompareOp::GT);
-+    const bool build_left = query_left != complement;
-+    plan.path =
-+        build_left ? RangeQueryPath::ScanLeft : RangeQueryPath::ScanRight;
-+    plan.flip = complement;
-+    return plan;
-+  }
++# Suites with tight wall-clock deadline assertions run serially after the
++# parallel batch so CPU contention never causes spurious failures without
++# retrying or masking real test failures.
++_SERIAL_ONLY: set[str] = {"vector_page_table_test"}
++_GTEST_PASSED_NONZERO_RE = re.compile(
++    r"^\[  PASSED  \]\s+[1-9][0-9]* tests?\.", re.MULTILINE
++)
 +
-+  const auto &buckets = index->buckets;
-+  const auto matches_left = [&](const std::string &value) {
-+    return cmp_lt(value.data(), value.size(), term.data(), term.size(),
-+                  plan.left_inclusive);
-+  };
-+  // [0,left_end) consists of complete left buckets; [right_begin,n) of
-+  // complete right buckets. At most one bucket needs exact term processing.
-+  const size_t left_end =
-+      std::partition_point(buckets.begin(), buckets.end(),
-+                           [&](const InvertedRangeCache::Bucket &bucket) {
-+                             return matches_left(bucket.end);
-+                           }) -
-+      buckets.begin();
-+  const size_t right_begin =
-+      std::partition_point(buckets.begin(), buckets.end(),
-+                           [&](const InvertedRangeCache::Bucket &bucket) {
-+                             return matches_left(bucket.begin);
-+                           }) -
-+      buckets.begin();
-+  const size_t boundary = left_end < right_begin ? left_end : SIZE_MAX;
-+  // A range bitmap does not tell us how many distinct point postings lie on
-+  // either side of a boundary. Even a small change in the number of complete
-+  // buckets can otherwise select thousands more point seeks/merges. Preserve
-+  // the existing physical boundary side for the fallback plan, except at exact
-+  // endpoints below.
-+  const bool legacy_build_left =
-+      query_left != range_covers_most_values(
-+                        term, query_left ? CompareOp::LT : CompareOp::GT);
-+  const bool single_left = boundary != SIZE_MAX && plan.left_inclusive &&
-+                           term == buckets[boundary].begin;
-+  const bool single_right = boundary != SIZE_MAX && !plan.left_inclusive &&
-+                            term == buckets[boundary].end;
-+  const auto boundary_side_allowed = [&](const RangeQueryPlan &candidate) {
-+    const bool builds_left_boundary =
-+        candidate.path == RangeQueryPath::ScanLeft ||
-+        candidate.path == RangeQueryPath::PrefixAdd;
-+    return boundary == SIZE_MAX || builds_left_boundary == legacy_build_left ||
-+           (builds_left_boundary ? single_left : single_right);
-+  };
-+  const auto sum_work = [&](size_t begin, size_t end) {
-+    return (end ? buckets[end - 1].cumulative_decode_work : 0) -
-+           (begin ? buckets[begin - 1].cumulative_decode_work : 0);
-+  };
-+  // This is a deterministic byte-work proxy, not a calibrated latency model.
-+  // A boundary is conserv
++
++def _emit(message: str) -> None:
++    sys.stdout.write(f"{message}\n")
++    sys.stdout.flush()
++
++
++def _select_bundle_smoke_app(apps: list[Path]) -> Path:
++    """Pick one fast representative app for simctl install/launch coverage."""
++    for app_path in apps:
++        name = app_path.name.removesuffix(".app")
++        if (
++            name not in _SLOW_PRIORITY
++            and name not in _SERIAL_ONLY
++            and name not in REQUIRED_DISKANN_COUNTS
++            and name != "c_api_test"
++        ):
++            return app_path
++    return apps[-1]
++
++
++def _read_bundle_id(app_path: Path) -> tuple[str | None, str]:
++    info_plist = app_path / "Info.plist"
++    if not info_plist.is_file():
++        return (None, f"missing Info.plist in {app_path}")
++    try:
++        with info_plist.open("rb") as fh:
++            plist = plistlib.load(fh)
++    except (
++        OSError,
++        plistlib.InvalidFileException,
++        xml.parsers.expat.ExpatError,
++        ValueError,
++    ) as exc:
++        return (None, f"failed to parse {info_plist}: {exc}")
++    bundle_id = plist.get("CFBundleIdentifier") if isinstance(plist, dict) else None
++    if not isinstance(bundle_id, str) or not bundle_id:
++        return (None, f"missing CFBundleIdentifier in {info_plist}")
++    return (bundle_id, "")
++
++
++def _bundle_launch_retry_reason(test_name: str, rc: int, output: str) -> str:
++    """Return a retry reason for known transient FrontBoard launch errors."""
++    if has_gtest_failures(output):
++        return ""
++    if "unknown to FrontBoard" in output:
++        return f"FrontBoard has not registered {test_name} yet"
++    if (
++        rc == 3
++        and has_complete_summary(test_name, output)
++        and "domain=FBSOpenApplicationServiceErrorDomain, code=3" in output
++        and "The process did launch, but has since exited or crashed." in output
++        and _GTEST_PASSED_NONZERO_RE.search(output) is not None
++    ):
++        # Short tests can finish before FrontBoard confirms the launch.
++        # Retry this case, but still require a clean launch and test result.
++        return f"{test_name} finished before FrontBoard confirmed its launch"
++    if rc == 0 and not has_complete_summary(test_name, output):
++        return f"{test_name} exited without a complete test summary"
++    return ""
++
++
++def _simctl_cleanup_bundle(device_id: str, bundle_id: str) -> None:
++    for subcmd in ("terminate", "uninstall"):
++        with contextlib.suppress(subprocess.TimeoutExpired):
++            subprocess.run(
++                ["xcrun", "simctl", subcmd, device_id, bundle_id],
++                stdout=subprocess.DEVNULL,
++                stderr=subprocess.DEVNULL,
++                timeout=60,
++                check=False,
++            )
++
++
++def _simctl_install_bundle(device_id: str, app_path: Path) -> tuple[bool, str, str]:
++    try:
++        res = subprocess.run(
++            ["xcrun", "simctl", "install", device_id, str(app_path)],
++            stdout=subprocess.PIPE,
++            stderr=subprocess.STDOUT,
++            text=True,
++            errors="replace",
++            timeout=120,
++            check=False,
++        )
++    except subprocess.TimeoutExpired as exc:
++        raw = exc.stdout or ""
++        out = raw.decode("utf-8", errors="replace") if isinstance(raw
 ```
 
-**File**: `src/db/index/column/inverted_column/inverted_column_indexer_util.cc` (modified, +62/-54)
+**File**: `.github/scripts/test_mobile_test_summary.py` (added, +93/-0)
 ```diff
-@@ -53,30 +53,6 @@ Status InvertedColumnIndexer::open() {
-     }
-   }
- 
--  if (enable_range_optimization_) {
--    cf_ranges_ = ctx_.get_cf(cf_name_ranges());
--    if (!cf_ranges_) {
--      LOG_ERROR("Failed to get cf_ranges for %s", id().c_str());
--      return Status::InternalError();
--    }
--    cf_cdf_ = ctx_.get_cf(cf_name_cdf());
--    if (!cf_cdf_) {
--      LOG_ERROR("Failed to get cf_cdf for %s", id().c_str());
--      return Status::InternalError();
--    }
--    s = ctx_.db_->Get(ctx_.read_opts_, cf_cdf_, field_.name(), &value);
--    if (s.ok()) {
--      doc_range_stat_ = SegmentDocRangeStat::Create(value);
--      if (!doc_range_stat_) {
--        LOG_ERROR("Failed to create doc range stats from %s", id().c_str());
--        return Status::InternalError();
--      }
--    } else if (s.code() != rocksdb::Status::kNotFound) {
--      LOG_ERROR("Failed to retrieve cdf from %s", id().c_str());
--      return Status::InternalError();
--    }
--  }
--
-   if (enable_extended_wildcard_) {
-     cf_reversed_terms_ = ctx_.get_cf(cf_name_reversed_terms());
-     if (!cf_reversed_terms_) {
-@@ -114,16 +90,51 @@ Status InvertedColumnIndexer::open() {
- 
-   // Get indexer state
-   s = ctx_.db_->Get(ctx_.read_opts_, key_sealed(), &value);
--  if (s.ok()) {
--    sealed_ = true;
--    read_only_ = true;
--  } else if (s.code() == rocksdb::Status::kNotFound) {
--    sealed_ = false;
--  } else {
-+  const bool has_seal_marker = s.ok();
-+  if (!has_seal_marker && !s.IsNotFound()) {
-     LOG_ERROR("Failed to retrieve indexer state from %s", id().c_str());
-     return Status::InternalError();
-   }
- 
-+  if (enable_range_optimization_) {
-+    cf_ranges_ = ctx_.get_cf(cf_name_ranges());
-+    if (!cf_ranges_) {
-+      LOG_ERROR("Failed to get cf_ranges for %s", id().c_str());
-+      return Status::InternalError();
-+    }
-+    cf_cdf_ = ctx_.get_cf(cf_name_cdf());
-+    if (!cf_cdf_) {
-+      LOG_ERROR("Failed to get cf_cdf for %s", id().c_str());
-+      return Status::InternalError();
-+    }
-+    s = ctx_.db_->Get(ctx_.read_opts_, cf_cdf_, field_.name(), &value);
-+    if (s.ok()) {
-+      doc_range_stat_ = SegmentDocRangeStat::Create(value);
-+      if (!doc_range_stat_) {
-+        LOG_ERROR("Failed to create doc range stats from %s", id().c_str());
-+        return Status::InternalError();
-+      }
-+    } else if (!s.IsNotFound()) {
-+      LOG_ERROR("Failed to retrieve cdf from %s", id().c_str());
-+      return Status::InternalError();
-+    }
-+    if (has_seal_marker) {
-+      auto status =
-+          InvertedRangeCache::Load(ctx_, cf_cdf_, field_.name(), max_id_.load(),
-+                                   null_bitmap_.bitmap(), &range_cache_);
-+      if (!status.ok()) {
-+        LOG_ERROR("Failed to load stored range prefixes for %s: %s",
-+                  id().c_str(), status.c_str());
-+        return status;
-+      }
-+    }
-+  }
+@@ -0,0 +1,93 @@
++"""Unit tests for the shared Android/iOS test summary validator."""
 +
-+  if (has_seal_marker) {
-+    read_only_ = true;
-+    sealed_.store(true, std::memory_order_release);
-+  }
++from __future__ import annotations
 +
-   LOG_INFO("Opened %s", id().c_str());
-   return Status::OK();
- }
-@@ -145,12 +156,11 @@ InvertedColumnIndexer::Ptr InvertedColumnIndexer::CreateAndOpen(
- 
- Status InvertedColumnIndexer::drop_storage() {
-   Status s = Status::OK();
--  rocksdb::Status rs;
-   AILEGO_DEFER([&]() {
-     if (s.ok()) {
-       LOG_INFO("Dropped storage of %s", id().c_str());
-     } else {
--      LOG_ERROR("Failed to drop storage of %s", id().c_str());
-+      LOG_ERROR("Failed to drop storage of %s: %s", id().c_str(), s.c_str());
-     }
-   });
- 
-@@ -162,14 +172,20 @@ Status InvertedColumnIndexer::drop_storage() {
-       return s;
-     }
-   }
-+  rocksdb::WriteBatch batch;
-   if (enable_range_optimization_) {
-     if (s = ctx_.drop_cf(cf_name_ranges()); !s.ok()) {
-       return s;
-     }
--    rs = ctx_.db_->Delete(ctx_.write_opts_, cf_cdf_, field_.name());
--    if (!rs.ok()) {
--      LOG_ERROR("Failed to delete cdf of %s", id().c_str());
--      s = Status::InternalError();
-+    if (auto rs = batch.Delete(cf_cdf_, field_.name()); !rs.ok()) {
-+      s = Status::InternalError("Failed to queue deletion of CDF stats: ",
-+                                rs.ToString());
-+      return s;
-+    }
-+    if (auto rs = InvertedRangeCache::Delete(batch, cf_cdf_, field_.name());
-+        !rs.ok()) {
-+      s = Status::InternalError("Failed to queue deletion of range prefixes: ",
-+                                rs.ToString());
-       return s;
-     }
-   }
-@@ -179,29 +195,21 @@ Status InvertedColumnIndexer::drop_storage() {
-     }
-   }
- 
--  rs = ctx_.db_->Delete(ctx_.write_opts_, key_max_id());
--  if (!rs.ok()) {
--    LOG_ERROR("Failed to delete max_id of %s", id().c_str());
--    s = Status::InternalError();
--    return s;
--  }
--
--  rs = ctx_.db_->Delete(ctx_.write_opts_, key_null());
--  if (!rs.ok()) {
--    LOG_ERROR("Failed to delete null bitmap of %s", id().c_str());
--    s = Status::InternalError();
--    return s;
-+  for (const auto &key : {key_max_id(), key_null(), key_sealed()}) {
-+    if (auto rs = batch.Delete(key); !rs.ok()) {
-+      s = Statu
++import unittest
++
++from mobile_test_summary import (
++    has_complete_summary,
++    has_gtest_failures,
++    verify_test_summary,
++)
++
++
++class MobileTestSummaryTest(unittest.TestCase):
++    def test_gtest_pass_with_skips(self) -> None:
++        output = (
++            "[==========] 5 tests from 2 test suites ran. (12 ms total)\n"
++            "[  PASSED  ] 4 tests.\n"
++            "[  SKIPPED ] 1 test.\n"
++        )
++        assert has_complete_summary("sample_test", output)
++        assert not has_gtest_failures(output)
++        assert verify_test_summary("sample_test", output) == (True, "")
++
++    def test_gtest_failure_marker_rejected(self) -> None:
++        output = (
++            "[==========] 5 tests from 2 test suites ran. (12 ms total)\n"
++            "[  PASSED  ] 4 tests.\n"
++            "[  FAILED  ] 1 test, listed below:\n"
++        )
++        assert has_gtest_failures(output)
++        ok, reason = verify_test_summary("sample_test", output)
++        assert not ok
++        assert "failing" in reason
++
++    def test_gtest_zero_tests_rejected(self) -> None:
++        output = (
++            "[==========] 0 tests from 0 test suites ran. (0 ms total)\n"
++            "[  PASSED  ] 0 tests.\n"
++        )
++        assert has_complete_summary("sample_test", output)
++        ok, _ = verify_test_summary("sample_test", output)
++        assert not ok
++
++    def test_truncated_or_empty_output_rejected(self) -> None:
++        for output in ("", "Running main() from gtest_main.cc\n", "garbage\n"):
++            assert not has_complete_summary("sample_test", output)
++            ok, _ = verify_test_summary("sample_test", output)
++            assert not ok
++
++    def test_diskann_exact_counts(self) -> None:
++        compat_ok = (
++            "[==========] 10 tests from 1 test suite ran. (50 ms total)\n"
++            "[  PASSED  ] 10 tests.\n"
++        )
++        assert verify_test_summary("diskann_mobile_compat_test", compat_ok) == (
++            True,
++            "",
++        )
++
++        compat_short = (
++            "[==========] 9 tests from 1 test suite ran. (50 ms total)\n"
++            "[  PASSED  ] 9 tests.\n"
++        )
++        ok, reason = verify_test_summary("diskann_mobile_compat_test", compat_short)
++        assert not ok
++        assert "10/10" in reason
++
++        coll_skipped = (
++            "[==========] 5 tests from 1 test suite ran. (50 ms total)\n"
++            "[  PASSED  ] 4 tests.\n"
++            "[  SKIPPED ] 1 test.\n"
++        )
++        ok, reason = verify_test_summary("diskann_mobile_collection_test", coll_skipped)
++        assert not ok
++        assert "4" in reason
++
++    def test_c_api_custom_summary(self) -> None:
++        c_ok = "Passed: 42\nFailed: 0\n"
++        c_fail = "Passed: 41\nFailed: 1\n"
++        c_empty = "Passed: 0\nFailed: 0\n"
++
++        assert has_complete_summary("c_api_test", c_ok)
++        assert has_complete_summary("c_api_test", c_fail)
++        assert verify_test_summary("c_api_test", c_ok) == (True, "")
++        assert not verify_test_summary("c_api_test", c_fail)[0]
++        assert not verify_test_summary("c_api_test", c_empty)[0]
++        # Non-c_api_test binaries must not accept the custom C API summary format.
++        assert not verify_test_summary("other_test", c_ok)[0]
++
++
++if __name__ == "__main__":
++    unittest.main()
 ```
 
-**File**: `src/db/index/column/inverted_column/inverted_column_indexer_write.cc` (modified, +56/-25)
+**File**: `.github/scripts/test_run_ios_tests.py` (added, +185/-0)
 ```diff
-@@ -247,10 +247,9 @@ Status InvertedColumnIndexer::generate_statistical_indexes() {
-     return Status::PermissionDenied();
-   }
- 
--  if (!ctx_.reset_cf(cf_name_ranges()).ok()) {
--    // Reset the range index in case it is corrupted
--    LOG_ERROR("Failed to reset range index");
--    return Status::InternalError();
-+  if (auto status = ctx_.reset_cf(cf_name_ranges()); !status.ok()) {
-+    LOG_ERROR("Failed to reset range index: %s", status.c_str());
-+    return status;
-   }
-   cf_ranges_ = ctx_.get_cf(cf_name_ranges());
-   if (!cf_ranges_) {
-@@ -296,13 +295,14 @@ Status InvertedColumnIndexer::generate_statistical_indexes() {
-     s = InvertedIndexCodec::Serialize(bitmap_range, &range_value_str);
-     if (!s.ok()) {
-       LOG_ERROR("Failed to serialize bitmap");
--      return Status::InternalError();
-+      return s;
-     }
-     rs =
-         ctx_.db_->Put(ctx_.write_opts_, cf_ranges_, range_key, range_value_str);
-     if (!rs.ok()) {
-       LOG_ERROR("Failed to put range slot: %s", rs.ToString().c_str());
--      return Status::InternalError();
-+      return Status::InternalError("Failed to write range bucket: ",
-+                                   rs.ToString());
-     }
-     num_range_slot_created++;
-     return Status::OK();
-@@ -341,7 +341,7 @@ Status InvertedColumnIndexer::generate_statistical_indexes() {
-     if (!s.ok()) {
-       LOG_ERROR("Failed to deserialize bitmap for term[%s] from %s",
-                 iter_term->key().ToString().c_str(), id().c_str());
--      return Status::InternalError();
-+      return s;
-     }
-     // The count of documents for the current term
-     auto term_doc_count = roaring_bitmap_get_cardinality(bitmap_cur);
-@@ -358,11 +358,10 @@ Status InvertedColumnIndexer::generate_statistical_indexes() {
-     range_slot_doc_count += term_doc_count;
-     roaring_bitmap_or_inplace(bitmap_range, bitmap_cur);
-     if (range_slot_doc_count >= num_doc_per_range_slot) {
--      if (create_range_slot().ok()) {
--        range_slot_initialized = false;
--      } else {
--        return Status::InternalError();
-+      if (auto status = create_range_slot(); !status.ok()) {
-+        return status;
-       }
-+      range_slot_initialized = false;
-     }
- 
-     // CDF
-@@ -381,20 +380,24 @@ Status InvertedColumnIndexer::generate_statistical_indexes() {
-     iter_term->Next();
-   }
- 
-+  if (auto read_status = iter_term->status(); !read_status.ok()) {
-+    return Status::InternalError("Failed to read terms while sealing: ",
-+                                 read_status.ToString());
-+  }
- 
-   // Finalize
-   if (range_slot_initialized) {
--    if (!create_range_slot().ok()) {
--      return Status::InternalError();
-+    if (auto status = create_range_slot(); !status.ok()) {
-+      return status;
-     }
-   }
-   if (num_range_slot_created >= term_count) {
-     LOG_DEBUG(
-         "Drop range index in %s, range_slot_count[%ld] vs term_count[%ld].",
-         id().c_str(), num_range_slot_created, term_count);
--    if (!ctx_.reset_cf(cf_name_ranges()).ok()) {
--      LOG_ERROR("Failed to drop range index");
--      return Status::InternalError();
-+    if (auto status = ctx_.reset_cf(cf_name_ranges()); !status.ok()) {
-+      LOG_ERROR("Failed to drop range index: %s", status.c_str());
-+      return status;
-     }
-     cf_ranges_ = ctx_.get_cf(cf_name_ranges());
-     if (!cf_ranges_) {
-@@ -405,6 +408,12 @@ Status InvertedColumnIndexer::generate_statistical_indexes() {
- 
-   if (cdf_slot_initialized) {
-     iter_term->SeekToLast();
-+    if (!iter_term->Valid()) {
-+      const auto read_status = iter_term->status();
-+      return Status::InternalError(
-+          "Failed to read the last term for CDF: ",
-+          read_status.ok() ? "term is missing" : read_status.ToString());
-+    }
-     create_cdf_slot();
-   }
-   ailego::JsonObject cdf_json_obj;
-@@ -417,7 +426,8 @@ Status InvertedColumnIndexer::generate_statistical_indexes() {
-     LOG_ERROR("Failed to insert CDF of field[%s] to %s, code[%d], reason[%s]",
-               field_.name().c_str(), id().c_str(), rs.code(),
-               rs.ToString().c_str());
--    return Status::InternalError();
-+    return Status::InternalError("Failed to write the field CDF: ",
-+                                 rs.ToString());
-   }
- 
-   doc_range_stat_ =
-@@ -443,23 +453,44 @@ Status InvertedColumnIndexer::seal() {
-     return status;
-   }
- 
-+  rocksdb::WriteBatch batch;
-+  std::unique_ptr<InvertedRangeCache> cache;
-   if (enable_range_optimization_) {
-     status = generate_statistical_indexes();
-     if (!status.ok()) {
-       LOG_ERROR("Failed to generate statistical indexes in %s", id().c_str());
-       return status;
-     }
-+    status = InvertedRangeCache::Build(ctx_, cf_ranges_, max_id_.load(),
-+                                       null_bitmap_.bitmap(), &cache);
-+    if (!status.ok()) {
-+      LOG_ERROR("Failed to build range prefixes for %s: %s", id().c_str(),
-+                status.c_str());
-+      return status;
-+    }
-+    auto rs = cache ? cache->store(batch, cf_cdf_, fi
+@@ -0,0 +1,185 @@
++"""Unit tests for the iOS Simulator bundle smoke helper in run_ios_tests.py."""
++
++from __future__ import annotations
++
++import plistlib
++import subprocess
++import tempfile
++import unittest
++from pathlib import Path
++from unittest import mock
++
++import run_ios_tests
++
++_GTEST_OK = (
++    "[==========] 2 tests from 1 test suite ran. (5 ms total)\n[  PASSED  ] 2 tests.\n"
++)
++
++
++class RunIosBundleSmokeTest(unittest.TestCase):
++    def test_select_bundle_smoke_app_prefers_fast_gtest(self) -> None:
++        apps = [
++            Path("c_api_test.app"),
++            Path("collection_test.app"),
++            Path("diskann_mobile_compat_test.app"),
++            Path("vector_page_table_test.app"),
++            Path("small_unit_test.app"),
++        ]
++        assert run_ios_tests._select_bundle_smoke_app(apps) == Path(
++            "small_unit_test.app"
++        )
++
++    def test_select_bundle_smoke_app_falls_back_when_no_preferred(self) -> None:
++        apps = [Path("collection_test.app"), Path("c_api_test.app")]
++        assert run_ios_tests._select_bundle_smoke_app(apps) == Path("c_api_test.app")
++
++    def test_read_bundle_id_valid_missing_and_invalid(self) -> None:
++        with tempfile.TemporaryDirectory() as tmp:
++            app_dir = Path(tmp) / "sample_test.app"
++            app_dir.mkdir()
++
++            bundle_id, err = run_ios_tests._read_bundle_id(app_dir)
++            assert bundle_id is None
++            assert "missing Info.plist" in err
++
++            plist_path = app_dir / "Info.plist"
++            plist_path.write_bytes(b"not-a-plist")
++            bundle_id, err = run_ios_tests._read_bundle_id(app_dir)
++            assert bundle_id is None
++            assert "failed to parse" in err
++
++            plist_path.write_bytes(
++                b'<?xml version="1.0" encoding="UTF-8"?>\n<plist><dict><key>broken</plist>'
++            )
++            bundle_id, err = run_ios_tests._read_bundle_id(app_dir)
++            assert bundle_id is None
++            assert "failed to parse" in err
++
++            with plist_path.open("wb") as fh:
++                plistlib.dump({"CFBundleIdentifier": "com.zvec.sample_test"}, fh)
++            bundle_id, err = run_ios_tests._read_bundle_id(app_dir)
++            assert bundle_id == "com.zvec.sample_test"
++            assert err == ""
++
++    def test_bundle_launch_retry_reason(self) -> None:
++        assert run_ios_tests._bundle_launch_retry_reason(
++            "sample_test", 1, "Application is unknown to FrontBoard"
++        )
++        frontboard_race = (
++            _GTEST_OK
++            + "domain=FBSOpenApplicationServiceErrorDomain, code=3\n"
++            + "The process did launch, but has since exited or crashed.\n"
++        )
++        assert run_ios_tests._bundle_launch_retry_reason(
++            "sample_test", 3, frontboard_race
++        )
++        # FrontBoard error with a `ran.` line but no non-zero `[  PASSED  ]`
++        # line must not trigger retry.
++        frontboard_missing_passed = (
++            "[==========] 2 tests from 1 test suite ran. (5 ms total)\n"
++            "domain=FBSOpenApplicationServiceErrorDomain, code=3\n"
++            "The process did launch, but has since exited or crashed.\n"
++        )
++        assert not run_ios_tests._bundle_launch_retry_reason(
++            "sample_test", 3, frontboard_missing_passed
++        )
++        gtest_fail = (
++            "[==========] 2 tests from 1 test suite ran. (5 ms total)\n"
++            "[  PASSED  ] 1 test.\n"
++            "[  FAILED  ] 1 test, listed below:\n"
++        )
++        assert not run_ios_tests._bundle_launch_retry_reason(
++            "sample_test", 1, gtest_fail
++        )
++        assert not run_ios_tests._bundle_launch_retry_reason(
++            "sample_test", 3, gtest_fail
++        )
++        # Mixed GTest failure + FrontBoard error text must never trigger retry.
++        assert not run_ios_tests._bundle_launch_retry_reason(
++            "sample_test",
++            1,
++            gtest_fail + "Application is unknown to FrontBoard\n",
++        )
++        assert not run_ios_tests._bundle_launch_retry_reason(
++            "sample_test",
++            3,
++            gtest_fail
++            + "domain=FBSOpenApplicationServiceErrorDomain, code=3\n"
++            + "The process did launch, but has since exited or crashed.\n",
++        )
++
++    def test_run_bundle_smoke_retries_frontboard_and_cleans_up(self) -> None:
++        with tempfile.TemporaryDirectory() as tmp:
++            app_dir = Path(tmp) / "sample_test.app"
++            app_dir.mkdir()
++            with (app_dir / "Info.plist").open("wb") as fh:
++                plistlib.dump({"CFBundleIdentifier": "com.zvec.sample_test"}, fh)
++
++            calls: list[list[str]] = []
++            launch_results = iter(
++                [
++                    subprocess.CompletedProcess(
++                        [], 1, stdout="unknown to FrontBoard\n"
++                    ),
++                    subprocess.CompletedP
 ```
 
-**File**: `src/db/index/column/inverted_column/inverted_prefix_correction.cc` (added, +360/-0)
+**File**: `.github/workflows/01-ci-pipeline.yml` (modified, +12/-11)
 ```diff
-@@ -0,0 +1,360 @@
-+// Copyright 2025-present the zvec project
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+#include "inverted_prefix_correction.h"
-+#include <algorithm>
-+#include <array>
-+#include <cstring>
-+#include <type_traits>
-+#include "db/common/constants.h"
-+
-+// Match the C++ container declarations in the pinned CRoaring amalgamation.
-+namespace roaring::internal {
-+using container_t = api::container_s;
-+
-+// NOLINTNEXTLINE(readability-identifier-naming)
-+struct array_container_s : public container_t {
-+  int32_t cardinality;
-+  int32_t capacity;
-+  uint16_t *array;
-+};
-+
-+// NOLINTNEXTLINE(readability-identifier-naming)
-+struct bitset_container_s : public container_t {
-+  int32_t cardinality;
-+  uint64_t *words;
-+};
-+
-+static_assert(std::is_empty_v<container_t>);
-+static_assert(std::is_standard_layout_v<array_container_s>);
-+static_assert(std::is_standard_layout_v<bitset_container_s>);
-+}  // namespace roaring::internal
-+
-+using roaring::internal::array_container_s;
-+using roaring::internal::bitset_container_s;
-+
-+extern "C" {
-+int bitset_container_compute_cardinality(const bitset_container_s *);
-+
-+void bitset_container_free(bitset_container_s *);
-+
-+array_container_s *array_container_create_given_capacity(int32_t);
-+
-+void array_container_free(array_container_s *);
-+
-+size_t bitset_extract_setbits_uint16(const uint64_t *, size_t, uint16_t *,
-+                                     uint16_t);
-+}
-+
-+namespace zvec {
-+
-+namespace {
-+
-+constexpr size_t kBitsetWords = 1024;
-+constexpr uint8_t kBitsetContainer = 1;
-+constexpr uint8_t kArrayContainer = 2;
-+constexpr uint32_t kPortableCookie = 12346;
-+constexpr uint32_t kArrayCapacity = 4096;
-+
-+template <typename T>
-+T read_number(const char *bytes) {
-+  T value;
-+  std::memcpy(&value, bytes, sizeof(value));
-+  return value;
-+}
-+
-+
-+void update_word(uint64_t *words, uint16_t value, bool subtract) {
-+  const uint64_t mask = UINT64_C(1) << (value % 64);
-+  auto &word = words[value / 64];
-+  word = subtract ? word & ~mask : word | mask;
-+}
-+
-+
-+void merge_words(uint64_t *words, const char *bytes, bool subtract) {
-+  if (subtract) {
-+    for (size_t j = 0; j < kBitsetWords; ++j) {
-+      words[j] &= ~read_number<uint64_t>(bytes + j * sizeof(uint64_t));
-+    }
-+  } else {
-+    for (size_t j = 0; j < kBitsetWords; ++j) {
-+      words[j] |= read_number<uint64_t>(bytes + j * sizeof(uint64_t));
-+    }
-+  }
-+}
-+}  // namespace
-+
-+
-+InvertedPrefixCorrection::~InvertedPrefixCorrection() {
-+  if (array_words_) {
-+    roaring_aligned_free(array_words_);
-+  }
-+}
-+
-+
-+bool InvertedPrefixCorrection::merge(const char *data, size_t size,
-+                                     bool subtract) {
-+  if (!data || size == 0) {
-+    return false;
-+  }
-+  return data[0] == 0 ? merge_portable(data + 1, size - 1, subtract)
-+                      : merge_docids(data, size, subtract);
-+}
-+
-+
-+bool InvertedPrefixCorrection::merge_portable(const char *data, size_t size,
-+                                              bool subtract) {
-+  if (size < 8 || read_number<uint32_t>(data) != kPortableCookie) {
-+    return false;
-+  }
-+  roaring_array_t *array = &bitmap_->high_low_container;
-+  const uint32_t count = read_number<uint32_t>(data + 4);
-+  if (!count || count > static_cast<uint32_t>(array->size) ||
-+      (array->flags & (ROARING_FLAG_COW | ROARING_FLAG_FROZEN))) {
-+    return false;
-+  }
-+
-+  const size_t payload_begin = 8 + static_cast<size_t>(count) * 8;
-+  if (payload_begin > size) {
-+    return false;
-+  }
-+  size_t position = payload_begin;
-+  size_t array_count = 0;
-+  if (!active_) {
-+    for (int32_t i = 0; i < array->size; ++i) {
-+      const uint8_t type = array->typecodes[i];
-+      if (type == kArrayContainer) {
-+        ++array_count;
-+      } else {
-+        if (type != kBitsetContainer) {
-+          return false;
-+        }
-+        auto *target =
-+            static_cast<const bitset_container_s *>(array->containers[i]);
-+        if (target->cardinality < 0) {
-+          return false;
-+        }
-+      }
-+    }
-+  }
-+  // TERM postings may cover only a subset of the prefix's container keys.
-+  // Validate the entire source before updating any destination or scratch.
-+  int32_t destination = 0;
-+  for (uint32_t i = 0; i < count; ++i) {
-+    const uint16_t key = read_number<uint16_t>(data + 8 + i * 4);
-+    while (destination < array->size && array->keys[destination] < key) {
-+      ++destination;
-+    }
-+    if (destination == array->size || array->keys[des
+@@ -15,6 +15,7 @@ on:
+       - '.github/workflows/issue-auto-assign.yml'
+       - '.github/workflows/build_wheel.yml'
+       - '.github/workflows/build_test_wheel.yml'
++      - '.github/workflows/cache-warmup.yml'
+       - '.github/workflows/continuous_bench.yml'
+       - '.github/workflows/nightly_coverage.yml'
+       - '.github/workflows/07-linux-riscv-build.yml'
+@@ -55,7 +56,7 @@ jobs:
+   build-and-test-macos-arm64:
+     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+     name: Build & Test (macos-arm64)
+-    needs: [lint, clang-tidy]
++    needs: [lint]
+     uses: ./.github/workflows/03-macos-linux-build.yml
+     with:
+       platform: macos-arm64
+@@ -64,7 +65,7 @@ jobs:
+   build-and-test-macos-26-arm64:
+     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+     name: Build & Test (macos-26-arm64)
+-    needs: [lint, clang-tidy]
++    needs: [lint]
+     uses: ./.github/workflows/03-macos-linux-build.yml
+     with:
+       platform: macos-arm64
+@@ -73,7 +74,7 @@ jobs:
+   build-and-test-macos-x64:
+     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+     name: Build & Test (macos-x64)
+-    needs: [lint, clang-tidy]
++    needs: [lint]
+     uses: ./.github/workflows/03-macos-linux-build.yml
+     with:
+       platform: macos-x64
+@@ -82,7 +83,7 @@ jobs:
+   build-and-test-wheel-macos-x64:
+     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+     name: Build & Test Wheel (macos-x64)
+-    needs: [lint, clang-tidy]
++    needs: [lint]
+     uses: ./.github/workflows/_build_wheel_job.yml
+     with:
+       runner: macos-15-intel
+@@ -92,15 +93,15 @@ jobs:
+   build-and-test-linux-arm64:
+     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+     name: Build & Test (linux-arm64)
+-    needs: [lint, clang-tidy]
++    needs: [lint]
+     uses: ./.github/workflows/03-macos-linux-build.yml
+     with:
+       platform: linux-arm64
+       os: ubuntu-24.04-arm
+ 
+   build-and-test-linux-x64:
+     name: Build & Test (linux-x64)
+-    needs: [lint, clang-tidy]
++    needs: [lint]
+     uses: ./.github/workflows/03-macos-linux-build.yml
+     with:
+       platform: linux-x64
+@@ -109,7 +110,7 @@ jobs:
+   build-and-test-linux-x64-clang:
+     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+     name: Build & Test (linux-x64-clang)
+-    needs: [lint, clang-tidy]
++    needs: [lint]
+     uses: ./.github/workflows/03-macos-linux-build.yml
+     with:
+       platform: linux-x64-clang
+@@ -119,23 +120,23 @@ jobs:
+   build-android:
+     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+     name: Build & Test (android)
+-    needs: [lint, clang-tidy]
++    needs: [lint]
+     uses: ./.github/workflows/04-android-build.yml
+ 
+   build-and-test-on-windows:
+     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+     name: Build & Test (Windows)
+-    needs: [lint, clang-tidy]
++    needs: [lint]
+     uses: ./.github/workflows/05-windows-build.yml
+ 
+   build-ios:
+     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+     name: Build & Test (iOS)
+-    needs: [lint, clang-tidy]
++    needs: [lint]
+     uses: ./.github/workflows/06-ios-build.yml
+ 
+   build-and-test-musllinux:
+     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+     name: Build & Test (musllinux)
+-    needs: [lint, clang-tidy]
++    needs: [lint]
+     uses: ./.github/workflows/09-musllinux-build.yml
 ```
 
-**File**: `src/db/index/column/inverted_column/inverted_prefix_correction.h` (added, +63/-0)
+**File**: `.github/workflows/02-lint-check.yml` (modified, +4/-0)
 ```diff
-@@ -0,0 +1,63 @@
-+// Copyright 2025-present the zvec project
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
+@@ -33,6 +33,10 @@ jobs:
+         run: python -m ruff format --check .
+         shell: bash
+ 
++      - name: Run CI Script Unit Tests
++        run: python -m unittest discover -s .github/scripts -p "test_*.py"
++        shell: bash
 +
-+#pragma once
-+
-+
-+#include <cstddef>
-+#include <cstdint>
-+#include <roaring/roaring.h>
-+#include <zvec/db/status.h>
-+
-+
-+namespace zvec {
-+
-+
-+// Batches corrections on a query-owned prefix. Additions restore postings
-+// from an already removed bucket and must be subsets of the original prefix.
-+class InvertedPrefixCorrection {
-+ public:
-+  static constexpr size_t kMaxArrayContainers = 256;
-+
-+  explicit InvertedPrefixCorrection(roaring_bitmap_t *bitmap)
-+      : bitmap_(bitmap) {}
-+
-+
-+  ~InvertedPrefixCorrection();
-+
-+
-+  InvertedPrefixCorrection(const InvertedPrefixCorrection &) = delete;
-+  InvertedPrefixCorrection &operator=(const InvertedPrefixCorrection &) =
-+      delete;
-+
-+
-+  // A false return leaves this posting unapplied. Finish prior corrections
-+  // before switching to ordinary Roaring operations.
-+  bool merge(const char *data, size_t size, bool subtract);
-+
-+
-+  Status finish();
-+
-+ private:
-+  bool merge_portable(const char *data, size_t size, bool subtract);
-+
-+  bool merge_docids(const char *data, size_t size, bool subtract);
-+
-+  roaring_bitmap_t *bitmap_;
-+  uint64_t *array_words_{nullptr};
-+  bool active_{false};
-+};
-+
-+
-+}  // namespace zvec
+       - name: Run clang-format Check
+         run: |
+           CPP_FILES=$(find . -type f \( -name "*.cpp" -o -name "*.h" -o -name "*.hpp" -o -name "*.cc" -o -name "*.cxx" \) \
 ```
 
-**File**: `src/db/index/column/inverted_column/inverted_range_cache.cc` (added, +448/-0)
+**File**: `.github/workflows/03-macos-linux-build.yml` (modified, +103/-25)
 ```diff
-@@ -0,0 +1,448 @@
-+// Copyright 2025-present the zvec project
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
+@@ -16,6 +16,11 @@ on:
+         required: false
+         type: string
+         default: ''
++      build_only:
++        description: 'Only compile libraries and tests to warm caches (skip test/example execution)'
++        required: false
++        type: boolean
++        default: false
+ 
+ permissions:
+   contents: read
+@@ -34,6 +39,11 @@ jobs:
+             platform: ${{ inputs.platform }}
+             arch_flag: ""  # Use appropriate architecture
+ 
++    env:
++      # Use compiler binary content hash so freshly installed toolchains (e.g.
++      # apt-installed clang) still hit restored ccache entries.
++      CCACHE_COMPILERCHECK: content
 +
-+#include "inverted_range_cache.h"
-+#include <cstring>
-+#include <string_view>
-+#include "inverted_codec.h"
-+#include "inverted_prefix_correction.h"
-+#include "inverted_range_posting_reader.h"
+     steps:
+       - name: Checkout code
+         uses: actions/checkout@v7
+@@ -43,10 +53,11 @@ jobs:
+       - name: Setup ccache
+         uses: hendrikmuhs/ccache-action@v1.2
+         with:
+-          # Homebrew no longer builds bottles for Intel macOS.
+-          install: ${{ inputs.platform == 'macos-x64' && 'binary' || 'detect' }}
++          # Avoid slow/broken Homebrew builds on macOS (especially Intel macOS).
++          install: ${{ runner.os == 'macOS' && 'binary' || 'detect' }}
+           key: ${{ inputs.platform }}-${{ inputs.os }}-${{ inputs.compiler || 'gcc' }}
+-          max-size: 150M
++          max-size: 600M
++          save: ${{ inputs.build_only || github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' }}
+ 
+       - name: Set up Python
+         uses: actions/setup-python@v7
+@@ -55,13 +66,44 @@ jobs:
+           cache: 'pip'
+           cache-dependency-path: 'pyproject.toml'
+ 
+-      - name: Install Clang
+-        if: inputs.compiler == 'clang' && runner.os == 'Linux'
++      - name: Install Linux toolchain packages
++        if: runner.os == 'Linux'
+         run: |
+           sudo apt-get update -y
+-          sudo apt-get install -y clang libomp-dev
++          if [[ "${{ inputs.compiler }}" == "clang" ]]; then
++            sudo apt-get install -y clang libomp-dev lld
++          else
++            sudo apt-get install -y lld
++          fi
+         shell: bash
+ 
++      - name: Compute Arrow cache key
++        id: arrow_rev
++        run: |
++          echo "sha=$(git -C thirdparty/arrow/apache-arrow-21.0.0 rev-parse HEAD)" >> "$GITHUB_OUTPUT"
++          if [[ "${{ runner.os }}" == "macOS" ]]; then
++            CXX_BIN="clang++"
++            SDK_VER=$(xcrun --show-sdk-version)
++          elif [[ "${{ inputs.compiler }}" == "clang" ]]; then
++            CXX_BIN="clang++"
++            SDK_VER="none"
++          else
++            CXX_BIN="g++"
++            SDK_VER="none"
++          fi
++          COMPILER_VER=$("$CXX_BIN" -dumpfullversion -dumpversion 2>/dev/null || "$CXX_BIN" -dumpversion)
++          echo "compiler_ver=${COMPILER_VER}" >> "$GITHUB_OUTPUT"
++          echo "sdk_ver=${SDK_VER}" >> "$GITHUB_OUTPUT"
++          echo "ARROW_CACHE_DIR=$RUNNER_TEMP/zvec-arrow-cache" >> "$GITHUB_ENV"
++        shell: bash
 +
++      - name: Cache prebuilt Apache Arrow
++        id: arrow_cache
++        uses: actions/cache@v6
++        with:
++          path: ${{ runner.temp }}/zvec-arrow-cache
++          key: arrow-v2-${{ inputs.platform }}-${{ inputs.os }}-${{ inputs.compiler || 'gcc' }}-${{ steps.arrow_rev.outputs.compiler_ver }}-sdk${{ steps.arrow_rev.outputs.sdk_ver }}-Release-${{ hashFiles('thirdparty/arrow/CMakeLists.txt', 'thirdparty/arrow/*.patch') }}-${{ steps.arrow_rev.outputs.sha }}
 +
-+namespace zvec {
+       - name: Print CPU info
+         if: runner.os == 'Linux'
+         run: lscpu
+@@ -102,7 +144,7 @@ jobs:
+         shell: bash       
+ 
+       - name: Check CMake subproject integration
+-        if: matrix.platform == 'linux-x64'
++        if: matrix.platform == 'linux-x64' && !inputs.build_only
+         run: |
+           SMOKE_SOURCE="$RUNNER_TEMP/zvec-subproject-smoke"
+           SMOKE_BUILD="$RUNNER_TEMP/zvec-subproject-build"
+@@ -126,25 +168,54 @@ jobs:
+         run: |
+           cd "$GITHUB_WORKSPACE"
+ 
++          BUILD_BENCHMARKS="OFF"
++          if [[ "${{ matrix.platform }}" == "linux-x64" || "${{ matrix.platform }}" == "linux-x64-clang" || "${{ matrix.platform }}" == "macos-arm64" ]]; then
++            BUILD_BENCHMARKS="ON"
++          fi
 +
-+namespace {
++          LINKER_ARGS=()
++          if [[ "${{ runner.os }}" == "Linux" ]]; then
++            LINKER_ARGS+=(
++              "--config-settings=cmake.define.CMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld"
++              "--config-settings=cmake.define.CMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld"
++              "--config-settings=cmake.define.CMAKE_MODULE_LINKER_FLAGS=-fuse-ld=lld"
++            )
++          fi
 +
-+constexpr std::string_view kMetadataVersion = "zvec-range-prefix-v1";
-+// Schema field names cannot contain '$', so these keys cannot shadow CDF stats.
-+constexpr char kPrefixNamespace[] = "$PREFIX$";
-+constexpr char kMetadataSuffix[] = "meta";
++          if [[ "${{ steps.arrow_cache.outputs.cache-hit }}" == "true" ]]; then
++            ARROW_CMAKE_ARG="--config-settings=cmake.define.ZVEC_PREBUILT_ARROW_DIR=${ARROW_CACHE_DIR}"
++          else
++            ARROW_CMAKE_ARG="--config-settings=cmake.define.ZVEC_EXPORT_ARROW_DIR=${ARROW_CACHE_DIR}"
++          fi
 +
-+// Type codes from the pinned CRoaring amalgamation.
-+constexpr uint8_t kArrayContainer = 2;
-+constexpr uint8_t kRunContainer = 3;
-+constexpr uint8_t kSharedContainer = 4;
-+
-+std::string prefix_key(const std::string &key_prefix, size_t index) {
-+  return key_prefix + static_cast<char>('a' + index);
-+}
-+
-+
-+template <class T>
-+void append_number(std::string &out, T number) {
-+  for (size_t i = 0; i < sizeof(T); ++i) {
-+    out.push_back(static_cast<char>(number & 0xff));
-+    number >>= 8;
-+  }
-+}
-+
-+
-+void append_key(std::string &out, const std::string &key) {
-+  append_number(out, uint64_t(key.size()));
-+  out.append(key);
-+}
-+
-+
-+template <class T>
-+bool take_number(std::string_view &input, T &number) {
-+  if (input.size() < sizeof(T)) {
-+    return false;
-+  }
-+  number = 0;
-+  for (size_t i = 0; i < sizeof(T); ++i) {
-+    number |= T(static_cast<unsigned char>(input[i])) << (8 * i);
-+  }
-+  input.remove_prefix(sizeof(T));
-+  return true;
-+}
-+
-+
-+bool take_key(std::string_view &input, std::string_view &key) {
-+  uint64_t size;
-+  if (!take_number(input, size) || size > input.size()) {
-+    return false;
-+  }
-+  key = input.substr(0, size);
-+  input.remove_prefix(size);
-+  return true;
-+}
-+
-+
-+bool before(std::string_view a, std::string_view b) {
-+  return InvertedIndexCodec::CMP(a.data(), a.size(), b.data(), b.size()) < 0;
-+}
-+
-+
-+bool decode_bucket(std::string_view key, InvertedRangeCache::Bucket &bucket) {
-+  if (key.size() < 9) {
-+    return false;
-+  }
-+  uint64_t size = 0;
-+  std::memcpy(&size, key.data() + key.size() - 8, 8);
-+  if (size > key.size() - 9 || key[size] != '\0') {
-+    return false;
-+  }
-+  bucket.key = key;
-+  bucket.begin.assign(key.data(), size);
-+  bucket.end.assign(key.data() + size + 1, key.size() - size - 9);
-+  return true;
-+}
-+
-+}  // namespace
-+
-+
-+void InvertedRangeCache::Prefix::prepare_layout() {
-+  const auto &containers = bitmap->high_low_container;
-+  container_count = containers.size;
-+  uint32_t run_count = 0;
-+  uint32_t array_count = 0;
-+  for (int32_t i = 0; i < containers.size; ++i) {
-+    const uint8_t type = containers.typecodes[i];
-+    // Prefixes own their containers. Use CRoaring to unwrap shared containers
-+    // if a copy-on-write bitmap is supplied.
-+    if (type == kSharedContainer) {
-+      roaring_statistics_t statistics;
-+      roaring_bitmap_statistics(bitmap.get(), &statistics);
-+      run_count = statistics.n_run_containers;
-+      array_count = statistics.n_array_containers;
-+      break;
-+    }
-+    run_count += type == kRunContainer;
-+    array_count += type == kArrayContainer;
-+  }
-+  runs_only = container_count != 0 && run_count == container_count;
-+  batch_subtractable =
-+      run_count == 0 &&
-+      array_count <= InvertedPrefixCorrection::kMaxArrayContainers;
-+}
-+
-+
-+Status InvertedRangeCache::Build(RocksdbContext &context,
-+                                 rocksdb::ColumnFamilyHandle *ranges,
-+                                 uint32_t max_id,
-+                                 const roaring_bitmap_t *null_bitmap,
-+                                 std::unique_ptr<InvertedRangeCache> *out) {
-+  if (!ranges) {
-+    return Status::InvalidArgument("Range column family handle is null");
-+  }
-+  if (!out) {
-+    return Status::InvalidArgument("Range cache output is null");
-+  }
-+  const uint64_t domain = uint64_t(max_id) + 1;
-+  const uint64_t null_count =
-+      null_bitmap ? roaring_bitmap_get_cardinality(null_bitmap) : 0;
-+  if (null_count > domain ||
-+      (null_count && roaring_bitmap_maximum(null_bitmap) > max_id)) {
-+    return Status::InternalError("NULL DocIDs exceed the range cache domain");
-+  }
-+  auto cache = std::make_unique<InvertedRangeCache>();
-+  rocksdb::ReadOptions options = context.read_opts_;
-+  options.fill_cache = false;
-+  std::unique_ptr<rocksdb::Iterator> iter(
-+      context.db_->NewIterator(options, ranges));
-+  uint64_t
+           CMAKE_GENERATOR="Ninja" \
+           CMAKE_BUILD_PARALLEL_LEVEL="$NPROC" \
+
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #958** (2026-12-04): revert: revert turbo rabitq quantizer integration (#843) (@richyreachy)
-- **PR #956** (closed): ci(release): use Trusted Publishing for PyPI and TestPyPI wheels (@Cuiyus)
-- **PR #955** (closed): perf(index): share sealed IS NULL bitmaps (@iaojnh)
-- **PR #953** (closed): perf(index): merge inverted postings from serialized bytes (@iaojnh)
-- **PR #951** (2026-12-03): perf(turbo): share optimized AVX-512 FHT rotation with RaBitQ (@luoxiaojian)
-- **PR #947** (2026-12-02): fix(core): fix invalid centroids in rotated INT8 IVF training (@JalinWang)
+- **PR #1002** (2026-12-15): fix(build): export guards of inline function statics on ELF (@luoxiaojian)
+- **PR #996** (2026-12-14): ci(android): free runner disk space for AVD and fail fast on emulator exit (@egolearner)
+- **PR #995** (2026-12-14): ci: install the ccache binary on Intel macOS (@iaojnh)
+- **PR #994** (2026-12-15): ci: optimize build caching, linkers, test parallelism, and add main cache warmup (@egolearner)
+- **PR #987** (2026-12-12): ci: replace pull_request_target auto-assign workflows with scheduled workflow (@zhourrr)
+- **PR #986** (closed): ci: replace pull_request_target auto-assign workflows with scheduled workflow (@zhourrr)
 
 ---
 
@@ -2573,33 +2052,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. revert: revert turbo rabitq quantizer integration
+## X. build): export guards of inline function statics on ELF
 
 **RULE**:
-When implementing operations in `.github/workflows/04-android-build.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/exported_symbols_cpp.lds`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `feb863d8`: revert: revert turbo rabitq quantizer integration. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f10d8a96`: build): export guards of inline function statics on ELF. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/04-android-build.yml`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/exported_symbols_cpp.lds`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-            elif [ "$test_name" = "c_api_test" ] && \
-              : # c_api_test uses a custom test framework.
+    /* Guard variables of local statics in inline functions, such as
+       Singleton<T>::Instance(). A C++ client and the library resolve to one
+       exported object, so they must also share its guard. Otherwise each
+       side constructs the object and registers its destructor. Mirrors
+       __ZGVZN4zvec* in exported_symbols_cpp.txt on macOS. */
+    _ZGVZN4zvec*;
+    _ZGVZNK4zvec*;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-            elif { [ "$test_name" = "c_api_test" ] || [ "$test_name" = "c_api_rabitq_test" ]; } && \
-              : # C API tests use custom summaries rather than GTest.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `feb863d8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f10d8a96` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

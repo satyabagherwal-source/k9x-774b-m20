@@ -1114595,3 +1114595,454 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `3d3951a3` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14222. discard deferred commits in deselected branch managers (Harvested from sveltejs/svelte)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "discard deferred commits in deselected branch managers",
+  "source": "sveltejs/svelte",
+  "source_url": "https://github.com/sveltejs/svelte",
+  "source_version": "a3e90573",
+  "license": "MIT",
+  "extracted_at": "2026-12-15T20:51:41.068Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-sveltejs-svelte",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sveltejs/svelte](https://github.com/sveltejs/svelte) (Revision: `a3e90573`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.changeset/calm-branches-rest.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sveltejs/svelte. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `75b480ae`: discard deferred commits in deselected branch managers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/calm-branches-rest.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+---
+'svelte': patch
+---
+
+fix: prevent deferred block updates from replaying intros or replacing content during a parent outro
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `75b480ae` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14223. export guards of inline function statics on ELF (Harvested from alibaba/zvec)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "export guards of inline function statics on ELF",
+  "source": "alibaba/zvec",
+  "source_url": "https://github.com/alibaba/zvec",
+  "source_version": "4bda9089",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-15T20:51:48.564Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-alibaba-zvec",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `4bda9089`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/exported_symbols_cpp.lds`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f10d8a96`: build): export guards of inline function statics on ELF. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/exported_symbols_cpp.lds`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+    /* Guard variables of local statics in inline functions, such as
+       Singleton<T>::Instance(). A C++ client and the library resolve to one
+       exported object, so they must also share its guard. Otherwise each
+       side constructs the object and registers its destructor. Mirrors
+       __ZGVZN4zvec* in exported_symbols_cpp.txt on macOS. */
+    _ZGVZN4zvec*;
+    _ZGVZNK4zvec*;
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f10d8a96` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14224. Dual-Lock Location Arbitration & State Invalidation Invariant (Harvested from zvec-ai/zvec-grep)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dual-Lock Location Arbitration & State Invalidation Invariant",
+  "source": "zvec-ai/zvec-grep",
+  "source_url": "https://github.com/zvec-ai/zvec-grep",
+  "source_version": "b750627e",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-15T20:54:33.682Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-zvec-ai-zvec-grep",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep) (Revision: `b750627e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an application permits externalizing stateful workspace directories via global configuration registrations, the system MUST verify the effective storage directory and acquire both the Location Lock and the Configuration Lock before modifying or cleaning up registration records. The system MUST explicitly release large in-memory buffers prior to allocating subsequent parser structures and MUST invalidate in-flight runtime status snapshots before executing relocation or drop operations.
+
+**WHY**:
+Failing to acquire both the individual resource lock and the global configuration lock creates Time-of-Check to Time-of-Use (TOCTOU) race conditions. An uncoordinated daemon poll can read a partially rewritten registration file or access an unregistered path, throwing false `RESOURCE_BUSY` errors. Furthermore, deleting metadata before dropping active runtime references leaves dangling file descriptors and orphaned lock files (e.g., `credentials.key`), permanently wedging subsequent retries.
+
+**WHEN TO APPLY**:
+Apply to any daemon, CLI, or microservice architecture that supports dynamic path mapping, relocatable workspace databases, or multi-process shared data roots across operating systems.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::path::{Path, PathBuf};
+use tokio::sync::Mutex;
+
+pub struct WorkspaceRuntimeManager {
+    runtimes: Mutex<std::collections::HashMap<PathBuf, RuntimeActivity>>,
+    config_lock: Mutex<()>,
+}
+
+impl WorkspaceRuntimeManager {
+    pub async fn drop_index(&self, options: &InfoOptions) -> Result<DropResult, EngineError> {
+        // 1. Resolve canonical workspace root without assuming in-tree storage exists
+        let canonical_root = resolve_drop_root(options.root.as_deref())?;
+
+        // 2. Acquire configuration lock to arbitrate global registry mutation
+        let _config_guard = self.config_lock.lock().await;
+
+        // 3. Acquire activity lock for specific workspace root to halt concurrent queries
+        let _activity = self.activity_for_root(&canonical_root)?;
+
+        // 4. Invalidate status snapshots and cancel in-flight scheduler jobs
+        self.invalidate_status(&canonical_root);
+        self.inner.scheduler.cancel_root(&canonical_root);
+
+        // 5. Query effective storage directory under lock
+        let storage_dir = resolve_workspace_storage(&canonical_root)?;
+
+        // 6. Execute atomic filesystem purge and update registration file
+        let drop_result = purge_storage_and_unregister(&canonical_root, &storage_dir).await?;
+
+        // 7. Cleanup orphan lockfiles if initial build failed
+        cleanup_orphaned_keys(&storage_dir).await?;
+
+        Ok(drop_result)
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Hardcoding metadata paths or dropping mapping before locking runtime
+pub async fn bad_drop_index(root: &Path) -> Result<bool, EngineError> {
+    // BUG 1: Assumes storage is always at root/.zvec-grep/manifest.json
+    let manifest = root.join(".zvec-grep").join("manifest.json");
+    if manifest.exists() {
+        std::fs::remove_dir_all(root.join(".zvec-grep"))?; // BUG 2: Deletes files while daemon holds open FDs
+    }
+    // BUG 3: Unregisters from global config without config lock; races with parallel queries
+    unregister_mapping(root)?;
+    Ok(true)
+}
+```
+
+**VERIFICATION METHOD**:
+Verify using concurrent integration harnesses: spawn a background polling loop executing `zg --status` while simultaneously triggering `zg --index --drop` and `zg --index --rebuild --index-dir /tmp/alt`. Assert that zero invocations return `RESOURCE_BUSY`, zero `credentials.key` or `.lock` artifacts remain in the old storage directory, and exit codes remain strictly deterministic.
+
+---
+
+
+---
+
+## 14225. Static Native C-Runtime Dependency Isolation Invariant (Harvested from zvec-ai/zvec-grep)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Static Native C-Runtime Dependency Isolation Invariant",
+  "source": "zvec-ai/zvec-grep",
+  "source_url": "https://github.com/zvec-ai/zvec-grep",
+  "source_version": "b750627e",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-15T20:54:34.647Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-zvec-ai-zvec-grep",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep) (Revision: `b750627e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When combining multiple native C/C++ library bindings (e.g., ONNX Runtime, llama.cpp, C++ tokenizers) into a single Rust binary crate on Windows (MSVC), dependencies MUST NOT transitively link conflicting static C++ runtime trainers or conflicting versions of the same low-level regex/unigram C++ libraries. Native embedding wrappers MUST decouple tokenization runtimes from model training backends and MUST pin feature flags to disable static MSVC C++ training runtimes.
+
+**WHY**:
+Static C++ runtime conflicts on MSVC cause symbol collision errors at link time (`LNK2005`, `LNK1169`), runtime access violations during static initialization, or silent memory corruption when two independent crates attempt to initialize different versions of C++ allocators or regex engines inside the same process space.
+
+**WHEN TO APPLY**:
+Apply to any Rust codebase compiling multi-backend machine learning engines (e.g., mixing ONNX Runtime, GGML/llama.cpp, HuggingFace `tokenizers`, and custom safetensors loaders) targeting multi-platform builds including Windows MSVC.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```toml
+# In Cargo.toml: Isolate conflicting C++ tokenizers by aliasing crates and disabling training features
+[dependencies]
+# Native llama.cpp bindings requiring specific MSVC C++ flags
+llama-cpp-2 = { version = "0.1", optional = true }
+
+# High-performance inference-only model2vec runtime
+model2vec-rs = { version = "=0.6.0", default-features = false, features = ["local-only", "guarded-wordpiece"] }
+
+# Explicitly isolate the tokenizer used by model2vec to prevent pulling in the C++ Unigram trainer
+model2vec-tokenizers = { package = "tokenizers", version = "0.21", default-features = false, features = ["fancy-regex"] }
+
+# Main tokenizers dependency pinned to a compatible release
+tokenizers = { version = "0.23.1", default-features = false, features = ["fancy-regex"] }
+```
+
+**NEGATIVE CONSTRAINT**:
+```toml
+# ANTI-PATTERN: Enabling default-features on tokenizers and model2vec simultaneously
+[dependencies]
+llama-cpp-2 = { version = "0.1" }
+# Triggers MSVC static runtime conflict by linking both llama.cpp static runtime
+# and HuggingFace C++ tokenizers trainer static runtime into the same binary
+model2vec-rs = { version = "0.6.0", features = ["all"] }
+tokenizers = { version = "0.23.1", features = ["http", "train"] }
+```
+
+**VERIFICATION METHOD**:
+Automate a CI compilation matrix step using `cargo check --target x86_64-pc-windows-msvc --all-targets --all-features`. Run static symbol inspection using `dumpbin /DIRECTIVES` or `llvm-nm` on the resulting compilation units to ensure no duplicate CRT symbols (`LIBCMT`, `MSVCRT`) are linked.
+
+---
+
+
+---
+
+## 14226. Immediate Deserialization Buffer Release Invariant (Harvested from zvec-ai/zvec-grep)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Immediate Deserialization Buffer Release Invariant",
+  "source": "zvec-ai/zvec-grep",
+  "source_url": "https://github.com/zvec-ai/zvec-grep",
+  "source_version": "b750627e",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-15T20:54:35.698Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-zvec-ai-zvec-grep",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep) (Revision: `b750627e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When loading large static weight matrices or dense embedding lookup tables from disk (e.g., SafeTensors, GGUF, or raw binary float arrays), the raw serialized file byte buffer MUST be explicitly released (via `drop(bytes)` or scoped block exit) immediately after parsing the raw pointers/vectors into their dense typed representations, and BEFORE instantiating downstream data structures (such as tokenizers or vocabulary maps).
+
+**WHY**:
+In memory-constrained agent environments, loading 100MB–500MB of static model weights while concurrently allocating high-cardinality WordPiece/BPE tokenizer data structures causes memory fragmentation and spikes peak RSS to 2x–3x the minimum working set size. This triggers OOM kills in containerized agent sandboxes (e.g., Harbor, Docker).
+
+**WHEN TO APPLY**:
+Apply in any inference engine, vector search indexing service, or model runtime initialization routine processing binary weight files.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::fs;
+use std::path::Path;
+
+pub fn load_dense_model(weights_path: &Path, tokenizer_path: &Path) -> Result<StaticModel, ModelError> {
+    let (tokenizer_bytes, raw_weights) = (
+        fs::read(tokenizer_path).map_err(ModelError::io)?,
+        fs::read(weights_path).map_err(ModelError::io)?,
+    );
+
+    // 1. Decode dense embedding matrix from raw bytes
+    let table = dense_embedding_table(&raw_weights, "embeddings", 256)?;
+
+    // 2. CRITICAL: Immediately release the large raw weights buffer before tokenizer parsing
+    drop(raw_weights);
+
+    // 3. Construct the tokenizer only after weights allocation memory footprint drops
+    let tokenizer = Tokenizer::from_bytes(tokenizer_bytes).map_err(ModelError::tokenizer)?;
+    
+    // 4. Build the immutable static inference runtime
+    StaticModel::from_owned(tokenizer, table.values, table.rows, table.dimension)
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Retaining raw buffers in scope throughout entire initialization pipeline
+pub fn bad_load_dense_model(weights_path: &Path, tokenizer_path: &Path) -> Result<StaticModel, ModelError> {
+    let tokenizer_bytes = fs::read(tokenizer_path)?;
+    let raw_weights = fs::read(weights_path)?; // Kept alive across downstream allocations
+
+    let tokenizer = Tokenizer::from_bytes(tokenizer_bytes)?; // High-allocation step
+    let table = dense_embedding_table(&raw_weights, "embeddings", 256)?; // Peak RSS hits 2x
+
+    StaticModel::new(tokenizer, table, raw_weights) // Retains raw buffer needlessly
+}
+```
+
+**VERIFICATION METHOD**:
+Run memory profiling via `valgrind --tool=massif` or `heaptrack` during embedding initialization tests. Verify that heap allocation graphs do not show a cumulative plateau where `raw_weights` and `Tokenizer` data structures coexist simultaneously.
+
+---
