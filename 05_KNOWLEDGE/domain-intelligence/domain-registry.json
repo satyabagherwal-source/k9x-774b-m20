@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T16:05:44.931Z",
+  "last_updated": "2026-12-15T16:24:15.252Z",
   "total_records": 4128,
   "domains": {
     "A": {
@@ -20406,8 +20406,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "db66e2982e9025ea5c302007e47d5b268b92f52bcf75cd92b8bcb4d54a4498fe",
-      "created_at": "2026-12-15T00:48:49.176Z"
+      "content_hash": "e24385626ff63272ea16690c7e8a54579c6a7cd029f6dcfe4aa2a73603560f47",
+      "created_at": "2026-12-15T16:24:04.202Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -21126,8 +21126,8 @@
       "title": "Technical Construction Intelligence: run-llama/llama_index Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-run-llama-llama_index-technical-construction-intelligence-run-llama-llama_index-.md",
       "repository": "run-llama/llama_index",
-      "content_hash": "1c8c6be877036ebb93ac48b047c444a1c0cd8ade3b6738c59947bc16f1ecf33a",
-      "created_at": "2026-12-03T03:33:01.582Z"
+      "content_hash": "10c9fba4ee360045d7a0c9d06040a015410a9997f63efff40b8c73b418753cef",
+      "created_at": "2026-12-15T16:24:01.480Z"
     },
     "domain_intelligence-design-intelligence-dealignai-deepseek-v4-1-flash-uncensored-fp8-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-dealignai-deepseek-v4-1-flash-uncensored-fp8-core-invariants",
@@ -26950,8 +26950,8 @@
       "title": "Content & Information Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-content-information-intelligence-chaos-mesh-chaos-mesh-cor.md",
       "repository": "chaos-mesh/chaos-mesh",
-      "content_hash": "1576c0cbbc32dfa414cf032ba04e93f7b41def2c17c9f3d01631b901877e1c78",
-      "created_at": "2026-12-14T12:59:16.360Z"
+      "content_hash": "0b836581003b9449adba63d3e41252d509e9acf068710291481ea39afffee99a",
+      "created_at": "2026-12-15T16:23:57.411Z"
     },
     "domain_intelligence-content-information-intelligence-encode-httpx-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-encode-httpx-learnings-core-invariants",
@@ -26968,8 +26968,8 @@
       "title": "Content & Information Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-learnings-content-information-intelligence-chaos-mesh-chao.md",
       "repository": "chaos-mesh-chaos-mesh-learnings",
-      "content_hash": "b744698ac916f65bcea16f5d0d293c2d267b8c9c26f26ef872d03278eabb0d19",
-      "created_at": "2026-12-14T13:00:08.295Z"
+      "content_hash": "e6daf8f5ef8a703d14c0b6b3083601918e4cde24e01fc36de9036efc2dea699d",
+      "created_at": "2026-12-15T16:24:13.249Z"
     },
     "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants",
@@ -30018,8 +30018,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "939a70477411c680851f34e661da4e0be048a5428b7aed37549781b45fca63ad",
-      "created_at": "2026-12-15T00:48:57.239Z"
+      "content_hash": "1b9aed1f9fafc8fa450f1cb8b6b1ac865a8c1a7ce14be53ca8f0ddaf39b2fc98",
+      "created_at": "2026-12-15T16:24:15.252Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",
@@ -64046,8 +64046,8 @@
       "title": "Architecture Intelligence: StikDebug/StikDebug Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stikdebug-stikdebug-architecture-intelligence-stikdebug-stikdebug-core-invariant.md",
       "repository": "StikDebug/StikDebug",
-      "content_hash": "9b042f73e32e190fe034436490784e48c6335d835e3c696727992040af312864",
-      "created_at": "2026-12-08T19:40:17.261Z"
+      "content_hash": "a19013ffc4c530a80c42bcc2f7eb36d4f2382c28015f6a6385387219d80e9138",
+      "created_at": "2026-12-15T16:23:54.385Z"
     },
     "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-learnin": {
       "record_id": "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-learnin",
@@ -64098,8 +64098,8 @@
       "title": "Architecture Intelligence: stikdebug-stikdebug-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stikdebug-stikdebug-learnings-architecture-intelligence-stikdebug-stikdebug-lear.md",
       "repository": "stikdebug-stikdebug-learnings",
-      "content_hash": "61207b71b2b1091313ba2914e79769eaa4cde0a1fe2e24b25eee173ad72b0222",
-      "created_at": "2026-12-08T19:41:00.764Z"
+      "content_hash": "4ebf0a5a4f2452af8537a5b844ad6ab638bd4ee26caaa9af898572b52aaff3ba",
+      "created_at": "2026-12-15T16:24:09.940Z"
     },
     "DOM-D-C062E52C": {
       "record_id": "DOM-D-C062E52C",

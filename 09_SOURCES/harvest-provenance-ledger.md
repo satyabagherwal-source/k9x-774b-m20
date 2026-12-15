@@ -19184,3 +19184,7 @@ Every entry in this ledger must capture:
 | `learn-github-axios-axios` | `https://github.com/axios/axios` | `d0b4227c` | Multi-dimensional audit evidence | 2026-12-15T16:05:17.874Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `8f38b3d3` | Multi-dimensional audit evidence | 2026-12-15T16:05:25.583Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `acec6253` | Multi-dimensional audit evidence | 2026-12-15T16:05:29.649Z |
+| `learn-github-stikdebug-stikdebug` | `https://github.com/StikDebug/StikDebug` | `1a3b13dc` | Multi-dimensional audit evidence | 2026-12-15T16:23:53.476Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `c90bdb36` | Multi-dimensional audit evidence | 2026-12-15T16:23:56.529Z |
+| `learn-github-run-llama-llama_index` | `https://github.com/run-llama/llama_index` | `50047554` | Multi-dimensional audit evidence | 2026-12-15T16:24:00.602Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `893f0615` | Multi-dimensional audit evidence | 2026-12-15T16:24:03.344Z |

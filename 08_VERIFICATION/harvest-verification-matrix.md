@@ -19151,3 +19151,7 @@
 | `CYCLE-20261215-7LPP` | `2026-12-15T16:05:17.869Z` | `axios/axios` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14189` | Yes (`c9aed524...`) |
 | `CYCLE-20261215-7RM5` | `2026-12-15T16:05:25.517Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14190` | Yes (`260b6449...`) |
 | `CYCLE-20261215-7USS` | `2026-12-15T16:05:29.644Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`f35cee12...`) |
+| `CYCLE-20261215-VIIM` | `2026-12-15T16:23:53.470Z` | `StikDebug/StikDebug` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14191` | Yes (`f4f6d238...`) |
+| `CYCLE-20261215-VKVF` | `2026-12-15T16:23:56.523Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14192` | Yes (`43f9ace4...`) |
+| `CYCLE-20261215-VO0K` | `2026-12-15T16:24:00.596Z` | `run-llama/llama_index` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`c58a7a03...`) |
+| `CYCLE-20261215-VQ4Q` | `2026-12-15T16:24:03.338Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14193` | Yes (`45bd85a4...`) |

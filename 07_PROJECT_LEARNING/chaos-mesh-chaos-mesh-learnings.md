@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md`  
 > **Source**: github ([https://github.com/chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh))  
-> **Source Version**: `5c6a5c87`  
+> **Source Version**: `c90bdb36`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T12:59:13.402Z  
+> **Timestamp**: 2026-12-15T16:23:54.257Z  
 > **Learning ID**: `learn-github-chaos-mesh-chaos-mesh`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T12:59:13.393Z  
+> **Harvest Timestamp**: 2026-12-15T16:23:54.248Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A Chaos Engineering Platform for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 8017 stars
+- **Stars / Engagement**: 8019 stars
 
 ---
 
@@ -917,11 +917,13 @@ func init() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5330** (2026-12-14): **fix(chaosdaemon): make JVMChaos work on distroless containers**
-  *Symptoms*: ## What problem does this PR solve?  Supersedes #4971 (rebased onto `master` and updated to use `pkg/chaosdaemon/containerfs` from #5322, with original author attribution preserved).  Refs: #4256  `JVMChaos` fails to install the Byteman agent into distroless or scratch-based Java target containers because `InstallJVMRules` enters the target container's mount namespace and invokes `sh -c "mkdir -p ..."` and `sh -c "cat > ..."`. Minimal/distroless images do not ship `/bin/sh`, `mkdir`, or `cat`, causing injection to fail with `exit status 101`.  ## What's changed and how does it work?  - Replace the mount-namespace shell commands (`mkdir -p` and `copyFileAcrossNS`) in `pkg/chaosdaemon/jvm_server.go` with `DaemonServer.copyBytemanJarsIntoContainer`, which opens the target container rootfs via `s.openContainerRoot(pid, req.EnterNS)` (backed by `pkg/chaosdaemon/containerfs` and `os.Root`) and uses `root.MkdirAll` and `root.CopyIn`. - Update the `EnterNS: true` lifecycle test in `pkg/chaosdaemon/jvm_server_test.go` to inject a temporary container root directory per `DaemonServer` instance via `containerRootOpener` and verify no target-rootfs shell commands are executed. - Add cross-platform Ginkgo unit tests in `pkg/chaosdaemon/jvm_server_containerfs_test.go` covering jar copying, error propagation, and symlink escape containment. - Update `CHANGELOG.md`.  Validation: - `go test -race -v ./pkg/chaosdaemon -run TestAPIs -ginkgo.focus="jvm server"` - `go test -race ./pkg/chaosdaemon/
+- **Issue #5335** (2026-12-15): **chore(release): prepare v2.8.10**
+  *Symptoms*: ## Why  Prepare Chaos Mesh v2.8.10 for release.  ## What changed  - Finalize the v2.8.10 changelog and reset the Unreleased section. - Clarify the CRD and component upgrade order and retain the physical machine RBAC guidance. - Set the Helm chart's default image tag to `v2.8.10`.
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/chaos-mesh/chaos-mesh/pull/5335?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=chaos-mesh) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 46.92%. Comparing base ([`326962d`](https://app.codecov.io/gh/chaos-mesh/chaos-mesh/commit/326962db505afd217b69e8539e926cb66d99df0d?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=chaos-mesh)) to head ([`df4b1e4`](https://app.codecov.io/gh/chaos-mesh/chaos-mesh/commit/df4b1e4a9aaf2eb8e0f850a7422552e0830d19c2?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=chaos-mesh)). :warning: Report is 1 commits behind head on release-2.8.  <details><summary>Additional details and impacted files</summary>    ```diff @@               Coverage 
 
-- **Issue #5328** (2026-12-13): **fix(iochaos): package Toda v0.5.1**
-  *Symptoms*: ## What problem does this PR solve?  During IOChaos, Toda v0.5.0 ignores rename flags. An application that requests an atomic exchange with `RENAME_EXCHANGE` can overwrite the destination instead of swapping the two paths.  ## What's changed and how does it work?  Package [Toda v0.5.1](https://github.com/chaos-mesh/toda/releases/tag/v0.5.1) in the amd64 and arm64 chaos-daemon images. Toda now forwards rename flags to the backing filesystem and tracks both paths after an exchange. It also speeds up replacement of open file descriptors and memory mappings.  ## Related changes  - [ ] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs) - [ ] This change also requires further updates to the `UI interface`  ## Cherry-pick to release branches (optional)  - [ ] release-2.8 - [ ] release-2.7  ## Checklist  ### CHANGELOG  - [x] I have updated the `CHANGELOG.md` - [ ] I have labeled this PR with "no-need-update-changelog"  ### Tests  - [ ] Unit test - [ ] E2E test - [x] Manual test  Verified both archives against their published SHA-256 digests and confirmed that `/usr/local/bin/toda --version` reports `0.5.1` on amd64 and arm64 Debian Bookworm.  ### Side effects  - [ ] **Breaking backward compatibility**
+- **Issue #5334** (2026-12-15): **feat(helm): block upgrades that could interrupt active experiments**
+  *Symptoms*: ## What problem does this PR solve?  Rolling out chaos-daemon can stop an injected fault while the experiment still reports `AllInjected=True`. An operator could mistake the loss of the fault for application resilience. Even a configuration-only upgrade can restart the daemon.  Closes #5332  ## What's changed and how does it work?  The chart checks live resources in the current and requested controller scopes before Helm applies changes. It lists each blocker by kind, namespace, name and reason, including unfinished recovery, pending pod-level rules, unfinished workflows and enabled schedules. The check is read-only. Completed runs and recovered experiments can stay in the cluster.  Upgrades now require permission to read the relevant resources and stop if the check cannot finish. Run the intended upgrade with `--dry-run=server` before applying CRDs separately. For emergencies, `--set skipCheckForRevision=N` skips the check for the specified release revision. Running faults may stop.  On GKE, upgrading from v2.8.9 with an active IOChaos left the release, controller, daemon and experiment unchanged. All 715 sampled reads across two blocked runs returned `EIO`. After recovery, the upgrade succeeded. We also verified that reusing the previous override did not bypass the next revision's check.  ## Related changes  - [x] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs) - [ ] This change also requires further updates to t
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -938,30 +940,22 @@ func init() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5c6a5c87` (2026-12-14)
-**Commit Message**: fix: support DNSChaos injection on distroless containers (#4986)
+### Incident Patch 1: `75402b26` (2026-12-15)
+**Commit Message**: fix(controller): support RemoteCluster in namespace-scoped installations (#5333)
 
-* fix: support DNSChaos injection on distroless containers
+* fix(controller): support RemoteCluster in namespace-scoped installations
 
-Signed-off-by: vky5 <[REDACTED_EMAIL]>
+Grant the enabled controller access to RemoteCluster resources and status. Read and watch kubeconfig Secrets through the existing installation and target namespace caches without changing the shared manager cache.
 
-* chore: add CHANGELOG and fix dns_server_test formatting
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
-Add CHANGELOG entry for DNSChaos distroless container support and remove trailing blank line in dns_server_test.go to pass verify.
-
-Signed-off-by: vky5 <[REDACTED_EMAIL]>
-
-* refactor(dnschaos): use containerfs root helper and harden unit tests
+* docs: record the namespace-scoped RemoteCluster fix in the changelog
 
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
 ---------
 
-Signed-off-by: vky5 <[REDACTED_EMAIL]>
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
-Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
-Co-authored-by: Yue Yang <[REDACTED_EMAIL]>
-Co-authored-by: Yue Yang <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
@@ -969,398 +963,278 @@ Co-authored-by: Yue Yang <[REDACTED_EMAIL]>
  
  ### Fixed
  
-+- Fix DNSChaos injection failure on minimal/distroless containers by manipulating `resolv.conf` through `/proc/<pid>/root` instead of shell commands inside the target mount namespace [#4986](https://github.com/chaos-mesh/chaos-mesh/pull/4986)
++- Fix controller manager startup with `clusterScoped=false` and support RemoteCluster kubeconfig Secrets in either the installation or target namespace [#5333](https://github.com/chaos-mesh/chaos-mesh/pull/5333)
+ - Require `spec` in the HTTPChaos, IOChaos, and JVMChaos CRDs [#5331](https://github.com/chaos-mesh/chaos-mesh/pull/5331)
+ - Fix DNSChaos injection failure on minimal/distroless containers by manipulating `resolv.conf` through `/proc/<pid>/root` instead of shell commands inside the target mount namespace [#4986](https://github.com/chaos-mesh/chaos-mesh/pull/4986)
  - Fix JVMChaos injection into distroless target containers by copying Byteman files through `containerfs` instead of shell commands inside the target mount namespace [#5330](https://github.com/chaos-mesh/chaos-mesh/pull/5330)
- - Prevent Serial and Parallel Workflow nodes from spawning new children or marking themselves accomplished when a child or parent Workflow is aborted. [#5321](https://github.com/chaos-mesh/chaos-mesh/pull/5321)
- - Retry a Workflow chaos node whose chaos CR creation failed, instead of leaving the node uninjected without a requeue. [#5319](https://github.com/chaos-mesh/chaos-mesh/pull/5319)
 ```
 
-**File**: `pkg/chaosdaemon/dns_server.go` (modified, +63/-42)
+**File**: `cmd/chaos-controller-manager/provider/controller.go` (modified, +2/-0)
 ```diff
-@@ -19,13 +19,13 @@ import (
- 	"context"
- 	"fmt"
- 	"net"
-+	"os"
-+	"strings"
+@@ -171,6 +171,7 @@ type ControlPlaneCacheReader struct {
+ 	fx.Out
  
- 	"github.com/golang/protobuf/ptypes/empty"
- 	"github.com/pkg/errors"
+ 	client.Reader `name:"control-plane-cache"`
++	Cache         cache.Cache `name:"control-plane-cache"`
+ }
  
--	"github.com/chaos-mesh/chaos-mesh/pkg/bpm"
- 	pb "github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/pb"
--	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/util"
+ // NewControlPlaneCacheReader builds a client.Reader with cache for certain usage for control plane
+@@ -219,6 +220,7 @@ func NewControlPlaneCacheReader(logger logr.Logger, cfg *rest.Config) (ControlPl
+ 
+ 	return ControlPlaneCacheReader{
+ 		Reader: c,
++		Cache:  cacheReader,
+ 	}, nil
+ }
+ 
+```
+
+**File**: `cmd/chaos-controller-manager/provider/readers_test.go` (modified, +4/-2)
+```diff
+@@ -22,6 +22,7 @@ import (
+ 	"go.uber.org/fx"
+ 	"k8s.io/client-go/rest"
+ 	ctrl "sigs.k8s.io/controller-runtime"
++	"sigs.k8s.io/controller-runtime/pkg/cache"
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
  )
  
- const (
-@@ -46,61 +46,82 @@ func (s *DaemonServer) SetDNSServer(ctx context.Context,
- 		return nil, err
- 	}
- 
--	if req.Enable {
--		// set dns server to the chaos dns server's address
-+	if req.Enable && net.ParseIP(req.DnsServer) == nil {
-+		return nil, ErrInvalidDNSServer
-+	}
- 
--		if net.ParseIP(req.DnsServer) == nil {
--			return nil, ErrInvalidDNSServer
--		}
-+	root, err := s.openContainerRoot(pid, req.EnterNS)
-+	if err != nil {
-+		log.Error(err, "open container root")
-+		return nil, errors.Wrap(err, "open container root")
-+	}
-+	defer root.Close()
- 
--		// backup the /etc/resolv.conf
--		processBuilder := bpm.DefaultProcessBuilder("sh", "-c", fmt.Sprintf("ls %s.chaos.bak || cp %s %s.chaos.bak", DNSServerConfFile, DNSServerConfFile, DNSServerConfFile)).SetContext(ctx)
--		if req.EnterNS {
--			processBuilder = processBuilder.SetNS(pid, bpm.MountNS)
--		}
-+	backupPath := DNSServerConfFile + ".chaos.bak"
- 
--		cmd := processBuilder.Build(ctx)
--		output, err := cmd.CombinedOutput()
-+	if req.Enable {
-+		// set dns server to the chaos dns server's address
-+		content, err := root.ReadFile(DNSServerConfFile)
- 		if err != nil {
--			log.Error(err, "execute command error", "command", cmd.String(), "output", output)
--			return nil, util.EncodeOutputToError(output, err)
--		}
--		if len(output) != 0 {
--			log.Info("command output", "output", string(output))
-+			log.Error(err, "read resolv.conf error")
-+			return nil, errors.Wrap(err, "read resolv.conf error")
- 		}
- 
--		// add chaos dns server to the first line of /etc/resolv.conf
--		// Note: can not replace the /etc/resolv.conf like `mv resolv_conf_dnschaos_temp resolv.conf`, will execute with error `Device or resource busy`
--		processBuilder = bpm.DefaultProcessBuilder("sh", "-c", fmt.Sprintf("cp %s /etc/resolv_conf_dnschaos_temp && sed -i 's/.*nameserver.*/nameserver %s/' /etc/resolv_conf_dnschaos_temp && cat /etc/resolv_conf_dnschaos_temp > %s && rm /etc/resolv_conf_dnschaos_temp", DNSServerConfFile, req.DnsServer, DNSServerConfFile)).SetContext(ctx)
--		if req.EnterNS {
--			processBuilder = processBuilder.SetNS(pid, bpm.MountNS)
-+		// backup the /etc/resolv.conf without overwriting an existing backup
-+		if err := root.WriteFileExclusive(backupPath, content, 0o644); err != nil {
-+			if !errors.Is(err, os.ErrExist) {
-+				log.Error(err, "backup resolv.conf error")
-+				return nil, errors.Wrap(err, "backup resolv.conf error")
-+			}
-+		} else {
-+			log.Info("backup resolv.conf successfully", "path", backupPath)
- 		}
- 
--		cmd = processBuilder.Build(ctx)
--		output, err = cmd.CombinedOutput()
--		if err != nil {
--			log.Error(err, "execute command error", "command", cmd.String(), "output", output)
--			return nil, util.EncodeOutputToError(output, err)
-+		// Replace existing nameserver lines with the chaos DNS server, or prepend one if none exist.
-+		// Write in place rather than renaming over /etc/resolv.conf, which is commonly a bind mount (EBUSY).
-+		lines := strings.Split(string(content), "\n")
-+		nameserverLine := fmt.Sprintf("nameserver %s", req.DnsServer)
-+		newLines := make([]string, 0, len(lines)+1)
-+		replaced := false
-+
-+		for _, line := range lines {
-+			trimmed := strings.TrimSpace(line)
-+			fields := strings.Fields(trimmed)
-+			if len(fields) > 0 && fields[0] == "nameserver" {
-+				newLines = append(newLines, nameserverLine)
-+				replaced = true
-+			} else {
-+				newLines = append(newLines, line)
-+			}
-+		}
-+		if !replaced {
-+			newLines = append([]string{nameserverLine}, newLines...)
- 		}
--		if len(output) != 0 {
--			log.Info("command output", "output", string(output))
-+
-+		newContent := strings.Join(newLines, "\n")
-+		if err := root.WriteFile(DNSServerConfFile, []byte(newContent), 0o644); err != nil {
-+			log.Error(err, "write resolv.conf error")
-+			return nil, errors.Wrap(err, "write resolv.conf error")
- 		}
-+		log.Info("write resolv.conf successfully", "path", DNSServerConfFile)
- 	} else {
- 		// recover the dns server's address
--		processBuilder := bpm.DefaultProcessBuilder("sh", "-c", fmt.Sprintf("ls %s.chaos.bak && cat %s.chaos.bak > %s || true", DNSServerConfFile, DNSServerConfFile, DNSServerConfFile)).SetContext(ctx)
--		if req.EnterNS {
--			processBuilder = processBuilder.SetNS(pid, bpm.MountNS)
--		}
--
--		cmd := processBuilder.Build(ctx)
--		output, err := cmd.CombinedOutput()
-+		content, err := root.ReadFile(backupPath)
- 		if err != nil {
--			log.Error(err, "execute command error", "command", cmd.String(), "output", output)
--			return nil, util.EncodeOutputToError(output, err)
-+			if errors.Is(err, os.ErrNotExist) {
-+				return &empty.Empty{}, nil
-+			}
-+			log.Error(err, "read backup resolv.conf error")
-+			return nil, errors.Wrap(err, "read backup 
+@@ -36,8 +37,9 @@ func TestNamedReaderProviders(t *testing.T) {
+ 		),
+ 		fx.Invoke(func(_ struct {
+ 			fx.In
+-			NoCache      client.Reader `name:"no-cache"`
+-			ControlPlane client.Reader `name:"control-plane-cache"`
++			NoCache           client.Reader `name:"no-cache"`
++			ControlPlane      client.Reader `name:"control-plane-cache"`
++			ControlPlaneCache cache.Cache   `name:"control-plane-cache"`
+ 		}) {
+ 		}),
+ 	)
 ```
 
-**File**: `pkg/chaosdaemon/dns_server_test.go` (modified, +189/-60)
+**File**: `controllers/multicluster/clusterregistry/README.md` (modified, +2/-0)
 ```diff
-@@ -13,51 +13,92 @@
- // limitations under the License.
- //
+@@ -88,6 +88,8 @@ If the new controller requires webhooks, metrics, leader election, a no-cache re
  
--package chaosdaemon_test
-+package chaosdaemon
+ ## Security and shutdown
+ 
++With `clusterScoped=false`, the kubeconfig Secret must be in the installation namespace or `controllerManager.targetNamespace`. The controller watches both for credential changes. Other namespaces produce `Ready=False` with reason `SecretNamespaceNotAllowed`. Changing an existing reference to a disallowed namespace stops the connection. Restore an allowed reference before deleting the RemoteCluster so that the controller can uninstall the remote release.
++
+ The kubeconfig referenced by `RemoteCluster` must authorize the Helm operations performed by the management controller and every read/write/watch performed by remote reconcilers. Grant only the permissions the configured features require.
+ 
+ Stopping closes admission before waiting for the active callback, then cancels the remote manager and waits for it to exit. Each caller may stop waiting when its context expires, but the name stays reserved until actual shutdown completes. Concurrent callers join one shutdown operation. Successful late completion removes the entry; a shutdown error leaves it unavailable and returns the recorded error on subsequent `Stop` calls. It cannot be replaced automatically.
+```
+
+**File**: `controllers/multicluster/remotecluster/controller.go` (modified, +36/-6)
+```diff
+@@ -51,15 +51,16 @@ type clusterRegistry interface {
+ type Reconciler struct {
+ 	Log           logr.Logger
+ 	registry      clusterRegistry
++	secretReaders map[string]client.Reader // nil in cluster-scoped mode
+ 	ensureHelm    func(context.Context, *v1alpha1.RemoteCluster, clientcmd.ClientConfig) (string, error)
+ 	uninstallHelm func(context.Context, *v1alpha1.RemoteCluster, clientcmd.ClientConfig) error
+ 
+ 	client.Client
+ }
+ 
+-func (r *Reconciler) getKubeConfig(ctx context.Context, secretRef v1alpha1.RemoteClusterSecretRef) (*clientcmdapi.Config, error) {
++func getKubeConfig(ctx context.Context, reader client.Reader, secretRef v1alpha1.RemoteClusterSecretRef) (*clientcmdapi.Config, error) {
+ 	var secret corev1.Secret
+-	err := r.Client.Get(ctx, types.NamespacedName{
++	err := reader.Get(ctx, types.NamespacedName{
+ 		Namespace: secretRef.Namespace,
+ 		Name:      secretRef.Name,
+ 	}, &secret)
+@@ -90,11 +91,19 @@ func (r *Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
+ 		return ctrl.Result{Requeue: true}, nil
+ 	}
+ 	snapshot := obj.DeepCopy()
++	var reader client.Reader = r.Client
++	ref := obj.Spec.KubeConfig.SecretRef
++	if r.secretReaders != nil {
++		reader = r.secretReaders[ref.Namespace]
++		if reader == nil {
++			return r.rejectSecretNamespace(ctx, snapshot)
++		}
++	}
+ 	if !obj.DeletionTimestamp.IsZero() {
+-		return r.reconcileDelete(ctx, snapshot)
++		return r.reconcileDelete(ctx, snapshot, reader)
+ 	}
+ 
+-	kubeconfig, err := r.getKubeConfig(ctx, obj.Spec.KubeConfig.SecretRef)
++	kubeconfig, err := getKubeConfig(ctx, reader, ref)
+ 	if err != nil {
+ 		r.Log.Error(err, "fail to get kubeconfig from secret")
+ 		return r.requeueNotReady(ctx, snapshot, "KubeConfigUnavailable")
+@@ -155,6 +164,27 @@ func (r *Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
+ 	return ctrl.Result{Requeue: err != nil || !matched}, nil
+ }
+ 
++func (r *Reconciler) rejectSecretNamespace(ctx context.Context, obj *v1alpha1.RemoteCluster) (ctrl.Result, error) {
++	r.Log.Info("kubeconfig Secret must be in the installation or target namespace", "cluster", obj.Name, "namespace", obj.Spec.KubeConfig.SecretRef.Namespace)
++	matched, err := r.updateStatus(ctx, obj, func(status *v1alpha1.RemoteClusterStatus) {
++		setRemoteClusterCondition(status, v1alpha1.RemoteClusterConditionReady, corev1.ConditionFalse, "SecretNamespaceNotAllowed")
++	})
++	if err != nil {
++		return ctrl.Result{}, err
++	}
++	if !matched {
++		return ctrl.Result{Requeue: true}, nil
++	}
++	// Stop using the old connection if a previously valid reference changed.
++	// Keep the finalizer until the user restores an allowed Secret for cleanup.
++	if controllerutil.ContainsFinalizer(obj, remoteClusterControllerFinalizer) {
++		if err := r.registry.Stop(ctx, obj.Name); err != nil && !errors.Is(err, clusterregistry.ErrNotExist) {
++			return ctrl.Result{}, err
++		}
++	}
++	return ctrl.Result{}, nil
++}
++
+ func (r *Reconciler) updateStatus(ctx context.Context, snapshot *v1alpha1.RemoteCluster, mutate func(*v1alpha1.RemoteClusterStatus)) (bool, error) {
+ 	matched := false
+ 	err := retry.RetryOnConflict(retry.DefaultRetry, func() error {
+@@ -189,7 +219,7 @@ func (r *Reconciler) requeueNotReady(ctx context.Context, snapshot *v1alpha1.Rem
+ 	return ctrl.Result{Requeue: true}, nil
+ }
+ 
+-func (r *Reconciler) reconcileDelete(ctx context.Context, obj *v1alpha1.RemoteCluster) (ctrl.Result, error) {
++func (r *Reconciler) reconcileDelete(ctx context.Context, obj *v1alpha1.RemoteCluster, reader client.Reader) (ctrl.Result, error) {
+ 	matched, statusErr := r.updateStatus(ctx, obj, func(status *v1alpha1.RemoteClusterStatus) {
+ 		setRemoteClusterCondition(status, v1alpha1.RemoteClusterConditionReady, corev1.ConditionFalse, "Deleting")
+ 	})
+@@ -205,7 +235,7 @@ func (r *Reconciler) reconcileDelete(ctx context.Context, obj *v1alpha1.RemoteCl
+ 	if !controllerutil.ContainsFinalizer(obj, remoteClusterControllerFinalizer) {
+ 		return ctrl.Result{Requeue: statusErr != nil}, nil
+ 	}
+-	kubeconfig, err := r.getKubeConfig(ctx, obj.Spec.KubeConfig.SecretRef)
++	kubeconfig, err := getKubeConfig(ctx, reader, obj.Spec.KubeConfig.SecretRef)
+ 	if err != nil {
+ 		r.Log.Error(err, "fail to get kubeconfig from secret")
+ 		return ctrl.Result{Requeue: true}, nil
+```
+
+**File**: `controllers/multicluster/remotecluster/fx.go` (modified, +36/-7)
+```diff
+@@ -17,27 +17,56 @@ package remotecluster
  
  import (
- 	"context"
--	"os/exec"
--	"runtime"
-+	"os"
-+	"path/filepath"
- 	"testing"
- 
  	"github.com/go-logr/logr"
- 	. "github.com/onsi/gomega"
++	"go.uber.org/fx"
+ 	corev1 "k8s.io/api/core/v1"
+ 	ctrl "sigs.k8s.io/controller-runtime"
++	"sigs.k8s.io/controller-runtime/pkg/cache"
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
+ 	"sigs.k8s.io/controller-runtime/pkg/handler"
++	"sigs.k8s.io/controller-runtime/pkg/source"
  
--	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon"
-+	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/containerfs"
- 	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/crclients"
--	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/crclients/test"
- 	pb "github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/pb"
--	"github.com/chaos-mesh/chaos-mesh/pkg/mock"
+ 	"github.com/chaos-mesh/chaos-mesh/api/v1alpha1"
+ 	"github.com/chaos-mesh/chaos-mesh/controllers/config"
+ 	"github.com/chaos-mesh/chaos-mesh/controllers/multicluster/clusterregistry"
+ 	"github.com/chaos-mesh/chaos-mesh/controllers/utils/builder"
+-	"github.com/chaos-mesh/chaos-mesh/controllers/utils/recorder"
  )
  
--func Test_SetDNSServer_Enable(t *testing.T) {
--	if runtime.GOOS != "linux" {
--		t.Skip("network namespaces require Linux")
-+type fakeCRClient struct {
-+	crclients.ContainerRuntimeInfoClient
-+	pid uint32
+-func Bootstrap(mgr ctrl.Manager, client client.Client, logger logr.Logger, _ *recorder.Builder, registry *clusterregistry.RemoteClusterRegistry) error {
++// Params supplies the two existing caches used for local kubeconfig Secrets.
++type Params struct {
++	fx.In
++
++	Mgr               ctrl.Manager
++	Client            client.Client
++	Logger            logr.Logger
++	Registry          *clusterregistry.RemoteClusterRegistry
++	ControlPlaneCache cache.Cache `name:"control-plane-cache"`
 +}
 +
-+func (f *fakeCRClient) GetPidFromContainerID(context.Context, string) (uint32, error) {
-+	return f.pid, nil
-+}
-+
-+func newTestDNSServer(t *testing.T, rootDir string, onOpen func(pid uint32, enterNS bool)) *DaemonServer {
-+	t.Helper()
-+
-+	server := NewDaemonServerWithCRClient(&fakeCRClient{pid: 9527}, nil, logr.Discard())
-+	server.containerRootOpener = func(pid uint32, enterNS bool) (*containerfs.Root, error) {
-+		if onOpen != nil {
-+			onOpen(pid, enterNS)
-+		}
-+		return containerfs.OpenDir(rootDir)
++func Bootstrap(p Params) error {
+ 	if !config.ShouldSpawnController("remotecluster") {
+ 		return nil
  	}
-+	return server
+ 
+-	reconciler := &Reconciler{Client: client, Log: logger.WithName("remotecluster"), registry: registry}
+-	return builder.Default(mgr).
++	r := &Reconciler{Client: p.Client, Log: p.Logger.WithName("remotecluster"), registry: p.Registry}
++	return r.setupWithManager(p.Mgr, p.ControlPlaneCache)
 +}
 +
-+func setupTestResolvConf(t *testing.T, content string) (rootDir, resolvPath, backupPath string) {
++func (r *Reconciler) setupWithManager(mgr ctrl.Manager, controlPlane cache.Cache) error {
++	b := builder.Default(mgr).
+ 		For(&v1alpha1.RemoteCluster{}).
+-		Watches(&corev1.Secret{}, handler.EnqueueRequestsFromMapFunc(reconciler.requestsForSecret)).
+-		Named("remotecluster").
+-		Complete(reconciler)
++		Watches(&corev1.Secret{}, handler.EnqueueRequestsFromMapFunc(r.requestsForSecret)).
++		Named("remotecluster")
++
++	cfg := config.ControllerCfg
++	if !cfg.ClusterScoped {
++		r.secretReaders = map[string]client.Reader{cfg.TargetNamespace: r.Client}
++		// The manager already watches the target namespace. Keep the extra
++		// watch local to RemoteCluster when the installation is elsewhere.
++		if cfg.Namespace != "" && cfg.Namespace != cfg.TargetNamespace {
++			r.secretReaders[cfg.Namespace] = controlPlane
++			b.WatchesRawSource(source.Kind[client.Object](controlPlane, &corev1.Secret{},
++				handler.EnqueueRequestsFromMapFunc(r.requestsForSecret)))
++		}
++	}
++	return b.Complete(r)
+ }
+```
+
+**File**: `controllers/multicluster/remotecluster/helm_test.go` (modified, +11/-3)
+```diff
+@@ -29,6 +29,7 @@ import (
+ 	apierrors "k8s.io/apimachinery/pkg/api/errors"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/client-go/kubernetes"
++	"k8s.io/client-go/rest"
+ 	"k8s.io/client-go/tools/clientcmd"
+ 	clientcmdapi "k8s.io/client-go/tools/clientcmd/api"
+ 	"sigs.k8s.io/controller-runtime/pkg/envtest"
+@@ -38,9 +39,9 @@ import (
+ 	"github.com/chaos-mesh/chaos-mesh/pkg/config"
+ )
+ 
+-func TestRemoteHelmReleaseLifecycle(t *testing.T) {
++func startTestAPI(t *testing.T, crds ...string) *rest.Config {
 +	t.Helper()
  	g := NewWithT(t)
- 
--	type mockCmd struct {
--		cmd  string
--		args []string
--	}
--	var executedCommands []mockCmd
-+	rootDir = t.TempDir()
-+	etcDir := filepath.Join(rootDir, "etc")
-+	g.Expect(os.MkdirAll(etcDir, 0o755)).To(Succeed())
- 
--	mock.With("MockProcessBuild", func(_ context.Context, cmd string, args ...string) *exec.Cmd {
--		executedCommands = append(executedCommands, mockCmd{cmd, args})
--		return exec.Command("echo", "mock command")
--	})
-+	resolvPath = filepath.Join(etcDir, "resolv.conf")
-+	backupPath = resolvPath + ".chaos.bak"
-+	g.Expect(os.WriteFile(resolvPath, []byte(content), 0o644)).To(Succeed())
-+	return rootDir, resolvPath, backupPath
-+}
-+
-+func Test_SetDNSServer_Enable(t *testing.T) {
-+	g := NewWithT(t)
- 
--	mock.With("MockContainerdClient", &test.MockClient{})
-+	initialContent := "# nameserver 9.9.9.9\nnameserver 1.1.1.1\n  nameserver\t8.8.8.8\nnameserver_custom 2.2.2.2\noptions ndots:5\n"
-+	rootDir, resolvPath, backupPath := setupTestResolvConf(t, initialContent)
-+	server := newTestDNSServer(t, rootDir, nil)
- 
--	crc, err := crclients.CreateContainerRuntimeInfoClient(&crclients.CrClientConfig{
--		Runtime: crclients.ContainerRuntimeContainerd,
-+	res, err := server.SetDNSServer(context.Background(), &pb.SetDNSServerRequest{
-+		ContainerId: "containerd://foo",
-+		DnsServer:   "8.6.4.2",
-+		Enable:      true,
-+		EnterNS:     false,
- 	})
- 	g.Expect(err).NotTo(HaveOccurred())
-+	g.Expect(res).NotTo(BeNil())
-+
-+	modifiedContent, err := os.ReadFile(resolvPath)
-+	g.Expect(err).NotTo(HaveOccurred())
-+	expectedContent := "# nameserver 9.9.9.9\nnameserver 8.6.4.2\nnameserver 8.6.4.2\nnameserver_custom 2.2.2.2\noptions ndots:5\n"
-+	g.Expect(string(modifiedContent)).To(Equal(expectedContent))
-+
-+	backupContent, err := os.ReadFile(backupPath)
-+	g.Expect(err).NotTo(HaveOccurred())
-+	g.Expect(string(backupContent)).To(Equal(initialContent))
-+}
- 
--	server := chaosdaemon.NewDaemonServerWithCRClient(crc, nil, logr.Discard())
-+func Test_SetDNSServer_Enable_PrependWhenNoNameserver(t *testing.T) {
-+	g := NewWithT(t)
-+
-+	initialContent := "# nameserver 1.1.1.1\nsearch default.svc.cluster.local\noptions ndots:5\n"
-+	rootDir, resolvPath, backupPath := setupTestResolvConf(t, initialContent)
-+	server := newTestDNSServer(t, rootDir, nil)
- 
--	res, err := server.SetDNSServer(context.TODO(), &pb.SetDNSServerRequest{
-+	res, err := server.SetDNSServer(context.Background(), &pb.SetDNSServerRequest{
- 		ContainerId: "containerd://foo",
- 		DnsServer:   "8.6.4.2",
- 		Enable:      true,
-@@ -66,79 +107,167 @@ func Test_SetDNSServer_Enable(t *testing.T) {
- 	g.Expect(err).NotTo(HaveOccurred())
- 	g.Expect(res).NotTo(BeNil())
- 
--	g.Expect(executedCommands).To(Equal([]mockCmd{
--		{cmd: "sh", args: []string{"-c", "ls /etc/resolv.conf.chaos.bak || cp /etc/resolv.conf /etc/resolv.conf.chaos.bak"}},
--		{cmd: "sh", args: []string{"-c", "cp /etc/resolv.conf /etc/resolv_conf_dnschaos_temp && sed -i 's/.*nameserver.*/nameserver 8.6.4.2/' /etc/resolv_conf_dnschaos_temp && cat /etc/resolv_conf_dnschaos_temp > /etc/resolv.conf && rm /etc/resolv_conf_dnschaos_temp"}},
--	}))
-+	modifiedContent, err := os.ReadFile(resolvPath)
-+	g.Expect(err).NotTo(HaveOccurred())
-+	expectedContent := "nameserver 8.6.4.2\n# nameserver 1.1.1.1\nsearch default.svc.cluster.local\noptions ndots:5\n"
-+	g.Expect(string(modifiedContent)).To(Equal(expectedContent))
-+
-+	backupContent, err := os.ReadFile(backupPath)
-+	g.Expect(err).NotTo(HaveOccurred())
-+	g.Expect(string(backupContent)).To(Equal(initialContent))
- }
- 
--func Test_SetDNSServer_E
-```
-
----
-
-### Incident Patch 2: `5a518459` (2026-12-14)
-**Commit Message**: fix(chaosdaemon): make JVMChaos work on distroless target containers (#5330)
-
-Supersedes #4971.
-
-Stop shelling into the target container's mount namespace to run mkdir and cat when copying Byteman jars in InstallJVMRules, which fails with exit status 101 on distroless or scratch-based Java images without /bin/sh or coreutils.
-
-Instead, open the target container rootfs via DaemonServer.openContainerRoot (backed by pkg/chaosdaemon/containerfs and os.Root) and use root.MkdirAll and root.CopyIn. Add Ginkgo unit tests injecting a temporary container root directory per DaemonServer instance via containerRootOpener.
-
-Refs: #4256
-
-Signed-off-by: YifanYang6 <[REDACTED_EMAIL]>
-Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
-Co-authored-by: YifanYang6 <[REDACTED_EMAIL]>
-Co-authored-by: Yue Yang <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -90,6 +90,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
- 
- ### Fixed
- 
-+- Fix JVMChaos injection into distroless target containers by copying Byteman files through `containerfs` instead of shell commands inside the target mount namespace [#5330](https://github.com/chaos-mesh/chaos-mesh/pull/5330)
- - Prevent Serial and Parallel Workflow nodes from spawning new children or marking themselves accomplished when a child or parent Workflow is aborted. [#5321](https://github.com/chaos-mesh/chaos-mesh/pull/5321)
- - Retry a Workflow chaos node whose chaos CR creation failed, instead of leaving the node uninjected without a requeue. [#5319](https://github.com/chaos-mesh/chaos-mesh/pull/5319)
- - Preserve explicit `percent: 0` and reject empty `volumePath` in IOChaos. Go clients use `*int` for `IOChaosSpec.Percent`, with `new(0)` for an explicit zero and `nil` for the default [#5302](https://github.com/chaos-mesh/chaos-mesh/pull/5302)
-```
-
-**File**: `pkg/chaosdaemon/jvm_server.go` (modified, +25/-31)
-```diff
-@@ -21,6 +21,7 @@ import (
- 	"os"
- 	"strings"
- 
-+	"github.com/go-logr/logr"
- 	"github.com/golang/protobuf/ptypes/empty"
- 	"github.com/pkg/errors"
- 
-@@ -68,28 +69,13 @@ func (s *DaemonServer) InstallJVMRules(ctx context.Context,
- 	}
- 
- 	// Copy byteman.jar, byteman-helper.jar and chaos-agent.jar into container's namespace.
-+	// Distroless target containers (e.g. Google distroless, scratch-based Java
-+	// images) do not ship /bin/sh or /bin/mkdir, so nsexec'ing a shell into the
-+	// target mount namespace fails with exit 101. Operate on the container
-+	// rootfs from chaos-daemon directly through containerfs instead.
- 	if req.EnterNS {
--		processBuilder := bpm.DefaultProcessBuilder("sh", "-c", fmt.Sprintf("mkdir -p %s/lib/", bytemanHome)).SetContext(ctx).SetNS(pid, bpm.MountNS).SetNS(pid, bpm.PidNS)
--		output, err := processBuilder.Build(ctx).CombinedOutput()
--		if err != nil {
--			return nil, errors.Wrapf(err, "create Byteman directory %s/lib: %s", bytemanHome, output)
--		}
--		if len(output) > 0 {
--			log.Info("mkdir", "output", string(output))
--		}
--
--		jars := []string{"byteman.jar", "byteman-helper.jar", "chaos-agent.jar"}
--
--		for _, jar := range jars {
--			source := fmt.Sprintf("%s/lib/%s", bytemanHome, jar)
--			dest := fmt.Sprintf("/usr/local/byteman/lib/%s", jar)
--
--			output, err = copyFileAcrossNS(ctx, source, dest, pid)
--			if err != nil {
--				return nil, err
--			}
--
--			log.Info("copy", "jar name", jar, "from source", source, "to destination", dest, "output", string(output))
-+		if err := s.copyBytemanJarsIntoContainer(log, bytemanHome, pid, req.EnterNS); err != nil {
-+			return nil, err
+-	ctx := t.Context()
+ 	binaryPath := os.Getenv("KUBEBUILDER_ASSETS")
+ 	if binaryPath == "" {
+ 		binaryPath = "/usr/local/kubebuilder/bin"
+@@ -51,14 +52,21 @@ func TestRemoteHelmReleaseLifecycle(t *testing.T) {
  		}
  	}
  
-@@ -219,19 +205,27 @@ func writeDataIntoFile(data string, filename string) (string, error) {
- 	return tmpfile.Name(), nil
- }
- 
--func copyFileAcrossNS(ctx context.Context, source string, dest string, pid uint32) ([]byte, error) {
--	sourceFile, err := os.Open(source)
-+func (s *DaemonServer) copyBytemanJarsIntoContainer(log logr.Logger, bytemanHome string, pid uint32, enterNS bool) error {
-+	root, err := s.openContainerRoot(pid, enterNS)
- 	if err != nil {
--		return nil, err
-+		return errors.Wrap(err, "open container root")
- 	}
--	defer sourceFile.Close()
-+	defer root.Close()
- 
--	processBuilder := bpm.DefaultProcessBuilder("sh", "-c", fmt.Sprintf("cat > %s", dest)).SetContext(ctx)
--	processBuilder = processBuilder.SetNS(pid, bpm.MountNS).SetNS(pid, bpm.PidNS).SetStdin(sourceFile)
--	output, err := processBuilder.Build(ctx).CombinedOutput()
--	if err != nil {
--		return nil, errors.Wrapf(err, "copy file to %s: %s", dest, output)
-+	if err := root.MkdirAll(fmt.Sprintf("%s/lib", bytemanHome), 0o755); err != nil {
-+		return errors.Wrapf(err, "create Byteman directory %s/lib", bytemanHome)
- 	}
- 
--	return output, nil
-+	jars := []string{"byteman.jar", "byteman-helper.jar", "chaos-agent.jar"}
-+	for _, jar := range jars {
-+		source := fmt.Sprintf("%s/lib/%s", bytemanHome, jar)
-+		dest := fmt.Sprintf("/usr/local/byteman/lib/%s", jar)
+-	env := &envtest.Environment{UseExistingCluster: new(false), BinaryAssetsDirectory: binaryPath}
++	env := &envtest.Environment{UseExistingCluster: new(false), BinaryAssetsDirectory: binaryPath, CRDDirectoryPaths: crds, ErrorIfCRDPathMissing: true}
+ 	restConfig, err := env.Start()
+ 	g.Expect(err).NotTo(HaveOccurred())
+ 	t.Cleanup(func() {
+ 		if err := env.Stop(); err != nil {
+ 			t.Error(err)
+ 		}
+ 	})
++	return restConfig
++}
 +
-+		if err := root.CopyIn(source, dest, 0o644); err != nil {
-+			return errors.Wrapf(err, "copy file to %s", dest)
-+		}
-+
-+		log.Info("copy", "jar name", jar, "from source", source, "to destination", dest)
-+	}
-+	return nil
- }
++func TestRemoteHelmReleaseLifecycle(t *testing.T) {
++	g := NewWithT(t)
++	ctx := t.Context()
++	restConfig := startTestAPI(t)
+ 	const namespace = "remote-helm"
+ 	kube, err := kubernetes.NewForConfig(restConfig)
+ 	g.Expect(err).NotTo(HaveOccurred())
 ```
 
-**File**: `pkg/chaosdaemon/jvm_server_containerfs_test.go` (added, +132/-0)
+**File**: `controllers/multicluster/remotecluster/namespace_test.go` (added, +161/-0)
 ```diff
-@@ -0,0 +1,132 @@
+@@ -0,0 +1,161 @@
 +// Copyright 2026 Chaos Mesh Authors.
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -1376,211 +1250,263 @@ Co-authored-by: Yue Yang <[REDACTED_EMAIL]>
 +// limitations under the License.
 +//
 +
-+package chaosdaemon
++package remotecluster
 +
 +import (
-+	"errors"
-+	"os"
-+	"path/filepath"
++	"context"
++	"sync/atomic"
++	"testing"
++	"time"
 +
 +	"github.com/go-logr/logr"
-+	. "github.com/onsi/ginkgo/v2"
 +	. "github.com/onsi/gomega"
++	corev1 "k8s.io/api/core/v1"
++	apierrors "k8s.io/apimachinery/pkg/api/errors"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/runtime"
++	"k8s.io/client-go/tools/clientcmd"
++	clientcmdapi "k8s.io/client-go/tools/clientcmd/api"
++	ctrl "sigs.k8s.io/controller-runtime"
++	"sigs.k8s.io/controller-runtime/pkg/cache"
++	"sigs.k8s.io/controller-runtime/pkg/client"
++	metricsserver "sigs.k8s.io/controller-runtime/pkg/metrics/server"
 +
-+	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/containerfs"
++	"github.com/chaos-mesh/chaos-mesh/api/v1alpha1"
++	"github.com/chaos-mesh/chaos-mesh/controllers/config"
 +)
 +
-+var _ = Describe("jvm server", func() {
-+	var (
-+		containerRoot string
-+		bytemanHome   string
-+		server        *DaemonServer
-+		openedPID     uint32
-+		openedEnterNS bool
-+	)
++func TestNamespaceScopedSecrets(t *testing.T) {
++	g := NewWithT(t)
++	ctx := t.Context()
++	cfg := startTestAPI(t, "../../../helm/chaos-mesh/crds/chaos-mesh.org_remoteclusters.yaml")
++	scheme := runtime.NewScheme()
++	g.Expect(corev1.AddToScheme(scheme)).To(Succeed())
++	g.Expect(v1alpha1.AddToScheme(scheme)).To(Succeed())
++	admin, err := client.New(cfg, client.Options{Scheme: scheme})
++	g.Expect(err).NotTo(HaveOccurred())
 +
-+	BeforeEach(func() {
-+		containerRoot = GinkgoT().TempDir()
-+		bytemanHome = GinkgoT().TempDir()
-+		Expect(os.MkdirAll(filepath.Join(bytemanHome, "lib"), 0o755)).To(Succeed())
-+		for _, jar := range []string{"byteman.jar", "byteman-helper.jar", "chaos-agent.jar"} {
-+			Expect(os.WriteFile(filepath.Join(bytemanHome, "lib", jar), []byte(jar), 0o644)).To(Succeed())
-+		}
++	previous := config.ControllerCfg
++	scoped := *previous
++	scoped.ClusterScoped, scoped.Namespace, scoped.TargetNamespace = false, "control", "business"
++	config.ControllerCfg = &scoped
++	t.Cleanup(func() { config.ControllerCfg = previous })
++	mgr, err := ctrl.NewManager(cfg, ctrl.Options{
++		Scheme: scheme, Metrics: metricsserver.Options{BindAddress: "0"},
++		Cache: cache.Options{DefaultNamespaces: map[string]cache.Config{"business": {}}},
++	})
++	g.Expect(err).NotTo(HaveOccurred())
++	control, err := cache.New(cfg, cache.Options{Scheme: scheme, DefaultNamespaces: map[string]cache.Config{"control": {}}})
++	g.Expect(err).NotTo(HaveOccurred())
++	g.Expect(mgr.Add(control)).To(Succeed())
 +
-+		openedPID = 0
-+		openedEnterNS = false
-+		server = &DaemonServer{
-+			containerRootOpener: func(pid uint32, enterNS bool) (*containerfs.Root, error) {
-+				openedPID = pid
-+				openedEnterNS = enterNS
-+				return containerfs.OpenDir(containerRoot)
++	var token atomic.Value
++	r := Reconciler{
++		Client: mgr.GetClient(),
++		Log:    logr.Discard(),
++		registry: registryStub{
++			ensure: func(_ context.Context, _ string, config *clientcmdapi.Config) error {
++				token.Store(config.AuthInfos["remote"].Token)
++				return nil
 +			},
-+		}
++			stop: func(context.Context, string) error {
++				token.Store("stopped")
++				return nil
++			},
++		},
++		ensureHelm: func(context.Context, *v1alpha1.RemoteCluster, clientcmd.ClientConfig) (string, error) {
++			return "1.0.0", nil
++		},
++		uninstallHelm: func(_ context.Context, _ *v1alpha1.RemoteCluster, cfg clientcmd.ClientConfig) error {
++			raw, err := cfg.RawConfig()
++			if err == nil {
++				token.Store("uninstalled-" + raw.AuthInfos["remote"].Token)
++			}
++			return err
++		},
++	}
++	g.Expect(r.setupWithManager(mgr, control)).To(Succeed())
++	run, cancel := context.WithCancel(ctx)
++	done := make(chan error, 1)
++	go func() { done <- mgr.Start(run) }()
++	t.Cleanup(func() {
++		cancel()
++		g.Expect(<-done).To(Succeed())
 +	})
 +
-+	Context("copyBytemanJarsIntoContainer", func() {
-+		It("creates byteman lib dir and copies jars through containerfs without target-rootfs shell commands", func() {
-+			Expect(server.copyBytemanJarsIntoContainer(logr.Discard(), bytemanHome, 123, true)).To(Succeed())
-+
-+			Expect(openedPID).To(Equal(uint32(123)))
-+			Expect(openedEnterNS).To(BeTrue())
-+
-+			for _, jar := range []string{"byteman.jar", "byteman-helper.jar", "chaos-agent.jar"} {
-+				content, err := os.ReadFile(filepath.Join(containerRoot, "usr/local/byteman/lib", jar))
-+				Expect(err).ToNot(HaveOccurred())
-+				Expect(string(content)).To(Equal(jar))
-+			}
-+
-+			info, err := os.Stat(filepath.Join(containerRoot, bytemanHome, "lib"))
-+			Expect(err).ToNot(HaveOccurred())
-+			Expect(info.IsDir()).To(BeTrue())
++	credentials := func(token string) []byte {
++		data, err := clientcmd.Write(clientcmdapi.Config{
++			Clusters:       map[string]*clientcmdapi.Cluster{"remote": {Server: "https://remote.example"}},
++			AuthInfos:      map[string]*clientcmdapi.AuthInfo{"remote": {Token: token}},
++			Contexts:       map[string]*clientcmdapi.Context{"remote": {Cluster: "remote", AuthInfo: "remote"}},
++			CurrentContext: "remote",
 +		})
++		g.Expect(err).NotTo(HaveOccurred())
++		return data
++	}
++	for _, ns := range []string{"control", "business", "other"} {
++		g.Expect(admin.Create(ctx, &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: ns}})).To(Succeed())
++		g.Expect(admin.Create(ctx, &corev1.Secret{
++			ObjectMeta: metav1.ObjectMeta{Name: "config", Namespace: ns},
++			Data:       map[string][]byte{"kubeconfig": credentials(ns)},
++		})).To(Succeed())
++	}
++	remote := &v1alpha1.RemoteCluster{ObjectMeta: metav1.ObjectMeta{Name: "remote"}}
++	remote.Spec.Namespace, remote.Spec.Version = "chaos-mesh", "1.0.0"
++	remote.Spec.KubeConfig.SecretRef = v1alpha1.RemoteClusterSecretRef{Namespace: "other", Name: "config", Key: "kubeconfig"}
++	g.Expect(admin.Create(ctx, remote)).To(Succeed())
++	key := client.ObjectKeyFromObject(remote)
++	g.Eventually(func(g Gomega) {
++		g.Expect(admin.Get(ctx, key, remote)).To(Succeed())
++		g.Expect(remote.Status.Conditions).To(ContainElement(v1alpha1.RemoteClusterCondition{
++			Type: v1alpha1.RemoteClusterConditionReady, Status: corev1.ConditionFalse, Reason: "SecretNamespaceNotAllowed",
++		}))
 +
-+		It("returns an error when opening the container root fails", func() {
-+			server.containerRootOpener = func(uint32, bool) (*containerfs.Root, error) {
-+				return nil, errors.New("boom")
-+			}
-+
-+			err := server.copyBytemanJarsIntoContainer(logr.Discard(), bytemanHome, 123, true)
-+			Expect(err).To(HaveOccurred())
-+			Expect(err.Error()).To(ContainSubstring("open container root"))
-+		})
-+
-+		It("returns an error when the byteman lib directory cannot be created", func() {
-+			blockingPath := filepath.Join(containerRoot, bytemanHome)
-+			Expect(os.MkdirAll(filepath.Dir(blockingPath), 0o755)).To(Succeed())
-+			Expect(os.WriteFile(blockingPath, []byte("not a directory"), 0o644)).To(Succeed())
-+
-+			err := server.copyBytemanJarsIntoContainer(logr.Discard(), bytemanHome, 123, true)
-+			Expect(err).To(HaveOccurred())
-+			Expect(err.Error()).To(ContainSubstring("create Byteman directory"))
-+		})
-+
-+		It("returns an error when a source jar is missing", func() {
-+			Expect(os.Remove(filepath.Join(bytemanHome, "lib", "chaos-agent.jar"))).To(Succeed())
-+
-+			err := server.copyBytemanJarsIntoContainer(logr.Discard(), bytemanHome, 123, true)
-+			Expect(err).To(HaveOccurred())
-+			Expect(err.Error()).To(ContainSubstring("copy file to /usr/local/byteman/lib/chaos-agent.jar"))
-+		})
-+
-+		It("returns an error when the destination directory cannot be created", func() {
-+			Expect(os.WriteFile(filepath.Join(containerRoot, "usr"), []byte("not a directory"), 0o644)).To(Succeed())
-+
-+			err := server.copyBytemanJarsIntoContainer(logr.Discard(), bytemanHome, 123, true)
-+			Expect(err).To(HaveOccurred())
-+			Expect(err.Error()).To(ContainSubstring("copy file to /usr/local/byteman/lib/byteman.jar"))
-+		})
-+
-+		It("returns an error when the destination file path is an existing directory", func() {
-+			Expect(os.MkdirAll(filepath.Join(containerRoot, "usr/local/byteman/lib/byteman.jar"), 0o755)).To(Succeed())
-+
-+			err := server.copyBytemanJarsIntoContainer(logr.Discard(), bytemanHome, 123, true)
-+			Expect(err).To(HaveOccurred())
-+			Expect(err.Error()).To(ContainSubstring("copy file to /usr/local/byteman/lib/byteman.jar"))
-+		})
-+
-+		It("rejects symlinks escaping the container root", func() {
-+			outsideDir := GinkgoT().TempDir()
-+			Expect(os.MkdirAll(filepath.Join(containerRoot, "usr/local/byteman"), 0o755)).To(Succeed())
-+			Expect(os.Symlink(outsideDir, filepath.Join(containerRoot, "usr/local/byteman/lib"))).To(Succeed())
-+
-+			err := server.copyBytemanJarsIntoContainer(logr.Discard(), bytemanHome, 1
 ```
 
-**File**: `pkg/chaosdaemon/jvm_server_test.go` (modified, +32/-19)
+---
+
+### Incident Patch 2: `a45f2588` (2026-12-14)
+**Commit Message**: fix(api): require spec for HTTPChaos, IOChaos, and JVMChaos (#5331)
+
+* fix(api): require spec for HTTPChaos, IOChaos, and JVMChaos
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+* docs(changelog): link the required spec fix to #5331
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -28,6 +28,7 @@ import (
- 	. "github.com/onsi/ginkgo/v2"
- 	. "github.com/onsi/gomega"
+@@ -90,6 +90,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
  
-+	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/containerfs"
- 	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/pb"
- 	"github.com/chaos-mesh/chaos-mesh/pkg/mock"
+ ### Fixed
+ 
++- Require `spec` in the HTTPChaos, IOChaos, and JVMChaos CRDs [#5331](https://github.com/chaos-mesh/chaos-mesh/pull/5331)
+ - Fix DNSChaos injection failure on minimal/distroless containers by manipulating `resolv.conf` through `/proc/<pid>/root` instead of shell commands inside the target mount namespace [#4986](https://github.com/chaos-mesh/chaos-mesh/pull/4986)
+ - Fix JVMChaos injection into distroless target containers by copying Byteman files through `containerfs` instead of shell commands inside the target mount namespace [#5330](https://github.com/chaos-mesh/chaos-mesh/pull/5330)
+ - Prevent Serial and Parallel Workflow nodes from spawning new children or marking themselves accomplished when a child or parent Workflow is aborted. [#5321](https://github.com/chaos-mesh/chaos-mesh/pull/5321)
+```
+
+**File**: `api/v1alpha1/crd_validation_test.go` (modified, +11/-1)
+```diff
+@@ -25,7 +25,7 @@ import (
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
  )
-@@ -144,42 +145,54 @@ var _ = Describe("JVM rule lifecycle", func() {
- 	})
  
- 	It("copies Byteman jars before applying the rule in the network namespace", func(ctx SpecContext) {
-+		containerRoot := GinkgoT().TempDir()
-+		var openedPID uint32
-+		var openedEnterNS bool
-+		server.containerRootOpener = func(pid uint32, enterNS bool) (*containerfs.Root, error) {
-+			openedPID = pid
-+			openedEnterNS = enterNS
-+			return containerfs.OpenDir(containerRoot)
-+		}
+-// These specs run the CEL rules from the CRD schemas against the envtest API server,
++// These specs exercise the CRD schemas against the envtest API server,
+ // without the validating webhook.
+ var _ = Describe("CRD validation rules", func() {
+ 	const (
+@@ -199,6 +199,16 @@ var _ = Describe("CRD validation rules", func() {
+ 		Expect(k8sClient.Delete(context.TODO(), obj)).To(Succeed())
+ 	}
+ 
++	for _, kind := range []string{"HTTPChaos", "IOChaos", "JVMChaos"} {
++		It("rejects "+kind+" without a spec", func() {
++			obj := &unstructured.Unstructured{}
++			obj.SetGroupVersionKind(SchemeGroupVersion.WithKind(kind))
++			obj.SetNamespace("default")
++			obj.SetName("missing-spec")
++			expectRejected(obj, "spec: Required value")
++		})
++	}
 +
- 		lib := filepath.Join(bytemanHome, "lib")
--		Expect(os.Mkdir(lib, 0700)).To(Succeed())
-+		Expect(os.Mkdir(lib, 0o700)).To(Succeed())
- 		jars := []string{"byteman.jar", "byteman-helper.jar", "chaos-agent.jar"}
- 		for _, jar := range jars {
--			Expect(os.WriteFile(filepath.Join(lib, jar), []byte(jar), 0600)).To(Succeed())
-+			Expect(os.WriteFile(filepath.Join(lib, jar), []byte(jar), 0o600)).To(Succeed())
- 		}
- 		req := &pb.InstallJVMRulesRequest{ContainerId: "runtime-id", Port: 9091, Rule: rule, EnterNS: true}
- 		_, err := server.InstallJVMRules(ctx, req)
- 		Expect(err).NotTo(HaveOccurred())
--		Expect(commands).To(HaveLen(7))
--		Expect(commands[0]).To(Equal("mkdir -p " + lib + "/"))
--		for i, jar := range jars {
--			Expect(commands[i+1]).To(Equal("cat > /usr/local/byteman/lib/" + jar))
-+		Expect(openedPID).To(Equal(uint32(90_000_000)))
-+		Expect(openedEnterNS).To(BeTrue())
-+		for _, jar := range jars {
-+			Expect(os.ReadFile(filepath.Join(containerRoot, "usr/local/byteman/lib", jar))).To(Equal([]byte(jar)))
- 		}
--		Expect(commands[4]).To(HavePrefix(install))
--		Expect(commands[5]).To(Equal(submitHelper + filepath.Join(lib, "byteman-helper.jar")))
--		Expect(commands[6]).To(HavePrefix(submitRule))
-+		info, err := os.Stat(filepath.Join(containerRoot, lib))
-+		Expect(err).NotTo(HaveOccurred())
-+		Expect(info.IsDir()).To(BeTrue())
-+		Expect(commands).To(HaveLen(3))
-+		Expect(commands[0]).To(HavePrefix(install))
-+		Expect(commands[1]).To(Equal(submitHelper + filepath.Join(lib, "byteman-helper.jar")))
-+		Expect(commands[2]).To(HavePrefix(submitRule))
- 		Expect(namespaced).To(Equal([]string{
--			"-p /proc/90000000/ns/pid -m /proc/90000000/ns/mnt",
--			"-p /proc/90000000/ns/pid -m /proc/90000000/ns/mnt",
--			"-p /proc/90000000/ns/pid -m /proc/90000000/ns/mnt",
--			"-p /proc/90000000/ns/pid -m /proc/90000000/ns/mnt",
- 			"-n /proc/90000000/ns/net",
- 			"-n /proc/90000000/ns/net",
- 		}))
+ 	Context("PodChaos", func() {
+ 		It("rejects container-kill without container names", func() {
+ 			expectRejected(&PodChaos{ObjectMeta: meta("cel-container-kill-empty"), Spec: *containerKill()}, containerKillMessage)
+```
+
+**File**: `api/v1alpha1/httpchaos_types.go` (modified, +1/-1)
+```diff
+@@ -29,7 +29,7 @@ type HTTPChaos struct {
+ 	metav1.TypeMeta   `json:",inline"`
+ 	metav1.ObjectMeta `json:"metadata,omitempty"`
  
- 		commands = nil
--		failAt, message = "cat > ", "copy failed"
-+		Expect(os.Remove(filepath.Join(lib, "chaos-agent.jar"))).To(Succeed())
- 		_, err = server.InstallJVMRules(ctx, req)
--		Expect(err).To(MatchError(ContainSubstring(message)))
--		Expect(commands).To(HaveLen(2))
-+		Expect(err).To(MatchError(ContainSubstring("copy file to /usr/local/byteman/lib/chaos-agent.jar")))
-+		Expect(commands).To(BeEmpty())
-+
- 		commands = nil
--		failAt, message = "mkdir -p ", "mkdir failed"
-+		server.containerRootOpener = func(uint32, bool) (*containerfs.Root, error) {
-+			return nil, errors.New("open root failed")
-+		}
- 		_, err = server.InstallJVMRules(ctx, req)
--		Expect(err).To(MatchError(ContainSubstring(message)))
--		Expect(commands).To(HaveLen(1))
-+		Expect(err).To(MatchError(ContainSubstring("open root failed")))
-+		Expect(commands).To(BeEmpty())
- 	})
+-	Spec   HTTPChaosSpec   `json:"spec,omitempty"`
++	Spec   HTTPChaosSpec   `json:"spec"`
+ 	Status HTTPChaosStatus `json:"status,omitempty"`
+ }
  
- 	It("rejects missing setup and propagates a fatal agent installation error", func(ctx SpecContext) {
+```
+
+**File**: `api/v1alpha1/iochaos_types.go` (modified, +1/-1)
+```diff
+@@ -33,7 +33,7 @@ type IOChaos struct {
+ 	metav1.TypeMeta   `json:",inline"`
+ 	metav1.ObjectMeta `json:"metadata,omitempty"`
+ 
+-	Spec   IOChaosSpec   `json:"spec,omitempty"`
++	Spec   IOChaosSpec   `json:"spec"`
+ 	Status IOChaosStatus `json:"status,omitempty"`
+ }
+ 
+```
+
+**File**: `api/v1alpha1/jvmchaos_types.go` (modified, +1/-1)
+```diff
+@@ -185,7 +185,7 @@ type JVMChaos struct {
+ 	metav1.TypeMeta   `json:",inline"`
+ 	metav1.ObjectMeta `json:"metadata,omitempty"`
+ 
+-	Spec   JVMChaosSpec   `json:"spec,omitempty"`
++	Spec   JVMChaosSpec   `json:"spec"`
+ 	Status JVMChaosStatus `json:"status,omitempty"`
+ }
+ 
+```
+
+**File**: `config/crd/bases/chaos-mesh.org_httpchaos.yaml` (modified, +2/-0)
+```diff
+@@ -411,6 +411,8 @@ spec:
+             required:
+             - experiment
+             type: object
++        required:
++        - spec
+         type: object
+     served: true
+     storage: true
+```
+
+**File**: `config/crd/bases/chaos-mesh.org_iochaos.yaml` (modified, +2/-0)
+```diff
+@@ -419,6 +419,8 @@ spec:
+             required:
+             - experiment
+             type: object
++        required:
++        - spec
+         type: object
+     served: true
+     storage: true
+```
+
+**File**: `config/crd/bases/chaos-mesh.org_jvmchaos.yaml` (modified, +2/-0)
+```diff
+@@ -376,6 +376,8 @@ spec:
+             required:
+             - experiment
+             type: object
++        required:
++        - spec
+         type: object
+     served: true
+     storage: true
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5335** (2026-12-15): chore(release): prepare v2.8.10 (@g1eny0ung)
+- **PR #5334** (2026-12-15): feat(helm): block upgrades that could interrupt active experiments (@g1eny0ung)
+- **PR #5333** (2026-12-15): fix(controller): support RemoteCluster in namespace-scoped installations (@g1eny0ung)
+- **PR #5331** (2026-12-14): fix(api): require spec for HTTPChaos, IOChaos, and JVMChaos (@g1eny0ung)
 - **PR #5330** (2026-12-14): fix(chaosdaemon): make JVMChaos work on distroless containers (@g1eny0ung)
 - **PR #5328** (2026-12-13): fix(iochaos): package Toda v0.5.1 (@g1eny0ung)
-- **PR #5327** (2026-12-13): feat(iochaos): make the toda startup timeout configurable (@g1eny0ung)
-- **PR #5322** (2026-12-11): feat(chaosdaemon): add containerfs root helper for scoped container file access (@g1eny0ung)
-- **PR #5321** (2026-12-11): fix(workflow): prevent serial and parallel nodes from advancing on abort (@g1eny0ung)
-- **PR #5320** (2026-12-10): fix(auth): align physical machine experiment permissions (@g1eny0ung)
 
 ---
 
@@ -1600,13 +1526,13 @@ Co-authored-by: Yue Yang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. support DNSChaos injection on distroless containers
+## X. controller): support RemoteCluster in namespace-scoped installations
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chaos-mesh/chaos-mesh. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5c6a5c87`: support DNSChaos injection on distroless containers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `75402b26`: controller): support RemoteCluster in namespace-scoped installations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1614,7 +1540,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- Fix DNSChaos injection failure on minimal/distroless containers by manipulating `resolv.conf` through `/proc/<pid>/root` instead of shell commands inside the target mount namespace [#4986](https://github.com/chaos-mesh/chaos-mesh/pull/4986)
+- Fix controller manager startup with `clusterScoped=false` and support RemoteCluster kubeconfig Secrets in either the installation or target namespace [#5333](https://github.com/chaos-mesh/chaos-mesh/pull/5333)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1624,4 +1550,4 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5c6a5c87` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `75402b26` are properly handled with clean fallback behavior.

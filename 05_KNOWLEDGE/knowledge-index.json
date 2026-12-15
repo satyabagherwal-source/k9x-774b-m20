@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T16:05:45.242Z",
+  "last_updated": "2026-12-15T16:24:15.607Z",
   "total_verified_learnings": 9326,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36064,
+  "total_items": 36073,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221720,8 +221720,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "3ac2d86a",
-      "content_hash": "5355c01bcf0739f076b8f0c36c06a3e963af178614d1bb7b2fd024c455a40b7e",
+      "source_version": "893f0615",
+      "content_hash": "45bd85a43d8b5425b74fc985a35a89b13a4348bd65b39c2f9fbe25722e72474b",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -221844,6 +221844,11 @@
           "number": 14087,
           "title": "IPC Worker Re-entrancy Lock Invariant",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14193,
+          "title": "Model Usage tab on the management dashboard",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221851,7 +221856,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T01:36:10.905Z",
+      "verified_at": "2026-12-15T16:24:02.895Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221906,9 +221911,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b9c7d9c4594bb1144b8c44524c53d0ec8c1606047b7ae374ac4a9e3c56aef03",
+      "content_hash": "fda4811d3fc9af6cc3450dd82e7b85d6dee4713e351931a52ae08aaad8b76105",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T01:36:45.641Z"
+      "persisted_at": "2026-12-15T16:24:15.607Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -251482,10 +251487,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "dafef7ba",
-      "content_hash": "db66e2982e9025ea5c302007e47d5b268b92f52bcf75cd92b8bcb4d54a4498fe",
+      "source_version": "893f0615",
+      "content_hash": "e24385626ff63272ea16690c7e8a54579c6a7cd029f6dcfe4aa2a73603560f47",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T00:48:49.176Z"
+      "persisted_at": "2026-12-15T16:24:04.202Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -254278,8 +254283,8 @@
       "slug": "run-llama-llama_index",
       "platform": "github",
       "source_url": "https://github.com/run-llama/llama_index",
-      "source_version": "abf5e307",
-      "content_hash": "4a57b1706556b02704d809c999ee3b40db6f7d55168f37a21f092e0988a287f9",
+      "source_version": "50047554",
+      "content_hash": "c58a7a0390293bc0693eec8a4a74eb0018978ed0204413f37eeb461e4315f739",
       "dossier_path": "07_PROJECT_LEARNING/run-llama-llama_index-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/run-llama-llama_index-learnings.md",
       "promoted_rules": [
@@ -254302,6 +254307,11 @@
           "number": 11722,
           "title": "dev locks on Python 3.11+ so 21 integrations get Pillow 13 (no requir",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": "EXISTING",
+          "title": "lock file maintenance",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254309,7 +254319,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T03:33:00.540Z",
+      "verified_at": "2026-12-15T16:24:00.158Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254351,10 +254361,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-run-llama-llama_index-technical-construction-intelligence-run-llama-llama_index-.md",
       "title": "Technical Construction Intelligence: run-llama/llama_index Core Invariants",
       "repository": "run-llama/llama_index",
-      "source_version": "abf5e307",
-      "content_hash": "1c8c6be877036ebb93ac48b047c444a1c0cd8ade3b6738c59947bc16f1ecf33a",
+      "source_version": "50047554",
+      "content_hash": "10c9fba4ee360045d7a0c9d06040a015410a9997f63efff40b8c73b418753cef",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T03:33:01.582Z"
+      "persisted_at": "2026-12-15T16:24:01.480Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-run-llama-llama_index": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-run-llama-llama_index",
@@ -254363,10 +254373,10 @@
       "relative_path": "08_VERIFICATION/run-llama-llama_index-verification-protocol-empirical-defect-shield-for-run-llam.md",
       "title": "Verification Protocol: Empirical Defect Shield for run-llama/llama_index",
       "repository": "run-llama/llama_index",
-      "source_version": "abf5e307",
-      "content_hash": "957a1554ddc187b7c8d0baee6c7b06f3c7dec0b18c66d974505941284789fdb1",
+      "source_version": "50047554",
+      "content_hash": "742c144a66fbd325a1c66dc15ab686257776b6b2974e23f68ed7dbd9de239fbc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T03:33:01.895Z"
+      "persisted_at": "2026-12-15T16:24:01.861Z"
     },
     "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8": {
       "learning_id": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
@@ -280214,8 +280224,8 @@
       "slug": "chaos-mesh-chaos-mesh",
       "platform": "github",
       "source_url": "https://github.com/chaos-mesh/chaos-mesh",
-      "source_version": "5c6a5c87",
-      "content_hash": "c9a83421e44396ac5ba692a744f42b1a196887e79831bb664d39a6a49eebdc78",
+      "source_version": "c90bdb36",
+      "content_hash": "43f9ace40e3b4115cc85059f8a11e804706e95a50bc9b7ca5029f963448aedd9",
       "dossier_path": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "promoted_rules": [
@@ -280308,6 +280318,11 @@
           "number": 13993,
           "title": "support DNSChaos injection on distroless containers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14192,
+          "title": "support RemoteCluster in namespace-scoped installations",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -280315,7 +280330,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T12:59:14.957Z",
+      "verified_at": "2026-12-15T16:23:56.059Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280357,10 +280372,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-content-information-intelligence-chaos-mesh-chaos-mesh-cor.md",
       "title": "Content & Information Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "repository": "chaos-mesh/chaos-mesh",
-      "source_version": "5c6a5c87",
-      "content_hash": "1576c0cbbc32dfa414cf032ba04e93f7b41def2c17c9f3d01631b901877e1c78",
+      "source_version": "c90bdb36",
+      "content_hash": "0b836581003b9449adba63d3e41252d509e9acf068710291481ea39afffee99a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-14T12:59:16.360Z"
+      "persisted_at": "2026-12-15T16:23:57.411Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-chaos-mesh-chaos-mesh": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chaos-mesh-chaos-mesh",
@@ -280369,10 +280384,10 @@
       "relative_path": "08_VERIFICATION/chaos-mesh-chaos-mesh-verification-protocol-empirical-defect-shield-for-chaos-me.md",
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh/chaos-mesh",
       "repository": "chaos-mesh/chaos-mesh",
-      "source_version": "5c6a5c87",
-      "content_hash": "900dad2284307b71d21957ac79fb9a42340161702bb50589c0f00d40104f0917",
+      "source_version": "c90bdb36",
+      "content_hash": "fa3add17fe5d31b7555e41fdd26b1a7082c316e72febfb3af5c6c99c16b46dcd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T12:59:16.725Z"
+      "persisted_at": "2026-12-15T16:23:57.842Z"
     },
     "rule-8813": {
       "learning_id": "rule-8813",
@@ -280456,9 +280471,9 @@
       "title": "Content & Information Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "source_version": "HEAD",
-      "content_hash": "b744698ac916f65bcea16f5d0d293c2d267b8c9c26f26ef872d03278eabb0d19",
+      "content_hash": "e6daf8f5ef8a703d14c0b6b3083601918e4cde24e01fc36de9036efc2dea699d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-14T13:00:08.295Z"
+      "persisted_at": "2026-12-15T16:24:13.249Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-chaos-mesh-chaos-mesh-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chaos-mesh-chaos-mesh-learning",
@@ -280468,9 +280483,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh-chaos-mesh-learnings",
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "source_version": "HEAD",
-      "content_hash": "16f4314c135e4e9060845e5992675cdfbcc73f01b4a6a7b9ae89269678fa8bbb",
+      "content_hash": "176d95452c4ba1e3c71de081dcab9e2db0bfc4ca8ca2a661eef347d68dfb7180",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T13:00:08.680Z"
+      "persisted_at": "2026-12-15T16:24:13.605Z"
     },
     "learn-github-aio-libs-aiohttp": {
       "learning_id": "learn-github-aio-libs-aiohttp",
@@ -294457,9 +294472,9 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "939a70477411c680851f34e661da4e0be048a5428b7aed37549781b45fca63ad",
+      "content_hash": "1b9aed1f9fafc8fa450f1cb8b6b1ac865a8c1a7ce14be53ca8f0ddaf39b2fc98",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T00:48:57.239Z"
+      "persisted_at": "2026-12-15T16:24:15.252Z"
     },
     "learn-huggingface-lodestones-kromoss": {
       "learning_id": "learn-huggingface-lodestones-kromoss",
@@ -327253,14 +327268,19 @@
       "slug": "stikdebug-stikdebug",
       "platform": "github",
       "source_url": "https://github.com/StikDebug/StikDebug",
-      "source_version": "9bdde1bc",
-      "content_hash": "ee9a8ea53231af2bd2d86ac5db4a555db2561615de3a2efe448c9ddad1d05045",
+      "source_version": "1a3b13dc",
+      "content_hash": "f4f6d238d1a7820b4b483f1d3b4c3fd641b2ffc63b4eb14b759fe84a15e75448",
       "dossier_path": "07_PROJECT_LEARNING/stikdebug-stikdebug-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/stikdebug-stikdebug-learnings.md",
       "promoted_rules": [
         {
           "number": 9626,
           "title": "add pairing and connection recovery guidance",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14191,
+          "title": "use sing-box MT for the loopback VPN",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -327269,7 +327289,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T19:40:16.645Z",
+      "verified_at": "2026-12-15T16:23:53.013Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -327323,10 +327343,10 @@
       "relative_path": "08_VERIFICATION/stikdebug-stikdebug-verification-protocol-empirical-defect-shield-for-stikdebug-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StikDebug/StikDebug",
       "repository": "StikDebug/StikDebug",
-      "source_version": "63713ea2",
-      "content_hash": "208ededa157bc8987eb855bfabc8c86e0e3048d5e0c7f174f7b94704eca5181d",
+      "source_version": "1a3b13dc",
+      "content_hash": "72ceb0e9cb44247186716cb45f151acdc62e732e5a820e649f18fac7b2d70c06",
       "domain_letter": "K",
-      "persisted_at": "2026-11-20T19:25:06.271Z"
+      "persisted_at": "2026-12-15T16:23:54.847Z"
     },
     "rule-9627": {
       "learning_id": "rule-9627",
@@ -327398,9 +327418,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for stikdebug-stikdebug-learnings",
       "repository": "stikdebug-stikdebug-learnings",
       "source_version": "HEAD",
-      "content_hash": "f0a4db173bae317d2002aabad57bb3811ecfea8085240842052c3bdaba0aa00a",
+      "content_hash": "b993d1a899ef26f29b85feb798446ef7f6c154af7cdc4642b66f83c9333ac762",
       "domain_letter": "K",
-      "persisted_at": "2026-11-20T19:25:17.762Z"
+      "persisted_at": "2026-12-15T16:24:10.296Z"
     },
     "candidate_directive-datapath-remove-redundant-xdp-prefiltering-macros": {
       "item_id": "candidate_directive-datapath-remove-redundant-xdp-prefiltering-macros",
@@ -458780,10 +458800,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stikdebug-stikdebug-architecture-intelligence-stikdebug-stikdebug-core-invariant.md",
       "title": "Architecture Intelligence: StikDebug/StikDebug Core Invariants",
       "repository": "StikDebug/StikDebug",
-      "source_version": "9bdde1bc",
-      "content_hash": "9b042f73e32e190fe034436490784e48c6335d835e3c696727992040af312864",
+      "source_version": "1a3b13dc",
+      "content_hash": "a19013ffc4c530a80c42bcc2f7eb36d4f2382c28015f6a6385387219d80e9138",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T19:40:17.261Z"
+      "persisted_at": "2026-12-15T16:23:54.385Z"
     },
     "rule-12975": {
       "learning_id": "rule-12975",
@@ -458843,9 +458863,9 @@
       "title": "Architecture Intelligence: stikdebug-stikdebug-learnings Core Invariants",
       "repository": "stikdebug-stikdebug-learnings",
       "source_version": "HEAD",
-      "content_hash": "61207b71b2b1091313ba2914e79769eaa4cde0a1fe2e24b25eee173ad72b0222",
+      "content_hash": "4ebf0a5a4f2452af8537a5b844ad6ab638bd4ee26caaa9af898572b52aaff3ba",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T19:41:00.764Z"
+      "persisted_at": "2026-12-15T16:24:09.940Z"
     },
     "candidate_directive-autoupdate": {
       "item_id": "candidate_directive-autoupdate",
@@ -504651,6 +504671,120 @@
       "content_hash": "e4e572d12eac261f152fa5c10b0cc404d706781389f085346f6f19c1386e4dc7",
       "domain_letter": "H",
       "persisted_at": "2026-12-15T16:05:44.474Z"
+    },
+    "rule-14191": {
+      "learning_id": "rule-14191",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14191,
+      "title": "use sing-box MT for the loopback VPN",
+      "source_url": "https://github.com/StikDebug/StikDebug",
+      "source_version": "1a3b13dc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T16:23:53.013Z"
+    },
+    "candidate_directive-use-sing-box-mt-for-the-loopback-vpn": {
+      "item_id": "candidate_directive-use-sing-box-mt-for-the-loopback-vpn",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VUWX-use-sing-box-mt-for-the-loopback-vpn.md",
+      "title": "use sing-box MT for the loopback VPN",
+      "repository": "stikdebug-stikdebug-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9444073a7d5ef2a16fa6a007299f02a82664610b383cf175817059ab334cba2b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T16:24:09.539Z"
+    },
+    "rule-14192": {
+      "learning_id": "rule-14192",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14192,
+      "title": "support RemoteCluster in namespace-scoped installations",
+      "source_url": "https://github.com/chaos-mesh/chaos-mesh",
+      "source_version": "c90bdb36",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T16:23:56.059Z"
+    },
+    "candidate_directive-support-remotecluster-in-namespace-scoped-installations": {
+      "item_id": "candidate_directive-support-remotecluster-in-namespace-scoped-installations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VL8N-support-remotecluster-in-namespace-scoped-installations.md",
+      "title": "support RemoteCluster in namespace-scoped installations",
+      "repository": "chaos-mesh/chaos-mesh",
+      "source_version": "c90bdb36",
+      "content_hash": "96165ac1fff8a62e842a2eed60510f7b3326dd047c8d16707000ff03598d2a0e",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-15T16:23:57.000Z"
+    },
+    "candidate_directive-lock-file-maintenance": {
+      "item_id": "candidate_directive-lock-file-maintenance",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VODR-lock-file-maintenance.md",
+      "title": "lock file maintenance",
+      "repository": "run-llama/llama_index",
+      "source_version": "50047554",
+      "content_hash": "d8cdc35dfe7867caa3c664b981d1cf970be8122ddf691c2a47fd201281e67c90",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T16:24:01.073Z"
+    },
+    "rule-14193": {
+      "learning_id": "rule-14193",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14193,
+      "title": "Model Usage tab on the management dashboard",
+      "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+      "source_version": "893f0615",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T16:24:02.895Z"
+    },
+    "candidate_directive-model-usage-tab-on-the-management-dashboard": {
+      "item_id": "candidate_directive-model-usage-tab-on-the-management-dashboard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VQHM-model-usage-tab-on-the-management-dashboard.md",
+      "title": "Model Usage tab on the management dashboard",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "893f0615",
+      "content_hash": "4b542326079d109f056dbae4d29f5f7aac4fb8c27f7ffd0ce2622d3ad2ee49c4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T16:24:03.803Z"
+    },
+    "candidate_directive-controller-support-remotecluster-in-namespace-scoped-installations": {
+      "item_id": "candidate_directive-controller-support-remotecluster-in-namespace-scoped-installations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VXGU-controller-support-remotecluster-in-namespace-scoped-installations.md",
+      "title": "controller): support RemoteCluster in namespace-scoped installations",
+      "repository": "chaos-mesh-chaos-mesh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "80c8585bd1d0c919a457941466a41e24f37cda36aa35b91b5e7c6d93d31ae5e1",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-15T16:24:12.846Z"
+    },
+    "candidate_directive-management-model-usage-tab-on-the-management-dashboard": {
+      "item_id": "candidate_directive-management-model-usage-tab-on-the-management-dashboard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VZ11-management-model-usage-tab-on-the-management-dashboard.md",
+      "title": "management): Model Usage tab on the management dashboard",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "da8c8751369a05a0dfcf5ebd046786f2801d7e5eaadbdbc0179ddef0a12479a0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T16:24:14.875Z"
     }
   },
   "ai-builder-brain": {

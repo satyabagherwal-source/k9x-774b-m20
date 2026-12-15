@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T16:05:29.753Z",
+  "last_updated": "2026-12-15T16:24:03.355Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "5355c01bcf0739f076b8f0c36c06a3e963af178614d1bb7b2fd024c455a40b7e",
-      "verified_at": "2026-12-15T01:36:11.314Z",
+      "content_hash": "45bd85a43d8b5425b74fc985a35a89b13a4348bd65b39c2f9fbe25722e72474b",
+      "verified_at": "2026-12-15T16:24:03.355Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T01:36:11.314Z"
+      "last_updated": "2026-12-15T16:24:03.355Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -3651,14 +3651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chaos-mesh-chaos-mesh",
-      "content_hash": "c9a83421e44396ac5ba692a744f42b1a196887e79831bb664d39a6a49eebdc78",
-      "verified_at": "2026-12-14T12:59:15.492Z",
+      "content_hash": "43f9ace40e3b4115cc85059f8a11e804706e95a50bc9b7ca5029f963448aedd9",
+      "verified_at": "2026-12-15T16:23:56.540Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T12:59:15.492Z"
+      "last_updated": "2026-12-15T16:23:56.540Z"
     },
     "nolabs-ai/nono": {
       "repository": "nolabs-ai/nono",
@@ -9906,14 +9906,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-run-llama-llama_index",
-      "content_hash": "4a57b1706556b02704d809c999ee3b40db6f7d55168f37a21f092e0988a287f9",
-      "verified_at": "2026-12-03T03:33:01.005Z",
+      "content_hash": "c58a7a0390293bc0693eec8a4a74eb0018978ed0204413f37eeb461e4315f739",
+      "verified_at": "2026-12-15T16:24:00.613Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T03:33:01.005Z"
+      "last_updated": "2026-12-15T16:24:00.613Z"
     },
     "vercel-labs/opensrc": {
       "repository": "vercel-labs/opensrc",
@@ -14301,14 +14301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-stikdebug-stikdebug",
-      "content_hash": "ee9a8ea53231af2bd2d86ac5db4a555db2561615de3a2efe448c9ddad1d05045",
-      "verified_at": "2026-12-08T19:40:16.979Z",
+      "content_hash": "f4f6d238d1a7820b4b483f1d3b4c3fd641b2ffc63b4eb14b759fe84a15e75448",
+      "verified_at": "2026-12-15T16:23:53.487Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T19:40:16.979Z"
+      "last_updated": "2026-12-15T16:23:53.487Z"
     },
     "remarkjs/remark": {
       "repository": "remarkjs/remark",

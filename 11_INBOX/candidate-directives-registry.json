@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T16:05:44.474Z",
+  "last_updated": "2026-12-15T16:24:14.875Z",
   "directives": [
     {
       "id": "CD-001",
@@ -151908,6 +151908,81 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-15",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-VUWX",
+      "directive_title": "use sing-box MT for the loopback VPN",
+      "source_repo": "stikdebug-stikdebug-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VUWX-use-sing-box-mt-for-the-loopback-vpn.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-VL8N",
+      "directive_title": "support RemoteCluster in namespace-scoped installations",
+      "source_repo": "chaos-mesh/chaos-mesh",
+      "source_commit": "c90bdb36",
+      "staged_file": "11_INBOX/candidate-directives/CD-VL8N-support-remotecluster-in-namespace-scoped-installations.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-VODR",
+      "directive_title": "lock file maintenance",
+      "source_repo": "run-llama/llama_index",
+      "source_commit": "50047554",
+      "staged_file": "11_INBOX/candidate-directives/CD-VODR-lock-file-maintenance.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-VQHM",
+      "directive_title": "Model Usage tab on the management dashboard",
+      "source_repo": "Bitterbot-AI/bitterbot-desktop",
+      "source_commit": "893f0615",
+      "staged_file": "11_INBOX/candidate-directives/CD-VQHM-model-usage-tab-on-the-management-dashboard.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-E708ED",
+      "directive_title": "use sing-box MT for the loopback VPN",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "stikdebug-stikdebug",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E708ED-use-sing-box-mt-for-the-loopback-vpn.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-VXGU",
+      "directive_title": "controller): support RemoteCluster in namespace-scoped installations",
+      "source_repo": "chaos-mesh-chaos-mesh-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VXGU-controller-support-remotecluster-in-namespace-scoped-installations.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-VZ11",
+      "directive_title": "management): Model Usage tab on the management dashboard",
+      "source_repo": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VZ11-management-model-usage-tab-on-the-management-dashboard.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
     }
   ]
 }

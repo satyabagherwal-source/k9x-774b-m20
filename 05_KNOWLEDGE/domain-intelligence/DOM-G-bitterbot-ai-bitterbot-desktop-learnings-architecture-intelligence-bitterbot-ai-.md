@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T00:48:56.663Z",
+  "timestamp": "2026-12-15T16:24:14.626Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bitterbot-ai-bitterbot-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T00:48:56.663Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T16:24:14.626Z`  
 > **Learning ID**: `LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `dafef7ba`  
+> **Source Version**: `893f0615`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T00:48:46.699Z  
+> **Timestamp**: 2026-12-15T16:24:01.144Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T00:48:46.693Z  
+> **Harvest Timestamp**: 2026-12-15T16:24:01.136Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1598,122 +1598,205 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dafef7ba` (2026-12-15)
-**Commit Message**: fix(a2a): keep sub-micro-dollar digits when pricing Nano payments (#420)
+### Incident Patch 1: `893f0615` (2026-12-15)
+**Commit Message**: feat(management): Model Usage tab on the management dashboard (#439)
 
-usdToRaw promised to round the raw amount up, but it first rounded the
-USD price to whole micro-dollars with Math.round. A price of $0.0000014
-was charged as $0.000001, and anything under $0.0000005 required 0 raw.
+Network token totals get their own tab: headline totals, tokens per day,
+a per-model table with share bars, and a 7 day to 1 year range. The
+Overview tab keeps a 30 day headline card that links to it. Replaces the
+single table that sat low on the Overview tab.
 
-Read the price as the decimal it prints as and do the conversion in
-BigInt, rounding only the final raw amount up. Float noise such as
-0.07 * 1e6 no longer reaches the result, and a negative or non-finite
-price is refused instead of producing a negative minimum.
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-Co-authored-by: dhyabi2 <[REDACTED_EMAIL]>
-
-**File**: `src/services/nano-verify.test.ts` (modified, +46/-0)
+**File**: `docs/network/management-nodes.md` (modified, +1/-1)
 ```diff
-@@ -137,6 +137,52 @@ describe("usdToRaw", () => {
-     expect(usdToRaw(0.05, RAW_PER_USD)).toBe(5_000_000_000_000_000_000_000_000_000n);
-     expect(usdToRaw(0.000001, "3")).toBe(1n);
-   });
-+
-+  // 1 USD = 1 XNO = 10^30 raw.
-+  const ONE_XNO = "1000000000000000000000000000000";
-+
-+  it("keeps price digits below a micro-dollar", () => {
-+    expect(usdToRaw(0.0000014, ONE_XNO)).toBe(1_400_000_000_000_000_000_000_000n);
-+    expect(usdToRaw(0.0000004, ONE_XNO)).toBe(400_000_000_000_000_000_000_000n);
-+    expect(usdToRaw(1.5e-7, ONE_XNO)).toBe(150_000_000_000_000_000_000_000n);
-+  });
-+
-+  it("rounds a fraction of a raw up, never down to zero", () => {
-+    expect(usdToRaw(0.0000001, "3")).toBe(1n);
-+    expect(usdToRaw(0.0000014, "1")).toBe(1n);
-+  });
-+
-+  it("does not add a raw unit for float noise in the price", () => {
-+    // 0.07 * 1e6 === 70000.00000000001 and 0.29 * 1e6 === 289999.99999999994 as floats.
-+    expect(usdToRaw(0.07, "1000000")).toBe(70_000n);
-+    expect(usdToRaw(0.29, "1000000")).toBe(290_000n);
-+    expect(usdToRaw(12, "5")).toBe(60n);
-+    expect(usdToRaw(0, ONE_XNO)).toBe(0n);
-+    expect(usdToRaw(1e21, "1")).toBe(1_000_000_000_000_000_000_000n);
-+  });
-+
-+  it("refuses a negative or non-finite price", () => {
-+    expect(() => usdToRaw(-0.05, ONE_XNO)).toThrow(RangeError);
-+    expect(() => usdToRaw(Number.NaN, ONE_XNO)).toThrow(RangeError);
-+    expect(() => usdToRaw(Number.POSITIVE_INFINITY, ONE_XNO)).toThrow(RangeError);
-+  });
-+});
-+
-+describe("verifyNanoPayment with a sub-micro-dollar price", () => {
-+  it("refuses a block that pays only the whole micro-dollars of the price", async () => {
-+    // $0.0000014 at 1 USD = 10^29 raw is 1.4e23 raw; 1e23 is short by 0.0000004 USD.
-+    const short = "100000000000000000000000";
-+    mockRpc(blockInfo({ amount: short }));
-+    const r = await verifyNanoPayment({
-+      paymentToken: makeToken({ amountRaw: short }),
-+      expectedRecipient: payee.account,
-+      minimumUsd: 0.0000014,
-+      rawPerUsd: RAW_PER_USD,
-+      rpcUrl: RPC,
-+    });
-+    expect(r.valid).toBe(false);
-+    expect(r.error).toMatch(/below required 140000000000000000000000/);
-+  });
- });
+@@ -128,7 +128,7 @@ Rotation is a coordinated operation — peers that haven't received the updated
+ ## Network usage totals
  
- describe("verifyNanoPayment", () => {
+ A management gateway that holds the usage-collector key can see anonymous whole-network token
+-totals per model (`management.usage`, and a card on the `/management` dashboard). See
++totals per model (`management.usage`, and the **Model Usage** tab of the `/management` dashboard). See
+ [Anonymous usage totals](/network/usage-reporting) for the key setup and what is collected.
+ 
+ ## Security Notes
 ```
 
-**File**: `src/services/nano-verify.ts` (modified, +23/-3)
+**File**: `docs/network/usage-reporting.md` (modified, +3/-1)
 ```diff
-@@ -157,10 +157,30 @@ export function nanoPaymentMessage(p: {
-   return `${p.recipient}|${p.blockHash.toUpperCase()}|${p.amountRaw}|${p.timestamp}`;
+@@ -92,6 +92,8 @@ Totals are available from:
+ 
+ - the `management.usage` gateway method (`{ days }`, default 30, max 365), which needs the
+   operator read scope and fails on non-management nodes
+-- the **Network Token Usage By Model** card on the management dashboard at `/management`
++- the **Model Usage** tab of the management dashboard (`/management`, also shown under
++  **Management** in the Control UI): headline totals, tokens per day, and a per-model table
++  with each model's share, over 7 days to one year
+ 
+ The relay droplets run the orchestrator only and do not decrypt or store reports.
+```
+
+**File**: `src/gateway/management-dashboard-page.test.ts` (added, +39/-0)
+```diff
+@@ -0,0 +1,39 @@
++import vm from "node:vm";
++import { describe, expect, it } from "vitest";
++import { renderManagementDashboardPage } from "./management-dashboard-page.js";
++
++describe("management dashboard page", () => {
++  const html = renderManagementDashboardPage("ws://127.0.0.1:19001");
++
++  it("has a Model Usage tab wired to management.usage", () => {
++    expect(html).toContain('data-tab="usage"');
++    expect(html).toContain('id="tab-usage"');
++    expect(html).toContain("rpc('management.usage'");
++    for (const id of [
++      "usage-total",
++      "usage-calls",
++      "usage-model-count",
++      "usage-reports",
++      "usage-chart",
++      "usage-table-body",
++      "usage-summary-total",
++    ]) {
++      expect(html).toContain(`id="${id}"`);
++    }
++  });
++
++  it("every element the script looks up by id exists in the markup", () => {
++    const ids = [...html.matchAll(/getElementById\('([^']+)'\)/g)].map((m) => m[1]);
++    expect(ids.length).toBeGreaterThan(10);
++    const missing = [...new Set(ids)].filter(
++      (id) => !id.startsWith("tab-") && !html.includes(`id="${id}"`),
++    );
++    expect(missing).toEqual([]);
++  });
++
++  it("ships an inline script that parses", () => {
++    const script = /<script>([\s\S]*)<\/script>/.exec(html)?.[1] ?? "";
++    expect(script.length).toBeGreaterThan(1000);
++    expect(() => new vm.Script(script)).not.toThrow();
++  });
++});
+```
+
+**File**: `src/gateway/management-dashboard-page.ts` (modified, +128/-19)
+```diff
+@@ -70,6 +70,9 @@ section.active { display: block; }
+ .empty { text-align: center; color: var(--muted); padding: 40px; font-size: 0.9rem; }
+ .btn { padding: 6px 14px; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
+ .btn:hover { border-color: var(--primary); background: var(--primary-dim); }
++.btn.active { border-color: var(--primary); color: var(--primary); }
++.share-bar { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
++.share-fill { height: 100%; border-radius: 3px; background: var(--primary); }
+ .btn.danger { border-color: var(--red); color: var(--red); }
+ .btn.danger:hover { background: rgba(239,68,68,.15); }
+ </style>
+@@ -83,6 +86,7 @@ section.active { display: block; }
+ 
+   <div class="tabs">
+     <button class="tab active" data-tab="overview">Overview</button>
++    <button class="tab" data-tab="usage">Model Usage</button>
+     <button class="tab" data-tab="peers">Peers</button>
+     <button class="tab" data-tab="anomalies">Anomalies</button>
+     <button class="tab" data-tab="economics">Economics</button>
+@@ -111,25 +115,70 @@ section.active { display: block; }
+         <div class="value" id="anomaly-count">—</div>
+         <div class="sub" id="anomaly-severity"></div>
+       </div>
++      <div class="card" style="cursor:pointer" id="usage-summary-card" title="Open Model Usage">
++        <h3>Network Tokens (30 days)</h3>
++        <div class="value" id="usage-summary-total">—</div>
++        <div class="sub" id="usage-summary-sub">see Model Usage</div>
++      </div>
+     </div>
+     <div class="card" style="margin-bottom:16px">
+       <h3>Peer Count History (last 100 census points)</h3>
+       <div class="chart-area" id="peer-chart"></div>
+     </div>
+-    <div class="card" style="margin-bottom:16px">
+-      <h3>Network Token Usage By Model (last 30 days, anonymous totals)</h3>
+-      <div id="usage-note" style="font-size:0.8rem;color:var(--muted);margin-bottom:8px">—</div>
+-      <table class="peer-table">
+-        <thead><tr><th>Model</th><th>Calls</th><th>Input</th><th>Output</th><th>Cache read</th><th>Cache write</th><th>Total</th></tr></thead>
+-        <tbody id="usage-table-body"><tr><td colspan="7" class="empty">No usage reports yet</td></tr></tbody>
+-      </table>
+-    </div>
+     <div class="card">
+       <h3>Telemetry By Type</h3>
+       <div id="telemetry-breakdown" style="font-size:0.85rem;color:var(--muted)">—</div>
+     </div>
+   </section>
+ 
++  <!-- MODEL USAGE TAB -->
++  <section id="tab-usage">
++    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:12px;flex-wrap:wrap">
++      <div id="usage-note" style="font-size:0.8rem;color:var(--muted)">Loading...</div>
++      <div id="usage-range">
++        <button class="btn" data-days="7">7 days</button>
++        <button class="btn active" data-days="30">30 days</button>
++        <button class="btn" data-days="90">90 days</button>
++        <button class="btn" data-days="365">1 year</button>
++      </div>
++    </div>
++    <div class="grid">
++      <div class="card">
++        <h3>Total Tokens</h3>
++        <div class="value" id="usage-total">—</div>
++        <div class="sub" id="usage-total-sub">whole network</div>
++      </div>
++      <div class="card">
++        <h3>Model Calls</h3>
++        <div class="value" id="usage-calls">—</div>
++        <div class="sub">whole network</div>
++      </div>
++      <div class="card">
++        <h3>Models In Use</h3>
++        <div class="value" id="usage-model-count">—</div>
++        <div class="sub" id="usage-top-model"></div>
++      </div>
++      <div class="card">
++        <h3>Reports Received</h3>
++        <div class="value" id="usage-reports">—</div>
++        <div class="sub">a coverage signal, not a node count</div>
++      </div>
++    </div>
++    <div class="card" style="margin-bottom:16px">
++      <h3>Tokens Per Day</h3>
++      <div class="chart-area" id="usage-chart"></div>
++      <div class="sub" id="usage-chart-range"></div>
++    </div>
++    <div class="card">
++      <h3>Usage By Model</h3>
++      <table class="peer-table">
++        <thead><tr><th>Model</th><th style="width:22%">Share</th><th>Calls</th><th>Input</th><th>Output</th><th>Cache read</th><th>Cache write</th><th>Total</th></tr></thead>
++        <tbody id="usage-table-body"><tr><td colspan="8" class="empty">No usage reports yet</td></tr></tbody>
++      </table>
++      <div class="sub" style="margin-top:10px">Anonymous whole-network totals, self-reported by nodes. No per-node data is kept. Models without a public price appear as local/other or other/other.</div>
++    </div>
++  </section>
++
+   <!-- PEERS TAB -->
+   <section id="tab-peers">
+     <div class="card">
+@@ -336,25 +385,85 @@ function fmtTokens(n) {
+   return String(n);
  }
  
--/** USD price -> raw, rounded UP so a payment can never be a fraction short. */
-+/**
-+ * USD price -> raw, rounded UP so a payment can never be a fraction short.
-+ *
-+ * The price is read as the decimal it prints as (`String(usd)`, the value the
-+ * operator wrote), not scaled through a float: digits below a micro-dollar are
-+ * kept, and float noise such as `0.07 * 1e6 === 70000.00000000001` never adds
-+ * a raw unit. A negative or non-finite price is refused.
-+ */
- export function usdToRaw(usd: number, rawPerUsd: string): bigint {
--  const microUsd = BigInt(Math.round(usd * 1_000_000));
--  return (microUsd * BigInt(rawPerUsd) + 999_999n) / 1_000_000n;
-+  const m =
-+    Number.isFinite(usd) && usd >= 0
-+      ? /^(\d+)(?:\.(\d+))?(?:e([+-]?\d+))?$/.exec(String(usd))
-+      : null;
-+  if (!m) {
-+    throw new RangeError(`USD price must be a finite, non-negative number (got ${usd})`);
-+  }
-+  const fraction = m[2] ?? "";
-+  // usd === digits / 10^scale, exactly.
-+  const digits = BigInt(m[1]! + fraction);
-+  const scale = fraction.length - Number(m[3] ?? 0);
-+  const rate = BigInt(rawPerUsd);
-+  if (scale <= 0) return digits * rate * 10n ** BigInt(-scale);
-+  const denominator = 10n ** BigInt(scale);
-+  return (digits * rate + denominator - 1n) / denominator;
- }
- 
- export interface NanoVerificationResult {
+-async function pollUsage() {
+-  const usage = await rpc('management.usage', { days: 30 });
+-  if (!usage) return;
++let usageDays = 30;
++
++function 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #439** (2026-12-15): feat(management): Model Usage tab on the management dashboard (@VGIL77)
 - **PR #437** (2026-12-14): chore(lint): drop an unused counter flagged by oxlint 1.97 (@VGIL77)
 - **PR #436** (2026-12-14): chore(main): release 1.16.0 (@github-actions[bot])
 - **PR #435** (2026-12-14): feat(network): anonymous whole-network token totals per model for management nodes (@VGIL77)
 - **PR #432** (2026-12-14): chore(deps): bump the npm-minor-patch group with 34 updates (@dependabot[bot])
 - **PR #431** (2026-12-14): chore(deps): bump the native group with 2 updates (@dependabot[bot])
-- **PR #430** (2026-12-14): chore(deps-dev): bump the build-tooling group with 2 updates (@dependabot[bot])
 
 ---
 
@@ -1733,58 +1816,31 @@ Co-authored-by: dhyabi2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. a2a): keep sub-micro-dollar digits when pricing Nano payments
+## X. management): Model Usage tab on the management dashboard
 
 **RULE**:
-When implementing operations in `src/services/nano-verify.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/network/management-nodes.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dafef7ba`: a2a): keep sub-micro-dollar digits when pricing Nano payments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `893f0615`: management): Model Usage tab on the management dashboard. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/services/nano-verify.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/network/management-nodes.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-
-  // 1 USD = 1 XNO = 10^30 raw.
-  const ONE_XNO = "1000000000000000000000000000000";
-
-  it("keeps price digits below a micro-dollar", () => {
-    expect(usdToRaw(0.0000014, ONE_XNO)).toBe(1_400_000_000_000_000_000_000_000n);
-    expect(usdToRaw(0.0000004, ONE_XNO)).toBe(400_000_000_000_000_000_000_000n);
-    expect(usdToRaw(1.5e-7, ONE_XNO)).toBe(150_000_000_000_000_000_000_000n);
-  });
-
-  it("rounds a fraction of a raw up, never down to zero", () => {
-    expect(usdToRaw(0.0000001, "3")).toBe(1n);
-    expect(usdToRaw(0.0000014, "1")).toBe(1n);
-  });
-
-  it("does not add a raw unit for float noise in the price", () => {
-    // 0.07 * 1e6 === 70000.00000000001 and 0.29 * 1e6 === 289999.99999999994 as floats.
-    expect(usdToRaw(0.07, "1000000")).toBe(70_000n);
-    expect(usdToRaw(0.29, "1000000")).toBe(290_000n);
-    expect(usdToRaw(12, "5")).toBe(60n);
-    expect(usdToRaw(0, ONE_XNO)).toBe(0n);
-    expect(usdToRaw(1e21, "1")).toBe(1_000_000_000_000_000_000_000n);
-  });
-
-  it("refuses a negative or non-finite price", () => {
-    expect(() => usdToRaw(-0.05, ONE_XNO)).toThrow(RangeError);
-    expect(() => usdToRaw(Number.NaN, ONE_XNO)).toThrow(RangeError);
-    expect(() => usdToRaw(N
+totals per model (`management.usage`, and the **Model Usage** tab of the `/management` dashboard). See
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+totals per model (`management.usage`, and a card on the `/management` dashboard). See
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dafef7ba` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `893f0615` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

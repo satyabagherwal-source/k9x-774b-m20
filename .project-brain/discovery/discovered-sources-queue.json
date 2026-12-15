@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T16:05:43.866Z",
+  "updated_at": "2026-12-15T16:24:12.245Z",
   "stats": {
-    "total_discovered": 18772,
-    "approved_pending_harvest": 17863,
+    "total_discovered": 18784,
+    "approved_pending_harvest": 17875,
     "harvested_count": 0,
     "rejected_count": 909,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17801,
+      "COMMUNITY_AND_EXPERT": 17813,
       "OFFICIAL_DOCUMENTATION": 553,
       "STANDARDS_AND_SPECIFICATIONS": 235,
       "ENGINEERING_BLOGS": 10,
@@ -406651,6 +406651,270 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
         "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-E55EE7F1E37B": {
+      "id": "SRC-E55EE7F1E37B",
+      "url": "https://github.com/user-attachments/assets/982f6b9f-7897-4c07-8bd5-261c88b210bf",
+      "title": "https://github.com/user-attachments/assets/982f6b9f-7897-4c07-8bd5-261c88b210bf",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:24:08.002Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/stikdebug-stikdebug-learnings.md",
+        "fileName": "stikdebug-stikdebug-learnings.md"
+      }
+    },
+    "SRC-ABC690A6F49E": {
+      "id": "SRC-ABC690A6F49E",
+      "url": "https://github.com/user-attachments/assets/450eca70-d606-4b94-9a45-5c414531ae28",
+      "title": "https://github.com/user-attachments/assets/450eca70-d606-4b94-9a45-5c414531ae28",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:24:08.195Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/stikdebug-stikdebug-learnings.md",
+        "fileName": "stikdebug-stikdebug-learnings.md"
+      }
+    },
+    "SRC-CB825BB2D09A": {
+      "id": "SRC-CB825BB2D09A",
+      "url": "https://apps.apple.com/us/app/localdevvpn/id6755608044",
+      "title": "https://apps.apple.com/us/app/localdevvpn/id6755608044",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:24:08.421Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/stikdebug-stikdebug-learnings.md",
+        "fileName": "stikdebug-stikdebug-learnings.md"
+      }
+    },
+    "SRC-E8CF42DCE512": {
+      "id": "SRC-E8CF42DCE512",
+      "url": "https://apps.apple.com/app/sing-box-mt/id6785326793",
+      "title": "https://apps.apple.com/app/sing-box-mt/id6785326793",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:24:08.604Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/stikdebug-stikdebug-learnings.md",
+        "fileName": "stikdebug-stikdebug-learnings.md"
+      }
+    },
+    "SRC-D4DE48526744": {
+      "id": "SRC-D4DE48526744",
+      "url": "https://github.com/CelloSerenity/sing-box-MT-loopback/tree/main",
+      "title": "https://github.com/CelloSerenity/sing-box-MT-loopback/tree/main",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:24:08.793Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/stikdebug-stikdebug-learnings.md",
+        "fileName": "stikdebug-stikdebug-learnings.md"
+      }
+    },
+    "SRC-C66C6D100B6E": {
+      "id": "SRC-C66C6D100B6E",
+      "url": "https://discord.gg/ZnNcrRT3M8",
+      "title": "https://discord.gg/ZnNcrRT3M8",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:24:08.983Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/stikdebug-stikdebug-learnings.md",
+        "fileName": "stikdebug-stikdebug-learnings.md"
+      }
+    },
+    "SRC-BE569221B814": {
+      "id": "SRC-BE569221B814",
+      "url": "https://app.codecov.io/gh/chaos-mesh/chaos-mesh/pull/5335?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/chaos-mesh/chaos-mesh/pull/5335?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:24:10.963Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-E919C1F22251": {
+      "id": "SRC-E919C1F22251",
+      "url": "https://app.codecov.io/gh/chaos-mesh/chaos-mesh/commit/326962db505afd217b69e8539e926cb66d99df0d?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/chaos-mesh/chaos-mesh/commit/326962db505afd217b69e8539e926cb66d99df0d?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:24:11.139Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-9C0F5BC1A92D": {
+      "id": "SRC-9C0F5BC1A92D",
+      "url": "https://app.codecov.io/gh/chaos-mesh/chaos-mesh/commit/df4b1e4a9aaf2eb8e0f850a7422552e0830d19c2?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/chaos-mesh/chaos-mesh/commit/df4b1e4a9aaf2eb8e0f850a7422552e0830d19c2?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:24:11.318Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-7D962AFA7DD1": {
+      "id": "SRC-7D962AFA7DD1",
+      "url": "https://github.com/chaos-mesh/chaos-mesh/pull/5333",
+      "title": "https://github.com/chaos-mesh/chaos-mesh/pull/5333",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:24:11.692Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-9F5533B16A05": {
+      "id": "SRC-9F5533B16A05",
+      "url": "https://github.com/chaos-mesh/chaos-mesh/pull/5331",
+      "title": "https://github.com/chaos-mesh/chaos-mesh/pull/5331",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:24:11.868Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-9F496B10D664": {
+      "id": "SRC-9F496B10D664",
+      "url": "https://remote.example/",
+      "title": "https://remote.example/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:24:12.245Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
       }
     }
   }
