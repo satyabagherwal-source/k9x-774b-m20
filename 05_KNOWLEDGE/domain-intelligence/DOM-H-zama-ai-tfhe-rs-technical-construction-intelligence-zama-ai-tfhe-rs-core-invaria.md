@@ -4,24 +4,24 @@
 {
   "source_repository": "zama-ai/tfhe-rs",
   "source_url": "https://github.com/zama-ai/tfhe-rs",
-  "source_version": "00ec80e4",
+  "source_version": "cc318c14",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-15T09:56:29.575Z",
+  "timestamp": "2026-12-15T18:41:24.824Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zama-ai-tfhe-rs",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs) (Revision: `00ec80e4`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-15T09:56:29.575Z`  
+> **Provenance**: Harvested from [zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs) (Revision: `cc318c14`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-15T18:41:24.824Z`  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 88%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), F (Design Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 89%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zama-ai/tfhe-rs:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T09:56:23.567Z  
+> **Harvest Timestamp**: 2026-12-15T18:41:22.707Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2003,340 +2003,302 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `00ec80e4` (2026-12-15)
-**Commit Message**: refactor(integer): decouple CRT and radix client keys (#4354)
+### Incident Patch 1: `a341abf0` (2026-12-15)
+**Commit Message**: chore: fix main c_api build (#4386)
 
-* refactor(integer): decouple CRT and radix client keys
-
-This breaks deserialization/serialization but we are fine with that
-
-* chore: remove keycache use from crt keygen
-
-**File**: `tfhe-experimental/src/crt/client_key.rs` (modified, +5/-17)
+**File**: `tfhe/c_api_tests/test_high_level_compact_list.c` (modified, +2/-1)
 ```diff
-@@ -1,13 +1,10 @@
- use super::native_crt;
- use crate::crt::{CompressedCrtCiphertext, CrtCiphertext};
- use serde::{Deserialize, Serialize};
--use tfhe::integer::ClientKey;
- use tfhe::shortint::parameters::MessageModulus;
-+use tfhe::shortint::ClientKey;
+@@ -82,8 +82,9 @@ int cpk_use_case(Config *config) {
+     ok = compact_ciphertext_list_expander_get_kind_of(expander, 0, NULL);
+     assert(ok == 1);
  
--/// Client key "specialized" for CRT decomposition.
--///
--/// This key is a simple wrapper of the [ClientKey],
--/// that only encrypt and decrypt in CRT decomposition.
-+/// Client key for encryption and decryption in CRT decomposition.
- ///
- /// # Example
- ///
-@@ -139,7 +136,7 @@ impl CrtClientKey {
-         // Decrypting each block individually
-         for (c_i, b_i) in ciphertext.blocks.iter().zip(ciphertext.moduli.iter()) {
-             // decrypt the component i of the integer and multiply it by the radix product
--            val.push(self.shortint_key().decrypt_message_and_carry(c_i) % b_i);
-+            val.push(self.key.decrypt_message_and_carry(c_i) % b_i);
-         }
++    const FheTypes previous_type = type;
+     ok = compact_ciphertext_list_expander_get_kind_of(expander, len, &type);
+-    assert(ok == 1 && type == Type_FheUint2);
++    assert(ok == 1 && type == previous_type);
  
-         // Computing the inverse CRT to recompose the message
-@@ -176,11 +173,7 @@ impl CrtClientKey {
-         //Decrypting each block individually
-         for (c_i, b_i) in ciphertext.blocks.iter().zip(ciphertext.moduli.iter()) {
-             //decrypt the component i of the integer and multiply it by the radix product
--            val.push(native_crt::decrypt(
--                self.shortint_key(),
--                c_i,
--                MessageModulus(*b_i),
--            ));
-+            val.push(native_crt::decrypt(&self.key, c_i, MessageModulus(*b_i)));
-         }
- 
-         //Computing the inverse CRT to recompose the message
-@@ -200,20 +193,15 @@ impl CrtClientKey {
-         F: Fn(&tfhe::shortint::ClientKey, u64, MessageModulus) -> Block,
-         CrtCiphertextType: From<(Vec<Block>, Vec<u64>)>,
-     {
--        let encrypting_key = self.shortint_key();
-         let blocks = self
-             .moduli
-             .iter()
--            .map(|&modulus| encrypt_block(encrypting_key, message, MessageModulus(modulus)))
-+            .map(|&modulus| encrypt_block(&self.key, message, MessageModulus(modulus)))
-             .collect();
- 
-         CrtCiphertextType::from((blocks, self.moduli.clone()))
-     }
- 
--    fn shortint_key(&self) -> &tfhe::shortint::ClientKey {
--        self.key.as_ref()
--    }
--
-     /// Returns the parameters used by the client key.
-     pub fn parameters(&self) -> tfhe::shortint::AtomicPatternParameters {
-         self.key.parameters()
-```
-
-**File**: `tfhe-experimental/src/crt/mod.rs` (modified, +6/-16)
-```diff
-@@ -12,7 +12,7 @@ pub use server_key::CrtServerKey;
- 
- use tfhe::shortint::AtomicPatternParameters;
- 
--/// Generate a couple of client and server keys with given parameters, for computations on
-+/// Generate a fresh pair of client and server keys with the given parameters for computations on
- /// [`CrtCiphertext`].
- ///
- /// ```rust
-@@ -27,20 +27,10 @@ pub fn gen_keys_crt<P>(parameters_set: P, basis: Vec<u64>) -> (CrtClientKey, Crt
- where
-     P: Into<AtomicPatternParameters>,
- {
--    #[cfg(any(test, feature = "internal-keycache"))]
--    {
--        let (cks, sks) = tfhe::integer::keycache::KEY_CACHE.get_from_params(parameters_set);
-+    let (cks, sks) = tfhe::shortint::gen_keys(parameters_set);
- 
--        (
--            CrtClientKey::from((cks, basis)),
--            CrtServerKey::from_raw_parts(sks.into_raw_parts()),
--        )
--    }
--    #[cfg(all(not(test), not(feature = "internal-keycache")))]
--    {
--        let cks = CrtClientKey::from((tfhe::integer::ClientKey::new(parameters_set), basis));
--        let sks = CrtServerKey::new(&cks);
--
--        (cks, sks)
--    }
-+    (
-+        CrtClientKey::from((cks, basis)),
-+        CrtServerKey::from_raw_parts(sks),
-+    )
- }
-```
-
-**File**: `tfhe-experimental/src/crt/server_key/mod.rs` (modified, +6/-10)
-```diff
-@@ -10,7 +10,7 @@ mod scalar_mul;
- mod scalar_sub;
- mod sub;
- 
--use tfhe::integer::ClientKey;
-+use crate::crt::CrtClientKey;
- 
- /// A structure containing the server public key for computations on
- /// [`CrtCiphertext`](crate::crt::CrtCiphertext).
-@@ -28,21 +28,17 @@ impl CrtServerKey {
-     /// # Example
-     ///
-     /// ```rust
--    /// use tfhe::integer::ClientKey;
-     /// use tfhe::shortint::parameters::PARAM_MESSAGE_2_CARRY_2_KS_PBS_GAUSSIAN_2M128;
--    /// use tfhe_experimental::crt::CrtServerKey;
-+    /// use tfhe_experimental::crt::{CrtClientKey, CrtServerKey};
-     ///
-     /// // Generate the client key:
--    /// let cks = ClientKey::new(PARAM_MESSAGE_2_CARRY_2_KS_PBS_GAUSSIAN_2M128);
-+    /// let cks = CrtClientKey::new(PARAM_MESSAGE_2_CARRY_2_KS_PBS_GAUSSIAN_2M128, vec![2, 3]);
-     ///
-     /// // Generate the server key:
--    /// let sks = CrtServerKey::new(cks);
-+    /// let sks = CrtServerKey::new(&cks);
-     /// ```
--    pub fn new<C>(cks: C) -> Self
--    where
--        C: AsRef<ClientKey>,
--    {
--        let key = tfhe::shortint::ServerKey::new(cks.as_ref().as_ref());
-+    pub fn new(cks: &CrtClientKey) -> Self {
-+        let key = tfhe::shortint::ServerKey::new(cks.as_ref());
- 
-         Self { key }
-     }
-```
-
-**File**: `tfhe-experimental/src/crt/server_key/tests.rs` (modified, +27/-9)
-```diff
-@@ -1,6 +1,7 @@
--use crate::crt::gen_keys_crt;
-+use crate::crt::{CrtClientKey, CrtServerKey};
- use rand::Rng;
- use tfhe::shortint::ciphertext::NoiseLevel;
-+use tfhe::shortint::keycache::KEY_CACHE;
- use tfhe::shortint::parameters::v1_6::V1_6_PARAM_MESSAGE_5_CARRY_1_KS_PBS_GAUSSIAN_2M128;
- use tfhe::shortint::parameters::*;
- 
-@@ -9,14 +10,31 @@ const NB_TESTS: usize = 30;
- 
- const PARAM: ClassicPBSParameters = V1_6_PARAM_MESSAGE_5_CARRY_1_KS_PBS_GAUSSIAN_2M128;
- 
-+fn cached_crt_keys(params: ClassicPBSParameters, basis: Vec<u64>) -> (CrtClientKey, CrtServerKey) {
-+    let keys = KEY_CACHE.get_from_param(params);
-+    let cks = CrtClientKey::from((keys.client_key().clone(), basis));
-+    let sks = CrtServerKey::from_raw_parts(keys.server_key().clone());
-+    KEY_CACHE.clear_in_memory_cache_if_requested();
-+    (cks, sks)
-+}
-+
-+#[test]
-+fn gen_keys_crt_generates_fresh_keys() {
-+    let (first, _) =
-+        crate::crt::gen_keys_crt(PARAM_MESSAGE_2_CARRY_2_KS_PBS_GAUSSIAN_2M128, vec![2, 3]);
-+    let (second, _) =
-+        crate::crt::gen_keys_crt(PARAM_MESSAGE_2_CARRY_2_KS_PBS_GAUSSIAN_2M128, vec![2, 3]);
-+    assert!(first != second);
-+}
-+
- #[test]
- fn integer_unchecked_add_32_bits() {
-     // Define CRT basis, and global modulus
-     let basis = [3u64, 11, 13, 19, 23, 29, 31, 32];
- 
-     // Use u128 to avoid overflows as the modulus is slightly larger than 32 bits
-     let modulus = basis.iter().copied().map(u128::from).product::<u128>();
--    let (cks, sks) = gen_keys_crt(PARAM, basis.to_vec());
-+    let (cks, sks) = cached_crt_keys(PARAM, basis.to_vec());
-     let mut rng = rand::thread_rng();
- 
-     for _ in 0..NB_TESTS {
-@@ -44,7 +62,7 @@ fn integer_unchecked_neg_32_bits() {
- 
-     // Use u128 to avoid overflows as the modulus is slightly larger than 32 bits
-     let modulus = basis.iter().copied().map(u128::from).product::<u128>();
--    let (cks, sks) = gen_keys_crt(PARAM, basis.to_vec());
-+    let (cks, sks) = cached_crt_keys(PARAM, basis.to_vec());
-     let mut rng = rand::thread_rng();
- 
-     for _ in 0..NB_TESTS {
-@@ -67,7 +85,7 @@ fn integer_unchecked_sub_32_bits() {
- 
-     // Use u128 to avoid overflows as the modulus is slightly larger than 32 bits
-     let modulus = basis.iter().copied().map(u128::from).product::<u128>();
--    let (cks, sks) = gen_keys_crt(PARAM, basis.to_vec());
-+    let (cks, sks) = cached_crt_keys(PARAM, basis.to_vec());
-     let mut rng = rand::thread_rng();
- 
-     for _ in 0..NB_TESTS {
-@@ -95,7 +113,7 @@ fn integer_unchecked_scalar_add_32_bits() {
- 
-     // Use u128 to avoid overflows as the modulus is slightly larger than 32 bits
-     let modulus = basis.iter().copied().map(u128::from).product::<u128>();
--    let (cks, sks) = gen_keys_crt(PARAM, basis.to_vec());
-+    let (cks, sks) = cached_crt_keys(PARAM, basis.to_vec());
-     let mut rng = rand::thread_rng();
- 
-     for _ in 0..NB_TESTS {
-@@ -122,7 +140,7 @@ fn integer_unchecked_scalar_sub_32_bits() {
- 
-     // Use u128 to avoid overflows as the modulus is slightly larger than 32 bits
-     let modulus = basis.iter().copied().map(u128::from).product::<u128>();
--    let (cks, sks) = gen_keys_crt(PARAM, basis.to_vec());
-+    let (cks, sks) = cached_crt_keys(PARAM, basis.to_vec());
-     let mut rng = rand::thread_rng();
- 
-     for _ in 0..NB_TESTS {
-@@ -149,7 +167,7 @@ fn integer_unchecked_mul_parallelized_32_bits() {
- 
-     // Use u128 to avoid overflows as the modulus is slightly larger than 32 bits
-     let modulus = basis.iter().copied().map(u128::from).product::<u128>();
--    let (cks, sks) = gen_keys_crt(PARAM, basis.to_vec());
-+    let (cks, sks) = cached_crt_keys(PARAM, basis.to_vec());
-     let mut rng = rand::thread_rng();
- 
-     for _ in 0..NB_TESTS {
-@@ -178,7 +196,7 @@ fn integer_unchecked_scalar_mul_parallelized_32_bits() {
- 
-     // Use u128 to avoid overflows as the modulus is slightly larger than 32 bits
-     let modulus = basis.iter().copied().map(u128::from).product::<u128>();
--    let (cks, sks) = gen_keys_crt(PARAM, basis.to_vec());
-+    let (cks, sks) = cached_crt_keys(PARAM, basis.to_vec());
-     let mut rng = rand::thread_rng();
- 
-     for _ in 0..NB_TESTS {
-@@ -207,7 +225,7 @@ fn integer_unchecked_scalar_mul_noise_check_uses_reduced_scalar() {
-     // check on 32 itself would wrongly fall back to a PBS.
-     let basis = [2u64, 3, 5];
-     let modulus: u64 = basis.iter().product();
--    let (cks, sks) = gen_keys_crt(
-+    let (cks, sks) = cached_crt_keys(
-         PARAM_MESSAGE_2_CARRY_2_KS_PBS_GAUSSIAN_2M128,
-         basis.to_vec(),
-     );
-```
-
-**File**: `tfhe/src/integer/keycache.rs` (modified, +1/-9)
-```diff
-@@ -32,15 +32,7 @@ impl IntegerKeyCache {
-         let client_key = ClientKey::from(client_key.clone());
-         let server_key = ServerKey::from_raw_parts(server_key.clone());
- 
--        // For cargo nextest which runs in separate processes we load keys once per process, this
--        // allows to remove the copy loaded in the keycache to avoid OOM errors, the nice effect of
--        // linux file caching is that the keys will still be in RAM most likely, not requiring re
--        // re-reading from file for all processes.
--        if let Ok(val) = std::env::var("TFHE_RS_CLEAR_IN_MEMORY_KEY_CACHE") {
--            if val == "1" {
--                cache.clear_in_memory_cache()
--            }
--        }
-+        cache.clear_in_memory_cache_if_requested();
- 
-         (client_key, server_key)
-     }
-```
-
-**File**: `tfhe/src/shortint/keycache.rs` (modified, +8/-0)
-```diff
-@@ -225,6 +225,14 @@ impl Keycache {
-         }
-     }
- 
-+    /// Drop the cached keys when `TFHE_RS_CLEAR_IN_MEMORY_KEY_CACHE=1`.
-+    /// This lets isolated test processes release the cache's copy after cloning their keys.
-+    pub fn clear_in_memory_cache_if_requested(&self) {
-+        if std::env::var("TFHE_RS_CLEAR_IN_MEMORY_KEY_CACHE").as_deref() == Ok("1") {
-+            self.clear_in_memory_cache();
-+        }
-+    }
-+
-     pub fn clear_in_memory_cache(&self) {
-         self.inner.clear_in_memory_cache();
-     }
+     // Then how to get the values
+     ok = compact_ciphertext_list_expander_get_fhe_uint32(expander, 0, &a);
 ```
 
 ---
 
-### Incident Patch 2: `0cf3c27b` (2026-12-15)
-**Commit Message**: chore: help agents be helpful for tests instead of melting CPUs (#4380)
+### Incident Patch 2: `2a66c49a` (2026-12-15)
+**Commit Message**: fix(c_api): add missing safe guards
 
-**File**: `AGENTS.md` (modified, +3/-0)
+* fix(c_api): add missing null and alignment checks
+
+* fix(capi): check ptr of buffer view
+
+**File**: `tfhe/c_api_tests/test_high_level_compact_list.c` (modified, +6/-0)
 ```diff
-@@ -92,13 +92,16 @@ The shortint, integer and high-level API suites take hours and many GB of RAM. N
- ```bash
- RUSTFLAGS="-C target-cpu=native" cargo test --profile devo \
-   --features=integer,internal-keycache -p tfhe -- \
-+  --test-threads=1 \
-   integer::block_decomposition::tests::test_bit_block_decomposer --exact
- ```
+@@ -79,6 +79,12 @@ int cpk_use_case(Config *config) {
+     ok = compact_ciphertext_list_expander_get_kind_of(expander, 3, &type);
+     assert(ok == 0 && type == Type_FheUint4);
  
-+- By default always pass `--test-threads=1` (unless later prompted by the user), as in the command above. By default libtest runs the tests matched by the filter in parallel, and each test already spreads its work over all the cores: run together, they starve each other of CPU and individual tests stop making progress.
- - Take the feature list from the layer's `test_*` target in the Makefile (`test_core_crypto`, `test_shortint`, `test_integer`, `test_high_level_api`, …).
- - `--profile devo` is optimized without LTO and compiles much faster than the Makefile default (`release`, fat LTO). `make test_integer CARGO_PROFILE=devo` runs the whole integer suite with this profile.
- - Most shortint/integer tests are generated per parameter set by `create_parameterized_test!`; filter on the function name to run every variant, or on the full generated name for one.
- - `FAST_TESTS` and `NIGHTLY_TESTS` select subsets of tests in the CI test scripts (`scripts/test_filtering.py`). `NIGHTLY_TESTS` has nothing to do with the nightly toolchain.
-+- The noise and pfail checks (`test_noise_check_*`) are statistical tests: by default each sample generates its own keys and a pfail check runs a million samples, which is far too heavy to validate a change. For a quick check of noise and pfail, run them with `TFHE_RS_TESTS_NOISE_MEASUREMENT_USE_SINGLE_KEY_DEBUG=1` (one key set for all the samples) and `TFHE_RS_TESTS_NOISE_MEASUREMENT_SHORT_PFAIL_TESTS_DEBUG=1` (a pfail check only runs the samples needed to expect 200 failures) set in the environment. If the user asks for a full test make sure those env variables are set to 0 or absent from the environment.
- - `.lfsconfig` disables automatic Git LFS fetching. Test data is pulled by `make pull_*` targets (`pull_backward_compat_data`, `pull_test_vectors`, …).
- - Investigate each test failure. Do not call a failure "pre-existing" or "unrelated" until you have followed the call chain and found the cause.
- - In a sandboxed environment (a container, a VM), if the cause of a failure seems to lie outside the sandbox (the host machine, a folder shared with it, the network), stop and report the failure to the user with what you observed, instead of investigating further: the user can look there, you cannot.
++    ok = compact_ciphertext_list_expander_get_kind_of(expander, 0, NULL);
++    assert(ok == 1);
++
++    ok = compact_ciphertext_list_expander_get_kind_of(expander, len, &type);
++    assert(ok == 1 && type == Type_FheUint2);
++
+     // Then how to get the values
+     ok = compact_ciphertext_list_expander_get_fhe_uint32(expander, 0, &a);
+     assert(ok == 0);
+```
+
+**File**: `tfhe/c_api_tests/test_high_level_integers.c` (modified, +3/-0)
+```diff
+@@ -457,6 +457,9 @@ void test_try_decrypt_trivial(const ClientKey *client_key) {
+   assert(status == 0);
+   assert(decrypted == clear);
+ 
++  status = fhe_uint16_try_decrypt_trivial(trivial, NULL);
++  assert(status == 1);
++
+   /* Example of trying to trivial decrypt a ciphertext that is not trivial */
+   status = fhe_uint16_try_decrypt_trivial(non_trivial, &decrypted);
+   assert(status == 1); // Returns that its an error
+```
+
+**File**: `tfhe/src/c_api/buffer.rs` (modified, +34/-3)
+```diff
+@@ -8,7 +8,7 @@
+ //!
+ //! A [`DynamicBufferView`] is also provided to indicate that the struct does not own the data and
+ //! is merely used to share data in a read-only way.
+-use super::utils::get_mut_checked;
++use super::utils::{check_ptr_is_non_null_and_aligned, get_mut_checked};
+ use std::ffi::c_int;
+ 
+ #[repr(C)]
+@@ -20,11 +20,21 @@ pub struct DynamicBufferView {
+ impl DynamicBufferView {
+     /// Returns a view to the memory borrowed by the [`DynamicBufferView`].
+     ///
++    /// A zero-length view may have a null pointer.
++    ///
++    /// # Panics
++    ///
++    /// Panics if a nonempty view has a null pointer.
++    ///
+     /// # Safety
+     ///
+-    /// This is safe to call as long as the pointer is valid and the length corresponds to the
+-    /// length of the underlying buffer.
++    /// For nonempty views with a non-null pointer, the bytes must form a valid Rust slice
++    /// and remain readable and unmodified for the lifetime of the returned borrow.
+     pub unsafe fn as_slice(&self) -> &[u8] {
++        if self.length == 0 {
++            return &[];
++        }
++        check_ptr_is_non_null_and_aligned(self.pointer).unwrap();
+         std::slice::from_raw_parts(self.pointer, self.length)
+     }
+ }
+@@ -141,6 +151,27 @@ pub unsafe extern "C" fn destroy_dynamic_buffer(dynamic_buffer: *mut DynamicBuff
+ mod test {
+     use super::*;
+ 
++    #[test]
++    fn test_dynamic_buffer_view_as_slice() {
++        let bytes = [1, 2, 3];
++        let view = DynamicBufferView::from(bytes.as_slice());
++        assert_eq!(unsafe { view.as_slice() }, bytes);
++
++        let mut view = DynamicBufferView {
++            pointer: std::ptr::null(),
++            length: 0,
++        };
++        assert!(unsafe { view.as_slice() }.is_empty());
++
++        view.length = 1;
++        assert_eq!(
++            crate::c_api::utils::catch_panic(|| {
++                unsafe { view.as_slice() };
++            }),
++            1
++        );
++    }
++
+     #[test]
+     fn test_dynamic_buffer_vec_u8_custom_destructor() {
+         let vec = vec![99u8; 1000];
+```
+
+**File**: `tfhe/src/c_api/high_level_api/compact_list.rs` (modified, +21/-7)
+```diff
+@@ -14,7 +14,9 @@ use crate::c_api::high_level_api::utils::{
+ };
+ #[cfg(feature = "zk-pok")]
+ use crate::c_api::high_level_api::zk::{CompactPkeCrs, ZkComputeLoad};
+-use crate::c_api::utils::{catch_panic, get_mut_checked, get_ref_checked};
++use crate::c_api::utils::{
++    catch_panic, check_ptr_is_non_null_and_aligned, get_mut_checked, get_ref_checked,
++};
+ use crate::conformance::{ListSizeConstraint, ParameterSetConformant};
+ use crate::prelude::CiphertextList;
+ use std::ffi::c_int;
+@@ -100,6 +102,7 @@ pub unsafe extern "C" fn compact_ciphertext_list_builder_new(
+     builder: *mut *mut CompactCiphertextListBuilder,
+ ) -> c_int {
+     catch_panic(|| {
++        check_ptr_is_non_null_and_aligned(builder).unwrap();
+         let pk = get_ref_checked(compact_public_key).unwrap();
+ 
+         let inner = crate::high_level_api::CompactCiphertextListBuilder::new(&pk.0);
+@@ -114,6 +117,7 @@ pub unsafe extern "C" fn compact_ciphertext_list_builder_build(
+     list: *mut *mut CompactCiphertextList,
+ ) -> c_int {
+     catch_panic(|| {
++        check_ptr_is_non_null_and_aligned(list).unwrap();
+         let builder = get_ref_checked(builder).unwrap();
+ 
+         let inner = builder.0.build();
+@@ -128,6 +132,7 @@ pub unsafe extern "C" fn compact_ciphertext_list_builder_build_packed(
+     list: *mut *mut CompactCiphertextList,
+ ) -> c_int {
+     catch_panic(|| {
++        check_ptr_is_non_null_and_aligned(list).unwrap();
+         let builder = get_ref_checked(builder).unwrap();
+ 
+         let inner = builder.0.build_packed();
+@@ -147,6 +152,7 @@ pub unsafe extern "C" fn compact_ciphertext_list_builder_build_with_proof_packed
+     list: *mut *mut ProvenCompactCiphertextList,
+ ) -> c_int {
+     catch_panic(|| {
++        check_ptr_is_non_null_and_aligned(list).unwrap();
+         let builder = get_ref_checked(builder).unwrap();
+         let crs = get_ref_checked(crs).unwrap();
+ 
+@@ -232,6 +238,7 @@ pub unsafe extern "C" fn compact_ciphertext_list_expand(
+     expander: *mut *mut CompactCiphertextListExpander,
+ ) -> c_int {
+     catch_panic(|| {
++        check_ptr_is_non_null_and_aligned(expander).unwrap();
+         let list = get_ref_checked(compact_list).unwrap();
+ 
+         let inner = list.0.expand().unwrap();
+@@ -251,6 +258,7 @@ pub unsafe extern "C" fn proven_compact_ciphertext_list_verify_and_expand(
+     expander: *mut *mut CompactCiphertextListExpander,
+ ) -> c_int {
+     catch_panic(|| {
++        check_ptr_is_non_null_and_aligned(expander).unwrap();
+         let list = get_ref_checked(compact_list).unwrap();
+         let crs = get_ref_checked(crs).unwrap();
+         let public_key = get_ref_checked(public_key).unwrap();
+@@ -278,6 +286,7 @@ pub unsafe extern "C" fn proven_compact_ciphertext_list_expand_without_verificat
+     expander: *mut *mut CompactCiphertextListExpander,
+ ) -> c_int {
+     catch_panic(|| {
++        check_ptr_is_non_null_and_aligned(expander).unwrap();
+         let list = get_ref_checked(compact_list).unwrap();
+ 
+         let inner = list.0.expand_without_verification().unwrap();
+@@ -292,6 +301,7 @@ pub unsafe extern "C" fn compact_ciphertext_list_expander_len(
+     out: *mut usize,
+ ) -> c_int {
+     catch_panic(|| {
++        check_ptr_is_non_null_and_aligned(out).unwrap();
+         let expander = get_ref_checked(expander).unwrap();
+         *out = expander.0.len();
+     })
+@@ -303,15 +313,16 @@ pub unsafe extern "C" fn compact_ciphertext_list_expander_get_kind_of(
+     index: usize,
+     out: *mut super::FheTypes,
+ ) -> c_int {
+-    let mut result = None;
++    let mut found = false;
+     catch_panic(|| {
++        check_ptr_is_non_null_and_aligned(out).unwrap();
+         let expander = get_ref_checked(expander).unwrap();
+-        result = expander.0.get_kind_of(index);
++        if let Some(kind) = expander.0.get_kind_of(index) {
++            *out = kind.into();
++            found = true;
++        }
+     });
+-    result.map_or(1, |r| {
+-        *out = r.into();
+-        0
+-    })
++    c_int::from(!found)
+ }
+ 
+ macro_rules! define_compact_ciphertext_list_expander_get {
+@@ -328,6 +339,7 @@ macro_rules! define_compact_ciphertext_list_expander_get {
+                     out: *mut *mut [<FheUint $num_bits>],
+                 ) -> c_int {
+                     catch_panic(|| {
++                        check_ptr_is_non_null_and_aligned(out).unwrap();
+                         let expander = get_mut_checked(expander).unwrap();
+ 
+                         let inner = expander.0.get(index).unwrap().unwrap();
+@@ -351,6 +363,7 @@ macro_rules! define_compact_ciphertext_list_expander_get {
+                     out: *mut *mut [<FheInt $num_bits>],
+                 ) -> c_int {
+                     catch_panic(|| {
++                        check_ptr_is_non_null_and_aligned(out).unwrap();
+                         let expander = get_mut_checked(expander).unwrap();
+ 
+                         let inner = expander.0.get(index).unwrap().unwrap();
+@@ -376,6 +389,7 @@ pub unsafe extern "C" fn compact_ciphertext_list_expander_ge
+```
+
+**File**: `tfhe/src/c_api/high_level_api/utils.rs` (modified, +7/-12)
+```diff
+@@ -152,23 +152,18 @@ macro_rules! impl_try_decrypt_trivial_on_type {
+             ) -> ::std::os::raw::c_int {
+                 type RustScalarType_ = <$output_type as $crate::c_api::high_level_api::utils::CApiIntegerType>::RustEquivalent;
+ 
+-                let mut rust_result: Option<RustScalarType_> = None;
+-
+-                // This is done the 'hard' way because we don't want to unwrap the decrypt_trivial
+-                // as the panic will print something and pollute.
++                let mut decrypted = false;
+                 $crate::c_api::utils::catch_panic(|| {
++                    $crate::c_api::utils::check_ptr_is_non_null_and_aligned(result).unwrap();
+                     let encrypted_value = $crate::c_api::utils::get_ref_checked(encrypted_value).unwrap();
+ 
+-                    rust_result = encrypted_value.0.try_decrypt_trivial().ok();
+-                });
+-
+-                match rust_result {
+-                    Some(value) => {
++                    let clear: Result<RustScalarType_, _> = encrypted_value.0.try_decrypt_trivial();
++                    if let Ok(value) = clear {
+                         *result = <$output_type>::from(value);
+-                        0
++                        decrypted = true;
+                     }
+-                    None => 1
+-                }
++                });
++                ::std::os::raw::c_int::from(!decrypted)
+             }
+         }
+     };
+```
+
+**File**: `tfhe/src/c_api/high_level_api/zk.rs` (modified, +1/-0)
+```diff
+@@ -184,6 +184,7 @@ pub unsafe extern "C" fn compact_pke_crs_from_config(
+     out_result: *mut *mut CompactPkeCrs,
+ ) -> c_int {
+     crate::c_api::utils::catch_panic(|| {
++        crate::c_api::utils::check_ptr_is_non_null_and_aligned(out_result).unwrap();
+         let config = get_ref_checked(config).unwrap();
+ 
+         let crs = crate::core_crypto::entities::CompactPkeCrs::from_config(config.0, max_num_bits)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4386** (2026-12-15): chore: fix main c_api build (@tmontaigu)
 - **PR #4380** (2026-12-15): chore: help agents be helpful for tests instead of melting CPUs (@IceTDrinker)
 - **PR #4376** (2026-12-14): chore: bump zama-ai/ci-templates/.github/actions/trivy-iac from 1.2.0 to 1.3.0 (@dependabot[bot])
 - **PR #4375** (2026-12-14): chore: bump JS-DevTools/npm-publish from 4.1.5 to 4.1.6 (@dependabot[bot])
+- **PR #4374** (2026-12-15): chore: bump dtolnay/rust-toolchain from 683b588c487a69d01f6c6ddf40f036ff682cc2c8 to d915a31d3cb64096b97269d1c7dd6373c82e7d31 (@dependabot[bot])
 - **PR #4373** (2026-12-14): chore: bump actions/setup-node from 7.1.0 to 7.2.0 (@dependabot[bot])
-- **PR #4366** (2026-12-11): chore(gpu): test false and true in the GPU expander tests (@pdroalves)
-- **PR #4364** (2026-12-11): fix(gpu): release GPU thread locals before dropping rayon pools in tests (@agnesLeroy)
 
 ---
 
@@ -2356,51 +2318,32 @@ This breaks deserialization/serialization but we are fine with that
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. integer): decouple CRT and radix client keys
+## X. fix main c_api build
 
 **RULE**:
-When implementing operations in `tfhe-experimental/src/crt/client_key.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tfhe/c_api_tests/test_high_level_compact_list.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `00ec80e4`: integer): decouple CRT and radix client keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a341abf0`: fix main c_api build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe-experimental/src/crt/client_key.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe/c_api_tests/test_high_level_compact_list.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use tfhe::shortint::ClientKey;
-/// Client key for encryption and decryption in CRT decomposition.
-            val.push(self.key.decrypt_message_and_carry(c_i) % b_i);
-            val.push(native_crt::decrypt(&self.key, c_i, MessageModulus(*b_i)));
-            .map(|&modulus| encrypt_block(&self.key, message, MessageModulus(modulus)))
+    const FheTypes previous_type = type;
+    assert(ok == 1 && type == previous_type);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use tfhe::integer::ClientKey;
-/// Client key "specialized" for CRT decomposition.
-///
-/// This key is a simple wrapper of the [ClientKey],
-/// that only encrypt and decrypt in CRT decomposition.
-            val.push(self.shortint_key().decrypt_message_and_carry(c_i) % b_i);
-            val.push(native_crt::decrypt(
-                self.shortint_key(),
-                c_i,
-                MessageModulus(*b_i),
-            ));
-        let encrypting_key = self.shortint_key();
-            .map(|&modulus| encrypt_block(encrypting_key, message, MessageModulus(modulus)))
-    fn shortint_key(&self) -> &tfhe::shortint::ClientKey {
-        self.key.as_ref()
-    }
-
+    assert(ok == 1 && type == Type_FheUint2);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `00ec80e4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a341abf0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

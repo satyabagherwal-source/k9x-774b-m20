@@ -19173,3 +19173,6 @@
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T17:56:46.237Z` | `goodrain-rainbond` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-5AEC24F8` [Domain H] | Yes (`7f5d30d9...`) |
 | `CYCLE-20261215-QJZM` | `2026-12-15T18:12:00.562Z` | `RDFLib/rdflib` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14206` | Yes (`297ab216...`) |
 | `CYCLE-20261215-CWBC` | `2026-12-15T18:29:22.968Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14207` | Yes (`5ea7e5a7...`) |
+| `CYCLE-20261215-S1UN` | `2026-12-15T18:41:09.983Z` | `unsloth/DeepSeek-V4.1-Flash-1214-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1214-gguf-learnings.md` | Yes (`8353fb24...`) |
+| `CYCLE-20261215-SD0V` | `2026-12-15T18:41:24.463Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14208` | Yes (`0954450c...`) |
+| `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T18:42:00.649Z` | `hf-unsloth-deepseek-v4.1-flash-1214-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C5F0289C` [Domain D] | Yes (`69ff491e...`) |

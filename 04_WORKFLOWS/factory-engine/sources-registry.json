@@ -17,12 +17,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "Bitterbot-AI/bitterbot-desktop",
+    "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-15T17:41:56.191Z",
-    "lastVerified": "2026-12-15T17:41:56.191Z",
+    "lastChecked": "2026-12-15T18:41:24.009Z",
+    "lastVerified": "2026-12-15T18:41:24.009Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -31,15 +31,16 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "496e93e0"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T18:29:26.701Z",
-    "lastVerified": "2026-12-15T18:29:26.701Z",
+    "lastChecked": "2026-12-15T18:41:28.224Z",
+    "lastVerified": "2026-12-15T18:41:28.224Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -988,9 +989,9 @@
   "influxdata-influxdb": {
     "name": "influxdb",
     "officialUrl": "https://github.com/influxdata/influxdb",
-    "lastChecked": "2026-12-14T12:06:35.016Z",
+    "lastChecked": "2026-12-15T18:41:21.494Z",
     "revisionIdentifier": "185688a5",
-    "lastVerified": "2026-12-14T12:06:35.016Z"
+    "lastVerified": "2026-12-15T18:41:21.494Z"
   },
   "sharkdp-bat": {
     "name": "sharkdp/bat",
@@ -1655,14 +1656,14 @@
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T09:56:23.567Z",
-    "lastVerified": "2026-12-15T09:56:23.567Z",
+    "lastChecked": "2026-12-15T18:41:22.707Z",
+    "lastVerified": "2026-12-15T18:41:22.707Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "1d72ae26643755f451a2d50c792ca30ba5e2676ab165ce3e445740c7841eb38d",
+    "contentHash": "0954450c36f5314e6a13347ae545f43dfc8274c63a794f5a29d440ffd83fb6e1",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2597,12 +2598,12 @@
     "lastVerified": "2026-12-13T14:35:48.353Z"
   },
   "karmada-io-karmada": {
-    "name": "karmada-io/karmada",
+    "name": "karmada",
     "officialUrl": "https://github.com/karmada-io/karmada",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-14T15:34:22.297Z",
-    "lastVerified": "2026-12-14T15:34:22.297Z",
+    "lastChecked": "2026-12-15T18:41:16.513Z",
+    "lastVerified": "2026-12-15T18:41:16.513Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-karmada-io-karmada",
@@ -2611,7 +2612,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "dfb714d0"
   },
   "giancarloerra-socraticode": {
     "name": "SocratiCode",
@@ -10420,5 +10422,36 @@
     "lastChecked": "2026-12-15T18:29:08.689Z",
     "revisionIdentifier": "0ced68b2",
     "lastVerified": "2026-12-15T18:29:08.689Z"
+  },
+  "hf-unsloth-deepseek-v4.1-flash-1214-gguf": {
+    "name": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+    "officialUrl": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-15T18:41:09.005Z",
+    "lastVerified": "2026-12-15T18:41:09.005Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1214-gguf",
+    "contentHash": "8353fb24ff0731fba722ee82600eed84239af9a4e7853e5eae9090f18c1f547e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "jsonld-java-jsonld-java": {
+    "name": "jsonld-java",
+    "officialUrl": "https://github.com/jsonld-java/jsonld-java",
+    "lastChecked": "2026-12-15T18:41:11.684Z",
+    "revisionIdentifier": "4a7305f2",
+    "lastVerified": "2026-12-15T18:41:11.684Z"
+  },
+  "elai950-alerttoast": {
+    "name": "AlertToast",
+    "officialUrl": "https://github.com/elai950/AlertToast",
+    "lastChecked": "2026-12-15T18:41:13.989Z",
+    "revisionIdentifier": "76a1c179",
+    "lastVerified": "2026-12-15T18:41:13.989Z"
   }
 }

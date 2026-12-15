@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "00ec80e4",
+    "sourceVersion": "cc318c14",
     "license": "NOASSERTION",
-    "contentHash": "1d72ae26643755f451a2d50c792ca30ba5e2676ab165ce3e445740c7841eb38d",
-    "lastHarvestedAt": "2026-12-15T09:56:29.221Z",
+    "contentHash": "0954450c36f5314e6a13347ae545f43dfc8274c63a794f5a29d440ffd83fb6e1",
+    "lastHarvestedAt": "2026-12-15T18:41:24.470Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -14918,5 +14918,15 @@
     "contentHash": "a723a0f8e8d6a46d0b7348c0f3335d5da1aa82d6904a095178d3cc0b383b3c85",
     "lastHarvestedAt": "2026-12-15T16:05:10.216Z",
     "learningId": "learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored"
+  },
+  "hf-unsloth-deepseek-v4.1-flash-1214-gguf": {
+    "repository": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+    "sourceVersion": "hf-unsloth-deepseek-v4.1-flash-1214-gguf",
+    "license": "Open-Source",
+    "contentHash": "8353fb24ff0731fba722ee82600eed84239af9a4e7853e5eae9090f18c1f547e",
+    "lastHarvestedAt": "2026-12-15T18:41:09.990Z",
+    "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1214-gguf"
   }
 }

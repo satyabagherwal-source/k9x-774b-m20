@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T18:29:22.980Z",
-  "total_cycles_completed": 18056,
-  "total_learnings_persisted": 18056,
-  "total_rules_promoted": 15381,
+  "last_updated": "2026-12-15T18:41:24.477Z",
+  "total_cycles_completed": 18058,
+  "total_learnings_persisted": 18058,
+  "total_rules_promoted": 15382,
   "history": [
-    {
-      "timestamp": "2026-12-14T18:50:09.617Z",
-      "repository": "lapce/lapce",
-      "learningId": "learn-github-lapce-lapce",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T18:50:21.455Z",
-      "repository": "okteto/okteto",
-      "learningId": "learn-github-okteto-okteto",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T19:14:58.552Z",
       "repository": "iii-hq/iii",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-15T18:29:22.980Z",
       "repository": "weaviate/weaviate",
       "learningId": "learn-github-weaviate-weaviate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T18:41:09.997Z",
+      "repository": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+      "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1214-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T18:41:24.477Z",
+      "repository": "zama-ai/tfhe-rs",
+      "learningId": "learn-github-zama-ai-tfhe-rs",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T18:29:31.932Z",
+  "last_updated": "2026-12-15T18:42:06.274Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-15T18:12:10.618Z",
@@ -73,7 +73,7 @@
       "staged_for_review": 1
     },
     "zama-ai-tfhe-rs-learnings.md": {
-      "processed_at": "2026-12-15T09:56:39.534Z",
+      "processed_at": "2026-12-15T18:42:01.928Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-15T13:51:18.547Z",
+      "processed_at": "2026-12-15T18:42:04.412Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4921,9 +4921,14 @@
       "processed_at": "2026-12-15T16:53:59.539Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-unsloth-deepseek-v4.1-flash-1214-gguf-learnings.md": {
+      "processed_at": "2026-12-15T18:42:00.649Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11079,
-  "total_canonical_promoted": 984,
-  "total_staged_for_review": 8257
+  "total_dossiers_evaluated": 11082,
+  "total_canonical_promoted": 985,
+  "total_staged_for_review": 8259
 }

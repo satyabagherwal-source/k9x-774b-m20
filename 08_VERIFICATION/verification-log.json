@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-2SWT",
-    "timestamp": "2026-12-13T10:22:18.077Z",
-    "repository": "t8y2/dbx",
-    "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "877ce3001166b245b41b0450a410884aa022fedc91fe89820ad03087424860c3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-M4J0",
-    "timestamp": "2026-12-13T10:37:19.596Z",
-    "repository": "Lightricks/LTX-2.5",
-    "learningId": "learn-huggingface-lightricks-ltx-2-5",
-    "contentHash": "0f6249bbb509eec8af3bf3272dc7869a9a8bf05c04fb9a38ae591223cc50fb05",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-0K13",
     "timestamp": "2026-12-13T10:48:32.871Z",
     "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
@@ -7490,6 +7460,36 @@
     "repository": "weaviate/weaviate",
     "learningId": "learn-github-weaviate-weaviate",
     "contentHash": "5ea7e5a780ebef1b035d4aebaa240bd50d24673c7a5d57207f3765bffbf54cfc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-S1UN",
+    "timestamp": "2026-12-15T18:41:09.983Z",
+    "repository": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+    "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1214-gguf",
+    "contentHash": "8353fb24ff0731fba722ee82600eed84239af9a4e7853e5eae9090f18c1f547e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-SD0V",
+    "timestamp": "2026-12-15T18:41:24.463Z",
+    "repository": "zama-ai/tfhe-rs",
+    "learningId": "learn-github-zama-ai-tfhe-rs",
+    "contentHash": "0954450c36f5314e6a13347ae545f43dfc8274c63a794f5a29d440ffd83fb6e1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

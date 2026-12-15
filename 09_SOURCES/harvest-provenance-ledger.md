@@ -19206,3 +19206,6 @@ Every entry in this ledger must capture:
 | `learn-dom-h-5aec24f8` | `project://goodrain-rainbond` | `ff3302e3` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md` | 2026-12-15T17:56:46.237Z |
 | `learn-github-rdflib-rdflib` | `https://github.com/RDFLib/rdflib` | `63019aeb` | Multi-dimensional audit evidence | 2026-12-15T18:12:00.568Z |
 | `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `d2e4c93d` | Multi-dimensional audit evidence | 2026-12-15T18:29:22.974Z |
+| `learn-huggingface-unsloth-deepseek-v4-1-flash-1214-gguf` | `https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-15T18:41:09.990Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `cc318c14` | Multi-dimensional audit evidence | 2026-12-15T18:41:24.470Z |
+| `learn-dom-d-c5f0289c` | `project://hf-unsloth-deepseek-v4.1-flash-1214-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1214-gguf-learnings.md` | 2026-12-15T18:42:00.649Z |
