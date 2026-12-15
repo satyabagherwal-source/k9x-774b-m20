@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T01:24:17.588Z",
-  "total_records": 4102,
+  "last_updated": "2026-12-15T01:36:48.723Z",
+  "total_records": 4103,
   "domains": {
     "A": {
       "total": 40,
@@ -2335,7 +2335,7 @@
       ]
     },
     "H": {
-      "total": 1079,
+      "total": 1080,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3415,7 +3415,8 @@
         "domain_intelligence-technical-construction-intelligence-infinitary-labs-infinitary-apps-learnings-co",
         "domain_intelligence-technical-construction-intelligence-nitrictech-nitric-core-invariants",
         "domain_intelligence-technical-construction-intelligence-nitrictech-nitric-learnings-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-trailbaseio-trailbase-learnings-core-invaria"
+        "domain_intelligence-technical-construction-intelligence-trailbaseio-trailbase-learnings-core-invaria",
+        "DOM-H-BDB0F47D"
       ]
     },
     "I": {
@@ -9917,8 +9918,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "29009efc73f03d9504fafe303dd13470111077b46c5434e3a276a9029e77e414",
-      "created_at": "2026-12-15T01:24:17.588Z"
+      "content_hash": "f631c45dcece79ded23668e2fcadd32d376197138e6acba407ea0985536904ad",
+      "created_at": "2026-12-15T01:36:48.723Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10835,8 +10836,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "1dbead32666d7829d1ab45bb3ce0ae5edf0ec649e6a5006fc7ff0cffb4431571",
-      "created_at": "2026-12-15T01:24:16.040Z"
+      "content_hash": "4838e2ea2a7cd854ab7d00c535e2e24c8e82c5deaa792e9bb49b36619e7f75ea",
+      "created_at": "2026-12-15T01:36:47.058Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -13397,8 +13398,8 @@
       "title": "Technical Construction Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bitterbot-ai-bitterbot-desktop-technical-construction-intelligence-bitterbot-ai-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "df91c598908e30a7559c406c8acfd0cf113d424aaf83c2b51d0abfe94e96e13b",
-      "created_at": "2026-11-27T22:45:57.121Z"
+      "content_hash": "29a3de268d8bd856e019faa3bc24c047e233ed4d972e11d4ae724e7785fc3c8b",
+      "created_at": "2026-12-15T01:36:12.649Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -13415,8 +13416,8 @@
       "title": "Technical Construction Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bitterbot-ai-bitterbot-desktop-learnings-technical-construction-intelligence-bit.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "9dd42b6a3f6413513ea031059cb4ad965442d8ae63dcf9df460b287b7aae2db5",
-      "created_at": "2026-11-27T22:46:03.032Z"
+      "content_hash": "b04b5d84713f55a78352def43c1064aeaa8cc805a2cad7a4f8ac98f4667bcbbe",
+      "created_at": "2026-12-15T01:36:45.374Z"
     },
     "DOM-D-62BFCC58": {
       "record_id": "DOM-D-62BFCC58",
@@ -72835,6 +72836,40 @@
       "repository": "trailbaseio-trailbase-learnings",
       "content_hash": "fb11919d51a59fdf002628d233ddfaa146dc2e9852637ce537abb739bbc18cac",
       "created_at": "2026-12-15T00:48:55.507Z"
+    },
+    "DOM-H-BDB0F47D": {
+      "record_id": "DOM-H-BDB0F47D",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "x402 Protocol USDC Payment Signing Failure on Base (BUG-X402-01)",
+      "content": "Agent payment clients must strictly enforce chain ID validation, token decimal normalization, and SDK network mappings prior to dispatching transactions.",
+      "content_hash": "ece86387886dca9ed62409cc5c2b997bebc6f0d91d8988904e86057bd468ece6",
+      "summary": "1. The x402 client assumed standard Ethereum Mainnet RPC parameters, failing to pass Base L2 chain configurations (`chainId: 8453`) to Coinb -> Agent payment clients must strictly enforce chain ID validation, token decimal normalization, and SDK network mappings prior to dispatching ",
+      "provenance": {
+        "source_uri": "project://bitterbot-ai-bitterbot-desktop/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-15T01:36:15.938Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (bitterbot-ai-bitterbot-desktop)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue #54 (`Wallet: x402 payment signing fails + send_usdc 'Unsupported network' on Base`)."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-15T01:36:42.324Z"
     }
   }
 }

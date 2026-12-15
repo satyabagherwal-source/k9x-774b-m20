@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T01:24:17.283Z",
+  "last_updated": "2026-12-15T01:36:48.383Z",
   "directives": [
     {
       "id": "CD-001",
@@ -142955,11 +142955,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-QM7Y",
+      "id": "CD-6PRZ",
       "directive_title": "stream_popover: Fix missing archive icon for archived channels.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-QM7Y-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-6PRZ-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-15",
@@ -144310,11 +144310,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-QL0M",
+      "id": "CD-6OIH",
       "directive_title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-QL0M-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-6OIH-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-15",
@@ -149099,6 +149099,66 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9EBB06-stream-popover-fix-missing-archive-icon-.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-6LQH",
+      "directive_title": "Multi-Process Mutex via Atomic Filesystem Renaming with Fsync",
+      "source_repo": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6LQH-multi-process-mutex-via-atomic-filesystem-renaming-with-fsync.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-6LQI",
+      "directive_title": "IPC Worker Re-entrancy Lock Invariant",
+      "source_repo": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6LQI-ipc-worker-re-entrancy-lock-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-4E9282",
+      "directive_title": "Stripe Crypto Onramp Hosted Gateway Session Deadlock (BUG-ONRAMP-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "bitterbot-ai-bitterbot-desktop",
+      "domain_letter": "A",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4E9282-stripe-crypto-onramp-hosted-gateway-sess.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-6LQH",
+      "directive_title": "Pre-Execution Conservative Budget Reservation Pattern",
+      "source_repo": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6LQH-pre-execution-conservative-budget-reservation-pattern.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-CCA770",
+      "directive_title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CCA770-deps-pin-vendor-jian-8430e18-for-large-d.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-REV-12AE2C",
+      "directive_title": "stream_popover: Fix missing archive icon for archived channels.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-12AE2C-stream-popover-fix-missing-archive-icon-.md",
       "staged_date": "2026-12-15"
     }
   ]

@@ -19028,3 +19028,5 @@
 | `CYCLE-20261215-BQDY` | `2026-12-15T01:12:42.838Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14083` | Yes (`68400ffc...`) |
 | `CYCLE-20261215-BVX5` | `2026-12-15T01:12:50.009Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11374` | Yes (`dd74f145...`) |
 | `CYCLE-20261215-QG1T` | `2026-12-15T01:24:09.281Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14084` | Yes (`788c94cd...`) |
+| `CYCLE-20261215-5X5Y` | `2026-12-15T01:36:11.302Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14085, Rule 14086, Rule 14087` | Yes (`5355c01b...`) |
+| `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T01:36:42.388Z` | `bitterbot-ai-bitterbot-desktop` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-BDB0F47D` [Domain H] | Yes (`ece86387...`) |

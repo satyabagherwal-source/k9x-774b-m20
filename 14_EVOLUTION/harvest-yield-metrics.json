@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T01:24:09.294Z",
-  "total_cycles_completed": 17924,
-  "total_learnings_persisted": 17924,
-  "total_rules_promoted": 15247,
+  "last_updated": "2026-12-15T01:36:11.311Z",
+  "total_cycles_completed": 17925,
+  "total_learnings_persisted": 17925,
+  "total_rules_promoted": 15250,
   "history": [
-    {
-      "timestamp": "2026-12-14T05:40:27.126Z",
-      "repository": "KaijuEngine/kaiju",
-      "learningId": "learn-github-kaijuengine-kaiju",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T05:40:29.029Z",
       "repository": "autotrust/GEV-26B-Decide",
@@ -1403,6 +1396,13 @@
       "repository": "meshery/meshery",
       "learningId": "learn-github-meshery-meshery",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T01:36:11.311Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

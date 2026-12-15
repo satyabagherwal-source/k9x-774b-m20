@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-15T00:22:27.386Z",
+  "updated_at": "2026-12-15T01:36:42.385Z",
   "statistics": {
-    "total_nodes": 984,
+    "total_nodes": 985,
     "total_edges": 354,
     "domain_distribution": {
       "D": 502,
       "M": 1,
-      "H": 243,
+      "H": 244,
       "J": 30,
       "K": 85,
       "L": 23,
@@ -21930,6 +21930,28 @@
       ],
       "created_at": "2026-12-15T00:22:27.386Z",
       "updated_at": "2026-12-15T00:22:27.386Z"
+    },
+    "DOM-H-BDB0F47D": {
+      "id": "DOM-H-BDB0F47D",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "x402 Protocol USDC Payment Signing Failure on Base (BUG-X402-01)",
+      "summary": "1. The x402 client assumed standard Ethereum Mainnet RPC parameters, failing to pass Base L2 chain configurations (`chainId: 8453`) to Coinb -> Agent payment clients must strictly enforce chain ID validation, token decimal normalization, and SDK network mappings prior to dispatching ",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://bitterbot-ai-bitterbot-desktop/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-15T01:36:15.938Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (bitterbot-ai-bitterbot-desktop)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-15T01:36:42.385Z",
+      "updated_at": "2026-12-15T01:36:42.385Z"
     }
   },
   "edges": [

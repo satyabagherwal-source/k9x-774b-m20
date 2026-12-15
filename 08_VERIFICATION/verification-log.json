@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-34XD",
-    "timestamp": "2026-12-12T17:34:47.473Z",
-    "repository": "alibaba/zvec",
-    "learningId": "learn-github-alibaba-zvec",
-    "contentHash": "c3917e0f70b893fcfdea802f11f0a6c9b8d0719dc14be89254ac4c89ada8a609",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-JPMC",
     "timestamp": "2026-12-12T17:47:40.788Z",
     "repository": "meta-models/Muse-Spark-Open-816B-A42B",
@@ -7492,6 +7477,21 @@
     "contentHash": "788c94cd086504f516b3e9e2bb21dfde113e69cfa208aa93cdf24f694cd57abd",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-5X5Y",
+    "timestamp": "2026-12-15T01:36:11.302Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "5355c01bcf0739f076b8f0c36c06a3e963af178614d1bb7b2fd024c455a40b7e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

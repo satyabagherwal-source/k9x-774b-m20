@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "dafef7ba",
+    "sourceVersion": "3ac2d86a",
     "license": "MIT",
-    "contentHash": "cfdcaaf57f4b00d64ab068ee7d6ddecad13dea882e081f914cd352ed7c09cb91",
-    "lastHarvestedAt": "2026-12-15T00:48:48.434Z",
+    "contentHash": "5355c01bcf0739f076b8f0c36c06a3e963af178614d1bb7b2fd024c455a40b7e",
+    "lastHarvestedAt": "2026-12-15T01:36:11.306Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {

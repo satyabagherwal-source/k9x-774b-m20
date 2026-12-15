@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T01:24:18.138Z",
+  "last_updated": "2026-12-15T01:36:49.283Z",
   "total_verified_learnings": 9320,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35770,
+  "total_items": 35776,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "29009efc73f03d9504fafe303dd13470111077b46c5434e3a276a9029e77e414",
+      "content_hash": "f631c45dcece79ded23668e2fcadd32d376197138e6acba407ea0985536904ad",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T01:24:17.588Z"
+      "persisted_at": "2026-12-15T01:36:48.723Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "909986c8ffbe3759fc37c8371bafa5d641c580d51ca83d12be5ac6d5d24ea4e9",
+      "content_hash": "58b2a3c3291fc88955dd8d3a01227050f00c1b6481fccc65c09e48c19077d732",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T01:24:18.138Z"
+      "persisted_at": "2026-12-15T01:36:49.283Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1dbead32666d7829d1ab45bb3ce0ae5edf0ec649e6a5006fc7ff0cffb4431571",
+      "content_hash": "4838e2ea2a7cd854ab7d00c535e2e24c8e82c5deaa792e9bb49b36619e7f75ea",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T01:24:16.040Z"
+      "persisted_at": "2026-12-15T01:36:47.058Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8edcfe695065a4f8a9733ddad9e77d52e4c9fb266f45c2438c4f95c6a556d68",
+      "content_hash": "466b642135d8a74201bbbd4f7333e769e528f328510843b9c73e9d826dbbe088",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T01:24:16.330Z"
+      "persisted_at": "2026-12-15T01:36:47.326Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -221630,8 +221630,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "dafef7ba",
-      "content_hash": "cfdcaaf57f4b00d64ab068ee7d6ddecad13dea882e081f914cd352ed7c09cb91",
+      "source_version": "3ac2d86a",
+      "content_hash": "5355c01bcf0739f076b8f0c36c06a3e963af178614d1bb7b2fd024c455a40b7e",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -221739,6 +221739,21 @@
           "number": 14081,
           "title": "keep sub-micro-dollar digits when pricing Nano payments",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14085,
+          "title": "Pre-Execution Conservative Budget Reservation Pattern",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14086,
+          "title": "Multi-Process Mutex via Atomic Filesystem Renaming with Fsync",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14087,
+          "title": "IPC Worker Re-entrancy Lock Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221746,7 +221761,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T00:48:48.060Z",
+      "verified_at": "2026-12-15T01:36:10.905Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221788,10 +221803,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bitterbot-ai-bitterbot-desktop-technical-construction-intelligence-bitterbot-ai-.md",
       "title": "Technical Construction Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "5aaaf150",
-      "content_hash": "df91c598908e30a7559c406c8acfd0cf113d424aaf83c2b51d0abfe94e96e13b",
+      "source_version": "3ac2d86a",
+      "content_hash": "29a3de268d8bd856e019faa3bc24c047e233ed4d972e11d4ae724e7785fc3c8b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T22:45:57.121Z"
+      "persisted_at": "2026-12-15T01:36:12.649Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bitterbot-ai-bitterbot-desktop": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bitterbot-ai-bitterbot-desktop",
@@ -221801,9 +221816,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "9722d28255cbf398ab812686a9fee2c8bfd98ef6ced6cf6380ce346aa818e5c9",
+      "content_hash": "6b9c7d9c4594bb1144b8c44524c53d0ec8c1606047b7ae374ac4a9e3c56aef03",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T00:48:57.542Z"
+      "persisted_at": "2026-12-15T01:36:45.641Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -221849,9 +221864,9 @@
       "title": "Technical Construction Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "9dd42b6a3f6413513ea031059cb4ad965442d8ae63dcf9df460b287b7aae2db5",
+      "content_hash": "b04b5d84713f55a78352def43c1064aeaa8cc805a2cad7a4f8ac98f4667bcbbe",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T22:46:03.032Z"
+      "persisted_at": "2026-12-15T01:36:45.374Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-timm-mobilenetv3_small_100-lamb_in1k-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-timm-mobilenetv3_small_100-lamb_in1k-learning",
@@ -464787,9 +464802,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "add997047f87b330325caacc3ab3b6865339c3fefe8d6a887486eed47e10e87d",
+      "content_hash": "f3c13257d0c20904ec8b59e7907c37a44af35cace1d71f4bea166e1caeb94e7f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T01:24:17.882Z"
+      "persisted_at": "2026-12-15T01:36:49.038Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -491568,13 +491583,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QM7Y-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6PRZ-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "50d4000330ec907b8fb947a261d74b11b1e89843de4663651c9afa93e4edd3a5",
+      "content_hash": "4b9c13c7d6a4cc7de4c91f6726e22baf65b6123406e98c212ca451a2b3ef32a2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T01:24:17.283Z"
+      "persisted_at": "2026-12-15T01:36:48.383Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
@@ -493105,13 +493120,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QL0M-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6OIH-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9fdc35b124cd598da4b246b73cecae3e9321dd0c6e6ba69b146906c7a6b21364",
+      "content_hash": "df177bf1e08a08bad12976c59c428be6bd8bc09d5895d203cee42b0790aea381",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T01:24:15.719Z"
+      "persisted_at": "2026-12-15T01:36:46.746Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -500280,6 +500295,84 @@
       "content_hash": "15ceee48e4cb894b2ba66fdd634c462e636cf248e8852ed1ddb8b3877a88f578",
       "domain_letter": "A",
       "persisted_at": "2026-12-15T01:24:13.959Z"
+    },
+    "rule-14085": {
+      "learning_id": "rule-14085",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14085,
+      "title": "Pre-Execution Conservative Budget Reservation Pattern",
+      "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+      "source_version": "3ac2d86a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T01:36:10.905Z"
+    },
+    "rule-14086": {
+      "learning_id": "rule-14086",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14086,
+      "title": "Multi-Process Mutex via Atomic Filesystem Renaming with Fsync",
+      "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+      "source_version": "3ac2d86a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T01:36:10.905Z"
+    },
+    "rule-14087": {
+      "learning_id": "rule-14087",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14087,
+      "title": "IPC Worker Re-entrancy Lock Invariant",
+      "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+      "source_version": "3ac2d86a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T01:36:10.905Z"
+    },
+    "candidate_directive-pre-execution-conservative-budget-reservation-pattern": {
+      "item_id": "candidate_directive-pre-execution-conservative-budget-reservation-pattern",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6LQH-pre-execution-conservative-budget-reservation-pattern.md",
+      "title": "Pre-Execution Conservative Budget Reservation Pattern",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "562257b4ee9f4f5c888b6ea40eef7c7f3b8a4c83af555b69344362f41d57e826",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T01:36:43.146Z"
+    },
+    "candidate_directive-multi-process-mutex-via-atomic-filesystem-renaming-with-fsync": {
+      "item_id": "candidate_directive-multi-process-mutex-via-atomic-filesystem-renaming-with-fsync",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6LQH-multi-process-mutex-via-atomic-filesystem-renaming-with-fsync.md",
+      "title": "Multi-Process Mutex via Atomic Filesystem Renaming with Fsync",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6b36171e809095205754f706a616992097f1caa8d9476ef913604824582dd0cd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T01:36:44.666Z"
+    },
+    "candidate_directive-ipc-worker-re-entrancy-lock-invariant": {
+      "item_id": "candidate_directive-ipc-worker-re-entrancy-lock-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6LQI-ipc-worker-re-entrancy-lock-invariant.md",
+      "title": "IPC Worker Re-entrancy Lock Invariant",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "42f241c3c1c8f1ba20840bbd45369ea46fc3f84620e4067c88f36d54895ad95e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T01:36:45.020Z"
     }
   },
   "ai-builder-brain": {

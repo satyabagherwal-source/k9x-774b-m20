@@ -1102851,3 +1102851,407 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `adc96ff9` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14085. Pre-Execution Conservative Budget Reservation Pattern (Harvested from Bitterbot-AI/bitterbot-desktop)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Pre-Execution Conservative Budget Reservation Pattern",
+  "source": "Bitterbot-AI/bitterbot-desktop",
+  "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+  "source_version": "3ac2d86a",
+  "license": "MIT",
+  "extracted_at": "2026-12-15T01:36:09.090Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `3ac2d86a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+Autonomous agents invoking billable downstream APIs (LLMs, zero-knowledge provers, or on-chain transaction facilitators) MUST lock and reserve a pessimistic upper bound of tokens/funds in an atomic, persistent transactional ledger PRIOR to dispatching the network payload, and MUST adjust to actual usage only upon successful receipt and verification of the endpoint telemetry.
+
+**WHY**:
+Network requests can time out, drop TCP connections, or stall after the remote endpoint has already incurred the compute cost. If budget tracking occurs post-hoc (in a `.then()` or `finally` block based on response metadata), an unhandled timeout or killed child process under-reports spend. Concurrently executing agent branches can overrun hard budget limits, causing runaway cloud billing or overdrawn agentic smart wallets.
+
+**WHEN TO APPLY**:
+Apply in any autonomous loop, LLM evaluation harness, or micro-payment settlement client where budget overruns must result in immediate circuit breaker trips.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+# Sourced from benchmarks/longmemeval-v2/core.py
+import sqlite3
+import fcntl
+import uuid
+import hashlib
+import json
+import urllib.request
+import time
+
+class BoundedAPIBroker:
+    def __init__(self, root_path, config, keys):
+        self.root = root_path
+        self.config = config
+        self.keys = keys
+        self.budget_lock = (self.root / "budget.lock").open("a")
+        fcntl.flock(self.budget_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        self.db = sqlite3.connect(self.root / "accounting.sqlite")
+        self.db.execute(
+            "CREATE TABLE IF NOT EXISTS requests ("
+            "id TEXT PRIMARY KEY, charged REAL NOT NULL, payload TEXT NOT NULL)"
+        )
+        self.charged = self.db.execute(
+            "SELECT COALESCE(sum(charged), 0) FROM requests"
+        ).fetchone()[0]
+
+    def call_with_reservation(self, kind: str, body: dict) -> dict:
+        spec = self.config["models"][kind]
+        raw_payload = json.dumps(body).encode("utf-8")
+        output_limit = body.get("max_tokens", 4096)
+        
+        # Conservative upper bound: payload byte length + token overhead
+        input_bound = max(len(raw_payload) + 4096, spec.get("input_reservation_tokens", 0))
+        reserved_usd = (
+            (input_bound * spec["input_per_million"]) +
+            (output_limit * spec["output_per_million"])
+        ) / 1e6
+
+        if self.charged + reserved_usd > self.config["budget_usd"]:
+            raise RuntimeError("API budget exhausted before request; circuit breaker tripped.")
+
+        req_id = uuid.uuid4().hex
+        record = {
+            "id": req_id,
+            "kind": kind,
+            "reserved_usd": reserved_usd,
+            "status": "inflight",
+            "started_at": time.time(),
+        }
+        self.charged += reserved_usd
+        self._save(record, reserved_usd)
+
+        try:
+            req = urllib.request.Request(
+                spec["base_url"].rstrip("/") + "/chat/completions",
+                data=raw_payload,
+                headers={
+                    "Content-Type": "application/json",
+                    "Authorization": f"Bearer {self.keys[spec['key_env']]}"
+                }
+            )
+            with urllib.request.urlopen(req, timeout=spec.get("timeout", 60)) as res:
+                payload = json.load(res)
+
+            usage = payload.get("usage")
+            if not usage or "prompt_tokens" not in usage or "completion_tokens" not in usage:
+                raise RuntimeError("Endpoint omitted token usage; conservative reservation retained.")
+
+            actual_usd = (
+                (usage["prompt_tokens"] * spec["input_per_million"]) +
+                (usage["completion_tokens"] * spec["output_per_million"])
+            ) / 1e6
+
+            record["status"] = "success"
+            record["cost_usd"] = actual_usd
+            # Adjust charged amount: replace reserved with actual
+            self.charged += (actual_usd - reserved_usd)
+            self._save(record, actual_usd)
+            return payload
+
+        except Exception as exc:
+            record["status"] = "error"
+            record["error"] = type(exc).__name__
+            self._save(record, reserved_usd)
+            raise
+
+    def _save(self, record: dict, charged: float):
+        self.db.execute(
+            "INSERT INTO requests VALUES (?, ?, ?) "
+            "ON CONFLICT(id) DO UPDATE SET charged=excluded.charged, payload=excluded.payload",
+            (record["id"], charged, json.dumps(record))
+        )
+        self.db.commit()
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Post-execution accounting without reservation
+def dispatch_call_unsafe(spec, body):
+    # DANGEROUS: If 10 requests fire concurrently, all pass the budget check!
+    if get_total_spent() > BUDGET_LIMIT:
+        raise Exception("Over budget")
+    
+    # If network hangs, timeout triggers, or process crashes here:
+    # spend is NEVER recorded, creating ghost costs.
+    response = requests.post(spec["url"], json=body)
+    record_actual_usage(response.json()["usage"])
+    return response.json()
+```
+
+**VERIFICATION METHOD**:
+Enforce via integration tests simulating API dropouts:
+```python
+def test_budget_reservation_retained_on_timeout():
+    broker = BoundedAPIBroker(TEST_DIR, {"budget_usd": 10.0, "models": {...}}, KEYS)
+    initial_charge = broker.charged
+    try:
+        broker.call_with_reservation("llm", {"prompt": "test", "simulate_timeout": True})
+    except TimeoutError:
+        pass
+    # Prove that the reservation remains charged in SQLite and ledger
+    assert broker.charged > initial_charge
+```
+
+---
+
+
+---
+
+## 14086. Multi-Process Mutex via Atomic Filesystem Renaming with Fsync (Harvested from Bitterbot-AI/bitterbot-desktop)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Multi-Process Mutex via Atomic Filesystem Renaming with Fsync",
+  "source": "Bitterbot-AI/bitterbot-desktop",
+  "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+  "source_version": "3ac2d86a",
+  "license": "MIT",
+  "extracted_at": "2026-12-15T01:36:09.758Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `3ac2d86a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When persisting shared JSON state in multi-process or filesystem-backed agent systems, writers MUST write content to an isolated temporary file with a unique suffix on the SAME physical filesystem, flush and `fsync` the file descriptor, and execute an atomic rename (`renameSync` or `replace()`). Writers MUST NOT serialize directly to the target file path.
+
+**WHY**:
+Direct `fs.writeFileSync` or `open("w")` truncates the target file to 0 bytes before writing. If the process is terminated (OOM, SIGKILL, SIGTERM, power interruption), or if a concurrent child process reads the state at that microsecond, the JSON parser encounters an empty or half-written file, throwing `SyntaxError: Unexpected end of JSON input` and permanently corrupting agent state.
+
+**WHEN TO APPLY**:
+Every agent state file (scorecards, game history, active sessions, and local configuration).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+
+export function writeJsonAtomic<T>(filepath: string, data: T): void {
+  const dir = path.dirname(filepath);
+  fs.mkdirSync(dir, { recursive: true });
+  
+  const tmpPath = path.join(dir, `.${path.basename(filepath)}.${crypto.randomUUID()}.tmp`);
+  const content = JSON.stringify(data, null, 2);
+  
+  const fd = fs.openSync(tmpPath, "w", 0o600);
+  try {
+    fs.writeFileSync(fd, content, "utf8");
+    fs.fsyncSync(fd);
+  } finally {
+    fs.closeSync(fd);
+  }
+  
+  // Atomic POSIX rename within the same filesystem
+  fs.renameSync(tmpPath, filepath);
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Direct synchronous or streamed write
+export function writeJsonUnsafe(filepath: string, data: unknown): void {
+  // Truncates file immediately to 0 bytes. Concurrent readers crash instantly!
+  fs.writeFileSync(filepath, JSON.stringify(data, null, 2), "utf8");
+}
+```
+
+**VERIFICATION METHOD**:
+Property test asserting that concurrent readers never observe truncated or unparseable JSON during high-frequency writes:
+```typescript
+it("guarantees atomic reads during concurrent write pressure", async () => {
+  const filePath = path.join(TMP_DIR, "state.json");
+  let aborted = false;
+  const writer = (async () => {
+    for (let i = 0; i < 500 && !aborted; i++) {
+      writeJsonAtomic(filePath, { iteration: i, payload: "x".repeat(10000) });
+    }
+  })();
+  const reader = (async () => {
+    for (let j = 0; j < 500; j++) {
+      if (fs.existsSync(filePath)) {
+        const raw = fs.readFileSync(filePath, "utf8");
+        expect(() => JSON.parse(raw)).not.toThrow();
+      }
+    }
+  })();
+  await Promise.all([writer, reader]);
+  aborted = true;
+});
+```
+
+---
+
+
+---
+
+## 14087. IPC Worker Re-entrancy Lock Invariant (Harvested from Bitterbot-AI/bitterbot-desktop)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "IPC Worker Re-entrancy Lock Invariant",
+  "source": "Bitterbot-AI/bitterbot-desktop",
+  "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+  "source_version": "3ac2d86a",
+  "license": "MIT",
+  "extracted_at": "2026-12-15T01:36:10.511Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `3ac2d86a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Child processes listening on parent IPC channels (`process.on('message')`) MUST maintain an explicit execution mutex (`busy = true`). If a new request arrives while a prior asynchronous command is inflight, the worker MUST immediately reject or queue the command and MUST NOT interleave state mutations or concurrent tool invocations.
+
+**WHY**:
+Parent orchestrators may send status, probe, or run commands asynchronously. If the worker does not guard its async message handler, overlapping `message` events mutate shared instance variables (`this.db`, internal state buffers, or tool clients) simultaneously, causing state corruption, lost database transactions, or deadlocks in child execution threads.
+
+**WHEN TO APPLY**:
+All Node.js child processes spawned via `child_process.fork()` that handle asynchronous IPC protocols.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Sourced from benchmarks/collective-learning/node-worker.ts
+let busy = false;
+
+process.on("message", async (raw: unknown) => {
+  const message = raw as {
+    type: string;
+    id: string;
+    method: string;
+    input: Record<string, unknown>;
+  };
+
+  if (message.type !== "request") return;
+
+  if (busy) {
+    process.send!({
+      type: "response",
+      id: message.id,
+      error: "Worker already executing: re-entrancy violation rejected",
+    });
+    return;
+  }
+
+  busy = true;
+  try {
+    const result = await executeMethod(message.method, message.input);
+    process.send!({ type: "response", id: message.id, result });
+  } catch (error) {
+    process.send!({ type: "response", id: message.id, error: String(error) });
+  } finally {
+    busy = false; // Guaranteed release in finally block
+  }
+});
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Unguarded concurrent message processing
+process.on("message", async (msg: any) => {
+  // If parent sends two rapid requests, both run concurrently on the same worker!
+  const res = await statefulDbCall(msg.input);
+  process.send({ id: msg.id, res });
+});
+```
+
+**VERIFICATION METHOD**:
+Static analysis rule or unit test that triggers two overlapping IPC messages and asserts the second yields `error: "Worker already executing"`.
+
+---

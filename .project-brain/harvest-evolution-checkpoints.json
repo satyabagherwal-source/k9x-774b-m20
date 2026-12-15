@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T01:24:18.396Z",
+  "last_updated": "2026-12-15T01:36:49.528Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-15T01:24:16.635Z",
+      "processed_at": "2026-12-15T01:36:47.706Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-15T01:24:14.900Z",
+      "processed_at": "2026-12-15T01:36:45.920Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2233,8 +2233,8 @@
       "staged_for_review": 1
     },
     "bitterbot-ai-bitterbot-desktop-learnings.md": {
-      "processed_at": "2026-12-15T00:48:56.128Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-15T01:36:42.440Z",
+      "promoted_canonical": 1,
       "staged_for_review": 1
     },
     "hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md": {
@@ -4888,7 +4888,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10887,
-  "total_canonical_promoted": 971,
-  "total_staged_for_review": 8074
+  "total_dossiers_evaluated": 10890,
+  "total_canonical_promoted": 972,
+  "total_staged_for_review": 8077
 }
