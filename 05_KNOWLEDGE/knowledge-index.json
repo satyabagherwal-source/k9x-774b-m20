@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T07:26:56.164Z",
+  "last_updated": "2026-12-15T07:37:18.343Z",
   "total_verified_learnings": 9322,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35878,
+  "total_items": 35883,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212695,8 +212695,8 @@
       "slug": "grpc-grpc-rust",
       "platform": "github",
       "source_url": "https://github.com/grpc/grpc-rust",
-      "source_version": "3d2e6089",
-      "content_hash": "1895d7309d134f0005c072ece18a7668d4966362de9da4fdbbf3d9b0ab4e450b",
+      "source_version": "b8ee4f11",
+      "content_hash": "5cc951845e6b3859f2a1cedf02684a6105b97b7641bbc0be0ccafb06703a3d55",
       "dossier_path": "07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
       "promoted_rules": [
@@ -212769,6 +212769,11 @@
           "number": 13579,
           "title": "test with minimum versions of all dependencies",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14127,
+          "title": "rebuild protoc-gen-grpc-rust when its dependencies change",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212776,7 +212781,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T01:35:49.197Z",
+      "verified_at": "2026-12-15T07:36:57.045Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212818,10 +212823,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-architecture-intelligence-grpc-grpc-rust-core-invariants.md",
       "title": "Architecture Intelligence: grpc/grpc-rust Core Invariants",
       "repository": "grpc/grpc-rust",
-      "source_version": "3d2e6089",
-      "content_hash": "1761b0d49de35fb4b59b419033a727a7a2aed819363e253164525cfd388c5b61",
+      "source_version": "b8ee4f11",
+      "content_hash": "397d8cd5bbec0dc7bb8883a1c019ae6bd78a88b28bbb8116f554bcd04e50ea37",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T01:35:50.448Z"
+      "persisted_at": "2026-12-15T07:36:58.031Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust",
@@ -212830,10 +212835,10 @@
       "relative_path": "08_VERIFICATION/grpc-grpc-rust-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for grpc/grpc-rust",
       "repository": "grpc/grpc-rust",
-      "source_version": "3d2e6089",
-      "content_hash": "e69878bc79758cc17df58e4dab4dc7f6d437718a54640a2457808e10a97585a8",
+      "source_version": "b8ee4f11",
+      "content_hash": "2435db29cb41ee187a7b802265ba0bd3b86f16e9042dbdb682568122af493014",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T01:35:50.812Z"
+      "persisted_at": "2026-12-15T07:36:58.368Z"
     },
     "learn-github-mattermost-mattermost": {
       "learning_id": "learn-github-mattermost-mattermost",
@@ -213409,9 +213414,9 @@
       "title": "Architecture Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "repository": "grpc-grpc-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ad0b86c736744a0f6ceedfec42a670ffe14ff0563a44b40322eb57436edc516",
+      "content_hash": "4c92f21cffca446e98aeca62322c057ac3a5ea7bd840dcb3d4d71153b7329db3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T01:36:00.234Z"
+      "persisted_at": "2026-12-15T07:37:13.543Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust-learnings",
@@ -213421,9 +213426,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for grpc-grpc-rust-learnings",
       "repository": "grpc-grpc-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5c384f37c934ed643c650bc4b127c7b15adc8673dd0964a55658ea58e726d2a",
+      "content_hash": "3c4d9a11351441084ffb3337dff4f725f14601e4de9f4d669517f58cfe2386ae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T01:36:00.583Z"
+      "persisted_at": "2026-12-15T07:37:13.911Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-",
@@ -224103,13 +224108,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-X1J2-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-29XU-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "sharkdp-bat-learnings",
+      "repository": "fabio-rovai-open-ontologies-learnings",
       "source_version": "HEAD",
-      "content_hash": "f265e4d914105e176e13c84619aa8c72e6b97c9e4b04d87e27339e3aad4765eb",
+      "content_hash": "0767835e7dc536dd435b966418975b26a8b3d2c1ab31091997d42fc09795e39d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T20:21:21.279Z"
+      "persisted_at": "2026-12-15T07:37:16.251Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -251173,14 +251178,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8545,
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_url": "https://github.com/sharkdp/bat",
-      "source_version": "4d905b16",
+      "source_url": "https://github.com/fabio-rovai/open-ontologies",
+      "source_version": "520c7ec9",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-14T20:21:00.150Z"
+      "verified_at": "2026-12-15T07:37:03.819Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -265814,8 +265819,8 @@
       "slug": "fabio-rovai-open-ontologies",
       "platform": "github",
       "source_url": "https://github.com/fabio-rovai/open-ontologies",
-      "source_version": "c5add7ed",
-      "content_hash": "153cf7a29e64d4357a3cb397cd0368bef4ef72e6dc464b12c05d649b1f3ef1f7",
+      "source_version": "520c7ec9",
+      "content_hash": "bcbfd0d9dcf9c060b0a9226d4bed0c2898b4ac0fb57b8c64fcb715f78836d87c",
       "dossier_path": "07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
       "promoted_rules": [
@@ -265870,7 +265875,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T05:40:37.444Z",
+      "verified_at": "2026-12-15T07:37:03.819Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265924,10 +265929,10 @@
       "relative_path": "08_VERIFICATION/fabio-rovai-open-ontologies-verification-protocol-empirical-defect-shield-for-fa.md",
       "title": "Verification Protocol: Empirical Defect Shield for fabio-rovai/open-ontologies",
       "repository": "fabio-rovai/open-ontologies",
-      "source_version": "c5add7ed",
-      "content_hash": "be986529c4348f9ed85c61e52da72ad454d1417d2ab60c4b23949313ac8f157a",
+      "source_version": "520c7ec9",
+      "content_hash": "d0f10ad64afe1d52f8bfcfa02e49874d1ac266ac86d62aea41697d534a64981b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T05:40:38.827Z"
+      "persisted_at": "2026-12-15T07:37:05.038Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-conwayresearch-underdog-woof-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-conwayresearch-underdog-woof-learnings-core-i",
@@ -265961,9 +265966,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fabio-rovai-open-ontologies-learnings",
       "repository": "fabio-rovai-open-ontologies-learnings",
       "source_version": "HEAD",
-      "content_hash": "790a4f3e05e8dc44bef4480303e64106c65838df1300ff46ba3220d8a93888a8",
+      "content_hash": "cf4213663c41df0693084451685a3f92645b582c669d192730d249aa040054c2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T05:41:36.703Z"
+      "persisted_at": "2026-12-15T07:37:16.827Z"
     },
     "learn-huggingface-cactus-compute-mirage": {
       "learning_id": "learn-huggingface-cactus-compute-mirage",
@@ -292021,8 +292026,8 @@
       "slug": "startrail-org-leann",
       "platform": "github",
       "source_url": "https://github.com/StarTrail-org/LEANN",
-      "source_version": "2eca0edb",
-      "content_hash": "acc60d5e624910db6ad2d83e31f35848693c30ad73ca5d37b95245382ecd9e2a",
+      "source_version": "235f84c6",
+      "content_hash": "87ed7814716d6c3677df476fc5bd886ae0cb420ccf6709b630e7cbaaa0e0bc1c",
       "dossier_path": "07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
       "promoted_rules": [
@@ -292062,7 +292067,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T04:51:40.201Z",
+      "verified_at": "2026-12-15T07:37:08.460Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292102,10 +292107,10 @@
       "relative_path": "08_VERIFICATION/startrail-org-leann-verification-protocol-empirical-defect-shield-for-startrail-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarTrail-org/LEANN",
       "repository": "StarTrail-org/LEANN",
-      "source_version": "2eca0edb",
-      "content_hash": "cedf47dd1a381c2a25fa12c5cddcca079ddc73f697a3cf0bffdc6d887d9d418d",
+      "source_version": "235f84c6",
+      "content_hash": "055197b36f5b215fb34c265cecc3acfca60ea0c88c88a56efe6bcedea08214f8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T04:51:41.394Z"
+      "persisted_at": "2026-12-15T07:37:09.774Z"
     },
     "candidate_directive-mobile-fix-locked-note-history-does-not-save-note-title": {
       "item_id": "candidate_directive-mobile-fix-locked-note-history-does-not-save-note-title",
@@ -292139,9 +292144,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for startrail-org-leann-learnings",
       "repository": "startrail-org-leann-learnings",
       "source_version": "HEAD",
-      "content_hash": "7000c75ae8b474aff7b2473a26f5eaa7eb5673eb8f6154058382832cecdc983a",
+      "content_hash": "c5c80462287c1d594e01a56adef58b58cba72db56b07b3083632de29cc85700f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T04:51:47.585Z"
+      "persisted_at": "2026-12-15T07:37:18.343Z"
     },
     "learn-github-nitrojs-nitro": {
       "learning_id": "learn-github-nitrojs-nitro",
@@ -323845,10 +323850,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fabio-rovai-open-ontologies-quality-verification-intelligence-fabio-rovai-open-o.md",
       "title": "Quality & Verification Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "repository": "fabio-rovai/open-ontologies",
-      "source_version": "c5add7ed",
-      "content_hash": "aa2fce3cfe2097d3ac65b7b06ff31ea75736a7b58babdc41af2d63731b47e461",
+      "source_version": "520c7ec9",
+      "content_hash": "aafaf29c4b0d12846a2877a51495dea7af89ea126a49a0c64727f71fe84d13d9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T05:40:38.395Z"
+      "persisted_at": "2026-12-15T07:37:04.729Z"
     },
     "rule-9561": {
       "learning_id": "rule-9561",
@@ -354420,9 +354425,9 @@
       "title": "Quality & Verification Intelligence: fabio-rovai-open-ontologies-learnings Core Invariants",
       "repository": "fabio-rovai-open-ontologies-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9d480b1dfa7905246c614c4c4794fb010c5038012f0cef58d7b37099d5d7715",
+      "content_hash": "43d8e57efb5b6ca3aa6aeab6667fc1cf85cab5e4413e633f0cf74b153af87e51",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T05:41:36.262Z"
+      "persisted_at": "2026-12-15T07:37:16.511Z"
     },
     "rule-10267": {
       "learning_id": "rule-10267",
@@ -364596,10 +364601,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-startrail-org-leann-search-distribution-intelligence-startrail-org-leann-core-in.md",
       "title": "Search & Distribution Intelligence: StarTrail-org/LEANN Core Invariants",
       "repository": "StarTrail-org/LEANN",
-      "source_version": "74823cd7",
-      "content_hash": "96d73ef17c61aad28ec19f342faaf3ac0f897d57be3aa1fd82375b1791fbc1d1",
+      "source_version": "235f84c6",
+      "content_hash": "8d1365d329c7e91bd7b516230b73a3a7cfef0add974c7eb3120eb315d5828a69",
       "domain_letter": "J",
-      "persisted_at": "2026-12-03T20:13:14.625Z"
+      "persisted_at": "2026-12-15T07:37:09.472Z"
     },
     "candidate_directive-chat-join-text-blocks-in-anthropicchat-ask-instead-of-reading-content-0": {
       "item_id": "candidate_directive-chat-join-text-blocks-in-anthropicchat-ask-instead-of-reading-content-0",
@@ -364621,9 +364626,9 @@
       "title": "Search & Distribution Intelligence: startrail-org-leann-learnings Core Invariants",
       "repository": "startrail-org-leann-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e97573896b71f99d4e7b6df8ba07108d829d76b4d08c5085e332c0afb11a91a",
+      "content_hash": "612e97094af72e1979daf221467369b9c83278f2a2dfc0126684d766c270663d",
       "domain_letter": "J",
-      "persisted_at": "2026-12-03T20:13:22.255Z"
+      "persisted_at": "2026-12-15T07:37:18.092Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-ocr-1-0-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-ocr-1-0-core-invariants",
@@ -501899,6 +501904,68 @@
       "content_hash": "2f76daa6a2c26b2d88cbc28ca41c23314bd893568c18877cca4c40c884ef711e",
       "domain_letter": "I",
       "persisted_at": "2026-12-15T07:26:52.166Z"
+    },
+    "rule-14127": {
+      "learning_id": "rule-14127",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14127,
+      "title": "rebuild protoc-gen-grpc-rust when its dependencies change",
+      "source_url": "https://github.com/grpc/grpc-rust",
+      "source_version": "b8ee4f11",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T07:36:57.045Z"
+    },
+    "candidate_directive-rebuild-protoc-gen-grpc-rust-when-its-dependencies-change": {
+      "item_id": "candidate_directive-rebuild-protoc-gen-grpc-rust-when-its-dependencies-change",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1VN7-rebuild-protoc-gen-grpc-rust-when-its-dependencies-change.md",
+      "title": "rebuild protoc-gen-grpc-rust when its dependencies change",
+      "repository": "grpc/grpc-rust",
+      "source_version": "b8ee4f11",
+      "content_hash": "e049c6522d82d674e52ad83aa3fd987e963d2b47b5362c1fd1c0536de43eeb31",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T07:36:57.716Z"
+    },
+    "candidate_directive-give-the-bundled-faiss-bindings-their-own-swig-type-table": {
+      "item_id": "candidate_directive-give-the-bundled-faiss-bindings-their-own-swig-type-table",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-24I6-give-the-bundled-faiss-bindings-their-own-swig-type-table.md",
+      "title": "give the bundled FAISS bindings their own SWIG type table",
+      "repository": "StarTrail-org/LEANN",
+      "source_version": "235f84c6",
+      "content_hash": "47032b381f2201624bd9ac7b040be4a75dc691b1a179a9a6ed1a37e467e987ab",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-15T07:37:09.199Z"
+    },
+    "candidate_directive-github-rebuild-protoc-gen-grpc-rust-when-its-dependencies-change": {
+      "item_id": "candidate_directive-github-rebuild-protoc-gen-grpc-rust-when-its-dependencies-change",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-27NN-github-rebuild-protoc-gen-grpc-rust-when-its-dependencies-change.md",
+      "title": "github: rebuild protoc-gen-grpc-rust when its dependencies change",
+      "repository": "grpc-grpc-rust-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dc45c2571a5719ba12d65be385f825b97ea72badd50015d46dce2923d51963a9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T07:37:13.284Z"
+    },
+    "candidate_directive-hnsw-give-the-bundled-faiss-bindings-their-own-swig-type-table": {
+      "item_id": "candidate_directive-hnsw-give-the-bundled-faiss-bindings-their-own-swig-type-table",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2B2T-hnsw-give-the-bundled-faiss-bindings-their-own-swig-type-table.md",
+      "title": "hnsw): give the bundled FAISS bindings their own SWIG type table",
+      "repository": "startrail-org-leann-learnings",
+      "source_version": "HEAD",
+      "content_hash": "96406d0725832b35cb2d388d92a597a5ad4b09cac1a956513558023e54384de2",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-15T07:37:17.718Z"
     }
   },
   "ai-builder-brain": {

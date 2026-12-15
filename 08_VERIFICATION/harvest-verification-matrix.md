@@ -19071,3 +19071,6 @@
 | `CYCLE-20261215-3EP5` | `2026-12-15T07:10:09.449Z` | `touchlab/Kermit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14124` | Yes (`427f0dcd...`) |
 | `CYCLE-20261215-3N8Z` | `2026-12-15T07:10:20.531Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14125` | Yes (`c763d192...`) |
 | `CYCLE-20261215-OSV8` | `2026-12-15T07:26:47.588Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14126` | Yes (`83847b41...`) |
+| `CYCLE-20261215-1VDZ` | `2026-12-15T07:36:57.383Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14127` | Yes (`5cc95184...`) |
+| `CYCLE-20261215-20L2` | `2026-12-15T07:37:04.118Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`bcbfd0d9...`) |
+| `CYCLE-20261215-246K` | `2026-12-15T07:37:08.780Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/startrail-org-leann-learnings.md` | Yes (`87ed7814...`) |

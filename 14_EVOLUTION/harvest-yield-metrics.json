@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T07:26:47.602Z",
-  "total_cycles_completed": 17966,
-  "total_learnings_persisted": 17966,
-  "total_rules_promoted": 15290,
+  "last_updated": "2026-12-15T07:37:08.861Z",
+  "total_cycles_completed": 17969,
+  "total_learnings_persisted": 17969,
+  "total_rules_promoted": 15292,
   "history": [
-    {
-      "timestamp": "2026-12-14T10:04:31.687Z",
-      "repository": "zed-industries/zed",
-      "learningId": "learn-github-zed-industries-zed",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T10:04:36.046Z",
-      "repository": "msasikanth/twine",
-      "learningId": "learn-github-msasikanth-twine",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T10:04:39.547Z",
-      "repository": "zeromicro/go-zero",
-      "learningId": "learn-github-zeromicro-go-zero",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T10:04:40.494Z",
       "repository": "gravitl/netmaker",
@@ -1403,6 +1382,27 @@
       "repository": "prometheus/prometheus",
       "learningId": "learn-github-prometheus-prometheus",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T07:36:57.393Z",
+      "repository": "grpc/grpc-rust",
+      "learningId": "learn-github-grpc-grpc-rust",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T07:37:04.128Z",
+      "repository": "fabio-rovai/open-ontologies",
+      "learningId": "learn-github-fabio-rovai-open-ontologies",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T07:37:08.861Z",
+      "repository": "StarTrail-org/LEANN",
+      "learningId": "learn-github-startrail-org-leann",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

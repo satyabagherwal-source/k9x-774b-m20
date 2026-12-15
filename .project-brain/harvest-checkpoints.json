@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T07:26:47.605Z",
+  "last_updated": "2026-12-15T07:37:08.865Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8211,14 +8211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-grpc-grpc-rust",
-      "content_hash": "1895d7309d134f0005c072ece18a7668d4966362de9da4fdbbf3d9b0ab4e450b",
-      "verified_at": "2026-12-12T01:35:49.633Z",
+      "content_hash": "5cc951845e6b3859f2a1cedf02684a6105b97b7641bbc0be0ccafb06703a3d55",
+      "verified_at": "2026-12-15T07:36:57.395Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T01:35:49.633Z"
+      "last_updated": "2026-12-15T07:36:57.395Z"
     },
     "crazycodeboy/react-native-splash-screen": {
       "repository": "crazycodeboy/react-native-splash-screen",
@@ -8631,14 +8631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-startrail-org-leann",
-      "content_hash": "acc60d5e624910db6ad2d83e31f35848693c30ad73ca5d37b95245382ecd9e2a",
-      "verified_at": "2026-12-10T04:51:40.549Z",
+      "content_hash": "87ed7814716d6c3677df476fc5bd886ae0cb420ccf6709b630e7cbaaa0e0bc1c",
+      "verified_at": "2026-12-15T07:37:08.864Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T04:51:40.549Z"
+      "last_updated": "2026-12-15T07:37:08.864Z"
     },
     "adonisjs/core": {
       "repository": "adonisjs/core",
@@ -17211,14 +17211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fabio-rovai-open-ontologies",
-      "content_hash": "153cf7a29e64d4357a3cb397cd0368bef4ef72e6dc464b12c05d649b1f3ef1f7",
-      "verified_at": "2026-12-14T05:40:37.959Z",
+      "content_hash": "bcbfd0d9dcf9c060b0a9226d4bed0c2898b4ac0fb57b8c64fcb715f78836d87c",
+      "verified_at": "2026-12-15T07:37:04.131Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T05:40:37.959Z"
+      "last_updated": "2026-12-15T07:37:04.131Z"
     },
     "LiquidAI/LFM3-VL-2B": {
       "repository": "LiquidAI/LFM3-VL-2B",

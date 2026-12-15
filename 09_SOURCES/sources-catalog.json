@@ -5393,10 +5393,10 @@
     "repository": "grpc/grpc-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/grpc/grpc-rust",
-    "sourceVersion": "3d2e6089",
+    "sourceVersion": "b8ee4f11",
     "license": "MIT",
-    "contentHash": "1895d7309d134f0005c072ece18a7668d4966362de9da4fdbbf3d9b0ab4e450b",
-    "lastHarvestedAt": "2026-12-12T01:35:49.621Z",
+    "contentHash": "5cc951845e6b3859f2a1cedf02684a6105b97b7641bbc0be0ccafb06703a3d55",
+    "lastHarvestedAt": "2026-12-15T07:36:57.387Z",
     "learningId": "learn-github-grpc-grpc-rust"
   },
   "crazycodeboy-react-native-splash-screen": {
@@ -5673,10 +5673,10 @@
     "repository": "StarTrail-org/LEANN",
     "platform": "github",
     "sourceUrl": "https://github.com/StarTrail-org/LEANN",
-    "sourceVersion": "2eca0edb",
+    "sourceVersion": "235f84c6",
     "license": "MIT",
-    "contentHash": "acc60d5e624910db6ad2d83e31f35848693c30ad73ca5d37b95245382ecd9e2a",
-    "lastHarvestedAt": "2026-12-10T04:51:40.540Z",
+    "contentHash": "87ed7814716d6c3677df476fc5bd886ae0cb420ccf6709b630e7cbaaa0e0bc1c",
+    "lastHarvestedAt": "2026-12-15T07:37:08.784Z",
     "learningId": "learn-github-startrail-org-leann"
   },
   "adonisjs-core": {
@@ -11443,10 +11443,10 @@
     "repository": "fabio-rovai/open-ontologies",
     "platform": "github",
     "sourceUrl": "https://github.com/fabio-rovai/open-ontologies",
-    "sourceVersion": "c5add7ed",
+    "sourceVersion": "520c7ec9",
     "license": "MIT",
-    "contentHash": "153cf7a29e64d4357a3cb397cd0368bef4ef72e6dc464b12c05d649b1f3ef1f7",
-    "lastHarvestedAt": "2026-12-14T05:40:37.947Z",
+    "contentHash": "bcbfd0d9dcf9c060b0a9226d4bed0c2898b4ac0fb57b8c64fcb715f78836d87c",
+    "lastHarvestedAt": "2026-12-15T07:37:04.123Z",
     "learningId": "learn-github-fabio-rovai-open-ontologies"
   },
   "hf-liquidai-lfm3-vl-2b": {

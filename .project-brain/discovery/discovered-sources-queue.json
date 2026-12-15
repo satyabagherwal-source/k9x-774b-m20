@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T07:00:00.273Z",
+  "updated_at": "2026-12-15T07:37:17.335Z",
   "stats": {
-    "total_discovered": 18514,
-    "approved_pending_harvest": 17625,
+    "total_discovered": 18525,
+    "approved_pending_harvest": 17628,
     "harvested_count": 0,
-    "rejected_count": 889,
+    "rejected_count": 897,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17546,
+      "COMMUNITY_AND_EXPERT": 17557,
       "OFFICIAL_DOCUMENTATION": 551,
       "STANDARDS_AND_SPECIFICATIONS": 235,
       "ENGINEERING_BLOGS": 10,
@@ -401115,6 +401115,192 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
         "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-EA0B55E060DA": {
+      "id": "SRC-EA0B55E060DA",
+      "url": "https://doc.rust-lang.org/beta/core/error/struct.Request.html",
+      "title": "https://doc.rust-lang.org/beta/core/error/struct.Request.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T07:37:12.867Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
+        "fileName": "grpc-grpc-rust-learnings.md"
+      }
+    },
+    "SRC-3D3B70D664DC": {
+      "id": "SRC-3D3B70D664DC",
+      "url": "http://ex.org/Person",
+      "title": "http://ex.org/Person",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T07:37:14.622Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
+        "fileName": "fabio-rovai-open-ontologies-learnings.md"
+      }
+    },
+    "SRC-8E58E0F9A549": {
+      "id": "SRC-8E58E0F9A549",
+      "url": "http://ex.org/name",
+      "title": "http://ex.org/name",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T07:37:14.744Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
+        "fileName": "fabio-rovai-open-ontologies-learnings.md"
+      }
+    },
+    "SRC-9EB0EDF39C5A": {
+      "id": "SRC-9EB0EDF39C5A",
+      "url": "https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8",
+      "title": "https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T07:37:14.986Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
+        "fileName": "fabio-rovai-open-ontologies-learnings.md"
+      }
+    },
+    "SRC-A0C8EC4E8D5C": {
+      "id": "SRC-A0C8EC4E8D5C",
+      "url": "https://github.com/fabio-rovai/oxigraph.git?rev=0a5c00d21c239f9d5e4d4df767d120f458a11630",
+      "title": "https://github.com/fabio-rovai/oxigraph.git?rev=0a5c00d21c239f9d5e4d4df767d120f458a11630",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T07:37:15.110Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
+        "fileName": "fabio-rovai-open-ontologies-learnings.md"
+      }
+    },
+    "SRC-14B8D8CC5CCC": {
+      "id": "SRC-14B8D8CC5CCC",
+      "url": "http://ex.org/b",
+      "title": "http://ex.org/b",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T07:37:15.279Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
+        "fileName": "fabio-rovai-open-ontologies-learnings.md"
+      }
+    },
+    "SRC-67091320004C": {
+      "id": "SRC-67091320004C",
+      "url": "http://ex.org/p17",
+      "title": "http://ex.org/p17",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T07:37:15.425Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
+        "fileName": "fabio-rovai-open-ontologies-learnings.md"
+      }
+    },
+    "SRC-DBC03AA77DDC": {
+      "id": "SRC-DBC03AA77DDC",
+      "url": "http://ex.org/knows",
+      "title": "http://ex.org/knows",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T07:37:15.539Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
+        "fileName": "fabio-rovai-open-ontologies-learnings.md"
+      }
+    },
+    "SRC-29C6C2C4388D": {
+      "id": "SRC-29C6C2C4388D",
+      "url": "http://ex.org/iri",
+      "title": "http://ex.org/iri",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T07:37:15.725Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
+        "fileName": "fabio-rovai-open-ontologies-learnings.md"
+      }
+    },
+    "SRC-A8B865475553": {
+      "id": "SRC-A8B865475553",
+      "url": "http://ex.org/a",
+      "title": "http://ex.org/a",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T07:37:15.847Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
+        "fileName": "fabio-rovai-open-ontologies-learnings.md"
+      }
+    },
+    "SRC-61F05282DEFC": {
+      "id": "SRC-61F05282DEFC",
+      "url": "http://ollama.example:11434/",
+      "title": "http://ollama.example:11434/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T07:37:17.335Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
+        "fileName": "startrail-org-leann-learnings.md"
       }
     }
   }

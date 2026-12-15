@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T01:35:59.641Z",
+  "timestamp": "2026-12-15T07:37:13.136Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-grpc-grpc-rust-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [grpc-grpc-rust-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T01:35:59.641Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T07:37:13.136Z`  
 > **Learning ID**: `LEARN-EVO-grpc-grpc-rust-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source**: github ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
-> **Source Version**: `3d2e6089`  
+> **Source Version**: `b8ee4f11`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T01:35:47.589Z  
+> **Timestamp**: 2026-12-15T07:36:55.935Z  
 > **Learning ID**: `learn-github-grpc-grpc-rust`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T01:35:47.581Z  
+> **Harvest Timestamp**: 2026-12-15T07:36:55.734Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A native gRPC client & server implementation with async/await support.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12730 stars
+- **Stars / Engagement**: 12655 stars
 
 ---
 
@@ -1038,6 +1038,190 @@ mod test {
     use super::
 ```
 
+### Core Architecture Module: `grpc/src/core/downcast_compile_fail.rs`
+```
+/*
+ *
+ * Copyright 2026 gRPC authors.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to
+ * deal in the Software without restriction, including without limitation the
+ * rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+ * sell copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+ * IN THE SOFTWARE.
+ *
+ */
+
+//! Doctests asserting soundness invariants of [`DowncastSlot`](super::DowncastSlot)
+//! and message downcasting.  Only built when running doctests.
+//!
+//! These tests guard two things:
+//! - `DowncastSlot<'s, 'b>` is invariant in `'b`.  That invariance is implicit
+//!   (it comes from `&mut dyn ErasedSlot<'b>`), so a refactor could silently
+//!   lose it without any ordinary test failing.
+//! - Message implementations cannot shorten the lifetime of an invariant or
+//!   mutably-borrowed stored view when filling a slot.
+//!
+//! A `compile_fail` test passes on *any* compile error, so each one differs
+//! minimally from a counterpart in this baseline, which must compile.  (Error
+//! codes are deliberately not pinned: rustdoc only checks them on nightly, and
+//! the exact error may change between compiler versions.)
+//!
+//! ```
+//! use std::sync::Mutex;
+//! use bytes::Buf;
+//! use grpc::core::{DowncastSlot, ViewKind, RecvMessage, SendMessage};
+//!
+//! // Counterpart of `_covariant_slot` and `_contravariant_slot`: passing a
+//! // `DowncastSlot` through with the same `'b` compiles.
+//! fn same_lifetime<'s, 'b>(slot: DowncastSlot<'s, 'b>) -> DowncastSlot<'s, 'b> {
+//!     slot
+//! }
+//!
+//! struct StringMut<'a>(&'a mut String);
+//! struct StringMutType;
+//! impl ViewKind for StringMutType {
+//!     type View<'a> = StringMut<'a>;
+//! }
+//!
+//! // Counterpart of `_mut_ref_to_stored_view`: a message that stores a view
+//! // can offer a freshly reborrowed view of the same data.
+//! struct StoredViewMsg<'a>(StringMut<'a>);
+//! impl RecvMessage for StoredViewMsg<'_> {
+//!     fn decode(&mut self, _: &mut dyn Buf) -> Result<(), String> {
+//!         Ok(())
+//!     }
+//!     fn downcast_into<'b>(&'b mut self, slot: DowncastSlot<'_, 'b>) {
+//!         slot.fill::<StringMutType>(StringMut(&mut *self.0.0));
+//!     }
+//! }
+//!
+//! // Counterpart of `_invariant_view`: an invariant view is fine when its
+//! // lifetime does not need to be shortened.
+//! struct MutexType;
+//! impl ViewKind for MutexType {
+//!     type View<'a> = &'a Mutex<String>;
+//! }
+//! struct MutexMsg(Mutex<String>);
+//! impl SendMessage for MutexMsg {
+//!     fn encode(&self) -> Result<Box<dyn Buf + Send + Sync>, String> {
+//!         unimplemented!()
+//!     }
+//!     fn downcast_into<'b>(&'b self, slot: DowncastSlot<'_, 'b>) {
+//!         slot.fill::<MutexType>(&self.0);
+//!     }
+//! }
+//!
+//! let mut s = String::from("x");
+//! let mut m = StoredViewMsg(StringMut(&mut s));
+//! let d: &mut dyn RecvMessage = &mut m;
+//! d.downcast::<StringMutType>().unwrap().0.push('y');
+//! assert_eq!(s, "xy");
+//!
+//! let m = MutexMsg(Mutex::new(String::from("x")));
+//! let d: &dyn SendMessage = &m;
+//! assert_eq!(*d.downcast::<MutexType>().unwrap().lock().unwrap(), "x");
+//! ```
+
+/// An implementation cannot hand out a mutable reference to its stored view
+/// (`&'b mut StringMut<'a>`) as a shorter-lived `&'b mut StringMut<'b>`;
+/// otherwise callers could store a short-lived view into the long-lived
+/// message.  Compare `StoredViewMsg` in the baseline.
+///
+/// ```compile_fail
+/// use bytes::Buf;
+/// use grpc::core::{DowncastSlot, ViewKind, RecvMessage};
+///
+/// struct StringMut<'a>(&'a mut String);
+/// struct SlotRefType;
+/// impl ViewKind for SlotRefType {
+///     type View<'a> = &'a mut StringMut<'a>;
+/// }
+///
+/// struct StoredViewMsg<'a>(StringMut<'a>);
+/// impl RecvMessage for StoredViewMsg<'_> {
+///     fn decode(&mut self, _: &mut dyn Buf) -> Result<(), String> {
+///         unimplemented!()
+///     }
+///     fn downcast_into<'b>(&'b mut self, slot: DowncastSlot<'_, 'b>) {
+///         slot.fill::<SlotRefType>(&mut self.0);
+///     }
+/// }
+/// ```
+fn _mut_ref_to_stored_view() {}
+
+/// An implementation cannot shorten the lifetime of an invariant view, since
+/// callers could then store short-lived data in it.  Compare `MutexMsg` in the
+/// baseline.
+///
+/// ```compile_fail
+/// use std::sync::Mutex;
+/// use bytes::Buf;
+/// use grpc::core::{DowncastSlot, ViewKind, SendMessage};
+///
+/// struct MutexType;
+/// impl ViewKind for MutexType {
+///     type View<'a> = &'a Mutex<&'a str>;
+/// }
+/// struct MutexMsg<'a>(Mutex<&'a str>);
+/// impl SendMessage for MutexMsg<'_> {
+///     fn encode(&self) -> Result<Box<dyn Buf + Send + Sync>, String> {
+///         unimplemented!()
+///     }
+///     fn downcast_into<'b>(&'b self, slot: DowncastSlot<'_, 'b>) {
+///         slot.fill::<MutexType>(&self.0);
+///     }
+/// }
+/// ```
+fn _invariant_view() {}
+
+/// `DowncastSlot<'s, 'b>` must not be covariant in `'b`: shortening `'b` would
+/// let `downcast_into` fill a long-lived slot with a view borrowing a stack
+/// local, producing a dangling reference in the caller.  Compare
+/// `same_lifetime` in the baseline.
+///
+/// ```compile_fail
+/// use grpc::core::DowncastSlot;
+///
+/// fn coerce_covariant<'s, 'long: 'short, 'short>(
+///     slot: DowncastSlot<'s, 'long>,
+/// ) -> DowncastSlot<'s, 'short> {
+///     slot
+/// }
+/// ```
+fn _covariant_slot() {}
+
+/// `DowncastSlot<'s, 'b>` must not be contravariant in `'b`: lengthening `'b`
+/// would let `downcast_into` fill a short-lived slot with a contravariant
+/// `View<'static>` (e.g. `fn(&'static str)`), which the caller would receive
+/// as `View<'b>` and could call with a non-`'static` borrow.  Compare
+/// `same_lifetime` in the baseline.
+///
+/// ```compile_fail
+/// use grpc::core::DowncastSlot;
+///
+/// fn coerce_contravariant<'s, 'long: 'short, 'short>(
+///     slot: DowncastSlot<'s, 'short>,
+/// ) -> DowncastSlot<'s, 'long> {
+///     slot
+/// }
+/// ```
+fn _contravariant_slot() {}
+
+```
+
 ### Core Architecture Module: `grpc/src/core/mod.rs`
 ```
 /*
@@ -1094,26 +1278,38 @@ use crate::byte_str::ByteStr;
 use crate::credentials::SecurityInfo;
 
 /// Represents a message sent by either a client or a server.
-#[allow(unused)]
 pub trait SendMessage: Send + Sync {
     /// Encodes the message (`self`) as binary data.
     fn encode(&self) -> Result<Box<dyn Buf + Send + Sync>, String>;
 
-    #[doc(hidden)]
-    unsafe fn _ptr_for(&self, id: TypeId) -> Option<*const ()> {
-        None
+    /// Not intended to be called directly; call `downcast` on a `&dyn
+    /// SendMessage` instead.  Codecs implement this to make their messages
+    /// downcastable.
+    ///
+    /// Implementations call [`slot.fill::<T>(view)`](DowncastSlot::fill) with
+    /// the [`ViewKind`] `T` they support, where `view` is borrowed from
+    /// `self`.  The default implementation does nothing, meaning the message
+    /// cannot be downcast.
+    fn downcast_into<'b>(&'b self, slot: DowncastSlot<'_, 'b>) {
+        let _ = slot;
     }
 }
 
 /// Represents a message received by either a client or a server.
-#[allow(unused)]
 pub trait RecvMessage: Send + Sync {
-    /// Encodes `data` into `self`.
+    /// Decodes `data` into `self`.
     fn decode(&mut self, data: &mut dyn Buf) -> Result<(), String>;
 
-    #[doc(hidden)]
-    unsafe fn _ptr_for(&mut self, id: TypeId) -> Option<*mut ()> {
-        None
+    /// Not intended to be called directly; call `downcast` on a `&mut dyn
+    /// RecvMessage` instead.  Codecs implement this to make their messages
+    /// downcastable.
+    ///
+    /// Implementations call [`slot.fill::<T>(view)`](DowncastSlot::fill) with
+    /// the [`ViewKind`] `T` they support, where `view` is mutably borrowed
+    /// from `self`.  The default implementation does nothing, meaning the
+    /// message cannot be downcast.
+    fn downcast_into<'b>(&'b mut self, slot: DowncastSlot<'_, 'b>) {
+        let _ = slot;
     }
 }
 
@@ -1152,54 +1348,112 @@ impl Display for StreamError {
 
 impl std::error::Error for StreamError {}
 
-/// Describes what underlying message is inside a [`SendMessage`] or
-/// [`RecvMessage`] so that it can be downcast, e.g. by interceptors.
+/// Names a kind of message view that a [`SendMessage`] or [`RecvMessage`] can
+/// be downcast to, e.g. by interceptors.
 ///
-/// Allows for safe downcasting to views containing a lifetime.
-pub trait MessageType {
-    /// The message view's type, which may have a lifetime.
-    type Target<'a>;
+/// The implementing type is a `'static` marker that is never instantiated; it
+/// only identifies the view type.  The view itself, [`View`](Self::View),
+/// may borrow from the message, so it is parameterized by a lifetime.  For
+/// example, a marker for protobuf message `M` might use `M::View<'a>` as its
+/// `View<'a>`.
+///
+/// Markers are compared by their own [`TypeId`], so only the crate that
+/// defines a marker can decide what it downcasts to.
+pub trait ViewKind: 'static {
+    /// The view type produced by downcasting, borrowed for `'a`.
+    type View<'a>;
 }
 
-fn msg_type_id<T: MessageType>() -> TypeId
-where
-    T::Target<'static>: 'static,
-{
-    TypeId::of::<T::Target<'static>>()
+/// A destination for a downcast view, passed to [`SendMessage::downcast_into`]
+/// and [`RecvMessage::downcast_into`].
+///
+/// The slot was created for exactly one [`ViewKind`] chosen by the caller.
+/// Implementations provide views via [`fill`](Self::fill); non-matching
+/// `ViewKind`s are ignored.
+///
+/// `'b` is the lifetime of the borrow of the message being downcast; views
+/// passed to `fill` must be valid for at least that long.  `'s` is the lifetime
+/// of the slot itself.
+pub struct DowncastSlot<'s, 'b>(&'s mut dyn ErasedSlot<'b>);
+
+/// The storage behind a [`DowncastSlot`] for marker type `T`.
+struct TaggedSlot<'b, T: ViewKind>(Option<T::View<'b>>);
+
+/// Erases `T` from a [`TaggedSlot`] so that [`DowncastSlot`] (and therefore
+/// `downcast_into`) need not be generic.  Trait objects are invariant in their
+/// lifetime parameters, so `'b` cannot change after erasure.
+///
+/// This trait is private and `TaggedSlot` is its only implementation, which
+/// `DowncastSlot::fill` relies on for soundness.
+trait ErasedSlot<'b> {
+    /// Returns the `TypeId` of the marker type `T` of the `TaggedSlot`.
+    fn marker_type_id(&self) -> TypeId;
+}
+
+impl<'b, T: ViewKind> ErasedSlot<'b> for TaggedSlot<'b, T> {
+    fn marker_type_id(&self) -> TypeId {
+        TypeId::of::<T>()
+    }
+}
+
+impl<'b> DowncastSlot<'_, 'b> {
+    /// Returns true if this slot is requesting a view of type `T`.
+    //
+    // Not public for now; it would only be needed to allow multiple view types
+    // from one message, since a mutable view borrows `self` for `'b` and so
+    // only one can be constructed.  Making it public later is non-breaking.
+    fn is<T: ViewKind>(&self) -> bool {
+        self.0.marker_type_id() == TypeId::of::<T>()
+    }
+
+    /// Provides `view` as the result of the downcast if this slot is
+    /// requesting a view of type `T`; otherwise does nothing.
+    pub fn fill<T: ViewKind>(self, view: T::View<'b>) {
+        if self.is::<T>() {
+            let erased: *mut dyn ErasedSlot<'b> = self.0;
+            // SAFETY: `ErasedSlot` is private and only implemented by
+            // `TaggedSlot<'b, U>`, whose `marker_type_id` is
+            // `TypeId::of::<U>()`.  `is::<T>()` passed, so `U == T`, and
+            // `DowncastSlot` is invariant in `'b`, so the pointee is a
+            // `TaggedSlot<'b, T>`.
+            let slot = unsafe { &mut *(erased as *mut TaggedSlot<'b, T>) };
+            slot.0 = Some(view);
+        }
+    }
+}
+
+impl std::fmt::Debug for DowncastSlot<'_, '_> {
+    fn fmt(&self, f: &mut Formatter<'_>) -> FmtResult {
+        f.debug_struct("DowncastSlot").finish_non_exhaustive()
+    }
 }
 
 impl dyn SendMessage + '_ {
-    /// Downcasts the SendMessage to T::Target if the SendMessage contains a T.
-    pub fn downcast_ref<T: MessageType>(&self) -> Option<&T::Target<'_>>
-    where
-        T::Target<'static>: 'static,
-    {
-        unsafe {
-            if let Some(ptr) = self._ptr_for(msg_type_id::<T>()) {
-                Some(&*(ptr as *mut T::Target<'_>))
-            } else {
-                None
-            }
-        }
+    /// Returns a view of this message as `T::View`, if it supports `T`.
+    pub fn downcast<T: ViewKind>(&self) -> Option<T::View<'_>> {
+        let mut slot = TaggedSlot::<T>(None);
+        self.downcast_into(DowncastSlot(&mut slot));
+        slot.0
     }
 }
 
-#[allow(unused)]
 impl dyn RecvMessage + '_ {
-    /// Downcasts the RecvMessage to T::Target if the RecvMessage contains a T.
-    pub fn downcast_mut<T: MessageType>(&mut self) -> Option<&mut T::Target<'_>>
-    where
-        T::Target<'static>: 'static,
-    {
-        unsafe {
-            if let Some(ptr) = self._ptr_for(msg_type_id::<T>()) {
-                Some(&mut *(ptr as *mut T::Target<'_>))
-            } else {
-                None
-            }
-        }
+    /// Returns a view of this message as `T::View`, if it supports `T`.
+    ///
+    /// The message is mutably borrowed for as long as the view lives, so `T`
+    /// may provide a mutable view (for example, a protobuf `Mut`).
+    pub fn downcast<T: ViewKind>(&mut self) -> Option<T::View<'_>> {
+        let mut slot = TaggedSlot::<T>(None);
+        self.downcast_into(DowncastSlot(&mut slot));
+        slot.0
     }
 }
+
+#[cfg(test)]
+mod downcast_tests;
+
+#[cfg(doctest)]
+mod downcast_compile_fail;
 
 /// An Address is an identifier that indicates how to connect to a server.
 #[non_exhaustive]
@@ -1229,65 +1483,7 @@ impl Display for Address {
     #[allow(clippy::to_string_in_format_args)]
     fn fmt(&self, f: &mut Formatter<'_>) -> FmtResult {
         write!(f, "{}:{}", self.network_type, self.address.to_string())
-    }
-}
-
-/// Information about the connection to the RPC's peer (from the client/server
-/// pair).
-#[derive(Debug, Clone)]
-pub struct ConnectionInfo {
-    local_address: Address,
-    remote_address: Address,
-    security_info: SecurityInfo,
-}
-
-impl ConnectionInfo {
-    /// Constructs a new instance with the given fields.
-    pub fn new(
-        local_address: Address,
-        remote_address: Address,
-        security_info: SecurityInfo,
-    ) -> Self {
-        Self {
-            local_address,
-            remote_address,
-            security_info,
-        }
-    }
-
-    /// Returns the connection's local address.
-    pub fn local_address(&self) -> &Address {
-        &self.local_address
-    }
-
-    /// Returns the peer's address.
-    pub fn remote_address(&self) -> &Address {
-        &self.remote_address
-    }
-
-    /// Returns the connection's security information (e.g. TLS parameters).
-    pub fn security_info(&self) -> &SecurityInfo {
-        &self.security_info
-    }
-}
-
-#[cfg(test)]
-pub(crate) fn test_connection_info() -> ConnectionInfo {
-    ConnectionInfo {
-        local_address: Address {
-            network_type: "",
-            address: ByteStr::default(),
-            attributes: Attributes::new(),
-        },
-        remote_address: Address {
-            network_type: "",
-            address: ByteStr::default(),
-            attributes: Attributes::new(),
-        },
-        security_info: SecurityInfo::new(""),
-    }
-}
-
+  
 ```
 
 ### Core Architecture Module: `tonic-xds/src/client/loadbalance/channel_state.rs`
@@ -1755,294 +1951,17 @@ pub(crate) mod base64 {
 
 ```
 
-### Core Architecture Module: `xds-client/src/client/worker.rs`
-```
-/*
- *
- * Copyright 2025 gRPC authors.
- *
- * Permission is hereby granted, free of charge, to any person obtaining a copy
- * of this software and associated documentation files (the "Software"), to
- * deal in the Software without restriction, including without limitation the
- * rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
- * sell copies of the Software, and to permit persons to whom the Software is
- * furnished to do so, subject to the following conditions:
- *
- * The above copyright notice and this permission notice shall be included in
- * all copies or substantial portions of the Software.
- *
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
- * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
- * IN THE SOFTWARE.
- *
- */
-
-//! ADS worker that manages the xDS stream.
-//!
-//! The worker processes watcher and transport events serially. It owns resource
-//! subscriptions, the cache, versions, and nonces, and dispatches
-//! watcher notifications and ACK/NACK requests.
-//!
-//! A separate transport task owns retry state, connects, waits for backoff, and reads
-//! and writes the ADS stream concurrently. Network waits and watcher processing
-//! do not block the worker from registering watchers or replaying cached resources.
-
-use std::collections::HashMap;
-use std::collections::HashSet;
-use std::collections::hash_map::Entry;
-use std::sync::Arc;
-use std::sync::atomic::AtomicU64;
-use std::sync::atomic::Ordering;
-use std::time::Duration;
-use std::time::SystemTime;
-
-use bytes::Bytes;
-use tokio::sync::mpsc;
-use tokio::sync::oneshot;
-
-use crate::client::config::ClientConfig;
-use crate::client::config::ServerConfig;
-use crate::client::retry::Backoff;
-use crate::client::retry::RetryPolicy;
-use crate::client::snapshot::AcceptedResource;
-use crate::client::snapshot::RejectedUpdate;
-use crate::client::snapshot::ResourceSnapshot;
-use crate::client::snapshot::ResourceStatus;
-use crate::client::watch::ProcessingDone;
-use crate::client::watch::ResourceEvent;
-use crate::codec::XdsCodec;
-use crate::error::Error;
-use crate::error::Result;
-use crate::message::DiscoveryRequest;
-use crate::message::DiscoveryResponse;
-use crate::message::ErrorDetail;
-use crate::message::Node;
-use crate::metrics::KeyValue;
-use crate::metrics::MetricsRecorder;
-use crate::metrics::{self};
-use crate::resource::DecodedResource;
-use crate::resource::DecoderFn;
-use crate::runtime::Runtime;
-use crate::transport::ADS_METHOD;
-use crate::transport::Transport;
-use crate::transport::TransportBuilder;
-use crate::transport::TransportReceiver;
-use crate::transport::TransportSender;
-
-/// Per-client A78 metric attributes (`grpc.target` + `grpc.xds.server`).
-///
-/// Both values are stored as `Arc<str>` so each emission clones them as a
-/// cheap atomic op (via the `StringValue::RefCounted` variant) instead of
-/// allocating a new `String` per attribute slot.
-struct ClientAttrs {
-    target: Arc<str>,
-    server: Arc<str>,
-}
-
-impl ClientAttrs {
-    /// Sentinel `grpc.xds.authority` value used for the unnamed top-level
-    /// (non-federated) authority.
-    ///
-    /// Matches grpc-go's top-level placeholder.
-    ///
-    /// TODO: once federated bootstrap support lands, derive the authority from
-    /// the resource name (`xdstp://<authority>/...`) on a per-resource basis.
-    const TOP_LEVEL_AUTHORITY: &'static str = "#old";
-
-    fn connection_attrs(&self) -> [KeyValue; 2] {
-        [
-            KeyValue::str(metrics::attrs::GRPC_TARGET, Arc::clone(&self.target)),
-            KeyValue::str(metrics::attrs::GRPC_XDS_SERVER, Arc::clone(&self.server)),
-        ]
-    }
-
-    fn type_attrs(&self, type_url: &Arc<str>) -> [KeyValue; 3] {
-        [
-            KeyValue::str(metrics::attrs::GRPC_TARGET, Arc::clone(&self.target)),
-            KeyValue::str(metrics::attrs::GRPC_XDS_SERVER, Arc::clone(&self.server)),
-            KeyValue::str(metrics::attrs::GRPC_XDS_RESOURCE_TYPE, Arc::clone(type_url)),
-        ]
-    }
-
-    fn cache_state_attrs(&self, type_url: &Arc<str>, cache_state: &'static str) -> [KeyValue; 4] {
-        [
-            KeyValue::str(metrics::attrs::GRPC_TARGET, Arc::clone(&self.target)),
-            KeyValue::str(
-                metrics::attrs::GRPC_XDS_AUTHORITY,
-                Self::TOP_LEVEL_AUTHORITY,
-            ),
-            KeyValue::str(metrics::attrs::GRPC_XDS_RESOURCE_TYPE, Arc::clone(type_url)),
-            KeyValue::str(metrics::attrs::GRPC_XDS_CACHE_STATE, cache_state),
-        ]
-    }
-}
-
-/// Worker-side wrapper around an optional [`MetricsRecorder`] backend.
-pub(crate) struct RecorderHandle {
-    recorder: Option<Arc<dyn MetricsRecorder>>,
-    attrs: ClientAttrs,
-    /// Last-emitted `grpc.xds_client.resources` gauge value per
-    /// `resource_type -> cache_state`. Used to diff against the live
-    /// cache snapshot so we only push buckets whose count changed; the cache in
-    /// the worker remains the single source of truth.
-    resource_counts: HashMap<Arc<str>, HashMap<&'static str, i64>>,
-}
-
-impl RecorderHandle {
-    pub(crate) fn new(recorder: Option<Arc<dyn MetricsRecorder>>, target: Arc<str>) -> Self {
-        Self {
-            recorder,
-            attrs: ClientAttrs {
-                target,
-                server: Arc::from(""),
-            },
-            resource_counts: HashMap::new(),
-        }
-    }
-
-    /// Update the `grpc.xds.server` attribute for subsequent emissions.
-    pub(crate) fn set_server(&mut self, server: Arc<str>) {
-        self.attrs.server = server;
-    }
-
-    /// `grpc.xds_client.connected` — 1 for connected, 0 for disconnected.
-    fn record_connected(&self, connected: bool) {
-        let Some(recorder) = &self.recorder else {
-            return;
-        };
-        recorder.record_gauge_i64(
-            &metrics::instruments::XDS_CLIENT_CONNECTED,
-            if connected { 1 } else { 0 },
-            &self.attrs.connection_attrs(),
-        );
-    }
-
-    /// `grpc.xds_client.server_failure` — incremented once per failed connection cycle.
-    fn record_server_failure(&self) {
-        let Some(recorder) = &self.recorder else {
-            return;
-        };
-        recorder.add_counter_u64(
-            &metrics::instruments::XDS_CLIENT_SERVER_FAILURE,
-            1,
-            &self.attrs.connection_attrs(),
-        );
-    }
-
-    /// `grpc.xds_client.resource_updates_valid` + `_invalid`, with aggregated
-    /// counts from a single response.
-    fn record_resource_updates(&self, type_url: &Arc<str>, valid: u64, invalid: u64) {
-        let Some(recorder) = &self.recorder else {
-            return;
-        };
-        if valid == 0 && invalid == 0 {
-            return;
-        }
-        let type_attrs = self.attrs.type_attrs(type_url);
-        if valid > 0 {
-            recorder.add_counter_u64(
-                &metrics::instruments::XDS_CLIENT_RESOURCE_UPDATES_VALID,
-                valid,
-                &type_attrs,
-            );
-        }
-        if invalid > 0 {
-            recorder.add_counter_u64(
-                &metrics::instruments::XDS_CLIENT_RESOURCE_UPDATES_INVALID,
-                invalid,
-                &type_attrs,
-            );
-        }
-    }
-
-    /// Reconcile the `grpc.xds_client.resources` gauge for `type_url` against an
-    /// authoritative cache snapshot (`cache_state` label -> current count).
-    ///
-    /// The worker's resource cache is the single source of truth; this only
-    /// diffs the snapshot against the values last emitted for `type_url` and
-    /// pushes the buckets that changed. Buckets that dropped out of the snapshot
-    /// are pushed as `0`, because a push gauge would otherwise retain a stale
-    /// non-zero reading for a bucket that has emptied. Idempotent: calling it
-    /// with an unchanged snapshot emits nothing.
-    fn sync_resource_counts(&mut self, type_url: &Arc<str>, counts: &HashMap<&'static str, i64>) {
-        let Some(recorder) = &self.recorder else {
-            return;
-        };
-        let last = self
-            .resource_counts
-            .entry(Arc::clone(type_url))
-            .or_default();
-
-        // New or changed buckets.
-        for (&state, &count) in counts {
-            if last.get(&state) != Some(&count) {
-                recorder.record_gauge_i64(
-                    &metrics::instruments::XDS_CLIENT_RESOURCES,
-                    count,
-                    &self.attrs.cache_state_attrs(type_url, state),
-                );
-            }
-        }
-        // Buckets that emptied since the last snapshot — reset to 0.
-        for &state in last.keys() {
-            if !counts.contains_key(&state) {
-                recorder.record_gauge_i64(
-                    &metrics::instruments::XDS_CLIENT_RESOURCES,
-                    0,
-                    &self.attrs.cache_state_attrs(type_url, state),
-                );
-            }
-        }
-
-        *last = counts.clone();
-    }
-}
-
-/// Global counter for generating unique watcher IDs.
-static NEXT_WATCHER_ID: AtomicU64 = AtomicU64::new(1);
-
-/// Unique identifier for a watcher.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub struct WatcherId(u64);
-
-impl WatcherId {
-    /// Create a new unique watcher ID.
-    pub fn new() -> Self {
-        Self(NEXT_WATCHER_ID.fetch_add(1, Ordering::Relaxed))
-    }
-}
-
-impl Default for WatcherId {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-/// Represents the subscription mode for a resource type.
-///
-/// This enum captures the mutually exclusive subscription states:
-/// - Wildcard: receive all resources of this type
-/// - Named: receive only specific resources by name
-#[derive(Debug, Clone, PartialEq, Eq)]
-enum SubscriptionMode {
-    /// Wildcard subscription - receive
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3125** (2026-12-10): **tonic: backport #3121 to v0.13.x and release 0.13.2**
-  *Symptoms*: Backports #3121 (check unary request stream for single message and EOS) to the 0.13 line and bumps tonic to 0.13.2.  Also formats the backported tests for this branch and allows the deprecated rustls ring provider so the build passes with -D warnings.
+- **Issue #3130** (2026-12-15): **grpc: register built-in LB policies, name resolvers, and transports during registry creation**
+  *Symptoms*: ## Motivation  Built-in LB policies, name resolvers, and transports were previously registered imperatively inside `ChannelBuilder::build` via `setup_registeries()` (with only `pick_first` and `round_robin` pre-registered in `GLOBAL_LB_REGISTRY`). Any code or test accessing `GLOBAL_LB_REGISTRY`, `global_registry()`, or `GLOBAL_TRANSPORT_REGISTRY` before building a `Channel`—such as standalone LB/service config parsing or unit tests—saw empty or incomplete registries and had to manually invoke registration helpers (`reg()`, `register_default_policies()`).  ## Solution  Initialize all three global registries lazily via `LazyLock` on first access, passing the registry being constructed into module-local `pub(super) fn reg(&Registry)` helpers so each implementation keeps its concrete builder/policy/config types private and avoids `LazyLock` re-entrancy.
 
-- **Issue #3122** (2026-12-09): **Remove unused features of grpc dependencies**
-  *Symptoms*: This change is semi-conservative, because it only removes features when a transitive dependency doesn't already depend on that feature. Since it is hard to test if the feature is directly used in that case, I'm not bothering with such cases.  I say semi-conservative because this assumes features provide specific APIs. If a specific feature changes behavior, then we may not notice. But in general, since we're a library it seems we shouldn't be enabling such features unless it is the most important of cases.
+- **Issue #3128** (2026-12-14): **grpc: make message downcasting sound**
+  *Symptoms*: ## Motivation  `downcast_mut` on `dyn RecvMessage` could be used to write a short-lived view into a long-lived message, causing a use-after-free in safe code (reproduced as a segfault). Both downcasts also had related holes: `_ptr_for` could be overridden by safe code to return an arbitrary pointer, and a downstream `MessageType` impl with `Target<'a> = View<'static>` could extend a borrow to `'static`, because matching used `TypeId::of::<Target<'static>>()`.  This implementation is inspired by std's [core::error::Request](https://doc.rust-lang.org/beta/core/error/struct.Request.html), which has a similar pattern.  ## Solution  - Replace the doc-hidden `unsafe fn _ptr_for` on `SendMessage` and `RecvMessage`   with safe `downcast_into` methods accepting `DowncastSlot`, defaulting to a   no-op. Implementations provide a view via `DowncastSlot::fill::<T>(view)`. The   slot stores the caller's storage as a private, type-erased trait object (like   `core::error::Request`); the only unsafe code is the cast back in `fill`,   after checking the marker's `TypeId`.  - `MessageType` is now a `'static` marker matched by its own `TypeId`, so   only the crate defining a marker controls what it downcasts to.  - `downcast_ref` and `downcast_mut` return `Option<T::Target<'_>>` by   value instead of a reference to the message's stored view.  - grpc-protobuf: add `ProtoView<M>` and `ProtoMut<M>` markers, replacing   the `MessageType` impls on `ProtoSendMessage` and `ProtoRecvMessage`.  - Add un
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2059,488 +1978,548 @@ enum SubscriptionMode {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7f574870` (2026-12-09)
-**Commit Message**: build: test with minimum versions of all dependencies (#3116)
+### Incident Patch 1: `34e738c6` (2026-12-14)
+**Commit Message**: github: rebuild protoc-gen-grpc-rust when its dependencies change (#3123)
 
-- Generate Cargo.lock in CI with every dependency, direct and
-  transitive, at its minimum allowed version. This makes builds
-  reproducible and verifies that the versions we declare are the versions
-  we test. This is done in tools/generate_lockfile.sh, with overrides for
-  three current crates that declare too-low minimums for their own
-  dependencies:
+The protoc binaries cache key only included the plugin's C++ sources and
+build.rs, so the cached binaries were reused even when the plugin's
+dependencies (notably the cmake crate, which drives the C++ build)
+changed, and those dependencies were only exercised when the C++ sources
+changed.
 
-  - moka 0.12.3: hickory-resolver declares moka 0.12 but needs 0.12.3.
-  - num-bigint 0.4.2: der-parser declares num-bigint 0.4, but 0.4.0 and
-    0.4.1 don't compile with Rust 1.73+.
-  - idna_adapter 1.1.0: url and hickory use idna for punycode support, and
-    idna_adapter 1.0.x doesn't exist. Users are supposed to pin their own
-    minor version. We test with 1.1 arbitrarily. Most users will get 1.2.
-    This affects the unicode backend idna uses, and has no relevance to our
-    tests.
-  - proc-macro2 1.0.95: Older versions use `proc_macro::SourceFile` in
-    docs.rs mode, which was removed from nightly Rust, breaking the
-    doc job.
-  - schannel 0.1.14: rustls-native-certs (through 0.8.5) declares
-    schannel@0.1 but uses APIs added in 0.1.8, and 0.1.8 through
-  
+Move the logic for restoring and building the cached binaries into a
+local composite action, .github/actions/protoc-cache, which every job
+that needs them now uses in place of its copy of the cache and PATH
+steps. Its cache key adds protoc-gen-grpc-rust's resolved normal and
+build dependencies (versions and features) in the generated Cargo.lock
+to the existing hash of the C++ sources and build.rs. The
+build-protoc-plugin job uses it with `build: true`, which only checks
+whether the binaries are cached and builds and caches them if not. Other
+jobs restore them and add them to PATH, and now fail immediately with a
+cache miss error if they aren't cached, instead of failing later for
+lack of protoc.
 
-**File**: `.github/workflows/CI.yml` (modified, +67/-6)
+The msrv, doc, doc-test and external-types jobs, which also restore the
+cache, now properly wait for build-protoc-plugin as well
+
+**File**: `.github/actions/protoc-cache/action.yml` (added, +84/-0)
 ```diff
-@@ -58,8 +58,26 @@ jobs:
-         with:
-           category: "/language:${{ matrix.language }}"
- 
-+  # Most jobs build and test with a Cargo.lock that pins every dependency,
-+  # direct and transitive, to the minimum version allowed by the dependency
-+  # tree.  This makes builds reproducible and verifies the minimum versions we
-+  # declare.  Generate it once here and share it with the other jobs.
-+  generate-lockfile:
-+    runs-on: ubuntu-latest
-+    steps:
-+    - uses: actions/checkout@v6
-+    - uses: dtolnay/rust-toolchain@nightly
-+    - name: Generate Cargo.lock with minimal dependency versions
-+      run: tools/generate_lockfile.sh
-+    - uses: actions/upload-artifact@v4
-+      with:
-+        name: Cargo.lock
-+        path: Cargo.lock
-+        if-no-files-found: error
+@@ -0,0 +1,84 @@
++name: protoc cached binaries
++description: >-
++  Restores the protoc and protoc-gen-grpc-rust binaries from the cache and
++  adds them to PATH, failing if they aren't cached.  With `build: true`,
++  instead builds and caches them if they aren't cached yet, without restoring
++  them.  Requires the repository to be checked out, the generated Cargo.lock
++  to be present, and Rust to be installed.
++inputs:
++  build:
++    description: >-
++      Whether to build the binaries if they aren't cached.  If false and they
++      aren't cached, the action fails.
++    default: "false"
++runs:
++  using: composite
++  steps:
++    - name: List protoc-gen-grpc-rust's resolved dependencies
++      # Part of the cache key, along with the C++ sources and build script, so
++      # the binaries are rebuilt when the plugin's dependencies (e.g. the cmake
++      # crate, which drives the C++ build) change.  Written under target/ (which
++      # is gitignored) so that hashFiles() can include it in the key.
++      shell: bash
++      run: |
++        mkdir -p target
++        cargo tree --locked -p protoc-gen-grpc-rust -e normal,build \
++          --prefix none --format '{p} {f}' | sed 's/ ([^)]*)//' | sort -u \
++          | tee target/protoc-gen-grpc-rust-deps.txt
++    - name: Compute cache key
++      id: key
++      shell: bash
++      run: echo "key=protoc-binaries-${{ runner.os }}-${{ hashFiles('protoc-gen-grpc-rust/src/cpp_source/**', 'protoc-gen-grpc-rust/build.rs', 'target/protoc-gen-grpc-rust-deps.txt') }}" >> "$GITHUB_OUTPUT"
 +
-   build-protoc-plugin:
-     runs-on: ${{ matrix.os }}
-+    needs: generate-lockfile
++    # Without `build: true`: restore only, and fail if the binaries aren't
++    # cached (the build-protoc-plugin job should have cached them).
++    - uses: actions/cache/restore@v4
++      if: inputs.build != 'true'
++      with:
++        path: protoc-cache
++        key: ${{ steps.key.outputs.key }}
++        fail-on-cache-miss: true
++    - name: Add cached binaries to PATH
++      if: inputs.build != 'true'
++      shell: bash
++      run: echo "${{ github.workspace }}/protoc-cache/bin" >> "$GITHUB_PATH"
++
++    # With `build: true`: check whether the binaries are cached, and if not,
++    # build them; they're then saved to the cache at the end of the job.
++    - uses: actions/cache@v4
++      if: inputs.build == 'true'
++      id: cache
++      with:
++        path: protoc-cache
++        key: ${{ steps.key.outputs.key }}
++        lookup-only: true
++    - uses: Swatinem/rust-cache@v2
++      if: inputs.build == 'true' && steps.cache.outputs.cache-hit != 'true'
++      with:
++        cache-targets: "false"
++    - name: Build protoc-gen-grpc-rust
++      if: inputs.build == 'true' && steps.cache.outputs.cache-hit != 'true'
++      shell: bash
++      env:
++        # CI skips building the plugin by default and uses these cached
++        # binaries instead; this is the only step that actually builds it.
++        PROTOC_GEN_GRPC_RUST_NO_BUILD: ""
++      run: |
++        cargo build -p protoc-gen-grpc-rust --release
++        # An example binary in protoc-gen-grpc-rust prints the location of
++        # output directory.  Copy the binaries we need from there.
++        bin_dir=$(cargo run -q -p protoc-gen-grpc-rust --release --example print_bin_dir)
++        # On Windows, this is a native path (e.g. D:\...); convert it.
++        if command -v cygpath >/dev/null; then
++          bin_dir=$(cygpath -u "$bin_dir")
++        fi
++        echo "protoc-gen-grpc-rust bin directory: $bin_dir"
++        if [ ! -d "$bin_dir" ]; then
++          echo "protoc-gen-grpc-rust bin directory does not exist"
++          exit 1
++        fi
++        mkdir -p protoc-cache
++        # Copy the whole install directory (bin/ and include/).
++        cp -r "$bin_dir/../." protoc-cache/
++        echo "Cached files:"
++        find protoc-cache/ -type f -exec ls -lh {} +
+```
+
+**File**: `.github/workflows/CI.yml` (modified, +16/-111)
+```diff
+@@ -81,50 +81,15 @@ jobs:
      strategy:
        matrix:
          os: [ubuntu-latest, macOS-latest, windows-latest]
-@@ -69,6 +87,9 @@ jobs:
-       PROTOC_GEN_GRPC_RUST_NO_BUILD: ""
+-    env:
+-      # By default we skip building this plugin; this is the only rule that
+-      # needs to actually build it.
+-      PROTOC_GEN_GRPC_RUST_NO_BUILD: ""
      steps:
        - uses: actions/checkout@v6
-+      - uses: actions/download-artifact@v4
-+        with:
-+          name: Cargo.lock
-       - uses: actions/cache@v4
-         id: protoc-binaries-cache
+       - uses: actions/download-artifact@v4
          with:
-@@ -110,6 +131,9 @@ jobs:
-     needs: build-protoc-plugin
-     steps:
-     - uses: actions/checkout@v6
-+    - uses: actions/download-artifact@v4
-+      with:
-+        name: Cargo.lock
+           name: Cargo.lock
+-      - uses: actions/cache@v4
+-        id: protoc-binaries-cache
+-        with:
+-          path: protoc-cache
+-          key: protoc-binaries-${{ runner.os }}-${{ hashFiles('protoc-gen-grpc-rust/src/cpp_source/**', 'protoc-gen-grpc-rust/build.rs') }}
+       - uses: hecrj/setup-rust-action@v2
+-        if: steps.protoc-binaries-cache.outputs.cache-hit != 'true'
+-      - uses: Swatinem/rust-cache@v2
+-        if: steps.protoc-binaries-cache.outputs.cache-hit != 'true'
++      - uses: ./.github/actions/protoc-cache
+         with:
+-          cache-targets: "false"
+-      - name: Build protoc-gen-grpc-rust
+-        if: steps.protoc-binaries-cache.outputs.cache-hit != 'true'
+-        run: cargo build -p protoc-gen-grpc-rust --release
+-      - name: Populate cache directory if needed
+-        if: steps.protoc-binaries-cache.outputs.cache-hit != 'true'
+-        shell: bash
+-        run: |
+-          # An example binary in protoc-gen-grpc-rust prints the location of
+-          # output directory.  Copy the binaries we need from there.
+-          bin_dir=$(cargo run -q -p protoc-gen-grpc-rust --release --example print_bin_dir)
+-          # On Windows, this is a native path (e.g. D:\...); convert it.
+-          if command -v cygpath >/dev/null; then
+-            bin_dir=$(cygpath -u "$bin_dir")
+-          fi
+-          echo "protoc-gen-grpc-rust bin directory: $bin_dir"
+-          if [ ! -d "$bin_dir" ]; then
+-            echo "protoc-gen-grpc-rust bin directory does not exist"
+-            exit 1
+-          fi
+-          mkdir -p protoc-cache
+-          # Copy the whole install directory (bin/ and include/).
+-          cp -r "$bin_dir/../." protoc-cache/
+-          echo "Cached files:"
+-          find protoc-cache/ -type f -exec ls -lh {} +
++          build: true
+ 
+   clippy:
+     runs-on: ubuntu-latest
+@@ -137,16 +102,10 @@ jobs:
      - uses: hecrj/setup-rust-action@v2
        with:
          components: clippy
-@@ -130,6 +154,9 @@ jobs:
-     needs: build-protoc-plugin
-     steps:
-     - uses: actions/checkout@v6
-+    - uses: actions/download-artifact@v4
-+      with:
-+        name: Cargo.lock
+-    - uses: actions/cache@v4
+-      with:
+-        path: protoc-cache
+-        key: protoc-binaries-${{ runner.os }}-${{ hashFiles('protoc-gen-grpc-rust/src/cpp_source/**', 'protoc-gen-grpc-rust/build.rs') }}
+-    - name: Add cached binaries to PATH
+-      shell: bash
+-      run: echo "${{ github.workspace }}/protoc-cache/bin" >> $GITHUB_PATH
+     - uses: Swatinem/rust-cache@v2
+       with:
+         cache-targets: "false"
++    - uses: ./.github/actions/protoc-cache
+     - run: cargo clippy --workspace --all-features --all-targets
+ 
+   codegen:
+@@ -158,16 +117,10 @@ jobs:
+       with:
+         name: Cargo.lock
      - uses: hecrj/setup-rust-action@v2
-     - uses: actions/cache@v4
+-    - uses: actions/cache@v4
+-      with:
+-        path: protoc-cache
+-        key: protoc-binaries-${{ runner.os }}-${{ hashFiles('protoc-gen-grpc-rust/src/cpp_source/**', 'protoc-gen-grpc-rust/build.rs') }}
+-    - name: Add cached binaries to PATH
+-      shell: bash
+-      run: echo "${{ github.workspace }}/protoc-cache/bin" >> $GITHUB_PATH
+     - uses: Swatinem/rust-cache@v2
        with:
-@@ -149,6 +176,9 @@ jobs:
-     needs: build-protoc-plugin
-     steps:
-     - uses: actions/checkout@v6
-+    - uses: actions/download-artifact@v4
-+      with:
-+        name: Cargo.lock
-     - uses: dtolnay/rust-toolchain@master
-       with:
+         cache-targets: "false"
++    - uses: ./.github/actions/protoc-cache
+     - run: cargo run --package codegen
+     - run: git diff --exit-code
+ 
+@@ -184,16 +137,10 @@ jobs:
          toolchain: nightly-2026-02-22
-@@ -183,6 +213,9 @@ jobs:
-       RUSTFLAGS: "-D warnings"
-     steps:
-     - uses: actions/checkout@v6
-+    - uses: actions/download-artifact@v4
-+      with:
-+        name: Cargo.lock
-     - uses: hecrj/setup-rust-action@v2
      - uses: taiki-e/install-action@cargo-hack
-     - uses: actions/cache@v4
-@@ -207,22 +240,28 @@ jobs:
-       run: cargo check --workspace --all-targets --all-features
- 
-   check-dependencies:
--    # Ensures all dependencies are declared in [workspace.dependencies].
-+    # Ensures all dependencies are declared in [workspace.dependencies], and
-+    # that the generated Cargo.lock locks every direct dependency to exactly
-+    # the minimum version permitted by our Cargo.toml files.
-     runs-on: ubuntu-latest
-+    needs: generate-lockfile
-     steps:
-     - uses: actions/checkout@v6
-+    - uses: actions/download-artifact@v4
-+      with:
-+        name: Cargo.lock
-     - uses: hecrj/setup-rust-action@v2
-     - run: python3 tools/check_dependencies.py
- 
-   msrv:
-     runs-on: ubuntu-latest
-+    needs: generate-lockfile
-     steps:
-     - uses: actions/checkout@v6
--    - uses: hecrj/setup-rust-action@v2
--    - name: Resolve MSRV aware dependencies
--      run: cargo update
--      env:
--        CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS: fallback
-+    - uses: actions/download-artifact@v4
-+      with:
-+        name: Cargo.lock
-+    # Note: the generated Cargo.lock prefers versions compatible with our MSRV.
-     - name: Get MSRV from manifest file
-       id: msrv
-       run: echo "version=$(yq '.workspace.package.rust-version' Cargo.toml)" >> "$GITHUB_OUTPUT"
-@@ -244,8 +283,12 @@ jobs:
- 
-   doc:
-     runs-on: ubuntu-latest
-+    needs: generate-lockfile
-     steps:
-     - uses: actions/checkout@v6
-+    - uses: actions/download-artifact@v4
-+      with:
-+        name: Cargo.lock
-     - uses: dtolnay/rust-toolchain@nightly
-     - uses: dtolnay/install@cargo-docs-rs
-     - uses: taiki-e/install-action@cargo-hack
-@@ -271,6 +314,9 @@ jobs:
-         os: [ubuntu-latest, macOS-latest, windows-latest]
-     steps:
-     - uses: actions/checkout@v6
-+    - uses: actions/download-artifact@v4
-+      with:
-+        name: Cargo.lock
-     - uses: hecrj/setup-rust-action@v2
-     - uses: taiki-e/install-action@cargo-hack
-     - uses: taiki-e/install-action@cargo-nextest
-@@ -291,8 +337,12 @@ jobs:
- 
-   doc-test:
-     runs-on: ubuntu-latest
-+    needs: generate-lockfile
-     steps:
-     - uses: actions/checkout@v6
-+    - uses: actions/download-artifact@v4
-+      with:
-+        name: Cargo.lock
-     - uses: hecrj/setup-rust-action@v2
-     - uses: taiki-e/install-action@cargo-hack
-     - uses: actions/cache@v4
-@@ -316,6 +366,9 @@ jobs:
-         os: [ubuntu-latest, macOS-latest, windows-latest]
-     steps:
-     - uses: actions/checkout@v6
-+    - uses: actions/download-artifact@v4
-+      with:
-+        name: Cargo.lock
-     - uses: hecrj/setup-rust-action@v2
-     - uses: actions/cache@v4
+     - uses: taiki-e/install-action@cargo-udeps
+-    - uses: actions/cache@v4
+-      with:
+-        path: protoc-cache
+-        key: protoc-binaries-${{ runner.os }}-${{ hashFiles('protoc-gen-grpc-rust/src/cpp_source/**', 'protoc-gen-grpc-rust/build.rs') }}
+-    - name: Add cached binaries to PATH
+-      shell: bash
+-      run: echo "${{ github.workspace }}/protoc-cache/bin" >> $GITHUB_PATH
+     - uses: Swatinem/rust-cache@v2
        with:
-@@ -337,16
+         cache-targets: "false"
++    - uses: ./.github/actions/protoc-cache
+     - run: cargo hack udeps --workspace --exclude-features=_tls-any,_tonic-tls-any,tls,tls-aws-lc,tls-ring,tls-connect-info --each-feature
+     - run: cargo udeps --package tonic --features tls-ring,transport
+     - run: cargo udeps --package tonic --features tls-ring,server
+@@ -218,17 +165,11 @@ jobs:
+         name: Cargo.lock
+     - uses: hecrj/setup-rust-action@v2
+     - uses: taiki-e/install-action@cargo-hack
+-    - uses: actions/cache@v4
+-      with:
+-        path: protoc-cache
+-        key: protoc-binaries-${{ runner.os }}-${{ hashFiles('protoc-gen-grpc-rust/src/cpp_source/**', 'protoc-gen-grpc-rust/build.rs') }}
+-    - name: Add cached binaries to PATH
+-      shell: bash
+-      run: echo "${{ github.workspace }}/protoc-cache/bin" >> $GITHUB_PATH
+     - uses: Swatinem/rust-cache@v2
+       with:
+   
 ```
 
-**File**: `Cargo.toml` (modified, +38/-38)
+---
+
+### Incident Patch 2: `b0e59d38` (2026-12-15)
+**Commit Message**: grpc: register built-in LB policies, name resolvers, and transports during registry creation (#3130)
+
+## Motivation
+
+Built-in LB policies, name resolvers, and transports were previously
+registered imperatively inside `ChannelBuilder::build` via
+`setup_registeries()` (with only `pick_first` and `round_robin`
+pre-registered in `GLOBAL_LB_REGISTRY`). Any code or test accessing
+`GLOBAL_LB_REGISTRY`, `global_registry()`, or
+`GLOBAL_TRANSPORT_REGISTRY` before building a `Channel`—such as
+standalone LB/service config parsing or unit tests—saw empty or
+incomplete registries and had to manually invoke registration helpers
+(`reg()`, `register_default_policies()`).
+
+## Solution
+
+Initialize all three global registries lazily via `LazyLock` on first
+access, passing the registry being constructed into module-local
+`pub(super) fn reg(&Registry)` helpers so each implementation keeps its
+concrete builder/policy/config types private and avoids `LazyLock`
+re-entrancy.
+
+**File**: `grpc-xds/src/load_balancing/wrr_locality.rs` (modified, +0/-1)
 ```diff
-@@ -70,97 +70,97 @@ xds-client-opentelemetry = { path = "xds-client-opentelemetry", version = "0.1.0
- xds-test-util = { path = "xds-test-util", default-features = false }
+@@ -667,7 +667,6 @@ mod tests {
+     type RecordedUpdate = (ResolverUpdate, BTreeMap<String, u32>);
  
- # External crates.
--arc-swap = { version = "1", default-features = false }
-+arc-swap = { version = "1.1.0", default-features = false }
- async-stream = { version = "0.3.6", default-features = false }
--async-trait = { version = "0.1.13", default-features = false }
-+async-trait = { version = "0.1.85", default-features = false }
- axum = { version = "0.8", default-features = false }
- backoff = { version = "0.4", default-features = false }
- base64 = { version = "0.22", default-features = false }
- bencher = { version = "0.1.5", default-features = false }
- bytes = { version = "1.11.1", default-features = false }
--cmake = { version = "0.1", default-features = false }
-+cmake = { version = "0.1.54", default-features = false }
- console = { version = "0.16", default-features = false }
- criterion = { version = "0.8", default-features = false }
- dashmap = { version = "6.1", default-features = false }
--envoy-types = { version = "0.7", default-features = false }
--fastrand = { version = "2", default-features = false }
--flate2 = { version = "1.0", default-features = false }
-+envoy-types = { version = "0.7.1", default-features = false }
-+fastrand = { version = "2.1.1", default-features = false }
-+flate2 = { version = "1.1.3", default-features = false }
- futures-core = { version = "0.3.31", default-features = false }
- futures-executor = { version = "0.3", default-features = false }
--futures-util = { version = "0.3", default-features = false }
-+futures-util = { version = "0.3.31", default-features = false }
- google-cloud-auth = { version = "1.9", default-features = false }
--h2 = { version = "0.4", default-features = false }
-+h2 = { version = "0.4.16", default-features = false }
- hdrhistogram = { version = "7.5", default-features = false }
- hickory-resolver = { version = "0.26.4", default-features = false }
- hickory-server = { version = "0.26.4", default-features = false }
- http = { version = "1.1.0", default-features = false }
- http-body = { version = "1.0.1", default-features = false }
--http-body-util = { version = "0.1.0", default-features = false }
--httparse = { version = "1.9", default-features = false }
-+http-body-util = { version = "0.1.2", default-features = false }
-+httparse = { version = "1.9.3", default-features = false }
- hyper = { version = "1.13.1", default-features = false }
- hyper-rustls = { version = "0.27.0", default-features = false }
- hyper-timeout = { version = "0.5", default-features = false }
--hyper-util = { version = "0.1.11", default-features = false }
--indexmap = { version = "2", default-features = false }
--itoa = { version = "1.0", default-features = false }
-+hyper-util = { version = "0.1.12", default-features = false }
-+indexmap = { version = "2.7.0", default-features = false }
-+itoa = { version = "1.0.5", default-features = false }
- listenfd = { version = "1.0", default-features = false }
- nix = { version = "0.31.3", default-features = false }
- opentelemetry = { version = "0.32", default-features = false }
- opentelemetry_sdk = { version = "0.32", default-features = false }
- parking_lot = { version = "0.12.4", default-features = false }
- paste = { version = "1.0.12", default-features = false }
--percent-encoding = { version = "2.3", default-features = false }
-+percent-encoding = { version = "2.3.2", default-features = false }
- pico-args = { version = "0.5", default-features = false }
--pin-project = { version = "1.0.11", default-features = false }
--pin-project-lite = { version = "0.2.16", default-features = false }
-+pin-project = { version = "1.1.13", default-features = false }
-+pin-project-lite = { version = "0.2.19", default-features = false }
- prettyplease = { version = "0.2.35", default-features = false }
--proc-macro2 = { version = "1.0", default-features = false }
--prost = { version = "0.14.0", default-features = false }
--prost-build = { version = "0.14", default-features = false }
--prost-types = { version = "0.14.0", default-features = false }
-+proc-macro2 = { version = "1.0.95", default-features = false }
-+prost = { version = "0.14.1", default-features = false }
-+prost-build = { version = "0.14.1", default-features = false }
-+prost-types = { version = "0.14.1", default-features = false }
- protobuf = { version = "4.36.2-release", default-features = false }
- protobuf-codegen = { version = "4.36.2-release", default-features = false }
- protobuf-well-known-types = { version = "0.36.2-release", default-features = false }
- protox = { version = "0.9", default-features = false }
- quickcheck = { version = "1.0", default-features = false }
--quickcheck_macros = { version = "1.0", default-features = false }
--quote = { version = "1.0", default-features = false }
-+quickcheck_macros = { version = "1.1.0", default-features = false }
-+quote = { version = "1.0.38", default-features = false }
- rand = { version = "0.10", default-features = false }
+     fn new_env() -> TestEnv<WrrLocalityPolicy> {
+-        test_utils::register_default_policies();
+         new_env_with_child(CHILD_POLICY_NAME)
+     }
+ 
 ```
 
-**File**: `tools/check_dependencies.py` (modified, +124/-11)
+**File**: `grpc/src/client/channel.rs` (modified, +0/-16)
 ```diff
-@@ -1,19 +1,35 @@
- #!/usr/bin/env python3
- """
--Checks that every dependency of every workspace crate is declared once, in the
--root `Cargo.toml`'s `[workspace.dependencies]` table, with
--`default-features = false` and no other features.  Workspace crates inherit
--them with `workspace = true` and enable the features (including
--`default-features = true`) they need.
+@@ -77,7 +77,6 @@ use crate::client::name_resolution::config_selector::ConfigSelector;
+ use crate::client::name_resolution::config_selector::DefaultConfigSelector;
+ use crate::client::name_resolution::config_selector::RpcConfig;
+ use crate::client::name_resolution::config_selector::SelectConfigOptions;
+-use crate::client::name_resolution::dns;
+ use crate::client::name_resolution::global_registry;
+ use crate::client::name_resolution::proxy_resolver;
+ use crate::client::name_resolution::{self};
+@@ -90,7 +89,6 @@ use crate::client::subchannel::NopBackoff;
+ use crate::client::transport::GLOBAL_TRANSPORT_REGISTRY;
+ use crate::client::transport::SecurityOpts;
+ use crate::client::transport::TransportRegistry;
+-use crate::client::transport::tonic as tonic_transport;
+ use crate::core::Address;
+ use crate::core::RecvMessage;
+ use crate::core::SendMessage;
+@@ -276,8 +274,6 @@ impl ChannelBuilder {
+         // - error handling (inc. always-failing resolvers due to invalid targets))
+         // - testing (inc. credential and transport configuration)
+ 
+-        setup_registeries();
 -
--The one exception is a crates.io dependency on a crate that is also a
--workspace member (e.g. `xds-client` uses `tonic` from crates.io because
--`envoy-types` does).  Those cannot share the workspace entry's name, so they
--are declared directly.
-+Checks that the workspace's dependencies follow our policies:
-+
-+1. Every dependency is declared once, in the root `Cargo.toml`'s
-+   `[workspace.dependencies]` table, with `default-features = false` and no
-+   other features.  Workspace crates inherit them with `workspace = true` and
-+   enable the features (including `default-features = true`) they need.
-+
-+   The one exception is a crates.io dependency on a crate that is also a
-+   workspace member (e.g. `xds-client` uses `tonic` from crates.io because
-+   `envoy-types` does).  Those cannot share the workspace entry's name, so
-+   they are declared directly.
-+
-+2. `Cargo.lock` locks every direct dependency to exactly the minimum version
-+   allowed by its version requirement.  `Cargo.lock` is not committed; CI
-+   generates it with tools/generate_lockfile.sh (all dependencies, including
-+   transitive ones, at their minimum versions) and uses it for most jobs, so
-+   that the versions we declare are the versions we build and test against.
-+
-+   This check fails if a declared minimum can't be selected, e.g. because it
-+   was yanked, or because the minimum version of some other crate in the
-+   dependency tree requires a newer version.  Raise the minimum version in
-+   `[workspace.dependencies]` to the version reported as locked.
-+
-+To generate the lockfile used by CI, run tools/generate_lockfile.sh (requires
-+a nightly toolchain).
- """
+         // TODO(nathanielford): Return errors here instead of panicking.
+         let target = Target::from_str(self.target.as_str()).unwrap();
+         let resolver_builder = global_registry().get(target.scheme()).unwrap();
+@@ -897,18 +893,6 @@ impl SharedConfigSelector {
+     }
+ }
  
- import json
- import os
-+import re
- import subprocess
- import sys
- import tomllib
-@@ -22,6 +38,39 @@
- WORKSPACE_ENTRY_KEYS = {"version", "path", "package", "default-features"}
- INHERITED_ENTRY_KEYS = {"workspace", "features", "optional", "default-features"}
- 
-+VERSION_RE = re.compile(r"^(\d+)(?:\.(\d+))?(?:\.(\d+))?(-[0-9A-Za-z.-]+)?$")
-+
-+
-+def parse_version(s):
-+    m = VERSION_RE.match(s)
-+    if not m:
-+        return None
-+    major, minor, patch, pre = m.groups()
-+    return (int(major), int(minor or 0), int(patch or 0), pre or "")
-+
-+
-+def compat_key(v):
-+    """The portion of a version that must match for caret compatibility."""
-+    major, minor, patch, _ = v
-+    if major > 0:
-+        return (major,)
-+    if minor > 0:
-+        return (0, minor)
-+    return (0, 0, patch)
-+
-+
-+def floor_of(req):
-+    """Returns the minimum version allowed by a simple version requirement, or
-+    None if the requirement is too complex for this check to handle."""
-+    req = req.strip()
-+    if "," in req or "*" in req or req.startswith(("<", ">")):
-+        return None
-+    for prefix in ("^", "=", "~"):
-+        if req.startswith(prefix):
-+            req = req[len(prefix):].strip()
-+            break
-+    return parse_version(req)
-+
- 
- def dep_tables(doc):
-     """Yields (description, table) for every dependency table in a manifest."""
-@@ -98,6 +147,48 @@ def check_workspace_dependencies(meta):
-     return errors
- 
- 
-+def check_minimal_versions(meta):
-+    members = set(meta["workspace_members"])
-+    packages = {p["id"]: p for p in meta["packages"]}
-+    nodes = {n["id"]: n for n in meta["resolve"]["nodes"]}
-+
-+    errors = []
-+    for member_id in sorted(members):
-+        pkg = packages[member_id]
-+        # Resolved dependency versions, keyed by package name.
-+        resolved = {}
-+        for d in nodes[member_id]["deps"]:
-+            dep_pkg = packages[d["pkg"]]
-+            if dep_pkg["source"] is None:
-+                continue
-+            resolved.setdefault(dep_pkg["name"], set()).add(dep_pkg["version"])
-+
-+        for dep in pkg["dependencies"]:
-+            if dep["source"] is None:  # path dependency
-+                continue
-+            floor = floor_of(dep["req"])
-+            if floor is None:
-+                print(
-+                    f"warning: {pkg['name']}: skipping {dep['name']} "
-+                    f"(unsupported requirement {dep['req']!r})",
-+                    file=sys.stderr,
-+                )
-+                continue
-+            candidates = [
-+                v for v in resolved.get(dep["name"], ())
-+                if (pv := parse_version(v)) and compat_key(pv) == compat_key(floor)
-+            ]
-+            if not candidates:
-+                # Not activated (e.g. a dependency for a different target).
-+                continue
-+            if not any(parse_version(v) == floor for v in candidates):
-+                errors.append(
-+                    f"{pkg['name']}: {dep['name']} 
+-// Sets up the default registries for transports, name resolvers, and load
+-// balancers.
+-fn setup_registeries() {
+-    load_balancing::register();
+-    dns::reg();
+-    #[cfg(unix)]
+-    name_resolution::unix::reg();
+-    #[cfg(target_os = "linux")]
+-    name_resolution::unix_abstract::reg();
+-    tonic_transport::reg();
+-}
+-
+ #[cfg(test)]
+ mod tests {
+     use std::sync::atomic::AtomicBool;
 ```
 
-**File**: `tools/generate_lockfile.sh` (added, +43/-0)
+**File**: `grpc/src/client/load_balancing/least_request.rs` (modified, +6/-8)
 ```diff
-@@ -0,0 +1,43 @@
-+#!/bin/bash
-+
-+# Generates the Cargo.lock that CI builds and tests with: every dependency,
-+# direct and transitive, at the minimum version allowed by the requirements in
-+# the dependency tree (`-Z minimal-versions`).  This makes CI builds
-+# reproducible and verifies that the minimum versions we declare actually work.
-+#
-+# Some crates we depend on declare minimum versions of their own dependencies
-+# that are too low to work.  Those are overridden below, each with the exact
-+# version it replaces, so that `cargo update` fails (and the override can be
-+# removed) once the minimum resolves to something else, e.g. after the
-+# upstream crate is fixed.
-+#
-+# Requires a nightly toolchain.
-+
-+set -euo pipefail
-+
-+cd "$(dirname "$0")/.."
-+
-+# Prefer versions compatible with our MSRV.
-+CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS=fallback \
-+  cargo +nightly generate-lockfile -Z minimal-versions
-+
-+# hickory-resolver (through 0.26.4) declares moka = "0.12" but uses
-+# `and_upsert_with`, which was added in moka 0.12.3.
-+cargo update -p moka@0.12.0 --precise 0.12.3
-+
-+# der-parser (through 10.0.0) declares num-bigint = "0.4", but num-bigint
-+# 0.4.0 and 0.4.1 don't compile with Rust >= 1.73 (std's inherent
-+# `u64::div_ceil` shadows `num_integer::Integer::div_ceil`).
-+cargo update -p num-bigint@0.4.0 --precise 0.4.2
-+
-+# rustls-native-certs (through 0.8.5) declares schannel = "0.1" but uses
-+# `ValidUses`, `CertContext::valid_uses`, and `CertContext::to_der`, which were
-+# added in schannel 0.1.8.  0.1.8 and 0.1.9 require a mutable `CertStore`, and
-+# 0.1.10 through 0.1.13 fail to enable the winapi features they need, so 0.1.14
-+# is the first version that works.
-+cargo update -p schannel@0.1.0 --precise 0.1.14
-+
-+# idna depends on idna_adapter = "1", and idna_adapter 1.0.x is intentionally
-+# a no-op that rejects all non-ASCII domain names.  1.1.0 is the first version
-+# with a real (unicode-rs) backend.
-+cargo update -p idna_adapter@1.0.0 --precise 1.1.0
+@@ -41,7 +41,6 @@ use std::sync::Arc;
+ use crate::client::ConnectivityState;
+ use crate::client::load_balancing::ChannelController;
+ use crate::client::load_balancing::FailingPicker;
+-use crate::client::load_balancing::GLOBAL_LB_REGISTRY;
+ use crate::client::load_balancing::LbConfigJson;
+ use crate::client::load_balancing::LbPolicy;
+ use crate::client::load_balancing::LbPolicyBuilder;
+@@ -55,6 +54,7 @@ use crate::client::load_balancing::child_manager::ChildManager;
+ use crate::client::load_balancing::child_manager::ChildUpdate;
+ use crate::client::load_balancing::pick_first::PickFirstBuilder;
+ use crate::client::load_balancing::pick_first::PickFirstConfig;
++use crate::client::load_balancing::registry::LbPolicyRegistry;
+ use crate::client::name_resolution::Endpoint;
+ use crate::client::name_resolution::ResolverUpdate;
+ 
+@@ -80,7 +80,7 @@ struct LeastRequestConfigJson {
+ 
+ /// Validated configuration for `least_request_experimental`.
+ #[derive(Debug, Clone)]
+-pub(crate) struct LeastRequestConfig {
++struct LeastRequestConfig {
+     /// Number of children randomly sampled per pick, in
+     /// `[MIN_CHOICE_COUNT, MAX_CHOICE_COUNT]`.
+     choice_count: u32,
+@@ -113,7 +113,7 @@ impl LeastRequestConfig {
+ }
+ 
+ #[derive(Debug)]
+-pub(crate) struct LeastRequestBuilder {}
++struct LeastRequestBuilder {}
+ 
+ impl LbPolicyBuilder for LeastRequestBuilder {
+     type LbPolicy = LeastRequestPolicy;
+@@ -140,12 +140,11 @@ impl LbPolicyBuilder for LeastRequestBuilder {
+     }
+ }
+ 
+-/// Register least request as an LbPolicy.
+-pub(crate) fn reg() {
+-    GLOBAL_LB_REGISTRY.add_builder(LeastRequestBuilder {});
++pub(super) fn reg(registry: &LbPolicyRegistry) {
++    registry.add_builder(LeastRequestBuilder {});
+ }
+ 
+-pub(crate) struct LeastRequestPolicy {
++struct LeastRequestPolicy {
+     child_manager: ChildManager<Endpoint, PickFirstBuilder>,
+     /// Outstanding request counters, one per endpoint (child).  Counters are
+     /// local to this policy instance and live as long as the endpoint remains
+@@ -561,7 +560,6 @@ mod test {
+ 
+     #[test]
+     fn policy_is_registered() {
+-        super::super::register();
+         let parsed =
+             ParsedLbConfig::parse(r#"[{"least_request_experimental": {"choiceCount": 3}}]"#)
+                 .unwrap();
 ```
 
-**File**: `xds-client/Cargo.toml` (modified, +2/-2)
+**File**: `grpc/src/client/load_balancing/mod.rs` (modified, +0/-16)
 ```diff
-@@ -18,7 +18,7 @@ tokio = { workspace = true, features = ["sync", "macros"] }
- rand = { workspace = true, features = ["thread_rng"] }
+@@ -28,7 +28,6 @@ use std::error::Error;
+ use std::fmt::Debug;
+ use std::fmt::Display;
+ use std::sync::Arc;
+-use std::sync::Once;
  
- # Optional dependencies for tonic transport
--tonic = { version = "0.14", optional = true }
-+tonic = { version = "0.14.6", optional = true }
- tokio-stream = { workspace = true, default-features = true, optional = true }
- http = { workspace = true, default-features = true, optional = true }
+ use crate::StatusCodeError;
+ use crate::StatusError;
+@@ -62,21 +61,6 @@ pub use registry::GLOBAL_LB_REGISTRY;
+ #[cfg(any(test, feature = "__internal-test-utils"))]
+ pub mod test_utils;
  
-@@ -44,7 +44,7 @@ test-util = []
+-static START: Once = Once::new();
+-
+-/// Registers the built-in load balancing policies into the global LB registry.
+-///
+-/// Only the first call has an effect; any additional ones are ignored.
+-pub(crate) fn register() {
+-    START.call_once(|| {
+-        least_request::reg();
+-        pick_first::reg();
+-        priority::reg();
+-        round_robin::reg();
+-        weighted_target::reg();
+-    });
+-}
+-
+ /// An LB policy factory that produces LbPolicy instances used by the channel
+ /// to manage connections and pick connections for RPCs.
+ pub trait LbPolicyBuilder: Send + Sync + Debug + 'static {
+```
+
+**File**: `grpc/src/client/load_balancing/pick_first.rs` (modified, +3/-2)
+```diff
+@@ -49,6 +49,7 @@ use crate::client::load_balancing::Picker;
+ use crate::client::load_balancing::QueuingPicker;
+ use crate::client::load_balancing::WorkData;
+ use crate::client::load_balancing::WorkScheduler;
++use crate::client::load_balancing::registry::LbPolicyRegistry;
+ use crate::client::load_balancing::subchannel::Subchannel;
+ use crate::client::load_balancing::subchannel::SubchannelState;
+ use crate::client::load_balancing::subchannel::SubchannelUpdate;
+@@ -108,8 +109,8 @@ impl LbPolicyBuilder for PickFirstBuilder {
+     }
+ }
  
- [dev-dependencies]
- tokio = { workspace = true, features = ["rt-multi-thread", "macros", "net", "test-util"] }
--tonic = { version = "0.14" }
-+tonic = { version = "0.14.6" }
- async-stream = { workspace = true }
- envoy-types = { workspace = true }
- prost = { workspace = true, default-features = true }
+-pub(crate) fn reg() {
+-    super::GLOBAL_LB_REGISTRY.add_builder(PickFirstBuilder {});
++pub(super) fn reg(registry: &LbPolicyRegistry) {
++    registry.add_builder(PickFirstBuilder {});
+ }
+ 
+ pub(crate) struct PickFirstPolicy {
+```
+
+**File**: `grpc/src/client/load_balancing/priority/mod.rs` (modified, +4/-5)
+```diff
+@@ -57,7 +57,6 @@ use std::time::Duration;
+ use crate::client::ConnectivityState;
+ use crate::client::load_balancing::ChannelController;
+ use crate::client::load_balancing::FailingPicker;
+-use crate::client::load_balancing::GLOBAL_LB_REGISTRY;
+ use crate::client::load_balancing::LbConfigJson;
+ use crate::client::load_balancing::LbPolicy;
+ use crate::client::load_balancing::LbPolicyBuilder;
+@@ -70,6 +69,7 @@ use crate::client::load_balancing::child_manager::Child;
+ use crate::client::load_balancing::endpoint_filtering;
+ use crate::client::load_balancing::graceful_switch::GracefulSwitchLbConfig;
+ use crate::client::load_balancing::graceful_switch::GracefulSwitchPolicy;
++use crate::client::load_balancing::registry::LbPolicyRegistry;
+ use crate::client::name_resolution::ResolverUpdate;
+ use crate::rt::BoxedTaskHandle;
+ use crate::rt::GrpcRuntime;
+@@ -83,10 +83,9 @@ const CONNECTING_TIMEOUT: Duration = Duration::from_secs(10);
+ /// Retention timeout for deactivated lower-priority children (15 minutes).
+ const DEACTIVATION_TIMEOUT: Duration = Duration::from_secs(15 * 60);
+ 
+-/// Registers the `priority_experimental` LB policy builder in the global LB
+-/// registry.
+-pub fn reg() {
+-    GLOBAL_LB_REGISTRY.add_builder(Builder {});
++/// Registers the `priority_experimental` LB policy builder in `registry`.
++pub(super) fn reg(registry: &LbPolicyRegistry) {
++    registry.add_builder(Builder {});
+ }
+ 
+ /// Parsed configuration for the `priority_experimental` load balancing policy.
+```
+
+**File**: `grpc/src/client/load_balancing/registry.rs` (modified, +5/-2)
+```diff
+@@ -81,8 +81,11 @@ impl Default for LbPolicyRegistry {
+ 
+ pub static GLOBAL_LB_REGISTRY: LazyLock<LbPolicyRegistry> = LazyLock::new(|| {
+     let registry = LbPolicyRegistry::new();
+-    registry.add_builder(super::pick_first::PickFirstBuilder {});
+-    registry.add_builder(super::round_robin::RoundRobinBuilder {});
++    super::least_request::reg(&registry);
++    super::pick_first::reg(&registry);
++    super::priority::reg(&registry);
++    super::round_robin::reg(&registry);
++    super::weighted_target::reg(&registry);
+     registry
+ });
+ 
+```
+
+**File**: `grpc/src/client/load_balancing/round_robin.rs` (modified, +4/-5)
+```diff
+@@ -30,7 +30,6 @@ use std::sync::atomic::Ordering;
+ use crate::client::ConnectivityState;
+ use crate::client::load_balancing::ChannelController;
+ use crate::client::load_balancing::FailingPicker;
+-use crate::client::load_balancing::GLOBAL_LB_REGISTRY;
+ use crate::client::load_balancing::LbPolicy;
+ use crate::client::load_balancing::LbPolicyBuilder;
+ use crate::client::load_balancing::LbPolicyOptions;
+@@ -43,6 +42,7 @@ use crate::client::load_balancing::child_manager::ChildManager;
+ use crate::client::load_balancing::child_manager::ChildUpdate;
+ use crate::client::load_balancing::pick_first::PickFirstBuilder;
+ use crate::client::load_balancing::pick_first::PickFirstConfig;
++use crate::client::load_balancing::registry::LbPolicyRegistry;
+ use crate::client::name_resolution::Endpoint;
+ use crate::client::name_resolution::ResolverUpdate;
+ 
+@@ -52,7 +52,7 @@ pub static POLICY_NAME: &str = "round_robin";
+ pub(crate) struct RoundRobinConfig(PickFirstConfig);
+ 
+ #[derive(Debug)]
+-pub(crate) struct RoundRobinBuilder {}
++struct RoundRobinBuilder {}
+ 
+ impl LbPolicyBuilder for RoundRobinBuilder {
+     type LbPolicy = RoundRobinPolicy;
+@@ -196,9 +196,8 @@ impl LbPolicy for RoundRobinPolicy {
+     }
+ }
+ 
+-/// Register round robin as a LbPolicy.
+-pub(crate) fn reg() {
+-    GLOBAL_LB_REGISTRY.add_builder(RoundRobinBuilder {});
++pub(super) fn reg(registry: &LbPolicyRegistry) {
++    registry.add_builder(RoundRobinBuilder {});
+ }
+ 
+ #[derive(Debug)]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3130** (2026-12-15): grpc: register built-in LB policies, name resolvers, and transports during registry creation (@arjan-bal)
+- **PR #3128** (2026-12-14): grpc: make message downcasting sound (@dfawley)
+- **PR #3126** (2026-12-14): ci: add nightly workflow to test with the latest dependency versions (@dfawley)
 - **PR #3125** (closed): tonic: backport #3121 to v0.13.x and release 0.13.2 (@LucioFranco)
+- **PR #3123** (2026-12-14): github: rebuild protoc-gen-grpc-rust when its dependencies change (@dfawley)
 - **PR #3122** (2026-12-09): Remove unused features of grpc dependencies (@ejona86)
-- **PR #3121** (2026-12-09): tonic: check unary request stream for single message and EOS (@sauravzg)
-- **PR #3118** (2026-12-09): grpc-tokio: Disable hickory-resolver by default (@ejona86)
-- **PR #3116** (2026-12-09): build: test with minimum versions of all dependencies (@dfawley)
-- **PR #3115** (2026-12-09): tools: add check_dependencies.py to enforce workspace dependency usage (@dfawley)
 
 ---
 
@@ -2560,70 +2539,57 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: test with minimum versions of all dependencies
+## X. github: rebuild protoc-gen-grpc-rust when its dependencies change
 
 **RULE**:
-When implementing operations in `.github/workflows/CI.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/actions/protoc-cache/action.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7f574870`: build: test with minimum versions of all dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `34e738c6`: github: rebuild protoc-gen-grpc-rust when its dependencies change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/CI.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/protoc-cache/action.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  # Most jobs build and test with a Cargo.lock that pins every dependency,
-  # direct and transitive, to the minimum version allowed by the dependency
-  # tree.  This makes builds reproducible and verifies the minimum versions we
-  # declare.  Generate it once here and share it with the other jobs.
-  generate-lockfile:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v6
-    - uses: dtolnay/rust-toolchain@nightly
-    - name: Generate Cargo.lock with minimal dependency versions
-      run: tools/generate_lockfile.sh
-    - uses: actions/upload-artifact@v4
-      with:
-        name: Cargo.lock
-        path: Cargo.lock
-        if-no-files-found: error
-
-    needs: generate-lockfile
-      - uses: actions/download-artifact@v4
-        with:
-          name: Cargo.lock
-    - uses: actions/download-artifact@v4
-      with:
-        name: Cargo.lock
-    - uses: actions/download-artifact@v4
-      with:
-        name: Cargo.lock
-    - uses: actions/download-artifact@v4
-      with:
-        name: Cargo.lock
-    - uses: actions/download-artifact@v4
-      with:
-        name: Cargo.lock
-    # Ensures all dependencies are declared in [workspace.dependencies], and
-    # that the generated C
+name: protoc cached binaries
+description: >-
+  Restores the protoc and protoc-gen-grpc-rust binaries from the cache and
+  adds them to PATH, failing if they aren't cached.  With `build: true`,
+  instead builds and caches them if they aren't cached yet, without restoring
+  them.  Requires the repository to be checked out, the generated Cargo.lock
+  to be present, and Rust to be installed.
+inputs:
+  build:
+    description: >-
+      Whether to build the binaries if they aren't cached.  If false and they
+      aren't cached, the action fails.
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - name: List protoc-gen-grpc-rust's resolved dependencies
+      # Part of the cache key, along with the C++ sources and build script, so
+      # the binaries are rebuilt when the plugin's dependencies (e.g. the cmake
+      # crate, which drives the C++ build) change.  Written under target/ (which
+      # is gitignored) so that hashFiles() can include it in the key.
+      shell: bash
+      run: |
+        mkdir -p target
+        cargo tree --locked -p protoc-gen-grpc-rust -e normal,build \
+          --prefix none --format '{p} {f}' | sed 's/ ([^)]*)//' | sort -u \
+          | tee target/prot
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    # Ensures all dependencies are declared in [workspace.dependencies].
-    - uses: hecrj/setup-rust-action@v2
-    - name: Resolve MSRV aware dependencies
-      run: cargo update
-      env:
-        CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS: fallback
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7f574870` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `34e738c6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

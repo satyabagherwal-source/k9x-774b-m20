@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T07:26:55.642Z",
+  "last_updated": "2026-12-15T07:37:18.092Z",
   "total_records": 4107,
   "domains": {
     "A": {
@@ -11857,8 +11857,8 @@
       "title": "Architecture Intelligence: grpc/grpc-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-architecture-intelligence-grpc-grpc-rust-core-invariants.md",
       "repository": "grpc/grpc-rust",
-      "content_hash": "1761b0d49de35fb4b59b419033a727a7a2aed819363e253164525cfd388c5b61",
-      "created_at": "2026-12-12T01:35:50.448Z"
+      "content_hash": "397d8cd5bbec0dc7bb8883a1c019ae6bd78a88b28bbb8116f554bcd04e50ea37",
+      "created_at": "2026-12-15T07:36:58.031Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants",
@@ -11893,8 +11893,8 @@
       "title": "Architecture Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-learnings-architecture-intelligence-grpc-grpc-rust-learnings-core.md",
       "repository": "grpc-grpc-rust-learnings",
-      "content_hash": "6ad0b86c736744a0f6ceedfec42a670ffe14ff0563a44b40322eb57436edc516",
-      "created_at": "2026-12-12T01:36:00.234Z"
+      "content_hash": "4c92f21cffca446e98aeca62322c057ac3a5ea7bd840dcb3d4d71153b7329db3",
+      "created_at": "2026-12-15T07:37:13.543Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-",
@@ -37654,8 +37654,8 @@
       "title": "Quality & Verification Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fabio-rovai-open-ontologies-quality-verification-intelligence-fabio-rovai-open-o.md",
       "repository": "fabio-rovai/open-ontologies",
-      "content_hash": "aa2fce3cfe2097d3ac65b7b06ff31ea75736a7b58babdc41af2d63731b47e461",
-      "created_at": "2026-12-14T05:40:38.395Z"
+      "content_hash": "aafaf29c4b0d12846a2877a51495dea7af89ea126a49a0c64727f71fe84d13d9",
+      "created_at": "2026-12-15T07:37:04.729Z"
     },
     "domain_intelligence-research-knowledge-intelligence-harness-hub-qwen3-8-27b-opencode-adapted-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-harness-hub-qwen3-8-27b-opencode-adapted-core-in",
@@ -43949,8 +43949,8 @@
       "title": "Quality & Verification Intelligence: fabio-rovai-open-ontologies-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fabio-rovai-open-ontologies-learnings-quality-verification-intelligence-fabio-ro.md",
       "repository": "fabio-rovai-open-ontologies-learnings",
-      "content_hash": "d9d480b1dfa7905246c614c4c4794fb010c5038012f0cef58d7b37099d5d7715",
-      "created_at": "2026-12-14T05:41:36.262Z"
+      "content_hash": "43d8e57efb5b6ca3aa6aeab6667fc1cf85cab5e4413e633f0cf74b153af87e51",
+      "created_at": "2026-12-15T07:37:16.511Z"
     },
     "DOM-H-23B9B1A9": {
       "record_id": "DOM-H-23B9B1A9",
@@ -46185,8 +46185,8 @@
       "title": "Search & Distribution Intelligence: StarTrail-org/LEANN Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-startrail-org-leann-search-distribution-intelligence-startrail-org-leann-core-in.md",
       "repository": "StarTrail-org/LEANN",
-      "content_hash": "96d73ef17c61aad28ec19f342faaf3ac0f897d57be3aa1fd82375b1791fbc1d1",
-      "created_at": "2026-12-03T20:13:14.625Z"
+      "content_hash": "8d1365d329c7e91bd7b516230b73a3a7cfef0add974c7eb3120eb315d5828a69",
+      "created_at": "2026-12-15T07:37:09.472Z"
     },
     "domain_intelligence-search-distribution-intelligence-startrail-org-leann-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-startrail-org-leann-learnings-core-invariants",
@@ -46194,8 +46194,8 @@
       "title": "Search & Distribution Intelligence: startrail-org-leann-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-startrail-org-leann-learnings-search-distribution-intelligence-startrail-org-lea.md",
       "repository": "startrail-org-leann-learnings",
-      "content_hash": "7e97573896b71f99d4e7b6df8ba07108d829d76b4d08c5085e332c0afb11a91a",
-      "created_at": "2026-12-03T20:13:22.255Z"
+      "content_hash": "612e97094af72e1979daf221467369b9c83278f2a2dfc0126684d766c270663d",
+      "created_at": "2026-12-15T07:37:18.092Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-ocr-1-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-ocr-1-0-core-invariants",

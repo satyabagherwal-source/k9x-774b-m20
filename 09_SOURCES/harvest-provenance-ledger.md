@@ -19104,3 +19104,6 @@ Every entry in this ledger must capture:
 | `learn-github-touchlab-kermit` | `https://github.com/touchlab/Kermit` | `0529ac32` | Multi-dimensional audit evidence | 2026-12-15T07:10:09.454Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `84680996` | Multi-dimensional audit evidence | 2026-12-15T07:10:20.535Z |
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `c7aa3888` | Multi-dimensional audit evidence | 2026-12-15T07:26:47.595Z |
+| `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `b8ee4f11` | Multi-dimensional audit evidence | 2026-12-15T07:36:57.387Z |
+| `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `520c7ec9` | Multi-dimensional audit evidence | 2026-12-15T07:37:04.123Z |
+| `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `235f84c6` | Multi-dimensional audit evidence | 2026-12-15T07:37:08.784Z |

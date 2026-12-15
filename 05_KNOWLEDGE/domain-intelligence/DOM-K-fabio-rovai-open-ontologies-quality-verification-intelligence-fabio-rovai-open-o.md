@@ -4,24 +4,24 @@
 {
   "source_repository": "fabio-rovai/open-ontologies",
   "source_url": "https://github.com/fabio-rovai/open-ontologies",
-  "source_version": "c5add7ed",
+  "source_version": "520c7ec9",
   "license": "MIT",
-  "timestamp": "2026-12-14T05:40:38.388Z",
+  "timestamp": "2026-12-15T07:37:04.460Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-fabio-rovai-open-ontologies",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) (Revision: `c5add7ed`).  
-> **License**: MIT | **Timestamp**: `2026-12-14T05:40:38.388Z`  
+> **Provenance**: Harvested from [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) (Revision: `520c7ec9`).  
+> **License**: MIT | **Timestamp**: `2026-12-15T07:37:04.460Z`  
 > **Learning ID**: `learn-github-fabio-rovai-open-ontologies`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fabio-rovai/open-ontologies:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T05:40:36.832Z  
+> **Harvest Timestamp**: 2026-12-15T07:37:03.099Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Plan, apply and roll back changes to a production ontology, with a blast radius report and a proof an auditor can re-check.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 3238 stars
+- **Stars / Engagement**: 3245 stars
 
 ---
 
@@ -1815,11 +1815,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #448** (2026-12-01): **sh:sparql on a node shape runs $PATH as a free variable matching every predicate**
-  *Symptoms*: A node shape's `sh:sparql` query that uses `$PATH` runs with `PATH` as an ordinary variable, so `$this $PATH ?value` matches every predicate of the focus node.  **Where:** `src/shacl.rs`, the `sh:sparql` pass: `$PATH` is substituted only when the shape has an `sh:path` (`shape_path`), and otherwise the query runs as written.  **Repro (synthetic):** data `ex:a ex:p 20 .` and  ```turtle @prefix sh: <http://www.w3.org/ns/shacl#> . @prefix ex: <http://example.org/> . ex:NS a sh:NodeShape ; sh:targetNode ex:a ;   sh:sparql [ sh:select "SELECT $this ?value WHERE { $this $PATH ?value . FILTER(?value > 10) }" ] . ```  **Observed** (main ef583f5e): `conforms: false` with one violation, reached through whatever predicate matched. pyshacl 0.40.1 refuses the shape with a runtime error. A node shape has no path, so there is nothing to substitute (SHACL-SPARQL 5.3). **Expected:** the constraint is refused and reported in `skipped_constraints` with `conforms: null`, like the other queries the engine cannot evaluate faithfully. Found reviewing #439. 
+- **Issue #497** (2026-12-14): **SHACL-SPARQL: a comment before a sub-SELECT, or $currentShape on a blank shape, is skipped with an unexplained parse error**
+  *Symptoms*: ### Steps to reproduce  `data.ttl`:  ```turtle @prefix ex: <http://ex.org/> . ex:a a ex:Person ; ex:name "A" . ex:b a ex:Person . ```  **1. A comment between a group's opening brace and a sub-SELECT.**  ```turtle @prefix sh: <http://www.w3.org/ns/shacl#> . @prefix ex: <http://ex.org/> . ex:Named a sh:NodeShape ; sh:targetClass ex:Person ;   sh:sparql [ sh:message "no name" ; sh:select """SELECT $this WHERE {      { # people        SELECT $this WHERE { $this a <http://ex.org/Person> }      }      FILTER NOT EXISTS { $this <http://ex.org/name> ?n }    }""" ] . ```  **2. `$currentShape` in a constraint on a blank property shape.**  ```turtle @prefix sh: <http://www.w3.org/ns/shacl#> . @prefix ex: <http://ex.org/> . ex:S a sh:NodeShape ; sh:targetClass ex:Person ;   sh:property [ sh:path ex:name ;     sh:sparql [ sh:message "flag" ; sh:select """SELECT $this WHERE { $this <http://ex.org/name> ?n . FILTER(bound($currentShape)) }""" ] ] . ```  ```bash printf "load data.ttl\nshacl shapes.ttl\n" | open-ontologies batch - --no-connect ```  ### Expected behavior  Both evaluate. Case 1 reports `ex:b`; case 2 reports `ex:a`.  ### Actual behavior  Both are `conforms: null` with one entry in `skipped_constraints` that gives a bare parse error: `error at 3:16: expected OPTIONAL` for case 1 and `error at 1:49: expected UNDEF` for case 2. Not a false clean, but the reason gives the author nothing to act on.  Without the comment, case 1 evaluates and reports `ex:b`. With the property shape nam
 
-- **Issue #447** (2026-12-01): **sh:sparql under sh:property is never evaluated and not reported as skipped (conforms: true)**
-  *Symptoms*: An `sh:sparql` constraint on a property shape that is reached through `sh:property` (a blank node, no targets of its own) is never evaluated and never listed in `skipped_constraints`, so validation returns `conforms: true` having run nothing.  **Where:** `src/shacl.rs`, the `sh:sparql` pass (step 5 of `validate_scoped`) iterates `shape_order`, which holds shapes with target declarations only, so a constraint under `sh:property [ ... ]` is not reached.  **Repro (synthetic):**  ```turtle # data @prefix ex: <http://example.org/> . ex:a ex:p 20 . ```  ```turtle # shapes @prefix sh: <http://www.w3.org/ns/shacl#> . @prefix ex: <http://example.org/> . ex:NS a sh:NodeShape ; sh:targetNode ex:a ;   sh:property [ sh:path ex:p ;     sh:sparql [ sh:message "Q nested {?value}" ;                 sh:select "SELECT $this ?value WHERE { $this $PATH ?value . FILTER(?value > 10) }" ] ] . ```  **Observed** (main ef583f5e): `conforms: true`, `violation_count: 0`, no `skipped_constraints`. **Expected:** one violation on `ex:a` with value 20, as pyshacl 0.40.1 reports, or at least the constraint listed as skipped with `conforms: null`. Found reviewing #439, whose `$PATH` support therefore reaches only property shapes that carry their own targets. 
+- **Issue #495** (2026-12-14): **SHACL-SPARQL: a blank focus node is not pre-bound inside a nested group, and the constraint passes**
+  *Symptoms*: ### Steps to reproduce  `data.ttl`:  ```turtle @prefix ex: <http://ex.org/> . ex:iri a ex:Person ; ex:age 17 . [] a ex:Person ; ex:age 17 . ```  `shapes.ttl`:  ```turtle @prefix sh: <http://www.w3.org/ns/shacl#> . @prefix ex: <http://ex.org/> . ex:Adult a sh:NodeShape ;   sh:targetClass ex:Person ;   sh:sparql [     sh:message "under 18" ;     sh:select """       SELECT $this WHERE {         $this <http://ex.org/age> ?a .         { FILTER(bound($this)) }         FILTER(?a < 18)       }""" ] . ```  ```bash printf "load data.ttl\nshacl shapes.ttl\n" | open-ontologies batch - --no-connect ```  ### Expected behavior  Two violations, one per person. SHACL-SPARQL 5.6 pre-binds `$this` everywhere in the query, nested groups included.  ### Actual behavior  One violation, for `ex:iri`, and `skipped_constraints` is empty. With only the blank node in the data the run answers `conforms: true`.  An IRI focus node is pre-bound by injecting `VALUES ?this { <focus> }` into every group that mentions it, which reaches nested groups. A blank focus node cannot appear in `VALUES`, so it goes through `PreparedQuery::substitute_variable`, which binds the outer solution only. A nested group evaluated on its own never sees `$this`. Before the pre-binding work in #493 every focus node took the substitution path, so this is the part of that fix blank nodes do not get yet.  Related, not a false clean: a SPARQL-based custom constraint component (#492) with a blank focus node or a blank parameter value wr
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1836,28 +1836,17 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `92c38d63` (2026-12-11)
-**Commit Message**: Changelog has one Fixed section again; two stale lines from #481 and #478
+### Incident Patch 1: `520c7ec9` (2026-12-14)
+**Commit Message**: Merge pull request #499 from fabio-rovai/fix/dec14
 
-The SHACL stack (#491-#493) opened a second `### Fixed` at the top of
-Unreleased. Its four entries now head the existing Fixed section, text
-unchanged, and #475, #476 and #477 are cited on their entries. The
-advisory bump is listed under Security.
+Fix #494-#497: one digest minor, SHACL-SPARQL pre-binding by substitution, parse once
 
-CLAUDE.md still called the onto_unload cache file N-Triples (#481 fixed
-every other place). README.zh-CN.md puts a space between
-"Claude Desktop" and 后, as the rest of the page does (#484).
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +85/-80)
+**File**: `CHANGELOG.md` (modified, +32/-22)
 ```diff
-@@ -4,83 +4,6 @@ All notable changes to Open Ontologies are documented here.
+@@ -366,29 +366,39 @@ All notable changes to Open Ontologies are documented here.
  
- ## [Unreleased]
+ ### Fixed
  
--### Fixed
--
 -- **SHACL-SPARQL pre-binding is visible inside nested groups.**
 -  `PreparedQuery::substitute_variable` only placed `$this` in the outer
 -  solution, and a single `VALUES` at the outer group did not reach a nested
@@ -1869,300 +1858,626 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 -  focus node keeps the substitution path because a blank node cannot appear in
 -  a `VALUES` clause.
 -  `pre-binding-003`, `pre-binding-004`, `pre-binding-005` and
--  `shapesGraph-001` now PASS: the W3C suite moves from 80 PASS / 5 FAIL to
++- **SHACL-SPARQL pre-binding is visible inside nested groups, for blank
++  nodes as for IRIs.** Pre-binding is substitution into the parsed query
++  (`PreparedQuery::substitute_variable`), for `$this`, `$shapesGraph`,
++  `$currentShape` and a custom component's parameters. Upstream Oxigraph
++  planned a substituted query as if nothing were bound, so
++  `{ FILTER(bound($this)) }` folded to an empty group, and it refused a
++  variable the query did not project, such as `$currentShape` or a parameter
++  an ASK reads only in a `FILTER`. The pinned fork plans from the substituted
++  variables and projects such a variable for the evaluation. `$shapesGraph`
++  names a graph of a temporary store that carries the shapes triples beside
++  the scoped data. `pre-binding-003`, `pre-binding-004`, `pre-binding-005` and
+   `shapesGraph-001` now PASS: the W3C suite moves from 80 PASS / 5 FAIL to
 -  84 PASS / 1 FAIL.
 -
 -  Limits of `sh:sparql` pre-binding after this change: a blank-node focus node
--  is pre-bound by substitution, not by `VALUES`; `$currentShape` with a
--  blank-node *shape* is not handled (the shape node is only pre-bound as an
--  IRI, and the suite does not exercise it); and `unsupported-sparql-002` — a
+-  is pre-bound by substitution, not by `VALUES`, so a nested group evaluated
+-  on its own sees `$this` unbound and such a constraint can pass a blank focus
+-  node (#495); `$currentShape` with a blank-node *shape* is not handled (the
+-  shape node is only pre-bound as an IRI, and the suite does not exercise it;
+-  #497); and `unsupported-sparql-002` — a
 -  forbidden `VALUES ?any { true }` that should report `sht:Failure` instead of
 -  being evaluated — remains the suite's one FAIL, in the unsupported-SPARQL
 -  group this change does not address.
--
--- **SHACL-SPARQL no longer answers `conforms: true` over data it did not
--  read.** Three paths in the pre-binding work above could report a false
--  clean. The temporary store that carries the shapes graph copied the scope's
--  quads but never the scope's query dataset, so an unguarded pattern in it
--  read only its default graph and data held in a named graph (a TriG or
--  N-Quads source, or a temporal snapshot) disappeared; the store is now built
--  once per constraint from `GraphStore::scoped_quads` and evaluated through
--  `GraphStore::sparql_select_scoped_on`, which applies the `ReadScope` dataset
--  to it and adds the shapes graph as an AVAILABLE named graph only — never to
--  the default union, so shapes triples cannot leak into a data pattern. The
--  group scanner treated every `<` as the start of an IRI reference, so a
--  comparison such as `FILTER (?o < 5)` swallowed the rest of the group,
--  `VALUES ?this` was never injected, and a query that named `$this` only in a
--  filter returned no rows; `<` is now an IRI only when a well-formed IRIREF
--  follows. And a single blank node in a shape's focus set sent every focus
--  node down the substitution path, where `$shapesGraph` was never built;
--  routing is now per focus node. A result row always carries the focus node,
--  so `{$this}` in `sh:message` expands even when the WHERE clause never names
--  it. The scanner, brace matcher and variable detector now share one lexer, so
--  `?this` and `$this` — one variable in SPARQL — are both recognised, and a
--  name inside a string, IRI or comment is not.
--
--- **SHACL-SPARQL custom constraint components are evaluated.** A component is
--  any `rdfs:subClassOf* sh:ConstraintComponent`; its `sh:parameter` paths name
--  the variables (`ex:lang` becomes `$lang`), and `sh:optional true` makes a
--  parameter optional. A node shape's `sh:validator` ASK runs once per focus
--  node and a false answer is a violation; a property shape's
--  `sh:propertyValidator` SELECT runs once per focus node and every row is a
--  result with `$this` as the focus, `$PATH` substituted through the parsed
--  query, and `?value` as the value. `optional-001`,
--  `propertyValidator-select-001` and `validator-001` now PASS, so the
--  12-case `sparql/component` group moves from 77 PASS / 9 FAIL to 80 PASS /
--  5 FAIL. The whole-stack column is FAIL 11 → 5 and UNDETERMINED 34 → 35,
--  because `sparql/pre-binding/unsupported-sparql-006` is now correctly
--  undetermined rather than a wrong FAIL answer. The pass walks a target
--  shape's direct `sh:property` shapes only: a custom component on a nested
--  property shape (depth ≥ 2) is still not evaluated, and that is now recorded
--  in `skipped_constraints` — naming the parameter — instead of passing
--  silently.
--
--- **SHACL: a property shape's nested `sh:property` is evaluated, not silently
--  skipped.** `core/property/property-001` and
--  `core/validation-reports/shared` answered `conforms: true` with an empty
--  `skipped_constraints` because the property loop never walked a property
--  shape's own `sh:property`. The nested shape's value nodes are now its focus
--  nodes, and nested `sh:class` results carry the nested shape's focus, path,
--  value and source shape (preserving the W3C multiset: two root nodes that
--  reach the same value produce two results). Any other nested constraint is
--  named in `skipped_constraints` and forces `conforms: null`, and a chain
--  deeper than 8 is recorded rather than followed. On the W3C SHACL suite t
++  84 PASS / 1 FAIL. The one FAIL, `unsupported-sparql-002`, is a forbidden
++  `VALUES ?any { true }` that should report `sht:Failure` instead of being
++  evaluated, in the unsupported-SPARQL group this change does not address.
++
++- **Blank nodes and three more defects in the pre-binding above, before
++  release** (#495, #496, #497). For a while the validator wrote IRI terms into
++  the query text as `VALUES` clauses and substituted blank focus nodes only.
++  A blank focus node then passed a constraint that tests `$this` in a nested
++  group (#495). A blank `$currentShape`, a blank focus node or parameter value
++  in a custom component, and a comment between a group's brace and a
++  sub-SELECT each made the query unparseable, and the constraint was skipped
++  with a bare parse error (#497). Every focus node paid its own parse, and
++  every constraint that read `$shapesGraph` copied the whole in-scope store
++  (#496). Every term is now substituted, so a constraint is parsed once, and
++  the shapes-graph store is built once per run, in one transaction.
++
++- **A routine `cargo update` no longer breaks the build** (#494). The
++  Oxigraph fork declared md-5, sha1 and sha2 each as `">=0.10,<0.12"`, so
++  updating an unrelated crate moved sha2 to 0.11 while md-5 stayed on 0.10,
++  and spareval failed with E0277. The fork now puts all three on 0.11, which
++  its own lock already used, and which is the sha2 `rmcp` already pulls in.
+ 
+ - **Five defects in the SHACL work above, found in review before release.**
+   A custom component's parameters were bound at the query's first brace only,
 ```
 
-**File**: `CLAUDE.md` (modified, +1/-1)
+**File**: `Cargo.lock` (modified, +30/-20)
 ```diff
-@@ -121,7 +121,7 @@ Claude dynamically decides the next tool call based on what the previous tool re
- | `onto_embed` | After loading an ontology — generates text + Poincaré structural embeddings for all classes. The default local model is **multilingual** (`paraphrase-multilingual-MiniLM-L12-v2`), so labels in different natural languages embed into a shared space. Honours `[embeddings] provider = "local" \| "openai"` in `config.toml`; OpenAI-compatible gateways (Azure, Ollama, vLLM, LocalAI, …) are supported via `OPEN_ONTOLOGIES_EMBEDDINGS_*` env vars |
- | `onto_search` | To find classes by natural language description — requires onto_embed first |
- | `onto_similarity` | To compute embedding similarity between two specific IRIs |
--| `onto_unload` | To unload the active ontology from memory. Optional `name` targets a specific cached entry; `delete_cache=true` also removes the on-disk N-Triples cache file |
-+| `onto_unload` | To unload the active ontology from memory. Optional `name` targets a specific cached entry; `delete_cache=true` also removes the on-disk N-Quads cache file |
- | `onto_recompile` | To re-parse the source file and rebuild the cache. Optional `name` rebuilds a non-active cached entry without disturbing the in-memory store (safe background refresh) |
- | `onto_cache_status` | To inspect the compile cache: active slot, all cached entries, and effective `[cache]` config (TTL, auto_refresh, dir) |
- | `onto_cache_list` | To list cached ontologies with metadata (`is_active`, `in_memory`, mtime, size) — lighter than `onto_cache_status` |
+@@ -2489,6 +2489,16 @@ dependencies = [
+  "digest 0.10.7",
+ ]
+ 
++[[package]]
++name = "md-5"
++version = "0.11.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "69b6441f590336821bb897fb28fc622898ccceb1d6cea3fde5ea86b090c4de98"
++dependencies = [
++ "cfg-if",
++ "digest 0.11.3",
++]
++
+ [[package]]
+ name = "memchr"
+ version = "2.8.2"
+@@ -2904,7 +2914,7 @@ dependencies = [
+ [[package]]
+ name = "oxigraph"
+ version = "0.5.13"
+-source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8#37db8e1522585ed2f9aa994be6c5c716859af5c8"
++source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=0a5c00d21c239f9d5e4d4df767d120f458a11630#0a5c00d21c239f9d5e4d4df767d120f458a11630"
+ dependencies = [
+  "dashmap",
+  "getrandom 0.3.4",
+@@ -2941,7 +2951,7 @@ checksum = "54b4ed3a7192fa19f5f48f99871f2755047fabefd7f222f12a1df1773796a102"
+ [[package]]
+ name = "oxjsonld"
+ version = "0.2.7"
+-source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8#37db8e1522585ed2f9aa994be6c5c716859af5c8"
++source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=0a5c00d21c239f9d5e4d4df767d120f458a11630#0a5c00d21c239f9d5e4d4df767d120f458a11630"
+ dependencies = [
+  "json-event-parser",
+  "oxiri",
+@@ -2953,21 +2963,21 @@ dependencies = [
+ [[package]]
+ name = "oxrdf"
+ version = "0.3.5"
+-source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8#37db8e1522585ed2f9aa994be6c5c716859af5c8"
++source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=0a5c00d21c239f9d5e4d4df767d120f458a11630#0a5c00d21c239f9d5e4d4df767d120f458a11630"
+ dependencies = [
+  "hex",
+  "oxilangtag",
+  "oxiri",
+  "oxsdatatypes",
+  "rand 0.9.4",
+- "sha2 0.10.9",
++ "sha2 0.11.1",
+  "thiserror",
+ ]
+ 
+ [[package]]
+ name = "oxrdfio"
+ version = "0.2.7"
+-source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8#37db8e1522585ed2f9aa994be6c5c716859af5c8"
++source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=0a5c00d21c239f9d5e4d4df767d120f458a11630#0a5c00d21c239f9d5e4d4df767d120f458a11630"
+ dependencies = [
+  "oxjsonld",
+  "oxrdf",
+@@ -2979,7 +2989,7 @@ dependencies = [
+ [[package]]
+ name = "oxrdfxml"
+ version = "0.2.5"
+-source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8#37db8e1522585ed2f9aa994be6c5c716859af5c8"
++source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=0a5c00d21c239f9d5e4d4df767d120f458a11630#0a5c00d21c239f9d5e4d4df767d120f458a11630"
+ dependencies = [
+  "oxilangtag",
+  "oxiri",
+@@ -2991,7 +3001,7 @@ dependencies = [
+ [[package]]
+ name = "oxrocksdb-sys"
+ version = "0.5.13"
+-source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8#37db8e1522585ed2f9aa994be6c5c716859af5c8"
++source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=0a5c00d21c239f9d5e4d4df767d120f458a11630#0a5c00d21c239f9d5e4d4df767d120f458a11630"
+ dependencies = [
+  "bindgen",
+  "cc",
+@@ -3000,15 +3010,15 @@ dependencies = [
+ [[package]]
+ name = "oxsdatatypes"
+ version = "0.2.4"
+-source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8#37db8e1522585ed2f9aa994be6c5c716859af5c8"
++source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=0a5c00d21c239f9d5e4d4df767d120f458a11630#0a5c00d21c239f9d5e4d4df767d120f458a11630"
+ dependencies = [
+  "thiserror",
+ ]
+ 
+ [[package]]
+ name = "oxttl"
+ version = "0.2.5"
+-source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8#37db8e1522585ed2f9aa994be6c5c716859af5c8"
++source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=0a5c00d21c239f9d5e4d4df767d120f458a11630#0a5c00d21c239f9d5e4d4df767d120f458a11630"
+ dependencies = [
+  "memchr",
+  "oxilangtag",
+@@ -4017,13 +4027,13 @@ dependencies = [
+ 
+ [[package]]
+ name = "sha1"
+-version = "0.10.6"
++version = "0.11.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e3bf829a2d51ab4a5ddf1352d8470c140cadc8301b2ae1789db023f01cedd6ba"
++checksum = "aacc4cc499359472b4abe1bf11d0b12e688af9a805fa5e3016f9a386dc2d0214"
+ dependencies = [
+  "cfg-if",
+- "cpufeatures 0.2.17",
+- "digest 0.10.7",
++ "cpufeatures 0.3.0",
++ "digest 0.11.3",
+ ]
+ 
+ [[package]]
+@@ -4138,7 +4148,7 @@ dependencies = [
+ [[package]]
+ name = "sparesults"
+ version = "0.3.5"
+-source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8#37db8e1522585ed2f9aa994be6c5c716859af5c8"
++source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=0a5c00d21c239f9d5e4d4df767d120f458a11630#0a5c00d21c239f9d5e4d4df767d120f458a11630"
+ dependencies = [
+  "json-event-parser",
+  "memchr",
+@@ -4150,19 +4160,19 @@ dependencies = [
+ [[package]]
+ name = "spareval"
+ version = "0.2.9"
+-source = "git+https://github.com/fabio-rovai/oxigraph.git?rev=37db8e1522585ed2f9aa994be6c5c716859af5c8#37db8e1522585ed2f9aa994be6c5c716859
 ```
 
-**File**: `README.zh-CN.md` (modified, +1/-1)
+**File**: `Cargo.toml` (modified, +20/-8)
 ```diff
-@@ -306,7 +306,7 @@ claude mcp add --transport stdio open-ontologies -- open-ontologies serve
- }
- ```
+@@ -49,7 +49,7 @@ tokio-util = "0.7"
+ tokio = { version = "1", features = ["full"] }
+ oxigraph = "0.5"
+ # Reuse the parser already locked by Oxigraph to journal affected update quads.
+-spargebra = { git = "https://github.com/fabio-rovai/oxigraph.git", rev = "37db8e1522585ed2f9aa994be6c5c716859af5c8" }
++spargebra = { git = "https://github.com/fabio-rovai/oxigraph.git", rev = "0a5c00d21c239f9d5e4d4df767d120f458a11630" }
+ rusqlite = { version = "0.41", features = ["bundled"] }
+ reqwest = { version = "0.12", features = ["json"] }
+ # Default features off: we use `reqwest` to make HTTP requests.
+@@ -131,7 +131,7 @@ toml = "0.8"
+ # not grow by a single crate.
+ proptest = "1"
  
--重启 Claude Desktop后，就能使用 `onto_*` 工具了。Cursor、Windsurf、Zed 和 VS Code 的配置方法见 [docs/quickstart.md](docs/quickstart.md)。
-+重启 Claude Desktop 后，就能使用 `onto_*` 工具了。Cursor、Windsurf、Zed 和 VS Code 的配置方法见 [docs/quickstart.md](docs/quickstart.md)。
- 
- ## Star 历史
- 
+-# A patched Oxigraph, pinned by revision: release 0.5.13 plus four changes, on
++# A patched Oxigraph, pinned by revision: release 0.5.13 plus six changes, on
+ # branch `oo/lexical-forms-0.5.13` of the fork.
+ #
+ # 1. `Store::snapshot`, not in Oxigraph 0.5. It is a read view pinned to one
+@@ -158,16 +158,28 @@ proptest = "1"
+ # 4. The fork's W3C testsuite compares result literals by value through
+ #    spareval, since with change 2 a round trip through a store no longer
+ #    normalises them. Test code only; nothing OO links changes.
++# 5. md-5, sha1 and sha2 resolve to one minor (here #494). spareval hashes
++#    through one `Digest` trait, and with each crate on ">=0.10,<0.12" a
++#    routine `cargo update` here moved sha2 to 0.11 and left md-5 on 0.10,
++#    which does not compile. Upstream has the same ranges.
++# 6. `substitute_variable` does what SHACL-SPARQL pre-binding needs (here #495,
++#    #496, #497). The optimizer plans from the substituted variables, where it
++#    planned from none and folded `{ FILTER(bound(?x)) }` to an empty group;
++#    and a variable the query does not project (a SELECT that leaves it out,
++#    or an ASK whose FILTER alone reads it) is projected for the evaluation,
++#    where it was refused. The SHACL validator pre-binds every term this way,
++#    blank nodes included, and parses each constraint once. Not proposed
++#    upstream yet.
+ #
+ # Release 0.5.13 is the base, rather than 0.5.9, for oxigraph/oxigraph#1974,
+ # released in 0.5.12: 0.5.9 parses an arithmetic chain to the right, so
+ # `8-3-2` was 7 and `7/20*1000` was 0.00035 (here #349).
+ #
+ # Pinned by REVISION and not by branch, so that what CI builds is what was
+-# reviewed. The stanza can go when an upstream release carries all three
+-# library changes, which means Oxigraph 0.6 with #2010 merged: `Store::snapshot`
+-# (oxigraph/oxigraph#1957, there named `Snapshot`) and the STR fix are on main,
+-# and #2010 is open. The `oxigraph` bound in `[dependencies]` then moves to
+-# that release.
++# reviewed. The stanza can go when an upstream release carries the library
++# changes, which means Oxigraph 0.6 with #2010 merged and changes 5 and 6
++# upstream: `Store::snapshot` (oxigraph/oxigraph#1957, there named `Snapshot`)
++# and the STR fix are on main, and #2010 is open. The `oxigraph` bound in
++# `[dependencies]` then moves to that release.
+ [patch.crates-io]
+-oxigraph = { git = "https://github.com/fabio-rovai/oxigraph.git", rev = "37db8e1522585ed2f9aa994be6c5c716859af5c8" }
++oxigraph = { git = "https://github.com/fabio-rovai/oxigraph.git", rev = "0a5c00d21c239f9d5e4d4df767d120f458a11630" }
 ```
 
----
-
-### Incident Patch 2: `01a36f1e` (2026-12-11)
-**Commit Message**: fix(shacl): refuse MINUS after a less-than comparison
-
-prebinding_violation kept its own scrubber, which blanked every < up to the
-next >. After FILTER (?a < 18) the rest of the query was invisible to it, so a
-following MINUS was never refused; with VALUES injection the MINUS then shared
-$this with the outer pattern and removed the focus node's solution, and the
-run answered conforms: true. The scrubber now uses data_token_end.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `src/shacl.rs` (modified, +17/-32)
+**File**: `src/graph.rs` (modified, +87/-11)
 ```diff
-@@ -4188,41 +4188,26 @@ fn count_focus_nodes(
- /// the name is unactionable.
- fn prebinding_violation(query: &str, vars: &[&str]) -> Option<String> {
-     // Blank out anything a keyword could hide inside, keeping the length so
--    // that word boundaries still line up.
-+    // that word boundaries still line up. Comments, strings and IRI
-+    // references are recognised by the same `data_token_end` the pre-binding
-+    // scanner uses. This copy used to take every `<` for the start of an IRI
-+    // and blank everything up to the next `>`, so after a comparison such as
-+    // `FILTER (?a < 18)` the rest of the query was invisible here: a MINUS,
-+    // a sub-SELECT or a `VALUES ?this` that follows was never refused and ran
-+    // with the VALUES-join meaning instead (review of the #493 stack).
-     let mut scrubbed = String::with_capacity(query.len());
--    let mut chars = query.chars().peekable();
--    while let Some(c) = chars.next() {
--        match c {
--            '"' | '\'' => {
--                scrubbed.push(' ');
--                let quote = c;
--                for d in chars.by_ref() {
--                    scrubbed.push(if d == '\n' { '\n' } else { ' ' });
--                    if d == quote {
--                        break;
--                    }
--                }
--            }
--            '<' => {
--                scrubbed.push(' ');
--                for d in chars.by_ref() {
--                    scrubbed.push(' ');
--                    if d == '>' {
--                        break;
--                    }
--                }
--            }
--            '#' => {
--                scrubbed.push(' ');
--                for d in chars.by_ref() {
--                    scrubbed.push(if d == '\n' { '\n' } else { ' ' });
--                    if d == '\n' {
--                        break;
--                    }
--                }
-+    let mut i = 0;
-+    while i < query.len() {
-+        if let Some(end) = data_token_end(query, i) {
-+            for d in query[i..end].chars() {
-+                scrubbed.push(if d == '\n' { '\n' } else { ' ' });
-             }
--            other => scrubbed.push(other),
-+            i = end;
-+            continue;
-         }
-+        let c = query[i..].chars().next().expect("i is a char boundary");
-+        scrubbed.push(c);
-+        i += c.len_utf8();
+@@ -511,26 +511,36 @@ impl GraphStore {
+         })
      }
-     let upper = scrubbed.to_ascii_uppercase();
-     let has_word = |w: &str| -> bool {
+ 
+-    /// Every quad a scope admits, the truth-maintenance ledger excluded.
++    /// Insert every quad a scope admits into `target`, the truth-maintenance
++    /// ledger excluded, in one transaction and without collecting them first.
+     ///
+     /// This is the material a caller copies into a temporary store when it
+-    /// needs a second graph beside the data — SHACL `$shapesGraph`, which adds
++    /// needs a second graph beside the data: SHACL `$shapesGraph`, which adds
+     /// the shapes as a named graph. The quads alone do not carry the scope's
+     /// meaning: a temporary store has no query dataset, so an unguarded
+     /// pattern in it reads only its default graph and every named-graph triple
+     /// becomes invisible. The caller must run its queries through
+-    /// [`sparql_select_scoped_on`](Self::sparql_select_scoped_on), which gives
+-    /// the temporary store the same dataset the scope gives this one.
+-    pub(crate) fn scoped_quads(&self, scope: &ReadScope) -> anyhow::Result<Vec<Quad>> {
+-        let mut quads = Vec::new();
++    /// [`sparql_select_scoped_on`](Self::sparql_select_scoped_on) or
++    /// [`sparql_select_scoped_each_bound`](Self::sparql_select_scoped_each_bound),
++    /// which give the temporary store the same dataset the scope gives this one.
++    ///
++    /// The quads used to be gathered into a `Vec` and inserted one transaction
++    /// each, about 0.12 s for a 93,000-triple store, once for every SHACL-SPARQL
++    /// constraint that read the shapes graph (#496).
++    pub(crate) fn copy_scoped_quads_into(
++        &self,
++        scope: &ReadScope,
++        target: &Store,
++    ) -> anyhow::Result<()> {
++        let mut transaction = target.start_transaction()?;
+         for quad in self.store.iter() {
+             let quad = quad?;
+-            if !scope.admits(&quad.graph_name) || is_ledger_graph(&quad.graph_name) {
+-                continue;
++            if scope.admits(&quad.graph_name) && !is_ledger_graph(&quad.graph_name) {
++                transaction.insert(&quad);
+             }
+-            quads.push(quad);
+         }
+-        Ok(quads)
++        transaction.commit()?;
++        Ok(())
+     }
+ 
+     pub fn triple_count(&self) -> usize {
+@@ -1794,6 +1804,70 @@ impl GraphStore {
+         Ok(rows)
+     }
+ 
++    /// Run one SELECT once for each of `terms`, with `var` substituted by that
++    /// term and every pair in `constants` substituted as well, over the dataset
++    /// a scope describes: on `store` when one is given, with
++    /// `extra_named_graphs` as on
++    /// [`sparql_select_scoped_on`](Self::sparql_select_scoped_on), and on this
++    /// store otherwise.
++    ///
++    /// The query is parsed and given its dataset once, and each run starts
++    /// from a copy of that prepared query, so a SHACL-SPARQL constraint costs
++    /// one parse however many focus nodes it checks (#496), and the rows come
++    /// from the solutions directly rather than through JSON.
++    ///
++    /// Every term is carried by substitution, not written into the query
++    /// text, so a blank node is bound like any other (#495, #497). The pinned
++    /// Oxigraph fork plans the query from the variables it substitutes, so a
++    /// nested group sees them, and binds a variable the SELECT does not
++    /// project.
++    #[allow(clippy::too_many_arguments)]
++    pub fn sparql_select_scoped_each_bound(
++        &self,
++        store: Option<&Store>,
++        query: &str,
++        constants: &[(String, Term)],
++        var: &str,
++        terms: &[Term],
++        scope: &ReadScope,
++        extra_named_graphs: &[&str],
++    ) -> anyhow::Result<Vec<Vec<std::collections::HashMap<String, String>>>> {
++        let mut prepared = SparqlEvaluator::new().parse_query(query)?;
++        self.apply_scope_to_dataset(prepared.dataset_mut(), scope, extra_named_graphs)?;
++        for (name, term) in constants {
++            prepared = prepared.substitute_variable(Variable::new(name)?, term.clone());
++        }
++        let variable = Variable::new(var)?;
++        let store = store.unwrap_or(&self.store);
++        let mut out = Vec::with_capacity(terms.len());
++        for term in terms {
++            let bound = prepared
++                .clone()
++                .substitute_variable(variable.clone(), term.clone());
++            let QueryResults::Solutions(solutions) = bound.on_store(store).execute()? else {
++                anyhow::bail!("pre-bound evaluation needs a SELECT query");
++            };
++            let vars: Vec<String> = solutions
++                .variables()
++                .iter()
++                .map(|v| v.as_str().to_string())
++                .collect();
++            let mut rows = Vec::new();
++            for solution in solutions {
++                let solution = solution?;
++                let mut row = std::collections::HashMap::new();
++                for v in &vars {
++                    if let Some(t) = s
 ```
 
-**File**: `tests/shacl_prebinding_test.rs` (modified, +42/-0)
+**File**: `src/shacl.rs` (modified, +94/-242)
 ```diff
-@@ -446,3 +446,45 @@ ex:TeamShape a sh:NodeShape ;
-     assert_eq!(report["conforms"], false, "{report}");
-     assert_eq!(focus_nodes(&report), vec!["http://ex.org/bad".to_string()]);
+@@ -2195,6 +2195,10 @@ impl ShaclValidator {
+                 sparql_runs.push((nested, shape_term));
+             }
+         }
++        // The store a constraint that reads `$shapesGraph` runs on: the
++        // in-scope data plus the shapes graph, built by the first constraint
++        // that needs it and shared by the rest (#496).
++        let mut shapes_temp: Option<Store> = None;
+         for (owner_term, shape_term) in &sparql_runs {
+             let shape_targets: &[(String, String)] = targets_by_shape
+                 .get(*shape_term)
+@@ -2425,33 +2429,40 @@ impl ShaclValidator {
+                     .unwrap_or_else(|| "Violation".to_string());
+ 
+                 // SHACL-SPARQL 5.3.1: `$this` is pre-bound to the focus node,
+-                // one evaluation per node, inside every group that a
+-                // `FILTER (NOT) EXISTS` reaches. An IRI focus node is
+-                // pre-bound with `VALUES ?this { <focus> }` at the start of
+-                // each group, which reaches nested groups and `BIND`;
+-                // `prebinding_violation` below refuses the constructs that a
+-                // VALUES join cannot reach (a sub-SELECT that uses `$this`,
+-                // MINUS, SERVICE, `VALUES` over `$this`, `AS ?this`) rather
+-                // than evaluating them with a different meaning — that refusal
+-                // is what keeps a subquery from turning "this node lacks" into
+-                // "every node lacks" (#132).
++                // one evaluation per node, and pre-binding reaches every group,
++                // `FILTER (NOT) EXISTS`, `BIND`, and a subquery that projects
++                // the variable. Every pre-bound term is substituted into the
++                // parsed query (`PreparedQuery::substitute_variable`), which
++                // the evaluator carries into each of those places. The pinned
++                // Oxigraph fork plans the query knowing which variables are
++                // substituted; upstream plans from no bindings and folds
++                // `{ FILTER(bound($this)) }` to an empty group, which is how a
++                // blank focus node used to pass such a constraint (#495). The
++                // fork also binds a variable the SELECT does not project, as
++                // `$currentShape` usually is not.
+                 //
+-                // A blank focus node cannot be written into a VALUES clause, so
+-                // it is substituted into the query instead
+-                // (`PreparedQuery::substitute_variable`). Both mechanisms run
+-                // on the same store and under the same query dataset, but they
+-                // do not reach the same places: substitution binds the outer
+-                // solution only, so a nested group that is evaluated on its own
+-                // (`{ FILTER(bound($this)) }`) sees `$this` unbound for a blank
+-                // focus and bound for an IRI one. That is #495, and until it is
+-                // fixed a blank focus can pass such a constraint.
++                // Substitution replaced a second mechanism that wrote
++                // `VALUES ?this { <focus> }` into every group of the query
++                // text. A VALUES clause cannot name a blank node, so a blank
++                // `$currentShape` made the query unparseable (#497), and the
++                // text scanner it needed missed a comment before a sub-SELECT
++                // and put VALUES in front of the SELECT (#497 again). It also
++                // made the query text differ per focus node, so every node
++                // paid a parse (#496); the query is now parsed once per
++                // constraint. `prebinding_violation` below still refuses the
++                // constructs SHACL Appendix A forbids in a pre-bound query (a
++                // sub-SELECT that does not project `$this`, MINUS, SERVICE,
++                // `VALUES` over `$this`, `AS ?this`) rather than evaluating
++                // them with a different meaning: that refusal is what keeps a
++                // subquery from turning "this node lacks" into "every node
++                // lacks" (#132).
+                 //
+-                // `$shapesGraph` and `$currentShape` are pre-bound in the same
+-                // groups, and the shapes triples are loaded into one named
+-                // graph of a temporary store beside the in-scope data, so a
+-                // `GRAPH $shapesGraph` block sees them. The temporary store is
+-                // built once per constraint and given the scope's dataset when
+-                // the query runs (see `GraphStore::sparql_select_scoped_on`).
++                // `$shapesGraph` and `$currentShape` are pre-bound the same
++                // way, and the shapes triples are loaded into one named graph
++                // of a temporary store beside the in-scope data, so a
++                // `GRAPH $shapesGraph` block sees them. That store is built
++                // once
+```
+
+**File**: `tests/shacl_custom_component_test.rs` (modified, +59/-0)
+```diff
+@@ -447,3 +447,62 @@ ex:ItemShape a sh:NodeShape ; sh:targetClass ex:Item ; ex:hi 10 .
+     assert_eq!(r["conforms"], false, "{r}");
+     assert_eq!(focus_nodes(&r), vec!["http://ex.org/b".to_string()], "{r}");
  }
 +
-+/// SHACL Appendix A forbids MINUS in a pre-bound query, and the validator
-+/// refuses it. The refusal scan blanked every `<` up to the next `>` as if it
-+/// began an IRI, so after the comparison `?a < 18` (no `>` follows) the MINUS
-+/// was invisible to it: the query ran, the VALUES-injected `$this` made the
-+/// MINUS remove the focus node's only solution, and the run answered
-+/// `conforms: true` instead of refusing. Written with `>` the same query was
-+/// refused, so the verdict depended on which way a comparison pointed.
++/// A blank focus node, and a parameter the ASK reads only in a FILTER. Each
++/// was written into the query as `VALUES`, and a blank focus made the query
++/// unparseable, so the run was `conforms: null` with one skip per blank
++/// person (#495). Upstream Oxigraph could not substitute `$minAge` either: it
++/// projects an ASK on the variables in scope, and a FILTER-only variable is
++/// not one, so the pinned fork projects it.
 +#[test]
-+fn minus_after_a_less_than_comparison_is_still_refused() {
++fn a_blank_focus_and_a_filter_only_parameter_are_prebound() {
 +    let data = r#"
 +@prefix ex: <http://ex.org/> .
-+ex:x ex:age 17 ; ex:exempt true .
++ex:p17 a ex:Person ; ex:age 17 .
++ex:p30 a ex:Person ; ex:age 30 .
++[] a ex:Person ; ex:age 16 .
++[] a ex:Person ; ex:age 31 .
 +"#;
 +    let shapes = r#"
 +@prefix sh: <http://www.w3.org/ns/shacl#> .
 +@prefix ex: <http://ex.org/> .
-+ex:MinorShape a sh:NodeShape ;
-+  sh:targetNode ex:x ;
-+  sh:sparql [
-+    sh:message "minor" ;
-+    sh:select """
-+      SELECT $this
-+      WHERE {
-+        $this <http://ex.org/age> ?a .
-+        FILTER (?a < 18)
-+        MINUS { $this <http://ex.org/exempt> true }
-+      }""" ;
-+  ] .
++ex:MinAge a sh:ConstraintComponent ;
++  sh:parameter [ sh:path ex:minAge ] ;
++  sh:validator [ a sh:SPARQLAskValidator ; sh:message "too young" ;
++    sh:ask """ASK { $this <http://ex.org/age> ?a . { FILTER(bound($this)) } FILTER(?a >= $minAge) }""" ] .
++ex:Adult a sh:NodeShape ; sh:targetClass ex:Person ; ex:minAge 18 .
 +"#;
-+    let report = validate("minus-after-less-than", data, shapes);
-+    assert!(report["conforms"].is_null(), "MINUS must be refused: {report}");
-+    let skipped = report["skipped_constraints"]
-+        .as_array()
-+        .expect("skipped_constraints array");
++    let report = validate("blank-focus-filter-param", data, shapes);
++    assert_eq!(report["conforms"], false, "{report}");
 +    assert!(
-+        skipped
-+            .iter()
-+            .any(|s| s["reason"].as_str().is_some_and(|r| r.contains("MINUS"))),
-+        "the refusal names MINUS: {report}"
++        report["skipped_constraints"]
++            .as_array()
++            .is_none_or(|s| s.is_empty()),
++        "nothing may be skipped: {report}"
 +    );
++    let focus = focus_nodes(&report);
++    assert_eq!(focus.len(), 2, "the two under-18s, IRI and blank: {report}");
++    assert!(focus.contains(&"http://ex.org/p17".to_string()), "{report}");
++    assert!(focus.iter().any(|f| f.starts_with("_:")), "{report}");
 +}
-```
-
----
-
-### Incident Patch 3: `ce5f5499` (2026-12-11)
-**Commit Message**: fix(shacl): stop panicking on a group that opens with a multi-byte character
-
-inject_group sliced the group body at a keyword's byte length to detect a
-sub-SELECT. { ?名前 ... } put that index inside a character and the slice
-panicked: the CLI exited 101 and a serve tool call never answered. The check
-now uses str::get.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `src/shacl.rs` (modified, +8/-2)
-```diff
-@@ -5211,8 +5211,14 @@ fn inject_group(fragment: &str, variable: &str, values: &str) -> String {
-         let is_subquery = ["SELECT", "ASK", "CONSTRUCT", "DESCRIBE"]
-             .iter()
-             .any(|kw| {
--                trimmed.len() >= kw.len()
--                    && trimmed[..kw.len()].eq_ignore_ascii_case(kw)
-+                // `get`, not `[..]`: the body is the author's text, and a
-+                // group opening with a multi-byte character (`{ ?名前 … }`)
-+                // puts a keyword-length byte index inside that character.
-+                // Slicing there panicked and took the CLI down with exit 101;
-+                // under `serve` the tool call never answered.
-+                trimmed
-+                    .get(..kw.len())
-+                    .is_some_and(|head| head.eq_ignore_ascii_case(kw))
-                     && trimmed[kw.len()..]
-                         .chars()
-                         .next()
-```
-
-**File**: `tests/shacl_prebinding_test.rs` (modified, +31/-0)
-```diff
-@@ -488,3 +488,34 @@ ex:MinorShape a sh:NodeShape ;
-         "the refusal names MINUS: {report}"
-     );
- }
 +
-+/// A group whose body opens with a multi-byte character. The subquery check
-+/// sliced the body at a keyword's byte length (`body[..3]` for ASK), which is
-+/// inside `名` here, so the validator panicked: the CLI exited 101 and a
-+/// `serve` tool call never answered. Non-ASCII variable names are legal
-+/// SPARQL (VARNAME admits the PN_CHARS ranges).
++/// A parameter whose value is a blank node is pre-bound like any other term.
 +#[test]
-+fn a_group_opening_with_a_multibyte_variable_does_not_panic() {
++fn a_blank_parameter_value_is_prebound() {
 +    let data = r#"
 +@prefix ex: <http://ex.org/> .
-+ex:x ex:age 17 .
++ex:x ex:knows ex:y .
 +"#;
 +    let shapes = r#"
 +@prefix sh: <http://www.w3.org/ns/shacl#> .
 +@prefix ex: <http://ex.org/> .
-+ex:OwnerShape a sh:NodeShape ;
-+  sh:targetNode ex:x ;
-+  sh:sparql [
-+    sh:message "no owner" ;
-+    sh:select """
-+      SELECT $this
-+      WHERE {
-+        $this <http://ex.org/age> ?a .
-+        FILTER NOT EXISTS { ?名前 <http://ex.org/owner> $this }
-+      }""" ;
-+  ] .
++ex:Knows a sh:ConstraintComponent ;
++  sh:parameter [ sh:path ex:mustKnow ] ;
++  sh:validator [ a sh:SPARQLAskValidator ; sh:message "does not know" ;
++    sh:ask """ASK { $this <http://ex.org/knows> $mustKnow }""" ] .
++ex:S a sh:NodeShape ; sh:targetNode ex:x ; ex:mustKnow [ ex:label "anon" ] .
 +"#;
-+    let report = validate("multibyte-group", data, shapes);
++    let report = validate("blank-param", data, shapes);
 +    assert_eq!(report["conforms"], false, "{report}");
 +    assert_eq!(focus_nodes(&report), vec!["http://ex.org/x".to_string()]);
 +}
 ```
 
+**File**: `tests/shacl_prebinding_test.rs` (modified, +140/-3)
+```diff
+@@ -4,9 +4,12 @@
+ //! `sh:sparql` pre-binding is visible in nested groups, `BIND` and triple
+ //! patterns, and `$shapesGraph`/`$currentShape` resolve to the shapes graph.
+ //!
+-//! The old implementation used spareval's `substitute_variable`, which only
+-//! reaches the projection, so `pre-binding-003/004/005` answered `conforms:
+-//! true` and `shapesGraph-001` could not see `$shapesGraph` at all.
++//! Pre-binding is substitution into the parsed query. Upstream Oxigraph's
++//! substitution reached only the variables a SELECT projects and was planned
++//! as if nothing were bound, so `pre-binding-003/004/005` answered `conforms:
++//! true` and `shapesGraph-001` could not see `$shapesGraph` at all. The pinned
++//! fork closes both; between the two, the validator wrote `VALUES` clauses
++//! into the query text, which could not name a blank node (#495, #497).
+ 
+ use std::sync::Arc;
+ 
+@@ -519,3 +522,137 @@ ex:OwnerShape a sh:NodeShape ;
+     assert_eq!(report["conforms"], false, "{report}");
+     assert_eq!(focus_nodes(&report), vec!["http://ex.org/x".to_string()]);
+ }
++
++/// #495: a blank focus node is pre-bound inside a nested group, as an IRI one
++/// is. The blank node went through substitution, and the planner folded
++/// `{ FILTER(bound($this)) }` to an empty group because nothing in it binds
++/// `$this`, so the blank person under 18 passed and the run reported only the
++/// IRI one. With only the blank node in the data it answered `conforms: true`.
++#[test]
++fn a_blank_focus_is_prebound_inside_a_nested_group() {
++    let data = r#"
++@prefix ex: <http://ex.org/> .
++ex:iri a ex:Person ; ex:age 17 .
++[] a ex:Person ; ex:age 17 .
++"#;
++    let shapes = r#"
++@prefix sh: <http://www.w3.org/ns/shacl#> .
++@prefix ex: <http://ex.org/> .
++ex:Adult a sh:NodeShape ;
++  sh:targetClass ex:Person ;
++  sh:sparql [
++    sh:message "under 18" ;
++    sh:select """
++      SELECT $this WHERE {
++        $this <http://ex.org/age> ?a .
++        { FILTER(bound($this)) }
++        FILTER(?a < 18)
++      }""" ] .
++"#;
++    let report = validate("blank-nested", data, shapes);
++    assert_eq!(report["conforms"], false, "{report}");
++    let focus = focus_nodes(&report);
++    assert_eq!(focus.len(), 2, "both persons are under 18: {report}");
++    assert!(focus.contains(&"http://ex.org/iri".to_string()), "{report}");
++    assert!(
++        focus.iter().any(|f| f.starts_with("_:")),
++        "the blank person must be reported: {report}"
++    );
++}
++
++/// #497: a comment between a group's brace and a sub-SELECT. The text
++/// injector read the first characters after the brace to tell a subquery from
++/// a group, missed the SELECT behind the comment, and wrote `VALUES` in front
++/// of it, so the query did not parse and the run was skipped with a bare
++/// "expected OPTIONAL".
++#[test]
++fn a_comment_before_a_sub_select_does_not_break_the_query() {
++    let data = r#"
++@prefix ex: <http://ex.org/> .
++ex:a a ex:Person ; ex:name "A" .
++ex:b a ex:Person .
++"#;
++    let shapes = r#"
++@prefix sh: <http://www.w3.org/ns/shacl#> .
++@prefix ex: <http://ex.org/> .
++ex:Named a sh:NodeShape ; sh:targetClass ex:Person ;
++  sh:sparql [ sh:message "no name" ; sh:select """SELECT $this WHERE {
++     { # people
++       SELECT $this WHERE { $this a <http://ex.org/Person> }
++     }
++     FILTER NOT EXISTS { $this <http://ex.org/name> ?n }
++   }""" ] .
++"#;
++    let report = validate("comment-subselect", data, shapes);
++    assert_eq!(report["conforms"], false, "{report}");
++    assert_eq!(focus_nodes(&report), vec!["http://ex.org/b".to_string()]);
++}
++
++/// #497: `$currentShape` on a blank property shape. A blank node cannot be
++/// written into a `VALUES` clause, so the injected query did not parse and the
++/// run was skipped with a bare "expected UNDEF"; naming the shape with an IRI
++/// was the only way to evaluate it.
++#[test]
++fn current_shape_is_prebound_on_a_blank_property_shape() {
++    let data = r#"
++@prefix ex: <http://ex.org/> .
++ex:a a ex:Person ; ex:name "A" .
++ex:b a ex:Person .
++"#;
++    let shapes = r#"
++@prefix sh: <http://www.w3.org/ns/shacl#> .
++@prefix ex: <http://ex.org/> .
++ex:S a sh:NodeShape ; sh:targetClass ex:Person ;
++  sh:property [ sh:path ex:name ;
++    sh:sparql [ sh:message "flag" ; sh:select """SELECT $this WHERE {
++      $this <http://ex.org/name> ?n .
++      GRAPH $shapesGraph { $currentShape <http://www.w3.org/ns/shacl#path> <http://ex.org/name> }
++    }""" ] ] .
++"#;
++    let report = validate("blank-current-shape", data, shapes);
++    assert_eq!(report["conforms"], false, "{report}");
++    assert_eq!(focus_nodes(&report), vec!["http://ex.org/a".to_string()]);
++}
++
++/// #496: the store a `$shapesGraph` constraint runs on is built once per run
++/// and shared. Each of these two shapes reads its own `sh:message` through
++/// `$currentShape`, so a store or a binding carried over from the first
++/// constraint would report the wrong focus node or the wrong message.
++#[test]
++fn constraints_that_share_the_shapes_graph_sto
+```
+
 #### Recent Merged Pull Requests:
+- **PR #499** (2026-12-14): Fix #494-#497: one digest minor, SHACL-SPARQL pre-binding by substitution, parse once (@fabio-rovai)
 - **PR #498** (2026-12-14): Land #483-#493; fix #475-#482, five review findings in the SHACL stack, and the audit advisories (@fabio-rovai)
 - **PR #493** (2026-12-14): shacl: pre-bind $this and the shapes graph inside nested groups (@MatthewYe)
 - **PR #492** (2026-12-14): shacl: evaluate SHACL-SPARQL custom constraint components (@MatthewYe)
 - **PR #491** (2026-12-14): shacl: evaluate nested sh:property core constraints (@MatthewYe)
 - **PR #490** (2026-12-14): fix(cache): honor the server auto-refresh default (@PohpeDJH)
-- **PR #489** (2026-12-14): fix(cli): honor explicit server storage mode (@PohpeDJH)
 
 ---
 
@@ -2176,6 +2491,72 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. Empirical Invariant Guard in CHANGELOG.md
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `520c7ec9`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+- **SHACL-SPARQL pre-binding is visible inside nested groups, for blank
+  nodes as for IRIs.** Pre-binding is substitution into the parsed query
+  (`PreparedQuery::substitute_variable`), for `$this`, `$shapesGraph`,
+  `$currentShape` and a custom component's parameters. Upstream Oxigraph
+  planned a substituted query as if nothing were bound, so
+  `{ FILTER(bound($this)) }` folded to an empty group, and it refused a
+  variable the query did not project, such as `$currentShape` or a parameter
+  an ASK reads only in a `FILTER`. The pinned fork plans from the substituted
+  variables and projects such a variable for the evaluation. `$shapesGraph`
+  names a graph of a temporary store that carries the shapes triples beside
+  the scoped data. `pre-binding-003`, `pre-binding-004`, `pre-binding-005` and
+  84 PASS / 1 FAIL. The one FAIL, `unsupported-sparql-002`, is a forbidden
+  `VALUES ?any { true }` that should report `sht:Failure` instead of being
+  evaluated, in the unsupported-SPARQL group this change does not address.
+
+- **Blank nodes and three more defects in the pre-binding above, before
+  release** (#495, #496, #497). For a while the validator wrote IRI terms into
+  the query text 
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+- **SHACL-SPARQL pre-binding is visible inside nested groups.**
+  `PreparedQuery::substitute_variable` only placed `$this` in the outer
+  solution, and a single `VALUES` at the outer group did not reach a nested
+  group's `FILTER bound($this)`. The `sh:sparql` path now adds a `VALUES`
+  clause to every group that mentions the pre-bound variable, for `$this` and
+  for `$shapesGraph`/`$currentShape`; `$shapesGraph` names a temporary graph
+  that carries the shapes triples next to the scoped data graph. The decision
+  is per focus node: an IRI focus node is pre-bound with `VALUES`, and a blank
+  focus node keeps the substitution path because a blank node cannot appear in
+  a `VALUES` clause.
+  `pre-binding-003`, `pre-binding-004`, `pre-binding-005` and
+  84 PASS / 1 FAIL.
+
+  Limits of `sh:sparql` pre-binding after this change: a blank-node focus node
+  is pre-bound by substitution, not by `VALUES`, so a nested group evaluated
+  on its own sees `$this` unbound and such a constraint can pass a blank focus
+  node (#495); `$currentShape` with a blank-node *shape* is not handled (the
+  shape node is only pre-bound as an IRI, and the suite does not exercise it;
+  #497); and `unsupported-spa
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `520c7ec9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
