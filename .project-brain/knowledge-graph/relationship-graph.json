@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-15T11:41:33.453Z",
+  "updated_at": "2026-12-15T13:28:25.011Z",
   "statistics": {
-    "total_nodes": 992,
-    "total_edges": 355,
+    "total_nodes": 993,
+    "total_edges": 356,
     "domain_distribution": {
       "D": 504,
       "M": 1,
-      "H": 247,
+      "H": 248,
       "J": 31,
       "K": 85,
       "L": 24,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 344,
+      "CONSTRAINED_BY_ARCHITECTURE": 345,
       "VERIFIED_BY_TEST": 7,
       "STYLED_BY_DESIGN": 4
     }
@@ -22107,6 +22107,29 @@
       ],
       "created_at": "2026-12-15T11:41:33.453Z",
       "updated_at": "2026-12-15T11:41:33.453Z"
+    },
+    "DOM-H-C9913E5E": {
+      "id": "DOM-H-C9913E5E",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Windows and Linux 0.8.1: Memory › Graph and Memory › Copies",
+      "summary": "Prevents defects observed in production commit `006e4842`: Windows and Linux 0.8.1: Memory › Graph and Memory › Copies. Unvalidated executio -> When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/conc",
+      "confidence": 0.86,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://louis-cfm-coucou/louis-cfm-coucou-learnings.md",
+        "source_version": "da154ac9",
+        "observed_at": "2026-12-15T13:27:33.652Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (louis-cfm-coucou)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-15T13:28:25.011Z",
+      "updated_at": "2026-12-15T13:28:25.011Z"
     }
   },
   "edges": [
@@ -25659,6 +25682,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-J-9B235A89 [J] with Domain F",
       "created_at": "2026-12-15T10:14:09.585Z"
+    },
+    {
+      "id": "EDGE-E4A5E4ED1AC9",
+      "sourceId": "DOM-H-C9913E5E",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-C9913E5E [H] with Domain G",
+      "created_at": "2026-12-15T13:28:25.011Z"
     }
   ]
 }

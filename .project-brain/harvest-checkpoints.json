@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T13:00:21.478Z",
+  "last_updated": "2026-12-15T13:27:37.278Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10776,14 +10776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeromicro-go-zero",
-      "content_hash": "4c3415c63dd4547dc87567347f5858de3b3e5212b94d1498f4e1a3f6bf5f370b",
-      "verified_at": "2026-12-14T10:04:39.550Z",
+      "content_hash": "55ab5f04643f6c5a90c7f4063c29287aa795974843d36f7a637188d32a51b1bc",
+      "verified_at": "2026-12-15T13:27:37.277Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T10:04:39.550Z"
+      "last_updated": "2026-12-15T13:27:37.277Z"
     },
     "t8y2/dbx": {
       "repository": "t8y2/dbx",
@@ -14001,14 +14001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-louis-cfm-coucou",
-      "content_hash": "1d934edb842b0395a83790d77e180ce6000373e21395e70aabcb45bf6a79c9c7",
-      "verified_at": "2026-12-08T17:29:24.972Z",
+      "content_hash": "4ab69ece02a3af99d887c3e6642910d9aef631ea3c6f2713d21792fffabfebf2",
+      "verified_at": "2026-12-15T13:27:34.749Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T17:29:24.972Z"
+      "last_updated": "2026-12-15T13:27:34.749Z"
     },
     "lxml/lxml": {
       "repository": "lxml/lxml",
@@ -14166,14 +14166,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cheeriojs-dom-serializer",
-      "content_hash": "598d81044b8e221b2526224bca9899fe5701eda048bc61d9e1386b7a7deff7d8",
-      "verified_at": "2026-12-07T08:17:26.903Z",
+      "content_hash": "d1f25b109101cb89af72cf4b55ffc694adaea5916145f4a9bf85eb157588d7b7",
+      "verified_at": "2026-12-15T13:27:31.820Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T08:17:26.903Z"
+      "last_updated": "2026-12-15T13:27:31.820Z"
     },
     "paololeonardi/WaterfallGrid": {
       "repository": "paololeonardi/WaterfallGrid",

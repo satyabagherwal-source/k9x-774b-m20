@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T13:00:32.401Z",
+  "updated_at": "2026-12-15T13:28:27.708Z",
   "stats": {
-    "total_discovered": 18647,
-    "approved_pending_harvest": 17740,
+    "total_discovered": 18669,
+    "approved_pending_harvest": 17762,
     "harvested_count": 0,
     "rejected_count": 907,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17677,
+      "COMMUNITY_AND_EXPERT": 17699,
       "OFFICIAL_DOCUMENTATION": 553,
       "STANDARDS_AND_SPECIFICATIONS": 235,
       "ENGINEERING_BLOGS": 10,
@@ -403915,6 +403915,490 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
         "fileName": "0xcub3-wblock-learnings.md"
+      }
+    },
+    "SRC-FB92CDC5A98B": {
+      "id": "SRC-FB92CDC5A98B",
+      "url": "https://github.com/cheeriojs/dom-serializer/pull/1758",
+      "title": "https://github.com/cheeriojs/dom-serializer/pull/1758",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:27:41.989Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cheeriojs-dom-serializer-learnings.md",
+        "fileName": "cheeriojs-dom-serializer-learnings.md"
+      }
+    },
+    "SRC-770AF70CD914": {
+      "id": "SRC-770AF70CD914",
+      "url": "https://cubic.dev/pr/cheeriojs/dom-serializer/pull/1788",
+      "title": "https://cubic.dev/pr/cheeriojs/dom-serializer/pull/1788",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:27:42.301Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cheeriojs-dom-serializer-learnings.md",
+        "fileName": "cheeriojs-dom-serializer-learnings.md"
+      }
+    },
+    "SRC-389180A80B4E": {
+      "id": "SRC-389180A80B4E",
+      "url": "https://redirect.github.com/biomejs/biome/pull/13387",
+      "title": "https://redirect.github.com/biomejs/biome/pull/13387",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:27:42.812Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cheeriojs-dom-serializer-learnings.md",
+        "fileName": "cheeriojs-dom-serializer-learnings.md"
+      }
+    },
+    "SRC-A8CEFF213DCC": {
+      "id": "SRC-A8CEFF213DCC",
+      "url": "https://github.com/biomejs/biome/commit/00e98fc05e23bd1a55291da23574fa48675529ed",
+      "title": "https://github.com/biomejs/biome/commit/00e98fc05e23bd1a55291da23574fa48675529ed",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:27:42.989Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cheeriojs-dom-serializer-learnings.md",
+        "fileName": "cheeriojs-dom-serializer-learnings.md"
+      }
+    },
+    "SRC-DDDDB8CF6892": {
+      "id": "SRC-DDDDB8CF6892",
+      "url": "https://biomejs.dev/linter/rules/no-amd",
+      "title": "https://biomejs.dev/linter/rules/no-amd",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:27:43.241Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cheeriojs-dom-serializer-learnings.md",
+        "fileName": "cheeriojs-dom-serializer-learnings.md"
+      }
+    },
+    "SRC-059942BCC556": {
+      "id": "SRC-059942BCC556",
+      "url": "https://redirect.github.com/biomejs/biome/pull/13357",
+      "title": "https://redirect.github.com/biomejs/biome/pull/13357",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:27:43.417Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cheeriojs-dom-serializer-learnings.md",
+        "fileName": "cheeriojs-dom-serializer-learnings.md"
+      }
+    },
+    "SRC-1133DBDBA68D": {
+      "id": "SRC-1133DBDBA68D",
+      "url": "https://github.com/biomejs/biome/commit/9407920ee3b72ae403eb1e01de77cb82a044c837",
+      "title": "https://github.com/biomejs/biome/commit/9407920ee3b72ae403eb1e01de77cb82a044c837",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:27:43.595Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cheeriojs-dom-serializer-learnings.md",
+        "fileName": "cheeriojs-dom-serializer-learnings.md"
+      }
+    },
+    "SRC-507623A08F13": {
+      "id": "SRC-507623A08F13",
+      "url": "https://biomejs.dev/linter/rules/no-array-reduce",
+      "title": "https://biomejs.dev/linter/rules/no-array-reduce",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:27:43.787Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cheeriojs-dom-serializer-learnings.md",
+        "fileName": "cheeriojs-dom-serializer-learnings.md"
+      }
+    },
+    "SRC-6A456E7DE0BF": {
+      "id": "SRC-6A456E7DE0BF",
+      "url": "https://registry.npmjs.org/@biomejs/cli-linux-arm64/-/cli-linux-arm64-2.6.10.tgz",
+      "title": "https://registry.npmjs.org/@biomejs/cli-linux-arm64/-/cli-linux-arm64-2.6.10.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:27:45.816Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cheeriojs-dom-serializer-learnings.md",
+        "fileName": "cheeriojs-dom-serializer-learnings.md"
+      }
+    },
+    "SRC-87DC0E492092": {
+      "id": "SRC-87DC0E492092",
+      "url": "https://github.com/user-attachments/files/35498490/github_issue_report.md",
+      "title": "https://github.com/user-attachments/files/35498490/github_issue_report.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:28:25.195Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
+        "fileName": "louis-cfm-coucou-learnings.md"
+      }
+    },
+    "SRC-A6323160DB64": {
+      "id": "SRC-A6323160DB64",
+      "url": "https://github.com/user-attachments/files/35498499/github_issue_report.md",
+      "title": "https://github.com/user-attachments/files/35498499/github_issue_report.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:28:25.420Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
+        "fileName": "louis-cfm-coucou-learnings.md"
+      }
+    },
+    "SRC-FEB6743B8727": {
+      "id": "SRC-FEB6743B8727",
+      "url": "https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.1",
+      "title": "https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:28:25.683Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
+        "fileName": "louis-cfm-coucou-learnings.md"
+      }
+    },
+    "SRC-D9C6784826CC": {
+      "id": "SRC-D9C6784826CC",
+      "url": "https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.1",
+      "title": "https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:28:25.862Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
+        "fileName": "louis-cfm-coucou-learnings.md"
+      }
+    },
+    "SRC-7F75B11C9172": {
+      "id": "SRC-7F75B11C9172",
+      "url": "https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.0",
+      "title": "https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:28:26.040Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
+        "fileName": "louis-cfm-coucou-learnings.md"
+      }
+    },
+    "SRC-753FB9A263CB": {
+      "id": "SRC-753FB9A263CB",
+      "url": "https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.0",
+      "title": "https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:28:26.216Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
+        "fileName": "louis-cfm-coucou-learnings.md"
+      }
+    },
+    "SRC-E2162F80D838": {
+      "id": "SRC-E2162F80D838",
+      "url": "https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.7.0",
+      "title": "https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.7.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:28:26.392Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
+        "fileName": "louis-cfm-coucou-learnings.md"
+      }
+    },
+    "SRC-3F4F8FD80DFA": {
+      "id": "SRC-3F4F8FD80DFA",
+      "url": "https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.7.0",
+      "title": "https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.7.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:28:26.569Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
+        "fileName": "louis-cfm-coucou-learnings.md"
+      }
+    },
+    "SRC-434AD0FEDF25": {
+      "id": "SRC-434AD0FEDF25",
+      "url": "https://github.com/Louis-CFM/coucou/releases/dow",
+      "title": "https://github.com/Louis-CFM/coucou/releases/dow",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:28:26.916Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
+        "fileName": "louis-cfm-coucou-learnings.md"
+      }
+    },
+    "SRC-E6BB4F5B1ED3": {
+      "id": "SRC-E6BB4F5B1ED3",
+      "url": "https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.3",
+      "title": "https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:28:27.180Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
+        "fileName": "louis-cfm-coucou-learnings.md"
+      }
+    },
+    "SRC-047E4BA7A9B4": {
+      "id": "SRC-047E4BA7A9B4",
+      "url": "https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.3",
+      "title": "https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:28:27.355Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
+        "fileName": "louis-cfm-coucou-learnings.md"
+      }
+    },
+    "SRC-7382ABED35D9": {
+      "id": "SRC-7382ABED35D9",
+      "url": "https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.2",
+      "title": "https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:28:27.532Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
+        "fileName": "louis-cfm-coucou-learnings.md"
+      }
+    },
+    "SRC-35A99641BA89": {
+      "id": "SRC-35A99641BA89",
+      "url": "https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.2",
+      "title": "https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T13:28:27.708Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
+        "fileName": "louis-cfm-coucou-learnings.md"
       }
     }
   }

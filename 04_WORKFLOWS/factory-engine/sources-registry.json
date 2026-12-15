@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T13:00:25.191Z",
-    "lastVerified": "2026-12-15T13:00:25.191Z",
+    "lastChecked": "2026-12-15T13:27:41.245Z",
+    "lastVerified": "2026-12-15T13:27:41.245Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -210,9 +210,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-15T11:59:57.004Z",
+    "lastChecked": "2026-12-15T13:27:39.412Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-15T11:59:57.004Z"
+    "lastVerified": "2026-12-15T13:27:39.412Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -277,8 +277,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-15T05:26:29.554Z",
-    "lastVerified": "2026-12-15T05:26:29.554Z",
+    "lastChecked": "2026-12-15T13:27:34.419Z",
+    "lastVerified": "2026-12-15T13:27:34.419Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -1228,14 +1228,14 @@
     "officialUrl": "https://github.com/zeromicro/go-zero",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-14T10:04:38.128Z",
-    "lastVerified": "2026-12-14T10:04:38.128Z",
+    "lastChecked": "2026-12-15T13:27:35.827Z",
+    "lastVerified": "2026-12-15T13:27:35.827Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zeromicro-go-zero",
-    "contentHash": "4c3415c63dd4547dc87567347f5858de3b3e5212b94d1498f4e1a3f6bf5f370b",
+    "contentHash": "55ab5f04643f6c5a90c7f4063c29287aa795974843d36f7a637188d32a51b1bc",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5242,9 +5242,9 @@
   "u-root-u-root": {
     "name": "u-root",
     "officialUrl": "https://github.com/u-root/u-root",
-    "lastChecked": "2026-12-14T00:47:21.813Z",
+    "lastChecked": "2026-12-15T13:27:24.227Z",
     "revisionIdentifier": "aca3375e",
-    "lastVerified": "2026-12-14T00:47:21.813Z"
+    "lastVerified": "2026-12-15T13:27:24.227Z"
   },
   "hf-naiveai-naive-n0.5-flash": {
     "name": "NaiveAI/Naive-N0.5-Flash",
@@ -7015,9 +7015,9 @@
   "vcaesar-riot": {
     "name": "riot",
     "officialUrl": "https://github.com/vcaesar/riot",
-    "lastChecked": "2026-12-14T06:58:39.443Z",
+    "lastChecked": "2026-12-15T13:27:37.117Z",
     "revisionIdentifier": "72d4da36",
-    "lastVerified": "2026-12-14T06:58:39.443Z"
+    "lastVerified": "2026-12-15T13:27:37.117Z"
   },
   "bahdotsh-wrkflw": {
     "name": "wrkflw",
@@ -9917,6 +9917,40 @@
     "contentHash": "c644fbddd972ae8ee421950d358568745cf851997a73bde50af9136cb76d25a5",
     "promotedRulesCount": 1,
     "recentFixesCount": 14,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "cheeriojs-dom-serializer": {
+    "name": "cheeriojs/dom-serializer",
+    "officialUrl": "https://github.com/cheeriojs/dom-serializer",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-15T13:27:30.295Z",
+    "lastVerified": "2026-12-15T13:27:30.295Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-cheeriojs-dom-serializer",
+    "contentHash": "d1f25b109101cb89af72cf4b55ffc694adaea5916145f4a9bf85eb157588d7b7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "louis-cfm-coucou": {
+    "name": "Louis-CFM/coucou",
+    "officialUrl": "https://github.com/Louis-CFM/coucou",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-15T13:27:33.646Z",
+    "lastVerified": "2026-12-15T13:27:33.646Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-louis-cfm-coucou",
+    "contentHash": "4ab69ece02a3af99d887c3e6642910d9aef631ea3c6f2713d21792fffabfebf2",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

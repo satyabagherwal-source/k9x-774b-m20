@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T13:00:34.669Z",
-  "total_records": 4118,
+  "last_updated": "2026-12-15T13:28:31.900Z",
+  "total_records": 4121,
   "domains": {
     "A": {
       "total": 40,
@@ -2343,7 +2343,7 @@
       ]
     },
     "H": {
-      "total": 1085,
+      "total": 1088,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3429,7 +3429,10 @@
         "DOM-H-E4C0EAF4",
         "DOM-H-D98B4473",
         "domain_intelligence-technical-construction-intelligence-vespa-engine-vespa-learnings-core-invariants",
-        "DOM-H-0323A2CA"
+        "DOM-H-0323A2CA",
+        "domain_intelligence-technical-construction-intelligence-louis-cfm-coucou-core-invariants",
+        "DOM-H-C9913E5E",
+        "domain_intelligence-technical-construction-intelligence-louis-cfm-coucou-learnings-core-invariants"
       ]
     },
     "I": {
@@ -14271,8 +14274,8 @@
       "title": "Architecture Intelligence: zeromicro/go-zero Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-architecture-intelligence-zeromicro-go-zero-core-invariants.md",
       "repository": "zeromicro/go-zero",
-      "content_hash": "a6aac85696186442798b924f439251dbbab1765dcc6a9e6e8dbfd09e6c44b046",
-      "created_at": "2026-12-14T10:04:40.148Z"
+      "content_hash": "6629a9245e0d44448e60646602484c86a786ecaa2898883e0b3ec47e43768a5e",
+      "created_at": "2026-12-15T13:27:38.052Z"
     },
     "DOM-D-79605CEE": {
       "record_id": "DOM-D-79605CEE",
@@ -14340,8 +14343,8 @@
       "title": "Architecture Intelligence: zeromicro-go-zero-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-learnings-architecture-intelligence-zeromicro-go-zero-learning.md",
       "repository": "zeromicro-go-zero-learnings",
-      "content_hash": "8498c7d005a1e65a57f25d4428d87280c92b80c730977147ac00b77f2ef3c9c7",
-      "created_at": "2026-12-13T10:05:41.179Z"
+      "content_hash": "a5c1c06f50c236bebfd98878956855db3012dd022c0925cedd008bb8b9491735",
+      "created_at": "2026-12-15T13:28:31.900Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants",
@@ -26574,8 +26577,8 @@
       "title": "Technical Construction Intelligence: cheeriojs/dom-serializer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cheeriojs-dom-serializer-technical-construction-intelligence-cheeriojs-dom-seria.md",
       "repository": "cheeriojs/dom-serializer",
-      "content_hash": "8c071036a1d0a4ca295deaf0f3448242059c4ab1fe004200ddef59d174a52427",
-      "created_at": "2026-12-07T08:17:27.598Z"
+      "content_hash": "abf9224736bc4a453038f2b32bb31f5a0043f2ac2da1cd2c3f24332a116b0823",
+      "created_at": "2026-12-15T13:27:32.644Z"
     },
     "domain_intelligence-design-intelligence-superhighfives-pika-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-superhighfives-pika-core-invariants",
@@ -26634,8 +26637,8 @@
       "title": "Technical Construction Intelligence: cheeriojs-dom-serializer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cheeriojs-dom-serializer-learnings-technical-construction-intelligence-cheeriojs.md",
       "repository": "cheeriojs-dom-serializer-learnings",
-      "content_hash": "e62f869e41322c6d7874a3e8ceb55ea65c73cef8832f6534103a49ee89ac2304",
-      "created_at": "2026-12-07T08:17:47.027Z"
+      "content_hash": "0b5d247edf61663373a35650f5b71de5cb10c4e7d9d4e8cb034a38bfcd92cdaf",
+      "created_at": "2026-12-15T13:27:46.800Z"
     },
     "domain_intelligence-design-intelligence-superhighfives-pika-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-superhighfives-pika-learnings-core-invariants",
@@ -73219,6 +73222,66 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-15T11:41:33.376Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-louis-cfm-coucou-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-louis-cfm-coucou-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: Louis-CFM/coucou Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-louis-cfm-coucou-technical-construction-intelligence-louis-cfm-coucou-core-invar.md",
+      "repository": "Louis-CFM/coucou",
+      "content_hash": "9d1ef77f79da431cb7e8385cf7466beb0adaed8e703f7d43463a1667f6e096e4",
+      "created_at": "2026-12-15T13:27:35.555Z"
+    },
+    "DOM-H-C9913E5E": {
+      "record_id": "DOM-H-C9913E5E",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "Windows and Linux 0.8.1: Memory › Graph and Memory › Copies",
+      "content": "When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Louis-CFM/coucou. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "a21e29f5a1eb2ca519da65b1334b5f4a9db270833c59cfff9167d951ed513d9d",
+      "summary": "Prevents defects observed in production commit `006e4842`: Windows and Linux 0.8.1: Memory › Graph and Memory › Copies. Unvalidated executio -> When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/conc",
+      "provenance": {
+        "source_uri": "project://louis-cfm-coucou/louis-cfm-coucou-learnings.md",
+        "source_version": "da154ac9",
+        "observed_at": "2026-12-15T13:27:33.652Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (louis-cfm-coucou)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of louis-cfm-coucou"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.86,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-15T13:28:24.907Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-louis-cfm-coucou-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-louis-cfm-coucou-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: louis-cfm-coucou-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-louis-cfm-coucou-learnings-technical-construction-intelligence-louis-cfm-coucou-.md",
+      "repository": "louis-cfm-coucou-learnings",
+      "content_hash": "c4eb7fee80cb23d7cf6b4b25b8f748d699b2dd64044f5e3707ea3e33ac21f2fd",
+      "created_at": "2026-12-15T13:28:28.792Z"
     }
   }
 }

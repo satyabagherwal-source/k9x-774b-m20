@@ -7153,10 +7153,10 @@
     "repository": "zeromicro/go-zero",
     "platform": "github",
     "sourceUrl": "https://github.com/zeromicro/go-zero",
-    "sourceVersion": "9464a91a",
+    "sourceVersion": "40cf0f2e",
     "license": "MIT",
-    "contentHash": "4c3415c63dd4547dc87567347f5858de3b3e5212b94d1498f4e1a3f6bf5f370b",
-    "lastHarvestedAt": "2026-12-14T10:04:39.542Z",
+    "contentHash": "55ab5f04643f6c5a90c7f4063c29287aa795974843d36f7a637188d32a51b1bc",
+    "lastHarvestedAt": "2026-12-15T13:27:37.266Z",
     "learningId": "learn-github-zeromicro-go-zero"
   },
   "t8y2-dbx": {
@@ -9303,10 +9303,10 @@
     "repository": "Louis-CFM/coucou",
     "platform": "github",
     "sourceUrl": "https://github.com/Louis-CFM/coucou",
-    "sourceVersion": "9dedcad6",
+    "sourceVersion": "da154ac9",
     "license": "MIT",
-    "contentHash": "1d934edb842b0395a83790d77e180ce6000373e21395e70aabcb45bf6a79c9c7",
-    "lastHarvestedAt": "2026-12-08T17:29:24.963Z",
+    "contentHash": "4ab69ece02a3af99d887c3e6642910d9aef631ea3c6f2713d21792fffabfebf2",
+    "lastHarvestedAt": "2026-12-15T13:27:34.635Z",
     "learningId": "learn-github-louis-cfm-coucou"
   },
   "lxml-lxml": {
@@ -9413,10 +9413,10 @@
     "repository": "cheeriojs/dom-serializer",
     "platform": "github",
     "sourceUrl": "https://github.com/cheeriojs/dom-serializer",
-    "sourceVersion": "2b9cf23c",
+    "sourceVersion": "30b5c3ae",
     "license": "MIT",
-    "contentHash": "598d81044b8e221b2526224bca9899fe5701eda048bc61d9e1386b7a7deff7d8",
-    "lastHarvestedAt": "2026-12-07T08:17:26.894Z",
+    "contentHash": "d1f25b109101cb89af72cf4b55ffc694adaea5916145f4a9bf85eb157588d7b7",
+    "lastHarvestedAt": "2026-12-15T13:27:31.809Z",
     "learningId": "learn-github-cheeriojs-dom-serializer"
   },
   "paololeonardi-waterfallgrid": {

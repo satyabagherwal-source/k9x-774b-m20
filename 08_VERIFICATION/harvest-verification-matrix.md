@@ -19121,3 +19121,7 @@
 | `CYCLE-20261215-LNCQ` | `2026-12-15T13:00:15.866Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14171` | Yes (`24c8c885...`) |
 | `CYCLE-20261215-LQ5O` | `2026-12-15T13:00:19.500Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14172` | Yes (`fff65790...`) |
 | `CYCLE-20261215-LRO6` | `2026-12-15T13:00:21.462Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14173` | Yes (`45b802fd...`) |
+| `CYCLE-20261215-KPNF` | `2026-12-15T13:27:31.803Z` | `cheeriojs/dom-serializer` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11890` | Yes (`d1f25b10...`) |
+| `CYCLE-20261215-KRTX` | `2026-12-15T13:27:34.629Z` | `Louis-CFM/coucou` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md` | Yes (`4ab69ece...`) |
+| `CYCLE-20261215-KTV0` | `2026-12-15T13:27:37.260Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`55ab5f04...`) |
+| `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T13:28:25.016Z` | `louis-cfm-coucou` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C9913E5E` [Domain H] | Yes (`a21e29f5...`) |

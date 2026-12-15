@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cheeriojs-dom-serializer-learnings.md`  
 > **Source**: github ([https://github.com/cheeriojs/dom-serializer](https://github.com/cheeriojs/dom-serializer))  
-> **Source Version**: `2b9cf23c`  
+> **Source Version**: `30b5c3ae`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T08:17:25.272Z  
+> **Timestamp**: 2026-12-15T13:27:30.444Z  
 > **Learning ID**: `learn-github-cheeriojs-dom-serializer`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cheeriojs-dom-serializer-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cheeriojs/dom-serializer](https://github.com/cheeriojs/dom-serializer))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T08:17:15.449Z  
+> **Harvest Timestamp**: 2026-12-15T13:27:30.295Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -630,11 +630,11 @@ function renderChildren(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1784** (2026-12-03): **fix: preserve text when serializing HTML and foreign content**
-  *Symptoms*: Serializing certain HTML and foreign-content trees produced markup that parsed back into a different DOM in browsers and HTML parsers—turning plain text inside `<noscript>` or foreign raw-text elements into live elements.  Each commit fixes one round-trip mismatch in the renderer:  - **Escape text inside `<noscript>`:** htmlparser2 parses `<noscript>` content as markup, but `noscript` was listed in `unencodedElements`, so escaped text inside it serialized raw and became elements on reparse. Removing `noscript` from `unencodedElements` restores normal escaping (round-trip test fails on master). - **Keep SVG element-name corrections inside SVG:** inside `<math>`, SVG element-name adjustments renamed `foreignobject` to `foreignObject`, causing it to be treated as an HTML integration point whose raw-text children (like `<style>`) serialized unencoded. Tracking `"math"` separately from `"foreign"` limits SVG element-name adjustments to SVG (SVG attribute-name corrections still apply in MathML), and enters `svg` or `math` only from HTML or an integration point so `<math>` inside SVG keeps SVG rules and `<svg>` inside MathML keeps MathML rules (test on `math > svg > foreignobject > style` fails on master; hand-built `svg > math > lineargradient` pins SVG correction). The `xmlMode: "foreign"` option names no namespace, so below it a `math` entered again from an integration point keeps SVG name corrections, as before (test pins `clippath` and `foreignobject` under `math > mtext > math
+- **Issue #1788** (2026-12-09): **test: pin decimal references for non-ASCII text by default**
+  *Symptoms*: With default options, non-ASCII characters in text are encoded as decimal references (`<p>ü</p>` renders as `<p>&#252;</p>`). No test depended on that spelling: `&#252;` and `&#xfc;` decode to the same text, so output switching to hexadecimal would pass the suite. The entities 9 bump ([#1758](https://github.com/cheeriojs/dom-serializer/pull/1758)) pinned the `encodeEntities: "utf8"` attribute output, but not this default text output.  This adds one test that renders `<p>ü</p>` with default options and expects exactly `<p>&#252;</p>`. It is the only test that fails if the renderer writes `&#xfc;` instead.  🤖 Generated with [Claude Code](https://claude.com/claude-code), using Opus 5.5.   <!-- This is an auto-generated description by cubic. --> --- ## Summary by cubic Adds a regression test that pins the default decimal-reference output for non-ASCII text, so a switch to hexadecimal references is caught.  <sup>Written for commit cefee8b2b7b6ae27782aa269c292b1fe545a5b22. Summary will update on new commits.</sup>  <a href="https://cubic.dev/pr/cheeriojs/dom-serializer/pull/1788?utm_source=github" target="_blank" rel="noopener noreferrer" data-no-image-dialog="true"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.cubic.dev/buttons/review-in-cubic-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://www.cubic.dev/buttons/review-in-cubic-light.svg"><img alt="View guided diff" src="https://www.cubic.dev/buttons/review-in-cubic-light.svg"><
 
-- **Issue #1783** (2026-12-02): **docs(security): list CDATA sections in HTML content as out of scope**
-  *Symptoms*: When htmlparser2 is configured with `recognizeCDATA`, a CDATA section inside HTML content becomes a CDATA node, whereas browsers read `<![CDATA[` there as the start of a bogus comment that ends at the first `>`, after which parsing continues as HTML (browsers only treat CDATA as CDATA in SVG and MathML). dom-serializer writes the CDATA section back unchanged so round-tripping holds under the same parser option, even though the tree differs from a browser’s.  [SECURITY.md](https://github.com/cheeriojs/dom-serializer/blob/master/SECURITY.md) now lists this option-dependent behaviour next to the other out-of-scope parser option. Documentation only; no code change.  🤖 Generated with [Claude Code](https://claude.com/claude-code), using Opus 5.5. 
+- **Issue #1787** (2026-12-09): **build(deps-dev): bump @biomejs/biome from 2.6.9 to 2.6.10**
+  *Symptoms*: Bumps [@biomejs/biome](https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome) from 2.6.9 to 2.6.10. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/biomejs/biome/releases">@​biomejs/biome's releases</a>.</em></p> <blockquote> <h2>Biome CLI v2.6.10</h2> <h2>2.6.10</h2> <h3>Patch Changes</h3> <ul> <li> <p><a href="https://redirect.github.com/biomejs/biome/pull/13387">#13387</a> <a href="https://github.com/biomejs/biome/commit/00e98fc05e23bd1a55291da23574fa48675529ed"><code>00e98fc</code></a> Thanks <a href="https://github.com/dyc3"><code>@​dyc3</code></a>! - Added the nursery rule <a href="https://biomejs.dev/linter/rules/no-amd/"><code>noAmd</code></a>, which reports AMD <code>define()</code> and <code>require()</code> calls that load modules from a list, so they can be replaced with <code>import</code> statements.</p> <pre lang="js"><code>define([&quot;a&quot;, &quot;b&quot;], function (a, b) {}); </code></pre> </li> <li> <p><a href="https://redirect.github.com/biomejs/biome/pull/13357">#13357</a> <a href="https://github.com/biomejs/biome/commit/9407920ee3b72ae403eb1e01de77cb82a044c837"><code>9407920</code></a> Thanks <a href="https://github.com/dyc3"><code>@​dyc3</code></a>! - Added the nursery rule <a href="https://biomejs.dev/linter/rules/no-array-reduce/"><code>noArrayReduce</code></a>, which disallows the <code>reduce()</code> and <code>reduceRight()</code> array methods in favor of loops and methods such as <code>m
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -651,98 +651,230 @@ function renderChildren(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `346ac290` (2026-12-03)
-**Commit Message**: build(deps): bump entities from 8.1.0 to 9.0.0 (#1758)
+### Incident Patch 1: `c5241389` (2026-12-09)
+**Commit Message**: build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 (#1785)
 
-* build(deps): bump entities from 8.1.0 to 9.0.0
-
-Bumps [entities](https://github.com/fb55/entities) from 8.1.0 to 9.0.0.
-- [Release notes](https://github.com/fb55/entities/releases)
-- [Commits](https://github.com/fb55/entities/compare/v8.1.0...v9.0.0)
+Bumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from 7.0.6 to 7.1.2.
+- [Release notes](https://github.com/moxystudio/node-cross-spawn/releases)
+- [Changelog](https://github.com/moxystudio/node-cross-spawn/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.2)
 
 ---
 updated-dependencies:
-- dependency-name: entities
-  dependency-version: 9.0.0
-  dependency-type: direct:production
-  update-type: version-update:semver-major
+- dependency-name: cross-spawn
+  dependency-version: 7.1.2
+  dependency-type: indirect
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-* test: expect `<` escaped in utf8 attribute values with entities 9
+**File**: `package-lock.json` (modified, +3/-3)
+```diff
+@@ -1613,9 +1613,9 @@
+       }
+     },
+     "node_modules/cross-spawn": {
+-      "version": "7.0.6",
+-      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+-      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
++      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+```
 
-entities 9 escapes `<` and `>` in attribute values, as the current HTML
-spec and browsers do (whatwg/html#6362), so `encodeEntities: "utf8"`
-now writes `a &lt; b` in the href. Text output is unchanged.
+---
 
----------
+### Incident Patch 2: `ba1b4511` (2026-12-09)
+**Commit Message**: build(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (#1786)
+
+Bumps [minimatch](https://github.com/isaacs/minimatch) from 11.0.9 to 11.0.10.
+- [Release notes](https://github.com/isaacs/minimatch/releases)
+- [Changelog](https://github.com/isaacs/minimatch/blob/main/changelog.md)
+- [Commits](https://github.com/isaacs/minimatch/compare/v11.0.9...v11.0.10)
+
+---
+updated-dependencies:
+- dependency-name: minimatch
+  dependency-version: 11.0.10
+  dependency-type: indirect
+...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-Co-authored-by: Felix Boehm <[REDACTED_EMAIL]>
 
-**File**: `package-lock.json` (modified, +4/-4)
+**File**: `package-lock.json` (modified, +3/-3)
 ```diff
-@@ -11,7 +11,7 @@
-       "dependencies": {
-         "domelementtype": "^3.0.0",
-         "domhandler": "^6.0.0",
--        "entities": "^8.1.0"
-+        "entities": "^9.0.0"
-       },
-       "devDependencies": {
-         "@biomejs/biome": "^2.6.9",
-@@ -1916,9 +1916,9 @@
+@@ -3157,9 +3157,9 @@
        }
      },
-     "node_modules/entities": {
--      "version": "8.1.0",
--      "resolved": "https://registry.npmjs.org/entities/-/entities-8.1.0.tgz",
--      "integrity": "sha512-kxL7msIffSuh9aaFAMD7rxAIuTRMAHMeBtgHW2yUdWw732ZNh4MehkF2gdjvtdmikkaIP9bFDDJOPlsvm7avrA==",
-+      "version": "9.0.0",
-+      "resolved": "https://registry.npmjs.org/entities/-/entities-9.0.0.tgz",
-+      "integrity": "sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==",
-       "license": "BSD-2-Clause",
-       "engines": {
-         "node": ">=20.19.0"
+     "node_modules/minimatch": {
+-      "version": "11.0.9",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
+-      "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
++      "version": "11.0.10",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
++      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+```
+
+---
+
+### Incident Patch 3: `f44c1f8f` (2026-12-09)
+**Commit Message**: build(deps-dev): bump @biomejs/biome from 2.6.9 to 2.6.10 (#1787)
+
+Bumps [@biomejs/biome](https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome) from 2.6.9 to 2.6.10.
+- [Release notes](https://github.com/biomejs/biome/releases)
+- [Changelog](https://github.com/biomejs/biome/blob/main/CHANGELOG_v1.md)
+- [Commits](https://github.com/biomejs/biome/commits/@biomejs/biome@2.6.10/packages/@biomejs/biome)
+
+---
+updated-dependencies:
+- dependency-name: "@biomejs/biome"
+  dependency-version: 2.6.10
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `package-lock.json` (modified, +44/-44)
+```diff
+@@ -14,7 +14,7 @@
+         "entities": "^9.0.0"
+       },
+       "devDependencies": {
+-        "@biomejs/biome": "^2.6.9",
++        "@biomejs/biome": "^2.6.10",
+         "@eslint/compat": "^2.1.1",
+         "@feedic/eslint-config": "^0.5.0",
+         "@types/node": "^26.6.11",
+@@ -51,9 +51,9 @@
+       }
+     },
+     "node_modules/@biomejs/biome": {
+-      "version": "2.6.9",
+-      "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.9.tgz",
+-      "integrity": "sha512-RelCBDzTXu4DBU8c35P4iMrDO80SUjW0OgjDA7CT1z3UcCU5IclWTZ2XnMelI4frQL//xg2K2BQxAhcOKxdPQA==",
++      "version": "2.6.10",
++      "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.10.tgz",
++      "integrity": "sha512-cpdkEmVimYKUOu9GtaDQs7HEPLknqyfBzlBONfkI05VGR7WkL0kTdQ9Fy/dl7S7Do8KDE3dxO7BJx4teWQRwoQ==",
+       "dev": true,
+       "license": "MIT OR Apache-2.0",
+       "bin": {
+@@ -67,22 +67,22 @@
+         "url": "https://opencollective.com/biome"
+       },
+       "optionalDependencies": {
+-        "@biomejs/cli-android-arm64": "2.6.9",
+-        "@biomejs/cli-android-x64": "2.6.9",
+-        "@biomejs/cli-darwin-arm64": "2.6.9",
+-        "@biomejs/cli-darwin-x64": "2.6.9",
+-        "@biomejs/cli-linux-arm64": "2.6.9",
+-        "@biomejs/cli-linux-arm64-musl": "2.6.9",
+-        "@biomejs/cli-linux-x64": "2.6.9",
+-        "@biomejs/cli-linux-x64-musl": "2.6.9",
+-        "@biomejs/cli-win32-arm64": "2.6.9",
+-        "@biomejs/cli-win32-x64": "2.6.9"
++        "@biomejs/cli-android-arm64": "2.6.10",
++        "@biomejs/cli-android-x64": "2.6.10",
++        "@biomejs/cli-darwin-arm64": "2.6.10",
++        "@biomejs/cli-darwin-x64": "2.6.10",
++        "@biomejs/cli-linux-arm64": "2.6.10",
++        "@biomejs/cli-linux-arm64-musl": "2.6.10",
++        "@biomejs/cli-linux-x64": "2.6.10",
++        "@biomejs/cli-linux-x64-musl": "2.6.10",
++        "@biomejs/cli-win32-arm64": "2.6.10",
++        "@biomejs/cli-win32-x64": "2.6.10"
+       }
+     },
+     "node_modules/@biomejs/cli-android-arm64": {
+-      "version": "2.6.9",
+-      "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.9.tgz",
+-      "integrity": "sha512-/3Aj5aiG+Iz8yDBJJb/GFDsptr9ONk3n1wZUIERuU+pVXMIslBaOnrTYJI5QVVXZ9jE494myQHiIvFrjQCBYeQ==",
++      "version": "2.6.10",
++      "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.10.tgz",
++      "integrity": "sha512-VSeOiWI6nIKfqUnwTE9PIA5pzzVt/HGeYR+XR/sKZS2IK6Ow8XrHnYr21/G8gv49qKyJMIVGBg7LSQ+haYTLEQ==",
+       "cpu": [
+         "arm64"
+       ],
+@@ -97,9 +97,9 @@
+       }
+     },
+     "node_modules/@biomejs/cli-android-x64": {
+-      "version": "2.6.9",
+-      "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.9.tgz",
+-      "integrity": "sha512-erjbUpD9KJhzTsGHY9oStJ1bSiUJ1ikUXgdr0iOFoIAMiKqW+GdVdEqAlEyqiZA6CBiFqf2fV+g0AVl3hYOuYg==",
++      "version": "2.6.10",
++      "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.10.tgz",
++      "integrity": "sha512-2fDzSCkXkD3QdLP3KXVrZd9ZYzCf3RF4c1fJ8enTdBqo8osd4pxEgBOVdema45OXUqd2ETI9xMCAj4/jdv05Pw==",
+       "cpu": [
+         "x64"
+       ],
+@@ -114,9 +114,9 @@
+       }
+     },
+     "node_modules/@biomejs/cli-darwin-arm64": {
+-      "version": "2.6.9",
+-      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.9.tgz",
+-      "integrity": "sha512-fO67s0SF+lKGhNPQ7jUXiz0yXGl/1Qm3XTIn/4Hd2Z2z3ewQMrotWIMVdIPxZAgLJdQtRLBOzgsTRzTl981yWA==",
++      "version": "2.6.10",
++      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.10.tgz",
++      "integrity": "sha512-BHQz2DiXPM8V5B+Mj2cp9+Jva1iMXARf3now7eCy78gtKweKWThvoBxGwWnRRaGtChVasZiKbOwKKfsie8tlBA==",
+       "cpu": [
+         "arm64"
+       ],
+@@ -131,9 +131,9 @@
+       }
+     },
+     "node_modules/@biomejs/cli-darwin-x64": {
+-      "version": "2.6.9",
+-      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.9.tgz",
+-      "integrity": "sha512-RdjT3Z6dLlii0x6EroncTp9jg38FMx2R1aeaaU4BbZ4//3TJ2mA2R39KMIrZYxHdHXcfv9X2V5hwKkXhg08w/g==",
++      "version": "2.6.10",
++      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.10.tgz",
++      "integrity": "sha512-CbTvsWg1vO4d1Kqtik17RuRdkOkgcqfKvPfdfZa0LzSjexNNr4Jxlqu0T82htFhWwfApNKCmM3BzhJBThY+j5Q==",
+       "cpu": [
+         "x64"
+       ],
+@@ -148,9 +148,9 @@
+       }
+     },
+     "node_modules/@biomejs/cli-linux-arm64": {
+-      "version": "2.6.9",
+-      "resolved": "https://registry.npmjs.org/@biomejs/cli-linux-arm64/-/cli-linux-arm64-2.6.9.tgz",
+-      "integrity": "sha512-x73OpQSuQLuvNfzXWEjf0mK95NxlJQX4eG/jmuSrGWOz+/jcLUE4N/21yBu3n0X+wa8bJ3NsWNvmNacLnyc2CQ==",
++      "version": "2.6.10",
++      "resolved": "https://registry.npmjs.org/@biomejs/cli-linux-arm64/-/cli-linux-arm64-2.6.10.tgz",
++      "integrity": "sha512-mgdDObU9esnB4LHDTeHW5rNY97L0cnSBhgz3aVn3xN452kOUJ8aDfEDVdYxzrEL43ifkPFG8IYXvrJS93z
 ```
 
 **File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -31,7 +31,7 @@
-   "dependencies": {
-     "domelementtype": "^3.0.0",
-     "domhandler": "^6.0.0",
--    "entities": "^8.1.0"
-+    "entities": "^9.0.0"
+@@ -34,7 +34,7 @@
+     "entities": "^9.0.0"
    },
    "devDependencies": {
-     "@biomejs/biome": "^2.6.9",
-```
-
-**File**: `src/index.spec.ts` (modified, +3/-1)
-```diff
-@@ -46,7 +46,9 @@ describe("render DOM parsed with htmlparser2", () => {
-       const markup = '<a href="a < b &quot; & c">& " &lt; &gt;</a>';
-       expect(
-         html({ _useHtmlParser2: true, encodeEntities: "utf8" }, markup),
--      ).toStrictEqual('<a href="a < b &quot; &amp; c">&amp; " &lt; &gt;</a>');
-+      ).toStrictEqual(
-+        '<a href="a &lt; b &quot; &amp; c">&amp; " &lt; &gt;</a>',
-+      );
-     });
- 
-     it("should encode noscript text, which htmlparser2 parses as markup", () => {
+-    "@biomejs/biome": "^2.6.9",
++    "@biomejs/biome": "^2.6.10",
+     "@eslint/compat": "^2.1.1",
+     "@feedic/eslint-config": "^0.5.0",
+     "@types/node": "^26.6.11",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1788** (2026-12-09): test: pin decimal references for non-ASCII text by default (@fb55)
+- **PR #1787** (2026-12-09): build(deps-dev): bump @biomejs/biome from 2.6.9 to 2.6.10 (@dependabot[bot])
+- **PR #1786** (2026-12-09): build(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (@dependabot[bot])
+- **PR #1785** (2026-12-09): build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 (@dependabot[bot])
 - **PR #1784** (2026-12-03): fix: preserve text when serializing HTML and foreign content (@fb55)
 - **PR #1783** (2026-12-02): docs(security): list CDATA sections in HTML content as out of scope (@fb55)
-- **PR #1782** (2026-12-02): fix: do not write </br> in foreign content (@fb55)
-- **PR #1781** (2026-12-01): build(deps-dev): bump eslint from 10.15.0 to 10.16.0 (@dependabot[bot])
-- **PR #1780** (2026-11-30): build(deps-dev): bump @biomejs/biome from 2.6.8 to 2.6.9 (@dependabot[bot])
-- **PR #1779** (2026-11-30): build(deps-dev): bump vitest from 5.1.1 to 5.1.2 (@dependabot[bot])
 
 ---
 
@@ -762,13 +894,13 @@ Co-authored-by: Felix Boehm <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump entities from 8.1.0 to 9.0.0
+## X. build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2
 
 **RULE**:
 When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cheeriojs/dom-serializer. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `346ac290`: build(deps): bump entities from 8.1.0 to 9.0.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c5241389`: build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
@@ -776,20 +908,18 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        "entities": "^9.0.0"
-      "version": "9.0.0",
-      "resolved": "https://registry.npmjs.org/entities/-/entities-9.0.0.tgz",
-      "integrity": "sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==",
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
+      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-        "entities": "^8.1.0"
-      "version": "8.1.0",
-      "resolved": "https://registry.npmjs.org/entities/-/entities-8.1.0.tgz",
-      "integrity": "sha512-kxL7msIffSuh9aaFAMD7rxAIuTRMAHMeBtgHW2yUdWw732ZNh4MehkF2gdjvtdmikkaIP9bFDDJOPlsvm7avrA==",
+      "version": "7.0.6",
+      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `346ac290` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c5241389` are properly handled with clean fallback behavior.

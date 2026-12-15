@@ -19154,3 +19154,7 @@ Every entry in this ledger must capture:
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `48190973` | Multi-dimensional audit evidence | 2026-12-15T13:00:15.871Z |
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `a93796b1` | Multi-dimensional audit evidence | 2026-12-15T13:00:19.506Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `7d40b34b` | Multi-dimensional audit evidence | 2026-12-15T13:00:21.468Z |
+| `learn-github-cheeriojs-dom-serializer` | `https://github.com/cheeriojs/dom-serializer` | `30b5c3ae` | Multi-dimensional audit evidence | 2026-12-15T13:27:31.809Z |
+| `learn-github-louis-cfm-coucou` | `https://github.com/Louis-CFM/coucou` | `da154ac9` | Multi-dimensional audit evidence | 2026-12-15T13:27:34.635Z |
+| `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `40cf0f2e` | Multi-dimensional audit evidence | 2026-12-15T13:27:37.266Z |
+| `learn-dom-h-c9913e5e` | `project://louis-cfm-coucou` | `da154ac9` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md` | 2026-12-15T13:28:25.016Z |
