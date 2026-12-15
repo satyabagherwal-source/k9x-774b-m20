@@ -19125,3 +19125,6 @@
 | `CYCLE-20261215-KRTX` | `2026-12-15T13:27:34.629Z` | `Louis-CFM/coucou` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md` | Yes (`4ab69ece...`) |
 | `CYCLE-20261215-KTV0` | `2026-12-15T13:27:37.260Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`55ab5f04...`) |
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T13:28:25.016Z` | `louis-cfm-coucou` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C9913E5E` [Domain H] | Yes (`a21e29f5...`) |
+| `CYCLE-20261215-E7ZG` | `2026-12-15T13:50:28.588Z` | `goharbor/harbor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14174` | Yes (`b7808426...`) |
+| `CYCLE-20261215-ECFA` | `2026-12-15T13:50:34.342Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14175` | Yes (`e76385de...`) |
+| `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T13:51:16.422Z` | `kividbio-kividb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-1C608839` [Domain D] | Yes (`672528ce...`) |

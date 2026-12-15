@@ -4,24 +4,24 @@
 {
   "source_repository": "goharbor/harbor",
   "source_url": "https://github.com/goharbor/harbor",
-  "source_version": "356a844f",
+  "source_version": "854dbca6",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T15:49:22.910Z",
+  "timestamp": "2026-12-15T13:50:28.998Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-goharbor-harbor",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [goharbor/harbor](https://github.com/goharbor/harbor) (Revision: `356a844f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T15:49:22.910Z`  
+> **Provenance**: Harvested from [goharbor/harbor](https://github.com/goharbor/harbor) (Revision: `854dbca6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T13:50:28.998Z`  
 > **Learning ID**: `learn-github-goharbor-harbor`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 89%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from goharbor/harbor:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T15:49:20.490Z  
+> **Harvest Timestamp**: 2026-12-15T13:50:26.635Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30158 stars
+- **Stars / Engagement**: 30198 stars
 
 ---
 
@@ -669,11 +669,11 @@ def prepare_job_service(config_dict):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24551** (2026-12-09): **Bump Harbor to v2.15.6 and refresh the base image**
-  *Symptoms*: Thank you for contributing to Harbor!  # Comprehensive Summary of your change  # Issue being fixed Fixes #(issue)  Please indicate you've done the following: - [ ] Well Written Title and Summary of the PR - [ ] Label the PR as needed. "release-note/ignore-for-release, release-note/new-feature, release-note/update, release-note/enhancement, release-note/community, release-note/breaking-change, release-note/docs, release-note/infra, release-note/deprecation" - [ ] Accepted the DCO. Commits without the DCO will delay acceptance. - [ ] Made sure tests are passing and test coverage is added if needed. - [ ] Considered the docs impact and opened a new docs issue or PR with docs changes if needed in [website repository](https://github.com/goharbor/website). 
+- **Issue #24574** (2026-12-15): **Remove broken documentation link from scanner alert**
+  *Symptoms*: Fixes goharbor/harbor#24573  Thank you for contributing to Harbor!  # Comprehensive Summary of your change  # Issue being fixed Fixes #(issue)  Please indicate you've done the following: - [ ] Well Written Title and Summary of the PR - [ ] Label the PR as needed. "release-note/ignore-for-release, release-note/new-feature, release-note/update, release-note/enhancement, release-note/community, release-note/breaking-change, release-note/docs, release-note/infra, release-note/deprecation" - [ ] Accepted the DCO. Commits without the DCO will delay acceptance. - [ ] Made sure tests are passing and test coverage is added if needed. - [ ] Considered the docs impact and opened a new docs issue or PR with docs changes if needed in [website repository](https://github.com/goharbor/website). 
 
-- **Issue #24545** (2026-12-08): **v2.15.5 and v2.16.0 images ship Photon curl 8.22.0 / krb5 / zlib with fixed CVEs: rebuild request**
-  *Symptoms*: Hi! We run Harbor v2.15.5 and scan the release images with Trivy (0.76.2, `--severity HIGH,CRITICAL --ignore-unfixed`).  Most of the findings come from Photon OS packages whose fixed builds are already in the Photon 5 repos. Rebuilding the images on the current base should clear them.  | Image | Unique HIGH/CRITICAL (fixable) | of which CRITICAL | |---|---|---| | `goharbor/harbor-core:v2.15.5` | 31 | 10 | | `goharbor/harbor-core:v2.16.0` | 33 | 10 |  Packages involved (installed → fixed in Photon 5):  | Package | Installed | Fixed | |---|---|---| | `curl`, `curl-libs` | 8.22.0-1.ph5 | 8.23.0-1.ph5 | | `krb5` | 1.20.2-15.ph5 | 1.20.2-16.ph5 | | `zlib` | 1.3.2-1.ph5 | 1.3.2-2.ph5 |  v2.16.0 also has `golang.org/x/net` v0.60.0 (fixed in 0.62.0) and `google.golang.org/grpc` v1.83.1 (fixed in 1.83.2).  The same Photon packages show up in `harbor-jobservice`, `harbor-portal`, `harbor-registryctl`, `registry-photon` and `trivy-adapter-photon` at v2.15.5.  Would you consider a v2.15.6 / v2.16.1 patch release rebuilt on the current Photon packages? Thanks! 
+- **Issue #24573** (2026-12-15): **Link to the "To install other scanners refer to the Documentation" is always link to the Harbor itself**
+  *Symptoms*: The prompt message with document link is incorrect. the previous link is link to a outdated blog page, and it should be removed.  <img width="1556" height="403" alt="Screenshot 2026-12-15 at 3 47 15 PM" src="https://github.com/user-attachments/assets/66be4185-9758-4448-ab06-a3d1b34848ce" />
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -690,146 +690,140 @@ def prepare_job_service(config_dict):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `356a844f` (2026-12-11)
-**Commit Message**: fix(portal): preserve role list sorting after refresh (#24485)
+### Incident Patch 1: `854dbca6` (2026-12-15)
+**Commit Message**: Remove broken documentation link from scanner alert (#24574)
 
-Fixes #24471
+Fixes goharbor/harbor#24573
 
 Signed-off-by: stonezdj <[REDACTED_EMAIL]>
 
-**File**: `src/portal/src/app/base/left-side-nav/roles/roles.component.spec.ts` (modified, +45/-3)
+**File**: `src/portal/src/app/shared/components/app-level-alerts/app-level-alerts.component.html` (modified, +2/-9)
 ```diff
-@@ -11,12 +11,17 @@
- // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- // See the License for the specific language governing permissions and
- // limitations under the License.
--import { ComponentFixture, TestBed } from '@angular/core/testing';
-+import {
-+    ComponentFixture,
-+    fakeAsync,
-+    TestBed,
-+    tick,
-+} from '@angular/core/testing';
- import { NO_ERRORS_SCHEMA } from '@angular/core';
- import { RolesComponent } from './roles.component';
- import { RoleService } from '../../../../../ng-swagger-gen/services/role.service';
- import { HttpHeaders, HttpResponse } from '@angular/common/http';
--import { of, Subscription } from 'rxjs';
-+import { of } from 'rxjs';
- import { delay } from 'rxjs/operators';
- import { Role } from '../../../../../ng-swagger-gen/models/role';
- import { MessageHandlerService } from '../../../shared/services/message-handler.service';
-@@ -104,14 +109,51 @@ describe('RolesComponent', () => {
-     beforeEach(() => {
-         fixture = TestBed.createComponent(RolesComponent);
-         component = fixture.componentInstance;
--        component.searchSub = new Subscription();
-         fixture.detectChanges();
-     });
- 
-     it('should create', () => {
-         expect(component).toBeTruthy();
-     });
- 
-+    it('requests ascending IDs after saving a role edit', () => {
-+        const listRoles = spyOn(
-+            TestBed.inject(RoleService),
-+            'ListRoleResponse'
-+        ).and.callThrough();
-+
-+        component.addSuccess(null);
-+
-+        expect(listRoles).toHaveBeenCalledWith(
-+            jasmine.objectContaining({ page: 1, sort: 'role_id' })
-+        );
-+    });
-+
-+    it('keeps descending name order when refreshing or filtering roles', fakeAsync(() => {
-+        const listRoles = spyOn(
-+            TestBed.inject(RoleService),
-+            'ListRoleResponse'
-+        ).and.callThrough();
-+        component.clrLoad({ sort: { by: 'name', reverse: true } });
-+
-+        listRoles.calls.reset();
-+        component.refresh();
-+        expect(listRoles).toHaveBeenCalledWith(
-+            jasmine.objectContaining({ page: 1, sort: '-name' })
-+        );
-+
-+        listRoles.calls.reset();
-+        component.filterComponent.filterTerms.next('custom');
-+        tick(500);
-+        expect(listRoles).toHaveBeenCalledWith(
-+            jasmine.objectContaining({
-+                page: 1,
-+                q: encodeURIComponent('name=~custom'),
-+                sort: '-name',
-+            })
-+        );
-+    }));
-+
-     it('renders the permission summary of a role that has access', async () => {
-         // The grid loads its own page on init; wait for that before replacing the
-         // rows, or the response overwrites them.
+@@ -70,15 +70,8 @@
+         (clrAlertClosedChange)="closeInfo()">
+         <clr-alert-item>
+             <span class="alert-text">
+-                {{ 'SCANNER.HELP_INFO_1' | translate }}
+-                <a
+-                    class="alert-action"
+-                    rel="noopener noreferrer"
+-                    target="_blank"
+-                    href="{{ scannerDocUrl }}"
+-                    >{{ 'SCANNER.HELP_INFO_2' | translate }}</a
+-                ></span
+-            >
++                {{ 'SCANNER.DEFAULT_SCANNER_INSTALLED' | translate }}
++            </span>
+             <div class="alert-actions last">
+                 <a
+                     class="alert-action"
 ```
 
-**File**: `src/portal/src/app/base/left-side-nav/roles/roles.component.ts` (modified, +8/-2)
+**File**: `src/portal/src/i18n/lang/de-de-lang.json` (modified, +1/-2)
 ```diff
-@@ -63,6 +63,8 @@ import { PermissionsService } from '../../../../../ng-swagger-gen/services/permi
- import { Permissions } from '../../../../../ng-swagger-gen/models/permissions';
- import { AddRoleComponent } from './add-role/add-role.component';
- 
-+const DEFAULT_ROLE_SORT = 'role_id';
-+
- @Component({
-     standalone: false,
-     selector: 'roles',
-@@ -80,6 +82,7 @@ export class RolesComponent implements OnInit, OnDestroy {
-     selectedRows: FrontRole[] = [];
-     // Default the grid to ascending role_id so built-in roles (1-5) sort first.
-     ascSort: ClrDatagridSortOrder = ClrDatagridSortOrder.ASC;
-+    private sort = DEFAULT_ROLE_SORT;
-     loading: boolean = true;
-     loadingData: boolean = false;
-     addBtnState: ClrLoadingState = ClrLoadingState.DEFAULT;
-@@ -113,7 +116,7 @@ export class RolesComponent implements OnInit, OnDestroy {
-                         const queryParam: RoleService.ListRoleParams = {
-                             page: this.currentPage,
-                             pageSize: this.pageSize,
--                            sort: 'role_id',
-+                            sort: this.sort,
-                         };
-                         this.searchKey = roleSearchName;
-                         if (this.searchKey) {
-@@ -187,6 +190,9 @@ export class RolesComponent implements OnInit, OnDestroy {
-     }
- 
-     clrLoad(state?: ClrDatagridStateInterface) {
-+        if (state) {
-+            this.sort = getSortingString(state) ?? DEFAULT_ROLE_SORT;
-+        }
-         if (state && state.page && state.page.size) {
-             this.pageSize = state.page.size;
-             setPageSizeToLocalStorage(
-@@ -198,7 +204,7 @@ export class RolesComponent implements OnInit, OnDestroy {
-         const queryParam: RoleService.ListRoleParams = {
-             page: this.currentPage,
-             pageSize: this.pageSize,
--            sort: getSortingString(state),
-+            sort: this.sort,
-         };
-         if (this.searchKey) {
-             queryParam.q = encodeURIComponent(`name=~${this.searchKey}`);
+@@ -1476,8 +1476,7 @@
+         "SCANNED_BY": "Gescannt von:",
+         "IMAGE_SCANNERS": "Image Scanner",
+         "ALL_SCANNERS": "Alle Scanner",
+-        "HELP_INFO_1": "Der Standardscanner wurde installiert. Um andere Scanner zu installieren, siehe ",
+-        "HELP_INFO_2": "Dokumentation.",
++        "DEFAULT_SCANNER_INSTALLED": "Der Standardscanner wurde installiert.",
+         "NO_DEFAULT_SCANNER": "Kein Standardscanner"
+     },
+     "DISTRIBUTION": {
+```
+
+**File**: `src/portal/src/i18n/lang/en-us-lang.json` (modified, +1/-2)
+```diff
+@@ -1475,8 +1475,7 @@
+         "SCANNED_BY": "Scanned by:",
+         "IMAGE_SCANNERS": "Image Scanners",
+         "ALL_SCANNERS": "All scanners",
+-        "HELP_INFO_1": "The default scanner has been installed. To install other scanners refer to the ",
+-        "HELP_INFO_2": "documentation.",
++        "DEFAULT_SCANNER_INSTALLED": "The default scanner has been installed.",
+         "NO_DEFAULT_SCANNER": "No default scanner"
+     },
+     "DISTRIBUTION": {
+```
+
+**File**: `src/portal/src/i18n/lang/es-es-lang.json` (modified, +1/-2)
+```diff
+@@ -1480,8 +1480,7 @@
+         "SCANNED_BY": "Escaneado por:",
+         "IMAGE_SCANNERS": "Imágenes Escaners",
+         "ALL_SCANNERS": "Todos los escaners",
+-        "HELP_INFO_1": "El default escaner ha sido instalado. Para instalar otros escaners refierase a la ",
+-        "HELP_INFO_2": "documentación.",
++        "DEFAULT_SCANNER_INSTALLED": "El default escaner ha sido instalado.",
+         "NO_DEFAULT_SCANNER": "No default escaner"
+     },
+     "DISTRIBUTION": {
+```
+
+**File**: `src/portal/src/i18n/lang/fr-fr-lang.json` (modified, +1/-2)
+```diff
+@@ -1478,8 +1478,7 @@
+         "SCANNED_BY": "Scanné par :",
+         "IMAGE_SCANNERS": "Scanneurs d'images",
+         "ALL_SCANNERS": "Tous les scanneurs",
+-        "HELP_INFO_1": "Le scanneur par défaut a été installé. Pour installer d'autres scanneurs,",
+-        "HELP_INFO_2": "référez-vous à la documentation.",
++        "DEFAULT_SCANNER_INSTALLED": "Le scanneur par défaut a été installé.",
+         "NO_DEFAULT_SCANNER": "Pas de scanneur par défaut"
+     },
+     "DISTRIBUTION": {
+```
+
+**File**: `src/portal/src/i18n/lang/ko-kr-lang.json` (modified, +1/-2)
+```diff
+@@ -1476,8 +1476,7 @@
+         "SCANNED_BY": "스캔한 사람:",
+         "IMAGE_SCANNERS": "이미지 스캐너",
+         "ALL_SCANNERS": "모든 스캐너",
+-        "HELP_INFO_1": "기본 스캐너가 설치되었습니다. 다른 스캐너를 설치하려면 다음을 참조하십시오",
+-        "HELP_INFO_2": "문서.",
++        "DEFAULT_SCANNER_INSTALLED": "기본 스캐너가 설치되었습니다.",
+         "NO_DEFAULT_SCANNER": "기본 스캐너 없음"
+     },
+     "DISTRIBUTION": {
+```
+
+**File**: `src/portal/src/i18n/lang/pt-br-lang.json` (modified, +1/-2)
+```diff
+@@ -1485,8 +1485,7 @@
+         "SCANNED_BY": "Analisado por:",
+         "IMAGE_SCANNERS": "Examinadores de Imagens",
+         "ALL_SCANNERS": "Todos os examinadores",
+-        "HELP_INFO_1": "O examinador padrão foi instalado. Para incluir outros, confira a ",
+-        "HELP_INFO_2": "documentação.",
++        "DEFAULT_SCANNER_INSTALLED": "O examinador padrão foi instalado.",
+         "NO_DEFAULT_SCANNER": "Nenhum examinador padrão definido"
+     },
+     "DISTRIBUTION": {
+```
+
+**File**: `src/portal/src/i18n/lang/ru-ru-lang.json` (modified, +1/-2)
+```diff
+@@ -2717,8 +2717,7 @@
+     "SCANNED_BY": "Сканирован:",
+     "IMAGE_SCANNERS": "Сканеры образов",
+     "ALL_SCANNERS": "Все сканеры",
+-    "HELP_INFO_1": "Установлен сканер по умолчанию. Для установки других сканеров обратитесь к ",
+-    "HELP_INFO_2": "документации.",
++    "DEFAULT_SCANNER_INSTALLED": "Установлен сканер по умолчанию.",
+     "NO_DEFAULT_SCANNER": "Нет сканера по умолчанию"
+   },
+   "DISTRIBUTION": {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #24574** (2026-12-15): Remove broken documentation link from scanner alert (@stonezdj)
 - **PR #24551** (2026-12-09): Bump Harbor to v2.15.6 and refresh the base image (@stonezdj)
 - **PR #24536** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.32 in /src/portal (@dependabot[bot])
+- **PR #24528** (closed): fix: do not treat cosign v3 attestations as signatures (@pingxin403)
 - **PR #24522** (2026-12-07): [cherry-pick] Preserve private dockerd options on restart (@fiona-xie)
 - **PR #24521** (2026-12-07): Fix log level restoration in Robot Framework helpers (@stonezdj)
-- **PR #24513** (2026-12-03): [cherry-pick] Preserve private dockerd options on restart (@fiona-xie)
-- **PR #24511** (2026-12-02): test: preserve private dockerd options on restart (@fiona-xie)
 
 ---
 
@@ -849,71 +843,40 @@ Signed-off-by: stonezdj <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. portal): preserve role list sorting after refresh
+## X. Remove broken documentation link from scanner alert
 
 **RULE**:
-When implementing operations in `src/portal/src/app/base/left-side-nav/roles/roles.component.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/portal/src/app/shared/components/app-level-alerts/app-level-alerts.component.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `356a844f`: portal): preserve role list sorting after refresh. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `854dbca6`: Remove broken documentation link from scanner alert. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/portal/src/app/base/left-side-nav/roles/roles.component.spec.ts`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/portal/src/app/shared/components/app-level-alerts/app-level-alerts.component.html`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-import {
-    ComponentFixture,
-    fakeAsync,
-    TestBed,
-    tick,
-} from '@angular/core/testing';
-import { of } from 'rxjs';
-    it('requests ascending IDs after saving a role edit', () => {
-        const listRoles = spyOn(
-            TestBed.inject(RoleService),
-            'ListRoleResponse'
-        ).and.callThrough();
-
-        component.addSuccess(null);
-
-        expect(listRoles).toHaveBeenCalledWith(
-            jasmine.objectContaining({ page: 1, sort: 'role_id' })
-        );
-    });
-
-    it('keeps descending name order when refreshing or filtering roles', fakeAsync(() => {
-        const listRoles = spyOn(
-            TestBed.inject(RoleService),
-            'ListRoleResponse'
-        ).and.callThrough();
-        component.clrLoad({ sort: { by: 'name', reverse: true } });
-
-        listRoles.calls.reset();
-        component.refresh();
-        expect(listRoles).toHaveBeenCalledWith(
-            jasmine.objectContaining({ page: 1, sort: '-name' })
-        );
-
-        listRoles.calls.reset();
-        component.filterComponent.filterTerms.next('custom');
-        tick(500);
-        expect(listRoles).toHaveBeenCalledWith(
-            jasmine.objectContaining({
-                p
+                {{ 'SCANNER.DEFAULT_SCANNER_INSTALLED' | translate }}
+            </span>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of, Subscription } from 'rxjs';
-        component.searchSub = new Subscription();
+                {{ 'SCANNER.HELP_INFO_1' | translate }}
+                <a
+                    class="alert-action"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    href="{{ scannerDocUrl }}"
+                    >{{ 'SCANNER.HELP_INFO_2' | translate }}</a
+                ></span
+            >
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `356a844f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `854dbca6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -7183,10 +7183,10 @@
     "repository": "goharbor/harbor",
     "platform": "github",
     "sourceUrl": "https://github.com/goharbor/harbor",
-    "sourceVersion": "ece8c780",
+    "sourceVersion": "854dbca6",
     "license": "Apache-2.0",
-    "contentHash": "b584e511bca1d71f288f1a0d69e2450b51ae1bb17e62417bf00199d225f6acd1",
-    "lastHarvestedAt": "2026-12-14T10:22:25.042Z",
+    "contentHash": "b78084264ce6a109ae736ff7bee0caf47e284e6c5eb860454d6ef9c65cf69eb7",
+    "lastHarvestedAt": "2026-12-15T13:50:28.593Z",
     "learningId": "learn-github-goharbor-harbor"
   },
   "joreilly-peopleinspace": {
@@ -13523,10 +13523,10 @@
     "repository": "kividbio/kividb",
     "platform": "github",
     "sourceUrl": "https://github.com/kividbio/kividb",
-    "sourceVersion": "957b0f11",
+    "sourceVersion": "cb78c223",
     "license": "AGPL-3.0",
-    "contentHash": "80251eff8082b25f58fb33c5de8a15c547ad11d9cfd50ac0cbc1e45aec540aed",
-    "lastHarvestedAt": "2026-12-12T12:03:48.549Z",
+    "contentHash": "e76385de8d99c003e8445d117ab7f7dcaae58e01b6d908cada7f09357d79a7b3",
+    "lastHarvestedAt": "2026-12-15T13:50:34.348Z",
     "learningId": "learn-github-kividbio-kividb"
   },
   "yetone-magpie": {

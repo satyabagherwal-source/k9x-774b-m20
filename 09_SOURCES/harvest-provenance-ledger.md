@@ -19158,3 +19158,6 @@ Every entry in this ledger must capture:
 | `learn-github-louis-cfm-coucou` | `https://github.com/Louis-CFM/coucou` | `da154ac9` | Multi-dimensional audit evidence | 2026-12-15T13:27:34.635Z |
 | `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `40cf0f2e` | Multi-dimensional audit evidence | 2026-12-15T13:27:37.266Z |
 | `learn-dom-h-c9913e5e` | `project://louis-cfm-coucou` | `da154ac9` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md` | 2026-12-15T13:28:25.016Z |
+| `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `854dbca6` | Multi-dimensional audit evidence | 2026-12-15T13:50:28.593Z |
+| `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `cb78c223` | Multi-dimensional audit evidence | 2026-12-15T13:50:34.348Z |
+| `learn-dom-d-1c608839` | `project://kividbio-kividb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kividbio-kividb-learnings.md` | 2026-12-15T13:51:16.422Z |

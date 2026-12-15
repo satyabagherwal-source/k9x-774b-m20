@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-6GMB",
-    "timestamp": "2026-12-13T05:17:12.995Z",
-    "repository": "SimonSchubert/Kai",
-    "learningId": "learn-github-simonschubert-kai",
-    "contentHash": "ba7c644c2b48948d12925af61ac97ac374a681df71e82896008f94c863ba16d0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-6MGV",
-    "timestamp": "2026-12-13T05:17:20.575Z",
-    "repository": "rqlite/rqlite",
-    "learningId": "learn-github-rqlite-rqlite",
-    "contentHash": "cf17be825166bb53df8798d88b2c9ba1b3b19c8e29e7633f61f58f3b8dfabe62",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-P7A7",
     "timestamp": "2026-12-13T05:31:47.359Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7490,6 +7460,36 @@
     "repository": "zeromicro/go-zero",
     "learningId": "learn-github-zeromicro-go-zero",
     "contentHash": "55ab5f04643f6c5a90c7f4063c29287aa795974843d36f7a637188d32a51b1bc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-E7ZG",
+    "timestamp": "2026-12-15T13:50:28.588Z",
+    "repository": "goharbor/harbor",
+    "learningId": "learn-github-goharbor-harbor",
+    "contentHash": "b78084264ce6a109ae736ff7bee0caf47e284e6c5eb860454d6ef9c65cf69eb7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-ECFA",
+    "timestamp": "2026-12-15T13:50:34.342Z",
+    "repository": "kividbio/kividb",
+    "learningId": "learn-github-kividbio-kividb",
+    "contentHash": "e76385de8d99c003e8445d117ab7f7dcaae58e01b6d908cada7f09357d79a7b3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
