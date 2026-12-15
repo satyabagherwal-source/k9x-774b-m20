@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "fb94a9e0",
+    "sourceVersion": "c72f9e76",
     "license": "Apache-2.0",
-    "contentHash": "021421408b46bc302b7cf382de2d41f8cc4dbf17bd428f27b12af1f39f8d77ee",
-    "lastHarvestedAt": "2026-12-14T22:56:12.989Z",
+    "contentHash": "6d58d117e88f25f623754efb8eee2cde7de9dcf18c6d6a358c88dcb67d3d2df1",
+    "lastHarvestedAt": "2026-12-15T00:36:51.308Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3553,10 +3553,10 @@
     "repository": "ratatui/ratatui",
     "platform": "github",
     "sourceUrl": "https://github.com/ratatui/ratatui",
-    "sourceVersion": "f7111721",
+    "sourceVersion": "2fef8c34",
     "license": "MIT",
-    "contentHash": "d0810afa4febaa13261df01dd9743e76a50e9dbdec8a44bffb6ccef1808f345f",
-    "lastHarvestedAt": "2026-12-13T03:29:13.604Z",
+    "contentHash": "6ab00c60655197107b41985ef0d24bf8a09c72dc5f722740aba68a3042dc69f8",
+    "lastHarvestedAt": "2026-12-15T00:36:37.025Z",
     "learningId": "learn-github-ratatui-ratatui"
   },
   "invertase-react-native-firebase": {
@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "2b5c3700",
+    "sourceVersion": "22949046",
     "license": "Apache-2.0",
-    "contentHash": "458767fea7ddfed003d611df4a80e3ab4a812afd470139ade0985ada969b4e7c",
-    "lastHarvestedAt": "2026-12-13T22:46:18.675Z",
+    "contentHash": "10d6bec522f8334f4c69f38d88710fb811ceb3e2b89a148fde88eb67c3db2bbc",
+    "lastHarvestedAt": "2026-12-15T00:36:44.228Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T03:30:00.736Z",
+  "timestamp": "2026-12-15T00:37:02.074Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ratatui-ratatui-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ratatui-ratatui-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T03:30:00.736Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T00:37:02.074Z`  
 > **Learning ID**: `LEARN-EVO-ratatui-ratatui-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md`  
 > **Source**: github ([https://github.com/ratatui/ratatui](https://github.com/ratatui/ratatui))  
-> **Source Version**: `f7111721`  
+> **Source Version**: `2fef8c34`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T03:29:11.837Z  
+> **Timestamp**: 2026-12-15T00:36:34.882Z  
 > **Learning ID**: `learn-github-ratatui-ratatui`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ratatui/ratatui](https://github.com/ratatui/ratatui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T03:29:11.696Z  
+> **Harvest Timestamp**: 2026-12-15T00:36:34.568Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A Rust crate for cooking up terminal user interfaces (TUIs) 👨‍🍳🐀 https://ratatui.rs
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 23578 stars
+- **Stars / Engagement**: 23594 stars
 
 ---
 
@@ -965,11 +965,13 @@ impl StatefulWidget for CounterWidget {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3022** (2026-12-11): **fix(layout): saturate spacing magnitudes above i16::MAX**
-  *Symptoms*: ## Summary  `Spacing` stores inter-segment gap and overlap magnitudes as `u16`, while the layout solver works in `i16`. `Layout::split` converted them with `as i16`, which wraps for values above `i16::MAX` and flips the sign:  - `Spacing::Overlap(65535)` became `+1`, rendering a gap instead of an overlap. - `Spacing::Space(65535)` became `-1`, rendering an overlap instead of a gap. - `Spacing::Overlap(32768)` (also reachable through `.spacing(i16::MIN)`) panicked in debug builds with `attempt to negate with overflow`.  This saturates both conversions at `i16::MAX`, so the requested sign is always preserved.  ## Reproducer  ```rust let area = Rect::new(0, 0, 100, 1); let segments = Layout::horizontal([Constraint::Length(10); 2])     .flex(Flex::Start)     .spacing(Spacing::Overlap(u16::MAX))     .split(area); // before: segments[1].x == 11 (a gap) // after:  segments[1].x == 0 (an overlap) ```  ## Tests  - `cargo test -p ratatui-core`: 1790 lib tests, 5 integration tests and 187 doctests pass. - New unit tests `spacing_preserves_sign_above_i16_max` and `spacing_overlap_from_i16_min_does_not_panic`: both fail on `main` (the second with the overflow panic) and pass with the fix. - `cargo fmt -p ratatui-core -- --check` (nightly rustfmt with the repository settings). - `cargo clippy -p ratatui-core --all-targets --all-features`.  ## AI assistance  This change was prepared with SubQ Savant 1.4 (an AI coding model) and reviewed by the contributor, following the attribution guidance
+- **Issue #3035** (2026-12-14): **build(deps): bump chrono from 0.4.45 to 0.4.46**
+  *Symptoms*: Bumps [chrono](https://github.com/chronotope/chrono) from 0.4.45 to 0.4.46. <details> <summary>Commits</summary> <ul> <li>See full diff in <a href="https://github.com/chronotope/chrono/commits">compare view</a></li> </ul> </details> <br />   [![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=chrono&package-manager=cargo&previous-version=0.4.45&new-version=0.4.46)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)  Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.  [//]: # (dependabot-automerge-start) [//]: # (dependabot-automerge-end)  ---  <details> <summary>Dependabot commands and options</summary> <br />  You can trigger Dependabot actions by commenting on this PR: - `@dependabot rebase` will rebase this PR - `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it - `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency - `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version 
 
-- **Issue #3021** (2026-12-11): **build(deps): update serde_json and replace yanked crates**
-  *Symptoms*: Fixes the failing `cargo deny check advisories` job ([example run](https://github.com/ratatui/ratatui/actions/runs/48718179379/job/149757781596)):  - `serde_json` 1.0.154 to 1.0.157, the first release that fixes [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649), [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650) and [RUSTSEC-2026-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659). It was published on 2026-12-07, so this skips the usual 7-day cooldown to pick up the fixes. The library crates only use it as a dev-dependency. - `pin-project-lite` 0.2.16 to 0.2.19, because 0.2.16 was yanked. - `serde`, `serde_core` and `serde_derive` 1.0.229 to 1.0.228, because 1.0.229 was yanked. This is a downgrade because 1.0.230 is only two days old and still in the cooldown. It doesn't fix a vulnerability, so there is no reason to skip the wait.  Only `Cargo.lock` changes. 
+- **Issue #3034** (2026-12-14): **build(deps): bump serde from 1.0.228 to 1.0.230**
+  *Symptoms*: Bumps [serde](https://github.com/serde-rs/serde) from 1.0.228 to 1.0.230. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/serde-rs/serde/releases">serde's releases</a>.</em></p> <blockquote> <h2>v1.0.230</h2> <ul> <li>Remove #[automatically_derived] attribute on inherent impls (<a href="https://redirect.github.com/serde-rs/serde/issues/3133">#3133</a>, thanks <a href="https://github.com/mejrs"><code>@​mejrs</code></a>)</li> <li>Synchronize serde's rust-version with serde_derive's (<a href="https://redirect.github.com/serde-rs/serde/issues/3140">#3140</a>)</li> </ul> <h2>v1.0.229</h2> <ul> <li>Update to syn 3</li> </ul> </blockquote> </details> <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/serde-rs/serde/commit/0233d417233589e5429d6235cacdb93d738d543a"><code>0233d41</code></a> Release 1.0.230</li> <li><a href="https://github.com/serde-rs/serde/commit/b7a429fdd70757cb23353c8f524783efe325a780"><code>b7a429f</code></a> Merge pull request <a href="https://redirect.github.com/serde-rs/serde/issues/3140">#3140</a> from dtolnay/rustversion</li> <li><a href="https://github.com/serde-rs/serde/commit/698c4be1a591c543e1292d5b26f702b3ddeb2a35"><code>698c4be</code></a> Delete no_serde_derive cfg</li> <li><a href="https://github.com/serde-rs/serde/commit/44f1151361606277b6d26343401afcb509f44ef0"><code>44f1151</code></a> Raise required compiler to Rust 1.71</li> <li><a href="https://github.com/serde-rs/serde/commit/e283db
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/ratatui/ratatui/pull/3034?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 94.0%. Comparing base ([`f711172`](https://app.codecov.io/gh/ratatui/ratatui/commit/f71117211185dc0116bbf69f1ae1fb3b2a6b0c0a?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)) to head ([`12a4739`](https://app.codecov.io/gh/ratatui/ratatui/commit/12a4739df0f0823c3ed6eb05124b661e72904fe5?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)).  <details><summary>Additional details and impacted files</summary>    ```diff @@          Coverage Diff          @@ ##            main   #3034   +/-   ## ====================================
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -986,299 +988,247 @@ impl StatefulWidget for CounterWidget {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fed851dd` (2026-12-11)
-**Commit Message**: fix(layout): saturate spacing magnitudes above i16::MAX (#3022)
+### Incident Patch 1: `5f7f64c7` (2026-12-14)
+**Commit Message**: build(deps): bump marocchino/sticky-pull-request-comment from 3.0.5 to 4.0.0 (#3029)
 
-## Summary
+Bumps
+[marocchino/sticky-pull-request-comment](https://github.com/marocchino/sticky-pull-request-comment)
+from 3.0.5 to 4.0.0.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/marocchino/sticky-pull-request-comment/releases">marocchino/sticky-pull-request-comment's
+releases</a>.</em></p>
+<blockquote>
+<h2>v4.0.0</h2>
+<h2>⚠️ Breaking changes</h2>
+<p>Contradictory or invalid inputs that v3 silently ignored now fail the
+step with a clear error. Workflows using any of the following need to be
+updated before moving to <code>@v4</code>.</p>
+<h3><code>append</code> only works with the update modes (<a
+href="https://redirect.github.com/marocchino/sticky-pull-request-comment/issues/1813">#1813</a>)</h3>
+<p><code>append</code> only makes sense when the existing comment is
+updated in place (the default mode or <code>only_update</code>). These
+combinations now fail:</p>
+<table>
+<thead>
+<tr>
+<th>Inputs</th>
+<th>Error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>append</code> + <code>recreate</code></td>
+<td><code>append and recreate cannot be set to true
+simultaneously</c
 
-`Spacing` stores inter-segment gap and overlap magnitudes as `u16`,
-while the layout solver works in `i16`. `Layout::split` converted them
-with `as i16`, which wraps for values above `i16::MAX` and flips the
-sign:
-
-- `Spacing::Overlap(65535)` became `+1`, rendering a gap instead of an
-overlap.
-- `Spacing::Space(65535)` became `-1`, rendering an overlap instead of a
-gap.
-- `Spacing::Overlap(32768)` (also reachable through
-`.spacing(i16::MIN)`) panicked in debug builds with `attempt to negate
-with overflow`.
-
-This saturates both conversions at `i16::MAX`, so the requested sign is
-always preserved.
-
-## Reproducer
-
-```rust
-let area = Rect::new(0, 0, 100, 1);
-let segments = Layout::horizontal([Constraint::Length(10); 2])
-    .flex(Flex::Start)
-    .spacing(Spacing::Overlap(u16::MAX))
-    .split(area);
-// before: segments[1].x == 11 (a gap)
-// after:  segments[1].x == 0 (an overlap)
-```
-
-## Tests
-
-- `cargo test -p ratatui-core`: 1790 lib tests, 5 integration tests and
-187 doctests pass.
-- New unit tests `spacing_preserves_sign_above_i16_max` and
-`spacing_overlap_from_i16_min_does_not_panic`: both fail on `main` 
-
-**File**: `ratatui-core/src/layout/layout.rs` (modified, +42/-2)
+**File**: `.github/workflows/check-pr.yml` (modified, +2/-2)
 ```diff
-@@ -904,9 +904,11 @@ impl Layout {
+@@ -29,7 +29,7 @@ jobs:
+         env:
+           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+       # Add comment indicating we require pull request titles to follow conventional commits specification
+-      - uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
++      - uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
+         if: always() && (steps.check_pr_title.outputs.error_message != null)
+         with:
+           header: pr-title-lint-error
+@@ -44,7 +44,7 @@ jobs:
  
-         let flex = self.flex;
- 
-+        // The solver works in `i16`, while `Spacing` stores magnitudes as `u16`. Saturate
-+        // instead of wrapping, which would flip the sign for values above `i16::MAX`.
-         let spacing = match self.spacing {
--            Spacing::Space(x) => x as i16,
--            Spacing::Overlap(x) => -(x as i16),
-+            Spacing::Space(x) => i16::try_from(x).unwrap_or(i16::MAX),
-+            Spacing::Overlap(x) => -i16::try_from(x).unwrap_or(i16::MAX),
-         };
- 
-         let constraints = &self.constraints;
-@@ -3023,4 +3025,42 @@ mod tests {
-             assert_eq!(result, expected);
-         }
-     }
-+
-+    #[test]
-+    fn spacing_preserves_sign_above_i16_max() {
-+        // `Spacing` stores magnitudes as `u16`, but the solver works in `i16`. Values above
-+        // `i16::MAX` must saturate rather than wrap to the opposite sign.
-+        let area = Rect::new(0, 0, 100, 1);
-+        let constraints = [Constraint::Length(10), Constraint::Length(10)];
-+
-+        let segments = Layout::horizontal(constraints)
-+            .flex(Flex::Start)
-+            .spacing(Spacing::Overlap(u16::MAX))
-+            .split(area);
-+        assert!(
-+            segments[1].x <= segments[0].x,
-+            "overlap must not become a gap: {segments:?}"
-+        );
-+
-+        let segments = Layout::horizontal(constraints)
-+            .flex(Flex::Start)
-+            .spacing(Spacing::Space(u16::MAX))
-+            .split(area);
-+        assert!(
-+            segments[1].x >= segments[0].right(),
-+            "space must not become an overlap: {segments:?}"
-+        );
-+    }
-+
-+    #[test]
-+    fn spacing_overlap_from_i16_min_does_not_panic() {
-+        // `i16::MIN` converts to `Spacing::Overlap(32768)`, whose negation is not representable
-+        // as a positive `i16`.
-+        let area = Rect::new(0, 0, 100, 1);
-+        let segments = Layout::horizontal([Constraint::Length(10); 2])
-+            .spacing(i16::MIN)
-+            .split(area);
-+        assert_eq!(segments[0].x, 0);
-+        assert!(segments[1].x <= segments[0].x);
-+    }
- }
+       # Delete a previous comment when the issue has been resolved
+       - if: ${{ steps.check_pr_title.outputs.error_message == null }}
+-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
++        uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
+         with:
+           header: pr-title-lint-error
+           delete: true
 ```
 
 ---
 
-### Incident Patch 2: `6d8ac7b8` (2026-12-11)
-**Commit Message**: fix(scrollbar): avoid arithmetic overflow for extreme state values (#3017)
+### Incident Patch 2: `2fef8c34` (2026-12-14)
+**Commit Message**: build(deps): bump taiki-e/install-action from 2.90.13 to 2.91.0 (#3027)
 
-Use u128 for scrollbar ratio calculations to prevent overflow with extreme content and viewport lengths.
+[//]: # (dependabot-start)
+⚠️  **Dependabot is rebasing this PR** ⚠️ 
 
----------
+Rebasing might not happen immediately, so don't worry if this takes some
+time.
 
-Co-authored-by: Orhun Parmaksız <[REDACTED_EMAIL]>
+Note: if you make any changes to this PR yourself, they will take
+precedence over the rebase.
 
-**File**: `ratatui-widgets/src/scrollbar.rs` (modified, +48/-19)
+---
+
+[//]: # (dependabot-end)
+
+Bumps
+[taiki-e/install-action](https://github.com/taiki-e/install-action) from
+2.90.13 to 2.91.0.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/taiki-e/install-action/releases">taiki-e/install-action's
+releases</a>.</em></p>
+<blockquote>
+<h2>2.91.0</h2>
+<ul>
+<li>
+<p>Fix an issue where the <code>oxfmt</code> version was referenced with
+the <code>oxlint</code> version instead of the <code>oxfmt</code>
+version. (<a
+href="https://redirect.github.com/taiki-e/install-action/pull/2081">#2081</a>,
+thanks <a
+href="https://github.com/rami3l"><code>@​rami3l</code></a>)</p>
+</li>
+<li>
+<p>Update <code>oxfmt@latest</code> to 0.82.0.</p>
+</li>
+<li>
+<p>Update <code>tombi@latest</code> to 1.12.0.</p>
+</li>
+<li>
+<p>Update <code>rclone@latest</code> to 1.76.1.</p>
+</li>
+<li>
+<p>Update <code>protoc@latest</code> t
+
+**File**: `.github/workflows/ci.yml` (modified, +8/-8)
 ```diff
-@@ -617,11 +617,17 @@ impl Scrollbar<'_> {
-     ///
-     /// This method returns the length of the start, thumb, and end as a tuple.
-     fn part_lengths(&self, area: Rect, state: &ScrollbarState) -> (usize, usize, usize) {
--        // This integer division rounds to the nearest integer, but rounding up instead of
--        // rounding down (as is the case for plain integer division).
-+        // This returns `value * scale / total`, rounded to the nearest integer, but rounding
-+        // up instead of rounding down (as is the case for plain integer division).
-+        //
-+        // The arithmetic is performed in `u128`: for extreme state values (for example a
-+        // `viewport_content_length` of `usize::MAX`) the intermediate product and the rounding
-+        // offset do not fit in a `usize`, which panicked in debug builds and rendered a too
-+        // short thumb in release builds.
-         #[inline]
--        const fn rounding_divide(numerator: usize, denominator: usize) -> usize {
--            (numerator + denominator / 2) / denominator
-+        const fn rounded_ratio(value: usize, scale: usize, total: u128) -> usize {
-+            let numerator = value as u128 * scale as u128;
-+            ((numerator + total / 2) / total) as usize
-         }
- 
-         let track_length = self.track_length_excluding_arrow_heads(area) as usize;
-@@ -634,18 +640,15 @@ impl Scrollbar<'_> {
- 
-         let max_position = state.content_length.saturating_sub(1);
-         let start_position = state.position.clamp(0, max_position);
--        let max_viewport_position = max_position.saturating_add(viewport_length);
-+        let max_viewport_position = max_position as u128 + viewport_length as u128;
- 
-         if max_viewport_position == 0 {
-             // just in case to prevent division by zero
-             return (0, track_length, 0);
-         }
- 
--        let thumb_length = rounding_divide(
--            viewport_length.saturating_mul(track_length),
--            max_viewport_position,
--        )
--        .clamp(1, track_length);
-+        let thumb_length = rounded_ratio(viewport_length, track_length, max_viewport_position)
-+            .clamp(1, track_length);
- 
-         let thumb_travel = track_length.saturating_sub(thumb_length);
- 
-@@ -659,16 +662,12 @@ impl Scrollbar<'_> {
-             // The content fits inside the viewport, so there is nothing to scroll and the
-             // position carries no information. Keep the historical rendering in that case so
-             // that non-scrollable content is unaffected.
--            rounding_divide(
--                start_position.saturating_mul(track_length),
--                max_viewport_position,
--            )
-+            rounded_ratio(start_position, track_length, max_viewport_position)
-         } else {
--            rounding_divide(
--                start_position
--                    .min(max_scroll_position)
--                    .saturating_mul(thumb_travel),
--                max_scroll_position,
-+            rounded_ratio(
-+                start_position.min(max_scroll_position),
-+                thumb_travel,
-+                max_scroll_position as u128,
-             )
-         }
-         // Clamp so the thumb always fits within the track (`thumb_start + thumb_length <=
-@@ -1445,6 +1444,36 @@ mod tests {
-         scrollbar.render(buffer.area, &mut buffer, &mut state);
-         assert_eq!(buffer, Buffer::with_lines([expected]));
-     }
-+
-+    /// Regression test for arithmetic overflow in `part_lengths`.
-+    ///
-+    /// The intermediate arithmetic used to be performed in `usize`, so extreme state values
-+    /// overflowed: a `viewport_content_length` of `usize::MAX` panicked in debug builds, and a
-+    /// content length of `usize::MAX` overflowed while positioning the thumb.
-+    #[rstest]
-+    #[case::maximum_viewport(
-+        ScrollbarState::new(100).position(99).viewport_content_length(usize::MAX),
-+        "##########"
-+    )]
-+    #[case::maximum_content(
-+        ScrollbarState::new(usize::MAX).position(usize::MAX - 1).viewport_content_length(2),
-+        "---------#"
-+    )]
-+    #[case::maximum_content_and_viewport(
-+        ScrollbarState::new(usize::MAX).viewport_content_length(usize::MAX),
-+        "#####-----"
-+    )]
-+    fn render_scrollbar_with_extreme_state_values(
-+        #[case] state: ScrollbarState,
-+        #[case] expected: &str,
-+        scrollbar_no_arrows: Scrollbar,
-+    ) {
-+        let mut buffer = Buffer::empty(Rect::new(0, 0, expected.width() as u16, 1));
-+        let mut state = state;
-+        scrollbar_no_arrows.render(buffer.area, &mut buffer, &mut state);
-+        assert_eq!(buffer, Buffer::with_lines([expected]));
-+    }
-+
-     #[rstest]
-     fn render_scrollbar_outside_buffer_is_noop(
-         #[values(
+@@ -79,7 +79,7 @@ jobs:
+       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+         with:
+           toolchain: ${{ env.RATATUI_NIGHTLY_TOOLCHAIN }}
+-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
++      - uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2.91.0
+         with:
+           tool: cargo-udeps
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+@@ -127,7 +127,7 @@ jobs:
+         with:
+           toolchain: stable
+           components: llvm-tools
+-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
++      - uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2.91.0
+         with:
+           tool: cargo-llvm-cov
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+@@ -153,7 +153,7 @@ jobs:
+       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+         with:
+           toolchain: ${{ matrix.toolchain }}
+-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
++      - uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2.91.0
+         with:
+           tool: cargo-hack
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+@@ -172,7 +172,7 @@ jobs:
+       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+         with:
+           toolchain: stable
+-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
++      - uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2.91.0
+         with:
+           tool: cargo-minimal-versions,cargo-hack
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+@@ -218,7 +218,7 @@ jobs:
+         with:
+           persist-credentials: false
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
++      - uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2.91.0
+         with:
+           tool: cargo-rdme
+       - run: cargo rdme install-rust-toolchain-for-intralinks
+@@ -241,7 +241,7 @@ jobs:
+       - uses: dtolnay/install@a75ae3c3a13004d4d2db69b04946c7f7687bda91 # master
+         with:
+           crate: cargo-docs-rs
+-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
++      - uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2.91.0
+         with:
+           tool: cargo-hack
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+@@ -259,7 +259,7 @@ jobs:
+       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+         with:
+           toolchain: stable
+-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
++      - uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2.91.0
+         with:
+           tool: cargo-hack
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+@@ -281,7 +281,7 @@ jobs:
+       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+         with:
+           toolchain: stable
+-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
++      - uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2.91.0
+         with:
+           tool: cargo-hack
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 ```
 
 ---
 
-### Incident Patch 3: `2013c881` (2026-12-11)
-**Commit Message**: fix(mascot): clip rendering near the end of the u16 range (#3019)
+### Incident Patch 3: `aa438f25` (2026-12-14)
+**Commit Message**: build(deps): bump tombi-toml/setup-tombi from 1.11.4 to 1.12.0 (#3028)
 
-Clip mascot rendering at u16 bounds to prevent overflow.
+Bumps
+[tombi-toml/setup-tombi](https://github.com/tombi-toml/setup-tombi) from
+1.11.4 to 1.12.0.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/tombi-toml/setup-tombi/releases">tombi-toml/setup-tombi's
+releases</a>.</em></p>
+<blockquote>
+<h2>v1.12.0</h2>
+<p>This setup-tombi release matches <a
+href="https://github.com/tombi-toml/tombi/releases/tag/v1.12.0">tombi
+v1.12.0</a>.</p>
+<p><strong>Full Changelog</strong>: <a
+href="https://github.com/tombi-toml/setup-tombi/compare/v1.11.4...v1.12.0">https://github.com/tombi-toml/setup-tombi/compare/v1.11.4...v1.12.0</a></p>
+</blockquote>
+</details>
+<details>
+<summary>Commits</summary>
+<ul>
+<li><a
+href="https://github.com/tombi-toml/setup-tombi/commit/8b065414db3c89093b6300c6910167ffe30cd621"><code>8b06541</code></a>
+Update version to v1.12.0</li>
+<li>See full diff in <a
+href="https://github.com/tombi-toml/setup-tombi/compare/8db5783a902890d78c51007afcc16036e02c9f76...8b065414db3c89093b6300c6910167ffe30cd621">compare
+view</a></li>
+</ul>
+</details>
+<br />
 
-**File**: `ratatui-widgets/src/mascot.rs` (modified, +36/-3)
+
+[![Dependabot compatibility
+score](https://dependabot-badges.githubapp.co
+
+**File**: `.github/workflows/ci.yml` (modified, +1/-1)
 ```diff
-@@ -141,12 +141,22 @@ impl Widget for RatatuiMascot {
-         }
- 
-         for (y, (line1, line2)) in RATATUI_MASCOT.lines().tuples().enumerate() {
-+            // The mascot has a fixed size, so a small area can end before it does. Use checked
-+            // arithmetic so that an area near the end of the `u16` range clips instead of
-+            // overflowing.
-+            let Some(y) = area.top().checked_add(y as u16) else {
-+                continue;
-+            };
-+            if y >= area.bottom() {
-+                continue;
-+            }
-             for (x, (ch1, ch2)) in line1.chars().zip(line2.chars()).enumerate() {
--                let x = area.left() + x as u16;
--                let y = area.top() + y as u16;
-+                let Some(x) = area.left().checked_add(x as u16) else {
-+                    continue;
-+                };
- 
-                 // Check if coordinates are within the buffer area
--                if x >= area.right() || y >= area.bottom() {
-+                if x >= area.right() {
-                     continue;
-                 }
- 
-@@ -250,6 +260,29 @@ mod tests {
-         assert_eq!(buffer, Buffer::with_lines([" "]));
-     }
- 
-+    #[test]
-+    fn render_clips_to_offset_buffer_near_u16_max() {
-+        // The mascot is 32x16 cells, so an area that starts near the end of the `u16` range
-+        // must be clipped instead of overflowing the cell coordinates.
-+        let visible = Rect::new(0, 0, 10, 10);
-+        let mut expected = Buffer::empty(visible);
-+        RatatuiMascot::new().render(visible, &mut expected);
-+
-+        let area = Rect::new(u16::MAX - 10, u16::MAX - 10, 10, 10);
-+        let mut buffer = Buffer::empty(area);
-+        RatatuiMascot::new().render(area, &mut buffer);
-+
-+        for y in 0..visible.height {
-+            for x in 0..visible.width {
-+                assert_eq!(
-+                    buffer[(area.x + x, area.y + y)],
-+                    expected[(x, y)],
-+                    "cell ({x}, {y})"
-+                );
-+            }
-+        }
-+    }
-+
-     #[test]
-     fn render_in_zero_size_buffer() {
-         let mut buffer = Buffer::empty(Rect::ZERO);
+@@ -37,7 +37,7 @@ jobs:
+           toolchain: nightly
+           components: rustfmt
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+-      - uses: tombi-toml/setup-tombi@8db5783a902890d78c51007afcc16036e02c9f76 # v1.11.4
++      - uses: tombi-toml/setup-tombi@8b065414db3c89093b6300c6910167ffe30cd621 # v1.12.0
+         with:
+           version: "0.9.19"
+       - run: cargo xtask format --check
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3022** (2026-12-11): fix(layout): saturate spacing magnitudes above i16::MAX (@MSedgeMC)
-- **PR #3021** (2026-12-11): build(deps): update serde_json and replace yanked crates (@joshka)
-- **PR #3019** (2026-12-11): fix(mascot): clip rendering near the end of the u16 range (@MSedgeMC)
-- **PR #3018** (2026-12-11): fix(paragraph): keep wrapped wide words within the width limit (@MSedgeMC)
-- **PR #3017** (2026-12-11): fix(scrollbar): avoid arithmetic overflow for extreme state values (@MSedgeMC)
-- **PR #3016** (closed): fix(buffer): repaint orphaned trailing cells of overwritten wide glyphs (@existye4t)
+- **PR #3035** (2026-12-14): build(deps): bump chrono from 0.4.45 to 0.4.46 (@dependabot[bot])
+- **PR #3034** (2026-12-14): build(deps): bump serde from 1.0.228 to 1.0.230 (@dependabot[bot])
+- **PR #3033** (2026-12-14): build(deps): bump jiff from 1.1.0 to 1.1.1 (@dependabot[bot])
+- **PR #3031** (2026-12-14): build(deps): bump dtolnay/rust-toolchain from 683b588c487a69d01f6c6ddf40f036ff682cc2c8 to d915a31d3cb64096b97269d1c7dd6373c82e7d31 (@dependabot[bot])
+- **PR #3030** (2026-12-14): build(deps): bump octocrab from 0.55.0 to 0.55.5 (@dependabot[bot])
+- **PR #3029** (2026-12-14): build(deps): bump marocchino/sticky-pull-request-comment from 3.0.5 to 4.0.0 (@dependabot[bot])
 
 ---
 
@@ -1298,59 +1248,33 @@ Clip mascot rendering at u16 bounds to prevent overflow.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. layout): saturate spacing magnitudes above i16::MAX
+## X. build(deps): bump marocchino/sticky-pull-request-comment from 3.0.5 to 4.0.0
 
 **RULE**:
-When implementing operations in `ratatui-core/src/layout/layout.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/check-pr.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fed851dd`: layout): saturate spacing magnitudes above i16::MAX. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5f7f64c7`: build(deps): bump marocchino/sticky-pull-request-comment from 3.0.5 to 4.0.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ratatui-core/src/layout/layout.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/check-pr.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // The solver works in `i16`, while `Spacing` stores magnitudes as `u16`. Saturate
-        // instead of wrapping, which would flip the sign for values above `i16::MAX`.
-            Spacing::Space(x) => i16::try_from(x).unwrap_or(i16::MAX),
-            Spacing::Overlap(x) => -i16::try_from(x).unwrap_or(i16::MAX),
-
-    #[test]
-    fn spacing_preserves_sign_above_i16_max() {
-        // `Spacing` stores magnitudes as `u16`, but the solver works in `i16`. Values above
-        // `i16::MAX` must saturate rather than wrap to the opposite sign.
-        let area = Rect::new(0, 0, 100, 1);
-        let constraints = [Constraint::Length(10), Constraint::Length(10)];
-
-        let segments = Layout::horizontal(constraints)
-            .flex(Flex::Start)
-            .spacing(Spacing::Overlap(u16::MAX))
-            .split(area);
-        assert!(
-            segments[1].x <= segments[0].x,
-            "overlap must not become a gap: {segments:?}"
-        );
-
-        let segments = Layout::horizontal(constraints)
-            .flex(Flex::Start)
-            .spacing(Spacing::Space(u16::MAX))
-            .split(area);
-        assert!(
-            segments[1].x >= segments[0].right(),
-         
+      - uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
+        uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            Spacing::Space(x) => x as i16,
-            Spacing::Overlap(x) => -(x as i16),
+      - uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fed851dd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5f7f64c7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

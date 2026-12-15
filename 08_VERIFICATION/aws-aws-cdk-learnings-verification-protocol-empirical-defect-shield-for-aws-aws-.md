@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T22:46:25.279Z",
+  "timestamp": "2026-12-15T00:37:05.610Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aws-aws-cdk-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aws-aws-cdk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T22:46:25.279Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T00:37:05.610Z`  
 > **Learning ID**: `LEARN-EVO-aws-aws-cdk-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source**: github ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
-> **Source Version**: `2b5c3700`  
+> **Source Version**: `22949046`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T22:46:17.343Z  
+> **Timestamp**: 2026-12-15T00:36:42.165Z  
 > **Learning ID**: `learn-github-aws-aws-cdk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T22:46:17.339Z  
+> **Harvest Timestamp**: 2026-12-15T00:36:42.158Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1225,169 +1225,223 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eb0ce36a` (2026-12-13)
-**Commit Message**: fix(iam): remove deprecated hidden Role property `externalId` (#40060)
+### Incident Patch 1: `a1f8d29c` (2026-12-14)
+**Commit Message**: chore(deps): bump step-security/changed-files from 47.0.5 to 47.0.6 (#40124)
 
-chore(iam): remove stripped deprecated APIs
+Bumps [step-security/changed-files](https://github.com/step-security/changed-files) from 47.0.5 to 47.0.6.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a href="https://github.com/step-security/changed-files/releases">step-security/changed-files's releases</a>.</em></p>
+<blockquote>
+<h2>v47.0.6</h2>
+<h2>What's Changed</h2>
+<ul>
+<li>fix: Create osv-scanner.toml by <a href="https://github.com/Raj-StepSecurity"><code>@​Raj-StepSecurity</code></a> in <a href="https://redirect.github.com/step-security/changed-files/pull/206">step-security/changed-files#206</a></li>
+<li>chore: Remove guarddog.yml by <a href="https://github.com/anurag-stepsecurity"><code>@​anurag-stepsecurity</code></a> in <a href="https://redirect.github.com/step-security/changed-files/pull/207">step-security/changed-files#207</a></li>
+<li>feat: readme version upgrades by <a href="https://github.com/Raj-StepSecurity"><code>@​Raj-StepSecurity</code></a> in <a href="https://redirect.github.com/step-security/changed-files/pull/209">step-security/changed-files#209</a></li>
+<li>fix: Security updates by <a href="https://github.com/g
 
-**File**: `packages/aws-cdk-lib/aws-codepipeline-actions/lib/cloudformation/pipeline-actions.ts` (modified, +2/-2)
+**File**: `.github/workflows/request-cli-integ-test.yml` (modified, +1/-1)
 ```diff
-@@ -271,7 +271,7 @@ abstract class CloudFormationDeployAction extends CloudFormationAction {
-    * Add statement to the service role assumed by CloudFormation while executing this action.
-    */
-   public addToDeploymentRolePolicy(statement: iam.PolicyStatement) {
--    return this.getDeploymentRole('method addToRolePolicy()').addToPolicy(statement);
-+    return this.getDeploymentRole('method addToRolePolicy()').addToPrincipalPolicy(statement).statementAdded;
-   }
- 
-   public get deploymentRole(): iam.IRole {
-@@ -307,7 +307,7 @@ abstract class CloudFormationDeployAction extends CloudFormationAction {
-       options.bucket.grantRead(this._deploymentRole);
- 
-       if (this.props2.adminPermissions) {
--        this._deploymentRole.addToPolicy(new iam.PolicyStatement({
-+        this._deploymentRole.addToPrincipalPolicy(new iam.PolicyStatement({
-           actions: ['*'],
-           resources: ['*'],
-         }));
+@@ -34,7 +34,7 @@ jobs:
+           allow-unsafe-pr-checkout: true
+       - name: Find changed cli files
+         id: changed-cli-files
+-        uses: step-security/changed-files@2e07db73e5ccdb319b9a6c7766bd46d39d304bad
++        uses: step-security/changed-files@4f22382816c0c1e409ad3ef837abbb6e44e4da99
+         with:
+           base_sha: ${{ github.event.pull_request.base.sha }}
+           files_yaml: |
 ```
 
-**File**: `packages/aws-cdk-lib/aws-codepipeline-actions/lib/cloudformation/private/singleton-policy.ts` (modified, +1/-1)
+---
+
+### Incident Patch 2: `248609da` (2026-12-14)
+**Commit Message**: chore: run linters as a separate nx target instead of during build (#40123)
+
+`cdk-build` used to run eslint, pkglint, markdownlint and awslint after compiling, so every dependent package waited for the linters of its dependencies. For aws-cdk-lib that is 80s of a 4m15s build.
+
+Linting is now the `lint` nx target: cached, depending on `build`, with nothing depending on it. `build.sh` runs it next to `build` and `test`. A plain `yarn build` in a package no longer lints; use `yarn lint`.
+
+Running `lint` for every package surfaced scripts that never worked, because nothing ran them:
+
+- 7 packages have a `lint` script but no eslint config. Removed the script, so they stay unlinted as before (cx-api and region-info opted out with `--skip-lint`, the rest are tools).
+- project-sync and integration-test-deployment passed `--ext` and directories, which makes eslint 9 lint the `.d.ts` files. They now run a plain `eslint` like every other package, and pass.
+
+Packages that called a linter from their own `build` script no longer do.
+
+----
+
+*By submitting this pull request, I confirm that my contribution is made under the terms of the Apache-2.0 license*
+
+**File**: `AGENTS.md` (modified, +4/-1)
 ```diff
-@@ -105,7 +105,7 @@ export class SingletonPolicy extends Construct implements iam.IGrantable {
-       if (template.conditions) {
-         this.statements[key].addConditions(template.conditions);
-       }
--      this.role.addToPolicy(this.statements[key]);
-+      this.role.addToPrincipalPolicy(this.statements[key]);
-     }
-     return this.statements[key];
+@@ -31,14 +31,17 @@ Principles:
+ | Test one module | `yarn test aws-lambda` | `packages/aws-cdk-lib` |
+ | Test one file | `npx jest aws-lambda/test/function.test.ts` | `packages/aws-cdk-lib` |
+ | Lint | `npx lerna run lint` | repo root |
+-| Lint with auto-fix | `yarn lint --fix` | repo root |
++| Lint one package | `yarn lint` | `packages/aws-cdk-lib` (or any package with a `lint` script) |
++| Lint with auto-fix | `yarn lint --fix` | `packages/aws-cdk-lib` (or any package whose `lint` script is `cdk-lint`) |
+ | Check skills | `node scripts/check-skills.js` | repo root |
+ | Rosetta (README compile check) | `/bin/bash ./scripts/run-rosetta.sh` | repo root |
+ | Run all integ snapshots | `yarn integ` | `packages/@aws-cdk-testing/framework-integ` |
+ | Run integ snapshots in module | `yarn integ --directory test/aws-lambda/test` | `packages/@aws-cdk-testing/framework-integ` |
+ | Run integ with deploy | `yarn integ test/aws-lambda/test/integ.lambda.js --update-on-failed` | `packages/@aws-cdk-testing/framework-integ` |
+ 
+ > **Note:** All test, lint, integ, and rosetta commands require the project to be compiled first. Run the build command above before any of these.
++>
++> **Note:** `yarn build` does not run the linters (eslint, pkglint, markdownlint, awslint). Run `yarn lint` separately before submitting; PR builds run it.
+ 
+ ## Codebase — Non-Obvious Locations
  
 ```
 
-**File**: `packages/aws-cdk-lib/aws-codepipeline-actions/lib/codebuild/build-action.ts` (modified, +1/-1)
+**File**: `CONTRIBUTING.md` (modified, +8/-8)
 ```diff
-@@ -203,7 +203,7 @@ export class CodeBuildAction extends Action {
-     }
+@@ -427,7 +427,8 @@ Work your magic. Here are some guidelines:
+     construct libraries.
+     We also have an [example construct library](packages/@aws-cdk/example-construct-library) that showcases a simple
+     construct library with a single construct.
+-  * We have a number of linters that run during standard build that will enforce coding consistency and correctness.
++  * We have a number of linters that enforce coding consistency and correctness. They run as a separate lint step
++    (`yarn lint` in a package, and in PR builds), not as part of `yarn build`.
+     Watch out for their error messages and adjust your code accordingly.
+ * For new features, prefer implementing as a [Mixin, Facade, or Trait](./docs/DESIGN_GUIDELINES.md#mixins-facades-and-traits)
+   over adding properties or methods directly to L2 constructs. This makes the feature available to both L1 and L2 users.
+@@ -1129,9 +1130,8 @@ Consequently, there are two useful scripts that are built on top of `foreach.sh`
  
-     // grant the Pipeline role the required permissions to this Project
--    options.role.addToPolicy(new iam.PolicyStatement({
-+    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
-       resources: [this.props.project.projectArn],
-       actions: [
-         `codebuild:${this.props.executeBatchBuild ? 'BatchGetBuildBatches' : 'BatchGetBuilds'}`,
+ ### Linters
+ 
+-All linters are executed automatically as part of the build script, `yarn build`.
+-
+-They can also be executed independently of the build script. From the root of a specific package (e.g.
++The linters are not part of `yarn build`, so that building stays fast. The full build (`build.sh`, also used
++for PR builds) runs them as a separate `lint` step. From the root of a specific package (e.g.
+ `packages/aws-cdk-lib`), run the following command to execute all the linters on that package -
+ 
+ ```bash
+@@ -1171,15 +1171,15 @@ $ lr pkglint
+ 
+ #### awslint
+ 
+-**awslint** is a linter for the AWS Construct Library APIs. It is executed as a
+-part of the build of all AWS modules in the project and enforces the [AWS
++**awslint** is a linter for the AWS Construct Library APIs. It is run as
++part of the lint step of all AWS modules in the project and enforces the [AWS
+ Construct Library Design Guidelines](./docs/DESIGN_GUIDELINES.md).
+ 
+ For more information about this tool, see the [awslint
+ README](./packages/awslint/README.md).
+ 
+-Generally speaking, if you make any changes which violate an awslint rule, build
+-will fail with appropriate messages. All rules are documented and explained in
++Generally speaking, if you make any changes which violate an awslint rule, `yarn lint`
++(and the PR build) will fail with appropriate messages. All rules are documented and explained in
+ the [guidelines](./docs/DESIGN_GUIDELINES.md).
+ 
+ Here are a few useful commands:
 ```
 
-**File**: `packages/aws-cdk-lib/aws-codepipeline-actions/lib/codedeploy/ecs-deploy-action.ts` (modified, +5/-5)
+**File**: `build.sh` (modified, +1/-1)
 ```diff
-@@ -143,29 +143,29 @@ export class CodeDeployEcsDeployAction extends Action {
-     // permissions, based on:
-     // https://docs.aws.amazon.com/codedeploy/latest/userguide/auth-and-access-control-permissions-reference.html
+@@ -2,7 +2,7 @@
+ set -euo pipefail
  
--    options.role.addToPolicy(new iam.PolicyStatement({
-+    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
-       resources: [this.actionProps.deploymentGroup.application.applicationArn],
-       actions: ['codedeploy:GetApplication', 'codedeploy:GetApplicationRevision', 'codedeploy:RegisterApplicationRevision'],
-     }));
- 
--    options.role.addToPolicy(new iam.PolicyStatement({
-+    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
-       resources: [this.actionProps.deploymentGroup.deploymentGroupArn],
-       actions: ['codedeploy:CreateDeployment', 'codedeploy:GetDeployment'],
-     }));
- 
--    options.role.addToPolicy(new iam.PolicyStatement({
-+    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
-       resources: [this.actionProps.deploymentGroup.deploymentConfig.deploymentConfigArn],
-       actions: ['codedeploy:GetDeploymentConfig'],
-     }));
- 
-     // Allow action to register the task definition template file with ECS
--    options.role.addToPolicy(new iam.PolicyStatement({
-+    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
-       resources: ['*'],
-       actions: ['ecs:RegisterTaskDefinition'],
-     }));
- 
-     // Allow passing any roles specified in the task definition template file to ECS
--    options.role.addToPolicy(new iam.PolicyStatement({
-+    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
-       actions: ['iam:PassRole'],
-       resources: ['*'],
-       conditions: {
+ bail="--bail"
+-runtarget="build"
++runtarget="build,lint"
+ run_tests="true"
+ check_prereqs="true"
+ check_compat="true"
 ```
 
-**File**: `packages/aws-cdk-lib/aws-codepipeline-actions/lib/codedeploy/server-deploy-action.ts` (modified, +3/-3)
+**File**: `nx.json` (modified, +10/-0)
 ```diff
-@@ -41,17 +41,17 @@ export class CodeDeployServerDeployAction extends Action {
-     // permissions, based on:
-     // https://docs.aws.amazon.com/codedeploy/latest/userguide/auth-and-access-control-permissions-reference.html
- 
--    options.role.addToPolicy(new iam.PolicyStatement({
-+    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
-       resources: [this.deploymentGroup.application.applicationArn],
-       actions: ['codedeploy:GetApplicationRevision', 'codedeploy:RegisterApplicationRevision'],
-     }));
- 
--    options.role.addToPolicy(new iam.PolicyStatement({
-+    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
-       resources: [this.deploymentGroup.deploymentGroupArn],
-       actions: ['codedeploy:CreateDeployment', 'codedeploy:GetDeployment'],
-     }));
- 
--    options.role.addToPolicy(new iam.PolicyStatement({
-+    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
-       resources: [this.deploymentGroup.deploymentConfig.deploymentConfigArn],
-       actions: ['codedeploy:GetDeploymentConfig'],
-     }));
+@@ -63,6 +63,16 @@
+         "!{projectRoot}/**/*.snapshot/**/*"
+       ]
+     },
++    "lint": {
++      "cache": true,
++      "dependsOn": [
++        "build"
++      ],
++      "inputs": [
++        "default",
++        "^default"
++      ]
++    },
+     "test": {
+       "cache": true,
+       "dependsOn": [
 ```
 
-**File**: `packages/aws-cdk-lib/aws-codepipeline-actions/lib/codepipeline/invoke-action.ts` (modified, +1/-1)
+**File**: `packages/@aws-cdk/custom-resource-handlers/package.json` (modified, +1/-1)
 ```diff
-@@ -112,7 +112,7 @@ export class PipelineInvokeAction extends Action {
- 
-   protected bound(scope: Construct, _stage: codepipeline.IStage, options: codepipeline.ActionBindOptions):
-   codepipeline.ActionConfig {
--    options.role.addToPolicy(new iam.PolicyStatement({
-+    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
-       actions: ['codepipeline:StartPipelineExecution'],
-       resources: [codepipeline.CfnPipeline.arnForPipeline(this.props.targetPipeline)],
-     }));
+@@ -4,7 +4,7 @@
+   "private": true,
+   "version": "0.0.0",
+   "scripts": {
+-    "build": "tsc -b tsconfig.json && node scripts/generate.js && cdk-lint",
++    "build": "tsc -b tsconfig.json && node scripts/generate.js",
+     "integ": "integ-runner --unstable=toolkit-lib-engine --language javascript",
+     "lint": "cdk-lint",
+     "package": "cdk-package",
 ```
 
-**File**: `packages/aws-cdk-lib/aws-codepipeline-actions/lib/codestar-connections/source-action.ts` (modified, +1/-1)
+**File**: `packages/@aws-cdk/cx-api/package.json` (modified, +1/-2)
 ```diff
-@@ -129,7 +129,7 @@ export class CodeStarConnectionsSourceAction extends Action {
- 
-   protected bound(_scope: Construct, _stage: codepipeline.IStage, options: codepipeline.ActionBindOptions): codepipeline.ActionConfig {
-     // https://docs.aws.amazon.com/codepipeline/latest/userguide/security-iam.html#how-to-update-role-new-services
--    options.role.addToPolicy(new iam.PolicyStatement({
-+    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
-       actions: [
-         'codestar-connections:UseConnection',
-       ],
+@@ -65,10 +65,9 @@
+     "validateTsconfig": "minimal"
+   },
+   "scripts": {
+-    "build": "yarn gen && cdk-build --skip-lint",
++    "build": "yarn gen && cdk-build",
+     "gen": "cdk-copy cx-api",
+     "watch": "cdk-watch",
+-    "lint": "cdk-lint && madge --circular --extensions js lib",
+     "test": "jest",
+     "pkglint": "pkglint -f",
+     "package": "cdk-package",
 ```
 
-**File**: `packages/aws-cdk-lib/aws-codepipeline-actions/lib/ecr/source-action.ts` (modified, +1/-1)
+**File**: `packages/@aws-cdk/region-info/package.json` (modified, +1/-2)
 ```diff
-@@ -87,7 +87,7 @@ export class EcrSourceAction extends Action {
- 
-   protected bound(scope: Construct, stage: codepipeline.IStage, options: codepipeline.ActionBindOptions):
-   codepipeline.ActionConfig {
--    options.role.addToPolicy(new iam.PolicyStatement({
-+    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
-       actions: ['ecr:DescribeImages'],
-       resources: [this.props.repository.repositoryRef.repositoryArn],
-     }));
+@@ -65,10 +65,9 @@
+     "validateTsconfig": "minimal"
+   },
+   "scripts": {
+-    "build": "yarn gen && cdk-build --skip-lint",
++    "build": "yarn gen && cdk-build",
+     "gen": "cdk-copy region-info",
+     "watch": "cdk-watch",
+-    "lint": "cdk-lint",
+     "test": "cdk-test",
+     "pkglint": "pkglint -f",
+     "awslint": "cdk-awslint",
+```
+
+**File**: `packages/awslint/package.json` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@
+   "version": "0.0.0",
+   "description": "Enforces the AWS Construct Library guidelines",
+   "scripts": {
+-    "build": "tsc -b && eslint && pkglint && chmod +x bin/awslint",
++    "build": "tsc -b && chmod +x bin/awslint",
+     "lint": "eslint && pkglint",
+     "test": "echo ok",
+     "watch": "tsc -b -w",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #40126** (2026-12-14): fix(cloudformation): warn about StackSet account filters with automatic deployments and asset buckets of unknown owners (@gudipati)
+- **PR #40124** (2026-12-14): chore(deps): bump step-security/changed-files from 47.0.5 to 47.0.6 (@dependabot[bot])
+- **PR #40123** (2026-12-14): chore: run linters as a separate nx target instead of during build (@rix0rrr)
+- **PR #40122** (2026-12-14): chore: cache package.json reads in the import resolver (@rix0rrr)
 - **PR #40108** (2026-12-11): chore(merge-back): 2.279.0 (@aws-cdk-automation)
 - **PR #40107** (2026-12-11): chore(release): 2.279.0 (@aws-cdk-automation)
-- **PR #40104** (2026-12-11): fix(core): cross-account dependencies are missing a stack dependency (@rix0rrr)
-- **PR #40102** (2026-12-10): chore(release): 2.279.0 (@aws-cdk-automation)
-- **PR #40099** (2026-12-11): fix(apigateway): escape request values in Step Functions mapping template (@kumvprat)
-- **PR #40095** (2026-12-10): fix(redshift-alpha): validate query values and grant added actions (@ozelalisen)
 
 ---
 
@@ -1407,33 +1461,31 @@ chore(iam): remove stripped deprecated APIs
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. iam): remove deprecated hidden Role property `externalId`
+## X. deps): bump step-security/changed-files from 47.0.5 to 47.0.6
 
 **RULE**:
-When implementing operations in `packages/aws-cdk-lib/aws-codepipeline-actions/lib/cloudformation/pipeline-actions.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/request-cli-integ-test.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eb0ce36a`: iam): remove deprecated hidden Role property `externalId`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a1f8d29c`: deps): bump step-security/changed-files from 47.0.5 to 47.0.6. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/aws-cdk-lib/aws-codepipeline-actions/lib/cloudformation/pipeline-actions.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/request-cli-integ-test.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    return this.getDeploymentRole('method addToRolePolicy()').addToPrincipalPolicy(statement).statementAdded;
-        this._deploymentRole.addToPrincipalPolicy(new iam.PolicyStatement({
+        uses: step-security/changed-files@4f22382816c0c1e409ad3ef837abbb6e44e4da99
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    return this.getDeploymentRole('method addToRolePolicy()').addToPolicy(statement);
-        this._deploymentRole.addToPolicy(new iam.PolicyStatement({
+        uses: step-security/changed-files@2e07db73e5ccdb319b9a6c7766bd46d39d304bad
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eb0ce36a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a1f8d29c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

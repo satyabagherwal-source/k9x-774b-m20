@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T00:22:36.010Z",
+  "last_updated": "2026-12-15T00:37:09.140Z",
   "total_verified_learnings": 9320,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35747,
+  "total_items": 35754,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -236696,8 +236696,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "fb94a9e0",
-      "content_hash": "021421408b46bc302b7cf382de2d41f8cc4dbf17bd428f27b12af1f39f8d77ee",
+      "source_version": "c72f9e76",
+      "content_hash": "6d58d117e88f25f623754efb8eee2cde7de9dcf18c6d6a358c88dcb67d3d2df1",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -237275,6 +237275,11 @@
           "number": 14063,
           "title": "Draft NUC 207 Quantifier Binder Groups",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14078,
+          "title": "Draft NUC 208 List and Population Running Sums",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237282,7 +237287,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T22:56:12.434Z",
+      "verified_at": "2026-12-15T00:36:50.859Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237324,10 +237329,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "fb94a9e0",
-      "content_hash": "d339654a1212318ff462a8915e523e2e73a07dbddb9c423ce2e61364ec445d1c",
+      "source_version": "c72f9e76",
+      "content_hash": "0f2338c35fa1bc15893358dea13898299d91c5302dd4925e761bfc488fcbe492",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T22:56:13.987Z"
+      "persisted_at": "2026-12-15T00:36:52.228Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -237336,10 +237341,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "fb94a9e0",
-      "content_hash": "1ecbddb9a869ef4d8f56f9ad734e1f1e5c3123c9bded3ca3e961404bff388c22",
+      "source_version": "c72f9e76",
+      "content_hash": "08f917e80871e058062cf5843b8feac80221e06072382f845d47df4264b609e4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T22:56:14.539Z"
+      "persisted_at": "2026-12-15T00:36:52.702Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -238827,9 +238832,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "46dd9eae2b3a116eee35854665475de9f6a47c75ab5ee92c7b0ae21a67daed88",
+      "content_hash": "cdce749910a55b73525a1eb3c67bf41a9587603c87e37e4c9128bd64e6fc9575",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T22:56:24.080Z"
+      "persisted_at": "2026-12-15T00:37:08.769Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -238839,9 +238844,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "b20a401284085497ed5623da296e4fc118e03b0437c9661269828e76fb14b749",
+      "content_hash": "dc1a075463575ab0a4c96bb670029a563ba98d5d179d8661c10349b195100c45",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T22:56:24.499Z"
+      "persisted_at": "2026-12-15T00:37:09.140Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -247333,8 +247338,8 @@
       "slug": "aws-aws-cdk",
       "platform": "github",
       "source_url": "https://github.com/aws/aws-cdk",
-      "source_version": "2b5c3700",
-      "content_hash": "458767fea7ddfed003d611df4a80e3ab4a812afd470139ade0985ada969b4e7c",
+      "source_version": "22949046",
+      "content_hash": "10d6bec522f8334f4c69f38d88710fb811ceb3e2b89a148fde88eb67c3db2bbc",
       "dossier_path": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "promoted_rules": [
@@ -247462,6 +247467,11 @@
           "number": 13893,
           "title": "remove deprecated hidden Role property `externalId`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14077,
+          "title": "bump step-security/changed-files from 47.0.5 to 47.0.6",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247469,7 +247479,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T22:46:18.341Z",
+      "verified_at": "2026-12-15T00:36:43.756Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247511,10 +247521,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "repository": "aws/aws-cdk",
-      "source_version": "2b5c3700",
-      "content_hash": "9e21dd23762263d22c2fe2abc39f306abaac37ad2ad1da24294ca1cbb3de34e7",
+      "source_version": "22949046",
+      "content_hash": "c29ff3a9787c60307fd3f6faf1e4e20c3fbbc00c6db2c5e769830d464a749f45",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T22:46:19.251Z"
+      "persisted_at": "2026-12-15T00:36:45.128Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk",
@@ -247523,10 +247533,10 @@
       "relative_path": "08_VERIFICATION/aws-aws-cdk-verification-protocol-empirical-defect-shield-for-aws-aws-cdk.md",
       "title": "Verification Protocol: Empirical Defect Shield for aws/aws-cdk",
       "repository": "aws/aws-cdk",
-      "source_version": "2b5c3700",
-      "content_hash": "61ef6c75f9bc5b626fb10bcc48b4d181d2805087289ecf4b9fbceaed2955c98d",
+      "source_version": "22949046",
+      "content_hash": "ef20e5985831a907ac9535d6631006743f5a5c8e275eec3350e1dac9d2595dae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T22:46:19.490Z"
+      "persisted_at": "2026-12-15T00:36:45.600Z"
     },
     "learn-huggingface-qwen-qwen3-4b": {
       "learning_id": "learn-huggingface-qwen-qwen3-4b",
@@ -247599,9 +247609,9 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "1993c0db0bb63e5af0970a9d30fd38397484ca9433c4d18ad5be4ed3b445f371",
+      "content_hash": "8f289619f2390641607d4b3780bcbc9729f2433084d3edab2d265ba8219e6e30",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T22:46:25.650Z"
+      "persisted_at": "2026-12-15T00:37:06.220Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings",
@@ -247611,9 +247621,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aws-aws-cdk-learnings",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "cbf29e5fac3eeb937559ac6bc1c2537877f9b0deea75e3f967486f6114a5e8e2",
+      "content_hash": "d0bd729b88b475a36bf3ac90273a947c3c2fb54d9dbe6b3f53399f78a7662cab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T22:46:25.907Z"
+      "persisted_at": "2026-12-15T00:37:06.601Z"
     },
     "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0": {
       "learning_id": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
@@ -280877,8 +280887,8 @@
       "slug": "ratatui-ratatui",
       "platform": "github",
       "source_url": "https://github.com/ratatui/ratatui",
-      "source_version": "f7111721",
-      "content_hash": "d0810afa4febaa13261df01dd9743e76a50e9dbdec8a44bffb6ccef1808f345f",
+      "source_version": "2fef8c34",
+      "content_hash": "6ab00c60655197107b41985ef0d24bf8a09c72dc5f722740aba68a3042dc69f8",
       "dossier_path": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "promoted_rules": [
@@ -280951,6 +280961,11 @@
           "number": 13785,
           "title": "saturate spacing magnitudes above i16::MAX",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14076,
+          "title": "build(deps): bump marocchino/sticky-pull-request-comment from 3.0.5 to 4.0.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -280958,7 +280973,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T03:29:13.151Z",
+      "verified_at": "2026-12-15T00:36:36.554Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281000,10 +281015,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "repository": "ratatui/ratatui",
-      "source_version": "f7111721",
-      "content_hash": "c2cdc3e32016f9f94684f9560bc418e345897e94c56377dd1ff777da3d7e05a5",
+      "source_version": "2fef8c34",
+      "content_hash": "f7bfd410c42e4950834108910aae7088ea03c712e08c9ed63c38cb94cb502492",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T03:29:14.428Z"
+      "persisted_at": "2026-12-15T00:36:37.962Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui",
@@ -281012,10 +281027,10 @@
       "relative_path": "08_VERIFICATION/ratatui-ratatui-verification-protocol-empirical-defect-shield-for-ratatui-ratatu.md",
       "title": "Verification Protocol: Empirical Defect Shield for ratatui/ratatui",
       "repository": "ratatui/ratatui",
-      "source_version": "f7111721",
-      "content_hash": "4ac04b27b64d9b685a7b76d05c99ffb530020c38f26558a12c8e1f7106849b7c",
+      "source_version": "2fef8c34",
+      "content_hash": "7f933209a5867e695e78040e645d715bfac8786a734f7873e891483968bcbac2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T03:29:14.737Z"
+      "persisted_at": "2026-12-15T00:36:38.450Z"
     },
     "rule-8825": {
       "learning_id": "rule-8825",
@@ -281089,9 +281104,9 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "639e8cfbf0f38e7305a0d9a4e28bbd7ce84faa77b6a8b7f16d2a50df77c5ef53",
+      "content_hash": "ea35a7a09a340651052359186e21299124289033b76ee979f4f6eac76d222776",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T03:30:01.390Z"
+      "persisted_at": "2026-12-15T00:37:02.681Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings",
@@ -281101,9 +281116,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ratatui-ratatui-learnings",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4a5c568d8a5c71b5bb6a12346196899e2d753db174a0367378be6b141c6c9f3",
+      "content_hash": "55690c12eec65c0f664d9d43b34e93632d8449cb537082873b287622cb8bb91d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T03:30:01.739Z"
+      "persisted_at": "2026-12-15T00:37:03.058Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",
@@ -499941,6 +499956,96 @@
       "content_hash": "93c3d5edabcb7509b2146ccd9e595d2de6e6eec5ede1a967a50848a4a0a8788d",
       "domain_letter": "D",
       "persisted_at": "2026-12-15T00:22:33.059Z"
+    },
+    "rule-14076": {
+      "learning_id": "rule-14076",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14076,
+      "title": "build(deps): bump marocchino/sticky-pull-request-comment from 3.0.5 to 4.0.0",
+      "source_url": "https://github.com/ratatui/ratatui",
+      "source_version": "2fef8c34",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T00:36:36.554Z"
+    },
+    "candidate_directive-build-deps-bump-marocchino-sticky-pull-request-comment-from-3-0-5-to-4-0-0": {
+      "item_id": "candidate_directive-build-deps-bump-marocchino-sticky-pull-request-comment-from-3-0-5-to-4-0-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1UQ4-build-deps-bump-marocchino-sticky-pull-request-comment-from-3-0-5-to-4-0-0.md",
+      "title": "build(deps): bump marocchino/sticky-pull-request-comment from 3.0.5 to 4.0.0",
+      "repository": "ratatui-ratatui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d46fbbd64f7f149951bc6e77d0c83627d4e388ca3b9dcc470c140358a0d0944d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T00:37:02.285Z"
+    },
+    "rule-14077": {
+      "learning_id": "rule-14077",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14077,
+      "title": "bump step-security/changed-files from 47.0.5 to 47.0.6",
+      "source_url": "https://github.com/aws/aws-cdk",
+      "source_version": "22949046",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T00:36:43.756Z"
+    },
+    "candidate_directive-bump-step-security-changed-files-from-47-0-5-to-47-0-6": {
+      "item_id": "candidate_directive-bump-step-security-changed-files-from-47-0-5-to-47-0-6",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1H68-bump-step-security-changed-files-from-47-0-5-to-47-0-6.md",
+      "title": "bump step-security/changed-files from 47.0.5 to 47.0.6",
+      "repository": "aws/aws-cdk",
+      "source_version": "22949046",
+      "content_hash": "8ff49cd9eb512331042a7729b2ec27f6c700dfe7f21df56b41c706b3bad6a5f8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T00:36:44.721Z"
+    },
+    "rule-14078": {
+      "learning_id": "rule-14078",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14078,
+      "title": "Draft NUC 208 List and Population Running Sums",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "c72f9e76",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T00:36:50.859Z"
+    },
+    "candidate_directive-draft-nuc-208-list-and-population-running-sums": {
+      "item_id": "candidate_directive-draft-nuc-208-list-and-population-running-sums",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1ZFD-draft-nuc-208-list-and-population-running-sums.md",
+      "title": "Draft NUC 208 List and Population Running Sums",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "14cc3e849659045c38d100dc9225b8edba6ed0eb9d6b4a0d4f30957670360a65",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T00:37:08.378Z"
+    },
+    "candidate_directive-deps-bump-step-security-changed-files-from-47-0-5-to-47-0-6": {
+      "item_id": "candidate_directive-deps-bump-step-security-changed-files-from-47-0-5-to-47-0-6",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1XFW-deps-bump-step-security-changed-files-from-47-0-5-to-47-0-6.md",
+      "title": "deps): bump step-security/changed-files from 47.0.5 to 47.0.6",
+      "repository": "aws-aws-cdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "47cade44e2e1d345a1fb4f7ed5d279eed9af56ab06ff847b2b7962f2cd59d702",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T00:37:05.804Z"
     }
   },
   "ai-builder-brain": {

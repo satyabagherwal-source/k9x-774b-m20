@@ -19051,3 +19051,6 @@ Every entry in this ledger must capture:
 | `learn-github-jellyfin-swiftfin` | `https://github.com/jellyfin/Swiftfin` | `dd144aee` | Multi-dimensional audit evidence | 2026-12-15T00:21:38.861Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `d07991a7` | Multi-dimensional audit evidence | 2026-12-15T00:21:48.161Z |
 | `learn-dom-d-d4e7ef71` | `project://jellyfin-swiftfin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md` | 2026-12-15T00:22:27.391Z |
+| `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `2fef8c34` | Multi-dimensional audit evidence | 2026-12-15T00:36:37.025Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `22949046` | Multi-dimensional audit evidence | 2026-12-15T00:36:44.228Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `c72f9e76` | Multi-dimensional audit evidence | 2026-12-15T00:36:51.308Z |

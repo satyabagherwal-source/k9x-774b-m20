@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T00:22:35.681Z",
+  "last_updated": "2026-12-15T00:37:08.769Z",
   "total_records": 4101,
   "domains": {
     "A": {
@@ -17180,8 +17180,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "d339654a1212318ff462a8915e523e2e73a07dbddb9c423ce2e61364ec445d1c",
-      "created_at": "2026-12-14T22:56:13.987Z"
+      "content_hash": "0f2338c35fa1bc15893358dea13898299d91c5302dd4925e761bfc488fcbe492",
+      "created_at": "2026-12-15T00:36:52.228Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17630,8 +17630,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "46dd9eae2b3a116eee35854665475de9f6a47c75ab5ee92c7b0ae21a67daed88",
-      "created_at": "2026-12-14T22:56:24.080Z"
+      "content_hash": "cdce749910a55b73525a1eb3c67bf41a9587603c87e37e4c9128bd64e6fc9575",
+      "created_at": "2026-12-15T00:37:08.769Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -19613,8 +19613,8 @@
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "repository": "aws/aws-cdk",
-      "content_hash": "9e21dd23762263d22c2fe2abc39f306abaac37ad2ad1da24294ca1cbb3de34e7",
-      "created_at": "2026-12-13T22:46:19.251Z"
+      "content_hash": "c29ff3a9787c60307fd3f6faf1e4e20c3fbbc00c6db2c5e769830d464a749f45",
+      "created_at": "2026-12-15T00:36:45.128Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants",
@@ -19682,8 +19682,8 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-learnings-technical-construction-intelligence-aws-aws-cdk-learnings-.md",
       "repository": "aws-aws-cdk-learnings",
-      "content_hash": "1993c0db0bb63e5af0970a9d30fd38397484ca9433c4d18ad5be4ed3b445f371",
-      "created_at": "2026-12-13T22:46:25.650Z"
+      "content_hash": "8f289619f2390641607d4b3780bcbc9729f2433084d3edab2d265ba8219e6e30",
+      "created_at": "2026-12-15T00:37:06.220Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva",
@@ -27085,8 +27085,8 @@
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "repository": "ratatui/ratatui",
-      "content_hash": "c2cdc3e32016f9f94684f9560bc418e345897e94c56377dd1ff777da3d7e05a5",
-      "created_at": "2026-12-13T03:29:14.428Z"
+      "content_hash": "f7bfd410c42e4950834108910aae7088ea03c712e08c9ed63c38cb94cb502492",
+      "created_at": "2026-12-15T00:36:37.962Z"
     },
     "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants",
@@ -27094,8 +27094,8 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-learnings-architecture-intelligence-ratatui-ratatui-learnings-co.md",
       "repository": "ratatui-ratatui-learnings",
-      "content_hash": "639e8cfbf0f38e7305a0d9a4e28bbd7ce84faa77b6a8b7f16d2a50df77c5ef53",
-      "created_at": "2026-12-13T03:30:01.390Z"
+      "content_hash": "ea35a7a09a340651052359186e21299124289033b76ee979f4f6eac76d222776",
+      "created_at": "2026-12-15T00:37:02.681Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",

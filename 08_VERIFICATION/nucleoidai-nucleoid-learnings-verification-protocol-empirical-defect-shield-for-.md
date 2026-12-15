@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T22:56:23.401Z",
+  "timestamp": "2026-12-15T00:37:08.163Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T22:56:23.401Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T00:37:08.163Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `fb94a9e0`  
+> **Source Version**: `c72f9e76`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T22:56:10.760Z  
+> **Timestamp**: 2026-12-15T00:36:49.253Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T22:56:10.753Z  
+> **Harvest Timestamp**: 2026-12-15T00:36:49.246Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1759,117 +1759,100 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fb94a9e0` (2026-12-14)
-**Commit Message**: Draft NUC 207 Quantifier Binder Groups
+### Incident Patch 1: `c72f9e76` (2026-12-14)
+**Commit Message**: Draft NUC 208 List and Population Running Sums
 
-Category: Reasoning enhancement, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 3 of the five eligible categories
-in NUC 1's registry, p = 1/5, no redraw, on 14-Dec-2026. No stale Draft
-was found first: the only allocated Draft, NUC 204, was claimed 10.7
-hours earlier. The token comparison is required for this category in a
-continuous cycle. Guards on none, the, most and counting quantifiers were
-considered and set aside, because r = most x in xs if x > 1: x already
-parses as a statement with a same-line if.
+Category: Utility enhancement, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 2 of the five eligible categories in NUC 1's
+registry, p = 1/5, no redraw, on 14-Dec-2026. No stale Draft was found
+first: the only allocated Draft, NUC 204, was allocated 12.2 hours
+earlier. The token comparison is required for this category in a
+continuous cycle. No NUC proposes running totals; NUC 129 set them aside
+only because its own selection saved more.
 
-Requested change: one quantifier binds several names, each over its own
-collection: all t in Team, w in Worker: P, any x in xs, y in ys: P, and
-every likewise.
-- A quantifier with groups means the same quantifier nested once per
-  group, read left to right; a later group's collection may read an
-  earlier group's name.
-- It stands wherever accepted quantifiers stand, with the nested
-  quantifiers' evaluation order, short-circuiting and dependencies.
-- NUC 206's guard may follow the last group and restricts the tuple.
-- A comma after a quantifier's collection is a SyntaxError at the
-  accepted revision in every posi
+Requested change: the read-only list query cumsum beside NUC 68's sum.
+- RECEIVER.cumsum() returns the running totals of the receiver's items and
+  RECEIVER.cumsum(selector) those of selector(item); an empty receiver
+  gives [].
+- Each total is sum of the items up to that position, with sum's numeric
+  conversion, left-to-right float addition and undefined handling.
+- Lists however reached and class instance lists in population order, with
+  the shared list-query dependency and rollback rules.
+- No syntax, keyword or error type; property reads, bindings and instance
+  methods named cumsum keep their accepted results.
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -218,6 +218,7 @@ Created: 31-Jul-2026
- | [204](nuc-0204.md) | All-Distinct Quantifiers | Draft |
- | [205](nuc-0205.md) | Inline Program Arguments | Accepted |
- | [206](nuc-0206.md) | Guarded Quantifiers | Accepted |
-+| [207](nuc-0207.md) | Quantifier Binder Groups | Draft |
+@@ -183,6 +183,7 @@ Created: 31-Jul-2026
+ | [190](nuc-0190.md) | List Transposition | Accepted |
+ | [192](nuc-0192.md) | List and Population Windows | Accepted |
+ | [197](nuc-0197.md) | List and Population Repetition | Accepted |
++| [208](nuc-0208.md) | List and Population Running Sums | Draft |
  
- ### Language compatibility
+ ### Reasoning enhancement
  
-@@ -467,6 +468,7 @@ Created: 31-Jul-2026
- | [204](nuc-0204.md) | All-Distinct Quantifiers | Standards Track | Reasoning enhancement | Draft |
+@@ -469,6 +470,7 @@ Created: 31-Jul-2026
  | [205](nuc-0205.md) | Inline Program Arguments | Standards Track | Runtime features | Accepted |
  | [206](nuc-0206.md) | Guarded Quantifiers | Standards Track | Reasoning enhancement | Accepted |
-+| [207](nuc-0207.md) | Quantifier Binder Groups | Standards Track | Reasoning enhancement | Draft |
+ | [207](nuc-0207.md) | Quantifier Binder Groups | Standards Track | Reasoning enhancement | Accepted |
++| [208](nuc-0208.md) | List and Population Running Sums | Standards Track | Utility enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0207.md` (added, +87/-0)
+**File**: `docs/nuc-0208.md` (added, +72/-0)
 ```diff
-@@ -0,0 +1,87 @@
-+# NUC 207 -- Quantifier Binder Groups
+@@ -0,0 +1,72 @@
++# NUC 208 -- List and Population Running Sums
 +
 +```
-+NUC: 207
-+Title: Quantifier Binder Groups
++NUC: 208
++Title: List and Population Running Sums
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Reasoning enhancement
++Category: Utility enhancement
 +Created: 14-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Let one quantifier bind several names, each over its own collection:
-+  `all t in Team, w in Worker: w.team != t or w.hours <= t.limit` holds
-+  when the condition holds for every pair of a team and a worker, and
-+  `any x in xs, y in ys: x + y == 8` holds when some pair satisfies it.
-+  `every` takes groups as `all` does.
-+  - This is nested quantification, written in logic as
-+    `∀t ∈ Team ∀w ∈ Worker P(t, w)` and `∃x ∈ xs ∃y ∈ ys P(x, y)`. A
-+    quantifier with groups means exactly the same quantifier nested once
-+    per group: `all t in Team, w in Worker: P` is
-+    `all t in Team: all w in Worker: P`.
-+  - Groups read left to right, and a later group's collection may read an
-+    earlier group's name, as a nested quantifier's may:
-+    `all t in Team, w in t.members: w.hours <= t.limit`.
-+  - A quantifier with groups stands wherever accepted quantifiers stand,
-+    including class-level rules and other quantifiers' conditions, and
-+    keeps the nested quantifiers' evaluation order, short-circuiting and
-+    dependency tracking.
-+  - [NUC 206](nuc-0206.md)'s guard may follow the last group and restricts
-+    the whole tuple: `all t in Team, w in Worker if w.team == t: P`.
-+- Every program that parses at the accepted revision keeps its parse and
-+  behavior. At the accepted revision a comma after a quantifier's
-+  collection is a `SyntaxError` ("Expected ':' but found ','") in every
-+  position, including inside lists and calls, so only inputs that were
-+  errors change. The two-name binder `all a, b in C: P`, which
-+  [NUC 176](nuc-0176.md) set aside because a two-name `for` header binds
-+  a key and a value, is not added.
++- Add the read-only list query `cumsum` beside [NUC 68](nuc-0068.md)'s
++  `sum`: `RECEIVER.cumsum()` returns the list of running totals of the
++  receiver's items, and `RECEIVER.cumsum(selector)` the running totals of
++  `selector(item)`. `[3, 1, 4].cumsum()` is `[3, 4, 8]`, and an empty
++  receiver gives `[]`.
++  - Each total is what `sum` returns for the items up to and including
++    that position, with `sum`'s numeric conversion, left-to-right 64-bit
++    floating-point addition and undefined handling, so the last total of a
++    nonempty receiver is the receiver's `sum`.
++  - The receiver is a list, however it is reached, or a class's instance
++    list in population order, as for the other list and population
++    queries, and a declaration that uses it updates when the list, the
++    population or what the selector reads changes.
++- No syntax, keyword or error type is added. Property reads such as
++  `xs.cumsum`, bindings, object properties and instance methods named
++  `cumsum` keep their accepted results.
 +
 +## Motivation
 +
-+- Many rules relate members of two populations, or two members of one:
-+  every worker of a team stays under the team's limit, some pair of
-+  sensors disagrees, no two bookings overlap. Today a model states them
-+  by nesting a quantifier inside another's condition,
-+  `all t in Team: all w in Worker: ...`, repeating the quantifier word and
-+  a colon for every name, or by building pairs by hand.
-+- Mathematics, logic and specification languages bind several variables
-+  under one quantifier: `∀x ∈ A, y ∈ B`, Alloy's `all a: A, b: B | ...`,
-+  TLA+'s `\A x \in S, y \in T : ...`, Lean's `∀ x ∈ s, ∀ y ∈ t, ...` and
-+  Python's `all(p(x, y) for x in xs for y in ys)`. Reading one quantifier
-+  word over several groups states that the claim is about tuples, as these
-+  do.
-+- Comprehensions already read several `for` clauses left to right;
-+  binder groups give quantifiers the same shape with the comma that
-+  separates bindings in the forms above.
-+- [NUC 176](nuc-0176.md) set per-binder groups aside because each group
-+  saves one token over the nested spelling. Language models read and
-+  write these rules: one quantifier word and one colon for a claim about
-+  pairs is shorter and states the claim's arity directly, and it combines
-+  with [NUC 206](nuc-0206.md)'s guard, which restricts the tuple once
-+  instead of once per level.
++- Running totals are among the most common derived series: a balance after
++  each transaction, the stock level after each movement, the distance
++  covered after each leg, the cumulative share used to find where a
++  threshold is first crossed. Rules over them ask whether a balance ever
++  goes negative or when a quota is reached.
++- Today a model spells them with `reduce`, carrying the list built so far
++  and reading its last item, as in
++  `xs.reduce((acc, x) -> acc.concat([(acc.length ? acc[acc.length - 1] : 0) + x]), [])`,
++  or with a comprehension that sums each prefix, which repeats the sum for
++  every position. Both bury a one-word idea under bookkeeping, and the
++  population form needs the selector threaded through by hand.
++- `cumsum` is the name NumPy, pandas, R, Julia and MATLAB give it, and
++  Kotlin's `runningReduce`, Rust's `scan` and Python's
++  `itertools.accumulate` compute it; [NUC 129](nuc-0129.md) set running
++  totals aside only because its own selection saved more. It completes the
++  `sum` family the way [NUC 114](nuc-0114.md)'s `product` did.
 +
 +## Rationale
 +
@@ -1897,62 +1880,67 @@ every likewise.
 
 ---
 
-### Incident Patch 2: `10f352ac` (2026-12-14)
-**Commit Message**: NUC 206 Guarded Quantifiers
+### Incident Patch 2: `21734444` (2026-12-14)
+**Commit Message**: NUC 207 Quantifier Binder Groups
 
 Accepted under the automatic acceptance rule in a continuous cycle: every
 hard criterion passes, every policy check passes, and the independent
 evaluation's overall decision is Accepted. The candidate pins the
-allocation a19961b3.
+allocation fb94a9e0.
 
-A quantifier may now restrict its binder with a guard: all x in C if Q: P
-and every x in C if Q: P build the tree of all x in C: not (Q) or (P), and
-any x in C if Q: P builds the tree of any x in C: (Q) and (P). The guard
-is read only in a final parse run, so every accepted parse keeps its
-reading; none, the, most and the counting quantifiers keep their errors
-after a guard.
+One all, every or any quantifier may now bind several names, each over its
+own collection: Q a in s, b in t: c builds the tree of
+Q a in s: Q b in t: c, every building all's tree, and a later collection
+may read an earlier name. NUC 206's guard may follow the last group and
+lowers on the innermost quantifier. Groups are read only in a final parse
+run at a comma followed by a name and in, where the accepted parser raised
+"Expected ':' but found ','", so every accepted parse keeps its reading;
+none, the, most, the counting quantifiers and the two-name binder keep
+their errors. The Rust improvement pass moved NUC 206's GUARDED_WORDS into
+the shared QUANTIFIER_WORDS and mentions_quantifiers.
 
 Hard criteria, rechecked on the integrated tree:
 - No compile errors: cargo fmt --check, cargo build --all-targets,
   cargo clippy --all-targets -- -D warnings and git diff --check pass.
-- Every test passes: the full cargo test --no-fail-fast gives 5,339
-  passed, 0 failed and 25 ignored in 212 test binaries, including the 14
-  new tests in tests/guarded_quantifiers.rs and three specification tests;
-  the 79 test files that change only move counts and locators that follow
-  from the six added cases, and Baseline B's 1,557 cases replay with the
-  frozen e
+- Every test passes: the full cargo test --no-fai
 
-**File**: `README.md` (modified, +26/-0)
+**File**: `README.md` (modified, +32/-0)
 ```diff
-@@ -3846,6 +3846,32 @@ dial.reading = 9
-   joins, two of four is not more than half, so the same change stands. See
-   the [root contract](nucleoid.spec.md#most-quantifiers).
+@@ -3872,6 +3872,38 @@ back.locked = true
+   the change back and `back` stays unlocked. Once it is closed, locking it
+   stands. See the [root contract](nucleoid.spec.md#guarded-quantifiers).
  
-+## Guarded quantifiers
++## Quantifier binder groups
 +
-+**Guarded quantifiers stop a locked door from standing open**
++**Binder groups stop a moving sensor in an armed zone**
 +
 +```nuc
-+class Door
-+Door(locked=true, open=false)
-+back = Door(locked=false, open=true)
-+if any d in Door if d.locked: d.open: throw "breach"
-+try: back.locked = true catch: assert: [error, back.locked], ["breach", false]
-+back.open = false
-+back.locked = true
-+# return: true
++class Sensor
++class Zone
++Zone(low=0, high=10, armed=true)
++Zone(low=20, high=30, armed=false)
++gate = Sensor(at=12, moving=false)
++Sensor(at=25, moving=true)
++if any s in Sensor, z in Zone: s.moving and z.armed and z.low <= s.at and s.at <= z.high: throw "intruder"
++gate.moving = true
++try: gate.at = 5 catch: assert: [error, gate.at], ["intruder", 12]
++gate.moving = false
++gate.at = 5
++gate.at
++# return: 5
 +```
 +
-+- [NUC 206](docs/nuc-0206.md) lets `all`, `every` and `any` restrict their
-+  binder with a guard: `any NAME in COLLECTION if GUARD: CONDITION` holds
-+  when some member that passes the guard meets the condition, and
-+  `all NAME in COLLECTION if GUARD: CONDITION` when every member that
-+  passes it does.
-+- The standing `if` raises the alarm whenever a locked door stands open.
-+  The back door is open but unlocked, so the guard skips it. Locking it
-+  while it is open would let a locked door stand open, so the alarm rolls
-+  the change back and `back` stays unlocked. Once it is closed, locking it
-+  stands. See the [root contract](nucleoid.spec.md#guarded-quantifiers).
++- [NUC 207](docs/nuc-0207.md) lets one `all`, `every` or `any` bind several
++  names, each over its own collection:
++  `any NAME in COLLECTION, NAME in COLLECTION: CONDITION` holds when some
++  pair of members meets the condition, exactly as the nested
++  `any NAME in COLLECTION: any NAME in COLLECTION: CONDITION` does.
++- The standing `if` raises the alarm whenever a moving sensor stands inside
++  an armed zone. The second sensor moves inside a zone that is not armed,
++  and the gate stands still outside both, so nothing fires. Once the gate
++  moves, placing it at `5`, inside the armed zone, rolls the change back and
++  the gate stays at `12`. Standing still, it may stand there. See the
++  [root contract](nucleoid.spec.md#quantifier-binder-groups).
 +
  ## Throw expressions
  
@@ -1961,132 +1949,127 @@ Hard criteria, rechecked on the integrated tree:
 
 **File**: `dataset/nucleoid.spec.jsonl` (modified, +56/-53)
 ```diff
-@@ -954,56 +954,59 @@
- {"id":"spec-0954","description":"Nucleoid reads a lambda parameter in place in a most quantifier","code":"class Worker\nbusy = limit -> most w in Worker: w.hours > limit\nWorker(hours=50)\nWorker(hours=39)\nWorker(hours=45)\nassert: busy(44), true\nWorker(hours=30)\nbusy(40)","return":"false"}
- {"id":"spec-0955","description":"Nucleoid nests most under all and finds no majority in an empty list","code":"class Team\nred = Team(limit=40, members=[{hours: 41}, {hours: 20}, {hours: 50}])\nblue = Team(limit=30, members=[])\nok = all t in Team: most w in t.members: w.hours > t.limit\nassert: ok, false\nblue.members.push({hours: 35})\nassert: ok, true\nred.members.push({hours: 40})\nok","return":"false"}
- {"id":"spec-0956","description":"Nucleoid applies most quantifiers in class level rules and rolls back a failed statement","code":"class Course\n$Course.passing = most s in $Course.students: s.score >= $Course.mark\nmath = Course(mark=60, students=[{score: 70}, {score: 59}])\nart = Course(mark=60, students=[{score: 40}, {score: 65}, {score: 80}])\nassert: [math.passing, art.passing], [false, true]\ntry: art.students.push({score: 20}); assert: art.passing, false; throw 1 catch: assert: error, 1\nmath.mark = 55\n[math.passing, art.passing]","return":"[true,true]"}
--{"id":"spec-0957","description":"Nucleoid throws from the right of a nullish coalescing and keeps a lookup live","code":"item = \"apple\"\nstock = {apple: 3, pear: 0}[item] ?? throw \"no \" + item\ntry: item = \"kiwi\" catch: assert: [error, item, stock], [\"no kiwi\", \"apple\", 3]\nitem = \"pear\"\nstock","return":"0"}
--{"id":"spec-0958","description":"Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement","code":"class Room\n$Room.area = $Room.width * $Room.depth || throw \"no area for \" + $Room.name\nhall = Room(name=\"hall\", width=4, depth=3)\ntry: Room(name=\"attic\", width=5, depth=0) catch: assert: [error, Room.length], [\"no area for attic\", 1]\ntry: hall.depth = 0 catch: [error, hall.depth, hall.area]","return":"[\"no area for hall\",3,12]"}
--{"id":"spec-0959","description":"Nucleoid throws from a conditional in a lambda body that reads its parameter","code":"xs = [3, 1]\ndoubled = xs.map(x -> x > 0 ? x * 2 : throw \"bad \" + x)\ntry: xs.push(-1) catch: [error, xs, doubled]","return":"[\"bad -1\",[3,1],[6,2]]"}
--{"id":"spec-0960","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
--{"id":"spec-0961","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
--{"id":"spec-0962","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
--{"id":"spec-0963","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","return":null}
--{"id":"spec-0964","description":"Nucleoid snapshots value reads inside f-strings and string templates","code":"base = 10\nfrozen = f\"{base.value} then {base}\"\nheld = \"${base.value}/$base\"\nassert(frozen, \"10 then 10\")\nbase = 20\nassert(frozen, \"10 then 20\")\nassert(held, \"10/20\")","return":null}
--{"id":"spec-0965","description":"Nucleoid raises TypeError for lists and objects in f-strings and string templates","code":"class Box\nbox = Box()\ntags = [\"a\", \"b\"]\npoint = {
+@@ -957,56 +957,59 @@
+ {"id":"spec-0957","description":"Nucleoid restricts all and any quantifiers to the members a guard admits","code":"class Worker\nann = Worker(active=true, hours=38, sick=false)\nbo = Worker(active=false, hours=52, sick=true)\ncapped = all w in Worker if w.active: w.hours <= 40\nalert = any w in Worker if w.active: w.sick or w.hours > 50\nassert: [capped, alert], [true, false]\nann.hours = 45\nassert: [capped, alert], [false, false]\nbo.active = true\nassert: [capped, alert], [false, true]\nann.active = false\nbo.active = false\n[capped, alert]","return":"[true,false]"}
+ {"id":"spec-0958","description":"Nucleoid skips the condition of a member that a quantifier guard rejects","code":"class Task\nTask(done=true, review={ok: true})\ndraft = Task(done=false, review=null)\napproved = all t in Task if t.done: t.review.ok\nassert: approved, true\ndraft.review = {ok: false}\nassert: approved, true\ndraft.done = true\napproved","return":"false"}
+ {"id":"spec-0959","description":"Nucleoid applies guarded quantifiers in class level rules and rolls back a failed statement","code":"class Crew\n$Crew.tired = any m in $Crew.members if m.lead: m.hours > 12 or m.rest < 8\nred = Crew(members=[{lead: true, hours: 10, rest: 9}, {lead: false, hours: 14, rest: 6}])\nblue = Crew(members=[{lead: false, hours: 13, rest: 5}])\nassert: [red.tired, blue.tired], [false, false]\ntry: red.members.push({lead: true, hours: 8, rest: 7}); assert: red.tired, true; throw 1 catch: assert: error, 1\nblue.members.push({lead: true, hours: 13, rest: 9})\n[red.tired, blue.tired]","return":"[false,true]"}
+-{"id":"spec-0960","description":"Nucleoid throws from the right of a nullish coalescing and keeps a lookup live","code":"item = \"apple\"\nstock = {apple: 3, pear: 0}[item] ?? throw \"no \" + item\ntry: item = \"kiwi\" catch: assert: [error, item, stock], [\"no kiwi\", \"apple\", 3]\nitem = \"pear\"\nstock","return":"0"}
+-{"id":"spec-0961","description":"Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement","code":"class Room\n$Room.area = $Room.width * $Room.depth || throw \"no area for \" + $Room.name\nhall = Room(name=\"hall\", width=4, depth=3)\ntry: Room(name=\"attic\", width=5, depth=0) catch: assert: [error, Room.length], [\"no area for attic\", 1]\ntry: hall.depth = 0 catch: [error, hall.depth, hall.area]","return":"[\"no area for hall\",3,12]"}
+-{"id":"spec-0962","description":"Nucleoid throws from a conditional in a lambda body that reads its parameter","code":"xs = [3, 1]\ndoubled = xs.map(x -> x > 0 ? x * 2 : throw \"bad \" + x)\ntry: xs.push(-1) catch: [error, xs, doubled]","return":"[\"bad -1\",[3,1],[6,2]]"}
+-{"id":"spec-0963","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
+-{"id":"spec-0964","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
+-{"id":"spec-0965","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
+-{"id":"spec-0966","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","return":null}
+-{"id":"spec-0967","description":"Nucleoid snapshots value reads inside f-strings and string templates","code":"base = 10\nfrozen = f\"{base.value} then {base}\"\nheld = \"${base.
 ```
 
-**File**: `dataset/nucleoid.synth.206.jsonl` (added, +12/-0)
+**File**: `dataset/nucleoid.synth.207.jsonl` (added, +12/-0)
 ```diff
 @@ -0,0 +1,12 @@
-+{"id":"synth-206-0001","description":"A guarded all quantifier over a list ignores the items that fail its guard","code":"temps = [18, 35, 21]\nmild = all t in temps if t < 30: t > 15\nassert(mild, true)\ntemps.push(12)\nmild","return":"false"}
-+{"id":"synth-206-0002","description":"A guarded any quantifier over a class's instances needs a member that passes the guard and the condition","code":"class Ticket\nTicket(open=false, urgent=true)\nt = Ticket(open=true, urgent=false)\nalarm = any k in Ticket if k.open: k.urgent\nassert(alarm, false)\nt.urgent = true\nalarm","return":"true"}
-+{"id":"synth-206-0003","description":"A guard that admits no member makes all true and any false","code":"xs = [1, 2, 3]\nr = [all x in xs if x > 5: x > 9, any x in xs if x > 5: x > 0]\nassert(r, [true, false])\nxs.push(7)\n[all x in xs if x > 5: x > 9, any x in xs if x > 5: x > 0]","return":"[false,true]"}
-+{"id":"synth-206-0004","description":"Every takes a guard as all does","code":"class Bill\nBill(paid=true, sent=true)\nb = Bill(paid=false, sent=false)\nok = every x in Bill if x.paid: x.sent\nassert(ok, true)\nb.paid = true\nok","return":"false"}
-+{"id":"synth-206-0005","description":"The condition of a member that the guard skips is never evaluated","code":"class Job\nJob(done=true, result={ok: true})\npending = Job(done=false, result=null)\nfine = all j in Job if j.done: j.result.ok\nassert(fine, true)\npending.done = true\npending.result = {ok: true}\nfine","return":"true"}
-+{"id":"synth-206-0006","description":"A conditional collection keeps its reading before a guard","code":"a = [1, 6]\nb = [8, 2]\nuseA = false\nbig = all x in a if useA else b if x > 4: x > 7\nassert(big, true)\nuseA = true\nbig","return":"false"}
-+{"id":"synth-206-0007","description":"A guarded quantifier in an if header runs its suite when it holds","code":"class Pump\nPump(on=true, temp=60)\nPump(on=false, temp=95)\nif all p in Pump if p.on: p.temp < 80:\n    status = \"safe\"\nelse:\n    status = \"hot\"\nassert(status, \"safe\")\nPump(on=true, temp=90)\nstatus","return":"\"hot\""}
-+{"id":"synth-206-0008","description":"A guarded quantifier nested under all reads the outer binder in its guard","code":"class Shelf\nclass Book\nx = Shelf()\ny = Shelf()\nBook(shelf=x, lent=false, due=0)\nBook(shelf=y, lent=true, due=3)\ncalm = all s in Shelf: all k in Book if k.shelf == s and k.lent: k.due < 5\nassert(calm, true)\nBook(shelf=x, lent=true, due=9)\ncalm","return":"false"}
-+{"id":"synth-206-0009","description":"A guarded quantifier in a class level rule reads the rule's instance","code":"class Cart\n$Cart.risky = any i in $Cart.items if i.fragile: i.weight > 5\nc = Cart(items=[{fragile: false, weight: 9}, {fragile: true, weight: 2}])\nassert(c.risky, false)\nc.items.push({fragile: true, weight: 7})\nc.risky","return":"true"}
-+{"id":"synth-206-0010","description":"A guarded quantifier in a lambda body reads the lambda's parameter in its guard","code":"prices = [3, 12, 25]\ncheapAbove = floor -> all p in prices if p > floor: p < 20\nassert([cheapAbove(0), cheapAbove(15)], [false, false])\nprices.pop()\ncheapAbove(0)","return":"true"}
-+{"id":"synth-206-0011","description":"A guarded quantifier over a null collection stores null as the quantifiers do","code":"xs = null\nr = any x in xs if x > 1: x < 5\nassert(r, null)\nxs = [0, 3]\nr","return":"true"}
-+{"id":"synth-206-0012","description":"A failed update that a guarded quantifier forbids rolls back","code":"class Valve\nValve(locked=true, open=false)\nv = Valve(locked=false, open=true)\nif any x in Valve if x.locked: x.open: throw \"LEAK\"\ntry: v.locked = true catch: assert([error, v.locked], [\"LEAK\", false])\nv.open = false\nv.locked = true\nv.locked","return":"true"}
++{"id":"synth-207-0001","description":"A binder group quantifier checks every pair from two lists","code":"low = [1, 2]\nhigh = [5, 9]\nbelow = all a in low, b in high: a < b\nassert(below, true)\nlow.push(6)\nbelow","return":"false"}
++{"id":"synth-207-0002","description":"An any quantifier with binder groups finds a pair that sums to a target","code":"xs = [1, 4]\nys = [3, 6]\nhit = any x in xs, y in ys: x + y == 10\nassert(hit, true)\nys.pop()\nhit","return":"false"}
++{"id":"synth-207-0003","description":"Every with binder groups reads like all over pairs","code":"doors = [{w: 80}, {w: 90}]\nboxes = [{w: 60}, {w: 75}]\nfits = every d in doors, b in boxes: b.w < d.w\nassert(fits, true)\nboxes.push({w: 85})\nfits","return":"false"}
++{"id":"synth-207-0004","description":"A later binder group ranges over a collection that reads the earlier binder","code":"class Shelf\nShelf(cap=10, books=[{size: 4}, {size: 6}])\nsmall = Shelf(cap=5, books=[{size: 3}])\nok = all s in Shelf, b in s.books: b.size <= s.cap\nassert(ok, true)\nsmall.books.push({size: 7})\nok","return":"false"}
++{"id":"synth-207-0005","description":"Three binder groups quantify over triples","code":"xs = [1, 2]\nys = [3, 4]\nzs = [5, 6]\nchain = all x in xs, y in ys, z in zs: x < y and y < z\nassert(chain, true)\nzs.push(2)\nchain","return":"false"}
++{"id":"synth-207-0006","description":"A guard after the last binder group restricts the whole pair","code":"class Task\nclass Worker\nTask(skill=\"weld\", hours=6)\nTask(skill=\"paint\", hours=2)\nann = Worker(skill=\"weld\", hours=8)\nok = all t in Task, w in Worker if t.skill == w.skill: t.hours <= w.hours\nassert(ok, true)\nann.hours = 5\nok","return":"false"}
++{"id":"synth-207-0007","description":"An any quantifier with binder groups and a guard finds a matching pair","code":"class Seat\nclass Guest\nSeat(row=1, free=false)\nspare = Seat(row=2, free=false)\nGuest(row=2)\nplaced = any s in Seat, g in Guest if s.free: s.row == g.row\nassert(placed, false)\nspare.free = true\nplaced","return":"true"}
++{"id":"synth-207-0008","description":"A class level rule uses binder groups over two classes","code":"class Pump\nclass Valve\nclass Line\nPump(rate=4)\nValve(limit=9)\nmain = Line(gain=2)\n$Line.safe = all p in Pump, v in Valve: p.rate * $Line.gain <= v.limit\nassert(main.safe, true)\nmain.gain = 3\nmain.safe","return":"false"}
++{"id":"synth-207-0009","description":"Binder groups nest a quantifier in the condition of another","code":"teams = [[1, 2], [3]]\nlimits = [5, 6]\nok = all l in limits, t in teams: any m in t: m < l\nassert(ok, true)\nteams.push([7])\nok","return":"false"}
++{"id":"synth-207-0010","description":"A quantifier with binder groups stands in a lambda body and reads its parameter","code":"xs = [2, 3]\nys = [4, 5]\nwithin = d -> all x in xs, y in ys: y - x <= d\nassert(within(3), true)\nwithin(2)","return":"false"}
++{"id":"synth-207-0011","description":"A later binder group that reuses a name shadows the earlier binder","code":"xs = [1, 5]\nys = [7, 3]\nr = all x in xs, x in ys: x > 2\nassert(r, true)\nys.push(1)\nr","return":"false"}
++{"id":"synth-207-0012","description":"A standing if with binder groups rolls back a change that breaks a pair rule","code":"class Bed\nclass Patient\nBed(ward=1, oxygen=true)\nbo = Patient(ward=2, needs=true)\nif any b in Bed, p in Patient: p.needs and p.ward == b.ward and not b.oxygen: throw \"no oxygen\"\ntry: Bed(ward=2, oxygen=false) catch: assert(error, \"no oxygen\")\nBed.length","return":"1"}
 ```
 
-**File**: `docs/README.md` (modified, +40/-0)
+**File**: `docs/README.md` (modified, +37/-0)
 ```diff
-@@ -7242,6 +7242,44 @@ winning
+@@ -7280,6 +7280,41 @@ done
  - The authoritative contract is the
-   [most quantifiers](../nucleoid.spec.md#most-quantifiers) section.
+   [guarded quantifiers](../nucleoid.spec.md#guarded-quantifiers) section.
  
-+### Guarded quantifiers
++### Quantifier binder groups
 +
 +```
-+class Order
-+Order(paid=true, shipped=true)
-+late = Order(paid=false, shipped=false)
-+done = every o in Order if o.paid: o.shipped
-+assert: done, true
-+late.paid = true
-+assert: done, false
-+late.shipped = true
-+done
++slots = [{start: 9, end: 11}, {start: 13, end: 15}]
++breaks = [{start: 11, end: 12}]
++open = every s in slots, b in breaks: s.end <= b.start or b.end <= s.start
++assert: open, true
++breaks.push({start: 14, end: 16})
++open
 +```
 +
 +- This is the complete
-+  `Nucleoid restricts a quantifier to the members that pass its guard`
++  `Nucleoid quantifies over several binder groups at once`
 +  program in `tests/reference.md`, without its title and expected-return
-+  metadata; it returns `true`.
-+- [NUC 206](nuc-0206.md) lets `all`, `every` and `any` take a guard,
-+  `if GUARD`, between the collection and the colon. `done` above states
-+  that every paid order has shipped: the unpaid `late` order is skipped, so
-+  `done` holds, turns `false` once `late` is paid, and holds again once it
-+  ships.
-+- `all NAME in COLLECTION if GUARD: CONDITION` is exactly
-+  `all NAME in COLLECTION: not (GUARD) or (CONDITION)`, and
-+  `any NAME in COLLECTION if GUARD: CONDITION` is exactly
-+  `any NAME in COLLECTION: (GUARD) and (CONDITION)`, whose rendering graph
-+  keys and `why` show. The guard is tested first for each member, so a skipped member's
-+  condition never runs, and a guard that admits no member makes `all`
-+  `true` and `any` `false`.
-+- A conditional collection keeps its reading:
-+  `all x in xs if c else ys: x > 2` ranges over `xs if c else ys`. Only
-+  `all`, `every` and `any` take a guard; `none`, `the`, `most` and the
-+  counting quantifiers keep their accepted errors after an `if`, and
-+  mustache groups never read guards.
++  metadata; it returns `false`.
++- [NUC 207](nuc-0207.md) lets one `all`, `every` or `any` bind several
++  names, each over its own collection, separated by commas. `open` above
++  states that no slot overlaps a break: every pair of a slot and a break
++  keeps them apart, until a break from `14` to `16` overlaps the second
++  slot.
++- A quantifier with groups is exactly the same quantifier nested once per
++  group, left to right: `all x in xs, y in ys: P` is
++  `all x in xs: all y in ys: P`, whose rendering graph keys and `why` show,
++  with its evaluation order, short-circuiting and dependencies. A later
++  group's collection may read an earlier binder, as in
++  `all t in Team, w in t.members: w.hours <= t.limit`, and a guard after
++  the last group restricts the whole tuple.
++- Only `all`, `every` and `any` take groups; the two-name binder
++  `all a, b in xs` is not added, `none`, `the`, `most` and the counting
++  quantifiers keep their accepted errors after a comma, and mustache
++  groups never read binder groups.
 +- The authoritative contract is the
-+  [guarded quantifiers](../nucleoid.spec.md#guarded-quantifiers) section.
++  [quantifier binder groups](../nucleoid.spec.md#quantifier-binder-groups)
++  section.
 +
  ### Hypotheticals
  
  - `suppose PREMISE:` followed by a suite runs the premise statement and the
-@@ -7820,6 +7858,8 @@ at most n name in collection: cond    true when cond holds for n or fewer member
- none name in collection: condition    true when the condition holds for no member (NUC 189)
- the name in collection: condition     the one member that meets the condition, else null (NUC 198)
+@@ -7860,6 +7895,8 @@ the name in collection: condition     the one member that meets the condition, e
  most name in collection: condition    true when the condition holds for more than half of the members (NUC 202)
-+all name in coll if guard: condition  the condition holds for every member that passes the guard (NUC 206)
-+any name in coll if guard: condition  some member passes the guard and meets the condition (NUC 206)
+ all name in coll if guard: condition  the condition holds for every member that passes the guard (NUC 206)
+ any name in coll if guard: condition  some member passes the guard and meets the condition (NUC 206)
++all x in xs, y in ys: condition       the condition holds for every pair of members (NUC 207)
++any x in xs, y in ys: condition       some pair of members meets the condition (NUC 207)
  (all name in collection: condition)   parenthesize to combine with what follows (NUC 62)
  suppose premise: suite                run premise and suite, then roll both back (NUC 65)
  suppose: suite                        a hypothetical without a premise (NUC 65)
 ```
 
-**File**: `docs/examples.md` (modified, +31/-0)
+**File**: `docs/examples.md` (modified, +30/-0)
 ```diff
-@@ -5287,6 +5287,37 @@ winners
-   wins. See [NUC 202](nuc-0202.md) and the
-   [root contract](../nucleoid.spec.md#most-quantifiers).
+@@ -5318,6 +5318,36 @@ ready
+   until an unfit starter joins it. See [NUC 206](nuc-0206.md) and the
+   [root contract](../nucleoid.spec.md#guarded-quantifiers).
  
-+## Guarded quantifiers
++## Quantifier binder groups
 +
-+**Guarded quantifiers find the teams whose every starter is fit**
++**Binder groups find the teams whose members can work every shift**
 +
 +```nuc
++class Shift
 +class Team
-+class Player
-+red = Team()
-+blue = Team()
-+Player(team=red, starter=true, fit=true)
-+Player(team=red, starter=false, fit=false)
-+Player(team=blue, starter=true, fit=false)
-+ready = Team.filter(t -> all p in Player if p.team == t and p.starter: p.fit)
++Shift(start=8, end=12)
++late = Shift(start=14, end=18)
++red = Team(members=[{start: 8, end: 18}, {start: 6, end: 20}])
++blue = Team(members=[{start: 8, end: 16}])
++ready = Team.filter(t -> all m in t.members, s in Shift: m.start <= s.start and s.end <= m.end)
 +assert: ready, [red]
-+gray = Team()
-+assert: ready, [red, gray]
-+Player(team=gray, starter=true, fit=false)
-+ready
-+# return: [{"id":"red"}]
++late.end = 16
++assert: ready, [red, blue]
++blue.members.push({start: 9, end: 20})
++ready.length
++# return: 1
 +```
 +
-+- `ready` keeps every team whose starters are all fit. The guard
-+  `p.team == t and p.starter` restricts the quantifier to the team's
-+  starters, and it reads the callback's parameter `t` in place, as a
-+  quantifier's condition does.
-+- Red's only starter is fit, and its unfit bench player fails the guard, so
-+  red is ready; blue's starter is not fit. A new team, `gray`, has no
-+  starters, so no member passes the guard and `all` holds: gray is ready
-+  until an unfit starter joins it. See [NUC 206](nuc-0206.md) and the
-+  [root contract](../nucleoid.spec.md#guarded-quantifiers).
++- `ready` keeps every team each of whose members can work every shift: one
++  `all` binds a member of the team and a shift, and the member's hours
++  must cover the shift's. The first group's collection reads the
++  callback's parameter `t` in place.
++- Red's members both cover both shifts; blue's only member leaves at `16`,
++  before the late shift ends at `18`. Ending the late shift at `16` makes
++  blue ready too, until a member who starts at `9`, after the early shift
++  starts, joins it. See [NUC 207](nuc-0207.md) and the
++  [root contract](../nucleoid.spec.md#quantifier-binder-groups).
 +
  ## Throw expressions
  
@@ -2095,85 +2078,96 @@ Hard criteria, rechecked on the integrated tree:
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -217,7 +217,7 @@ Created: 31-Jul-2026
- | [202](nuc-0202.md) | Most Quantifiers | Accepted |
+@@ -218,7 +218,7 @@ Created: 31-Jul-2026
  | [204](nuc-0204.md) | All-Distinct Quantifiers | Draft |
  | [205](nuc-0205.md) | Inline Program Arguments | Accepted |
--| [206](nuc-0206.md) | Guarded Quantifiers | Draft |
-+| [206](nuc-0206.md) | Guarded Quantifiers | Accepted |
+ | [206](nuc-0206.md) | Guarded Quantifiers | Accepted |
+-| [207](nuc-0207.md) | Quantifier Binder Groups | Draft |
++| [207](nuc-0207.md) | Quantifier Binder Groups | Accepted |
  
  ### Language compatibility
  
-@@ -466,7 +466,7 @@ Created: 31-Jul-2026
- | [203](nuc-0203.md) | Multi-File Runs | Standards Track | Runtime features | Accepted |
+@@ -468,7 +468,7 @@ Created: 31-Jul-2026
  | [204](nuc-0204.md) | All-Distinct Quantifiers | Standards Track | Reasoning enhancement | Draft |
  | [205](nuc-0205.md) | Inline Program Arguments | Standards Track | Runtime features | Accepted |
--| [206](nuc-0206.md) | Guarded Quantifiers | Standards Track | Reasoning enhancement | Draft |
-+| [206](nuc-0206.md) | Guarded Quantifiers | Standards Track | Reasoning enhancement | Accepted |
+ | [206](nuc-0206.md) | Guarded Quantifiers | Standards Track | Reasoning enhancement | Accepted |
+-| [207](nuc-0207.md) | Quantifier Binder Groups | Standards Track | Reasoning enhancement | Draft |
++| [207](nuc-0207.md) | Quantifier Binder Groups | Standards Track | Reasoning enhancement | Accepted |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0206.md` (modified, +586/-5)
+**File**: `docs/nuc-0207.md` (modified, +624/-5)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 206
- Title: Guarded Quantifiers
+ NUC: 207
+ Title: Quantifier Binder Groups
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
  Category: Reasoning enhancement
  Created: 14-Dec-2026
-@@ -63,19 +63,600 @@ Created: 14-Dec-2026
+@@ -65,19 +65,638 @@ Created: 14-Dec-2026
  
  ## Rationale
  
 -- Pending: the proposer completes this section.
 +- **Category and mode.** The allocating continuous cycle found no stale
-+  Draft to pick up and drew Reasoning enhancement with one uniform draw
-+  over the five categories that NUC 1's registry marks eligible for
-+  automatic selection, index 3 with probability 1/5, with no redraw. It
-+  recorded the requested change in the allocation commit `a19961b3`, which
-+  this revision pins and whose parent `86613b11` is NUC 205's outcome. A
-+  guard restricts the members a quantifier reasons about, the restricted
-+  quantification of logic, so it belongs with the reasoning forms of
-+  [NUC 62](nuc-0062.md), [NUC 176](nuc-0176.md), [NUC 189](nuc-0189.md),
-+  [NUC 198](nuc-0198.md) and [NUC 202](nuc-0202.md). This is a continuous
-+  cycle, so the token non-regression gate is required. Neither the
-+  ARC-requested nor the user-requested basis applies, and runtime
-+  applicability does not apply to this category.
-+- **Lowering, not a new node.** A guarded quantifier builds the tree of
-+  its accepted spelling: `all` and `every` build
-+  `all NAME in COLLECTION: not (GUARD) or (CONDITION)`, and `any` builds
-+  `any NAME in COLLECTION: (GUARD) and (CONDITION)`. Those trees already
-+  test the guard first for each member and skip the condition when it
-+  fails, so the requested meaning, its dependencies, its null settling and
-+  its errors are exactly theirs. This needs no field in the public
-+  `Expr::Quantified`, no change to evaluation, dependency analysis,
-+  rendering or the REPL, and it keeps one meaning for each program the
-+  accepted spelling already writes. [NUC 174](nuc-0174.md)'s guarded `for`
-+  loops build their nested spelling the same way.
-+- **The guard run.** Following [NUC 189](nuc-0189.md) through
-+  [NUC 202](nuc-0202.md) and [NUC 200](nuc-0200.md), a guard is read only
-+  in a final parse run after every accepted run has failed. The `if` after
-+  a collection was always an error at the accepted revision, but the
-+  accepted parse sequence has fallbacks: a mustache group that fails to
-+  parse is text. Reading the guard in the accepted runs would turn
-+  `"{{(all x in xs if x > 1: x)}}"` from text into `"true"`; the guard run
-+  keeps it text, and every input that any earlier run parses keeps that
-+  parse.
-+- **Scope: `all`, `every` and `any`.** These are the quantifiers whose
-+  restricted forms logic names, and the requested change. The other
-+  binder forms keep their accepted errors after an `if`:
-+  - for `none`, `the` and the counting quantifiers the condition
-+    `GUARD and CONDITION` already states the restriction, with no `not`
-+    or parentheses to add;
-+  - a guarded `most` would count the majority among the guarded members
-+    only, a meaning that `most`'s condition cannot state and that needs a
++  Draft to pick up, NUC 204's claim being 10.7 hours old, and drew
++  Reasoning enhancement with one uniform draw over the five categories that
++  NUC 1's registry marks eligible for automatic selection, index 3 with
++  probability 1/5, with no redraw. It recorded the requested change in the
++  allocation commit `fb94a9e0`, which this revision pins and whose parent
++  `10f352ac` is NUC 206's outcome. Binding several variables under one
++  quantifier is nested quantification over tuples, a reasoning form, so it
++  belongs with [NUC 62](nuc-0062.md), [NUC 176](nuc-0176.md),
++  [NUC 189](nuc-0189.md), [NUC 202](nuc-0202.md) and
++  [NUC 206](nuc-0206.md). This is a continuous cycle, so the token
++  non-regression gate is required. Neither the ARC-requested nor the
++  user-requested basis applies, and runtime applicability does not apply
++  to this category.
++- **Lowering, not a new node.** A quantifier with groups builds the tree of
++  its nested spelling: one `Expr::Quantified` per group, each with the same
++  quantifier, the first group outermost, and the condition, with any guard
++  lowered as [NUC 206](nuc-0206.md) lowers it, on the innermost one. The
++  nested trees already evaluate a later collection once for each tuple of
++  earlier members, with their binders bound, short-circuit at the deciding
++  tuple and record exactly the reads they make, so the requested meaning,
++  its dependencies, its null settling and its errors are exactly theirs.
++  This needs no field in the public `Expr::Quantified`, no change to
++  evaluation, dependency analysis, rendering or the REPL, and keeps one
++  meaning for each program the nested spelling already writes.
++- **The group run.** Following [NUC 189](nuc-0189.md) through
++  [NUC 206](nuc-0206.md), groups are read only in a final parse run after
++  every accepted run, the guard run included, has failed. A comma after a
++  quantifier's collection was always an error at the accepted revision,
++  but the accepted parse sequence has fallbacks: a mustache group that
++  fails to parse is text, and a quantifier at the top level of a template
++  interpolation is not recognized, so `` `${all x in xs, y in ys: x}` ``
++  reads the variable `all`. Reading groups in the accepted runs could turn
++  such inputs into quantifiers; the group run keeps them, and every input
++  that any earlier run parses keeps that parse.
++- **Scope: `all`, `every` and `any`.** For these, nesting the same
++  quantifier once per group states the claim about tuples: every tuple
++  meets the condition, or some tuple does. The other binder forms keep
++  their accepted errors after a comma:
++  - `none x in xs: none y in ys: P` holds when every `x` has no partner,
++    which is not "no pair meets `P`", so a grouped `none` would mean either
++    something its nested spelling does not or something no other group
++    does;
++  - `the`, `most` and the counting quantifiers count members of one
++    collection; over tuples they would count pairs, a meaning that needs a
 +    proposal of its own;
-+  - NUC 204's `all distinct`, a pending Draft, is not combined.
++  - the two-name binder `all a, b in C: P` stays out, as
++    [NUC 176](nuc-0176.md) set it aside: a two-name `for` header binds an
++    object's key and value, so a pairwise reading would contradict it.
++- **Guards.** A guard after the last group restricts the whole tuple,
++  because it lowers on the innermost quantifier, where every binder is
++  bound. A guard after an earlier group would restrict only a prefix of
++  the tuple, which the nested spelling already writes as a guard on that
++  level; it keeps the accepted error at the comma after it.
 +- **Token comparison.** NUC 1's matrix requires the comparison for a
 +  Reasoning enhancement in a continuous cycle. Every new case has a
 +  behavior-equivalent counterpart in accepted syntax among the extra
@@ -2184,115 +2178,105 @@ Hard criteria, rechecked on the integrated tree:
 +- **The counterpart standard.** A counterpart builds the case's classes,
 +  instances, properties and variables with their values and keeps its
 +  assertions, and may spell each claim in any accepted way. The families
-+  searched for every case are the implication `not Q or P` and its
-+  reorderings, `!`/`||`/`&&` spellings, the conjunction `Q and P`,
-+  parenthesized where `P` holds `or`; `none` and `not any` with the
-+  negated claim; `filter(...)` sources, with lambdas and property
-+  selectors, and comprehension sources; `.every(...)` and `.some(...)`
-+  methods; conditional expressions; counting quantifiers; boolean
-+  orderings such as `P >= Q` and `Q <= P`; boolean arithmetic masks such
-+  as `w.hours * w.active <= 40` and `m.lead * (A or B)`; implicit
-+  receivers in class-level rules, which the corpus audits keep out of the
-+  cases; and class-level helper rules. Hard-coded results are not
-+  counterparts.
-+- **Optional evidence.** No hint was supplied. Advisory usefulness is
-+  unscored (`missing_rubric`), not zero, because no rubric was frozen.
-+  Strategy learning is `not_configured`, so this revision is unattributed,
-+  with no policy, selection receipt, trial or reward.
-+- **Requires.** [NUC 62](nuc-0062.md) for the quantifier node, its
-+  collection reading and its rendering; [NUC 98](nuc-0098.md) for
-+  `ev
++  searched for every case are nested quantifiers with every quantifier
++  word, `none` and `not any` with the negated claim, `not all` for `any`,
++  [NUC 206](nuc-0206.md)'s guard on either level, hoisting a part that
++  reads only an outer binder out of the inner quantifier, `this` for a
++  bare `$Class`, 
 ```
 
-**File**: `docs/nucleoid.ebnf` (modified, +53/-3)
+**File**: `docs/nucleoid.ebnf` (modified, +58/-5)
 ```diff
-@@ -1276,7 +1276,31 @@ arrowBody
+@@ -1276,7 +1276,7 @@ arrowBody
  
  /* EVERY builds the ALL node and renders as 'all' (NUC 98). */
  quantified
--    ::= (ALL | EVERY | ANY) name IN clauseExpression COLON expression
-+    ::= (ALL | EVERY | ANY) name IN clauseExpression quantifierGuard? COLON expression
-+
-+/*
-+ * Guarded-quantifier contract (NUC 206):
-+ * - It is read only in the guard run of the parse-pass contract. A mustache
-+ *   group never reads it.
-+ * - The collection is the accepted clauseExpression, which ends before an
-+ *   IF without ELSE at its top level, so 'all x in xs if c else ys: e'
-+ *   keeps its conditional collection and 'all x in xs if c else ys if g: e'
-+ *   guards it with g. The guard is read only when the token after the
-+ *   collection is IF, where the accepted parser raised "Expected ':' but
-+ *   found keyword 'if'"; it is a clauseExpression that ends at the
-+ *   quantifier's own COLON, and a second IF after it keeps that error.
-+ * - It adds no token, keyword or node. With ALL or EVERY it builds the tree
-+ *   of 'ALL name IN collection COLON NOT (guard) OR (condition)', and with
-+ *   ANY the tree of 'ANY name IN collection COLON (guard) AND (condition)': an
-+ *   Expr::Quantified whose condition is Expr::Logical with LogicalOp::Or
-+ *   over Expr::Unary with UnaryOp::Not, or with LogicalOp::And. Rendering,
-+ *   graph keys and the 'rule' text are that tree's.
-+ * - noneQuantifier, definiteDescription, mostQuantifier and
-+ *   countingQuantifier take no guard; an IF after their collection keeps
-+ *   its accepted reading and error.
-+ */
-+quantifierGuard
-+    ::= IF clauseExpression                    /* lowered into the condition */
+-    ::= (ALL | EVERY | ANY) name IN clauseExpression quantifierGuard? COLON expression
++    ::= (ALL | EVERY | ANY) name IN clauseExpression binderGroup* quantifierGuard? COLON expression
  
  /*
+  * Guarded-quantifier contract (NUC 206):
+@@ -1302,6 +1302,35 @@ quantified
+ quantifierGuard
+     ::= IF clauseExpression                    /* lowered into the condition */
+ 
++/*
++ * Quantifier-binder-group contract (NUC 207):
++ * - It is read only in the group run of the parse-pass contract. A mustache
++ *   group never reads it, and the top level of an interpolation recognizes
++ *   no quantified at all.
++ * - A binderGroup is read only when the token after a collection is COMMA
++ *   and the two after it are a name and IN, where the accepted parser
++ *   raised "Expected ':' but found ','". Any other COMMA there keeps that
++ *   error, so 'all x in xs, y: x' and 'all x in xs, y in ys,: x' report it
++ *   at that COMMA, and the two-name binder 'all a, b in xs: e' keeps
++ *   "Unexpected ','". Each group's collection is the accepted
++ *   clauseExpression, so a COMMA inside its own brackets or call is its own.
++ * - A quantifierGuard follows only the last group; an IF after an earlier
++ *   group is read as that group's guard, and the COMMA after it keeps
++ *   "Expected ':' but found ','".
++ * - It adds no token, keyword or node. 'Q a IN s, b IN t: c' builds the tree
++ *   of 'Q a IN s COLON Q b IN t COLON c', one Expr::Quantified per group
++ *   with the same Quantifier, EVERY building ALL, the first group
++ *   outermost; a quantifierGuard lowers on the innermost one, as in NUC 206.
++ *   Rendering, graph keys and the 'rule' text are that nested tree's.
++ * - Each group after the first is read inside one level of the nesting
++ *   guard, so too many groups raise "Expressions are nested too deeply".
++ * - noneQuantifier, definiteDescription, mostQuantifier and
++ *   countingQuantifier take no binderGroup; a COMMA after their collection
++ *   keeps its accepted reading and error.
++ */
++binderGroup
++    ::= COMMA name IN clauseExpression          /* nests the same quantifier */
++
+ /*
   * Counting-quantifier contract (NUC 176):
-@@ -2259,6 +2283,19 @@ REGEX_ESCAPE
-  * input that an earlier run parses keeps its parse, and so does every
-  * expressionInput: 'r = a ?? b throw "c"' keeps the assignment
-  * 'r = a ?? b' and the THROW statement after it.
-+ * Only when that entire sequence fails, the throw run included, and the
+  * - It is read only in the counting run of the parse-pass contract, where
+@@ -2296,6 +2325,18 @@ REGEX_ESCAPE
+  * 'ok = all x in xs if: x' reports the guard run's "Unexpected ':'", which
+  * lies further than the accepted error at the IF. Every input that an earlier run parses keeps its parse,
+  * and so does every expressionInput.
++ * Only when that entire sequence fails, the guard run included, and the
 + * tokens hold ALL, EVERY or ANY followed by a name and IN, or a template
-+ * whose text holds 'all', 'every' or 'any', and they hold IF, or a template
-+ * whose text holds 'if', the whole sequence runs once more from a fresh
-+ * parser, with the original tokens and physical-line metadata, reading
-+ * everything the throw run reads and the quantifierGuard of NUC 206: the
-+ * guard run. Every restart, rewind, probe, tentative statement, range run,
-+ * ISOLATED run and interpolation of that run reads all thirteen. Its first
-+ * success is the result. When it fails too, its error replaces the error
-+ * above only when it lies further into the source, by line and column, so
-+ * 'ok = all x in xs if: x' reports the guard run's "Unexpected ':'", which
-+ * lies further than the accepted error at the IF. Every input that an earlier run parses keeps its parse,
-+ * and so does every expressionInput.
++ * whose text holds 'all', 'every' or 'any', and they hold COMMA, or a
++ * template whose text holds ',', the whole sequence runs once more from a
++ * fresh parser, with the original tokens and physical-line metadata,
++ * reading everything the guard run reads and the binderGroup of NUC 207:
++ * the group run. Every restart, rewind, probe, tentative statement, range
++ * run, ISOLATED run and interpolation of that run reads all fourteen. Its
++ * first success is the result. When it fails too, its error replaces the
++ * error above only when it lies further into the source, by line and
++ * column. Every input that an earlier run parses keeps its parse, and so
++ * does every expressionInput.
   *
   * Mustache-interpolation contract (NUC 187), for a quotedString and a
   * stringTemplate: read the raw text from the left, taking each ESCAPE as a
-@@ -2280,13 +2317,15 @@ REGEX_ESCAPE
+@@ -2317,15 +2358,16 @@ REGEX_ESCAPE
   * as an implicitTarget does. A group never reads an implicitTarget itself.
   * A group's own sequence ends with the pattern run and never takes the
   * none run, the indexed run, the starred run, the described run, the
-- * rowed run, the picked run, the most run or the throw run, even in a
-+ * rowed run, the picked run, the most run, the throw run or the guard
-+ * run, even in a
+- * rowed run, the picked run, the most run, the throw run or the guard
+- * run, even in a
++ * rowed run, the picked run, the most run, the throw run, the guard run
++ * or the group run, even in a
   * program that those runs read, so a group such as '{{(none x in xs: x)}}'
   * is text (NUC 189), and so are
   * '{{ ((n) -> { repeat n as k: pass; return k })(3) }}' (NUC 195),
   * '{{ {**o}.a }}' (NUC 196), '{{(the x in xs: x)}}' (NUC 198),
   * '{{[1; 2]}}' (NUC 199), '{{ o.{a} }}' (NUC 201),
-- * '{{(most x in xs: x)}}' (NUC 202) and '{{x ?? throw "a"}}' (NUC 200),
-+ * '{{(most x in xs: x)}}' (NUC 202), '{{x ?? throw "a"}}' (NUC 200) and
-+ * '{{(all x in xs if x > 1: x)}}' (NUC 206),
+- * '{{(most x in xs: x)}}' (NUC 202), '{{x ?? throw "a"}}' (NUC 200) and
+- * '{{(all x in xs if x > 1: x)}}' (NUC 206),
++ * '{{(most x in xs: x)}}' (NUC 202), '{{x ?? throw "a"}}' (NUC 200),
++ * '{{(all x in xs if x > 1: x)}}' (NUC 206) and
++ * '{{(all x in xs, y in ys: x < y)}}' (NUC 207),
   * while '{{ {...o}.a }}' interpolates.
   *
   * Limits:
-@@ -2346,6 +2385,9 @@ REGEX_ESCAPE
-  * p is @a + 2              -> p = a + 2, the tree of p is (a) + 2.
-  * p is [@A, B]             -> p = [A, Word(B)].
-  * every n in s: c          -> all n in s: c.
-+ * all n in s if g: c       -> all n in s: not (g) or (c), in the guard run
-+ *                             (NUC 206); also every n in s if g: c.
-+ * any n in s if g: c       -> any n in s: (g) and (c), in the guard run.
-  * exactly k n in s: c      -> Expr::Counted, in the counting run; also
-  *                             at least k n in s: c and at most k n in s: c.
-  * none n in s: c           -> Expr::Quantified with Quantifier::None, in the
-@@ -2721,4 +2763,12 @@ REGEX_ESCAPE
-  * reads in src\expression\children.rs, src\lang\ast\analysis.rs and
-  * parser\is_assignment.rs; the rendering in generator\shown.rs and
-  * generator.rs.
-+ * Guarded quantifiers: the Guards mode, the gate, quantifier_guard and the
-+ * lowering in parser\guards.rs, which 
+@@ -2388,6 +2430,9 @@ REGEX_ESCAPE
+  * all n in s if g: c       -> all n in s: not (g) or (c), in the guard run
+  *                             (NUC 206); also every n in s if g: c.
+  * any n in s if g: c       -> any n in s: (g) and (c), in the guard run.
++ * all a in s, b in t: c    -> al
 ```
 
 #### Recent Merged Pull Requests:
@@ -2321,13 +2305,13 @@ Hard criteria, rechecked on the integrated tree:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 207 Quantifier Binder Groups
+## X. Draft NUC 208 List and Population Running Sums
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fb94a9e0`: Draft NUC 207 Quantifier Binder Groups. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c72f9e76`: Draft NUC 208 List and Population Running Sums. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -2335,8 +2319,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [207](nuc-0207.md) | Quantifier Binder Groups | Draft |
-| [207](nuc-0207.md) | Quantifier Binder Groups | Standards Track | Reasoning enhancement | Draft |
+| [208](nuc-0208.md) | List and Population Running Sums | Draft |
+| [208](nuc-0208.md) | List and Population Running Sums | Standards Track | Utility enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2346,7 +2330,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fb94a9e0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c72f9e76` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

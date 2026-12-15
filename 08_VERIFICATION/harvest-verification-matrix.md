@@ -19018,3 +19018,6 @@
 | `CYCLE-20261215-I27A` | `2026-12-15T00:21:38.854Z` | `jellyfin/Swiftfin` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md` | Yes (`abe47017...`) |
 | `CYCLE-20261215-I9DN` | `2026-12-15T00:21:48.155Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14075` | Yes (`88e2b237...`) |
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T00:22:27.391Z` | `jellyfin-swiftfin` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-D4E7EF71` [Domain D] | Yes (`4d372906...`) |
+| `CYCLE-20261215-1B8B` | `2026-12-15T00:36:37.019Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14076` | Yes (`6ab00c60...`) |
+| `CYCLE-20261215-1GSE` | `2026-12-15T00:36:44.222Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14077` | Yes (`10d6bec5...`) |
+| `CYCLE-20261215-1M92` | `2026-12-15T00:36:51.302Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14078` | Yes (`6d58d117...`) |
