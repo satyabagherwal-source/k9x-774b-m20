@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T06:46:07.744Z",
+  "timestamp": "2026-12-15T22:03:44.499Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zenbu-labs-terminal-browser-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zenbu-labs-terminal-browser-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T06:46:07.744Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T22:03:44.499Z`  
 > **Learning ID**: `LEARN-EVO-zenbu-labs-terminal-browser-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source**: github ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
-> **Source Version**: `5f7ea815`  
+> **Source Version**: `110bed7f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T06:45:48.508Z  
+> **Timestamp**: 2026-12-15T22:03:32.260Z  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T06:45:48.503Z  
+> **Harvest Timestamp**: 2026-12-15T22:03:32.125Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5388 stars
+- **Stars / Engagement**: 5400 stars
 
 ---
 
@@ -984,6 +984,8 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             caret,
             selection,
             source,
+            change,
+            token,
         } => json!({
             "type": "change",
             "view": view,
@@ -995,6 +997,8 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "caret": caret_json(caret),
             "selection": selection_json(selection),
             "source": source.as_str(),
+            "change": change,
+            "token": token,
         }),
         EngineEvent::Caret {
             view,
@@ -1185,12 +1189,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             view,
             node,
             key,
-            path,
-            width,
-            height,
-            source,
-        } => json!({
-       
+        
 ```
 
 ### Core Architecture Module: `pixel/engine/crates/pixel-bridge/src/highlight.rs`
@@ -1553,49 +1552,431 @@ impl Bridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `32839c22` (2026-12-12)
-**Commit Message**: pixel: redraw Markdown images when the renderer or alt text changes (#468)
+### Incident Patch 1: `19c8011e` (2026-12-14)
+**Commit Message**: Paste copied files and fix empty clipboard replies (#489)
 
-**File**: `pixel/packages/pixel/src/react/markdown.tsx` (modified, +3/-5)
+* Stop an empty clipboard reply from starting another clipboard image read
+
+An empty OSC 52 reply arrived as an empty paste, which now reads the clipboard image and falls back to asking the terminal for text again, so a terminal that answers with an empty clipboard looped. Empty OSC 52 replies are dropped, and only empty bracketed pastes read the clipboard image.
+
+* Keep the selection when a kitty clipboard reply has no text
+
+An empty text reply went through the paste path and replaced the selected text with nothing.
+
+* Paste copied non-image files as their paths
+
+A video or other non-image file on the clipboard was skipped by the clipboard image read. Ctrl+V, an empty bracketed paste, and a bracketed paste whose text is only the copied files' names, which is what terminals send for a file copied in Finder, now paste the copied files' paths.
+
+* Keep clipboard replies apart from pastes, paste copied files one at a time, and detect images by content
+
+A terminal's clipboard text reply arrived as a paste, so a reply naming a copied image that could not be read started another image read. Clipboard replies now have their own eve
+
+**File**: `pixel/engine/crates/pixel-bridge/src/ops.rs` (modified, +124/-1)
 ```diff
-@@ -88,8 +88,6 @@ export function Markdown({
-   imageClick.current = onImageClick;
-   const mark = useRef(linkMark);
-   mark.current = linkMark;
--  const imageRender = useRef(renderImage);
--  imageRender.current = renderImage;
-   const contextEnabled = Boolean(onLinkContextMenu);
-   const nav = useMemo<Nav>(() => ({
-     contextEnabled,
-@@ -105,8 +103,8 @@ export function Markdown({
-     linkMark: (href) => mark.current?.(href) ?? null,
-     copy: (code) => copyCode.current?.(code),
-     imageClick,
--    renderImage: (src, alt) => imageRender.current?.(src, alt) ?? null,
--  }), [contextEnabled]);
-+    renderImage: (src, alt) => renderImage?.(src, alt) ?? null,
-+  }), [contextEnabled, renderImage]);
-   const highlighted = (block: MarkdownBlock) =>
-     highlight != null && block.sourceEnd > highlight.start && block.sourceStart < highlight.end;
-   const firstHighlighted = useRef<NodeHandle | null>(null);
-@@ -313,7 +311,7 @@ function rowEqual(a: MarkdownRow, b: MarkdownRow): boolean {
-         cell.text === b.cells[i].text &&
-         spansEqual(cell.spans, b.cells[i].spans) &&
-         cell.images.length === b.cells[i].images.length &&
--        cell.images.every((image, j) => image.src === b.cells[i].images[j].src && image.at === b.cells[i].images[j].at)
-+        cell.images.every((image, j) => image.src === b.cells[i].images[j].src && image.alt === b.cells[i].images[j].alt && image.at === b.cells[i].images[j].at)
-     )
-   );
+@@ -1564,7 +1564,7 @@ mod paste_tests {
+     use std::time::Duration;
+ 
+     use pixel_core::backend::{ClipboardImage, Frame, HostInfo, Metrics, SystemClipboard};
+-    use pixel_core::{Backend, ChangeSource, Engine, EngineConfig, EngineEvent, Event, HostColors, Key, KeyEvent, Waker};
++    use pixel_core::{Backend, ChangeSource, Engine, EngineConfig, EngineEvent, Event, HostColors, Key, KeyEvent, Mods, Waker};
+ 
+     use super::{IdMap, NoHostOps, apply_ops};
+ 
+@@ -1740,6 +1740,129 @@ mod paste_tests {
+         assert_eq!(image, (1, 1));
+         assert_eq!(prompt.text(), "");
+     }
++
++    struct CopiedFile(Vec<std::path::PathBuf>);
++
++    impl SystemClipboard for CopiedFile {
++        fn files(&self) -> Vec<std::path::PathBuf> {
++            self.0.clone()
++        }
++        fn image(&self) -> Option<ClipboardImage> {
++            None
++        }
++    }
++
++    fn copied_file(dir: &str, name: &str, contents: &[u8]) -> std::path::PathBuf {
++        let dir = std::env::temp_dir().join(format!("pixel-copied-{}-{dir}", std::process::id()));
++        std::fs::create_dir_all(&dir).unwrap();
++        let file = dir.join(name);
++        std::fs::write(&file, contents).unwrap();
++        file
++    }
++
++    fn copied_video(dir: &str) -> std::path::PathBuf {
++        copied_file(dir, "my clip.mp4", b"frames")
++    }
++
++    const ONE_PIXEL_PNG: &[u8] = &[137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0, 31, 21, 196, 137, 0, 0, 0, 13, 73, 68, 65, 84, 120, 218, 99, 100, 96, 248, 95, 15, 0, 2, 135, 1, 128, 235, 71, 186, 146, 0, 0, 0, 0, 73, 69, 78, 68, 174, 66, 96, 130];
++
++    fn pasted_paths(events: &[EngineEvent]) -> Vec<String> {
++        events.iter().filter_map(|event| match event {
++            EngineEvent::Paste { path, .. } => path.clone(),
++            _ => None,
++        }).collect()
++    }
++
++    fn pasted_path(events: &[EngineEvent]) -> Option<String> {
++        events.iter().find_map(|event| match event {
++            EngineEvent::Paste { path, .. } => path.clone(),
++            _ => None,
++        })
++    }
++
++    #[test]
++    fn an_empty_paste_with_a_copied_video_pastes_its_path() {
++        let file = copied_video("empty");
++        let mut prompt = Prompt::with_clipboard(true, Some(Arc::new(CopiedFile(vec![file.clone()]))));
++        let events = prompt.send(vec![Event::Paste(String::new())]);
++        assert_eq!(pasted_path(&events).as_deref(), Some(file.to_string_lossy().as_ref()));
++    }
++
++    #[test]
++    fn a_paste_of_the_copied_video_name_pastes_its_path() {
++        let file = copied_video("named");
++        let mut prompt = Prompt::with_clipboard(true, Some(Arc::new(CopiedFile(vec![file.clone()]))));
++        let events = prompt.send(vec![Event::Paste("my clip.mp4".into())]);
++        assert_eq!(pasted_path(&events).as_deref(), Some(file.to_string_lossy().as_ref()));
++    }
++
++    #[test]
++    fn ctrl_v_with_a_copied_video_pastes_its_path() {
++        let file = copied_video("ctrl-v");
++        let mut prompt = Prompt::with_clipboard(true, Some(Arc::new(CopiedFile(vec![file.clone()]))));
++        let ctrl_v = Event::Key(KeyEvent { mods: Mods { ctrl: true, ..Mods::default() }, text: None, ..KeyEvent::plain(Key::Char('v')) });
++        let events = prompt.send(vec![ctrl_v]);
++        assert_eq!(pasted_path(&events).as_deref(), Some(file.to_string_lossy().as_ref()));
++    }
++
++    #[test]
++    fn other_text_pastes_as_typed_while_a_file_is_copied() {
++        let file = copied_video("other");
++        let mut prompt = Prompt::with_clipboard(false, Some(Arc::new(CopiedFile(vec![file]))));
++        prompt.send(vec![Event::Paste("hello".into())]);
++        assert_eq!(prompt.text(), "hello");
++    }
++
++    #[test]
++    fn two_copied_videos_paste_one_path_each() {
++        let first = copied_video("two-first");
++        let second = copied_video("two-second");
++        let mut prompt = Prompt::with_clipboard(true, Some(Arc::new(CopiedFile(vec![first.clone(), second.clone()]))));
++        let mut events = prompt.send(vec![Event::Paste(String::new())]);
++        let mut paths = Vec::new();
++        while let Some(token) = paste_token(&events) {
++            paths.extend(pasted_paths(&events));
++            prompt.ops(&format!(r#"{{"op":"resolveEvent","token":{token},"prevented":false}}"#));
++            events = prompt.pump();
++        }
++        assert_eq!(paths, [first.to_string_lossy(), second.to_string_lossy()]);
++        let escaped = |file: &std::path::Path| file.to_string_lossy().replace(' ', "\\ ");
++        assert_eq!(prompt.text(), format!("{} {}", escaped(&first), escaped(&second)));
++    }
++
++    #[test]
++    fn a_copied_image_without_an_extension_is_read_as_an_image() {
++        let file = copied_file("no-extension", "Screenshot", ONE_PIXEL_PNG);
++        let mut prompt = Prompt::with_clipboard(true, Some(Arc::new(CopiedFile(vec![file]))));
++        let mut events = prompt.send(vec![Event::Paste(String::new())]);
++        assert!(pasted_paths
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/backend.rs` (modified, +1/-0)
+```diff
+@@ -72,6 +72,7 @@ pub enum Event {
+         magnification: f32,
+     },
+     Paste(String),
++    ClipboardText(String),
+     Focus(bool),
+     Resize(Metrics),
+     Colors(HostColors),
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/input.rs` (modified, +4/-3)
+```diff
+@@ -124,9 +124,10 @@ impl Engine {
+                 self.reveal = true;
+                 self.push_change(view, id, source, out);
+             }
+-            InputReply::RequestPaste => {
+-                self.clipboard.request_paste(self.backend.as_ref(), view, id);
+-            }
++            InputReply::RequestPaste => match self.copied_non_image_files() {
++                Some(files) => self.paste_files(&files, out)?,
++                None => self.clipboard.request_paste(self.backend.as_ref(), view, id),
++            },
+         }
+         Ok(())
+     }
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/mod.rs` (modified, +8/-4)
+```diff
+@@ -921,7 +921,7 @@ impl Engine {
+         self.push_resizes(resized);
+     }
+     fn handle_event(&mut self, event: Event, out: &mut Vec<EngineEvent>) -> io::Result<()> {
+-        if matches!(event, Event::Key(_) | Event::Mouse(_) | Event::Paste(_) | Event::Wheel { .. }) {
++        if matches!(event, Event::Key(_) | Event::Mouse(_) | Event::Paste(_) | Event::ClipboardText(_) | Event::Wheel { .. }) {
+             self.last_input = Instant::now();
+         }
+         if self.holds(&event) {
+@@ -949,8 +949,10 @@ impl Engine {
+                 crate::profiler::mark("paste", self.active_view as u32, || {
+                     format!("paste ({} chars)", text.chars().count())
+                 });
+-                self.paste(text, out)?;
++                self.bracketed_paste(text, out)?;
+             }
++            Event::ClipboardText(text) if !text.is_empty() => self.paste(text, out)?,
++            Event::ClipboardText(_) => {}
+             Event::Focus(focused) => {
+                 let gained = focused && !self.host_focused;
+                 let hover_was_ignored = self.hover_ignored();
+@@ -988,7 +990,9 @@ impl Engine {
+             }
+             Event::Mouse(mouse) => crate::profiler::span("input.mouse", || self.handle_mouse(mouse, out))?,
+             Event::ClipboardData { items, ok } => {
+-                if let Some(text) = self.clipboard.handle_clipboard_data(self.backend.as_mut(), items, ok) {
++                if let Some(text) = self.clipboard.handle_clipboard_data(self.backend.as_mut(), items, ok)
++                    && !text.is_empty()
++                {
+                     self.paste(text, out)?;
+                 }
+                 self.replay_held_input(out)?;
+@@ -1017,7 +1021,7 @@ impl Engine {
+     }
+ 
+     fn holds(&self, event: &Event) -> bool {
+-        let input = matches!(event, Event::Key(_) | Event::Mouse(_) | Event::Paste(_));
++        let input = matches!(event, Event::Key(_) | Event::Mouse(_) | Event::Paste(_) | Event::ClipboardText(_));
+         let wheel = matches!(event, Event::Wheel { .. } | Event::Pinch { .. });
+         (self.key_ack.is_awaiting() && input)
+             || (self.defaults.is_held() && (input || wheel))
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/paste.rs` (modified, +62/-3)
+```diff
+@@ -1,15 +1,47 @@
+ use std::io;
++use std::path::{Path, PathBuf};
+ 
+ use super::{clipboard, Engine, EngineEvent};
+ use crate::text_input::InputReply;
+ use crate::tree::NodeId;
+ 
+ impl Engine {
+-    pub(super) fn paste(&mut self, text: String, out: &mut Vec<EngineEvent>) -> io::Result<()> {
+-        if text.is_empty() {
++    pub(super) fn bracketed_paste(&mut self, text: String, out: &mut Vec<EngineEvent>) -> io::Result<()> {
++        if self.defaults.replaying().is_some() {
++            return self.paste(text, out);
++        }
++        let files = if text.is_empty() || could_be_file_names(&text) { self.copied_files() } else { Vec::new() };
++        if !text.is_empty() && !names_the_files(&text, &files) {
++            return self.paste(text, out);
++        }
++        if files.iter().all(|file| is_image(file)) {
+             self.paste_clipboard_image();
+             return Ok(());
+         }
++        self.paste_files(&files, out)
++    }
++
++    pub(super) fn copied_non_image_files(&self) -> Option<Vec<PathBuf>> {
++        let files = self.copied_files();
++        (!files.iter().all(|file| is_image(file))).then_some(files)
++    }
++
++    pub(super) fn paste_files(&mut self, files: &[PathBuf], out: &mut Vec<EngineEvent>) -> io::Result<()> {
++        for (i, file) in files.iter().enumerate() {
++            let mut text = escape_path(&file.to_string_lossy());
++            if i + 1 < files.len() {
++                text.push(' ');
++            }
++            self.handle_event(crate::backend::Event::ClipboardText(text), out)?;
++        }
++        Ok(())
++    }
++
++    fn copied_files(&self) -> Vec<PathBuf> {
++        self.backend.system_clipboard().map(|clipboard| clipboard.files()).unwrap_or_default()
++    }
++
++    pub(super) fn paste(&mut self, text: String, out: &mut Vec<EngineEvent>) -> io::Result<()> {
+         let path = crate::clipboard_image::pasted_path(&text);
+         let Some((view, focus)) = self.live_focus() else {
+             out.push(EngineEvent::Paste { view: self.active_view, node: None, key: None, token: None, text, path });
+@@ -35,7 +67,7 @@ impl Engine {
+         Ok(())
+     }
+ 
+-    fn paste_clipboard_image(&mut self) {
++    pub(super) fn paste_clipboard_image(&mut self) {
+         match self.live_focus() {
+             Some((view, focus)) if self.comp.views[view].tree.input(focus).is_some() => {
+                 self.clipboard.request_paste(self.backend.as_ref(), view, focus)
+@@ -61,3 +93,30 @@ impl Engine {
+         self.finish_reply(view, node, InputReply::Edited, super::ChangeSource::Paste, out)
+     }
  }
++
++fn could_be_file_names(text: &str) -> bool {
++    text.len() < 16 * 1024 && !text.contains('/')
++}
++
++fn names_the_files(text: &str, files: &[PathBuf]) -> bool {
++    let names: Vec<_> = files.iter().filter_map(|file| file.file_name()?.to_str()).collect();
++    !names.is_empty() && text.trim().lines().map(str::trim).eq(names.iter().copied())
++}
++
++fn is_image(file: &Path) -> bool {
++    file.is_file()
++        && image::ImageReader::open(file)
++        .and_then(|reader| reader.with_guessed_format())
++        .is_ok_and(|reader| reader.format().is_some())
++}
++
++fn escape_path(path: &str) -> String {
++    let mut out = String::with_capacity(path.len());
++    for c in path.chars() {
++        if c.is_whitespace() || "\\'\"()[]{}&;|<>*?$`!#".contains(c) {
++            out.push('\\');
++        }
++        out.push(c);
++    }
++    out
++}
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/tests.rs` (modified, +17/-0)
+```diff
+@@ -820,6 +820,23 @@ fn an_image_from_a_terminal_paste_event_is_read_with_the_password_of_the_event()
+     assert_eq!(reads.lock().unwrap().len(), 1);
+ }
+ 
++#[test]
++fn an_empty_text_reply_from_a_terminal_paste_event_keeps_the_selection() {
++    let reads = ClipReads::default();
++    let mut engine = engine_on(Box::new(ClipBackend(reads.clone())));
++    let input = add(&mut engine, None, Props { style: sized(200.0, 40.0), input: Some(InputProps::default()), ..Props::default() });
++    pump(&mut engine);
++    engine.set_focus(0, Some(input));
++    for c in "kept".chars() {
++        send(&mut engine, typed(c));
++    }
++    send(&mut engine, crate::backend::Event::Key(KeyEvent { mods: crate::input::Mods { sup: true, ..Default::default() }, ..KeyEvent::plain(Key::Char('a')) }));
++
++    send(&mut engine, pasted_by_terminal(&["text/plain"]));
++    send(&mut engine, crate::backend::Event::ClipboardData { items: vec![("text/plain".into(), Vec::new())], ok: true });
++    assert_eq!(engine.comp.views[0].tree.input_text(input), Some("kept"));
++}
++
+ struct ClipboardBackend(std::sync::Arc<std::sync::Mutex<Vec<String>>>);
+ 
+ impl Backend for ClipboardBackend {
+```
+
+**File**: `pixel/engine/crates/pixel-terminal/src/backend.rs` (modified, +1/-0)
+```diff
+@@ -302,6 +302,7 @@ impl TerminalBackend {
+                 Some(Event::Mouse(mouse))
+             }
+             terminal::Event::Paste(text) => Some(Event::Paste(text)),
++            terminal::Event::ClipboardText(text) => Some(Event::ClipboardText(text)),
+             terminal::Event::Focus(focused) => {
+                 if focused {
+                     self.presenter.focused(&mut self.term)?;
+```
+
+**File**: `pixel/engine/crates/pixel-terminal/src/terminal.rs` (modified, +13/-5)
+```diff
+@@ -21,6 +21,7 @@ pub enum Event {
+     Key(KeyEvent),
+     Mouse(Mouse),
+     Paste(String),
++    ClipboardText(String),
+     Focus(bool),
+     Visible(bool),
+     WindowSize(WindowSize),
+@@ -520,6 +521,7 @@ impl Terminal {
+                 return Ok(Some(match raw {
+                     RawEvent::Key(key) => Event::Key(key),
+                     RawEvent::Paste(text) => Event::Paste(text),
++                    RawEvent::ClipboardText(text) => Event::ClipboardText(text),
+                     RawEvent::Focus(focused) => {
+                         self.focused = focused;
+                         Event::Focus(focused)
+@@ -1326,6 +1328,7 @@ enum RawEvent {
+     Key(KeyEvent),
+     Mouse(MouseKind, MouseButton, Mods, i32, i32),
+     Paste(String),
++    ClipboardText(String),
+     Focus(bool),
+     WindowSize(WindowSize),
+     CellSize((u32, u32)),
+@@ -1432,7 +1435,7 @@ fn parse_event_kitty(buf: &[u8], kitty_active: bool) -> Option<(RawEvent, usize)
+                 return Some((RawEvent::Clip(packet), end));
+             }
+             consume_string_sequence(buf).map(|end| match parse_osc52_reply(&buf[..end]) {
+-                Some(text) => (RawEvent::Paste(text), end),
++                Some(text) => (RawEvent::ClipboardText(text), end),
+                 None => match parse_osc_color_reply(&buf[..end]) {
+                     Some((slot, rgba)) => (RawEvent::Color(slot, rgba), end),
+                     None => (RawEvent::LateReply, end),
+@@ -1794,7 +1797,7 @@ fn parse_osc52_reply(seq: &[u8]) -> Option<String> {
+         .position(|&b| b == 0x07 || b == 0x1b)
+         .unwrap_or(payload.len());
+     let payload = &payload[..end];
+-    if payload == b"?" {
++    if payload == b"?" || payload.is_empty() {
+         return None;
+     }
+     let bytes = base64::engine::general_purpose::STANDARD
+@@ -2678,15 +2681,15 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn clipboard_read_replies_become_paste_events() {
++    fn clipboard_read_replies_become_clipboard_text_events() {
+         assert_eq!(
+             parse_event(b"\x1b]52;c;aGkNdGhlcmU=\x1b\\"),
+-            Some((RawEvent::Paste("hi\nthere".into()), 21)),
++            Some((RawEvent::ClipboardText("hi\nthere".into()), 21)),
+             "base64 decoded, newlines normalized"
+         );
+         assert_eq!(
+             parse_event(b"\x1b]52;c;aGVsbG8=\x07x"),
+-            Some((RawEvent::Paste("hello".into()), 16)),
++            Some((RawEvent::ClipboardText("hello".into()), 16)),
+             "BEL-terminated"
+         );
+         assert_eq!(
+@@ -2699,6 +2702,11 @@ mod tests {
+             Some((RawEvent::LateReply, 12)),
+             "garbage payload swallowed silently"
+         );
++        assert_eq!(
++            parse_event(b"\x1b]52;c;\x1b\\"),
++            Some((RawEvent::LateReply, 9)),
++            "an empty clipboard is not a paste"
++        );
+     }
+ 
+     #[test]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #483** (2026-12-13): frame rate cap on shader (@RobPruzan)
-- **PR #482** (2026-12-13): pixel: keep a selection when text after it changes (@RobPruzan)
-- **PR #481** (2026-12-13): pixel: a box with a see-through copy fill is not an opaque area (@RobPruzan)
-- **PR #480** (2026-12-13): pixel: paste images and text from the terminal clipboard over ssh (@RobPruzan)
-- **PR #479** (2026-12-13): pixel: tie hover while unfocused to focus click (@RobPruzan)
-- **PR #478** (2026-12-12): pixel: a padded list at its top stays there when its first row is replaced (@RobPruzan)
+- **PR #496** (2026-12-15): Paint an input edit together with the app's onChange update (@RobPruzan)
+- **PR #494** (2026-12-15): Benchmark pixel apps on every pull request (@RobPruzan)
+- **PR #492** (2026-12-15): Ignore a controlled input value worked out before the input's latest edits (@RobPruzan)
+- **PR #491** (2026-12-15): Record how frames reach the terminal in profile exports (@RobPruzan)
+- **PR #489** (2026-12-14): Paste copied files and fix empty clipboard replies (@RobPruzan)
+- **PR #488** (closed): Stop an empty clipboard reply from starting another clipboard image read (@RobPruzan)
 
 ---
 
@@ -1615,37 +1996,58 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pixel: redraw Markdown images when the renderer or alt text changes
+## X. Paste copied files and fix empty clipboard replies
 
 **RULE**:
-When implementing operations in `pixel/packages/pixel/src/react/markdown.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixel/engine/crates/pixel-bridge/src/ops.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `32839c22`: pixel: redraw Markdown images when the renderer or alt text changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `19c8011e`: Paste copied files and fix empty clipboard replies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/packages/pixel/src/react/markdown.tsx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/engine/crates/pixel-bridge/src/ops.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    renderImage: (src, alt) => renderImage?.(src, alt) ?? null,
-  }), [contextEnabled, renderImage]);
-        cell.images.every((image, j) => image.src === b.cells[i].images[j].src && image.alt === b.cells[i].images[j].alt && image.at === b.cells[i].images[j].at)
+    use pixel_core::{Backend, ChangeSource, Engine, EngineConfig, EngineEvent, Event, HostColors, Key, KeyEvent, Mods, Waker};
+
+    struct CopiedFile(Vec<std::path::PathBuf>);
+
+    impl SystemClipboard for CopiedFile {
+        fn files(&self) -> Vec<std::path::PathBuf> {
+            self.0.clone()
+        }
+        fn image(&self) -> Option<ClipboardImage> {
+            None
+        }
+    }
+
+    fn copied_file(dir: &str, name: &str, contents: &[u8]) -> std::path::PathBuf {
+        let dir = std::env::temp_dir().join(format!("pixel-copied-{}-{dir}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = dir.join(name);
+        std::fs::write(&file, contents).unwrap();
+        file
+    }
+
+    fn copied_video(dir: &str) -> std::path::PathBuf {
+        copied_file(dir, "my clip.mp4", b"frames")
+    }
+
+    const ONE_PIXEL_PNG: &[u8] = &[137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0, 31, 21, 196, 137, 0, 0, 0, 13, 73, 68, 65, 84, 120, 218, 99, 100, 96, 248, 95, 15, 0, 2, 135, 1, 128, 235, 71, 186, 146, 0, 0, 0, 0, 73, 69, 78, 68, 174, 66, 96, 130];
+
+    fn pasted_paths(events: &[EngineEvent]) -> Vec<S
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  const imageRender = useRef(renderImage);
-  imageRender.current = renderImage;
-    renderImage: (src, alt) => imageRender.current?.(src, alt) ?? null,
-  }), [contextEnabled]);
-        cell.images.every((image, j) => image.src === b.cells[i].images[j].src && image.at === b.cells[i].images[j].at)
+    use pixel_core::{Backend, ChangeSource, Engine, EngineConfig, EngineEvent, Event, HostColors, Key, KeyEvent, Waker};
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `32839c22` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `19c8011e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

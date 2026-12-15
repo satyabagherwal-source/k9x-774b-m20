@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-JS0H",
-    "timestamp": "2026-12-13T14:47:26.609Z",
-    "repository": "unsloth/Qwen-Image-2.1-GGUF",
-    "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
-    "contentHash": "f8c9136817f44452798528c00aa084e8d4a921fcf0af47de11f03c7efee27fa6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-2ENY",
     "timestamp": "2026-12-13T15:01:55.774Z",
     "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
@@ -7492,6 +7477,21 @@
     "contentHash": "e3929c3f3890b2687ba805b9c89d66b80d76518b89919032ed419d53c73a99d7",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-0CC9",
+    "timestamp": "2026-12-15T22:03:34.137Z",
+    "repository": "zenbu-labs/terminal-browser",
+    "learningId": "learn-github-zenbu-labs-terminal-browser",
+    "contentHash": "90b8da5be5c7a95673898606b67985183c6d756221476c71e31995a08f4887c1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -19216,3 +19216,4 @@
 | `CYCLE-20261215-IA2G` | `2026-12-15T21:49:31.384Z` | `rollup/rollup` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14235, Rule 14236, Rule 14237` | Yes (`e3929c3f...`) |
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T21:50:19.316Z` | `rollup-rollup` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-3BF280C9` [Domain H] | Yes (`2f299d9e...`) |
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T21:51:09.877Z` | `rollup-rollup` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-6EBD3308` [Domain F] | Yes (`b984b755...`) |
+| `CYCLE-20261215-0CC9` | `2026-12-15T22:03:34.137Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14238` | Yes (`90b8da5b...`) |

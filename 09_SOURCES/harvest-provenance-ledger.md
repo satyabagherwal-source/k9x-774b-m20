@@ -19249,3 +19249,4 @@ Every entry in this ledger must capture:
 | `learn-github-rollup-rollup` | `https://github.com/rollup/rollup` | `d9deae0e` | Multi-dimensional audit evidence | 2026-12-15T21:49:31.391Z |
 | `learn-dom-h-3bf280c9` | `project://rollup-rollup` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rollup-rollup-learnings.md` | 2026-12-15T21:50:19.316Z |
 | `learn-dom-f-6ebd3308` | `project://rollup-rollup` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rollup-rollup-learnings.md` | 2026-12-15T21:51:09.877Z |
+| `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `110bed7f` | Multi-dimensional audit evidence | 2026-12-15T22:03:34.142Z |

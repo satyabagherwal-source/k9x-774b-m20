@@ -7303,10 +7303,10 @@
     "repository": "zenbu-labs/terminal-browser",
     "platform": "github",
     "sourceUrl": "https://github.com/zenbu-labs/terminal-browser",
-    "sourceVersion": "5f7ea815",
+    "sourceVersion": "110bed7f",
     "license": "MIT",
-    "contentHash": "c87447d20cf4d745082876f6917ca4529073dffc16bcd888f15c112969cca818",
-    "lastHarvestedAt": "2026-12-14T06:45:49.956Z",
+    "contentHash": "90b8da5be5c7a95673898606b67985183c6d756221476c71e31995a08f4887c1",
+    "lastHarvestedAt": "2026-12-15T22:03:34.142Z",
     "learningId": "learn-github-zenbu-labs-terminal-browser"
   },
   "kosi-libs-kodein": {
