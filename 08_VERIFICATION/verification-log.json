@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-EANK",
-    "timestamp": "2026-12-12T18:11:27.728Z",
-    "repository": "lancedb/lancedb",
-    "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "210aafd0194857ba9b5947d828cd0ba59c2ba9048ab3c4b75846f8e7c7f5d35f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-WU83",
     "timestamp": "2026-12-12T18:25:52.900Z",
     "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
@@ -7492,6 +7477,21 @@
     "contentHash": "2797a41156c7ef97dc1345015ad9e6a70806250bffc5ae6781f6b272a9f49d20",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-7VIH",
+    "timestamp": "2026-12-15T03:01:41.321Z",
+    "repository": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+    "learningId": "learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb",
+    "contentHash": "1ab5e5822fa219db9408e7a5adf4ae91ba417748830ce867ff8cbbf01125ece9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

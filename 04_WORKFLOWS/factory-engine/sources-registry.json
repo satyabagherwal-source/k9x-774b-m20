@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T02:48:25.821Z",
-    "lastVerified": "2026-12-15T02:48:25.821Z",
+    "lastChecked": "2026-12-15T03:01:54.981Z",
+    "lastVerified": "2026-12-15T03:01:54.981Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -292,8 +292,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T02:08:26.943Z",
-    "lastVerified": "2026-12-15T02:08:26.943Z",
+    "lastChecked": "2026-12-15T03:01:54.970Z",
+    "lastVerified": "2026-12-15T03:01:54.970Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1503,9 +1503,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-14T21:08:28.596Z",
+    "lastChecked": "2026-12-15T03:01:49.989Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-14T21:08:28.596Z"
+    "lastVerified": "2026-12-15T03:01:49.989Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -4667,9 +4667,9 @@
   "orbitinghail-sqlsync": {
     "name": "sqlsync",
     "officialUrl": "https://github.com/orbitinghail/sqlsync",
-    "lastChecked": "2026-12-13T22:57:26.991Z",
+    "lastChecked": "2026-12-15T03:01:52.475Z",
     "revisionIdentifier": "7dc1af6b",
-    "lastVerified": "2026-12-13T22:57:26.991Z"
+    "lastVerified": "2026-12-15T03:01:52.475Z"
   },
   "datadog-glommio": {
     "name": "glommio",
@@ -5284,12 +5284,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dnscontrol-dnscontrol": {
-    "name": "DNSControl/dnscontrol",
+    "name": "dnscontrol",
     "officialUrl": "https://github.com/DNSControl/dnscontrol",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-14T01:10:54.507Z",
-    "lastVerified": "2026-12-14T01:10:54.507Z",
+    "lastChecked": "2026-12-15T03:01:47.637Z",
+    "lastVerified": "2026-12-15T03:01:47.637Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dnscontrol-dnscontrol",
@@ -5298,7 +5298,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "405b2385"
   },
   "apache-zookeeper": {
     "name": "zookeeper",
@@ -8950,5 +8951,36 @@
     "lastChecked": "2026-12-15T02:48:15.833Z",
     "revisionIdentifier": "fd9b358e",
     "lastVerified": "2026-12-15T02:48:15.833Z"
+  },
+  "hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb": {
+    "name": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+    "officialUrl": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-15T03:01:40.104Z",
+    "lastVerified": "2026-12-15T03:01:40.104Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb",
+    "contentHash": "1ab5e5822fa219db9408e7a5adf4ae91ba417748830ce867ff8cbbf01125ece9",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mitrovicsinisaa-schemaorg-rs": {
+    "name": "schemaorg-rs",
+    "officialUrl": "https://github.com/mitrovicsinisaa/schemaorg-rs",
+    "lastChecked": "2026-12-15T03:01:42.984Z",
+    "revisionIdentifier": "34463033",
+    "lastVerified": "2026-12-15T03:01:42.984Z"
+  },
+  "kdchang-reactjs101": {
+    "name": "reactjs101",
+    "officialUrl": "https://github.com/kdchang/reactjs101",
+    "lastChecked": "2026-12-15T03:01:44.981Z",
+    "revisionIdentifier": "9a6f238b",
+    "lastVerified": "2026-12-15T03:01:44.981Z"
   }
 }

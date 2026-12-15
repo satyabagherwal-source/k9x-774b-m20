@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T02:48:32.120Z",
-  "total_records": 4103,
+  "last_updated": "2026-12-15T03:02:00.023Z",
+  "total_records": 4105,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1370,
+      "total": 1372,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1485,7 +1485,9 @@
         "domain_intelligence-research-knowledge-intelligence-lapce-lapce-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-lapce-lapce-learnings-core-invariants",
         "DOM-D-1C659D54",
-        "DOM-D-D4E7EF71"
+        "DOM-D-D4E7EF71",
+        "domain_intelligence-research-knowledge-intelligence-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-",
+        "domain_intelligence-research-knowledge-intelligence-hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3"
       ]
     },
     "E": {
@@ -9918,8 +9920,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "c2a3d5d33122208ee64b59d0ce359166ed3abd2996f300bfff2697e4bec1e07a",
-      "created_at": "2026-12-15T02:48:27.433Z"
+      "content_hash": "5c3876a6764539f58fdfe5948ab9b2c1075dc0aabec5aa8c12ca4aa180e6a12e",
+      "created_at": "2026-12-15T03:02:00.023Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10836,8 +10838,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "9e4959a175a8d9ee38cc3eb130bc560b1eb0beaa577c8288233445f3dea3df20",
-      "created_at": "2026-12-15T02:08:30.321Z"
+      "content_hash": "a2abebc30f766caabbcc0cb833b7c77abc7d2bc61d7fcec8e727bae53af6e353",
+      "created_at": "2026-12-15T03:01:57.923Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -72870,6 +72872,24 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-15T01:36:42.324Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb-research-knowledge-int.md",
+      "repository": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+      "content_hash": "0a4f43ff334860b8232bd0e7f735282f18434debb8cc5f812608a3ae9050d853",
+      "created_at": "2026-12-15T03:01:41.850Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb-learnings-research-kno.md",
+      "repository": "hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb-learnings",
+      "content_hash": "0970612f6963f912a6aa95c538c77840b20427ece2f5968f64f477c53644fb0e",
+      "created_at": "2026-12-15T03:01:55.976Z"
     }
   }
 }

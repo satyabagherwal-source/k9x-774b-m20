@@ -24181,5 +24181,17 @@
     "qualityScore": 1069,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-14T22:25:40.575Z"
+  },
+  {
+    "name": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+    "fullName": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+    "url": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB (336 likes, 101865 downloads)",
+    "likes": 336,
+    "downloads": 101865,
+    "qualityScore": 5360,
+    "discoveredAt": "2026-12-15T02:59:25.779Z"
   }
 ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T02:33:28.649Z",
+  "last_updated": "2026-12-15T03:01:41.340Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -22514,6 +22514,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-14T22:29:29.676Z"
+    },
+    "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB": {
+      "repository": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb",
+      "content_hash": "1ab5e5822fa219db9408e7a5adf4ae91ba417748830ce867ff8cbbf01125ece9",
+      "verified_at": "2026-12-15T03:01:41.339Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-15T03:01:41.339Z"
     }
   },
   "repos": {

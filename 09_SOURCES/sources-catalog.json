@@ -14868,5 +14868,15 @@
     "contentHash": "e26ead79452e0b38cc73b9f2520be68114a4211e72af1bd468f79ecffcc5d151",
     "lastHarvestedAt": "2026-12-14T22:29:29.666Z",
     "learningId": "learn-github-infinitary-labs-infinitary-apps"
+  },
+  "hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb": {
+    "repository": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+    "sourceVersion": "hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb",
+    "license": "Open-Source",
+    "contentHash": "1ab5e5822fa219db9408e7a5adf4ae91ba417748830ce867ff8cbbf01125ece9",
+    "lastHarvestedAt": "2026-12-15T03:01:41.327Z",
+    "learningId": "learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb"
   }
 }

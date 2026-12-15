@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T02:48:32.120Z",
-  "total_verified_learnings": 9320,
+  "last_updated": "2026-12-15T03:02:00.718Z",
+  "total_verified_learnings": 9321,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35793,
+  "total_items": 35796,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c2a3d5d33122208ee64b59d0ce359166ed3abd2996f300bfff2697e4bec1e07a",
+      "content_hash": "5c3876a6764539f58fdfe5948ab9b2c1075dc0aabec5aa8c12ca4aa180e6a12e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T02:48:27.433Z"
+      "persisted_at": "2026-12-15T03:02:00.023Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4bbaf986fb46dcfb67c376dd7959a076f3fc4bf5131d9b0cd3bdf7b3d7cf0e71",
+      "content_hash": "4ff881d03585f323e85a231618b7aea7b0f4ba7e3fc8bb0138defe6927959bb1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T02:48:28.088Z"
+      "persisted_at": "2026-12-15T03:02:00.718Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e4959a175a8d9ee38cc3eb130bc560b1eb0beaa577c8288233445f3dea3df20",
+      "content_hash": "a2abebc30f766caabbcc0cb833b7c77abc7d2bc61d7fcec8e727bae53af6e353",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T02:08:30.321Z"
+      "persisted_at": "2026-12-15T03:01:57.923Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f6a359955b753810c93dce2a08b503e0d1eaaa187b1ec56e596e8fe0f1c7c091",
+      "content_hash": "68ac24159cdf02773d8fc83a8c68e84b82b8da6758a86c7b4970e659171ce667",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T02:08:30.645Z"
+      "persisted_at": "2026-12-15T03:01:58.294Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -464827,9 +464827,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "938d9b43b0de4766ad414f8c5ceca53aef4ac536e85f168cea4d7e2360931bfa",
+      "content_hash": "1f7982429e28aa6dbe211a1a337a0633ecc014ce5fdda0b7c77ec0d37dc77eb6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T02:48:27.782Z"
+      "persisted_at": "2026-12-15T03:02:00.390Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -491608,13 +491608,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QUMZ-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-89L2-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "45d47e75a889e5b8b78b16c217784527e214721ad2801bb2323d7ade44000de0",
+      "content_hash": "35002a6c7891e1bab3bfcea053f08b8aebc842a291ef168973bce626652742d9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T02:48:27.037Z"
+      "persisted_at": "2026-12-15T03:01:59.559Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
@@ -493145,13 +493145,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BH0B-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-880X-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9a4b3de9447b4c1ff48d2142a1fc5d156ac3da6f666cddd798a95bce20a3c1a",
+      "content_hash": "ec3c735abd041ad737bf3497f7413387b8e83987d996905bbc87b102179d6ce6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T02:08:29.916Z"
+      "persisted_at": "2026-12-15T03:01:57.539Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -500612,6 +500612,57 @@
       "content_hash": "ae6b23b29dfc647657da6ea5fb7a869312fba3638742b5fef07c9807338fc6ec",
       "domain_letter": "G",
       "persisted_at": "2026-12-15T02:33:35.580Z"
+    },
+    "learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb": {
+      "learning_id": "learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+      "repository": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+      "slug": "hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+      "source_version": "hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb",
+      "content_hash": "1ab5e5822fa219db9408e7a5adf4ae91ba417748830ce867ff8cbbf01125ece9",
+      "dossier_path": "07_PROJECT_LEARNING/hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-15T03:01:40.871Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb-research-knowledge-int.md",
+      "title": "Research & Knowledge Intelligence: shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB Core Invariants",
+      "repository": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+      "source_version": "hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb",
+      "content_hash": "0a4f43ff334860b8232bd0e7f735282f18434debb8cc5f812608a3ae9050d853",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-15T03:01:41.850Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb-learnings-research-kno.md",
+      "title": "Research & Knowledge Intelligence: hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb-learnings Core Invariants",
+      "repository": "hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0970612f6963f912a6aa95c538c77840b20427ece2f5968f64f477c53644fb0e",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-15T03:01:55.976Z"
     }
   },
   "ai-builder-brain": {

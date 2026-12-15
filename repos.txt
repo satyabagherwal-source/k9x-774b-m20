@@ -5960,3 +5960,7 @@ https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
 # --- Automatically Discovered by AI Scout Engine [2026-12-14T22:29:21.521Z] ---
 # [AI-AGENTS] infinitary-labs/infinitary-apps (1069 score) - Your own AI studio with a crew of AI agents. Open-source desktop app with an iPh
 https://github.com/infinitary-labs/infinitary-apps
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-15T03:01:34.096Z] ---
+# [HUGGINGFACE-AI-MODELS] shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB (5360 score) - Verified Hugging Face Model: shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.
+https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB
