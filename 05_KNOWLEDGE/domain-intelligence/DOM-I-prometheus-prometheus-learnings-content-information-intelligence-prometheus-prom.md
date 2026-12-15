@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T17:19:33.889Z",
+  "timestamp": "2026-12-15T07:26:51.972Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-prometheus-prometheus-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [prometheus-prometheus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T17:19:33.889Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T07:26:51.972Z`  
 > **Learning ID**: `LEARN-EVO-prometheus-prometheus-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from prometheus-prometheus-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source**: github ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
-> **Source Version**: `a215d6e2`  
+> **Source Version**: `c7aa3888`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T17:19:26.745Z  
+> **Timestamp**: 2026-12-15T07:26:45.895Z  
 > **Learning ID**: `learn-github-prometheus-prometheus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T17:19:26.739Z  
+> **Harvest Timestamp**: 2026-12-15T07:26:45.688Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Prometheus monitoring system and time series database.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 68493 stars
+- **Stars / Engagement**: 68377 stars
 
 ---
 
@@ -1810,11 +1810,11 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20792** (2026-12-09): **Release v3.16.7**
-  *Symptoms*: #### Which issue(s) does the PR fix:  Fixes: https://github.com/prometheus/prometheus/issues/20694  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  <!-- Write NONE only if there is no user-facing change.  Otherwise use one of: [FEATURE] [ENHANCEMENT] [PERF] [BUGFIX] [SECURITY] [CHANGE] Following the pattern `[TYPE] Component: description.`  Example: [FEATURE] API: Add `/api/v1/features` endpoint.  Refer to the existing CHANGELOG for inspiration:  https://github.com/prometheus/ prometheus/blob/main/CHANGELOG.md --> ```release-notes NONE ``` 
+- **Issue #20863** (2026-12-14): **chore: Remove zizmor**
+  *Symptoms*: I did a review of the codebase and issues and I don't think this tool is appropriate to be used by the Prometheus org at this time. * There is basically one maintainer that self-reviews most of what they put in. * The justifications for some of the policies are not well reasoned. * It produces a lot of false-positives.  <!--     - Please give your PR a title in the form "area: short description".  For example "tsdb: reduce disk usage by 95%"      - Please sign CNCF's Developer Certificate of Origin and sign-off your commits by adding the -s / --signoff flag to `git commit`. See https://github.com/apps/dco for more information.      - If the PR adds or changes a behaviour or fixes a bug of an exported API it would need a unit/e2e test.      - Where possible use only exported APIs for tests to simplify the review and make it as close as possible to an actual library usage.      - Performance improvements would need a benchmark test to prove it.      - All exposed objects should have a comment.      - All comments should start with a capital letter and end with a full stop.  -->  #### Which issue(s) does the PR fix: <!-- If it applies. Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`. More at https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword -->  #### Release notes for end users (**ALL** commits mus
 
-- **Issue #20790** (2026-12-09): **tsdb/index, tsdb/encoding: harden index buffer and symbol decoders against bounds errors**
-  *Symptoms*: Harden `tsdb/encoding` and `tsdb/index` against malformed length prefixes, overflowing offsets, oversized counts, and out-of-bounds symbol lookups when reading corrupted TSDB indexes:  - Reject overflowing uvarint lengths in `Decbuf.UvarintBytes` (cherry-picked from #20242), guard `NewDecbufAt`, `NewDecbufUvarintAt`, `NewDecbufRaw`, and `Decbuf.Skip` against negative offsets/lengths and signed `int` overflow on both 32-bit and 64-bit platforms, preserve pre-existing errors in `Decbuf.Skip`, and reject uvarints above `math.MaxUint32` in `Decbuf.Uvarint32` instead of silently truncating them. - Validate symbol counts against the remaining payload in `NewSymbols` and `Symbols.Iter` before allocating or iterating, propagate initial decode errors from `Symbols.Iter`, and guard `Symbols.Lookup` against 32-bit `int(o)` sign wrap. - Fix an off-by-one loop bound (`res <= s.seen`) in `Symbols.ReverseLookup` that read past the final symbol into the trailing CRC32/series bytes when looking up a symbol greater than the table's maximum symbol. - Guard `uint64`-to-`int` offsets across `Reader` and `ReadPostingsOffsetTable` (including `id * seriesByteAlign` multiplication and `int` overflow in `Reader.Series` and `Reader.LabelNamesFor`) against truncation and sign wrap on 32-bit and 64-bit platforms. - Validate postings, label, and chunk counts — and reject label symbol offsets above `math.MaxUint32` — in `DecodePostingsRaw`, `Decoder.LabelNamesOffsetsFor`, and `Decoder.Series` to prevent 32
+- **Issue #20850** (2026-12-13): **promtool: return error instead of panicking on invalid --run regex**
+  *Symptoms*: `RulesUnitTestResult` previously called `regexp.MustCompile` on the `--run` pattern(s) passed to `promtool test rules`. Passing an invalid regular expression (e.g. `--run='[invalid'`) caused `promtool` to panic with a stack trace instead of printing an error and exiting with `failureExitCode` (`1`).  This PR replaces `regexp.MustCompile` with `regexp.Compile`, prints the parse error to `stderr`, returns `failureExitCode`, and adds a regression test case to `TestRulesUnitTestRun`.  #### Which issue(s) does the PR fix: <!-- N/A (trivial CLI bugfix) -->  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  ```release-notes [BUGFIX] promtool: Return an error instead of panicking when `--run` is given an invalid regular expression in `promtool test rules`. ``` 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1831,388 +1831,686 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `24bcfb23` (2026-12-09)
-**Commit Message**: tsdb/encoding: reject negative offsets and overflowing values in Decbuf
+### Incident Patch 1: `2cca9365` (2026-12-14)
+**Commit Message**: tsdb/index: harden V4 bounds/symbols, eliminate postings builder readback, and expand fuzzing (#20793)
 
-Guard NewDecbufAt, NewDecbufUvarintAt, NewDecbufRaw, and Decbuf.Skip against negative offsets or lengths and signed int overflow on 32-bit and 64-bit platforms so malformed index buffers return ErrInvalidSize instead of panicking, preserve pre-existing errors in Decbuf.Skip, and reject uvarints above MaxUint32 in Decbuf.Uvarint32 instead of silently truncating them.
+* tsdb/index: enforce V4 symbol-group and series bounds and tighten spec
 
-Signed-off-by: Arve Knudsen <[REDACTED_EMAIL]>
+Reuse Writer.Version instead of a duplicate unexported field, isolate V4 Symbols.Lookup/ReverseLookup/Iter to sampled group boundaries with exact-consumption and ordering checks, enforce [Series, Postings) frame bounds in Reader.Series and Reader.LabelNamesFor, apply full-index TOC bounds in ReadPostingsOffsetTable, clarify page/directory contiguity and postings offset invariants in tsdb/docs/format/index.md, and cover 0-group directories and corruption cases.
 
-**File**: `tsdb/encoding/encoding.go` (modified, +28/-12)
+* tsdb/index: eliminate V4 postings builder readback and reduce allocations
+
+Reuse a page encoding buffer and preallocate entries in postingsTableBuilder, borrow page fence strings from the temporary postings-offset mmap to eliminate per-group Flush() and ReadAt syscalls, avoid copying the directory buffer on finish, scan V4 postings tables without per-entry byte-slice allocations, and store postingsPage descriptors contiguously with mmap-borrowed prefix/fence strings.
+
+* tsdb/index: expand V4 multi-page fuzz targets and prefix-miss tests
+
+Keep TestI
+
+**File**: `tsdb/docs/format/index.md` (modified, +13/-6)
 ```diff
-@@ -117,18 +117,21 @@ type Decbuf struct {
- // after offset to hold the big endian encoded content length, followed by the contents and the expected
- // checksum.
- func NewDecbufAt(bs ByteSlice, off int, castagnoliTable *crc32.Table) Decbuf {
--	if bs.Len() < off+4 {
-+	bsLen := bs.Len()
-+	// Need at least a 4-byte length prefix and a 4-byte trailing checksum.
-+	if off < 0 || bsLen < 8 || off > bsLen-8 {
- 		return Decbuf{E: ErrInvalidSize}
- 	}
- 	b := bs.Range(off, off+4)
--	l := int(binary.BigEndian.Uint32(b))
-+	l := binary.BigEndian.Uint32(b)
+@@ -333,7 +333,11 @@ header CRC32C      <4b>
  
--	if bs.Len() < off+4+l+4 {
-+	maxLen := bsLen - off - 8
-+	if uint64(l) > uint64(maxLen) {
- 		return Decbuf{E: ErrInvalidSize}
- 	}
+ The header CRC covers its preceding 24 bytes. The directory length includes
+ its own trailing CRC. Between the header and directory are the value pages,
+-in label-name and then label-value order. There is no whole-table uint32 length.
++in label-name and then label-value order, with no padding before the first page,
++between pages, or before the directory: page 0 starts immediately at
++`PostingsTable + 28`, and the directory starts immediately after the final page
++(or at `PostingsTable + 28` when there are zero groups). There is no whole-table
++uint32 length.
  
- 	// Load bytes holding the contents plus a CRC32 checksum.
--	b = bs.Range(off+4, off+4+l+4)
-+	b = bs.Range(off+4, off+4+int(l)+4)
- 	dec := Decbuf{B: b[:len(b)-4]}
+ Each page contains:
  
- 	if castagnoliTable != nil {
-@@ -145,7 +148,8 @@ func NewDecbufAt(bs ByteSlice, off int, castagnoliTable *crc32.Table) Decbuf {
- func NewDecbufUvarintAt(bs ByteSlice, off int, castagnoliTable *crc32.Table) Decbuf {
- 	// We never have to access this method at the far end of the byte slice. Thus just checking
- 	// against the MaxVarintLen32 is sufficient.
--	if bs.Len() < off+binary.MaxVarintLen32 {
-+	bsLen := bs.Len()
-+	if off < 0 || bsLen < binary.MaxVarintLen32 || off > bsLen-binary.MaxVarintLen32 {
- 		return Decbuf{E: ErrInvalidSize}
- 	}
- 	b := bs.Range(off, off+binary.MaxVarintLen32)
-@@ -155,7 +159,8 @@ func NewDecbufUvarintAt(bs ByteSlice, off int, castagnoliTable *crc32.Table) Dec
- 		return Decbuf{E: fmt.Errorf("invalid uvarint %d", n)}
- 	}
+@@ -351,11 +355,14 @@ page CRC32C             <4b>
  
--	if bs.Len() < off+n+int(l)+4 {
-+	maxLen := bsLen - off - n - 4
-+	if maxLen < 0 || l > uint64(maxLen) {
- 		return Decbuf{E: ErrInvalidSize}
- 	}
+ The page CRC covers all preceding page bytes. The first value start is zero;
+ starts are nondecreasing and the last equals the value byte length. Empty
+-values are valid. Values must be strictly increasing. Each postings offset is
+-the minimum plus the corresponding delta, without overflow, and must fall in
+-the postings section. Page size must fit a uint32. Writers target 64 KiB with
+-at most 32 entries; readers accept up to 128 entries per page. An oversized
+-single value gets a dedicated page.
++values are valid. Values must be strictly increasing. The minimum postings
++offset must equal the page descriptor's first postings offset, so the first
++delta is zero. Each postings offset is the minimum plus the corresponding delta,
++without overflow, and must fall in the postings section. Postings frames do not
++overlap: for consecutive entries, `offset[i] + 8 + payloadLen[i] <= offset[i+1]`.
++Page size must fit a uint32. Writers target 64 KiB with at most 32 entries;
++readers accept up to 128 entries per page. An oversized single value gets a
++dedicated page.
  
-@@ -171,24 +176,35 @@ func NewDecbufUvarintAt(bs ByteSlice, off int, castagnoliTable *crc32.Table) Dec
+ The directory is:
  
- // NewDecbufRaw returns a new decoding buffer of the given length.
- func NewDecbufRaw(bs ByteSlice, length int) Decbuf {
--	if bs.Len() < length {
-+	if length < 0 || bs.Len() < length {
- 		return Decbuf{E: ErrInvalidSize}
- 	}
- 	return Decbuf{B: bs.Range(0, length)}
- }
- 
--func (d *Decbuf) Uvarint() int      { return int(d.Uvarint64()) }
--func (d *Decbuf) Uvarint32() uint32 { return uint32(d.Uvarint64()) }
--func (d *Decbuf) Be32int() int      { return int(d.Be32()) }
--func (d *Decbuf) Be64int64() int64  { return int64(d.Be64()) }
-+func (d *Decbuf) Uvarint() int     { return int(d.Uvarint64()) }
-+func (d *Decbuf) Be32int() int     { return int(d.Be32()) }
-+func (d *Decbuf) Be64int64() int64 { return int64(d.Be64()) }
-+
-+func (d *Decbuf) Uvarint32() uint32 {
-+	v := d.Uvarint64()
-+	if v > math.MaxUint32 {
-+		d.E = ErrInvalidSize
-+		return 0
-+	}
-+	return uint32(v)
-+}
- 
- // Crc32 returns a CRC32 checksum over the remaining bytes.
- func (d *Decbuf) Crc32(castagnoliTable *crc32.Table) uint32 {
- 	return crc32.Checksum(d.B, castagnoliTable)
- }
- 
- func (d *Decbuf) Skip(l int) {
--	if len(d.B) < l {
-+	if d.E != nil {
-+		return
-+	}
-+	if l < 0 || len(d.B) < l {
- 		d.E = ErrInvalidSize
- 		return
- 	}
 ```
 
-**File**: `tsdb/encoding/encoding_test.go` (modified, +137/-2)
+**File**: `tsdb/index/index.go` (modified, +183/-65)
 ```diff
-@@ -2,20 +2,33 @@
- // Licensed under the Apache License, Version 2.0 (the "License");
- // you may not use this file except in compliance with the License.
- // You may obtain a copy of the License at
--// http://www.apache.org/licenses/LICENSE-2.0.
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
+@@ -138,8 +138,7 @@ type PostingsDecoder func(encoding.Decbuf) (int, Postings, error)
+ // Writer implements the IndexWriter interface for the standard
+ // serialization format.
+ type Writer struct {
+-	ctx     context.Context
+-	version int
++	ctx context.Context
  
- package encoding
+ 	// For the main index file.
+ 	f *FileWriter
+@@ -179,6 +178,8 @@ type Writer struct {
  
- import (
- 	"encoding/binary"
-+	"hash/crc32"
- 	"math"
- 	"strconv"
- 	"testing"
+ 	crc32 hash.Hash
  
- 	"github.com/stretchr/testify/require"
++	// Version is the index format version written by this Writer.
++	// It must not be modified after the Writer is created.
+ 	Version int
+ 
+ 	postingsEncoder   PostingsEncoder
+@@ -282,7 +283,7 @@ func NewWriterWithOptions(ctx context.Context, fn string, opts WriterOptions) (*
+ 
+ 	iw := &Writer{
+ 		ctx:     ctx,
+-		version: version,
++		Version: version,
+ 		f:       f,
+ 		fP:      fP,
+ 		fPO:     fPO,
+@@ -551,7 +552,7 @@ func (w *Writer) ensureStage(s indexWriterStage) error {
+ func (w *Writer) writeMeta() error {
+ 	w.buf1.Reset()
+ 	w.buf1.PutBE32(MagicIndex)
+-	w.buf1.PutByte(byte(w.version))
++	w.buf1.PutByte(byte(w.Version))
+ 
+ 	return w.write(w.buf1.Get())
+ }
+@@ -675,7 +676,7 @@ func (w *Writer) startSymbols() error {
+ 	// We are at w.toc.Symbols.
+ 	// Leave space for the length, and another 4 bytes for the number of symbols
+ 	// which will both be calculated later.
+-	if w.version == FormatV4 {
++	if w.Version == FormatV4 {
+ 		w.symbolDirectory.PutBE32(symbolFactor)
+ 		return w.write(make([]byte, 12))
+ 	}
+@@ -692,7 +693,7 @@ func (w *Writer) AddSymbol(sym string) error {
+ 	if uint64(w.numSymbols) >= math.MaxUint32 {
+ 		return errors.New("too many symbols")
+ 	}
+-	if w.version == FormatV4 && w.numSymbols%symbolFactor == 0 {
++	if w.Version == FormatV4 && w.numSymbols%symbolFactor == 0 {
+ 		offset := w.f.pos - w.toc.Symbols
+ 		w.symbolDirectory.PutUvarint64(offset - w.lastSymbolOffset)
+ 		w.lastSymbolOffset = offset
+@@ -707,18 +708,18 @@ func (w *Writer) AddSymbol(sym string) error {
+ 
+ func (w *Writer) finishSymbols() error {
+ 	lengthSize := uint64(4)
+-	if w.version == FormatV4 {
++	if w.Version == FormatV4 {
+ 		lengthSize = 8
+ 	}
+ 	symbolTableSize := w.f.pos - w.toc.Symbols - lengthSize
+ 	// Legacy symbol tables have a four-byte length and cannot exceed 2^32-1 bytes.
+-	if w.version != FormatV4 && symbolTableSize > math.MaxUint32 {
++	if w.Version != FormatV4 && symbolTableSize > math.MaxUint32 {
+ 		return fmt.Errorf("%w: %d", ErrSymbolTableTooLarge, symbolTableSize)
+ 	}
+ 
+ 	// Write out the length and symbol count.
+ 	w.buf1.Reset()
+-	if w.version == FormatV4 {
++	if w.Version == FormatV4 {
+ 		w.buf1.PutBE64(symbolTableSize)
+ 	} else {
+ 		w.buf1.PutBE32int(int(symbolTableSize))
+@@ -734,7 +735,7 @@ func (w *Writer) finishSymbols() error {
+ 	if err := w.write([]byte("hash")); err != nil {
+ 		return err
+ 	}
+-	if w.version == FormatV4 {
++	if w.Version == FormatV4 {
+ 		w.buf1.Reset()
+ 		w.buf1.PutBE32int(w.symbolDirectory.Len())
+ 		w.buf2.Reset()
+@@ -761,7 +762,7 @@ func (w *Writer) finishSymbols() error {
+ 	}
+ 
+ 	// Load in the symbol table efficiently for the rest of the index writing.
+-	w.symbols, err = NewSymbols(realByteSlice(w.symbolFile.Bytes()), w.version, int(w.toc.Symbols))
++	w.symbols, err = NewSymbols(realByteSlice(w.symbolFile.Bytes()), w.Version, int(w.toc.Symbols))
+ 	if err != nil {
+ 		return fmt.Errorf("read symbols: %w", err)
+ 	}
+@@ -770,7 +771,7 @@ func (w *Writer) finishSymbols() error {
+ 
+ // writePostingsOffsetTable writes the postings offset table.
+ func (w *Writer) writePostingsOffsetTable() error {
+-	if w.version == FormatV4 {
++	if w.Version == FormatV4 {
+ 		return w.writePagedPostingsOffsetTable()
+ 	}
+ 	// Ensure everything is in the temporary file.
+@@ -1501,27 +1502,51 @@ func (s Symbols) bytes() []byte {
+ 	return s.bs.Range(0, s.bs.Len())
+ }
+ 
+-func (s Symbols) Lookup(o uint32) (string, error) {
+-	d := encoding.Decbuf{
+-		B: s.bytes(),
++func (s Symbols) groupRange(group int) (int, int) {
++	end := s.dataEnd
++	if group+1 < len(s.offsets) {
++		end = s.offsets[group+1]
+ 	}
++	return s.offsets[group], end
++}
+ 
++func (s Symbols) Lookup(o uint32) (string, error) {
+ 	if s.version == FormatV1 {
+-		d.Skip(int(o))
+-	} else {
+-		if uint64(o) >= uint64(s.seen) {
+-			return "", fmt.Errorf("unknown symbol offset %d", o)
++		d := encoding.Decbuf{
++			B: s.bytes(),
+ 		}
+-		d.Skip(s.offsets[int(o/symbolFactor)])
+-		// Walk until we find the one we want.
+-		for i := o - (o / symbolFactor * symbolFactor); i > 0; i-- {
+-			d.UvarintBytes()
++		d.Skip(int(o))
++		sym := d.UvarintStr()
++		if d.Err() != nil {
++			return "", d.Err()
+ 		}
++		return sym, nil
++	}
++	if uint64(o) >= uint64(s.seen) {
++		return "", fmt.Errorf("unknown symbol offset %d", o)
++	}
++	group := int(o / symbolFactor)
++	var d encoding.Decbuf
++	if s.version == FormatV4 {
++		// Isolate each V4 group to its sampled byte span so a malformed unsampled
++		// group cannot bleed into the next group.
++		start, end := s.groupRange(group)
++		d = encoding.Decbuf{B: s.bs.Range(start, end)}
++	} else {
++		d = encoding.Decbuf{B: s.bytes()}
++		d.Skip(s.offsets[group])
++	}
++	// Walk until we find the one we
+```
+
+**File**: `tsdb/index/postings_table.go` (modified, +78/-39)
+```diff
+@@ -37,10 +37,15 @@ type (
+ 		offset uint64
+ 	}
+ 	pageDescriptor struct {
+-		offset, size, lastOffset uint64
+-		postingsStart            uint64
+-		count, lastLen           uint32
+-	}
++		offset        uint64
++		postingsStart uint64
++		last          string
++		size          uint32
++		count         uint32
++	}
++	// postingsTableBuilder encodes grouped V4 postings pages and their directory.
++	// Callers must keep value strings passed to add immutable until finishGroup
++	// completes (satisfied by the open temporary postings-offset mmap).
+ 	postingsTableBuilder struct {
+ 		file                   *FileWriter
+ 		start                  uint64
+@@ -55,19 +60,29 @@ type (
+ 		pages                  []pageDescriptor
+ 		groups                 uint32
+ 		directory              encoding.Encbuf
++		pageBuf                []byte
+ 	}
  )
  
--func TestUvarintBytesOversizedLength(t *testing.T) {
-+type testByteSlice []byte
-+
-+func (b testByteSlice) Len() int                    { return len(b) }
-+func (b testByteSlice) Range(start, end int) []byte { return b[start:end] }
-+
-+func TestDecbuf_UvarintBytes_OversizedLength(t *testing.T) {
- 	for _, length := range []uint64{2, 1 << 31, 1 << 32, 1 << 63, math.MaxUint64} {
- 		t.Run(strconv.FormatUint(length, 10), func(t *testing.T) {
- 			data := binary.AppendUvarint(nil, length)
-@@ -26,3 +39,125 @@ func TestUvarintBytesOversizedLength(t *testing.T) {
+ func newPostingsTableBuilder(f *FileWriter, limit int) (*postingsTableBuilder, error) {
+ 	if limit <= 0 || limit > maxPostingsPageEntries {
+ 		return nil, fmt.Errorf("postings page limit %d outside [1, %d]", limit, maxPostingsPageEntries)
+ 	}
+-	b := &postingsTableBuilder{file: f, start: f.pos, pos: f.pos, limit: limit, target: postingsPageTargetBytes}
++	b := &postingsTableBuilder{
++		file:    f,
++		start:   f.pos,
++		pos:     f.pos,
++		limit:   limit,
++		target:  postingsPageTargetBytes,
++		entries: make([]pagedEntry, 0, limit),
++	}
++	// Reserve 4 bytes at the front of the directory for the group count patched in finish.
++	b.directory.PutBE32(0)
+ 	return b, b.write(make([]byte, pagedTableHeaderSize))
+ }
+ 
+-func (b *postingsTableBuilder) write(p []byte) error {
+-	err := b.file.Write(p)
++func (b *postingsTableBuilder) write(bufs ...[]byte) error {
++	err := b.file.Write(bufs...)
+ 	b.pos = b.file.pos
+ 	return err
+ }
+@@ -130,11 +145,19 @@ func (b *postingsTableBuilder) flush() error {
+ 	if size > math.MaxUint32 || size > uint64(math.MaxInt) {
+ 		return encoding.ErrInvalidSize
+ 	}
+-	payload := make([]byte, int(size))
++	var payload []byte
++	if size <= 2*uint64(b.target) {
++		b.pageBuf = slices.Grow(b.pageBuf[:0], int(size))[:int(size)]
++		payload = b.pageBuf
++	} else {
++		payload = make([]byte, int(size))
++	}
+ 	binary.BigEndian.PutUint32(payload, uint32(n))
+ 	binary.BigEndian.PutUint32(payload[4:], uint32(b.valueBytes))
+ 	binary.BigEndian.PutUint64(payload[8:], base)
+ 	payload[16] = byte(width)
++	// Reserved bytes must be explicitly zeroed when reusing b.pageBuf.
++	payload[17], payload[18], payload[19] = 0, 0, 0
+ 	at := 0
+ 	for i, e := range b.entries {
+ 		binary.BigEndian.PutUint32(payload[20+4*i:], uint32(at))
+@@ -147,8 +170,13 @@ func (b *postingsTableBuilder) flush() error {
+ 	}
+ 	binary.BigEndian.PutUint32(payload[20+4*n:], uint32(at))
+ 	binary.BigEndian.PutUint32(payload[len(payload)-4:], crc32.Checksum(payload[:len(payload)-4], castagnoliTable))
+-	last := b.entries[n-1].value
+-	d := pageDescriptor{offset: b.pos, size: uint64(len(payload)), lastOffset: b.pos + uint64(header+at-len(last)), postingsStart: base, count: uint32(n), lastLen: uint32(len(last))}
++	d := pageDescriptor{
++		offset:        b.pos,
++		postingsStart: base,
++		last:          b.entries[n-1].value,
++		size:          uint32(len(payload)),
++		count:         uint32(n),
++	}
+ 	if err := b.write(payload); err != nil {
+ 		return err
+ 	}
+@@ -167,29 +195,22 @@ func (b *postingsTableBuilder) finishGroup() error {
+ 	if len(b.pages) == 1 {
+ 		prefix = ""
+ 	}
+-	if err := b.file.Flush(); err != nil {
+-		return err
+-	}
+ 	b.directory.PutUvarintStr(b.name)
+ 	b.directory.PutUvarintStr(prefix)
+ 	b.directory.PutBE32(uint32(len(b.pages)))
+-	var suffix []byte
+ 	for _, p := range b.pages {
+ 		b.directory.PutBE64(p.offset)
+-		b.directory.PutBE32(uint32(p.size))
++		b.directory.PutBE32(p.size)
+ 		b.directory.PutBE32(p.count)
+ 		b.directory.PutBE64(p.postingsStart)
+ 		if len(b.pages) > 1 {
+-			suffix = slices.Grow(suffix[:0], int(p.lastLen)-len(prefix))[:int(p.lastLen)-len(prefix)]
+-			if _, err := b.file.f.ReadAt(suffix, int64(p.lastOffset)+int64(len(prefix))); err != nil {
+-				return err
+-			}
+-			b.directory.PutUvarintBytes(suffix)
++			b.directory.PutUvarintStr(p.last[len(prefix):])
+ 		} else {
+ 			b.directory.PutUvarintStr("")
+ 		}
+ 	}
+ 	b.groups++
++	clear(b.pages)
+ 	b.pages = b.pages[:0]
+ 	b.previous = ""
+ 	return nil
+@@ -201,17 +222,17 @@ func (b *postingsTableBuilder) finish() error {
+ 			return err
+ 		}
+ 	}
+-	var count [4]byte
+-	binary.BigEndian.PutUint32(count[:], b.groups)
+-	root := append(count[:], b.directory.B...)
+-	root = binary.BigEndian.AppendUint32(root, crc32.Checksum(root, castagnoliTable))
++	binary.BigEndian.PutUint32(b.directory.B[:4], b.groups)
++	var crc [4]byte
++	binary.BigEndian.PutUint32(crc[:], crc32.Checksum(b.directory.B, castagnoliTable))
+ 	off := b.pos
+-	if err := b.write(root); err != nil {
++	dirLen := uint64(len(b.directory.B)) + 4
++	if err := b.write(b.directory.B, crc[:]); err != nil {
+ 		return err
+ 	}
+ 	header := append([]byte{}, pagedTableMagic...)
+ 	header = binary.BigEndian.AppendUint64(header, off)
+-	header = binary
+```
+
+**File**: `tsdb/index/postings_table_bench_test.go` (modified, +32/-1)
+```diff
+@@ -265,7 +265,8 @@ func BenchmarkV4PostingsPageSize(b *testing.B) {
+ 						pageQueries = make([]string, 0, len(pages))
+ 						firstMissingQueries = make([]string, 0, len(pages))
+ 						at := 0
+-						for pi, page := range pages {
++						for pi := range pages {
++							page := &pages[pi]
+ 							require.Equal(b, limit, page.count)
+ 							for _, v := range []string{sortedValues[at], sortedValues[at+page.count-1]} {
+ 								var got labels.ScratchBuilder
+@@ -431,3 +432,33 @@ func BenchmarkV4PostingsPageSize(b *testing.B) {
  		})
  	}
  }
 +
-+func TestNewDecbufAt_InvalidBounds(t *testing.T) {
-+	table := crc32.MakeTable(crc32.Castagnoli)
-+	withLength := func(l uint32) testByteSlice {
-+		b := make([]byte, 8)
-+		binary.BigEndian.PutUint32(b, l)
-+		return testByteSlice(b)
-+	}
-+	cases := []struct {
-+		name string
-+		bs   testByteSlice
-+		off  int
-+	}{
-+		// Negative offsets and off near math.MaxInt previously bypassed bs.Len() < off+4 via signed wrap.
-+		{name: "negative offset", bs: testByteSlice(make([]byte, 16)), off: -1},
-+		{name: "overflowing offset", bs: testByteSlice(make([]byte, 16)), off: math.MaxInt},
-+		// Uses bsLen >= 8 so it exercises off > bsLen-8 rather than short-circuiting on bsLen < 8.
-+		{name: "truncated length header", bs: testByteSlice(make([]byte, 10)), off: 7},
-+		{name: "missing checksum after header", bs: testByteSlice(make([]byte, 7)), off: 0},
-+		// Exercises the exact maxLen+1 boundary (maxLen is 0 on an 8-byte buffer).
-+		{name: "length exceeds remaining bytes", bs: withLength(1), off: 0},
-+		// Wraps to -1 on 32-bit, where off+4+l+4 stayed in-bounds for bs.Range and panicked on b[:len(b)-4].
-+		{name: "max uint32 length", bs: withLength(math.MaxUint32), off: 0},
-+	}
-+	for _, tc := range cases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			var d Decbuf
-+			require.NotPanics(t, func() { d = NewDecbufAt(tc.bs, tc.off, table) })
-+			require.ErrorIs(t, d.Err(), ErrInvalidSize)
-+		})
-+	}
-+}
-+
-+func TestNewDecbufUvarintAt_InvalidBounds(t *testing.T) {
-+	table := crc32.MakeTable(crc32.Castagnoli)
-+	withLength := func(l uint64, trailing int) testByteSlice {
-+		b := binary.AppendUvarint(nil, l)
-+		b = append(b, make([]byte, trailing)...)
-+		return testByteSlice(b)
-+	}
-+	cases := []struct {
-+		name string
-+		bs   testByteSlice
-+		off  int
-+	}{
-+		{name: "negative offset", bs: testByteSlice(make([]byte, 16)), off: -1},
-+		{name: "overflowing offset", bs: testByteSlice(make([]byte, 16)), off: math.MaxInt},
-+		{name: "truncated prefix", bs: testByteSlice(make([]byte, 8)), off: 4},
-+		// A 2-byte uvarint (128) plus 3 trailing bytes passes the MaxVarintLen32 prefix check
-+		// but leaves fewer than 4 bytes for the checksum, exercising maxLen < 0.
-+		{name: "missing checksum after length", bs: withLength(128, 3), off: 0},
-+		// Exercises the exact maxLen+1 boundary (8 trailing bytes minus 4-byte checksum leaves maxLen = 4).
-+		{name: "length exceeds remaining bytes", bs: withLength(5, 8), off: 0},
-+		// 5-byte uvarints up to (1<<35)-1 fit within MaxVarintLen32 and must not wrap int(l):
-+		// MaxUint32 wraps to -1 on 32-bit (panicking on b[:len(b)-4]), and 1<<32 wraps to 0
-+		// (matching the all-zero CRC).
-+		{name: "max uint32 uvarint length", bs: withLength(math.MaxUint32, 8), off: 0},
-+		{name: "32-bit zero wrap uvarint length", bs: withLength(1<<32, 8), off: 0},
-+	}
-+	for _, tc := range cases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			var d Decbuf
-+			require.NotPanics(t, func() { d = NewDecbufUvarintAt(tc.bs, tc.off, table) })
-+			require.ErrorIs(t, d.Err(), ErrInvalidSize)
-+		})
-+	}
-+}
-+
-+func TestNewDecbufRaw_NegativeLength(t *testing.T) {
-+	var raw Decbuf
-+	require.NotPanics(t, func() { raw = NewDecbufRaw(testByteSlice([]byte{1, 2, 3}), -1) })
-+	require.ErrorIs(t, raw.Err(), ErrInvalidSize)
-+}
-+
-+func TestDecbuf_Skip(t *testing.T) {
-+	d := Decbuf{B: []byte{1, 2, 3}}
-+	require.NotPanics(t, func() { d.Skip(-1) })
-+	require.ErrorIs(t, d.Err(), ErrInvalidSize)
-+
-+	// Skip must preserve a prior error (matching other Decbuf methods) instead of
-+	// overwriting it with ErrInvalidSize or advancing the buffer.
-+	for _, skip := range []int{1, -1} {
-+		d = Decbuf{E: ErrInvalidChecksum}
-+		d.Skip(skip)
-+		require.Er
-```
-
----
-
-### Incident Patch 2: `87611ea3` (2026-12-09)
-**Commit Message**: Merge pull request #20601 from aaronjmars/tsdb-bstream-uvarint-overflow
-
-tsdb/chunkenc: reject overflowing varints in readUvarint
-
-**File**: `tsdb/chunkenc/bstream.go` (modified, +12/-1)
-```diff
-@@ -43,6 +43,7 @@ package chunkenc
- 
- import (
- 	"encoding/binary"
-+	"errors"
- 	"io"
- )
- 
-@@ -356,6 +357,10 @@ func (b *bstreamReader) readXOR2Control() (uint8, error) {
- 	return 5, nil
- }
- 
-+// errUvarintOverflow matches encoding/binary: a varint longer than 10 bytes,
-+// or a 10-byte varint whose last byte exceeds 1, does not fit in a uint64.
-+var errUvarintOverflow = errors.New("bstream: varint overflows a 64-bit integer")
-+
- // readUvarint decodes a varint-encoded uint64 using direct method calls,
- // avoiding the io.ByteReader interface dispatch used by binary.ReadUvarint,
- // which causes the receiver to escape to the heap.
-@@ -368,12 +373,18 @@ func (b *bstreamReader) readUvarint() (uint64, error) {
- 			return x, err
- 		}
- 		if byt < 0x80 {
-+			// Tenth byte may only be 0 or 1. A larger value overflows uint64:
-+			// the shift is 63 and bits above bit 0 are discarded.
-+			if s == 63 && byt > 1 {
-+				return x, errUvarintOverflow
++func BenchmarkReadPostingsOffsetTable(b *testing.B) {
++	for _, workload := range []string{"sequential", "urls"} {
++		b.Run("workload="+workload, func(b *testing.B) {
++			_, series := indexBenchmarkSeries(workload)
++			for _, version := range []int{FormatV2, FormatV4} {
++				b.Run("version="+strconv.Itoa(version), func(b *testing.B) {
++					data, err := os.ReadFile(writeFormatFixture(b, version, series))
++					require.NoError(b, err)
++					bs := realByteSlice(data)
++					toc, err := NewTOCFromByteSlice(bs)
++					require.NoError(b, err)
++					b.ReportAllocs()
++					for b.Loop() {
++						count := 0
++						if err := ReadPostingsOffsetTable(bs, toc.PostingsTable, func(_, _ []byte, _ uint64, _ int) error {
++							count++
++							return nil
++						}); err != nil {
++							b.Fatal(err)
++						}
++						if count == 0 {
++							b.Fatal("expected postings entries")
++						}
++					}
++				})
 +			}
- 			return x | uint64(byt)<<s, nil
- 		}
- 		x |= uint64(byt&0x7f) << s
- 		s += 7
- 	}
--	return x, io.ErrUnexpectedEOF
-+	// More than ten bytes: overflows, like the tenth-byte case above.
-+	return x, errUvarintOverflow
- }
- 
- // readVarint decodes a varint-encoded int64 using direct method calls,
-```
-
-**File**: `tsdb/chunkenc/bstream_test.go` (modified, +27/-0)
-```diff
-@@ -14,7 +14,9 @@
- package chunkenc
- 
- import (
-+	"encoding/binary"
- 	"fmt"
-+	"math"
- 	"testing"
- 
- 	"github.com/stretchr/testify/require"
-@@ -111,3 +113,28 @@ func TestBstreamReader(t *testing.T) {
- 		require.Equal(t, uint64(v), actual, "v=%d", v)
- 	}
- }
-+
-+func TestBstreamReaderUvarint(t *testing.T) {
-+	for _, v := range []uint64{0, 1, 127, 128, 1 << 32, 1<<63 - 1, 1 << 63, math.MaxUint64} {
-+		r := newBReader(binary.AppendUvarint(nil, v))
-+		got, err := r.readUvarint()
-+		require.NoError(t, err)
-+		require.Equal(t, v, got)
-+	}
-+
-+	// Ten-byte encodings whose last byte is above 1, and encodings longer than
-+	// ten bytes, do not fit in a uint64.
-+	// encoding/binary rejects them, and so should readUvarint.
-+	for _, in := range [][]byte{
-+		{0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x02},
-+		{0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x7f},
-+		{0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x01},
-+	} {
-+		_, n := binary.Uvarint(in)
-+		require.Negative(t, n)
-+
-+		r := newBReader(in)
-+		_, err := r.readUvarint()
-+		require.ErrorIs(t, err, errUvarintOverflow, "input %x", in)
-+	}
-+}
-```
-
----
-
-### Incident Patch 3: `f2c3da8b` (2026-10-30)
-**Commit Message**: tsdb/encoding: reject overflowing length prefixes
-
-Signed-off-by: Julien Pivotto <[REDACTED_EMAIL]>
-Signed-off-by: Arve Knudsen <[REDACTED_EMAIL]>
-
-**File**: `tsdb/encoding/encoding.go` (modified, +1/-1)
-```diff
-@@ -207,7 +207,7 @@ func (d *Decbuf) UvarintBytes() []byte {
- 	if d.E != nil {
- 		return []byte{}
- 	}
--	if len(d.B) < int(l) {
-+	if l > uint64(len(d.B)) {
- 		d.E = ErrInvalidSize
- 		return []byte{}
- 	}
-```
-
-**File**: `tsdb/encoding/encoding_test.go` (added, +28/-0)
-```diff
-@@ -0,0 +1,28 @@
-+// Copyright The Prometheus Authors
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+// http://www.apache.org/licenses/LICENSE-2.0.
-+
-+package encoding
-+
-+import (
-+	"encoding/binary"
-+	"math"
-+	"strconv"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestUvarintBytesOversizedLength(t *testing.T) {
-+	for _, length := range []uint64{2, 1 << 31, 1 << 32, 1 << 63, math.MaxUint64} {
-+		t.Run(strconv.FormatUint(length, 10), func(t *testing.T) {
-+			data := binary.AppendUvarint(nil, length)
-+			data = append(data, 0)
-+			d := Decbuf{B: data}
-+			require.NotPanics(t, func() { require.Empty(t, d.UvarintBytes()) })
-+			require.ErrorIs(t, d.Err(), ErrInvalidSize)
 +		})
 +	}
 +}
+```
+
+**File**: `tsdb/index/postings_table_test.go` (modified, +297/-26)
+```diff
+@@ -66,7 +66,8 @@ func TestIndexV4(t *testing.T) {
+ 	for i := range 513 {
+ 		series = append(series, labels.FromStrings("__name__", "m", "instance", fmt.Sprintf("prefix-%06d", i), "zone", strconv.Itoa(i%7)))
+ 	}
+-	series = append(series, labels.FromStrings("__name__", "m", "instance", "", "zero\x00", "\x00"), labels.FromStrings("__name__", "m", "instance", strings.Repeat("x", 100000), "unicode", "東京"))
++	// Keep "" and >64 KiB values on a separate label so "instance" retains a non-empty common prefix across pages.
++	series = append(series, labels.FromStrings("__name__", "m", "edge", "", "zero\x00", "\x00"), labels.FromStrings("__name__", "m", "edge", strings.Repeat("x", 100000), "unicode", "東京"))
+ 	for _, version := range []int{FormatV2, FormatV4} {
+ 		t.Run(strconv.Itoa(version), func(t *testing.T) {
+ 			path := writeFormatFixture(t, version, series)
+@@ -76,7 +77,10 @@ func TestIndexV4(t *testing.T) {
+ 			require.Equal(t, version, r.Version())
+ 			names, err := r.LabelNames(ctx)
+ 			require.NoError(t, err)
+-			require.Equal(t, []string{"__name__", "instance", "unicode", "zero\x00", "zone"}, names)
++			require.Equal(t, []string{"__name__", "edge", "instance", "unicode", "zero\x00", "zone"}, names)
++			if version == FormatV4 {
++				require.NotEmpty(t, r.paged.groups["instance"].prefix)
++			}
+ 			symbolSet := map[string]struct{}{}
+ 			for _, ls := range series {
+ 				ls.Range(func(l labels.Label) { symbolSet[l.Name] = struct{}{}; symbolSet[l.Value] = struct{}{} })
+@@ -161,7 +165,7 @@ func TestIndexV4(t *testing.T) {
+ 					require.NoError(t, p.Err())
+ 					require.Positive(t, found)
+ 				}
+-				for _, q := range []string{"!missing", "prefix-000128x", "zzzz"} {
++				for _, q := range []string{"!missing", "prefix-000128x", "prefix-000999", "zzzz"} {
+ 					p, err := r.Postings(ctx, name, q)
+ 					require.NoError(t, err)
+ 					require.False(t, p.Next())
+@@ -230,18 +234,85 @@ func TestIndexV4(t *testing.T) {
+ }
+ 
+ func TestIndexV4Empty(t *testing.T) {
++	ctx := t.Context()
+ 	for _, version := range []int{FormatV2, FormatV4} {
+ 		path := writeFormatFixture(t, version, nil)
+ 		r, err := NewFileReader(path, DecodePostingsRaw)
+ 		require.NoError(t, err)
+-		names, err := r.LabelNames(context.Background())
++		names, err := r.LabelNames(ctx)
+ 		require.NoError(t, err)
+ 		require.Empty(t, names)
+ 		it := r.Symbols()
+ 		require.False(t, it.Next())
+ 		require.NoError(t, it.Err())
+ 		require.NoError(t, r.Close())
+ 	}
++
++	// The V4 format allows an empty index to omit ("", "") and store zero directory groups.
++	t.Run("v4-zero-groups", func(t *testing.T) {
++		var buf encoding.Encbuf
++		buf.PutBE32(MagicIndex)
++		buf.PutByte(FormatV4)
++
++		symbolsOff := uint64(buf.Len())
++		buf.PutBE64(4) // Payload length: count only.
++		buf.PutBE32(0) // Symbol count.
++		buf.PutBE32(crc32.Checksum(buf.Get()[symbolsOff+8:], castagnoliTable))
++		symDirStart := buf.Len()
++		buf.PutBE32(4) // Sample directory payload length: interval only.
++		buf.PutBE32(symbolFactor)
++		buf.PutBE32(crc32.Checksum(buf.Get()[symDirStart+4:], castagnoliTable))
++
++		seriesOff := uint64(buf.Len())
++		postingsOff := seriesOff
++		postingsTableOff := postingsOff
++
++		dirOff := postingsTableOff + pagedTableHeaderSize
++		headerStart := buf.Len()
++		buf.PutString(pagedTableMagic)
++		buf.PutBE64(dirOff)
++		buf.PutBE64(8) // 4-byte zero group count + 4-byte CRC.
++		buf.PutBE32(crc32.Checksum(buf.Get()[headerStart:], castagnoliTable))
++
++		dirStart := buf.Len()
++		buf.PutBE32(0) // Zero label groups.
++		buf.PutBE32(crc32.Checksum(buf.Get()[dirStart:], castagnoliTable))
++
++		tocStart := buf.Len()
++		buf.PutBE64(symbolsOff)
++		buf.PutBE64(seriesOff)
++		buf.PutBE64(postingsOff)
++		buf.PutBE64(postingsTableOff)
++		buf.PutBE64(postingsOff)
++		buf.PutBE64(postingsTableOff)
++		buf.PutBE32(crc32.Checksum(buf.Get()[tocStart:], castagnoliTable))
++
++		raw := realByteSlice(buf.Get())
++		r, err := NewReader(raw, DecodePostingsRaw)
++		require.NoError(t, err)
++		t.Cleanup(func() { require.NoError(t, r.Close()) })
++
++		names, err := r.LabelNames(ctx)
++		require.NoError(t, err)
++		require.Empty(t, names)
++		vals, err := r.LabelValues(ctx, "a", nil)
++		require.NoError(t, err)
++		require.Empty(t, vals)
++		p, err := r.Postings(ctx, "", "")
++		require.NoError(t, err)
++		require.False(t, p.Next())
++		require.NoError(t, p.Err())
++		ranges, err := r.PostingsRanges()
++		require.NoError(t, err)
++		require.Empty(t, ranges)
++
++		entries := 0
++		require.NoError(t, ReadPostingsOffsetTable(raw, postingsTableOff, func(_, _ []byte, _ uint64, _ int) error {
++			entries++
++			return nil
++		}))
++		require.Zero(t, entries)
++	})
+ }
+ 
+ func TestIndexV4Corruption(t *testing.T) {
+@@ -383,16 +454,25 @@ func TestIndexV4CustomPostingsDecoder(t *testing.T) {
+ }
+ 
+ func FuzzIndexV4Page(f *testing.F) {
+-	path := writeFormatFixture(f, FormatV4, []labels.Labels{labels.FromStrings("x", "a"), labels.FromStrings("x", "b")})
++	// Use a 3-page prefixed fixture and fuzz the middle page so both lower and upper
++	// routing fences an
+```
+
+**File**: `tsdb/index/symbol_directory_test.go` (modified, +205/-3)
+```diff
+@@ -66,8 +66,18 @@ func TestIndexV4SymbolDirectory(t *testing.T) {
+ 				require.NoError(t, it.Err())
+ 				_, err = symbols.Lookup(uint32(count))
+ 				require.EqualError(t, err, fmt.Sprintf("unknown symbol offset %d", count))
+-				_, err = symbols.ReverseLookup("missing")
+-				require.Error(t, err)
++				_, err = symbols.Lookup(1 << 31)
++				require.EqualError(t, err, fmt.Sprintf("unknown symbol offset %d", uint32(1<<31)))
++				// Missing keys before the first symbol, between symbols, and after the last
++				// symbol must report unknown symbol rather than ErrInvalidSize.
++				for _, missing := range []string{"", "00000000a", "missing"} {
++					_, err = symbols.ReverseLookup(missing)
++					if count == 0 {
++						require.EqualError(t, err, fmt.Sprintf("unknown symbol %q - no symbols", missing))
++					} else {
++						require.EqualError(t, err, fmt.Sprintf("unknown symbol %q", missing))
++					}
++				}
+ 				r, err := NewReader(realByteSlice(data), DecodePostingsRaw)
+ 				require.NoError(t, err)
+ 				require.NoError(t, r.Close())
+@@ -118,6 +128,196 @@ func TestIndexV4SymbolDirectoryCorruption(t *testing.T) {
+ 	require.Error(t, err)
+ }
+ 
++func TestIndexV4SymbolDirectory_UnsampledGroupCorruption(t *testing.T) {
++	writeCustom := func(t *testing.T, syms []string) ([]byte, *TOC) {
++		t.Helper()
++		path := filepath.Join(t.TempDir(), "index")
++		w, err := NewWriterWithOptions(t.Context(), path, WriterOptions{FormatVersion: FormatV4})
++		require.NoError(t, err)
++		for _, sym := range syms {
++			require.NoError(t, w.AddSymbol(sym))
++		}
++		require.NoError(t, w.Close())
++		data, err := os.ReadFile(path)
++		require.NoError(t, err)
++		toc, err := NewTOCFromByteSlice(realByteSlice(data))
++		require.NoError(t, err)
++		return data, toc
++	}
++	recomputePayloadCRC := func(b []byte, toc *TOC) {
++		payloadLen := binary.BigEndian.Uint64(b[toc.Symbols:])
++		crcPos := int(toc.Symbols) + 8 + int(payloadLen)
++		binary.BigEndian.PutUint32(b[crcPos:], crc32.Checksum(b[toc.Symbols+8:crcPos], castagnoliTable))
++	}
++
++	// Build 64 fixed-width symbols (7 bytes each: 1-byte length + 6 chars) so group 0
++	// occupies [toc.Symbols+12, toc.Symbols+12+32*7) with symbol 0 < "b!" < symbol 32.
++	baseSyms := make([]string, 64)
++	for i := range 32 {
++		baseSyms[i] = fmt.Sprintf("a%05d", i)
++	}
++	for i := 32; i < 64; i++ {
++		baseSyms[i] = fmt.Sprintf("z%05d", i)
++	}
++	data, toc := writeCustom(t, baseSyms)
++	g0Sym1 := int(toc.Symbols) + 12 + 7
++	g1Start := int(toc.Symbols) + 12 + 32*7
++
++	t.Run("short-group-no-bleed", func(t *testing.T) {
++		// Replace group 0's remaining 31 symbols (217 bytes) with one 215-byte string
++		// (2-byte uvarint length + 215 bytes = 217 bytes) under a valid payload CRC.
++		bad := slices.Clone(data)
++		n := binary.PutUvarint(bad[g0Sym1:], 215)
++		require.Equal(t, 2, n)
++		copy(bad[g0Sym1+2:g1Start], "a00001"+strings.Repeat("x", 209))
++		recomputePayloadCRC(bad, toc)
++
++		s, err := NewSymbols(realByteSlice(bad), FormatV4, int(toc.Symbols))
++		require.NoError(t, err)
++		_, err = s.Lookup(5)
++		require.ErrorIs(t, err, encoding.ErrInvalidSize)
++		_, err = s.ReverseLookup("a00020")
++		require.ErrorIs(t, err, encoding.ErrInvalidSize)
++		it := s.Iter()
++		for it.Next() {
++		}
++		require.EqualError(t, it.Err(), "invalid symbol count")
++	})
++
++	t.Run("extra-entries-in-group", func(t *testing.T) {
++		// Pack 54 sorted short symbols into the 217 bytes of group 0's symbols 1..31
++		// (53 4-byte entries + 1 5-byte entry = 217 bytes), all strictly between a00000 and z00032.
++		bad := slices.Clone(data)
++		p := g0Sym1
++		for k := range 53 {
++			bad[p] = 3
++			bad[p+1] = 'b'
++			bad[p+2] = '!'
++			bad[p+3] = byte('!' + k)
++			p += 4
++		}
++		copy(bad[p:g1Start], []byte{4, 'b', '!', '~', 'a'})
++		recomputePayloadCRC(bad, toc)
++
++		s, err := NewSymbols(realByteSlice(bad), FormatV4, int(toc.Symbols))
++		require.NoError(t, err)
++		_, err = s.Lookup(31)
++		require.EqualError(t, err, "invalid symbol count")
++		_, err = s.ReverseLookup("m")
++		require.EqualError(t, err, "invalid symbol count")
++		// A hit on the last expected symbol must also reject trailing entries.
++		_, err = s.ReverseLookup("b!?")
++		require.EqualError(t, err, "invalid symbol count")
++		it := s.Iter()
++		for it.Next() {
++		}
++		require.EqualError(t, it.Err(), "invalid symbol count")
++	})
++
++	t.Run("uneven-group-boundaries", func(t *testing.T) {
++		for _, tc := range []struct {
++			name   string
++			groups []int
++			want32 string
++		}{
++			{name: "long-first-group", groups: []int{33, 31, 32}, want32: "a00033"},
++			{name: "short-first-group", groups: []int{31, 33, 32}, want32: "a00031"},
++			{name: "short-first-group-by-4", groups: []int{28, 36, 32}, want32: "a00028"},
++		} {
++			t.Run(tc.name, func(t *testing.T) {
++				// Split 96 fixed-width symbols across the three sampled spans. The
++				// sampled first symbols stay sorted and the final group still ends at
++				// the payload boundary, so open succeeds with only intermediate group
++				// counts wrong.
++				const width = 7
++	
+```
+
+**File**: `tsdb/index/testdata/fuzz/FuzzIndexV4Directory/8d2986928980e6dc` (removed, +0/-2)
+```diff
+@@ -1,2 +0,0 @@
+-go test fuzz v1
+-[]byte("\x00\x00\x00\x02\x97\x97\x97\x97\x97\x97\xfbҡ\x01")
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20792** (2026-12-09): Release v3.16.7 (@SuperQ)
-- **PR #20790** (2026-12-09): tsdb/index, tsdb/encoding: harden index buffer and symbol decoders against bounds errors (@aknuds1)
-- **PR #20784** (2026-12-08): release-3.17: prepare 3.17.0-rc.1 (@bwplotka)
-- **PR #20760** (2026-12-08): promtool: accept mixed TLS client credential sources (@suhasagg)
-- **PR #20758** (2026-12-08): promtool: check Alertmanager TLS client files (@suhasagg)
-- **PR #20749** (2026-12-08): ci: fix zizmor workflow path filters for synced repos (@roidelapluie)
+- **PR #20863** (2026-12-14): chore: Remove zizmor (@SuperQ)
+- **PR #20850** (closed): promtool: return error instead of panicking on invalid --run regex (@nishant-devv)
+- **PR #20819** (2026-12-14): storage/remote: support gzip and zstd compression for RW2 receiver (rc.7) (@bwplotka)
+- **PR #20817** (2026-12-11): chore(deps): update module golang.org/x/net to v0.64.0 [security] (@renovate[bot])
+- **PR #20810** (2026-12-11): release-3.17: prepare 3.17.0 (@bwplotka)
+- **PR #20804** (2026-12-10): promql/parser: round duration literals to whole milliseconds (@roidelapluie)
 
 ---
 
@@ -2232,69 +2530,48 @@ Signed-off-by: Arve Knudsen <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tsdb/encoding: reject negative offsets and overflowing values in Decbuf
+## X. tsdb/index: harden V4 bounds/symbols, eliminate postings builder readback, and e
 
 **RULE**:
-When implementing operations in `tsdb/encoding/encoding.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tsdb/docs/format/index.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `24bcfb23`: tsdb/encoding: reject negative offsets and overflowing values in Decbuf. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2cca9365`: tsdb/index: harden V4 bounds/symbols, eliminate postings builder readback, and expand fuzzing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tsdb/encoding/encoding.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tsdb/docs/format/index.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	bsLen := bs.Len()
-	// Need at least a 4-byte length prefix and a 4-byte trailing checksum.
-	if off < 0 || bsLen < 8 || off > bsLen-8 {
-	l := binary.BigEndian.Uint32(b)
-	maxLen := bsLen - off - 8
-	if uint64(l) > uint64(maxLen) {
-	b = bs.Range(off+4, off+4+int(l)+4)
-	bsLen := bs.Len()
-	if off < 0 || bsLen < binary.MaxVarintLen32 || off > bsLen-binary.MaxVarintLen32 {
-	maxLen := bsLen - off - n - 4
-	if maxLen < 0 || l > uint64(maxLen) {
-	if length < 0 || bs.Len() < length {
-func (d *Decbuf) Uvarint() int     { return int(d.Uvarint64()) }
-func (d *Decbuf) Be32int() int     { return int(d.Be32()) }
-func (d *Decbuf) Be64int64() int64 { return int64(d.Be64()) }
-
-func (d *Decbuf) Uvarint32() uint32 {
-	v := d.Uvarint64()
-	if v > math.MaxUint32 {
-		d.E = ErrInvalidSize
-		return 0
-	}
-	return uint32(v)
-}
-	if d.E != nil {
-		return
-	}
-	if l < 0 || len(d.B) < l {
+in label-name and then label-value order, with no padding before the first page,
+between pages, or before the directory: page 0 starts immediately at
+`PostingsTable + 28`, and the directory starts immediately after the final page
+(or at `PostingsTable + 28` when there are zero groups). There is no whole-table
+uint32 length.
+values are valid. Values must be strictly increasing. The minimum postings
+offset must equal the page descriptor's first postings offset, so the first
+delta is zero. Each postings offset is the minimum plus the corresponding delta,
+without overflow, and must fall in the postings section. Postings frames do not
+overlap: for consecutive entries, `offset[i] + 8 + payloadLen[i] <= offset[i+1]`.
+Page size must fit a uint32. Writers target 64 KiB with at most 32 entries;
+readers accept up to 128 entries per page. An oversized single value gets a
+dedicated page.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if bs.Len() < off+4 {
-	l := int(binary.BigEndian.Uint32(b))
-	if bs.Len() < off+4+l+4 {
-	b = bs.Range(off+4, off+4+l+4)
-	if bs.Len() < off+binary.MaxVarintLen32 {
-	if bs.Len() < off+n+int(l)+4 {
-	if bs.Len() < length {
-func (d *Decbuf) Uvarint() int      { return int(d.Uvarint64()) }
-func (d *Decbuf) Uvarint32() uint32 { return uint32(d.Uvarint64()) }
-func (d *Decbuf) Be32int() int      { return int(d.Be32()) }
-func (d *Decbuf) Be64int64() int64  { return int64(d.Be64()) }
-	if len(d.B) < l {
+in label-name and then label-value order. There is no whole-table uint32 length.
+values are valid. Values must be strictly increasing. Each postings offset is
+the minimum plus the corresponding delta, without overflow, and must fall in
+the postings section. Page size must fit a uint32. Writers target 64 KiB with
+at most 32 entries; readers accept up to 128 entries per page. An oversized
+single value gets a dedicated page.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `24bcfb23` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2cca9365` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

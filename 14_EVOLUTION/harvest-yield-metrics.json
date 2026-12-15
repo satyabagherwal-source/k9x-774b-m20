@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T07:10:20.543Z",
-  "total_cycles_completed": 17965,
-  "total_learnings_persisted": 17965,
-  "total_rules_promoted": 15289,
+  "last_updated": "2026-12-15T07:26:47.602Z",
+  "total_cycles_completed": 17966,
+  "total_learnings_persisted": 17966,
+  "total_rules_promoted": 15290,
   "history": [
-    {
-      "timestamp": "2026-12-14T09:47:10.474Z",
-      "repository": "pingcap/tidb",
-      "learningId": "learn-github-pingcap-tidb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T10:04:31.687Z",
       "repository": "zed-industries/zed",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-15T07:10:20.543Z",
       "repository": "ytsaurus/ytsaurus",
       "learningId": "learn-github-ytsaurus-ytsaurus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T07:26:47.602Z",
+      "repository": "prometheus/prometheus",
+      "learningId": "learn-github-prometheus-prometheus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

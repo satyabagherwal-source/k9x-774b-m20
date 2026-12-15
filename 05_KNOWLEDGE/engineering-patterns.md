@@ -1106348,3 +1106348,90 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `d391670f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14126. tsdb/index: harden V4 bounds/symbols, eliminate postings builder readback, and e (Harvested from prometheus/prometheus)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "tsdb/index: harden V4 bounds/symbols, eliminate postings builder readback, and e",
+  "source": "prometheus/prometheus",
+  "source_url": "https://github.com/prometheus/prometheus",
+  "source_version": "c7aa3888",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-15T07:26:46.700Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-prometheus-prometheus",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [prometheus/prometheus](https://github.com/prometheus/prometheus) (Revision: `c7aa3888`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `tsdb/docs/format/index.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `2cca9365`: tsdb/index: harden V4 bounds/symbols, eliminate postings builder readback, and expand fuzzing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tsdb/docs/format/index.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+in label-name and then label-value order, with no padding before the first page,
+between pages, or before the directory: page 0 starts immediately at
+`PostingsTable + 28`, and the directory starts immediately after the final page
+(or at `PostingsTable + 28` when there are zero groups). There is no whole-table
+uint32 length.
+values are valid. Values must be strictly increasing. The minimum postings
+offset must equal the page descriptor's first postings offset, so the first
+delta is zero. Each postings offset is the minimum plus the corresponding delta,
+without overflow, and must fall in the postings section. Postings frames do not
+overlap: for consecutive entries, `offset[i] + 8 + payloadLen[i] <= offset[i+1]`.
+Page size must fit a uint32. Writers target 64 KiB with at most 32 entries;
+readers accept up to 128 entries per page. An oversized single value gets a
+dedicated page.
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+in label-name and then label-value order. There is no whole-table uint32 length.
+values are valid. Values must be strictly increasing. Each postings offset is
+the minimum plus the corresponding delta, without overflow, and must fall in
+the postings section. Page size must fit a uint32. Writers target 64 KiB with
+at most 32 entries; readers accept up to 128 entries per page. An oversized
+single value gets a dedicated page.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `2cca9365` are properly handled with clean fallback behavior.

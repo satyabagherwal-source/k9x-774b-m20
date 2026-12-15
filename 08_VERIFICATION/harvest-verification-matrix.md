@@ -19070,3 +19070,4 @@
 | `CYCLE-20261215-Q5AB` | `2026-12-15T06:59:50.723Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14123` | Yes (`d648fdca...`) |
 | `CYCLE-20261215-3EP5` | `2026-12-15T07:10:09.449Z` | `touchlab/Kermit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14124` | Yes (`427f0dcd...`) |
 | `CYCLE-20261215-3N8Z` | `2026-12-15T07:10:20.531Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14125` | Yes (`c763d192...`) |
+| `CYCLE-20261215-OSV8` | `2026-12-15T07:26:47.588Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14126` | Yes (`83847b41...`) |

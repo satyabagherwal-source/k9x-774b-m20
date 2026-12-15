@@ -6413,10 +6413,10 @@
     "repository": "prometheus/prometheus",
     "platform": "github",
     "sourceUrl": "https://github.com/prometheus/prometheus",
-    "sourceVersion": "d1b193ef",
+    "sourceVersion": "c7aa3888",
     "license": "Apache-2.0",
-    "contentHash": "327c066ccabdd5ef0c480d5811d7117ea279ba12184cddc238fdf8eabd601f92",
-    "lastHarvestedAt": "2026-12-12T09:42:43.921Z",
+    "contentHash": "83847b410e52909e8a070061497fd0e5bb48ade0e3e56dc4bccb764607693169",
+    "lastHarvestedAt": "2026-12-15T07:26:47.595Z",
     "learningId": "learn-github-prometheus-prometheus"
   },
   "meilisearch-meilisearch": {

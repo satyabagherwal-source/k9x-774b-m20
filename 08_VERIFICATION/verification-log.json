@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-2LY8",
-    "timestamp": "2026-12-12T21:18:19.808Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "15026f9b66e2f98e19ff79a2675849cfb16baadff6aafd976eca7211d8315d00",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-2O2E",
     "timestamp": "2026-12-12T21:18:22.550Z",
     "repository": "freenet/freenet-core",
@@ -7490,6 +7475,21 @@
     "repository": "ytsaurus/ytsaurus",
     "learningId": "learn-github-ytsaurus-ytsaurus",
     "contentHash": "c763d1927c5ca71506c5c3592762cf042888cc7f82b274477ff76240c6c9bc74",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-OSV8",
+    "timestamp": "2026-12-15T07:26:47.588Z",
+    "repository": "prometheus/prometheus",
+    "learningId": "learn-github-prometheus-prometheus",
+    "contentHash": "83847b410e52909e8a070061497fd0e5bb48ade0e3e56dc4bccb764607693169",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

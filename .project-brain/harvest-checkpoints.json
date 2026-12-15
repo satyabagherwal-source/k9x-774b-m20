@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T07:10:20.546Z",
+  "last_updated": "2026-12-15T07:26:47.605Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9711,14 +9711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prometheus-prometheus",
-      "content_hash": "327c066ccabdd5ef0c480d5811d7117ea279ba12184cddc238fdf8eabd601f92",
-      "verified_at": "2026-12-12T09:42:43.929Z",
+      "content_hash": "83847b410e52909e8a070061497fd0e5bb48ade0e3e56dc4bccb764607693169",
+      "verified_at": "2026-12-15T07:26:47.604Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T09:42:43.929Z"
+      "last_updated": "2026-12-15T07:26:47.604Z"
     },
     "meilisearch/meilisearch": {
       "repository": "meilisearch/meilisearch",
