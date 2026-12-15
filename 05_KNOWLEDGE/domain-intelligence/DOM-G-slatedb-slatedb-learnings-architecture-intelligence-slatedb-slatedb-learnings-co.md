@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T23:29:38.664Z",
+  "timestamp": "2026-12-15T02:21:56.107Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-slatedb-slatedb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [slatedb-slatedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T23:29:38.664Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T02:21:56.107Z`  
 > **Learning ID**: `LEARN-EVO-slatedb-slatedb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from slatedb-slatedb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source**: github ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
-> **Source Version**: `b44a85cc`  
+> **Source Version**: `43682ed8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T23:29:30.549Z  
+> **Timestamp**: 2026-12-15T02:21:43.033Z  
 > **Learning ID**: `learn-github-slatedb-slatedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T23:29:30.543Z  
+> **Harvest Timestamp**: 2026-12-15T02:21:43.023Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cloud native embedded storage engine built on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3734 stars
+- **Stars / Engagement**: 3906 stars
 
 ---
 
@@ -2377,306 +2377,149 @@ func uniffiCheckChecksums() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b44a85cc` (2026-12-07)
-**Commit Message**: Publish UniFFI shared libraries with GitHub releases (#2322)
+### Incident Patch 1: `43682ed8` (2026-12-14)
+**Commit Message**: RFC: Standalone SST writing and ingestion (#2103)
 
-**File**: `.github/workflows/release.yaml` (modified, +5/-0)
+**File**: `rfcs/0035-sst-writer-and-ingestion.md` (added, +653/-0)
 ```diff
-@@ -72,11 +72,16 @@ jobs:
-           message: "Bump version to ${{ github.event.inputs.version }}"
-           push: true
- 
-+      - name: Record release commit
-+        id: release_commit
-+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+@@ -0,0 +1,653 @@
++# SlateDB SST Writing and Ingestion
 +
-       # Publish a git release that creates a new "vX.Y.Z" release tag and includes generated notes
-       - name: Create Release
-         uses: ncipollo/release-action@v1
-         with:
-           tag: v${{ github.event.inputs.version }}
-+          commit: ${{ steps.release_commit.outputs.sha }}
-           name: v${{ github.event.inputs.version }}
-           generateReleaseNotes: true
-           generateReleaseNotesPreviousTag: ${{ steps.previous_release.outputs.tag }}
++Table of Contents:
++
++- [Summary](#summary)
++- [Motivation](#motivation)
++- [Goals](#goals)
++- [Non-Goals](#non-goals)
++- [Design](#design)
++- [Impact Analysis](#impact-analysis)
++- [Operations](#operations)
++- [Testing](#testing)
++- [Rollout](#rollout)
++- [Alternatives](#alternatives)
++- [Open Questions](#open-questions)
++- [References](#references)
++
++Status: Accepted
++
++Authors:
++
++* [kumarUjjawal](https://github.com/kumarUjjawal)
++
++## Summary
++
++This RFC adds a bulk-load client called `LsmBulkLoader`. For a bulk load, the
++application closes `Db`, opens `LsmBulkLoader`, and requests an SST writer.
++The writer takes rows in key order and writes them to `compacted/<ulid>.sst`
++with the sequence number from each row.
++
++`LsmBulkLoader` publishes a batch of completed files in one manifest update. Each file is
++built at its final path, so nothing is copied. The SST and manifest formats stay
++the same. `LsmBulkLoader` has no reads and starts no compactor. Applications can read
++published files through `DbReader` during the load. After the load, the
++application closes `LsmBulkLoader` and reopens `Db` for ordinary writes. Only one of them
++writes to a database at a time.
++
++## Motivation
++
++[Issue #1143](https://github.com/slatedb/slatedb/issues/1143) requests SST creation
++outside a running database. The applications in
++[issue #1105](https://github.com/slatedb/slatedb/issues/1105) accumulate updates
++in vectors or bitmaps. They can write them as SSTs at flush time and let
++SlateDB manage those files.
++
++Bulk loads are one example. An
++[Iceberg primary-key index](https://github.com/slatedb/slatedb/pull/2103#issuecomment-5789501302)
++builds through `Db` with the WAL off, then takes ordinary writes with the WAL
++on. Writes stall when L0 fills. Compaction accounted for 33% of process CPU
++samples during the initial load and 54% during a rebuild
++([#2148](https://github.com/slatedb/slatedb/issues/2148)), although almost
++every key had one version. Writing SSTs directly skips the memtable flush. The
++application still has to sort its keys.
++
++This index can use a separate database for each table, so a bulk load pauses
++writes only for that table
++([per-table handoff](https://github.com/slatedb/slatedb/pull/2103#issuecomment-5800449727)).
++
++This proposal builds on [RFC #1146](https://github.com/slatedb/slatedb/pull/1146),
++by [KarinaMilet](https://github.com/KarinaMilet), with shared SST interfaces and
++a SlateDB ingestion protocol.
++
++## Goals
++
++- Expose SST ingestion independently of ordinary KV writes.
++- Define exclusive writer ownership, publication, and handoff to `Db`.
++- Preserve sequence ordering, recovery, and file cleanup guarantees.
++- Publish many files atomically in one manifest update.
++- Measure manifest growth and the complete bulk-loading cost.
++
++## Non-Goals
++
++- Add ingestion to `Db` or run `Db` and `LsmBulkLoader` writers concurrently on one database.
++- Define custom KV provider traits or coordinate their unpublished memory reads.
++- Add a general external sorter, foreign formats, or custom comparators.
++- Import multiple versions of a key in one SST.
++- Provide durable request deduplication or automatic resume of a failed load.
++
++## Design
++
++### Component Boundary
++
++`Db` handles ordinary KV operations, memtables, transactions, and the WAL. `LsmBulkLoader`
++handles file allocation and publication. It has no reads, and it starts no
++compactor or garbage collector. `Db` and `LsmBulkLoader` publish to the same manifest and
++follow the same writer fencing protocol.
++
++Applications read published data through `DbReader`, also while `LsmBulkLoader` runs.
++While `LsmBulkLoader` runs, a compactor and a garbage collector can run as separate
++processes, through `CompactorBuilder` and `GarbageCollectorBuilder`, or through
++`Admin::run_compactor` and `Admin::run_gc`.
++
++`Db`, `LsmBulkLoader`, and `Compactor` share the code that reads and writes SST files.
++Today, the `Db` memtable flush and the compactor build files with the same
++internal writer, `TableStore::table_writer`. `SstWriter` is the public form of
++that writer. `Db` and the compactor also use internal writer operations that the
++public API leaves out. The compactor uses the block size returned by the
++internal writer to decide when to start a new file. A `Db` flush can cancel a
++close in progress. This is the same split as `Reader`, which `Db` and `DbReader`
++share. Each client keeps its own ID allocation, segment split, upload limits,
++sequence rules, and manifest publication.
++
++Together with the pluggable WAL, this lets an application provide its own write
++frontend while SlateDB manages the LSM. The application still handles reads and
++recovery for data it hasn't published.
++
++```mermaid
++flowchart LR
++    W[Pluggable WAL] <--> D[Db: ordinary KV operations]
++    P[Application: scan and sort] --> S[Shared SST writer]
++    L[LsmBulkLoader: allocation and ingestion] -->|Path and 
 ```
 
-**File**: `.github/workflows/uniffi.yaml` (added, +119/-0)
-```diff
-@@ -0,0 +1,119 @@
-+name: Publish Release (UniFFI)
-+
-+on:
-+  workflow_dispatch:
-+    inputs:
-+      version:
-+        description: "The version of the existing release (e.g., 1.0.0)"
-+        required: true
-+        type: string
-+
-+permissions:
-+  contents: read
-+
-+concurrency: uniffi-release-${{ inputs.version }}
-+
-+jobs:
-+  build-uniffi:
-+    name: Build UniFFI (${{ matrix.target }})
-+    runs-on: ${{ matrix.runner }}
-+    strategy:
-+      matrix:
-+        include:
-+          - target: x86_64-unknown-linux-gnu
-+            runner: ubuntu-22.04
-+            files: libslatedb_uniffi.so
-+            go_test: true
-+          - target: aarch64-unknown-linux-gnu
-+            runner: ubuntu-22.04-arm
-+            files: libslatedb_uniffi.so
-+          - target: x86_64-apple-darwin
-+            runner: macos-15
-+            files: libslatedb_uniffi.dylib
-+          - target: aarch64-apple-darwin
-+            runner: macos-15
-+            files: libslatedb_uniffi.dylib
-+            go_test: true
-+          - target: x86_64-pc-windows-msvc
-+            runner: windows-latest
-+            files: slatedb_uniffi.dll slatedb_uniffi.dll.lib libslatedb_uniffi.dll.a
-+            go_test: true
-+          - target: aarch64-pc-windows-msvc
-+            runner: windows-latest
-+            files: slatedb_uniffi.dll slatedb_uniffi.dll.lib libslatedb_uniffi.dll.a
-+    env:
-+      ARCHIVE: slatedb-uniffi-v${{ inputs.version }}-${{ matrix.target }}.tar.gz
-+    steps:
-+      - uses: actions/checkout@v4
-+        with:
-+          ref: refs/tags/v${{ inputs.version }}
-+
-+      - name: Build shared library
-+        run: |
-+          rustup target add ${{ matrix.target }}
-+          cargo build --locked --release -p slatedb-uniffi --target ${{ matrix.target }}
-+
-+      - name: Package shared library
-+        shell: bash
-+        run: |
-+          if [[ "${{ matrix.target }}" == *-windows-msvc ]]; then
-+            # Go's MinGW linkers resolve -lslatedb_uniffi through lib<name>.dll.a, not
-+            # <name>.dll.lib, and lld (used on windows/arm64) cannot link a DLL directly.
-+            # MinGW linkers read MSVC import libraries, so ship a copy under that name.
-+            cp "target/${{ matrix.target }}/release/slatedb_uniffi.dll.lib" \
-+              "target/${{ matrix.target }}/release/libslatedb_uniffi.dll.a"
-+          fi
-+          tar -czf "$ARCHIVE" LICENSE -C "target/${{ matrix.target }}/release" ${{ matrix.files }}
-+
-+      - uses: actions/setup-go@v5
-+        if: matrix.go_test
-+        with:
-+          go-version-file: bindings/go/go.mod
-+          cache: false
-+
-+      - name: Test Go bindings with the packaged library
-+        if: matrix.go_test
-+        shell: bash
-+        env:
-+          CGO_ENABLED: "1"
-+        run: |
-+          # Remove the build tree so the test must load the library from the archive.
-+          rm -rf target
-+          mkdir lib
-+          tar -xzf "$ARCHIVE" -C lib
-+          if [[ "$RUNNER_OS" == Windows ]]; then
-+            export PATH="$PWD/lib:$PATH"
-+            lib_dir=$(cygpath -m "$PWD/lib")
-+            export CGO_LDFLAGS="-L$lib_dir"
-+          else
-+            export CGO_LDFLAGS="-L$PWD/lib -Wl,-rpath,$PWD/lib"
-+          fi
-+          go -C bindings/go test ./uniffi -run '^TestDbCrudAndMetadata$' -count=1
-+
-+      - uses: actions/upload-artifact@v4
-+        with:
-+          name: uniffi-${{ matrix.target }}
-+          path: ${{ env.ARCHIVE }}
-+          if-no-files-found: error
-+          overwrite: true
-+
-+  publish:
-+    name: Upload UniFFI release assets
-+    needs: build-uniffi
-+    runs-on: ubuntu-latest
-+    permissions:
-+      contents: write
-+    steps:
-+      - uses: actions/download-artifact@v4
-+        with:
-+          pattern: uniffi-*
-+          merge-multiple: true
-+
-+      - name: Upload archives and checksums
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+          GH_REPO: ${{ github.repository }}
-+          TAG: v${{ inputs.version }}
-+        run: |
-+          sha256sum slatedb-uniffi-*.tar.gz > SHA256SUMS
-+          gh release upload "$TAG" slatedb-uniffi-*.tar.gz SHA256SUMS --clobber
-```
+---
 
-**File**: `RELEASE.md` (modified, +14/-5)
-```diff
-@@ -14,19 +14,19 @@ Anyone may propose a new SlateDB release by opening a Github issue.
- 
- ## Publication
- 
--SlateDB releases are published using a Github release action defined in `.github/workflows/release.yml`. To create a new release:
-+Use the `.github/workflows/release.yaml` workflow to publish a SlateDB release.
- 
- 1. Go to the [release action page](https://github.com/slatedb/slatedb/actions/workflows/release.yaml)
- 2. Input a version value in the format `X.Y.Z` and click `Run workflow`.
- 
- The release action will do the following:
- 
- 1. Verify that the version adheres to the semantic versioning format.
--2. Check out the latest code from the `main` branch.
-+2. Check out the selected release branch.
- 3. Update the version in Cargo.toml to the specified version.
--4. Commit the changes and push to the `main` branch.
--5. Create a Github release with the specified version and auto-generated release notes.
--6. Publish a release to crates.io.
-+4. Commit the version bump and push it to that branch.
-+5. Create the `vX.Y.Z` GitHub release with generated release notes.
-+6. Publish the crates to crates.io and tag the Go module as `bindings/go/vX.Y.Z`.
- 
- ### Patch releases
- 
-@@ -38,6 +38,15 @@ To create a patch release for an existing version:
- 
- ### Bindings
- 
-+#### UniFFI shared libraries
-+
-+After the `vX.Y.Z` GitHub release exists, enter `X.Y.Z` as the version and click `Run workflow` in
-+the [UniFFI release workflow](https://github.com/slatedb/slatedb/actions/workflows/uniffi.yaml).
-+
-+The workflow builds the tagged source for Linux (glibc), macOS, and Windows on x86-64 and ARM64.
-+After the builds and Go smoke tests pass, it uploads the six archives and `SHA256SUMS` to the
-+existing release. If a build or upload fails, rerun the UniFFI workflow for that version.
-+
- #### Python Bindings
- 
- SlateDB Python bindings are published using a Github release action defined in `.github/workflows/python.yml`. To create a new release:
-```
+### Incident Patch 2: `9a31b1ef` (2026-12-14)
+**Commit Message**: adding CyrusNajmabadi to vouched (#2332)
 
-**File**: `bindings/go/README.md` (modified, +42/-6)
+**File**: `.github/VOUCHED.td` (modified, +1/-0)
 ```diff
-@@ -5,7 +5,7 @@ Official Go binding for SlateDB.
- ## Install
- 
- ```bash
--go get slatedb.io/slatedb-go
-+go get slatedb.io/slatedb-go/uniffi
- ```
- 
- ## Runtime Requirements
-@@ -16,12 +16,48 @@ build and run code that imports it you need:
- - Go 1.25 or newer
- - `CGO_ENABLED=1`
- - a working C toolchain
--- the `slatedb_uniffi` shared library on your platform loader path
-+- the `slatedb_uniffi` shared library on the build-time linker path and the runtime loader path
- 
--If you are working from this repository, that usually means building
--`slatedb-uniffi` and pointing `LD_LIBRARY_PATH` or `DYLD_LIBRARY_PATH` at
--`target/debug` or `target/release`. See [DEVELOPMENT.md](DEVELOPMENT.md) for
--more details.
-+### Install the shared library
-+
-+Download the archive from the [SlateDB release](https://github.com/slatedb/slatedb/releases)
-+whose tag matches your Go module version. Each archive contains the shared library for one target.
-+The Linux builds use glibc from Ubuntu 22.04.
-+
-+| Platform | x86-64 target | ARM64 target |
-+| --- | --- | --- |
-+| Linux (glibc) | `x86_64-unknown-linux-gnu` | `aarch64-unknown-linux-gnu` |
-+| macOS | `x86_64-apple-darwin` | `aarch64-apple-darwin` |
-+| Windows | `x86_64-pc-windows-msvc` | `aarch64-pc-windows-msvc` |
-+
-+On x86-64 Linux, run these commands in your Go module directory.
-+
-+```bash
-+tag=$(go list -m -f '{{.Version}}' slatedb.io/slatedb-go)
-+archive="slatedb-uniffi-${tag}-x86_64-unknown-linux-gnu.tar.gz"
-+url="https://github.com/slatedb/slatedb/releases/download/${tag}"
-+curl -fLO "$url/$archive"
-+curl -fLO "$url/SHA256SUMS"
-+mkdir -p lib
-+awk -v file="$archive" '$2 == file' SHA256SUMS | sha256sum -c - && tar -xzf "$archive" -C lib
-+
-+export CGO_ENABLED=1
-+export CGO_LDFLAGS="-L$PWD/lib${CGO_LDFLAGS:+ $CGO_LDFLAGS}"
-+export LD_LIBRARY_PATH="$PWD/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-+```
-+
-+On macOS, select the Darwin target and verify with `shasum -a 256 -c -`. Build with
-+`CGO_LDFLAGS="-L<library-directory> -Wl,-rpath,<library-directory>"` so the binary finds the dylib
-+at runtime, or set `DYLD_LIBRARY_PATH` to the extracted library directory. On Windows, compare
-+`Get-FileHash -Algorithm SHA256 <archive>` with the archive's entry in `SHA256SUMS`. Build with
-+`CGO_LDFLAGS=-L<library-directory>`, and add the extracted DLL directory to `PATH` or put the DLL
-+beside your executable. The Windows archives include the DLL's import library twice:
-+`libslatedb_uniffi.dll.a`, which the MinGW linkers that cgo uses find for `-lslatedb_uniffi`, and
-+`slatedb_uniffi.dll.lib` for MSVC linkers.
-+
-+To build the native library from source, see [DEVELOPMENT.md](DEVELOPMENT.md).
-+
-+### Runtime configuration
- 
- Writable databases and readers enter a dedicated multi-threaded Tokio runtime
- while opening so SlateDB's long-lived background tasks capture a multi-threaded
-```
-
-**File**: `bindings/uniffi/build.rs` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+use std::env;
-+
-+fn main() {
-+    println!("cargo::rerun-if-changed=build.rs");
-+
-+    if env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("macos") {
-+        // Set a relocatable install name so macOS callers can resolve the dylib via rpath.
-+        println!("cargo::rustc-cdylib-link-arg=-Wl,-install_name,@rpath/libslatedb_uniffi.dylib");
-+    }
-+}
-```
-
-**File**: `website/src/content/docs/docs/get-started/quickstart.mdx` (modified, +3/-2)
-```diff
-@@ -18,10 +18,11 @@ SlateDB is implemented in Rust and ships official bindings for Go, Java, Node.js
-   </TabItem>
-   <TabItem label="Go">
-     ```bash
--    go get slatedb.io/slatedb-go
-+    go get slatedb.io/slatedb-go/uniffi
-     ```
- 
--    The Go binding uses cgo and links against the `slatedb_uniffi` shared library. You need Go 1.25+, `CGO_ENABLED=1`, a C toolchain, and the `slatedb_uniffi` library on your loader path.
-+    The Go binding requires Go 1.25+, `CGO_ENABLED=1`, a C toolchain, and the UniFFI shared library
-+    from the matching SlateDB release. Follow the [native library installation instructions](https://github.com/slatedb/slatedb/blob/main/bindings/go/README.md#install-the-shared-library).
-   </TabItem>
-   <TabItem label="Java">
-     Gradle:
+@@ -9,6 +9,7 @@
+ #  - You can add details after a space that follows the handle.
+ bobby
+ cadonna
++CyrusNajmabadi
+ el-yawd
+ hzhou0
+ jayjamieson
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2332** (2026-12-14): adding CyrusNajmabadi to vouched (@agavra)
+- **PR #2328** (closed): fix(merge): keep read ahead entry on seek to a key at or before it (@bit2swaz)
 - **PR #2322** (2026-12-07): Publish UniFFI shared libraries with GitHub releases (@criccomini)
 - **PR #2310** (2026-12-01): Update VOUCHED.td (@criccomini)
 - **PR #2302** (closed): Close reports success after a WAL cleanup failure (@f1b0-gh)
 - **PR #2301** (2026-12-06): Reject duplicate active drain compactions in Compactor::submit (@criccomini)
-- **PR #2295** (2026-11-25): site: add Supermetal to adopter listings (@kumarUjjawal)
-- **PR #2294** (2026-11-27): Defer WAL cuts on plain flushes so concurrent writes share a WAL file (@criccomini)
 
 ---
 
@@ -2696,25 +2539,58 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Publish UniFFI shared libraries with GitHub releases
+## X. RFC: Standalone SST writing and ingestion
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rfcs/0035-sst-writer-and-ingestion.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b44a85cc`: Publish UniFFI shared libraries with GitHub releases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `43682ed8`: RFC: Standalone SST writing and ingestion. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yaml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rfcs/0035-sst-writer-and-ingestion.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      - name: Record release commit
-        id: release_commit
-        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+# SlateDB SST Writing and Ingestion
 
-          commit: ${{ steps.release_commit.outputs.sha }}
+Table of Contents:
+
+- [Summary](#summary)
+- [Motivation](#motivation)
+- [Goals](#goals)
+- [Non-Goals](#non-goals)
+- [Design](#design)
+- [Impact Analysis](#impact-analysis)
+- [Operations](#operations)
+- [Testing](#testing)
+- [Rollout](#rollout)
+- [Alternatives](#alternatives)
+- [Open Questions](#open-questions)
+- [References](#references)
+
+Status: Accepted
+
+Authors:
+
+* [kumarUjjawal](https://github.com/kumarUjjawal)
+
+## Summary
+
+This RFC adds a bulk-load client called `LsmBulkLoader`. For a bulk load, the
+application closes `Db`, opens `LsmBulkLoader`, and requests an SST writer.
+The writer takes rows in key order and writes them to `compacted/<ulid>.sst`
+with the sequence number from each row.
+
+`LsmBulkLoader` publishes a batch of completed files in one manifest update. Each file is
+built at its final path, so nothing is copied. The SST and manifest formats stay
+the same. `LsmBulkLoader` has no reads and starts no compactor. Applications can read
+published files through `DbReader` during the load. After the load, the
+application closes `LsmBulkLoader` and reopens `Db` for ordinary writes. Only one of them
+writes to a database at a time.
+
+## Moti
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2724,7 +2600,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b44a85cc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `43682ed8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

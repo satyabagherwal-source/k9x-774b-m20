@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T02:08:32.737Z",
+  "last_updated": "2026-12-15T02:21:57.138Z",
   "total_verified_learnings": 9320,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35783,
+  "total_items": 35790,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -236553,8 +236553,8 @@
       "slug": "slatedb-slatedb",
       "platform": "github",
       "source_url": "https://github.com/slatedb/slatedb",
-      "source_version": "f2bebfad",
-      "content_hash": "9ad3cedf61ef16ce2487b0628b52abde3753bbff650410301d8c8407949907b0",
+      "source_version": "43682ed8",
+      "content_hash": "5b637b27ef0e9aad5e95b56677b80ece73b0ec1ad4598bb5b1be8259863f46e9",
       "dossier_path": "07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
       "promoted_rules": [
@@ -236649,7 +236649,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T02:24:26.829Z",
+      "verified_at": "2026-12-15T02:21:43.678Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236691,10 +236691,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "repository": "slatedb/slatedb",
-      "source_version": "f2bebfad",
-      "content_hash": "9406a193565bb17a465a849a27b6a8edd6cb7b48866bfc14f7da8a6c6c492f92",
+      "source_version": "43682ed8",
+      "content_hash": "264ce5fce340cb55d2fb7a54590cec74ec2e353937ce44aa942b899289c63433",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T02:24:28.080Z"
+      "persisted_at": "2026-12-15T02:21:45.217Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb",
@@ -236703,10 +236703,10 @@
       "relative_path": "08_VERIFICATION/slatedb-slatedb-verification-protocol-empirical-defect-shield-for-slatedb-slated.md",
       "title": "Verification Protocol: Empirical Defect Shield for slatedb/slatedb",
       "repository": "slatedb/slatedb",
-      "source_version": "f2bebfad",
-      "content_hash": "ac60de914f143fb6061fe03516c7efc809e8a02c057fa672091e83db7640e34a",
+      "source_version": "43682ed8",
+      "content_hash": "9a9fb07f34078270997905695478d0b557ced2d2a53cdf18e592e504489449a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T02:24:28.431Z"
+      "persisted_at": "2026-12-15T02:21:45.613Z"
     },
     "learn-github-nucleoidai-nucleoid": {
       "learning_id": "learn-github-nucleoidai-nucleoid",
@@ -259250,8 +259250,8 @@
       "slug": "gitoxidelabs-gitoxide",
       "platform": "github",
       "source_url": "https://github.com/GitoxideLabs/gitoxide",
-      "source_version": "8a1abeed",
-      "content_hash": "8194f9181d9fb7fdb183235e1bec5dedb2cf6f06dfe84cfb49bcb5120b586126",
+      "source_version": "820cd827",
+      "content_hash": "c5c428965dccb774e37a42d0263aabb25c5c58ad66fdf19ebbd489fb79220092",
       "dossier_path": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "promoted_rules": [
@@ -259389,6 +259389,11 @@
           "number": 13793,
           "title": "lock the target of a symlinked index during discard",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14090,
+          "title": "keep scanning after worktree entry access errors",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259396,7 +259401,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T05:17:08.879Z",
+      "verified_at": "2026-12-15T02:21:33.200Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259438,10 +259443,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "8a1abeed",
-      "content_hash": "8db6309fb8bfbd5093fa3fcba8cb874bbb1eff87cac4572aca7f1434b6399b30",
+      "source_version": "820cd827",
+      "content_hash": "4ad9792f21ba9d0056517cc50c2441f4ba76c5249285dcb0fc2ff10329db45a8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T05:17:09.991Z"
+      "persisted_at": "2026-12-15T02:21:34.601Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide",
@@ -259450,10 +259455,10 @@
       "relative_path": "08_VERIFICATION/gitoxidelabs-gitoxide-verification-protocol-empirical-defect-shield-for-gitoxide.md",
       "title": "Verification Protocol: Empirical Defect Shield for GitoxideLabs/gitoxide",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "8a1abeed",
-      "content_hash": "f20e16a88f6f0776951dcaff6b5e9173d2c6061fa68fb62dc59f773b001354a3",
+      "source_version": "820cd827",
+      "content_hash": "74e73205baaef5d2b13683a1990b63da5e56fa3183824d89b724317d74760159",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T05:17:10.598Z"
+      "persisted_at": "2026-12-15T02:21:35.101Z"
     },
     "learn-github-melnixdev-seo-crawl-audit": {
       "learning_id": "learn-github-melnixdev-seo-crawl-audit",
@@ -259635,9 +259640,9 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "34ad3b150a43db5a540b197b7fea2bd235412e2a6e480d11c4ec7884d7703c24",
+      "content_hash": "854824fdb75b048a510d997458c87e580339da126ef13b90a5900b832726ed9f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T05:17:25.368Z"
+      "persisted_at": "2026-12-15T02:21:50.159Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning",
@@ -259647,9 +259652,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gitoxidelabs-gitoxide-learnings",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d0f88516a40b6c632746f00ab3473b203b952956ba82f393927fe893029f8d4",
+      "content_hash": "c35d8134d427b2f4eae0830be4f438c2934aec6ca2a60e3b55b23e61bd517b17",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T05:17:25.851Z"
+      "persisted_at": "2026-12-15T02:21:50.567Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv",
@@ -266105,9 +266110,9 @@
       "title": "Architecture Intelligence: slatedb-slatedb-learnings Core Invariants",
       "repository": "slatedb-slatedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "039dcda8d09d45f76edfcde0649ef9c82614dac2d8aa3a3c1606fdddda24661e",
+      "content_hash": "5a558e6d648123bb7f54f18684b4189d241b9f57b3221deea9e7cc861bf73a2b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T23:29:39.119Z"
+      "persisted_at": "2026-12-15T02:21:56.741Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb-learnings",
@@ -266117,9 +266122,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for slatedb-slatedb-learnings",
       "repository": "slatedb-slatedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "8988275c014f54303f8e51ed96b69d62aadd6d5283afcc48a54a39869a89cf8a",
+      "content_hash": "9b53a5e1ddc8cb9620fd9934b2c6f612eadcce8f2f667b93b4cd3f375f5274de",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T23:29:39.376Z"
+      "persisted_at": "2026-12-15T02:21:57.138Z"
     },
     "candidate_directive-hook-keep-regex-fragments-from-widening-bash-heredoc-dialects-skip-ci": {
       "item_id": "candidate_directive-hook-keep-regex-fragments-from-widening-bash-heredoc-dialects-skip-ci",
@@ -397862,8 +397867,8 @@
       "slug": "goss-org-goss",
       "platform": "github",
       "source_url": "https://github.com/goss-org/goss",
-      "source_version": "bd552484",
-      "content_hash": "2a79989d6c3cd3ad4c38a86aa743baf197c4fd3173f6714e8f62f870655802b1",
+      "source_version": "2862c50c",
+      "content_hash": "270a4ef420a800967d3584bd7993540fb7690c4e925edc672344c5cc63498801",
       "dossier_path": "07_PROJECT_LEARNING/goss-org-goss-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/goss-org-goss-learnings.md",
       "promoted_rules": [
@@ -397881,6 +397886,11 @@
           "number": 13603,
           "title": "bump Go to 1.27.5",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14091,
+          "title": "build(deps): bump github/codeql-action from 4.39.5 to 4.39.6",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -397888,7 +397898,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T04:36:47.910Z",
+      "verified_at": "2026-12-15T02:21:40.816Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -397930,10 +397940,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goss-org-goss-architecture-intelligence-goss-org-goss-core-invariants.md",
       "title": "Architecture Intelligence: goss-org/goss Core Invariants",
       "repository": "goss-org/goss",
-      "source_version": "bd552484",
-      "content_hash": "1a3513de5893f81780af6441d20fcf5610457d9c52c8ba7815638e50b5ec097b",
+      "source_version": "2862c50c",
+      "content_hash": "503f09ae0c42be40b1acc901509667d1957dfad356881550737ca8b91b74d926",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T04:36:49.378Z"
+      "persisted_at": "2026-12-15T02:21:42.251Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goss-org-goss": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goss-org-goss",
@@ -397942,10 +397952,10 @@
       "relative_path": "08_VERIFICATION/goss-org-goss-verification-protocol-empirical-defect-shield-for-goss-org-goss.md",
       "title": "Verification Protocol: Empirical Defect Shield for goss-org/goss",
       "repository": "goss-org/goss",
-      "source_version": "bd552484",
-      "content_hash": "94308f70f50af805204c6ad61322c2056cc95ebf64a3a2a82074bd7d2ac5752c",
+      "source_version": "2862c50c",
+      "content_hash": "7c7be7dd2a09193a0077a2da3c2a467b60e4add802008b9bc9fd71a8b2098358",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T04:36:49.781Z"
+      "persisted_at": "2026-12-15T02:21:42.763Z"
     },
     "rule-11385": {
       "learning_id": "rule-11385",
@@ -397993,9 +398003,9 @@
       "title": "Architecture Intelligence: goss-org-goss-learnings Core Invariants",
       "repository": "goss-org-goss-learnings",
       "source_version": "HEAD",
-      "content_hash": "b6d4eea21d09c8bf2ccf32615535463efe378ba9478b89e026aebc2b684f81da",
+      "content_hash": "3d8c969a8b9d8b675d2dec1d7526b51deedb45aa233dd041279924153d42157c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T04:37:46.526Z"
+      "persisted_at": "2026-12-15T02:21:53.271Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goss-org-goss-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goss-org-goss-learnings",
@@ -398005,9 +398015,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for goss-org-goss-learnings",
       "repository": "goss-org-goss-learnings",
       "source_version": "HEAD",
-      "content_hash": "3142f22e57c786435205d35f4a4062c0d616168206c62e0f6f4545b7de85146a",
+      "content_hash": "57ab84a9a54691061147fc630e7bb058d1ac78fc4cc817e4df74fa261760e3ed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T04:37:46.971Z"
+      "persisted_at": "2026-12-15T02:21:53.676Z"
     },
     "rule-11386": {
       "learning_id": "rule-11386",
@@ -500471,6 +500481,94 @@
       "content_hash": "4cd898eac032bed2e3a2ccbfd2f68297e006afd723863a73fea3114c0fd17736",
       "domain_letter": "F",
       "persisted_at": "2026-12-15T02:08:27.941Z"
+    },
+    "rule-14090": {
+      "learning_id": "rule-14090",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14090,
+      "title": "keep scanning after worktree entry access errors",
+      "source_url": "https://github.com/GitoxideLabs/gitoxide",
+      "source_version": "820cd827",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T02:21:33.200Z"
+    },
+    "candidate_directive-keep-scanning-after-worktree-entry-access-errors": {
+      "item_id": "candidate_directive-keep-scanning-after-worktree-entry-access-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SA4Y-keep-scanning-after-worktree-entry-access-errors.md",
+      "title": "keep scanning after worktree entry access errors",
+      "repository": "GitoxideLabs/gitoxide",
+      "source_version": "820cd827",
+      "content_hash": "0ff3c530cf6f5db6556405c9e3d820ee6ee3bec90465ef691c15659786425d55",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T02:21:34.164Z"
+    },
+    "rule-14091": {
+      "learning_id": "rule-14091",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14091,
+      "title": "build(deps): bump github/codeql-action from 4.39.5 to 4.39.6",
+      "source_url": "https://github.com/goss-org/goss",
+      "source_version": "2862c50c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T02:21:40.816Z"
+    },
+    "candidate_directive-build-deps-bump-github-codeql-action-from-4-39-5-to-4-39-6": {
+      "item_id": "candidate_directive-build-deps-bump-github-codeql-action-from-4-39-5-to-4-39-6",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SOJG-build-deps-bump-github-codeql-action-from-4-39-5-to-4-39-6.md",
+      "title": "build(deps): bump github/codeql-action from 4.39.5 to 4.39.6",
+      "repository": "goss-org-goss-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3fad1fd6c5b4aca43624b03da0757e6ca872bf6e9a09043573bd9bfedc2f43bc",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T02:21:52.828Z"
+    },
+    "candidate_directive-standalone-sst-writing-and-ingestion": {
+      "item_id": "candidate_directive-standalone-sst-writing-and-ingestion",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SICI-standalone-sst-writing-and-ingestion.md",
+      "title": "Standalone SST writing and ingestion",
+      "repository": "slatedb/slatedb",
+      "source_version": "43682ed8",
+      "content_hash": "761c04dc46a3fa6d343782236dd1cb59daadbdcde6ccac65938f4c0f3daec0d3",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-15T02:21:44.804Z"
+    },
+    "candidate_directive-gix-status-keep-scanning-after-worktree-entry-access-errors": {
+      "item_id": "candidate_directive-gix-status-keep-scanning-after-worktree-entry-access-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SM4R-gix-status-keep-scanning-after-worktree-entry-access-errors.md",
+      "title": "gix-status): keep scanning after worktree entry access errors",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3e732593b83f7911ae1995004f869aeb45fae84235f73d80d12b1d4a9460996a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T02:21:49.709Z"
+    },
+    "candidate_directive-rfc-standalone-sst-writing-and-ingestion": {
+      "item_id": "candidate_directive-rfc-standalone-sst-writing-and-ingestion",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SR8J-rfc-standalone-sst-writing-and-ingestion.md",
+      "title": "RFC: Standalone SST writing and ingestion",
+      "repository": "slatedb-slatedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e785f237c047de66505fde28a1be4f35a97a98a2442663e8e312a4cd0a26df6f",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-15T02:21:56.332Z"
     }
   },
   "ai-builder-brain": {

@@ -19066,3 +19066,6 @@ Every entry in this ledger must capture:
 | `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `744d547c` | Multi-dimensional audit evidence | 2026-12-15T01:47:14.117Z |
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `e91ec984` | Multi-dimensional audit evidence | 2026-12-15T01:59:09.203Z |
 | `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `846f7c0a` | Multi-dimensional audit evidence | 2026-12-15T02:08:20.614Z |
+| `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `820cd827` | Multi-dimensional audit evidence | 2026-12-15T02:21:33.666Z |
+| `learn-github-goss-org-goss` | `https://github.com/goss-org/goss` | `2862c50c` | Multi-dimensional audit evidence | 2026-12-15T02:21:41.288Z |
+| `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `43682ed8` | Multi-dimensional audit evidence | 2026-12-15T02:21:44.141Z |

@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "8a1abeed",
+    "sourceVersion": "820cd827",
     "license": "Apache-2.0",
-    "contentHash": "8194f9181d9fb7fdb183235e1bec5dedb2cf6f06dfe84cfb49bcb5120b586126",
-    "lastHarvestedAt": "2026-12-13T05:17:09.254Z",
+    "contentHash": "c5c428965dccb774e37a42d0263aabb25c5c58ad66fdf19ebbd489fb79220092",
+    "lastHarvestedAt": "2026-12-15T02:21:33.666Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {
@@ -4573,10 +4573,10 @@
     "repository": "slatedb/slatedb",
     "platform": "github",
     "sourceUrl": "https://github.com/slatedb/slatedb",
-    "sourceVersion": "f2bebfad",
+    "sourceVersion": "43682ed8",
     "license": "Apache-2.0",
-    "contentHash": "9ad3cedf61ef16ce2487b0628b52abde3753bbff650410301d8c8407949907b0",
-    "lastHarvestedAt": "2026-12-12T02:24:27.251Z",
+    "contentHash": "5b637b27ef0e9aad5e95b56677b80ece73b0ec1ad4598bb5b1be8259863f46e9",
+    "lastHarvestedAt": "2026-12-15T02:21:44.141Z",
     "learningId": "learn-github-slatedb-slatedb"
   },
   "react-component-slider": {
@@ -5213,10 +5213,10 @@
     "repository": "goss-org/goss",
     "platform": "github",
     "sourceUrl": "https://github.com/goss-org/goss",
-    "sourceVersion": "bd552484",
+    "sourceVersion": "2862c50c",
     "license": "Apache-2.0",
-    "contentHash": "2a79989d6c3cd3ad4c38a86aa743baf197c4fd3173f6714e8f62f870655802b1",
-    "lastHarvestedAt": "2026-12-12T04:36:48.405Z",
+    "contentHash": "270a4ef420a800967d3584bd7993540fb7690c4e925edc672344c5cc63498801",
+    "lastHarvestedAt": "2026-12-15T02:21:41.288Z",
     "learningId": "learn-github-goss-org-goss"
   },
   "starrocks-starrocks": {

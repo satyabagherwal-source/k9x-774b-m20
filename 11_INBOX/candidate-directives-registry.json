@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T02:08:31.701Z",
+  "last_updated": "2026-12-15T02:21:56.332Z",
   "directives": [
     {
       "id": "CD-001",
@@ -149278,6 +149278,70 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7BD564-stream-popover-fix-missing-archive-icon-.md",
       "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-SA4Y",
+      "directive_title": "keep scanning after worktree entry access errors",
+      "source_repo": "GitoxideLabs/gitoxide",
+      "source_commit": "820cd827",
+      "staged_file": "11_INBOX/candidate-directives/CD-SA4Y-keep-scanning-after-worktree-entry-access-errors.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-SOJG",
+      "directive_title": "build(deps): bump github/codeql-action from 4.39.5 to 4.39.6",
+      "source_repo": "goss-org-goss-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SOJG-build-deps-bump-github-codeql-action-from-4-39-5-to-4-39-6.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-SICI",
+      "directive_title": "Standalone SST writing and ingestion",
+      "source_repo": "slatedb/slatedb",
+      "source_commit": "43682ed8",
+      "staged_file": "11_INBOX/candidate-directives/CD-SICI-standalone-sst-writing-and-ingestion.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-SM4R",
+      "directive_title": "gix-status): keep scanning after worktree entry access errors",
+      "source_repo": "gitoxidelabs-gitoxide-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SM4R-gix-status-keep-scanning-after-worktree-entry-access-errors.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-AFD17B",
+      "directive_title": "build(deps): bump github/codeql-action from 4.39.5 to 4.39.6",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "goss-org-goss",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AFD17B-build-deps-bump-github-codeql-action-fro.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-SR8J",
+      "directive_title": "RFC: Standalone SST writing and ingestion",
+      "source_repo": "slatedb-slatedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SR8J-rfc-standalone-sst-writing-and-ingestion.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "I"
     }
   ]
 }

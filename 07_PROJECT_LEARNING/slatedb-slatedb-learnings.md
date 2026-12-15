@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source**: github ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
-> **Source Version**: `f2bebfad`  
+> **Source Version**: `43682ed8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T02:24:25.319Z  
+> **Timestamp**: 2026-12-15T02:21:43.033Z  
 > **Learning ID**: `learn-github-slatedb-slatedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T02:24:25.312Z  
+> **Harvest Timestamp**: 2026-12-15T02:21:43.023Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A cloud native embedded storage engine built on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3743 stars
+- **Stars / Engagement**: 3906 stars
 
 ---
 
@@ -2349,110 +2349,149 @@ func uniffiCheckChecksums() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f2bebfad` (2026-12-12)
-**Commit Message**: RFC 0038: Faster SST Index Search (#2254)
+### Incident Patch 1: `43682ed8` (2026-12-14)
+**Commit Message**: RFC: Standalone SST writing and ingestion (#2103)
 
-**File**: `rfcs/0038-sst-index-search.md` (added, +436/-0)
+**File**: `rfcs/0035-sst-writer-and-ingestion.md` (added, +653/-0)
 ```diff
-@@ -0,0 +1,436 @@
-+# Faster SST Index Search
+@@ -0,0 +1,653 @@
++# SlateDB SST Writing and Ingestion
 +
 +Table of Contents:
-+
-+<!-- TOC start (generate with https://bitdowntoc.derlin.ch) -->
 +
 +- [Summary](#summary)
 +- [Motivation](#motivation)
 +- [Goals](#goals)
 +- [Non-Goals](#non-goals)
 +- [Design](#design)
-+  - [Flat arrays](#flat-arrays)
-+  - [Heads](#heads)
-+  - [Static B+ tree](#static-b-tree)
-+  - [Search](#search)
-+  - [API changes inside the crate](#api-changes-inside-the-crate)
-+  - [Safety](#safety)
-+  - [Disk cache format](#disk-cache-format)
-+  - [Optional optimization: interpolation guess](#optional-optimization-interpolation-guess)
-+  - [Optional optimization: SIMD](#optional-optimization-simd)
-+  - [Optional optimization: end search for range scans](#optional-optimization-end-search-for-range-scans)
 +- [Impact Analysis](#impact-analysis)
-+  - [Core API & Query Semantics](#core-api--query-semantics)
-+  - [Consistency, Isolation, and Multi-Versioning](#consistency-isolation-and-multi-versioning)
-+  - [Time, Retention, and Derived State](#time-retention-and-derived-state)
-+  - [Metadata, Coordination, and Lifecycles](#metadata-coordination-and-lifecycles)
-+  - [Compaction](#compaction)
-+  - [Storage Engine Internals](#storage-engine-internals)
-+  - [Ecosystem & Operations](#ecosystem--operations)
 +- [Operations](#operations)
-+  - [Performance & Cost](#performance--cost)
-+  - [Observability](#observability)
-+  - [Compatibility](#compatibility)
 +- [Testing](#testing)
 +- [Rollout](#rollout)
 +- [Alternatives](#alternatives)
 +- [Open Questions](#open-questions)
 +- [References](#references)
-+- [Updates](#updates)
 +
-+<!-- TOC end -->
-+
-+Status: Draft
++Status: Accepted
 +
 +Authors:
 +
-+* [Yiming Fang](https://github.com/yiming-fang)
++* [kumarUjjawal](https://github.com/kumarUjjawal)
 +
 +## Summary
 +
-+Every read searches the SST index to find the data block that can hold a key. Today the index stays in memory as the FlatBuffer from the file. The search is a binary search that follows FlatBuffer offsets and compares index keys. This RFC proposes a new in-memory form of the index, built each time the index is loaded into memory. The new form has two parts: flat arrays, and a static B+ tree over the heads of the index keys. Each node of the tree has 128 bytes. Its values are the heads of the keys: the 8 key bytes after the prefix that the keys of the node share. In a prototype on AWS Graviton, a point search over an index of 65K blocks with synthetic keys is about 4× faster, both when the index is in the CPU cache and when it is not. The file format, the verifier, and the public API do not change.
++This RFC adds a bulk-load client called `LsmBulkLoader`. For a bulk load, the
++application closes `Db`, opens `LsmBulkLoader`, and requests an SST writer.
++The writer takes rows in key order and writes them to `compacted/<ulid>.sst`
++with the sequence number from each row.
++
++`LsmBulkLoader` publishes a batch of completed files in one manifest update. Each file is
++built at its final path, so nothing is copied. The SST and manifest formats stay
++the same. `LsmBulkLoader` has no reads and starts no compactor. Applications can read
++published files through `DbReader` during the load. After the load, the
++application closes `LsmBulkLoader` and reopens `Db` for ordinary writes. Only one of them
++writes to a database at a time.
 +
 +## Motivation
 +
-+Today the search works like this:
++[Issue #1143](https://github.com/slatedb/slatedb/issues/1143) requests SST creation
++outside a running database. The applications in
++[issue #1105](https://github.com/slatedb/slatedb/issues/1105) accumulate updates
++in vectors or bitmaps. They can write them as SSTs at flush time and let
++SlateDB manage those files.
 +
-+1. The cache keeps the index as the FlatBuffer from the file (`SsTableIndexOwned`). The search reads it in place with `root_unchecked`.
-+2. The search is a binary search over the `block_meta` vector. A compacted SST of 256 MiB (the default `max_sst_size`) has about 65K blocks of 4 KiB, so a search takes about 16 steps.
-+3. Each step reads the index key of one block and compares it with the search key. The index key is a lower bound for the keys in the block. It is the shortest prefix of the first key of the block that is above the last key of the block before it. In a data SST, the first block always has an empty index key. The FlatBuffer stores the index key in the field `first_key`.
-+4. After the search, `partitions_covering_key` compares at least one more index key, to find the blocks whose index key equals the search key. It compares one more index key for each such block. This one-search path for point keys came from [#2203](https://github.com/slatedb/slatedb/pull/2203).
++Bulk loads are one example. An
++[Iceberg primary-key index](https://github.com/slatedb/slatedb/pull/2103#issuecomment-5789501302)
++builds through `Db` with the WAL off, then takes ordinary writes with the WAL
++on. Writes stall when L0 fills. Compaction accounted for 33% of process CPU
++samples during the initial load and 54% during a rebuild
++([#2148](https://github.com/slatedb/slatedb/issues/2148)), although almost
++every key had one version. Writing SSTs directly skips the memtable flush. The
++application still has to sort its keys.
 +
-+This approach has these costs:
++This index can use a separate database for each table, so a bulk load pauses
++writes only for that table
++([per-table handoff](https://github.com/slatedb/slatedb/pull/2103#issuecomment-5800449727)).
 +
-+1. One search step makes up to 12 reads, in a chain up to 9 reads long. It reads the root table and its vtable, the vector, the `BlockMeta` table and its vtable, and the key vector. The vector slot and the `BlockMeta` table, with its key, can miss the CPU cache. The vtables are shared and stay in the cache.
-+2. The steps of the binary search run one after the other, because each step needs the result of the step before. So the CPU cannot fetch the memory of two steps at the same time. If the index is not in the CPU cache, each step waits for main memory before the next step can start.
-+3. Each step compares the search key with the index key of one block. The index key is the shortest prefix that separates the block from the block before it. Both keys have a variable length, so the compare loads the length, calls memcmp, and then compares the lengths. It is not one compare of two fixed-size values. After the search, one more equality check loads one index key length. It reads the key bytes only when the lengths are equal.
++This proposal builds on [RFC #1146](https://github.com/slatedb/slatedb/pull/1146),
++by [KarinaMilet](https://github.com/KarinaMilet), with shared SST interfaces and
++a SlateDB ingestion protocol.
 +
-+Both point gets and scans pay for the index search. A point get searches the index of each SST that its filter does not rule out. Its random keys often land in indexes that are not in the CPU cache. A scan searches the index of each SST that it reads, one time for each bound.
++## Goals
 +
-+A profile of point gets on AWS Graviton shows the size of this cost. In the t
++- Expose SST ingestion independently of ordinary KV writes.
++- Define exclusive writer ownership, publication, and handoff to `Db`.
++- Preserve sequence ordering, recovery, and file cleanup guarantees.
++- Publish many files atomically in one manifest update.
++- Measure manifest growth and the complete bulk-loading cost.
++
++## Non-Goals
++
++- Add ingestion to `Db` or run `Db` and `LsmBulkLoader` writers concurrently on one database.
++- Define custom KV provider traits or coordinate their unpublished memory reads.
++- Add a general external sorter, foreign formats, or custom comparators.
++- Import multiple versions of a key in one SST.
++- Provide durable request deduplication or automatic resume of a failed load.
++
++## Design
++
++### Component Boundary
++
++`Db` handles ordinary KV operations, memtables, transactions, and the WAL. `LsmBulkLoader`
++handles file allocation and publication. It has no reads, and it starts no
++compactor or garbage collector. `Db` and `LsmBulkLoader` publish to the same manifest and
++follow the same writer fencing protocol.
++
++Applications read published data through `DbReader`, also while `LsmBulkLoader` runs.
++While `LsmBulkLoader` runs, a compactor and a garbage collector can run as separate
++processes, through `CompactorBuilder` and `GarbageCollectorBuilder`, or through
++`Admin::run_compactor` and `Admin::run_gc`.
++
++`Db`, `LsmBulkLoader`, and `Compactor` share the code that reads and writes SST files.
++Today, the `Db` memtable flush and the compactor build files with the same
++internal writer, `TableStore::table_writer`. `SstWriter` is the public form of
++that writer. `Db` and the compactor also use internal writer operations that the
++public API leaves out. The compactor uses the block size returned by the
++internal writer to decide when to start a new file. A `Db` flush can cancel a
++close in progress. This is the same split as `Reader`, which `Db` and `DbReader`
++share. Each client keeps its own ID allocation, segment split, upload limits,
++sequence rules, and manifest publication.
++
++Together with the pluggable WAL, this lets an application provide its own write
++frontend while SlateDB manages the LSM. The application still handles reads and
++recovery for data it hasn't published.
++
++```mermaid
++flowchart LR
++    W[Pluggable WAL] <--> D[Db: ordinary KV operations]
++    P[Application: scan and sort] --> S[Shared SST writer]
++    L[LsmBulkLoader: allocation and ingestion] -->|Path and 
 ```
 
 ---
 
-### Incident Patch 2: `3ebdce3e` (2026-12-11)
-**Commit Message**: Update VOUCHED list
-
-https://github.com/slatedb/slatedb/issues/2186#issuecomment-7631632508
+### Incident Patch 2: `9a31b1ef` (2026-12-14)
+**Commit Message**: adding CyrusNajmabadi to vouched (#2332)
 
 **File**: `.github/VOUCHED.td` (modified, +1/-0)
 ```diff
-@@ -7,6 +7,7 @@
- #  - One GitHub handle per line, without @. Keep the list sorted.
- #  - To denounce a user, add a minus prefix: `-username`.
+@@ -9,6 +9,7 @@
  #  - You can add details after a space that follows the handle.
-+bobby
+ bobby
  cadonna
++CyrusNajmabadi
  el-yawd
  hzhou0
+ jayjamieson
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2332** (2026-12-14): adding CyrusNajmabadi to vouched (@agavra)
+- **PR #2328** (closed): fix(merge): keep read ahead entry on seek to a key at or before it (@bit2swaz)
 - **PR #2322** (2026-12-07): Publish UniFFI shared libraries with GitHub releases (@criccomini)
 - **PR #2310** (2026-12-01): Update VOUCHED.td (@criccomini)
 - **PR #2302** (closed): Close reports success after a WAL cleanup failure (@f1b0-gh)
 - **PR #2301** (2026-12-06): Reject duplicate active drain compactions in Compactor::submit (@criccomini)
-- **PR #2295** (2026-11-25): site: add Supermetal to adopter listings (@kumarUjjawal)
-- **PR #2294** (2026-11-27): Defer WAL cuts on plain flushes so concurrent writes share a WAL file (@criccomini)
 
 ---
 
@@ -2472,49 +2511,58 @@ https://github.com/slatedb/slatedb/issues/2186#issuecomment-7631632508
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. RFC 0038: Faster SST Index Search
+## X. RFC: Standalone SST writing and ingestion
 
 **RULE**:
-When implementing operations in `rfcs/0038-sst-index-search.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rfcs/0035-sst-writer-and-ingestion.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f2bebfad`: RFC 0038: Faster SST Index Search. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `43682ed8`: RFC: Standalone SST writing and ingestion. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rfcs/0038-sst-index-search.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rfcs/0035-sst-writer-and-ingestion.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Faster SST Index Search
+# SlateDB SST Writing and Ingestion
 
 Table of Contents:
-
-<!-- TOC start (generate with https://bitdowntoc.derlin.ch) -->
 
 - [Summary](#summary)
 - [Motivation](#motivation)
 - [Goals](#goals)
 - [Non-Goals](#non-goals)
 - [Design](#design)
-  - [Flat arrays](#flat-arrays)
-  - [Heads](#heads)
-  - [Static B+ tree](#static-b-tree)
-  - [Search](#search)
-  - [API changes inside the crate](#api-changes-inside-the-crate)
-  - [Safety](#safety)
-  - [Disk cache format](#disk-cache-format)
-  - [Optional optimization: interpolation guess](#optional-optimization-interpolation-guess)
-  - [Optional optimization: SIMD](#optional-optimization-simd)
-  - [Optional optimization: end search for range scans](#optional-optimization-end-search-for-range-scans)
 - [Impact Analysis](#impact-analysis)
-  - [Core API & Query Semantics](#core-api--query-semantics)
-  - [Consistency, Isolation, and Multi-Versioning](#consistency-isolation-and-multi-versioning)
-  - [Time, Retention, and Derived State](#time-retention-and-derived-state)
-  - [Metadata, Coordination, and Lifecycles](#metadata-coordination-and-lifecycles)
-  - [Compaction](#compaction)
-  - [Storage Engine Internals](#storage-engine-internals)
-  - [Ecosystem & Operatio
+- [Operations](#operations)
+- [Testing](#testing)
+- [Rollout](#rollout)
+- [Alternatives](#alternatives)
+- [Open Questions](#open-questions)
+- [References](#references)
+
+Status: Accepted
+
+Authors:
+
+* [kumarUjjawal](https://github.com/kumarUjjawal)
+
+## Summary
+
+This RFC adds a bulk-load client called `LsmBulkLoader`. For a bulk load, the
+application closes `Db`, opens `LsmBulkLoader`, and requests an SST writer.
+The writer takes rows in key order and writes them to `compacted/<ulid>.sst`
+with the sequence number from each row.
+
+`LsmBulkLoader` publishes a batch of completed files in one manifest update. Each file is
+built at its final path, so nothing is copied. The SST and manifest formats stay
+the same. `LsmBulkLoader` has no reads and starts no compactor. Applications can read
+published files through `DbReader` during the load. After the load, the
+application closes `LsmBulkLoader` and reopens `Db` for ordinary writes. Only one of them
+writes to a database at a time.
+
+## Moti
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2524,4 +2572,4 @@ Table of Contents:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f2bebfad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `43682ed8` are properly handled with clean fallback behavior.

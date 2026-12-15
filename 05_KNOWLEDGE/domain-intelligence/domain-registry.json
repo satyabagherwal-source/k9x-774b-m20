@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T02:08:32.066Z",
+  "last_updated": "2026-12-15T02:21:56.741Z",
   "total_records": 4103,
   "domains": {
     "A": {
@@ -17173,8 +17173,8 @@
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "repository": "slatedb/slatedb",
-      "content_hash": "9406a193565bb17a465a849a27b6a8edd6cb7b48866bfc14f7da8a6c6c492f92",
-      "created_at": "2026-12-12T02:24:28.080Z"
+      "content_hash": "264ce5fce340cb55d2fb7a54590cec74ec2e353937ce44aa942b899289c63433",
+      "created_at": "2026-12-15T02:21:45.217Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -22493,8 +22493,8 @@
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "repository": "GitoxideLabs/gitoxide",
-      "content_hash": "8db6309fb8bfbd5093fa3fcba8cb874bbb1eff87cac4572aca7f1434b6399b30",
-      "created_at": "2026-12-13T05:17:09.991Z"
+      "content_hash": "4ad9792f21ba9d0056517cc50c2441f4ba76c5249285dcb0fc2ff10329db45a8",
+      "created_at": "2026-12-15T02:21:34.601Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants",
@@ -22511,8 +22511,8 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-learnings-architecture-intelligence-gitoxidelabs-gitoxide-.md",
       "repository": "gitoxidelabs-gitoxide-learnings",
-      "content_hash": "34ad3b150a43db5a540b197b7fea2bd235412e2a6e480d11c4ec7884d7703c24",
-      "created_at": "2026-12-13T05:17:25.368Z"
+      "content_hash": "854824fdb75b048a510d997458c87e580339da126ef13b90a5900b832726ed9f",
+      "created_at": "2026-12-15T02:21:50.159Z"
     },
     "DOM-J-C5E210D6": {
       "record_id": "DOM-J-C5E210D6",
@@ -24543,8 +24543,8 @@
       "title": "Architecture Intelligence: slatedb-slatedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-learnings-architecture-intelligence-slatedb-slatedb-learnings-co.md",
       "repository": "slatedb-slatedb-learnings",
-      "content_hash": "039dcda8d09d45f76edfcde0649ef9c82614dac2d8aa3a3c1606fdddda24661e",
-      "created_at": "2026-12-08T23:29:39.119Z"
+      "content_hash": "5a558e6d648123bb7f54f18684b4189d241b9f57b3221deea9e7cc861bf73a2b",
+      "created_at": "2026-12-15T02:21:56.741Z"
     },
     "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-": {
       "record_id": "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-",
@@ -52516,8 +52516,8 @@
       "title": "Architecture Intelligence: goss-org/goss Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goss-org-goss-architecture-intelligence-goss-org-goss-core-invariants.md",
       "repository": "goss-org/goss",
-      "content_hash": "1a3513de5893f81780af6441d20fcf5610457d9c52c8ba7815638e50b5ec097b",
-      "created_at": "2026-12-12T04:36:49.378Z"
+      "content_hash": "503f09ae0c42be40b1acc901509667d1957dfad356881550737ca8b91b74d926",
+      "created_at": "2026-12-15T02:21:42.251Z"
     },
     "domain_intelligence-architecture-intelligence-goss-org-goss-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-goss-org-goss-learnings-core-invariants",
@@ -52525,8 +52525,8 @@
       "title": "Architecture Intelligence: goss-org-goss-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goss-org-goss-learnings-architecture-intelligence-goss-org-goss-learnings-core-i.md",
       "repository": "goss-org-goss-learnings",
-      "content_hash": "b6d4eea21d09c8bf2ccf32615535463efe378ba9478b89e026aebc2b684f81da",
-      "created_at": "2026-12-12T04:37:46.526Z"
+      "content_hash": "3d8c969a8b9d8b675d2dec1d7526b51deedb45aa233dd041279924153d42157c",
+      "created_at": "2026-12-15T02:21:53.271Z"
     },
     "DOM-L-BAA30567": {
       "record_id": "DOM-L-BAA30567",
