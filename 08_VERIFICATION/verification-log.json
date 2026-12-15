@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-FB5L",
-    "timestamp": "2026-12-12T18:40:14.649Z",
-    "repository": "ShayanAbbas1/dbdelve",
-    "learningId": "learn-github-shayanabbas1-dbdelve",
-    "contentHash": "1d3595671900736ebf111363ac996b6cff6b1a243726dba4e24e2280a5292997",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-UTBT",
-    "timestamp": "2026-12-12T18:52:18.041Z",
-    "repository": "OpenMOSS-Team/MOSS-Image-SFT",
-    "learningId": "learn-huggingface-openmoss-team-moss-image-sft",
-    "contentHash": "8922b9ccdfabbd51fae5d28695d16c42801a6c4cf3a4bf2543df6c1cbe89f4be",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-UVDK",
     "timestamp": "2026-12-12T18:52:20.696Z",
     "repository": "yyjeqhc/webcodex",
@@ -7492,6 +7462,36 @@
     "contentHash": "594ef6ea2da48662efb00781c1af2fb4809a64ac70015e32a979cc75defd322a",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-TJTP",
+    "timestamp": "2026-12-15T04:14:31.837Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "2f48e473b26893389d5002da797a75193a272ac229fa5b32f9ecedef2572cc0c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-TLT0",
+    "timestamp": "2026-12-15T04:14:34.404Z",
+    "repository": "apache/shardingsphere",
+    "learningId": "learn-github-apache-shardingsphere",
+    "contentHash": "ba033a8c4e95404e5f60639fa455576967e5aaa0f1aa81c1a7bba84392211c02",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

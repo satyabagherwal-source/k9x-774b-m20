@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source**: github ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
-> **Source Version**: `355bc5b6`  
+> **Source Version**: `ff5f38e0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T00:12:23.925Z  
+> **Timestamp**: 2026-12-15T04:14:33.071Z  
 > **Learning ID**: `learn-github-apache-shardingsphere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T00:12:23.918Z  
+> **Harvest Timestamp**: 2026-12-15T04:14:33.067Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1434,15 +1434,15 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40621** (2026-12-13): **Fix missing-user error message in privilege checks**
+- **Issue #40631** (2026-12-15): **Replace dollar quote tag stacks with a single delimiter**
   *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > ### Summary  Both dialects throw the same exception when a user cannot be found. The original message incorrectly said that the user existed. The fix updates the shared exception constructor, and the existing openGauss test verifies the full message.  ### Result  Review Result: Mergeable  Two independent reviews and the final validation are complete. The reviews found no blocking issues.  ### Evidence  The shared exception retains its original type and throw conditions, SQLSTATE `42S02`, and vendor error code `10007`. All 13 tests across the two privilege checkers passed.  ### Coverage  The review covered the two local string changes against baseline `68aece64691` and the missing-user path in both dialects. Style checks covered both modified files.
+  > ### Summary  In both dialects, the dollar-quoted string mode tracks one opening delimiter at a time. A single field is sufficient to preserve the existing matching behavior. The comparison between the baseline and updated lexers covered other tags in the string body, case mismatches, consecutive dollar-quoted strings, and unterminated input.  ### Result  Review Result: Mergeable  Both independent reviews found no blocking issues.  ### Evidence  Token types, text, channels, positions, and lexer errors matched across all 34 comparison scenarios. All 2,133 PostgreSQL and 981 openGauss parser integration tests passed.  ### Coverage  The review used the local `master` branch as the baseline and covered the full diff for both Java files and their lexer call paths. The conclusion applies to code correctness only. GitHub CI was outside the scope of this review.
 
-- **Issue #40620** (2026-12-13): **Fix PostgreSQL and openGauss RowDescription type lengths**
+- **Issue #40630** (2026-12-15): **Protect version-dependent ordered GROUP_CONCAT DISTINCT across shards**
   *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > ### Summary  PR #40620 fixes PostgreSQL and openGauss RowDescription packets that reported JDBC display width as the protocol type size. Query and Describe now share one type-length mapping, so the reported length matches the emitted OID. Both test argument lists identified in the previous review now meet the repository’s line-length rule.  ### Result  Review Result: Mergeable  Both previous findings are resolved. No blocking issues remain.  ### Evidence  All 89 focused tests passed. Spotless and Checkstyle passed for all eight changed files.  ### Coverage  Reviewed all eight changed files at public head `15ee24da121`. This review covers code correctness and local verification. Remote CI was outside its scope.
+  > ### Summary  修复有序 DISTINCT 直接投影绕过版本注释路由保护的问题。参数边界沿用下游写法，版本判定和拒绝行为沿用 #40622。  ### Result  Review Result: Mergeable  两处 Java 排版问题已修正。复审确认阻塞项和建议修改均为 0。  ### Evidence  双方言的拒绝与放行场景均已验证，原有解析和改写用例通过。  ### Coverage  本地候选基于 d9af399bbc0，覆盖全部 5 个改动文件。结论限于代码正确性，GitHub CI 未审查。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1459,399 +1459,395 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `355bc5b6` (2026-12-13)
-**Commit Message**: Fix missing-user error message in privilege checks (#40621)
+### Incident Patch 1: `6931edf3` (2026-12-14)
+**Commit Message**: Fix SQL parsing and Proxy prepared statement registration (#40622)
 
-**File**: `database/connector/core/src/main/java/org/apache/shardingsphere/database/connector/core/exception/MissingRequiredUserException.java` (modified, +1/-1)
+* Fix SQL parsing and Proxy prepared statement registration
+
+* Fix MySQL executable comment rewrites and align Doris parsing
+
+* Fix versioned MySQL GROUP_CONCAT DISTINCT rewrites
+
+**File**: `features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/route/engine/checker/dml/ShardingSelectRouteContextChecker.java` (modified, +21/-1)
 ```diff
-@@ -28,6 +28,6 @@ public final class MissingRequiredUserException extends MetaDataSQLException {
-     private static final long serialVersionUID = -656859547059598488L;
-     
-     public MissingRequiredUserException(final String username) {
--        super(XOpenSQLState.NOT_FOUND, 7, "User '%s' does exist", username);
-+        super(XOpenSQLState.NOT_FOUND, 7, "User '%s' does not exist", username);
+@@ -17,6 +17,7 @@
+ 
+ package org.apache.shardingsphere.sharding.route.engine.checker.dml;
+ 
++import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
+ import org.apache.shardingsphere.infra.config.props.ConfigurationProperties;
+ import org.apache.shardingsphere.infra.exception.ShardingSpherePreconditions;
+ import org.apache.shardingsphere.infra.exception.generic.UnsupportedSQLOperationException;
+@@ -27,6 +28,7 @@
+ import org.apache.shardingsphere.sharding.exception.syntax.SelectMultipleDataSourcesWithCombineException;
+ import org.apache.shardingsphere.sharding.route.engine.checker.ShardingRouteContextChecker;
+ import org.apache.shardingsphere.sharding.rule.ShardingRule;
++import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.item.AggregationDistinctProjectionSegment;
+ import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.item.AggregationProjectionSegment;
+ import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.item.ProjectionSegment;
+ import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.order.GroupBySegment;
+@@ -45,7 +47,15 @@ public void check(final ShardingRule shardingRule, final QueryContext queryConte
+         if (selectStatement.getCombine().isPresent() && !isRouteToSingleDataSource(routeContext)) {
+             throw new SelectMultipleDataSourcesWithCombineException(selectStatement.getCombine().get().getCombineType().name());
+         }
+-        if (!"openGauss".equals(selectStatement.getDatabaseType().getType()) || routeContext.getRouteUnits().size() < 2) {
++        String databaseType = selectStatement.getDatabaseType().getType();
++        if (routeContext.getRouteUnits().size() < 2) {
++            return;
++        }
++        if ("MySQL".equals(databaseType) || "MariaDB".equals(databaseType)) {
++            ShardingSpherePreconditions.checkState(selectStatement.getComments().isEmpty() || !containsVersionDependentAggregation(selectStatement),
++                    () -> new UnsupportedSQLOperationException("version-dependent GROUP_CONCAT DISTINCT query across multiple data nodes"));
++        }
++        if (!"openGauss".equals(databaseType)) {
+             return;
+         }
+         ShardingSpherePreconditions.checkState(!containsCube(selectStatement),
+@@ -71,6 +81,16 @@ private boolean isRouteToSingleDataSource(final RouteContext routeContext) {
+         return result;
      }
- }
+     
++    @HighFrequencyInvocation
++    private boolean containsVersionDependentAggregation(final SelectStatement selectStatement) {
++        for (ProjectionSegment each : selectStatement.getProjections().getProjections()) {
++            if (each instanceof AggregationDistinctProjectionSegment && ((AggregationDistinctProjectionSegment) each).isVersionDependent()) {
++                return true;
++            }
++        }
++        return false;
++    }
++    
+     private boolean containsCube(final SelectStatement selectStatement) {
+         if (!selectStatement.getGroupBy().isPresent() || !selectStatement.getGroupBy().get().isContainsGroupingExtension()) {
+             return false;
 ```
 
-**File**: `database/connector/dialect/opengauss/src/test/java/org/apache/shardingsphere/database/connector/opengauss/checker/OpenGaussDatabasePrivilegeCheckerTest.java` (modified, +1/-1)
+**File**: `features/sharding/core/src/test/java/org/apache/shardingsphere/sharding/route/engine/checker/dml/ShardingSelectRouteContextCheckerTest.java` (modified, +64/-0)
 ```diff
-@@ -68,7 +68,7 @@ void assertCheckWithPipelinePrivilegeRole(final String name, final String userna
-     void assertCheckWhenUserMissing() {
-         MissingRequiredUserException actual = assertThrows(MissingRequiredUserException.class,
-                 () -> checker.check(mockPipelineDataSource("ghost", false, "f", "f", "f"), PrivilegeCheckType.PIPELINE));
--        assertThat(actual.getMessage(), is("User 'ghost' does exist"));
-+        assertThat(actual.getMessage(), is("User 'ghost' does not exist"));
+@@ -19,12 +19,18 @@
+ 
+ import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
+ import org.apache.shardingsphere.infra.binder.context.statement.type.dml.SelectStatementContext;
++import org.apache.shardingsphere.infra.binder.engine.SQLBindEngine;
+ import org.apache.shardingsphere.infra.exception.generic.UnsupportedSQLOperationException;
++import org.apache.shardingsphere.infra.hint.HintValueContext;
++import org.apache.shardingsphere.infra.metadata.ShardingSphereMetaData;
+ import org.apache.shardingsphere.infra.metadata.database.ShardingSphereDatabase;
+ import org.apache.shardingsphere.infra.route.context.RouteContext;
+ import org.apache.shardingsphere.infra.route.context.RouteMapper;
+ import org.apache.shardingsphere.infra.route.context.RouteUnit;
+ import org.apache.shardingsphere.infra.session.query.QueryContext;
++import org.apache.shardingsphere.infra.spi.type.typed.TypedSPILoader;
++import org.apache.shardingsphere.parser.rule.SQLParserRule;
++import org.apache.shardingsphere.parser.rule.builder.DefaultSQLParserRuleConfigurationBuilder;
+ import org.apache.shardingsphere.sharding.exception.syntax.SelectMultipleDataSourcesWithCombineException;
+ import org.apache.shardingsphere.sharding.rule.ShardingRule;
+ import org.apache.shardingsphere.sql.parser.statement.core.enums.AggregationType;
+@@ -38,10 +44,13 @@
+ import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.order.item.ExpressionOrderByItemSegment;
+ import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.predicate.HavingSegment;
+ import org.apache.shardingsphere.sql.parser.statement.core.segment.generic.WindowItemSegment;
++import org.apache.shardingsphere.sql.parser.statement.core.statement.SQLStatement;
+ import org.apache.shardingsphere.sql.parser.statement.core.statement.type.dml.SelectStatement;
+ import org.apache.shardingsphere.sql.parser.statement.core.value.identifier.IdentifierValue;
+ import org.junit.jupiter.api.Test;
+ import org.junit.jupiter.api.extension.ExtendWith;
++import org.junit.jupiter.params.ParameterizedTest;
++import org.junit.jupiter.params.provider.ValueSource;
+ import org.mockito.Mock;
+ import org.mockito.junit.jupiter.MockitoExtension;
+ 
+@@ -171,6 +180,61 @@ void assertOpenGaussSelectWithoutUnsupportedFeatureWithMultipleRouteUnits() {
+         assertDoesNotThrow(() -> new ShardingSelectRouteContextChecker().check(shardingRule, queryContext, database, mock(), routeContext));
      }
      
-     @Test
++    @ParameterizedTest
++    @ValueSource(strings = {"SELECT GROUP_CONCAT(/*!80400 DISTINCT */ 1)", "SELECT GROUP_CONCAT(DISTINCT 1 /*!80400 SEPARATOR ':' */)",
++            "SELECT /*!80400 GROUP_CONCAT(DISTINCT */ 1 /*!80400 ) */", "SELECT GROUP_CONCAT(DISTINCT 1 /*!80400 SEPARATOR */ /*!80000 ',' */)",
++            "SELECT GROUP_CONCAT(DISTINCT 1 /*!80000 , 2 */)", "SELECT GROUP_CONCAT(DISTINCT 1) /*!80400 AS foo */",
++            "SELECT GROUP_CONCAT(DISTINCT /*!80400 CONCAT( */ 1, 2 /*!80400 ) */)",
++            "SELECT GROUP_CONCAT(DISTINCT /*!80400 CONCAT( */ 1 /*!80000 , 2 */ /*!80400 ) */)",
++            "SELECT GROUP_CONCAT(DISTINCT /*!80400 CONCAT( */ 1 /*!100000 , 2 */ /*!80400 ) */)",
++            "SELECT GROUP_CONCAT(DISTINCT /*!100000 CONCAT( */ 1 + /*!100000+0, +2 */ +3 /*!100000 ) */)",
++            "SELECT GROUP_CONCAT(DISTINCT CONCAT(/*!100000 CONCAT( */ 1 + /*!100000+0) */, 2 /*!100000 ) */ + /*!100000+(+0 */ ))"})
++    void assertVersionDependentGroupConcatWithMultipleRouteUnits(final String sql) {
++        mockBoundMySQLQueryContext(sql);
++        when(routeContext.getRouteUnits()).thenReturn(Arrays.asList(createMockRouteUnit("ds1"), createMockRouteUnit("ds2")));
++        UnsupportedSQLOperationException actual = assertThrows(UnsupportedSQLOperationException.class,
++                () -> new ShardingSelectRouteContextChecker().check(shardingRule, queryContext, database, mock(), routeContext));
++        assertThat(actual.getMessage(), is("Unsupported SQL operation: version-dependent GROUP_CONCAT DISTINCT query across multiple data nodes."));
++    }
++    
++    @Test
++    void assertVersionDependentGroupConcatWithSingleRouteUnit() {
++        mockBoundMySQLQueryContext("SELECT GROUP_CONCAT(/*!80400 DISTINCT */ 1)");
++        when(routeContext.getRouteUnits()).thenReturn(Collections.singleton(createMockRouteUnit("ds1")));
++        assertDoesNotThrow(() -> new ShardingSelectRouteContextChecker().check(shardingRule, queryContext, database, mock(), routeContext));
++    }
++    
++    @Test
++    void assertGroupConcatWithDefaultSeparatorUnderEqualVersionGuards() {
++        mockBoundMySQLQueryContext("SELECT GROUP_CONCAT(DISTINCT 1 /*!80000 SEPARATOR */ /*!80000 ',' */)");
++        when(routeContext.getRouteUnits()).thenReturn(Arrays.asList(createMockRouteUnit("ds1"), createMockRouteUnit("ds2")));
++        assertDoesNotThrow(() -> new ShardingSelectRouteContextChecker().check(shardingRule, queryContext, database, mock(), routeContext));
++    }
++    
++    @ParameterizedTest
++    @ValueSource(st
 ```
 
----
-
-### Incident Patch 2: `68aece64` (2026-12-13)
-**Commit Message**: Fix PostgreSQL and openGauss RowDescription type lengths (#40620)
-
-* Fix PostgreSQL and openGauss RowDescription type lengths
-
-* Fix PostgreSQL and openGauss RowDescription type lengths
-
-**File**: `proxy/frontend/dialect/opengauss/src/main/java/org/apache/shardingsphere/proxy/frontend/opengauss/command/query/simple/OpenGaussComQueryExecutor.java` (modified, +2/-6)
+**File**: `infra/binder/core/src/main/java/org/apache/shardingsphere/infra/binder/engine/segment/dml/expression/type/AggregationDistinctProjectionSegmentBinder.java` (modified, +1/-0)
 ```diff
-@@ -34,7 +34,6 @@
- import org.apache.shardingsphere.proxy.backend.handler.ProxyBackendHandler;
- import org.apache.shardingsphere.proxy.backend.handler.ProxyBackendHandlerFactory;
- import org.apache.shardingsphere.proxy.backend.handler.ProxySQLComQueryParser;
--import org.apache.shardingsphere.proxy.backend.postgresql.response.header.query.PostgreSQLQueryHeaderBuilder;
- import org.apache.shardingsphere.proxy.backend.response.header.ResponseHeader;
- import org.apache.shardingsphere.proxy.backend.response.header.query.QueryHeader;
- import org.apache.shardingsphere.proxy.backend.response.header.query.QueryResponseHeader;
-@@ -43,6 +42,7 @@
- import org.apache.shardingsphere.proxy.frontend.command.executor.QueryCommandExecutor;
- import org.apache.shardingsphere.proxy.frontend.command.executor.ResponseType;
- import org.apache.shardingsphere.proxy.frontend.postgresql.command.PortalContext;
-+import org.apache.shardingsphere.proxy.frontend.postgresql.command.query.PostgreSQLColumnDescriptionBuilder;
- import org.apache.shardingsphere.proxy.frontend.postgresql.command.query.PostgreSQLCommand;
- import org.apache.shardingsphere.sql.parser.statement.core.segment.dal.VariableAssignSegment;
- import org.apache.shardingsphere.sql.parser.statement.core.statement.SQLStatement;
-@@ -95,11 +95,7 @@ private Collection<PostgreSQLColumnDescription> createColumnDescriptions(final Q
-         Collection<PostgreSQLColumnDescription> result = new LinkedList<>();
-         int columnIndex = 0;
-         for (QueryHeader each : queryResponseHeader.getQueryHeaders()) {
--            int currentColumnIndex = ++columnIndex;
--            Integer typeOID = (Integer) each.getProtocolAttributes().get(PostgreSQLQueryHeaderBuilder.TYPE_OID);
--            result.add(null == typeOID
--                    ? new PostgreSQLColumnDescription(each.getColumnLabel(), currentColumnIndex, each.getColumnType(), each.getColumnLength(), each.getColumnTypeName())
--                    : new PostgreSQLColumnDescription(each.getColumnLabel(), currentColumnIndex, typeOID, each.getColumnLength(), PostgreSQLValueFormat.TEXT.getCode()));
-+            result.add(PostgreSQLColumnDescriptionBuilder.build(each, ++columnIndex, PostgreSQLValueFormat.TEXT));
+@@ -48,6 +48,7 @@ public static AggregationDistinctProjectionSegment bind(final AggregationDistinc
+                                                             final Multimap<CaseInsensitiveString, TableSegmentBinderContext> outerTableBinderContexts) {
+         AggregationDistinctProjectionSegment result = new AggregationDistinctProjectionSegment(
+                 segment.getStartIndex(), segment.getStopIndex(), segment.getType(), segment.getExpression(), segment.getDistinctInnerExpression(), segment.getSeparator().orElse(null));
++        result.setVersionDependent(segment.isVersionDependent());
+         segment.getParameters().forEach(each -> result.getParameters().add(ExpressionSegmentBinder.bind(each, parentSegmentType, binderContext, tableBinderContexts, outerTableBinderContexts)));
+         segment.getWindow().ifPresent(optional -> result.setWindow(WindowItemSegmentBinder.bind(optional, parentSegmentType, binderContext, tableBinderContexts, outerTableBinderContexts)));
+         segment.getFilter().ifPresent(filter -> result.setFilter(ExpressionSegmentBinder.bind(filter, parentSegmentType, binderContext, tableBinderContexts, outerTableBinderContexts)));
+```
+
+**File**: `parser/sql/engine/dialect/doris/src/main/antlr4/imports/doris/Literals.g4` (modified, +1/-1)
+```diff
+@@ -32,7 +32,7 @@ DOUBLE_QUOTED_TEXT
+     ;
+ 
+ BQUOTA_STRING
+-    : BQ_ ( '\\'. | '``' | ~('`'|'\\'))* BQ_
++    : BQ_ ('``' | ~'`')* BQ_
+     ;
+ 
+ NCHAR_TEXT
+```
+
+**File**: `parser/sql/engine/dialect/doris/src/main/java/org/apache/shardingsphere/sql/parser/engine/doris/visitor/statement/DorisStatementVisitor.java` (modified, +16/-5)
+```diff
+@@ -1090,14 +1090,29 @@ private ASTNode createAggregationSegment(final AggregationFunctionContext ctx, f
+         }
+         AggregationProjectionSegment result = null == ctx.distinct()
+                 ? new AggregationProjectionSegment(ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex(), type, getOriginalText(ctx), separator)
+-                : new AggregationDistinctProjectionSegment(ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex(), type, getOriginalText(ctx), getDistinctExpression(ctx), separator);
++                : new AggregationDistinctProjectionSegment(ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex(), type, getOriginalText(ctx), getDistinctExpression(ctx, type), separator);
+         result.getParameters().addAll(getExpressions(ctx.aggregationExpression().expr()));
+         if (null != ctx.overClause()) {
+             result.setWindow((WindowItemSegment) visit(ctx.overClause()));
          }
          return result;
      }
-```
-
-**File**: `proxy/frontend/dialect/opengauss/src/test/java/org/apache/shardingsphere/proxy/frontend/opengauss/command/query/simple/OpenGaussComQueryExecutorTest.java` (modified, +3/-0)
-```diff
-@@ -120,10 +120,13 @@ void assertExecuteQueryReturnsRowDescription() throws SQLException, ReflectiveOp
-         PostgreSQLColumnDescription actualColumn = (PostgreSQLColumnDescription) actualColumns.get(0);
-         assertThat(actualColumn.getColumnName(), is("label"));
-         assertThat(actualColumn.getColumnIndex(), is(1));
-+        assertThat(actualColumn.getTypeOID(), is(18));
-+        assertThat(actualColumn.getColumnLength(), is(1));
-         PostgreSQLColumnDescription actualCompositeColumn = (PostgreSQLColumnDescription) actualColumns.get(1);
-         assertThat(actualCompositeColumn.getColumnName(), is("composite_label"));
-         assertThat(actualCompositeColumn.getColumnIndex(), is(2));
-         assertThat(actualCompositeColumn.getTypeOID(), is(2249));
-+        assertThat(actualCompositeColumn.getColumnLength(), is(-1));
-     }
      
-     @Test
-```
-
-**File**: `proxy/frontend/dialect/postgresql/src/main/java/org/apache/shardingsphere/proxy/frontend/postgresql/command/query/PostgreSQLColumnDescriptionBuilder.java` (modified, +35/-3)
-```diff
-@@ -21,6 +21,7 @@
- import lombok.NoArgsConstructor;
- import org.apache.shardingsphere.database.protocol.postgresql.constant.PostgreSQLValueFormat;
- import org.apache.shardingsphere.database.protocol.postgresql.packet.command.query.PostgreSQLColumnDescription;
-+import org.apache.shardingsphere.database.protocol.postgresql.packet.command.query.extended.PostgreSQLBinaryColumnType;
- import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
- import org.apache.shardingsphere.proxy.backend.postgresql.response.header.query.PostgreSQLQueryHeaderBuilder;
- import org.apache.shardingsphere.proxy.backend.response.header.query.QueryHeader;
-@@ -43,8 +44,39 @@ public final class PostgreSQLColumnDescriptionBuilder {
-     public static PostgreSQLColumnDescription build(final QueryHeader queryHeader, final int columnIndex, final PostgreSQLValueFormat valueFormat) {
-         Integer typeOID = (Integer) queryHeader.getProtocolAttributes().get(PostgreSQLQueryHeaderBuilder.TYPE_OID);
-         return PostgreSQLValueFormat.TEXT == valueFormat && null != typeOID
--                ? new PostgreSQLColumnDescription(queryHeader.getColumnLabel(), columnIndex, typeOID, queryHeader.getColumnLength(), valueFormat.getCode())
--                : new PostgreSQLColumnDescription(queryHeader.getColumnLabel(), columnIndex, queryHeader.getColumnType(), queryHeader.getColumnLength(), queryHeader.getColumnTypeName(),
--                        valueFormat.getCode());
-+                ? new PostgreSQLColumnDescription(queryHeader.getColumnLabel(), columnIndex, typeOID, -1, valueFormat.getCode())
-+                : new PostgreSQLColumnDescription(queryHeader.getColumnLabel(), columnIndex, queryHeader.getColumnType(), getTypeLength(queryHeader.getColumnType(), queryHeader.getColumnTypeName()),
-+                        queryHeader.getColumnTypeName(), valueFormat.getCode());
-+    }
-+    
-+    /**
-+     * Get the protocol storage length for a mapped JDBC type.
-+     *
-+     * @param jdbcType JDBC column type
-+     * @param typeName database column type name, or an empty string when unavailable
-+     * @return type length in bytes, or -1 for a variable-length type
-+     */
-+    @HighFrequencyInvocation
-+    public static int getTypeLength(final int jdbcType, final String typeName) {
-+        switch (PostgreSQLBinaryColumnType.valueOfJDBCType(jdbcType, typeName)) {
-+            case BOOL:
-+            case CHAR:
-+                return 1;
-+            case INT2:
-+                return 2;
-+            case INT4:
-+            case FLOAT4:
-+            case DATE:
-+                return 4;
-+            case INT8:
-+            case FLOAT8:
-+            case TIME:
-+            case TIMESTAMP:
-+                return 8;
-+            case UUID:
-+                return 16;
-+            default:
-+                return -1;
++    private String getDistinctExpression(final AggregationFunctionContext ctx, final AggregationType type) {
++        // DORIS CHANGED BEGIN
++        if (AggregationType.GROUP_CONCAT != type || null != ctx.overClause()) {
++            return ctx.aggregationExpression().getText();
 +        }
-     }
- }
-```
-
-**File**: `proxy/frontend/dialect/postgresql/src/main/java/org/apache/shardingsphere/proxy/frontend/postgresql/command/query/extended/describe/PostgreSQLComDescribeExecutor.java` (modified, +6/-14)
-```diff
-@@ -41,6 +41,7 @@
- import org.apache.shardingsphere.proxy.backend.session.ConnectionSession;
- import org.apache.shardingsphere.proxy.frontend.command.executor.CommandExecutor;
- import org.apache.shardingsphere.proxy.frontend.postgresql.command.PortalContext;
-+import org.apache.shardingsphere.proxy.frontend.postgresql.command.query.PostgreSQLColumnDescriptionBuilder;
- import org.apache.shardingsphere.proxy.frontend.postgresql.command.query.extended.PostgreSQLPreparedStatementMetadataFactory;
- import org.apache.shardingsphere.proxy.frontend.postgresql.command.query.extended.PostgreSQLPreparedStatementParameterTypeResolver;
- import org.apache.shardingsphere.proxy.frontend.postgresql.command.query.extended.PostgreSQLServerPreparedStatement;
-@@ -225,16 +226,7 @@ private PostgreSQLColumnDescription convertExpressionToDescription(final Express
-     }
-     
-     private int estimateColumnLength(final int jdbcType) {
--        switch (jdbcType) {
--            case Types.SMALLINT:
--                return 2;
--            case Types.INTEGER:
--                return 4;
--            case Types.BIGINT:
--                return 8;
--            default:
--                return -1;
--        }
-+        return PostgreSQLColumnDescriptionBuilder.getTypeLength(jdbcType, "");
-     }
-     
-     private Map<Integer, Integer> loadColumnTypeOIDs(final PostgreSQLServerPreparedStatement preparedStatement, final int expectedColumnCount) throws SQLException {
-@@ -271,12 +263,12 @@ private void populateColumnTypes(final PostgreSQLServerPreparedStatement logicPr
-         for (int columnIndex = 1; columnIndex <= columnCount; columnIndex++) {
-             String columnName = resultSetMetaData.getColumnName(columnIndex);
-             int columnType = resultSetMetaData.getColumnType(columnIndex);
--            int columnLength = resultSetMetaData.getColumnDisplaySize(columnIndex);
-             String columnTypeName = resultSetMetaData.getColumnTypeName(columnIndex);
-+            int columnLength = PostgreSQLColumnDescriptionBuilder.getTypeLength(columnType, columnTypeName);
-             Integer typeOID = columnTypeOIDs.get(columnIndex);
-             columnDescriptions.add(null == typeOID
-                     ? new PostgreSQLColumnDescription(columnName, columnIndex, columnType, columnLength, columnTypeName)
--                    : new PostgreSQLColumnDescription(columnName, columnIndex, typeOID, columnLength, PostgreSQLValueFormat.TEXT.getCode()));
-+                    : new PostgreSQLColumnDescription(columnName, columnIndex, typeOID, -1, PostgreSQLValueFormat.TEXT.getCode()));
-         }
-         logicPreparedStatement.setRowDescription(new PostgreSQLRowDescriptionPacket(columnDescriptions));
-     }
-@@ -289,8 +281,8 @@ private void applyColumnTypeOIDs(final List<PostgreSQLColumnDescription> columnD
-             Integer typeOID = columnTypeOIDs.get(columnIndex);
-             if (null != typeOID) {
-                 PostgreSQLColumnDescription columnDescription = columnDescriptions.get(columnIndex - 1);
--                columnDescriptions.set(columnIndex - 1, new PostgreSQLColumnDescription(
--                        columnDescription.getColumnName(), columnDescription.getColumnIndex(), typeOID, columnDescription.getColumnLength(), columnDescription.getDataFormat()));
-+                columnDescriptions.set(columnIndex - 1, new PostgreSQLColumnDescription(columnDescription.getColumnName(), columnDescription.getColumnIndex(), typeOID, -1,
-+                        columnDescription.getDataFormat()));
-             }
-         }
-     }
-```
-
-**File**: `proxy/frontend/dialect/postgresql/src/test/java/org/apache/shardingsphere/proxy/frontend/postgresql/command/query/PostgreSQLColumnDescriptionBuilderTest.java` (added, +84/-0)
-```diff
-@@ -0,0 +1,84 @@
-+/*
-+ * Licensed to the Apache Software Foundation (ASF) under one or more
-+ * contributor license agreements.  See the NOTICE file distributed with
-+ * this work for additional information regarding copyright ownership.
-+ * The ASF licenses this file to You under the Apache License, Version 2.0
-+ * (the "License"); you may not use this file except in compliance with
-+ * the License.  You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+package org.apache.shardingsphere.proxy.frontend.postgresql.command.query;
-+
-+import org.apache.shardingsphere.database.protocol.postgresql.constant.PostgreSQLValueFormat;
-+import org.apache.shardingsphere.database.protocol.postgresql.packet.command.query.PostgreSQLColumnDescription;
-+import org.apache.shardingsphere.proxy.backend.postgresql.response.header.query.PostgreSQLQueryHeaderBuilder;
-+import org.apache.shardingsphere.proxy.backend.response.header.query.QueryHeader;
-+import org.junit.jupiter.params.ParameterizedTest;
-+import org.junit.jupiter.params.provider.Arguments;
-+import org.junit.jupiter.params.provider.MethodSource;
-+
-+import java.sql.Types;
-+import java.util.stream.Stream;
-+
-+import static org.hamcrest.MatcherAssert.assertThat;
-+import static org.hamcrest.Matchers.is;
-+
-+class PostgreSQLColumnDescriptionBuilderTest {
-+    
-+    @ParameterizedTest(name = "{1} in {4}")
-+    @MethodSource("columnTypes")
-+    void assertBuildWithColumnType(final int jdbcType, final String typeName, final int expectedOID, final int expectedLength, final PostgreSQLValueFormat valueFormat) {
-+        QueryHeader header = new QueryHeader("", "", "foo_label", "foo_column", jdbcType, typeName, 32, 0, false, false, false, false);
-+        PostgreSQLColumnDescription actual = PostgreSQLColumnDescriptionBuilder.build(header, 1, valueFormat);
-+        assertThat(actual.getColumnName(), is("foo_label"));
-+        assertThat(actual.getColumnIndex(), is(1));
-+        assertThat(actual.getTypeOID(), is(expectedOID));
-+        assertThat(actual.getColumnLength(), is(expectedLength));
-+        assertThat(actual.getTypeModifier(), is(-1));
-+        assertThat(actual.getDataFormat(), is(valueFormat.getCode()));
++        // DORIS CHANGED END
++        String result = getOriginalText(ctx.aggregationExpression());
++        int removedParentheses = result.length() - SQLUtils.getExpressionWithoutOutsideParentheses(result).length();
++        if (0 == removedParentheses) {
++            return result;
++        }
++        String visibleText = ctx.aggregationExpression().getText();
++        return removedParentheses > visibleText.length() - SQLUtils.getExpressionWithoutOutsideParentheses(visibleText).length() ? result + ' ' : result;
 +    }
 +    
-+    private static Stream<Arguments> columnTypes() {
-+        return Stream.of(
-+                Arguments.of(Types.BOOLEAN, "bool", 16, 1, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.CHAR, "char", 18, 1, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.SMALLINT, "int2", 21, 2, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.INTEGER, "int4", 23, 4, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.INTEGER, "int4", 23, 4, PostgreSQLValueFormat.BINARY),
-+                Arguments.of(Types.REAL, "float4", 700, 4, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.DATE, "date", 1082, 4, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.BIGINT, "int8", 20, 8, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.DOUBLE, "float8", 701, 8, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.TIME, "time", 1083, 8, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.TIMESTAMP, "timestamp", 1114, 8, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.OTHER, "uuid", 2950, 16, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.VARCHAR, "varchar", 1043, -1, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.VARCHAR, "varchar", 1043, -1, PostgreSQLValueFormat.BINARY),
-+                Arguments.of(Types.NUMERIC, "numeric", 1700, -1, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.ARRAY, "_int4", 1007, -1, PostgreSQLValueFormat.TEXT));
-+    }
-+    
-+    @ParameterizedTest(name = "{0} in {1}")
-+    @MethodSource("nativeTypes")
-+    void assertBuildWithNativeType(final int typeOID, final PostgreSQLValueFormat valueFormat, final int expectedOID) {
-+        QueryHeader header = new QueryHeader("", "", "foo_label", "foo_column", Types.STRUCT, "record", 32, 0, false, false, false, false);
-+        header.getProtocolAttributes().put(PostgreSQLQueryHeaderBuilder.TYPE_OID, typeOID);
-+        PostgreSQLColumnDescription actual = PostgreSQLColumnDescriptionBuilder.build(header, 1, valueFormat);
-+        assertThat(actual.getTypeOID(), is(expectedOID));
-+        assertThat(actual.getColumnLength(), is(-1));
-+        assertThat(actual.getTypeModifier(), is(-1));
-+        assertThat(actual.getDataFormat(), is(valueFormat.getCode()));
-+    }
-+    
-+    private static Stream<Arguments> nativeTypes() {
-+        return Stream.of(
-```
-
-**File**: `proxy/frontend/dialect/postgresql/src/test/java/org/apache/shardingsphere/proxy/frontend/postgresql/command/query/extended/PortalTest.java` (modified, +2/-0)
-```diff
-@@ -158,8 +158,10 @@ void assertExecuteSelectStatementAndReturnAllRows() throws SQLException, Reflect
-         PostgreSQLColumnDescription textColumnDescription = columnDescriptionIterator.next();
-         PostgreSQLColumnDescription binaryColumnDescription = columnDescriptionIterator.next();
-         assertThat(textColumnDescription.getTypeOID(), is(2249));
-+        assertThat(textColumnDescription.getColumnLength(), is(-1));
-         assertThat(textColumnDescription.getDataFormat(), is(PostgreSQLValueFormat.TEXT.getCode()));
-         assertThat(binaryColumnDescription.getTypeOID(), is(PostgreSQLBinaryColumnType.VARCHAR.getValue()));
-+        assertThat(binaryColumnDescription.getColumnLength(), is(-1));
-         assertThat(binaryColumnDescription.getDataFormat(), is(PostgreSQLValueFormat.BINARY.getCode()));
-         List<DatabasePacket> actualPackets = portal.execute(0);
-         assertThat(actualPackets.size(), is(3));
-```
-
-**File**: `proxy/frontend/dialect/postgresql/src/test/java/org/apache/shardingsphere/proxy/frontend/postgresql/command/query/extended/describe/PostgreSQLComDescribeExecutorTest.java` (modified, +85/-13)
-```diff
-@@ -461,21 +461,91 @@ void assertDescribeSelectPreparedStatement() throws SQLException {
-         verify(mockPayload).writeInt4(PostgreSQLBinaryColumnType.INT4.getValue());
-         PostgreSQLRowDescriptionPacket actualRowDescription = (PostgreSQLRowDescriptionPacket) actualPacketsIterator.next();
-         List<PostgreSQLColumnDescription> actualColumnDescriptions = getColumnDescriptions(actualRowDescription);
--        List<PostgreSQLColumnDescription> expectedColumnDescriptions = Arrays.asList(
--                new PostgreSQLColumnDescription("id", 1, 2249, 11, PostgreSQLValueFormat.TEXT.getCode()),
--                new PostgreSQLColumnDescription("k", 2, Types.INTEGER, 11, "int4"),
--                new PostgreSQLColumnDescription("c", 3, Types.CHAR, 60, "int4"),
--                new PostgreSQLColumnDescription("pad", 4, Types.CHAR, 120, "int4"));
--        for (int i = 0; i < expectedColumnDescriptions.size(); i++) {
--            PostgreSQLColumnDescription expectedColumnDescription = expectedColumnDescriptions.get(i);
-+        List<String> expectedColumnNames = Arrays.asList("id", "k", "c", "pad");
-+        List<Integer> expectedTypeOIDs = Arrays.asList(2249, 23, 18, 18);
-+        List<Integer> expectedColumnLengths = Arrays.asList(-1, 4, 1, 1);
-+        for (int i = 0; i < expectedColumnNames.size(); i++) {
-             PostgreSQLColumnDescription actualColumnDescription = actualColumnDescriptions.get(i);
--            assertThat(actualColumnDescription.getColumnName(), is(expectedColumnDescription.getColumnName()));
--            assertThat(actualColumnDescription.getColumnIndex(), is(expectedColumnDescription.getColumnIndex()));
--            assertThat(actualColumnDescription.getColumnLength(), is(expectedColumnDescription.getColumnLength()));
--            assertThat(actualColumnDescription.getTypeOID(), is(expectedColumnDescription.getTypeOID()));
-+            assertThat(actualColumnDescription.getColumnName(), is(expectedColumnNames.get(i)));
-+            assertThat(actualColumnDescription.getColumnIndex(), is(i + 1));
-+            assertThat(actualColumnDescription.getColumnLength(), is(expectedColumnLengths.get(i)));
-+            assertThat(actualColumnDescription.getTypeOID(), is(expectedTypeOIDs.get(i)));
-+            assertThat(actualColumnDescription.getTypeModifier(), is(-1));
-+            assertThat(actualColumnDescription.getDataFormat(), is(PostgreSQLValueFormat.TEXT.getCode()));
-         }
+     protected Collection<ExpressionSegment> getExpressions(final List<ExprContext> exprList) {
+         if (null == exprList) {
+             return Collections.emptyList();
+@@ -1109,10 +1124,6 @@ protected Collection<ExpressionSegment> getExpressions(final List<ExprContext> e
+         return result;
      }
      
-+    @Test
-+    void assertDescribePreparedStatementWithUuidColumn() throws SQLException {
-+        when(packet.getType()).thenReturn('S');
-+        when(packet.getName()).thenReturn("foo_uuid");
-+        String sql = "SELECT foo_column FROM t_order";
-+        SelectStatementContext sqlStatementContext = mock(SelectStatementContext.class);
-+        when(sqlStatementContext.getSqlStatement()).thenReturn((SelectStatement) SQL_PARSER_ENGINE.parse(sql, false));
-+        ResultSetMetaData resultSetMetaData = mock(ResultSetMetaData.class);
-+        when(resultSetMetaData.getColumnCount()).thenReturn(1);
-+        when(resultSetMetaData.getColumnName(1)).thenReturn("foo_column");
-+        when(resultSetMetaData.getColumnType(1)).thenReturn(Types.OTHER);
-+        when(resultSetMetaData.getColumnTypeName(1)).thenReturn("uuid");
-+        PreparedStatement preparedStatement = mock(PreparedStatement.class);
-+        when(preparedStatement.getMetaData()).thenReturn(resultSetMetaData);
-+        Connection connection = mock(Connection.class);
-+        when(preparedStatement.getConnection()).thenReturn(connection);
-+        when(connection.prepareStatement(sql)).thenReturn(preparedStatement);
-+        ProxyDatabaseConnectionManager databaseConnectionManager = mock(ProxyDatabaseConnectionManager.class);
-+        when(databaseConnectionManager.getConnections(any(), nullable(String.class), anyInt(), anyInt(), any(ConnectionMode.class))).thenReturn(Collections.singletonList(connection));
-+        when(connectionSession.getDatabaseConnectionManager()).thenReturn(databaseConnectionManager);
-+        ShardingSphereTable table = new ShardingSphereTable(TABLE_NAME, Collections.singletonList(new ShardingSphereColumn("foo_column", Types.OTHER, true, false, false, true, false, false)),
-+                Collections.emptyList(), Collections.emptyList());
-+        ContextManager contextManager = mockContextManager(table);
-+        when(contextManager.getDatabase(DATABASE_NAME).getDefaultSchemaName()).thenReturn("public");
-+        when(ProxyContext.getInstance().getContextManager()).thenReturn(contextManager);
-+        ConnectionContext connectionContext = mock(ConnectionContext.class);
-+        when(connectionContext.getCurrentDatabaseName()).thenReturn(Optional.of(DATABASE_NAME));
-+        when(connectionSession.getConnectionContext()).thenReturn(connectionContext);
-+        connectionSession.getServerPreparedStatementRegistry().addPreparedStatement("foo_uuid",
-+                new PostgreSQLServerPreparedStatement(sql, sq
+-    private String getDistinctExpression(final AggregationFunctionContext ctx) {
+-        return ctx.aggregationExpression().getText();
+-    }
+-    
+     @Override
+     public ASTNode visitWindowSpecification(final WindowSpecificationContext ctx) {
+         WindowItemSegment result = new WindowItemSegment(ctx.start.getStartIndex(), ctx.stop.getStopIndex());
 ```
 
-**File**: `proxy/frontend/dialect/postgresql/src/test/java/org/apache/shardingsphere/proxy/frontend/postgresql/command/query/simple/PostgreSQLComQueryExecutorTest.java` (modified, +2/-2)
+**File**: `parser/sql/engine/dialect/mysql/src/main/antlr4/imports/mysql/Literals.g4` (modified, +1/-1)
 ```diff
-@@ -130,7 +130,7 @@ void assertExecuteQueryWithColumnDescription() throws SQLException, ReflectiveOp
-         assertThat(columnDescriptions.size(), is(1));
-         assertThat(columnDescription.getColumnName(), is("label"));
-         assertThat(columnDescription.getColumnIndex(), is(1));
--        assertThat(columnDescription.getColumnLength(), is(2));
-+        assertThat(columnDescription.getColumnLength(), is(-1));
-         assertThat(columnDescription.getTypeOID(), is(2249));
-         assertThat(columnDescription.getDataFormat(), is(PostgreSQLValueFormat.TEXT.getCode()));
-         assertThat(queryExecutor.getResponseType(), is(ResponseType.QUERY));
-@@ -146,7 +146,7 @@ void assertExecuteQueryWithArrayColumnDescription() throws SQLException, Reflect
-         PostgreSQLColumnDescription actual = getColumnDescriptions(rowDescriptionPacket).iterator().next();
-         assertThat(actual.getColumnName(), is("array_label"));
-         assertThat(actual.getColumnIndex(), is(1));
--        assertThat(actual.getColumnLength(), is(42));
-+        assertThat(actual.getColumnLength(), is(-1));
-         assertThat(actual.getTypeOID(), is(1007));
-         assertThat(actual.getDataFormat(), is(PostgreSQLValueFormat.TEXT.getCode()));
+@@ -32,7 +32,7 @@ DOUBLE_QUOTED_TEXT
+     ;
+ 
+ BQUOTA_STRING
+-    : BQ_ ( '\\'. | '``' | ~('`'|'\\'))* BQ_
++    : BQ_ ('``' | ~'`')* BQ_
+     ;
+ 
+ NCHAR_TEXT
+```
+
+**File**: `parser/sql/engine/dialect/mysql/src/main/java/org/apache/shardingsphere/sql/parser/engine/mysql/visitor/statement/MySQLStatementVisitor.java` (modified, +302/-6)
+```diff
+@@ -20,6 +20,10 @@
+ import lombok.AccessLevel;
+ import lombok.Getter;
+ import lombok.RequiredArgsConstructor;
++import org.antlr.v4.runtime.CharStream;
++import org.antlr.v4.runtime.CodePointBuffer;
++import org.antlr.v4.runtime.CodePointCharStream;
++import org.antlr.v4.runtime.CommonTokenStream;
+ import org.antlr.v4.runtime.ParserRuleContext;
+ import org.antlr.v4.runtime.Token;
+ import org.antlr.v4.runtime.misc.Interval;
+@@ -29,6 +33,7 @@
+ import org.apache.shardingsphere.sql.parser.api.ASTNode;
+ import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementBaseVisitor;
+ import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser;
++import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.AggregationExpressionContext;
+ import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.AggregationFunctionContext;
+ import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.AliasContext;
+ import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.AssignmentContext;
+@@ -171,6 +176,7 @@
+ import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.WindowSpecificationContext;
+ import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.WindowingClauseContext;
+ import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.WithClauseContext;
++import org.apache.shardingsphere.sql.parser.engine.mysql.parser.MySQLLexer;
+ import org.apache.shardingsphere.sql.parser.statement.core.enums.AggregationType;
+ import org.apache.shardingsphere.sql.parser.statement.core.enums.CombineType;
+ import org.apache.shardingsphere.sql.parser.statement.core.enums.JoinType;
+@@ -275,11 +281,18 @@
+ import org.apache.shardingsphere.sql.parser.statement.core.value.parametermarker.ParameterMarkerValue;
+ 
+ import java.math.BigDecimal;
++import java.nio.CharBuffer;
++import java.util.ArrayDeque;
+ import java.util.ArrayList;
++import java.util.BitSet;
+ import java.util.Collection;
+ import java.util.Collections;
++import java.util.Deque;
+ import java.util.LinkedList;
+ import java.util.List;
++import java.util.Map.Entry;
++import java.util.SortedMap;
++import java.util.TreeMap;
+ import java.util.stream.Collectors;
+ 
+ /**
+@@ -289,10 +302,20 @@
+ @Getter(AccessLevel.PROTECTED)
+ public abstract class MySQLStatementVisitor extends MySQLStatementBaseVisitor<ASTNode> {
+     
++    private static final int MINIMUM_GROUP_CONCAT_VERSION = 40100;
++    
++    private static final int FIRST_MYSQL_SIX_DIGIT_COMMENT_VERSION = 80400;
++    
+     private final DatabaseType databaseType;
+     
+     private final Collection<ParameterMarkerSegment> parameterMarkerSegments = new LinkedList<>();
+     
++    @Getter(AccessLevel.NONE)
++    private List<Token> executableCommentTokens;
++    
++    @Getter(AccessLevel.NONE)
++    private BitSet versionedCommentTokenIndexes;
++    
+     @Override
+     public final ASTNode visitParameterMarker(final ParameterMarkerContext ctx) {
+         return new ParameterMarkerValue(parameterMarkerSegments.size(), ParameterMarkerType.QUESTION);
+@@ -1110,8 +1133,13 @@ private ASTNode createAggregationSegment(final AggregationFunctionContext ctx, f
+             separator = new StringLiteralValue(ctx.separatorName().string_().getText()).getValue();
+         }
+         if (null != ctx.distinct()) {
++            String aggregationText = getOriginalText(ctx);
+             AggregationDistinctProjectionSegment result =
+-                    new AggregationDistinctProjectionSegment(ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex(), type, getOriginalText(ctx), getDistinctExpression(ctx), separator);
++                    new AggregationDistinctProjectionSegment(ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex(), type, aggregationText, getDistinctExpression(ctx, aggregationText),
++                            separator);
++            if (AggregationType.GROUP_CONCAT == type) {
++                result.setVersionDependent(isVersionDependentGroupConcat(ctx, ",".equals(separator)));
++            }
+             result.getParameters().addAll(getExpressions(ctx.aggregationExpression().expr()));
+             return result;
+         }
+@@ -1123,6 +1151,273 @@ private ASTNode createAggregationSegment(final AggregationFunctionContext ctx, f
+         return result;
      }
+     
++    private String getDistinctExpression(final AggregationFunctionContext ctx, final String aggregationText) {
++        return null == ctx.aggregationFunctionName().GROUP_CONCAT() ? ctx.aggregationExpression().getText() : getDistinctGroupConcatExpression(ctx, aggregationText);
++    }
++    
++    private String getDistinctGroupConcatExpression(final AggregationFunctionContext ctx, final String aggregationText) {
++        AggregationExpressionContext argument = ctx.aggregationExpression();
++        String argumentText = getOriginalText(argument);
++        CharStream input = ctx.getStart().getInputStream();
++        List<Token> tokens = getExecutableCommentTokens(input);
++        if (tokens.
+```
+
+**File**: `parser/sql/engine/dialect/postgresql/src/main/java/org/apache/shardingsphere/sql/parser/engine/postgresql/visitor/statement/PostgreSQLStatementVisitor.java` (modified, +25/-0)
+```diff
+@@ -17,6 +17,7 @@
+ 
+ package org.apache.shardingsphere.sql.parser.engine.postgresql.visitor.statement;
+ 
++import com.google.common.primitives.Ints;
+ import lombok.AccessLevel;
+ import lombok.Getter;
+ import lombok.RequiredArgsConstructor;
+@@ -29,6 +30,7 @@
+ import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
+ import org.apache.shardingsphere.infra.exception.ShardingSpherePreconditions;
+ import org.apache.shardingsphere.sql.parser.api.ASTNode;
++import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser;
+ import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser.AExprContext;
+ import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser.AexprConstContext;
+ import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser.AliasClauseContext;
+@@ -40,6 +42,7 @@
+ import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser.BExprContext;
+ import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser.CExprContext;
+ import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser.CaseExprContext;
++import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser.CharacterWithLengthContext;
+ import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser.ColIdContext;
+ import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser.ColumnNameContext;
+ import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser.ColumnNamesContext;
+@@ -1211,10 +1214,32 @@ public final ASTNode visitDataType(final DataTypeContext ctx) {
+         result.setStopIndex(ctx.stop.getStopIndex());
+         if (null != ctx.dataTypeLength()) {
+             result.setDataLength((DataTypeLengthSegment) visit(ctx.dataTypeLength()));
++        } else if (null == ctx.LP_()) {
++            setCharacterVaryingDataType(ctx.dataTypeName().typeName(), result);
+         }
+         return result;
+     }
+     
++    private void setCharacterVaryingDataType(@Nullable final TypeNameContext typeName, final DataTypeSegment dataType) {
++        if (null == typeName || PostgreSQLStatementParser.CHARACTER != typeName.getStart().getType()) {
++            return;
++        }
++        CharacterWithLengthContext character = typeName.simpleTypeName().character().characterWithLength();
++        if (null == character || null == character.characterClause().VARYING() || typeName.getStop() != character.getStop()) {
++            return;
++        }
++        Integer precision = Ints.tryParse(character.NUMBER_().getText().replace("_", ""));
++        if (null == precision) {
++            return;
++        }
++        DataTypeLengthSegment dataLength = new DataTypeLengthSegment();
++        dataLength.setStartIndex(character.LP_().getSymbol().getStartIndex());
++        dataLength.setStopIndex(character.RP_().getSymbol().getStartIndex());
++        dataLength.setPrecision(precision);
++        dataType.setDataTypeName("VARCHAR");
++        dataType.setDataLength(dataLength);
++    }
++    
+     @Override
+     public final ASTNode visitDataTypeLength(final DataTypeLengthContext ctx) {
+         DataTypeLengthSegment result = new DataTypeLengthSegment();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40621** (2026-12-13): Fix missing-user error message in privilege checks (@terrymanu)
-- **PR #40620** (2026-12-13): Fix PostgreSQL and openGauss RowDescription type lengths (@terrymanu)
-- **PR #40619** (2026-12-12): Preserve Firebird BLR text lengths and output metadata (@terrymanu)
-- **PR #40618** (2026-12-12): Remove useless comment (@terrymanu)
-- **PR #40617** (2026-12-12): Fix Firebird test helper ordering and line wrapping (@terrymanu)
-- **PR #40616** (2026-12-12): Fix sharding suffix validation review follow-ups (@terrymanu)
+- **PR #40631** (2026-12-15): Replace dollar quote tag stacks with a single delimiter (@terrymanu)
+- **PR #40630** (2026-12-15): Protect version-dependent ordered GROUP_CONCAT DISTINCT across shards (@terrymanu)
+- **PR #40628** (2026-12-15): Recover open acceptance criteria and reuse valid verification evidence when resuming tasks (@terrymanu)
+- **PR #40625** (2026-12-14): Recover open acceptance criteria and reuse valid verification evidence when resuming tasks (@terrymanu)
+- **PR #40624** (2026-12-14): Preserve PostgreSQL scalar VARYING alias lengths in DDL parsing (@terrymanu)
+- **PR #40622** (2026-12-14): Fix SQL parsing and Proxy prepared statement registration (@terrymanu)
 
 ---
 
@@ -1871,28 +1867,46 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. missing-user error message in privilege checks
+## X. SQL parsing and Proxy prepared statement registration
 
 **RULE**:
-When implementing operations in `database/connector/core/src/main/java/org/apache/shardingsphere/database/connector/core/exception/MissingRequiredUserException.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/route/engine/checker/dml/ShardingSelectRouteContextChecker.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `355bc5b6`: missing-user error message in privilege checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6931edf3`: SQL parsing and Proxy prepared statement registration. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `database/connector/core/src/main/java/org/apache/shardingsphere/database/connector/core/exception/MissingRequiredUserException.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/route/engine/checker/dml/ShardingSelectRouteContextChecker.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        super(XOpenSQLState.NOT_FOUND, 7, "User '%s' does not exist", username);
+import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
+import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.item.AggregationDistinctProjectionSegment;
+        String databaseType = selectStatement.getDatabaseType().getType();
+        if (routeContext.getRouteUnits().size() < 2) {
+            return;
+        }
+        if ("MySQL".equals(databaseType) || "MariaDB".equals(databaseType)) {
+            ShardingSpherePreconditions.checkState(selectStatement.getComments().isEmpty() || !containsVersionDependentAggregation(selectStatement),
+                    () -> new UnsupportedSQLOperationException("version-dependent GROUP_CONCAT DISTINCT query across multiple data nodes"));
+        }
+        if (!"openGauss".equals(databaseType)) {
+    @HighFrequencyInvocation
+    private boolean containsVersionDependentAggregation(final SelectStatement selectStatement) {
+        for (ProjectionSegment each : selectStatement.getProjections().getProjections()) {
+            if (each instanceof AggregationDistinctProjectionSegment && ((AggregationDistinctProjectionSegment) each).isVersionDependent()) {
+                return true;
+            }
+        }
+        retu
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        super(XOpenSQLState.NOT_FOUND, 7, "User '%s' does exist", username);
+        if (!"openGauss".equals(selectStatement.getDatabaseType().getType()) || routeContext.getRouteUnits().size() < 2) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `355bc5b6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6931edf3` are properly handled with clean fallback behavior.

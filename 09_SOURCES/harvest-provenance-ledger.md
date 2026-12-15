@@ -19075,3 +19075,5 @@ Every entry in this ledger must capture:
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `09fafd13` | Multi-dimensional audit evidence | 2026-12-15T03:36:31.115Z |
 | `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `fe3ef336` | Multi-dimensional audit evidence | 2026-12-15T03:36:32.193Z |
 | `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `7f541681` | Multi-dimensional audit evidence | 2026-12-15T03:54:08.416Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `584785ac` | Multi-dimensional audit evidence | 2026-12-15T04:14:31.841Z |
+| `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `ff5f38e0` | Multi-dimensional audit evidence | 2026-12-15T04:14:34.408Z |

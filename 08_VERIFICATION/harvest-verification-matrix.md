@@ -19042,3 +19042,5 @@
 | `CYCLE-20261215-GO03` | `2026-12-15T03:36:31.107Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14094` | Yes (`ab8c7593...`) |
 | `CYCLE-20261215-GOU1` | `2026-12-15T03:36:32.185Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14095` | Yes (`d3fd05ed...`) |
 | `CYCLE-20261215-3BTM` | `2026-12-15T03:54:08.410Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14096, Rule 14097, Rule 14098` | Yes (`594ef6ea...`) |
+| `CYCLE-20261215-TJTP` | `2026-12-15T04:14:31.837Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14099` | Yes (`2f48e473...`) |
+| `CYCLE-20261215-TLT0` | `2026-12-15T04:14:34.404Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14100` | Yes (`ba033a8c...`) |

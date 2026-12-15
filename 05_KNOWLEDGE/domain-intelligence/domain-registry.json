@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T04:04:27.931Z",
+  "last_updated": "2026-12-15T04:14:41.673Z",
   "total_records": 4105,
   "domains": {
     "A": {
@@ -9992,8 +9992,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "05ad5e93e7df8d9d74137156a9f5c42049b95aeeb869d98e52a652c0a5a58b2c",
-      "created_at": "2026-12-14T22:29:44.417Z"
+      "content_hash": "423ff84734d993a04511e43c44cf9f8ba65b6d1292d9d3322743c362d01fa37f",
+      "created_at": "2026-12-15T04:14:32.485Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -15019,8 +15019,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "0e09ff383b9b0fee3233652f9e9b3d0789781c57d45fdbd993796dd233b485ea",
-      "created_at": "2026-12-14T15:24:01.792Z"
+      "content_hash": "000af6f1da5f8f07c87d526480f96428dc6b5cac150bbd389cffeb14186f0f8b",
+      "created_at": "2026-12-15T04:14:39.026Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -16896,8 +16896,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "844409dc09cad46050897d587a8cd727815c3086a6a4cf7400424fbbe6e5aa68",
-      "created_at": "2026-12-15T03:54:17.676Z"
+      "content_hash": "8f2d5477d797057e97377d4dce8d5f885d5a9ec615b5733a13ac98038cfcf430",
+      "created_at": "2026-12-15T04:14:41.673Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -28358,8 +28358,8 @@
       "title": "Technical Construction Intelligence: apache/shardingsphere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-shardingsphere-technical-construction-intelligence-apache-shardingsphere-.md",
       "repository": "apache/shardingsphere",
-      "content_hash": "cf6d1adb3388ba0d2c8386fc6d8fffdb55a4aa7b9dae5324c1e996bb6ea7561f",
-      "created_at": "2026-11-27T22:54:49.822Z"
+      "content_hash": "ea54cc5c4140d1432088002cc3b583ccfb1196e25544a75bd3081b0e8729fe82",
+      "created_at": "2026-12-15T04:14:34.964Z"
     },
     "domain_intelligence-technical-construction-intelligence-embassy-rs-embassy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-embassy-rs-embassy-core-invariants",
@@ -32220,8 +32220,8 @@
       "title": "Technical Construction Intelligence: apache-shardingsphere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-shardingsphere-learnings-technical-construction-intelligence-apache-shard.md",
       "repository": "apache-shardingsphere-learnings",
-      "content_hash": "cddaea0578ee4ec9e5e17f4690abd1d3f19e6fd323005c082dff3a39d8ba437e",
-      "created_at": "2026-11-27T22:55:28.291Z"
+      "content_hash": "1c877a209a3319be8f8d262a019bbce7902e72b255017d28f5d96a5a050ca1aa",
+      "created_at": "2026-12-15T04:14:40.322Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy4-flash-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy4-flash-core-invariants",

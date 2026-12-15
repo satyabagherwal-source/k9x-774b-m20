@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T03:54:08.422Z",
-  "total_cycles_completed": 17937,
-  "total_learnings_persisted": 17937,
-  "total_rules_promoted": 15261,
+  "last_updated": "2026-12-15T04:14:34.413Z",
+  "total_cycles_completed": 17939,
+  "total_learnings_persisted": 17939,
+  "total_rules_promoted": 15263,
   "history": [
-    {
-      "timestamp": "2026-12-14T06:45:48.326Z",
-      "repository": "LiquidAI/d1-3B",
-      "learningId": "learn-huggingface-liquidai-d1-3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T06:45:49.962Z",
-      "repository": "zenbu-labs/terminal-browser",
-      "learningId": "learn-github-zenbu-labs-terminal-browser",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T06:46:03.357Z",
       "repository": "apache/pinot",
@@ -1403,6 +1389,20 @@
       "repository": "etcd-io/etcd",
       "learningId": "learn-github-etcd-io-etcd",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T04:14:31.846Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T04:14:34.413Z",
+      "repository": "apache/shardingsphere",
+      "learningId": "learn-github-apache-shardingsphere",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

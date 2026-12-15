@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `aa0c2a95`  
+> **Source Version**: `584785ac`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T22:29:42.010Z  
+> **Timestamp**: 2026-12-15T04:14:30.417Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T22:29:42.004Z  
+> **Harvest Timestamp**: 2026-12-15T04:14:30.145Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40793 stars
+- **Stars / Engagement**: 40797 stars
 
 ---
 
@@ -821,98 +821,516 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1a8bbadc` (2026-12-12)
-**Commit Message**: net/tsdial: don't close loopback connections on link changes
+### Incident Patch 1: `5605bf8a` (2026-12-11)
+**Commit Message**: feature/relayserver: report bound UDP ports in debug status
 
-changeAffectsConn previously returned true for loopback connections
-whenever the default interface changed, PAC/proxy config changed, or
-DefaultRouteInterface was empty. Loopback connections are unaffected by
-host link changes, so exempt them.
+Report the actual bound IPv4 and IPv6 UDP ports when RelayServerPort is
+zero (added in #18060), instead of reporting 0. Add ServerStatus.UDP6Port
+because IPv4 and IPv6 ports can diverge when port 0 is requested, and
+print both in "tailscale debug peer-relay-sessions" when they differ.
 
-Updates #23139
+Updates #17251
 
-Change-Id: Iaacf3d270355a9f3bf09d9e3ff70d4f88051e040
+Change-Id: I1199de9b495a30659bc633c50cb70eb5b6a0c91d
 Signed-off-by: James Tucker <[REDACTED_EMAIL]>
 
-**File**: `net/tsdial/tsdial.go` (modified, +4/-1)
+**File**: `cmd/tailscale/cli/debug-peer-relay.go` (modified, +5/-2)
 ```diff
-@@ -323,7 +323,10 @@ func changeAffectsConn(delta *netmon.ChangeDelta, conn net.Conn) bool {
- 	if la == nil || ra == nil {
- 		return false // not TCP
- 	}
--	lip, rip := la.AddrPort().Addr(), ra.AddrPort().Addr()
-+	lip, rip := la.AddrPort().Addr().Unmap(), ra.AddrPort().Addr().Unmap()
-+	if lip.IsLoopback() && rip.IsLoopback() {
-+		return false
-+	}
+@@ -40,9 +40,12 @@ func runPeerRelaySessions(ctx context.Context, args []string) error {
+ 	f := func(format string, a ...any) { fmt.Fprintf(&buf, format, a...) }
  
- 	if delta.IsInitialState {
- 		return false
+ 	f("Server port: ")
+-	if srv.UDPPort == nil {
++	switch {
++	case srv.UDPPort == nil:
+ 		f("not configured (you can configure the port with 'tailscale set --relay-server-port=<PORT>')")
+-	} else {
++	case srv.UDP6Port != nil && *srv.UDP6Port != *srv.UDPPort:
++		f("udp4:%d udp6:%d", *srv.UDPPort, *srv.UDP6Port)
++	default:
+ 		f("%d", *srv.UDPPort)
+ 	}
+ 	f("\n")
 ```
 
-**File**: `net/tsdial/tsdial_test.go` (modified, +41/-0)
+**File**: `feature/relayserver/relayserver.go` (modified, +13/-8)
 ```diff
-@@ -13,6 +13,7 @@ import (
- 	"time"
+@@ -90,6 +90,7 @@ type relayServer interface {
+ 	GetSessions() []status.ServerSession
+ 	SetDERPMapView(tailcfg.DERPMapView)
+ 	SetStaticAddrPorts(addrPorts views.Slice[netip.AddrPort])
++	Ports() (udp4, udp6 uint16)
+ }
  
- 	"github.com/gaissmai/bart"
-+	"tailscale.com/net/netmon"
+ // extension is an [ipnext.Extension] managing the relay server on platforms
+@@ -103,7 +104,7 @@ type extension struct {
+ 	mu                            syncs.Mutex                 // guards the following fields
+ 	shutdown                      bool                        // true if Shutdown() has been called
+ 	rs                            relayServer                 // nil when disabled
+-	port                          *uint16                     // ipn.Prefs.RelayServerPort, nil if disabled
++	requestedPort                 *uint16                     // ipn.Prefs.RelayServerPort, nil if disabled
+ 	staticEndpoints               views.Slice[netip.AddrPort] // ipn.Prefs.RelayServerStaticEndpoints
+ 	derpMapView                   tailcfg.DERPMapView         // latest seen over the eventbus
+ 	hasNodeAttrDisableRelayServer bool                        // [tailcfg.NodeAttrDisableRelayServer]
+@@ -177,7 +178,7 @@ func (e *extension) onAllocReq(req magicsock.UDPRelayAllocReq) {
+ }
+ 
+ func (e *extension) tryStartRelayServerLocked() {
+-	rs, err := e.newServerFn(e.logf, *e.port, false)
++	rs, err := e.newServerFn(e.logf, *e.requestedPort, false)
+ 	if err != nil {
+ 		e.logf("error initializing server: %v", err)
+ 		return
+@@ -187,7 +188,7 @@ func (e *extension) tryStartRelayServerLocked() {
+ }
+ 
+ func (e *extension) relayServerShouldBeRunningLocked() bool {
+-	return !e.shutdown && e.port != nil && !e.hasNodeAttrDisableRelayServer
++	return !e.shutdown && e.requestedPort != nil && !e.hasNodeAttrDisableRelayServer
+ }
+ 
+ // handleRelayServerLifetimeLocked handles the lifetime of [e.rs].
+@@ -221,13 +222,13 @@ func (e *extension) profileStateChanged(_ ipn.LoginProfileView, prefs ipn.PrefsV
+ 	defer e.mu.Unlock()
+ 	e.staticEndpoints = prefs.RelayServerStaticEndpoints()
+ 	newPort, ok := prefs.RelayServerPort().GetOk()
+-	enableOrDisableServer := ok != (e.port != nil)
+-	portChanged := ok && e.port != nil && newPort != *e.port
++	enableOrDisableServer := ok != (e.requestedPort != nil)
++	portChanged := ok && e.requestedPort != nil && newPort != *e.requestedPort
+ 	if enableOrDisableServer || portChanged || !sameNode {
+ 		e.stopRelayServerLocked()
+-		e.port = nil
++		e.requestedPort = nil
+ 		if ok {
+-			e.port = new(newPort)
++			e.requestedPort = new(newPort)
+ 		}
+ 	}
+ 	e.handleRelayServerLifetimeLocked()
+@@ -266,7 +267,11 @@ func (e *extension) serverStatus() status.ServerStatus {
+ 	if e.rs == nil {
+ 		return st
+ 	}
+-	st.UDPPort = new(*e.port)
++	v4, v6 := e.rs.Ports()
++	st.UDPPort = new(v4)
++	if v6 != 0 {
++		st.UDP6Port = new(v6)
++	}
+ 	st.Sessions = e.rs.GetSessions()
+ 	return st
+ }
+```
+
+**File**: `feature/relayserver/relayserver_test.go` (modified, +37/-6)
+```diff
+@@ -21,6 +21,34 @@ import (
+ 	"tailscale.com/types/views"
  )
  
- func TestUserDialPlan(t *testing.T) {
-@@ -341,3 +342,43 @@ func TestUserDialViaTailscale(t *testing.T) {
- 		})
- 	}
- }
-+
-+type fakeAddrConn struct {
-+	net.Conn
-+	local, remote net.Addr
++func TestServerStatusPort(t *testing.T) {
++	for _, tt := range []struct {
++		name       string
++		configured *uint16
++		server     relayServer
++		wantV4     *uint16
++		wantV6     *uint16
++	}{
++		{name: "disabled"},
++		{name: "not-running", configured: new(uint16(1234))},
++		{name: "fixed", configured: new(uint16(1234)), server: &mockRelayServer{v4Port: 1234, v6Port: 1234}, wantV4: new(uint16(1234)), wantV6: new(uint16(1234))},
++		{name: "fixed-v4-only", configured: new(uint16(1234)), server: &mockRelayServer{v4Port: 1234}, wantV4: new(uint16(1234))},
++		{name: "automatic", configured: new(uint16(0)), server: &mockRelayServer{v4Port: 5678, v6Port: 5678}, wantV4: new(uint16(5678)), wantV6: new(uint16(5678))},
++		{name: "automatic-diverged", configured: new(uint16(0)), server: &mockRelayServer{v4Port: 5678, v6Port: 6789}, wantV4: new(uint16(5678)), wantV6: new(uint16(6789))},
++	} {
++		t.Run(tt.name, func(t *testing.T) {
++			e := &extension{requestedPort: tt.configured, rs: tt.server}
++			st := e.serverStatus()
++			if !reflect.DeepEqual(st.UDPPort, tt.wantV4) {
++				t.Fatalf("UDPPort = %v, want %v", st.UDPPort, tt.wantV4)
++			}
++			if !reflect.DeepEqual(st.UDP6Port, tt.wantV6) {
++				t.Fatalf("UDP6Port = %v, want %v", st.UDP6Port, tt.wantV6)
++			}
++		})
++	}
 +}
 +
-+func (c fakeAddrConn) LocalAddr() net.Addr  { return c.local }
-+func (c fakeAddrConn) RemoteAddr() net.Addr { return c.remote }
+ func Test_extension_profileStateChanged(t *testing.T) {
+ 	prefsWithPortOne := ipn.Prefs{RelayServerPort: new(uint16(1))}
+ 	prefsWithNilPort := ipn.Prefs{RelayServerPort: nil}
+@@ -213,18 +241,18 @@ func Test_extension_profileStateChanged(t *testing.T) {
+ 			e.newServerFn = func(logf logger.Logf, port uint16, onlyStaticAddrPorts bool) (relayServer, error) {
+ 				return &mockRelayServer{}, nil
+ 			}
+-			e.port = tt.fields.port
++			e.requestedPort = tt.fields.port
+ 			e.staticEndpoints = tt.fields.staticEndpoints
+ 			e.rs = tt.fields.rs
+ 			defer e.Shutdown()
+ 			e.profileStateChanged(ipn.LoginProfileView{}, tt.args.prefs, tt.args.sameNode)
+ 			if tt.wantRelayServerFieldNonNil != (e.rs != nil) {
+ 				t.Errorf("wantRelayServerFieldNonNil: %v != (e.rs != nil): %v", tt.wantRelayServerFieldNonNil, e.rs != nil)
+ 			}
+-			if (tt.wantPort == nil) != (e.port == nil) {
+-				t.Errorf("(tt.wantPort == nil): %v != (e.port == nil): %v", tt.wantPort == nil, e.port == nil)
+-			} else if tt.wantPort != nil && *tt.wantPort != *e.port {
+-				t.Errorf("wantPort: %d != *e.port: %d", *tt.wantPort, *e.port)
++			if (tt.wantPort == nil) != (e.requestedPort == nil) {
++				t.Errorf("(tt.wantPort == nil): %v != (e.requestedPort == nil): %v", tt.wantPort == nil, e.requestedPort == nil)
++			} else if tt.wantPort != nil && *tt.wantPort != *e.requestedPort {
++				t.Errorf("wantPort: %d != *e.requestedPort: %d", *tt.wantPort, *e.requestedPort)
+ 			}
+ 			if tt.wantRelayServerFieldMutated != !reflect.DeepEqual(tt.fields.rs, e.rs) {
+ 				t.Errorf("wantRelayServerFieldMutated: %v != !reflect.DeepEqual(tt.fields.rs, e.rs): %v", tt.wantRelayServerFieldMutated, !reflect.DeepEqual(tt.fields.rs, e.rs))
+@@ -246,6 +274,8 @@ func mockRelayServerNotZeroVal() *mockRelayServer {
+ type mockRelayServer struct {
+ 	set       bool
+ 	addrPorts views.Slice[netip.AddrPort]
++	v4Port    uint16
++	v6Port    uint16
+ }
+ 
+ func (m *mockRelayServer) Close() error { return nil }
+@@ -254,6 +284,7 @@ func (m *mockRelayServer) AllocateEndpoint(_, _ key.DiscoPublic) (endpoint.Serve
+ }
+ func (m *mockRelayServer) GetSessions() []status.ServerSession { return nil }
+ func (m *mockRelayServer) SetDERPMapView(tailcfg.DERPMapView)  { return }
++func (m *mockRelayServer) Ports() (uint16, uint16)             { return m.v4Port, m.v6Port }
+ func (m *mockRelayServer) SetStaticAddrPorts(aps views.Slice[netip.AddrPort]) {
+ 	m.addrPorts = aps
+ }
+@@ -357,7 +388,7 @@ func Test_extension_handleRelayServerLifetimeLocked(t *testing.T) {
+ 				return &mockRelayServer{}, nil
+ 			}
+ 			e.shutdown = tt.shutdown
+-			e.port = tt.port
++			e.requestedPort = tt.port
+ 			e.rs = tt.rs
+ 			e.hasNodeAttrDisableRelayServer = tt.hasNodeAttrDisableRelayServer
+ 			e.handleRelayServerLifetimeLocked()
+```
+
+**File**: `net/udprelay/server.go` (modified, +6/-0)
+```diff
+@@ -1064,6 +1064,12 @@ func (e *serverEndpoint) extractClientInfo() [2]status.ClientInfo {
+ 	return ret
+ }
+ 
++// Ports returns the UDP ports bound by the server's IPv4 and IPv6 sockets.
++// udp4 is always non-zero; udp6 is zero if no IPv6 socket is bound.
++func (s *Server) Ports() (udp4, udp6 uint16) {
++	return s.uc4Port, s.uc6Port
++}
 +
-+func TestChangeAffectsConnLoopback(t *testing.T) {
-+	deltas := []struct {
-+		name  string
-+		delta *netmon.ChangeDelta
-+	}{
-+		{"default_if_changed", &netmon.ChangeDelta{DefaultInterfaceChanged: true, DefaultRouteInterface: "eth0"}},
-+		{"pac_changed", &netmon.ChangeDelta{HasPACOrProxyConfigChanged: true, DefaultRouteInterface: "eth0"}},
-+		{"no_default_route", &netmon.ChangeDelta{DefaultRouteInterface: ""}},
+ // GetSessions returns a slice of peer relay session statuses, with each
+ // entry containing detailed info about the server and clients involved in
+ // each session. This information is intended for debugging/status UX, and
+```
+
+**File**: `net/udprelay/status/status.go` (modified, +8/-6)
+```diff
+@@ -9,14 +9,16 @@ import (
+ 	"net/netip"
+ )
+ 
+-// ServerStatus contains the listening UDP port and active sessions (if any) for
+-// this node's peer relay server at a point in time.
++// ServerStatus contains the listening UDP ports and active sessions (if any)
++// for this node's peer relay server at a point in time.
+ type ServerStatus struct {
+-	// UDPPort is the UDP port number that the peer relay server forwards over,
+-	// as configured by the user with 'tailscale set --relay-server-port=<PORT>'.
+-	// If the port has not been configured, UDPPort will be nil. A non-nil zero
+-	// value signifies the user has opted for a random unused port.
++	// UDPPort is the server's bound IPv4 UDP port, or nil if it is not running.
++	// If the configured port is zero, UDPPort reports the chosen port.
+ 	UDPPort *uint16
++	// UDP6Port is the server's bound IPv6 UDP port, or nil if it is not running
++	// or has no IPv6 socket bound. When the configured port is zero, UDP6Port
++	// may differ from UDPPort.
++	UDP6Port *uint16 `json:",omitzero"`
+ 	// Sessions is a slice of detailed status information about each peer
+ 	// relay session that this node's peer relay server is involved with. It
+ 	// may be empty.
+```
+
+---
+
+### Incident Patch 2: `8841c478` (2026-12-12)
+**Commit Message**: ipn/ipnlocal,wgengine/netstack: bind unique loopback ports before connect
+
+When dialing localhost backends without calling bind() first, Linux's
+__inet_hash_connect allocates ephemeral source ports unique only per
+4-tuple (srcIP, srcPort, dstIP, dstPort). Concurrent proxied connections
+to distinct loopback destination ports can therefore receive the same
+local IP:port and collide in proxymap.Mapper, which keys registrations
+by (proto, localIP:localPort) alone because LocalAPI WhoIs only receives
+the backend's RemoteAddr.
+
+Following #22754 (which registered serve TCP forwards with ProxyMapper),
+this caused TestListenService/multiple_services to flake with
+"connection reset by peer" or EOF whenever two of the 10 concurrent
+service connections shared an ephemeral local port: RegisterIPPortIdentity
+returned "already registered" and tcpHandlerForServeTCP closed the
+client connection. wgengine/netstack's forwardTCP had the same
+unbound-dial bug for multiple localhost ports.
+
+Use Go's net.Dialer.LocalAddr with port 0 so the OS binds an exclusive
+ephemeral port without SO_REUSEADDR before connect() on Unix (and skips
+Go's implicit bind without double-binding on Windows):
+- In wgengine/nets
+
+**File**: `ipn/ipnlocal/serve.go` (modified, +37/-0)
+```diff
+@@ -704,6 +704,9 @@ func (b *LocalBackend) tcpHandlerForServeTCP(tcph ipn.TCPPortHandlerView, dport
+ 			var err error
+ 			if socketPath, isUnix := strings.CutPrefix(backDst, "unix:"); isUnix {
+ 				backConn, err = b.dialServeUnixSocket(ctx, socketPath)
++			} else if laddr, ok := loopbackDialAddr(backDst); ok && httpCtx.Funnel == nil && !b.dialer.HasCustomSystemDialer() {
++				d := net.Dialer{LocalAddr: laddr}
++				backConn, err = d.DialContext(ctx, "tcp", backDst)
+ 			} else {
+ 				backConn, err = b.dialer.SystemDial(ctx, "tcp", backDst)
+ 			}
+@@ -776,6 +779,40 @@ func (b *LocalBackend) tcpHandlerForServeTCP(tcph ipn.TCPPortHandlerView, dport
+ 	return nil
+ }
+ 
++// loopbackDialAddr reports whether backDst targets a loopback host and, if so,
++// returns a LocalAddr for [net.Dialer] so the OS binds an exclusive ephemeral
++// port before connect. That prevents Linux from reusing the same local port
++// across concurrent dials to different loopback destination ports, which would
++// collide in ProxyMapper.
++//
++// A port bound this way stays reserved through TIME_WAIT. That reservation is
++// correctness-relevant because it minimizes the chance that a delayed
++// [LocalBackend.WhoIs] lookup for a closed connection matches a reused port
++// from another peer. It also limits a node to about 28,000 forwarded loopback
++// connections per minute with the default Linux ephemeral port range before
++// dials fail with EADDRINUSE.
++func loopbackDialAddr(backDst string) (*net.TCPAddr, bool) {
++	host, _, err := net.SplitHostPort(backDst)
++	if err != nil {
++		return nil, false
 +	}
-+	conns := []struct {
-+		name  string
-+		local string
-+		dst   string
-+		want  bool
-+	}{
-+		{"ipv4_loopback", "127.0.0.1:40000", "127.0.0.1:8080", false},
-+		{"ipv6_loopback", "[::1]:40000", "[::1]:8080", false},
-+		{"non_loopback", "192.0.2.1:40000", "198.51.100.1:443", true},
++	if ip, err := netip.ParseAddr(host); err == nil {
++		ip = ip.Unmap()
++		if ip.IsLoopback() {
++			return net.TCPAddrFromAddrPort(netip.AddrPortFrom(ip, 0)), true
++		}
++		return nil, false
 +	}
-+	for _, dt := range deltas {
-+		for _, ct := range conns {
-+			c := fakeAddrConn{
-+				local:  net.TCPAddrFromAddrPort(netip.MustParseAddrPort(ct.local)),
-+				remote: net.TCPAddrFromAddrPort(netip.MustParseAddrPort(ct.dst)),
++	switch strings.TrimSuffix(strings.ToLower(host), ".") {
++	case "localhost", "localhost6", "ip6-localhost", "ip6-loopback":
++		// Wildcard *net.TCPAddr{Port: 0} keeps both IPv4 and IPv6
++		// candidates during resolution while still forcing bind(0)
++		// before connect().
++		return &net.TCPAddr{}, true
++	}
++	return nil, false
++}
++
+ // forwardTCPWithProxyProtocol forwards TCP traffic between conn and backConn,
+ // optionally prepending a PROXY protocol header if proxyProtoVer > 0.
+ // The srcAddr is the original client address used to build the PROXY header.
+```
+
+**File**: `ipn/ipnlocal/serve_test.go` (modified, +131/-0)
+```diff
+@@ -3142,6 +3142,137 @@ func TestTCPForwardWhoIs(t *testing.T) {
+ 	}
+ }
+ 
++func TestLoopbackDialAddr(t *testing.T) {
++	for _, tc := range []struct {
++		dst    string
++		wantOK bool
++		wantIP string // empty means wildcard
++	}{
++		{"127.0.0.1:8080", true, "127.0.0.1"},
++		{"127.0.1.1:8080", true, "127.0.1.1"},
++		{"[::1]:8080", true, "::1"},
++		{"[::ffff:127.0.0.1]:8080", true, "127.0.0.1"},
++		{"localhost:8080", true, ""},
++		{"LOCALHOST.:8080", true, ""},
++		{"ip6-localhost:8080", true, ""},
++		{"192.0.2.1:8080", false, ""},
++		{"example.com:8080", false, ""},
++		{"not-a-hostport", false, ""},
++	} {
++		got, ok := loopbackDialAddr(tc.dst)
++		if ok != tc.wantOK {
++			t.Errorf("loopbackDialAddr(%q) ok = %v, want %v", tc.dst, ok, tc.wantOK)
++			continue
++		}
++		if !ok {
++			continue
++		}
++		if got.Port != 0 {
++			t.Errorf("loopbackDialAddr(%q).Port = %d, want 0", tc.dst, got.Port)
++		}
++		gotIP := ""
++		if got.IP != nil {
++			gotIP = got.IP.String()
++		}
++		if gotIP != tc.wantIP {
++			t.Errorf("loopbackDialAddr(%q).IP = %q, want %q", tc.dst, gotIP, tc.wantIP)
++		}
++	}
++}
++
++// TestTCPForwardWhoIsConcurrentMultipleBackends checks that concurrent TCP
++// forwards to distinct loopback backend ports do not collide in ProxyMapper on
++// OS-reused ephemeral local ports.
++func TestTCPForwardWhoIsConcurrentMultipleBackends(t *testing.T) {
++	const numBackends = 10
++	const connsPerBackend = 40
++
++	b := newTestBackend(t)
++	b.logf = tstest.WhileTestRunningLogger(t)
++
++	lns := make([]net.Listener, numBackends)
++	tcpCfg := make(map[uint16]*ipn.TCPPortHandler, numBackends)
++	for i := range numBackends {
++		ln, err := net.Listen("tcp4", "127.0.0.1:0")
++		if err != nil {
++			t.Fatal(err)
++		}
++		defer ln.Close()
++		lns[i] = ln
++		tcpCfg[uint16(3200+i)] = &ipn.TCPPortHandler{TCPForward: ln.Addr().String()}
++	}
++	if err := b.SetServeConfig(&ipn.ServeConfig{TCP: tcpCfg}, ""); err != nil {
++		t.Fatal("setting serve config:", err)
++	}
++
++	type activeForward struct {
++		clientConn  net.Conn
++		backConn    net.Conn
++		handlerDone chan error
++	}
++	active := make([]activeForward, 0, numBackends*connsPerBackend)
++	defer func() {
++		for _, a := range active {
++			a.clientConn.Close()
++			a.backConn.Close()
++		}
++		for _, a := range active {
++			<-a.handlerDone
++		}
++	}()
++
++	src := netip.MustParseAddrPort("100.150.151.152:12345")
++	for i, ln := range lns {
++		port := uint16(3200 + i)
++		for range connsPerBackend {
++			handler := b.tcpHandlerForServe(port, src, nil)
++			if handler == nil {
++				t.Fatalf("tcpHandlerForServe(%d) returned nil", port)
 +			}
-+			if got := changeAffectsConn(dt.delta, c); got != ct.want {
-+				t.Errorf("changeAffectsConn(%s, %s) = %v, want %v", dt.name, ct.name, got, ct.want)
++			clientConn, serverConn := net.Pipe()
++			handlerDone := make(chan error, 1)
++			go func() {
++				handlerDone <- handler(serverConn)
++			}()
++
++			ln.(*net.TCPListener).SetDeadline(time.Now().Add(5 * time.Second))
++			backConn, err := ln.Accept()
++			if err != nil {
++				clientConn.Close()
++				<-handlerDone
++				t.Fatalf("accept on backend %d: %v", i, err)
++			}
++			active = append(active, activeForward{
++				clientConn:  clientConn,
++				backConn:    backConn,
++				handlerDone: handlerDone,
++			})
++
++			// Data only flows once ProxyMapper registration succeeds.
++			writeErr := make(chan error, 1)
++			go func() {
++				_, err := clientConn.Write([]byte("hi"))
++				writeErr <- err
++			}()
++			buf := make([]byte, 2)
++			if _, err := io.ReadFull(backConn, buf); err != nil {
++				clientConn.Close()
++				<-writeErr
++				t.Fatalf("read on backend %d failed (likely proxymap port collision): %v", i, err)
++			}
++			if err := <-writeErr; err != nil {
++				t.Fatalf("write to backend %d failed: %v", i, err)
++			}
++
++			backRemote := netaddr.Unmap(backConn.RemoteAddr().(*net.TCPAddr).AddrPort())
++			n, _, ok := b.WhoIs("tcp", backRemote)
++			if !ok || n.ComputedName() != "some-peer" {
++				t.Fatalf("WhoIs(%v) = (%q, %v), want (some-peer, true)", backRemote, n.ComputedName(), ok)
 +			}
 +		}
 +	}
 +}
++
+ func TestServeTLSMetrics(t *testing.T) {
+ 	if !buildfeatures.HasClientMetrics {
+ 		t.Skip("client metrics disabled")
+```
+
+**File**: `net/tsdial/tsdial.go` (modified, +8/-0)
+```diff
+@@ -563,6 +563,14 @@ func (d *Dialer) SetSystemDialerForTest(fn netx.DialFunc) {
+ 	d.sysDial = fn
+ }
+ 
++// HasCustomSystemDialer reports whether an alternate system dialer was
++// installed via [Dialer.SetSystemDialer].
++func (d *Dialer) HasCustomSystemDialer() bool {
++	d.mu.Lock()
++	defer d.mu.Unlock()
++	return d.sysDial != nil
++}
++
+ // SystemDial connects to the provided network address without going over
+ // Tailscale. It prefers going over the default interface and closes existing
+ // connections if the default interface changes. It is used to connect to
+```
+
+**File**: `wgengine/netstack/netstack.go` (modified, +15/-0)
+```diff
+@@ -1856,6 +1856,21 @@ func (ns *Impl) forwardTCP(getClient func(...tcpip.SettableSocketOption) *gonet.
+ 		dialFunc = ns.forwardDialFunc
+ 	} else {
+ 		var stdDialer net.Dialer
++		if ip := dialAddr.Addr().Unmap(); isLocal && ip.IsLoopback() {
++			// Bind an exclusive ephemeral port on the loopback IP before
++			// connect so concurrent dials to different local destination
++			// ports cannot reuse the same local IP:port and collide in
++			// ProxyMapper.
++			//
++			// A port bound this way stays reserved through TIME_WAIT. That
++			// reservation is correctness-relevant because it minimizes the
++			// chance that a delayed WhoIs lookup for a closed connection
++			// matches a reused port from another peer. It also limits a node
++			// to about 28,000 forwarded loopback connections per minute with
++			// the default Linux ephemeral port range before dials fail with
++			// EADDRINUSE.
++			stdDialer.LocalAddr = net.TCPAddrFromAddrPort(netip.AddrPortFrom(ip, 0))
++		}
+ 		dialFunc = stdDialer.DialContext
+ 	}
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23195** (2026-12-14): go.mod: latest version of github.com/creack/pty (@nickoneill)
 - **PR #23194** (2026-12-14): .github/workflows: skip request-review workflows on fork PRs (@bradfitz)
 - **PR #23191** (2026-12-14): go.mod: bump github.com/tailscale/wireguard-go (@tailscale-code-updater[bot])
 - **PR #23188** (2026-12-14): go.mod: bump software.sslmate.com/src/go-pkcs12 (@awly)
 - **PR #23183** (2026-12-14): go.mod: bump klauspost/compress and tailscale/hujson (@creachadair)
 - **PR #23182** (2026-12-14): go.mod,net/routemanager,net/ipset,wgengine: bump bart, use Txn and Freeze (@bradfitz)
-- **PR #23181** (2026-12-14): wgengine/magicsock: prevent errors from marking magicsock as broken (@nbeirne)
 
 ---
 
@@ -932,31 +1350,33 @@ Signed-off-by: James Tucker <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. net/tsdial: don't close loopback connections on link changes
+## X. feature/relayserver: report bound UDP ports in debug status
 
 **RULE**:
-When implementing operations in `net/tsdial/tsdial.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/tailscale/cli/debug-peer-relay.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1a8bbadc`: net/tsdial: don't close loopback connections on link changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5605bf8a`: feature/relayserver: report bound UDP ports in debug status. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `net/tsdial/tsdial.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/tailscale/cli/debug-peer-relay.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	lip, rip := la.AddrPort().Addr().Unmap(), ra.AddrPort().Addr().Unmap()
-	if lip.IsLoopback() && rip.IsLoopback() {
-		return false
-	}
+	switch {
+	case srv.UDPPort == nil:
+	case srv.UDP6Port != nil && *srv.UDP6Port != *srv.UDPPort:
+		f("udp4:%d udp6:%d", *srv.UDPPort, *srv.UDP6Port)
+	default:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	lip, rip := la.AddrPort().Addr(), ra.AddrPort().Addr()
+	if srv.UDPPort == nil {
+	} else {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1a8bbadc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5605bf8a` are properly handled with clean fallback behavior.

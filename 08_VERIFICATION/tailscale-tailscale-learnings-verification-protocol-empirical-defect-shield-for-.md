@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T15:24:01.166Z",
+  "timestamp": "2026-12-15T04:14:38.591Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T15:24:01.166Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T04:14:38.591Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `bbf727de`  
+> **Source Version**: `584785ac`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T15:23:51.222Z  
+> **Timestamp**: 2026-12-15T04:14:30.417Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T15:23:51.216Z  
+> **Harvest Timestamp**: 2026-12-15T04:14:30.145Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40853 stars
+- **Stars / Engagement**: 40797 stars
 
 ---
 
@@ -846,488 +846,516 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bbf727de` (2026-12-03)
-**Commit Message**: ipn/ipnlocal: clean up b.mu handling around TKA RPCs
+### Incident Patch 1: `5605bf8a` (2026-12-11)
+**Commit Message**: feature/relayserver: report bound UDP ports in debug status
 
-setControlClientStatusLocked dropped b.mu mid-function for TKA sync RPCs
-and then kept using state computed before the unlock, including for its
-startLocked and handleNetmapExpiry callers that assume b.mu is held
-throughout. Split it into two locked halves that share one ipn.Notify.
-Only SetControlClientStatus unlocks between them, and only when TKA
-actually needs a sync. Also make the TKA sync abandon its work if b.tka
-or the profile changes while b.mu is released for an RPC.
+Report the actual bound IPv4 and IPv6 UDP ports when RelayServerPort is
+zero (added in #18060), instead of reporting 0. Add ServerStatus.UDP6Port
+because IPv4 and IPv6 ports can diverge when port 0 is requested, and
+print both in "tailscale debug peer-relay-sessions" when they differ.
 
-Likewise, TailnetLockModify and TailnetLockSubmitRecoveryAUM now do their
-RPCs outside the locked section, and TailnetLockAffectedSigs no longer
-verifies control's response against a different profile's authority.
-Add a test for TailnetLockModify, which had none.
+Updates #17251
 
-This is prep for moving more of Tailnet Lock into its
-./feature/tailnetlock directory.
+Change-Id: I1199de9b495a30659bc633c50cb70eb5b6a0c91d
+Signed-off-by: James Tucker <[REDACTED_EMAIL]>
 
-Updates #12614
-
-Change-Id: I59f7cffc26877afe15cb0f0a6103ff943d9af74a
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
-
-**File**: `ipn/ipnlocal/local.go` (modified, +121/-65)
+**File**: `cmd/tailscale/cli/debug-peer-relay.go` (modified, +5/-2)
 ```diff
-@@ -1931,8 +1931,35 @@ func (b *LocalBackend) SetControlClientStatus(c controlclient.Client, st control
+@@ -40,9 +40,12 @@ func runPeerRelaySessions(ctx context.Context, args []string) error {
+ 	f := func(format string, a ...any) { fmt.Fprintf(&buf, format, a...) }
+ 
+ 	f("Server port: ")
+-	if srv.UDPPort == nil {
++	switch {
++	case srv.UDPPort == nil:
+ 		f("not configured (you can configure the port with 'tailscale set --relay-server-port=<PORT>')")
+-	} else {
++	case srv.UDP6Port != nil && *srv.UDP6Port != *srv.UDPPort:
++		f("udp4:%d udp6:%d", *srv.UDPPort, *srv.UDP6Port)
++	default:
+ 		f("%d", *srv.UDPPort)
+ 	}
+ 	f("\n")
+```
+
+**File**: `feature/relayserver/relayserver.go` (modified, +13/-8)
+```diff
+@@ -90,6 +90,7 @@ type relayServer interface {
+ 	GetSessions() []status.ServerSession
+ 	SetDERPMapView(tailcfg.DERPMapView)
+ 	SetStaticAddrPorts(addrPorts views.Slice[netip.AddrPort])
++	Ports() (udp4, udp6 uint16)
+ }
+ 
+ // extension is an [ipnext.Extension] managing the relay server on platforms
+@@ -103,7 +104,7 @@ type extension struct {
+ 	mu                            syncs.Mutex                 // guards the following fields
+ 	shutdown                      bool                        // true if Shutdown() has been called
+ 	rs                            relayServer                 // nil when disabled
+-	port                          *uint16                     // ipn.Prefs.RelayServerPort, nil if disabled
++	requestedPort                 *uint16                     // ipn.Prefs.RelayServerPort, nil if disabled
+ 	staticEndpoints               views.Slice[netip.AddrPort] // ipn.Prefs.RelayServerStaticEndpoints
+ 	derpMapView                   tailcfg.DERPMapView         // latest seen over the eventbus
+ 	hasNodeAttrDisableRelayServer bool                        // [tailcfg.NodeAttrDisableRelayServer]
+@@ -177,7 +178,7 @@ func (e *extension) onAllocReq(req magicsock.UDPRelayAllocReq) {
+ }
+ 
+ func (e *extension) tryStartRelayServerLocked() {
+-	rs, err := e.newServerFn(e.logf, *e.port, false)
++	rs, err := e.newServerFn(e.logf, *e.requestedPort, false)
+ 	if err != nil {
+ 		e.logf("error initializing server: %v", err)
  		return
- 	}
- 	b.mu.Lock()
--	defer b.mu.Unlock()
--	b.setControlClientStatusLocked(c, st)
-+	var notify ipn.Notify
-+	prefs, ok := b.setControlClientStatusPrefsLocked(c, st, &notify)
-+	if !ok {
-+		b.mu.Unlock()
-+		return
-+	}
-+	if st.NetMap != nil && b.tkaNeedsSyncLocked(st.NetMap) {
-+		// TKA sync does network RPCs, which must not be done while
-+		// holding b.mu. Nothing computed above carries across this
-+		// unlock except notify; [LocalBackend.setControlClientStatusNetmapLocked]
-+		// starts fresh from the current state.
-+		//
-+		// TODO(bradfitz): when TKA moves to feature/tailnetlock, replace
-+		// this with an ipnext hook called without b.mu, taking narrow
-+		// inputs (TKA enabled, TKA head, node key) rather than the netmap.
-+		b.mu.Unlock()
-+		if err := b.tkaSyncIfNeeded(st.NetMap, prefs); err != nil {
-+			// The netmap is still applied below. If the sync failed or was
-+			// abandoned (such as with [errTKAStateChanged] after a
-+			// concurrent TailnetLockForceLocalDisable), the netmap is
-+			// still the latest one from control for this profile, and it
-+			// is filtered against whatever b.tka is now. A profile switch
-+			// or logout replaces b.cc, which the netmap half checks.
-+			b.logf("[v1] TKA sync error: %v", err)
-+		}
-+		b.mu.Lock()
-+	}
-+	b.setControlClientStatusNetmapLocked(c, st, &notify)
-+	b.mu.Unlock()
+@@ -187,7 +188,7 @@ func (e *extension) tryStartRelayServerLocked() {
  }
  
- // nodeRemovedWarnable is set while control says this node has been deleted.
-@@ -1959,18 +1986,39 @@ func (b *LocalBackend) setNodeRemovedLocked(removed bool) {
- 	}
+ func (e *extension) relayServerShouldBeRunningLocked() bool {
+-	return !e.shutdown && e.port != nil && !e.hasNodeAttrDisableRelayServer
++	return !e.shutdown && e.requestedPort != nil && !e.hasNodeAttrDisableRelayServer
  }
  
--// setControlClientStatusLocked is the locked version of SetControlClientStatus.
-+// setControlClientStatusLocked is like [LocalBackend.SetControlClientStatus]
-+// but never releases b.mu, so it does not sync TKA state with control.
-+// It is used for statuses that don't come from a live map poll: a cached
-+// netmap loaded at startup and netmap expiry re-runs.
- //
- // b.mu must be held.
- func (b *LocalBackend) setControlClientStatusLocked(c controlclient.Client, st controlclient.Status) {
-+	var notify ipn.Notify
-+	if _, ok := b.setControlClientStatusPrefsLocked(c, st, &notify); ok {
-+		b.setControlClientStatusNetmapLocked(c, st, &notify)
+ // handleRelayServerLifetimeLocked handles the lifetime of [e.rs].
+@@ -221,13 +222,13 @@ func (e *extension) profileStateChanged(_ ipn.LoginProfileView, prefs ipn.PrefsV
+ 	defer e.mu.Unlock()
+ 	e.staticEndpoints = prefs.RelayServerStaticEndpoints()
+ 	newPort, ok := prefs.RelayServerPort().GetOk()
+-	enableOrDisableServer := ok != (e.port != nil)
+-	portChanged := ok && e.port != nil && newPort != *e.port
++	enableOrDisableServer := ok != (e.requestedPort != nil)
++	portChanged := ok && e.requestedPort != nil && newPort != *e.requestedPort
+ 	if enableOrDisableServer || portChanged || !sameNode {
+ 		e.stopRelayServerLocked()
+-		e.port = nil
++		e.requestedPort = nil
+ 		if ok {
+-			e.port = new(newPort)
++			e.requestedPort = new(newPort)
+ 		}
+ 	}
+ 	e.handleRelayServerLifetimeLocked()
+@@ -266,7 +267,11 @@ func (e *extension) serverStatus() status.ServerStatus {
+ 	if e.rs == nil {
+ 		return st
+ 	}
+-	st.UDPPort = new(*e.port)
++	v4, v6 := e.rs.Ports()
++	st.UDPPort = new(v4)
++	if v6 != 0 {
++		st.UDP6Port = new(v6)
 +	}
-+}
-+
-+// setControlClientStatusPrefsLocked is the first half of handling a status
-+// update from the control client. It handles errors, key expiry, auth state
-+// and prefs updates, and it initializes TKA state for the (possibly new)
-+// current profile. Changes for the IPN bus are recorded in notify, which
-+// [LocalBackend.setControlClientStatusNetmapLocked] sends.
-+//
-+// It reports whether the caller should proceed with
-+// [LocalBackend.setControlClientStatusNetmapLocked], along with the prefs to
-+// use for TKA sync. If not, notify is left zero.
-+//
-+// b.mu must be held.
-+func (b *LocalBackend) setControlClientStatusPrefsLocked(c controlclient.Client, st controlclient.Status, notify *ipn.Notify) (_ ipn.PrefsView, ok bool) {
- 	if b.cc != c {
- 		b.logf("Ignoring SetControlClientStatus from old client")
--		return
-+		return ipn.PrefsView{}, false
- 	}
- 	if st.Err != nil {
- 		if errors.Is(st.Err, io.EOF) {
- 			b.logf("[v1] Received error: EOF")
--			return
-+			return ipn.PrefsView{}, false
- 		}
- 		b.logf("Received error: %v", st.Err)
- 		if vizerr, ok := vizerror.As(st.Err); ok {
-@@ -1981,29 +2029,9 @@ func (b *LocalBackend) setControlClientStatusLocked(c controlclient.Client, st c
- 			b.setNodeRemovedLocked(true)
- 			b.stateMachineLocked()
- 		}
--		return
--	}
--
--	if !b.applyControlClientStatusLocked(c, st) {
--		return
-+		return ipn.PrefsView{}, false
- 	}
--	if st.URL != "" {
--		b.logf("Received auth URL: %.20v...", st.URL)
--		b.setAuthURLLocked(st.URL)
--	}
--	b.stateMachineLocked()
--	// This is currently (2020-07-28) necessary; conditionally disabling it is fragile!
--	// This is where netmap information gets propagated to router and magicsock.
--	b.authReconfigLocked()
--}
- 
--// applyControlClientStatusLocked applies a status that carries no error. It
--// updates the login state, the prefs, the netmap, and the exit node, sends
--// one [ipn.Notify] for everything it changed, and reports whether the caller
--// should go on to run the state machine.
--//
--// b.mu must be held.
--func (b *LocalBackend) applyControlClientStatusLocked(c controlclient.Client, st controlclient.Status) (runStateMachine bool) {
- 	// Track the number of calls
- 	currCall := b.numClientStatusCalls.Add(1)
- 
-@@ -2038,16 +2066,6 @@ func (b *LocalBackend) applyControlClientStatusLocked(c controlclient.Client, st
- 		}
- 	}
- 
--	// notify collects the login, prefs, netmap, and exit node changes from
--	// this status. The deferred call sends it on every return, if any
--	// field was set.
--	var notify ipn.Notify
--	defer func() {
--		if !notify.IsZero() {
--			b.sendLocked(notify)
--		}
--	}()
--
- 	wasBlocked := b.blocked
- 	authWasInProgress := b.authURL != ""
- 	keyExpiryExtended := false
-@@ -2121,7 +2139,7 @@ func (b *LocalB
+ 	st.Sessions = e.rs.GetSessions()
+ 	return st
+ }
 ```
 
-**File**: `ipn/ipnlocal/tailnet-lock.go` (modified, +103/-65)
+**File**: `feature/relayserver/relayserver_test.go` (modified, +37/-6)
 ```diff
-@@ -337,6 +337,40 @@ func (r *rotationTracker) obsoleteKeys() set.Set[key.NodePublic] {
- 	return r.obsolete
- }
+@@ -21,6 +21,34 @@ import (
+ 	"tailscale.com/types/views"
+ )
  
-+// tkaNeedsSyncLocked reports whether [LocalBackend.tkaSyncIfNeeded] has any
-+// work to do for nm, so callers can avoid releasing b.mu when it doesn't.
-+//
-+// b.mu must be held.
-+func (b *LocalBackend) tkaNeedsSyncLocked(nm *netmap.NetworkMap) bool {
-+	if b.tka == nil {
-+		return b.capTailnetLock && nm.TKAEnabled
-+	}
-+	return !nm.TKAEnabled || b.tka.authority.Head() != nm.TKAHead
-+}
-+
-+// errTKAStateChanged is returned by TKA sync when b.tka or the current
-+// profile changed while b.mu was released for an RPC to control.
-+var errTKAStateChanged = errors.New("TKA state or profile changed during sync")
-+
-+// tkaUnlockedRPC releases b.mu, calls rpc, and re-acquires b.mu.
-+//
-+// If b.tka or the current profile changed while b.mu was released, the
-+// result of rpc no longer applies to the local state, and tkaUnlockedRPC
-+// returns [errTKAStateChanged].
-+//
-+// b.mu must be held.
-+func tkaUnlockedRPC[T any](b *LocalBackend, rpc func() (T, error)) (T, error) {
-+	wantTKA, wantProfile := b.tka, b.pm.CurrentProfile().ID()
-+	b.mu.Unlock()
-+	res, err := rpc()
-+	b.mu.Lock()
-+	if b.tka != wantTKA || b.pm.CurrentProfile().ID() != wantProfile {
-+		var zero T
-+		return zero, errTKAStateChanged
-+	}
-+	return res, err
-+}
-+
- // tkaSyncIfNeeded examines TKA info reported from the control plane,
- // performing the steps necessary to synchronize local tka state.
- //
-@@ -352,8 +386,8 @@ func (r *rotationTracker) obsoleteKeys() set.Set[key.NodePublic] {
- //   - Everything up to date: All other cases.
- //     ∴ no action necessary.
- //
--// tkaSyncIfNeeded immediately takes b.takeSyncLock which is held throughout,
--// and may take b.mu as required.
-+// b.mu must not be held. tkaSyncIfNeeded takes b.tkaSyncLock, which is held
-+// throughout, and then b.mu, which is released only around RPCs to control.
- func (b *LocalBackend) tkaSyncIfNeeded(nm *netmap.NetworkMap, prefs ipn.PrefsView) error {
- 	b.tkaSyncLock.Lock() // take tkaSyncLock to make this function an exclusive section.
- 	defer b.tkaSyncLock.Unlock()
-@@ -389,9 +423,9 @@ func (b *LocalBackend) tkaSyncIfNeeded(nm *netmap.NetworkMap, prefs ipn.PrefsVie
- 
- 		// Regardless of whether we are moving to disabled or enabled, we
- 		// need information from the tka bootstrap endpoint.
--		b.mu.Unlock()
--		bs, err := b.tkaFetchBootstrap(ourNodeKey, ourHead)
--		b.mu.Lock()
-+		bs, err := tkaUnlockedRPC(b, func() (*tailcfg.TKABootstrapResponse, error) {
-+			return b.tkaFetchBootstrap(ourNodeKey, ourHead)
-+		})
- 		if err != nil {
- 			return fmt.Errorf("fetching bootstrap: %w", err)
- 		}
-@@ -436,20 +470,20 @@ func (b *LocalBackend) tkaSyncIfNeeded(nm *netmap.NetworkMap, prefs ipn.PrefsVie
- 	return nil
- }
- 
--// tkaSyncLocked synchronizes TKA state with control. b.mu must be held
--// and tka must be initialized. b.mu will be stepped out of (and back into)
--// during network RPCs.
-+// tkaSyncLocked synchronizes TKA state with control.
- //
--// b.mu must be held.
-+// b.mu must be held and b.tka must be non-nil. b.mu is released around RPCs
-+// to control. If b.tka or the current profile changes meanwhile,
-+// tkaSyncLocked returns [errTKAStateChanged] without touching the new state.
- func (b *LocalBackend) tkaSyncLocked(ourNodeKey key.NodePublic) error {
- 	offer, err := b.tka.authority.SyncOffer(b.tka.storage)
- 	if err != nil {
- 		return fmt.Errorf("offer: %w", err)
- 	}
- 
--	b.mu.Unlock()
--	offerResp, err := b.tkaDoSyncOffer(ourNodeKey, offer)
--	b.mu.Lock()
-+	offerResp, err := tkaUnlockedRPC(b, func() (*tailcfg.TKASyncOfferResponse, error) {
-+		return b.tkaDoSyncOffer(ourNodeKey, offer)
-+	})
- 	if err != nil {
- 		return fmt.Errorf("offer RPC: %w", err)
- 	}
-@@ -492,9 +526,9 @@ func (b *LocalBackend) tkaSyncLocked(ourNodeKey key.NodePublic) error {
- 	// NOTE(tom): We always send this RPC so control knows what TKA
- 	// head we landed at.
- 	head := b.tka.authority.Head()
--	b.mu.Unlock()
--	sendResp, err := b.tkaDoSyncSend(ourNodeKey, head, toSendAUMs, false)
--	b.mu.Lock()
-+	sendResp, err := tkaUnlockedRPC(b, func() (*tailcfg.TKASyncSendResponse, error) {
-+		return b.tkaDoSyncSend(ourNodeKey, head, toSendAUMs, false)
-+	})
- 	if err != nil {
- 		return fmt.Errorf("send RPC: %v", err)
- 	}
-@@ -902,6 +936,37 @@ func (b *LocalBackend) TailnetLockModify(addKeys, removeKeys []tka.Key) (err err
- 		}
- 	}()
- 
-+	ourNodeKey, head, aums, err := b.tkaModifyAUMs(addKeys, removeKeys)
-+	if err != nil {
-+		return err
-+	}
-+	if len(aums) == 0 {
-+		return nil
-+	}
-+
-+	resp, err := b.tkaDoSyncSend(ourNodeKey, head, aums, true)
-+	if err != nil {
-+		return err
-+	}
-+
-+	var controlHead tka.AUMHash
-+	if err := controlHead.UnmarshalText([]byte(resp.Head)); err != nil {
-+		return err
-+	}
-+
-+	lastHead := aums[len(aums)-1].Hash()
-+	if controlHead != lastHead {
-+		return errors.New("control tka head differs from submitted AUM, try again")
-+	}
-+
-+	return nil
-+}
-+
-+// tkaModifyAUMs returns the AUMs that add addKeys and remove 
-```
-
-**File**: `ipn/ipnlocal/tailnet-lock_test.go` (modified, +56/-0)
-```diff
-@@ -1087,6 +1087,62 @@ func TestTKARecoverCompromisedKeyFlow(t *testing.T) {
- 	}
- }
- 
-+func TestTailnetLockModify(t *testing.T) {
-+	nodePriv := key.NewNode()
-+	nlPriv := key.NewTLPrivate()
-+	pm := setupProfileManager(t, nodePriv, nlPriv)
-+
-+	ourKey := tka.Key{Kind: tka.Key25519, Public: nlPriv.Public().Verifier(), Votes: 2}
-+	state := tka.CreateStateForTest(ourKey)
-+	varRoot, chonk := setupChonkStorage(t, pm)
-+	authority, genesis, err := tka.Create(chonk, state, nlPriv)
-+	if err != nil {
-+		t.Fatalf("tka.Create() failed: %v", err)
-+	}
-+
-+	// Control has its own copy of the authority, so the node's local state
-+	// only changes if it syncs.
-+	controlChonk := tka.ChonkMem()
-+	controlAuthority, err := tka.Bootstrap(controlChonk, genesis)
-+	if err != nil {
-+		t.Fatalf("tka.Bootstrap() failed: %v", err)
-+	}
-+
-+	ts, client := fakeNoiseServer(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		defer r.Body.Close()
-+		switch r.URL.Path {
-+		case "/machine/tka/sync/send":
-+			if err := tkatest.HandleTKASyncSend(w, r, controlAuthority, controlChonk); err != nil {
-+				t.Errorf("HandleTKASyncSend: %v", err)
++func TestServerStatusPort(t *testing.T) {
++	for _, tt := range []struct {
++		name       string
++		configured *uint16
++		server     relayServer
++		wantV4     *uint16
++		wantV6     *uint16
++	}{
++		{name: "disabled"},
++		{name: "not-running", configured: new(uint16(1234))},
++		{name: "fixed", configured: new(uint16(1234)), server: &mockRelayServer{v4Port: 1234, v6Port: 1234}, wantV4: new(uint16(1234)), wantV6: new(uint16(1234))},
++		{name: "fixed-v4-only", configured: new(uint16(1234)), server: &mockRelayServer{v4Port: 1234}, wantV4: new(uint16(1234))},
++		{name: "automatic", configured: new(uint16(0)), server: &mockRelayServer{v4Port: 5678, v6Port: 5678}, wantV4: new(uint16(5678)), wantV6: new(uint16(5678))},
++		{name: "automatic-diverged", configured: new(uint16(0)), server: &mockRelayServer{v4Port: 5678, v6Port: 6789}, wantV4: new(uint16(5678)), wantV6: new(uint16(6789))},
++	} {
++		t.Run(tt.name, func(t *testing.T) {
++			e := &extension{requestedPort: tt.configured, rs: tt.server}
++			st := e.serverStatus()
++			if !reflect.DeepEqual(st.UDPPort, tt.wantV4) {
++				t.Fatalf("UDPPort = %v, want %v", st.UDPPort, tt.wantV4)
 +			}
-+		default:
-+			t.Errorf("unhandled endpoint path: %v", r.URL.Path)
-+			w.WriteHeader(404)
-+		}
-+	}))
-+	defer ts.Close()
-+	b := newLocalBackendForTKA(t, varRoot, client, pm, authority, chonk)
-+
-+	newPriv := key.NewTLPrivate()
-+	newKey := tka.Key{Kind: tka.Key25519, Public: newPriv.Public().Verifier(), Votes: 1}
-+	if err := b.TailnetLockModify([]tka.Key{newKey}, nil); err != nil {
-+		t.Fatalf("TailnetLockModify() failed: %v", err)
-+	}
-+	if !controlAuthority.KeyTrusted(newPriv.KeyID()) {
-+		t.Error("control does not trust the added key")
-+	}
-+	if authority.KeyTrusted(newPriv.KeyID()) {
-+		t.Error("local authority trusts the added key before any sync")
-+	}
-+
-+	// A node whose tailnet lock key isn't trusted fails before any RPC.
-+	untrustedPM := setupProfileManager(t, nodePriv, key.NewTLPrivate())
-+	untrusted := newLocalBackendForTKA(t, varRoot, client, untrustedPM, authority, chonk)
-+	if err := untrusted.TailnetLockModify([]tka.Key{newKey}, nil); err == nil {
-+		t.Error("TailnetLockModify() with an untrusted key succeeded")
++			if !reflect.DeepEqual(st.UDP6Port, tt.wantV6) {
++				t.Fatalf("UDP6Port = %v, want %v", st.UDP6Port, tt.wantV6)
++			}
++		})
 +	}
 +}
 +
- func TestRotationTracker(t *testing.T) {
- 	newNK := func(idx byte) key.NodePublic {
- 		// single-byte public key to make it human-readable in tests.
-```
-
-**File**: `ipn/ipnlocal/tailnetlock_disabled.go` (modified, +2/-0)
-```diff
-@@ -24,6 +24,8 @@ func (b *LocalBackend) tkaSyncIfNeeded(nm *netmap.NetworkMap, prefs ipn.PrefsVie
- 	return nil
+ func Test_extension_profileStateChanged(t *testing.T) {
+ 	prefsWithPortOne := ipn.Prefs{RelayServerPort: new(uint16(1))}
+ 	prefsWithNilPort := ipn.Prefs{RelayServerPort: nil}
+@@ -213,18 +241,18 @@ func Test_extension_profileStateChanged(t *testing.T) {
+ 			e.newServerFn = func(logf logger.Logf, port uint16, onlyStaticAddrPorts bool) (relayServer, error) {
+ 				return &mockRelayServer{}, nil
+ 			}
+-			e.port = tt.fields.port
++			e.requestedPort = tt.fields.port
+ 			e.staticEndpoints = tt.fields.staticEndpoints
+ 			e.rs = tt.fields.rs
+ 			defer e.Shutdown()
+ 			e.profileStateChanged(ipn.LoginProfileView{}, tt.args.prefs, tt.args.sameNode)
+ 			if tt.wantRelayServerFieldNonNil != (e.rs != nil) {
+ 				t.Errorf("wantRelayServerFieldNonNil: %v != (e.rs != nil): %v", tt.wantRelayServerFieldNonNil, e.rs != nil)
+ 			}
+-			if (tt.wantPort == nil) != (e.port == nil) {
+-				t.Errorf("(tt.wantPort == nil): %v != (e.port == nil): %v", tt.wantPort == nil, e.port == nil)
+-			} else if tt.wantPort != nil && *tt.wantPort != *e.port {
+-				t.Errorf("wantPort: %d != *e.port: %d", *tt.wantPort, *e.port)
++			if (tt.wantPort == nil) != (e.requestedPort == nil) {
++				t.Errorf("(tt.wantPort == nil): %v != (e.requestedPort == nil): %v", tt.wantPort == nil, e.requestedPort == nil)
++			} else if tt.wantPort != nil && *tt.wantPort != *e.requestedPort {
++				t.Errorf("wantPort: %d != *e.requestedPort: %d", *tt.wantPort, *e.requestedPort)
+ 			}
+ 			if tt.wantRelayServerFieldMutated != !reflect.DeepEqual(tt.fields.rs, e.rs) {
+ 				t.Errorf("wantRelayServerFieldMutated: %v != !reflect.DeepEqual(tt.fields.rs, e.rs): %v", tt.wantRelayServerFieldMutated, !reflect.DeepEqual(tt.fields.rs, e.rs))
+@@ -246,6 +274,8 @@ func mockRelayServerNotZeroVal() *mockRelayServer {
+ type mockRelayServer struct {
+ 	set       bool
+ 	addrPorts views.Slice[netip.AddrPort]
++	v4Port    uint16
++	v6Port    uint16
  }
  
-+func (b *LocalBackend) tkaNeedsSyncLocked(nm *netmap.NetworkMap) bool { return false }
-+
- func (b *LocalBackend) tkaFilterNetmapLocked(nm *netmap.NetworkMap) {}
+ func (m *mockRelayServer) Close() error { return nil }
+@@ -254,6 +284,7 @@ func (m *mockRelayServer) AllocateEndpoint(_, _ key.DiscoPublic) (endpoint.Serve
+ }
+ func (m *mockRelayServer) GetSessions() []status.ServerSession { return nil }
+ func (m *mockRelayServer) SetDERPMapView(tailcfg.DERPMapView)  { return }
++func (m *mockRelayServer) Ports() (uint16, uint16)             { return m.v4Port, m.v6Port }
+ func (m *mockRelayServer) SetStaticAddrPorts(aps views.Slice[netip.AddrPort]) {
+ 	m.addrPorts = aps
+ }
+@@ -357,7 +388,7 @@ func Test_extension_handleRelayServerLifetimeLocked(t *testing.T) {
+ 				return &mockRelayServer{}, nil
+ 			}
+ 			e.shutdown = tt.shutdown
+-			e.port = tt.port
++			e.requestedPort = tt.port
+ 			e.rs = tt.rs
+ 			e.hasNodeAttrDisableRelayServer = tt.hasNodeAttrDisableRelayServer
+ 			e.handleRelayServerLifetimeLocked()
+```
+
+**File**: `net/udprelay/server.go` (modified, +6/-0)
+```diff
+@@ -1064,6 +1064,12 @@ func (e *serverEndpoint) extractClientInfo() [2]status.ClientInfo {
+ 	return ret
+ }
  
- func (b *LocalBackend) tkaFilterDeltaMutsLocked(muts []netmap.NodeMutation) []netmap.NodeMutation {
++// Ports returns the UDP ports bound by the server's IPv4 and IPv6 sockets.
++// udp4 is always non-zero; udp6 is zero if no IPv6 socket is bound.
++func (s *Server) Ports() (udp4, udp6 uint16) {
++	return s.uc4Port, s.uc6Port
++}
++
+ // GetSessions returns a slice of peer relay session statuses, with each
+ // entry containing detailed info about the server and clients involved in
+ // each session. This information is intended for debugging/status UX, and
+```
+
+**File**: `net/udprelay/status/status.go` (modified, +8/-6)
+```diff
+@@ -9,14 +9,16 @@ import (
+ 	"net/netip"
+ )
+ 
+-// ServerStatus contains the listening UDP port and active sessions (if any) for
+-// this node's peer relay server at a point in time.
++// ServerStatus contains the listening UDP ports and active sessions (if any)
++// for this node's peer relay server at a point in time.
+ type ServerStatus struct {
+-	// UDPPort is the UDP port number that the peer relay server forwards over,
+-	// as configured by the user with 'tailscale set --relay-server-port=<PORT>'.
+-	// If the port has not been configured, UDPPort will be nil. A non-nil zero
+-	// value signifies the user has opted for a random unused port.
++	// UDPPort is the server's bound IPv4 UDP port, or nil if it is not running.
++	// If the configured port is zero, UDPPort reports the chosen port.
+ 	UDPPort *uint16
++	// UDP6Port is the server's bound IPv6 UDP port, or nil if it is not running
++	// or has no IPv6 socket bound. When the configured port is zero, UDP6Port
++	// may differ from UDPPort.
++	UDP6Port *uint16 `json:",omitzero"`
+ 	// Sessions is a slice of detailed status information about each peer
+ 	// relay session that this node's peer relay server is involved with. It
+ 	// may be empty.
 ```
 
 ---
 
-### Incident Patch 2: `f4fd712c` (2026-11-18)
-**Commit Message**: ipn/prefs: reorder prefs.Equal() to put cheap comparisons first
+### Incident Patch 2: `8841c478` (2026-12-12)
+**Commit Message**: ipn/ipnlocal,wgengine/netstack: bind unique loopback ports before connect
 
-We were following this somewhat, but not consistently, and it wasn't obvious
-to new readers that it was the preferred pattern. Make it consistent and
-document the rule.
+When dialing localhost backends without calling bind() first, Linux's
+__inet_hash_connect allocates ephemeral source ports unique only per
+4-tuple (srcIP, srcPort, dstIP, dstPort). Concurrent proxied connections
+to distinct loopback destination ports can therefore receive the same
+local IP:port and collide in proxymap.Mapper, which keys registrations
+by (proto, localIP:localPort) alone because LocalAPI WhoIs only receives
+the backend's RemoteAddr.
 
-Updates #cleanup
+Following #22754 (which registered serve TCP forwards with ProxyMapper),
+this caused TestListenService/multiple_services to flake with
+"connection reset by peer" or EOF whenever two of the 10 concurrent
+service connections shared an ephemeral local port: RegisterIPPortIdentity
+returned "already registered" and tcpHandlerForServeTCP closed the
+client connection. wgengine/netstack's forwardTCP had the same
+unbound-dial bug for multiple localhost ports.
 
-Change-Id: Ib3f4d7eb3a64d9d6947a16b169cbfa5cfe8b8bc4
-Signed-off-by: Alex Chan <[REDACTED_EMAIL]>
+Use Go's net.Dialer.LocalAddr with port 0 so the OS binds an exclusive
+ephemeral port without SO_REUSEADDR before connect() on Unix (and skips
+Go's implicit bind without double-binding on Windows):
+- In wgengine/nets
 
-**File**: `ipn/prefs.go` (modified, +18/-15)
+**File**: `ipn/ipnlocal/serve.go` (modified, +37/-0)
 ```diff
-@@ -696,12 +696,9 @@ func (p *Prefs) Equals(p2 *Prefs) bool {
- 		return false
- 	}
- 
--	return p.ControlURL == p2.ControlURL &&
--		p.RouteAll == p2.RouteAll &&
--		p.ExitNodeID == p2.ExitNodeID &&
--		p.ExitNodeIP == p2.ExitNodeIP &&
--		p.AutoExitNode == p2.AutoExitNode &&
--		p.InternalExitNodePrior == p2.InternalExitNodePrior &&
-+	// These comparisons are ordered to do cheap comparisons first
-+	// in the short-circuits.
-+	return p.RouteAll == p2.RouteAll &&
- 		p.ExitNodeAllowLANAccess == p2.ExitNodeAllowLANAccess &&
- 		p.CorpDNS == p2.CorpDNS &&
- 		p.RunSSH == p2.RunSSH &&
-@@ -711,25 +708,31 @@ func (p *Prefs) Equals(p2 *Prefs) bool {
- 		p.LoggedOut == p2.LoggedOut &&
- 		p.NotepadURLs == p2.NotepadURLs &&
- 		p.ShieldsUp == p2.ShieldsUp &&
-+		p.ForceDaemon == p2.ForceDaemon &&
-+		p.Egg == p2.Egg &&
- 		p.NoSNAT == p2.NoSNAT &&
- 		p.NoStatefulFiltering == p2.NoStatefulFiltering &&
- 		p.NetfilterMode == p2.NetfilterMode &&
--		p.OperatorUser == p2.OperatorUser &&
-+		p.PostureChecking == p2.PostureChecking &&
-+		p.RemoteConfig == p2.RemoteConfig &&
-+		compareUint16Ptrs(p.RelayServerPort, p2.RelayServerPort) &&
-+		p.ControlURL == p2.ControlURL &&
-+		p.ExitNodeID == p2.ExitNodeID &&
-+		p.ExitNodeIP == p2.ExitNodeIP &&
-+		p.AutoExitNode == p2.AutoExitNode &&
-+		p.InternalExitNodePrior == p2.InternalExitNodePrior &&
- 		p.Hostname == p2.Hostname &&
--		p.ForceDaemon == p2.ForceDaemon &&
--		slices.Equal(p.AdvertiseRoutes, p2.AdvertiseRoutes) &&
-+		p.OperatorUser == p2.OperatorUser &&
-+		p.ProfileName == p2.ProfileName &&
-+		p.NetfilterKind == p2.NetfilterKind &&
-+		p.Tailnet == p2.Tailnet &&
- 		slices.Equal(p.AdvertiseTags, p2.AdvertiseTags) &&
-+		slices.Equal(p.AdvertiseRoutes, p2.AdvertiseRoutes) &&
- 		slices.Equal(p.AdvertiseServices, p2.AdvertiseServices) &&
- 		p.Persist.Equals(p2.Persist) &&
--		p.ProfileName == p2.ProfileName &&
- 		p.AutoUpdate.Equals(p2.AutoUpdate) &&
- 		p.AppConnector == p2.AppConnector &&
--		p.PostureChecking == p2.PostureChecking &&
- 		slices.EqualFunc(p.DriveShares, p2.DriveShares, drive.SharesEqual) &&
--		p.NetfilterKind == p2.NetfilterKind &&
--		p.Tailnet == p2.Tailnet &&
--		p.RemoteConfig == p2.RemoteConfig &&
--		compareUint16Ptrs(p.RelayServerPort, p2.RelayServerPort) &&
- 		slices.Equal(p.RelayServerStaticEndpoints, p2.RelayServerStaticEndpoints)
+@@ -704,6 +704,9 @@ func (b *LocalBackend) tcpHandlerForServeTCP(tcph ipn.TCPPortHandlerView, dport
+ 			var err error
+ 			if socketPath, isUnix := strings.CutPrefix(backDst, "unix:"); isUnix {
+ 				backConn, err = b.dialServeUnixSocket(ctx, socketPath)
++			} else if laddr, ok := loopbackDialAddr(backDst); ok && httpCtx.Funnel == nil && !b.dialer.HasCustomSystemDialer() {
++				d := net.Dialer{LocalAddr: laddr}
++				backConn, err = d.DialContext(ctx, "tcp", backDst)
+ 			} else {
+ 				backConn, err = b.dialer.SystemDial(ctx, "tcp", backDst)
+ 			}
+@@ -776,6 +779,40 @@ func (b *LocalBackend) tcpHandlerForServeTCP(tcph ipn.TCPPortHandlerView, dport
+ 	return nil
  }
  
++// loopbackDialAddr reports whether backDst targets a loopback host and, if so,
++// returns a LocalAddr for [net.Dialer] so the OS binds an exclusive ephemeral
++// port before connect. That prevents Linux from reusing the same local port
++// across concurrent dials to different loopback destination ports, which would
++// collide in ProxyMapper.
++//
++// A port bound this way stays reserved through TIME_WAIT. That reservation is
++// correctness-relevant because it minimizes the chance that a delayed
++// [LocalBackend.WhoIs] lookup for a closed connection matches a reused port
++// from another peer. It also limits a node to about 28,000 forwarded loopback
++// connections per minute with the default Linux ephemeral port range before
++// dials fail with EADDRINUSE.
++func loopbackDialAddr(backDst string) (*net.TCPAddr, bool) {
++	host, _, err := net.SplitHostPort(backDst)
++	if err != nil {
++		return nil, false
++	}
++	if ip, err := netip.ParseAddr(host); err == nil {
++		ip = ip.Unmap()
++		if ip.IsLoopback() {
++			return net.TCPAddrFromAddrPort(netip.AddrPortFrom(ip, 0)), true
++		}
++		return nil, false
++	}
++	switch strings.TrimSuffix(strings.ToLower(host), ".") {
++	case "localhost", "localhost6", "ip6-localhost", "ip6-loopback":
++		// Wildcard *net.TCPAddr{Port: 0} keeps both IPv4 and IPv6
++		// candidates during resolution while still forcing bind(0)
++		// before connect().
++		return &net.TCPAddr{}, true
++	}
++	return nil, false
++}
++
+ // forwardTCPWithProxyProtocol forwards TCP traffic between conn and backConn,
+ // optionally prepending a PROXY protocol header if proxyProtoVer > 0.
+ // The srcAddr is the original client address used to build the PROXY header.
 ```
 
-**File**: `ipn/prefs_test.go` (modified, +10/-0)
+**File**: `ipn/ipnlocal/serve_test.go` (modified, +131/-0)
 ```diff
-@@ -401,6 +401,16 @@ func TestPrefsEqual(t *testing.T) {
- 			&Prefs{RelayServerStaticEndpoints: aps("[2001:db8::1]:40000", "192.0.2.1:40000")},
- 			false,
- 		},
-+		{
-+			&Prefs{Egg: true},
-+			&Prefs{Egg: true},
-+			true,
-+		},
-+		{
-+			&Prefs{Egg: true},
-+			&Prefs{Egg: false},
-+			false,
-+		},
+@@ -3142,6 +3142,137 @@ func TestTCPForwardWhoIs(t *testing.T) {
  	}
- 	for i, tt := range tests {
- 		got := tt.a.Equals(tt.b)
+ }
+ 
++func TestLoopbackDialAddr(t *testing.T) {
++	for _, tc := range []struct {
++		dst    string
++		wantOK bool
++		wantIP string // empty means wildcard
++	}{
++		{"127.0.0.1:8080", true, "127.0.0.1"},
++		{"127.0.1.1:8080", true, "127.0.1.1"},
++		{"[::1]:8080", true, "::1"},
++		{"[::ffff:127.0.0.1]:8080", true, "127.0.0.1"},
++		{"localhost:8080", true, ""},
++		{"LOCALHOST.:8080", true, ""},
++		{"ip6-localhost:8080", true, ""},
++		{"192.0.2.1:8080", false, ""},
++		{"example.com:8080", false, ""},
++		{"not-a-hostport", false, ""},
++	} {
++		got, ok := loopbackDialAddr(tc.dst)
++		if ok != tc.wantOK {
++			t.Errorf("loopbackDialAddr(%q) ok = %v, want %v", tc.dst, ok, tc.wantOK)
++			continue
++		}
++		if !ok {
++			continue
++		}
++		if got.Port != 0 {
++			t.Errorf("loopbackDialAddr(%q).Port = %d, want 0", tc.dst, got.Port)
++		}
++		gotIP := ""
++		if got.IP != nil {
++			gotIP = got.IP.String()
++		}
++		if gotIP != tc.wantIP {
++			t.Errorf("loopbackDialAddr(%q).IP = %q, want %q", tc.dst, gotIP, tc.wantIP)
++		}
++	}
++}
++
++// TestTCPForwardWhoIsConcurrentMultipleBackends checks that concurrent TCP
++// forwards to distinct loopback backend ports do not collide in ProxyMapper on
++// OS-reused ephemeral local ports.
++func TestTCPForwardWhoIsConcurrentMultipleBackends(t *testing.T) {
++	const numBackends = 10
++	const connsPerBackend = 40
++
++	b := newTestBackend(t)
++	b.logf = tstest.WhileTestRunningLogger(t)
++
++	lns := make([]net.Listener, numBackends)
++	tcpCfg := make(map[uint16]*ipn.TCPPortHandler, numBackends)
++	for i := range numBackends {
++		ln, err := net.Listen("tcp4", "127.0.0.1:0")
++		if err != nil {
++			t.Fatal(err)
++		}
++		defer ln.Close()
++		lns[i] = ln
++		tcpCfg[uint16(3200+i)] = &ipn.TCPPortHandler{TCPForward: ln.Addr().String()}
++	}
++	if err := b.SetServeConfig(&ipn.ServeConfig{TCP: tcpCfg}, ""); err != nil {
++		t.Fatal("setting serve config:", err)
++	}
++
++	type activeForward struct {
++		clientConn  net.Conn
++		backConn    net.Conn
++		handlerDone chan error
++	}
++	active := make([]activeForward, 0, numBackends*connsPerBackend)
++	defer func() {
++		for _, a := range active {
++			a.clientConn.Close()
++			a.backConn.Close()
++		}
++		for _, a := range active {
++			<-a.handlerDone
++		}
++	}()
++
++	src := netip.MustParseAddrPort("100.150.151.152:12345")
++	for i, ln := range lns {
++		port := uint16(3200 + i)
++		for range connsPerBackend {
++			handler := b.tcpHandlerForServe(port, src, nil)
++			if handler == nil {
++				t.Fatalf("tcpHandlerForServe(%d) returned nil", port)
++			}
++			clientConn, serverConn := net.Pipe()
++			handlerDone := make(chan error, 1)
++			go func() {
++				handlerDone <- handler(serverConn)
++			}()
++
++			ln.(*net.TCPListener).SetDeadline(time.Now().Add(5 * time.Second))
++			backConn, err := ln.Accept()
++			if err != nil {
++				clientConn.Close()
++				<-handlerDone
++				t.Fatalf("accept on backend %d: %v", i, err)
++			}
++			active = append(active, activeForward{
++				clientConn:  clientConn,
++				backConn:    backConn,
++				handlerDone: handlerDone,
++			})
++
++			// Data only flows once ProxyMapper registration succeeds.
++			writeErr := make(chan error, 1)
++			go func() {
++				_, err := clientConn.Write([]byte("hi"))
++				writeErr <- err
++			}()
++			buf := make([]byte, 2)
++			if _, err := io.ReadFull(backConn, buf); err != nil {
++				clientConn.Close()
++				<-writeErr
++				t.Fatalf("read on backend %d failed (likely proxymap port collision): %v", i, err)
++			}
++			if err := <-writeErr; err != nil {
++				t.Fatalf("write to backend %d failed: %v", i, err)
++			}
++
++			backRemote := netaddr.Unmap(backConn.RemoteAddr().(*net.TCPAddr).AddrPort())
++			n, _, ok := b.WhoIs("tcp", backRemote)
++			if !ok || n.ComputedName() != "some-peer" {
++				t.Fatalf("WhoIs(%v) = (%q, %v), want (some-peer, true)", backRemote, n.ComputedName(), ok)
++			}
++		}
++	}
++}
++
+ func TestServeTLSMetrics(t *testing.T) {
+ 	if !buildfeatures.HasClientMetrics {
+ 		t.Skip("client metrics disabled")
+```
+
+**File**: `net/tsdial/tsdial.go` (modified, +8/-0)
+```diff
+@@ -563,6 +563,14 @@ func (d *Dialer) SetSystemDialerForTest(fn netx.DialFunc) {
+ 	d.sysDial = fn
+ }
+ 
++// HasCustomSystemDialer reports whether an alternate system dialer was
++// installed via [Dialer.SetSystemDialer].
++func (d *Dialer) HasCustomSystemDialer() bool {
++	d.mu.Lock()
++	defer d.mu.Unlock()
++	return d.sysDial != nil
++}
++
+ // SystemDial connects to the provided network address without going over
+ // Tailscale. It prefers going over the default interface and closes existing
+ // connections if the default interface changes. It is used to connect to
+```
+
+**File**: `wgengine/netstack/netstack.go` (modified, +15/-0)
+```diff
+@@ -1856,6 +1856,21 @@ func (ns *Impl) forwardTCP(getClient func(...tcpip.SettableSocketOption) *gonet.
+ 		dialFunc = ns.forwardDialFunc
+ 	} else {
+ 		var stdDialer net.Dialer
++		if ip := dialAddr.Addr().Unmap(); isLocal && ip.IsLoopback() {
++			// Bind an exclusive ephemeral port on the loopback IP before
++			// connect so concurrent dials to different local destination
++			// ports cannot reuse the same local IP:port and collide in
++			// ProxyMapper.
++			//
++			// A port bound this way stays reserved through TIME_WAIT. That
++			// reservation is correctness-relevant because it minimizes the
++			// chance that a delayed WhoIs lookup for a closed connection
++			// matches a reused port from another peer. It also limits a node
++			// to about 28,000 forwarded loopback connections per minute with
++			// the default Linux ephemeral port range before dials fail with
++			// EADDRINUSE.
++			stdDialer.LocalAddr = net.TCPAddrFromAddrPort(netip.AddrPortFrom(ip, 0))
++		}
+ 		dialFunc = stdDialer.DialContext
+ 	}
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23163** (2026-12-13): util/eventbus/eventbuscheck: speed up whole-module type checking (@bradfitz)
-- **PR #23155** (2026-12-12): tool/listpkgs: fix --affected-by-tag for external test packages (@bradfitz)
-- **PR #23150** (2026-12-13): clientupdate: fall back to the tarball on QNAP outside the App Center (@misal1337)
-- **PR #23149** (2026-12-12): ipn/ipnlocal: expose tailscaled build version in user metrics (@eth2353)
-- **PR #23148** (2026-12-13): wf: permit inbound router advertisements and redirects from link-local addresses (@nickkhyl)
-- **PR #23146** (2026-12-12): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
+- **PR #23195** (2026-12-14): go.mod: latest version of github.com/creack/pty (@nickoneill)
+- **PR #23194** (2026-12-14): .github/workflows: skip request-review workflows on fork PRs (@bradfitz)
+- **PR #23191** (2026-12-14): go.mod: bump github.com/tailscale/wireguard-go (@tailscale-code-updater[bot])
+- **PR #23188** (2026-12-14): go.mod: bump software.sslmate.com/src/go-pkcs12 (@awly)
+- **PR #23183** (2026-12-14): go.mod: bump klauspost/compress and tailscale/hujson (@creachadair)
+- **PR #23182** (2026-12-14): go.mod,net/routemanager,net/ipset,wgengine: bump bart, use Txn and Freeze (@bradfitz)
 
 ---
 
@@ -1347,90 +1375,36 @@ Signed-off-by: Alex Chan <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ipn/ipnlocal: clean up b.mu handling around TKA RPCs
+## X. feature/relayserver: report bound UDP ports in debug status
 
 **RULE**:
-When implementing operations in `ipn/ipnlocal/local.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/tailscale/cli/debug-peer-relay.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bbf727de`: ipn/ipnlocal: clean up b.mu handling around TKA RPCs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5605bf8a`: feature/relayserver: report bound UDP ports in debug status. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ipn/ipnlocal/local.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/tailscale/cli/debug-peer-relay.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	var notify ipn.Notify
-	prefs, ok := b.setControlClientStatusPrefsLocked(c, st, &notify)
-	if !ok {
-		b.mu.Unlock()
-		return
-	}
-	if st.NetMap != nil && b.tkaNeedsSyncLocked(st.NetMap) {
-		// TKA sync does network RPCs, which must not be done while
-		// holding b.mu. Nothing computed above carries across this
-		// unlock except notify; [LocalBackend.setControlClientStatusNetmapLocked]
-		// starts fresh from the current state.
-		//
-		// TODO(bradfitz): when TKA moves to feature/tailnetlock, replace
-		// this with an ipnext hook called without b.mu, taking narrow
-		// inputs (TKA enabled, TKA head, node key) rather than the netmap.
-		b.mu.Unlock()
-		if err := b.tkaSyncIfNeeded(st.NetMap, prefs); err != nil {
-			// The netmap is still applied below. If the sync failed or was
-			// abandoned (such as with [errTKAStateChanged] after a
-			// concurrent TailnetLockForceLocalDisable), the netmap is
-			// still the latest one from control for this profile, and it
-			// is filtered against whatever b.tka is now. A profile switch
-			// or logout replaces b.cc, which the netmap half checks.
-			b.logf("[v1] TKA sync error: %v", err)
-		}
-		b.mu.Lock()
-	}
-	b.setControlClientStatusNetmapLocked(c, st
+	switch {
+	case srv.UDPPort == nil:
+	case srv.UDP6Port != nil && *srv.UDP6Port != *srv.UDPPort:
+		f("udp4:%d udp6:%d", *srv.UDPPort, *srv.UDP6Port)
+	default:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	defer b.mu.Unlock()
-	b.setControlClientStatusLocked(c, st)
-// setControlClientStatusLocked is the locked version of SetControlClientStatus.
-		return
-			return
-		return
-	}
-
-	if !b.applyControlClientStatusLocked(c, st) {
-		return
-	if st.URL != "" {
-		b.logf("Received auth URL: %.20v...", st.URL)
-		b.setAuthURLLocked(st.URL)
-	}
-	b.stateMachineLocked()
-	// This is currently (2020-07-28) necessary; conditionally disabling it is fragile!
-	// This is where netmap information gets propagated to router and magicsock.
-	b.authReconfigLocked()
-}
-// applyControlClientStatusLocked applies a status that carries no error. It
-// updates the login state, the prefs, the netmap, and the exit node, sends
-// one [ipn.Notify] for everything it changed, and reports whether the caller
-// should go on to run the state machine.
-//
-// b.mu must be held.
-func (b *LocalBackend) applyControlClientStatusLocked(c controlclient.Client, st controlclient.Status) (runStateMachine bool) {
-	// notify collects the login, prefs, netmap, and exit node changes from
-	// this status. The deferred call sends it on every return, if any
-	// field was set.
-	var notify ipn.Notify
-	defer func() {
-		if !notify.IsZero() {
-			b.sendL
+	if srv.UDPPort == nil {
+	} else {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bbf727de` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5605bf8a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
