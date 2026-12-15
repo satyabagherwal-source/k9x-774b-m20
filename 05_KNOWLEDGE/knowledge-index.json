@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T06:11:43.729Z",
+  "last_updated": "2026-12-15T06:24:43.286Z",
   "total_verified_learnings": 9322,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35848,
+  "total_items": 35850,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7b695159c5eed4d17fcd7d00b20d11d2911abdf5db1f15dc37a66a96636744d",
+      "content_hash": "6c645896709f4c8f2c27c91a707954fba962ae94a79b5d39c08f06b45d91292d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T04:04:27.931Z"
+      "persisted_at": "2026-12-15T06:24:42.718Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b85b7539a6e70c87f2474dcfc92105b0b6811bd254a045f7ac4faa6f8b1e2a3f",
+      "content_hash": "d68aaf46125ef4cca141d96dad717768094fa289629433a3fe3ac325f774d147",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T04:04:28.397Z"
+      "persisted_at": "2026-12-15T06:24:43.286Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb808c0b606a2fe774f8b5949374feb1afc7690f9492047cc5b1dd66f0107fb5",
+      "content_hash": "1faeefa2e9572e8d8e634d2994efa7ddb5c0b031c41ca44abbf983b27e7516ce",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T06:01:32.026Z"
+      "persisted_at": "2026-12-15T06:24:40.964Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "651a0ca137c7eeea14c6e47aff1b3d06071a5ca90df08f22b026ffbd6f7ec327",
+      "content_hash": "b745f8736842705cdc387c4d375841683e736aaeb33bae64873b88ee091c2de9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T06:01:32.278Z"
+      "persisted_at": "2026-12-15T06:24:41.267Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -245433,8 +245433,8 @@
       "slug": "ydb-platform-ydb",
       "platform": "github",
       "source_url": "https://github.com/ydb-platform/ydb",
-      "source_version": "d1f2ce9d",
-      "content_hash": "20b896f540441d092ab53792d6cbfd960f81652a7827a8130b54af118c357d0d",
+      "source_version": "9e6bb81b",
+      "content_hash": "5fb48d4d29afa65e026f6382dd195b6020d7c7767badcc152a4cc431d19f6c05",
       "dossier_path": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "promoted_rules": [
@@ -245552,6 +245552,11 @@
           "number": 13621,
           "title": "MLP FIFO read crash on a delayed message at the head of a group",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14114,
+          "title": "BlobDepot Range and CheckIntegrity crashes after S3 settings removal",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245559,7 +245564,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T02:14:09.461Z",
+      "verified_at": "2026-12-15T06:24:33.175Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245601,10 +245606,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "repository": "ydb-platform/ydb",
-      "source_version": "d1f2ce9d",
-      "content_hash": "3d8233ddf71d446fb9b8d0d86e2b8430dfb87031de70640b19a3c9d1df16ad8c",
+      "source_version": "9e6bb81b",
+      "content_hash": "01a1307c98897b3de5d92ca3ad5e1fe8eb417604b7414888828d375798955abf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T02:14:10.415Z"
+      "persisted_at": "2026-12-15T06:24:34.463Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb",
@@ -245613,10 +245618,10 @@
       "relative_path": "08_VERIFICATION/ydb-platform-ydb-verification-protocol-empirical-defect-shield-for-ydb-platform-.md",
       "title": "Verification Protocol: Empirical Defect Shield for ydb-platform/ydb",
       "repository": "ydb-platform/ydb",
-      "source_version": "a0e48098",
-      "content_hash": "5a9de42123b52b4e591361853514bcd32a92a742c04888883b6cbb71411c5984",
+      "source_version": "9e6bb81b",
+      "content_hash": "719722c7b3b32218bc63104363f1d5bbfe1a34173f79ec9fc83b00cca2a1d049",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T06:20:20.604Z"
+      "persisted_at": "2026-12-15T06:24:34.873Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -269650,9 +269655,9 @@
       "title": "Technical Construction Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "repository": "ydb-platform-ydb-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae682a578ee0f5ebe3a5388df700e3cb6b2bad20e69bd5f54319236093744cea",
+      "content_hash": "8467a5484e1caa82012b93fa2e17fc3b2a9b2d3a53be3baf8dcc0022831507f5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T02:14:51.894Z"
+      "persisted_at": "2026-12-15T06:24:38.937Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb-learnings",
@@ -269662,9 +269667,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ydb-platform-ydb-learnings",
       "repository": "ydb-platform-ydb-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad256d39c987c9e79f9a73e6b911872c993ae703d2712fc40dbaf19b5350b5bb",
+      "content_hash": "0db1917654d313bd76c87604b1bf40bd8569aa64536d1a8d7be9731f83f5f220",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T06:20:25.746Z"
+      "persisted_at": "2026-12-15T06:24:39.255Z"
     },
     "rule-8694": {
       "learning_id": "rule-8694",
@@ -464927,9 +464932,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3813efdf30b83ad4bba0b1b59b4ec418e0b8c030823fb52b6ebe1e7c8a02ae8c",
+      "content_hash": "e4ba86312da355fbb8b6f7bdab65b3c742ff99f598fba90b3bb63d1fc5755490",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T04:04:28.177Z"
+      "persisted_at": "2026-12-15T06:24:43.024Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -491708,13 +491713,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GLM8-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GYGJ-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "521d5bea7937928d2f035a8949e474955db6cecac73b6aab837633fee3ba388d",
+      "content_hash": "ea4262321e51e82b7294be1885bf6d5161a4ee59df8c7b493973139ee6a69d4e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T04:04:27.638Z"
+      "persisted_at": "2026-12-15T06:24:42.361Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
@@ -493245,13 +493250,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-N5GJ-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GX3C-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "69bd9e2b2c006d0b890dd47fa0f158d2c329e07cfb339680cafdf0f155536a8c",
+      "content_hash": "33af7e9460c0c39691b5cbba0078e6cffaf94984c0657e844a26046faff22209",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T06:01:31.748Z"
+      "persisted_at": "2026-12-15T06:24:40.585Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -501448,6 +501453,32 @@
       "content_hash": "06f6b2f9703490671dbb4ab8968f99850ad60f3d7b6f3c416328bd50ad3d7363",
       "domain_letter": "G",
       "persisted_at": "2026-12-15T06:11:41.399Z"
+    },
+    "rule-14114": {
+      "learning_id": "rule-14114",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14114,
+      "title": "BlobDepot Range and CheckIntegrity crashes after S3 settings removal",
+      "source_url": "https://github.com/ydb-platform/ydb",
+      "source_version": "9e6bb81b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T06:24:33.175Z"
+    },
+    "candidate_directive-blobdepot-range-and-checkintegrity-crashes-after-s3-settings-removal": {
+      "item_id": "candidate_directive-blobdepot-range-and-checkintegrity-crashes-after-s3-settings-removal",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GVGV-blobdepot-range-and-checkintegrity-crashes-after-s3-settings-removal.md",
+      "title": "BlobDepot Range and CheckIntegrity crashes after S3 settings removal",
+      "repository": "ydb-platform-ydb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "05ec4e28ac26fd19e5f5bcf31415c1ece48241e5883ed740fd432901dd44c900",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T06:24:38.480Z"
     }
   },
   "ai-builder-brain": {

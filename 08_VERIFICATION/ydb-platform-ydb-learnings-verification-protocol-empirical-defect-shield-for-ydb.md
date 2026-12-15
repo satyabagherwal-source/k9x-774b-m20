@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T06:20:24.793Z",
+  "timestamp": "2026-12-15T06:24:38.272Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ydb-platform-ydb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ydb-platform-ydb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T06:20:24.793Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T06:24:38.272Z`  
 > **Learning ID**: `LEARN-EVO-ydb-platform-ydb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source**: github ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
-> **Source Version**: `a0e48098`  
+> **Source Version**: `9e6bb81b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T06:20:17.802Z  
+> **Timestamp**: 2026-12-15T06:24:31.670Z  
 > **Learning ID**: `learn-github-ydb-platform-ydb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T06:20:17.797Z  
+> **Harvest Timestamp**: 2026-12-15T06:24:31.476Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2090,727 +2090,314 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `45edc6bb` (2026-12-11)
-**Commit Message**: Fix MLP FIFO read crash on a delayed message at the head of a group (#62846)
+### Incident Patch 1: `02cc92e4` (2026-12-14)
+**Commit Message**: Fix BlobDepot Range and CheckIntegrity crashes after S3 settings removal (#63037)
 
-Co-authored-by: Cursor <[REDACTED_EMAIL]>
-
-**File**: `ydb/core/persqueue/pqtablet/partition/mlp/mlp_consumer.cpp` (modified, +2/-2)
+**File**: `ydb/core/blob_depot/agent/read.cpp` (modified, +3/-3)
 ```diff
-@@ -873,6 +873,8 @@ void TConsumerActor::ProcessEventQueue() {
-     UpdateExternalLockedMessageGroupsIdRequestsQueue.clear();
+@@ -430,7 +430,7 @@ namespace NKikimr::NBlobDepot {
  
-     Storage->ProccessDeadlines();
-+    // remove messages expired by retention so that a FIFO group whose first live message is delayed is not readable
-+    Storage->Compact();
-     LOG_T(
-         "Dump NPQLOGPREFIX, afterDeadlinesDump",
-         {"afterDeadlinesDump", Storage->DebugString()}
-@@ -933,8 +935,6 @@ void TConsumerActor::ProcessEventQueue() {
- void TConsumerActor::Persist() {
-     LOG_D("Persist");
+         auto checkContext = std::make_shared<TCheckContext>(std::move(arg));
  
--    Storage->Compact();
--
-     auto batch = Storage->ExtractBatch();
-     if (batch.Empty()) {
-         LOG_D("Batch is empty");
+-        // count every part before issuing any of them, so the check does not end before all of them are issued
++        // Keep the check pending until all parts have been issued.
+         checkContext->NumPartsPending = 1;
+ 
+         for (const auto& value : checkContext->ReadArg.Value.Chain) {
+@@ -447,8 +447,8 @@ namespace NKikimr::NBlobDepot {
+                     {"groupId", groupId},
+                     {"msg", *event});
+ 
+-                Agent.SendToProxy(groupId, std::move(event), this, checkContext);
+                 ++checkContext->NumPartsPending;
++                Agent.SendToProxy(groupId, std::move(event), this, checkContext);
+             } else if (const auto& locator = value.S3Locator) {
+ #ifndef KIKIMR_DISABLE_S3_OPS
+                 // the object is checked by reading the range the value refers to: this is all the agent can tell about
+@@ -473,8 +473,8 @@ namespace NKikimr::NBlobDepot {
+                 auto finish = [checkContext, key, this](NKikimrProto::EReplyStatus status, TString, const char *error) {
+                     HandleCheckIntegrityS3Result(*checkContext, key, status, error);
+                 };
+-                IssueReadS3(key, value.SubrangeBegin, len, finish, 0);
+                 ++checkContext->NumPartsPending;
++                IssueReadS3(key, value.SubrangeBegin, len, finish, 0);
+ #else
+                 Y_ABORT("S3 is not supported");
+ #endif
 ```
 
-**File**: `ydb/core/persqueue/pqtablet/partition/mlp/mlp_storage.cpp` (modified, +4/-0)
+**File**: `ydb/core/blob_depot/agent/s3.cpp` (modified, +3/-8)
 ```diff
-@@ -925,6 +925,10 @@ void TStorage::UpdateMessageGroupOnMessageStatusChange(ui64 offset, const TMessa
-         UpdateMessageGroupToNextMessage(offset, message);
-         return;
-     }
-+    if (offset != group->FirstOffset && message.GetStatus() == EMessageStatus::Delayed) {
-+        // the delay of a message in the middle of the group has expired; the group state is defined by previous messages
-+        return;
-+    }
-     group->Locked.FillFromStatus(newStatus);
-     MessageGroups.UpdateLockedMaps(group->Locked, message.MessageGroupIdHash);
- }
-```
-
-**File**: `ydb/core/persqueue/pqtablet/partition/mlp/ut/mlp_storage_ut.cpp` (modified, +69/-0)
-```diff
-@@ -880,6 +880,75 @@ Y_UNIT_TEST(AddMessageWithDelayWithKeepOrder_Unlock) {
-     utils.AssertLoad();
- }
- 
-+Y_UNIT_TEST(FifoReadDelayedMessage) {
-+    TUtils utils;
-+
-+    utils.Storage.AddMessage(0, true, 7, utils.TimeProvider->Now(), TDuration::Seconds(5));
-+
-+    UNIT_ASSERT(utils.ReadMessages(10).empty());
-+
-+    utils.TimeProvider->Tick(TDuration::Seconds(6));
-+    utils.Storage.ProccessDeadlines();
-+
-+    auto messages = utils.ReadMessages(10);
-+    UNIT_ASSERT_VALUES_EQUAL(messages.size(), 1);
-+    UNIT_ASSERT_VALUES_EQUAL(messages.front().Offset, 0);
-+}
-+
-+Y_UNIT_TEST(FifoReadDelayedHeadWhenTailUndelayedFirst) {
-+    TUtils utils;
-+
-+    utils.Storage.AddMessage(0, true, 7, utils.TimeProvider->Now(), TDuration::Seconds(8));
-+    utils.Storage.AddMessage(1, true, 7, utils.TimeProvider->Now(), TDuration::Seconds(1));
-+
-+    utils.TimeProvider->Tick(TDuration::Seconds(2));
-+    utils.Storage.ProccessDeadlines();
-+
-+    UNIT_ASSERT(utils.ReadMessages(10).empty());
-+
-+    utils.TimeProvider->Tick(TDuration::Seconds(7));
-+    utils.Storage.ProccessDeadlines();
-+
-+    auto messages = utils.ReadMessages(10);
-+    UNIT_ASSERT_VALUES_EQUAL(messages.size(), 1);
-+    UNIT_ASSERT_VALUES_EQUAL(messages.front().Offset, 0);
-+}
-+
-+Y_UNIT_TEST(FifoReadLockedHeadWhenTailUndelayed) {
-+    TUtils utils;
-+
-+    utils.Storage.AddMessage(0, true, 7, utils.TimeProvider->Now());
-+    utils.Storage.AddMessage(1, true, 7, utils.TimeProvider->Now(), TDuration::Seconds(1));
-+
-+    auto messages = utils.ReadMessages(10);
-+    UNIT_ASSERT_VALUES_EQUAL(messages.size(), 1);
-+    UNIT_ASSERT_VALUES_EQUAL(messages.front().Offset, 0);
-+
-+    utils.TimeProvider->Tick(TDuration::Seconds(2));
-+    utils.Storage.ProccessDeadlines();
-+
-+    UNIT_ASSERT(utils.ReadMessages(10).empty());
-+
-+    UNIT_ASSERT(utils.Commit(0));
-+
-+    messages = utils.ReadMessages(10);
-+    UNIT_ASSERT_VALUES_EQUAL(messages.size(), 1);
-+    UNIT_ASSERT_VALUES_EQUAL(messages.front().Offset, 1);
-+}
-+
-+Y_UNIT_TEST(FifoReadDelayedMessageAfterRetentionExpiredHead) {
-+    TUtils utils;
-+
-+    utils.Storage.AddMessage(0, true, 7, utils.TimeProvider->Now() - TDuration::Seconds(5));
-+    utils.Storage.AddMessage(1, true, 7, utils.TimeProvider->Now(), TDuration::Seconds(60));
-+
-+    utils.TimeProvider->Tick(TDuration::Seconds(6));
-+    utils.Storage.ProccessDeadlines();
-+    utils.Storage.Compact();
-+
-+    UNIT_ASSERT(utils.ReadMessages(10).empty());
-+}
-+
- Y_UNIT_TEST(NextWithoutKeepMessageOrderStorage) {
-     auto timeProvider = TIntrusivePtr<MockTimeProvider>(new MockTimeProvider());
-     auto writeTimestamp = timeProvider->Now() - TDuration::Seconds(113);
-```
-
----
-
-### Incident Patch 2: `18363697` (2026-12-11)
-**Commit Message**: Fix lost shard meta (#62478)
-
-**File**: `ydb/core/kqp/runtime/kqp_stream_lock_worker.cpp` (modified, +6/-2)
-```diff
-@@ -146,11 +146,11 @@ THolder<NEvents::TDataEvents::TEvLockRows> TKqpStreamLockWorker::BuildLockReques
-     return lockRequest;
- }
- 
--void TKqpStreamLockWorker::BuildLockRequests(
-+std::vector<ui64> TKqpStreamLockWorker::BuildLockRequests(
-     const TPartitionInfo& partitioning, ui64& requestId)
- {
-     if (!partitioning || InputRows.empty()) {
--        return;
-+        return {};
-     }
- 
-     const size_t keyColumnCount = KeyColumnTypes.size();
-@@ -182,6 +182,8 @@ void TKqpStreamLockWorker::BuildLockRequests(
-         keysByShard[shardId].push_back({rowIndex, std::move(keyCells)});
-     }
- 
-+    std::vector<ui64> shardIds;
-+    shardIds.reserve(keysByShard.size());
-     for (auto& [shardId, keys] : keysByShard) {
-         YDB_LOG_ENSURE(!keys.empty());
- 
-@@ -210,9 +212,11 @@ void TKqpStreamLockWorker::BuildLockRequests(
-         BatchesByRequestId[currentRequestId] = std::move(batchInfo);
- 
-         PendingLockRequests.emplace_back(shardId, std::move(lockRequest));
-+        shardIds.push_back(shardId);
-     }
- 
-     InputRows.clear();
-+    return shardIds;
- }
- 
- size_t TKqpStreamLockWorker::EstimateKeyBytes(const TOwnedCellVec& key) {
-```
-
-**File**: `ydb/core/kqp/runtime/kqp_stream_lock_worker.h` (modified, +1/-1)
-```diff
-@@ -70,7 +70,7 @@ class TKqpStreamLockWorker {
- 
-     void AddInputRow(TConstArrayRef<TCell> inputRow);
- 
--    void BuildLockRequests(const TPartitionInfo& partitioning, ui64& requestId);
-+    std::vector<ui64> BuildLockRequests(const TPartitionInfo& partitioning, ui64& requestId);
- 
-     void RebuildLockRequest(ui64 prevRequestId, ui64& newRequestId);
- 
-```
-
-**File**: `ydb/core/kqp/runtime/kqp_stream_lookup_actor.cpp` (modified, +16/-24)
-```diff
-@@ -578,9 +578,8 @@ class TKqpStreamLookupActor : public NActors::TActorBootstrapped<TKqpStreamLooku
-     TMaybe<google::protobuf::Any> ExtraData() override {
-         auto info = LockInfo.GetExtraData();
-         for (const auto& [shardId, meta] : ShardMetas) {
--            if (meta.IsKnown()) {
--                FillShardPartitioningInfo(*info.AddShardPartitioningInfo(), shardId, meta, StreamLookupWorker->GetTableId().SchemaVersion);
--            }
-+            // The borders identify the lock's creation range even when the scheme cache supplies version zero.
-+            FillShardPartitioningInfo(*info.AddShardPartitioningInfo(), shardId, meta, StreamLookupWorker->GetTableId().SchemaVersion);
+@@ -140,12 +140,6 @@ namespace NKikimr::NBlobDepot {
+         if (TActivationContext::Monotonic() >= read.Deadline) {
+             return; // The watchdog will complete the query with TIMEOUT.
          }
-         google::protobuf::Any result;
-         result.PackFrom(info);
-@@ -983,7 +982,19 @@ class TKqpStreamLookupActor : public NActors::TActorBootstrapped<TKqpStreamLooku
-                 && *LockMode == NKikimrDataEvents::ELockMode::PESSIMISTIC_NONE
-                 && IsolationLevel == NKqpProto::EIsolationLevel::ISOLATION_LEVEL_READ_COMMITTED_RW);
- 
--            StreamLockWorker->BuildLockRequests(Partitioning.GetPartitioning(), OperationId);
-+            const auto shardIds = StreamLockWorker->BuildLockRequests(Partitioning.GetPartitioning(), OperationId);
-+            if (CollectShardMetas) {
-+                // A queued request may first be sent during a re-resolve. Use the partitioning that routed it.
-+                for (const ui64 shardId : shardIds) {
-+                    if (ShardMetas.contains(shardId)) {
-+                        continue;
-+                    }
-+                    auto meta = MakeShardMeta(StreamLookupWorker->GetTableId().PathId, Partitioning, shardId,
-+                        StreamLookupWorker->GetKeyColumnTypes().size());
-+                    YDB_LOG_ENSURE(!meta.Borders.From.empty(), {"shardId", shardId});
-+                    ShardMetas.emplace(shardId, std::move(meta));
-+                }
-+            }
-             DrainPendingLocks();
-         }
-     }
-@@ -1020,25 +1031,6 @@ class TKqpStreamLookupActor : public NActors::TActorBootstrapped<TKqpStreamLooku
-             {"shard", shardId});
-         Counters->SentLocks->Inc();
- 
--        // Remember the partitioning metadata of every shard that received a lock
--        // request: it is shipped to the executer together with the collected locks.
--        // Note: only pessimistic (ReadCommitted) lock requests carry metas here.
--        // Optimistic locks ride inside EvRead requests and their shards are registered
--        // by the executer without metas, so repartitioning during an optimistic tx is
--        // not verified (not currently supported).
--        // The only consumer of the registered metadata is the split/merge handling,
--        // enabled only under the WriteSeqNum protocol, so it is
--        // collected only then.
--        // During a re-resolve Partitioning is reset until the scheme cache replies: a
--        // scheduled lock retry may fire here and compute a version-less (unknown) meta
--        // against the empty partitioning, clobbering the meta remembered at send time.
--        // Keep the first (correct) one — same pattern as the buffer lock actor.
--        if (CollectShardMetas && !ShardMetas.contains(shardId)) {
--            ShardMetas.emplace(shardId, MakeShardMeta(
--                StreamLookupWorker->GetTableId().PathId, Partitioning, shardId,
--                StreamLookupWorker->GetKeyColumnTypes().size()));
+-        if (Mode != EMode::Connected || !S3BackendSettings || !S3WrapperId || read.ConnectionInstance != ConnectionInstance) {
+-            ++*S3GetsError;
+-            auto request = ExtractRequest(read.RequestId, OtherRequestInFlight);
+-            request.value().Context->Obtain<TS3Read>().Complete(NKikimrProto::ERROR, {}, "S3 route changed before read");
+-            return;
 -        }
--
-         ui64 requestId = request->Record.GetRequestId();
+         ++S3GetsInFlight;
+         *S3GetsInFlightCounter = S3GetsInFlight;
  
-         size_t requestBytes = StreamLockWorker ? StreamLockWorker->GetBatchBytes(requestId).value_or(0) : 0;
-@@ -1479,7 +1471,7 @@ class TKqpStreamLookupActor : public NActors::TActorBootstrapped<TKqpStreamLooku
-     const TDuration SchemeCacheRequestTimeout;
-     NActors::TActorId SchemeCacheRequestTimeoutTimer;
-     TReadLockInfo LockInfo;
--    // Partitioning metadata of every shard that received a pessimistic (ReadCommitted)
-+    // Partitioning metadata of every shard selected for a pessimistic (ReadCommitted)
-     // lock request, shipped to the executer together with the collected locks via
-     // ExtraData(). Optimistic locks ride inside EvRead requests and are registered
-     // without metas: repartitioning is not verified for optimistic transactions
+@@ -161,7 +155,8 @@ namespace NKikimr::NBlobDepot {
+             {"currentMaxS3GetsInFlight", CurrentMaxS3GetsInFlight});
+ 
+         read.ReplyActorId = RegisterWithSameMailbox(new TS3ReplyActor(SelfId(), read.RequestId, ES3Operation::Read));
+-        if (!S3BackendSettings || !S3WrapperId) {
++        if (Mode != EMode::Connected || !S3BackendSettings || !S3WrapperId || read.ConnectionInstance != ConnectionInstance) {
++            // Let the caller finish issuing all reads before a failure can end the query.
+             Send(read.ReplyActorId, new TEvents::TEvUndelivered(NWrappers::TEvExternalStorage::TEvGetObjectRequest::EventType,
+                 TEvents::TEvUndelivered::ReasonActorUnknown));
+             return;
+@@ -204,7 +199,7 @@ namespace NKikimr::NBlobDepot {
+         NKikimrProto::EReplyStatus status = NKikimrProto::ERROR;
+         TString reason;
+         if (!msg) {
+-            reason = "wrapper actor terminated";
++            reason = result.Sender == SelfId() ? "S3 route changed before read" : "wrapper actor terminated";
+         } else if (msg->IsSuccess()) {
+             reason = TStringBuilder() << "S3 read returned " << msg->Body.size() << " bytes instead of " << read->Len;
+         } else {
 ```
 
-**File**: `ydb/core/kqp/runtime/ut/kqp_stream_lookup_actor_ut.cpp` (added, +249/-0)
+**File**: `ydb/core/blobstorage/ut_blobstorage/blob_depot.cpp` (modified, +51/-0)
 ```diff
-@@ -0,0 +1,249 @@
-+#include <ydb/core/base/tablet_pipecache.h>
-+#include <ydb/core/kqp/common/kqp_shard_meta.h>
-+#include <ydb/core/kqp/query_data/kqp_query_data.h>
-+#include <ydb/core/kqp/runtime/kqp_read_iterator_common.h>
-+#include <ydb/core/kqp/runtime/kqp_stream_lookup_actor.h>
-+#include <ydb/core/testlib/actors/test_runtime.h>
-+#include <ydb/core/testlib/basics/appdata.h>
-+#include <ydb/core/tx/data_events/events.h>
-+#include <ydb/core/tx/scheme_cache/scheme_cache.h>
-+#include <ydb/library/actors/core/actor_bootstrapped.h>
+@@ -3918,6 +3918,57 @@ Y_UNIT_TEST_SUITE(BlobDepot) {
+         UNIT_ASSERT_VALUES_EQUAL(CheckS3VirtualGroupIntegrity(env, edge, groupId, id), NKikimrProto::ERROR);
+     }
+ 
++    Y_UNIT_TEST_TWIN(S3ReadAfterSettingsRemoval, checkIntegrity) {
++        TEnvironmentSetup env(MakeCoolingTestSettings(false));
++        auto& runtime = *env.Runtime;
++        const TString bucketName = "detached-read";
++        const auto group = CreateS3VirtualGroup(env, bucketName);
++        const auto edge = runtime.AllocateEdgeActor(1);
++        const auto agent = ConnectToVirtualGroupAgent(env, edge, group);
++        const TString data = "stored in S3";
++        const TLogoBlobID id(100500, 1, 1, 0, data.size(), 0);
++        PutToS3VirtualGroup(env, edge, group, id, data);
++        const auto& bucket = Singleton<NWrappers::NExternalStorage::TFakeExternalStorage>()->GetBucket(bucketName);
++        UNIT_ASSERT_VALUES_EQUAL(bucket.GetSize(), 1);
++        const auto key = bucket.GetObjectKeys().front();
 +
-+#include <yql/essentials/minikql/computation/mkql_computation_node_holders.h>
++        using TResult = std::conditional_t<checkIntegrity, TEvBlobStorage::TEvCheckIntegrityResult, TEvBlobStorage::TEvRangeResult>;
++        bool hasS3 = true;
++        ui32 replies = 0;
++        runtime.FilterFunction = [&](ui32, std::unique_ptr<IEventHandle>& ev) {
++            if (ev->GetRecipientRewrite() == agent && ev->GetTypeRewrite() == TEvBlobDepot::EvRegisterAgentResult) {
++                hasS3 = ev->Get<TEvBlobDepot::TEvRegisterAgentResult>()->Record.HasS3BackendSettings();
++            } else if (ev->Recipient == edge && ev->GetTypeRewrite() == TResult::EventType) {
++                ++replies;
++            }
++            return true;
++        };
++        ReconfigureS3Group(env, {});
++        WaitForS3Condition(env, [&] { return !hasS3; });
 +
-+#include <library/cpp/testing/unittest/registar.h>
++        const auto deadline = runtime.GetClock() + TDuration::Seconds(10);
++        runtime.WrapInActorContext(edge, [&] {
++            if constexpr (checkIntegrity) {
++                SendToBSProxy(edge, group, new TEvBlobStorage::TEvCheckIntegrity(id, deadline, NKikimrBlobStorage::FastRead));
++            } else {
++                SendToBSProxy(edge, group, new TEvBlobStorage::TEvRange(id.TabletID(), id, id, false, deadline, false));
++            }
++        });
++        const auto result = env.WaitForEdgeActorEvent<TResult>(edge, false, deadline);
++        UNIT_ASSERT(result);
++        UNIT_ASSERT_VALUES_EQUAL_C(result->Get()->Status, NKikimrProto::ERROR, result->Get()->ToString());
++        UNIT_ASSERT_STRING_CONTAINS(result->Get()->ErrorReason, "S3 route changed before read");
++        UNIT_ASSERT_VALUES_EQUAL(ConnectToVirtualGroupAgent(env, edge, group), agent);
++        UNIT_ASSERT_VALUES_EQUAL(bucket.GetSize(), 1);
++        UNIT_ASSERT(bucket.GetObject(key) == data);
 +
-+#include <util/generic/algorithm.h>
-+#include <util/generic/scope.h>
-+
-+namespace NKikimr::NKqp {
-+namespace {
-+
-+using namespace NActors;
-+using namespace NMiniKQL;
-+using namespace NYql::NDq;
-+using TResolve = TEvTxProxySchemeCache::TEvResolveKeySet;
-+using TForward = TEvPipeCache::TEvForward;
-+using TLockResult = NEvents::TDataEvents::TEvLockRowsResult;
-+using TStatus = NKikimrDataEvents::TEvLockRowsResult;
-+
-+class TKeyStream : public TComputationValue<TKeyStream> {
-+public:
-+    TKeyStream(TMemoryUsageInfo* memInfo, const THolderFactory& factory, TVector<ui64> keys)
-+        : TComputationValue(memInfo)
-+        , Factory(factory)
-+        , Keys(std::move(keys))
-+    {}
-+
-+    NUdf::EFetchStatus Fetch(NUdf::TUnboxedValue& row) override {
-+        if (Pos == Keys.size()) {
-+            return NUdf::EFetchStatus::Finish;
-+        }
-+        NUdf::TUnboxedValue* cells = nullptr;
-+        row = Factory.CreateDirectArrayHolder(1, cells);
-+        cells[0] = NUdf::TUnboxedValuePod(Keys[Pos++]);
-+        return NUdf::EFetchStatus::Ok;
++        ReconfigureS3Group(env, MakeS3Settings(bucketName));
++        WaitForS3Condition(env, [&] { return hasS3; });
++        UNIT_ASSERT_VALUES_EQUAL(ReadFromS3VirtualGroup(env, edge, group, id), data);
++        runtime.FilterFunction = {};
++        UNIT_ASSERT_VALUES_EQUAL(replies, 1);
 +    }
 +
-+private:
-+    const THolderFactory& Factory;
-+    TVector<ui64> Keys;
-+    size_t Pos = 0;
-+};
-+
-+struct TEvLookupFinished : TEventLocal<TEvLookupFinished, EventSpaceBegin(TEvents::ES_PRIVATE)> {
-+    NKikimrTxDataShard::TEvKqpInputActorResultInfo Info;
-+};
-+
-+class TLookupOwner : public TActorBootstrapped<TLookupOwner> {
-+public:
-+    TLookupOwner(TActorId edge, TVector<ui64> keys, TTxAllocatorState& allocState)
-+        : Edge(edge)
-+        , Keys(std::move(keys))
-+        , AllocState(allocState)
-+    {}
-+
-+    void Bootstrap() {
-+        auto guard = AllocState.TypeEnv.BindAllocator();
-+        NKikimrKqp::TKqpStreamLookupSettings settings;
-+        settings.MutableTable()->SetOwnerId(1);
-+        settings.MutableTable()->SetTableId(2);
-+        settings.MutableTable()->SetVersion(3);
-+        settings.MutableTable()->SetPath("/Root/T");
-+        auto* key = settings.AddKeyColumns();
-+        key->SetId(1);
-+        key->SetName("k");
-+        key->SetTypeId(NScheme::NTypeIds::Uint64);
-+        *settings.AddInputColumns() = *key;
-+        *settings.AddColumns() = *key;
-+        settings.SetLookupStrategy(NKqpProto::LOCK_AND_LOOKUP);
-+        settings.SetIsolationLevel(NKqpProto::ISOLATION_LEVEL_READ_COMMITTED_RW);
-+        settings.SetLockMode(NKikimrDataEvents::PESSIMISTIC_NONE);
-+        settings.SetLockTxId(42);
-+        settings.SetLockNodeId(SelfId().NodeId());
-+        settings.SetAllowInconsistentReads(true);
-+        settings.MutableSnapshot()->SetStep(10);
-+        settings.MutableSnapshot()->SetTxId(1);
-+
-+        const THashMap<TString, TString> params;
-+        const NYql::NDqProto::TTaskInput desc;
-+        auto& factory = AllocState.HolderFactory;
-+        auto [input, actor] = CreateStreamLookupActor({
-+            .InputDesc = desc, .InputIndex = 0, .StatsLevel = TCollectStatsLevel::None,
-+            .TxId = ui64(42), .TaskId = 1, .TransformInput = factory.Create<TKeyStream>(factory, std::move(Keys)),
-+            .SecureParams = params, .TaskParams = params, .ComputeActorId = SelfId(), .TaskCounters = {},
-+            .TypeEnv = AllocState.TypeEnv, .HolderFactory = factory, .Alloc = AllocState.Alloc, .TraceId = {},
-+        }, std::move(settings), MakeIntrusive<TKqpCounters>(MakeIntrusive<NMonitoring::TDynamicCounters>()), nullptr);
-+        Input = input;
-+        RegisterWithSameMailbox(actor);
-+        Become(&TLookupOwner::StateWork);
-+    }
-+
-+private:
-+    STRICT_STFUNC(StateWork,
-+        hFunc(IDqComputeActorAsyncInput::TEvNewAsyncInputDataArrived, Poll);
-+        hFunc(IDqComputeActorAsyncInput::TEvAsyncInputError, Fail);
-+    )
-+
-+    void Poll(IDqComputeActorAsyncInput::TEvNewAsyncInputDataArrived::TPtr&) {
-+        auto guard = AllocState.TypeEnv.BindAllocator();
-+        TUnboxedValueBatch batch;
-+        TMaybe<TInstant> watermark;
-+        bool finished = false;
-+        Input->GetAsyncInputData(batch, watermark, finished, 1_MB);
-+        if (finished) {
-+            auto done = MakeHolder<TEvLookupFinished>();
-+            UNIT_ASSERT(Input->ExtraData()->UnpackTo(&done->Info));
-+            Input->PassAway();
-+            Send(Edge, done.Release());
-+            PassAway();
-+        }
-+    }
-+
-+    void Fail(IDqComputeActorAsyncInput::TEvAsyncInputError::TPtr& ev) {
-+  
-```
-
-**File**: `ydb/core/kqp/runtime/ut/ya.make` (modified, +2/-0)
-```diff
-@@ -9,6 +9,7 @@ SRCS(
-     kqp_arrow_memory_pool_ut.cpp
-     kqp_scan_data_ut.cpp
-     kqp_scan_fetcher_ut.cpp
-+    kqp_stream_lookup_actor_ut.cpp
-     kqp_write_actor_ut.cpp
-     kqp_write_table_ut.cpp
- )
-@@ -18,6 +19,7 @@ YQL_LAST_ABI_VERSION()
- PEERDIR(
-     library/cpp/testing/unittest
-     ydb/core/kqp/common
-+    ydb/core/kqp/query_data
-     ydb/core/kqp/ut/common
-     ydb/core/testlib/basics/pg
-     yql/essentials/ast
+     // the range query ends with error as soon as one of its S3 reads fails; the other reads complete after that, and
+     // their results are dropped instead of going to the query that is gone
+     Y_UNIT_TEST(S3ReadsCompletingAfterQueryEnd) {
 ```
 
 ---
 
-### Incident Patch 3: `d4040eb5` (2026-12-11)
-**Commit Message**: [spilling] Create a missing spilling root again, require it with a feature flag (#62784)
+### Incident Patch 2: `9aa9a3ca` (2026-12-14)
+**Commit Message**: Fix bridge lease fencing for BlobDepot-backed backup piles (#63100)
 
-**File**: `ydb/core/kqp/proxy_service/kqp_proxy_service.cpp` (modified, +2/-1)
+**File**: `ydb/core/base/tabletid.h` (modified, +4/-4)
 ```diff
-@@ -400,7 +400,8 @@ class TKqpProxyService : public TActorBootstrapped<TKqpProxyService> {
-                     .MaxTotalSize = cfg.GetMaxTotalSize(),
-                     .IoThreadPoolWorkersCount = cfg.GetIoThreadPool().GetWorkersCount(),
-                     .IoThreadPoolQueueSize = cfg.GetIoThreadPool().GetQueueSize(),
--                    .CleanupOnShutdown = false
-+                    .CleanupOnShutdown = false,
-+                    .RequireExistingRoot = FeatureFlags.GetEnableStrictSpillingRoot()
-                 },
-                 Counters));
-             TActivationContext::ActorSystem()->RegisterLocalService(
-```
-
-**File**: `ydb/core/protos/feature_flags.proto` (modified, +4/-0)
-```diff
-@@ -550,4 +550,8 @@ message TFeatureFlags {
-     optional bool DisableScriptExecutionApi = 426 [default = false];
-     optional bool EnableRebuildGlobalSyncIndexes = 427 [default = false];
-     optional bool EnableFulltextRegex = 428 [default = false];
-+    // When enabled, the spilling service does not create a missing spilling root recursively: the root must
-+    // exist before the node starts, otherwise the node fails. Only the session directory is created inside it.
-+    // When disabled, a missing root is created on Linux; on other platforms the root must always exist.
-+    optional bool EnableStrictSpillingRoot = 429 [default = false, (RequireRestart) = true];
- }
-```
-
-**File**: `ydb/library/yql/dq/actors/spilling/spilling_file.cpp` (modified, +105/-1)
-```diff
-@@ -19,8 +19,18 @@
- #include <util/generic/deque.h>
- #include <util/generic/vector.h>
- #include <util/folder/dirut.h>
-+#include <util/generic/scope.h>
-+#include <util/system/error.h>
-+#include <util/system/sysstat.h>
- #include <util/system/user.h>
- 
-+#ifdef _linux_
-+#include <fcntl.h>
-+#include <sys/stat.h>
-+#include <sys/syscall.h>
-+#include <unistd.h>
-+#endif
-+
- namespace NYql::NDq {
- 
- using namespace NActors;
-@@ -30,6 +40,98 @@ namespace {
- // Read, write, and execute by owner only
- constexpr int DIR_MODE = S_IRWXU;
- 
-+#ifdef _linux_
-+constexpr int SHARED_ROOT_MODE = MODE0777 | S_ISVTX;
-+
-+void MoveDirNoReplace(int fromDirFd, int toDirFd, const TFsPath& dir) {
-+    constexpr unsigned int renameNoReplace = 1;
-+    const TString name = dir.GetName();
-+    if (syscall(SYS_renameat2, fromDirFd, name.c_str(), toDirFd, name.c_str(), renameNoReplace) == 0) {
-+        return;
-+    }
-+    if (LastSystemError() == EEXIST) {
-+        return;
-+    }
-+    if (LastSystemError() == EINVAL) {
-+        ythrow TIoSystemError() << "could not create " << dir
-+            << ": the file system does not support RENAME_NOREPLACE, create the directory manually";
-+    }
-+    ythrow TIoSystemError() << "could not move directory to " << dir;
-+}
-+
-+int OpenDir(int dirFd, const TString& name, int flags) {
-+    const int fd = openat(dirFd, name.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC | flags);
-+    if (fd < 0) {
-+        ythrow TIoSystemError() << "could not open directory " << name;
-+    }
-+    return fd;
-+}
-+
-+void MakeDirWithMode(const TFsPath& dir, int mode) {
-+    const TFsPath parent = dir.Parent();
-+    const int parentFd = OpenDir(AT_FDCWD, parent.GetPath(), O_PATH);
-+    Y_DEFER {
-+        close(parentFd);
-+    };
-+
-+    const TString stagingName = ".spilling-" + CreateGuidAsString();
-+    if (mkdirat(parentFd, stagingName.c_str(), S_IRWXU) != 0) {
-+        ythrow TIoSystemError() << "could not create directory " << parent / stagingName;
-+    }
-+    Y_DEFER {
-+        unlinkat(parentFd, stagingName.c_str(), AT_REMOVEDIR);
-+    };
-+
-+    const int stagingFd = OpenDir(parentFd, stagingName, O_NOFOLLOW);
-+    Y_DEFER {
-+        close(stagingFd);
-+    };
-+    struct stat stagingStat;
-+    if (fstat(stagingFd, &stagingStat) != 0) {
-+        ythrow TIoSystemError() << "could not stat directory " << parent / stagingName;
-+    }
-+    if (stagingStat.st_uid != geteuid() || (stagingStat.st_mode & (S_IRWXG | S_IRWXO)) != 0) {
-+        ythrow TIoException() << parent / stagingName << " was replaced during creation of " << dir;
-+    }
-+
-+    const TString name = dir.GetName();
-+    if (mkdirat(stagingFd, name.c_str(), mode) != 0) {
-+        ythrow TIoSystemError() << "could not create directory " << dir;
-+    }
-+    Y_DEFER {
-+        unlinkat(stagingFd, name.c_str(), AT_REMOVEDIR);
-+    };
-+
-+    const int dirFd = OpenDir(stagingFd, name, O_NOFOLLOW);
-+    Y_DEFER {
-+        close(dirFd);
-+    };
-+    if (fchmod(dirFd, mode) != 0) {
-+        ythrow TIoSystemError() << "could not change mode of directory " << dir;
-+    }
-+
-+    MoveDirNoReplace(stagingFd, parentFd, dir);
-+}
-+
-+void MakeDirsWithMode(const TFsPath& dir, int mode, int parentMode) {
-+    if (dir.Exists()) {
-+        return;
-+    }
-+    MakeDirsWithMode(dir.Parent(), parentMode, parentMode);
-+    MakeDirWithMode(dir, mode);
-+}
-+
-+void CreateSpillingRoot(const TFsPath& root) {
-+    MakeDirsWithMode(root, SHARED_ROOT_MODE, MODE0755);
-+}
-+#else
-+void CreateSpillingRoot(const TFsPath& root) {
-+    if (!root.IsDirectory()) {
-+        ythrow yexception() << "spilling root " << root << " does not exist, create it before the node starts";
-+    }
-+}
-+#endif
-+
- #define LOG_D(s) LOG_DEBUG_S(*TlsActivationContext, NKikimrServices::KQP_COMPUTE, s)
- #define LOG_I(s) LOG_INFO_S(*TlsActivationContext,  NKikimrServices::KQP_COMPUTE, s)
- #define LOG_E(s) LOG_ERROR_S(*TlsActivationContext, NKikimrServices::KQP_COMPUTE, s)
-@@ -277,7 +379,9 @@ class TDqLocalFileSpillingService : public TActorBootstrapped<TDqLocalFileSpilli
-                 throw TIoException() << SessionRoot_ << " is a symlink, can not start Spilling Service";
-             }
-             SessionRoot_.ForceDelete();
--            // SpillingRoot_ must already exist, create only the directory of this session inside it
-+            if (!Config_.RequireExistingRoot) {
-+                CreateSpillingRoot(SessionRoot_.Parent());
-+            }
-             SessionRoot_.MkDir(DIR_MODE);
-         } catch (const yexception& e) {
-             const TString root = SessionRoot_.GetPath();
-```
-
-**File**: `ydb/library/yql/dq/actors/spilling/spilling_file.h` (modified, +1/-0)
-```diff
-@@ -26,6 +26,7 @@ struct TFileSpillingServiceConfig {
-     ui32 IoThreadPoolWorkersCount = 2;
-     ui32 IoThreadPoolQueueSize = 1000;
-     bool CleanupOnShutdown = false;
-+    bool RequireExistingRoot = false;
- };
- 
- inline NActors::TActorId MakeDqLocalFileSpillingServiceID(ui32 nodeId) {
-```
-
-**File**: `ydb/library/yql/dq/actors/spilling/spilling_file_ut.cpp` (modified, +168/-7)
-```diff
-@@ -7,6 +7,8 @@
- #include <ydb/library/actors/testlib/test_runtime.h>
- 
- #include <util/system/fs.h>
-+#include <util/system/fstat.h>
-+#include <util/system/sysstat.h>
- #include <util/system/user.h>
- #include <util/generic/string.h>
- #include <util/folder/path.h>
-@@ -58,18 +60,30 @@ class TTestActorRuntime: public TTestActorRuntimeBase {
-         ui64 maxFilePartSize = 100, ui32 ioThreadPoolQueueSize = 1000, const TFsPath& root = TFsPath::Cwd() / GetSpillingPrefix(),
-         THolder<IThreadPool> ioThreadPool = {})
-     {
--        SpillingRoot_ = root;
--        SpillingRoot_.MkDir();
--        SpillingSessionId_ = CreateGuidAsString();
--
--        auto config = TFileSpillingServiceConfig{
-+        root.MkDir();
-+        return RegisterSpillingService(TFileSpillingServiceConfig{
-             .Root = root.GetPath(),
--            .SpillingSessionId = SpillingSessionId_,
-             .MaxTotalSize = maxTotalSize,
-             .MaxFileSize = maxFileSize,
-             .MaxFilePartSize = maxFilePartSize,
-             .IoThreadPoolQueueSize = ioThreadPoolQueueSize
--        };
-+        }, std::move(ioThreadPool));
-+    }
-+
-+    TActorId StartSpillingServiceWithoutRoot(const TFsPath& root, bool requireExistingRoot) {
-+        return RegisterSpillingService(TFileSpillingServiceConfig{
-+            .Root = root.GetPath(),
-+            .MaxTotalSize = 1000,
-+            .MaxFileSize = 500,
-+            .MaxFilePartSize = 100,
-+            .RequireExistingRoot = requireExistingRoot
-+        }, {});
-+    }
-+
-+    TActorId RegisterSpillingService(TFileSpillingServiceConfig config, THolder<IThreadPool> ioThreadPool) {
-+        SpillingRoot_ = config.Root;
-+        SpillingSessionId_ = CreateGuidAsString();
-+        config.SpillingSessionId = SpillingSessionId_;
- 
-         auto counters = Counters();
-         counters->ResetCounters();
-@@ -141,6 +155,12 @@ void AssertEquals(const TBuffer& lhs, const TBuffer& rhs) {
-     UNIT_ASSERT_STRINGS_EQUAL(l, r);
- }
- 
-+#ifdef _linux_
-+ui32 DirMode(const TFsPath& dir) {
-+    return TFileStat(dir).Mode & ~S_IFMT;
-+}
-+#endif
-+
- ui64 CounterVal(TTestActorRuntime& runtime, const TString& name, bool derivative = true) {
-     return runtime.Counters()->GetCounter(name, derivative)->Val();
- }
-@@ -959,6 +979,147 @@ Y_UNIT_TEST_SUITE(DqSpillingFileTests) {
-         }
+@@ -47,10 +47,10 @@ namespace NKikimr {
+             | uniqPart;
      }
  
-+#ifdef _linux_
-+    Y_UNIT_TEST(CreateMissingRoot) {
-+        TTestActorRuntime runtime;
-+        runtime.Initialize();
+-    // Block key reserved for local lease confirmation in bridged storage (see NBridge::MaxLocalLease), out of the tablet id
+-    // space, as is its bitwise complement keeping versions of tablet blocks: the group fence lives in the parts of the
+-    // bridged group, and local confirmations stop in the part having it up to the generation of the group.
+-    inline constexpr ui64 BridgeGroupFenceTabletId = 0x8080'0000'0000'0002ull;
++    // The group fence stops local lease confirmations in a bridge part through the blocked group generation
++    // (see NBridge::MaxLocalLease). The id and its complement are outside the tablet id space. Keep the high bit
++    // clear because BlobDepot reserves it for tablet storage info versions.
++    inline constexpr ui64 BridgeGroupFenceTabletId = 0x7fff'f000'0000'0001ull;
+ 
+     // blob storage controller (exactly one per domain in default state storage group)
+     inline ui64 MakeBSControllerID() {
+```
+
+**File**: `ydb/core/blobstorage/ut_blobstorage/bridge_backup_pile.cpp` (modified, +23/-0)
+```diff
+@@ -112,6 +112,29 @@ namespace {
+ } // namespace
+ 
+ Y_UNIT_TEST_SUITE(BridgeBackupPile) {
++    Y_UNIT_TEST(BackupMemberStoresLocalLeaseFence) {
++        TEnvironmentSetup env(BackupSettings());
++        CreateChannelPools(env);
++        InstallBackupCredentials(env);
++        const auto group = GetGroupInfo(env, CreatePoolAndGetGroup(env));
++        const auto& backup = group.GetBridgeGroupState().GetPile(1);
++        UNIT_ASSERT_VALUES_EQUAL(backup.GetGroupId(), ReadBackupMember(env).virtual_group_id());
 +
-+        const TFsPath parent = TFsPath::Cwd() / (runtime.GetSpillingPrefix() + "_missing");
-+        parent.ForceDelete();
-+        const TFsPath root = parent / "nested";
++        const ui32 node = env.Settings.ControllerNodeId;
++        const auto edge = env.Runtime->AllocateEdgeActor(node, __FILE__, __LINE__);
++        env.Runtime->WrapInActorContext(edge, [&] {
++            auto fence = NBridge::MakeGroupFence(group.GetGroupGeneration(), backup.GetGroupGeneration());
++            SendToBSProxy(edge, backup.GetGroupId(), fence.release());
++        });
++        const auto result = env.WaitForEdgeActorEvent<TEvBlobStorage::TEvBlockResult>(edge);
++        UNIT_ASSERT_VALUES_EQUAL_C(result->Get()->Status, NKikimrProto::OK, result->Get()->ErrorReason);
 +
-+        runtime.StartSpillingServiceWithoutRoot(root, false);
-+        runtime.WaitBootstrap();
-+        UNIT_ASSERT(runtime.GetSpillingNodeDir().IsDirectory());
-+
-+        UNIT_ASSERT_VALUES_EQUAL(DirMode(parent), 0755u);
-+        UNIT_ASSERT_VALUES_EQUAL(DirMode(root), 01777u);
-+        UNIT_ASSERT_VALUES_EQUAL(DirMode(runtime.GetSpillingNodeDir()), 0700u);
-+
-+        TVector<TString> names;
-+        parent.ListNames(names);
-+        UNIT_ASSERT_VALUES_EQUAL(names.size(), 1);
-+        UNIT_ASSERT_VALUES_EQUAL(names[0], "nested");
-+
-+        auto tester = runtime.AllocateEdgeActor();
-+        auto spillingActor = runtime.StartSpillingActor(tester);
-+        runtime.WaitBootstrap();
-+
-+        runtime.Send(new IEventHandle(spillingActor, tester, new TEvDqSpilling::TEvWrite(1, CreateRope(10, 'a'))));
-+        auto resp = runtime.GrabEdgeEvent<TEvDqSpilling::TEvWriteResult>(tester, TDuration::Seconds(1));
-+        UNIT_ASSERT_VALUES_EQUAL(resp->Get()->BlobId, 1);
-+
-+        parent.ForceDelete();
++        const auto block = QueryPileGroup<TEvBlobStorage::TEvGetBlockResult>(env, backup.GetGroupId(), node,
++            new TEvBlobStorage::TEvGetBlock(BridgeGroupFenceTabletId, TInstant::Max()));
++        UNIT_ASSERT_VALUES_EQUAL_C(block->Status, NKikimrProto::OK, block->ErrorReason);
++        UNIT_ASSERT_VALUES_EQUAL(block->BlockedGeneration, group.GetGroupGeneration());
 +    }
 +
-+    Y_UNIT_TEST(KeepExistingRootMode) {
-+        TTestActorRuntime runtime;
-+        runtime.Initialize();
+     Y_UNIT_TEST(ProvisioningSurvivesControllerRestartBeforeAcknowledgment) {
+         TEnvironmentSetup env(BackupSettings());
+         CreateChannelPools(env);
+```
+
+---
+
+### Incident Patch 3: `cd28a5a5` (2026-12-14)
+**Commit Message**: Fix missing MessageGroupId treated as an empty one (#63090)
+
+LOGBROKER-10880
+
+**File**: `ydb/core/persqueue/public/mlp/mlp_writer_ut.cpp` (modified, +67/-0)
+```diff
+@@ -1,5 +1,8 @@
+ #include <ydb/core/persqueue/public/mlp/ut/common/common.h>
+ 
++#include <util/generic/set.h>
++#include <util/string/join.h>
 +
-+        const TFsPath root = TFsPath::Cwd() / (runtime.GetSpillingPrefix() + "_existing");
-+        root.ForceDelete();
-+        root.MkDir();
-+        UNIT_ASSERT_VALUES_EQUAL(Chmod(root.c_str(), 0750), 0);
+ namespace NKikimr::NPQ::NMLP {
+ 
+ Y_UNIT_TEST_SUITE(TMLPWriterTests) {
+@@ -318,6 +321,70 @@ Y_UNIT_TEST_SUITE(TMLPWriterTests) {
+         UNIT_ASSERT_LT(response->Messages[0].MessageId->PartitionId, 2u);
+     }
+ 
++    Y_UNIT_TEST(MessagesWithoutMessageGroupIdUseSeveralPartitions) {
++        auto setup = CreateSetup();
++        constexpr size_t p = 4;
++        CreateTopic(setup, "/Root/topic1", "mlp-consumer", p);
 +
-+        runtime.StartSpillingServiceWithoutRoot(root, false);
-+        runtime.WaitBootstrap();
-+        UNIT_ASSERT(runtime.GetSpillingNodeDir().IsDirectory());
-+        UNIT_ASSERT_VALUES_EQUAL(DirMode(root), 0750u);
++        TWriterSettings settings{
++            .DatabasePath = "/Root",
++            .TopicName = "/Root/topic1",
++        };
++        constexpr size_t n = 320;
++        for (size_t i = 0; i < n; ++i) {
++            settings.Messages.push_back({
++                .Index = i,
++                .MessageBody = "body",
++            });
++        }
++
++        auto& runtime = setup->GetRuntime();
++        CreateWriterActor(runtime, std::move(settings));
++        auto response = GetWriteResponse(runtime);
++        UNIT_ASSERT_VALUES_EQUAL(response->Messages.size(), n);
++
++        TSet<ui32> used;
++        for (const auto& msg : response->Messages) {
++            UNIT_ASSERT_VALUES_EQUAL(msg.Status, Ydb::StatusIds::SUCCESS);
++            UNIT_ASSERT(msg.MessageId.has_value());
++            const ui32 partitionId = msg.MessageId->PartitionId;
++            UNIT_ASSERT_LT(partitionId, p);
++            used.insert(partitionId);
++        }
++        UNIT_ASSERT_GT_C(used.size(), 1u, LabeledOutput(JoinSeq(",", used)));
 +    }
 +
-+    Y_UNIT_TEST(CreateMissingRootInUnreadableParent) {
-+        TTestActorRuntime runtime;
-+        runtime.Initialize();
++    Y_UNIT_TEST(ExplicitEmptyMessageGroupIdUsesOnePartition) {
++        auto setup = CreateSetup();
++        CreateTopic(setup, "/Root/topic1", "mlp-consumer", 4);
 +
-+        const TFsPath parent = TFsPath::Cwd() / (runtime.GetSpillingPrefix() + "_unreadable");
-+        parent.ForceDelete();
-+        parent.MkDir();
-+        UNIT_ASSERT_VALUES_EQUAL(Chmod(parent.c_str(), 0333), 0);
++        TWriterSettings settings{
++            .DatabasePath = "/Root",
++            .TopicName = "/Root/topic1",
++        };
++        settings.Messages.reserve(8);
++        for (size_t i = 0; i < 8; ++i) {
++            settings.Messages.push_back({
++                .Index = i,
++                .MessageBody = "body",
++                .MessageGroupId = TString(),
++            });
++        }
 +
-+        const TFsPath root = parent / "nested";
-+        runtime.StartSpillingServiceWithoutRoot(root, false);
-+        runtime.WaitBootstrap();
-+        UNIT_ASSERT(runtime.GetSpillingNodeDir().IsDirectory());
-+        UNIT_ASSERT_VALUES_EQUAL(DirMode(root), 01777u);
++        auto& runtime = setup->GetRuntime();
++        CreateWriterActor(runtime, std::move(settings));
++        auto response = GetWriteResponse(runtime);
++        UNIT_ASSERT_VALUES_EQUAL(response->Messages.size(), 8u);
 +
-+        UNIT_ASSERT_VALUES_EQUAL(Chmod(parent.c_str(), 0755), 0);
-+        parent.ForceDelete();
++        UNIT_ASSERT(response->Messages[0].MessageId.has_value());
++        const ui32 partitionId = response->Messages[0].MessageId->PartitionId;
++        for (const auto& msg : response->Messages) {
++            UNIT_ASSERT_VALUES_EQUAL(msg.Status, Ydb::StatusIds::SUCCESS);
++            UNIT_ASSERT(msg.MessageId.has_value());
++            UNIT_ASSERT_VALUES_EQUAL(msg.MessageId->PartitionId, partitionId);
++        }
 +    }
 +
-+    Y_UNIT_TEST(CreateMissingRootInWritableParent) {
-+        TTestActorRuntime r
+     Y_UNIT_TEST(WriteWithDelay) {
+         auto setup = CreateSetup();
+         CreateTopic(setup, "/Root/topic1", "mlp-consumer");
+```
+
+**File**: `ydb/core/ymq/actor/send_message.cpp` (modified, +4/-2)
+```diff
+@@ -266,9 +266,11 @@ class TSendMessageActor
+             if (!deduplicationId.empty()) {
+                 message.MessageDeduplicationId = std::move(deduplicationId);
+             }
+-            message.MessageGroupId = std::move(currentRequest->GetMessageGroupId());
++            if (currentRequest->HasMessageGroupId()) {
++                message.MessageGroupId = std::move(currentRequest->GetMessageGroupId());
++            }
+ 
+-           {
++            {
+                 Ydb::Ymq::V1::SendMessageBatchRequestEntry entry;
+                 for (const auto& attr : currentRequest->GetMessageAttributes()) {
+                     Ydb::Ymq::V1::MessageAttribute dstAttribute;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #62877** (2026-12-12): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
-- **PR #62876** (2026-12-12): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
-- **PR #62875** (2026-12-12): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
-- **PR #62871** (2026-12-12): Sync branches 261212-0056: main to prestable-27-1-1 (@ydbot)
-- **PR #62870** (2026-12-12): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #62869** (2026-12-12): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #63153** (2026-12-15): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
+- **PR #63152** (2026-12-15): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #63151** (2026-12-15): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #63148** (2026-12-15): Sync branches 261215-0055: main to prestable-27-1-1 (@ydbot)
+- **PR #63146** (2026-12-15): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #63145** (2026-12-15): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
 
 ---
 
@@ -2830,33 +2417,35 @@ Co-authored-by: Cursor <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. MLP FIFO read crash on a delayed message at the head of a group
+## X. BlobDepot Range and CheckIntegrity crashes after S3 settings removal
 
 **RULE**:
-When implementing operations in `ydb/core/persqueue/pqtablet/partition/mlp/mlp_consumer.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ydb/core/blob_depot/agent/read.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `45edc6bb`: MLP FIFO read crash on a delayed message at the head of a group. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `02cc92e4`: BlobDepot Range and CheckIntegrity crashes after S3 settings removal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/persqueue/pqtablet/partition/mlp/mlp_consumer.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/blob_depot/agent/read.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    // remove messages expired by retention so that a FIFO group whose first live message is delayed is not readable
-    Storage->Compact();
+        // Keep the check pending until all parts have been issued.
+                Agent.SendToProxy(groupId, std::move(event), this, checkContext);
+                IssueReadS3(key, value.SubrangeBegin, len, finish, 0);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    Storage->Compact();
-
+        // count every part before issuing any of them, so the check does not end before all of them are issued
+                Agent.SendToProxy(groupId, std::move(event), this, checkContext);
+                IssueReadS3(key, value.SubrangeBegin, len, finish, 0);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `45edc6bb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `02cc92e4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

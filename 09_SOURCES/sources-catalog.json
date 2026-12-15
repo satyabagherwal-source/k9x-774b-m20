@@ -5423,10 +5423,10 @@
     "repository": "ydb-platform/ydb",
     "platform": "github",
     "sourceUrl": "https://github.com/ydb-platform/ydb",
-    "sourceVersion": "d1f2ce9d",
+    "sourceVersion": "9e6bb81b",
     "license": "Apache-2.0",
-    "contentHash": "20b896f540441d092ab53792d6cbfd960f81652a7827a8130b54af118c357d0d",
-    "lastHarvestedAt": "2026-12-14T02:14:09.935Z",
+    "contentHash": "5fb48d4d29afa65e026f6382dd195b6020d7c7767badcc152a4cc431d19f6c05",
+    "lastHarvestedAt": "2026-12-15T06:24:33.648Z",
     "learningId": "learn-github-ydb-platform-ydb"
   },
   "arco-design-arco-design-vue": {

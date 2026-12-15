@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-2GSQ",
-    "timestamp": "2026-12-12T19:54:14.282Z",
-    "repository": "MelnixDev/seo-crawl-audit",
-    "learningId": "learn-github-melnixdev-seo-crawl-audit",
-    "contentHash": "98a54c713591763f08dd3351c1dca62ace839362f76d26bc2eeb6b423bf173e0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-2KGO",
     "timestamp": "2026-12-12T19:54:19.032Z",
     "repository": "TableProApp/TablePro",
@@ -7490,6 +7475,21 @@
     "repository": "GreptimeTeam/greptimedb",
     "learningId": "learn-github-greptimeteam-greptimedb",
     "contentHash": "6dc4bea77f186da4ce2ffc48204fc26d738bd53c0ef454f72101c0bcd2116bd1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-GRQI",
+    "timestamp": "2026-12-15T06:24:33.642Z",
+    "repository": "ydb-platform/ydb",
+    "learningId": "learn-github-ydb-platform-ydb",
+    "contentHash": "5fb48d4d29afa65e026f6382dd195b6020d7c7767badcc152a4cc431d19f6c05",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

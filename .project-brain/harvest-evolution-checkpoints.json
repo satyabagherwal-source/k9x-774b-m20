@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T06:11:43.969Z",
+  "last_updated": "2026-12-15T06:24:43.541Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-15T04:04:27.067Z",
+      "processed_at": "2026-12-15T06:24:41.601Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-15T06:01:31.042Z",
+      "processed_at": "2026-12-15T06:24:39.588Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -843,9 +843,9 @@
       "staged_for_review": 1
     },
     "ydb-platform-ydb-learnings.md": {
-      "processed_at": "2026-12-14T02:14:51.312Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-15T06:24:37.976Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings.md": {
       "processed_at": "2026-12-08T19:03:35.875Z",
@@ -4898,7 +4898,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10956,
+  "total_dossiers_evaluated": 10959,
   "total_canonical_promoted": 972,
-  "total_staged_for_review": 8142
+  "total_staged_for_review": 8145
 }

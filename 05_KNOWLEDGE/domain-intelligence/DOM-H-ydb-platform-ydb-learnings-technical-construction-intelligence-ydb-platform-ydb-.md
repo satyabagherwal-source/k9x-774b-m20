@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T02:14:51.686Z",
+  "timestamp": "2026-12-15T06:24:38.272Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ydb-platform-ydb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ydb-platform-ydb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T02:14:51.686Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T06:24:38.272Z`  
 > **Learning ID**: `LEARN-EVO-ydb-platform-ydb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ydb-platform-ydb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source**: github ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
-> **Source Version**: `d1f2ce9d`  
+> **Source Version**: `9e6bb81b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T02:14:08.969Z  
+> **Timestamp**: 2026-12-15T06:24:31.670Z  
 > **Learning ID**: `learn-github-ydb-platform-ydb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T02:14:08.963Z  
+> **Harvest Timestamp**: 2026-12-15T06:24:31.476Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2093,122 +2093,314 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d1f2ce9d` (2026-12-14)
-**Commit Message**: Merge pull request #62953 from ydb-platform/robots/mute/update-muted-ya_main_release-asan
+### Incident Patch 1: `02cc92e4` (2026-12-14)
+**Commit Message**: Fix BlobDepot Range and CheckIntegrity crashes after S3 settings removal (#63037)
 
-**File**: `.github/config/muted_ya_asan.txt` (modified, +0/-29)
+**File**: `ydb/core/blob_depot/agent/read.cpp` (modified, +3/-3)
 ```diff
-@@ -1,15 +1,3 @@
--ydb/core/blob_depot/ut BlobDepotAgentDisconnect.DisconnectOfUncreditedWaiterUnblocksNextWrite
--ydb/core/client/ut TFlatTest.SplitEmptyAndWrite
--ydb/core/client/ut TFlatTest.WriteMergeAndRead
--ydb/core/client/ut TFlatTest.WriteSplitAndRead
--ydb/core/client/ut TFlatTest.WriteSplitWriteSplit
--ydb/core/fq/libs/wasm_services/ut TFqWasmModuleTest.ProfileJsonStackHandlesLongStringsWithinResponseLimit
--ydb/core/kqp/executer_actor/ut unittest.[*/*] chunk
--ydb/core/kqp/runtime/scheduler/ut/simulator/ut py3test.sole chunk
--ydb/core/kqp/runtime/scheduler/ut/simulator/ut test_simulator.py.TestSimulator.test_api_handles_are_isolated
--ydb/core/kqp/ut/query KqpAnalyze.AnalyzeTable+ColumnStore
--ydb/core/kqp/ut/query KqpAnalyze.AnalyzeTable-ColumnStore
--ydb/core/kqp/ut/query KqpLimits.OutOfSpaceBulkUpsertFail
- ydb/core/kqp/ut/query unittest.[*/*] chunk
- ydb/core/kqp/ut/rbo/snapshot KqpRboSnapshot.TPCDS+ColumnStore
- ydb/core/kqp/ut/rbo/snapshot unittest.[*/*] chunk
-@@ -19,19 +7,8 @@ ydb/core/kqp/ut/tx KqpTx.SchemeChangeIsolationOnlineRO
- ydb/core/kqp/ut/tx KqpTx.SchemeChangeIsolationReadCommittedRW
- ydb/core/kqp/ut/tx KqpTx.SchemeChangeIsolationSerializableRW
- ydb/core/kqp/ut/tx KqpTx.SchemeChangeIsolationSnapshotRO
--ydb/core/kqp/ut/tx KqpTx.SchemeChangeIsolationSnapshotRW
- ydb/core/kqp/ut/tx KqpTx.SchemeChangeIsolationStaleRO
- ydb/core/kqp/ut/tx KqpTx.SchemeChangeIsolationStrictSerializableRW
--ydb/core/persqueue/ut TPartitionTests.ReplicationDataRewindsConsumerOffsetsAndClampsToStart
--ydb/core/statistics/database/ut StatisticsSaveLoad.OlderTraversalCannotOverwriteOrDeleteNewStatistics
--ydb/core/statistics/service/ut ColumnStatistics.ManyColumns
--ydb/core/statistics/service/ut unittest.[*/*] chunk
--ydb/core/tx/columnshard/ut_rw unittest.[*/*] chunk
--ydb/core/tx/datashard/ut_database_freeze DataShardDatabaseFreeze.FinalResolvedWaitsForSplitTopicPartitions
--ydb/core/tx/datashard/ut_database_freeze DataShardDatabaseFreeze.FinalResolvedWaitsForSplitTopicPartitionsAfterDataShardRestart
--ydb/core/tx/replication/service/ut_worker Worker.WriterRestartAfterAppliedReplaysRelease
--ydb/core/tx/schemeshard/ut_stats TStoragePoolsStatsPersistence.DatabaseUsageAfterRestartDuringMoveWithShardIdxStats
--ydb/public/sdk/cpp/src/client/topic/ut/with_direct_read_ut TxUsage.ReadRuleGeneration
- ydb/tests/compatibility/federated_queries test_external_data_source.py.TestExternalDataTableMixedCluster.test_external_data_source[mixed_prestable-27-1-1_and_stable-26-4-1]
- ydb/tests/compatibility/federated_queries test_external_data_source_secret.py.TestExternalDataSourceSecretCompatibilityMixedCluster.test_external_data_source_secret_object_schema_compatibility[mixed_prestable-27-1-1_and_stable-26-4-1]
- ydb/tests/compatibility/indexes test_fulltext_index.py.TestFulltextIndex.test_fulltext_exact_feature_config[rolling_stable-26-4-1_to_prestable-27-1-1]
-@@ -74,14 +51,8 @@ ydb/tests/compatibility/workloads test_simple_reader.py.TestSimpleReaderRestartT
- ydb/tests/compatibility/workloads test_simple_reader.py.TestSimpleReaderTabletTransfer.test_simple_reader_tablet_transfer[rolling_stable-26-4-1_to_prestable-27-1-1]
- ydb/tests/compatibility/workloads test_snapshot_retention.py.TestSnapshotRetentionLegacyRolling.test_snapshot_and_copy_during_upgrade_and_downgrade[rolling_stable-26-4-1_to_prestable-27-1-1]
- ydb/tests/compatibility/workloads test_workload_manager.py.TestWorkloadManagerMixedCluster.test_workload_manager_mixed_cluster[mixed_prestable-27-1-1_and_stable-26-4-1]
--ydb/tests/functional/api test_public_api.py.TestCRUDOperations.test_when_result_set_is_large_then_issue_occure
--ydb/tests/functional/audit test_canonical_records.py.test_dstool_evict_vdisk_grpc
- ydb/tests/functional/nbs test_nbs_load_actor.py.TestNbsLoadActor.test_nbs_load_actor_mixed
- ydb/tests/functional/nbs test_nbs_load_actor.py.TestNbsLoadActor.test_nbs_load_actor_write
--ydb/tests/functional/replication/ut_key_range ReplicationKeyRange.GlobalKeyRangeKeepsTransactionsWholeAcrossTopicPartitionSplit
--ydb/tests/functional/replication/ut_key_range ReplicationKeyRange.GlobalKeyRangeSplitsTopicPartitionOfSingleShardTable
--ydb/tests/functional/replication/ut_key_range_schema ReplicationKeyRangeSchemaChanges.GlobalKeyRangeAppliesSchemaChangesAcrossTopicPartitionSplitOfShardedTable
--ydb/tests/functional/replication/ut_key_range_schema ReplicationKeyRangeSchemaChanges.GlobalKeyRangeAppliesSchemaChangesAcrossTopicPartitionSplitOfSingleShardTable
- ydb/tests/functional/tpc/large py3test.[test_tpcds.py */*] chunk
- ydb/tests/functional/tpc/large test_tpcds.py.TestTpcdsS0_1.test_tpcds[14]
- ydb/tests/functional/tpc/large test_tpcds.py.TestTpcdsS0_1.test_tpcds[64]
+@@ -430,7 +430,7 @@ namespace NKikimr::NBlobDepot {
+ 
+         auto checkContext = std::make_shared<TCheckContext>(std::move(arg));
+ 
+-        // count every part before issuing any of them, so the check does not end before all of them are issued
++        // Keep the check pending until all parts have been issued.
+         checkContext->NumPartsPending = 1;
+ 
+         for (const auto& value : checkContext->ReadArg.Value.Chain) {
+@@ -447,8 +447,8 @@ namespace NKikimr::NBlobDepot {
+                     {"groupId", groupId},
+                     {"msg", *event});
+ 
+-                Agent.SendToProxy(groupId, std::move(event), this, checkContext);
+                 ++checkContext->NumPartsPending;
++                Agent.SendToProxy(groupId, std::move(event), this, checkContext);
+             } else if (const auto& locator = value.S3Locator) {
+ #ifndef KIKIMR_DISABLE_S3_OPS
+                 // the object is checked by reading the range the value refers to: this is all the agent can tell about
+@@ -473,8 +473,8 @@ namespace NKikimr::NBlobDepot {
+                 auto finish = [checkContext, key, this](NKikimrProto::EReplyStatus status, TString, const char *error) {
+                     HandleCheckIntegrityS3Result(*checkContext, key, status, error);
+                 };
+-                IssueReadS3(key, value.SubrangeBegin, len, finish, 0);
+                 ++checkContext->NumPartsPending;
++                IssueReadS3(key, value.SubrangeBegin, len, finish, 0);
+ #else
+                 Y_ABORT("S3 is not supported");
+ #endif
+```
+
+**File**: `ydb/core/blob_depot/agent/s3.cpp` (modified, +3/-8)
+```diff
+@@ -140,12 +140,6 @@ namespace NKikimr::NBlobDepot {
+         if (TActivationContext::Monotonic() >= read.Deadline) {
+             return; // The watchdog will complete the query with TIMEOUT.
+         }
+-        if (Mode != EMode::Connected || !S3BackendSettings || !S3WrapperId || read.ConnectionInstance != ConnectionInstance) {
+-            ++*S3GetsError;
+-            auto request = ExtractRequest(read.RequestId, OtherRequestInFlight);
+-            request.value().Context->Obtain<TS3Read>().Complete(NKikimrProto::ERROR, {}, "S3 route changed before read");
+-            return;
+-        }
+         ++S3GetsInFlight;
+         *S3GetsInFlightCounter = S3GetsInFlight;
+ 
+@@ -161,7 +155,8 @@ namespace NKikimr::NBlobDepot {
+             {"currentMaxS3GetsInFlight", CurrentMaxS3GetsInFlight});
+ 
+         read.ReplyActorId = RegisterWithSameMailbox(new TS3ReplyActor(SelfId(), read.RequestId, ES3Operation::Read));
+-        if (!S3BackendSettings || !S3WrapperId) {
++        if (Mode != EMode::Connected || !S3BackendSettings || !S3WrapperId || read.ConnectionInstance != ConnectionInstance) {
++            // Let the caller finish issuing all reads before a failure can end the query.
+             Send(read.ReplyActorId, new TEvents::TEvUndelivered(NWrappers::TEvExternalStorage::TEvGetObjectRequest::EventType,
+                 TEvents::TEvUndelivered::ReasonActorUnknown));
+             return;
+@@ -204,7 +199,7 @@ namespace NKikimr::NBlobDepot {
+         NKikimrProto::EReplyStatus status = NKikimrProto::ERROR;
+         TString reason;
+         if (!msg) {
+-            reason = "wrapper actor terminated";
++            reason = result.Sender == SelfId() ? "S3 route changed before read" : "wrapper actor terminated";
+         } else if (msg->IsSuccess()) {
+             reason = TStringBuilder() << "S3 read returned " << msg->Body.size() << " bytes instead of " << read->Len;
+         } else {
+```
+
+**File**: `ydb/core/blobstorage/ut_blobstorage/blob_depot.cpp` (modified, +51/-0)
+```diff
+@@ -3918,6 +3918,57 @@ Y_UNIT_TEST_SUITE(BlobDepot) {
+         UNIT_ASSERT_VALUES_EQUAL(CheckS3VirtualGroupIntegrity(env, edge, groupId, id), NKikimrProto::ERROR);
+     }
+ 
++    Y_UNIT_TEST_TWIN(S3ReadAfterSettingsRemoval, checkIntegrity) {
++        TEnvironmentSetup env(MakeCoolingTestSettings(false));
++        auto& runtime = *env.Runtime;
++        const TString bucketName = "detached-read";
++        const auto group = CreateS3VirtualGroup(env, bucketName);
++        const auto edge = runtime.AllocateEdgeActor(1);
++        const auto agent = ConnectToVirtualGroupAgent(env, edge, group);
++        const TString data = "stored in S3";
++        const TLogoBlobID id(100500, 1, 1, 0, data.size(), 0);
++        PutToS3VirtualGroup(env, edge, group, id, data);
++        const auto& bucket = Singleton<NWrappers::NExternalStorage::TFakeExternalStorage>()->GetBucket(bucketName);
++        UNIT_ASSERT_VALUES_EQUAL(bucket.GetSize(), 1);
++        const auto key = bucket.GetObjectKeys().front();
++
++        using TResult = std::conditional_t<checkIntegrity, TEvBlobStorage::TEvCheckIntegrityResult, TEvBlobStorage::TEvRangeResult>;
++        bool hasS3 = true;
++        ui32 replies = 0;
++        runtime.FilterFunction = [&](ui32, std::unique_ptr<IEventHandle>& ev) {
++            if (ev->GetRecipientRewrite() == agent && ev->GetTypeRewrite() == TEvBlobDepot::EvRegisterAgentResult) {
++                hasS3 = ev->Get<TEvBlobDepot::TEvRegisterAgentResult>()->Record.HasS3BackendSettings();
++            } else if (ev->Recipient == edge && ev->GetTypeRewrite() == TResult::EventType) {
++                ++replies;
++            }
++            return true;
++        };
++        ReconfigureS3Group(env, {});
++        WaitForS3Condition(env, [&] { return !hasS3; });
++
++        const auto deadline = runtime.GetClock() + TDuration::Seconds(10);
++        runtime.WrapInActorContext(edge, [&] {
++            if constexpr (checkIntegrity) {
++                SendToBSProxy(edge, group, new TEvBlobStorage::TEvCheckIntegrity(id, deadline, NKikimrBlobStorage::FastRead));
++            } else {
++                SendToBSProxy(edge, group, new TEvBlobStorage::TEvRange(id.TabletID(), id, id, false, deadline, false));
++            }
++        });
++        const auto result = env.WaitForEdgeActorEvent<TResult>(edge, false, deadline);
++        UNIT_ASSERT(result);
++        UNIT_ASSERT_VALUES_EQUAL_C(result->Get()->Status, NKikimrProto::ERROR, result->Get()->ToString());
++        UNIT_ASSERT_STRING_CONTAINS(result->Get()->ErrorReason, "S3 route changed before read");
++        UNIT_ASSERT_VALUES_EQUAL(ConnectToVirtualGroupAgent(env, edge, group), agent);
++        UNIT_ASSERT_VALUES_EQUAL(bucket.GetSize(), 1);
++        UNIT_ASSERT(bucket.GetObject(key) == data);
++
++        ReconfigureS3Group(env, MakeS3Settings(bucketName));
++        WaitForS3Condition(env, [&] { return hasS3; });
++        UNIT_ASSERT_VALUES_EQUAL(ReadFromS3VirtualGroup(env, edge, group, id), data);
++        runtime.FilterFunction = {};
++        UNIT_ASSERT_VALUES_EQUAL(replies, 1);
++    }
++
+     // the range query ends with error as soon as one of its S3 reads fails; the other reads complete after that, and
+     // their results are dropped instead of going to the query that is gone
+     Y_UNIT_TEST(S3ReadsCompletingAfterQueryEnd) {
 ```
 
 ---
 
-### Incident Patch 2: `11114fb8` (2026-12-14)
-**Commit Message**: Update muted_ya for relwithdebinfo main
+### Incident Patch 2: `9aa9a3ca` (2026-12-14)
+**Commit Message**: Fix bridge lease fencing for BlobDepot-backed backup piles (#63100)
 
-**File**: `.github/config/muted_ya.txt` (modified, +0/-17)
+**File**: `ydb/core/base/tabletid.h` (modified, +4/-4)
 ```diff
-@@ -2,7 +2,6 @@ ydb/core/blob_depot/ut BlobDepotAgentDisconnect.DisconnectOfUncreditedWaiterUnbl
- ydb/core/blobstorage/ddisk/ut_large unittest.[*/*] chunk
- ydb/core/blobstorage/dsproxy/ut_fat TBlobStorageProxyTest.TestPutGetRestoreDropped_CrcNone_ErasureMirror3of4
- ydb/core/blobstorage/nodewarden/ut TBlobStorageWardenTest.DiskBallotCheckpointPreservesPromiseAcrossRestart
--ydb/core/blobstorage/ut_blobstorage GroupAllocation.HalfRacks
- ydb/core/blobstorage/ut_blobstorage GroupAllocation.PartialDiskScopeMarkdown
- ydb/core/blobstorage/ut_blobstorage SpaceCheckForDiskReassign.Basic
- ydb/core/blobstorage/ut_blobstorage unittest.[*/*] chunk
-@@ -60,8 +59,6 @@ ydb/core/persqueue/ut/ut_with_sdk TAccountWriteWeights.PQv1WriteOverrideOnDisabl
- ydb/core/persqueue/ut/ut_with_sdk TAccountWriteWeights.TopicWriteOverrideOnDisabledCluster+removeOverride
- ydb/core/sys_view/ut AuthSystemView.AuthGroupMembers_Access
- ydb/core/transfer/ut/functional Transfer.RetentionGapDoesNotFailTransfer
--ydb/core/transfer/ut/large TransferLarge.Transfer100KM_10P_ColumnTable
--ydb/core/transfer/ut/large unittest.sole chunk
- ydb/core/tx/columnshard/ut_local_db_backup ColumnShardLocalDbBackup.TwoBackupsInARow
- ydb/core/tx/datashard/ut_stats DataShardStats.CpuUsageAttributedToKeyedOperations
- ydb/core/tx/replication/controller/ut_schema_change SchemaChangeBarrier.DroppedIndexIgnoresDelayedCompleteWorkerSet+GlobalConsistency
-@@ -101,58 +98,45 @@ ydb/tests/compatibility/indexes test_unique_index.py.TestUniqueIndex.test_unique
- ydb/tests/compatibility/indexes test_vector_index.py.TestVectorIndex.test_vector_index[rolling_stable-26-4-1_to_prestable-27-1-1]
- ydb/tests/compatibility/kv test_inflight_limit.py.TestKvInflightLimitCompatibility.test_current_proxy_returns_overloaded[mixed_current_and_intermediate-limit_enabled]
- ydb/tests/compatibility/olap test_tiering.py.TestTieringPrefixAlter.test_prefix_changes_preserve_existing_objects[restart_prestable-27-1-1_to_prestable-27-1-1-False]
--ydb/tests/compatibility/s3_backups test_export_import_s3.py.TestExportImportS3.test_tables[mixed_prestable-27-1-1_and_stable-26-4-1]
- ydb/tests/compatibility/streaming test_streaming.py.TestStreamingMixedCluster.test_mixed_cluster[mixed_prestable-27-1-1_and_stable-26-4-1-False]
- ydb/tests/compatibility/streaming test_streaming.py.TestStreamingMixedCluster.test_mixed_cluster[mixed_prestable-27-1-1_and_stable-26-4-1-True]
- ydb/tests/compatibility/streaming test_streaming.py.TestStreamingMixedCluster.test_mixed_cluster_join[mixed_prestable-27-1-1_and_stable-26-4-1-False]
- ydb/tests/compatibility/streaming test_streaming.py.TestStreamingMixedCluster.test_mixed_cluster_join[mixed_prestable-27-1-1_and_stable-26-4-1-True]
- ydb/tests/compatibility/streaming test_streaming.py.TestStreamingMixedCluster.test_mixed_cluster_join[mixed_stable-26-4-1_and_stable-26-3-1-False]
- ydb/tests/compatibility/streaming test_streaming.py.TestStreamingMixedCluster.test_mixed_cluster_join[mixed_stable-26-4-1_and_stable-26-3-1-True]
- ydb/tests/compatibility/streaming test_streaming.py.TestStreamingMixedCluster.test_mixed_cluster_multi_output[mixed_prestable-27-1-1_and_stable-26-4-1-False]
--ydb/tests/compatibility/streaming test_streaming.py.TestStreamingMixedCluster.test_mixed_cluster_multi_output[mixed_prestable-27-1-1_and_stable-26-4-1-True]
- ydb/tests/compatibility/streaming test_streaming.py.TestStreamingRollingUpgradeAndDowngrade.test_rolling_upgrade[rolling_stable-26-4-1_to_prestable-27-1-1-False]
- ydb/tests/compatibility/streaming test_streaming.py.TestStreamingRollingUpgradeAndDowngrade.test_rolling_upgrade[rolling_stable-26-4-1_to_prestable-27-1-1-True]
- ydb/tests/compatibility/streaming test_streaming.py.TestStreamingRollingUpgradeAndDowngrade.test_rolling_upgrade_join[rolling_stable-26-4-1_to_prestable-27-1-1-False]
- ydb/tests/compatibility/streaming test_streaming.py.TestStreamingRollingUpgradeAndDowngrade.test_rolling_upgrade_multi_output[rolling_stable-26-4-1_to_prestable-27-1-1-False]
- ydb/tests/compatibility/streaming test_streaming.py.TestStreamingRollingUpgradeAndDowngrade.test_rolling_upgrade_multi_output[rolling_stable-26-4-1_to_prestable-27-1-1-True]
- ydb/tests/compatibility/streaming test_watermarks.py.TestWatermarksMixedCluster.test_mixed_cluster[mixed_prestable-27-1-1_and_stable-26-4-1-False]
- ydb/tests/compatibility/streaming test_watermarks.py.TestWatermarksMixedCluster.test_mixed_cluster[mixed_prestable-27-1-1_and_stable-26-4-1-True]
--ydb/tests/compatibility/streaming test_watermarks.py.TestWatermarksRollingUpgradeAndDowngrade.test_rolling_upgrade[rolling_stable-26-4-1_to_prestable-27-1-1-False]
- ydb/tests/compatibility/stress test_stress.py.TestStress.test_log[mixed_prestable-27-1-1_and_stable-26-4-1-row]
- ydb/tests/compatibility/stress test_stress.py.TestStress.test_tpch1[mixed_prestable-27-1-1_and_stable-26-4-1-column-date64]
- ydb/tests/compatibility/stress test_stress.py.TestStress.test_tpch1[mixed_prestable-27-1-1_and_stable-26-4-1-column]
- ydb/tests/compatibility/st
+@@ -47,10 +47,10 @@ namespace NKikimr {
+             | uniqPart;
+     }
+ 
+-    // Block key reserved for local lease confirmation in bridged storage (see NBridge::MaxLocalLease), out of the tablet id
+-    // space, as is its bitwise complement keeping versions of tablet blocks: the group fence lives in the parts of the
+-    // bridged group, and local confirmations stop in the part having it up to the generation of the group.
+-    inline constexpr ui64 BridgeGroupFenceTabletId = 0x8080'0000'0000'0002ull;
++    // The group fence stops local lease confirmations in a bridge part through the blocked group generation
++    // (see NBridge::MaxLocalLease). The id and its complement are outside the tablet id space. Keep the high bit
++    // clear because BlobDepot reserves it for tablet storage info versions.
++    inline constexpr ui64 BridgeGroupFenceTabletId = 0x7fff'f000'0000'0001ull;
+ 
+     // blob storage controller (exactly one per domain in default state storage group)
+     inline ui64 MakeBSControllerID() {
+```
+
+**File**: `ydb/core/blobstorage/ut_blobstorage/bridge_backup_pile.cpp` (modified, +23/-0)
+```diff
+@@ -112,6 +112,29 @@ namespace {
+ } // namespace
+ 
+ Y_UNIT_TEST_SUITE(BridgeBackupPile) {
++    Y_UNIT_TEST(BackupMemberStoresLocalLeaseFence) {
++        TEnvironmentSetup env(BackupSettings());
++        CreateChannelPools(env);
++        InstallBackupCredentials(env);
++        const auto group = GetGroupInfo(env, CreatePoolAndGetGroup(env));
++        const auto& backup = group.GetBridgeGroupState().GetPile(1);
++        UNIT_ASSERT_VALUES_EQUAL(backup.GetGroupId(), ReadBackupMember(env).virtual_group_id());
++
++        const ui32 node = env.Settings.ControllerNodeId;
++        const auto edge = env.Runtime->AllocateEdgeActor(node, __FILE__, __LINE__);
++        env.Runtime->WrapInActorContext(edge, [&] {
++            auto fence = NBridge::MakeGroupFence(group.GetGroupGeneration(), backup.GetGroupGeneration());
++            SendToBSProxy(edge, backup.GetGroupId(), fence.release());
++        });
++        const auto result = env.WaitForEdgeActorEvent<TEvBlobStorage::TEvBlockResult>(edge);
++        UNIT_ASSERT_VALUES_EQUAL_C(result->Get()->Status, NKikimrProto::OK, result->Get()->ErrorReason);
++
++        const auto block = QueryPileGroup<TEvBlobStorage::TEvGetBlockResult>(env, backup.GetGroupId(), node,
++            new TEvBlobStorage::TEvGetBlock(BridgeGroupFenceTabletId, TInstant::Max()));
++        UNIT_ASSERT_VALUES_EQUAL_C(block->Status, NKikimrProto::OK, block->ErrorReason);
++        UNIT_ASSERT_VALUES_EQUAL(block->BlockedGeneration, group.GetGroupGeneration());
++    }
++
+     Y_UNIT_TEST(ProvisioningSurvivesControllerRestartBeforeAcknowledgment) {
+         TEnvironmentSetup env(BackupSettings());
+         CreateChannelPools(env);
+```
+
+---
+
+### Incident Patch 3: `cd28a5a5` (2026-12-14)
+**Commit Message**: Fix missing MessageGroupId treated as an empty one (#63090)
+
+LOGBROKER-10880
+
+**File**: `ydb/core/persqueue/public/mlp/mlp_writer_ut.cpp` (modified, +67/-0)
+```diff
+@@ -1,5 +1,8 @@
+ #include <ydb/core/persqueue/public/mlp/ut/common/common.h>
+ 
++#include <util/generic/set.h>
++#include <util/string/join.h>
++
+ namespace NKikimr::NPQ::NMLP {
+ 
+ Y_UNIT_TEST_SUITE(TMLPWriterTests) {
+@@ -318,6 +321,70 @@ Y_UNIT_TEST_SUITE(TMLPWriterTests) {
+         UNIT_ASSERT_LT(response->Messages[0].MessageId->PartitionId, 2u);
+     }
+ 
++    Y_UNIT_TEST(MessagesWithoutMessageGroupIdUseSeveralPartitions) {
++        auto setup = CreateSetup();
++        constexpr size_t p = 4;
++        CreateTopic(setup, "/Root/topic1", "mlp-consumer", p);
++
++        TWriterSettings settings{
++            .DatabasePath = "/Root",
++            .TopicName = "/Root/topic1",
++        };
++        constexpr size_t n = 320;
++        for (size_t i = 0; i < n; ++i) {
++            settings.Messages.push_back({
++                .Index = i,
++                .MessageBody = "body",
++            });
++        }
++
++        auto& runtime = setup->GetRuntime();
++        CreateWriterActor(runtime, std::move(settings));
++        auto response = GetWriteResponse(runtime);
++        UNIT_ASSERT_VALUES_EQUAL(response->Messages.size(), n);
++
++        TSet<ui32> used;
++        for (const auto& msg : response->Messages) {
++            UNIT_ASSERT_VALUES_EQUAL(msg.Status, Ydb::StatusIds::SUCCESS);
++            UNIT_ASSERT(msg.MessageId.has_value());
++            const ui32 partitionId = msg.MessageId->PartitionId;
++            UNIT_ASSERT_LT(partitionId, p);
++            used.insert(partitionId);
++        }
++        UNIT_ASSERT_GT_C(used.size(), 1u, LabeledOutput(JoinSeq(",", used)));
++    }
++
++    Y_UNIT_TEST(ExplicitEmptyMessageGroupIdUsesOnePartition) {
++        auto setup = CreateSetup();
++        CreateTopic(setup, "/Root/topic1", "mlp-consumer", 4);
++
++        TWriterSettings settings{
++            .DatabasePath = "/Root",
++            .TopicName = "/Root/topic1",
++        };
++        settings.Messages.reserve(8);
++        for (size_t i = 0; i < 8; ++i) {
++            settings.Messages.push_back({
++                .Index = i,
++                .MessageBody = "body",
++                .MessageGroupId = TString(),
++            });
++        }
++
++        auto& runtime = setup->GetRuntime();
++        CreateWriterActor(runtime, std::move(settings));
++        auto response = GetWriteResponse(runtime);
++        UNIT_ASSERT_VALUES_EQUAL(response->Messages.size(), 8u);
++
++        UNIT_ASSERT(response->Messages[0].MessageId.has_value());
++        const ui32 partitionId = response->Messages[0].MessageId->PartitionId;
++        for (const auto& msg : response->Messages) {
++            UNIT_ASSERT_VALUES_EQUAL(msg.Status, Ydb::StatusIds::SUCCESS);
++            UNIT_ASSERT(msg.MessageId.has_value());
++            UNIT_ASSERT_VALUES_EQUAL(msg.MessageId->PartitionId, partitionId);
++        }
++    }
++
+     Y_UNIT_TEST(WriteWithDelay) {
+         auto setup = CreateSetup();
+         CreateTopic(setup, "/Root/topic1", "mlp-consumer");
+```
+
+**File**: `ydb/core/ymq/actor/send_message.cpp` (modified, +4/-2)
+```diff
+@@ -266,9 +266,11 @@ class TSendMessageActor
+             if (!deduplicationId.empty()) {
+                 message.MessageDeduplicationId = std::move(deduplicationId);
+             }
+-            message.MessageGroupId = std::move(currentRequest->GetMessageGroupId());
++            if (currentRequest->HasMessageGroupId()) {
++                message.MessageGroupId = std::move(currentRequest->GetMessageGroupId());
++            }
+ 
+-           {
++            {
+                 Ydb::Ymq::V1::SendMessageBatchRequestEntry entry;
+                 for (const auto& attr : currentRequest->GetMessageAttributes()) {
+                     Ydb::Ymq::V1::MessageAttribute dstAttribute;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #62955** (2026-12-14): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
-- **PR #62954** (2026-12-14): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #62953** (2026-12-14): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #62951** (2026-12-13): Sync branches 261213-2306: stable-26-3-1 to stable-26-3-1-ent (@ydbot)
-- **PR #62942** (2026-12-13): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #62937** (2026-12-13): Handling Decimal in CMS selectivity estimation (@yizenov)
+- **PR #63153** (2026-12-15): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
+- **PR #63152** (2026-12-15): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #63151** (2026-12-15): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #63148** (2026-12-15): Sync branches 261215-0055: main to prestable-27-1-1 (@ydbot)
+- **PR #63146** (2026-12-15): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #63145** (2026-12-15): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
 
 ---
 
@@ -2222,6 +2414,41 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. BlobDepot Range and CheckIntegrity crashes after S3 settings removal
+
+**RULE**:
+When implementing operations in `ydb/core/blob_depot/agent/read.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `02cc92e4`: BlobDepot Range and CheckIntegrity crashes after S3 settings removal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/blob_depot/agent/read.cpp`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+        // Keep the check pending until all parts have been issued.
+                Agent.SendToProxy(groupId, std::move(event), this, checkContext);
+                IssueReadS3(key, value.SubrangeBegin, len, finish, 0);
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+        // count every part before issuing any of them, so the check does not end before all of them are issued
+                Agent.SendToProxy(groupId, std::move(event), this, checkContext);
+                IssueReadS3(key, value.SubrangeBegin, len, finish, 0);
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `02cc92e4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

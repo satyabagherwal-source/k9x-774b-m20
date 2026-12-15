@@ -19058,3 +19058,4 @@
 | `CYCLE-20261215-MZ7L` | `2026-12-15T06:01:23.649Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14112` | Yes (`9b022762...`) |
 | `CYCLE-20261215-ZVYV` | `2026-12-15T06:11:25.975Z` | `mikepenz/multiplatform-markdown-renderer` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13920` | Yes (`49758b42...`) |
 | `CYCLE-20261215-02DS` | `2026-12-15T06:11:34.288Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14113` | Yes (`6dc4bea7...`) |
+| `CYCLE-20261215-GRQI` | `2026-12-15T06:24:33.642Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14114` | Yes (`5fb48d4d...`) |
