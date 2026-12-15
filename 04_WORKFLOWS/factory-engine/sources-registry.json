@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T02:21:48.542Z",
-    "lastVerified": "2026-12-15T02:21:48.542Z",
+    "lastChecked": "2026-12-15T02:33:32.416Z",
+    "lastVerified": "2026-12-15T02:33:32.416Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -130,22 +130,21 @@
     "lastVerified": "2026-12-14T08:40:21.038Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T01:47:23.202Z",
-    "lastVerified": "2026-12-15T01:47:23.202Z",
+    "lastChecked": "2026-12-15T02:33:26.852Z",
+    "lastVerified": "2026-12-15T02:33:26.852Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "2678881b275f09941f86769c3e9df68b575ad08851e75bd368d41b8d1f30591a",
-    "promotedRulesCount": 0,
+    "contentHash": "2797a41156c7ef97dc1345015ad9e6a70806250bffc5ae6781f6b272a9f49d20",
+    "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "fc92c858"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1348,9 +1347,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-14T20:38:23.777Z",
+    "lastChecked": "2026-12-15T02:33:17.304Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-14T20:38:23.777Z"
+    "lastVerified": "2026-12-15T02:33:17.304Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2853,9 +2852,9 @@
   "imsnif-bandwhich": {
     "name": "bandwhich",
     "officialUrl": "https://github.com/imsnif/bandwhich",
-    "lastChecked": "2026-12-13T16:24:26.736Z",
+    "lastChecked": "2026-12-15T02:33:07.236Z",
     "revisionIdentifier": "1899870c",
-    "lastVerified": "2026-12-13T16:24:26.736Z"
+    "lastVerified": "2026-12-15T02:33:07.236Z"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf": {
     "name": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
@@ -4558,9 +4557,9 @@
   "tako8ki-gobang": {
     "name": "gobang",
     "officialUrl": "https://github.com/TaKO8Ki/gobang",
-    "lastChecked": "2026-12-13T22:36:22.852Z",
+    "lastChecked": "2026-12-15T02:33:19.733Z",
     "revisionIdentifier": "7b1b5f7e",
-    "lastVerified": "2026-12-13T22:36:22.852Z"
+    "lastVerified": "2026-12-15T02:33:19.733Z"
   },
   "ekzhang-rustpad": {
     "name": "rustpad",
@@ -5177,9 +5176,9 @@
   "diggerhq-digger": {
     "name": "digger",
     "officialUrl": "https://github.com/diggerhq/digger",
-    "lastChecked": "2026-12-14T00:47:29.324Z",
+    "lastChecked": "2026-12-15T02:33:14.802Z",
     "revisionIdentifier": "46af362b",
-    "lastVerified": "2026-12-14T00:47:29.324Z"
+    "lastVerified": "2026-12-15T02:33:14.802Z"
   },
   "arangodb-arangodb": {
     "name": "arangodb",
@@ -8923,5 +8922,19 @@
     "lastChecked": "2026-12-15T02:21:32.181Z",
     "revisionIdentifier": "b0b81dfe",
     "lastVerified": "2026-12-15T02:21:32.181Z"
+  },
+  "a4csi-schema-org-validate": {
+    "name": "schema-org-validate",
+    "officialUrl": "https://github.com/a4csi/schema-org-validate",
+    "lastChecked": "2026-12-15T02:33:09.771Z",
+    "revisionIdentifier": "79086e29",
+    "lastVerified": "2026-12-15T02:33:09.771Z"
+  },
+  "zoontek-react-native-permissions": {
+    "name": "react-native-permissions",
+    "officialUrl": "https://github.com/zoontek/react-native-permissions",
+    "lastChecked": "2026-12-15T02:33:12.222Z",
+    "revisionIdentifier": "082e63e6",
+    "lastVerified": "2026-12-15T02:33:12.222Z"
   }
 }

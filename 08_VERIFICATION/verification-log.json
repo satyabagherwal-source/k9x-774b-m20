@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-DZ6U",
-    "timestamp": "2026-12-12T18:11:12.870Z",
-    "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
-    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
-    "contentHash": "cad2c2a8f85b842d3acf51655a9b15b8f72ce90274f51f5ab60c7028a15dbddb",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-EANK",
     "timestamp": "2026-12-12T18:11:27.728Z",
     "repository": "lancedb/lancedb",
@@ -7492,6 +7477,21 @@
     "contentHash": "5b637b27ef0e9aad5e95b56677b80ece73b0ec1ad4598bb5b1be8259863f46e9",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-7LFE",
+    "timestamp": "2026-12-15T02:33:28.634Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "2797a41156c7ef97dc1345015ad9e6a70806250bffc5ae6781f6b272a9f49d20",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

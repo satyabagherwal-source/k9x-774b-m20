@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "fc92c858",
+    "sourceVersion": "84036a71",
     "license": "NOASSERTION",
-    "contentHash": "2678881b275f09941f86769c3e9df68b575ad08851e75bd368d41b8d1f30591a",
-    "lastHarvestedAt": "2026-12-14T22:29:47.533Z",
+    "contentHash": "2797a41156c7ef97dc1345015ad9e6a70806250bffc5ae6781f6b272a9f49d20",
+    "lastHarvestedAt": "2026-12-15T02:33:28.640Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {

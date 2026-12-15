@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T02:21:56.741Z",
+  "last_updated": "2026-12-15T02:33:39.081Z",
   "total_records": 4103,
   "domains": {
     "A": {
@@ -14160,8 +14160,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "11fe1e273d2bcee95c34278eea67a2cf943b8476dc1f1a142c05ad768b9ad98c",
-      "created_at": "2026-12-14T22:29:47.896Z"
+      "content_hash": "a20906ebca52f48e54275998cec4bbedbca9ffc9432d0766571883156329def7",
+      "created_at": "2026-12-15T02:33:29.302Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -14229,8 +14229,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "cb103de0764b1fbdaa63f5d5dd9865b41e48fa05b5126ed6ef238992e4dfc1c3",
-      "created_at": "2026-12-14T20:38:42.909Z"
+      "content_hash": "11f219098d8e5fe5127083c95b54e801ca9b121310bde10f7aad060d062c9794",
+      "created_at": "2026-12-15T02:33:35.889Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -19753,8 +19753,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "ba07f98e730b1fa1e4edcd5104c76643ab6bdad7e47f5753158467af8d5875c4",
-      "created_at": "2026-12-15T01:47:27.735Z"
+      "content_hash": "bd3528376522e03f119ca310e9ea576e77ce97668f7b7b8c3eb12625c240680e",
+      "created_at": "2026-12-15T02:33:39.081Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",

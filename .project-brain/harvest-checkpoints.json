@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T02:21:44.267Z",
+  "last_updated": "2026-12-15T02:33:28.649Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "2678881b275f09941f86769c3e9df68b575ad08851e75bd368d41b8d1f30591a",
-      "verified_at": "2026-12-14T22:29:47.542Z",
+      "content_hash": "2797a41156c7ef97dc1345015ad9e6a70806250bffc5ae6781f6b272a9f49d20",
+      "verified_at": "2026-12-15T02:33:28.649Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T22:29:47.542Z"
+      "last_updated": "2026-12-15T02:33:28.649Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",

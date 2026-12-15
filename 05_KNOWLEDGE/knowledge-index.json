@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T02:21:57.138Z",
+  "last_updated": "2026-12-15T02:33:39.081Z",
   "total_verified_learnings": 9320,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35790,
+  "total_items": 35793,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "fdb337a3",
-      "content_hash": "cfc27b9ba30c1d4be257561f0b99a14ba2ebcfac456e2550cff95ad5bba0ad80",
+      "source_version": "84036a71",
+      "content_hash": "d6ceadb69411b2c52fc027ea7187539fcfe18287acf2a9b24d43f4033699e63a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T20:38:35.240Z"
+      "persisted_at": "2026-12-15T02:33:29.642Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "0fc964f1bb43bda0f203a23e56c84f8202a7ead97e8206e75a780824548d8aa1",
+      "content_hash": "1494733fb467a7bfb34c4d45cd3799f70d1c47ea9f203eb12b8e803e9d27673b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T20:38:43.272Z"
+      "persisted_at": "2026-12-15T02:33:36.167Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -223321,8 +223321,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "fc92c858",
-      "content_hash": "2678881b275f09941f86769c3e9df68b575ad08851e75bd368d41b8d1f30591a",
+      "source_version": "84036a71",
+      "content_hash": "2797a41156c7ef97dc1345015ad9e6a70806250bffc5ae6781f6b272a9f49d20",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -223840,6 +223840,11 @@
           "number": 14044,
           "title": "valid WKT for mixed 2D/3D geometries and NaN ordinates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14092,
+          "title": "bump Polars to 8aad316 (29 commits past a7162da); enable dtype-u128",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223847,7 +223852,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T22:29:47.147Z",
+      "verified_at": "2026-12-15T02:33:28.271Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225429,10 +225434,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "fc92c858",
-      "content_hash": "11fe1e273d2bcee95c34278eea67a2cf943b8476dc1f1a142c05ad768b9ad98c",
+      "source_version": "84036a71",
+      "content_hash": "a20906ebca52f48e54275998cec4bbedbca9ffc9432d0766571883156329def7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T22:29:47.896Z"
+      "persisted_at": "2026-12-15T02:33:29.302Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -225502,9 +225507,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb103de0764b1fbdaa63f5d5dd9865b41e48fa05b5126ed6ef238992e4dfc1c3",
+      "content_hash": "11f219098d8e5fe5127083c95b54e801ca9b121310bde10f7aad060d062c9794",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T20:38:42.909Z"
+      "persisted_at": "2026-12-15T02:33:35.889Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -247704,9 +247709,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba07f98e730b1fa1e4edcd5104c76643ab6bdad7e47f5753158467af8d5875c4",
+      "content_hash": "bd3528376522e03f119ca310e9ea576e77ce97668f7b7b8c3eb12625c240680e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T01:47:27.735Z"
+      "persisted_at": "2026-12-15T02:33:39.081Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -484797,13 +484802,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KDED-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7RQO-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "03302a6593ca55f75aed56bb0d84bb77452ee1f703135681b0d84b51a36a3a06",
+      "content_hash": "92d9904f7ea56b84a0dd0f237b17b1736f48ac4aabb3dc29e975bc07b305cfb0",
       "domain_letter": "M",
-      "persisted_at": "2026-12-15T01:47:25.525Z"
+      "persisted_at": "2026-12-15T02:33:36.824Z"
     },
     "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant": {
       "item_id": "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant",
@@ -500569,6 +500574,44 @@
       "content_hash": "e785f237c047de66505fde28a1be4f35a97a98a2442663e8e312a4cd0a26df6f",
       "domain_letter": "I",
       "persisted_at": "2026-12-15T02:21:56.332Z"
+    },
+    "rule-14092": {
+      "learning_id": "rule-14092",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14092,
+      "title": "bump Polars to 8aad316 (29 commits past a7162da); enable dtype-u128",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "84036a71",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T02:33:28.271Z"
+    },
+    "candidate_directive-bump-polars-to-8aad316-29-commits-past-a7162da-enable-dtype-u128": {
+      "item_id": "candidate_directive-bump-polars-to-8aad316-29-commits-past-a7162da-enable-dtype-u128",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7LPF-bump-polars-to-8aad316-29-commits-past-a7162da-enable-dtype-u128.md",
+      "title": "bump Polars to 8aad316 (29 commits past a7162da); enable dtype-u128",
+      "repository": "dathere/qsv",
+      "source_version": "84036a71",
+      "content_hash": "0f851ae7a35a86ea4fb41977e9d554b2fb490f1b0da31da918a575be66596c48",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T02:33:28.997Z"
+    },
+    "candidate_directive-deps-bump-polars-to-8aad316-29-commits-past-a7162da-enable-dtype-u128": {
+      "item_id": "candidate_directive-deps-bump-polars-to-8aad316-29-commits-past-a7162da-enable-dtype-u128",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7QSA-deps-bump-polars-to-8aad316-29-commits-past-a7162da-enable-dtype-u128.md",
+      "title": "deps: bump Polars to 8aad316 (29 commits past a7162da); enable dtype-u128",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ae6b23b29dfc647657da6ea5fb7a869312fba3638742b5fef07c9807338fc6ec",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T02:33:35.580Z"
     }
   },
   "ai-builder-brain": {

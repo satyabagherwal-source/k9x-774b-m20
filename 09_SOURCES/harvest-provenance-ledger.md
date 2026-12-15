@@ -19069,3 +19069,4 @@ Every entry in this ledger must capture:
 | `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `820cd827` | Multi-dimensional audit evidence | 2026-12-15T02:21:33.666Z |
 | `learn-github-goss-org-goss` | `https://github.com/goss-org/goss` | `2862c50c` | Multi-dimensional audit evidence | 2026-12-15T02:21:41.288Z |
 | `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `43682ed8` | Multi-dimensional audit evidence | 2026-12-15T02:21:44.141Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `84036a71` | Multi-dimensional audit evidence | 2026-12-15T02:33:28.640Z |
