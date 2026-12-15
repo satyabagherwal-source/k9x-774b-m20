@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-Z3YL",
-    "timestamp": "2026-12-12T21:43:36.141Z",
-    "repository": "lioensky/VCPToolBox",
-    "learningId": "learn-github-lioensky-vcptoolbox",
-    "contentHash": "003b2471f622c1f2e88059991996ef327de91adb47a98f8769df8f085bd34df2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-SAWA",
-    "timestamp": "2026-12-12T22:06:18.154Z",
-    "repository": "vasu-devs/JustHireMe",
-    "learningId": "learn-github-vasu-devs-justhireme",
-    "contentHash": "678f662fbac6a035d8523c6d406f06de5622e442a67f91f823a21fa5971cdfa7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-9KAW",
     "timestamp": "2026-12-12T22:19:43.496Z",
     "repository": "iii-hq/iii",
@@ -7492,6 +7462,36 @@
     "contentHash": "87ed7814716d6c3677df476fc5bd886ae0cb420ccf6709b630e7cbaaa0e0bc1c",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-HFSN",
+    "timestamp": "2026-12-15T07:49:03.671Z",
+    "repository": "embassy-rs/embassy",
+    "learningId": "learn-github-embassy-rs-embassy",
+    "contentHash": "5f00682c976aecada517c59b0a150d251729b77373ad4f24a50bacb9e310c69b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-HNDO",
+    "timestamp": "2026-12-15T07:49:13.500Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "b52af7a08fe73c0dbaa4172f70c3d7d469e02e84be54e60e602f00f69722bc1a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

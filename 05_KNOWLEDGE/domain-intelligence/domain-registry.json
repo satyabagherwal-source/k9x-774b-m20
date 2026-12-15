@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T07:37:18.092Z",
+  "last_updated": "2026-12-15T07:49:22.324Z",
   "total_records": 4107,
   "domains": {
     "A": {
@@ -11473,8 +11473,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "d2328d8d76f6c9c98a18d63ec8990e32de5ba263ccb23e5a0efd772f85f7af56",
-      "created_at": "2026-12-14T11:48:28.798Z"
+      "content_hash": "7209f5f5dc55bc59a007548a4e019cbb57a0a44ea3c4112453b8e4fb6d2be674",
+      "created_at": "2026-12-15T07:49:14.139Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11551,8 +11551,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "81c9c67968a21d3db167e9e3ca50bbf3cdb8992129654c625d801350722a1f4f",
-      "created_at": "2026-12-12T21:19:02.632Z"
+      "content_hash": "0bf10dc8387e009b302fc90c91105b5b87ffc5dc43f08ef6d2b54df58c2aeff2",
+      "created_at": "2026-12-15T07:49:19.943Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -11920,8 +11920,8 @@
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "repository": "embassy-rs/embassy",
-      "content_hash": "f0d21a38841d9b581696f50a9a9566213c889134e65b803f10e5399167a036f1",
-      "created_at": "2026-12-13T21:35:21.744Z"
+      "content_hash": "077f301f7afe36ab94fa2195c863d018e6da4f7c8b8d8c666adece20eace87de",
+      "created_at": "2026-12-15T07:49:04.315Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core",
@@ -11965,8 +11965,8 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-learnings-architecture-intelligence-embassy-rs-embassy-learni.md",
       "repository": "embassy-rs-embassy-learnings",
-      "content_hash": "d990edd155cae3e924e4c064e10d13b85887711a2a8ef7324b5b0a8b89a15c31",
-      "created_at": "2026-12-13T21:35:30.621Z"
+      "content_hash": "5c798a7dc589fe73578d89258f6b36daccab8d7b4f8c5cddbeecab871ac167b7",
+      "created_at": "2026-12-15T07:49:18.258Z"
     },
     "DOM-D-4AA06C1E": {
       "record_id": "DOM-D-4AA06C1E",
@@ -19757,8 +19757,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "1ad3d845d710c9a93e4d927698db93be1261fbe903d88ef7542eb8cfa9b29738",
-      "created_at": "2026-12-15T06:11:43.729Z"
+      "content_hash": "cd5256039d2d4e41b30e25bf876172459f10b0c13fc49107a6aae70c245a35aa",
+      "created_at": "2026-12-15T07:49:22.324Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",

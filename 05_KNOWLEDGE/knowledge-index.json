@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T07:37:18.343Z",
+  "last_updated": "2026-12-15T07:49:22.324Z",
   "total_verified_learnings": 9322,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35883,
+  "total_items": 35889,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "8b109141",
-      "content_hash": "d2328d8d76f6c9c98a18d63ec8990e32de5ba263ccb23e5a0efd772f85f7af56",
+      "source_version": "1b07817e",
+      "content_hash": "7209f5f5dc55bc59a007548a4e019cbb57a0a44ea3c4112453b8e4fb6d2be674",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T11:48:28.798Z"
+      "persisted_at": "2026-12-15T07:49:14.139Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "50ebd687",
-      "content_hash": "98bbe6aa6ec0d75461901d253ec43a1f30177be101f7d348fd79206b9af5ca07",
+      "source_version": "1b07817e",
+      "content_hash": "5125ab401c3f4040df65cefa4d844c53b7e3a112f6ea77fb2977245fc7357177",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T02:52:18.356Z"
+      "persisted_at": "2026-12-15T07:49:14.474Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "81c9c67968a21d3db167e9e3ca50bbf3cdb8992129654c625d801350722a1f4f",
+      "content_hash": "0bf10dc8387e009b302fc90c91105b5b87ffc5dc43f08ef6d2b54df58c2aeff2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T21:19:02.632Z"
+      "persisted_at": "2026-12-15T07:49:19.943Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "5bf781bd847b1b272f6102193692a946dcf10835a774952beeaf1315f3c8ef1f",
+      "content_hash": "11a4c0b9b9d6c6a166577ec009acf25921b7b8364170ea645a37fc4e1f108d68",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T21:19:02.936Z"
+      "persisted_at": "2026-12-15T07:49:20.217Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -213486,8 +213486,8 @@
       "slug": "embassy-rs-embassy",
       "platform": "github",
       "source_url": "https://github.com/embassy-rs/embassy",
-      "source_version": "70938e8a",
-      "content_hash": "2b9275245ae3e10fb45fd0ee76edf1ad171fed2bb9b2c3f44707577f8226bb08",
+      "source_version": "44fecf29",
+      "content_hash": "5f00682c976aecada517c59b0a150d251729b77373ad4f24a50bacb9e310c69b",
       "dossier_path": "07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
       "promoted_rules": [
@@ -213600,6 +213600,11 @@
           "number": 13887,
           "title": "reject IEEE 802.15.4 frames with invalid PHR",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14128,
+          "title": "panic on RwLock reader count overflow",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213607,7 +213612,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T21:35:20.319Z",
+      "verified_at": "2026-12-15T07:49:03.292Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213649,10 +213654,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "repository": "embassy-rs/embassy",
-      "source_version": "70938e8a",
-      "content_hash": "f0d21a38841d9b581696f50a9a9566213c889134e65b803f10e5399167a036f1",
+      "source_version": "44fecf29",
+      "content_hash": "077f301f7afe36ab94fa2195c863d018e6da4f7c8b8d8c666adece20eace87de",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T21:35:21.744Z"
+      "persisted_at": "2026-12-15T07:49:04.315Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy",
@@ -213661,10 +213666,10 @@
       "relative_path": "08_VERIFICATION/embassy-rs-embassy-verification-protocol-empirical-defect-shield-for-embassy-rs-.md",
       "title": "Verification Protocol: Empirical Defect Shield for embassy-rs/embassy",
       "repository": "embassy-rs/embassy",
-      "source_version": "70938e8a",
-      "content_hash": "6408517090beb1185df13855d5de6c36c2b32e90f6cbbf065f621a814a042e63",
+      "source_version": "44fecf29",
+      "content_hash": "3282ce8f68f8386adf422e426b535ff8d201778d4470c84a5470ce8e8d94ab52",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T21:35:22.150Z"
+      "persisted_at": "2026-12-15T07:49:04.592Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
@@ -214629,9 +214634,9 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "repository": "embassy-rs-embassy-learnings",
       "source_version": "HEAD",
-      "content_hash": "d990edd155cae3e924e4c064e10d13b85887711a2a8ef7324b5b0a8b89a15c31",
+      "content_hash": "5c798a7dc589fe73578d89258f6b36daccab8d7b4f8c5cddbeecab871ac167b7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T21:35:30.621Z"
+      "persisted_at": "2026-12-15T07:49:18.258Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy-learnings",
@@ -214641,9 +214646,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for embassy-rs-embassy-learnings",
       "repository": "embassy-rs-embassy-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2c6ebd88d03d400ce47dbb725090e12c033644e9a45eaf0bd0e26b66b902a47",
+      "content_hash": "631fca65c166e008bea7c9e194f2455b6dd551b75d001907c0723243173f939f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T21:35:31.063Z"
+      "persisted_at": "2026-12-15T07:49:18.513Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-l",
@@ -224283,8 +224288,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "8b109141",
-      "content_hash": "86c19720e0fc4d79485fb55fc1add3076459c59acb2215506cb791f9ef5a00f8",
+      "source_version": "1b07817e",
+      "content_hash": "b52af7a08fe73c0dbaa4172f70c3d7d469e02e84be54e60e602f00f69722bc1a",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -224792,6 +224797,11 @@
           "number": 13984,
           "title": "version-mismatch error text no longer tells everyone to cargo instal",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14129,
+          "title": "make telemetry opt-in over HTTPS with installer and dashboard contro",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224799,7 +224809,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T11:48:27.770Z",
+      "verified_at": "2026-12-15T07:49:13.177Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247804,9 +247814,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ad3d845d710c9a93e4d927698db93be1261fbe903d88ef7542eb8cfa9b29738",
+      "content_hash": "cd5256039d2d4e41b30e25bf876172459f10b0c13fc49107a6aae70c245a35aa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T06:11:43.729Z"
+      "persisted_at": "2026-12-15T07:49:22.324Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -501966,6 +501976,82 @@
       "content_hash": "96406d0725832b35cb2d388d92a597a5ad4b09cac1a956513558023e54384de2",
       "domain_letter": "J",
       "persisted_at": "2026-12-15T07:37:17.718Z"
+    },
+    "rule-14128": {
+      "learning_id": "rule-14128",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14128,
+      "title": "panic on RwLock reader count overflow",
+      "source_url": "https://github.com/embassy-rs/embassy",
+      "source_version": "44fecf29",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T07:49:03.292Z"
+    },
+    "candidate_directive-panic-on-rwlock-reader-count-overflow": {
+      "item_id": "candidate_directive-panic-on-rwlock-reader-count-overflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HG27-panic-on-rwlock-reader-count-overflow.md",
+      "title": "panic on RwLock reader count overflow",
+      "repository": "embassy-rs/embassy",
+      "source_version": "44fecf29",
+      "content_hash": "87c9fc33a4de19cd291523df4a84e771ae19f647ff54f8bf6cee890d8e683f08",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T07:49:04.016Z"
+    },
+    "rule-14129": {
+      "learning_id": "rule-14129",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14129,
+      "title": "make telemetry opt-in over HTTPS with installer and dashboard contro",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "1b07817e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T07:49:13.177Z"
+    },
+    "candidate_directive-make-telemetry-opt-in-over-https-with-installer-and-dashboard-contro": {
+      "item_id": "candidate_directive-make-telemetry-opt-in-over-https-with-installer-and-dashboard-contro",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HNN8-make-telemetry-opt-in-over-https-with-installer-and-dashboard-contro.md",
+      "title": "make telemetry opt-in over HTTPS with installer and dashboard contro",
+      "repository": "freenet/freenet-core",
+      "source_version": "1b07817e",
+      "content_hash": "4d4ef6d46b6eab80d0f53640700e04c9be04e80711dec64539075e7be2913365",
+      "domain_letter": "M",
+      "persisted_at": "2026-12-15T07:49:13.845Z"
+    },
+    "candidate_directive-sync-panic-on-rwlock-reader-count-overflow": {
+      "item_id": "candidate_directive-sync-panic-on-rwlock-reader-count-overflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HQU7-sync-panic-on-rwlock-reader-count-overflow.md",
+      "title": "sync: panic on RwLock reader count overflow",
+      "repository": "embassy-rs-embassy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fd7f0a42527c8b8de16f07db7632fb842380f6b0e440804702f2c50c7408d764",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T07:49:17.984Z"
+    },
+    "candidate_directive-telemetry-make-telemetry-opt-in-over-https-with-installer-and-dashboard-contro": {
+      "item_id": "candidate_directive-telemetry-make-telemetry-opt-in-over-https-with-installer-and-dashboard-contro",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HS37-telemetry-make-telemetry-opt-in-over-https-with-installer-and-dashboard-contro.md",
+      "title": "telemetry): make telemetry opt-in over HTTPS with installer and dashboard contro",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f5d3d2e174f2961c9ecee004e7a104ccf72bcce20572e897a309df40b31abb63",
+      "domain_letter": "M",
+      "persisted_at": "2026-12-15T07:49:19.604Z"
     }
   },
   "ai-builder-brain": {

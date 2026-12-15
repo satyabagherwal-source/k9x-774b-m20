@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T21:19:02.136Z",
+  "timestamp": "2026-12-15T07:49:19.436Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T21:19:02.136Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T07:49:19.436Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `997f6ee7`  
+> **Source Version**: `1b07817e`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T21:18:20.881Z  
+> **Timestamp**: 2026-12-15T07:49:11.912Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T21:18:20.876Z  
+> **Harvest Timestamp**: 2026-12-15T07:49:11.906Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3141 stars
+- **Stars / Engagement**: 3144 stars
 
 ---
 
@@ -1763,13 +1763,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6824** (2026-12-12): **build: sync main to 0.2.177 after release**
-  *Symptoms*: Syncs main's version files to the published release **v0.2.177** (freenet 0.2.177, fdev 0.3.339).  release.yml ships the soaked commit plus a version bump on `release/v0.2.177`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This is a version-sync commit (`build: sync main to 0.2.177 after release`). It changes only version strings in `Cargo.lock`, `apps/freenet-ping/Cargo.lock`, `crates/core/Cargo.toml` and `crates/fdev/Cargo.toml`. The freenet and fdev versions are bumped consistently, and the fdev binstall `pkg-url` entries match the new freenet version. It isn't a `fix:` PR and adds no production code, so no regression or edge-case tests are needed. No rule violations detected.  <!-- warning-count: 0 -->  --- *Rule review against `.claude/rules/`. WARNING findings turn the `rule-review/warnings` status red.*
+- **Issue #6837** (2026-12-15): **feat(telemetry): make telemetry opt-in over HTTPS with installer and dashboard controls (#6516)**
+  *Symptoms*: ## Summary Makes node telemetry opt-in (off by default) over HTTPS for 0.2.178, with explicit opt-in controls in the installers and local node dashboard. Closes #6516.  - **Default off & rollback safety**: `default_telemetry_enabled()` and `TelemetryConfig::default()` now default to `false`. During this flip release, `config.toml` always writes `telemetry-enabled` explicitly so a crash-loop rollback to a pre-flip binary (whose default is `true`) cannot silently re-enable telemetry. Pre-format-3 `telemetry-enabled = true` continues to be treated as unset via `STALE_DEFAULTS` and migrates to `false`. - **HTTPS endpoint & migration**: `DEFAULT_TELEMETRY_ENDPOINT` switches from `http://telemetry.freenet.org:4318` to `https://telemetry.freenet.org`. Pre-format-3 files carrying either old plain-HTTP default (`http://telemetry.freenet.org:4318` or `http://nova.locut.us:4318`) re-derive to HTTPS and drop the key; format-3+ files with an explicit endpoint keep the operator's choice. - **Clear CLI help & startup log**: `--telemetry-enabled` help text states plainly that telemetry is off by default and lists what is sent to `https://telemetry.freenet.org`. Startup logs a single INFO line stating whether telemetry is on or off and how to change it. - **Installer opt-in (`install.sh`, `install.ps1`)**: Interactive installs ask a `[y/N]` (default No) question stating what is sent and that it appears on the public dashboard at `https://telemetry.freenet.org`, keeping `/dev/tty` handling for
 
-- **Issue #6822** (2026-12-12): **fix: bound the rate of contract and delegate log output**
-  *Symptoms*: ## Problem  Log output triggered by contract and delegate code had no rate limit. This covered the guest log function and the warn/error diagnostics that host functions emit for invalid guest arguments. Lines had no escaping, so guest text could carry newlines, terminal escape sequences or bidi overrides into the node log.  ## Approach  **Budgets.** Every guest-triggered line draws on one shared set of budgets: - 100 lines per invocation; - 200 lines per second per contract or delegate, tracked in a fixed 1024-entry LRU; - 2000 lines per second node-wide; - a reserve of 500 lines per second, open only to keys that have emitted at most 20 lines in the current window, so quiet contracts keep logging while others are noisy. The node ceiling is 2500 lines per second however many keys are used.  **Helper and pin test.** Host function diagnostics (log, rand, time, delegate context, secrets, local contract state, `create_delegate`) all go through one helper, `guest_warn!`/`guest_error!`. A source-scan test fails if a host function logs any other way. The secret store's warnings on guest read and write paths are logged only on power-of-two occurrences.  **Cost of a dropped call.** A call past its invocation budget, or past a shared no-instance bucket's window, is dropped after atomic operations only, with no lock and no allocation.  **Summaries.** Dropped lines are counted and reported in summary lines, which are capped at 110 per second.  **Escaping.** Log text has control character
+- **Issue #6835** (2026-12-15): **feat: client ContractRequest::Unsubscribe frees a subscription slot**
+  *Symptoms*: ## Problem  A client can subscribe to at most `MAX_SUBSCRIPTIONS_PER_CLIENT` (500) contracts. Until now the only way to release a slot was to close the WebSocket connection, which drops every subscription that connection holds (#6685). freenet-stdlib #95 and core #5392/#5391 described a client-side `ContractRequest::Unsubscribe` as imminent, but it was never built; #98/#5600 cover only the delegate side.  ## Approach  freenet-stdlib 0.12.4 (freenet/freenet-stdlib#157) adds `ContractRequest::Unsubscribe { key }` and `ContractResponse::UnsubscribeResponse { instance_id, was_subscribed }`. This PR handles them. The `Unsubscribe` arm in `client_events.rs` does three things:  1. **Ordering.** It waits for this client's queued PUT of the same contract (#6679), just as Subscribe does. 2. **Executor.** It removes the client's listener through a new contract-handler event, `UnregisterSubscriberListener`. That event is fair-queued on the contract's queue, as `RegisterSubscriberListener` is. This frees the per-client slot. The pool and standalone executors are both covered. 3. **Ring and interest.** It removes the client from the ring's `client_subscriptions` for that contract, via `HostingManager::remove_client_from_contract`. That function shares its body with the disconnect path, but unlike a disconnect it does not mark the client gone. It then releases the clients' local interest if this was the last WebSocket client, and tears down the upstream subscription if nothing else needs it
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1786,101 +1784,839 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `997f6ee7` (2026-12-12)
-**Commit Message**: build: sync main to 0.2.177 after release (#6824)
+### Incident Patch 1: `1b07817e` (2026-12-15)
+**Commit Message**: feat(telemetry): make telemetry opt-in over HTTPS with installer and dashboard controls (#6516) (#6837)
 
-Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `.claude/rules/code-style.md` (modified, +10/-0)
 ```diff
-@@ -1937,7 +1937,7 @@ dependencies = [
+@@ -483,6 +483,16 @@ more for those.
+     the serde default: list it in `config::resolved_defaults`.
+     `a_fresh_node_writes_only_required_and_derived_settings` fails until you
+     do, because the node then writes it.
++  - **Rollback-safety exception (privacy/opt-in flips):** if flipping a
++    default from `true` to `false` means a crash-loop rollback to the
++    immediately-previous binary would silently re-enable the old behavior
++    when the key is omitted (e.g. `telemetry-enabled` in 0.2.178, #6516),
++    always write the key in the flip release and list it in
++    `WRITTEN_WITHOUT_A_CHOICE`. That exception can be removed one release
++    later once rollback can no longer restore a default-on binary. Also add
++    a `STALE_DEFAULTS` entry for any pre-format-3 default that should
++    re-derive (e.g. `telemetry-enabled = true` without `telemetry-prompted`,
++    or legacy plain-HTTP `telemetry-endpoint` values).
  
- [[package]]
- name = "fdev"
--version = "0.3.338"
-+version = "0.3.339"
- dependencies = [
-  "anyhow",
-  "axum",
-@@ -2116,7 +2116,7 @@ dependencies = [
+ ### NEVER change the key an EXISTING field is written under
  
- [[package]]
- name = "freenet"
--version = "0.2.176"
-+version = "0.2.177"
- dependencies = [
-  "aes-gcm",
-  "ahash",
 ```
 
-**File**: `apps/freenet-ping/Cargo.lock` (modified, +1/-1)
+**File**: `AGENTS.md` (modified, +5/-4)
 ```diff
-@@ -1704,7 +1704,7 @@ dependencies = [
+@@ -370,10 +370,11 @@ Operator-facing documentation (encryption model, migration matrix,
+ ## Two independent telemetry pipelines
+ 
+ `telemetry-enabled` / `telemetry-endpoint` feed the project's central dashboard
+-(`tracing/telemetry.rs`). `otel-telemetry-enabled` / `otel-endpoint` are a
+-**separate, unrelated** OpenTelemetry SDK metrics pipeline (`tracing/otel.rs`):
+-no shared config, no shared endpoint, no fallback in either direction, and
+-`otel-endpoint` must never default to the dashboard collector.
++(`tracing/telemetry.rs`). Central telemetry is **opt-in** (default `false`) and
++sends over HTTPS to `https://telemetry.freenet.org` when enabled. `otel-telemetry-enabled`
++/ `otel-endpoint` are a **separate, unrelated** OpenTelemetry SDK metrics pipeline
++(`tracing/otel.rs`): no shared config, no shared endpoint, no fallback in either
++direction, and `otel-endpoint` must never default to the dashboard collector.
+ 
+ Rules when touching `tracing/otel.rs`:
+ 
+```
+
+**File**: `crates/core/src/bin/freenet.rs` (modified, +79/-0)
+```diff
+@@ -126,6 +126,19 @@ enum Command {
+     /// feature; not for everyday use.
+     #[command(hide = true)]
+     BuildInfo,
++    /// Record or query the user's telemetry preference (used by install.sh and install.ps1).
++    #[command(hide = true)]
++    SetTelemetryPreference {
++        /// Whether to enable node telemetry.
++        #[arg(long, action = clap::ArgAction::Set, required_unless_present = "check_prompted")]
++        enabled: Option<bool>,
++        /// Exit 0 if the user has already answered the telemetry prompt, 1 otherwise.
++        #[arg(long)]
++        check_prompted: bool,
++        /// Optional config directory override.
++        #[arg(long)]
++        config_dir: Option<std::path::PathBuf>,
++    },
+ }
+ 
+ /// Build metadata embedded at compile time
+@@ -2441,6 +2454,28 @@ fn freenet_main() -> anyhow::Result<()> {
+             );
+             Ok(())
+         }
++        Some(Command::SetTelemetryPreference {
++            enabled,
++            check_prompted,
++            config_dir,
++        }) => {
++            let dir = match config_dir.or(cli.config.config_paths.config_dir) {
++                Some(d) => d,
++                None => freenet::config::ConfigPathsArgs::default()
++                    .build(None)?
++                    .config_dir(),
++            };
++            if check_prompted {
++                if freenet::config::is_telemetry_prompted(&dir) {
++                    return Ok(());
++                }
++                std::process::exit(1);
++            }
++            if let Some(enabled) = enabled {
++                freenet::config::persist_telemetry_preference(&dir, enabled, true)?;
++            }
++            Ok(())
++        }
+         // Launched by the OS with an untrusted link from any website: no
+         // config build (it fetches gateways), no node, no setup wizard.
+         Some(Command::Open(cmd)) => cmd.run(cli.config.config_paths.config_dir.as_deref()),
+@@ -3610,6 +3645,50 @@ mod tests {
+ 
+     /// One case of the test below, run in a child process with the case in
+     /// its environment. In a normal test run (no case set) it does nothing.
++    #[test]
++    fn set_telemetry_preference_subcommand_parses_flags() {
++        use super::{Cli, Command};
++        use clap::Parser;
++        let cli = Cli::try_parse_from([
++            "freenet",
++            "set-telemetry-preference",
++            "--enabled=true",
++            "--config-dir",
++            "/tmp/freenet-tel-test",
++        ])
++        .expect("set-telemetry-preference --enabled=true must parse");
++        match cli.command {
++            Some(Command::SetTelemetryPreference {
++                enabled,
++                check_prompted,
++                config_dir,
++            }) => {
++                assert_eq!(enabled, Some(true));
++                assert!(!check_prompted);
++                assert_eq!(
++                    config_dir.as_deref(),
++                    Some(std::path::Path::new("/tmp/freenet-tel-test"))
++                );
++            }
++            other => panic!("unexpected command: {other:?}"),
++        }
++
++        let check =
++            Cli::try_parse_from(["freenet", "set-telemetry-preference", "--check-prompted"])
++                .expect("--check-prompted must parse without --enabled");
++        match check.command {
++            Some(Command::SetTelemetryPreference {
++                enabled,
++                check_prompted,
++                ..
++            }) => {
++                assert_eq!(enabled, None);
++                assert!(check_prompted);
++            }
++            other => panic!("unexpected command: {other:?}"),
++        }
++    }
++
+     #[test]
+     fn telemetry_enabled_case_in_a_child() {
+         use super::{Cli, telemetry_enabled_from};
+```
+
+**File**: `crates/core/src/config.rs` (modified, +638/-133)
+```diff
+@@ -1114,6 +1114,7 @@ impl ConfigArgs {
+         // The command line's or environment's `telemetry-enabled`, `None` when
+         // neither chose one (#6785).
+         let cli_telemetry_enabled = self.telemetry.enabled;
++        let mut file_telemetry_prompted = false;
+ 
+         // merge the configuration from the file with the command line arguments
+         if let Some((cfg, file_meta)) = cfg {
+@@ -1509,15 +1510,18 @@ impl ConfigArgs {
+             // `telemetry-enabled` is resolved from `file_values` below
+             // (`resolve_telemetry_enabled`), where a key the file read as unset
+             // is absent rather than holding the serde default.
+-            // The legacy endpoint is a written default only in a file below
+-            // `PRESENCE_CONFIG_FORMAT` (#6675).
++            // Stale pre-format-3 plain-HTTP defaults are stripped from
++            // `file_meta.values` by `STALE_DEFAULTS`, so checking presence here
++            // re-derives legacy defaults to HTTPS while keeping any explicit
++            // format-3+ or custom endpoint (#6516, #6675).
+             if self.telemetry.endpoint.is_none()
+-                && !(file_legacy && cfg.telemetry.endpoint == LEGACY_TELEMETRY_ENDPOINT)
++                && file_meta.values.contains_key("telemetry-endpoint")
+             {
+                 self.telemetry
+                     .endpoint
+                     .get_or_insert(cfg.telemetry.endpoint);
+             }
++            file_telemetry_prompted = cfg.telemetry.prompted;
+             self.telemetry
+                 .transport_snapshot_interval_secs
+                 .get_or_insert(cfg.telemetry.transport_snapshot_interval_secs);
+@@ -1943,6 +1947,7 @@ impl ConfigArgs {
+                 profile_default
+             }
+         });
++        let pending_telemetry_dir = config_paths.config_dir();
+         let mut this = Config {
+             mode,
+             peer_id,
+@@ -2164,28 +2169,62 @@ impl ConfigArgs {
+                 && resolved_max_hosting_disk < crate::ring::LEGACY_DEFAULT_MAX_HOSTING_DISK_BYTES,
+             config_read_fallback,
+             persist_failed: None,
+-            telemetry: TelemetryConfig {
+-                enabled: resolve_telemetry_enabled(
++            telemetry: {
++                // On a fresh install, install.sh / install.ps1 may have recorded
++                // the user's interactive answer in `telemetry-preference.toml`
++                // before `config.toml` existed. Apply it once as the initial
++                // file preference (still overridden by CLI/env).
++                if !read_a_config_file
++                    && mode == OperationMode::Network
++                    && let Some((pref_enabled, pref_prompted)) =
++                        read_pending_telemetry_preference(&pending_telemetry_dir)
++                {
++                    file_values.insert(
++                        TELEMETRY_ENABLED_KEY.to_string(),
++                        toml::Value::Boolean(pref_enabled),
++                    );
++                    if pref_prompted {
++                        file_telemetry_prompted = true;
++                        file_values.insert(
++                            TELEMETRY_PROMPTED_KEY.to_string(),
++                            toml::Value::Boolean(true),
++                        );
++                    }
++                }
++                let file_enabled = file_values
++                    .get(TELEMETRY_ENABLED_KEY)
++                    .and_then(toml::Value::as_bool);
++                let enabled = resolve_telemetry_enabled(
+                     self.telemetry.enabled,
+-                    file_values
+-                        .get(TELEMETRY_ENABLED_KEY)
+-                        .and_then(toml::Value::as_bool),
++                    file_enabled,
+                     default_telemetry_enabled(),
+-                ),
+-                endpoint: self
+-                    .telemetry
+-                    .endpoint
+-                    .unwrap_or_else(|| DEFAULT_TELEMETRY_ENDPOINT.to_string()),
+-                transport_snapshot_interval_secs: self
+-                    .telemetry
+-                    .transport_snapshot_interval_secs
+-                    .unwrap_or_else(default_transport_snapshot_interval_secs),
+-                // Test environments are identified by the --id flag, which is used for
+-                // simulated networks and integration tests. We disable telemetry in these
+-                // environments to avoid flooding the collector with test data.
+-                is_test_environment: self.id.is_some(),
+-                reference_ping_enabled: self.telemetry.reference_ping_enabled,
+-                iface_tx_enabled: self.telemetry.iface_tx_enabled,
++                );
++                let saved_enabled = match (file_enabled, self.telemetry.enabled) {
++                    (Some(stored), Some(cli)) => stored && cli,
++                    (Some(stored), None) => stored,
++                    (None, Some(cli)) => cli,
++                    
+```
+
+**File**: `crates/core/src/config/report_redaction.rs` (modified, +1/-0)
+```diff
+@@ -71,6 +71,7 @@ pub const SAFE_CONFIG_KEYS: &[&str] = &[
+     "per-user-export-min-interval-secs",
+     "hosted-max-active-users",
+     "telemetry-enabled",
++    "telemetry-prompted",
+     "transport-snapshot-interval-secs",
+     "reference-ping-enabled",
+     "iface-tx-enabled",
+```
+
+**File**: `crates/core/src/node/network_status.rs` (modified, +40/-0)
+```diff
+@@ -454,6 +454,39 @@ pub fn set_bandwidth_control_provider(provider: BandwidthControlProvider) {
+     *BANDWIDTH_CONTROL_PROVIDER.write() = Some(provider);
+ }
+ 
++/// Snapshot of the node's telemetry opt-in state for the local dashboard (#6516).
++#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
++pub struct TelemetryControlSnapshot {
++    /// Whether telemetry is active in this running process.
++    pub running_enabled: bool,
++    /// Saved `telemetry-enabled` value in `config.toml`.
++    pub saved_enabled: bool,
++    /// Whether the user has already answered or dismissed the one-time prompt.
++    pub prompted: bool,
++    /// True when `saved_enabled != running_enabled` (a restart is needed).
++    pub restart_required: bool,
++    /// True when a CLI flag or `FREENET_TELEMETRY_ENABLED` env var overrides
++    /// `config.toml` for this process.
++    pub overridden_by_cli_or_env: bool,
++    /// True when the node has a telemetry controller wired.
++    pub configurable: bool,
++}
++
++/// Closure returning the telemetry opt-in state for the dashboard.
++pub type TelemetryControlProvider =
++    std::sync::Arc<dyn Fn() -> TelemetryControlSnapshot + Send + Sync>;
++
++// Process-wide provider matching BANDWIDTH_CONTROL_PROVIDER and
++// TRANSFER_TOTALS_PROVIDER (in multi-node test processes the last registered
++// node wins; HTTP mutations still route per-node via ExportOpManagerHandle).
++static TELEMETRY_CONTROL_PROVIDER: parking_lot::RwLock<Option<TelemetryControlProvider>> =
++    parking_lot::RwLock::new(None);
++
++/// Register the dashboard's telemetry control data source (#6516).
++pub fn set_telemetry_control_provider(provider: TelemetryControlProvider) {
++    *TELEMETRY_CONTROL_PROVIDER.write() = Some(provider);
++}
++
+ /// Closure returning the persisted daily/monthly transfer totals for the dashboard.
+ pub type TransferTotalsProvider = std::sync::Arc<
+     dyn Fn() -> crate::transport::transfer_totals::TransferTotalsSnapshot + Send + Sync,
+@@ -2260,6 +2293,8 @@ pub struct NetworkStatusSnapshot {
+     pub transfer_totals: crate::transport::transfer_totals::TransferTotalsSnapshot,
+     /// Live upload bandwidth cap state for the local dashboard (#6375).
+     pub bandwidth_control: BandwidthControlSnapshot,
++    /// Telemetry opt-in state for the local dashboard (#6516).
++    pub telemetry_control: TelemetryControlSnapshot,
+     /// Upload and download rates over the last minute, oldest first, from
+     /// the 1 Hz sampler of the two counters above. At most
+     /// `bandwidth_history::MAX_SAMPLES` entries.
+@@ -2818,6 +2853,11 @@ fn snapshot_at(now: Instant) -> Option<NetworkStatusSnapshot> {
+             .as_ref()
+             .map(|p| p())
+             .unwrap_or_default(),
++        telemetry_control: TELEMETRY_CONTROL_PROVIDER
++            .read()
++            .as_ref()
++            .map(|p| p())
++            .unwrap_or_default(),
+         // Aged against the sampler's own clock, not `now`: the history is
+         // timestamped by that clock, so a test passing a future `now` still
+         // sees ages as of the present.
+```
+
+**File**: `crates/core/src/node/op_state_manager.rs` (modified, +20/-0)
+```diff
+@@ -477,6 +477,9 @@ pub(crate) struct OpManager {
+     live_bandwidth: Arc<
+         parking_lot::RwLock<Option<Arc<crate::transport::live_bandwidth::LiveBandwidthControl>>>,
+     >,
++    /// Per-node dashboard telemetry preference controller (#6516).
++    telemetry_control:
++        Arc<parking_lot::RwLock<Option<Arc<crate::tracing::telemetry::TelemetryControl>>>>,
+ }
+ 
+ impl Clone for OpManager {
+@@ -543,6 +546,7 @@ impl Clone for OpManager {
+             shutting_down: self.shutting_down.clone(),
+             outbound_target_peers: self.outbound_target_peers.clone(),
+             live_bandwidth: self.live_bandwidth.clone(),
++            telemetry_control: self.telemetry_control.clone(),
+         }
+     }
+ }
+@@ -1079,6 +1083,7 @@ impl OpManager {
+             delegate_capabilities: Arc::new(OnceLock::new()),
+             outbound_target_peers: Arc::new(crate::util::compact_dashmap()),
+             live_bandwidth: Arc::new(parking_lot::RwLock::new(None)),
++            telemetry_control: Arc::new(parking_lot::RwLock::new(None)),
+             orphan_stream_registry,
+             stream_progress_registry: Arc::new(StreamProgressRegistry::new()),
+             attempt_hop_registry: Arc::new(
+@@ -1352,6 +1357,21 @@ impl OpManager {
+         self.live_bandwidth.read().clone()
+     }
+ 
++    /// Wire this node's dashboard telemetry preference controller (#6516).
++    pub(crate) fn set_telemetry_control(
++        &self,
++        control: Arc<crate::tracing::telemetry::TelemetryControl>,
++    ) {
++        *self.telemetry_control.write() = Some(control);
++    }
++
++    /// Return this node's dashboard telemetry preference controller, if wired.
++    pub(crate) fn telemetry_control(
++        &self,
++    ) -> Option<Arc<crate::tracing::telemetry::TelemetryControl>> {
++        self.telemetry_control.read().clone()
++    }
++
+     /// Set the request router for cleaning up stale entries when operations complete.
+     ///
+     /// This is called from client_event_handling after the request_router is created.
+```
+
+**File**: `crates/core/src/node/p2p_impl.rs` (modified, +27/-0)
+```diff
+@@ -643,6 +643,24 @@ impl NodeP2P {
+                 })
+                 .unwrap_or_default()
+         }));
++        let tel_op_manager = Arc::downgrade(&self.op_manager);
++        super::network_status::set_telemetry_control_provider(std::sync::Arc::new(move || {
++            tel_op_manager
++                .upgrade()
++                .and_then(|om| om.telemetry_control())
++                .map(|ctrl| {
++                    let state = ctrl.snapshot();
++                    super::network_status::TelemetryControlSnapshot {
++                        running_enabled: state.running_enabled,
++                        saved_enabled: state.saved_enabled,
++                        prompted: state.prompted,
++                        restart_required: state.restart_required,
++                        overridden_by_cli_or_env: state.overridden_by_cli_or_env,
++                        configurable: true,
++                    }
++                })
++                .unwrap_or_default()
++        }));
+         let weak_totals = Arc::downgrade(&self.transfer_totals);
+         super::network_status::set_transfer_totals_provider(std::sync::Arc::new(move || {
+             weak_totals
+@@ -1074,6 +1092,15 @@ impl NodeP2P {
+             &background_task_monitor,
+         )?);
+         op_manager.ring.attach_op_manager(&op_manager);
++        op_manager.set_telemetry_control(Arc::new(
++            crate::tracing::telemetry::TelemetryControl::new(
++                shadow_telemetry_enabled,
++                config.config.telemetry.saved_enabled,
++                config.config.telemetry.prompted,
++                config.config.telemetry.overridden_by_cli_or_env,
++                Some(config.config.config_file_dir()),
++            ),
++        ));
+ 
+         // Fan-out payload-mix (#3335) and outbound message-kind (#4956)
+         // rollups: pure OTLP-only periodic emitters backed by strictly bounded
+```
+
+---
+
+### Incident Patch 2: `c34225a5` (2026-12-15)
+**Commit Message**: feat: client ContractRequest::Unsubscribe frees a subscription slot (#6835)
+
+**File**: `.claude/rules/bug-prevention-patterns.md` (modified, +2/-2)
+```diff
+@@ -1152,8 +1152,8 @@ the wait. The window is bounded, not closed. A re-host from state already on
+ disk also requires the contract code on disk, because a partial reclamation
+ can delete the code and leave the state. This is the "manually-inlined side
+ effects" row applied to hosting. The subscribe finalisers in `subscribe.rs`
+-announce on their own: they register demand (`add_local_client`, a downstream
+-subscriber) rather than cache hosting, so they are not cache host formation.
++announce on their own: they register demand (local interest via
++`take_subscribe_interest`, a downstream subscriber) rather than cache hosting, so they are not cache host formation.
+ 
+ ### Audit
+ 
+```
+
+**File**: `.claude/rules/ring.md` (modified, +14/-0)
+```diff
+@@ -698,6 +698,20 @@ Concrete cases in this crate:
+   `cleanup_contract_if_no_interest` → `unindex_contract_hash` in the
+   window between guard drop and indexing. See PR #4129 (introduced the
+   race) and PR #4171 (restored the discipline).
++- `Ring::take_client_interest` calls `InterestManager::add_local_client`
++  while holding the ring's `client_subscriptions` entry guard, so the
++  WebSocket clients' single interest refcount is taken only while a client
++  is registered and cannot be handed back by the last client's removal
++  before it is taken (#6685). The order is `client_subscriptions`, then the
++  interest manager's maps; the interest manager never reaches back into the
++  ring, so keep it that way. Client interest is held once per contract,
++  never once per subscribe op: take it only through
++  `subscribe::take_subscribe_interest` and release only what the ring hands
++  back: `released_interests` (disconnect), `released_interest` (unsubscribe)
++  and `client_interest_count` (eviction teardown,
++  `teardown_evicted_in_use_contract`, which clears the hold with the clients).
++  The take records the hold even when `add_local_client` returns false (the
++  node was already interested): the refcount was still counted.
+ 
+ Audit grep when adding a new method that touches multiple DashMaps:
+ - Identify the primary map whose presence is the source of truth for
+```
+
+**File**: `Cargo.lock` (modified, +16/-16)
+```diff
+@@ -1952,7 +1952,7 @@ dependencies = [
+  "ed25519-dalek",
+  "either",
+  "freenet",
+- "freenet-stdlib 0.12.2",
++ "freenet-stdlib 0.12.4",
+  "futures 0.3.34",
+  "glob",
+  "hex",
+@@ -2155,7 +2155,7 @@ dependencies = [
+  "freenet-macros 0.1.0",
+  "freenet-quinn",
+  "freenet-quinn-proto",
+- "freenet-stdlib 0.12.2",
++ "freenet-stdlib 0.12.4",
+  "freenet-test-network",
+  "futures 0.3.34",
+  "headers",
+@@ -2301,7 +2301,7 @@ dependencies = [
+  "clap",
+  "freenet",
+  "freenet-ping-types",
+- "freenet-stdlib 0.12.2",
++ "freenet-stdlib 0.12.4",
+  "freenet-test-network",
+  "futures 0.3.34",
+  "rand 0.9.4",
+@@ -2321,7 +2321,7 @@ name = "freenet-ping-contract"
+ version = "0.1.11"
+ dependencies = [
+  "freenet-ping-types",
+- "freenet-stdlib 0.12.2",
++ "freenet-stdlib 0.12.4",
+  "serde_json",
+ ]
+ 
+@@ -2331,7 +2331,7 @@ version = "0.1.11"
+ dependencies = [
+  "chrono",
+  "clap",
+- "freenet-stdlib 0.12.2",
++ "freenet-stdlib 0.12.4",
+  "humantime",
+  "humantime-serde",
+  "serde",
+@@ -2447,9 +2447,9 @@ dependencies = [
  
  [[package]]
- name = "freenet"
--version = "0.2.176"
-+version = "0.2.177"
+ name = "freenet-stdlib"
+-version = "0.12.2"
++version = "0.12.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d8373521ac2407fbd14502b69da90d54b6e799ac94224c144289bf740c8ed6c0"
++checksum = "c22b0c2942bb0263ef559e1c0fa8378e04d727db24b3e3fc975a37aa4bd392dc"
  dependencies = [
-  "aes-gcm",
-  "ahash",
+  "arbitrary",
+  "bincode",
+@@ -2511,7 +2511,7 @@ dependencies = [
+  "byteorder",
+  "ciborium",
+  "ed25519-dalek",
+- "freenet-stdlib 0.12.2",
++ "freenet-stdlib 0.12.4",
+  "rand 0.9.4",
+  "serde",
+ ]
+@@ -4440,7 +4440,7 @@ dependencies = [
+  "blake3",
+  "chrono",
+  "clap",
+- "freenet-stdlib 0.12.2",
++ "freenet-stdlib 0.12.4",
+  "futures 0.3.34",
+  "hex",
+  "rand 0.9.4",
+@@ -7075,14 +7075,14 @@ dependencies = [
+ name = "test-contract-delta-trap"
+ version = "0.1.0"
+ dependencies = [
+- "freenet-stdlib 0.12.2",
++ "freenet-stdlib 0.12.4",
+ ]
+ 
+ [[package]]
+ name = "test-contract-integration"
+ version = "0.1.11"
+ dependencies = [
+- "freenet-stdlib 0.12.2",
++ "freenet-stdlib 0.12.4",
+  "serde",
+  "serde_json",
+ ]
+@@ -7092,21 +7092,21 @@ name = "test-contract-mock-aligned"
+ version = "0.1.0"
+ dependencies = [
+  "blake3",
+- "freenet-stdlib 0.12.2",
++ "freenet-stdlib 0.12.4",
+ ]
+ 
+ [[package]]
+ name = "test-contract-requires-related"
+ version = "0.1.0"
+ dependencies = [
+- "freenet-stdlib 0.12.2",
++ "freenet-stdlib 0.12.4",
+ ]
+ 
+ [[package]]
+ name = "test-contract-update-nochange"
+ version = "0.1.0"
+ dependencies = [
+- "freenet-stdlib 0.12.2",
++ "freenet-stdlib 0.12.4",
+  "serde",
+  "serde_json",
+ ]
+@@ -7116,15 +7116,15 @@ name = "test-contract-update-validates"
+ version = "0.1.0"
+ dependencies = [
+  "blake3",
+- "freenet-stdlib 0.12.2",
++ "freenet-stdlib 0.12.4",
+ ]
+ 
+ [[package]]
+ name = "test-contract-update-validates-off"
+ version = "0.1.0"
+ dependencies = [
+  "blake3",
+- "freenet-stdlib 0.12.2",
++ "freenet-stdlib 0.12.4",
+ ]
+ 
+ [[package]]
 ```
 
-**File**: `crates/core/Cargo.toml` (modified, +1/-1)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "freenet"
--version = "0.2.176"
-+version = "0.2.177"
- edition = "2024"
- rust-version = "1.95"
- publish = true
+@@ -247,7 +247,7 @@ zip = { version = "9.0.5", default-features = false, features = ["deflate", "tim
+ # Exposure is FBS-only: `client_events/websocket.rs` falls back to
+ # Flatbuffers when no encoding is specified, and every first-party client
+ # (fdev, riverctl, River UI, the test harness) explicitly pins native.
+-freenet-stdlib = "0.12.1"
++freenet-stdlib = "0.12.4"
+ 
+ # Crypto (secrets-at-rest KEK + DEK derivation, see crates/core/src/config/kek.rs).
+ # `sha2` is already declared above (workspace-wide); only `hkdf` and `keyring`
 ```
 
-**File**: `crates/fdev/Cargo.toml` (modified, +4/-4)
+**File**: `crates/core/src/client_events.rs` (modified, +827/-36)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "fdev"
--version = "0.3.338"
-+version = "0.3.339"
- edition = "2024"
- rust-version = "1.95"
- publish = true
-@@ -14,12 +14,12 @@ readme = "README.md"
- # (v0.2.x), so we embed the matching freenet version literally — `v{ version }`
- # would expand to the fdev crate version and 404. release.yml rewrites the
- # `vX.Y.Z` segment whenever the freenet version is bumped (issue #3995).
--pkg-url = "{ repo }/releases/download/v0.2.176/fdev-{ target }.tar.gz"
-+pkg-url = "{ repo }/releases/download/v0.2.177/fdev-{ target }.tar.gz"
- pkg-fmt = "tgz"
- bin-dir = "fdev"
+@@ -71,6 +71,55 @@ use crate::contract::{contains_debug_sections, debug_sections};
+ static STARTED_WITH_SUBSCRIBE: std::sync::Mutex<Vec<(ClientId, bool)>> =
+     std::sync::Mutex::new(Vec::new());
  
- [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
--pkg-url = "{ repo }/releases/download/v0.2.176/fdev-{ target }.zip"
-+pkg-url = "{ repo }/releases/download/v0.2.177/fdev-{ target }.zip"
- pkg-fmt = "zip"
- bin-dir = "fdev.exe"
++/// Per-(client, contract) locks serialising a client's subscription
++/// registration (listener, then ring entry) against its `Unsubscribe`
++/// (listener, then ring entry) for the same contract (#6685). The Subscribe
++/// arm holds it to the end of the arm, which also covers starting the op;
++/// GET and PUT hold it only across the registration.
++///
++/// Each side touches the executor and then the ring with an await between, so
++/// without this a registration landing inside an unsubscribe's gap could leave
++/// the executor delivering to a client the ring no longer counts as demand (or
++/// the reverse). Requests run concurrently, so this orders the two critical
++/// sections, not the requests: an `Unsubscribe` sent before the `Subscribe`'s
++/// reply can still run before that registration, so a client should await
++/// the reply first. Entries are removed when the last holder lets go.
++static SUBSCRIPTION_CHANGE_LOCKS: std::sync::LazyLock<SubscriptionChangeLocks> =
++    std::sync::LazyLock::new(crate::util::compact_dashmap::compact_dashmap);
++
++type SubscriptionChangeLocks =
++    dashmap::DashMap<(ClientId, ContractInstanceId), Arc<tokio::sync::Mutex<()>>>;
++
++/// Held while a client's subscription to one contract is being registered or
++/// removed; see [`SUBSCRIPTION_CHANGE_LOCKS`].
++struct SubscriptionChangeGuard {
++    key: (ClientId, ContractInstanceId),
++    guard: Option<tokio::sync::OwnedMutexGuard<()>>,
++}
++
++impl Drop for SubscriptionChangeGuard {
++    fn drop(&mut self) {
++        drop(self.guard.take());
++        // Only this map holds the lock once no task has it or waits for it.
++        SUBSCRIPTION_CHANGE_LOCKS.remove_if(&self.key, |_, lock| Arc::strong_count(lock) == 1);
++    }
++}
++
++async fn lock_subscription_change(
++    client_id: ClientId,
++    contract: ContractInstanceId,
++) -> SubscriptionChangeGuard {
++    let key = (client_id, contract);
++    let lock = SUBSCRIPTION_CHANGE_LOCKS
++        .entry(key)
++        .or_insert_with(|| Arc::new(tokio::sync::Mutex::new(())))
++        .clone();
++    SubscriptionChangeGuard {
++        key,
++        guard: Some(lock.lock_owned().await),
++    }
++}
++
+ /// Helper function to register a subscription listener for GET/PUT operations with auto-subscribe.
+ ///
+ /// Returns `Ok(false)` when the client's `Disconnect` was handled before or
+@@ -101,6 +150,7 @@ async fn register_subscription_listener(
+         operation = operation_type,
+         "Registering subscription listener"
+     );
++    let _subscription_change = lock_subscription_change(client_id, instance_id).await;
+     let register_listener = op_manager
+         .notify_contract_handler_prioritized(
+             ContractHandlerEvent::RegisterSubscriberListener {
+@@ -223,6 +273,57 @@ pub(crate) fn should_serve_local_copy(
+     local_satisfies_request && (connection_count == 0 || is_subscribed || has_local_interest)
+ }
  
-@@ -56,7 +56,7 @@ ed25519-dalek = { version = "2", features = ["rand_core", "serde"] }
- hex = { workspace = true }
++/// Finish removing a client's subscription to `contract` from the ring:
++/// release the clients' interest refcount when the ring handed it back
++/// (`release_interest`, true only for the last WebSocket client and only if it
++/// was held), and tear down the upstream subscription if nothing on this node
++/// still needs it.
++///
++/// Returns whether the node lost local interest in `contract`. The caller
++/// tells neighbours at once, as a downstream unsubscribe does, rather than
++/// leaving them to learn it from the next interest heartbeat: the disconnect
++/// sweep batches every contract into one `ChangeInterests`, because a client
++/// can hold up to `MAX_SUBSCRIPTIONS_PER_CLIENT` and one event per contract
++/// would burst the event loop's notification channel.
++///
++/// Shared by the disconnect sweep (once per contract the client held) and a
++/// client's `Unsubscribe` (for the one contract), so the two cannot drift.
++async fn release_client_subscription(
++    op_manager: &Arc<OpManager>,
++    contract: &ContractKey,
++    release_interest: bool,
++) -> bool {
++    let lost_interest =
++        release_interest && op_manager.interest_manager.remove_local_client(contract);
++
++    // Send Unsubscribe upstream when no interest remains.
++    // FLIP (keystone P6, #4642): the collapse decision is driven by the
++    // reconcile controller's strict-farther interest gate
++    // (`reconcile_wants_collapse` = `!contract_in_use`), replacing the
++    // legacy ANY-downstream `should_unsubscribe_upstream`. The teardown
++    // still targets the STORED upstream (narrow flip keeps the flag).
++    // `contract_in_use` also counts a recent local GET/PUT, so a contract
++    // read within the lease window keeps its upstream for now (#4738).
++    if op_manager.reconcile_wants_collapse(
++        contract,
++        crate::node::network_status::ReconcileShadowSite::Collapse,
++    ) {
++        l
+```
+
+**File**: `crates/core/src/client_events/websocket.rs` (modified, +3/-3)
+```diff
+@@ -2656,9 +2656,9 @@ fn rate_limited_target(req: &ClientRequest<'_>) -> Option<String> {
+                 Some(format!("contract {}", contract.key().id()))
+             }
+             ContractRequest::Update { key, .. } => Some(format!("contract {}", key.id())),
+-            ContractRequest::Get { key, .. } | ContractRequest::Subscribe { key, .. } => {
+-                Some(format!("contract {key}"))
+-            }
++            ContractRequest::Get { key, .. }
++            | ContractRequest::Subscribe { key, .. }
++            | ContractRequest::Unsubscribe { key } => Some(format!("contract {key}")),
+             // `ContractRequest` is `#[non_exhaustive]`, so a variant added in
+             // freenet-stdlib lands here and falls back to the unnamed message.
+             _ => None,
+```
+
+**File**: `crates/core/src/contract.rs` (modified, +23/-1)
+```diff
+@@ -5649,6 +5649,8 @@ pub(crate) fn queue_full_response_for(
+         | ContractHandlerEvent::UpdateNoChange { .. }
+         | ContractHandlerEvent::RegisterSubscriberListener { .. }
+         | ContractHandlerEvent::RegisterSubscriberListenerResponse { .. }
++        | ContractHandlerEvent::UnregisterSubscriberListener { .. }
++        | ContractHandlerEvent::UnregisterSubscriberListenerResponse { .. }
+         | ContractHandlerEvent::QuerySubscriptions { .. }
+         | ContractHandlerEvent::QuerySubscriptionsResponse
+         | ContractHandlerEvent::GetSummaryResponse { .. }
+@@ -8261,6 +8263,25 @@ where
+                 );
+             }
+         }
++        ContractHandlerEvent::UnregisterSubscriberListener { key, client_id } => {
++            let was_subscribed = contract_handler
++                .executor()
++                .remove_client_subscription(key, client_id);
++            if let Err(error) = contract_handler
++                .channel()
++                .send_to_sender(
++                    id,
++                    ContractHandlerEvent::UnregisterSubscriberListenerResponse { was_subscribed },
++                )
++                .await
++            {
++                tracing::debug!(
++                    error = %error,
++                    contract = %key,
++                    "Failed to send UnregisterSubscriberListener response (client may have disconnected)"
++                );
++            }
++        }
+         ContractHandlerEvent::QuerySubscriptions { callback } => {
+             // Get subscription information from the executor and send it through the callback
+             let subscriptions = contract_handler.executor().get_subscription_info();
+@@ -8427,6 +8448,7 @@ where
+         | ContractHandlerEvent::UpdateResponse { .. }
+         | ContractHandlerEvent::UpdateNoChange { .. }
+         | ContractHandlerEvent::RegisterSubscriberListenerResponse { .. }
++        | ContractHandlerEvent::UnregisterSubscriberListenerResponse { .. }
+         | ContractHandlerEvent::QuerySubscriptionsResponse
+         | ContractHandlerEvent::GetSummaryResponse { .. }
+         | ContractHandlerEvent::GetDeltaResponse { .. }
+@@ -16374,7 +16396,7 @@ mod hol_4391_tests {
+         let teardown = crate::ring::EvictedInUseTeardown {
+             key,
+             downstream_peers: Vec::new(),
+-            local_client_count: 0,
++            client_interest_count: 0,
+             delegate_subscription_count: 1,
+         };
+         crate::operations::sync_interest_for_evicted_in_use(&op_manager, &teardown);
+```
+
+**File**: `crates/core/src/contract/executor.rs` (modified, +14/-0)
+```diff
+@@ -1354,6 +1354,20 @@ pub(crate) trait ContractExecutor: Send + 'static {
+     /// Default implementation is a no-op (for mock executors that don't track subscriptions).
+     fn remove_client(&self, _client_id: ClientId) {}
  
- # internal
--freenet = { path = "../core", version = "0.2.176", features = ["testing"] }
-+freenet = { path = "../core", version = "0.2.177", features = ["testing"] }
- freenet-stdlib = { workspace = true }
- 
- [dev-dependencies]
++    /// Remove one client's subscription to one contract (the client's
++    /// `ContractRequest::Unsubscribe`): drop its notification channel and
++    /// stored summary, and release its slot toward
++    /// [`MAX_SUBSCRIPTIONS_PER_CLIENT`]. Returns whether it was subscribed.
++    ///
++    /// Default implementation is a no-op (for mock executors that don't track subscriptions).
++    fn remove_client_subscription(
++        &mut self,
++        _instance_id: ContractInstanceId,
++        _client_id: ClientId,
++    ) -> bool {
++        false
++    }
++
+     /// Reclaim a contract's on-disk storage (persisted state + parameters and
+     /// the WASM code blob) after the contract was evicted from the hosting
+     /// cache. Best-effort and idempotent: a double eviction is a no-op.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6824** (2026-12-12): build: sync main to 0.2.177 after release (@sanity)
-- **PR #6822** (2026-12-12): fix: bound the rate of contract and delegate log output (@sanity)
-- **PR #6821** (2026-12-12): fix: scope a delegate's pushed output and unregister to the apps it serves (@sanity)
-- **PR #6819** (2026-12-11): fix: bound local delegate secret storage (@sanity)
-- **PR #6817** (2026-12-11): fix(subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass (@sanity)
-- **PR #6816** (2026-12-11): fix: bound contract parameter size and count parameters in disk accounting (@sanity)
+- **PR #6837** (2026-12-15): feat(telemetry): make telemetry opt-in over HTTPS with installer and dashboard controls (#6516) (@sanity)
+- **PR #6835** (2026-12-15): feat: client ContractRequest::Unsubscribe frees a subscription slot (@sanity)
+- **PR #6833** (2026-12-14): fix(transport): version-mismatch error text no longer tells everyone to cargo install (@sanity)
+- **PR #6832** (2026-12-14): fix(dashboard): version-mismatch text no longer tells everyone to cargo install (@sanity)
+- **PR #6830** (2026-12-14): feat: geolocation for web apps, with per-app consent in the shell (@sanity)
+- **PR #6829** (2026-12-13): fix: warn loudly when install.sh cannot verify the release signature (@sanity)
 
 ---
 
@@ -1900,33 +2636,40 @@ Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: sync main to 0.2.177 after release
+## X. telemetry): make telemetry opt-in over HTTPS with installer and dashboard contro
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/code-style.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `997f6ee7`: build: sync main to 0.2.177 after release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1b07817e`: telemetry): make telemetry opt-in over HTTPS with installer and dashboard controls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/code-style.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.3.339"
-version = "0.2.177"
+  - **Rollback-safety exception (privacy/opt-in flips):** if flipping a
+    default from `true` to `false` means a crash-loop rollback to the
+    immediately-previous binary would silently re-enable the old behavior
+    when the key is omitted (e.g. `telemetry-enabled` in 0.2.178, #6516),
+    always write the key in the flip release and list it in
+    `WRITTEN_WITHOUT_A_CHOICE`. That exception can be removed one release
+    later once rollback can no longer restore a default-on binary. Also add
+    a `STALE_DEFAULTS` entry for any pre-format-3 default that should
+    re-derive (e.g. `telemetry-enabled = true` without `telemetry-prompted`,
+    or legacy plain-HTTP `telemetry-endpoint` values).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.3.338"
-version = "0.2.176"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `997f6ee7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1b07817e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

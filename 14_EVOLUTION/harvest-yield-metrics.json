@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T07:37:08.861Z",
-  "total_cycles_completed": 17969,
-  "total_learnings_persisted": 17969,
-  "total_rules_promoted": 15292,
+  "last_updated": "2026-12-15T07:49:13.511Z",
+  "total_cycles_completed": 17971,
+  "total_learnings_persisted": 17971,
+  "total_rules_promoted": 15294,
   "history": [
-    {
-      "timestamp": "2026-12-14T10:04:40.494Z",
-      "repository": "gravitl/netmaker",
-      "learningId": "learn-github-gravitl-netmaker",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T10:04:43.750Z",
-      "repository": "milvus-io/milvus",
-      "learningId": "learn-github-milvus-io-milvus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T10:04:44.934Z",
       "repository": "facebook/sam3",
@@ -1403,6 +1389,20 @@
       "repository": "StarTrail-org/LEANN",
       "learningId": "learn-github-startrail-org-leann",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T07:49:03.683Z",
+      "repository": "embassy-rs/embassy",
+      "learningId": "learn-github-embassy-rs-embassy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T07:49:13.511Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T07:37:12.541Z",
-    "lastVerified": "2026-12-15T07:37:12.541Z",
+    "lastChecked": "2026-12-15T07:49:17.229Z",
+    "lastVerified": "2026-12-15T07:49:17.229Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -211,9 +211,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-15T06:59:50.540Z",
+    "lastChecked": "2026-12-15T07:49:11.048Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-15T06:59:50.540Z"
+    "lastVerified": "2026-12-15T07:49:11.048Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1110,22 +1110,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "freenet-freenet-core": {
-    "name": "freenet-core",
+    "name": "freenet/freenet-core",
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T01:59:03.411Z",
-    "lastVerified": "2026-12-15T01:59:03.411Z",
+    "lastChecked": "2026-12-15T07:49:11.906Z",
+    "lastVerified": "2026-12-15T07:49:11.906Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "86c19720e0fc4d79485fb55fc1add3076459c59acb2215506cb791f9ef5a00f8",
+    "contentHash": "b52af7a08fe73c0dbaa4172f70c3d7d469e02e84be54e60e602f00f69722bc1a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "8b109141"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "tursodatabase-turso": {
     "name": "tursodatabase/turso",
@@ -4234,14 +4233,14 @@
     "officialUrl": "https://github.com/embassy-rs/embassy",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T21:35:18.664Z",
-    "lastVerified": "2026-12-13T21:35:18.664Z",
+    "lastChecked": "2026-12-15T07:49:01.907Z",
+    "lastVerified": "2026-12-15T07:49:01.907Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-embassy-rs-embassy",
-    "contentHash": "2b9275245ae3e10fb45fd0ee76edf1ad171fed2bb9b2c3f44707577f8226bb08",
+    "contentHash": "5f00682c976aecada517c59b0a150d251729b77373ad4f24a50bacb9e310c69b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6023,9 +6022,9 @@
   "activeloopai-deeplake": {
     "name": "deeplake",
     "officialUrl": "https://github.com/activeloopai/deeplake",
-    "lastChecked": "2026-12-14T03:36:26.865Z",
+    "lastChecked": "2026-12-15T07:49:08.717Z",
     "revisionIdentifier": "f432041f",
-    "lastVerified": "2026-12-14T03:36:26.865Z"
+    "lastVerified": "2026-12-15T07:49:08.717Z"
   },
   "sachaos-viddy": {
     "name": "viddy",
@@ -6681,9 +6680,9 @@
   "aquasecurity-trivy-operator": {
     "name": "trivy-operator",
     "officialUrl": "https://github.com/aquasecurity/trivy-operator",
-    "lastChecked": "2026-12-14T05:55:06.146Z",
+    "lastChecked": "2026-12-15T07:49:03.596Z",
     "revisionIdentifier": "afd392c9",
-    "lastVerified": "2026-12-14T05:55:06.146Z"
+    "lastVerified": "2026-12-15T07:49:03.596Z"
   },
   "open-source-legal-opencontracts": {
     "name": "OpenContracts",
@@ -9506,5 +9505,19 @@
     "lastChecked": "2026-12-15T07:36:56.124Z",
     "revisionIdentifier": "50835e2e",
     "lastVerified": "2026-12-15T07:36:56.124Z"
+  },
+  "scrapy-scrapy": {
+    "name": "scrapy",
+    "officialUrl": "https://github.com/scrapy/scrapy",
+    "lastChecked": "2026-12-15T07:48:58.650Z",
+    "revisionIdentifier": "d890731b",
+    "lastVerified": "2026-12-15T07:48:58.651Z"
+  },
+  "damascenorafael-reminders-menubar": {
+    "name": "reminders-menubar",
+    "officialUrl": "https://github.com/DamascenoRafael/reminders-menubar",
+    "lastChecked": "2026-12-15T07:49:01.001Z",
+    "revisionIdentifier": "f5330cb5",
+    "lastVerified": "2026-12-15T07:49:01.001Z"
   }
 }

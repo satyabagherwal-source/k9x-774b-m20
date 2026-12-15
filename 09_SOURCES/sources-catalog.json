@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "8b109141",
+    "sourceVersion": "1b07817e",
     "license": "NOASSERTION",
-    "contentHash": "86c19720e0fc4d79485fb55fc1add3076459c59acb2215506cb791f9ef5a00f8",
-    "lastHarvestedAt": "2026-12-14T11:48:28.138Z",
+    "contentHash": "b52af7a08fe73c0dbaa4172f70c3d7d469e02e84be54e60e602f00f69722bc1a",
+    "lastHarvestedAt": "2026-12-15T07:49:13.505Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -5343,10 +5343,10 @@
     "repository": "embassy-rs/embassy",
     "platform": "github",
     "sourceUrl": "https://github.com/embassy-rs/embassy",
-    "sourceVersion": "70938e8a",
+    "sourceVersion": "44fecf29",
     "license": "Apache-2.0",
-    "contentHash": "2b9275245ae3e10fb45fd0ee76edf1ad171fed2bb9b2c3f44707577f8226bb08",
-    "lastHarvestedAt": "2026-12-13T21:35:20.828Z",
+    "contentHash": "5f00682c976aecada517c59b0a150d251729b77373ad4f24a50bacb9e310c69b",
+    "lastHarvestedAt": "2026-12-15T07:49:03.677Z",
     "learningId": "learn-github-embassy-rs-embassy"
   },
   "jpush-aurora-imui": {

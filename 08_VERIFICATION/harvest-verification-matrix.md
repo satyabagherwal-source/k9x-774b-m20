@@ -19074,3 +19074,5 @@
 | `CYCLE-20261215-1VDZ` | `2026-12-15T07:36:57.383Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14127` | Yes (`5cc95184...`) |
 | `CYCLE-20261215-20L2` | `2026-12-15T07:37:04.118Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`bcbfd0d9...`) |
 | `CYCLE-20261215-246K` | `2026-12-15T07:37:08.780Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/startrail-org-leann-learnings.md` | Yes (`87ed7814...`) |
+| `CYCLE-20261215-HFSN` | `2026-12-15T07:49:03.671Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14128` | Yes (`5f00682c...`) |
+| `CYCLE-20261215-HNDO` | `2026-12-15T07:49:13.500Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14129` | Yes (`b52af7a0...`) |

@@ -4,24 +4,24 @@
 {
   "source_repository": "embassy-rs/embassy",
   "source_url": "https://github.com/embassy-rs/embassy",
-  "source_version": "70938e8a",
+  "source_version": "44fecf29",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-13T21:35:21.275Z",
+  "timestamp": "2026-12-15T07:49:04.015Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-embassy-rs-embassy",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [embassy-rs/embassy](https://github.com/embassy-rs/embassy) (Revision: `70938e8a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T21:35:21.275Z`  
+> **Provenance**: Harvested from [embassy-rs/embassy](https://github.com/embassy-rs/embassy) (Revision: `44fecf29`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T07:49:04.015Z`  
 > **Learning ID**: `learn-github-embassy-rs-embassy`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: B (Product Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from embassy-rs/embassy:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T21:35:18.664Z  
+> **Harvest Timestamp**: 2026-12-15T07:49:01.907Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Modern embedded framework, using Rust and async.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10220 stars
+- **Stars / Engagement**: 10221 stars
 
 ---
 
@@ -1540,14 +1540,13 @@ pub(crate) fn mcu_frequency() -> u32 {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7817** (2026-12-13): **fix(embassy-nrf): reject IEEE 802.15.4 frames with invalid PHR**
-  *Symptoms*: The RADIO can report CrcOk for a frame whose PHR is shorter than the FCS. receive() then returned Ok, and Packet::len() underflowed and panicked.  Check the PHR before the CRC status and return the new Error::InvalidLength(u8) for a PHR outside 2..=127.  Fixes [#7816](https://github.com/embassy-rs/embassy/issues/7816)
+- **Issue #7825** (2026-12-14): **embassy-stm32: expose subghz only with enabled time feature**
+  *Symptoms*: Fixes #7800
   **Post-Mortem & Fix Analysis**:
-  > 👋 Hi @bobsrac, welcome back! Heads up: Embassy now has an [AI policy](https://github.com/embassy-rs/embassy/blob/main/CONTRIBUTING.md#ai-policy). Please give it a read! 
-  > Yes, it was drafted by AI, but I edited and reviewed.  I'll not use AI to draft such PR text in the future.  Thanks for the heads up on that policy.  
+  > 👋 Hi @jue89, welcome back! Heads up: Embassy now has an [AI policy](https://github.com/embassy-rs/embassy/blob/main/CONTRIBUTING.md#ai-policy). Please give it a read! 
 
-- **Issue #7816** (2026-12-13): **embassy-nrf ieee802154: `receive()` returns `Ok` for frames with PHR < 2, then `Packet::len()` underflows and panics**
-  *Symptoms*: ### Summary  `Radio::receive()` returns `Ok(())` whenever `CRCSTATUS == CrcOk` and never checks the received PHY header (PHR), which is packet length. `Packet::len()` then computes `buffer[PHY_HDR] - CRC` in `u8`.  The nRF52840 RADIO occasionally reports `CrcOk` for a received frame whose PHR is 0 or 1. On such a frame:  - **With `overflow-checks = true`,** `len()` panics. - **Without overflow checks,** `len()` wraps to 254 or 255, and `Deref`   (`&self.buffer[DATA][..len]`) panics on the out-of-range slice.  Either way, a single stray frame on the channel can take down any device that uses `Radio::receive`.  Affected code on `main` (86c47b42db84f41dc104373cd9b1ddfe1a2f92da), and identically in 0.8.0 and 0.9.0:  - `receive()`: https://github.com/embassy-rs/embassy/blob/86c47b42db84f41dc104373cd9b1ddfe1a2f92da/embassy-nrf/src/radio/ieee802154.rs#L317-L352 - `Packet::len()`: https://github.com/embassy-rs/embassy/blob/86c47b42db84f41dc104373cd9b1ddfe1a2f92da/embassy-nrf/src/radio/ieee802154.rs#L492-L494 - `Deref`: https://github.com/embassy-rs/embassy/blob/86c47b42db84f41dc104373cd9b1ddfe1a2f92da/embassy-nrf/src/radio/ieee802154.rs#L523-L525  ### How it was observed  The test used [nRF52840 dongles](https://www.nordicsemi.com/Products/Development-hardware/nRF52840-Dongle) on channel 26, with embassy-nrf 0.8.0 receivers.  **Source.** One dongle switched its RADIO to a raw layout: no length field (`LFLEN = 0`), CRC disabled, static length 3. It then sent `[PHR, a, b]`, with PHR = 
+- **Issue #7821** (2026-12-14): **unflaky the cyw43 test**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1564,85 +1563,268 @@ pub(crate) fn mcu_frequency() -> u32 {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6d5e71db` (2026-12-12)
-**Commit Message**: fix(embassy-nrf): reject IEEE 802.15.4 frames with invalid PHR
+### Incident Patch 1: `c0b1e566` (2026-12-11)
+**Commit Message**: sync: panic on RwLock reader count overflow
 
-The RADIO can report CrcOk for a frame whose PHR is shorter than the FCS.
-receive() then returned Ok, and Packet::len() underflowed and panicked.
+After usize::MAX leaked read guards, the count wrapped to 0 and
+try_write() succeeded next to a live reader.
 
-Check the PHR before the CRC status and return the new
-Error::InvalidLength(u8) for a PHR outside 2..=127.
-
-Fixes #7816
-
-**File**: `embassy-nrf/CHANGELOG.md` (modified, +1/-0)
+**File**: `embassy-sync/CHANGELOG.md` (modified, +1/-0)
 ```diff
 @@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  <!-- next-header -->
  ## Unreleased - ReleaseDate
  
-+- fixed: `radio::ieee802154`: `Radio::receive` returns the new `Error::InvalidLength` for a received PHR outside 2..=127 instead of `Ok`, so `Packet::len` can no longer underflow and panic on a false `CrcOk` (#7816).
- - changed: USB: the `usbhs` driver makes a high-speed device. It needs the `high-speed` feature of embassy-usb; without it `embassy_usb::Builder::new` panics.
- - fixed: clear inherited GPIO wake sources in `init()` so unhandled pins do not block async GPIO PORT interrupts.
- - added: support for nrf54lm20b (`nrf54lm20b-app-s` feature). It shares the nrf54lm20a drivers and additionally has the `AXONS` interrupt.
++- `RwLock` panics if its reader count overflows, which needs `usize::MAX` leaked read guards, instead of letting a writer in while a reader is alive.
+ - Breaking: `MutexGuard<M, T>` is `Sync` only if `T: Sync`.
+ - Breaking: `RwLock<M, T>` is `Sync` only if `T: Send + Sync`.
+ - Breaking: `LazyLock<T, F>` is `Sync` only if `T: Send + Sync` and `F: Send`, and `OnceLock<T>` only if `T: Send + Sync`.
 ```
 
-**File**: `embassy-nrf/src/radio/ieee802154.rs` (modified, +9/-1)
+**File**: `embassy-sync/src/rwlock.rs` (modified, +2/-2)
 ```diff
-@@ -313,7 +313,8 @@ impl<'d> Radio<'d> {
-     ///
-     /// This methods returns the `Ok` variant if the CRC included the packet was successfully
-     /// validated by the hardware; otherwise it returns the `Err` variant. In either case, `packet`
--    /// will be updated with the received packet's data
-+    /// will be updated with the received packet's data. If the received PHR (length) is invalid,
-+    /// `Err(Error::InvalidLength)` is returned and `packet` must not be used.
-     pub async fn receive(&mut self, packet: &mut Packet) -> Result<(), Error> {
-         let s = self.state;
-         let r = self.r;
-@@ -343,6 +344,13 @@ impl<'d> Radio<'d> {
-         dma_end_fence();
-         DropGuard::dismiss(dropper);
+@@ -81,7 +81,7 @@ where
+                     s.waker.register(cx.waker());
+                     false
+                 } else {
+-                    s.readers += 1;
++                    s.readers = s.readers.checked_add(1).expect("too many RwLock readers");
+                     true
+                 }
+             });
+@@ -126,7 +126,7 @@ where
+                 if s.writer {
+                     return Err(());
+                 }
+-                s.readers += 1;
++                s.readers = s.readers.checked_add(1).expect("too many RwLock readers");
+                 Ok(())
+             })
+             .map_err(|_| TryLockError)?;
+```
+
+---
+
+### Incident Patch 2: `573d211a` (2026-12-11)
+**Commit Message**: sync: panic if OnceLock::get_or_init's function initializes the lock
+
+get_or_init stored f's value without checking again whether f had
+initialized the lock itself, overwriting a value that f could still
+hold a reference to.
+
+**File**: `embassy-sync/CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ <!-- next-header -->
+ ## Unreleased - ReleaseDate
  
-+        // The PHR is checked before the CRC: with a PHR shorter than the FCS the hardware CRC
-+        // compare is meaningless and can report `CrcOk`, and `Packet::len` would underflow.
-+        let phr = packet.buffer[Packet::PHY_HDR];
-+        if !(Packet::CRC..=Packet::MAX_PSDU_LEN).contains(&phr) {
-+            return Err(Error::InvalidLength(phr));
-+        }
-+
-         let crc = r.rxcrc().read().rxcrc() as u16;
-         if r.crcstatus().read().crcstatus() == vals::Crcstatus::CrcOk {
-             Ok(())
++- `OnceLock::get_or_init()` panics if the initialization function initializes the same `OnceLock`, instead of overwriting the value it set.
+ - Fix `LazyLock` running its initialization function again when that function accesses the same `LazyLock`, and dropping it twice when it panics. Accessing the `LazyLock` from its initialization function, or after it panicked, now panics.
+ 
+ ## 0.9.0 - 2026-12-07
 ```
 
-**File**: `embassy-nrf/src/radio/mod.rs` (modified, +3/-0)
+**File**: `embassy-sync/src/once_lock.rs` (modified, +22/-1)
 ```diff
-@@ -39,6 +39,8 @@ pub enum Error {
-     ChannelInUse,
-     /// CRC check failed
-     CrcFailed(u16),
-+    /// Received PHY header (length) is invalid
-+    InvalidLength(u8),
+@@ -107,6 +107,10 @@ impl<T> OnceLock<T> {
+     }
+ 
+     /// Get a reference to the underlying value, initializing it if it does not exist.
++    ///
++    /// # Panics
++    ///
++    /// Panics if `f` initializes the `OnceLock`.
+     pub fn get_or_init<F>(&self, f: F) -> &T
+     where
+         F: FnOnce() -> T,
+@@ -116,7 +120,14 @@ impl<T> OnceLock<T> {
+         critical_section::with(|_| {
+             // If the value is not set, set it.
+             if !self.init.load(Ordering::Relaxed) {
+-                self.data.set(MaybeUninit::new(f()));
++                let value = f();
++                // `f` must not set the value itself: overwriting it would change a value that
++                // `f` may hold references to.
++                assert!(
++                    !self.init.load(Ordering::Relaxed),
++                    "OnceLock initialized by its own initialization function"
++                );
++                self.data.set(MaybeUninit::new(value));
+                 self.init.store(true, Ordering::Release);
+             }
+         });
+@@ -167,6 +178,16 @@ impl<T> OnceLock<T> {
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    #[should_panic(expected = "OnceLock initialized by its own initialization function")]
++    fn once_lock_reentrant_init() {
++        let lock = OnceLock::new();
++        lock.get_or_init(|| {
++            lock.init(1).unwrap();
++            2
++        });
++    }
++
+     #[test]
+     fn once_lock() {
+         let lock = OnceLock::new();
+```
+
+---
+
+### Incident Patch 3: `9e7f4a89` (2026-12-11)
+**Commit Message**: sync: make LazyLock init panic-safe and reject reentrant init
+
+Track a RUNNING state while the init function runs, so a reentrant get()
+panics instead of taking the consumed function again, and a POISONED
+state after it panics, so Drop doesn't drop the function twice.
+
+**File**: `embassy-sync/CHANGELOG.md` (modified, +2/-0)
+```diff
+@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ <!-- next-header -->
+ ## Unreleased - ReleaseDate
+ 
++- Fix `LazyLock` running its initialization function again when that function accesses the same `LazyLock`, and dropping it twice when it panics. Accessing the `LazyLock` from its initialization function, or after it panicked, now panics.
++
+ ## 0.9.0 - 2026-12-07
+ 
+ New mutex trait, `AtomicWaker` is lock-free, and there is a new `RpcService` primitive.
+```
+
+**File**: `embassy-sync/src/lazy_lock.rs` (modified, +50/-15)
+```diff
+@@ -3,10 +3,19 @@
+ use core::cell::UnsafeCell;
+ use core::mem::ManuallyDrop;
+ #[cfg(not(feature = "portable-atomic"))]
+-use core::sync::atomic::{AtomicBool, Ordering};
++use core::sync::atomic::{AtomicU8, Ordering};
+ 
+ #[cfg(feature = "portable-atomic")]
+-use portable_atomic::{AtomicBool, Ordering};
++use portable_atomic::{AtomicU8, Ordering};
++
++/// `data.f` is valid.
++const UNINIT: u8 = 0;
++/// The init function is running. Neither field of `data` is valid.
++const RUNNING: u8 = 1;
++/// `data.value` is valid.
++const INIT: u8 = 2;
++/// The init function panicked. Neither field of `data` is valid.
++const POISONED: u8 = 3;
+ 
+ /// The `LazyLock` is a synchronization primitive that allows for
+ /// initializing a value once, and allowing others to obtain a
+@@ -25,9 +34,14 @@ use portable_atomic::{AtomicBool, Ordering};
+ /// let reference = VALUE.get();
+ /// assert_eq!(reference, &20);
+ /// ```
++///
++/// # Panics
++///
++/// Getting the value panics if the initialization function accesses the same `LazyLock`, or if it
++/// panicked before.
+ #[derive(Debug)]
+ pub struct LazyLock<T, F = fn() -> T> {
+-    init: AtomicBool,
++    state: AtomicU8,
+     data: UnsafeCell<Data<T, F>>,
  }
  
- impl core::fmt::Display for Error {
-@@ -51,6 +53,7 @@ impl core::fmt::Display for Error {
+@@ -47,7 +61,7 @@ impl<T, F: FnOnce() -> T> LazyLock<T, F> {
+     /// Create a new uninitialized `StaticLock`.
+     pub const fn new(init_fn: F) -> Self {
+         Self {
+-            init: AtomicBool::new(false),
++            state: AtomicU8::new(UNINIT),
+             data: UnsafeCell::new(Data {
+                 f: ManuallyDrop::new(init_fn),
+             }),
+@@ -90,7 +104,7 @@ impl<T, F: FnOnce() -> T> LazyLock<T, F> {
+     /// initialized and visible on the current core.
+     #[inline]
+     fn ensure_init_fast(&self) {
+-        if !self.init.load(Ordering::Acquire) {
++        if self.state.load(Ordering::Acquire) != INIT {
+             self.ensure_init();
+         }
+     }
+@@ -99,25 +113,39 @@ impl<T, F: FnOnce() -> T> LazyLock<T, F> {
+     /// When this function returns, `self.data` is guaranteed to be
+     /// initialized and visible on the current core.
+     fn ensure_init(&self) {
+-        critical_section::with(|_| {
+-            if !self.init.load(Ordering::Acquire) {
+-                let data = unsafe { &mut *self.data.get() };
+-                let f = unsafe { ManuallyDrop::take(&mut data.f) };
++        critical_section::with(|_| match self.state.load(Ordering::Acquire) {
++            INIT => {}
++            RUNNING => panic!("LazyLock initialization function accessed the LazyLock"),
++            POISONED => panic!("LazyLock initialization function panicked"),
++            _ => {
++                // Mark it running before taking `f`, so that a reentrant call doesn't take it again.
++                self.state.store(RUNNING, Ordering::Relaxed);
++                let f = unsafe { ManuallyDrop::take(&mut (*self.data.get()).f) };
++
++                // If `f` panics, it has been consumed, so `Drop` must not drop it again.
++                struct Poison<'a>(&'a AtomicU8);
++                impl Drop for Poison<'_> {
++                    fn drop(&mut self) {
++                        self.0.store(POISONED, Ordering::Relaxed);
++                    }
++                }
++                let poison = Poison(&self.state);
+                 let value = f();
+-                data.value = ManuallyDrop::new(value);
++                core::mem::forget(poison);
+ 
+-                self.init.store(true, Ordering::Release);
++                unsafe { (*self.data.get()).value = ManuallyDrop::new(value) };
++                self.state.store(INIT, Ordering::Release);
              }
-             Self::ChannelInUse => f.write_str("channel in use"),
-             Self::CrcFailed(v0) => write!(f, "CRC check failed: {v0:#06x}"),
-+            Self::InvalidLength(v0) => write!(f, "invalid received length: {v0}"),
+         });
+     }
+ }
+ 
+ impl<T, F> Drop for LazyLock<T, F> {
+     fn drop(&mut self) {
+-        if self.init.load(Ordering::Acquire) {
+-            unsafe { ManuallyDrop::drop(&mut self.data.get_mut().value) };
+-        } else {
+-            unsafe { ManuallyDrop::drop(&mut self.data.get_mut().f) };
++        match *self.state.get_mut() {
++            INIT => unsafe { ManuallyDrop::drop(&mut self.data.get_mut().value) },
++            UNINIT => unsafe { ManuallyDrop::drop(&mut self.data.get_mut().f) },
++            _ => {}
          }
      }
  }
+@@ -148,6 +176,13 @@ mod tests {
+         assert_eq!(value, 20);
+     }
+ 
++    #[test]
++    #[should_panic(expected = "LazyLock initialization function accessed the LazyLock")]
++    fn test_lazy_lock_reentrant() {
++        static VALUE: LazyLock<u32> = LazyLock::new(|| *VALUE.get() + 1);
++        VALUE.get();
++    }
++
+     static DROP_CHECKER: AtomicU32 = AtomicU32::new(0);
+     #[derive(Debug)]
+     struct DropCheck;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7825** (2026-12-14): embassy-stm32: expose subghz only with enabled time feature (@jue89)
+- **PR #7821** (2026-12-14): unflaky the cyw43 test (@Dirbaio)
+- **PR #7820** (2026-12-14): sync: use critical section for atomic waker (@Dirbaio)
+- **PR #7819** (2026-12-14): sync: soundness fixes (@Dirbaio)
+- **PR #7818** (2026-12-13): fix(embassy-net-wiznet): resync RX after a corrupted frame size header (@brainstorm)
 - **PR #7817** (2026-12-13): fix(embassy-nrf): reject IEEE 802.15.4 frames with invalid PHR (@bobsrac)
-- **PR #7814** (2026-12-11): executor: fix several unsoundnesses (@Dirbaio)
-- **PR #7813** (2026-12-11): Fix typo in AI guidelines (@Finomnis)
-- **PR #7809** (2026-12-11): more cleanup (@Dirbaio)
-- **PR #7808** (2026-12-10): Remove unreviewed/unneeded/nonworking features (@Dirbaio)
-- **PR #7807** (2026-12-10): stm32: remove suspend traits, cleanup crypto so they're not needed (@Dirbaio)
 
 ---
 
@@ -1662,21 +1844,21 @@ Fixes #7816
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. embassy-nrf): reject IEEE 802.15.4 frames with invalid PHR
+## X. sync: panic on RwLock reader count overflow
 
 **RULE**:
-When implementing operations in `embassy-nrf/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `embassy-sync/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6d5e71db`: embassy-nrf): reject IEEE 802.15.4 frames with invalid PHR. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c0b1e566`: sync: panic on RwLock reader count overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-nrf/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-sync/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- fixed: `radio::ieee802154`: `Radio::receive` returns the new `Error::InvalidLength` for a received PHR outside 2..=127 instead of `Ok`, so `Packet::len` can no longer underflow and panic on a false `CrcOk` (#7816).
+- `RwLock` panics if its reader count overflows, which needs `usize::MAX` leaked read guards, instead of letting a writer in while a reader is alive.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1686,7 +1868,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6d5e71db` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c0b1e566` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

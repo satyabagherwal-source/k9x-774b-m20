@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T07:37:17.335Z",
+  "updated_at": "2026-12-15T07:49:19.160Z",
   "stats": {
-    "total_discovered": 18525,
-    "approved_pending_harvest": 17628,
+    "total_discovered": 18528,
+    "approved_pending_harvest": 17629,
     "harvested_count": 0,
-    "rejected_count": 897,
+    "rejected_count": 899,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17557,
+      "COMMUNITY_AND_EXPERT": 17560,
       "OFFICIAL_DOCUMENTATION": 551,
       "STANDARDS_AND_SPECIFICATIONS": 235,
       "ENGINEERING_BLOGS": 10,
@@ -401301,6 +401301,58 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
         "fileName": "startrail-org-leann-learnings.md"
+      }
+    },
+    "SRC-17E03EC4CDFE": {
+      "id": "SRC-17E03EC4CDFE",
+      "url": "http://telemetry.freenet.org:4318`",
+      "title": "http://telemetry.freenet.org:4318`",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T07:49:18.900Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
+        "fileName": "freenet-freenet-core-learnings.md"
+      }
+    },
+    "SRC-FA39E35252C0": {
+      "id": "SRC-FA39E35252C0",
+      "url": "https://telemetry.freenet.org`/",
+      "title": "https://telemetry.freenet.org`/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T07:49:19.027Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
+        "fileName": "freenet-freenet-core-learnings.md"
+      }
+    },
+    "SRC-AD496F9C4ED2": {
+      "id": "SRC-AD496F9C4ED2",
+      "url": "http://nova.locut.us:4318`",
+      "title": "http://nova.locut.us:4318`",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T07:49:19.160Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
+        "fileName": "freenet-freenet-core-learnings.md"
       }
     }
   }

@@ -19107,3 +19107,5 @@ Every entry in this ledger must capture:
 | `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `b8ee4f11` | Multi-dimensional audit evidence | 2026-12-15T07:36:57.387Z |
 | `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `520c7ec9` | Multi-dimensional audit evidence | 2026-12-15T07:37:04.123Z |
 | `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `235f84c6` | Multi-dimensional audit evidence | 2026-12-15T07:37:08.784Z |
+| `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `44fecf29` | Multi-dimensional audit evidence | 2026-12-15T07:49:03.677Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `1b07817e` | Multi-dimensional audit evidence | 2026-12-15T07:49:13.505Z |
