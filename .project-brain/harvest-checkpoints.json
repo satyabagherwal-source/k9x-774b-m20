@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T19:28:22.919Z",
+  "last_updated": "2026-12-15T19:43:17.059Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4581,14 +4581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-beclab-olares",
-      "content_hash": "cb845e5ecfaecc56e250eb13308f53860cc5dd08a65c639e2fb9ae5e7e2f00b1",
-      "verified_at": "2026-12-14T16:50:55.294Z",
+      "content_hash": "3cd3ab19fb841336aa607ed82380f5f1185d02735f2db8f2dd527e4bdee3f247",
+      "verified_at": "2026-12-15T19:43:17.058Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T16:50:55.294Z"
+      "last_updated": "2026-12-15T19:43:17.058Z"
     },
     "cryfs/cryfs": {
       "repository": "cryfs/cryfs",

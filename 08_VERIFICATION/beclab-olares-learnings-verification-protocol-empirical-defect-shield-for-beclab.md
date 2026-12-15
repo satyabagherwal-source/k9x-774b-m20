@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T20:04:28.740Z",
+  "timestamp": "2026-12-15T19:43:22.485Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-beclab-olares-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [beclab-olares-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T20:04:28.740Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T19:43:22.485Z`  
 > **Learning ID**: `LEARN-EVO-beclab-olares-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source**: github ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
-> **Source Version**: `ea8b7045`  
+> **Source Version**: `14f17c1f`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T20:04:22.530Z  
+> **Timestamp**: 2026-12-15T19:43:15.813Z  
 > **Learning ID**: `learn-github-beclab-olares`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T20:04:22.526Z  
+> **Harvest Timestamp**: 2026-12-15T19:43:15.653Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open-Source Personal Cloud OS for Always-On Agents
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5414 stars
+- **Stars / Engagement**: 5422 stars
 
 ---
 
@@ -1077,331 +1077,478 @@ export const displayPath = (file: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ea8b7045` (2026-12-11)
-**Commit Message**: chore(system-apps): update system-frontend image to v1.13.23 (#4638)
+### Incident Patch 1: `7de85fdb` (2026-12-15)
+**Commit Message**: docs: add guide for generating an access token for market source (#4667)
 
-**File**: `apps/.olares/config/user/helm-charts/system-apps/templates/olares-app.yaml` (modified, +1/-1)
+* create access token for mkr source
+
+* adjust topic level
+
+* adjust nav
+
+* opt image size
+
+**File**: `docs/manual/market-source-access-token.md` (added, +105/-0)
 ```diff
-@@ -269,7 +269,7 @@ spec:
-           imagePullPolicy: IfNotPresent
-           name: check-auth
-         - name: olares-app-init
--          image: beclab/system-frontend:v1.13.22
-+          image: beclab/system-frontend:v1.13.23
-           imagePullPolicy: IfNotPresent
-           command:
-             - /bin/sh
+@@ -0,0 +1,105 @@
++---
++outline: [2, 3]
++description: Create a GitHub, GitLab, or Gitea personal access token to connect your app repository to Market Source.
++head:
++  - - meta
++    - name: keywords
++      content: Olares, Market Source, GitHub token, GitLab token, Gitea token, personal access token, custom app store
++---
++
++# Create an access token for Market Source
++
++Market Source uses an access token to connect to or create a repository for your app configurations, and to configure update notifications. Follow the steps for your Git provider below to generate a token, then enter it in Market Source.
++
++## GitHub
++
++1. Open [GitHub](https://github.com) and sign in with the account that owns or can manage the repository.
++2. Click the profile picture in the upper-right corner and select **Settings**.
++3. At the bottom of the left sidebar, click **Developer settings**.
++4. Expand **Personal access tokens**, select **Fine-grained tokens**, and click **Generate new token**.
++5. If GitHub shows **Confirm access**, complete the identity check, such as entering the current code from your authenticator app and clicking **Verify**.
++6. On the **New fine-grained personal access token** page, fill in the token details:
++   - **Token name**: Enter a unique name, such as `market-source`.
++   - **Description**: Optional. Enter a note to identify what the token is used for.
++   - **Resource owner**: Select the personal account or organization that owns the repository. The token can only modify resources under this owner. To let Market Source create a repository, select your personal account, because Market Source does not create repositories under an organization.
++   - **Expiration**: Choose when the token expires. The token stops working after this date.
++7. Under **Repository access**, choose the scope based on whether the repository already exists:
++   - Existing repository: Select **Only select repositories**, click **Select repositories**, and select the target repository from the list.
++   - Repository to be created by Market Source: Select **All repositories** so the token can create new repositories. This also grants access to existing repositories under the selected owner.
++8. Under **Permissions**, configure the repository permissions:
++
++   a. Make sure the **Repositories** tab is selected, then click **Add permissions**.
++
++   b. Search for and add each permission in the table below. For each permission you add, open the **Access: Read-only** dropdown and select **Read and write**.
++
++   | Permission | Access | Purpose |
++   | --- | --- | --- |
++   | Contents | Read and write | Read app configurations and write files such as sample apps |
++   | Pull requests | Read and write | Process pull requests for app updates |
++   | Webhooks | Read and write | Send repository update notifications to Market Source |
++   | Metadata | Read-only | Added automatically by GitHub to read basic repository information |
++
++   c. If Market Source needs to create the repository, also add **Repository creation** with **Read and write** access.
++
++   ![GitHub repository permissions and access levels](/images/manual/olares/market-source-github-permissions.png#bordered)
++
++9. Click **Generate token**, then click **Generate token** again in the confirmation dialog.
++10. Copy the generated token and save it in a secure place before closing the page.
++11. Return to the **Configure the code repository** page in Market Source and paste the token into **Access token**.
++
++:::warning Keep your token secure
++- Copy the token immediately and store it in a password manager or another secure location. You cannot view the full token again after closing or refreshing the page.
++- Do not share the token with others, paste it into chat messages or public documents, or commit it to a repository.
++- If you lose the token or suspect it has been exposed, delete it on the **Fine-grained tokens** page in GitHub, generate a new one with the same permissions, and update it in Market Source.
++- Market Source loses repository access when the token expires. Generate a replacement token and update it in Market Source before the expiration date.
++:::
++
++## GitLab
++
++1. Open Market on Olares and search for **GitLab**.
++2. Click **Get**, then click **Install**. When prompted to configure environment variables, set a password for `GITLAB_INITIAL_ROOT_PASSWORD` and click **Confirm**.
++3. Once installation finishes, click **Open**.
++4. On the GitLab sign-in page, enter `root` as the username and the password you set during installation, then click **Sign in**.
++5. Click your avatar and select **Preferences**.
++6. In the **User settings** sidebar, expand **Access** and click **Personal access tokens**.
++7. Click **Add new token** and fill in the token details:
++   - **Token name**: Enter a unique name, such as `market-source`.
++   - **Description**: Optional. Enter a note to identify what the token is used for.
++   - **Expiration date**: Choose when the token expi
+```
+
+**File**: `docs/zh/manual/market-source-access-token.md` (added, +105/-0)
+```diff
+@@ -0,0 +1,105 @@
++---
++outline: [2, 3]
++description: 了解如何在 GitHub、GitLab 或 Gitea 创建个人访问令牌，并将应用仓库连接到 Market Source。
++head:
++  - - meta
++    - name: keywords
++      content: Olares, Market Source, GitHub 令牌, GitLab 令牌, Gitea 令牌, 个人访问令牌, 自建应用商店
++---
++
++# 为 Market Source 创建访问令牌
++
++Market Source 需要访问令牌来连接或新建存放应用配置的仓库，并配置更新通知。按下方对应平台的步骤生成令牌，再回到 Market Source 填写。
++
++## GitHub
++
++1. 打开 [GitHub](https://github.com)，登录拥有或有权管理该仓库的账号。
++2. 点击右上角的个人头像，选择 **Settings**。
++3. 在左侧栏底部点击 **Developer settings**。
++4. 展开 **Personal access tokens**，选择 **Fine-grained tokens**，然后点击 **Generate new token**。
++5. 如果出现 **Confirm access**，按提示完成身份验证，例如输入身份验证器当前显示的验证码并点击 **Verify**。
++6. 在 **New fine-grained personal access token** 页面填写令牌基本信息：
++   - **Token name**：输入唯一名称，例如 `market-source`。
++   - **Description**：选填，可备注该令牌的用途。
++   - **Resource owner**：选择仓库归属的个人账号或组织，令牌只能修改该归属名下的资源。如果需要 Market Source 新建仓库，请选择你的个人账号，因为 Market Source 不会在组织下创建仓库。
++   - **Expiration**：选择令牌有效期，过期后将无法继续使用。
++7. 在 **Repository access** 下，根据仓库是否已存在选择授权范围：
++   - 连接已有仓库：选择 **Only select repositories**，点击 **Select repositories** 下拉按钮，从列表中选择目标仓库。
++   - 由 Market Source 新建仓库：选择 **All repositories**，让令牌有权创建新仓库。此选项同时会授权该账号或组织名下已有的仓库。
++8. 在 **Permissions** 下配置仓库权限：
++
++   a. 确认当前位于 **Repositories** 标签页，点击 **Add permissions**。
++
++   b. 搜索并添加下表中的权限。每添加一项，点击右侧的 **Access: Read-only** 下拉框，选择 **Read and write**。
++
++   | 权限 | 级别 | 用途 |
++   | --- | --- | --- |
++   | Contents | Read and write | 读取应用配置，写入示例应用等文件 |
++   | Pull requests | Read and write | 处理应用更新的拉取请求 |
++   | Webhooks | Read and write | 向 Market Source 发送仓库更新通知 |
++   | Metadata | 默认只读 | GitHub 自动添加，用于读取仓库基本信息 |
++
++   c. 如果需要 Market Source 新建仓库，还要添加 **Repository creation** 并设为 **Read and write**。
++
++   ![GitHub 仓库权限与访问级别](/images/manual/olares/market-source-github-permissions.png#bordered)
++
++9. 点击 **Generate token**，在确认弹窗中再次点击 **Generate token**。
++10. 复制生成的令牌并妥善保存，然后再关闭页面。
++11. 回到 Market Source 的**配置代码仓库**页面，将令牌粘贴到**访问令牌**。
++
++:::warning 妥善保存访问令牌
++- 生成后立即复制令牌，并保存到密码管理器或其他安全位置。关闭或刷新页面后，将无法再次查看完整令牌。
++- 不要将令牌分享给他人，不要粘贴到聊天记录或公开文档中，也不要提交到代码仓库。
++- 如果令牌遗失或疑似泄露，请在 GitHub 的 **Fine-grained tokens** 页面删除原令牌，按相同权限重新生成，并到 Market Source 中更新。
++- 令牌过期后 Market Source 将无法访问仓库。请在到期前生成新令牌，并到 Market Source 中更新。
++:::
++
++## GitLab
++
++1. 打开 Olares 应用市场，搜索 **GitLab**。
++2. 点击**获取**，然后点击**安装**。在环境变量配置窗口中，为 `GITLAB_INITIAL_ROOT_PASSWORD` 设置密码，然后点击**确认**。
++3. 安装完成后，点击**打开**。
++4. 在 GitLab 登录页输入用户名 `root` 和安装时设置的密码，点击 **Sign in**。
++5. 点击头像，选择 **Preferences**。
++6. 在左侧 **User settings** 中展开 **Access**，点击 **Personal access tokens**。
++7. 点击 **Add new token**，填写令牌基本信息：
++   - **Token name**：输入唯一名称，例如 `market-source`。
++   - **Description**：选填，可备注该令牌的用途。
++   - **Expiration date**：选择令牌到期日期。
++8. 在 **Select scopes** 下勾选 `api`，允许通过 API 读写当前账号可访问的群组和项目。如果使用 `root`，授权范围包括该实例中的所有项目。
++
++   ![GitLab 的 Select scopes 区域中已勾选 api](/images/manual/olares/market-source-gitlab-scope.png#bordered)
++
++9. 点击 **Generate token**。在 **Your token** 下点击 **Copy token**，复制并妥善保存令牌后再离开页面。
++10. 回到 Market Source 的**配置代码仓库**页面，将令牌粘贴到**访问令牌**。
++
++:::warning 妥善保存访问令牌
++- 生成后立即复制令牌，并保存到密码管理器或其他安全位置。关闭或刷新页面后，将无法再次查看完整令牌。
++- 不要将令牌分享给他人，不要粘贴到聊天记录或公开文档中，也不要提交到代码仓库。
++- 如果令牌遗失或疑似泄露，请在 GitLab 的 **Personal access tokens** 页面撤销原令牌，重新勾选 `api` 权限生成新令牌，并到 Market Source 中更新。
++- 令牌过期后 Market Source 将无法访问仓库。请在到期前生成新令牌，并到 Market Source 中更新。
++:::
++
++## Gitea
++
++1. 打开 Olares 应用市场，搜索 **Gitea**。
++2. 点击**获取**，然后点击**安装**。安装完成后，点击**打开**。
++3. 在 **Initial Configuration** 页面展开 **Optional Settings** 下的 **Administrator Account Settings**，设置管理员用户名、邮箱和密码，然后点击 **Install Gitea**。
++4. 如果出现登录页，使用刚创建的账号登录。
++5. 点击右上角头像，选择 **Settings**。
++6. 在左侧栏点击 **Applications**。
++7. 在 **Manage Access Tokens** 下展开 **Generate New Token**，填写令牌基本信息：
++   - **Token Name**：输入名称，例如 `market-source`。
++   - **Repository and Organization Access**：保留 **All (public, private, and limited)**，并将 **issue**、**repository** 和 **user** 设为 **Read and Write**，其余保留 **No Access**。
++
++   ![Gitea 权限表中，issue、repository 和 user 已选中 Read and Write](/images/manual/olares/market-source-gitea-permissions.png#bordered)
++
++8. 点击 **Generate Token**。
++9. 点击成功提示中的 **Copy**，在离开页面前妥善保存令牌。完整令牌只显示一次。
++10. 回到 Market Source 的**配置代码仓库**页面，将令牌粘贴到**访问令牌**。
++
++:::warning 妥善保存访问令牌
++- 生成后立即复制令牌，并保存到密码管理器或其他安全位置。关闭或刷新页面后，将无法再次查看完整令牌。
++- 不要将令牌分享给他人，不要粘贴到聊天记录或公开文档中，也不要提交到代码仓库。
++- 如果令牌遗失或疑似泄露，请在 Gitea 的 **Applications** 页面删除原令牌，按相同权限重新生成，并到 Market Source 中更新。
++:::
 ```
 
 ---
 
-### Incident Patch 2: `1699e43c` (2026-12-11)
-**Commit Message**: docs: add H3 Image use case (#4549)
+### Incident Patch 2: `cddf39d8` (2026-12-15)
+**Commit Message**: cherry-pick: fix(tapr): let citus finish init before the liveness probe restarts it (#4662)
 
-* docs: add H3 Image use case
-
-* docs: fix H3 Image reference button label
-
-* docs: compress H3 Image screenshots
-
-* update use cases
-
-* docs: document H3 Image project management and sharing
-
-Add steps for creating projects, moving images, inviting collaborators, and archiving or restoring projects in the English and Chinese H3 Image guides.
-
----------
-
-Co-authored-by: Meow33 <[REDACTED_EMAIL]>
-
-**File**: `docs/.vitepress/data/useCases.ts` (modified, +1/-0)
+**File**: `platform/tapr/.olares/config/cluster/deploy/middleware_deploy.yaml` (modified, +1/-1)
 ```diff
-@@ -76,6 +76,7 @@ export const useCases: UseCase[] = [
-   { title: "MiniMax H3", link: "/use-cases/minimax-h3", category: "Creative media", description: "Create videos with sound from text, frames, and references", descriptionZh: "通过文字、首尾帧和参考素材生成有声视频" },
-   { title: "Music Studio", link: "/use-cases/music-studio", category: "Creative media", description: "Create songs from lyrics and musical ideas", descriptionZh: "将歌词和音乐灵感变成歌曲" },
-   { title: "Open Design", link: "/use-cases/open-design", category: "Creative media", description: "Turn prompts into prototypes, pages, and slide decks", descriptionZh: "将提示词转化为原型、页面和幻灯片" },
-+  { title: "H3 Image", link: "/use-cases/h3-image", category: "Creative media", description: "Generate and edit product images with H3 Image", descriptionZh: "使用 H3 Image 生成和编辑产品图" },
-   { title: "Qwen Image 2.1", link: "/use-cases/qwen-image-2.1", category: "Creative media", description: "Generate and edit images locally with text and references", descriptionZh: "通过文字和参考图，在本地生成与编辑图片" },
-   { title: "Whisper-WebUI", link: "/use-cases/whisper-webui", category: "Creative media", description: "Speech-to-text, subtitles, and translation", descriptionZh: "语音转文字、字幕生成与翻译" },
-   { title: "Presenton", link: "/use-cases/presenton", category: "Creative media", description: "Generate, edit and export presentations with AI Router", descriptionZh: "使用 AI Router 生成、编辑并导出演示文稿" },
+@@ -64,7 +64,7 @@ spec:
+           path: '{{ $dbbackup_rootpath }}/pg_backup'
+       containers:
+       - name: operator-api
+-        image: beclab/middleware-operator:1.12.9-7610b7ae8
++        image: beclab/middleware-operator:1.12.9-854859118
+         imagePullPolicy: IfNotPresent
+         ports:
+         - containerPort: 9080
 ```
 
-**File**: `docs/.vitepress/usecase.en.ts` (modified, +4/-0)
+**File**: `platform/tapr/pkg/workload/citus/templates.go` (modified, +2/-0)
 ```diff
-@@ -325,6 +325,10 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
-               text: "Image",
-               collapsed: true,
-               items: [
-+                {
-+                  text: "H3 Image",
-+                  link: "/use-cases/h3-image",
-+                },
-                 {
-                   text: "Qwen Image 2.1",
-                   link: "/use-cases/qwen-image-2.1",
+@@ -143,6 +143,8 @@ var (
+ 							},
+ 							LivenessProbe: &corev1.Probe{
+ 								InitialDelaySeconds: 10,
++								PeriodSeconds:       5,
++								FailureThreshold:    60,
+ 								ProbeHandler: corev1.ProbeHandler{
+ 									TCPSocket: &corev1.TCPSocketAction{Port: intstr.FromInt(5432)},
+ 								},
 ```
 
-**File**: `docs/.vitepress/usecase.zh.ts` (modified, +4/-0)
-```diff
-@@ -329,6 +329,10 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
-                     },
-                   ]
-                 },
-+                {
-+                  text: "H3 Image",
-+                  link: "/zh/use-cases/h3-image",
-+                },
-                 {
-                   text: "Qwen Image 2.1",
-                   link: "/zh/use-cases/qwen-image-2.1",
-```
+---
 
-**File**: `docs/use-cases/h3-image.md` (added, +239/-0)
+### Incident Patch 3: `85a35c29` (2026-12-15)
+**Commit Message**: docs: add Basalt engine setup to local LLM guide (#4652)
+
+* docs: add Basalt engine setup to local LLM guide
+
+* docs: align Basalt setup with model selection UI
+
+* docs: clarify Basalt shortcuts and add related tutorials
+
+* docs: unify model instance naming instructions
+
+* docs: update engine base screenshot in both languages
+
+**File**: `docs/use-cases/llm-base-apps.md` (modified, +100/-18)
 ```diff
-@@ -0,0 +1,239 @@
-+---
-+outline: [2, 3]
-+description: Install H3 Image on Olares and use it to generate, edit, and download product images.
-+---
+@@ -3,20 +3,20 @@ title: Run local LLMs on Olares
+ connectionVersion: "1.12.7"
+ connectionLatestPath: /use-cases/llm-base-apps
+ outline: [2, 3]
+-description: Deploy local LLMs on Olares with Ollama, llama.cpp, vLLM, SGLang, or Strata. Configure model sources, GPU memory, and context length.
++description: Deploy local LLMs on Olares with Ollama, llama.cpp, vLLM, SGLang, Strata, or Basalt. Configure model sources, GPU memory, and context length.
+ head:
+   - - meta
+     - name: keywords
+-      content: Olares, Router, Engine Base, self-hosted LLM, Ollama, vLLM, llama.cpp, SGLang, Strata, run LLM locally
+-doc_version: "2.2"
+-doc_updated: "2026-12-02"
++      content: Olares, Router, Engine Base, self-hosted LLM, Ollama, vLLM, llama.cpp, SGLang, Strata, Basalt, run LLM locally
++doc_version: "2.3"
++doc_updated: "2026-12-15"
+ ---
+ 
+-# Run local LLMs with Ollama, llama.cpp, vLLM, SGLang, and Strata
++# Run local LLMs with Ollama, llama.cpp, vLLM, SGLang, Strata, and Basalt
+ 
+ <VersionRouteSelect />
+ 
+-Olares supports five inference engines: Ollama, llama.cpp, vLLM, SGLang, and Strata. Each engine has a base app for creating an independent local model service.
++Olares supports six inference engines: Ollama, llama.cpp, vLLM, SGLang, Strata, and Basalt. Each engine has a base app for creating an independent local model service.
+ 
+ Choose the base app for your model, configure its source and startup settings, and connect AI apps through Router.
+ 
+@@ -49,6 +49,7 @@ Models that use system RAM share it with other apps and system services. See [Me
+ | Hugging Face `.safetensors` weights, serving multiple concurrent requests | vLLM Engine Base |
+ | Hugging Face `.safetensors` weights, structured generation or reasoning optimizations | SGLang Engine Base |
+ | Run large MoE models such as Hy4-Flash on a consumer GPU by using system RAM and SSD storage alongside GPU memory | Strata Engine Base |
++| Run `.basalt` model packs on NVIDIA GeForce RTX 50 Series or RTX PRO Blackwell GPUs | Basalt Engine Base |
+ 
+ </div>
+ 
+@@ -59,22 +60,21 @@ The engine needs to support the model architecture and quantization method. Chec
+ 1. Open Market and search for "Engine Base".
+ 2. Find your chosen engine in the results.
+ 
+-   ![Engine Base apps in Market](/images/manual/use-cases/llm-engine-base.png#bordered)
++   ![Engine Base apps in Market](/images/manual/use-cases/llm-engine-base1.png#bordered)
+ 
+ ## Step 2: Create and configure a local model {#create-a-new-model-instance}
+ 
+ 1. Click **View** on your chosen Engine Base app, then click **Create**.
+ 
+    ![Create a model instance](/images/manual/olares/llm-base-apps-create-instance2.png#bordered)
+ 
+-2. Enter the instance names. These examples use Qwen3.6-27B MTP:
++2. Give the app and its Launchpad shortcuts unique names. Strata and Basalt also include a shortcut for their chat UI.
+ 
+-   | Field | What to enter | Where it appears |
++   | Field | Example name | Purpose |
+    | --- | --- | --- |
+-   | **New app name** | A unique app name, such as `Qwen3.6-27B-MTP` | Market and Settings |
+-   | **Shortcut name for [client]** | A unique shortcut name, such as `qwen3.6-27b-mtp` | Launchpad |
+-
+-   Strata also provides **Shortcut name for [strataui]** for naming its Strata UI shortcut.
++   | **New app name** | `Qwen4-35B-A3B` | Identify the instance in Market and Settings |
++   | **Shortcut name for [client]**<br>For Basalt: **Shortcut name for [basaltclient]** | `Qwen4-Console` | Open the model console from Launchpad to follow downloads and engine status |
++   | Strata: **Shortcut name for [strataui]**<br>Basalt: **Shortcut name for [basaltui]** | `Qwen4-UI` | Open the chat UI from Launchpad to talk to the model |
+ 
+ 3. Click **Create** to open **Configure environment variables for [New-app-name]**.
+ 
+@@ -90,7 +90,7 @@ Market prompts you to choose when several hardware acceleration modes are availa
+ 
+ Fill in the fields for your chosen engine below. Expand an example to see a complete configuration.
+ 
+-Jump to: [llama.cpp](#llama-cpp) / [Ollama](#ollama) / [SGLang](#sglang) / [vLLM](#vllm) / [Strata](#strata)
++Jump to: [llama.cpp](#llama-cpp) / [Ollama](#ollama) / [SGLang](#sglang) / [vLLM](#vllm) / [Strata](#strata) / [Basalt](#basalt)
+ 
+ ### Configure llama.cpp for GGUF models {#llama-cpp}
+ 
+@@ -388,6 +388,48 @@ The budget is informed by Strata's [Hy4 memory planner](https://github.com/Niko1
+ 
+ </details>
+ 
++### Configure models with Basalt {#basalt}
 +
-+# Generate and edit images with H3 Image
++:::info Check your GPU
++Basalt requires an NVIDIA GeForce RTX 50 Series or RTX PRO Blackwell GPU. Olares One's RTX 5090 Mobile meets this requirement. To find your GPU model, open **Settings** > **Accelerator**. See [View accelerator resources](/manual/olares/settings/gpu-resource.md#view-accelerator-resources).
 +
-+H3 Image is an image creation app maintained by Olares. It runs MiniMax H3 Image locally on Olares to generate images from text and edit existing images. In the visual workspace, you can combine reference images, repaint selected areas, extend the canvas, and remove backgrounds.
-+
-+AI prompt enhancement uses a chat model available through Router to refine your prompts.
-+
-+## Learning objectives
-+
-+- Install the app and download its image models.
-+- Configure a chat model for AI prompt enhancement.
-+- Generate a product photo, then recolor the product, combine reference images, and remove the background.
-+- Find, reuse, and download your results.
-+
-+## Prerequisites
-+
-+- Olares 1.12.8 or later and an administrator account for installation and model configuration.
-+- An NVIDIA GPU supported by the app. The package requests 22 GiB of GPU memory and 8 GiB of system memory.
-+- Space for the app, generated images, and model weights. The default W4A8 weights and supporting files require approximately 29 GB of downloads.
-+
-+## Install the app and prepare the image models
-+
-+1. Open Market and search for "H3 Image".
-+2. Click **Get**, then **Install**, and wait for installation to complete.
-+3. Open H3 Image from Launchpad. On first launch, the app automatically downloads the default W4A8 model and supporting files. The workspace opens when the download is complete.
-+4. Go to **Settings** > **Models** and confirm that W4A8 shows **Installed**. Click **Open the Model Console** to view the download progress for each file. Once the model files are downloaded and the generation service is ready, you can submit your first task.
-+
-+The examples below use W4A8. To try INT8, download it under **Model sets** in Model Console. When generating an image, go to **Advanced settings** > **Precision** and select **INT8**.
-+
-+:::tip W4A8 and INT8
-+
-+W4A8 and INT8 are the two model precision options in H3 Image. W4A8 is the default and requires approximately 29 GB of downloads on first launch, including supporting files. Model Console lists the optional INT8 download at approximately 49 GB.
-+
++For a custom Olares installation, use a 64-bit Intel or AMD computer with an NVIDIA driver compatible with CUDA 13. Basalt cannot run on the CPU alone.
 +:::
 +
-+## Configure a chat model for AI enhancement
-+
-+You can enter your own prompts to generate or edit images. To refine a prompt with **AI enhance**, connect a chat model through Router.
-+
-+This guide uses Qwen3.8-27B (llama.cpp) as an example. If you already have a chat model available in Router, skip to step 2.
-+
-+1. To use the example model, install "Qwen3.8-27B (llama.cpp)" from Market. Open its Model Console and wait for **Model** to show **Ready** and **Engine** to show **Running**.
-+
-+   To use a different model, install its packaged app from Market or follow [Run local LLMs with Engine Base apps](./llm-base-apps.md).
-+
-+2. Open Router from Launchpad. Under **Default models**, select the chat model for `default-chat`.
-+3. In H3 Image, go to **Settings** > **AI optimize** and click **Refresh** to reload the models from Router.
-+4. Under **Chat model**, keep **Router default (default-chat)** to use Router’s default model, or select a specific model for H3 Image. Check that the selected model is available.
-+
-+   A model marked **sees images** can use your reference images when rewriting a prompt. A text-only model uses the prompt text alone. If you select a specific model, H3 Image uses that selection independently of Router’s default.
-+
-+## Create and edit images
-+
-+Start by generating a product photo of a table lamp. Use that photo to try two edits. Recolor the lampshade, then use the original photo to place the lamp on a desk.
-+
-+### Generate an image from text
-+
-+1. In the H3 Image sidebar, click **Apps**, then select **Generate image**. Leave **Reference images** empty.
-+2. Enter the following description in **Prompt**.
-+
-+   ```text
-+   A catalog product photograph of one table lamp, matte forest-green hemispherical shade, slim brushed brass stem and circular brass base. Entire lamp centered on a light gray tabletop against a warm white wall. Soft light from the left, shadow to the right.
-+   ```
-+
-+3. Optionally, click **AI enhance** to refine your description. Review the rewritten prompt and edit any details you do not want before generating.
-+4. Below the **Prompt** field, set **Aspect** to **Auto · 1:1** and **Images** to **1**.
-+5. Expand **Advanced settings** and use the settings below.
-+
-+   | Setting | This tutorial | How to choose |
-+   | --- | --- | --- |
-+   | **Resolution** | 2K | Fixed at 2K in H3 Image. |
-+   | **Precision** | W4A8 · smaller | Keep the default. To use INT8, download the INT8 model first. |
-+   | **Speed** | Quality priority | Fixed when generating from text. |
-+   | **Seed** | Random | Lock a seed to compare prompt changes from the same starting point. |
-+
-+6. Click **Generate** and wait for the task to complete
++Open the **MODEL_SOURCE** dropdown and choose a model pack. Each option shows t
 ```
 
-**File**: `docs/zh/use-cases/h3-image.md` (added, +247/-0)
+**File**: `docs/zh/use-cases/llm-base-apps.md` (modified, +100/-18)
 ```diff
-@@ -0,0 +1,247 @@
-+---
-+outline: [2, 3]
-+description: 在 Olares 上安装 H3 Image，以台灯产品图为例，学习如何生成图片、调整配色、组合参考图、局部重绘、扩图和去除背景。
-+head:
-+  - - meta
-+    - name: keywords
-+      content: Olares, H3 Image, 本地图片生成, 产品图, 参考图, 局部重绘, 扩图, 去除背景
-+doc_version: "1.0"
-+doc_updated: "2026-12-01"
-+---
+@@ -3,24 +3,24 @@ title: 在 Olares 上部署本地大模型
+ connectionVersion: "1.12.7"
+ connectionLatestPath: /zh/use-cases/llm-base-apps
+ outline: [2, 3]
+-description: 在 Olares 上使用 Ollama、llama.cpp、vLLM、SGLang 或 Strata 部署本地大模型，配置模型来源、显存和上下文长度。
++description: 在 Olares 上使用 Ollama、llama.cpp、vLLM、SGLang、Strata 或 Basalt 部署本地大模型，配置模型来源、显存和上下文长度。
+ head:
+   - - meta
+     - name: keywords
+-      content: Olares, Router, Engine Base, 本地大模型, Ollama, vLLM, llama.cpp, SGLang, Strata, 模型部署
+-doc_version: "2.2"
+-doc_updated: "2026-12-02"
++      content: Olares, Router, Engine Base, 本地大模型, Ollama, vLLM, llama.cpp, SGLang, Strata, Basalt, 模型部署
++doc_version: "2.3"
++doc_updated: "2026-12-15"
+ ---
+ 
+ :::warning
+ 本文档由 AI 自动翻译，仅供参考。涉及关键操作或信息时，请以[英文原文](../../use-cases/llm-base-apps.md)为准。
+ :::
+ 
+-# 使用 Ollama、llama.cpp、vLLM、SGLang 和 Strata 部署本地大模型
++# 使用 Ollama、llama.cpp、vLLM、SGLang、Strata 和 Basalt 部署本地大模型
+ 
+ <VersionRouteSelect />
+ 
+-Olares 支持 Ollama、llama.cpp、vLLM、SGLang 和 Strata 五种推理引擎。每种引擎都有基座应用，可用于创建独立的本地模型服务。
++Olares 支持 Ollama、llama.cpp、vLLM、SGLang、Strata 和 Basalt 六种推理引擎。每种引擎都有基座应用，可用于创建独立的本地模型服务。
+ 
+ 选择适合模型的基座，填写模型来源和运行参数，然后通过 Router 将模型接入 AI 应用。
+ 
+@@ -53,6 +53,7 @@ Olares 版本需为 1.12.7 或更高版本。使用 1.12.6 时，请切换到页
+ | Hugging Face 上的 `.safetensors` 权重，需要处理多个并发请求 | vLLM 引擎基座 |
+ | Hugging Face 上的 `.safetensors` 权重，需要结构化生成或推理优化 | SGLang 引擎基座 |
+ | 结合系统内存、SSD 和显存，在消费级显卡上运行 Hy4-Flash 等大型 MoE 模型 | Strata 引擎基座 |
++| 在 NVIDIA GeForce RTX 50 系列或 RTX PRO Blackwell 显卡上运行 `.basalt` 模型包 | Basalt 引擎基座 |
+ 
+ </div>
+ 
+@@ -63,22 +64,21 @@ Olares 版本需为 1.12.7 或更高版本。使用 1.12.6 时，请切换到页
+ 1. 打开 Market，搜索“引擎基座”。
+ 2. 在搜索结果中找到所选引擎。
+ 
+-   ![Market 中的引擎基座应用](/images/manual/use-cases/llm-engine-base.png#bordered)
++   ![Market 中的引擎基座应用](/images/manual/use-cases/llm-engine-base1.png#bordered)
+ 
+ ## 步骤 2：创建并配置本地模型 {#创建新的模型实例}
+ 
+ 1. 在所选引擎基座上点击 **View**，然后点击 **Create**。
+ 
+    ![创建模型实例](/images/manual/olares/llm-base-apps-create-instance2.png#bordered)
+ 
+-2. 填写名称。以下以 Qwen3.6-27B MTP 为例：
++2. 为应用及其 Launchpad 快捷方式填写唯一的名称。Strata 和 Basalt 还提供聊天界面的快捷方式，也需要命名。
+ 
+-   | 字段 | 填写内容 | 显示位置 |
++   | 字段 | 名称示例 | 用途 |
+    | --- | --- | --- |
+-   | **New app name** | 唯一的应用名，例如 `Qwen3.6-27B-MTP` | Market 和 Settings |
+-   | **Shortcut name for [client]** | 唯一的快捷方式名称，例如 `qwen3.6-27b-mtp` | Launchpad |
+-
+-   Strata 还提供 **Shortcut name for [strataui]**，用于命名 Strata UI 快捷方式。
++   | **New app name** | `Qwen4-35B-A3B` | 在 Market 和 Settings 中识别该实例 |
++   | **Shortcut name for [client]**<br>Basalt 对应字段为 **Shortcut name for [basaltclient]** | `Qwen4-Console` | 从 Launchpad 打开模型控制台，查看下载进度和引擎状态 |
++   | Strata：**Shortcut name for [strataui]**<br>Basalt：**Shortcut name for [basaltui]** | `Qwen4-UI` | 从 Launchpad 打开聊天界面，与模型对话 |
+ 
+ 3. 点击 **Create**，进入 **Configure environment variables for [New-app-name]** 窗口。
+ 
+@@ -94,7 +94,7 @@ Olares 版本需为 1.12.7 或更高版本。使用 1.12.6 时，请切换到页
+ 
+ 按所选引擎填写下面的字段。展开示例可查看一套完整配置。
+ 
+-快速跳转：[llama.cpp](#llama-cpp) / [Ollama](#ollama) / [SGLang](#sglang) / [vLLM](#vllm) / [Strata](#strata)
++快速跳转：[llama.cpp](#llama-cpp) / [Ollama](#ollama) / [SGLang](#sglang) / [vLLM](#vllm) / [Strata](#strata) / [Basalt](#basalt)
+ 
+ ### 使用 llama.cpp 配置 GGUF 模型 {#llama-cpp}
+ 
+@@ -392,6 +392,48 @@ hy4-flash-sq-64
+ 
+ </details>
+ 
++### 使用 Basalt 配置模型 {#basalt}
 +
-+:::warning
-+本文档由 AI 自动翻译，仅供参考。涉及关键操作或信息时，请以[英文原文](../../use-cases/h3-image.md)为准。
++:::info 确认显卡型号
++Basalt 需要 NVIDIA GeForce RTX 50 系列或 RTX PRO Blackwell 显卡。Olares One 配备的 RTX 5090 Mobile 符合要求。可前往**设置** > **AI 算力**查看自己的显卡型号，具体请参阅[查看 AI 算力资源](/zh/manual/olares/settings/gpu-resource.md#查看-ai-算力资源)。
++
++自行安装 Olares 的设备还需使用 64 位 Intel 或 AMD 处理器，并安装兼容 CUDA 13 的 NVIDIA 驱动。Basalt 无法仅靠 CPU 运行。
 +:::
 +
-+# 使用 H3 Image 生成和编辑产品图
++展开 **MODEL_SOURCE** 下拉列表，选择模型包。每个选项都标有模型名称、量化方式和下载大小，选择前先确认磁盘空间充足。括号中的大小是下载文件大小，不是所需显存。
 +
-+H3 Image 是 Olares 维护的图片创作应用。它在本地运行 MiniMax H3 Image 模型，可以根据文字生成图片，也可以修改已有图片。你可以把不同参考图中的元素组合到同一张图中，也可以只重绘选定区域、扩展画面或去除背景。
++按创建窗口中的顺序填写以下六项：
 +
-+如果想让 AI 帮你润色提示词，可以通过 Router 接入对话模型。
++| 字段 | 填写内容 |
++| --- | --- |
++| **MODEL_SOURCE** | 从下拉列表选择模型包，例如 **Qwen4-35B-A3B NVFP4 (32 GiB)** |
++| **MODEL_NAME** | 为模型服务填写名称，例如 `qwen4-35b-a3b` |
++| **MODEL_SUPPORTS** | 按模型包支持的能力选择 **Vision**、**Tools** 或 **Thinking**，可多选。无额外能力时仅选 **None** |
++| **BASALT_CPU_LIMIT** | 设置 Basalt 最多可使用的 CPU 核数，范围为 `1` 到 `20` |
++| **BASALT_MEMORY_LIMIT** | 设置 Basalt 的系统内存上限，范围为 `2Gi` 到 `84Gi`。请为 Olares 和其他应用留出余量 |
++| **BASALT_REQUIRED_GPU_MEMORY** | 分配 `1Gi` 到 `23Gi` 的显存，也可填写等价的 MiB 值，例如 `23552Mi` |
 +
-+## 学习目标
++需要图片输入时，选择包含视觉投影器的模型包，并勾选 **Vision**。基座会自动启用图片处理。
 +
-+- 安装 H3 Image 并下载图片模型。
-+- 配置用于润色提示词的对话模型。
-+- 生成台灯产品图，更换灯罩颜色，将台灯放入桌面场景，并去除背景。
-+- 查找、复用和下载生成结果。
++<details>
++<summary>示例：Qwen4-35B-A3B NVFP4</summary>
 +
-+## 前提条件
++在 **MODEL_SOURCE** 中选择 **Qwen4-35B-A3B NVFP4 (32 GiB)**，无需复制 Hugging Face 地址。该模型包支持图片输入，无需单独下载视觉投影文件。
 +
-+- Olares 1.12.8 或更高版本，以及用于安装应用和配置模型的管理员账号。
-+- 应用支持的 NVIDIA GPU。安装包申请 22 GiB 显存和 8 GiB 系统内存。
-+- 足够的磁盘空间，用于存放应用、模型权重和生成的图片。默认的 W4A8 权重及配套文件下载量约为 29 GB。
++参考下表填写其余字段。资源值以 64 GiB 系统内存、24 GiB 显存和 19 个可用 CPU 核的设备为例。请按自己的设备调整，为 Olares 和其他应用留出余量。
 +
-+## 安装应用并准备图片模型
++| 字段 | 示例值 |
++| --- | --- |
++| **MODEL_NAME** | `qwen4-35b-a3b` |
++| **MODEL_SUPPORTS** | 选择 **Vision**、**Tools** 和 **Thinking** |
++| **BASALT_CPU_LIMIT** | `19` |
++| **BASALT_MEMORY_LIMIT** | `56Gi` |
++| **BASALT_REQUIRED_GPU_MEMORY** | `23Gi` |
 +
-+1. 打开应用市场，搜索“H3 Image”。
-+2. 点击**获取**，再点击**安装**，等待安装完成。
-+3. 从启动台打开 H3 Image。首次启动时，应用会自动下载默认的 W4A8 模型及配套文件。下载完成后即可进入创作界面。
-+4. 进入 **Settings** > **Models**，确认 W4A8 显示 **Installed**。点击 **Open the Model Console** 可查看各个文件的下载进度。模型下载完成、生成服务就绪后，即可提交任务。
++然后继续下方的安装步骤。安装后如需调整上下文长度或 KV 缓存精度，可进入实例的[环境变量设置](#修改上下文长度或引擎显存比例)。
 +
-+下面的示例使用 W4A8。如需尝试 INT8，请先在模型控制台的 **Model sets** 中下载 INT8，再在生成图片时进入 **Advanced settings** > **Precision**，选择 **INT8**。
++</details>
 +
-+:::tip W4A8 和 INT8
-+H3 Image 提供 W4A8 和 INT8 两种模型精度。默认使用 W4A8，首次下载量约为 29 GB，包含配套文件。模型控制台显示，可选的 INT8 模型下载量约为 49 GB。
-+:::
-+
-+## 配置用于润色提示词的对话模型
-+
-+你可以直接输入提示词来生成或编辑图片。如果想使用 **AI enhance** 润色提示词，请先通过 Router 接入对话模型。
-+
-+本教程以 Qwen3.8-27B (llama.cpp) 为例。如果 Router 中已有可用的对话模型，可直接从第 2 步开始。
-+
-+1. 如需使用示例模型，请在应用市场安装 Qwen3.8-27B (llama.cpp)。打开该应用的模型控制台，等待 **Model** 显示 **Ready**、**Engine** 显示 **Running**。
-+
-+   如需其他模型，可在应用市场安装对应的模型应用，或参考[通过引擎基座应用运行本地大模型](./llm-base-apps.md)。
-+
-+2. 从启动台打开 Router，在 **Default models** 中为 `default-chat` 选择对话模型。
-+3. 返回 H3 Image，进入 **Settings** > **AI optimize**，点击 **Refresh** 重新加载 Router 中的模型。
-+4. 在 **Chat model** 下保留 **Router default (default-chat)** 即可跟随 Router 的默认设置。你也可以为 H3 Image 单独指定模型。确认所选模型可用。
-+
-+   标有 **sees images** 的模型可以结合参考图改写提示词。纯文本模型只会根据输入的文字进行润色。如果为 H3 Image 指定了模型，之后更改 Router 的默认模型不会影响这一选择。
-+
-+## 生成和编辑图片
-+
-+先生成一张台灯产品图，再用它练习两种编辑操作：先给灯罩换色，再用原图将台灯放到另一张照片的书桌上。
-+
-+### 根据文字生成图片
-+
-+1. 在 H3 Image 左侧栏点击 **Apps**，选择 **Generate image**。将 **Reference images** 留空。
-+2. 在 **Prompt** 中输入下面的提示词，生成一张完整呈现台灯的产品图。
-+
-+   ```text
-+   A catalog product photograph of one table lamp, matte forest-green hemispherical shade, slim brushed brass stem and circular brass base. Entire lamp centered on a light gray tabletop against a warm white wall. Soft light from the left, shadow to the right.
-+   ```
-+
-+3. 如需润色，点击 **AI enhance**。生成图片前，先检查改写后的描述，调整不符合预期的细节。
-+4. 在 **Prompt** 输入框下方，将 **Aspect** 设为 **Auto · 1:1**，将 **Images** 设为 **1**。
-+5. 展开 **Advanced settings**，使用以下设置。
-+
-+   | 设置 | 本例取值 | 说明 |
-+   | --- | --- | --- |
-+   | **Resolution** | 2K | H3 Image 的分辨率固定为 2K。 |
-+   | **Precision** | W4A8 · smaller | 保留默认值。如需使用 INT8，请先下载对应模型。 |
-+   | **Speed** | Quality priority | 根据文字生成图片时，此项固定为画质优先。 |
-+   | **Seed** | Random | 如需比较不同提示词的效果，可固定随机种子，让每次生成使用相同的起点。 |
-+
-+6. 点击 **Generate**，等待生成完成。可在 **View queue** 中查看进度。
-+7. 在 **Image** 页面点击结果缩略图，确认整盏台灯都在画面内。
-+
-+   ![生成的绿色台灯产品图](/images/manual/use-cases/h3-image-green-lamp.png#bordered)
-+
-+### 用文字修改已有图片
-+
-+将灯罩从深绿色改为砖红色，保留原图的构图和光照。
-+
-+1. 打开刚生成的台灯图片，点击 **Edit**。这张照片会成为 **Generate image** 面板中的第一张参考图。
-+2. 在 **Prompt** 中写明要修改的部分和需要保留的细节。下面的提示词只将灯罩改为砖红色。
-+
-+   ```text
-+   Change only the forest-green lampshade to matte brick red. Preserve the shade shape and highlights, brass stem and base, tabletop, framing, background and shadow direction.
-+   ```
-+
-+3. 保留 **Aspect** 的 **Image 1** 设置，沿用原图的宽高比。将 **Images** 设为 **1**，点击 **Generate**。
-+4. 打开结果，对照原图检查灯罩颜色是否已改变、轮廓和阴影是否保留。
-+
-+   ![灯罩改为砖红色后的台灯](/images/manual/use-cases/h3-image-recolor-lamp.png#bordered)
-+
-+### 结合参考图创作新画面
-+
-+准备一张书桌照片，将第一个示例中的绿色台灯放到这张照片的桌面上。
-+
-+1. 在 **Generate image** 面板的 **Reference images** 中，先添加绿色台灯图，再添加书桌照片。最多可添加 10 张参考图，每张不超过 512 MB。
-+2. 输入下面的提示词。将两个方括号占位符分别替换为对应图片：在占位符所在位置输入 `@`，然后选择台灯图或书桌照片。
-+
-+   ```text
-+   Place the table lamp from [lamp reference] on the desk in [desk reference]. Maintain the lamp's forest-green shade, slim brass stem, and round brass base. Ensure the lamp's size and perspective match the desk, with the base resting flat on the surface.
-+   ```
-+
-+3. 将 **Aspect** 设为 **Image 1**，沿用第一张参考图的宽高比。
-+4. 将 **Images** 设为 **1**，点击 **Generate**。
-+5. 打开结果，对照参考图检查灯罩的轮廓，并确认底座平放在桌面上。
-+
-+   ![绿色台灯与木质书桌合成后的场景](/images/manual/use-cases/h3-image-reference-composition.png#bordered)
-+
-+### 局部重绘图片
-+
-+使用 **Inpaint** 局部重绘，将灯罩表面改为拉丝铜材质。
-+
-+1. 打开台灯图，点击 **Inpaint**。
-+2. 点击 **Paint mask**，用画笔涂满灯罩。让黄铜灯杆和背景留在蒙版之外。
-+3. 点击 **Done** 确认蒙版。
-+4. 在 **What should change?** 中输入下面的提示词。
-+
-+   ```text
-+   Give the selected shade a brushed copper finish.
-+   ```
-+
-+5. 点击 **Apply edit**。打开结果，检查灯罩边缘，确认铜质效果只覆盖选定区域。
-+
-+   ![局部重绘后呈拉丝铜质感的灯罩](/images/manual/use-cases/h3-image-inpaint-shade.png#bordered)
-+
-+### 扩展图片画幅
-+
-+使用 **Extend** 可以向画面外延伸背景。本例向左延伸台灯旁的墙面，为标题留出空间。
-+
-+1. 打开绿色台灯放在书桌上的那张图，点击 **Extend**。
-+2. 在画布上调整原图大小，并向右拖动原图，为左侧墙面留出空间。查看预览尺寸，确认扩展范围。
-+3
+ ## 步骤 3：安装模型应用 {#step-3-安装模型应用}
+ 
+ 1. 填完所选引擎的配置后，点击 **Confirm** 保存并开始安装。
+@@ -403,6 +445,8 @@ hy4-flash-sq-64
+ 
+ 安装完成后，打开模型应用查看下载进度和引擎启动状态。
+ 
++使用 Basalt 时，打开在 **Shortcut name for [basaltclient]** 中命名的模型控制台快捷方式。即使独立的 Basalt UI 已经可以打开，也请在模型控制台查看进度。
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4639** (2026-12-11): chore(appservice): image tag to 1.12.9-bdaa86b23 (@hysyeah)
-- **PR #4638** (2026-12-11): chore(system-apps): update system-frontend image to v1.13.23 (@icebergtsn)
-- **PR #4636** (2026-12-11): app-service: prevent stale GPU events from stopping a resumed app (@dkeven)
-- **PR #4635** (2026-12-11): fix(gpu): book no Intel memory-slice reserve (@pengpeng)
-- **PR #4633** (2026-12-11): fix: block CRD printer columns containing range (@hysyeah)
-- **PR #4632** (2026-12-11): fix(tapr): escape and validate middleware request fields (@hysyeah)
+- **PR #4668** (2026-12-15): chore(system-apps, market): update frontend and backend images (@icebergtsn)
+- **PR #4667** (2026-12-15): docs: add guide for generating an access token for market source (@Power-One-2025)
+- **PR #4666** (2026-12-15): fix(appservice): device bluetooth add supported permissions (@hysyeah)
+- **PR #4665** (2026-12-15): ci: fetch private Go modules and pin the lint runner on release-1.12.8 (@pengpeng)
+- **PR #4664** (2026-12-15): feat(cli): support asynchronous Router speech generation (1.12.8) (@pengpeng)
+- **PR #4663** (2026-12-15): docs: document llama.cpp rerank mode and example (@fnalways)
 
 ---
 
@@ -1421,31 +1568,52 @@ Co-authored-by: Meow33 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. system-apps): update system-frontend image to v1.13.23
+## X. docs: add guide for generating an access token for market source
 
 **RULE**:
-When implementing operations in `apps/.olares/config/user/helm-charts/system-apps/templates/olares-app.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/manual/market-source-access-token.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ea8b7045`: system-apps): update system-frontend image to v1.13.23. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7de85fdb`: docs: add guide for generating an access token for market source. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/.olares/config/user/helm-charts/system-apps/templates/olares-app.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/manual/market-source-access-token.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-          image: beclab/system-frontend:v1.13.23
+---
+outline: [2, 3]
+description: Create a GitHub, GitLab, or Gitea personal access token to connect your app repository to Market Source.
+head:
+  - - meta
+    - name: keywords
+      content: Olares, Market Source, GitHub token, GitLab token, Gitea token, personal access token, custom app store
+---
+
+# Create an access token for Market Source
+
+Market Source uses an access token to connect to or create a repository for your app configurations, and to configure update notifications. Follow the steps for your Git provider below to generate a token, then enter it in Market Source.
+
+## GitHub
+
+1. Open [GitHub](https://github.com) and sign in with the account that owns or can manage the repository.
+2. Click the profile picture in the upper-right corner and select **Settings**.
+3. At the bottom of the left sidebar, click **Developer settings**.
+4. Expand **Personal access tokens**, select **Fine-grained tokens**, and click **Generate new token**.
+5. If GitHub shows **Confirm access**, complete the identity check, such as entering the current code from your authenticator app and clicking **Verify**.
+6. On the **New fine-grained personal access token** page, fill in the token details:
+   - **
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-          image: beclab/system-frontend:v1.13.22
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ea8b7045` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7de85fdb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

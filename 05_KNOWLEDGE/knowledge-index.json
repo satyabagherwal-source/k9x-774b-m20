@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T19:29:14.410Z",
+  "last_updated": "2026-12-15T19:43:28.547Z",
   "total_verified_learnings": 9328,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36139,
+  "total_items": 36141,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "453f95f910913f94cae6783a75ae65423307c422a022703085a6b5189649dfee",
+      "content_hash": "9a5b162ea1dbd8eaf01af3d287fd154e1af4c54f2db60709e818574e3707f2c5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T19:12:56.109Z"
+      "persisted_at": "2026-12-15T19:43:27.702Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b989d29c5a1d25d4aa70ab6fda0f7e930ab1bfe3cd3fcdbed59e782c6968b47",
+      "content_hash": "37b76a633e0058b580137098d69dde8ea566fe400af65cecf37487515ec8a928",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T19:12:56.673Z"
+      "persisted_at": "2026-12-15T19:43:28.547Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "317402be603b2692baef14ba6ef3d6c65c22d42df2206fd1e89e5a35cb276aa2",
+      "content_hash": "d7635e31e6995f61dd19887135b725f14531b3e43cbdb1d2b4672a4468878c64",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T19:29:14.012Z"
+      "persisted_at": "2026-12-15T19:43:25.566Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b0ea408f135f253a92fcd931d5b6567b0c3ee3033edf9993848b10906194ffd8",
+      "content_hash": "2dc1326d15c8a62248fbbeeb2b13993ed31d49005c7c9de23bc727e5abee07a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T19:29:14.410Z"
+      "persisted_at": "2026-12-15T19:43:25.973Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -234479,8 +234479,8 @@
       "slug": "beclab-olares",
       "platform": "github",
       "source_url": "https://github.com/beclab/Olares",
-      "source_version": "65270dbb",
-      "content_hash": "cb845e5ecfaecc56e250eb13308f53860cc5dd08a65c639e2fb9ae5e7e2f00b1",
+      "source_version": "14f17c1f",
+      "content_hash": "3cd3ab19fb841336aa607ed82380f5f1185d02735f2db8f2dd527e4bdee3f247",
       "dossier_path": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "promoted_rules": [
@@ -234610,7 +234610,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T16:50:54.840Z",
+      "verified_at": "2026-12-15T19:43:16.361Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234650,10 +234650,10 @@
       "relative_path": "08_VERIFICATION/beclab-olares-verification-protocol-empirical-defect-shield-for-beclab-olares.md",
       "title": "Verification Protocol: Empirical Defect Shield for beclab/Olares",
       "repository": "beclab/Olares",
-      "source_version": "65270dbb",
-      "content_hash": "d78e66df75f5742ede14051df64717a8ac4cb257e3396241ce138f3325c9d192",
+      "source_version": "14f17c1f",
+      "content_hash": "603e22c4ad25956894539ca2d3197c892c0443a840eb0b518d96f432065e8f6d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T16:50:56.607Z"
+      "persisted_at": "2026-12-15T19:43:18.476Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i",
@@ -234699,9 +234699,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for beclab-olares-learnings",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "a93c85bde5bd910671b21e9e8dfd608d29f59a971f34c0176e6f41be110c3959",
+      "content_hash": "79b9ad790836be05547ea1501f6f89263a2b0c7086a64356a4cb792d2ae9e1c8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T20:04:29.432Z"
+      "persisted_at": "2026-12-15T19:43:23.591Z"
     },
     "learn-huggingface-sentence-transformers-all-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
@@ -465412,9 +465412,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "86d8b89e3817091b3c33cc230242c1641d5a91722cb8f3c3ee96696779c3c688",
+      "content_hash": "8eae084b66a7c4e46cb20261b2ceb51b55179108ee9a8aac3702c04d6211d39b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T19:12:56.410Z"
+      "persisted_at": "2026-12-15T19:43:28.129Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -469052,10 +469052,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-beclab-olares-content-information-intelligence-beclab-olares-core-invariants.md",
       "title": "Content & Information Intelligence: beclab/Olares Core Invariants",
       "repository": "beclab/Olares",
-      "source_version": "9547cf8b",
-      "content_hash": "501660eec4919faba706e2837cb8e533424c13691e0f09cb16de617b876f9761",
+      "source_version": "14f17c1f",
+      "content_hash": "925d3fe3f35907bcc47b8270b69b87e83e8488b601dbd7fe9c042211503e7907",
       "domain_letter": "I",
-      "persisted_at": "2026-12-10T01:03:48.231Z"
+      "persisted_at": "2026-12-15T19:43:17.986Z"
     },
     "domain_intelligence-content-information-intelligence-beclab-olares-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-beclab-olares-learnings-core-invariants",
@@ -469065,9 +469065,9 @@
       "title": "Content & Information Intelligence: beclab-olares-learnings Core Invariants",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "57341b732e1aa90eba5b029be78a274c23a5b6d8ad8608c710afdfda936a5a31",
+      "content_hash": "b8ef3f05a0cfbad381961b7cd78f51dc4757c1538fbcf6eb3afce2cad80a7b98",
       "domain_letter": "I",
-      "persisted_at": "2026-12-10T01:03:53.370Z"
+      "persisted_at": "2026-12-15T19:43:23.140Z"
     },
     "rule-13251": {
       "learning_id": "rule-13251",
@@ -492198,13 +492198,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WWDR-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-05KA-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "416615bf9d21010f657507c9d068311c23483aa5b518af60add2fbf8db8c0e96",
+      "content_hash": "4d1c8bfb23a531c9ef893ac06cfc0189923b0716329ffa8f8951717ecb227a2c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T19:12:55.792Z"
+      "persisted_at": "2026-12-15T19:43:27.281Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
@@ -493735,13 +493735,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HUUL-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-03W7-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a4fc6046c48390647aa1f223ad9d864c17bc99c495fc39186fb6419f814acc48",
+      "content_hash": "cf18d734167f6069f9346ffc228f5cd1bdf73f84cad10884d1186724cee92353",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T19:29:13.582Z"
+      "persisted_at": "2026-12-15T19:43:25.112Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -505748,6 +505748,30 @@
       "content_hash": "e3f94d278d11f54511495d3d908a5d194f8e817858c707dde6232a355de2ce00",
       "domain_letter": "G",
       "persisted_at": "2026-12-15T19:28:28.457Z"
+    },
+    "candidate_directive-add-guide-for-generating-an-access-token-for-market-source": {
+      "item_id": "candidate_directive-add-guide-for-generating-an-access-token-for-market-source",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZY0B-add-guide-for-generating-an-access-token-for-market-source.md",
+      "title": "add guide for generating an access token for market source",
+      "repository": "beclab/Olares",
+      "source_version": "14f17c1f",
+      "content_hash": "42afa5493228b5b4f9d9e6e0990d9cc8e707bfe7965dc8e586b40770ec2b4064",
+      "domain_letter": "C",
+      "persisted_at": "2026-12-15T19:43:17.485Z"
+    },
+    "candidate_directive-docs-add-guide-for-generating-an-access-token-for-market-source": {
+      "item_id": "candidate_directive-docs-add-guide-for-generating-an-access-token-for-market-source",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0215-docs-add-guide-for-generating-an-access-token-for-market-source.md",
+      "title": "docs: add guide for generating an access token for market source",
+      "repository": "beclab-olares-learnings",
+      "source_version": "HEAD",
+      "content_hash": "40fdecde042066026184856f1712ad6f59ea3d1f1042208603373f25421c6254",
+      "domain_letter": "C",
+      "persisted_at": "2026-12-15T19:43:22.698Z"
     }
   },
   "ai-builder-brain": {

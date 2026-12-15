@@ -19217,3 +19217,4 @@ Every entry in this ledger must capture:
 | `learn-github-iziz-libphonenumber-ios` | `https://github.com/iziz/libPhoneNumber-iOS` | `2df9d30f` | Multi-dimensional audit evidence | 2026-12-15T19:28:13.593Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `f0e637e8` | Multi-dimensional audit evidence | 2026-12-15T19:28:22.906Z |
 | `learn-dom-h-7caf8d6e` | `project://tursodatabase-turso` | `f0e637e8` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-turso-learnings.md` | 2026-12-15T19:29:08.747Z |
+| `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `14f17c1f` | Multi-dimensional audit evidence | 2026-12-15T19:43:16.934Z |

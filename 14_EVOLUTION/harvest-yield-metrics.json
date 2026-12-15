@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T19:28:22.914Z",
-  "total_cycles_completed": 18065,
-  "total_learnings_persisted": 18065,
+  "last_updated": "2026-12-15T19:43:17.054Z",
+  "total_cycles_completed": 18066,
+  "total_learnings_persisted": 18066,
   "total_rules_promoted": 15388,
   "history": [
-    {
-      "timestamp": "2026-12-14T20:05:58.260Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T20:21:00.609Z",
       "repository": "sharkdp/bat",
@@ -1403,6 +1396,13 @@
       "repository": "tursodatabase/turso",
       "learningId": "learn-github-tursodatabase-turso",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T19:43:17.054Z",
+      "repository": "beclab/Olares",
+      "learningId": "learn-github-beclab-olares",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

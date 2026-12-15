@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-15T18:41:24.009Z",
-    "lastVerified": "2026-12-15T18:41:24.009Z",
+    "lastChecked": "2026-12-15T19:43:15.892Z",
+    "lastVerified": "2026-12-15T19:43:15.892Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T19:28:27.107Z",
-    "lastVerified": "2026-12-15T19:28:27.107Z",
+    "lastChecked": "2026-12-15T19:43:21.367Z",
+    "lastVerified": "2026-12-15T19:43:21.367Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1299,9 +1299,9 @@
   "neondatabase-neon": {
     "name": "neon",
     "officialUrl": "https://github.com/neondatabase/neon",
-    "lastChecked": "2026-12-14T13:16:58.662Z",
+    "lastChecked": "2026-12-15T19:43:13.387Z",
     "revisionIdentifier": "fa504217",
-    "lastVerified": "2026-12-14T13:16:58.662Z"
+    "lastVerified": "2026-12-15T19:43:13.387Z"
   },
   "googleworkspace-cli": {
     "name": "cli",
@@ -1985,8 +1985,8 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T11:22:53.117Z",
-    "lastVerified": "2026-12-15T11:22:53.117Z",
+    "lastChecked": "2026-12-15T19:43:10.940Z",
+    "lastVerified": "2026-12-15T19:43:10.940Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -2844,14 +2844,14 @@
     "officialUrl": "https://github.com/beclab/Olares",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-14T16:50:53.262Z",
-    "lastVerified": "2026-12-14T16:50:53.262Z",
+    "lastChecked": "2026-12-15T19:43:15.653Z",
+    "lastVerified": "2026-12-15T19:43:15.653Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-beclab-olares",
-    "contentHash": "cb845e5ecfaecc56e250eb13308f53860cc5dd08a65c639e2fb9ae5e7e2f00b1",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 17,
+    "contentHash": "3cd3ab19fb841336aa607ed82380f5f1185d02735f2db8f2dd527e4bdee3f247",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6354,9 +6354,9 @@
   "medialab-xan": {
     "name": "xan",
     "officialUrl": "https://github.com/medialab/xan",
-    "lastChecked": "2026-12-14T04:23:55.337Z",
+    "lastChecked": "2026-12-15T19:43:00.906Z",
     "revisionIdentifier": "807eac77",
-    "lastVerified": "2026-12-14T04:23:55.337Z"
+    "lastVerified": "2026-12-15T19:43:00.906Z"
   },
   "hf-lilylilith-qi_2.1_anyangle": {
     "name": "lilylilith/QI_2.1_AnyAngle",
@@ -10536,5 +10536,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "goose3-goose3": {
+    "name": "goose3",
+    "officialUrl": "https://github.com/goose3/goose3",
+    "lastChecked": "2026-12-15T19:43:03.448Z",
+    "revisionIdentifier": "a5e0a466",
+    "lastVerified": "2026-12-15T19:43:03.448Z"
+  },
+  "kartiklabhshetwar-better-shot": {
+    "name": "better-shot",
+    "officialUrl": "https://github.com/KartikLabhshetwar/better-shot",
+    "lastChecked": "2026-12-15T19:43:05.949Z",
+    "revisionIdentifier": "0e005e9c",
+    "lastVerified": "2026-12-15T19:43:05.949Z"
   }
 }

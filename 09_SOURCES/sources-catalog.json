@@ -2973,10 +2973,10 @@
     "repository": "beclab/Olares",
     "platform": "github",
     "sourceUrl": "https://github.com/beclab/Olares",
-    "sourceVersion": "65270dbb",
+    "sourceVersion": "14f17c1f",
     "license": "AGPL-3.0",
-    "contentHash": "cb845e5ecfaecc56e250eb13308f53860cc5dd08a65c639e2fb9ae5e7e2f00b1",
-    "lastHarvestedAt": "2026-12-14T16:50:55.283Z",
+    "contentHash": "3cd3ab19fb841336aa607ed82380f5f1185d02735f2db8f2dd527e4bdee3f247",
+    "lastHarvestedAt": "2026-12-15T19:43:16.934Z",
     "learningId": "learn-github-beclab-olares"
   },
   "cryfs-cryfs": {

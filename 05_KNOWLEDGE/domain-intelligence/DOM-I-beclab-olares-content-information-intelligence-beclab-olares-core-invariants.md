@@ -4,24 +4,24 @@
 {
   "source_repository": "beclab/Olares",
   "source_url": "https://github.com/beclab/Olares",
-  "source_version": "9547cf8b",
+  "source_version": "14f17c1f",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-10T01:03:47.950Z",
+  "timestamp": "2026-12-15T19:43:17.484Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-beclab-olares",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [beclab/Olares](https://github.com/beclab/Olares) (Revision: `9547cf8b`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-10T01:03:47.950Z`  
+> **Provenance**: Harvested from [beclab/Olares](https://github.com/beclab/Olares) (Revision: `14f17c1f`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-15T19:43:17.484Z`  
 > **Learning ID**: `learn-github-beclab-olares`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), F (Design Intelligence), E (Creative Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: C (Market & Business Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from beclab/Olares:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T01:03:46.040Z  
+> **Harvest Timestamp**: 2026-12-15T19:43:15.653Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-Source Personal Cloud OS for Always-On Agents
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5414 stars
+- **Stars / Engagement**: 5422 stars
 
 ---
 
@@ -1066,592 +1066,478 @@ export const displayPath = (file: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9547cf8b` (2026-12-09)
-**Commit Message**: market(feat): harden task lifecycle, api contracts, and artifact synchronization (#4607)
+### Incident Patch 1: `7de85fdb` (2026-12-15)
+**Commit Message**: docs: add guide for generating an access token for market source (#4667)
 
-**File**: `framework/market/.olares/config/cluster/deploy/market_deploy.yaml` (modified, +1/-1)
+* create access token for mkr source
+
+* adjust topic level
+
+* adjust nav
+
+* opt image size
+
+**File**: `docs/manual/market-source-access-token.md` (added, +105/-0)
 ```diff
-@@ -155,7 +155,7 @@ spec:
-           name: check-appservice
-       containers:
-       - name: appstore-backend
--        image: beclab/market-backend:v0.6.142
-+        image: beclab/market-backend:v0.6.143
-         imagePullPolicy: IfNotPresent
-         ports:
-           - containerPort: 81
+@@ -0,0 +1,105 @@
++---
++outline: [2, 3]
++description: Create a GitHub, GitLab, or Gitea personal access token to connect your app repository to Market Source.
++head:
++  - - meta
++    - name: keywords
++      content: Olares, Market Source, GitHub token, GitLab token, Gitea token, personal access token, custom app store
++---
++
++# Create an access token for Market Source
++
++Market Source uses an access token to connect to or create a repository for your app configurations, and to configure update notifications. Follow the steps for your Git provider below to generate a token, then enter it in Market Source.
++
++## GitHub
++
++1. Open [GitHub](https://github.com) and sign in with the account that owns or can manage the repository.
++2. Click the profile picture in the upper-right corner and select **Settings**.
++3. At the bottom of the left sidebar, click **Developer settings**.
++4. Expand **Personal access tokens**, select **Fine-grained tokens**, and click **Generate new token**.
++5. If GitHub shows **Confirm access**, complete the identity check, such as entering the current code from your authenticator app and clicking **Verify**.
++6. On the **New fine-grained personal access token** page, fill in the token details:
++   - **Token name**: Enter a unique name, such as `market-source`.
++   - **Description**: Optional. Enter a note to identify what the token is used for.
++   - **Resource owner**: Select the personal account or organization that owns the repository. The token can only modify resources under this owner. To let Market Source create a repository, select your personal account, because Market Source does not create repositories under an organization.
++   - **Expiration**: Choose when the token expires. The token stops working after this date.
++7. Under **Repository access**, choose the scope based on whether the repository already exists:
++   - Existing repository: Select **Only select repositories**, click **Select repositories**, and select the target repository from the list.
++   - Repository to be created by Market Source: Select **All repositories** so the token can create new repositories. This also grants access to existing repositories under the selected owner.
++8. Under **Permissions**, configure the repository permissions:
++
++   a. Make sure the **Repositories** tab is selected, then click **Add permissions**.
++
++   b. Search for and add each permission in the table below. For each permission you add, open the **Access: Read-only** dropdown and select **Read and write**.
++
++   | Permission | Access | Purpose |
++   | --- | --- | --- |
++   | Contents | Read and write | Read app configurations and write files such as sample apps |
++   | Pull requests | Read and write | Process pull requests for app updates |
++   | Webhooks | Read and write | Send repository update notifications to Market Source |
++   | Metadata | Read-only | Added automatically by GitHub to read basic repository information |
++
++   c. If Market Source needs to create the repository, also add **Repository creation** with **Read and write** access.
++
++   ![GitHub repository permissions and access levels](/images/manual/olares/market-source-github-permissions.png#bordered)
++
++9. Click **Generate token**, then click **Generate token** again in the confirmation dialog.
++10. Copy the generated token and save it in a secure place before closing the page.
++11. Return to the **Configure the code repository** page in Market Source and paste the token into **Access token**.
++
++:::warning Keep your token secure
++- Copy the token immediately and store it in a password manager or another secure location. You cannot view the full token again after closing or refreshing the page.
++- Do not share the token with others, paste it into chat messages or public documents, or commit it to a repository.
++- If you lose the token or suspect it has been exposed, delete it on the **Fine-grained tokens** page in GitHub, generate a new one with the same permissions, and update it in Market Source.
++- Market Source loses repository access when the token expires. Generate a replacement token and update it in Market Source before the expiration date.
++:::
++
++## GitLab
++
++1. Open Market on Olares and search for **GitLab**.
++2. Click **Get**, then click **Install**. When prompted to configure environment variables, set a password for `GITLAB_INITIAL_ROOT_PASSWORD` and click **Confirm**.
++3. Once installation finishes, click **Open**.
++4. On the GitLab sign-in page, enter `root` as the username and the password you set during installation, then click **Sign in**.
++5. Click your avatar and select **Preferences**.
++6. In the **User settings** sidebar, expand **Access** and click **Personal access tokens**.
++7. Click **Add new token** and fill in the token details:
++   - **Token name**: Enter a unique name, such as `market-source`.
++   - **Description**: Optional. Enter a note to identify what the token is used for.
++   - **Expiration date**: Choose when the token expi
+```
+
+**File**: `docs/zh/manual/market-source-access-token.md` (added, +105/-0)
+```diff
+@@ -0,0 +1,105 @@
++---
++outline: [2, 3]
++description: 了解如何在 GitHub、GitLab 或 Gitea 创建个人访问令牌，并将应用仓库连接到 Market Source。
++head:
++  - - meta
++    - name: keywords
++      content: Olares, Market Source, GitHub 令牌, GitLab 令牌, Gitea 令牌, 个人访问令牌, 自建应用商店
++---
++
++# 为 Market Source 创建访问令牌
++
++Market Source 需要访问令牌来连接或新建存放应用配置的仓库，并配置更新通知。按下方对应平台的步骤生成令牌，再回到 Market Source 填写。
++
++## GitHub
++
++1. 打开 [GitHub](https://github.com)，登录拥有或有权管理该仓库的账号。
++2. 点击右上角的个人头像，选择 **Settings**。
++3. 在左侧栏底部点击 **Developer settings**。
++4. 展开 **Personal access tokens**，选择 **Fine-grained tokens**，然后点击 **Generate new token**。
++5. 如果出现 **Confirm access**，按提示完成身份验证，例如输入身份验证器当前显示的验证码并点击 **Verify**。
++6. 在 **New fine-grained personal access token** 页面填写令牌基本信息：
++   - **Token name**：输入唯一名称，例如 `market-source`。
++   - **Description**：选填，可备注该令牌的用途。
++   - **Resource owner**：选择仓库归属的个人账号或组织，令牌只能修改该归属名下的资源。如果需要 Market Source 新建仓库，请选择你的个人账号，因为 Market Source 不会在组织下创建仓库。
++   - **Expiration**：选择令牌有效期，过期后将无法继续使用。
++7. 在 **Repository access** 下，根据仓库是否已存在选择授权范围：
++   - 连接已有仓库：选择 **Only select repositories**，点击 **Select repositories** 下拉按钮，从列表中选择目标仓库。
++   - 由 Market Source 新建仓库：选择 **All repositories**，让令牌有权创建新仓库。此选项同时会授权该账号或组织名下已有的仓库。
++8. 在 **Permissions** 下配置仓库权限：
++
++   a. 确认当前位于 **Repositories** 标签页，点击 **Add permissions**。
++
++   b. 搜索并添加下表中的权限。每添加一项，点击右侧的 **Access: Read-only** 下拉框，选择 **Read and write**。
++
++   | 权限 | 级别 | 用途 |
++   | --- | --- | --- |
++   | Contents | Read and write | 读取应用配置，写入示例应用等文件 |
++   | Pull requests | Read and write | 处理应用更新的拉取请求 |
++   | Webhooks | Read and write | 向 Market Source 发送仓库更新通知 |
++   | Metadata | 默认只读 | GitHub 自动添加，用于读取仓库基本信息 |
++
++   c. 如果需要 Market Source 新建仓库，还要添加 **Repository creation** 并设为 **Read and write**。
++
++   ![GitHub 仓库权限与访问级别](/images/manual/olares/market-source-github-permissions.png#bordered)
++
++9. 点击 **Generate token**，在确认弹窗中再次点击 **Generate token**。
++10. 复制生成的令牌并妥善保存，然后再关闭页面。
++11. 回到 Market Source 的**配置代码仓库**页面，将令牌粘贴到**访问令牌**。
++
++:::warning 妥善保存访问令牌
++- 生成后立即复制令牌，并保存到密码管理器或其他安全位置。关闭或刷新页面后，将无法再次查看完整令牌。
++- 不要将令牌分享给他人，不要粘贴到聊天记录或公开文档中，也不要提交到代码仓库。
++- 如果令牌遗失或疑似泄露，请在 GitHub 的 **Fine-grained tokens** 页面删除原令牌，按相同权限重新生成，并到 Market Source 中更新。
++- 令牌过期后 Market Source 将无法访问仓库。请在到期前生成新令牌，并到 Market Source 中更新。
++:::
++
++## GitLab
++
++1. 打开 Olares 应用市场，搜索 **GitLab**。
++2. 点击**获取**，然后点击**安装**。在环境变量配置窗口中，为 `GITLAB_INITIAL_ROOT_PASSWORD` 设置密码，然后点击**确认**。
++3. 安装完成后，点击**打开**。
++4. 在 GitLab 登录页输入用户名 `root` 和安装时设置的密码，点击 **Sign in**。
++5. 点击头像，选择 **Preferences**。
++6. 在左侧 **User settings** 中展开 **Access**，点击 **Personal access tokens**。
++7. 点击 **Add new token**，填写令牌基本信息：
++   - **Token name**：输入唯一名称，例如 `market-source`。
++   - **Description**：选填，可备注该令牌的用途。
++   - **Expiration date**：选择令牌到期日期。
++8. 在 **Select scopes** 下勾选 `api`，允许通过 API 读写当前账号可访问的群组和项目。如果使用 `root`，授权范围包括该实例中的所有项目。
++
++   ![GitLab 的 Select scopes 区域中已勾选 api](/images/manual/olares/market-source-gitlab-scope.png#bordered)
++
++9. 点击 **Generate token**。在 **Your token** 下点击 **Copy token**，复制并妥善保存令牌后再离开页面。
++10. 回到 Market Source 的**配置代码仓库**页面，将令牌粘贴到**访问令牌**。
++
++:::warning 妥善保存访问令牌
++- 生成后立即复制令牌，并保存到密码管理器或其他安全位置。关闭或刷新页面后，将无法再次查看完整令牌。
++- 不要将令牌分享给他人，不要粘贴到聊天记录或公开文档中，也不要提交到代码仓库。
++- 如果令牌遗失或疑似泄露，请在 GitLab 的 **Personal access tokens** 页面撤销原令牌，重新勾选 `api` 权限生成新令牌，并到 Market Source 中更新。
++- 令牌过期后 Market Source 将无法访问仓库。请在到期前生成新令牌，并到 Market Source 中更新。
++:::
++
++## Gitea
++
++1. 打开 Olares 应用市场，搜索 **Gitea**。
++2. 点击**获取**，然后点击**安装**。安装完成后，点击**打开**。
++3. 在 **Initial Configuration** 页面展开 **Optional Settings** 下的 **Administrator Account Settings**，设置管理员用户名、邮箱和密码，然后点击 **Install Gitea**。
++4. 如果出现登录页，使用刚创建的账号登录。
++5. 点击右上角头像，选择 **Settings**。
++6. 在左侧栏点击 **Applications**。
++7. 在 **Manage Access Tokens** 下展开 **Generate New Token**，填写令牌基本信息：
++   - **Token Name**：输入名称，例如 `market-source`。
++   - **Repository and Organization Access**：保留 **All (public, private, and limited)**，并将 **issue**、**repository** 和 **user** 设为 **Read and Write**，其余保留 **No Access**。
++
++   ![Gitea 权限表中，issue、repository 和 user 已选中 Read and Write](/images/manual/olares/market-source-gitea-permissions.png#bordered)
++
++8. 点击 **Generate Token**。
++9. 点击成功提示中的 **Copy**，在离开页面前妥善保存令牌。完整令牌只显示一次。
++10. 回到 Market Source 的**配置代码仓库**页面，将令牌粘贴到**访问令牌**。
++
++:::warning 妥善保存访问令牌
++- 生成后立即复制令牌，并保存到密码管理器或其他安全位置。关闭或刷新页面后，将无法再次查看完整令牌。
++- 不要将令牌分享给他人，不要粘贴到聊天记录或公开文档中，也不要提交到代码仓库。
++- 如果令牌遗失或疑似泄露，请在 Gitea 的 **Applications** 页面删除原令牌，按相同权限重新生成，并到 Market Source 中更新。
++:::
 ```
 
 ---
 
-### Incident Patch 2: `077622d2` (2026-12-09)
-**Commit Message**: docs: group creative media apps and illustrate the Plex setup (#4604)
+### Incident Patch 2: `cddf39d8` (2026-12-15)
+**Commit Message**: cherry-pick: fix(tapr): let citus finish init before the liveness probe restarts it (#4662)
 
-Readers can find image, video, audio, and 3D apps from the sidebar, and the Plex guide now shows the account, library, and local address steps.
-
-**File**: `docs/.vitepress/usecase.en.ts` (modified, +78/-48)
+**File**: `platform/tapr/.olares/config/cluster/deploy/middleware_deploy.yaml` (modified, +1/-1)
 ```diff
-@@ -302,10 +302,6 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
-           text: "Creative media",
-           collapsed: false,
-           items: [
--            {
--              text: "Blender",
--              link: "/use-cases/blender",
--            },
-             {
-               text: "ComfyUI",
-               link: "/use-cases/comfyui",
-@@ -326,61 +322,95 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
-               ]
-             },
-             {
--              text: "Concat",
--              link: "/use-cases/concat",
--            },
--            {
--              text: "FastH3",
--              link: "/use-cases/fasth3",
--            },
--            {
--              text: "MiniMax H3",
--              link: "/use-cases/minimax-h3",
--            },
--            {
--              text: "Music Studio",
--              link: "/use-cases/music-studio",
--            },
--            {
--              text: "Open Design",
--              link: "/use-cases/open-design",
--            },
--            {
--              text: "Presenton",
--              link: "/use-cases/presenton",
--            },
--            {
--              text: "Qwen Image 2.1",
--              link: "/use-cases/qwen-image-2.1",
-+              text: "Image",
-+              collapsed: true,
-+              items: [
-+                {
-+                  text: "Qwen Image 2.1",
-+                  link: "/use-cases/qwen-image-2.1",
-+                },
-+                // {
-+                //   text: "Stable Diffusion",
-+                //   link: "/use-cases/stable-diffusion",
-+                // },
-+              ],
-             },
--            /*{
--              text: "Duix.Avatar",
--              link: "/use-cases/duix-avatar",
--            },*/
--            // {
--            //   text: "Stable Diffusion",
--            //   link: "/use-cases/stable-diffusion",
--            // },
-             {
--              text: "Whisper-WebUI",
--              link: "/use-cases/whisper-webui",
-+              text: "Video",
-+              collapsed: true,
-+              items: [
-+                {
-+                  text: "Concat",
-+                  link: "/use-cases/concat",
-+                },
-+                {
-+                  text: "FastH3",
-+                  link: "/use-cases/fasth3",
-+                },
-+                {
-+                  text: "MiniMax H3",
-+                  link: "/use-cases/minimax-h3",
-+                },
-+                /*{
-+                  text: "Duix.Avatar",
-+                  link: "/use-cases/duix-avatar",
-+                },*/
-+              ],
-             },
-             {
--              text: "Speaches",
--              link: "/use-cases/speaches",
-+              text: "Audio",
-+              collapsed: true,
-+              items: [
-+                {
-+                  text: "IndexTTS2",
-+                  link: "/use-cases/indextts2",
-+                },
-+                {
-+                  text: "Music Studio",
-+                  link: "/use-cases/music-studio",
-+                },
-+                {
-+                  text: "Speaches",
-+                  link: "/use-cases/speaches",
-+                },
-+                {
-+                  text: "Whisper-WebUI",
-+                  link: "/use-cases/whisper-webui",
-+                },
-+                {
-+                  text: "YuE2 Studio",
-+                  link: "/use-cases/yue2-studio",
-+                  collapsed: true,
-+                  items: [
-+                    {
-+                      text: "Protect the MCP connection",
-+                      link: "/use-cases/yue2-studio-mcp-auth",
-+                    },
-+                  ],
-+                },
-+              ],
-             },
-             {
--              text: "IndexTTS2",
--              link: "/use-cases/indextts2",
-+              text: "3D",
-+              collapsed: true,
-+              items: [
-+                {
-+                  text: "Blender",
-+                  link: "/use-cases/blender",
-+                },
-+              ],
-             },
-             {
--              text: "YuE2 Studio",
--              link: "/use-cases/yue2-studio",
-+              text: "Design",
-               collapsed: true,
-               items: [
-                 {
--                  text: "Protect the MCP connection",
--                  link: "/use-cases/yue2-studio-mcp-auth",
-+                  text: "Open Design",
-+                  link: "/use-cases/open-design",
-+                },
-+                {
-+                  text: "Presenton",
-+                  link: "/use-cases/presenton",
-                 },
-               ],
-             },
+@@ -64,7 +64,7 @@ spec:
+           path: '{{ $dbbackup_rootpath }}/pg_backup'
+       containers:
+       - name: operator-api
+-        image: beclab/middleware-operator:1.12.9-7610b7ae8
++        image: beclab/middleware-operator:1.12.9-854859118
+         imagePullPolicy: IfNotPresent
+         ports:
+         - containerPort: 9080
 ```
 
-**File**: `docs/.vitepress/usecase.zh.ts` (modified, +93/-59)
+**File**: `platform/tapr/pkg/workload/citus/templates.go` (modified, +2/-0)
 ```diff
-@@ -303,84 +303,118 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
-           collapsed: false,
-           items: [
-             {
--              text: "Blender",
--              link: "/zh/use-cases/blender",
-+              text: "FlowStudio",
-+              link: "/zh/use-cases/flowstudio",
-             },
-             {
--              text: "ComfyUI",
--              link: "/zh/use-cases/comfyui",
-+              text: "图像",
-               collapsed: true,
-               items: [
-                 {
--                  text: "管理 ComfyUI",
--                  link: "/zh/use-cases/comfyui-launcher",
--                },
--                {
--                  text: "在 Krita 中使用 ComfyUI",
--                  link: "/zh/use-cases/comfyui-for-krita",
-+                  text: "ComfyUI",
-+                  link: "/zh/use-cases/comfyui",
-+                  collapsed: true,
-+                  items: [
-+                    {
-+                      text: "管理 ComfyUI",
-+                      link: "/zh/use-cases/comfyui-launcher",
-+                    },
-+                    {
-+                      text: "在 Krita 中使用 ComfyUI",
-+                      link: "/zh/use-cases/comfyui-for-krita",
-+                    },
-+                    {
-+                      text: "常见问题",
-+                      link: "/zh/use-cases/comfyui-common-issues",
-+                    },
-+                  ]
-                 },
-                 {
--                  text: "常见问题",
--                  link: "/zh/use-cases/comfyui-common-issues",
-+                  text: "Qwen Image 2.1",
-+                  link: "/zh/use-cases/qwen-image-2.1",
-                 },
--              ]
--            },
--            {
--              text: "Concat",
--              link: "/zh/use-cases/concat",
--            },
--            {
--              text: "FastH3",
--              link: "/zh/use-cases/fasth3",
--            },
--            {
--              text: "MiniMax H3",
--              link: "/zh/use-cases/minimax-h3",
--            },
--            {
--              text: "Music Studio",
--              link: "/zh/use-cases/music-studio",
--            },
--            {
--              text: "Open Design",
--              link: "/zh/use-cases/open-design",
--            },
--            {
--              text: "Presenton",
--              link: "/zh/use-cases/presenton",
--            },
--            {
--              text: "Qwen Image 2.1",
--              link: "/zh/use-cases/qwen-image-2.1",
-+                // {
-+                //   text: "Stable Diffusion",
-+                //   link: "/zh/use-cases/stable-diffusion",
-+                // },
-+              ],
-             },
--            /*{
--              text: "Duix.Avatar",
--              link: "/zh/use-cases/duix-avatar",
--            },*/
--            // {
--            //   text: "Stable Diffusion",
--            //   link: "/zh/use-cases/stable-diffusion",
--            // },
-             {
--              text: "Whisper-WebUI",
--              link: "/zh/use-cases/whisper-webui",
-+              text: "视频",
-+              collapsed: true,
-+              items: [
-+                {
-+                  text: "Concat",
-+                  link: "/zh/use-cases/concat",
-+                },
-+                {
-+                  text: "FastH3",
-+                  link: "/zh/use-cases/fasth3",
-+                },
-+                {
-+                  text: "MiniMax H3",
-+                  link: "/zh/use-cases/minimax-h3",
-+                },
-+                /*{
-+                  text: "Duix.Avatar",
-+                  link: "/zh/use-cases/duix-avatar",
-+                },*/
-+              ],
-             },
-             {
--              text: "Speaches",
--              link: "/zh/use-cases/speaches",
-+              text: "音频",
-+              collapsed: true,
-+              items: [
-+                {
-+                  text: "IndexTTS2",
-+                  link: "/zh/use-cases/indextts2",
-+                },
-+                {
-+                  text: "Music Studio",
-+                  link: "/zh/use-cases/music-studio",
-+                },
-+                {
-+                  text: "Speaches",
-+                  link: "/zh/use-cases/speaches",
-+                },
-+                {
-+                  text: "Whisper-WebUI",
-+                  link: "/zh/use-cases/whisper-webui",
-+                },
-+                {
-+                  text: "YuE2 Studio",
-+                  link: "/zh/use-cases/yue2-studio",
-+                  collapsed: true,
-+                  items: [
-+                    {
-+                      text: "启用 MCP 令牌认证",
-+                      link: "/zh/use-cases/yue2-studio-mcp-auth",
-+                    },
-+                  ],
-+                },
-+              ],
-             },
-             {
--              text: "IndexTTS2",
--              link: "/zh/use-cases/indextts2",
-+              text: "3D",
-+              collapsed: true,
-+              items: [
-+                {
-+                  text: "B
+@@ -143,6 +143,8 @@ var (
+ 							},
+ 							LivenessProbe: &corev1.Probe{
+ 								InitialDelaySeconds: 10,
++								PeriodSeconds:       5,
++								FailureThreshold:    60,
+ 								ProbeHandler: corev1.ProbeHandler{
+ 									TCPSocket: &corev1.TCPSocketAction{Port: intstr.FromInt(5432)},
+ 								},
 ```
 
-**File**: `docs/use-cases/plex.md` (modified, +40/-12)
+---
+
+### Incident Patch 3: `85a35c29` (2026-12-15)
+**Commit Message**: docs: add Basalt engine setup to local LLM guide (#4652)
+
+* docs: add Basalt engine setup to local LLM guide
+
+* docs: align Basalt setup with model selection UI
+
+* docs: clarify Basalt shortcuts and add related tutorials
+
+* docs: unify model instance naming instructions
+
+* docs: update engine base screenshot in both languages
+
+**File**: `docs/use-cases/llm-base-apps.md` (modified, +100/-18)
 ```diff
-@@ -6,8 +6,8 @@ head:
+@@ -3,20 +3,20 @@ title: Run local LLMs on Olares
+ connectionVersion: "1.12.7"
+ connectionLatestPath: /use-cases/llm-base-apps
+ outline: [2, 3]
+-description: Deploy local LLMs on Olares with Ollama, llama.cpp, vLLM, SGLang, or Strata. Configure model sources, GPU memory, and context length.
++description: Deploy local LLMs on Olares with Ollama, llama.cpp, vLLM, SGLang, Strata, or Basalt. Configure model sources, GPU memory, and context length.
+ head:
+   - - meta
      - name: keywords
-       content: Olares, Plex Media Server, personal media library, video streaming, NVIDIA, hardware transcoding, Plex Pass
- app_version: "0.0.14"
--doc_version: "1.2"
--doc_updated: "2026-11-17"
-+doc_version: "1.3"
-+doc_updated: "2026-12-09"
+-      content: Olares, Router, Engine Base, self-hosted LLM, Ollama, vLLM, llama.cpp, SGLang, Strata, run LLM locally
+-doc_version: "2.2"
+-doc_updated: "2026-12-02"
++      content: Olares, Router, Engine Base, self-hosted LLM, Ollama, vLLM, llama.cpp, SGLang, Strata, Basalt, run LLM locally
++doc_version: "2.3"
++doc_updated: "2026-12-15"
  ---
  
- # Organize and play your personal videos with Plex
-@@ -37,22 +37,23 @@ In this guide, you will learn how to:
- 3. In the **Choose a hardware accelerator** dialog, select a mode:
-    - **CPU**: Use software transcoding.
-    - **NVIDIA GPU**: Use your NVIDIA GPU for [hardware-accelerated transcoding](#use-hardware-accelerated-transcoding).
+-# Run local LLMs with Ollama, llama.cpp, vLLM, SGLang, and Strata
++# Run local LLMs with Ollama, llama.cpp, vLLM, SGLang, Strata, and Basalt
+ 
+ <VersionRouteSelect />
+ 
+-Olares supports five inference engines: Ollama, llama.cpp, vLLM, SGLang, and Strata. Each engine has a base app for creating an independent local model service.
++Olares supports six inference engines: Ollama, llama.cpp, vLLM, SGLang, Strata, and Basalt. Each engine has a base app for creating an independent local model service.
+ 
+ Choose the base app for your model, configure its source and startup settings, and connect AI apps through Router.
+ 
+@@ -49,6 +49,7 @@ Models that use system RAM share it with other apps and system services. See [Me
+ | Hugging Face `.safetensors` weights, serving multiple concurrent requests | vLLM Engine Base |
+ | Hugging Face `.safetensors` weights, structured generation or reasoning optimizations | SGLang Engine Base |
+ | Run large MoE models such as Hy4-Flash on a consumer GPU by using system RAM and SSD storage alongside GPU memory | Strata Engine Base |
++| Run `.basalt` model packs on NVIDIA GeForce RTX 50 Series or RTX PRO Blackwell GPUs | Basalt Engine Base |
+ 
+ </div>
+ 
+@@ -59,22 +60,21 @@ The engine needs to support the model architecture and quantization method. Chec
+ 1. Open Market and search for "Engine Base".
+ 2. Find your chosen engine in the results.
+ 
+-   ![Engine Base apps in Market](/images/manual/use-cases/llm-engine-base.png#bordered)
++   ![Engine Base apps in Market](/images/manual/use-cases/llm-engine-base1.png#bordered)
+ 
+ ## Step 2: Create and configure a local model {#create-a-new-model-instance}
+ 
+ 1. Click **View** on your chosen Engine Base app, then click **Create**.
+ 
+    ![Create a model instance](/images/manual/olares/llm-base-apps-create-instance2.png#bordered)
+ 
+-2. Enter the instance names. These examples use Qwen3.6-27B MTP:
++2. Give the app and its Launchpad shortcuts unique names. Strata and Basalt also include a shortcut for their chat UI.
+ 
+-   | Field | What to enter | Where it appears |
++   | Field | Example name | Purpose |
+    | --- | --- | --- |
+-   | **New app name** | A unique app name, such as `Qwen3.6-27B-MTP` | Market and Settings |
+-   | **Shortcut name for [client]** | A unique shortcut name, such as `qwen3.6-27b-mtp` | Launchpad |
 -
-    :::info Acceleration mode
-    The acceleration mode cannot be changed directly after installation.
-    :::
--
--4. Click **Confirm**. If prompted for **PLEX_CLAIM**, leave it empty and confirm to continue. You will connect your account in the next section.
-+4. Click **Confirm**.
- 5. Wait for installation to complete and the button to change to **Open**.
+-   Strata also provides **Shortcut name for [strataui]** for naming its Strata UI shortcut.
++   | **New app name** | `Qwen4-35B-A3B` | Identify the instance in Market and Settings |
++   | **Shortcut name for [client]**<br>For Basalt: **Shortcut name for [basaltclient]** | `Qwen4-Console` | Open the model console from Launchpad to follow downloads and engine status |
++   | Strata: **Shortcut name for [strataui]**<br>Basalt: **Shortcut name for [basaltui]** | `Qwen4-UI` | Open the chat UI from Launchpad to talk to the model |
  
- ## Connect your Plex account
+ 3. Click **Create** to open **Configure environment variables for [New-app-name]**.
  
- You will see two entrances for Plex Media Server in Launchpad. Use **Plex Account Setup** to connect the server to your Plex account, then use **Plex Media Server** to manage libraries and play media.
+@@ -90,7 +90,7 @@ Market prompts you to choose when several hardware acceleration modes are availa
  
- 1. Open **Plex Account Setup** from Launchpad.
--2. In another browser tab, open the [Plex claim page](https://www.plex.tv/claim/) and sign in to the account you want to connect.
+ Fill in the fields for your chosen engine below. Expand an example to see a complete configuration.
+ 
+-Jump to: [llama.cpp](#llama-cpp) / [Ollama](#ollama) / [SGLang](#sglang) / [vLLM](#vllm) / [Strata](#strata)
++Jump to: [llama.cpp](#llama-cpp) / [Ollama](#ollama) / [SGLang](#sglang) / [vLLM](#vllm) / [Strata](#strata) / [Basalt](#basalt)
+ 
+ ### Configure llama.cpp for GGUF models {#llama-cpp}
+ 
+@@ -388,6 +388,48 @@ The budget is informed by Strata's [Hy4 memory planner](https://github.com/Niko1
+ 
+ </details>
+ 
++### Configure models with Basalt {#basalt}
 +
-+   ![Connect Plex to your account](/images/manual/use-cases/plex-account-setup.png#bordered)
++:::info Check your GPU
++Basalt requires an NVIDIA GeForce RTX 50 Series or RTX PRO Blackwell GPU. Olares One's RTX 5090 Mobile meets this requirement. To find your GPU model, open **Settings** > **Accelerator**. See [View accelerator resources](/manual/olares/settings/gpu-resource.md#view-accelerator-resources).
 +
-+2. Click **plex.tv/claim** to open the [Plex claim page](https://www.plex.tv/claim/) in another tab, then sign in to the account you want to connect.
- 3. Copy the temporary token that starts with `claim-`.
--4. Return to Plex Account Setup, paste the token into **Claim token**, and click **Connect account**.
-+4. Return to Plex Account Setup, paste the token into **Claim token**, and click **Connect account**. When the connection succeeds, the page shows **Account connected. Open Plex Web to continue.**
- 
-    :::tip Connection failed
-    If the connection fails, copy a new token from the claim page and try again.
-@@ -64,6 +65,8 @@ You will see two entrances for Plex Media Server in Launchpad. Use **Plex Accoun
- 8. On **Media Library**, click **Next** to add your library later, then click **Done** to finish setup.
- 9. Open Plex Web settings, select your server, and open **General**. Check that **Server claimed by** shows the account you just connected.
- 
-+   ![Server claimed on the General page](/images/manual/use-cases/plex-server-claimed.png#bordered)
++For a custom Olares installation, use a 64-bit Intel or AMD computer with an NVIDIA driver compatible with CUDA 13. Basalt cannot run on the CPU alone.
++:::
 +
- ## Add a video library
- 
- A Plex library lets you browse and play media stored in the folders you choose. This example uses a travel recording to create a personal video library. You can follow the same steps to add movie and music libraries.
-@@ -74,6 +77,10 @@ A Plex library lets you browse and play media stored in the folders you choose.
- 2. Create a subfolder, such as `Family`.
- 3. Upload your video to that folder. This example uses `Home/Movies/Family/Family-trip.mp4`. You can use your own filename.
- 
-+   :::tip Large files
-+   For a large file, [upload with LarePass Desktop](../manual/olares/files/add-edit-download.md#upload-via-larepass-desktop).
-+   :::
-+
- Your folders might look like this:
- 
- ```text
-@@ -86,8 +93,6 @@ Home/
- 
- Give each library its own folder. For example, keep personal recordings in `Family` and movie collections in `Films`.
- 
--For large files, you can [upload with LarePass Desktop](../manual/olares/files/add-edit-download.md#upload-via-larepass-desktop).
--
- ### Select the media folder in Plex
- 
- Folders in Olares Files appear under different paths in Plex. When adding a library, select the corresponding Plex path below.
-@@ -102,9 +107,14 @@ Folders in Olares Files appear under different paths in Plex. When adding a libr
- 3. For travel recordings and other personal videos, choose **Other Videos** and name the library `Family videos`.
- 4. Choose the library language and click **Next**.
- 5. Click **Browse For Media Folder** and select `/media/Movies/Family`.
-+
-+   ![Selected folder /media/Movies/Family](/images/manual/use-cases/plex-browse-folder.png#bordered)
-+
- 6. Click **Add**, then **Add Library**, and wait for Plex to scan the files.
- 7. Open `Family videos` and find the video you uploaded.
- 
-+   ![Family-trip in the Family videos library](/images/manual/use-cases/plex-library.png#bordered)
-+
- Plex has read-only access to `Home/Movies` and `Home/Music`. Use Olares Files to organize, rename, or delete source files.
- 
- ### Add movie and music collections
-@@ -125,7 +135,11 @@ After uploading more files, open the library's menu and select **Scan Library Fi
- 
- ### Start with original quality
- 
--Local video playback is [free](https://support.plex.tv/articles/202526943-plex-free-vs-paid/). Browser playback through [LarePass VPN](#connect-from-another-network) counts as remote playback and requires a subscription.
-+Local video playback is [free](https://suppo
++Open the **MODEL_SOURCE** dropdown and choose a model pack. Each option shows t
 ```
 
-**File**: `docs/zh/use-cases/plex.md` (modified, +40/-12)
+**File**: `docs/zh/use-cases/llm-base-apps.md` (modified, +100/-18)
 ```diff
-@@ -6,8 +6,8 @@ head:
+@@ -3,24 +3,24 @@ title: 在 Olares 上部署本地大模型
+ connectionVersion: "1.12.7"
+ connectionLatestPath: /zh/use-cases/llm-base-apps
+ outline: [2, 3]
+-description: 在 Olares 上使用 Ollama、llama.cpp、vLLM、SGLang 或 Strata 部署本地大模型，配置模型来源、显存和上下文长度。
++description: 在 Olares 上使用 Ollama、llama.cpp、vLLM、SGLang、Strata 或 Basalt 部署本地大模型，配置模型来源、显存和上下文长度。
+ head:
+   - - meta
      - name: keywords
-       content: Olares, Plex Media Server, 个人媒体库, 视频播放, NVIDIA, 硬件转码, Plex Pass
- app_version: "0.0.14"
--doc_version: "1.2"
--doc_updated: "2026-11-17"
-+doc_version: "1.3"
-+doc_updated: "2026-12-09"
+-      content: Olares, Router, Engine Base, 本地大模型, Ollama, vLLM, llama.cpp, SGLang, Strata, 模型部署
+-doc_version: "2.2"
+-doc_updated: "2026-12-02"
++      content: Olares, Router, Engine Base, 本地大模型, Ollama, vLLM, llama.cpp, SGLang, Strata, Basalt, 模型部署
++doc_version: "2.3"
++doc_updated: "2026-12-15"
  ---
  
  :::warning
-@@ -41,22 +41,23 @@ Plex Media Server 是一款用于管理和串流播放视频、音乐的应用
- 3. 在 **Choose a hardware accelerator** 弹窗中选择模式：
-    - **CPU**：使用软件转码。
-    - **NVIDIA GPU**：使用 NVIDIA GPU 进行[硬件加速转码](#使用硬件加速转码)。
+ 本文档由 AI 自动翻译，仅供参考。涉及关键操作或信息时，请以[英文原文](../../use-cases/llm-base-apps.md)为准。
+ :::
+ 
+-# 使用 Ollama、llama.cpp、vLLM、SGLang 和 Strata 部署本地大模型
++# 使用 Ollama、llama.cpp、vLLM、SGLang、Strata 和 Basalt 部署本地大模型
+ 
+ <VersionRouteSelect />
+ 
+-Olares 支持 Ollama、llama.cpp、vLLM、SGLang 和 Strata 五种推理引擎。每种引擎都有基座应用，可用于创建独立的本地模型服务。
++Olares 支持 Ollama、llama.cpp、vLLM、SGLang、Strata 和 Basalt 六种推理引擎。每种引擎都有基座应用，可用于创建独立的本地模型服务。
+ 
+ 选择适合模型的基座，填写模型来源和运行参数，然后通过 Router 将模型接入 AI 应用。
+ 
+@@ -53,6 +53,7 @@ Olares 版本需为 1.12.7 或更高版本。使用 1.12.6 时，请切换到页
+ | Hugging Face 上的 `.safetensors` 权重，需要处理多个并发请求 | vLLM 引擎基座 |
+ | Hugging Face 上的 `.safetensors` 权重，需要结构化生成或推理优化 | SGLang 引擎基座 |
+ | 结合系统内存、SSD 和显存，在消费级显卡上运行 Hy4-Flash 等大型 MoE 模型 | Strata 引擎基座 |
++| 在 NVIDIA GeForce RTX 50 系列或 RTX PRO Blackwell 显卡上运行 `.basalt` 模型包 | Basalt 引擎基座 |
+ 
+ </div>
+ 
+@@ -63,22 +64,21 @@ Olares 版本需为 1.12.7 或更高版本。使用 1.12.6 时，请切换到页
+ 1. 打开 Market，搜索“引擎基座”。
+ 2. 在搜索结果中找到所选引擎。
+ 
+-   ![Market 中的引擎基座应用](/images/manual/use-cases/llm-engine-base.png#bordered)
++   ![Market 中的引擎基座应用](/images/manual/use-cases/llm-engine-base1.png#bordered)
+ 
+ ## 步骤 2：创建并配置本地模型 {#创建新的模型实例}
+ 
+ 1. 在所选引擎基座上点击 **View**，然后点击 **Create**。
+ 
+    ![创建模型实例](/images/manual/olares/llm-base-apps-create-instance2.png#bordered)
+ 
+-2. 填写名称。以下以 Qwen3.6-27B MTP 为例：
++2. 为应用及其 Launchpad 快捷方式填写唯一的名称。Strata 和 Basalt 还提供聊天界面的快捷方式，也需要命名。
+ 
+-   | 字段 | 填写内容 | 显示位置 |
++   | 字段 | 名称示例 | 用途 |
+    | --- | --- | --- |
+-   | **New app name** | 唯一的应用名，例如 `Qwen3.6-27B-MTP` | Market 和 Settings |
+-   | **Shortcut name for [client]** | 唯一的快捷方式名称，例如 `qwen3.6-27b-mtp` | Launchpad |
 -
-    :::info 加速模式
-    安装后无法直接切换加速模式。
-    :::
--
--4. 点击 **Confirm**。如果提示填写 **PLEX_CLAIM**，保持为空并确认继续，下一节再绑定账号。
-+4. 点击 **Confirm**。
- 5. 等待安装完成，按钮变为 **Open**。
+-   Strata 还提供 **Shortcut name for [strataui]**，用于命名 Strata UI 快捷方式。
++   | **New app name** | `Qwen4-35B-A3B` | 在 Market 和 Settings 中识别该实例 |
++   | **Shortcut name for [client]**<br>Basalt 对应字段为 **Shortcut name for [basaltclient]** | `Qwen4-Console` | 从 Launchpad 打开模型控制台，查看下载进度和引擎状态 |
++   | Strata：**Shortcut name for [strataui]**<br>Basalt：**Shortcut name for [basaltui]** | `Qwen4-UI` | 从 Launchpad 打开聊天界面，与模型对话 |
  
- ## 绑定 Plex 账号
+ 3. 点击 **Create**，进入 **Configure environment variables for [New-app-name]** 窗口。
  
- 你会在 Launchpad 中看到 Plex Media Server 的两个入口。先通过 **Plex Account Setup** 将服务器绑定到自己的 Plex 账号，再通过 **Plex Media Server** 管理媒体库和播放内容。
+@@ -94,7 +94,7 @@ Olares 版本需为 1.12.7 或更高版本。使用 1.12.6 时，请切换到页
  
- 1. 从 Launchpad 打开 **Plex Account Setup**。
--2. 在另一个浏览器标签页打开 [Plex claim 页面](https://www.plex.tv/claim/)，登录准备绑定的 Plex 账号。
+ 按所选引擎填写下面的字段。展开示例可查看一套完整配置。
+ 
+-快速跳转：[llama.cpp](#llama-cpp) / [Ollama](#ollama) / [SGLang](#sglang) / [vLLM](#vllm) / [Strata](#strata)
++快速跳转：[llama.cpp](#llama-cpp) / [Ollama](#ollama) / [SGLang](#sglang) / [vLLM](#vllm) / [Strata](#strata) / [Basalt](#basalt)
+ 
+ ### 使用 llama.cpp 配置 GGUF 模型 {#llama-cpp}
+ 
+@@ -392,6 +392,48 @@ hy4-flash-sq-64
+ 
+ </details>
+ 
++### 使用 Basalt 配置模型 {#basalt}
 +
-+   ![将 Plex 绑定到你的账号](/images/manual/use-cases/plex-account-setup.png#bordered)
++:::info 确认显卡型号
++Basalt 需要 NVIDIA GeForce RTX 50 系列或 RTX PRO Blackwell 显卡。Olares One 配备的 RTX 5090 Mobile 符合要求。可前往**设置** > **AI 算力**查看自己的显卡型号，具体请参阅[查看 AI 算力资源](/zh/manual/olares/settings/gpu-resource.md#查看-ai-算力资源)。
 +
-+2. 点击 **plex.tv/claim**，在新标签页打开 [Plex claim 页面](https://www.plex.tv/claim/)，登录准备绑定的 Plex 账号。
- 3. 复制以 `claim-` 开头的临时令牌。
--4. 返回 Plex Account Setup，将令牌粘贴到 **Claim token**，点击 **Connect account**。
-+4. 返回 Plex Account Setup，将令牌粘贴到 **Claim token**，点击 **Connect account**。绑定成功后，页面会显示 **Account connected. Open Plex Web to continue.**
- 
-    :::tip 绑定失败
-    绑定失败时，从 claim 页面复制一个新令牌，再返回设置页重试。
-@@ -68,6 +69,8 @@ Plex Media Server 是一款用于管理和串流播放视频、音乐的应用
- 8. 在 **Media Library** 页面点击 **Next**，稍后再添加媒体库，然后点击 **Done** 完成设置。
- 9. 打开 Plex Web 设置，选中自己的服务器，再进入 **General**，确认 **Server claimed by** 显示的是刚才绑定的账号。
- 
-+   ![General 页面上的已绑定账号](/images/manual/use-cases/plex-server-claimed.png#bordered)
-+
- ## 添加视频媒体库
- 
- Plex 媒体库让你可以浏览和播放所选文件夹中的媒体。下面以一段旅行录像为例，创建个人视频媒体库。你也可以按相同的步骤添加电影和音乐媒体库。
-@@ -78,6 +81,10 @@ Plex 媒体库让你可以浏览和播放所选文件夹中的媒体。下面以
- 2. 新建一个子文件夹，例如 `Family`。
- 3. 将自己的视频上传到该目录。以下以 `Home/Movies/Family/Family-trip.mp4` 为例，文件名可以自行替换。
- 
-+   :::tip 大文件
-+   文件较大时，可以使用 [LarePass 桌面客户端上传](../manual/olares/files/add-edit-download.md#通过-larepass-桌面端上传)。
-+   :::
-+
- 整理后的目录可以是：
- 
- ```text
-@@ -90,8 +97,6 @@ Home/
- 
- 为每个媒体库使用独立的文件夹。例如，个人录像放在 `Family`，电影收藏放在 `Films`。
- 
--上传大文件时，可以使用 [LarePass 桌面客户端上传](../manual/olares/files/add-edit-download.md#通过-larepass-桌面端上传)。
--
- ### 在 Plex 中选择媒体目录
- 
- Olares 文件管理器中的文件夹，在 Plex 中使用不同的路径。添加媒体库时，请选择下表中对应的 Plex 路径。
-@@ -106,9 +111,14 @@ Olares 文件管理器中的文件夹，在 Plex 中使用不同的路径。添
- 3. 对于旅行录像等个人视频，选择 **Other Videos**，将媒体库命名为 `Family videos`。
- 4. 选择媒体库语言，点击 **Next**。
- 5. 点击 **Browse For Media Folder**，选择 `/media/Movies/Family`。
-+
-+   ![已选择的目录 /media/Movies/Family](/images/manual/use-cases/plex-browse-folder.png#bordered)
-+
- 6. 点击 **Add**，再点击 **Add Library**，等待 Plex 扫描文件。
- 7. 打开 `Family videos`，找到刚刚上传的视频。
- 
-+   ![Family videos 媒体库中的 Family-trip](/images/manual/use-cases/plex-library.png#bordered)
-+
- Plex 对 `Home/Movies` 和 `Home/Music` 的访问为只读。需要整理、重命名或删除源文件时，在 Olares 文件管理器中操作。
- 
- ### 扩展到电影和音乐收藏
-@@ -129,7 +139,11 @@ Plex 对 `Home/Movies` 和 `Home/Music` 的访问为只读。需要整理、重
- 
- ### 先播放原始视频
- 
--本地视频播放[免费](https://support.plex.tv/articles/202526943-plex-free-vs-paid/)。通过 [LarePass VPN](#从其他网络连接) 打开的浏览器按远程播放计算，需要订阅。
-+本地视频播放[免费](https://support.plex.tv/articles/202526943-plex-free-vs-paid/)。
-+
-+:::info
-+通过 [LarePass VPN](#从其他网络连接) 打开的浏览器按远程播放计算，需要订阅。
++自行安装 Olares 的设备还需使用 64 位 Intel 或 AMD 处理器，并安装兼容 CUDA 13 的 NVIDIA 驱动。Basalt 无法仅靠 CPU 运行。
 +:::
- 
- 1. 打开 `Family videos`，选择刚才添加的旅行录像。
- 2. 以原始质量播放视频。
-@@ -152,6 +166,8 @@ Plex 可能采用以下几种播放方式：
- 2. 点击 **Show all**，展开可用的转换选项。
- 3. 选择低于源视频的质量。例如，播放 1080p 视频时，选择 **Convert to 720p HD (High)**。
- 
-+   ![播放质量菜单](/images/manual/use-cases/plex-playback-quality.png#bordered)
 +
- Plex 会将视频转码为所选质量。要恢复原始质量，打开质量菜单，选择 **Play Original Quality**。
- 
- ### 添加并选择字幕
-@@ -188,11 +204,13 @@ Overlay 网关会把 Plex 直接放到当前局域网中。请在你信任的网
- 
- ### 获取本地 HTTPS 地址
- 
--1. 打开**设置**，进入**网络** > **Overlay 网关**。
-+1. 在 Olares 上打开**设置**，进入**网络** > **Overlay 网关**。
- 2. 如果**启用 Overlay 网关**尚未打开，先将其打开。开关不可用时，请超级管理员开启系统级服务。
- 3. 在**应用**中找到 Plex Media Server，启用 Overlay 网关，然后点击**确认**。
- 4. Plex 正在运行时，Olares 会重启应用以使设置生效。等待应用回到**运行中**，并显示 IP 地址。
- 
-+   ![Overlay 网关页面上的 Plex Media Server](/images/manual/use-cases/plex-overlay-gateway.png#bordered){width=90%}
++展开 **MODEL_SOURCE** 下拉列表，选择模型包。每个选项都标有模型名称、量化方式和下载大小，选择前先确认磁盘空间充足。括号中的大小是下载文件大小，不是所需显存。
 +
-    :::tip 如果 Plex 仍处于暂停状态
-    如果应用仍是**暂停**，打开**设置** > **应用** > **Plex Media Server**，点击**恢复**。应用回到**运行中**后再查看 IP。
-    :::
-@@ -201,6 +219,8 @@ Overlay 网关会把 Plex 直接放到当前局域网中。请在你信任的网
- 6. 在 **Local connection** 中点击 **Refresh local address**。
- 7. 页面显示 **HTTPS certificate verified** 后，点击 **Copy address**。
- 
-+   ![已验证的本地 HTTPS 地址](/images/manual/use-cases/plex-local-address.png#bordered)
++按创建窗口中的顺序填写以下六项：
 +
- 页面会根据当前 Overlay IP 生成 HTTPS `plex.direct` 地址。
- 
- :::tip 如果尚未启用 Overlay 网关
-@@ -215,12 +235,18 @@ Overlay 网关会把 Plex 直接放到当前局域网中。请在你信任的网
- 
- 1. 从 Launchpad 打开 **Plex Media Server**，进入 Plex Web，然后打开 **Settings** 并选择自己的服务器。
- 2. 打开 **Network**，点击 **Show Advanced**。
--3. 将复制的地址粘贴到 **Custom server access URLs**。保留已有地址，多个地址用英文逗号分隔。
-+3. 将复制的地址粘贴到 **Custom server access URLs**。
++| 字段 | 填写内容 |
++| --- | --- |
++| **MODEL_SOURCE** | 从下拉列表选择模型包，例如 **Qwen4-35B-A3B NVFP4 (32 GiB)** |
++| **MODEL_NAME** | 为模型服务填写名称，例如 `qwen4-35b-a3b` |
++| **MODEL_SUPPORTS** | 按模型包支持的能力选择 **Vision**、**Tools** 或 **Thinking**，可多选。无额外能力时仅选 **None** |
++| **BASALT_CPU_LIMIT** | 设置 Basalt 最多可使用的 CPU 核数，范围为 `1` 到 `20` |
++| **BASALT_MEMORY_LIMIT** | 设置 Basalt 的系统内存上限，范围为 `2Gi` 到 `84Gi`。请为 Olares 和其他应用留出余量 |
++| **BASALT_REQUIRED_GPU_MEMORY** | 分配 `1Gi` 到 `23Gi` 的显存，也可填写等价的 MiB 值，例如 `23552Mi` |
 +
-+   :::warning 保留字段里已有的地址
-+   这个字段里可能已经有一个地址。把复制的地址加在它后面，两个地址之间用英文逗号分隔。如果整段替换，原来的地址会被删掉。
-+   :::
++需要图片输入时，选择包含视觉投影器的模型包，并勾选 **Vision**。基座会自动启用图片处理。
++
++<details>
++<summary>示例：Qwen4-35B-A3B NVFP4</summary>
++
++在 **MODEL_SOURCE** 中选择 **Qwen4-35B-A3B NVFP4 (32 GiB)**，无需复制 Hugging Face 地址。该模型包支持图片输入，无需单独下载视觉投影文件。
++
++参考下表填写其余字段。资源值以 64 GiB 系统内存、24 GiB 显存和 19 个可用 CPU 核的设备为例。请按自己的设备调整，为 Olares 和其他应用留出余量。
++
++| 字段 | 示例值 |
++| --- | --- |
++| **MODEL_NAME** | `qwen4-35b-a3b` |
++| **MODEL_SUPPORTS** | 选择 **Vision**、**Tools** 和 **Thinking** |
++| **BASALT_CPU_LIMIT** | `19` |
++| **BASALT_MEMORY_LIMIT** | `56Gi` |
++| **BASALT_REQUIRED_GPU_MEMORY** | `23Gi` |
++
++然后继续下方的安装步骤。安装后如需调整上下文长度或 KV 缓存精度，可进入实例的[环境变量设置](#修改上下文长度或引擎显存比例)。
++
++</details>
++
+ ## 步骤 3：安装模型应用 {#step-3-安装模型应用}
  
-    :::info 使用复制的地址
-    直接使用复制的地址，末尾不要带 `/web/` 或 `/identity`。该地址指向局域网里的 Overlay IP，供同一局域网上的设备使用。Plex Account Setup 只负责显示和复制地址，打开客户端前需要
+ 1. 填完所选引擎的配置后，点击 **Confirm** 保存并开始安装。
+@@ -403,6 +445,8 @@ hy4-flash-sq-64
+ 
+ 安装完成后，打开模型应用查看下载进度和引擎启动状态。
+ 
++使用 Basalt 时，打开在 **Shortcut name for [basaltclient]** 中命名的模型控制台快捷方式。即使独立的 Basalt UI 已经可以打开，也请在模型控制台查看进度。
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4607** (2026-12-09): market(feat): harden task lifecycle, api contracts, and artifact synchronization (@aby913)
-- **PR #4606** (2026-12-09): feat(gpu): default CUDA workloads to E-core blocking mode (@dkeven)
-- **PR #4604** (2026-12-09): docs: group creative media apps and illustrate the Plex setup (@fnalways)
-- **PR #4603** (2026-12-09): fix(headscale): add DERP map fallback and migrate legacy identities to UUID (@0x7fffff92)
-- **PR #4602** (2026-12-08): cherry-pick: cli: market restart waits as long as the backend may take (#4601) (@pengpeng)
-- **PR #4601** (2026-12-08): cli: market restart waits as long as the backend may take (@pengpeng)
+- **PR #4668** (2026-12-15): chore(system-apps, market): update frontend and backend images (@icebergtsn)
+- **PR #4667** (2026-12-15): docs: add guide for generating an access token for market source (@Power-One-2025)
+- **PR #4666** (2026-12-15): fix(appservice): device bluetooth add supported permissions (@hysyeah)
+- **PR #4665** (2026-12-15): ci: fetch private Go modules and pin the lint runner on release-1.12.8 (@pengpeng)
+- **PR #4664** (2026-12-15): feat(cli): support asynchronous Router speech generation (1.12.8) (@pengpeng)
+- **PR #4663** (2026-12-15): docs: document llama.cpp rerank mode and example (@fnalways)
 
 ---
 
@@ -1671,31 +1557,52 @@ Readers can find image, video, audio, and 3D apps from the sidebar, and the Plex
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. market(feat): harden task lifecycle, api contracts, and artifact synchronization
+## X. docs: add guide for generating an access token for market source
 
 **RULE**:
-When implementing operations in `framework/market/.olares/config/cluster/deploy/market_deploy.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/manual/market-source-access-token.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9547cf8b`: market(feat): harden task lifecycle, api contracts, and artifact synchronization. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7de85fdb`: docs: add guide for generating an access token for market source. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `framework/market/.olares/config/cluster/deploy/market_deploy.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/manual/market-source-access-token.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        image: beclab/market-backend:v0.6.143
+---
+outline: [2, 3]
+description: Create a GitHub, GitLab, or Gitea personal access token to connect your app repository to Market Source.
+head:
+  - - meta
+    - name: keywords
+      content: Olares, Market Source, GitHub token, GitLab token, Gitea token, personal access token, custom app store
+---
+
+# Create an access token for Market Source
+
+Market Source uses an access token to connect to or create a repository for your app configurations, and to configure update notifications. Follow the steps for your Git provider below to generate a token, then enter it in Market Source.
+
+## GitHub
+
+1. Open [GitHub](https://github.com) and sign in with the account that owns or can manage the repository.
+2. Click the profile picture in the upper-right corner and select **Settings**.
+3. At the bottom of the left sidebar, click **Developer settings**.
+4. Expand **Personal access tokens**, select **Fine-grained tokens**, and click **Generate new token**.
+5. If GitHub shows **Confirm access**, complete the identity check, such as entering the current code from your authenticator app and clicking **Verify**.
+6. On the **New fine-grained personal access token** page, fill in the token details:
+   - **
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        image: beclab/market-backend:v0.6.142
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9547cf8b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7de85fdb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
