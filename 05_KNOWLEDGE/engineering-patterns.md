@@ -1111866,3 +1111866,93 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `ded543f1` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14188. guard queued async drain against stale state (Harvested from nodejs/undici)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "guard queued async drain against stale state",
+  "source": "nodejs/undici",
+  "source_url": "https://github.com/nodejs/undici",
+  "source_version": "68fb0860",
+  "license": "MIT",
+  "extracted_at": "2026-12-15T15:52:39.182Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nodejs-undici",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.76,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [nodejs/undici](https://github.com/nodejs/undici) (Revision: `68fb0860`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 76%).
+
+**RULE**:
+When implementing operations in `lib/dispatcher/client.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nodejs/undici. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ccfc30b9`: client): guard queued async drain against stale state. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/dispatcher/client.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+    this[kNeedDrain] = 0 // 0, idle, 1, scheduled, 2 pending
+function emitDrainAsync (client) {
+  if (client[kNeedDrain] !== 1) {
+    return
+  }
+
+  if (client.closed || client.destroyed) {
+    client[kNeedDrain] = 0
+    return
+  }
+
+  if (client[kBusy]) {
+    client[kNeedDrain] = 2
+    return
+  }
+
+  emitDrain(client)
+}
+
+        queueMicrotask(() => emitDrainAsync(client))
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+    this[kNeedDrain] = 0 // 0, idle, 1, scheduled, 2 resuming
+        queueMicrotask(() => emitDrain(client))
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ccfc30b9` are properly handled with clean fallback behavior.

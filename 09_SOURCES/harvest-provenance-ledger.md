@@ -19178,3 +19178,5 @@ Every entry in this ledger must capture:
 | `learn-github-sindresorhus-got` | `https://github.com/sindresorhus/got` | `566cf21b` | Multi-dimensional audit evidence | 2026-12-15T15:37:56.656Z |
 | `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `abe3fd4e` | Multi-dimensional audit evidence | 2026-12-15T15:38:01.873Z |
 | `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `b20ace64` | Multi-dimensional audit evidence | 2026-12-15T15:38:05.407Z |
+| `learn-github-nodejs-undici` | `https://github.com/nodejs/undici` | `68fb0860` | Multi-dimensional audit evidence | 2026-12-15T15:52:40.254Z |
+| `learn-github-meilisearch-meilisearch` | `https://github.com/meilisearch/meilisearch` | `2044d3f2` | Multi-dimensional audit evidence | 2026-12-15T15:52:49.669Z |

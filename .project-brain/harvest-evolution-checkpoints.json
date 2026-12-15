@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T15:38:16.855Z",
+  "last_updated": "2026-12-15T15:53:08.377Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-15T08:50:31.172Z",
+      "processed_at": "2026-12-15T15:53:05.977Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -818,7 +818,7 @@
       "staged_for_review": 0
     },
     "nodejs-undici-learnings.md": {
-      "processed_at": "2026-12-07T11:18:50.567Z",
+      "processed_at": "2026-12-15T15:52:54.168Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2008,7 +2008,7 @@
       "staged_for_review": 0
     },
     "meilisearch-meilisearch-learnings.md": {
-      "processed_at": "2026-12-11T12:51:12.827Z",
+      "processed_at": "2026-12-15T15:53:03.112Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4913,7 +4913,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11049,
+  "total_dossiers_evaluated": 11052,
   "total_canonical_promoted": 981,
-  "total_staged_for_review": 8230
+  "total_staged_for_review": 8233
 }

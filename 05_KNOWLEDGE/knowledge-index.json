@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T15:38:16.621Z",
+  "last_updated": "2026-12-15T15:53:07.976Z",
   "total_verified_learnings": 9325,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36051,
+  "total_items": 36054,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "24acc15e2c41f8d64e8e7d568cf08b71371c8aa410a2fe718c5b5b932fb021e4",
+      "content_hash": "4f112d8a3067ce528dbb38b6676f0b1efbb5a8852090a13017b9aae4e092c0e5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T08:50:32.420Z"
+      "persisted_at": "2026-12-15T15:53:07.239Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "caa58252a3b9ac94ac9e7e54f6e3ee78d05842e1f6c45f52811b8be492df1ebe",
+      "content_hash": "9eaa0f5c095d2cb80a5c3d0fd85f69cf31d708984349f349110aa08c0455db9a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T08:50:33.113Z"
+      "persisted_at": "2026-12-15T15:53:07.976Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113822,10 +113822,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-technical-construction-intelligence-meilisearch-meilisea.md",
       "title": "Technical Construction Intelligence: meilisearch/meilisearch Core Invariants",
       "repository": "meilisearch/meilisearch",
-      "source_version": "0f6d9a31",
-      "content_hash": "a2d728fcc0c3bc176af8d9e886f1b897efbcb196165080a46934fdddac8330c0",
+      "source_version": "2044d3f2",
+      "content_hash": "eeea6f98dc095bd10f64ff895b15b4baf69174b4523b1be23ea6ff7188a2c627",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T12:46:08.655Z"
+      "persisted_at": "2026-12-15T15:52:50.561Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch",
@@ -113834,10 +113834,10 @@
       "relative_path": "08_VERIFICATION/meilisearch-meilisearch-verification-protocol-empirical-defect-shield-for-meilis.md",
       "title": "Verification Protocol: Empirical Defect Shield for meilisearch/meilisearch",
       "repository": "meilisearch/meilisearch",
-      "source_version": "0f6d9a31",
-      "content_hash": "b3338706dc700f6ec21203eb01341a3da599e0c8d0c31927ae6c9984db4dada2",
+      "source_version": "2044d3f2",
+      "content_hash": "c2eb59b400b753b6880257515079d878e38ca7c941e41c272bc219440dab2568",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T12:46:08.945Z"
+      "persisted_at": "2026-12-15T15:52:50.968Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learning",
@@ -113895,9 +113895,9 @@
       "title": "Technical Construction Intelligence: meilisearch-meilisearch-learnings Core Invariants",
       "repository": "meilisearch-meilisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "5206ede923d00355c1b5bcaad1f751376268e895b710ed0d3faaa5af229fc005",
+      "content_hash": "8fdef373f4d5af171f46a2e2f16db44aae499687dc55ebea6cf76a4d1b81ac37",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T12:51:14.759Z"
+      "persisted_at": "2026-12-15T15:53:05.153Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch-learni",
@@ -113907,9 +113907,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meilisearch-meilisearch-learnings",
       "repository": "meilisearch-meilisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "e337823bf0e9d11a64ac24d6696f2be2f93c2b951905f401cc147b5a968dbaf0",
+      "content_hash": "e6dd250142a0032d2a93b11d68ad824b1e3c572afa83853f4a253e86a8e8b979",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T12:51:15.096Z"
+      "persisted_at": "2026-12-15T15:53:05.553Z"
     },
     "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant",
@@ -272903,8 +272903,8 @@
       "slug": "meilisearch-meilisearch",
       "platform": "github",
       "source_url": "https://github.com/meilisearch/meilisearch",
-      "source_version": "0f6d9a31",
-      "content_hash": "00de3246cdeb8e6e2a9ab4c2165a801e59e2744da3ffed39e8b54390f8e8d8d9",
+      "source_version": "2044d3f2",
+      "content_hash": "e3ded1fcea7e2c312861745aa1982c0521ccf31ec3ca18291ed6e8df2485187a",
       "dossier_path": "07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
       "promoted_rules": [
@@ -272922,6 +272922,11 @@
           "number": 8731,
           "title": "Reinstate uuid as a dev feature of meili-snap",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 9092,
+          "title": "Empirical Invariant Guard in AGENTS.md",
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 9595,
@@ -272974,7 +272979,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T12:46:07.534Z",
+      "verified_at": "2026-12-15T15:52:49.164Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279135,8 +279140,8 @@
       "slug": "nodejs-undici",
       "platform": "github",
       "source_url": "https://github.com/nodejs/undici",
-      "source_version": "d21794dd",
-      "content_hash": "72c60f549f633869d2babf6924037896b668389b7bedcce78dfe5e6a8bf5c15b",
+      "source_version": "68fb0860",
+      "content_hash": "d489c22f03fb6f6752b86d3581bb06cb221fa2d202e7a99892bc6fac2b53be02",
       "dossier_path": "07_PROJECT_LEARNING/nodejs-undici-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nodejs-undici-learnings.md",
       "promoted_rules": [
@@ -279164,6 +279169,11 @@
           "number": 12739,
           "title": "propagate abort reasons and harden dump/retry interceptors",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14188,
+          "title": "guard queued async drain against stale state",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -279171,7 +279181,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T11:18:42.671Z",
+      "verified_at": "2026-12-15T15:52:39.733Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279213,10 +279223,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nodejs-undici-technical-construction-intelligence-nodejs-undici-core-invariants.md",
       "title": "Technical Construction Intelligence: nodejs/undici Core Invariants",
       "repository": "nodejs/undici",
-      "source_version": "d21794dd",
-      "content_hash": "bbf7286320ab422cc210875855d45bf56ff64ba5c46559c554dce1209ef150d3",
+      "source_version": "68fb0860",
+      "content_hash": "08220495fcd814711507350b80fbfeae331593a634c0e9b2594e1e3a4336dca0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T11:18:43.501Z"
+      "persisted_at": "2026-12-15T15:52:41.180Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nodejs-undici": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nodejs-undici",
@@ -279225,10 +279235,10 @@
       "relative_path": "08_VERIFICATION/nodejs-undici-verification-protocol-empirical-defect-shield-for-nodejs-undici.md",
       "title": "Verification Protocol: Empirical Defect Shield for nodejs/undici",
       "repository": "nodejs/undici",
-      "source_version": "d21794dd",
-      "content_hash": "fde8dccdc26b5322f5d132545e1a9143311b6eb3597355f9b3602e56910eca71",
+      "source_version": "68fb0860",
+      "content_hash": "fbe132c9d86e09195320dd9cc6786dd5368c671e8154049465e64768c7d2c35a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T11:18:43.725Z"
+      "persisted_at": "2026-12-15T15:52:41.716Z"
     },
     "candidate_directive-h1-do-not-reuse-idle-sockets-whose-keep-alive-timeout-expired": {
       "item_id": "candidate_directive-h1-do-not-reuse-idle-sockets-whose-keep-alive-timeout-expired",
@@ -279250,9 +279260,9 @@
       "title": "Technical Construction Intelligence: nodejs-undici-learnings Core Invariants",
       "repository": "nodejs-undici-learnings",
       "source_version": "HEAD",
-      "content_hash": "06c68867dac09944972c13431afda7591e899fdb3f605e601e9a265f44368a16",
+      "content_hash": "9fc2075f8e9b57df315baaad7c9a3831cffb08eeb49026778182aac67420b973",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T11:18:51.454Z"
+      "persisted_at": "2026-12-15T15:53:02.291Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nodejs-undici-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nodejs-undici-learnings",
@@ -279262,9 +279272,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nodejs-undici-learnings",
       "repository": "nodejs-undici-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb7099efe5440301b31b5d41bb771af419d156a5eabab08ef9cfb1f6c24c7cfb",
+      "content_hash": "6594556591883bfda74f12ee457610dc2e13dd821667f58e25a15c0ecff8cfbc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T11:18:51.687Z"
+      "persisted_at": "2026-12-15T15:53:02.689Z"
     },
     "rule-8803": {
       "learning_id": "rule-8803",
@@ -300884,26 +300894,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 9092,
       "title": "Empirical Invariant Guard in AGENTS.md",
-      "source_url": "https://github.com/neuron-core/neuron-ai",
-      "source_version": "c2b9a03e",
+      "source_url": "https://github.com/meilisearch/meilisearch",
+      "source_version": "2044d3f2",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-18T00:43:42.252Z"
+      "verified_at": "2026-12-15T15:52:49.164Z"
     },
     "candidate_directive-empirical-invariant-guard-in-agents-md": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-agents-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DC34-empirical-invariant-guard-in-agents-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RW0Z-empirical-invariant-guard-in-agents-md.md",
       "title": "Empirical Invariant Guard in AGENTS.md",
-      "repository": "rook-rook-learnings",
+      "repository": "meilisearch-meilisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "1dc302daa53f94e66a0656a82de3755031258947723e1ccdace5b0e6b9665d6f",
+      "content_hash": "e9ceefaad5a329c37f4319e0cce0316d3fb607ea10f9ec31b7a77f7d1b462096",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T22:05:57.233Z"
+      "persisted_at": "2026-12-15T15:53:04.740Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv",
@@ -465277,9 +465287,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0bd7442a8d561546fa46b4ece12007f42f19feca3095fa2b43bed87fd3b28958",
+      "content_hash": "019252fbbf0d70fe60c115ba42c66ace47b80837a9d362760555bf1f820bf777",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T08:50:32.786Z"
+      "persisted_at": "2026-12-15T15:53:07.628Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -492063,13 +492073,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OHR7-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RXLQ-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "79d8571dc9a450ebde6e900a73aa464e4b051e2092cad3c3e0754199855ad14c",
+      "content_hash": "9500f3c665bfda5ef5dc72cd24188b96cd88cd8c02a9e3d6d93486f8e17c97ff",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T08:50:32.036Z"
+      "persisted_at": "2026-12-15T15:53:06.799Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
@@ -504454,6 +504464,44 @@
       "content_hash": "94d5a6e1a857d63670607415198c2bef4f8421f59f85008cde27de66470239f5",
       "domain_letter": "G",
       "persisted_at": "2026-12-15T15:38:14.496Z"
+    },
+    "rule-14188": {
+      "learning_id": "rule-14188",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14188,
+      "title": "guard queued async drain against stale state",
+      "source_url": "https://github.com/nodejs/undici",
+      "source_version": "68fb0860",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T15:52:39.733Z"
+    },
+    "candidate_directive-guard-queued-async-drain-against-stale-state": {
+      "item_id": "candidate_directive-guard-queued-async-drain-against-stale-state",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RDGN-guard-queued-async-drain-against-stale-state.md",
+      "title": "guard queued async drain against stale state",
+      "repository": "nodejs/undici",
+      "source_version": "68fb0860",
+      "content_hash": "9a374fdefa2f69375673531bed3ab06b3f05ca6ae16d30a2647f65520dfc5779",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T15:52:40.681Z"
+    },
+    "candidate_directive-client-guard-queued-async-drain-against-stale-state": {
+      "item_id": "candidate_directive-client-guard-queued-async-drain-against-stale-state",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RTS5-client-guard-queued-async-drain-against-stale-state.md",
+      "title": "client): guard queued async drain against stale state",
+      "repository": "nodejs-undici-learnings",
+      "source_version": "HEAD",
+      "content_hash": "71df0051ad756154bf2d9f4f5a0fcc6a42d6ea1b4c39fe65627b45647c3d9950",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T15:53:01.830Z"
     }
   },
   "ai-builder-brain": {

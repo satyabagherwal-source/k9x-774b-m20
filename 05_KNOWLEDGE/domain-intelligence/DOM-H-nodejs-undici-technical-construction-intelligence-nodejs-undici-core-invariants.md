@@ -4,24 +4,24 @@
 {
   "source_repository": "nodejs/undici",
   "source_url": "https://github.com/nodejs/undici",
-  "source_version": "d21794dd",
+  "source_version": "68fb0860",
   "license": "MIT",
-  "timestamp": "2026-12-07T11:18:43.263Z",
+  "timestamp": "2026-12-15T15:52:40.680Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nodejs-undici",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nodejs/undici](https://github.com/nodejs/undici) (Revision: `d21794dd`).  
-> **License**: MIT | **Timestamp**: `2026-12-07T11:18:43.263Z`  
+> **Provenance**: Harvested from [nodejs/undici](https://github.com/nodejs/undici) (Revision: `68fb0860`).  
+> **License**: MIT | **Timestamp**: `2026-12-15T15:52:40.680Z`  
 > **Learning ID**: `learn-github-nodejs-undici`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 86%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nodejs/undici:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nodejs-undici-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nodejs/undici](https://github.com/nodejs/undici))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T11:18:41.408Z  
+> **Harvest Timestamp**: 2026-12-15T15:52:37.999Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An HTTP/1.1 client, written from scratch for Node.js
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 7822 stars
+- **Stars / Engagement**: 7837 stars
 
 ---
 
@@ -696,11 +696,11 @@ await run()
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6231** (2026-11-21): **Aborted `fetch` does not throw `signal.reason`**
-  *Symptoms*: ## Bug Description  <!-- A clear and concise description of what the bug is. -->  When `fetch` is aborted by a signal whose reason is falsy value (`false`, `0`, `''`), the thrown exception is signal reason is not the signal reason.  ## Reproduction  <!--  IMPORTANT: Provide a standalone reproduction script.  See the Reproduction guide in CONTRIBUTING.md for detailed instructions: https://github.com/nodejs/undici/blob/main/CONTRIBUTING.md#reproduction  Guidelines: - The script must be self-contained (uses only undici and Node.js built-in modules). - Use createServer from node:http to run a local server inside the script. - Run `node --test test/repro-XXXX.js` locally to confirm the bug is reproducible. - Attach the script inline or as a GitHub Gist link below. -->     **Environment**  Node.js v26.13.1, bundled Undici 8.12.4, Linux x64. Reproduced with Node.js’s built-in `fetch()`.  **Reproduction**  ```js import { once } from 'node:events' import { createServer } from 'node:http'  const server = createServer((_request, response) => {   // Send headers and one chunk, then leave the response open.   response.write('partial body') })  server.listen(0, '127.0.0.1') await once(server, 'listening')  try {   const { port } = server.address()   const controller = new AbortController()   const { signal } = controller   const response = await fetch(`http://127.0.0.1:${port}`, { signal })    const reading = response.text()   controller.abort(false)    const rejection = await reading.then
+- **Issue #6374** (2026-12-15): **Memory retention: ByteParser, SendQueue, and socket references are not cleared on WebSocket close**
+  *Symptoms*: ## Bug Description  In `lib/web/websocket/websocket.js`, when a `WebSocket` instance transitions to `CLOSED` inside `#onSocketClose`, references to internal components (`this.#parser`, `this.#sendQueue`, and `this.#handler.socket`) are retained on the instance instead of being cleared.  Because `WebSocket` is an `EventTarget` that applications frequently retain in variables, maps, or event closures after the `close` event fires, keeping references to `#parser`, `#sendQueue`, and `#handler.socket` prevents the garbage collector from reclaiming their internal buffers and event listeners.  ## Reproduction  **Standalone reproduction script:**  ```javascript 'use strict'  const { test } = require('node:test') const { createServer } = require('node:http') const { once } = require('node:events') const { WebSocket } = require('undici')  test('WebSocket retains internal parser, sendQueue, and socket buffers after close', { timeout: 10000 }, async (t) => {   t.plan(1)    const server = createServer()   server.on('upgrade', (req, socket) => {     const key = req.headers['sec-websocket-key']     const accept = require('node:crypto')       .createHash('sha1')       .update(key + '258EAFA5-E914-47DA-95CA-C5AB0DC85B11')       .digest('base64')      socket.write(       'HTTP/1.1 101 Switching Protocols\(\r\n' + 'Upgrade: websocket\r\n' + 'Connection: Upgrade\r\\)n' +       `Sec-WebSocket-Accept: ${accept}\r\n\r\n`     )      // Abruptly destroy the underlying TCP socket while client is sendi
 
-- **Issue #6202** (2026-11-27): **HTTP/2: requests dispatched together on a new connection are held until the server's SETTINGS frame is read**
-  *Symptoms*: Bug Description (facts to put in your words): - On a new HTTP/2 connection, undici sends the first request, then holds the others until it has processed the server's SETTINGS frame. - That frame arrives within about a millisecond. But if the process is busy right then (for example a server rendering a page), the held requests leave only once it's free. - On a connection that's already open, requests dispatched together go out together. - It started in 8.2.0 with PR #5135, the fix for #5134.  Standalone reproduction script:  ``` 'use strict'  const { test } = require('node:test') const assert = require('node:assert') const { once } = require('node:events') const { Worker } = require('node:worker_threads') const diagnosticsChannel = require('node:diagnostics_channel') const { H2CClient } = require('undici')  const SERVER = `   const { parentPort } = require('node:worker_threads')   const { createServer } = require('node:http2')   const server = createServer()   server.on('stream', (stream, headers) => {     parentPort.postMessage({ path: headers[':path'], at: performance.timeOrigin + performance.now() })     stream.respond({ ':status': 200 })     stream.end('ok')   })   server.listen(0, '127.0.0.1', () => parentPort.postMessage({ port: server.address().port })) `  const BUSY_MS = 50  test('a new HTTP/2 connection sends requests dispatched together at once', { timeout: 60000 }, async (t) => {   const worker = new Worker(SERVER, { eval: true })   t.after(() => worker.terminate())
+- **Issue #6231** (2026-11-21): **Aborted `fetch` does not throw `signal.reason`**
+  *Symptoms*: ## Bug Description  <!-- A clear and concise description of what the bug is. -->  When `fetch` is aborted by a signal whose reason is falsy value (`false`, `0`, `''`), the thrown exception is not the signal reason.  ## Reproduction  <!--  IMPORTANT: Provide a standalone reproduction script.  See the Reproduction guide in CONTRIBUTING.md for detailed instructions: https://github.com/nodejs/undici/blob/main/CONTRIBUTING.md#reproduction  Guidelines: - The script must be self-contained (uses only undici and Node.js built-in modules). - Use createServer from node:http to run a local server inside the script. - Run `node --test test/repro-XXXX.js` locally to confirm the bug is reproducible. - Attach the script inline or as a GitHub Gist link below. -->     **Environment**  Node.js v26.13.1, bundled Undici 8.12.4, Linux x64. Reproduced with Node.js’s built-in `fetch()`.  **Reproduction**  ```js import { once } from 'node:events' import { createServer } from 'node:http'  const server = createServer((_request, response) => {   // Send headers and one chunk, then leave the response open.   response.write('partial body') })  server.listen(0, '127.0.0.1') await once(server, 'listening')  try {   const { port } = server.address()   const controller = new AbortController()   const { signal } = controller   const response = await fetch(`http://127.0.0.1:${port}`, { signal })    const reading = response.text()   controller.abort(false)    const rejection = await reading.then(     () => { thr
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -717,621 +717,415 @@ await run()
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `44f97926` (2026-11-23)
-**Commit Message**: fix: propagate abort reasons and harden dump/retry interceptors
+### Incident Patch 1: `ccfc30b9` (2026-12-10)
+**Commit Message**: fix(client): guard queued async drain against stale state (#6367)
 
-When a BodyReadable is destroyed, _destroy computed the abort reason but
-discarded it, so controller.abort() was called with no reason. This could
-leave an undefined error at interceptor boundaries and, when composed with
-the retry interceptor, surface an unhandled exception.
-
-- Pass the computed error through to controller.abort()
-- Never forward an undefined reason from the dump interceptor
-- Guard the default retry policy against malformed (non-object) errors
-
-Add a regression test covering the dump+retry composition with a response
-body that is truncated before being fully consumed.
-
-Signed-off-by: Matteo Collina <[REDACTED_EMAIL]>
-
-**File**: `lib/api/readable.js` (modified, +1/-1)
+**File**: `lib/dispatcher/client.js` (modified, +20/-2)
 ```diff
-@@ -88,7 +88,7 @@ class BodyReadable extends Readable {
-     }
- 
-     if (err) {
--      this[kAbort]()
-+      this[kAbort](err)
-     }
- 
-     // Workaround for Node "bug". If the stream is destroyed in same
-```
-
-**File**: `lib/handler/retry-handler.js` (modified, +11/-0)
-```diff
-@@ -316,6 +316,17 @@ class RetryHandler {
-   }
- 
-   static [kRetryHandlerDefaultRetry] (err, { state, opts }, cb) {
-+    // A malformed (undefined/null/non-object) error must not crash the process
-+    // (an unhandled 'error' event on the Client), nor trigger an endless retry
-+    // (a falsy error is treated by shouldRetry as "retry"). Normalize it to a
-+    // terminal error so it is surfaced downstream instead of throwing while
-+    // destructuring below.
-+    if (typeof err !== 'object' || err === null) {
-+      // `||` (not `??`) so any falsy value (undefined, null, false, 0, '') is
-+      // replaced by a terminal error rather than retrying forever.
-+      cb(err || new RequestAbortedError())
-+      return
-+    }
-     const { statusCode, code, headers } = err
-     const { method, retryOptions } = opts
-     const {
-```
-
-**File**: `lib/interceptor/dump.js` (modified, +2/-2)
-```diff
-@@ -51,7 +51,7 @@ class DumpHandler extends DecoratorHandler {
-   }
- 
-   onResponseError (controller, err) {
--    super.onResponseError(controller, this.aborted === true ? this.reason : err)
-+    super.onResponseError(controller, this.aborted === true ? (this.reason ?? err ?? new RequestAbortedError()) : err)
-   }
- 
-   onResponseData (controller, chunk) {
-@@ -72,7 +72,7 @@ class DumpHandler extends DecoratorHandler {
- 
-   onResponseEnd (controller, trailers) {
-     if (this.aborted === true) {
--      super.onResponseError(controller, this.reason)
-+      super.onResponseError(controller, this.reason ?? new RequestAbortedError())
-       return
-     }
- 
-```
-
-**File**: `test/fixtures/interceptors/dump-retry-truncated.js` (added, +47/-0)
-```diff
-@@ -0,0 +1,47 @@
-+'use strict'
-+
-+const net = require('node:net')
-+const {
-+  Agent,
-+  interceptors: { dump, retry },
-+  request
-+} = require('../../..')
-+
-+// A server that announces a large content-length, sends a small prefix and
-+// then closes the connection. This truncates the response body while a
-+// BodyReadable is being dumped, which used to leave an undefined abort reason
-+// that, when composed with the retry interceptor, crashed the Node.js process
-+// with an unhandled 'error' event on the internal Client.
-+const server = net.createServer((socket) => {
-+  socket.on('error', () => {})
-+  socket.once('data', () => {
-+    socket.write(
-+      'HTTP/1.1 200 OK\r\ncontent-length: 200000\r\n\r\n' +
-+        'x'.repeat(1000)
-+    )
-+    setTimeout(() => socket.end(), 100)
-+  })
-+})
-+
-+server.listen(0, '127.0.0.1', async () => {
-+  const agent = new Agent().compose(dump(), retry())
-+  try {
-+    const { body } = await request(
-+      `http://127.0.0.1:${server.address().port}/`,
-+      { dispatcher: agent }
-+    )
-+    await body.dump()
-+  } catch (err) {
-+    // The error (if any) must be caught here, not escape as an unhandled
-+    // 'error' event on the internal Client. If it does escape, the process
-+    // terminates here with a non-zero status and never prints the marker.
-+    console.log('request failed (expected, recoverable):', err.code)
-+  }
-+
-+  // Give the truncated socket time to close so the error path is exercised,
-+  // then tear everything down so the process can exit naturally.
-+  await new Promise((resolve) => setTimeout(resolve, 1000))
-+  await agent.close()
-+  server.close()
-+  console.log('process survived')
-+})
-```
-
-**File**: `test/interceptors/retry.js` (modified, +14/-0)
-```diff
-@@ -1007,6 +1007,20 @@ test('#3975 - keep event loop ticking', async t => {
-   suite.ok(output.includes('RequestRetryError: Request failed'))
- })
- 
-+test('not crash when a truncated response is dumped and composed with retry (GHSA-pj2v-wx4q-45vc)', async t => {
-+  const suite = tspl(t, { plan: 3 })
-+
-+  const res = spawnSync('node', ['./test/fixtures/interceptors/dump-retry-truncated.js'], {
-+    stdio: 'pipe'
-+  })
-+
-+  // The truncated response must not surface as an unhandled 'error' event on
-+  // the internal Client that terminates the process.
-+  suite.strictEqual(res.status, 0)
-+  suite.ok(res.stdout.includes('process survived'))
-+  suite.ok(!res.stderr.includes('Cannot destructure property'))
-+})
-+
- for (const [name, headers] of [
-   ['an object', { authorization: 'Bearer T', 'x-foo': 'bar' }],
-   ['an array', ['authorization', 'Bearer T', 'x-foo', 'bar']],
-```
-
----
-
-### Incident Patch 2: `aef29ab8` (2026-11-24)
-**Commit Message**: fix(h2): bound reconnects for requests held without a stream
-
-An h2 session can hold a queued request without opening a stream for it:
-the peer advertises SETTINGS_MAX_CONCURRENT_STREAMS = 0, or an extended
-CONNECT (WebSocket) waits for the peer's SETTINGS. Neither a stream
-timeout nor the GOAWAY replay budget covers such a request, and the
-no-streams timeout is cleared along with the session.
-
-If the peer then sends GOAWAY or closes the connection, the client
-reconnects at once. A peer that repeats this keeps the request pending
-forever while the client reconnects thousands of times per second.
-
-When a session goes away with no request running on it, charge every
-held request against its existing replay budget, so it is replayed once
-and then fails.
-
-Signed-off-by: Matteo Collina <[REDACTED_EMAIL]>
-
-**File**: `lib/dispatcher/client-h2.js` (modified, +40/-0)
-```diff
-@@ -221,6 +221,35 @@ function registerGoAwayRefusal (request) {
-   return attempts <= MAX_GOAWAY_REPLAY_ATTEMPTS
+@@ -315,7 +315,7 @@ class Client extends DispatcherBase {
+     this[kServerName] = null
+     this[kLocalAddress] = localAddress != null ? localAddress : null
+     this[kResuming] = 0 // 0, idle, 1, scheduled, 2 resuming
+-    this[kNeedDrain] = 0 // 0, idle, 1, scheduled, 2 resuming
++    this[kNeedDrain] = 0 // 0, idle, 1, scheduled, 2 pending
+     this[kHostHeader] = `host: ${this[kHostAuthority]}\r\n`
+     this[kBodyTimeout] = bodyTimeout != null ? bodyTimeout : 300e3
+     this[kHeadersTimeout] = headersTimeout != null ? headersTimeout : 300e3
+@@ -769,6 +769,24 @@ function emitDrain (client) {
+   client.emit('drain', client[kUrl], [client])
  }
  
-+// Requests the session held back without opening a stream: the peer allows no
-+// streams (SETTINGS_MAX_CONCURRENT_STREAMS = 0), or an extended CONNECT waits
-+// for the peer's SETTINGS. No stream means no stream timeout and no GOAWAY
-+// refusal ever applies to them, and the no-streams timeout belongs to the
-+// session. A connection that goes away in that state refused all of them, so
-+// count it against their replay budget. Otherwise a peer that keeps doing so
-+// turns one request into an unbounded reconnect loop.
-+function refuseHeldRequests (client, err) {
-+  const queue = client[kQueue]
-+  const failed = []
-+  let j = client[kPendingIdx]
-+
-+  for (let i = client[kPendingIdx]; i < queue.length; i++) {
-+    const request = queue[i]
-+
-+    if (request != null && !registerGoAwayRefusal(request)) {
-+      failed.push(request)
-+    } else {
-+      queue[j++] = request
-+    }
++function emitDrainAsync (client) {
++  if (client[kNeedDrain] !== 1) {
++    return
 +  }
 +
-+  queue.length = j
-+
-+  for (let i = 0; i < failed.length; i++) {
-+    util.errorRequest(client, failed[i], err)
++  if (client.closed || client.destroyed) {
++    client[kNeedDrain] = 0
++    return
 +  }
++
++  if (client[kBusy]) {
++    client[kNeedDrain] = 2
++    return
++  }
++
++  emitDrain(client)
 +}
 +
- function closeStream (stream, code = NGHTTP2_REFUSED_STREAM) {
-   if (stream != null && !stream.destroyed && !stream.closed) {
-     try {
-@@ -757,6 +786,7 @@ function onHttp2SessionGoAway (errorCode, lastStreamID) {
- 
-   const err = getGoAwayError(this, errorCode)
-   const client = this[kClient]
-+  const held = client[kRunning] === 0
-   const previousPendingIdx = client[kPendingIdx]
-   const pendingIdx = getGoAwayPendingIdx(client, lastStreamID)
-   const retriableRequests = []
-@@ -816,6 +846,10 @@ function onHttp2SessionGoAway (errorCode, lastStreamID) {
-     this.close()
-   }
- 
-+  if (held) {
-+    refuseHeldRequests(client, err)
-+  }
-+
-   client.emit('disconnect', client[kUrl], [client], err)
- 
-   client[kResume]()
-@@ -879,10 +913,16 @@ function onHttp2SocketClose () {
- 
-   session.destroy(err)
- 
-+  const held = client[kRunning] === 0
-+
-   client[kPendingIdx] = client[kRunningIdx]
- 
-   assert(client[kRunning] === 0)
- 
-+  if (held) {
-+    refuseHeldRequests(client, err)
-+  }
-+
-   client.emit('disconnect', client[kUrl], [client], err)
- 
-   client[kResume]()
+ function resume (client, sync) {
+   if (client[kResuming] === 2) {
+     return
+@@ -808,7 +826,7 @@ function _resume (client, sync) {
+     } else if (client[kNeedDrain] === 2) {
+       if (sync) {
+         client[kNeedDrain] = 1
+-        queueMicrotask(() => emitDrain(client))
++        queueMicrotask(() => emitDrainAsync(client))
+       } else {
+         emitDrain(client)
+       }
 ```
 
-**File**: `test/http2-held-request-reconnect.js` (added, +188/-0)
+**File**: `test/client-drain.js` (added, +135/-0)
 ```diff
-@@ -0,0 +1,188 @@
+@@ -0,0 +1,135 @@
 +'use strict'
 +
++const { test } = require('node:test')
 +const assert = require('node:assert')
-+const { test, after } = require('node:test')
-+const { createServer } = require('node:net')
++const http = require('node:http')
++const { Duplex } = require('node:stream')
 +const { once } = require('node:events')
-+
 +const { Client } = require('..')
++const { kBusy, kConnect, kNeedDrain } = require('../lib/core/symbols')
 +
-+// Some requests are queued on an h2 session without opening a stream: the peer
-+// advertised SETTINGS_MAX_CONCURRENT_STREAMS = 0, or an extended CONNECT is
-+// waiting for the peer's SETTINGS. No stream timeout or GOAWAY refusal budget
-+// covers them. If the peer then sends GOAWAY or closes the connection, the
-+// client reconnects at once and the peer can repeat this forever: the request
-+// never settles and the reconnect loop pins a CPU core.
-+//
-+// These tests drive the connection at the frame level, because Node's http2
-+// server cannot be made to send GOAWAY(lastStreamID = 0) before any stream.
++const flush = () => new Promise(setImmediate)
 +
-+const PREFACE = Buffer.from('PRI * HTTP/2.0\r\n\r\nSM\r\n\r\n')
-+
-+function frame (type, flags, streamId, payload = Buffer.alloc(0)) {
-+  const head = Buffer.alloc(9)
-+  head.writeUIntBE(payload.length, 0, 3)
-+  head[3] = type
-+  head[4] = flags
-+  head.writeUInt32BE(streamId >>> 0, 5)
-+  return Buffer.concat([head, payload])
-+}
-+
-+// SETTINGS_MAX_CONCURRENT_STREAMS (0x3) = 0
-+const SETTINGS_NO_STREAMS = frame(4, 0, 0, Buffer.from([0, 3, 0, 0, 0, 0]))
-+
-+function goaway (lastStreamId, errorCode) {
-+  const payload = Buffer.alloc(8)
-+  payload.writeUInt32BE(lastStreamId >>> 0, 0)
-+  payload.writeUInt32BE(errorCode >>> 0, 4)
-+  return frame(7, 0, 0, payload)
-+}
-+
-+// onPreface(socket, connectionNumber, rest) runs once the client preface
-+// arrives, with the bytes that followed it.
-+async function h2cServer (onPreface) {
-+  let connections = 0
-+  const sockets = new Set()
-+
-+  const server = createServer((socket) => {
-+    const n = ++connections
-+    sockets.add(socket)
-+    socket.on('close', () => sockets.delete(socket))
-+    socket.on('error', () => {})
-+
-+    let buf = Buffer.alloc(0)
-+    socket.on('data', function onData (chunk) {
-+      buf = Buffer.concat([buf, chunk])
-+      if (buf.length < PREFACE.length) return
-+      socket.off('data', onData)
-+      onPreface(socket, n, buf.subarray(PREFACE.length))
-+    })
-+  })
-+
-+  await once(server.listen(0, '127.0.0.1'), 'listening')
-+  server.connections = () => connections
-+  server.shutdown = () => {
-+    for (const socket of sockets) socket.destroy()
-+    server.close()
-+  }
-+  return server
-+}
-+
-+// A spinning h2 client can leave the event loop without a ref'd handle.
-+function holdEventLoop () {
-+  const timer = setInterval(() => {}, 1000)
-+  return () => clearInterval(timer)
-+}
-+
-+async function assertBounded (onPreface, dispatch) {
-+  const release = holdEventLoop()
-+  const server = await h2cServer(onPreface)
-+  const client = new Client(`http://127.0.0.1:${server.address().port}`, {
-+    allowH2: true,
-+    useH2c: true,
-+    headersTimeout: 10_000,
-+    bodyTimeout: 10_000
-+  })
-+  after(async () => {
-+    await client.destroy().catch(() => {})
-+    server.shutdown()
-+    release()
-+  })
-+
-+  const pending = dispatch(client).then(() => null, (err) => err)
-+
-+  let timer
-+  const err = await Promise.race([
-+    pending,
-+    new Promise((resolve) => { timer = setTimeout(resolve, 2000, 'stuck') })
-+  ]).finally(() => clearTimeout(timer))
-+
-+  const connections = server.connections()
-+  await client.destroy().catch(() => {})
-+
-+  // The request must settle long before headersTimeout, with an error, after
-+  // the first attempt plus at most one replay (RFC 9113 section 8.7).
-+  assert.notStrictEqual(err, 'stuck', `the request never settled (${connections} connections)`)
-+  assert.ok(err instanceof Error, 'the request must fail')
-+  assert.ok(connections <= 3, `reconnected ${connections} times`)
-+}
-+
-+function get (client) {
-+  return client.request({ path: '/', method: 'GET' }).then((res) => res.body.dump())
-+}
-+
-+test('SETTINGS_MAX_CONCURRENT_STREAMS = 0 then GOAWAY(lastStreamID = 0) must not reconnect without bound', async () => {
-+  // ENHANCE_YOUR_CALM, as in the report, and NO_ERROR.
-+  for (const code of [11, 0]) {
-+    await assertBounded((socket) => {
-+      socket.write(SETTINGS_NO_STREAMS)
-+      socket.write(goaway(0, code))
-+    }, get)
-+  }
-+})
-+
-+test('a peer that allows no streams and closes the connection must not cause unbounded reconnects', async () => {
-+  // The first connection leaves the client believing that no streams are
-+  // allowed. Every later connection is closed before it can raise the limit.
-+  await assertBounded((socket, n) => {
-+    socket.write(SETTINGS_NO_STREAMS)
-+    if (n === 1) {
-+      socket.write(goaway(0, 0))
++async function setupClient (t, clientOpts = {}) {
++  let release = false
++  const pending = []
++  const server = http.createServer((_req, res) => {
++    if (release) {
++      res.end('ok')
 +    } else {
-+      socket.end()
++      pending.push(res)
 +    }
-+  }, get)
++  })
++  server.listen(0, '127.0.0.1')
++  await once(server, 'listening')
++
++  const client = new Client(`http://127.0.0.1:${server.address().port}`, clientOpts)
++  t.after(async () => {
++    for (const res of pending) res.destroy()
++    await client.destroy()
++    server.closeAllConnections()
++    await new Promise((resolve) => server.close(resolve))
++  })
++
++  await new Promise((resolve) => client[kConnect](resolve))
++
++  return {
++    client,
++    releaseAll () {
++      release = true
++      while (pending.length > 0) pending.shift().end('ok')
++    }
++  }
++}
++
++test('no spurious queued drain while busy, while valid drain still fires', async (t) => {
++  const { client, releaseAll } = await setupClient(t, { pipelining: 2 })
++  const drainBusyStates = []
++  client.on('drain', () => drainBusyStates.push(client[kBusy]))
++
++  const p1 = client.request({ path: '/1', method: 'GET', blocking: false })
++  const p2 = client.request({ path: '/2', method: 'GET', blocking: false })
++  assert.strictEqual(client[kNeedDrain], 2)
++
++  // Queue emitDrainAsync microtask, then immediately fill the new slots before it runs.
++  client.pipelining = 4
++  assert.strictEqual(client[kNeedDrain], 1)
++  const p3 = client.request({ path: '/3', method: 'GET', blocking: false })
++  const p4 = client.request({ path: '/4', method: 'GET', blocking: false })
++  assert.strictEqual(client[kNeedDrain], 2)
++
++  await flush()
++  assert.deepStrictEqual(drainBusyStates, [])
++
++  const drainPromise = once(client, 'drain')
++  releaseAll()
++  for (const res of await Promise.all([p1, p2, p3, p4])) {
++    await res.body.text()
++  }
++
++  await drainPromise
++  assert.ok(drainBusyStates.length >= 1)
++  assert.ok(drainBusyStates.every((busy) => busy === false))
 +})
 +
-+test('an extended CONNECT waiting for SETTINGS must not reconnect without bound when the peer closes', async () => {
-+  await assertBounded((socket) => socket.end(), (client) => client.connect({ path: '/' }))
-+  await assertBounded((socket) => socket.end(), (client) => client.upgrade({ path: '/', 
++test('queued drain re-checks kBusy when socket resets before microtask runs', async (t) => {
++  let socket = null
++  const client = new Client('http://localhost:1', {
++    pipelining: 1,
++    connect (_opts, cb) {
++      socket = new Duplex({ read () {}, write (_c, _e, writeCb) { writeCb() } })
++      process.nextTick(() => cb(null, socket))
++    }
++  })
++  t.after(() => client.destroy())
++
++  await new Promise((resolve) => client[kConnect](resolve))
++
++  const drainBusyStates = []
++  client.on('drain', () => drainBusyStates.push(client[kBusy]))
++
++  const p1 = client.request({ path: '/1', method: 'GET', blocking: false })
++  client.pipelining = 2
++  assert.strictEqual(client[kNeedDrain], 1)
++
++  // Connection: close sets socket[kReset] = true (kBusy === true) without calling _resume().
++  socket.push(Buffer.from('HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: 4\r\n\r\n'))
++  socket.emit('readable')
++  assert.strictEqual(client[kNeedDrain], 1)
++  assert.strictEqual(client[kBusy], true)
++
++  await flush()
++  assert.deepStrictEqual(drainBusyStates, [])
++  assert.strictEqual(client[kNeedDrain], 2)
++
++  const drainPromise = once(client, 'drain')
++  socket.push(Buffer.from('done'))
++  assert.strictEqual(await (await p1).body.text(), 'done')
++
++  await drainPromise
++  assert.deepStrictEqual(drainBusyStates, [false])
++})
++
++for (const method of ['close', 'destroy']) {
++  test(`no spurious queued drain emitted after ${method}()`, async (t) => {
++    const { client, releaseAll } = await setupClient(t, { pipelining: 1 })
++    let drains = 0
++    client.on('drain', () => { drains++ })
++
++    const p1 = client.request({ path: '/1', method: 'GET', blocking: false }).catch(() => null)
++    client.pipelining = 2
++    assert.strictEqual(client[kNeedDrain], 1)
++
++    const done = client[method]()
++    await flush()
++    assert.strictEqual(drains, 0)
++    assert.strictEqual(client[kNeedDrain], 0)
++
++    if (method === 'close') releaseAll()
++    const res = await p1
++    if (res) await res.body.text()
++    await done
++
++    assert.strictEqual(drains, 0)
++  })
++}
 ```
 
 ---
 
-### Incident Patch 3: `830d41b4` (2026-11-16)
-**Commit Message**: fix(cache): trim optional whitespace in linear time
+### Incident Patch 2: `41ad0e70` (2026-12-14)
+**Commit Message**: build(deps-dev): bump rolldown from 1.4.0 to 1.5.0 (#6389)
 
-The cache interceptor trimmed Cache-Control, Vary, Connection and Pragma
-values with /^[\t ]+|[\t ]+$/ and /[\t ]+$/. These backtrack
-quadratically on a long internal whitespace run, so a single response
-header within the default maxHeaderSize could block the event loop for
-hundreds of milliseconds.
+Bumps [rolldown](https://github.com/rolldown/rolldown/tree/HEAD/packages/rolldown) from 1.4.0 to 1.5.0.
+- [Release notes](https://github.com/rolldown/rolldown/releases)
+- [Changelog](https://github.com/rolldown/rolldown/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/rolldown/rolldown/commits/v1.5.0/packages/rolldown)
 
-Replace the regex helpers with a char-code scan, share a single trimOWS
-between util/cache, the cache handler and the interceptor, and append
-repeated qualified no-cache/private field names in place instead of
-re-copying the accumulated list with concat().
+---
+updated-dependencies:
+- dependency-name: rolldown
+  dependency-version: 1.5.0
+  dependency-type: direct:development
+  update-type: version-update:semver-minor
+...
 
-Signed-off-by: Matteo Collina <[REDACTED_EMAIL]>
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `lib/handler/cache-handler.js` (modified, +3/-6)
+**File**: `package-lock.json` (modified, +72/-72)
 ```diff
-@@ -8,7 +8,8 @@ const {
-   parseVaryHeader,
-   hasVaryStar,
-   isInvalidOrWildcardVaryHeader,
--  isEtagUsable
-+  isEtagUsable,
-+  trimOWS
- } = require('../util/cache')
- 
- /**
-@@ -102,10 +103,6 @@ const MAX_RESPONSE_AGE = 2147483647000
- // validator present); each successful revalidation re-stores the entry.
- const REVALIDATION_ONLY_RETENTION = 86400000 // 24 hours
- 
--function trimOWS (value) {
--  return value.replace(/^[\t ]+|[\t ]+$/g, '')
--}
--
- function arrayIncludes (array, value) {
-   for (let i = 0; i < array.length; i++) {
-     if (array[i] === value) {
-@@ -1018,7 +1015,7 @@ function getAge (ageHeader) {
-     return MAX_RESPONSE_AGE
-   }
- 
--  const age = BigInt(ageValue.replace(/^[\t ]+|[\t ]+$/g, ''))
-+  const age = BigInt(trimOWS(ageValue))
-   if (age >= BigInt(MAX_RESPONSE_AGE / 1000)) {
-     return MAX_RESPONSE_AGE
-   }
+@@ -1589,9 +1589,9 @@
+       }
+     },
+     "node_modules/@oxc-project/types": {
+-      "version": "0.161.0",
+-      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.161.0.tgz",
+-      "integrity": "sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==",
++      "version": "0.162.0",
++      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.162.0.tgz",
++      "integrity": "sha512-SVukuGasuFVkkizEZzNKauDslMfxkN7zxH/62XF81EBwOutSbuiR+ZfhUNB5ub3qPou2Wdr0Pho2Q5fGal2hLQ==",
+       "dev": true,
+       "license": "MIT",
+       "funding": {
+@@ -1939,9 +1939,9 @@
+       }
+     },
+     "node_modules/@rolldown/binding-android-arm-eabi": {
+-      "version": "1.4.0",
+-      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.4.0.tgz",
+-      "integrity": "sha512-XvouOmCwiV6erLhn4u3gtzT3RE/tXmtG+0HS4r7t1sbUmSLzK4ZUsi8/dexfb/jGEgmjdh+9vWjsOz6pjpHw0Q==",
++      "version": "1.5.0",
++      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.5.0.tgz",
++      "integrity": "sha512-mVGBvtgeA4lVt+S5Cpd9fz+E/bzJTCSZkI+LX+SEayvqIR9LtN8Ue2WccYM2AOx7t4ggsEUmMi/OQt+xmqmlew==",
+       "cpu": [
+         "arm"
+       ],
+@@ -1956,9 +1956,9 @@
+       }
+     },
+     "node_modules/@rolldown/binding-android-arm64": {
+-      "version": "1.4.0",
+-      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.4.0.tgz",
+-      "integrity": "sha512-Yp+iVZ3jPyljcLjH+0uJvcWZ4Gn92+hSoWyEJ76YL7LlPT1D5jxIdhi7tFdAJcszVVHn0bE3XnjWtoeMrQnGjA==",
++      "version": "1.5.0",
++      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.5.0.tgz",
++      "integrity": "sha512-TYYECfZutFXbiIMLROVB0p//ZZp6NiyCxLwdICKL1ePQjG5ruTCznQCJfy4YiM/dRnTntGKeCsawUGK5sJOyXw==",
+       "cpu": [
+         "arm64"
+       ],
+@@ -1973,9 +1973,9 @@
+       }
+     },
+     "node_modules/@rolldown/binding-darwin-arm64": {
+-      "version": "1.4.0",
+-      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.4.0.tgz",
+-      "integrity": "sha512-vROGxLbehwpEJznzoVmAt6unArrRCBVTXAaBnldxHCASDhenMULoPjqZzkWwnQ3/20C/pERj/adTTr9PQynl6w==",
++      "version": "1.5.0",
++      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.5.0.tgz",
++      "integrity": "sha512-/cjoSJ0hlNkhQXGFBLj1XYqBx8LuxSomWroAO4++ilW2hlq9kIwQuaipj2FZEqJEYNPFobDAYTdmKwPz3+lt0w==",
+       "cpu": [
+         "arm64"
+       ],
+@@ -1990,9 +1990,9 @@
+       }
+     },
+     "node_modules/@rolldown/binding-darwin-x64": {
+-      "version": "1.4.0",
+-      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.4.0.tgz",
+-      "integrity": "sha512-A12NhHpNYUBQn6zyQ3Di58VvGdcJID2Knd0+fjOiEA9AnOYl/A4D61skc/J/2DNU4XUB6v59ALhuJQwPUFxXXw==",
++      "version": "1.5.0",
++      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.5.0.tgz",
++      "integrity": "sha512-dPlXQVriHhueYf8+E4q9SpvRZx3lpYyCcMjjMhpOQUPwLS9s98RlrzAAUrS/9w2IjZV2lKpKVg7618Nij+Quyw==",
+       "cpu": [
+         "x64"
+       ],
+@@ -2007,9 +2007,9 @@
+       }
+     },
+     "node_modules/@rolldown/binding-freebsd-x64": {
+-      "version": "1.4.0",
+-      "resolved": "https://registry.npmjs.org/@rolldown/binding-freebsd-x64/-/binding-freebsd-x64-1.4.0.tgz",
+-      "integrity": "sha512-JQEGbCIyh3JiOZwWd4R4AJUSo0g6f4jdsJIkgFizVqw/57rc8j4a3VAw8gJUehSXTH0ZDPSUJWTvuexqZj63lQ==",
++      "version": "1.5.0",
++      "resolved": "https://registry.npmjs.org/@rolldown/binding-freebsd-x64/-/binding-freebsd-x64-1.5.0.tgz",
++      "integrity": "sha512-IqXtiHXyrlUj/pXRIJj4TQV3jQTAQp9OPD5axSTsRWXMwCxC6G73nQlPOGw6L9hVdoc7W6SmcBGlpufBdbL70Q==",
+       "cpu": [
+         "x64"
+       ],
+@@ -2024,9 +2024,9 @@
+       }
+     },
+     "node_modules/@rolldown/binding-linux-arm-gnueabihf": {
+-      "version": "1.4.0",
+-      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.4.0.tgz",
+-      "integrity": "sha512-uIqIOaVL+fXepn9456vCfc6kd1Vej9juCiQHP55tifjtKOvl6k4zVTeEUNcJUHXCSSmDgcTuvMtQU8o9SaDQrQ==",
++      "version": "1.5.0",
++      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.5.0.tgz",
++      "integrity": "sha512-osVxlPHDj4eazfX13w6ZFE258WhXjA6cvLX5gL+yoB+xg3dv1eSgO4fWywpCHbJBIuzKzbq6a53OsEBLsch9YA==",
+       "cpu": [
+         "arm"
+       ],
+@@ -2041,9 +2041,9 @@
+       }
+     },
+     "node_modules/@rolldown/binding-linux-arm64-gnu": {
+-      "version": "1.4.0",
+-      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.4.0.tgz",
+-      "integrity": "sha512-OLLIjbthXdV25tvt0t/Jg1lOQb3BIIBRd3FwBpIR8w5pLJW5RkWwEEU6izcmh8kTBFOz79MKukqNrt5BNuYLCw==",
++      "version": "1.5.0",
++      "resolved": "https://regis
 ```
 
-**File**: `lib/interceptor/cache.js` (modified, +2/-5)
-```diff
-@@ -15,7 +15,8 @@ const {
-   parseCacheControlHeader,
-   isInvalidOrWildcardVaryHeader,
-   parseVaryHeader,
--  isEtagUsable
-+  isEtagUsable,
-+  trimOWS
- } = require('../util/cache.js')
- const { AbortError } = require('../core/errors.js')
- const { kQueuedAbort } = require('../core/symbols.js')
-@@ -41,10 +42,6 @@ function assertCacheOrigins (origins, name) {
- 
- const nop = () => {}
- 
--function trimOWS (value) {
--  return value.replace(/^[\t ]+|[\t ]+$/g, '')
--}
--
- function arrayIncludes (array, value) {
-   for (let i = 0; i < array.length; i++) {
-     if (array[i] === value) {
-```
+---
 
-**File**: `lib/util/cache.js` (modified, +26/-6)
-```diff
-@@ -15,8 +15,19 @@ const MAX_DELTA_SECONDS = 2147483647
- const RESTRICTIVE_DIRECTIVE_NAMES = ['no-store', 'private', 'no-cache']
- const kInvalidCacheControlDirectives = Symbol('invalid cache-control directives')
- 
-+// Optional whitespace (OWS) trimming per RFC 9110 §5.6.3. These run on
-+// server-controlled header values, so they must stay linear: regexes such as
-+// /[\t ]+$/ backtrack quadratically on a long internal whitespace run.
-+function isOWS (code) {
-+  return code === 0x20 || code === 0x09
-+}
-+
- function trimOWS (value) {
--  return value.replace(/^[\t ]+|[\t ]+$/g, '')
-+  let start = 0
-+  let end = value.length
-+  while (start < end && isOWS(value.charCodeAt(start))) start++
-+  while (end > start && isOWS(value.charCodeAt(end - 1))) end--
-+  return start === 0 && end === value.length ? value : value.substring(start, end)
- }
- 
- function arrayIncludes (array, value) {
-@@ -30,11 +41,15 @@ function arrayIncludes (array, value) {
- }
- 
- function trimOWSStart (value) {
--  return value.replace(/^[\t ]+/, '')
-+  let start = 0
-+  while (start < value.length && isOWS(value.charCodeAt(start))) start++
-+  return start === 0 ? value : value.substring(start)
- }
- 
- function trimOWSEnd (value) {
--  return value.replace(/[\t ]+$/, '')
-+  let end = value.length
-+  while (end > 0 && isOWS(value.charCodeAt(end - 1))) end--
-+  return end === value.length ? value : value.substring(0, end)
- }
- 
- function findUnescapedQuote (value, start) {
-@@ -518,7 +533,11 @@ function parseCacheControlHeader (header) {
-               output[key] = true
-             } else if (output[key] !== true) {
-               if (key in output) {
--                output[key] = output[key].concat(headers)
-+                // Append in place: concat() would copy the accumulated list on
-+                // every repeated directive, which is quadratic.
-+                for (let j = 0; j < headers.length; j++) {
-+                  output[key].push(headers[j])
-+                }
-               } else {
-                 output[key] = headers
-               }
-@@ -531,7 +550,7 @@ function parseCacheControlHeader (header) {
-               output[key] = true
-             } else if (output[key] !== true) {
-               if (key in output) {
--                output[key] = output[key].concat(fieldName)
-+                output[key].push(fieldName)
-               } else {
-                 output[key] = [fieldName]
-               }
-@@ -760,5 +779,6 @@ module.exports = {
-   isEtagUsable,
-   assertCacheMethods,
-   assertCacheStore,
--  makeDeduplicationKey
-+  makeDeduplicationKey,
-+  trimOWS
- }
-```
+### Incident Patch 3: `9ebc686b` (2026-12-14)
+**Commit Message**: build(deps-dev): bump neostandard from 0.14.1 to 0.14.2 (#6391)
 
-**File**: `test/cache-interceptor/utils.js` (modified, +40/-1)
+Bumps [neostandard](https://github.com/neostandard/neostandard) from 0.14.1 to 0.14.2.
+- [Release notes](https://github.com/neostandard/neostandard/releases)
+- [Changelog](https://github.com/neostandard/neostandard/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/neostandard/neostandard/compare/v0.14.1...v0.14.2)
+
+---
+updated-dependencies:
+- dependency-name: neostandard
+  dependency-version: 0.14.2
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `package-lock.json` (modified, +17/-17)
 ```diff
-@@ -1,7 +1,7 @@
- 'use strict'
- 
- const { describe, test } = require('node:test')
--const { deepStrictEqual, equal, strictEqual } = require('node:assert')
-+const { deepStrictEqual, equal, ok, strictEqual } = require('node:assert')
- const { parseCacheControlHeader, parseVaryHeader, isEtagUsable } = require('../../lib/util/cache')
- 
- describe('parseCacheControlHeader', () => {
-@@ -469,6 +469,34 @@ describe('parseCacheControlHeader', () => {
-       'only-if-cached': true
-     })
-   })
-+
-+  test('parses long internal whitespace runs in linear time', () => {
-+    // A regex-based OWS trim backtracks quadratically on this input, taking
-+    // several seconds for a 128 KiB value.
-+    const ws = ' \t'.repeat(64 * 1024)
-+
-+    const start = performance.now()
-+    deepStrictEqual(parseCacheControlHeader('a' + ws + 'b'), {})
-+    deepStrictEqual(parseCacheControlHeader('max-age' + ws + '=' + ws + '1'), {})
-+    deepStrictEqual(parseCacheControlHeader('no-cache="a' + ws + 'b"'), { 'no-cache': true })
-+    deepStrictEqual(parseCacheControlHeader(ws + 'public' + ws), { public: true })
-+    const elapsed = performance.now() - start
-+
-+    ok(elapsed < 1000, `parsing took ${elapsed}ms`)
-+  })
-+
-+  test('accumulates repeated qualified directives in linear time', () => {
-+    const count = 32 * 1024
-+    const header = 'no-cache=a,'.repeat(count) + 'private="b, c"'
-+
-+    const start = performance.now()
-+    const directives = parseCacheControlHeader(header)
-+    const elapsed = performance.now() - start
-+
-+    strictEqual(directives['no-cache'].length, count)
-+    deepStrictEqual(directives.private, ['b', 'c'])
-+    ok(elapsed < 1000, `parsing took ${elapsed}ms`)
-+  })
- })
- 
- describe('parseVaryHeader', () => {
-@@ -559,6 +587,17 @@ describe('parseVaryHeader', () => {
-     const result = parseVaryHeader('*', headers)
-     deepStrictEqual(result, headers)
-   })
-+
-+  test('parses long internal whitespace runs in linear time', () => {
-+    const ws = ' \t'.repeat(64 * 1024)
-+
-+    const start = performance.now()
-+    strictEqual(parseVaryHeader('a' + ws + 'b', {}), undefined)
-+    deepStrictEqual(parseVaryHeader(ws + 'Accept' + ws, {}), { accept: null })
-+    const elapsed = performance.now() - start
-+
-+    ok(elapsed < 1000, `parsing took ${elapsed}ms`)
-+  })
- })
- 
- describe('isEtagUsable', () => {
+@@ -5309,6 +5309,19 @@
+         "url": "https://github.com/sponsors/isaacs"
+       }
+     },
++    "node_modules/globals": {
++      "version": "17.15.0",
++      "resolved": "https://registry.npmjs.org/globals/-/globals-17.15.0.tgz",
++      "integrity": "sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==",
++      "dev": true,
++      "license": "MIT",
++      "engines": {
++        "node": ">=18"
++      },
++      "funding": {
++        "url": "https://github.com/sponsors/sindresorhus"
++      }
++    },
+     "node_modules/globby": {
+       "version": "11.1.0",
+       "resolved": "https://registry.npmjs.org/globby/-/globby-11.1.0.tgz",
+@@ -6952,9 +6965,9 @@
+       "license": "MIT"
+     },
+     "node_modules/neostandard": {
+-      "version": "0.14.1",
+-      "resolved": "https://registry.npmjs.org/neostandard/-/neostandard-0.14.1.tgz",
+-      "integrity": "sha512-cEGi7ADMWJRTcdsZeDXCyA1ZeJLQPBq6HP9z9CE1ysu+CJOKYt59ADG0BT6ETonuF6xNXZbMiNc8S8prYys4aQ==",
++      "version": "0.14.2",
++      "resolved": "https://registry.npmjs.org/neostandard/-/neostandard-0.14.2.tgz",
++      "integrity": "sha512-IU9ZOlUefcig4kG+42o5lisaqpIsjVvGgsWGUq3wBTvCi98rpBAo9jjcnOHqDFb6ZmbZsx9da15Ti4T7PfjmPw==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+@@ -6963,7 +6976,7 @@
+         "eslint-plugin-n": "^18.2.2",
+         "eslint-plugin-promise": "^7.3.0",
+         "find-up": "^8.0.0",
+-        "globals": "^17.9.0",
++        "globals": "^17.14.0",
+         "peowly": "^2.0.1",
+         "typescript-eslint": "^8.56.0"
+       },
+@@ -6994,19 +7007,6 @@
+         "url": "https://github.com/sponsors/sindresorhus"
+       }
+     },
+-    "node_modules/neostandard/node_modules/globals": {
+-      "version": "17.13.0",
+-      "resolved": "https://registry.npmjs.org/globals/-/globals-17.13.0.tgz",
+-      "integrity": "sha512-RwMTC61u7hrG3ZJMkZQOK4JLJrKS8QtoTii63EmWvFXHqycY9FObBJQCbsLxSO8kjKhWE5kV1GC+Vb1g3RI0Zg==",
+-      "dev": true,
+-      "license": "MIT",
+-      "engines": {
+-        "node": ">=18"
+-      },
+-      "funding": {
+-        "url": "https://github.com/sponsors/sindresorhus"
+-      }
+-    },
+     "node_modules/neostandard/node_modules/locate-path": {
+       "version": "8.0.0",
+       "resolved": "https://registry.npmjs.org/locate-path/-/locate-path-8.0.0.tgz",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6347** (2026-12-07): Revert "fix: report unsupported proxy protocols clearly" (@tsctx)
-- **PR #6346** (closed): fix(fetch): preserve caller stack in bundled fetch errors (@Sjehd)
-- **PR #6345** (closed): fix: omit IP literals from TLS servername (@Sjehd)
-- **PR #6344** (2026-12-06): fix: report unsupported proxy protocols clearly (@Sjehd)
-- **PR #6327** (2026-12-04): [Release] v7.30.5 (@github-actions[bot])
-- **PR #6326** (2026-12-04): fix: disable SIMD for RISC-V (v7.x backport) (@sxa)
+- **PR #6391** (2026-12-14): build(deps-dev): bump neostandard from 0.14.1 to 0.14.2 (@dependabot[bot])
+- **PR #6390** (2026-12-14): build(deps-dev): bump eslint from 10.16.0 to 10.17.0 (@dependabot[bot])
+- **PR #6389** (2026-12-14): build(deps-dev): bump rolldown from 1.4.0 to 1.5.0 (@dependabot[bot])
+- **PR #6388** (2026-12-14): build(deps-dev): bump ws from 8.23.1 to 8.23.2 (@dependabot[bot])
+- **PR #6386** (2026-12-14): fix: Aligned Milo's WASM build with llhttp and fixed fragmented header parsing. (@ShogunPanda)
+- **PR #6376** (closed): fix(websocket): drop the parser when the connection closes (@ThanhNguyxn07)
 
 ---
 
@@ -1351,31 +1145,51 @@ Signed-off-by: Matteo Collina <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. propagate abort reasons and harden dump/retry interceptors
+## X. client): guard queued async drain against stale state
 
 **RULE**:
-When implementing operations in `lib/api/readable.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nodejs/undici. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lib/dispatcher/client.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nodejs/undici. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `44f97926`: propagate abort reasons and harden dump/retry interceptors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ccfc30b9`: client): guard queued async drain against stale state. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/api/readable.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/dispatcher/client.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-      this[kAbort](err)
+    this[kNeedDrain] = 0 // 0, idle, 1, scheduled, 2 pending
+function emitDrainAsync (client) {
+  if (client[kNeedDrain] !== 1) {
+    return
+  }
+
+  if (client.closed || client.destroyed) {
+    client[kNeedDrain] = 0
+    return
+  }
+
+  if (client[kBusy]) {
+    client[kNeedDrain] = 2
+    return
+  }
+
+  emitDrain(client)
+}
+
+        queueMicrotask(() => emitDrainAsync(client))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-      this[kAbort]()
+    this[kNeedDrain] = 0 // 0, idle, 1, scheduled, 2 resuming
+        queueMicrotask(() => emitDrain(client))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `44f97926` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ccfc30b9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

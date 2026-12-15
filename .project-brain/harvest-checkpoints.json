@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T15:38:05.417Z",
+  "last_updated": "2026-12-15T15:52:49.682Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9726,14 +9726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meilisearch-meilisearch",
-      "content_hash": "00de3246cdeb8e6e2a9ab4c2165a801e59e2744da3ffed39e8b54390f8e8d8d9",
-      "verified_at": "2026-12-11T12:46:07.974Z",
+      "content_hash": "e3ded1fcea7e2c312861745aa1982c0521ccf31ec3ca18291ed6e8df2485187a",
+      "verified_at": "2026-12-15T15:52:49.681Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T12:46:07.974Z"
+      "last_updated": "2026-12-15T15:52:49.681Z"
     },
     "dip/cmdk": {
       "repository": "dip/cmdk",
@@ -14406,14 +14406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nodejs-undici",
-      "content_hash": "72c60f549f633869d2babf6924037896b668389b7bedcce78dfe5e6a8bf5c15b",
-      "verified_at": "2026-12-07T11:18:42.986Z",
+      "content_hash": "d489c22f03fb6f6752b86d3581bb06cb221fa2d202e7a99892bc6fac2b53be02",
+      "verified_at": "2026-12-15T15:52:40.265Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T11:18:42.986Z"
+      "last_updated": "2026-12-15T15:52:40.265Z"
     },
     "jordansinger/SwiftUI-Kit": {
       "repository": "jordansinger/SwiftUI-Kit",

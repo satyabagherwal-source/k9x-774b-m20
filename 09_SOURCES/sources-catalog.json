@@ -6423,10 +6423,10 @@
     "repository": "meilisearch/meilisearch",
     "platform": "github",
     "sourceUrl": "https://github.com/meilisearch/meilisearch",
-    "sourceVersion": "0f6d9a31",
+    "sourceVersion": "2044d3f2",
     "license": "NOASSERTION",
-    "contentHash": "00de3246cdeb8e6e2a9ab4c2165a801e59e2744da3ffed39e8b54390f8e8d8d9",
-    "lastHarvestedAt": "2026-12-11T12:46:07.964Z",
+    "contentHash": "e3ded1fcea7e2c312861745aa1982c0521ccf31ec3ca18291ed6e8df2485187a",
+    "lastHarvestedAt": "2026-12-15T15:52:49.669Z",
     "learningId": "learn-github-meilisearch-meilisearch"
   },
   "pacocoursey-cmdk": {
@@ -9573,10 +9573,10 @@
     "repository": "nodejs/undici",
     "platform": "github",
     "sourceUrl": "https://github.com/nodejs/undici",
-    "sourceVersion": "d21794dd",
+    "sourceVersion": "68fb0860",
     "license": "MIT",
-    "contentHash": "72c60f549f633869d2babf6924037896b668389b7bedcce78dfe5e6a8bf5c15b",
-    "lastHarvestedAt": "2026-12-07T11:18:42.978Z",
+    "contentHash": "d489c22f03fb6f6752b86d3581bb06cb221fa2d202e7a99892bc6fac2b53be02",
+    "lastHarvestedAt": "2026-12-15T15:52:40.254Z",
     "learningId": "learn-github-nodejs-undici"
   },
   "jordansinger-swiftui-kit": {

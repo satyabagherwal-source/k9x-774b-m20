@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T15:38:09.184Z",
-    "lastVerified": "2026-12-15T15:38:09.184Z",
+    "lastChecked": "2026-12-15T15:52:53.881Z",
+    "lastVerified": "2026-12-15T15:52:53.881Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -212,18 +212,28 @@
     "lastVerified": "2026-12-15T13:00:10.309Z"
   },
   "meilisearch-meilisearch": {
-    "name": "meilisearch",
+    "name": "meilisearch/meilisearch",
     "officialUrl": "https://github.com/meilisearch/meilisearch",
-    "lastChecked": "2026-12-14T09:01:43.339Z",
-    "revisionIdentifier": "0f6d9a31",
-    "lastVerified": "2026-12-14T09:01:43.339Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-15T15:52:48.201Z",
+    "lastVerified": "2026-12-15T15:52:48.201Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-meilisearch-meilisearch",
+    "contentHash": "e3ded1fcea7e2c312861745aa1982c0521ccf31ec3ca18291ed6e8df2485187a",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-15T14:53:04.256Z",
+    "lastChecked": "2026-12-15T15:52:46.380Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-15T14:53:04.256Z"
+    "lastVerified": "2026-12-15T15:52:46.380Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -860,9 +870,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-15T06:59:45.611Z",
+    "lastChecked": "2026-12-15T15:52:41.579Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-15T06:59:45.611Z"
+    "lastVerified": "2026-12-15T15:52:41.579Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -1853,9 +1863,9 @@
   "higress-group-higress": {
     "name": "higress",
     "officialUrl": "https://github.com/higress-group/higress",
-    "lastChecked": "2026-12-14T12:21:03.059Z",
+    "lastChecked": "2026-12-15T15:52:38.902Z",
     "revisionIdentifier": "6bfed3cc",
-    "lastVerified": "2026-12-14T12:21:03.059Z"
+    "lastVerified": "2026-12-15T15:52:38.902Z"
   },
   "projectdiscovery-nuclei": {
     "name": "nuclei",
@@ -5622,9 +5632,9 @@
   "ataraxy-labs-sem": {
     "name": "sem",
     "officialUrl": "https://github.com/Ataraxy-Labs/sem",
-    "lastChecked": "2026-12-14T02:00:22.819Z",
+    "lastChecked": "2026-12-15T15:52:31.357Z",
     "revisionIdentifier": "099315b0",
-    "lastVerified": "2026-12-14T02:00:22.819Z"
+    "lastVerified": "2026-12-15T15:52:31.357Z"
   },
   "hf-openai-community-gpt2": {
     "name": "openai-community/gpt2",
@@ -10144,5 +10154,29 @@
     "lastChecked": "2026-12-15T15:37:51.463Z",
     "revisionIdentifier": "b8f3dff0",
     "lastVerified": "2026-12-15T15:37:51.463Z"
+  },
+  "nodejs-undici": {
+    "name": "nodejs/undici",
+    "officialUrl": "https://github.com/nodejs/undici",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-15T15:52:37.999Z",
+    "lastVerified": "2026-12-15T15:52:37.999Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nodejs-undici",
+    "contentHash": "d489c22f03fb6f6752b86d3581bb06cb221fa2d202e7a99892bc6fac2b53be02",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 11,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nalexn-viewinspector": {
+    "name": "ViewInspector",
+    "officialUrl": "https://github.com/nalexn/ViewInspector",
+    "lastChecked": "2026-12-15T15:52:36.339Z",
+    "revisionIdentifier": "4d5e732c",
+    "lastVerified": "2026-12-15T15:52:36.339Z"
   }
 }

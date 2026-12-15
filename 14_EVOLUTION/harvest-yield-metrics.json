@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T15:38:05.413Z",
-  "total_cycles_completed": 18031,
-  "total_learnings_persisted": 18031,
-  "total_rules_promoted": 15358,
+  "last_updated": "2026-12-15T15:52:49.677Z",
+  "total_cycles_completed": 18033,
+  "total_learnings_persisted": 18033,
+  "total_rules_promoted": 15360,
   "history": [
-    {
-      "timestamp": "2026-12-14T15:49:25.676Z",
-      "repository": "kgateway-dev/kgateway",
-      "learningId": "learn-github-kgateway-dev-kgateway",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T15:49:27.129Z",
-      "repository": "aleo-labs-protocol/snarkOS",
-      "learningId": "learn-github-aleo-labs-protocol-snarkos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T15:49:31.197Z",
       "repository": "lancedb/lancedb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-15T15:38:05.413Z",
       "repository": "Mintplex-Labs/anything-llm",
       "learningId": "learn-github-mintplex-labs-anything-llm",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T15:52:40.262Z",
+      "repository": "nodejs/undici",
+      "learningId": "learn-github-nodejs-undici",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T15:52:49.677Z",
+      "repository": "meilisearch/meilisearch",
+      "learningId": "learn-github-meilisearch-meilisearch",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

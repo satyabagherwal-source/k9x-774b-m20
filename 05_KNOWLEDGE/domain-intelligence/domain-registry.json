@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T15:38:16.353Z",
+  "last_updated": "2026-12-15T15:53:07.239Z",
   "total_records": 4126,
   "domains": {
     "A": {
@@ -9941,8 +9941,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "24acc15e2c41f8d64e8e7d568cf08b71371c8aa410a2fe718c5b5b932fb021e4",
-      "created_at": "2026-12-15T08:50:32.420Z"
+      "content_hash": "4f112d8a3067ce528dbb38b6676f0b1efbb5a8852090a13017b9aae4e092c0e5",
+      "created_at": "2026-12-15T15:53:07.239Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10886,8 +10886,8 @@
       "title": "Technical Construction Intelligence: meilisearch/meilisearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-technical-construction-intelligence-meilisearch-meilisea.md",
       "repository": "meilisearch/meilisearch",
-      "content_hash": "a2d728fcc0c3bc176af8d9e886f1b897efbcb196165080a46934fdddac8330c0",
-      "created_at": "2026-12-11T12:46:08.655Z"
+      "content_hash": "eeea6f98dc095bd10f64ff895b15b4baf69174b4523b1be23ea6ff7188a2c627",
+      "created_at": "2026-12-15T15:52:50.561Z"
     },
     "DOM-D-F5004225": {
       "record_id": "DOM-D-F5004225",
@@ -10955,8 +10955,8 @@
       "title": "Technical Construction Intelligence: meilisearch-meilisearch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-learnings-technical-construction-intelligence-meilisearc.md",
       "repository": "meilisearch-meilisearch-learnings",
-      "content_hash": "5206ede923d00355c1b5bcaad1f751376268e895b710ed0d3faaa5af229fc005",
-      "created_at": "2026-12-11T12:51:14.759Z"
+      "content_hash": "8fdef373f4d5af171f46a2e2f16db44aae499687dc55ebea6cf76a4d1b81ac37",
+      "created_at": "2026-12-15T15:53:05.153Z"
     },
     "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant",
@@ -26822,8 +26822,8 @@
       "title": "Technical Construction Intelligence: nodejs/undici Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nodejs-undici-technical-construction-intelligence-nodejs-undici-core-invariants.md",
       "repository": "nodejs/undici",
-      "content_hash": "bbf7286320ab422cc210875855d45bf56ff64ba5c46559c554dce1209ef150d3",
-      "created_at": "2026-12-07T11:18:43.501Z"
+      "content_hash": "08220495fcd814711507350b80fbfeae331593a634c0e9b2594e1e3a4336dca0",
+      "created_at": "2026-12-15T15:52:41.180Z"
     },
     "domain_intelligence-technical-construction-intelligence-nodejs-undici-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nodejs-undici-learnings-core-invariants",
@@ -26831,8 +26831,8 @@
       "title": "Technical Construction Intelligence: nodejs-undici-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nodejs-undici-learnings-technical-construction-intelligence-nodejs-undici-learni.md",
       "repository": "nodejs-undici-learnings",
-      "content_hash": "06c68867dac09944972c13431afda7591e899fdb3f605e601e9a265f44368a16",
-      "created_at": "2026-12-07T11:18:51.454Z"
+      "content_hash": "9fc2075f8e9b57df315baaad7c9a3831cffb08eeb49026778182aac67420b973",
+      "created_at": "2026-12-15T15:53:02.291Z"
     },
     "domain_intelligence-technical-construction-intelligence-axios-axios-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-axios-axios-core-invariants",
