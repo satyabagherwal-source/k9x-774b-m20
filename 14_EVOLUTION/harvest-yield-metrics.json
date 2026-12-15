@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T00:10:05.691Z",
-  "total_cycles_completed": 17912,
-  "total_learnings_persisted": 17912,
-  "total_rules_promoted": 15236,
+  "last_updated": "2026-12-15T00:21:48.167Z",
+  "total_cycles_completed": 17914,
+  "total_learnings_persisted": 17914,
+  "total_rules_promoted": 15237,
   "history": [
-    {
-      "timestamp": "2026-12-14T04:37:26.516Z",
-      "repository": "BAAI/bge-large-en-v1.5",
-      "learningId": "learn-huggingface-baai-bge-large-en-v1-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T04:37:35.109Z",
-      "repository": "onejs/one",
-      "learningId": "learn-github-onejs-one",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T04:37:42.204Z",
       "repository": "RediSearch/RediSearch",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-15T00:10:05.691Z",
       "repository": "nolabs-ai/nono",
       "learningId": "learn-github-nolabs-ai-nono",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T00:21:38.868Z",
+      "repository": "jellyfin/Swiftfin",
+      "learningId": "learn-github-jellyfin-swiftfin",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T00:21:48.167Z",
+      "repository": "MaterializeInc/materialize",
+      "learningId": "learn-github-materializeinc-materialize",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

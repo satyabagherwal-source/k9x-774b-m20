@@ -19015,3 +19015,6 @@
 | `CYCLE-20261215-303L` | `2026-12-15T00:09:56.289Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14072` | Yes (`62061b8a...`) |
 | `CYCLE-20261215-36HN` | `2026-12-15T00:10:04.571Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14073` | Yes (`3fb06f0b...`) |
 | `CYCLE-20261215-37CF` | `2026-12-15T00:10:05.679Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14074` | Yes (`f682b4cc...`) |
+| `CYCLE-20261215-I27A` | `2026-12-15T00:21:38.854Z` | `jellyfin/Swiftfin` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md` | Yes (`abe47017...`) |
+| `CYCLE-20261215-I9DN` | `2026-12-15T00:21:48.155Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14075` | Yes (`88e2b237...`) |
+| `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T00:22:27.391Z` | `jellyfin-swiftfin` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-D4E7EF71` [Domain D] | Yes (`4d372906...`) |

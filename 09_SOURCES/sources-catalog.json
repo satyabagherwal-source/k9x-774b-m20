@@ -3923,10 +3923,10 @@
     "repository": "MaterializeInc/materialize",
     "platform": "github",
     "sourceUrl": "https://github.com/MaterializeInc/materialize",
-    "sourceVersion": "1c793a9f",
+    "sourceVersion": "d07991a7",
     "license": "NOASSERTION",
-    "contentHash": "6c52c4f801d2985338769c99e120234ae5697b8fd190cdf53b655a42dc225bf5",
-    "lastHarvestedAt": "2026-12-13T20:16:56.211Z",
+    "contentHash": "88e2b237f966b72c89ee01e506db368d8029cc779b3041db9b6888085878e333",
+    "lastHarvestedAt": "2026-12-15T00:21:48.161Z",
     "learningId": "learn-github-materializeinc-materialize"
   },
   "react-bootstrap-react-bootstrap": {
@@ -8333,10 +8333,10 @@
     "repository": "jellyfin/Swiftfin",
     "platform": "github",
     "sourceUrl": "https://github.com/jellyfin/Swiftfin",
-    "sourceVersion": "97aca4cb",
+    "sourceVersion": "dd144aee",
     "license": "MPL-2.0",
-    "contentHash": "f490d1d67f16d58e95452073cd24931cf3e555cb4188aa3bff802462144b3267",
-    "lastHarvestedAt": "2026-12-11T10:14:57.331Z",
+    "contentHash": "abe47017bce66b1c8d338b89407ee36d4dce55a2ff449d5d6ff013e080d7c5c9",
+    "lastHarvestedAt": "2026-12-15T00:21:38.861Z",
     "learningId": "learn-github-jellyfin-swiftfin"
   },
   "sergdort-moderncleanarchitectureswiftui": {

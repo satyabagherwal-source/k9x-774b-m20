@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  
 > **Source**: github ([https://github.com/jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin))  
-> **Source Version**: `97aca4cb`  
+> **Source Version**: `dd144aee`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T10:14:55.699Z  
+> **Timestamp**: 2026-12-15T00:21:38.015Z  
 > **Learning ID**: `learn-github-jellyfin-swiftfin`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T10:14:55.694Z  
+> **Harvest Timestamp**: 2026-12-15T00:21:37.905Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Native Jellyfin Client for iOS and tvOS 
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4331 stars
+- **Stars / Engagement**: 4337 stars
 
 ---
 
@@ -636,11 +636,11 @@ extension MediaPlayerQueue {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2506** (2026-12-10): **Show iPad status bar when controls are visible**
-  *Symptoms*: Show the system status bar on iPad while playback controls are visible. Removes the iPad specific override to reuse the existing controls visibility behavior.  <details> <summary>iPad, controls hidden</summary> <img width="2360" height="1640" alt="iPadControlsOff" src="https://github.com/user-attachments/assets/1612b06a-0027-433b-bbae-fcf6bf1d013c" /> </details>  <details> <summary>iPad, controls visible</summary> <img width="2360" height="1640" alt="iPadControlsOn" src="https://github.com/user-attachments/assets/e5e01999-20c0-4a76-a2ba-d4bccfd08cfa" /> </details>  Closes #2470.
+- **Issue #2523** (2026-12-13): **Enable Season Rows in Collections**
+  *Symptoms*: ### Summary  Resolves: https://github.com/jellyfin/Swiftfin/issues/2513  Stops getting children from folders (Episodes, Collections, etc.). Allows series as a section in Collections:  Web  <img width="626" height="606" alt="Screenshot 2026-12-11 at 20 58 34" src="https://github.com/user-attachments/assets/e3019b7f-26a6-4985-ae80-6a9df7ca48fb" />  Swiftfin  <img width="1206" height="2622" alt="Screenshot iPhone 17 Pro 12-11-2026 at 20 58 10" src="https://github.com/user-attachments/assets/8771db96-603f-4762-b656-673a398989e1" />
 
-- **Issue #2503** (2026-12-10): **Retain Collection/Playlist Item Order**
-  *Symptoms*: ### Summary  Resolves: https://github.com/jellyfin/Swiftfin/issues/1795  Moving this over from my playlist branch. This just adds another type for `orderedFolder` that will order items by their Collection order. This still keeps collections broken out by type but each type will preserve the order it was originally placed in.  I added this as a type rather than a one off since we will want this for playlists as well. For now, only applies to boxsets but we can add on playlists when that time comes.
+- **Issue #2513** (2026-12-13): **Seasons do not show up in collections**
+  *Symptoms*: ### This issue respects the following points:  - [x] This is a **bug**, not a question or a configuration issue; Please visit our [forum or chat rooms](https://jellyfin.org/contact/) first to troubleshoot with volunteers, before creating a report. - [x] This issue is **not** already reported on [GitHub](https://github.com/jellyfin/Swiftfin/issues?q=is%3Aopen+is%3Aissue). - [x] I have read the [Common Issues](https://github.com/jellyfin/Swiftfin/blob/main/Documentation/common_issues.md) documentation and this issue was not mentioned there. - [x] I'm using an up to date version of Swiftfin; We generally do not support previous older versions. If possible, please update to the latest version before opening an issue. - [x] I agree to follow Jellyfin's [Code of Conduct](https://jellyfin.org/docs/general/community-standards.html#code-of-conduct).  ### Description of the bug  If you specifically add a season of a show to a collection, swiftfin will not display it. Instead, it will only display the episodes as separate entries. This becomes messy very quickly when 1 season gets mixed up with hundreds of episodes from other tv shows. As you can see, the AoT specials season is missing from the screenshot on the right. I didn't get a picture, but the enclosed episodes are lumped with the rest at the bottom  This is a very similar to issue #2512. However, I thought this warranted a separate report due to the nature of having to add a new section specifically for seasons.  <img width="650
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -657,166 +657,35 @@ extension MediaPlayerQueue {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `decb9e1c` (2026-12-08)
-**Commit Message**: Build out `ItemView`'s Default Focus (#2499)
+### Incident Patch 1: `dd144aee` (2026-12-13)
+**Commit Message**: Translated using Weblate (Bulgarian)
 
-**File**: `Shared/Views/ItemView/Components/ActionButtons/ItemActionButtons.swift` (modified, +8/-2)
-```diff
-@@ -190,7 +190,7 @@ struct ItemActionButtons: View {
-                 ForEach(buttons) { button in
-                     Self.view(for: button)
-                         .labelStyle(ItemActionButtonLabelStyle(activeColor: button.activeColor))
--                        .focused(focusedButton, equals: button.id)
-+                        .coordinatedFocus(button.id, selection: focusedButton)
-                 }
- 
-                 if hasBarMenu {
-@@ -207,9 +207,15 @@ struct ItemActionButtons: View {
-                     .labelStyle(ItemActionButtonLabelStyle())
-                     .symbolRenderingMode(.monochrome)
-                     .foregroundStyle(.primary, .secondary)
--                    .focused(focusedButton, equals: ItemView.Component.menu)
-+                    .coordinatedFocus(ItemView.Component.menu, selection: focusedButton)
-                 }
-             }
-+            .focusSection()
-+            .defaultFocus(
-+                focusedButton,
-+                buttons.first?.id ?? ItemView.Component.menu,
-+                priority: .userInitiated
-+            )
-             .frame(height: viewLayout.controlHeight)
-             .environmentObject(provider)
-             .buttonBorderShape(.capsule)
-```
+Currently translated at 100.0% (1040 of 1040 strings)
 
-**File**: `Shared/Views/ItemView/Components/ItemView+ActionBar.swift` (modified, +15/-2)
-```diff
-@@ -15,6 +15,9 @@ extension ItemView {
-         @AdaptiveLayout
-         private var viewLayout
- 
-+        @EnvironmentObject
-+        private var focusCoordinator: FocusCoordinator
-+
-         @FocusState
-         private var focusedButton: String?
- 
-@@ -36,8 +39,9 @@ extension ItemView {
-         @ContentBuilder
-         var body: some View {
-             let (visible, overflow, menu) = buttonConfiguration.resolvedButtons(for: provider)
--            let defaultFocusedButton = provider.item.presentPlayButton ?
--                ItemView.Component.play : visible.first?.id ?? ItemView.Component.menu
-+            let hasBarMenu = viewLayout.isLarge && (overflow.isNotEmpty || menu.isNotEmpty)
-+            let defaultFocusedButton = provider.item.presentPlayButton && provider.playbackIntent != nil ?
-+                ItemView.Component.play : visible.first?.id ?? (hasBarMenu ? ItemView.Component.menu : nil)
- 
-             VStack(alignment: alignment, spacing: viewLayout.value(standard: 8, large: 24)) {
-                 if provider.item.presentPlayButton {
-@@ -60,6 +64,15 @@ extension ItemView {
-                 defaultFocusedButton,
-                 priority: .userInitiated
-             )
-+            .task {
-+                guard focusCoordinator.isInitialFocusPending else { return }
-+
-+                if let defaultFocusedButton {
-+                    focusCoordinator.focus(defaultFocusedButton)
-+                } else {
-+                    focusCoordinator.resolveInitialFocus()
-+                }
-+            }
-             .multilineTextAlignment(.center)
-         }
-     }
-```
+Translation: Swiftfin/Swiftfin
+Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/bg/
 
-**File**: `Shared/Views/ItemView/ItemView.swift` (modified, +1/-1)
-```diff
-@@ -38,7 +38,7 @@ struct ItemView: View {
-     @StateObject
-     private var deleteViewModel: ItemEditorViewModel
-     @StateObject
--    private var focusCoordinator = FocusCoordinator(initial: Component.play)
-+    private var focusCoordinator = FocusCoordinator(waitingFor: Component.play)
-     @StateObject
-     private var provider: ItemContentGroupProvider
- 
-```
+
 
 ---
 
-### Incident Patch 2: `4325eb5e` (2026-12-08)
-**Commit Message**: Fix episode content layout (#2496)
+### Incident Patch 2: `5cad07c7` (2026-12-14)
+**Commit Message**: Translated using Weblate (Catalan)
 
-**File**: `Shared/Objects/ContentGroup/SeriesEpisodeContentGroup/SeriesEpisodeContentGroup+EpisodeCard.swift` (modified, +18/-10)
-```diff
-@@ -240,6 +240,7 @@ extension SeriesEpisodeContentGroup {
-                     )
-                 }
-                 .focused($focusedElement, equals: .content)
-+                .layoutPriority(1)
-             }
-             .focusSection()
-             .defaultFocus(
-@@ -259,18 +260,29 @@ extension SeriesEpisodeContentGroup {
- 
-         @ContentBuilder
-         var body: some View {
-+            AlternateLayoutView(alignment: .topLeading) {
-+                let sizingText = Text(verbatim: "0")
-+
-+                metadataLayout(header: sizingText, subHeader: sizingText, overview: sizingText)
-+            } content: {
-+                metadataLayout(header: Text(header), subHeader: Text(subHeader), overview: SeeMoreText(content))
-+            }
-+        }
-+
-+        @ContentBuilder
-+        private func metadataLayout(header: Text, subHeader: Text, overview: some View) -> some View {
-             VStack(alignment: .leading, spacing: 4) {
--                Text(subHeader)
-+                subHeader
-                     .font(.caption)
-                     .foregroundStyle(.secondary)
--                    .lineLimit(1)
-+                    .lineLimit(1, reservesSpace: true)
- 
--                Text(header)
-+                header
-                     .font(.headline)
-                     .foregroundStyle(.primary)
--                    .lineLimit(1)
-+                    .lineLimit(1, reservesSpace: true)
- 
--                SeeMoreText(content)
-+                overview
-                     .font(.caption)
-                     .foregroundStyle(.secondary)
-                     .multilineTextAlignment(.leading)
-@@ -291,11 +303,7 @@ extension SeriesEpisodeContentGroup {
-         func makeBody(configuration: Configuration) -> some View {
-             configuration.label
-                 .padding(28)
--                .frame(
--                    maxWidth: .infinity,
--                    maxHeight: .infinity,
--                    alignment: .topLeading
--                )
-+                .frame(maxWidth: .infinity, alignment: .topLeading)
-                 .frame(minHeight: 200)
-                 .background {
-                     RoundedRectangle(
-```
+Currently translated at 86.5% (900 of 1040 strings)
+
+Translation: Swiftfin/Swiftfin
+Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/ca/
+
+
 
 #### Recent Merged Pull Requests:
+- **PR #2523** (2026-12-13): Enable Season Rows in Collections (@JPKribs)
+- **PR #2522** (2026-12-13): Item view collections (@JPKribs)
 - **PR #2506** (2026-12-10): Show iPad status bar when controls are visible (@VictoriaKGN)
 - **PR #2504** (2026-12-09): Add TV Channels to Collections (@JPKribs)
 - **PR #2503** (2026-12-10): Retain Collection/Playlist Item Order (@JPKribs)
 - **PR #2499** (2026-12-08): Build out `ItemView`'s Default Focus (@JPKribs)
-- **PR #2498** (closed): Item page follows autoplay and shows updated progress (@alex-hall)
-- **PR #2496** (2026-12-08): Fix episode content layout (@LePips)
 
 ---
 
@@ -830,42 +699,3 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Build out `ItemView`'s Default Focus
-
-**RULE**:
-When implementing operations in `Shared/Views/ItemView/Components/ActionButtons/ItemActionButtons.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jellyfin/Swiftfin. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `decb9e1c`: Build out `ItemView`'s Default Focus. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Shared/Views/ItemView/Components/ActionButtons/ItemActionButtons.swift`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```swift
-// Verified production-grade fix pattern:
-                        .coordinatedFocus(button.id, selection: focusedButton)
-                    .coordinatedFocus(ItemView.Component.menu, selection: focusedButton)
-            .focusSection()
-            .defaultFocus(
-                focusedButton,
-                buttons.first?.id ?? ItemView.Component.menu,
-                priority: .userInitiated
-            )
-```
-
-**NEGATIVE CONSTRAINT**:
-```swift
-// Induced defect failure mode:
-                        .focused(focusedButton, equals: button.id)
-                    .focused(focusedButton, equals: ItemView.Component.menu)
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `decb9e1c` are properly handled with clean fallback behavior.

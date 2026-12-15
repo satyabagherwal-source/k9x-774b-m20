@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T00:10:15.799Z",
+  "last_updated": "2026-12-15T00:22:36.010Z",
   "total_verified_learnings": 9320,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35744,
+  "total_items": 35747,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e9e4c8e5a13dd8a8f7a0e6252208b19e9f5c37acb04fbf55330757877c27f5d",
+      "content_hash": "13fa393687e7446b3024af208e585ebadf777ed1340f872ec815abbf410b4d21",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T23:45:04.135Z"
+      "persisted_at": "2026-12-15T00:22:35.681Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d8afb003f087674c448980c13cad720c1a2c46f14dd19ffd7e7573a39d65263d",
+      "content_hash": "f8e439ba3c5597166cb8f6afbbcda680119f67a4ea094343919688f28fc98436",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T23:45:04.419Z"
+      "persisted_at": "2026-12-15T00:22:36.010Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -233317,8 +233317,8 @@
       "slug": "materializeinc-materialize",
       "platform": "github",
       "source_url": "https://github.com/MaterializeInc/materialize",
-      "source_version": "1c793a9f",
-      "content_hash": "6c52c4f801d2985338769c99e120234ae5697b8fd190cdf53b655a42dc225bf5",
+      "source_version": "d07991a7",
+      "content_hash": "88e2b237f966b72c89ee01e506db368d8029cc779b3041db9b6888085878e333",
       "dossier_path": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "promoted_rules": [
@@ -233471,6 +233471,11 @@
           "number": 13883,
           "title": "add regression tests for two fixed bugs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14075,
+          "title": "update dependency motion to v15",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233478,7 +233483,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T20:16:55.836Z",
+      "verified_at": "2026-12-15T00:21:47.779Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233532,10 +233537,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/materializeinc-materialize-agent-contract-materializeinc-materialize-autonomous-.md",
       "title": "Agent Contract: MaterializeInc/materialize Autonomous Specialist Persona",
       "repository": "MaterializeInc/materialize",
-      "source_version": "1c793a9f",
-      "content_hash": "d6f458f8e2ef80bbbf41f4d49fecb41c65c83a2a6257ae223cb603983b02b17d",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-13T20:16:57.048Z"
+      "source_version": "d07991a7",
+      "content_hash": "1da50024d76d5e5daf535c3ef1f33f68d866f52626cce4316dcfb4c102fe14d4",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-15T00:21:49.190Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize",
@@ -233544,10 +233549,10 @@
       "relative_path": "08_VERIFICATION/materializeinc-materialize-verification-protocol-empirical-defect-shield-for-mat.md",
       "title": "Verification Protocol: Empirical Defect Shield for MaterializeInc/materialize",
       "repository": "MaterializeInc/materialize",
-      "source_version": "1c793a9f",
-      "content_hash": "d3074b4c6bf580180605599f686c1359b164e064597a1659ccaf4cb274e2f53b",
+      "source_version": "d07991a7",
+      "content_hash": "04bb2c5cdb82b4f238b94ce72d7ede0aab36beb8ce20befed3cf010516781298",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T20:16:57.335Z"
+      "persisted_at": "2026-12-15T00:21:49.445Z"
     },
     "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100": {
       "item_id": "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100",
@@ -264858,9 +264863,9 @@
       "title": "Agent Contract: materializeinc-materialize-learnings Autonomous Specialist Persona",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ccc759c8217473040b95644e4c58a003d2313258dfcf1e4befb165b108b94a1",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-13T20:17:32.201Z"
+      "content_hash": "782427c8e10dc9d266a59154190d3c7e15b5f03023805a42d882b9202b5cba09",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-15T00:22:33.736Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea",
@@ -264870,9 +264875,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for materializeinc-materialize-learnings",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c75fe695239b66c831ea5271973dd4a73d5a5cefbbfbc6709d4227783b9049f",
+      "content_hash": "91bb0e5a33bde990b71ad856277c37db5b768ee7ed47c48efe74334a072efe81",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T20:17:32.510Z"
+      "persisted_at": "2026-12-15T00:22:34.032Z"
     },
     "learn-github-mlua-rs-mlua": {
       "learning_id": "learn-github-mlua-rs-mlua",
@@ -266170,8 +266175,8 @@
       "slug": "jellyfin-swiftfin",
       "platform": "github",
       "source_url": "https://github.com/jellyfin/Swiftfin",
-      "source_version": "97aca4cb",
-      "content_hash": "f490d1d67f16d58e95452073cd24931cf3e555cb4188aa3bff802462144b3267",
+      "source_version": "dd144aee",
+      "content_hash": "abe47017bce66b1c8d338b89407ee36d4dce55a2ff449d5d6ff013e080d7c5c9",
       "dossier_path": "07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md",
       "promoted_rules": [
@@ -266221,7 +266226,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T10:14:56.977Z",
+      "verified_at": "2026-12-15T00:21:38.455Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266263,10 +266268,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jellyfin-swiftfin-technical-construction-intelligence-jellyfin-swiftfin-core-inv.md",
       "title": "Technical Construction Intelligence: jellyfin/Swiftfin Core Invariants",
       "repository": "jellyfin/Swiftfin",
-      "source_version": "0436e420",
-      "content_hash": "b00be1c44db881694f02d9a89faba2ac96367f004dece81e937a9e31d3cfb6d9",
+      "source_version": "dd144aee",
+      "content_hash": "057534f6c69025c94ba2870a23ad9cccbbc7329abd2a22d54bc024b910bb5e4f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T03:56:18.552Z"
+      "persisted_at": "2026-12-15T00:21:39.212Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin",
@@ -266326,9 +266331,9 @@
       "title": "Technical Construction Intelligence: jellyfin-swiftfin-learnings Core Invariants",
       "repository": "jellyfin-swiftfin-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3dda77e3ba69955cb0502003472b2698de6058c3066c1ce42f6b3d469f60f79",
+      "content_hash": "5dffc49219e5ac0885b89f53cfecb7d5dfe04f30ad5224d21ee8cab2301409b3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T03:57:10.382Z"
+      "persisted_at": "2026-12-15T00:22:30.377Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin-learnings",
@@ -283657,10 +283662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-materializeinc-materialize-research-knowledge-intelligence-materializeinc-materi.md",
       "title": "Research & Knowledge Intelligence: MaterializeInc/materialize Core Invariants",
       "repository": "MaterializeInc/materialize",
-      "source_version": "a4bc5c5c",
-      "content_hash": "8fb9ec86982cbd6a1c8395a22a59ff9391e40855e6c9674a00578c94b918f578",
+      "source_version": "d07991a7",
+      "content_hash": "6bfff2f63751c64f52eb1b24c842b87bf642f417d741ab9d149d867055d13801",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T22:20:39.588Z"
+      "persisted_at": "2026-12-15T00:21:48.842Z"
     },
     "candidate_directive-docs-document-the-use-of-merman-for-mermaid-graphs": {
       "item_id": "candidate_directive-docs-document-the-use-of-merman-for-mermaid-graphs",
@@ -283742,9 +283747,9 @@
       "title": "Research & Knowledge Intelligence: materializeinc-materialize-learnings Core Invariants",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "80781dd463b8f84e268f7c74bd3a256afbd23d172cdd3289160097a1475bceac",
+      "content_hash": "faadeec37814cad522cfeed635bd5e9457a18cc55df4bad0849b8256b568f4e9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T22:20:45.538Z"
+      "persisted_at": "2026-12-15T00:22:33.408Z"
     },
     "learn-github-solidjs-solid": {
       "learning_id": "learn-github-solidjs-solid",
@@ -493055,13 +493060,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-70H2-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-J9S1-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a5a3aac13715c8cc432f0ae6f3546861a1bc7765d762c9106a0c21d2de42ac42",
+      "content_hash": "7cceb2cfe3af13e46de3e4fe7fc47d604bf333d6034cdd34ff0b9602fe5ed5c4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T23:45:03.783Z"
+      "persisted_at": "2026-12-15T00:22:35.330Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -499898,6 +499903,44 @@
       "content_hash": "6e860289737d680e1d49dc4d889b91838966bf792c332c72bc06ee6d8fe8d920",
       "domain_letter": "H",
       "persisted_at": "2026-12-15T00:10:10.762Z"
+    },
+    "rule-14075": {
+      "learning_id": "rule-14075",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14075,
+      "title": "update dependency motion to v15",
+      "source_url": "https://github.com/MaterializeInc/materialize",
+      "source_version": "d07991a7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T00:21:47.779Z"
+    },
+    "candidate_directive-update-dependency-motion-to-v15": {
+      "item_id": "candidate_directive-update-dependency-motion-to-v15",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I9NU-update-dependency-motion-to-v15.md",
+      "title": "update dependency motion to v15",
+      "repository": "MaterializeInc/materialize",
+      "source_version": "d07991a7",
+      "content_hash": "74f7f96d26bd90b1d6810fbb7b06eed070eefd385251a2d34829e4460877ee24",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-15T00:21:48.523Z"
+    },
+    "candidate_directive-deps-update-dependency-motion-to-v15": {
+      "item_id": "candidate_directive-deps-update-dependency-motion-to-v15",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J80Z-deps-update-dependency-motion-to-v15.md",
+      "title": "deps): update dependency motion to v15",
+      "repository": "materializeinc-materialize-learnings",
+      "source_version": "HEAD",
+      "content_hash": "93c3d5edabcb7509b2146ccd9e595d2de6e6eec5ede1a967a50848a4a0a8788d",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-15T00:22:33.059Z"
     }
   },
   "ai-builder-brain": {

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source**: github ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
-> **Source Version**: `1c793a9f`  
+> **Source Version**: `d07991a7`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T20:16:54.745Z  
+> **Timestamp**: 2026-12-15T00:21:46.439Z  
 > **Learning ID**: `learn-github-materializeinc-materialize`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T20:16:54.741Z  
+> **Harvest Timestamp**: 2026-12-15T00:21:46.433Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The live data layer for apps and AI agents. Create up-to-the-second views into your business, just using SQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 6424 stars
+- **Stars / Engagement**: 6425 stars
 
 ---
 
@@ -1081,13 +1081,11 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41635** (2026-12-13): **test: add regression tests for two fixed bugs**
-  *Symptoms*: Two bugs were fixed by changes that added no test for the reported case. This adds one test for each.  - **[SQL-243](https://linear.app/materializeinc/issue/SQL-243)** (fixed by #37833): `make_timestamp` with negative seconds returned a timestamp instead of an error. A new record in `dates-times.slt` expects the error. Fails on v26.35.0. - **[SQL-257](https://linear.app/materializeinc/issue/SQL-257)** (fixed when #39558 and #39559 moved read-then-writes to the OCC path): an `INSERT ... SELECT` that read a table through a view missed a write to that table that committed while it waited for its read. A new `test/cluster` workflow, adapted from the issue's repro, stalls the read on a cluster without a working replica, writes to the table, and checks that both rows were copied. Fails on v26.45.1 with the OCC path off, its production default then.  Closes: [SQL-243](https://linear.app/materializeinc/issue/SQL-243) Closes: [SQL-257](https://linear.app/materializeinc/issue/SQL-257)  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #41656** (2026-12-14): **compute: Forward a subscribe's DroppedAt only once every part dropped it**
+  *Symptoms*: ### Motivation  When a replica drops a subscribe, each worker reports `DroppedAt` on its own. `PartitionedComputeState` forwarded the first report right away, at both merge levels: workers within a process, and processes within a replica. The controller treats `DroppedAt` as the replica collection's frontiers reaching the empty antichain, and releases the per-replica read holds on the subscribe's storage inputs. A worker that had not handled the drop yet could still be running the dataflow. If its persist source had not opened its reader and taken its snapshot by then, the inputs could compact past the subscribe's as-of, and the import halted the process with `cannot serve requested as_of`.  This showed up on a replica under heavy memory pressure, triggered by the hydration history collector's read-then-write subscribe. The collector abandons that subscribe after 300 s. Under swap, workers drift minutes apart, so one worker dropped the subscribe while the worker that owns the shard source's snapshot was still inside a long step. The halt came about three minutes after the abandon, with no reconnect or rehydration of the replica in between.  ### Change  The merged `DroppedAt` now waits until every part has ended the subscribe, the same way merged batch frontiers and copy-to responses already wait. Batches stay suppressed after the first part's `DroppedAt`. The merged `DroppedAt` carries the upper of the last merged batch, as the protocol requires.  Nothing depends on getting `
 
-- **Issue #41634** (2026-12-13): **limits: Verify that product limit tests exercise the intended operators**
-  *Symptoms*: Use join inputs without known unique keys and check optimized plans so tests fail if the optimizer removes the operators they measure.  Allow slow EXPLAINs to finish and isolate sink tables across runs to avoid false limits from timeouts or stale sink state.  Closes: [QAR-210](https://linear.app/materializeinc/issue/QAR-210)
-  **Post-Mortem & Fix Analysis**:
-  > ### 1. MEDIUM -- `RowsJoinCross` passes its new plan check without ever forming the cross product  `test/limits/mzcompose.py:1798`  `SELECT COUNT(*) FROM rows_input AS a1 CROSS JOIN rows_input AS a2` needs no columns, so projection pushdown arranges both inputs as `Project ()` (arity 0). Each input collapses to a single `()` record with diff N, and the `CrossJoin` multiplies two diffs. The `("CrossJoin",)` check passes and certifies the 2.0.0 series, but the find-limit result for this scenario measures `rows_input` hydration, not cross-join scaling.  <details> <summary>Details</summary>  Observed on a merge-base build (v26.56.0-dev, 1c026f7ad) with the PR's `create_rows_view` at 4M rows:  ``` cte l0 =   ArrangeBy keys=[[]] // { arity: 0 }     Project () // { arity: 0 }       ReadStorage materialize.public.rows_input ...     CrossJoin type=differential // { arity: 0 }       Get l0       Get l0 ```  The query returned `16000000000000` (1.6e13 pairs) in 71 ms. On the same data, the `RowsJ
+- **Issue #41645** (2026-12-14): **ci: Nightly fixes (2026-12-14)**
+  *Symptoms*: Based on https://buildkite.com/materialize/nightly/builds/19489
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1104,318 +1102,289 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fb6425bd` (2026-12-13)
-**Commit Message**: test: add regression tests for two fixed bugs (#41635)
+### Incident Patch 1: `4b4d1279` (2026-12-14)
+**Commit Message**: fix(deps): update dependency motion to v15 (#41606)
 
-Two bugs were fixed by changes that added no test for the reported case.
-This adds one test for each.
+This PR contains the following updates:
 
-- **[SQL-243](https://linear.app/materializeinc/issue/SQL-243)** (fixed
-by #37833): `make_timestamp` with negative seconds returned a timestamp
-instead of an error. A new record in `dates-times.slt` expects the
-error. Fails on v26.35.0.
-- **[SQL-257](https://linear.app/materializeinc/issue/SQL-257)** (fixed
-when #39558 and #39559 moved read-then-writes to the OCC path): an
-`INSERT ... SELECT` that read a table through a view missed a write to
-that table that committed while it waited for its read. A new
-`test/cluster` workflow, adapted from the issue's repro, stalls the read
-on a cluster without a working replica, writes to the table, and checks
-that both rows were copied. Fails on v26.45.1 with the OCC path off, its
-production default then.
+| Package | Change |
+[Age](https://docs.renovatebot.com/merge-confidence/) |
+[Confidence](https://docs.renovatebot.com/merge-confidence/) |
+|---|---|---|---|
+| [motion](https://redirect.github.com/motiondivision/motion) |
+[`^14.9.0` →
+`^15.0.0`](https://renovatebot.com/diffs/npm/motion/14.14.0/15.0.2) |
+![age](https://developer.mend.io/api/mc/badges/age/npm/motion/15.0.2?slim=true)
+|
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/motion/14.14.0/15.0.2?slim=true)
+|
 
-Closes: [SQL-243](https://linear.app/materializeinc/issue/SQL-243)
-Closes: [SQL-257](https://linear.app/materializeinc/issue/SQL-257)
+---
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+### Release Notes
 
----------
+<details>
+<summary>motiondivision/motion (motion)</summary>
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+###
+[`v15.0.2`](https://redirect.github.com/motiondivision/motion/blob/HEAD/CHANGELOG.md#1502-2026-12-08)
 
-**File**: `test/cluster/mzcompose.py` (modified, +73/-0)
+[Compare
+Source](https://redirect.github.com/motiondivision/motion/compare/v15.0.1...v15.0.2)
+
+##### Changed
+
+- Adjusting adaptive acceleration rules.
+
+###
+[`v15.0.1`](https://redirect.github.com/motiondivision/motion/blob/HEAD/CHANGELOG.md#1501-2026-12-04)
+
+[Compare
+Source](https://redirect.github.com/motiondivision/motion/compare/v15.0.0...v15.0.1)
+
+##### Fixed
+
+- `Reorder`: Initial drag event being swallowed before 
+
+**File**: `console/package.json` (modified, +1/-1)
 ```diff
-@@ -3584,6 +3584,79 @@ def workflow_test_dropped_role_begin(c: Composition) -> None:
-             raise AssertionError("query succeeded after its role was dropped")
- 
- 
-+def workflow_test_read_then_write_through_view_serializable(c: Composition) -> None:
-+    """A read-then-write that reads a table through a view must see a write to
-+    that table that commits while the read-then-write waits for its read."""
-+    c.down(destroy_volumes=True)
-+    c.up("materialized")
-+
-+    c.sql("""
-+        CREATE TABLE t (id int);
-+        CREATE TABLE u (id int);
-+        INSERT INTO u VALUES (1);
-+        CREATE VIEW v AS SELECT * FROM u;
-+        CREATE CLUSTER stalled REPLICAS (
-+            dummy (
-+                STORAGECTL ADDRESSES ['nowhere:2100'],
-+                STORAGE ADDRESSES ['nowhere:2103'],
-+                COMPUTECTL ADDRESSES ['nowhere:2101'],
-+                COMPUTE ADDRESSES ['nowhere:2102'],
-+                WORKERS 1
-+            )
-+        );
-+        """)
-+
-+    cluster_id = c.sql_query("SELECT id FROM mz_clusters WHERE name = 'stalled'")[0][0]
-+
-+    # The reads that the coordinator waits for on `stalled`: a pending peek on
-+    # the coordinator's path, a subscribe on the OCC path.
-+    def pending_reads() -> set[str]:
-+        dump = json.loads(
-+            c.exec(
-+                "materialized",
-+                "curl",
-+                "-s",
-+                "localhost:6878/api/coordinator/dump",
-+                capture=True,
-+            ).stdout
-+        )
-+        reads = {
-+            peek
-+            for peek, state in dump.get("pending_peeks", {}).items()
-+            if f"cluster_id: User({cluster_id[1:]})," in state
-+        }
-+        instance = dump["controller"]["compute"]["instances"][cluster_id]
-+        return reads | set(instance["instance"]["subscribes"])
-+
-+    # The read waits until the cluster gets a real replica.
-+    def insert_from_view() -> None:
-+        with c.sql_connection() as conn:
-+            conn.autocommit = True
-+            conn.execute("SET cluster = stalled")
-+            conn.execute("INSERT INTO t SELECT * FROM v")
-+
-+    reads_before = pending_reads()
-+    thread = PropagatingThread(target=insert_from_view)
-+    thread.start()
-+    deadline = time.time() + 60
-+    while not pending_reads() - reads_before:
-+        assert time.time() < deadline, "the INSERT ... SELECT never started its read"
-+        time.sleep(0.5)
-+    c.sql("INSERT INTO u VALUES (2)")
-+    assert thread.is_alive(), "the INSERT ... SELECT finished without a replica"
-+
-+    c.sql("CREATE CLUSTER REPLICA stalled.running SIZE 'scale=1,workers=1'")
-+    thread.join(timeout=60)
-+    assert not thread.is_alive(), "the INSERT ... SELECT did not finish"
-+
-+    # It commits after the write to u, so it must have copied both rows.
-+    result = c.sql_query("SELECT id FROM t ORDER BY id")
-+    assert result == [(1,), (2,)], result
-+
-+    # Leave no replica that points nowhere for the workflows that follow.
-+    c.sql("DROP CLUSTER stalled CASCADE")
-+
-+
- def workflow_test_pgwire_metrics(c: Composition) -> None:
-     """Test metrics collected in the Adapter frontend, i.e., `pgwire.rs`"""
- 
+@@ -94,7 +94,7 @@
+     "lodash.debounce": "^4.0.8",
+     "markdown-table": "^3.0.4",
+     "mitt": "^3.0.1",
+-    "motion": "^14.9.0",
++    "motion": "^15.0.0",
+     "oidc-client-ts": "^3.5.0",
+     "openapi-fetch": "^0.17.0",
+     "papaparse": "^5.7.0",
 ```
 
-**File**: `test/sqllogictest/dates-times.slt` (modified, +3/-0)
+**File**: `console/yarn.lock` (modified, +21/-23)
 ```diff
-@@ -2017,6 +2017,9 @@ SELECT make_timestamp(2020, 13, 1, 0, 0, 0)
- query error timestamp out of range
- SELECT make_timestamp(2020, 1, 1, 12, 60, 0)
+@@ -7025,13 +7025,12 @@ __metadata:
+   languageName: node
+   linkType: hard
  
-+query error timestamp out of range
-+SELECT make_timestamp(2000, 1, 1, 0, 0, -0.5)
-+
- # Ambiguous all-numeric dates follow the pinned DateStyle 'ISO, MDY': a one- or
- # two-digit leading field starts a month-day-year date, and a two-digit year is
- # windowed into 1970..=2069 (SQL-461).
+-"framer-motion@npm:14.14.0":
+-  version: 14.14.0
+-  resolution: "framer-motion@npm:14.14.0"
++"framer-motion@npm:15.0.2":
++  version: 15.0.2
++  resolution: "framer-motion@npm:15.0.2"
+   dependencies:
+-    motion-dom: "npm:14.14.0"
+-    motion-utils: "npm:14.7.0"
+-    tslib: "npm:^2.4.0"
++    motion-dom: "npm:15.0.2"
++    motion-utils: "npm:15.0.0"
+   peerDependencies:
+     react: ^18.0.0 || ^19.0.0
+     react-dom: ^18.0.0 || ^19.0.0
+@@ -7043,7 +7042,7 @@ __metadata:
+       optional: true
+     remix:
+       optional: true
+-  checksum: 10c0/405c7ac033bcc308a2444f54526cfc100b2a4373db66ec6d0da5b97c799802490c72a4623d1929a52642470ce6b5c451a1f15806d8bb8c9498a2e5b3d88825e3
++  checksum: 10c0/49f42a6e2d4a21b295c1d9198732e44de78477cc9b3c8371ae247ff5dffe3ecbe9ae985c8730d30b4e04f23d2639761a1a4f888d5b25b5eae1c7fbb8fa87cb41
+   languageName: node
+   linkType: hard
+ 
+@@ -8745,7 +8744,7 @@ __metadata:
+     miragejs: "npm:^0.1.48"
+     mitt: "npm:^3.0.1"
+     module-alias: "npm:^2.3.5"
+-    motion: "npm:^14.9.0"
++    motion: "npm:^15.0.0"
+     msw: "npm:^3.0.2"
+     oidc-client-ts: "npm:^3.5.0"
+     openapi-fetch: "npm:^0.17.0"
+@@ -9164,28 +9163,27 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"motion-dom@npm:14.14.0":
+-  version: 14.14.0
+-  resolution: "motion-dom@npm:14.14.0"
++"motion-dom@npm:15.0.2":
++  version: 15.0.2
++  resolution: "motion-dom@npm:15.0.2"
+   dependencies:
+-    motion-utils: "npm:14.7.0"
+-  checksum: 10c0/8a320425f280d2b413bc4da3b161da30d192180e5b367c4379e17eccdb6070089c71ab794267f073ff4dbeea31b75dfdbfd45d44d9888865fc0b0d22d3ec13c5
++    motion-utils: "npm:15.0.0"
++  checksum: 10c0/aed1e1e8056df355b02e11a50d2fb2319101eae518c3f85d3cc8fd7f511a6b235dea35ac1c5d6ec3189c6770ffb7a0691770d477874354e161e3e96f4ea111e5
+   languageName: node
+   linkType: hard
+ 
+-"motion-utils@npm:14.7.0":
+-  version: 14.7.0
+-  resolution: "motion-utils@npm:14.7.0"
+-  checksum: 10c0/99f4fff3c164998a053ae698f171858735631d4da980d27de67817899a708b2d6ba7246a8fb007b1d883dfd90ee06cfaa1dcfb55abb00511c8e169eb0bd14769
++"motion-utils@npm:15.0.0":
++  version: 15.0.0
++  resolution: "motion-utils@npm:15.0.0"
++  checksum: 10c0/caa96496d2ccfbfbcc4dc177a1629c50068d566dfcffe4217c4e5eccdcd54430e39ebae1252c068d4d882d5c7e981291b082b81995f8f27cd798c79cfd0e1b17
+   languageName: node
+   linkType: hard
+ 
+-"motion@npm:^14.9.0":
+-  version: 14.14.0
+-  resolution: "motion@npm:14.14.0"
++"motion@npm:^15.0.0":
++  version: 15.0.2
++  resolution: "motion@npm:15.0.2"
+   dependencies:
+-    framer-motion: "npm:14.14.0"
+-    tslib: "npm:^2.4.0"
++    framer-motion: "npm:15.0.2"
+   peerDependencies:
+     react: ^18.0.0 || ^19.0.0
+     react-dom: ^18.0.0 || ^19.0.0
+@@ -9197,7 +9195,7 @@ __metadata:
+       optional: true
+     remix:
+       optional: true
+-  checksum: 10c0/1edade40f79b69a1ad187e2023b869a49575c92f25a30cd3781d574e484aea077e0d239cb2243b4b2b72421b13f430f7491ce8d2782a30158b8378308d090322
++  checksum: 10c0/11fe290e2af7c51827faa93695d9375a48aa1bbe614e34251f3dbcead9cbcff464003f66372921c7fbcf9ba1b7c27f5b9cc821bbef44d4411169ca89920755d6
+   languageName: node
+   linkType: hard
+ 
 ```
 
 ---
 
-### Incident Patch 2: `f2db5e13` (2026-12-13)
-**Commit Message**: ci: Nightly fixes (2026-12-13) (#41622)
+### Incident Patch 2: `394f73a0` (2026-12-14)
+**Commit Message**: feature-benchmark: Stabilize clusterd memory in the single-table MySQL load (#41640)
 
-Based on https://buildkite.com/materialize/nightly/builds/19468 and
-https://buildkite.com/materialize/nightly/builds/19467
+The eight-worker source runs in materialized. The separate clusterd
+reads the table for the final count(*). Depending on the read timestamp,
+persist can use batch metadata or fetch the data. A fetch added about 39
+MiB to the blob cache per iteration in local runs. The minimum memory
+sample therefore depended on how many warmups fetched data.
 
-Closes: [QAR-215](https://linear.app/materializeinc/issue/QAR-215)
+Check count(f2) alongside the row count. The column is nullable, so the
+query needs the data on both paths. Bump the scenario version to
+distinguish the changed query and keep all regression gates in place.
 
-**File**: `ci/nightly/pipeline.template.yml` (modified, +2/-1)
+Closes: [QAR-256](https://linear.app/materializeinc/issue/QAR-256)
+
+**File**: `misc/python/materialize/feature_benchmark/scenarios/benchmark_main.py` (modified, +8/-2)
 ```diff
-@@ -555,7 +555,7 @@ steps:
-         label: "testdrive with AlloyDB"
-         depends_on: build-x86_64
-         timeout_in_minutes: 60
--        parallelism: 2
-+        parallelism: 3
-         inputs: [test/testdrive]
-         plugins:
-           - ./ci/plugins/mzcompose:
-@@ -1366,6 +1366,7 @@ steps:
-           - ./ci/plugins/mzcompose:
-               composition: platform-checks
-               args: [--scenario=PreflightCheckRollback, "--seed=$BUILDKITE_JOB_ID"]
-+        skip: "flaky due to https://linear.app/materializeinc/issue/DB-85"
+@@ -2156,6 +2156,9 @@ class MySqlInitialLoadMultiWorkerSingleTable(MySqlCdc):
+     # single INSERT suffices.
+     MAX_SCALE = 6
  
-       - id: checks-0dt-restart-entire-mz-forced-migrations
-         topics: [0dt-migration, copy-to-s3, debezium, iceberg, kafka, kafka-sink, mysql, postgres, sql-server, ssh-tunnel]
-```
-
-**File**: `ci/plugins/cloudtest/hooks/command` (modified, +3/-8)
-```diff
-@@ -87,13 +87,7 @@ cleanup() {
-   trap '' SIGTERM SIGINT
- 
-   echo "--- Post command steps"
--  # Buildkite exposes no way to check if a test timed out (and wasn't cancelled manually), so we have to calculate it ourselves
--  START_TIME=$(date -d "$STEP_START_TIMESTAMP" +%s)
--  END_TIME=$(date +%s)
--  ELAPSED=$((END_TIME - START_TIME))
--  if [ $ELAPSED -ge $((BUILDKITE_TIMEOUT * 60)) ]; then
--    printf "\n%s" "$BUILDKITE_LABEL: test timed out" >> run.log
--  fi
-+  ci_log_timeout "$1" "$STEP_START_TIMESTAMP"
- 
-   if [ -n "${CI_COVERAGE_ENABLED:-}" ]; then
-       ci_uncollapsed_heading "cloudtest: Fetching binaries for coverage"
-@@ -215,7 +209,8 @@ cleanup() {
-   exit "$CI_ANNOTATE_ERRORS_RESULT"
- }
- 
--trap cleanup EXIT SIGTERM SIGINT
-+trap 'cleanup exit' EXIT
-+trap 'cleanup signal' SIGTERM SIGINT
- 
- # When cancelled, always count as failed!
- TEST_RESULT=1
-```
-
-**File**: `ci/plugins/mzcompose/hooks/command` (modified, +12/-23)
-```diff
-@@ -139,13 +139,7 @@ cleanup() {
-   # Keep running cleanup, even if we get cancelled
-   trap '' SIGTERM SIGINT
- 
--  # Buildkite exposes no way to check if a test timed out (and wasn't cancelled manually), so we have to calculate it ourselves
--  START_TIME=$(date -d "$STEP_START_TIMESTAMP" +%s)
--  END_TIME=$(date +%s)
--  ELAPSED=$((END_TIME - START_TIME))
--  if [ $ELAPSED -ge $((BUILDKITE_TIMEOUT * 60)) ]; then
--    printf "\n%s\n" "$BUILDKITE_LABEL: test timed out" >> run.log
--  fi
-+  ci_log_timeout "$1" "$STEP_START_TIMESTAMP"
- 
-   # A composition that holds resources outside of Docker, such as a Cloud
-   # region, can declare a `ci-cleanup` workflow. It runs here, before the Docker
-@@ -398,23 +392,17 @@ cleanup() {
-       fi
-   fi
- 
--  if [ "$BUILDKITE_STEP_KEY" = "terraform-aws" ]; then
--      if ! mzcompose run aws-temporary --no-setup --no-test --no-run-mz-debug; then
--          CI_ANNOTATE_ERRORS_RESULT=1
--      fi
--  elif [ "$BUILDKITE_STEP_KEY" = "terraform-aws-upgrade" ]; then
--      if ! mzcompose run aws-upgrade --no-setup --no-test --no-run-mz-debug; then
--          CI_ANNOTATE_ERRORS_RESULT=1
--      fi
--  elif [ "$BUILDKITE_STEP_KEY" = "terraform-gcp" ]; then
--      if ! mzcompose run gcp-temporary --no-setup --no-test --no-run-mz-debug; then
--          CI_ANNOTATE_ERRORS_RESULT=1
--      fi
--  elif [ "$BUILDKITE_STEP_KEY" = "terraform-azure" ]; then
--      if ! mzcompose run azure-temporary --no-setup --no-test --no-run-mz-debug; then
-+  case "$BUILDKITE_STEP_KEY" in
-+    terraform-aws|terraform-aws-upgrade|terraform-gcp|terraform-azure)
-+      # Docker forwards cancellation into the container despite the shell's
-+      # trap. Ignore it there too so cleanup can finish terraform destroy.
-+      if ! bin/ci-builder run "$builder" env --ignore-signal=TERM,INT \
-+          bin/mzcompose --find "$BUILDKITE_PLUGIN_MZCOMPOSE_COMPOSITION" \
-+          run "$service" --no-setup --no-test --no-run-mz-debug; then
-           CI_ANNOTATE_ERRORS_RESULT=1
-       fi
--  fi
-+      ;;
-+  esac
-   rm -rf ~/.kube # Remove potential state from E2E Terraform tests
- 
-   ci_unimportant_heading ":docker: Cleaning up after mzcompose"
-@@ -471,7 +459,8 @@ cleanup() {
-   exit "$CI_ANNOTATE_ERRORS_RESULT"
- }
- 
--trap cleanup EXIT SIGTERM SIGINT
-+trap 'cleanup exit' EXIT
-+trap 'cleanup signal' SIGTERM SIGINT
- 
- # When cancelled, always count as failed!
- TEST_RESULT=1
-```
-
-**File**: `misc/shlib/shlib.bash` (modified, +26/-0)
-```diff
-@@ -128,6 +128,32 @@ ci_uncollapse_current_section() {
-     fi
- }
- 
-+ci_log_timeout() {
-+    local reason=$1 hook_start=$2 minutes=${BUILDKITE_TIMEOUT:-}
-+    [[ $minutes =~ ^[1-9][0-9]*$ ]] || return 0
++    def version(self) -> ScenarioVersion:
++        return ScenarioVersion.create(1, 1, 0)
 +
-+    # Buildkite counts checkout time before the command hook starts. Capture
-+    # the signal time before the lookup so it can't push a cancellation past
-+    # the deadline.
-+    local end start started_at token
-+    end=$(date +%s%3N)
-+    token=${BUILDKITE_CI_API_KEY:-${BUILDKITE_TOKEN:-}}
-+    if [[ $reason == signal && -n $token ]]; then
-+        if ! started_at=$(curl -fsS --max-time 5 --header @- \
-+            "https://api.buildkite.com/v2/organizations/$BUILDKITE_ORGANIZATION_SLUG/jobs/$BUILDKITE_JOB_ID" \
-+            <<<"Authorization: Bearer $token" | jq -er '.started_at | strings | select(length > 0)') ||
-+            ! start=$(date -d "$started_at" +%s%3N); then
-+            echo "Could not read job start time, using command hook start" >&2
-+        fi
-+    fi
-+    if [[ -z ${start:-} ]]; then
-+        start=$(date -d "$hook_start" +%s%3N)
-+    fi
-+    if (( end - start >= minutes * 60 * 1000 )); then
-+        printf "\n%s\n" "$BUILDKITE_LABEL: test timed out" >> run.log
-+    fi
-+}
-+
- ci_try_passed=0
- ci_try_total=0
+     def shared(self) -> Action:
+         # The PK is a CHAR(26) holding the base-36 sequence value, left-padded to a
+         # fixed width so the keys sort lexicographically.
+@@ -2179,6 +2182,9 @@ def before(self) -> Action:
+             """)
+ 
+     def benchmark(self) -> MeasurementSource:
++        # Once the read timestamp reaches the batch upper, persist can answer
++        # count(*) from metadata. Also count the nullable f2 column so each
++        # iteration loads the snapshot into clusterd's blob cache.
+         return Td(f"""
+ > CREATE SECRET IF NOT EXISTS mysqlpass AS '${{arg.mysql-root-password}}'
+ > CREATE CONNECTION IF NOT EXISTS mysql_conn TO MYSQL (
+@@ -2195,9 +2201,9 @@ def benchmark(self) -> MeasurementSource:
+ > CREATE TABLE pk_table FROM SOURCE mz_source_mysqlcdc (REFERENCE public.pk_table);
+   /* A */
+ 
+-> SELECT count(*) FROM pk_table
++> SELECT count(*), count(f2) FROM pk_table
+   /* B */
+-{self.n()}
++{self.n()} {self.n()}
+             """)
+ 
  
 ```
 
-**File**: `test/0dt/mzcompose.py` (modified, +1/-1)
+---
+
+### Incident Patch 3: `384d8c71` (2026-12-14)
+**Commit Message**: ci: Nightly fixes (2026-12-14) (#41645)
+
+Based on https://buildkite.com/materialize/nightly/builds/19489
+
+**File**: `misc/python/materialize/checks/all_checks/metric_sink.py` (modified, +2/-1)
 ```diff
-@@ -3092,6 +3092,7 @@ def workflow_ddl(c: Composition) -> None:
-         > CREATE TABLE t4 (a INT);
-         """))
+@@ -9,11 +9,12 @@
+ from textwrap import dedent
  
-+    c.await_mz_deployment_status(DeploymentStatus.READY_TO_PROMOTE, "mz_new")
-     with c.override(
-         Testdrive(
-             materialize_url="postgres://materialize@mz_new:6875",
-@@ -3156,7 +3157,6 @@ def workflow_ddl(c: Composition) -> None:
-             <TIMESTAMP> 1 2 a
-             """))
+ from materialize.checks.actions import Testdrive
+-from materialize.checks.checks import Check
++from materialize.checks.checks import Check, disabled
+ from materialize.checks.executors import Executor
+ from materialize.mz_version import MzVersion
  
--        c.await_mz_deployment_status(DeploymentStatus.READY_TO_PROMOTE, "mz_new")
-         # mz_old runs without a restart policy, so its container exits once
-         # the fence stops environmentd. The loop below asserts exactly that.
-         c.promote_mz("mz_new", retire_mz_service=None)
+ 
++@disabled("https://linear.app/materializeinc/issue/SQL-680")
+ class MetricSink(Check):
+     """Boot has to re-parse a metric sink's `create_sql` back into a catalog
+     item, rebuild the dependency edge to the relation it reads, and re-render
+```
+
+**File**: `test/cloudtest/node_recovery/test_k8s_node_recovery.py` (modified, +10/-8)
+```diff
+@@ -265,17 +265,19 @@ def test_unreplicated_storage_cluster_on_failing_node(
+         expected_state="live data after to node recovery",
+     )
+ 
+-    recovered_index = get_current_counter_index(mz)
++    # TODO: Reenable when CPU-368 is fixed
++    # recovered_index = get_current_counter_index(mz)
+ 
+     mz.revive_suspended_k8s_node(suspended_node_name)
+ 
+-    validate_state(
+-        mz,
+-        recovered_index + REQUIRED_PROGRESS,
+-        must_exceed_reached_index=True,
+-        timeout_in_sec=TD_TIMEOUT_SHORT,
+-        expected_state="no issues after node recovery",
+-    )
++    # TODO: Reenable when CPU-368 is fixed
++    # validate_state(
++    #     mz,
++    #     recovered_index + REQUIRED_PROGRESS,
++    #     must_exceed_reached_index=True,
++    #     timeout_in_sec=TD_TIMEOUT_SHORT,
++    #     expected_state="no issues after node recovery",
++    # )
+ 
+ 
+ @pytest.mark.node_recovery
+```
+
+**File**: `test/upsert/kafka-upsert-debezium-sources.td` (modified, +3/-3)
+```diff
+@@ -254,9 +254,9 @@ id   creature      partition  offset
+ 3    triceratops   0          7
+ 4    chicken       0          10
+ 
+-> ALTER CONNECTION kafka_conn SET (broker = 'abcd') WITH (validate = false);
+-
+-> ALTER CONNECTION kafka_conn SET (broker = '${testdrive.kafka-addr}') WITH (validate = true);
++# TODO: Reenable when CPU-369 is fixed
++# > ALTER CONNECTION kafka_conn SET (broker = 'abcd') WITH (validate = false);
++# > ALTER CONNECTION kafka_conn SET (broker = '${testdrive.kafka-addr}') WITH (validate = true);
+ 
+ > SELECT * FROM doin_upsert_tbl WHERE id = 3
+ id creature
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41635** (2026-12-13): test: add regression tests for two fixed bugs (@ggevay)
-- **PR #41634** (2026-12-13): limits: Verify that product limit tests exercise the intended operators (@def-)
-- **PR #41630** (2026-12-13): ci: Annotate SIGABRT in testdrive and balancerd (@def-)
-- **PR #41628** (2026-12-13): tests: Stop pinning system parameters in test harnesses (@def-)
-- **PR #41625** (2026-12-13): sqlsmith: Print queries that fail when the target replica exits (@def-)
-- **PR #41622** (2026-12-13): ci: Nightly fixes (2026-12-13) (@def-)
+- **PR #41656** (2026-12-14): compute: Forward a subscribe's DroppedAt only once every part dropped it (@DAlperin)
+- **PR #41645** (2026-12-14): ci: Nightly fixes (2026-12-14) (@def-)
+- **PR #41643** (2026-12-14): mcp: refuse an unknown tools/list cursor on 2026-07-28 (DEX-216) (@bobbyiliev)
+- **PR #41640** (2026-12-14): feature-benchmark: Stabilize clusterd memory in the single-table MySQL load (@def-)
+- **PR #41639** (2026-12-14): ci: Only notify on each failure once to #team-testing-bots (@def-)
+- **PR #41636** (2026-12-13): testdrive: Cancel SQL statements that time out (@def-)
 
 ---
 
@@ -1435,60 +1404,28 @@ Closes: [QAR-215](https://linear.app/materializeinc/issue/QAR-215)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: add regression tests for two fixed bugs
+## X. deps): update dependency motion to v15
 
 **RULE**:
-When implementing operations in `test/cluster/mzcompose.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `console/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fb6425bd`: test: add regression tests for two fixed bugs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4b4d1279`: deps): update dependency motion to v15. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/cluster/mzcompose.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `console/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-def workflow_test_read_then_write_through_view_serializable(c: Composition) -> None:
-    """A read-then-write that reads a table through a view must see a write to
-    that table that commits while the read-then-write waits for its read."""
-    c.down(destroy_volumes=True)
-    c.up("materialized")
-
-    c.sql("""
-        CREATE TABLE t (id int);
-        CREATE TABLE u (id int);
-        INSERT INTO u VALUES (1);
-        CREATE VIEW v AS SELECT * FROM u;
-        CREATE CLUSTER stalled REPLICAS (
-            dummy (
-                STORAGECTL ADDRESSES ['nowhere:2100'],
-                STORAGE ADDRESSES ['nowhere:2103'],
-                COMPUTECTL ADDRESSES ['nowhere:2101'],
-                COMPUTE ADDRESSES ['nowhere:2102'],
-                WORKERS 1
-            )
-        );
-        """)
-
-    cluster_id = c.sql_query("SELECT id FROM mz_clusters WHERE name = 'stalled'")[0][0]
-
-    # The reads that the coordinator waits for on `stalled`: a pending peek on
-    # the coordinator's path, a subscribe on the OCC path.
-    def pending_reads() -> set[str]:
-        dump = json.loads(
-            c.exec(
-                "materialized",
-                "curl",
-                "-s",
-              
+    "motion": "^15.0.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    "motion": "^14.9.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fb6425bd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4b4d1279` are properly handled with clean fallback behavior.

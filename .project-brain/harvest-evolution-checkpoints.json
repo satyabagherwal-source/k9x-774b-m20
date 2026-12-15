@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T00:10:16.044Z",
+  "last_updated": "2026-12-15T00:22:36.300Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-14T21:38:12.565Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-14T23:45:02.920Z",
+      "processed_at": "2026-12-15T00:22:34.375Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -498,9 +498,9 @@
       "staged_for_review": 1
     },
     "materializeinc-materialize-learnings.md": {
-      "processed_at": "2026-12-13T20:17:29.944Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-15T00:22:30.761Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "zeronsh-zeron-learnings.md": {
       "processed_at": "2026-12-15T00:10:09.922Z",
@@ -1068,9 +1068,9 @@
       "staged_for_review": 1
     },
     "jellyfin-swiftfin-learnings.md": {
-      "processed_at": "2026-12-11T10:15:11.770Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-15T00:22:27.392Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "bridgecrewio-checkov-learnings.md": {
       "processed_at": "2026-12-13T23:47:30.673Z",
@@ -4888,7 +4888,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10869,
-  "total_canonical_promoted": 970,
-  "total_staged_for_review": 8057
+  "total_dossiers_evaluated": 10872,
+  "total_canonical_promoted": 971,
+  "total_staged_for_review": 8059
 }

@@ -4,24 +4,24 @@
 {
   "source_repository": "jellyfin/Swiftfin",
   "source_url": "https://github.com/jellyfin/Swiftfin",
-  "source_version": "0436e420",
+  "source_version": "dd144aee",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-08T03:56:18.551Z",
+  "timestamp": "2026-12-15T00:21:39.211Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-jellyfin-swiftfin",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin) (Revision: `0436e420`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-08T03:56:18.551Z`  
+> **Provenance**: Harvested from [jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin) (Revision: `dd144aee`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-15T00:21:39.211Z`  
 > **Learning ID**: `learn-github-jellyfin-swiftfin`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from jellyfin/Swiftfin:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T03:56:17.169Z  
+> **Harvest Timestamp**: 2026-12-15T00:21:37.905Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Native Jellyfin Client for iOS and tvOS 
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4324 stars
+- **Stars / Engagement**: 4337 stars
 
 ---
 
@@ -650,11 +650,11 @@ extension MediaPlayerQueue {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2479** (2026-11-27): **Keep connection form footers mounted to fix tvOS keyboard dismissal**
-  *Symptoms*: Fixes #2477   On tvOS, typing in the Name or URL field of the Add/Edit Connection screen closes the keyboard after one character.  The orange footer under each field ("Required" / "Connection already exists") was added or removed with an `if` as you typed. This caused tvOS to re-evaluate focus and the keyboard was dismissed.  The footers now always stay in the layout and are shown or hidden with the existing `.isVisible()` helper, which also hides them from VoiceOver when invisible. The layout no longer changes while typing, so the keyboard stays open.  tvOS after fix:  https://github.com/user-attachments/assets/ab0618bb-1dca-41d1-8019-27a6d2edb3f8  **iOS note** The view is shared, so on iOS a valid field now keeps a small blank space where the hidden footer sits, instead of the form shifting up and down.  iOS before fix: https://github.com/user-attachments/assets/27af0ba0-d26b-46b7-955b-331594e9993a iOS after fix: https://github.com/user-attachments/assets/b10b0ebc-ddfd-45ab-a935-041ec1e08da4
+- **Issue #2523** (2026-12-13): **Enable Season Rows in Collections**
+  *Symptoms*: ### Summary  Resolves: https://github.com/jellyfin/Swiftfin/issues/2513  Stops getting children from folders (Episodes, Collections, etc.). Allows series as a section in Collections:  Web  <img width="626" height="606" alt="Screenshot 2026-12-11 at 20 58 34" src="https://github.com/user-attachments/assets/e3019b7f-26a6-4985-ae80-6a9df7ca48fb" />  Swiftfin  <img width="1206" height="2622" alt="Screenshot iPhone 17 Pro 12-11-2026 at 20 58 10" src="https://github.com/user-attachments/assets/8771db96-603f-4762-b656-673a398989e1" />
 
-- **Issue #2478** (2026-12-03): **Fix Played/Unplayed Loop**
-  *Symptoms*: ### Summary  Resolves: https://github.com/jellyfin/Swiftfin/issues/2462  Marking a container of items (Series, Seasons, Collections, etc.) as played/favorited could leave its page stuck in an endless refresh loop.  This is because a user-data change rebuilds the page, and the rebuild refetches the children. The server can return different user data for the same item depending on the endpoint (cache vs. database), so each refetch counted as a new change and started another rebuild, **until the server restarted.** In my experience, restarting Swiftfin did not resolve this it was a full server restart only.  I fixed this by having `userdata` returned by a fetch no longer counts as a change. Only real writes and socket `UserDataChanged` messages trigger refreshes.  As a side effect of this, if the socket misses a change we have to then wait for the next normal refresh.  ### Before  #### Restarting Swiftfin does not resolve this only a full server restart  https://github.com/user-attachments/assets/b4e082b8-bc8b-4cf0-8cc3-f223995b6df8  ### After  #### Loops once now:  https://github.com/user-attachments/assets/1e9aa715-d8e7-4cf4-96b3-80d9147df13f  #### External changes from other clients still show up (See first ep):  https://github.com/user-attachments/assets/09b475dc-7591-486c-be6c-37fdf21119e3  
+- **Issue #2513** (2026-12-13): **Seasons do not show up in collections**
+  *Symptoms*: ### This issue respects the following points:  - [x] This is a **bug**, not a question or a configuration issue; Please visit our [forum or chat rooms](https://jellyfin.org/contact/) first to troubleshoot with volunteers, before creating a report. - [x] This issue is **not** already reported on [GitHub](https://github.com/jellyfin/Swiftfin/issues?q=is%3Aopen+is%3Aissue). - [x] I have read the [Common Issues](https://github.com/jellyfin/Swiftfin/blob/main/Documentation/common_issues.md) documentation and this issue was not mentioned there. - [x] I'm using an up to date version of Swiftfin; We generally do not support previous older versions. If possible, please update to the latest version before opening an issue. - [x] I agree to follow Jellyfin's [Code of Conduct](https://jellyfin.org/docs/general/community-standards.html#code-of-conduct).  ### Description of the bug  If you specifically add a season of a show to a collection, swiftfin will not display it. Instead, it will only display the episodes as separate entries. This becomes messy very quickly when 1 season gets mixed up with hundreds of episodes from other tv shows. As you can see, the AoT specials season is missing from the screenshot on the right. I didn't get a picture, but the enclosed episodes are lumped with the rest at the bottom  This is a very similar to issue #2512. However, I thought this warranted a separate report due to the nature of having to add a new section specifically for seasons.  <img width="650
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -671,35 +671,35 @@ extension MediaPlayerQueue {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0436e420` (2026-12-07)
-**Commit Message**: Translated using Weblate (Danish)
+### Incident Patch 1: `dd144aee` (2026-12-13)
+**Commit Message**: Translated using Weblate (Bulgarian)
 
 Currently translated at 100.0% (1040 of 1040 strings)
 
 Translation: Swiftfin/Swiftfin
-Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/da/
+Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/bg/
 
 
 
 ---
 
-### Incident Patch 2: `2a4107fb` (2026-12-07)
-**Commit Message**: Translated using Weblate (Greek)
+### Incident Patch 2: `5cad07c7` (2026-12-14)
+**Commit Message**: Translated using Weblate (Catalan)
 
-Currently translated at 7.8% (82 of 1040 strings)
+Currently translated at 86.5% (900 of 1040 strings)
 
 Translation: Swiftfin/Swiftfin
-Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/el/
+Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/ca/
 
 
 
 #### Recent Merged Pull Requests:
-- **PR #2498** (closed): Item page follows autoplay and shows updated progress (@alex-hall)
-- **PR #2493** (closed): Ab/offline downloads (@aymericbeaumet)
-- **PR #2489** (closed): Add a native Swiftfin macOS app and Xcode scheme (@atinseau)
-- **PR #2485** (2026-12-01): Speak Play button durations in words for VoiceOver (@knottx)
-- **PR #2479** (2026-11-27): Keep connection form footers mounted to fix tvOS keyboard dismissal (@liamdty)
-- **PR #2478** (closed): Fix Played/Unplayed Loop (@JPKribs)
+- **PR #2523** (2026-12-13): Enable Season Rows in Collections (@JPKribs)
+- **PR #2522** (2026-12-13): Item view collections (@JPKribs)
+- **PR #2506** (2026-12-10): Show iPad status bar when controls are visible (@VictoriaKGN)
+- **PR #2504** (2026-12-09): Add TV Channels to Collections (@JPKribs)
+- **PR #2503** (2026-12-10): Retain Collection/Playlist Item Order (@JPKribs)
+- **PR #2499** (2026-12-08): Build out `ItemView`'s Default Focus (@JPKribs)
 
 ---
 
