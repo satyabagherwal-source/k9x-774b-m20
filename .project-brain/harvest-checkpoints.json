@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T00:36:51.322Z",
+  "last_updated": "2026-12-15T00:48:48.445Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "d981da07f0e65b6a32af3ac8dab6f7456643704fe7b9fd736db20be43b4533a0",
-      "verified_at": "2026-12-14T23:57:51.920Z",
+      "content_hash": "cfdcaaf57f4b00d64ab068ee7d6ddecad13dea882e081f914cd352ed7c09cb91",
+      "verified_at": "2026-12-15T00:48:48.444Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T23:57:51.920Z"
+      "last_updated": "2026-12-15T00:48:48.444Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -5541,14 +5541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-1jehuang-jcode",
-      "content_hash": "97a28002e085e5ee694d0910a2038dc190b4b41aa842962169879c4f9a246e04",
-      "verified_at": "2026-12-13T14:05:00.523Z",
+      "content_hash": "f67b17f22058baffc4b0886d983fb468a76bb097b1bafca63aa420794a61b856",
+      "verified_at": "2026-12-15T00:48:37.885Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T14:05:00.523Z"
+      "last_updated": "2026-12-15T00:48:37.885Z"
     },
     "wix/Detox": {
       "repository": "wix/Detox",
@@ -6156,14 +6156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trailbaseio-trailbase",
-      "content_hash": "aa84927cb57f8948700a292a93e47bef361e385a3cf09a48f9066295c88f872e",
-      "verified_at": "2026-12-11T10:15:05.989Z",
+      "content_hash": "62570401f1f054f10ba4ba896166fd5f2540d770d2db6598c7c7956670b44286",
+      "verified_at": "2026-12-15T00:48:46.611Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T10:15:05.989Z"
+      "last_updated": "2026-12-15T00:48:46.611Z"
     },
     "tremorlabs/tremor-npm": {
       "repository": "tremorlabs/tremor-npm",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T00:37:09.140Z",
+  "last_updated": "2026-12-15T00:48:57.542Z",
   "total_verified_learnings": 9320,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35754,
+  "total_items": 35763,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221630,8 +221630,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "5f5ca35d",
-      "content_hash": "d981da07f0e65b6a32af3ac8dab6f7456643704fe7b9fd736db20be43b4533a0",
+      "source_version": "dafef7ba",
+      "content_hash": "cfdcaaf57f4b00d64ab068ee7d6ddecad13dea882e081f914cd352ed7c09cb91",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -221734,6 +221734,11 @@
           "number": 14065,
           "title": "bump the lint-format group across 1 directory with 2 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14081,
+          "title": "keep sub-micro-dollar digits when pricing Nano payments",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221741,7 +221746,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T23:57:51.462Z",
+      "verified_at": "2026-12-15T00:48:48.060Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221792,13 +221797,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bitterbot-ai-bitterbot-desktop",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-verification-protocol-empirical-defect-shield-for.md",
-      "title": "Verification Protocol: Empirical Defect Shield for Bitterbot-AI/bitterbot-desktop",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "5f5ca35d",
-      "content_hash": "24c8813a869adcfc02f6d99d60fee9340cbcf64eb61e9c668461afd6487d44f5",
+      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-learnings-verification-protocol-empirical-defect-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9722d28255cbf398ab812686a9fee2c8bfd98ef6ced6cf6380ce346aa818e5c9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T23:57:53.028Z"
+      "persisted_at": "2026-12-15T00:48:57.542Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -251222,10 +251227,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "5f5ca35d",
-      "content_hash": "ec010a3ee4dcc2d30ccb3bd119cb484c549f2462748824cc470b207eb6a5c91b",
+      "source_version": "dafef7ba",
+      "content_hash": "db66e2982e9025ea5c302007e47d5b268b92f52bcf75cd92b8bcb4d54a4498fe",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T23:57:52.646Z"
+      "persisted_at": "2026-12-15T00:48:49.176Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -257023,8 +257028,8 @@
       "slug": "1jehuang-jcode",
       "platform": "github",
       "source_url": "https://github.com/1jehuang/jcode",
-      "source_version": "67932a83",
-      "content_hash": "97a28002e085e5ee694d0910a2038dc190b4b41aa842962169879c4f9a246e04",
+      "source_version": "0cc049e7",
+      "content_hash": "f67b17f22058baffc4b0886d983fb468a76bb097b1bafca63aa420794a61b856",
       "dossier_path": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "promoted_rules": [
@@ -257142,6 +257147,11 @@
           "number": 13869,
           "title": "Checkpoint serverless relay history at context thresholds and on overflow withou",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14079,
+          "title": "group reload notices and remote dispatch policies",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -257149,7 +257159,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T14:05:00.130Z",
+      "verified_at": "2026-12-15T00:48:37.260Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257191,10 +257201,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-1jehuang-jcode-content-information-intelligence-1jehuang-jcode-core-invariants.md",
       "title": "Content & Information Intelligence: 1jehuang/jcode Core Invariants",
       "repository": "1jehuang/jcode",
-      "source_version": "25b40def",
-      "content_hash": "5158016e3cd97212bd56a716f406a6794b2d36632ea39ffadc73836be3e884a7",
+      "source_version": "0cc049e7",
+      "content_hash": "8d303b209e7e23de1832b1e4988e055d1a00ab98f0f9fadc88a1824af1c818a7",
       "domain_letter": "I",
-      "persisted_at": "2026-11-15T05:31:42.522Z"
+      "persisted_at": "2026-12-15T00:48:38.653Z"
     },
     "agent_contract-agent-contract-1jehuang-jcode-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-1jehuang-jcode-autonomous-specialist-persona",
@@ -257203,10 +257213,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/1jehuang-jcode-agent-contract-1jehuang-jcode-autonomous-specialist-persona.md",
       "title": "Agent Contract: 1jehuang/jcode Autonomous Specialist Persona",
       "repository": "1jehuang/jcode",
-      "source_version": "67932a83",
-      "content_hash": "604ac431aa5a0dabe91db05cbce525614ac8d0f5f1e6c2fcffa3a4d069c3bc42",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-13T14:05:01.443Z"
+      "source_version": "0cc049e7",
+      "content_hash": "dc080be46f1909431818ca3a9058e23523e840eb5ae6b131e9b661d2e29a592b",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-15T00:48:39.041Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode",
@@ -257215,10 +257225,10 @@
       "relative_path": "08_VERIFICATION/1jehuang-jcode-verification-protocol-empirical-defect-shield-for-1jehuang-jcode.md",
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang/jcode",
       "repository": "1jehuang/jcode",
-      "source_version": "67932a83",
-      "content_hash": "ccaa74be88a6cf061441da0a0d520e191b1b6e62721039c198b9bc6e35b758e1",
+      "source_version": "0cc049e7",
+      "content_hash": "8bc8a302071887a9367fd803591a269050ad03b53425e1d7ef3f230ef092ef73",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T14:05:01.685Z"
+      "persisted_at": "2026-12-15T00:48:39.400Z"
     },
     "candidate_directive-update-all-go-dependencies-main": {
       "item_id": "candidate_directive-update-all-go-dependencies-main",
@@ -257291,9 +257301,9 @@
       "title": "Content & Information Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4b571133f91e850d994903e1ffe63e7135748cd4c55310998f435e7a74a9b95",
+      "content_hash": "41a6d9756b4a798dcb09f343658fc6c58baa06da63a90dca040f1378a053e9b0",
       "domain_letter": "I",
-      "persisted_at": "2026-11-15T05:36:48.776Z"
+      "persisted_at": "2026-12-15T00:48:53.588Z"
     },
     "agent_contract-agent-contract-1jehuang-jcode-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-1jehuang-jcode-learnings-autonomous-specialist-persona",
@@ -257303,9 +257313,9 @@
       "title": "Agent Contract: 1jehuang-jcode-learnings Autonomous Specialist Persona",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "de36e5185d82e511d6aa015ce840d1cea734fba3816c5a5e304f60593862ebd8",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-13T14:05:11.572Z"
+      "content_hash": "82902300f638c5efd43c42e77e3739d5deb5005624c9e3ba189da32a1882d3a1",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-15T00:48:53.891Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings",
@@ -257315,9 +257325,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang-jcode-learnings",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e2ca484aa9f42643a90146ccf07b62149b6fed33ccc5e33495977607decd4fd",
+      "content_hash": "8d0793c0bc700d2bc4863a3ae0cc1e65553d30d257e0d07da263acf159e9e39e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T14:05:11.794Z"
+      "persisted_at": "2026-12-15T00:48:54.164Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i",
@@ -294017,9 +294027,9 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "fbdcdb5f7319ce9e0f73dd6cf560f59bf1ec76725bb17ddc66449173b6ff0080",
+      "content_hash": "939a70477411c680851f34e661da4e0be048a5428b7aed37549781b45fca63ad",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T22:17:43.302Z"
+      "persisted_at": "2026-12-15T00:48:57.239Z"
     },
     "learn-huggingface-lodestones-kromoss": {
       "learning_id": "learn-huggingface-lodestones-kromoss",
@@ -302723,8 +302733,8 @@
       "slug": "trailbaseio-trailbase",
       "platform": "github",
       "source_url": "https://github.com/trailbaseio/trailbase",
-      "source_version": "5dcb8023",
-      "content_hash": "aa84927cb57f8948700a292a93e47bef361e385a3cf09a48f9066295c88f872e",
+      "source_version": "3ea899e4",
+      "content_hash": "62570401f1f054f10ba4ba896166fd5f2540d770d2db6598c7c7956670b44286",
       "dossier_path": "07_PROJECT_LEARNING/trailbaseio-trailbase-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trailbaseio-trailbase-learnings.md",
       "promoted_rules": [
@@ -302762,6 +302772,11 @@
           "number": 12990,
           "title": "consume PKCE authorization codes atomically on token exchange",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14080,
+          "title": "Revert \"Update JS deps and ignore security advisories in static website.\"",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -302769,7 +302784,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T10:15:05.636Z",
+      "verified_at": "2026-12-15T00:48:46.116Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302797,10 +302812,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-trailbaseio-trailbase-technical-construction-intelligence-trailbaseio-trailbase-.md",
       "title": "Technical Construction Intelligence: trailbaseio/trailbase Core Invariants",
       "repository": "trailbaseio/trailbase",
-      "source_version": "f7a68cdf",
-      "content_hash": "b100cb809f2da13db356aafdcabd864c11d64eb17cd2fc4773dc96e7f2284621",
+      "source_version": "3ea899e4",
+      "content_hash": "411750d769c96c5bc8b402ad318e21f98acc1f53157d384c52c7ef3c8513ff7d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-18T04:29:20.238Z"
+      "persisted_at": "2026-12-15T00:48:47.462Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trailbaseio-trailbase": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trailbaseio-trailbase",
@@ -310850,9 +310865,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for trailbaseio-trailbase-learnings",
       "repository": "trailbaseio-trailbase-learnings",
       "source_version": "HEAD",
-      "content_hash": "b62e0a8ad7d586ad0feba5478640e230bf98b77337e5b66314963ea25dbb5da4",
+      "content_hash": "a89d4bc2f676bab4f3f6d61c9a237b7efcbe9322c5f026b1f87c220413e7128f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T21:56:22.254Z"
+      "persisted_at": "2026-12-15T00:48:55.807Z"
     },
     "learn-github-malisper-pgrust": {
       "learning_id": "learn-github-malisper-pgrust",
@@ -500046,6 +500061,120 @@
       "content_hash": "47cade44e2e1d345a1fb4f7ed5d279eed9af56ab06ff847b2b7962f2cd59d702",
       "domain_letter": "H",
       "persisted_at": "2026-12-15T00:37:05.804Z"
+    },
+    "rule-14079": {
+      "learning_id": "rule-14079",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14079,
+      "title": "group reload notices and remote dispatch policies",
+      "source_url": "https://github.com/1jehuang/jcode",
+      "source_version": "0cc049e7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T00:48:37.260Z"
+    },
+    "candidate_directive-group-reload-notices-and-remote-dispatch-policies": {
+      "item_id": "candidate_directive-group-reload-notices-and-remote-dispatch-policies",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GRSN-group-reload-notices-and-remote-dispatch-policies.md",
+      "title": "group reload notices and remote dispatch policies",
+      "repository": "1jehuang/jcode",
+      "source_version": "0cc049e7",
+      "content_hash": "92a0e4ea9a04d34405e8a59a7b110b1964752774a61b0188f6584e2ffe606f17",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-15T00:48:38.328Z"
+    },
+    "rule-14080": {
+      "learning_id": "rule-14080",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14080,
+      "title": "Revert \"Update JS deps and ignore security advisories in static website.\"",
+      "source_url": "https://github.com/trailbaseio/trailbase",
+      "source_version": "3ea899e4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T00:48:46.116Z"
+    },
+    "candidate_directive-revert-update-js-deps-and-ignore-security-advisories-in-static-website": {
+      "item_id": "candidate_directive-revert-update-js-deps-and-ignore-security-advisories-in-static-website",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H4RS-revert-update-js-deps-and-ignore-security-advisories-in-static-website.md",
+      "title": "Revert \"Update JS deps and ignore security advisories in static website.\"",
+      "repository": "trailbaseio-trailbase-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2ff27c52bf5be6c10cb1f9c292f1abbe0ef025a584462376b5d682a91398fbc0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T00:48:55.152Z"
+    },
+    "rule-14081": {
+      "learning_id": "rule-14081",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14081,
+      "title": "keep sub-micro-dollar digits when pricing Nano payments",
+      "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+      "source_version": "dafef7ba",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T00:48:48.060Z"
+    },
+    "candidate_directive-keep-sub-micro-dollar-digits-when-pricing-nano-payments": {
+      "item_id": "candidate_directive-keep-sub-micro-dollar-digits-when-pricing-nano-payments",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GZW7-keep-sub-micro-dollar-digits-when-pricing-nano-payments.md",
+      "title": "keep sub-micro-dollar digits when pricing Nano payments",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "dafef7ba",
+      "content_hash": "c58f898ee13bcbc468284a1f44cda107a3ca6db8b90077d2cb59cfbd2512cf36",
+      "domain_letter": "C",
+      "persisted_at": "2026-12-15T00:48:48.825Z"
+    },
+    "candidate_directive-tui-group-reload-notices-and-remote-dispatch-policies": {
+      "item_id": "candidate_directive-tui-group-reload-notices-and-remote-dispatch-policies",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H390-tui-group-reload-notices-and-remote-dispatch-policies.md",
+      "title": "tui): group reload notices and remote dispatch policies",
+      "repository": "1jehuang-jcode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "790949199615ca191e90c5b9e7af35efbdb5cfbe6285356607cac818c91562cd",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-15T00:48:53.173Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-trailbaseio-trailbase-learnings-core-invaria": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-trailbaseio-trailbase-learnings-core-invaria",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-trailbaseio-trailbase-learnings-technical-construction-intelligence-trailbaseio-.md",
+      "title": "Technical Construction Intelligence: trailbaseio-trailbase-learnings Core Invariants",
+      "repository": "trailbaseio-trailbase-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fb11919d51a59fdf002628d233ddfaa146dc2e9852637ce537abb739bbc18cac",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T00:48:55.507Z"
+    },
+    "candidate_directive-a2a-keep-sub-micro-dollar-digits-when-pricing-nano-payments": {
+      "item_id": "candidate_directive-a2a-keep-sub-micro-dollar-digits-when-pricing-nano-payments",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H62J-a2a-keep-sub-micro-dollar-digits-when-pricing-nano-payments.md",
+      "title": "a2a): keep sub-micro-dollar digits when pricing Nano payments",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aec1d0af7507a67b47050d1c8c96e2847f016640991e6abfe062bb1943503ec9",
+      "domain_letter": "C",
+      "persisted_at": "2026-12-15T00:48:56.828Z"
     }
   },
   "ai-builder-brain": {

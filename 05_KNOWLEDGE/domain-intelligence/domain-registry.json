@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T00:37:08.769Z",
-  "total_records": 4101,
+  "last_updated": "2026-12-15T00:48:57.239Z",
+  "total_records": 4102,
   "domains": {
     "A": {
       "total": 40,
@@ -2335,7 +2335,7 @@
       ]
     },
     "H": {
-      "total": 1078,
+      "total": 1079,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3414,7 +3414,8 @@
         "domain_intelligence-technical-construction-intelligence-infinitary-labs-infinitary-apps-core-invaria",
         "domain_intelligence-technical-construction-intelligence-infinitary-labs-infinitary-apps-learnings-co",
         "domain_intelligence-technical-construction-intelligence-nitrictech-nitric-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-nitrictech-nitric-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-nitrictech-nitric-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-trailbaseio-trailbase-learnings-core-invaria"
       ]
     },
     "I": {
@@ -20379,8 +20380,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "ec010a3ee4dcc2d30ccb3bd119cb484c549f2462748824cc470b207eb6a5c91b",
-      "created_at": "2026-12-14T23:57:52.646Z"
+      "content_hash": "db66e2982e9025ea5c302007e47d5b268b92f52bcf75cd92b8bcb4d54a4498fe",
+      "created_at": "2026-12-15T00:48:49.176Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -21843,8 +21844,8 @@
       "title": "Content & Information Intelligence: 1jehuang/jcode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-1jehuang-jcode-content-information-intelligence-1jehuang-jcode-core-invariants.md",
       "repository": "1jehuang/jcode",
-      "content_hash": "5158016e3cd97212bd56a716f406a6794b2d36632ea39ffadc73836be3e884a7",
-      "created_at": "2026-11-15T05:31:42.522Z"
+      "content_hash": "8d303b209e7e23de1832b1e4988e055d1a00ab98f0f9fadc88a1824af1c818a7",
+      "created_at": "2026-12-15T00:48:38.653Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openmoss-team-moss-image-sft-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openmoss-team-moss-image-sft-core-invariants",
@@ -21861,8 +21862,8 @@
       "title": "Content & Information Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-1jehuang-jcode-learnings-content-information-intelligence-1jehuang-jcode-learnin.md",
       "repository": "1jehuang-jcode-learnings",
-      "content_hash": "b4b571133f91e850d994903e1ffe63e7135748cd4c55310998f435e7a74a9b95",
-      "created_at": "2026-11-15T05:36:48.776Z"
+      "content_hash": "41a6d9756b4a798dcb09f343658fc6c58baa06da63a90dca040f1378a053e9b0",
+      "created_at": "2026-12-15T00:48:53.588Z"
     },
     "DOM-D-C2638E7B": {
       "record_id": "DOM-D-C2638E7B",
@@ -29991,8 +29992,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "fbdcdb5f7319ce9e0f73dd6cf560f59bf1ec76725bb17ddc66449173b6ff0080",
-      "created_at": "2026-12-14T22:17:43.302Z"
+      "content_hash": "939a70477411c680851f34e661da4e0be048a5428b7aed37549781b45fca63ad",
+      "created_at": "2026-12-15T00:48:57.239Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",
@@ -31780,8 +31781,8 @@
       "title": "Technical Construction Intelligence: trailbaseio/trailbase Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-trailbaseio-trailbase-technical-construction-intelligence-trailbaseio-trailbase-.md",
       "repository": "trailbaseio/trailbase",
-      "content_hash": "b100cb809f2da13db356aafdcabd864c11d64eb17cd2fc4773dc96e7f2284621",
-      "created_at": "2026-11-18T04:29:20.238Z"
+      "content_hash": "411750d769c96c5bc8b402ad318e21f98acc1f53157d384c52c7ef3c8513ff7d",
+      "created_at": "2026-12-15T00:48:47.462Z"
     },
     "domain_intelligence-quality-verification-intelligence-kotest-kotest-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kotest-kotest-learnings-core-invariants",
@@ -72825,6 +72826,15 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-15T00:22:27.320Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-trailbaseio-trailbase-learnings-core-invaria": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-trailbaseio-trailbase-learnings-core-invaria",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: trailbaseio-trailbase-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-trailbaseio-trailbase-learnings-technical-construction-intelligence-trailbaseio-.md",
+      "repository": "trailbaseio-trailbase-learnings",
+      "content_hash": "fb11919d51a59fdf002628d233ddfaa146dc2e9852637ce537abb739bbc18cac",
+      "created_at": "2026-12-15T00:48:55.507Z"
     }
   }
 }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-15T05:36:48.501Z",
+  "timestamp": "2026-12-15T00:48:52.990Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-1jehuang-jcode-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [1jehuang-jcode-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-15T05:36:48.501Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T00:48:52.990Z`  
 > **Learning ID**: `LEARN-EVO-1jehuang-jcode-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from 1jehuang-jcode-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source**: github ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
-> **Source Version**: `25b40def`  
+> **Source Version**: `0cc049e7`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-15T05:31:41.138Z  
+> **Timestamp**: 2026-12-15T00:48:35.959Z  
 > **Learning ID**: `learn-github-1jehuang-jcode`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-15T05:31:40.924Z  
+> **Harvest Timestamp**: 2026-12-15T00:48:35.811Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 21778 stars
+- **Stars / Engagement**: 22609 stars
 
 ---
 
@@ -64,6 +64,450 @@ The following architectural invariants have been empirically discovered and reco
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `crates/jcode-app-core/examples/browser_size_probe.rs`
+```
+//! Run with `justrust run --release -p jcode-app-core --example browser_size_probe`.
+//! Measures serialization CPU and allocation traffic, not process RSS.
+use jcode_app_core::process_memory::estimate_json_bytes;
+use serde_json::{Value, json};
+use std::hint::black_box;
+
+#[global_allocator]
+static ALLOCATOR: jcode_alloc_counter::CountingAllocator = jcode_alloc_counter::CountingAllocator;
+
+fn cpu_ns() -> std::io::Result<u128> {
+    Ok(jcode_sys::thread_cpu_time()?.as_nanos())
+}
+fn sample(
+    values: &[Value],
+    iterations: usize,
+    count: bool,
+) -> std::io::Result<(u128, usize, usize)> {
+    let start = cpu_ns()?;
+    let ((), c) = jcode_alloc_counter::count_thread(|| {
+        for _ in 0..iterations {
+            for value in values {
+                black_box(if count {
+                    estimate_json_bytes(black_box(value))
+                } else {
+                    black_box(value).to_string().len()
+                });
+            }
+        }
+    });
+    Ok((cpu_ns()? - start, c.calls as usize, c.bytes as usize))
+}
+fn main() -> std::io::Result<()> {
+    let workloads = [
+        (
+            "small",
+            vec![json!({"ok":true,"id":7,"text":"hello"})],
+            100_000,
+        ),
+        (
+            "many",
+            (0..240)
+                .map(|i| json!({"id":i,"label":"click \"é😀\"\n","ok":true}))
+                .collect(),
+            1_000,
+        ),
+        (
+            "large",
+            vec![
+                json!({"text":"abc\"\\\n😀".repeat(16_000),"elements":(0..2000).map(|i|json!({"id":i,"text":"label"})).collect::<Vec<_>>()}),
+            ],
+            200,
+        ),
+    ];
+    for (name, values, iterations) in workloads {
+        for value in &values {
+            assert_eq!(estimate_json_bytes(value), value.to_string().len());
+        }
+        sample(&values, 10, false)?;
+        sample(&values, 10, true)?;
+        let mut old = Vec::new();
+        let mut new = Vec::new();
+        for round in 0..10 {
+            let (a, b) = if round % 2 == 0 {
+                (
+                    sample(&values, iterations, false)?,
+                    sample(&values, iterations, true)?,
+                )
+            } else {
+                let b = sample(&values, iterations, true)?;
+                (sample(&values, iterations, false)?, b)
+            };
+            let old_alloc = sample(&values, 1, false)?;
+            let new_alloc = sample(&values, 1, true)?;
+            println!(
+                "{name} round={round} legacy_cpu_ns={} count_cpu_ns={} legacy_allocs={} count_allocs={} legacy_alloc_bytes={} count_alloc_bytes={}",
+                a.0, b.0, old_alloc.1, new_alloc.1, old_alloc.2, new_alloc.2
+            );
+            old.push(a.0);
+            new.push(b.0);
+        }
+        old.sort_unstable();
+        new.sort_unstable();
+        println!(
+            "{name} median_cpu_ratio={:.4}",
+            new[5] as f64 / old[5] as f64
+        );
+        assert!(new[5] <= old[5], "CPU regression in {name}");
+    }
+    Ok(())
+}
+
+```
+
+### Core Architecture Module: `crates/jcode-app-core/examples/search_projection_probe.rs`
+```
+//! `justrust run --release -p jcode-app-core --example search_projection_probe`
+//! Actual Linux thread CPU, cumulative allocation traffic, not RSS.
+//! Hosted optimized 16-round alternating probe, 2026-11-18: small 50 -> 24 ns,
+//! many text blocks 4344 -> 1829 ns; 1.5 MB single text allocated 3,000,096
+//! -> 96 bytes and 1.95 MB result 3,900,096 -> 96 bytes. Every one of eleven
+//! fixture shapes improved CPU, including tool JSON, intent and nested todos.
+//! Fixture setup is excluded, projection result destruction is included.
+//! A narrower plain-single-block followup eliminated the remaining 96 bytes:
+//! small 54 -> 3 ns, many blocks 3306 -> 1183 ns, empty separators 72 -> 56 ns.
+//! A generic first/second iterator-chain version was rejected because the
+//! empty-separator case regressed 108 -> 144 ns despite fewer allocations.
+use jcode_message_types::ContentBlock;
+use jcode_session_types::StoredMessage;
+#[path = "../src/tool/session_search/searchable_text_fixtures.rs"]
+mod fixtures;
+#[path = "../src/tool/session_search/searchable_text_legacy.rs"]
+mod oracle;
+#[path = "../src/tool/session_search/searchable_text.rs"]
+mod projection;
+use std::hint::black_box;
+#[global_allocator]
+static ALLOCATOR: jcode_alloc_counter::CountingAllocator = jcode_alloc_counter::CountingAllocator;
+fn cpu_ns() -> std::io::Result<u128> {
+    Ok(jcode_sys::thread_cpu_time()?.as_nanos())
+}
+fn execute(msg: &StoredMessage, tools: bool, new: bool) {
+    if new {
+        black_box(projection::searchable_message_text(black_box(msg), tools));
+    } else {
+        black_box(oracle::legacy(black_box(msg), tools));
+    }
+}
+fn main() -> std::io::Result<()> {
+    for (name, msg, tools) in fixtures::cases() {
+        assert_eq!(
+            projection::searchable_message_text(&msg, tools),
+            oracle::legacy(&msg, tools)
+        );
+        let mut allocations = vec![];
+        for new in [false, true] {
+            jcode_alloc_counter::start_global();
+            execute(&msg, tools, new);
+            let c = jcode_alloc_counter::stop_global();
+            allocations.push((c.calls as usize, c.bytes as usize));
+        }
+        let bytes = msg
+            .content
+            .iter()
+            .map(|b| match b {
+                ContentBlock::Text { text, .. } => text.len(),
+                ContentBlock::ToolResult { content, .. } => content.len(),
+                _ => 0,
+            })
+            .sum::<usize>();
+        let rounds = 16;
+        let iterations = (2_000_000 / bytes.max(1)).clamp(16, 20_000);
+        let mut samples = [vec![], vec![]];
+        for round in 0..rounds {
+            for index in [round % 2, 1 - round % 2] {
+                let start = cpu_ns()?;
+                for _ in 0..iterations {
+                    execute(&msg, tools, index == 1);
+                }
+                samples[index].push((cpu_ns()? - start) / iterations as u128);
+            }
+        }
+        for samples in &mut samples {
+            samples.sort_unstable();
+        }
+        println!(
+            "{name}: CPU ns {} -> {}, allocation calls/bytes {:?} -> {:?}",
+            samples[0][rounds / 2],
+            samples[1][rounds / 2],
+            allocations[0],
+            allocations[1]
+        );
+    }
+    Ok(())
+}
+
+```
+
+### Core Architecture Module: `crates/jcode-app-core/examples/serverless_deploy_probe.rs`
+```
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+    let url = std::env::args()
+        .nth(1)
+        .ok_or_else(|| anyhow::anyhow!("gateway URL required"))?;
+    let exchange =
+        jcode_app_core::serverless_client::bootstrap_serverless_tui_env(&url, "anthropic").await?;
+    println!(
+        "Authenticated exchange succeeded, imported {} credential slots",
+        exchange.imported_providers
+    );
+    Ok(())
+}
+
+```
+
+### Core Architecture Module: `crates/jcode-app-core/examples/serverless_parity_acceptance.rs`
+```
+//! Explicit release acceptance probe. Uses the caller's account only for the
+//! bootstrap import, then confines tool execution and synthetic session state
+//! to a dedicated temporary home/workspace. Never prints grants or credentials.
+use anyhow::{Context, Result};
+use futures::StreamExt;
+use jcode_app_core::provider::Provider;
+
+#[tokio::main]
+async fn main() -> Result<()> {
+    tokio_rustls::rustls::crypto::ring::default_provider()
+        .install_default()
+        .map_err(|_| anyhow::anyhow!("TLS provider already installed"))?;
+    let mut args = std::env::args().skip(1);
+    let url = args.next().context("gateway URL required")?;
+    let provider_name = args.next().unwrap_or_else(|| "anthropic".into());
+    let exchange =
+        jcode_app_core::serverless_client::bootstrap_serverless_tui_env(&url, &provider_name)
+            .await?;
+    let provider = jcode_app_core::serverless_client::ServerlessGatewayProvider::from_env()?;
+    if let Some(route) = args.next() {
+        provider.set_model(&route)?;
+    } else if provider_name == "openai" {
+        let route = provider
+            .model_routes()
+            .into_iter()
+            .find(|r| {
+                r.available
+                    && r.api_method.starts_with("openai-oauth@")
+                    && r.model.contains("codex")
+            })
+            .context("no available account-scoped Codex model in actual local catalog")?;
+        provider.set_model(
+            &jcode_provider_core::RouteSelection::from_model_route(&route).routed_model_spec(),
+        )?;
+    }
+    let sandbox = tempfile::Builder::new()
+        .prefix("jcode-parity-acceptance-")
+        .tempdir()?;
+    for name in ["home", "tmp", "workspace"] {
+        std::fs::create_dir(sandbox.path().join(name))?;
+    }
+    jcode_env::set_var("JCODE_HOME", sandbox.path().join("home"));
+    jcode_env::set_var("TMPDIR", sandbox.path().join("tmp"));
+    jcode_env::set_var("JCODE_TEST_SESSION", "1");
+    jcode_env::set_var("JCODE_SOCKET", sandbox.path().join("acceptance.sock"));
+    std::env::set_current_dir(sandbox.path().join("workspace"))?;
+    provider.set_working_dir(&std::env::current_dir()?);
+    provider.set_session_id(&format!("parity-acceptance-{}", uuid::Uuid::new_v4()));
+    let message = jcode_app_core::message::Message {
+        role: jcode_app_core::message::Role::User,
+        content: vec![jcode_app_core::message::ContentBlock::Text {
+            text: "Reply with exactly PARITY_OK. Do not use tools.".into(),
+            cache_control: None,
+        }]
+        .into(),
+        timestamp: None,
+        tool_duration_ms: None,
+    };
+    let mut stream = tokio::time::timeout(
+        std::time::Duration::from_secs(120),
+        provider.complete(&[message], &[], "Release acceptance probe.", None),
+    )
+    .await??;
+    let mut text = String::new();
+    while let Some(event) = stream.next().await {
+        if let jcode_app_core::message::StreamEvent::TextDelta(delta) = event? {
+            text.push_str(&delta);
+        }
+    }
+    anyhow::ensure!(text.trim() == "PARITY_OK", "unexpected acceptance response");
+    println!(
+        "{}",
+        serde_json::json!({"ok":true,"provider":provider_name,"imported_slots":exchange.imported_providers,"exact_model_selected":!provider.model().contains(" ("),"isolated_workspace":true,"reverse_worker_attached":true})
+    );
+    Ok(())
+}
+
+```
+
+### Core Architecture Module: `crates/jcode-app-core/examples/tool_projection_probe.rs`
+```
+//! Tool JSON-only frozen baseline versus production, alternating thread CPU samples.
+//! Run: justrust run --release -p jcode-app-core --example tool_projection_probe
+use jcode_message_types::ContentBlock;
+use jcode_session_types::StoredMessage;
+#[path = "../src/tool/session_search/searchable_text_fixtures.rs"]
+mod fixtures;
+#[path = "../src/tool/session_search/searchable_text.rs"]
+mod projection;
+use std::borrow::Cow;
+use std::hint::black_box;
+#[global_allocator]
+static ALLOCATOR: jcode_alloc_counter::CountingAllocator = jcode_alloc_counter::CountingAllocator;
+// Frozen pre-change include_tools projection. All fixtures contain only ToolUse.
+fn baseline(msg: &StoredMessage) -> Cow<'_, str> {
+    let mut parts: Vec<Cow<'_, str>> = msg
+        .content
+        .iter()
+        .filter_map(|block| match block {
+            ContentBlock::ToolUse { name, input, .. } => {
+                let input = input.to_string();
+                Some(Cow::Owned(if input == "null" {
+                    format!("[tool call: {name}]")
+                } else {
+                    format!("[tool call: {name}] {input}")
+                }))
+            }
+            _ => None,
+        })
+        .collect();
+    match parts.len() {
+        0 => Cow::Borrowed(""),
+        1 => parts.pop().unwrap(),
+        _ => Cow::Owned(parts.join("\n")),
+    }
+}
+fn cpu_ns() -> std::io::Result<u128> {
+    Ok(jcode_sys::thread_cpu_time()?.as_nanos())
+}
+fn execute(msg: &StoredMessage, new: bool) {
+    if new {
+        black_box(projection::searchable_message_text(black_box(msg), true));
+    } else {
+        black_box(baseline(black_box(msg)));
+    }
+}
+fn cases() -> Vec<(&'static str, StoredMessage)> {
+    use serde_json::{Value, json};
+    let call = |name: &str, input: Value| ContentBlock::ToolUse {
+        id: "call".into(),
+        name: name.into(),
+        input,
+        thought_signature: None,
+    };
+    vec![
+        ("null", fixtures::message(vec![call("bash", Value::Null)])),
+        ("tiny-bool", fixtures::message(vec![call("b", json!(true))])),
+        (
+            "tiny-number",
+            fixtures::message(vec![call("bash", json!(12))]),
+        ),
+        (
+            "tiny-object",
+            fixtures::message(vec![call("bash", json!({"x":1}))]),
+        ),
+        (
+            "null-string",
+            fixtures::message(vec![call("bash", json!("null"))]),
+        ),
+        (
+            "escaped",
+            fixtures::message(vec![call("東京\n\"", json!({"x":"\"\\\n\t\u{0000}東京"}))]),
+        ),
+        (
+            "nested",
+            fixtures::message(vec![call(
+                "todo",
+                json!({"a":[null,true,1,{"x":["東京",false]}],"b":{"c":{"d":"payload"}}}),
+            )]),
+        ),
+        (
+            "large",
+            fixtures::message(vec![call(
+                "bash",
+                json!({"command":"abc東京\n".repeat(100_000)}),
+            )]),
+        ),
+        (
+            "large-array",
+            fixtures::message(vec![call(
+                "todo",
+                json!(
+                    (0..10_000)
+                        .map(|i| json!({"name":format!("task {i}"),"done":false}))
+                        .collect::<Vec<_>>()
+                ),
+            )]),
+        ),
+        (
+            "multiple",
+            fixtures::message(vec![
+                call("a", Value::Null),
+                call("b", json!({"x":"\""})),
+                call("c", json!(42)),
+            ]),
+        ),
+    ]
+}
+fn main() -> std::io::Result<()> {
+    for (name, msg) in cases() {
+        assert_eq!(
+            projection::searchable_message_text(&msg, true),
+            baseline(&msg),
+            "{name}"
+        );
+        let mut allocations = vec![];
+        for new in [false, true] {
+            jcode_alloc_counter::start_global();
+            execute(&msg, new);
+            let c = jcode_alloc_counter::stop_global();
+            allocations.push((c.calls as usize, c.bytes as usize));
+        }
+        let size = baseline(&msg).len();
+        let rounds = 24;
+        let iterations = (8_000_000 / size.max(1)).clamp(16, 100_000);
+        let mut samples = [vec![], vec![]];
+        for _ in 0..100 {
+            execute(&msg, false);
+            execute(&msg, true);
+        }
+        for round in 0..rounds {
+            for index in [round % 2, 1 - round % 2] {
+                let start = cpu_ns()?;
+                for _ in 0..iterations {
+                    execute(&msg, index == 1);
+                }
+                samples[index].push((cpu_ns()? - start) / iterations as u128);
+            }
+        }
+        for samples in &mut samples {
+            samples.sort_unstable();
+        }
+        println!(
+            "{name}: CPU ns {} -> {}, allocation calls/bytes {:?} -> {:?}",
+            samples[0][rounds / 2],
+            samples[1][rounds / 2],
+            allocations[0],
+            allocations[1]
+        );
+    }
+    Ok(())
+}
+#[test]
+fn tool_serialization_matches_frozen_oracle() {
+    for (name, msg) in cases() {
+        assert_eq!(
+            projection::searchable_message_text(&msg, true),
+            baseline(&msg),
+            "{name}"
+        );
+    }
+}
+
+```
 
 ### Core Architecture Module: `crates/jcode-app-core/src/agent.rs`
 ```
@@ -152,10 +596,149 @@ const STREAM_KEEPALIVE_PONG_ID: u64 = 0;
 mod cache_request;
 use cache_request::kv_cache_request_event;
 
+#[path = "agent/cache_monitor.rs"]
+mod cache_monitor;
+
+#[path = "agent/stream_lifecycle.rs"]
+mod stream_lifecycle;
+use stream_lifecycle::log_agent_provider_stream_lifecycle;
+
+/// Token usage from the last API request
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct TokenUsage {
+    pub input_tokens: u64,
+    pub output_tokens: u64,
+    pub cache_read_input_tokens: Option<u64>,
+    pub cache_creation_input_tokens: Option<u64>,
+}
+
+#[derive(Debug, Clone)]
+struct RewindUndoSnapshot {
+    messages: Vec<StoredMessage>,
+    provider_session_id: Option<String>,
+    session_provider_session_id: Option<String>,
+    visible_message_count: usize,
+}
+
+pub struct Agent {
+    turn_ownership: turn_ownership::TurnOwnership,
+    provider: Arc<dyn Provider>,
+    registry: Registry,
+    skills: Arc<SkillRegistry>,
+    session: Session,
+    active_skill: Option<String>,
+    allowed_tools: Option<HashSet<String>>,
+    disabled_tools: HashSet<String>,
+    /// Generation-scoped ownership of this Agent's global tool-policy entry.
+    _tool_policy_registration: crate::tool::SessionToolPolicyRegistration,
+    /// MCP top-level definition exposure policy captured when the session starts.
+    mcp_tools_mode: crate::config::McpToolsMode,
+    /// Provider-specific session ID for conversation resume (e.g., Claude Code CLI session)
+    provider_session_id: Option<String>,
+    /// Last upstream provider (OpenRouter) observed for this session
+    last_upstream_provider: Option<String>,
+    /// Last observed transport/connection type for this session
+    last_connection_type: Option<String>,
+    /// Last provider-supplied human-readable transport detail for this session
+    last_status_detail: Option<String>,
+    /// Pending swarm alerts to inject into the next turn
+    pending_alerts: Vec<String>,
+    /// Tool call ids observed in the current session transcript.
+    tool_call_ids: HashSet<String>,
+    /// Tool result ids observed in the current session transcript.
+    tool_result_ids: HashSet<String>,
+    /// Number of stored session messages already indexed for missing tool-output repair.
+    tool_output_scan_index: usize,
+    /// Soft interrupt queue: messages to inject at next safe point without cancelling
+    /// Uses std::sync::Mutex so it can be accessed without async, even while agent is processing
+    soft_interrupt_queue: SoftInterruptQueue,
+    /// Signal from client to move the currently executing tool to background
+    background_tool_signal: InterruptSignal,
+    /// Signal to gracefully stop generation (checkpoint partial response and exit)
+    graceful_shutdown: InterruptSignal,
+    /// Client-side cache tracking for detecting append-only violations
+    cache_tracker: CacheTracker,
+    /// Classifies provider-reported KV cache misses for every client.
+    kv_cache_monitor: crate::kv_cache_monitor::KvCacheMonitor,
+    /// Last token usage from API request (for debug socket queries)
+    last_usage: TokenUsage,
+    /// Locked tool list: once the first API request is sent, freeze the tool list
+    /// to avoid cache invalidation when MCP tools arrive asynchronously.
+    /// Cleared on compaction/reset.
+    locked_tools: Option<Vec<ToolDefinition>>,
+    /// One-shot guard for the async MCP-registration race (#206).
+    ///
+    /// MCP servers connect on a background task and register `mcp__*` tools
+    /// seconds after the session starts (we deliberately do NOT block the first
+    /// turn on MCP connection, so the user can talk to the agent immediately).
+    /// The first turn therefore locks a snapshot without MCP tools. We allow
+    /// exactly one rebuild to pick them up — an intentional, one-time provider
+    /// prompt-cache miss. Once that rebuild happens (or we confirm there are no
+    /// MCP tools to wait for), this is set so the per-turn registry scan stops.
+    /// Reset whenever the tool list is intentionally unlocked.
+    mcp_late_register_resolved: bool,
+    /// Before/after token counts from the last context-limit auto-recovery,
+    /// consumed when the turn loop announces the compaction to clients.
+    last_recovery_compaction: Option<(u64, u64, usize)>,
+    /// Whether `locked_tools` was built for provider-native deferred MCP
+    /// loading. A mid-session model/provider switch can change that
+    /// capability; the snapshot must then be rebuilt, or the new provider
+    /// would get a surface built for the other path (for example
+    /// `mcp_search` without `mcp_call` or any MCP tools).
+    locked_tools_native_deferred: bool,
+    /// MCP tools already described to the model, either in the locked tool
+    /// snapshot or by a late-tool transcript announcement.
+    announced_mcp_tools: HashSet<String>,
+    /// Transcript index already scanned for MCP tools described there.
+    announced_mcp_scan_index: usize,
+    /// AGENTS.md is session bootstrap input. Keep the captured text stable so
+    /// tool writes do not mutate the provider's cacheable prefix mid-session.
+    agents_md_snapshot: (Option<String>, crate::prompt::ContextInfo),
+    /// The "Available Skills" system-prompt section is session bootstrap input
+    /// too. Installing a skill mid-session must not rewrite the cached system
+    /// prefix (that forces a KV cache miss on everything after it), so the
+    /// list is frozen here and later installs are announced in the transcript.
+    prompt_skills_snapshot: Vec<crate::prompt::SkillInfo>,
+    /// Skill names already described to the model, either in the frozen
+    /// system-prompt list or by a late-skill transcript announcement.
+    announced_skills: HashSet<String>,
+    /// Transcript index already scanned for late-skill announcements.
+    announced_skills_scan_index: usize,
+    /// Whether memory features are enabled for this session
+    memory_enabled: bool,
+    /// One-step undo snapshot captured before the most recent rewind.
+    rewind_undo_snapshot: Option<RewindUndoSnapshot>,
+    /// Channel for tools to request stdin input from the user
+    stdin_request_tx: Option<tokio::sync::mpsc::UnboundedSender<crate::tool::StdinInputRequest>>,
+    /// Canonical reducer-backed view of runtime provider/model selection.
+    provider_runtime_state: ProviderRuntimeState,
+    /// When true, this session is an inline swarm worker: stream a throttled
+    /// output tail to the global bus so the coordinator's inline gallery can
+    /// render a live viewport. Off for normal sessions to avoid bus traffic.
+    inline_output_tap: bool,
+    /// Rolling activity tail (text + tool markers) for the inline output tap.
+    /// Persists across turns so the coordinator's viewport never blanks at
+    /// turn boundaries or freezes during long tool calls.
+    inline_tail: inline_tail::InlineTailBuffer,
+    /// Prevent duplicate content uploads when shutdown/finalization is invoked
+    /// more than once for the same in-memory agent.
+    transcript_telemetry_sent: bool,
+    /// A provisional Agent defers the process-level telemetry session until it
+    /// commits. Reload reconnects replace it with the resumed session first, so
+    /// it never begins or ends one (that was a phantom zero-turn session plus
+    /// sync file I/O on every reconnect's accept path).
+    telemetry_session_deferred: bool,
+    /// Whether reasoning effort was 
+```
+
+### Core Architecture Module: `crates/jcode-app-core/src/agent/cache_monitor.rs`
+```
+use super::*;
+
 impl Agent {
     /// Provider identity used for cache retention lookups. Generic OpenAI is
     /// only refined when the credential mode is explicitly pinned.
-    fn kv_cache_provider_identity(&self) -> String {
+    pub(super) fn kv_cache_provider_identity(&self) -> String {
         let name = self.provider.name().to_string();
         if !name.eq_ignore_ascii_case("openai") {
             return name;
@@ -170,7 +753,7 @@ impl Agent {
     /// OAuth account serving this request. Prompt caches are per account, so
     /// a failover between accounts must be attributed, not reported as an
     /// unexplained provider eviction.
-    fn kv_cache_account_identity(&self) -> Option<String> {
+    pub(super) fn kv_cache_account_identity(&self) -> Option<String> {
         if self.provider.active_resolved_credential()
             != Some(jcode_provider_core::ResolvedCredential::Oauth)
         {
@@ -190,7 +773,7 @@ impl Agent {
         })
     }
 
-    fn begin_kv_cache_monitor_request(&mut self, event: &ServerEvent, model: &str) {
+    pub(super) fn begin_kv_cache_monitor_request(&mut self, event: &ServerEvent, model: &str) {
         let ServerEvent::KvCacheRequest {
             system_static_hash,
             tools_hash,
@@ -225,7 +808,7 @@ impl Agent {
 
     /// Classify the completed request's usage. Returns the event to send when
     /// the request missed the KV cache.
-    fn finish_kv_cache_monitor_request(
+    pub(super) fn finish_kv_cache_monitor_request(
         &mut self,
         input: u64,
         cache_read: Option<u64>,
@@ -276,80 +859,6 @@ impl Agent {
     }
 }
 
-fn log_agent_provider_stream_lifecycle(
-    level: logging::LogLevel,
-    agent: &Agent,
-    phase: &str,
-    api_start: Instant,
-    fields: Vec<(&str, String)>,
-) {
-    let mut owned = vec![
-        ("phase".to_string(), phase.to_string()),
-        ("provider".to_string(), agent.provider.name().to_string()),
-        ("model".to_string(), agent.provider.model()),
-        ("session_id".to_string(), agent.session.id.clone()),
-        (
-            "provider_session_id".to_string(),
-            agent
-                .provider_session_id
-                .clone()
-                .unwrap_or_else(|| "none".to_string()),
-        ),
-        (
-            "connection_type".to_string(),
-            agent
-                .last_connection_type
-                .clone()
-                .unwrap_or_else(|| "unknown".to_string()),
-        ),
-        (
-            "elapsed_ms".to_string(),
-            api_start.elapsed().as_millis().to_string(),
-        ),
-    ];
-    owned.extend(
-        fields
-            .into_iter()
-            .map(|(key, value)| (key.to_string(), value)),
-    );
-    logging::event(level, "AGENT_PROVIDER_STREAM_LIFECYCLE", owned);
-}
-
-/// Token usage from the last API request
-#[derive(Debug, Clone, Default, serde::Serialize)]
-pub struct TokenUsage {
-    pub input_tokens: u64,
-    pub output_tokens: u64,
-    pub cache_read_input_tokens: Option<u64>,
-    pub cache_creation_input_tokens: Option<u64>,
-}
-
-#[derive(Debug, Clone)]
-struct RewindUndoSnapshot {
-    messages: Vec<StoredMessage>,
-    provider_session_id: Option<String>,
-    session_provider_session_id: Option<String>,
-    visible_message_count: usize,
-}
-
-pub struct Agent {
-    turn_ownership: turn_ownership::TurnOwnership,
-    provider: Arc<dyn Provider>,
-    registry: Registry,
-    skills: Arc<SkillRegistry>,
-    session: Session,
-    active_skill: Option<String>,
-    allowed_tools: Option<HashSet<String>>,
-    disabled_tools: HashSet<String>,
-    /// Generation-scoped ownership of this Agent's global tool-policy entry.
-    _tool_policy_registration: crate::tool::SessionToolPolicyRegistration,
-    /// MCP top-level definition exposure policy captured when the session starts.
-    mcp_tools_mode: crate::config::McpToolsMode,
-    /// Provider-specific session ID for conversation resume (e.g., Claude Code CLI session)
-    provider_session_id: Option<String>,
-    /// Last upstream provider (OpenRouter) observed for this session
-    last_upstream_provider: Option<String>,
-    /// Last observed tran
 ```
 
 ### Core Architecture Module: `crates/jcode-app-core/src/agent/cache_request.rs`
@@ -374,8 +883,20 @@ fn stable_hash_json<T: serde::Serialize + ?Sized>(value: &T) -> u64 {
     stable_hash_str(&encode_json(value))
 }
 
-pub(super) fn stable_json_len<T: serde::Serialize + ?Sized>(value: &T) -> usize {
+#[cfg(test)]
+fn stable_json_len<T: serde::Serialize + ?Sized>(value: &T) -> usize {
     encode_json(value).len()
+}
+
+/// The array envelope is independent of each message's cached immutable
+/// content. Include current metadata, but do not encode whole transcripts
+/// again just to count bytes already accounted for by `SharedContent`.
+fn messages_json_len(messages: &[Message]) -> usize {
+    2 + messages.len().saturating_sub(1)
+        + messages
+            .iter()
+            .map(Message::serialized_json_bytes)
+            .sum::<usize>()
 }
 
 fn json_hash_and_len<T: serde::Serialize + ?Sized>(value: &T) -> (u64, usize) {
@@ -442,7 +963,7 @@ pub(super) fn kv_cache_request_event(
         tool_count: eager_tools.len(),
         system_static_chars: system_static.chars().count(),
         tools_json_chars,
-        messages_json_chars: stable_json_len(messages),
+        messages_json_chars: messages_json_len(messages),
         ephemeral_hash,
         ephemeral_chars,
         ephemeral_message_count: ephemeral_messages.len(),
@@ -460,6 +981,12 @@ mod tests;
 use super::*;
 
 impl Agent {
+    pub(crate) async fn gateway_continuation_history(&mut self) -> Vec<Message> {
+        let compaction = self.registry.compaction();
+        let mut manager = compaction.write().await;
+        manager.messages_for_api_with(self.session.provider_messages())
+    }
+
     /// Flush an idle session before optional process replacement. Never abandon
     /// a pending compaction or lose a completed summary that has not been polled.
     pub(crate) fn checkpoint_idle_runtime_upgrade(&mut self) -> Result<()> {
@@ -469,7 +996,7 @@ impl Agent {
             .try_read()
             .map_err(|_| anyhow::anyhow!("compaction state is busy"))?;
         anyhow::ensure!(!manager.is_compacting(), "compaction is still running");
-        self.session.compaction = manager.persisted_state();
+        self.session.compaction = manager.persisted_state().map(Arc::new);
         // Prepared blank sessions also have externally visible IDs. Ordinary
         // save intentionally skips these until the first user message.
         self.session.save_prepared()?;
@@ -511,7 +1038,58 @@ impl Agent {
         event
     }
 
+    // A relay summary request would execute another hosted agent turn. Use
+    // the same thresholds, but build a synchronous local checkpoint instead.
+    pub(super) fn preflight_relay_context(&mut self) {
+        let compaction = self.registry.compaction();
+        let due = {
+            let Ok(manager) = compaction.try_read() else {
+                return;
+            };
+            let history = self.session.provider_messages();
+            manager.should_compact_with(history)
+                || manager.hard_context_usage_with(history) >= crate::compaction::CRITICAL_THRESHOLD
+        };
+        if due {
+            self.checkpoint_relay("threshold");
+        }
+    }
+
+    // The gateway may have executed tools before rejecting the next inference.
+    // Prepare the next continuation, never replay the failed turn here.
+    pub(super) fn checkpoint_relay_error(&mut self, message: &str) {
+        if self.provider.name() == "serverless" && Self::is_context_limit_error(message) {
+            self.checkpoint_relay("context rejection");
+        }
+    }
+
+    fn checkpoint_relay(&mut self, reason: &str) {
+        let (notice, _) = self.request_manual_compaction();
+        logging::info(&format!("Serverless checkpoint ({reason}): {notice}"));
+    }
+
     pub fn request_manual_compaction(&mut self) -> (String, bool) {
+        if self.provider.name() == "serverless" {
+            // A summary request through this relay would start another real
+            // agent turn. Use a local checkpoint instead, including when the
+            // deployed gateway is too old to recover from overflow itself.
+            let compaction = self.registry.compaction();
+            let Ok(mut manager) = compaction.try_write() else {
+                return ("Compaction is busy. Try again shortly.".into(), false);
+            };
+            let dropped = match manager.hard_compact_with(self.session.provider_messages()) {
+                Ok(count) => count,
+                Err(reason) => return (format!("Cannot compact: {reason}"), false),
+            };
+            self.sync_session_compaction_state_from_manager(&manager);
+            drop(manager);
+            self.note_compaction_applied();
+            self.persist_session_best_effort("manual serverless compaction");
+            return (
+                format!("Compacted {dropped} earlier messages locally. Full transcript retained."),
+                true,
+            );
+        }
         if !self.provider.supports_compaction() {
             return (
                 "Manual compaction is not available for this provider.".to_string(),
@@ -569,19 +1147,7 @@ impl Agent {
     }
 
     fn is_context_limit_error(error: &str) -> bool {
-        let lower = error.to_lowercase();
-        lower.contains("context length")
-            || lower.contains("context window")
-            || lower.contains("maximum context")
-            || lower.contains("max context")
-            || lower.contains("token limit")
-            || lower.contains("too many tokens")
-            || lower.contains("prompt is too long")
-            || lower.contains("input is too long")
-            || lower.contains("request too large")
-            || lower.contains("length limit")
-            || lower.contains("maximum tokens")
-            || (lower.contains("exceeded") && lower.contains("tokens"))
+        crate::compaction::is_context_limit_error(error)
     }
 
     /// Best-effort emergency recovery after a context-limit error.
@@ -612,17 +1178,16 @@ impl Agent {
             return false;
         }
 
-        let context_limit = self.provider.context_window() as u64;
         let compaction = self.registry.compaction();
 
         let (dropped, usage_pct) = match compaction.try_write() {
             Ok(mut manager) => {
                 let (dropped, usage_pct) = {
                     let all_messages = self.session.provider_messages();
-                    manager.update_observed_input_tokens(context_limit);
                     let usage_pct = manager.context_usage_with(all_messages) * 100.0;
-                    // The provider rejected the request, so the context was at
-                    // least the limit even if the local estimate is lower.
+                    // Preserve the actual observed/estimated token count rather than
+                    // overwriting it with `provider.context_window()`: an upstream route
+                    // may reject at a smaller limit (e.g. 64k) than the catalog window (1M).
                     let pre_tokens = manager.effective_token_count_with(all_messages) as u64;
                     let dropped = match manager.hard_compact_with(all_messages) {
                         Ok(dropped) => dropped,
@@ -642,58 +1207,7 @@ impl Agent {
                 (dropped, usage_pct)
             }
             Err(_) => {
-                logging::warn("Context-limit auto-recovery skipped: compaction manager lock busy");
-                return false;
-            }
-        };
-
-        self.cache_tracker.reset();
-        self.kv_cache_monitor.reset();
-        self.locked_tools = None;
-        self.provider_session_id = None;
-        self.session.provider_session_id = None;
-
-        logging::warn(&format!(
-            "Context limit exceeded; auto-compacted and retrying (dropped {} messages, usage was {:.1}%)",
-            dropped, usage_pct
-        ));
-        crate::runtime_memory_log::emit_event(
-            crate::runtime_memory_log::RuntimeMemoryLogEvent::new(
-                "auto_compaction_applied",
-                "context_limit_auto_compaction",
-            )
-            .with_session_id(self.session.id.clone())
-            .with_detail(format!(
-                "dropped_messages={dropped},usage_pct={usage_pct:.1}"
-            ))
-            .force_attribution(),
-        );
-
-        true
-    }
-
-    /// Client notice for the context-limit auto-recovery that just ran,
-    /// carrying its measured before/after token counts.
-    pub(super) fn take_recovery_compaction_event(&mut self) -> crate::protocol::ServerEvent {
-        let stats = self.last_recovery_compaction.take();
-        crate::protocol::ServerEvent::Compaction {
-            trigger: "auto_recovery".to_string(),
-            pre_tokens: stats.map(|(pre, _, _)| pre),
-            post_tokens: stats.map(|(_, post, _)| post),
-            tokens_saved: stats.map(|(pre, post, _)| pre.saturating_sub(post)),
-            duration_ms: None,
-            messages_dropped: stats.map(|(_, _, dropped)| dropped),
-            messages_compacted: None,
-            summary_chars: None,
-            active_messages: None,
-        }
-    }
-
-    /// Best-effort recovery after a provider HTTP 413 "request too large" error.
-    ///
-    /// This failure is caused by the serialized request body (dominated by inline
-    /// base64 images) exceeding the provider's size cap, which is independent of
-    /// the to
+         
 ```
 
 ### Core Architecture Module: `crates/jcode-app-core/src/agent/conversation_reset.rs`
@@ -723,6 +1237,7 @@ impl Agent {
         new_session.working_dir = preserve_working_dir;
         new_session.ensure_initial_session_context_message();
 
+        new_session.tool_allowlist = self.session.tool_allowlist.clone();
         self.session = new_session;
         self.provider.set_session_id(&self.session.id);
         self.begin_concurrency_tracking();
@@ -730,6 +1245,10 @@ impl Agent {
             &self.session.id,
             self.allowed_tools.clone(),
             self.disabled_tools.clone(),
+        );
+        crate::tool::install_creation_ceiling(
+            &self.session.id,
+            self.session.tool_allowlist.as_deref(),
         );
         self.refresh_agents_md_snapshot();
         self.reconcile_explicit_provider_pin_route();
@@ -808,1537 +1327,17 @@ impl Agent {
 
 ```
 
-### Core Architecture Module: `crates/jcode-app-core/src/agent/environment.rs`
-```
-use super::{Agent, JCODE_REPO_SOURCE_STATE, WORKING_GIT_STATE_CACHE};
-use crate::logging;
-use crate::session::{EnvSnapshot, GitState};
-use chrono::Utc;
-use std::path::Path;
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(super) enum EnvSnapshotDetail {
-    Minimal,
-    Full,
-}
-
-pub(super) fn cached_git_state_for_dir(
-    dir: &Path,
-    git_state_for_dir: impl Fn(&Path) -> Option<GitState>,
-) -> Option<GitState> {
-    let cache_key = dir.to_path_buf();
-    if let Ok(cache) = WORKING_GIT_STATE_CACHE.lock()
-        && let Some(state) = cache.get(&cache_key)
-    {
-        return state.clone();
-    }
-
-    let state = git_state_for_dir(dir);
-    if let Ok(mut cache) = WORKING_GIT_STATE_CACHE.lock() {
-        cache.insert(cache_key, state.clone());
-    }
-    state
-}
-
-/// Git state for an env snapshot without waiting on `git` subprocesses.
-/// A cold directory returns `None` now and is filled in the background, so
-/// the next snapshot for it is complete. Resume and create are on the
-/// first-frame path, and a reload resumes every session at once.
-fn git_state_for_snapshot(dir: &Path) -> Option<GitState> {
-    static IN_FLIGHT: std::sync::LazyLock<
-        std::sync::Mutex<std::collections::HashSet<std::path::PathBuf>>,
-    > = std::sync::LazyLock::new(Default::default);
-    let key = dir.to_path_buf();
-    if let Ok(cache) = WORKING_GIT_STATE_CACHE.lock()
-        && let Some(state) = cache.get(&key)
-    {
-        return state.clone();
-    }
-    let first = IN_FLIGHT
-        .lock()
-        .map(|mut set| set.insert(key.clone()))
-        .unwrap_or(false);
-    if first {
-        let spawned = std::thread::Builder::new()
-            .name("jcode-git-state".to_string())
-            .spawn(move || {
-                let _ = cached_git_state_for_dir(&key, super::utils::git_state_for_dir);
-                if let Ok(mut set) = IN_FLIGHT.lock() {
-                    set.remove(&key);
-                }
-            });
-        if spawned.is_err()
-            && let Ok(mut set) = IN_FLIGHT.lock()
-        {
-            set.remove(dir);
-        }
-    }
-    None
-}
-
-impl Agent {
-    /// Set logging context for this agent's session/provider
-    pub(super) fn set_log_context(&self) {
-        logging::set_session(&self.session.id);
-        // Log the profile this session actually talks to. `name()` is the
-        // stable machine id for the provider class, which the multiplexing
-        // slot reports as `OpenRouter` (a concrete runtime instance reports
-        // `openrouter`); that slot also serves every direct OpenAI-compatible
-        // profile, so it tagged DeepSeek sessions `prv:OpenRouter` /
-        // `prv:openrouter` (issue #1286).
-        logging::set_provider_info(&self.provider.display_name(), &self.provider.model());
-    }
-
-    /// Record a lightweight environment snapshot for post-mortem debugging
-    pub(super) fn log_env_snapshot(&mut self, reason: &str) {
-        self.record_env_snapshot_inner(reason, true);
-    }
-
-    /// Record the snapshot without saving. For callers that persist the
-    /// session right afterwards anyway (resume), so one save covers both.
-    /// Each save of a session with a large compaction blob can force a full
-    /// snapshot rewrite, and resume used to pay for two.
-    pub(super) fn log_env_snapshot_unsaved(&mut self, reason: &str) {
-        self.record_env_snapshot_inner(reason, false);
-    }
-
-    fn record_env_snapshot_inner(&mut self, reason: &str, persist: bool) {
-        let snapshot = self.build_env_snapshot(reason, self.env_snapshot_detail());
-        self.session.record_env_snapshot(snapshot.clone());
-        if persist && !self.session.messages.is_empty() {
-            self.persist_session_best_effort("environment snapshot");
-        }
-        if let Ok(json) = serde_json::to_string(&snapshot) {
-            logging::info(&format!("ENV_SNAPSHOT {}", json));
-        } else {
-            logging::info("ENV_SNAPSHOT {}");
-        }
-    }
-
-    pub(super) fn env_snapshot_detail(&self) -> EnvSnapshotDetail {
-        if self.session.visible_conversation_message_count() == 0 {
-            EnvSnapshotDetail::Minimal
-        } else {
-            EnvSnapshotDetail::Full
-        }
-    }
-
-    pub(super) fn build_env_snapshot(
-        &self,
-        reason: &str,
-        detail: EnvSnapshotDetail,
-    ) -> EnvSnapshot {
-        let (jcode_git_hash, jcode_git_dirty) = match detail {
-            // Never block on the git subprocesses behind this LazyLock: warm
-            // it in the background and report unknown until it is ready.
-            EnvSnapshotDetail::Full => match std::sync::LazyLock::get(&JCODE_REPO_SOURCE_STATE) {
-                Some(state) => state.clone(),
-                None => {
-                    static WARMING: std::sync::Once = std::sync::Once::new();
-                    WARMING.call_once(|| {
-                        let _ = std::thread::Builder::new()
-                            .name("jcode-repo-state".to_string())
-                            .spawn(|| {
-                                std::sync::LazyLock::force(&JCODE_REPO_SOURCE_STATE);
-                            });
-                    });
-                    (None, None)
-                }
-            },
-            EnvSnapshotDetail::Minimal => (None, None),
-        };
-
-        let working_dir = self.session.working_dir.clone();
-        let working_git = match detail {
-            EnvSnapshotDetail::Full => working_dir
-                .as_deref()
-                .and_then(|dir| git_state_for_snapshot(Path::new(dir))),
-            EnvSnapshotDetail::Minimal => None,
-        };
-
-        EnvSnapshot {
-            captured_at: Utc::now(),
-            reason: reason.to_string(),
-            session_id: self.session.id.clone(),
-            working_dir,
-            provider: self.provider.name().to_string(),
-            model: self.provider.model().to_string(),
-            jcode_version: jcode_build_meta::version().to_string(),
-            jcode_git_hash,
-            jcode_git_dirty,
-            os: std::env::consts::OS.to_string(),
-            arch: std::env::consts::ARCH.to_string(),
-            pid: std::process::id(),
-            is_selfdev: self.session.is_self_dev(),
-            is_debug: self.session.is_debug,
-            is_canary: self.session.is_canary,
-            testing_build: self.session.testing_build.clone(),
-            working_git,
-        }
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::message::{Message, ToolDefinition};
-    use crate::provider::{EventStream, Provider};
-    use crate::tool::Registry;
-    use anyhow::Result;
-    use async_trait::async_trait;
-    use std::sync::Arc;
-
-    /// A stand-in for the multiplexing OpenRouter slot: the machine-facing
-    /// `name()` is the transport, while the runtime it executes is a direct
-    /// OpenAI-compatible profile. A concrete runtime instance reports the
-    /// lowercase `openrouter` instead; both tag the same sessions.
-    struct MultiplexedSlotProvider;
-
-    #[async_trait]
-    impl Provider for MultiplexedSlotProvider {
-        async fn complete(
-            &self,
-            _messages: &[Message],
-            _tools: &[ToolDefinition],
-            _system: &str,
-            _resume_session_id: Option<&str>,
-        ) -> Result<EventStream> {
-            Err(anyhow::anyhow!(
-                "the log context test never completes a call"
-            ))
-        }
-
-        fn name(&self) -> &str {
-            "OpenRouter"
-        }
-
-        fn display_name(&self) -> String {
-            "DeepSeek".to_string()
-        }
-
-        fn fork(&self) -> Arc<dyn Provider> {
-            Arc::new(MultiplexedSlotProvider)
-        }
-    }
-
-    /// The log prefix must name the profile the session talks to. `name()` is
-    /// the transport slot that also serves every direct OpenAI-compatible
-    /// profile, so it tagged DeepSeek sessions as `prv:openrouter` (issue #1286).
-    #[tokio::test]
-    async fn log_context_names_the_profile_not_the_transport_slot() {
-        // `Agent::new` only builds in-memory session state, so the test needs
-        // no `JCODE_HOME`, and it must not set one either: the crate's tests
-        // run in parallel.
-        let provider: Arc<dyn Provider> = Arc::new(MultiplexedSlotProvider);
-        let registry = Registry::new(provider.clone()).await;
-        let agent = Agent::new(provider, registry);
-
-        agent.set_log_context();
-
-        let context = logging::current_context_snapshot();
-        assert_eq!(
-            context.provider.as_deref(),
-            Some("DeepSeek"),
-            "the log prefix must name the profile, not the slot"
-        );
-    }
-}
-
-```
-
-### Core Architecture Module: `crates/jcode-app-core/src/agent/idle_hibernation.rs`
-```
-use super::*;
-
-/// Only derived, reproducible allocations are included here. Canonical
-/// transcript, frozen prompts/tools, rewind undo, provider and hook state stay
-/// resident. Reloading a Session is not a transparent wake operation.
-#[derive(Debug)]
-pub(crate) struct IdleCacheRelease {
-    pub provider_cache_bytes: usize,
-    pub tool_index_entries: usize,
-}
-
-impl Agent {
-    /// Caller must hold the idle Agent reservation. Never checkpoint here:
-    /// save_prepared can succeed without writing under a migration lease.
-    /// Keeping the source history means waking is simply lazy cache rebuilding,
-    /// with no disk dependency, lifecycle hooks or environment resnapshotting.
-    pub(crate) fn hibernate_idle_caches(&mut self) -> Option<IdleCacheRelease> {
-        if crate::turn_cancel_registry::has_active_turn(self.session_id())
-            || self.session.migration_lease_block().is_some()
-            || !self.pending_alerts.is_empty()
-        {
-            return None;
-        }
-        let queue = self.soft_interrupt_queue.try_lock().ok()?;
-        if !queue.is_empty() {
-            return None;
-        }
-        let compaction = self.registry.compaction();
-        let manager = compaction.try_read().ok()?;
-        if manager.is_compacting() {
-            return None;
-        }
-        // A backgrounded tool can outlive the Agent lock. Do not disturb even
-        // derived state until every tool belonging to this history has settled.
-        if self.session.messages.iter().any(|message| {
-            message.content.iter().any(|block| match block {
-                ContentBlock::ToolUse { id, .. } => crate::tool::inflight::is_tool_in_flight(id),
-                _ => false,
-            })
-        }) {
-            return None;
-        }
-
-        let released = IdleCacheRelease {
-            provider_cache_bytes: self
-                .session
-                .memory_profile_snapshot()
-                .provider_cache_json_bytes,
-            tool_index_entries: self.tool_call_ids.len() + self.tool_result_ids.len(),
-        };
-        self.session.release_provider_messages_cache();
-        self.tool_call_ids = HashSet::new();
-        self.tool_result_ids = HashSet::new();
-        self.tool_output_scan_index = 0;
-        Some(released)
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    struct TestHome(Option<std::ffi::OsString>, tempfile::TempDir);
-    impl TestHome {
-        fn new() -> Self {
-            let previous = std::env::var_os("JCODE_HOME");
-            let home = tempfile::tempdir().unwrap();
-            crate::env::set_var("JCODE_HOME", home.path());
-            Self(previous, home)
-        }
-    }
-    impl Drop for TestHome {
-        fn drop(&mut self) {
-            match self.0.take() {
-                Some(value) => crate::env::set_var("JCODE_HOME", value),
-                None => crate::env::remove_var("JCODE_HOME"),
-            }
-        }
-    }
-
-    struct TestProvider;
-    #[async_trait::async_trait]
-    impl Provider for TestProvider {
-        async fn complete(
-            &self,
-            _: &[Message],
-            _: &[ToolDefinition],
-            _: &str,
-            _: Option<&str>,
-        ) -> Result<crate::provider::EventStream> {
-            anyhow::bail!("cache hibernation must not invoke the provider")
-        }
-        fn name(&self) -> &str {
-            "hibernation-test"
-        }
-        fn fork(&self) -> Arc<dyn Provider> {
-            Arc::new(Self)
-        }
-    }
-
-    fn agent() -> Agent {
-        Agent::build_base(
-            Arc::new(TestProvider),
-            Registry::empty(),
-            Session::create_with_id(id::new_id("session_idle_test"), None, None),
-            None,
-            HashSet::new(),
-        )
-    }
-
-    fn paired_tool_history(agent: &mut Agent, tool_id: &str, payload: String) {
-        agent.add_message(
-            Role::Assistant,
-            vec![ContentBlock::ToolUse {
-                id: tool_id.into(),
-                name: "read".into(),
-                input: serde_json::json!({"file_path": "test.txt"}),
-                thought_signature: None,
-            }],
-        );
-        agent.add_message(
-            Role::User,
-            vec![ContentBlock::ToolResult {
-                tool_use_id: tool_id.into(),
-                content: payload,
-                is_error: None,
-            }],
-        );
-    }
-
-    #[test]
-    fn idle_hibernation_releases_cache_and_rebuilds_exact_history_and_indexes() {
-        let _env = crate::storage::lock_test_env();
-        let mut agent = agent();
-        paired_tool_history(&mut agent, "tool_old", "large result ".repeat(100_000));
-        assert_eq!(agent.repair_missing_tool_outputs(), 0);
-        let expected = serde_json::to_value(&agent.session).unwrap();
-        let provider_messages = agent.session.messages_for_provider().to_vec();
-        let frozen_tools = vec![ToolDefinition {
-            name: "frozen".into(),
-            description: "keep original tool surface".into(),
-            input_schema: serde_json::json!({"type": "object"}),
-            defer_loading: false,
-        }];
-        agent.locked_tools = Some(frozen_tools);
-        agent.agents_md_snapshot.0 = Some("Frozen instructions, not recaptured on wake".into());
-        agent.provider_session_id = Some("upstream-live-session".into());
-        agent.rewind_undo_snapshot = Some(RewindUndoSnapshot {
-            messages: agent.session.messages.clone(),
-            provider_session_id: Some("undo-provider".into()),
-            session_provider_session_id: None,
-            visible_message_count: 2,
-        });
-        let released = agent.hibernate_idle_caches().unwrap();
-        assert!(released.provider_cache_bytes > 1_000_000);
-        assert_eq!(released.tool_index_entries, 2);
-        assert_eq!(
-            agent
-                .session
-                .memory_profile_snapshot()
-                .provider_cache_message_count,
-            0
-        );
-        assert_eq!(agent.tool_call_ids.capacity(), 0);
-        assert_eq!(agent.tool_result_ids.capacity(), 0);
-        assert_eq!(serde_json::to_value(&agent.session).unwrap(), expected);
-        assert_eq!(
-            agent.provider_session_id.as_deref(),
-            Some("upstream-live-session")
-        );
-        assert_eq!(agent.locked_tools.as_ref().unwrap()[0].name, "frozen");
-        assert_eq!(
-            agent.agents_md_snapshot.0.as_deref(),
-            Some("Frozen instructions, not recaptured on wake")
-        );
-        assert_eq!(
-            agent.rewind_undo_snapshot.as_ref().unwrap().messages.len(),
-            2
-        );
-        assert_eq!(
-            serde_json::to_value(agent.session.messages_for_provider()).unwrap(),
-            serde_json::to_value(provider_messages).unwrap()
-        );
-        // The next turn's repair scan rebuilds from retained history. Previously
-        // paired results must not gain synthetic duplicates after eviction.
-        paired_tool_history(&mut agent, "tool_new", "next result".into());
-        assert_eq!(agent.repair_missing_tool_outputs(), 0);
-        assert_eq!(agent.session.messages.len(), 4);
-        assert!(agent.tool_result_ids.contains("tool_old"));
-        assert!(agent.tool_result_ids.contains("tool_new"));
-        assert_eq!(agent.tool_output_scan_index, 4);
-    }
-
-    #[test]
-    fn idle_hibernation_refuses_queued_alerts_busy_compaction_and_live_tools() {
-        let _env = crate::storage::lock_test_env();
-        let mut agent = agent();
-        paired_tool_history(&mut agent, "tool_hibernation_inflight", "result".into());
-        agent.session.messages_for_provider();
-        agent.pending_alerts.push("pending delivery".into());
-        assert!(agent.hibernate_idle_caches().is_none());
-        agent.pending_alerts.clear();
-        let queue = agent.soft_interrupt_queue();
-        queue.lock().unwrap().push(SoftInterruptMessage {
-            content: "scheduled wake".into(),
-            images: Vec::new(),
-            urgent: false,
-            source: SoftInterruptSource::User,
-            client_id: None,
-        });
-        assert!(agent.hibernate_idle_caches().is_none());
-        queue.lock().unwrap().clear();
-        let queue_guard = queue.lock().unwrap();
-        assert!(agent.hibernate_idle_caches().is_none());
-        drop(queue_guard);
-        let compaction = agent.registry.compaction();
-        let compaction_guard = compaction.try_write().unwrap();
-        assert!(agent.hibernate_idle_caches().is_none());
-        drop(compaction_guard);
-        let tool = crate::tool::inflight::mark_tool_in_flight("tool_hibernation_inflight").unwrap();
-        assert!(agent.hibernate_idle_caches().is_none());
-        assert_eq!(
-            agent
-                .session
-                .memory_profile_snapshot()
-                .provider_cache_message_count,
-            2
-        );
-        drop(tool);
-        let turn = crate::turn_cancel_registry::register_active_turn(
-            agent.session_id(),
-            InterruptSignal::new(),
-        );
-        assert!(agent.hibernate_idle_caches().is_none());
-        drop(turn);
-        assert!(agent.hibernate_idle_caches().is_some());
-    }
-
-    #[test]
-    fn idle_hibernation_does_not_write_session_and_refuses_migration_lease() {
-        let _env = crate::storage::lock_test_env();
-        let home = TestHome::new();
-        let mut agent = agent();
-        paired_tool_history(&mut agent, "tool_saved", "saved result".into());
-        agent.session.save_prepared().unwrap();
-        let path = crate::session::session_path(agent.session_id()).unwrap();
-        let before = std::fs::read(&path).unwrap();
-        let modified = std::fs::metadata(&path).unwrap().modified().unwrap();
-        agent.session.messages_for_provider();
-        assert!(agent.hibernate_idle_caches().is_some());
-        assert_eq!(std::fs::read(&path).unwrap(), before);
-        assert_eq!(
-            std::fs::metadata(&path).unwrap().modified().unwrap(),
-            modified
-        );
-
-    
-```
-
-### Core Architecture Module: `crates/jcode-app-core/src/agent/inline_tail.rs`
-```
-//! Rolling live-output tail for inline swarm workers.
-//!
-//! The coordinator's inline gallery/dock renders a small viewport of each
-//! worker's recent activity. Streaming only the in-progress assistant text
-//! had two failure modes:
-//!
-//! 1. Workers spend most wall-clock time inside tool calls, during which no
-//!    text streams, so the viewport froze on stale prose for the duration.
-//! 2. `text_content` resets on every API call, so the viewport blanked at
-//!    each turn/continuation boundary.
-//!
-//! [`InlineTailBuffer`] fixes both: it keeps a rolling, capped buffer of
-//! *committed* activity lines (finished text segments and tool markers) that
-//! survives across turns, plus the current *live* streaming text segment.
-//! Tool executions are interleaved as `⚙ name · summary` markers, updated in
-//! place with a duration or error state on completion.
-
-use std::collections::VecDeque;
-
-/// Max committed lines retained (matches the gallery viewport budget).
-const MAX_LINES: usize = 14;
-/// Max total characters in the rendered tail (bus payload cap).
-const MAX_CHARS: usize = 1400;
-/// Max characters of a tool marker's input summary.
-const MAX_SUMMARY_CHARS: usize = 60;
-
-/// Rolling tail of a worker's recent activity: committed lines (text +
-/// tool markers) plus the live in-progress assistant text.
-#[derive(Debug, Default)]
-pub(crate) struct InlineTailBuffer {
-    /// Finished activity lines, oldest first, capped to [`MAX_LINES`].
-    committed: VecDeque<String>,
-    /// In-progress assistant text for the current stream (replaced wholesale
-    /// on every delta, committed at message end, discarded on rollback).
-    live: String,
-    /// Whether the last committed line is an in-flight tool marker that
-    /// [`Self::finish_tool`] should update in place.
-    pending_tool_marker: bool,
-}
-
-impl InlineTailBuffer {
-    /// Replace the live streaming text with the accumulated `text` so far.
-    pub(crate) fn set_live(&mut self, text: &str) {
-        self.live.clear();
-        self.live.push_str(text);
-    }
-
-    /// Commit the live text into the rolling buffer (end of a message) and
-    /// clear it. Empty/whitespace-only live text is discarded.
-    pub(crate) fn commit_live(&mut self) {
-        let live = std::mem::take(&mut self.live);
-        for line in live.lines().filter(|l| !l.trim().is_empty()) {
-            self.push_committed(line.to_string());
-        }
-    }
-
-    /// Discard the live text (mid-stream retry rollback replays from the top).
-    pub(crate) fn clear_live(&mut self) {
-        self.live.clear();
-    }
-
-    /// Record a tool execution starting. Any live text is committed first so
-    /// ordering in the tail matches what actually happened.
-    pub(crate) fn start_tool(&mut self, name: &str, input: &serde_json::Value) {
-        self.commit_live();
-        let summary = tool_marker_summary(name, input);
-        let marker = if summary.is_empty() {
-            format!("⚙ {name}")
-        } else {
-            format!("⚙ {name} · {summary}")
-        };
-        self.push_committed(marker);
-        self.pending_tool_marker = true;
-    }
-
-    /// Record the in-flight tool finishing, updating its marker in place with
-    /// a duration (and error flag). If the marker was already evicted by
-    /// buffer pressure, this is a no-op.
-    pub(crate) fn finish_tool(&mut self, elapsed_secs: f64, is_error: bool) {
-        if !self.pending_tool_marker {
-            return;
-        }
-        self.pending_tool_marker = false;
-        if let Some(last) = self.committed.back_mut() {
-            let status = if is_error { " ✗" } else { "" };
-            last.push_str(&format!(" ({}){status}", humanize_secs(elapsed_secs)));
-        }
-    }
-
-    /// Render the tail for the bus: committed lines then live lines, bounded
-    /// to the last [`MAX_LINES`] lines / [`MAX_CHARS`] chars.
-    pub(crate) fn render(&self) -> String {
-        let live_lines = self
-            .live
-            .lines()
-            .filter(|l| !l.trim().is_empty())
-            .collect::<Vec<_>>();
-        let mut lines: Vec<&str> = self
-            .committed
-            .iter()
-            .map(String::as_str)
-            .chain(live_lines)
-            .collect();
-        if lines.len() > MAX_LINES {
-            lines.drain(..lines.len() - MAX_LINES);
-        }
-        let mut tail = lines.join("\n");
-        if tail.len() > MAX_CHARS {
-            let start = floor_char_boundary(&tail, tail.len() - MAX_CHARS);
-            tail = tail[start..].to_string();
-        }
-        tail
-    }
-
-    fn push_committed(&mut self, line: String) {
-        // A new committed line supersedes any pending in-place marker update
-        // ordering (finish_tool only touches the true last line).
-        self.pending_tool_marker = false;
-        self.committed.push_back(line);
-        while self.committed.len() > MAX_LINES {
-            self.committed.pop_front();
-        }
-    }
-}
-
-/// Compact one-line summary of a tool's input for the activity marker.
-/// Prefers the model-provided `intent`, then well-known per-tool fields.
-fn tool_marker_summary(name: &str, input: &serde_json::Value) -> String {
-    let raw = jcode_message_types::ToolCall::intent_from_input(input)
-        .or_else(|| {
-            let field = match name {
-                "bash" => "command",
-                "read" | "write" => "file_path",
-                "edit" | "multiedit" => "file_path",
-                "replace" => "pattern",
-                "agentgrep" | "websearch" => "query",
-                "webfetch" => "url",
-                "task" | "subagent" => "description",
-                _ => return None,
-            };
-            input
-                .get(field)
-                .and_then(|v| v.as_str())
-                .map(str::to_string)
-        })
-        .unwrap_or_default();
-    let flat = raw.split_whitespace().collect::<Vec<_>>().join(" ");
-    if flat.chars().count() > MAX_SUMMARY_CHARS {
-        let mut out: String = flat.chars().take(MAX_SUMMARY_CHARS - 1).collect();
-        out.push('…');
-        out
-    } else {
-        flat
-    }
-}
-
-/// "3s" / "2m10s" style duration for tool markers.
-fn humanize_secs(secs: f64) -> String {
-    if secs < 10.0 {
-        format!("{secs:.1}s")
-    } else if secs < 60.0 {
-        format!("{}s", secs as u64)
-    } else {
-        let total = secs as u64;
-        format!("{}m{}s", total / 60, total % 60)
-    }
-}
-
-/// Largest byte index `<= index` that is a UTF-8 char boundary in `text`.
-fn floor_char_boundary(text: &str, index: usize) -> usize {
-    if index >= text.len() {
-        return text.len();
-    }
-    let mut boundary = index;
-    while boundary > 0 && !text.is_char_boundary(boundary) {
-        boundary -= 1;
-    }
-    boundary
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn live_text_renders_and_survives_commit() {
-        let mut tail = InlineTailBuffer::default();
-        tail.set_live("thinking about the fix\nsecond line");
-        assert_eq!(tail.render(), "thinking about the fix\nsecond line");
-        tail.commit_live();
-        // Next stream starts blank but the previous output is retained.
-        tail.set_live("");
-        assert_eq!(tail.render(), "thinking about the fix\nsecond line");
-    }
-
-    #[test]
-    fn tool_markers_interleave_and_complete_in_place() {
-        let mut tail = InlineTailBuffer::default();
-        tail.set_live("Let me check the render pipeline.");
-        tail.start_tool(
-            "bash",
-            &serde_json::json!({"command": "cargo build --profile selfdev"}),
-        );
-        let mid = tail.render();
-        assert!(
-            mid.contains("Let me check the render pipeline."),
-            "live text must commit before the marker: {mid}"
-        );
-        assert!(
-            mid.contains("⚙ bash · cargo build --profile selfdev"),
-            "{mid}"
-        );
-
-        tail.finish_tool(47.2, false);
-        assert!(tail.render().contains("(47s)"), "{}", tail.render());
-
-        tail.start_tool("edit", &serde_json::json!({"file_path": "src/ui.rs"}));
-        tail.finish_tool(0.3, true);
-        let done = tail.render();
-        assert!(done.contains("⚙ edit · src/ui.rs (0.3s) ✗"), "{done}");
-    }
-
-    #[test]
-    fn marker_prefers_intent_over_raw_input() {
-        let mut tail = InlineTailBuffer::default();
-        tail.start_tool(
-            "bash",
-            &serde_json::json!({"command": "x", "intent": "run the ui tests"}),
-        );
-        assert!(tail.render().contains("⚙ bash · run the ui tests"));
-    }
-
-    #[test]
-    fn rollback_discards_live_but_keeps_committed() {
-        let mut tail = InlineTailBuffer::default();
-        tail.start_tool("read", &serde_json::json!({"file_path": "a.rs"}));
-        tail.finish_tool(0.1, false);
-        tail.set_live("partial output that gets replayed");
-        tail.clear_live();
-        let out = tail.render();
-        assert!(out.contains("⚙ read"), "{out}");
-        assert!(!out.contains("partial output"), "{out}");
-    }
-
-    #[test]
-    fn caps_lines_and_chars_and_summary_length() {
-        let mut tail = InlineTailBuffer::default();
-        for i in 0..40 {
-            tail.set_live(&format!("line number {i}"));
-            tail.commit_live();
-        }
-        let out = tail.render();
-        assert!(out.lines().count() <= MAX_LINES);
-        assert!(out.contains("line number 39"));
-        assert!(!out.contains("line number 0\n"));
-
-        let huge = "x".repeat(5000);
-        tail.set_live(&huge);
-        assert!(tail.render().len() <= MAX_CHARS);
-
-        let mut tail = InlineTailBuffer::default();
-        let long_cmd = "cargo test ".repeat(30);
-        tail.start_tool("bash", &serde_json::json!({ "command": long_cmd }));
-        let line = tail.render();
-        assert!(line.chars().count() < 80, "summary must truncate: {line}");
-        assert!(line.contains('…'), "{line}");
-    }
-
-    #[test]
-    fn finish_without_pending_marker_is_noop() {
-        let mut tail = InlineTailBuffer::default();
-        tail.se
-```
-
-### Core Architecture Module: `crates/jcode-app-core/src/agent/interrupts.rs`
-```
-use super::Agent;
-use crate::logging;
-use crate::message::{ContentBlock, Role};
-use crate::protocol::ServerEvent;
-use crate::session::StoredDisplayRole;
-use anyhow::Result;
-use jcode_agent_runtime::{
-    InterruptSignal, SoftInterruptMessage, SoftInterruptQueue, SoftInterruptSource,
-};
-use std::sync::Arc;
-
-fn soft_interrupt_session_display_role(source: SoftInterruptSource) -> Option<StoredDisplayRole> {
-    match source {
-        SoftInterruptSource::User => None,
-        SoftInterruptSource::System => Some(StoredDisplayRole::System),
-        SoftInterruptSource::BackgroundTask => Some(StoredDisplayRole::BackgroundTask),
-    }
-}
-
-fn soft_interrupt_protocol_display_role(source: SoftInterruptSource) -> Option<String> {
-    match source {
-        SoftInterruptSource::User => None,
-        SoftInterruptSource::System => Some("system".to_string()),
-        SoftInterruptSource::BackgroundTask => Some("background_task".to_string()),
-    }
-}
-
-#[derive(Debug, Clone)]
-pub(super) struct InjectedSoftInterrupt {
-    pub(super) content: String,
-    pub(super) source: SoftInterruptSource,
-    /// Caller ids of the queued messages combined into this injection, in
-    /// queue order. Messages queued without an id contribute nothing.
-    pub(super) client_ids: Vec<String>,
-}
-
-pub(super) enum NoToolCallOutcome {
-    Break,
-    ContinueWithoutEvent,
-    ContinueWithSoftInterrupt {
-        injected: Vec<InjectedSoftInterrupt>,
-        point: &'static str,
-    },
-}
-
-pub(super) enum PostToolInterruptOutcome {
-    NoInterrupt,
-    SoftInterrupt {
-        injected: Vec<InjectedSoftInterrupt>,
-        point: &'static str,
-    },
-}
-
-impl Agent {
-    pub fn restore_persisted_soft_interrupts(&self) -> usize {
-        let restored = match crate::soft_interrupt_store::take(self.session_id()) {
-            Ok(items) => items,
-            Err(err) => {
-                logging::warn(&format!(
-                    "Failed to restore persisted soft interrupts for {}: {}",
-                    self.session_id(),
-                    err
-                ));
-                return 0;
-            }
-        };
-
-        if restored.is_empty() {
-            return 0;
-        }
-
-        let restored_count = restored.len();
-        if let Ok(mut queue) = self.soft_interrupt_queue.lock() {
-            queue.extend(restored);
-        } else {
-            logging::warn(&format!(
-                "Failed to restore persisted soft interrupts for {} because queue lock was poisoned",
-                self.session_id()
-            ));
-            return 0;
-        }
-
-        logging::info(&format!(
-            "Restored {} persisted soft interrupt(s) for session {}",
-            restored_count,
-            self.session_id()
-        ));
-        restored_count
-    }
-
-    pub fn persist_soft_interrupt_snapshot(&self) {
-        let pending = match self.soft_interrupt_queue.lock() {
-            Ok(queue) => queue.clone(),
-            Err(_) => {
-                logging::warn(&format!(
-                    "Failed to snapshot soft interrupts for {} because queue lock was poisoned",
-                    self.session_id()
-                ));
-                return;
-            }
-        };
-
-        if let Err(err) = crate::soft_interrupt_store::overwrite(self.session_id(), &pending) {
-            logging::warn(&format!(
-                "Failed to persist {} soft interrupt(s) for {}: {}",
-                pending.len(),
-                self.session_id(),
-                err
-            ));
-        }
-    }
-
-    /// Add a swarm alert to be injected into the next turn
-    pub fn push_alert(&mut self, alert: String) {
-        self.pending_alerts.push(alert);
-    }
-
-    /// Take all pending alerts (clears the queue)
-    pub fn take_alerts(&mut self) -> Vec<String> {
-        std::mem::take(&mut self.pending_alerts)
-    }
-
-    /// Queue a soft interrupt message to be injected at the next safe point.
-    /// This method can be called even while the agent is processing (uses separate lock).
-    pub fn queue_soft_interrupt(
-        &self,
-        content: String,
-        images: Vec<(String, String)>,
-        urgent: bool,
-        source: SoftInterruptSource,
-    ) {
-        self.queue_soft_interrupt_with_id(content, images, urgent, source, None);
-    }
-
-    /// Like [`queue_soft_interrupt`](Self::queue_soft_interrupt), with an
-    /// opaque caller id echoed back in `SoftInterruptInjected`.
-    pub fn queue_soft_interrupt_with_id(
-        &self,
-        content: String,
-        images: Vec<(String, String)>,
-        urgent: bool,
-        source: SoftInterruptSource,
-        client_id: Option<String>,
-    ) {
-        let content_bytes = content.len();
-        let content_chars = content.chars().count();
-        let image_count = images.len();
-        if let Ok(mut queue) = self.soft_interrupt_queue.lock() {
-            let pending_before = queue.len();
-            queue.push(SoftInterruptMessage {
-                content,
-                images,
-                urgent,
-                source,
-                client_id,
-            });
-            logging::info(&format!(
-                "AGENT_SOFT_INTERRUPT_QUEUE_PUSH session={} source={:?} urgent={} content_bytes={} content_chars={} image_count={} pending_before={} pending_after={}",
-                self.session_id(),
-                source,
-                urgent,
-                content_bytes,
-                content_chars,
-                image_count,
-                pending_before,
-                queue.len()
-            ));
-        } else {
-            logging::warn(&format!(
-                "AGENT_SOFT_INTERRUPT_QUEUE_PUSH_FAILED session={} source={:?} urgent={} content_bytes={} content_chars={} image_count={} reason=queue_lock_poisoned",
-                self.session_id(),
-                source,
-                urgent,
-                content_bytes,
-                content_chars,
-                image_count
-            ));
-        }
-    }
-
-    /// Get a handle to the soft interrupt queue.
-    /// The server can use this to queue interrupts without holding the agent lock.
-    pub fn soft_interrupt_queue(&self) -> SoftInterruptQueue {
-        Arc::clone(&self.soft_interrupt_queue)
-    }
-
-    /// Get a handle to the background tool signal.
-    /// The server can use this to signal "move tool to background" without holding the agent lock.
-    pub fn background_tool_signal(&self) -> InterruptSignal {
-        self.background_tool_signal.clone()
-    }
-
-    pub fn graceful_shutdown_signal(&self) -> InterruptSignal {
-        self.graceful_shutdown.clone()
-    }
-
-    pub fn request_graceful_shutdown(&self) {
-        self.graceful_shutdown.fire();
-    }
-
-    pub(super) fn is_graceful_shutdown(&self) -> bool {
-        self.graceful_shutdown.is_set()
-    }
-
-    /// Check if there are pending soft interrupts
-    pub fn has_soft_interrupts(&self) -> bool {
-        self.soft_interrupt_queue
-            .lock()
-            .map(|q| !q.is_empty())
-            .unwrap_or(false)
-    }
-
-    /// Check if there's an urgent soft interrupt that should skip remaining tools
-    pub fn has_urgent_interrupt(&self) -> bool {
-        self.soft_interrupt_queue
-            .lock()
-            .map(|q| q.iter().any(|m| m.urgent))
-            .unwrap_or(false)
-    }
-
-    /// Get count of queued soft interrupts
-    pub fn soft_interrupt_count(&self) -> usize {
-        self.soft_interrupt_queue
-            .lock()
-            .map(|q| q.len())
-            .unwrap_or(0)
-    }
-
-    /// Get count of pending alerts
-    pub fn pending_alert_count(&self) -> usize {
-        self.pending_alerts.len()
-    }
-
-    /// Get pending alerts (for debug visibility)
-    pub fn pending_alerts_preview(&self) -> Vec<String> {
-        self.pending_alerts
-            .iter()
-            .take(10)
-            .map(|s| {
-                if s.len() > 100 {
-                    format!("{}...", crate::util::truncate_str(s, 100))
-                } else {
-                    s.clone()
-                }
-            })
-            .collect()
-    }
-
-    /// Get comprehensive debug info about agent internal state
-    pub fn debug_info(&self) -> serde_json::Value {
-        serde_json::json!({
-            "provider": self.provider.name(),
-            "model": self.provider.model(),
-            "provider_session_id": self.provider_session_id,
-            "last_upstream_provider": self.last_upstream_provider,
-            "last_connection_type": self.last_connection_type,
-            "active_skill": self.active_skill,
-            "allowed_tools": self.allowed_tools,
-            "disabled_tools": self.disabled_tools,
-            "session": {
-                "id": self.session.id,
-                "is_canary": self.session.is_canary,
-                "model": self.session.model,
-                "working_dir": self.session.working_dir,
-                "message_count": self.session.messages.len(),
-            },
-            "interrupts": {
-                "soft_interrupt_count": self.soft_interrupt_count(),
-                "has_urgent": self.has_urgent_interrupt(),
-                "pending_alert_count": self.pending_alert_count(),
-                "soft_interrupts": self.soft_interrupts_preview(),
-                "pending_alerts": self.pending_alerts_preview(),
-            },
-            "cache_tracker": {
-                "turn_count": self.cache_tracker.turn_count(),
-                "had_violation": self.cache_tracker.had_violation(),
-            },
-            "features": {
-                "memory_enabled": self.memory_enabled,
-            },
-            "token_usage": {
-                "input": self.last_usage.input_tokens,
-                "output": self.last_usage.output_tokens,
-                "cache_read": self.last_usage.cache_read_input_tokens,
-                "cache_write": self.last_usage.cache_creation_input_tokens,
-            },
-        })
-    }
-
-    pub fn debug_memory_profile(&self) -> serde_json::Value {
-        let process = crate::process_memory::snapshot_with_source("agent:memory");
-        
-```
-
-### Core Architecture Module: `crates/jcode-app-core/src/agent/messages.rs`
-```
-use super::*;
-
-impl Agent {
-    /// Keep failed turns visible after reconnect without adding diagnostic text
-    /// to the provider's conversation context.
-    pub(crate) fn persist_turn_error(&mut self, message: &str) -> anyhow::Result<()> {
-        self.session
-            .record_replay_display_message("error", None, message);
-        self.persist_session_now()
-    }
-
-    pub(crate) fn add_message(&mut self, role: Role, content: Vec<ContentBlock>) -> String {
-        let id = self.session.add_message(role, content);
-        let compaction = self.registry.compaction();
-        if let Ok(mut manager) = compaction.try_write() {
-            if let Some(message) = self.session.messages.last() {
-                manager.notify_message_added_blocks(&message.content);
-            } else {
-                manager.notify_message_added();
-            }
-        }
-        id
-    }
-
-    pub(crate) fn add_message_with_display_role(
-        &mut self,
-        role: Role,
-        content: Vec<ContentBlock>,
-        display_role: Option<StoredDisplayRole>,
-    ) -> String {
-        let id = self
-            .session
-            .add_message_with_display_role(role, content, display_role);
-        let compaction = self.registry.compaction();
-        if let Ok(mut manager) = compaction.try_write() {
-            if let Some(message) = self.session.messages.last() {
-                manager.notify_message_added_blocks(&message.content);
-            } else {
-                manager.notify_message_added();
-            }
-        }
-        id
-    }
-
-    pub(crate) fn add_message_with_duration(
-        &mut self,
-        role: Role,
-        content: Vec<ContentBlock>,
-        duration_ms: Option<u64>,
-    ) -> String {
-        let id = self
-            .session
-            .add_message_with_duration(role, content, duration_ms);
-        let compaction = self.registry.compaction();
-        if let Ok(mut manager) = compaction.try_write() {
-            if let Some(message) = self.session.messages.last() {
-                manager.notify_message_added_blocks(&message.content);
-            } else {
-                manager.notify_message_added();
-            }
-        }
-        id
-    }
-
-    pub(crate) fn add_message_ext(
-        &mut self,
-        role: Role,
-        content: Vec<ContentBlock>,
-        duration_ms: Option<u64>,
-        token_usage: Option<crate::session::StoredTokenUsage>,
-    ) -> String {
-        let id = self
-            .session
-            .add_message_ext(role, content, duration_ms, token_usage);
-        let compaction = self.registry.compaction();
-        if let Ok(mut manager) = compaction.try_write() {
-            if let Some(message) = self.session.messages.last() {
-                manager.notify_message_added_blocks(&message.content);
-            } else {
-                manager.notify_message_added();
-            }
-        }
-        id
-    }
-}
-
-impl Agent {
-    /// Export the full conversation as a markdown transcript.
-    pub fn export_conversation_markdown(&self) -> String {
-        let mut md = String::new();
-        for msg in &self.session.messages {
-            let role_label = match msg.role {
-                Role::User => "User",
-                Role::Assistant => "Assistant",
-            };
-            md.push_str(&format!("### {}\n\n", role_label));
-            for block in &msg.content {
-                match block {
-                    ContentBlock::Text { text, .. } => {
-                        md.push_str(text);
-                        md.push_str("\n\n");
-                    }
-                    ContentBlock::Reasoning { text } => {
-                        md.push_str(&format!("*Thinking:* {}\n\n", text));
-                    }
-                    ContentBlock::ReasoningTrace { text } => {
-                        md.push_str(&format!("*Thinking:* {}\n\n", text));
-                    }
-                    ContentBlock::AnthropicThinking { thinking, .. } => {
-                        md.push_str(&format!("*Thinking:* {}\n\n", thinking));
-                    }
-                    ContentBlock::OpenAIReasoning { summary, .. } => {
-                        if !summary.is_empty() {
-                            md.push_str(&format!("*Thinking:* {}\n\n", summary.join("\n")));
-                        }
-                    }
-                    ContentBlock::ToolUse { name, input, .. } => {
-                        let input_str = serde_json::to_string_pretty(input)
-                            .unwrap_or_else(|_| input.to_string());
-                        md.push_str(&format!(
-                            "**Tool: `{}`**\n```json\n{}\n```\n\n",
-                            name, input_str
-                        ));
-                    }
-                    ContentBlock::ToolResult {
-                        content, is_error, ..
-                    } => {
-                        let label = if is_error == &Some(true) {
-                            "Error"
-                        } else {
-                            "Result"
-                        };
-                        // Truncate very long results
-                        let display = if content.len() > 2000 {
-                            format!(
-                                "{}... (truncated, {} chars total)",
-                                crate::util::truncate_str(content, 2000),
-                                content.len()
-                            )
-                        } else {
-                            content.clone()
-                        };
-                        md.push_str(&format!("**{}:**\n```\n{}\n```\n\n", label, display));
-                    }
-                    ContentBlock::Image { .. } => {
-                        md.push_str("[Image]\n\n");
-                    }
-                    ContentBlock::OpenAICompaction { .. } => {
-                        md.push_str("[OpenAI native compaction]\n\n");
-                    }
-                    ContentBlock::ToolReference { .. } | ContentBlock::ProviderNative { .. } => {}
-                }
-            }
-        }
-        md
-    }
-}
-
-impl Agent {
-    pub(super) fn messages_end_with_tool_result(messages: &[Message]) -> bool {
-        messages.iter().rev().any(|message| {
-            if !matches!(message.role, Role::User) {
-                return false;
-            }
-            if message
-                .content
-                .iter()
-                .any(|block| matches!(block, ContentBlock::ToolResult { .. }))
-            {
-                return true;
-            }
-            message.content.iter().any(|block| match block {
-                ContentBlock::Text { text, .. } => {
-                    let trimmed = text.trim();
-                    trimmed.starts_with("<system-reminder>")
-                        // The empty-post-tool continuation is itself a
-                        // User-role `<system-reminder>`. Counting it would let the
-                        // injected instruction keep this predicate true on its own,
-                        // so every later whitespace-only response appends another
-                        // continuation and spends another call, with no tool result
-                        // anywhere near.
-                        && !trimmed.starts_with(
-                            Self::EMPTY_POST_TOOL_CONTINUATION_PREFIX
-                        )
-                }
-                _ => false,
-            })
-        })
-    }
-}
-
-#[cfg(test)]
-mod durable_error_tests {
-    use super::*;
-
-    struct NoNetworkProvider;
-
-    #[async_trait::async_trait]
-    impl crate::provider::Provider for NoNetworkProvider {
-        async fn complete(
-            &self,
-            _: &[crate::message::Message],
-            _: &[crate::message::ToolDefinition],
-            _: &str,
-            _: Option<&str>,
-        ) -> anyhow::Result<crate::provider::EventStream> {
-            anyhow::bail!("test must not call provider")
-        }
-
-        fn name(&self) -> &str {
-            "mock"
-        }
-
-        fn fork(&self) -> Arc<dyn crate::provider::Provider> {
-            Arc::new(Self)
-        }
-    }
-
-    #[test]
-    fn failed_wake_error_is_saved_without_an_assistant_message() {
-        let _lock = crate::storage::lock_test_env();
-        let home = tempfile::tempdir().unwrap();
-        struct RestoreHome(Option<std::ffi::OsString>);
-        impl Drop for RestoreHome {
-            fn drop(&mut self) {
-                match self.0.take() {
-                    Some(value) => crate::env::set_var("JCODE_HOME", value),
-                    None => crate::env::remove_var("JCODE_HOME"),
-                }
-            }
-        }
-        let _restore = RestoreHome(std::env::var_os("JCODE_HOME"));
-        crate::env::set_var("JCODE_HOME", home.path());
-        let mut agent = Agent::new(Arc::new(NoNetworkProvider), Registry::empty());
-        agent.add_message_with_display_role(
-            Role::User,
-            vec![ContentBlock::Text {
-                text: "wake".into(),
-                cache_control: None,
-            }],
-            Some(StoredDisplayRole::System),
-        );
-        let error = anyhow::anyhow!("invalid_request_error: missing call_id")
-            .context("provider rejected wake");
-        let message = crate::util::format_error_chain(&error);
-        let message_count = agent.session.messages.len();
-        let provider_messages = serde_json::to_value(&agent.session.messages).unwrap();
-        agent.persist_turn_error(&message).unwrap();
-        let loaded = Session::load(agent.session_id()).unwrap();
-        assert_eq!(loaded.messages.len(), message_count);
-        assert_eq!(agent.session.messages.len(), message_count);
-        assert_eq!(
-            serde_json::to_value(&loaded.messages).unwrap(),
-            provider_messages
-        );
-        let history = crate::session::render_messages(&loaded);
-        assert_eq!(history.len(), 2);
-        assert_eq!(history[0].content, "wake");
-        assert_eq!(history[1].role, "error");
-        assert_eq!(history[1].
-```
-
-### Core Architecture Module: `crates/jcode-app-core/src/agent/prompting.rs`
-```
-use super::Agent;
-use crate::logging;
-use crate::message::{Message, ToolDefinition};
-
-impl Agent {
-    pub(crate) fn runtime_skills_snapshot(&self) -> serde_json::Value {
-        let registry = self.current_skills_snapshot();
-        let mut loaded = registry.list();
-        loaded.sort_by(|a, b| a.name.cmp(&b.name));
-        let skills: Vec<_> = loaded
-            .iter()
-            .map(|skill| {
-                serde_json::json!({
-                    "name": skill.name, "description": skill.description,
-                    "path": skill.path, "allowed_tools": skill.allowed_tools,
-                })
-            })
-            .collect();
-        let endorsed: Vec<_> = crate::skill::endorsed_skills().iter().map(|skill| serde_json::json!({
-            "name": skill.name, "description": skill.description, "category": skill.category,
-            "source": skill.source, "install": skill.install, "installed": registry.contains(skill.name),
-        })).collect();
-        serde_json::json!({"skills": skills, "endorsed": endorsed, "active_skill": self.active_skill})
-    }
-
-    pub(crate) fn runtime_agent_model_overrides(&self) -> serde_json::Value {
-        serde_json::json!(self.session.agent_model_overrides)
-    }
-
-    pub(crate) async fn runtime_context_snapshot(&self) -> serde_json::Value {
-        let mut context = self.debug_context().await;
-        context["messages"] = serde_json::json!(self.session.visible_conversation_messages());
-        context["context_window"] = serde_json::json!(self.provider_context_window());
-        context
-    }
-
-    /// Explicitly prepare/freeze the same tool surface used by provider turns.
-    /// Unlike `debug_context`, this may update the tool cache. It never calls a provider.
-    pub async fn prepare_debug_context(&mut self) -> serde_json::Value {
-        let prepared_tools = self.tool_definitions().await;
-        let mut context = self.debug_context().await;
-        context["prepared_tools"] = serde_json::json!(prepared_tools);
-        context
-    }
-
-    /// Inspect the next request's static context without inference, prewarming,
-    /// or locking a new tool snapshot. Pending memory is deliberately not consumed.
-    pub async fn debug_context(&self) -> serde_json::Value {
-        let prompt = self.build_system_prompt_split(None);
-        let current_tools = self.tool_definitions_for_debug().await;
-        let effective_tools = self.locked_tools.as_ref().unwrap_or(&current_tools);
-        let locked_tool_names = self.locked_tools.as_ref().map(|tools| {
-            tools
-                .iter()
-                .map(|tool| tool.name.as_str())
-                .collect::<Vec<_>>()
-        });
-        serde_json::json!({
-            "session_id": self.session.id,
-            "working_dir": self.session.working_dir,
-            "mode": if self.is_desktop_selfdev() { "desktop" }
-                else if self.session.is_canary { "cli" } else { "regular" },
-            "is_canary": self.session.is_canary,
-            "system_prompt": {
-                "static": prompt.static_part,
-                "dynamic": prompt.dynamic_part,
-                "pending_memory_included": false,
-            },
-            "tools_locked": self.locked_tools.is_some(),
-            "locked_tool_names": locked_tool_names,
-            "effective_tools": effective_tools,
-            "current_tools": current_tools,
-        })
-    }
-
-    pub(super) fn log_prompt_prefix_accounting(
-        &self,
-        split: &crate::prompt::SplitSystemPrompt,
-        tools: &[ToolDefinition],
-    ) {
-        let system_tokens = split.estimated_tokens();
-        let tool_tokens = ToolDefinition::aggregate_prompt_token_estimate(tools);
-        let prefix_tokens = system_tokens + tool_tokens;
-        logging::info(&format!(
-            "Prompt prefix estimate: total={} tokens (system={} tools={})",
-            prefix_tokens, system_tokens, tool_tokens
-        ));
-    }
-
-    pub(super) fn build_memory_prompt_nonblocking_shared(
-        &self,
-        messages: std::sync::Arc<[Message]>,
-        _memory_event_tx: Option<crate::memory::MemoryEventSink>,
-    ) -> Option<crate::memory::PendingMemory> {
-        if !self.memory_enabled {
-            return None;
-        }
-
-        let session_id = &self.session.id;
-
-        let fresh_user_turn = crate::message::ends_with_fresh_user_turn(&messages);
-        let pending = if fresh_user_turn {
-            crate::memory::take_pending_memory_for_project(
-                session_id,
-                self.session.working_dir.as_deref(),
-            )
-        } else {
-            None
-        };
-
-        // Use the persistent memory-agent pipeline as the single source of truth.
-        // Running both this and the legacy MemoryManager background retrieval path
-        // can prepare overlapping pending prompts for the same turn, which makes
-        // memory injection feel overly aggressive.
-        // Relevance results are consumed only at the start of a fresh user turn.
-        // Enqueuing again after every tool result runs the local embedding model
-        // for each provider continuation without creating an additional injection
-        // opportunity. One update per user turn keeps memory current while avoiding
-        // redundant 512-token inference during tool-heavy agent loops.
-        if fresh_user_turn {
-            crate::memory_agent::update_context_sync_with_dir(
-                session_id,
-                messages,
-                self.session.working_dir.clone(),
-            );
-        }
-
-        pending
-    }
-
-    /// Build split system prompt for better caching
-    /// Returns static (cacheable) and dynamic (not cached) parts separately
-    pub(super) fn build_system_prompt_split(
-        &self,
-        memory_prompt: Option<&str>,
-    ) -> crate::prompt::SplitSystemPrompt {
-        if let Some(ref override_prompt) = self.session.system_prompt {
-            return crate::prompt::SplitSystemPrompt {
-                static_part: override_prompt.clone(),
-                dynamic_part: String::new(),
-            };
-        }
-
-        // The active skill prompt is announced once in the transcript when the
-        // skill is activated (see `announce_active_skill`). Keeping it out of
-        // the system prompt means switching skills never invalidates the cache.
-        let skill_prompt: Option<String> = None;
-
-        // Frozen per session so skill installs never rewrite the cached
-        // system prefix. Later installs are announced in the transcript.
-        let available_skills = &self.prompt_skills_snapshot;
-
-        let working_dir = self
-            .session
-            .working_dir
-            .as_ref()
-            .map(std::path::PathBuf::from);
-
-        let (split, _context_info) = crate::prompt::build_system_prompt_split_with_agents_md(
-            skill_prompt.as_deref(),
-            available_skills,
-            self.session.is_canary,
-            memory_prompt,
-            working_dir.as_deref(),
-            self.agents_md_snapshot.clone(),
-        );
-
-        split
-    }
-
-    /// Non-blocking memory prompt - takes pending result and spawns check for next turn
-    #[cfg(test)]
-    pub(super) fn build_memory_prompt_nonblocking(
-        &self,
-        messages: &[Message],
-        _memory_event_tx: Option<crate::memory::MemoryEventSink>,
-    ) -> Option<crate::memory::PendingMemory> {
-        self.build_memory_prompt_nonblocking_shared(messages.to_vec().into(), _memory_event_tx)
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2151** (2026-11-13): **swarm: lane todo name uses the full spawn prompt (first 60 chars) instead of the short `label`**
-  *Symptoms*: **Type:** bug **Labels:** `bug`, `swarm`, `todo`  **Problem** When spawning a worker, the coordinator's lane todo is named with the **first 60 characters of the spawn prompt** (the full message), not the short `label`. Long prompts become unwieldy todo names that pollute the coordinator's plan and break `todo update` by short name (the plan already contains a todo named with the prompt text, so a different short name appears as a "duplicate todo name" error).  **Code** - `crates/jcode-app-core/src/tool/communicate.rs:1270-1283` — on `spawn`, `title` is computed as `prompt.lines().find(non-empty).chars().take(60)`; `label` is only used as a fallback when `title` is empty. `ensure_spawn_lane(&todos, &label, phase, &title, prompt, ...)` creates the lane with this long title as the todo name.  **Repro** 1. `swarm spawn` with `label: "providers-analyst"` and a long `initial_message` starting with "You are a codebase analyst. The repo root is /Users/mac/jcode ...". 2. The coordinator's todo plan now contains a todo named "You are a codebase analyst. The repo root is /Users/mac/jcode" (first 60 chars). 3. Trying `todo update` with the short name "providers-analyst" fails with "duplicate todo name" because the existing todo is named with the prompt text.  **Suggested fix** 1. Use `label` as the lane todo **name** (not the prompt). Keep the full prompt as the todo **description**/task body. 2. Concretely in `communicate.rs:1273-1277`: set `title = label`, and pass the prompt as the de
+- **Issue #2574** (2026-12-06): **master tip 32dae07db red: rustfmt drift, unused imports and a broken setup-hints test on top of the stale Cargo.lock**
+  *Symptoms*: ### Summary Master tip 32dae07db fails its own Format, Quality Guardrails and Build & Test gates beyond the already-reported stale Cargo.lock (#2561). Three new classes:  1. rustfmt drift in `crates/jcode-app-core/src/serverless_client/conversation.rs` (`cargo fmt -- --check` fails). 2. `cargo clippy --all-targets --all-features -- -D warnings` fails in `jcode-setup-hints`: unused `use std::process::Command` imports in `crates/jcode-setup-hints/src/keymap/macos_hotkeys.rs` (`read_symbolic_hotkeys`, `read_ghostty_keybinds`) and `crates/jcode-setup-hints/src/keymap/terminal.rs` (`read_ghostty_keybinds`), all superseded by `jcode_env::command`; plus `field_reassign_with_default` in `setup_hints_tests.rs`. 3. `setup_hints_tests::first_three_launches_can_include_hotkey_notice_too` fails: it builds a state with `hotkey_configured: true` but relies on `startup_spawn_hint_dismissed` being false, while the Default impl flips it to true (opt-in suppression), so `startup_hints_for_launch` returns None.  The size-budget ratchets also fail after the +31 LOC growth in `src/cli/provider_init.rs` and the new 1283-LOC `src/cli/provider_init_tests.rs` from this tip's serverless routing change.  ### Steps to reproduce 1. `git checkout 32dae07db` 2. `cargo fmt -- --check` (fails on conversation.rs) 3. `cargo clippy --all-targets --all-features -- -D warnings` (fails in jcode-setup-hints) 4. `cargo test -p jcode-setup-hints --lib` (first_three_launches_can_include_hotkey_notice_too panics)  ### E
 
-- **Issue #2139** (2026-11-13): **master: config_env_fingerprint test red since 5bfba140b, JCODE_RESUME_OPEN_ELSEWHERE missing from CONFIG_ENV_KEYS**
-  *Symptoms*: ### Summary `cargo test -p jcode-base --lib config_env_fingerprint_tracks_every_apply_env_override_var` fails on the current master tip: `Config::apply_env_overrides` reads `JCODE_RESUME_OPEN_ELSEWHERE` (added in 5bfba140b) but the constant `CONFIG_ENV_KEYS` in `crates/jcode-base/src/config.rs` was not updated.  ### Steps to reproduce 1. `cargo test -p jcode-base --lib config_env_fingerprint_tracks_every_apply_env_override_var`  ### Expected The fingerprint test passes: every env var read by `Config::apply_env_overrides` is listed in `CONFIG_ENV_KEYS`.  ### Actual ``` thread 'config::tests::config_env_fingerprint_tracks_every_apply_env_override_var' panicked at crates/jcode-base/src/config_tests.rs:990:5: CONFIG_ENV_KEYS must include every env var read by Config::apply_env_overrides; missing: ["JCODE_RESUME_OPEN_ELSEWHERE"] ``` The key is read in `crates/jcode-base/src/config/env_overrides.rs:303` next to `JCODE_RESUME_TIME`, but only `JCODE_RESUME_PROJECT_SCOPE` and `JCODE_RESUME_TIME` exist in the `CONFIG_ENV_KEYS` list in `crates/jcode-base/src/config.rs:122`.  ### Proposed fix Add `"JCODE_RESUME_OPEN_ELSEWHERE"` to `CONFIG_ENV_KEYS` in `crates/jcode-base/src/config.rs`, next to the other `JCODE_RESUME_*` entries.  Happy to open a PR if you want.
+- **Issue #2572** (2026-12-06): **Windows build fails after lock fix: jcode-sys power-plan module needs Win32_System_Registry feature**
+  *Symptoms*: Commit e8f74cbb6 (jcode-sys: safe wrappers for Windows hotkey listener and power-plan lid action) imports six Power\* functions from `windows_sys::Win32::System::Power` in `crates/jcode-sys/src/windows.rs:707`:  ```rust use windows_sys::Win32::System::Power::{     PowerGetActiveScheme, PowerReadACValueIndex, PowerReadDCValueIndex, PowerSetActiveScheme,     PowerWriteACValueIndex, PowerWriteDCValueIndex, }; ```  In windows-sys 0.59.0 those six symbols are cfg-gated on `Win32_System_Registry`, not `Win32_System_Power` (see the crate source: `#[cfg(feature = "Win32_System_Registry")] windows_targets::link!("powrprof.dll" ... fn PowerGetActiveScheme(...))`). `crates/jcode-sys/Cargo.toml` declares `Win32_System_Power` but not `Win32_System_Registry`, so every `cargo build/test` that compiles jcode-sys fails:  ``` error[E0432]: unresolved imports `windows_sys::Win32::System::Power::PowerGetActiveScheme`, ...   --> crates\jcode-sys\src\windows.rs:708:9 ```  Master never noticed because its Windows jobs die earlier: `cargo metadata --locked` fails on the stale lock (#2561) before any Windows compilation starts. The break is visible on any branch carrying the lock fix (#2562): PRs #2568/#2570/#2571 Windows jobs hit E0432 in the "Run Windows hotkey and power tests" step.  Fix: add `"Win32_System_Registry"` to the windows-sys features list in `crates/jcode-sys/Cargo.toml` (one line). The power-plan wrappers only use these six imports plus `GUID`, so no other feature is missing.  Repro: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2355,441 +1354,267 @@ impl Agent {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0a3e25f7` (2026-11-14)
-**Commit Message**: perf(tui): retain unchanged cells in sparse frame snapshots
+### Incident Patch 1: `77b2bf87` (2026-12-14)
+**Commit Message**: refactor(tui): group reload notices and remote dispatch policies
 
-Keep the vector-copy fast path for dense frames and resizes. Sparse synthetic frames: 44.17ms to 28.34ms across 500 updates. Verify Unicode/style/resize equivalence and unchanged heap-backed symbol reuse.
-
-**File**: `crates/jcode-tui/src/tui/app/run_shell.rs` (modified, +21/-4)
+**File**: `crates/jcode-tui/src/tui/app/remote/server_events.rs` (modified, +2/-40)
 ```diff
-@@ -59,6 +59,25 @@ pub(super) fn coalesced_frame_timer(
-     }
- }
+@@ -9,35 +9,14 @@ use super::*;
+ #[path = "server_events_event_dispatch.rs"]
+ mod event_dispatch;
+ pub(in crate::tui::app) use event_dispatch::handle_server_event;
++#[cfg(test)]
+ use event_dispatch::should_defer_history_for_runtime_identity_with_allow;
  
-+/// Keep the spinner/animation snapshot exact without cloning unchanged cells
-+/// on sparse frames. Ratatui already counted flushed updates, so dense redraws
-+/// retain the straight vector copy rather than paying another diff scan.
-+pub(super) fn update_retained_frame(previous: &mut Buffer, rendered: &Buffer, updates: usize) {
-+    let sparse = previous.area == rendered.area
-+        && previous.content.len() == rendered.content.len()
-+        && updates < rendered.content.len() / 4;
-+    previous.area = rendered.area;
-+    if sparse {
-+        for (to, from) in previous.content.iter_mut().zip(&rendered.content) {
-+            if to != from {
-+                to.clone_from(from);
-+            }
-+        }
-+    } else {
-+        previous.content.clone_from(&rendered.content);
-+    }
-+}
-+
- pub(super) fn redraw_timer(period: Duration) -> tokio::time::Interval {
-     let mut interval = tokio::time::interval_at(tokio::time::Instant::now() + period, period);
-     // Redraw ticks represent visual liveness, not elapsed simulation steps. An
-@@ -615,10 +634,8 @@ impl StatusSpinnerRenderer {
-         let total_cells = Some(completed.buffer.content.len());
-         let completed_buffer = match stored_frame {
-             Some(mut buffer) => {
--                // Derived `Buffer::clone_from` reallocates; `Vec::clone_from`
--                // reuses the existing cell storage.
--                buffer.area = completed.buffer.area;
--                buffer.content.clone_from(&completed.buffer.content);
-+                // Reuse the Vec and skip unchanged cells on sparse frames.
-+                update_retained_frame(&mut buffer, completed.buffer, completed.flushed_updates);
-                 buffer
-             }
-             None => completed.buffer.clone(),
-```
-
-**File**: `crates/jcode-tui/src/tui/app/run_shell_tests.rs` (modified, +42/-8)
-```diff
-@@ -509,6 +509,46 @@ fn idle_animation_repaint_preserves_cells_outside_animation_after_swap() {
-     }
- }
+ #[cfg(test)]
+ #[path = "turn_identity_tests.rs"]
+ mod turn_identity_tests;
  
-+#[test]
-+fn retained_frame_update_matches_a_full_copy_for_sparse_dense_and_resized_frames() {
-+    for old_area in [Rect::new(0, 0, 8, 4), Rect::new(3, 2, 7, 3)] {
-+        for new_area in [old_area, Rect::new(0, 0, 10, 2), Rect::new(0, 0, 0, 0)] {
-+            for reported_updates in [0, 1, 8, 100] {
-+                let mut previous = Buffer::empty(old_area);
-+                let mut rendered = Buffer::empty(new_area);
-+                for (i, cell) in rendered.content.iter_mut().enumerate() {
-+                    cell.set_symbol(["a", "日", "e\u{301}", "👩‍💻"][i % 4]);
-+                    cell.set_fg(if i % 2 == 0 { Color::Red } else { Color::Cyan });
-+                    cell.set_bg(Color::Blue);
-+                    cell.skip = i % 3 == 0;
-+                }
-+                let capacity = previous.content.capacity();
-+                let storage = previous.content.as_ptr();
-+                update_retained_frame(&mut previous, &rendered, reported_updates);
-+                assert_eq!(previous, rendered);
-+                if old_area == new_area {
-+                    assert_eq!(previous.content.as_ptr(), storage);
-+                    assert_eq!(previous.content.capacity(), capacity);
-+                }
-+            }
-+        }
-+    }
-+}
-+
-+#[test]
-+fn sparse_retained_frame_keeps_unchanged_heap_backed_symbols() {
-+    let mut cell = ratatui::buffer::Cell::EMPTY;
-+    cell.set_symbol(&format!("a{}", "\u{301}".repeat(32)));
-+    let source = Buffer::filled(Rect::new(0, 0, 8, 4), cell);
-+    let mut previous = source.clone();
-+    let symbol = previous.content[0].symbol().as_ptr();
-+    let mut rendered = source;
-+    rendered.content[1].set_fg(Color::Red);
-+    update_retained_frame(&mut previous, &rendered, 1);
-+    assert_eq!(previous, rendered);
-+    assert_eq!(previous.content[0].symbol().as_ptr(), symbol);
-+}
-+
- #[test]
- #[ignore = "manual retained-frame copy timing probe"]
- fn retained_frame_copy_probe() {
-@@ -536,25 +576,19 @@ fn retained_frame_copy_probe() {
-     let full_time = started.elapsed();
-     target.content.clone_from(&source.content);
-     let started = Instant::now();
--    let mut copied = 0usize;
-     for frame in 0..frames {
-         source.content[frame % area.area() as usize].set_fg(if frame % 2 == 0 {
-             Color::Yellow
-         } else {
-             Color::Green
-         });
--        for (to, from) in target.content.iter_mut().zip(black_box(&source.content)) {
--            if to != from {
--                to.clone_from(from);
--                copied += 1;
--            }
+-// These gateway rejections require a different route or a later attempt, not
+-// another copy of the same prompt. Keep structured failover offers separate.
+-fn hosted_route_rejection(message: &str) -> Option<&'static str> {
+-    let (_, failure) = message.split_once("turn failed (")?;
+-    let (_, detail) = failure.split_once("): turn execution or persistence failed: ")?;
+-    match detail.trim() {
+-        "selected serverless account is cooling down" => Some(
+-            "Jcode received your message, but this account is temporarily unavailable. Wait for it to recover or choose another account with /model.",
+-        ),
+-        "selected serverless account has exhausted its usage quota" => Some(
+-            "Jcode received your message, but this account is out of quota. Check /account for the reset or choose another account with /model.",
+-        ),
+-        detail
+-            if detail.starts_with("OpenAI API error 400 ")
+-                && detail.contains("not supported when using Codex with a ChatGPT account") =>
+-        {
+-            Some(
+-                "Jcode received your message, but this ChatGPT account cannot use the selected model. Choose a supported model with /model.",
+-            )
 -        }
-+        update_retained_frame(&mut target, black_box(&source), 1);
-         black_box(&target);
-     }
-     let selective_time = started.elapsed();
-     assert_eq!(target, source);
-     eprintln!(
--        "retained frame copy: {frames} frames, full {full_time:?} ({} copied cells), selective {selective_time:?} ({copied} copied cells)",
-+        "retained frame copy: {frames} frames, full {full_time:?} ({} copied cells), selective {selective_time:?} ({frames} copied cells)",
-         frames * area.area() as usize
-     );
- }
-```
-
----
-
-### Incident Patch 2: `62abb68b` (2026-11-14)
-**Commit Message**: fix(tui): preserve newer drafts when held prompts fail delivery
-
-**File**: `crates/jcode-tui/src/tui/app/remote/input_dispatch.rs` (modified, +9/-1)
-```diff
-@@ -198,7 +198,15 @@ pub(in crate::tui::app) async fn submit_prepared_remote_input(
-         .await
-     {
-         app.remove_display_message(echo_index);
--        restore_prepared_remote_input(app, prepared);
-+        app.restore_failover_payload(super::super::FallbackResendPayload {
-+            content: prepared.expanded,
-+            images: prepared.images,
-+            raw_input: Some(prepared.raw_input),
-+            is_system: false,
-+            system_reminder: None,
-+            auto_retry: false,
-+            retry_attempts: 0,
-+        });
-         app.push_display_message(DisplayMessage::error(format!(
-             "Failed to send message: {error}"
-         )));
-```
-
-**File**: `crates/jcode-tui/src/tui/app/tests/reload_recovery_replay.rs` (modified, +48/-2)
-```diff
-@@ -347,7 +347,7 @@ fn reload_recovery_prepared_send_failure_restores_draft_without_exiting() {
-     );
-     assert!(!app.is_processing);
-     assert!(app.current_message_id.is_none());
--    assert_eq!(app.input, "Continue the interrupted work");
-+    assert_eq!(app.input, "Continue the interrupted work [image 1]");
-     assert_eq!(app.cursor_pos, app.input.len());
-     assert_eq!(app.pending_images, images);
-     assert!(
-@@ -382,7 +382,7 @@ fn reload_recovery_keyboard_send_failure_keeps_client_and_draft_alive() {
-     let result =
-         rt.block_on(app.handle_remote_key(KeyCode::Enter, KeyModifiers::empty(), &mut connection));
-     assert!(result.is_ok());
--    assert_eq!(app.input, "Keep this prompt");
-+    assert_eq!(app.input, "Keep this prompt [image 1]");
-     assert_eq!(app.pending_images, images);
-     assert!(!app.is_processing);
-     assert!(
-@@ -392,6 +392,52 @@ fn reload_recovery_keyboard_send_failure_keeps_client_and_draft_alive() {
-     );
- }
+-        _ => None,
+-    }
+-}
++use event_dispatch::{hosted_route_rejection, should_defer_history_for_runtime_identity};
  
-+#[test]
-+fn reload_recovery_deferred_send_failure_preserves_newer_draft() {
-+    let rt = tokio::runtime::Runtime::new().unwrap();
-+    let _guard = rt.enter();
-+    for after_model_switch in [false, true] {
-+        let mut app = create_test_app();
-+        app.is_remote = true;
-+        app.auto_poke_incomplete_todos = false;
-+        let mut connection = crate::tui::backend::RemoteConnection::dummy();
-+        app.remote_model_switch_in_flight = after_model_switch;
-+        let held_image = ("image/png".to_string(), "held-image".to_string());
-+        rt.block_on(remote::submit_prepared_remote_input(
-+            &mut app,
-+            &mut connection,
-+            input::PreparedInput {
-+                raw_input: "Held prompt [image 1]".to_string(),
-+                expanded: "Expanded held prompt".to_string(),
-+                images: vec![held_image.clone()],
-+            },
-+        ))
-+        .unwrap();
-+        let new_image = ("image/png".to_string(), "new-image".to_string());
-+        app.input = "Newer unsent draft [image 1]".to_string();
-+        app.cursor_pos = app.input.len();
-+        app.pending_images = vec![new_image.clone()];
-+        connection.mark_history_loaded();
-+        app.remote_model_switch_in_flight = false;
-+        drop(connection.take_dummy_peer());
-+        rt.block_on(remote::process_remote_followups(&mut app, &mut connection));
-+        assert_eq!(app.input, "Newer unsent draft [image 1] [image 2]");
-+        assert_eq!(app.pending_images, vec![new_image, held_image]);
-+        assert!(!app.is_processing);
-+        assert!(app.pending_prompt_after_model_switch.is_none());
-+        assert!(app.pending_prompt_before_history.is_none());
-+        assert!(app.display_messages().iter().any(|message| {
-+            message.content.contains("Held prompt [image 1]")
-+                && message.content.contains("draft text is preserved")
-+        }));
-+        assert!(
-+            app.display_messages()
-+                .iter()
-+                .any(|message| message.content.contains("Failed to send message:"))
-+        );
+ use crate::tool::selfdev::ReloadContext;
+ use crate::tui::TuiState;
+@@ -47,29 +26,12 @@ use crate::tui::app::remote::swarm_plan_core::RemoteSwarmPlanSnapshot;
+ use crate::tui::app::remote::swarm_status_core::swarm_status_transition_notice;
+ use crate::tui::app::{KvCacheMissReason, KvCacheMissSample};
+ 
+-fn allow_runtime_identity_mismatch() -> bool {
+-    jcode_env::var_os("JCODE_ALLOW_SERVER_VERSION_MISMATCH").is_some()
+-}
+-
+ #[path = "release_comparison.rs"]
+ mod release_comparison;
+ #[cfg(test)]
+ use release_comparison::parse_release_semver;
+ use release_comparison::{client_release_version, server_release_is_older_than_client};
+ 
+-fn should_defer_history_for_runtime_identity(
+-    server_has_update: Option<bool>,
+-    server_version: Option<&str>,
+-) -> bool {
+-    let client_detected_stale =
+-        server_release_is_older_than_client(server_version, &client_release_version());
+-    should_defer_history_for_runtime_identity_with_allow(
+-        server_has_update,
+-        client_detected_stale,
+-        allow_runtime_identity_mismatch(),
+-    )
+-}
+-
+ #[cfg(test)]
+ #[path = "kv_cache_miss_tests.rs"]
+ mod kv_cache_miss_tests;
+```
+
+**File**: `crates/jcode-tui/src/tui/app/remote/server_events_event_dispatch.rs` (modified, +41/-0)
+```diff
+@@ -239,3 +239,44 @@ pub(super) fn should_defer_history_for_runtime_identity_with_allow(
+         None => false,
+     }
+ }
++
++// These gateway rejections require a different route or a later attempt, not
++// another copy of the same prompt. Keep structured failover offers separate.
++pub(super) fn hosted_route_rejection(message: &str) -> Option<&'static str> {
++    let (_, failure) = message.split_once("turn failed (")?;
++    let (_, detail) = failure.split_once("): turn execution or persistence failed: ")?;
++    match detail.trim() {
++        "selected serverless account is cooling down" => Some(
++            "Jcode received your message, but this account is temporarily unavailable. Wait for it to recover or choose another account with /model.",
++        ),
++        "selected serverless account has exhausted its usage quota" => Some(
++            "Jcode received your message, but this account is out of quota. Check /account for the reset or choose another account with /model.",
++        ),
++        detail
++            if detail.starts_with("OpenAI API error 400 ")
++                && detail.contains("not supported when using Codex with a ChatGPT account") =>
++        {
++            Some(
++                "Jcode received your message, but this ChatGPT account cannot use the selected model. Choose a supported model with /model.",
++            )
++        }
++        _ => None,
 +    }
 +}
 +
- #[test]
- fn reload_recovery_preserves_visible_turn_timer_through_dispatch() {
-     let _env_guard = crate::storage::lock_test_env();
++fn allow_runtime_identity_mismatch() -> bool {
++    jcode_env::var_os("JCODE_ALLOW_SERVER_VERSION_MISMATCH").is_some()
++}
++
++pub(super) fn should_defer_history_for_runtime_identity(
++    server_has_update: Option<bool>,
++    server_version: Option<&str>,
++) -> bool {
++    let client_detected_stale =
++        server_release_is_older_than_client(server_version, &client_release_version());
++    should_defer_history_for_runtime_identity_with_allow(
++        server_has_update,
++        client_detected_stale,
++        allow_runtime_identity_mismatch(),
++    )
++}
 ```
 
----
-
-### Incident Patch 3: `f067b920` (2026-11-14)
-**Commit Message**: fix(tui): classify combined recovery retries and expose send failures
-
-**File**: `crates/jcode-tui/src/tui/app/remote/input_dispatch.rs` (modified, +16/-16)
+**File**: `crates/jcode-tui/src/tui/app/state_ui_messages.rs` (modified, +1/-21)
 ```diff
-@@ -25,6 +25,14 @@ pub(in crate::tui::app) async fn begin_remote_send(
-     // this as an execution retry. Do this at the shared send boundary so both
-     // fallback resends and same-route retries behave identically.
-     const EXECUTION_RETRY_PREFIX: &str = "<system-reminder>Retry the interrupted execution of the previous turn. Continue from the current conversation and completed tool results without repeating completed work.</system-reminder>\n\n";
-+    let recovery = app.cloud_recovery_reminder();
-+    let system_reminder = match (system_reminder, recovery.as_ref()) {
-+        (Some(reminder), Some(recovery)) => Some(format!("{reminder}\n\n{recovery}")),
-+        (None, Some(recovery)) => Some(recovery.clone()),
-+        (reminder, None) => reminder,
-+    };
-+    // Classify the final wire reminder, including cloud recovery context. A
-+    // cloud-only continuation otherwise bypasses the execution-retry marker.
-     let system_reminder = system_reminder.map(|reminder| {
-         if retry_attempts > 0
-             && is_system
-@@ -37,12 +45,6 @@ pub(in crate::tui::app) async fn begin_remote_send(
-             reminder
-         }
-     });
--    let recovery = app.cloud_recovery_reminder();
--    let system_reminder = match (system_reminder, recovery.as_ref()) {
--        (Some(reminder), Some(recovery)) => Some(format!("{reminder}\n\n{recovery}")),
--        (None, Some(recovery)) => Some(recovery.clone()),
--        (reminder, None) => reminder,
--    };
-     let msg_id = remote
-         .send_message_with_images_reminder_and_skill(
-             content.clone(),
-@@ -189,9 +191,8 @@ pub(in crate::tui::app) async fn submit_prepared_remote_input(
-         title: None,
-         tool_data: None,
-     });
--    let _ = app
--        .begin_remote_send(remote, prepared.expanded, prepared.images, false)
--        .await;
-+    app.begin_remote_send(remote, prepared.expanded, prepared.images, false)
-+        .await?;
-     Ok(())
+@@ -1,3 +1,4 @@
++use crate::tui::reload_notice::reload_notice_rank;
+ #[path = "state_ui_messages_tool_durations.rs"]
+ mod tool_durations;
+ use tool_durations::carry_over_tool_durations;
+@@ -1204,24 +1205,3 @@ impl App {
+         );
+     }
  }
- 
-@@ -890,13 +891,12 @@ mod ssh_slash_tests {
-                 .unwrap();
-                 assert!(app.pending_prompt_before_history.is_none(), "{command}");
-                 assert_eq!(remote.next_request_id_for_test(), next_id);
--                assert!(
--                    app.display_messages()
--                        .last()
--                        .unwrap()
--                        .content
--                        .contains("SSH")
--                );
-+                assert!(app
-+                    .display_messages()
-+                    .last()
-+                    .unwrap()
-+                    .content
-+                    .contains("SSH"));
-             }
-             for command in [
-                 "/future remote skill /context",
+-
+-/// 1 = UI-only reconnect/reload notice, 2 = resume directive/summary.
+-fn reload_notice_rank(message: &DisplayMessage) -> Option<u8> {
+-    if message.role != "system" || message.title.is_some() || !message.tool_calls.is_empty() {
+-        return None;
+-    }
+-    let content = message.content.as_str();
+-    if content.starts_with("✓ Reconnected successfully")
+-        || content.starts_with("Reload complete - continuing")
+-    {
+-        return Some(1);
+-    }
+-    let stripped = content.strip_prefix("[auto] ").unwrap_or(content);
+-    if content.starts_with("[auto] Your session was interrupted by a server reload")
+-        || stripped.starts_with("Reload succeeded (")
+-        || stripped.starts_with("Reload complete.")
+-    {
+-        return Some(2);
+-    }
+-    None
+-}
 ```
 
-**File**: `crates/jcode-tui/src/tui/app/tests/reload_recovery_replay.rs` (modified, +221/-8)
+**File**: `crates/jcode-tui/src/tui/mod.rs` (modified, +1/-2)
 ```diff
-@@ -92,7 +92,11 @@ fn reload_recovery_execution_retries_are_not_delivery_replays() {
-     ))
-     .unwrap();
-     assert_eq!(
--        app.rate_limit_pending_message.as_ref().unwrap().system_reminder.as_deref(),
-+        app.rate_limit_pending_message
-+            .as_ref()
-+            .unwrap()
-+            .system_reminder
-+            .as_deref(),
-         Some(original.as_str())
-     );
+@@ -6,6 +6,7 @@ pub mod account_picker;
+ pub(crate) mod app;
+ pub mod jarvis;
+ pub mod justrust_status;
++mod reload_notice;
+ pub(crate) mod screen_context;
+ pub mod sync_wait_ratio;
  
-@@ -112,12 +116,21 @@ fn reload_recovery_execution_retries_are_not_delivery_replays() {
-     assert!(app.is_processing);
-     assert!(app.pending_fallback_resend.is_none());
-     let pending = app.rate_limit_pending_message.as_ref().unwrap();
--    assert!(pending.content.is_empty(), "do not echo another user prompt");
-+    assert!(
-+        pending.content.is_empty(),
-+        "do not echo another user prompt"
-+    );
-     assert_eq!(pending.retry_attempts, 1);
-     let retry = pending.system_reminder.clone().unwrap();
--    assert_ne!(retry, original, "an exact replay is suppressed by the server");
-+    assert_ne!(
-+        retry, original,
-+        "an exact replay is suppressed by the server"
-+    );
-     assert!(retry.contains("Retry the interrupted execution"));
--    assert!(retry.ends_with(&original), "preserve the recovery instructions");
-+    assert!(
-+        retry.ends_with(&original),
-+        "preserve the recovery instructions"
-+    );
+@@ -1856,9 +1857,7 @@ impl InlineInteractiveState {
+             "total_estimate_bytes": entries_bytes + filtered_bytes + filter_bytes,
+         })
+     }
+-}
  
-     // Same-route retries share the fix and must not grow the reminder each time.
-     rt.block_on(remote::begin_remote_send(
-@@ -132,11 +145,213 @@ fn reload_recovery_execution_retries_are_not_delivery_replays() {
-     ))
-     .unwrap();
-     assert_eq!(
--        app.rate_limit_pending_message.as_ref().unwrap().system_reminder.as_deref(),
-+        app.rate_limit_pending_message
-+            .as_ref()
-+            .unwrap()
-+            .system_reminder
-+            .as_deref(),
-         Some(retry.as_str())
-     );
- }
- 
-+#[test]
-+fn reload_recovery_cloud_retry_marks_final_wire_reminder() {
-+    use tokio::io::AsyncBufReadExt;
+-impl InlineInteractiveState {
+     pub fn schema(&self) -> InlineInteractiveSchema {
+         if self.is_agent_target_picker() {
+             InlineInteractiveSchema {
+```
+
+**File**: `crates/jcode-tui/src/tui/reload_notice.rs` (added, +39/-0)
+```diff
+@@ -0,0 +1,39 @@
++use super::DisplayMessage;
 +
-+    let rt = tokio::runtime::Runtime::new().unwrap();
-+    let _guard = rt.enter();
-+    for existing in [None, Some("Additional recovery instructions".to_string())] {
-+        let mut app = create_test_app();
-+        app.is_remote = true;
-+        let session = super::commands::active_session_id(&app);
-+        let original = ReloadContext::recovery_directive(
-+            Some(&reload_replay_context(&session)),
-+            true,
-+            "",
-+            None,
-+        )
-+        .unwrap()
-+        .continuation_message;
-+        app.cloud_recovery_context = Some((session, original.clone()));
-+        app.cloud_recovery_auto_pending = true;
-+        let mut connection = crate::tui::backend::RemoteConnection::dummy();
-+        let mut peer = tokio::io::BufReader::new(connection.take_dummy_peer().unwrap());
-+        rt.block_on(async {
-+            remote::begin_remote_send(
-+                &mut app,
-+                &mut connection,
-+                String::new(),
-+                vec![],
-+                true,
-+                existing.clone(),
-+                true,
-+                1,
-+            )
-+            .await
-+            .unwrap();
-+            let mut line = String::new();
-+            tokio::time::timeout(Duration::from_secs(1), peer.read_line(&mut line))
-+                .await
-+                .unwrap()
-+                .unwrap();
-+            let wire: serde_json::Value = serde_json::from_str(&line).unwrap();
-+            let reminder = wire["system_reminder"].as_str().unwrap();
-+            assert!(reminder.starts_with("<system-reminder>Retry the interrupted execution"));
-+            assert!(reminder.ends_with(&original));
-+            if let Some(existing) = existing.as_ref() {
-+                assert!(reminder.contains(existing));
-+            }
-+            assert!(app.cloud_recovery_context.is_none());
-+            assert!(!app.cloud_recovery_auto_pending);
-+            let pending = app.rate_limit_pending_message.clone().unwrap();
-+            assert_eq!(pending.system_reminder.as_deref(), Some(reminder));
++/// 1 = UI-only reconnect/reload notice, 2 = resume directive/summary.
++pub(super) fn reload_notice_rank(message: &DisplayMessage) -> Option<u8> {
++    if message.role != "system" || message.title.is_some() || !message.tool_calls.is_empty() {
++        return None;
++    }
++    let content = message.content.as_str();
++    if content.starts_with("✓ Reconnected successfully")
++        || content.starts_with("Reload complete - continuing")
++    {
++        return Some(1);
++    }
++    let stripped = content.strip_prefix("[auto] ").unwrap_or(content);
++    if content.starts_with("[auto] Your session was interrupted by a server reload")
++        || stripped.starts_with("Reload succeeded (")
++        || stripped.starts_with("Reload complete.")
++    {
++        return Some(2);
++    }
++    None
++}
 +
-+            // A manual fallback can reset the retry budget. That must not
-+            // strip execution identity or add another wrapper on the wire.
-+            remote::begin_remote_send(
-+                &mut app,
-+                &mut connection,
-+                pending.content,
-+                pending.images,
-+                pending.is_system,
-+                pending.system_reminder,
-+                pending.auto_retry,
-+                0,
-+            )
-+            .await
-+            .unwrap();
-+            let mut retry_line = String::new();
-+            tokio::time::timeout(Duration::from_secs(1), peer.read_line(&mut retry_line))
-+                .await
-+                .unwrap()
-+                .unwrap();
-+            let retry_wire: serde_json::Value = serde_json::from_str(&retry_line).unwrap();
-+            assert_eq!(retry_wire["system_reminder"], wire["system_reminder"]);
-+        });
-+
++/// Extract the `Build: before → after` transition from a reload continuation
++/// directive so the collapsed notice can still show the version change.
++pub(super) fn reload_build_transition(content: &str) -> Option<(&str, &str)> {
++    let line = content
++        .lines()
++        .find_map(|line| line.trim().strip_prefix("Build: "))?;
++    let (before, after) = line.split_once(" → ")?;
++    let after = after
++        .split(". ")
++        .next()
++        .unwrap_or(after)
++        .trim()
++        .trim_end_matches('.');
++    let before = before.trim();
++    (!before.is_empty() && !after.is_empty()).then_some((before, after))
++}
+```
+
+**File**: `crates/jcode-tui/src/tui/ui_messages.rs` (modified, +1/-17)
+```diff
+@@ -1,3 +1,4 @@
++use crate::tui::reload_notice::reload_build_transition;
+ #[path = "ui_messages_overnight_progress.rs"]
+ mod overnight_progress;
+ use overnight_progress::{
+@@ -4440,20 +4441,3 @@ mod tests;
+ #[cfg(test)]
+ #[path = "ui_messages/kv_cache_footer_tests.rs"]
+ mod kv_cache_footer_tests;
+-
+-/// Extract the `Build: before → after` transition from a reload continuation
+-/// directive so the collapsed notice can still show the version change.
+-fn reload_build_transition(content: &str) -> Option<(&str, &str)> {
+-    let line = content
+-        .lines()
+-        .find_map(|line| line.trim().strip_prefix("Build: "))?;
+-    let (before, after) = line.split_once(" → ")?;
+-    let after = after
+-        .split(". ")
+-        .next()
+-        .unwrap_or(after)
+-        .trim()
+-        .trim_end_matches('.');
+-    let before = before.trim();
+-    (!before.is_empty() && !after.is_empty()).then_some((before, after))
+-}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2130** (closed): style: cargo fmt on master (@alecuba16)
-- **PR #2125** (closed): fix(tui): match openpty pointer signature in libc 0.2.191 (@alecuba16)
-- **PR #2124** (closed): fix(tui): pin picker metadata and token badge test expectations (@alecuba16)
-- **PR #2123** (closed): fix(voice): compile niri socket helper only on unix (@alecuba16)
-- **PR #2122** (closed): fix(cli): requires_api_key is false for bare-IP compat endpoints (@alecuba16)
-- **PR #2098** (closed): fix(webfetch): Report truncation length in bytes (@tayoonabule)
+- **PR #2678** (closed): Auto-load matching skills instead of waiting for /skillname (@Jawed-lol)
+- **PR #2660** (closed): Detect Ghostty images inside tmux via bundle id and GHOSTTY env (@ashishbinu)
+- **PR #2592** (closed): fix: combined session picker fixes (search, env race, cwd grouping) (@alecuba16)
+- **PR #2586** (closed): fix: clear master's clippy wave, recovery_attach visibility, resume test contracts and budget ratchets (@alecuba16)
+- **PR #2585** (closed): Persist an ACP origin marker on sessions created via the acp adapter (@alecuba16)
+- **PR #2583** (closed): fix: update serverless provider tests to the honored exact model route contract (@alecuba16)
 
 ---
 
@@ -2809,54 +1634,50 @@ Keep the vector-copy fast path for dense frames and resizes. Sparse synthetic fr
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tui): retain unchanged cells in sparse frame snapshots
+## X. tui): group reload notices and remote dispatch policies
 
 **RULE**:
-When implementing operations in `crates/jcode-tui/src/tui/app/run_shell.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/jcode-tui/src/tui/app/remote/server_events.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0a3e25f7`: tui): retain unchanged cells in sparse frame snapshots. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `77b2bf87`: tui): group reload notices and remote dispatch policies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-tui/src/tui/app/run_shell.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-tui/src/tui/app/remote/server_events.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Keep the spinner/animation snapshot exact without cloning unchanged cells
-/// on sparse frames. Ratatui already counted flushed updates, so dense redraws
-/// retain the straight vector copy rather than paying another diff scan.
-pub(super) fn update_retained_frame(previous: &mut Buffer, rendered: &Buffer, updates: usize) {
-    let sparse = previous.area == rendered.area
-        && previous.content.len() == rendered.content.len()
-        && updates < rendered.content.len() / 4;
-    previous.area = rendered.area;
-    if sparse {
-        for (to, from) in previous.content.iter_mut().zip(&rendered.content) {
-            if to != from {
-                to.clone_from(from);
-            }
-        }
-    } else {
-        previous.content.clone_from(&rendered.content);
-    }
-}
-
-                // Reuse the Vec and skip unchanged cells on sparse frames.
-                update_retained_frame(&mut buffer, completed.buffer, completed.flushed_updates);
+#[cfg(test)]
+use event_dispatch::{hosted_route_rejection, should_defer_history_for_runtime_identity};
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                // Derived `Buffer::clone_from` reallocates; `Vec::clone_from`
-                // reuses the existing cell storage.
-                buffer.area = completed.buffer.area;
-                buffer.content.clone_from(&completed.buffer.content);
+// These gateway rejections require a different route or a later attempt, not
+// another copy of the same prompt. Keep structured failover offers separate.
+fn hosted_route_rejection(message: &str) -> Option<&'static str> {
+    let (_, failure) = message.split_once("turn failed (")?;
+    let (_, detail) = failure.split_once("): turn execution or persistence failed: ")?;
+    match detail.trim() {
+        "selected serverless account is cooling down" => Some(
+            "Jcode received your message, but this account is temporarily unavailable. Wait for it to recover or choose another account with /model.",
+        ),
+        "selected serverless account has exhausted its usage quota" => Some(
+            "Jcode received your message, but this account is out of quota. Check /account for the reset or choose another account with /model.",
+        ),
+        detail
+            if detail.starts_with("OpenAI API error 400 ")
+                && detail.contains("not supported when using Codex with a ChatGPT account") =>
+        {
+            Some(
+                "Jcode received your message, but this ChatGPT account cannot use the selected model. Choose a supported model with /model.",
+    
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0a3e25f7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `77b2bf87` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

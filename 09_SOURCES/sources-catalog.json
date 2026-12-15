@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "5f5ca35d",
+    "sourceVersion": "dafef7ba",
     "license": "MIT",
-    "contentHash": "d981da07f0e65b6a32af3ac8dab6f7456643704fe7b9fd736db20be43b4533a0",
-    "lastHarvestedAt": "2026-12-14T23:57:51.822Z",
+    "contentHash": "cfdcaaf57f4b00d64ab068ee7d6ddecad13dea882e081f914cd352ed7c09cb91",
+    "lastHarvestedAt": "2026-12-15T00:48:48.434Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -3613,10 +3613,10 @@
     "repository": "1jehuang/jcode",
     "platform": "github",
     "sourceUrl": "https://github.com/1jehuang/jcode",
-    "sourceVersion": "67932a83",
+    "sourceVersion": "0cc049e7",
     "license": "MIT",
-    "contentHash": "97a28002e085e5ee694d0910a2038dc190b4b41aa842962169879c4f9a246e04",
-    "lastHarvestedAt": "2026-12-13T14:05:00.514Z",
+    "contentHash": "f67b17f22058baffc4b0886d983fb468a76bb097b1bafca63aa420794a61b856",
+    "lastHarvestedAt": "2026-12-15T00:48:37.875Z",
     "learningId": "learn-github-1jehuang-jcode"
   },
   "wix-detox": {
@@ -4023,10 +4023,10 @@
     "repository": "trailbaseio/trailbase",
     "platform": "github",
     "sourceUrl": "https://github.com/trailbaseio/trailbase",
-    "sourceVersion": "5dcb8023",
+    "sourceVersion": "3ea899e4",
     "license": "OSL-3.0",
-    "contentHash": "aa84927cb57f8948700a292a93e47bef361e385a3cf09a48f9066295c88f872e",
-    "lastHarvestedAt": "2026-12-11T10:15:05.981Z",
+    "contentHash": "62570401f1f054f10ba4ba896166fd5f2540d770d2db6598c7c7956670b44286",
+    "lastHarvestedAt": "2026-12-15T00:48:46.601Z",
     "learningId": "learn-github-trailbaseio-trailbase"
   },
   "tremorlabs-tremor-npm": {

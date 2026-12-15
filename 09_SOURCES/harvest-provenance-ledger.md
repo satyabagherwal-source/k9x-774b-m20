@@ -19054,3 +19054,6 @@ Every entry in this ledger must capture:
 | `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `2fef8c34` | Multi-dimensional audit evidence | 2026-12-15T00:36:37.025Z |
 | `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `22949046` | Multi-dimensional audit evidence | 2026-12-15T00:36:44.228Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `c72f9e76` | Multi-dimensional audit evidence | 2026-12-15T00:36:51.308Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `0cc049e7` | Multi-dimensional audit evidence | 2026-12-15T00:48:37.875Z |
+| `learn-github-trailbaseio-trailbase` | `https://github.com/trailbaseio/trailbase` | `3ea899e4` | Multi-dimensional audit evidence | 2026-12-15T00:48:46.601Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `dafef7ba` | Multi-dimensional audit evidence | 2026-12-15T00:48:48.434Z |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T00:37:09.477Z",
+  "last_updated": "2026-12-15T00:48:57.810Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-14T21:38:12.565Z",
@@ -528,7 +528,7 @@
       "staged_for_review": 1
     },
     "trailbaseio-trailbase-learnings.md": {
-      "processed_at": "2026-12-08T21:56:21.344Z",
+      "processed_at": "2026-12-15T00:48:54.512Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -548,7 +548,7 @@
       "staged_for_review": 1
     },
     "1jehuang-jcode-learnings.md": {
-      "processed_at": "2026-12-13T14:05:10.649Z",
+      "processed_at": "2026-12-15T00:48:52.682Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2233,7 +2233,7 @@
       "staged_for_review": 1
     },
     "bitterbot-ai-bitterbot-desktop-learnings.md": {
-      "processed_at": "2026-12-14T22:17:41.077Z",
+      "processed_at": "2026-12-15T00:48:56.128Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4888,7 +4888,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10875,
+  "total_dossiers_evaluated": 10878,
   "total_canonical_promoted": 971,
-  "total_staged_for_review": 8062
+  "total_staged_for_review": 8065
 }

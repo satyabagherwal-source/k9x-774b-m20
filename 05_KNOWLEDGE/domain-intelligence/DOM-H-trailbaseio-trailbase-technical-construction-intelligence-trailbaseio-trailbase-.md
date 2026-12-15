@@ -4,23 +4,23 @@
 {
   "source_repository": "trailbaseio/trailbase",
   "source_url": "https://github.com/trailbaseio/trailbase",
-  "source_version": "f7a68cdf",
+  "source_version": "3ea899e4",
   "license": "OSL-3.0",
-  "timestamp": "2026-11-18T04:29:20.107Z",
+  "timestamp": "2026-12-15T00:48:47.019Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trailbaseio-trailbase",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trailbaseio/trailbase](https://github.com/trailbaseio/trailbase) (Revision: `f7a68cdf`).  
-> **License**: OSL-3.0 | **Timestamp**: `2026-11-18T04:29:20.107Z`  
+> **Provenance**: Harvested from [trailbaseio/trailbase](https://github.com/trailbaseio/trailbase) (Revision: `3ea899e4`).  
+> **License**: OSL-3.0 | **Timestamp**: `2026-12-15T00:48:47.019Z`  
 > **Learning ID**: `learn-github-trailbaseio-trailbase`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence)
 - **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trailbaseio-trailbase-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trailbaseio/trailbase](https://github.com/trailbaseio/trailbase))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-18T04:29:19.236Z  
+> **Harvest Timestamp**: 2026-12-15T00:48:44.768Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An open, sub-millisecond, single-executable Firebase alternative with type-safe APIs, built-in WebAssembly runtime, realtime subscriptions, auth, MCP and admin UI built on Rust, SQLite (PG) & Wasmtime.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5771 stars
+- **Stars / Engagement**: 5803 stars
 
 ---
 
@@ -941,11 +941,11 @@ pub async fn test_email_handler(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #311** (2026-11-08): **Record subscriptions emit `Insert` events for rows of a rolled-back transaction**
-  *Symptoms*: ## Summary  When a `POST /api/transaction/v1/execute` request with `"transaction": true` fails after an earlier operation already inserted a row, the transaction rolls back and the row is never stored. Table subscriptions (`/api/records/v1/{api}/subscribe/*`) still receive an `Insert` event for that row. Clients that apply subscription events to a local cache end up showing a row that does not exist, and no later event removes it.  ## Version  `trail v0.35.8-0-g05238c02 (2026-10-30)`, macOS arm64. From reading the source, `main` behaves the same (see Cause).  ## Reproduction  Needs only `trail` and `curl`:  ```bash #!/usr/bin/env bash set -euo pipefail  port="${PORT:-4011}" base="http://127.0.0.1:${port}" dir="$(mktemp -d)" trap 'kill "${sse_pid:-}" "${trail_pid:-}" 2>/dev/null || true; wait 2>/dev/null || true; rm -rf "$dir"' EXIT  mkdir -p "$dir/depot/migrations/main" cat > "$dir/depot/migrations/main/U1700000000__probe.sql" <<'SQL' CREATE TABLE probe (   id INTEGER PRIMARY KEY,   note TEXT NOT NULL UNIQUE ) STRICT; SQL cat > "$dir/depot/config.textproto" <<'PROTO' server { application_name: "repro" enable_record_transactions: true } record_apis: [{   name: "probe"   table_name: "probe"   acl_world: [CREATE, READ]   enable_subscriptions: true }] PROTO  trail --version | head -1 trail --depot "$dir/depot" run --address "127.0.0.1:${port}" >"$dir/trail.log" 2>&1 & trail_pid=$! until curl -fsS "$base/api/healthcheck" >/dev/null 2>&1; do   kill -0 "$trail_pid" 2>/dev/null || { 
+- **Issue #320** (2026-12-10): **Bug when opening ERD page**
+  *Symptoms*:  The link i open is http://<domain>/_/admin/erd  The description of the bug and how I reproduce it, done with help of AI agent as follow:   # ERD page permanently crashes after clicking "Reset" — `TypeError: $layout.get().get is not a function`  **Affected version:** v0.37.4 (`trail v0.37.4-0-gb818849a`). Same code on `main`. **Component:** admin UI, `crates/assets/js/admin/src/components/erd/ErdGraph.tsx` **Related:** regression in the layout persistence added for #313.  ## Summary  The ERD page stores node positions with `persistentJSON<Map<...>>("erd:layout", new Map())`. `persistentJSON` serialises with `JSON.stringify`, and `JSON.stringify(new Map())` is `"{}"`. On the next page load `JSON.parse("{}")` returns a plain object, not a `Map`, so the first `.get()` on it throws and the whole ERD view fails to render.  Only the toolbar **Reset** button calls `$layout.set(...)`, so pressing Reset once poisons `localStorage` and the page is broken on every reload until the key is removed by hand.  ## Steps to reproduce  1. Open the admin ERD page: `/_/admin/erd`. 2. Click **Reset** in the toolbar. 3. Reload the page.  The page renders blank and the console shows:  ``` TypeError: gD.get().get is not a function ```  (`gD` is the minified `$layout` store; confirmed in the v0.37.4 binary.)  Equivalent one-step repro from a fresh profile — set the key directly and reload:  ```js localStorage.setItem('erd:layout', '{}'); // JSON.stringify(new Map()) location.reload(); ```  ## Root cau
 
-- **Issue #310** (2026-11-03): **v0.35.8: provide authenticated nonredirect acknowledgement for global logout**
-  *Symptoms*: ### Summary / environment  Could TrailBase expose a documented machine-readable global-logout outcome that confirms authenticated owner-wide refresh-session deletion, rather than requiring an application to interpret a browser redirect?  Reproduced against the **official Linux x64 v0.35.8** distribution, commit `05238c02b54aabb483e9f6224b5e014d40e88a5d`, SQLite/password auth, installed `trailbase@0.14.3`, disposable local SMTP-confirmed accounts. No server patch is required. This is an API capability request, not a claim of foreign-user access or a severity/CVE report.  ### Reproduction / actual behavior  Use a new disposable local depot with email confirmation and a protected record API. Sign in twice as one confirmed owner and once as an unrelated control owner. Retain only the generated credentials locally; do not paste them in an issue.  1. Issue `GET /api/auth/v1/logout?redirect_uri=<same-origin-health-URL>` with **no cookies**, redirects disabled and **no Authorization header**. Observe **303** to that target; both owner refresh sessions and the control remain unchanged. 2. Repeat with an invalid Bearer JWT. Observe the **same 303 target**, with sessions/account/data unchanged. 3. Repeat with the genuinely valid owner Bearer JWT. Observe the **same 303 target**, but this time all that owner's refresh sessions are deleted. Their refresh requests subsequently return **401**; the unrelated control and account/data remain unchanged. 4. A followed health/root **200** cannot 
+- **Issue #317** (2026-12-08): **fix(auth): look up unverified_email in verify_email/trigger and bind confirm to sub**
+  *Symptoms*: ## Summary - Fix `GET /api/auth/v1/verify_email/trigger` so it queries `unverified_email` (for non-admin pending registrations) instead of `email` (`user_by_email`), allowing unverified users to actually receive resent verification emails. - Bind `GET /api/auth/v1/verify_email/confirm/{token}`'s `UPDATE` to `id = $2` (decoded from `claims.sub`) alongside `unverified_email = $1`. - Add `test_verify_email_trigger_and_subject_bound_confirm` covering pending trigger delivery, silent no-op for already-verified emails, rejection of mismatched-`sub` tokens, and single-use confirmation.  ## Test plan - `cargo fmt -p trailbase -- --check` - `cargo test --locked -p trailbase --lib auth::` (79 passed, 0 failed)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -962,177 +962,155 @@ pub async fn test_email_handler(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ae955fe8` (2026-11-16)
-**Commit Message**: Update JavaScript dependencies. Addresses security advisories.
+### Incident Patch 1: `f299c3da` (2026-12-14)
+**Commit Message**: Revert "Update JS deps and ignore security advisories in static website."
 
-**File**: `client/testfixture/guests/typescript/package.json` (modified, +5/-5)
+This reverts commit fed0b136d1a5df3fd3c1cb860d6917512cfaf39e.
+
+**File**: `client/testfixture/guests/typescript/package.json` (modified, +6/-6)
 ```diff
 @@ -16,13 +16,13 @@
      "trailbase-wasm": "workspace:*"
    },
    "devDependencies": {
--    "@bytecodealliance/jco": "^1.40.0",
+-    "@bytecodealliance/jco": "^1.43.0",
 +    "@bytecodealliance/jco": "^1.42.0",
      "@eslint/js": "^10.0.1",
-     "@types/node": "^26.6.6",
--    "eslint": "^10.14.0",
--    "prettier": "^3.9.10",
+-    "@types/node": "^26.6.12",
+-    "eslint": "^10.17.0",
+-    "prettier": "^3.10.2",
++    "@types/node": "^26.6.6",
 +    "eslint": "^10.15.0",
 +    "prettier": "^3.10.1",
      "typescript": "^6.0.3",
--    "typescript-eslint": "^8.72.1",
--    "vite": "^8.3.5"
-+    "typescript-eslint": "^8.72.2",
+-    "typescript-eslint": "^8.75.0",
+-    "vite": "^8.4.2"
++    "typescript-eslint": "^8.73.0",
 +    "vite": "^8.3.8"
    }
  }
 ```
 
-**File**: `crates/assets/js/admin/package.json` (modified, +18/-18)
+**File**: `crates/assets/js/admin/package.json` (modified, +21/-21)
 ```diff
-@@ -15,7 +15,7 @@
-   },
-   "dependencies": {
-     "@antv/x6": "^3.1.8",
--    "@bufbuild/protobuf": "^2.16.0",
-+    "@bufbuild/protobuf": "^2.17.0",
-     "@codemirror/autocomplete": "^6.20.4",
+@@ -20,66 +20,66 @@
      "@codemirror/lang-sql": "^6.10.0",
      "@codemirror/language": "^6.13.1",
-@@ -30,9 +30,9 @@
+     "@codemirror/state": "^6.7.6",
+-    "@codemirror/view": "^6.44.3",
++    "@codemirror/view": "^6.43.15",
+     "@corvu/resizable": "^0.2.5",
+-    "@kobalte/core": "^0.13.15",
++    "@kobalte/core": "^0.13.14",
+     "@kobalte/tailwindcss": "^0.9.0",
+-    "@kobalte/utils": "^0.9.3",
++    "@kobalte/utils": "^0.9.2",
+     "@lezer/highlight": "^1.2.5",
+     "@nanostores/persistent": "^1.3.5",
      "@nanostores/solid": "^1.1.1",
      "@panzoom/panzoom": "^4.6.2",
-     "@solid-primitives/memo": "^1.5.1",
--    "@solidjs/router": "^1.0.1",
-+    "@solidjs/router": "^1.0.3",
-     "@tanstack/solid-form": "^1.33.5",
--    "@tanstack/solid-query": "^5.105.0",
-+    "@tanstack/solid-query": "^5.107.1",
+-    "@solid-primitives/memo": "^1.5.4",
++    "@solid-primitives/memo": "^1.5.1",
+     "@solidjs/router": "^1.0.3",
+-    "@tanstack/solid-form": "^1.33.6",
+-    "@tanstack/solid-query": "^5.108.7",
++    "@tanstack/solid-form": "^1.33.5",
++    "@tanstack/solid-query": "^5.107.2",
      "@tanstack/solid-table": "^9.3.1",
      "@tanstack/table-core": "^9.3.1",
      "@tiledb-inc/wkx": "github:TileDB-Inc/wkx",
-@@ -43,43 +43,43 @@
+-    "chart.js": "^4.6.3",
++    "chart.js": "^4.6.1",
+     "class-variance-authority": "^0.7.1",
+     "clsx": "^2.1.1",
+     "codemirror": "^6.0.2",
      "geojson": "^0.5.0",
      "i18n-iso-countries": "^7.14.0",
      "long": "^5.3.2",
--    "maplibre-gl": "^6.16.0",
+-    "maplibre-gl": "^6.22.0",
 +    "maplibre-gl": "^6.18.0",
      "nanostores": "^1.5.5",
--    "rapidoc": "^12.0.0",
-+    "rapidoc": "^12.3.0",
+     "rapidoc": "^12.3.0",
      "solid-icons": "^1.2.0",
--    "solid-js": "^1.9.18",
+-    "solid-js": "^1.9.21",
+-    "tailwind-merge": "^3.7.3",
 +    "solid-js": "^1.9.19",
-     "tailwind-merge": "^3.7.0",
++    "tailwind-merge": "^3.7.0",
      "trailbase": "file:../client",
      "uuid": "^14.0.3"
    },
    "devDependencies": {
      "@eslint/js": "^10.0.1",
--    "@iconify-json/tabler": "^1.2.43",
+-    "@iconify-json/tabler": "^1.2.50",
 +    "@iconify-json/tabler": "^1.2.46",
      "@solidjs/testing-library": "^0.8.10",
      "@tailwindcss/typography": "^0.5.20",
--    "@tailwindcss/vite": "^4.3.3",
-+    "@tailwindcss/vite": "^4.3.5",
+     "@tailwindcss/vite": "^4.3.5",
      "@testing-library/jest-dom": "^7.0.1",
--    "@testing-library/user-event": "^14.6.8",
-+    "@testing-library/user-event": "^14.6.10",
+-    "@testing-library/user-event": "^14.6.15",
++    "@testing-library/user-event": "^14.6.12",
      "@types/geojson": "^7946.0.16",
      "@types/wicg-file-system-access": "^2023.10.7",
-     "autoprefixer": "^10.6.2",
--    "eslint": "^10.14.0",
--    "eslint-plugin-better-tailwindcss": "^4.10.0",
+-    "autoprefixer": "^10.7.1",
+-    "eslint": "^10.17.0",
+-    "eslint-plugin-better-tailwindcss": "^4.12.0",
++    "autoprefixer": "^10.6.2",
 +    "eslint": "^10.15.0",
 +    "eslint-plugin-better-tailwindcss": "^4.11.0",
      "eslint-plugin-solid": "^0.18.1",
--    "globals": "^17.13.0",
+-    "globals": "^17.15.0",
 +    "globals": "^17.14.0",
      "jsdom": "^30.1.3",
--    "prettier": "^3.9.10",
+-    "prettier": "^3.10.2",
 +    "prettier": "^3.10.1",
      "prettier-plugin-tailwindcss": "^0.8.1",
--    "tailwindcss": "^4.3.3",
-+    "tailwindcss": "^4.3.5",
+     "tailwindcss": "^4.3.5",
      "tailwindcss-animate": "^1.0.7",
      "trailbase-bindings": "file:../bindings",
--    "ts-proto": "^2.18.3",
-+    "ts-proto": "^2.21.1",
+-    "ts-proto": "^2.24.3",
++    "ts-proto": "^2.22.0",
      "tw-animate-css": "^1.4.0",
      "typescript": "^6.0.3",
--    "typescript-eslint": "^8.72.1",
--    "vite": "^8.3.5",
-+    "typescript-eslint": "^8.72.2",
+-    "typescript-eslint": "^8.75.0",
+-    "vite": "^8.4.2",
++    "typescript-eslint": "^8.73.0",
 +    "vite": "^8.3.8",
      "vite-plugin-csp-guard": "^4.0.1",
--    "vite-plugin-solid": "^2.11.15",
+-    "vite-plugin-solid": "^2.11.17",
 +    "vite-plugin-solid": "^2.11.16",
      "vite-tsconfig-paths": "6.1.1",
      "vitest": "^4.1.12"
    }
 ```
 
-**File**: `crates/assets/js/admin/src/components/editor/EditorPage.tsx` (modified, +4/-4)
+**File**: `crates/assets/js/bindings/package.json` (modified, +2/-2)
 ```diff
-@@ -12,7 +12,7 @@ import {
- } from "solid-js";
- import type { Accessor, Signal } from "solid-js";
- import { useQuery } from "@tanstack/solid-query";
--import type { DefinedUseQueryResult } from "@tanstack/solid-query";
-+import type { UseQueryResult } from "@tanstack/solid-query";
- import { createWritableMemo } from "@solid-primitives/memo";
- import type {
-   ColumnDef,
-@@ -134,15 +134,15 @@ function buildSchema(schemas: ListSchemasResponse): SQLNamespace {
- }
- 
- function isCached(
--  query: DefinedUseQueryResult<ExecutionResult | null | undefined, Error>,
-+  query: UseQueryResult<ExecutionResult | null | undefined, Error>,
- ): boolean {
-   // We currently have two caching systems. Tanstack query and we store results with the scripts :/.
-   return !query.isFetchedAfterMount || query.data === undefined;
- }
- 
- function ResultsHeader(props: {
-   script: Script;
--  query: DefinedUseQueryResult<ExecutionResult | null | undefined, Error>;
-+  query: UseQueryResult<ExecutionResult | null | undefined, Error>;
-   encoding: BlobEncoding;
-   setEncoding: (v: BlobEncoding) => void;
- }) {
-@@ -189,7 +189,7 @@ function ResultsHeader(props: {
- 
- function ResultComponent(props: {
-   script: Script;
--  query: DefinedUseQueryResult<ExecutionResult | null | undefined, Error>;
-+  query: UseQueryResult<ExecutionResult | null | undefined, Error>;
- }) {
-   // NOTE: We have two layers of caching :/. From Tanstack and from the scripts.
-   const response = () => props.query?.data ?? props.script.result;
-```
-
-**File**: `crates/assets/js/bindings/package.json` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@
-     "@microsoft/api-extractor": "^7.60.1",
+@@ -8,10 +8,10 @@
+     "build": "barrelize && vite build"
+   },
+   "devDependencies": {
+-    "@microsoft/api-extractor": "^7.61.0",
++    "@microsoft/api-extractor": "^7.60.1",
      "barrelize": "^1.11.0",
      "typescript": "=6.0.3",
--    "vite": "^8.3.5",
+-    "vite": "^8.4.2",
 +    "vite": "^8.3.8",
      "vite-plugin-dts": "^5.1.2"
    }
  }
 ```
 
-**File**: `crates/assets/js/client/package.json` (modified, +6/-6)
+**File**: `crates/assets/js/client/package.json` (modified, +7/-7)
 ```diff
-@@ -44,19 +44,19 @@
+@@ -42,21 +42,21 @@
+   },
+   "devDependencies": {
      "@eslint/js": "^10.0.1",
-     "@microsoft/api-extractor": "^7.60.1",
+-    "@microsoft/api-extractor": "^7.61.0",
++    "@microsoft/api-extractor": "^7.60.1",
      "@types/geojson": "^7946.0.16",
--    "eslint": "^10.14.0",
--    "globals": "^17.13.0",
+-    "eslint": "^10.17.0",
+-    "globals": "^17.15.0",
 +    "eslint": "^10.15.0",
 +    "globals": "^17.14.0",
      "http-status": "^2.1.0",
@@ -1140,510 +1118,579 @@ Observed empirical fixes and code patches:
      "nano-spawn": "^2.1.0",
      "oauth2-mock-server": "^8.2.3",
      "otplib": "^13.6.0",
--    "prettier": "^3.9.10",
--    "tinybench": "^6.2.2",
+-    "prettier": "^3.10.2",
+-    "tinybench": "^6.2.5",
 +    "prettier": "^3.10.1",
 +    "tinybench": "^6.2.3",
      "trailbase-bindings": "file:../bindings",
      "typescript": "^6.0.3",
--    "typescript-eslint": "^8.72.1",
--    "vite": "^8.3.5",
-+    "typescript-eslint": "^8.72.2",
+-    "typescript-eslint": "^8.75.0",
+-    "vite": "^8.4.2",
++    "typescript-eslint": "^8.73.0",
 +    "vite": "^8.3.8",
      "vite-node": "^6.0.0",
      "vite-plugin-dts": "^5.1.2",
      "vitest": "^4.1.12"
 ```
 
-**File**: `crates/assets/js/client/tests/integration/wasm_integration.test.ts` (modified, +37/-33)
+**File**: `crates/auth-ui/ui/package.json` (modified, +12/-12)
 ```diff
-@@ -170,39 +170,43 @@ describe.concurrent.for(GUESTS)("WASM DB: $runtime", ({ runtime, base }) => {
-     await execute_batch(`${createTableSql};${createTableSql};${countSql}`);
-   });
- 
--  test("attaching/detaching multi DB", async ({ expect }) => {
--    // Attach db with invalid name fails
--    await expect(async () => await attach("session")).rejects.toThrow();
--
--    const dbName = `db${runtime}`;
--    const tableName = `'${dbName}'.'test'`;
--
--    await attach(dbName);
--    await execute(`DROP TABLE IF EXISTS ${tableName};`);
--    await execute(`CREATE TABLE ${tableName} (id INTEGER PRIMARY KEY)`);
--
--    for (let i = 0; i < 100; ++i) {
--      await execute(
--        `INSERT INTO ${tableName} (id) VALUES (${i * 3 + 0}), (${i * 3 + 1}), (${i * 3 + 2});`,
--      );
--    }
--
--    await detach(dbName);
--    // Repeat detach fails:
--    await expect(async () => await detach(dbName)).rejects.toThrow();
--
--    // COUNT fails after detach
--    await expect(
--      async () => await query(`SELECT COUNT(*) FROM ${tableName};`),
--    ).rejects.toThrow();
--
--    // And succeeds after re-attach.
--    await attach(dbName);
--    expect(await query(`SELECT COUNT(*) FROM ${tableName};`)).toEqual("300");
--
--    // Finally detach to not clobber multiple executions.
--    await detach(dbName);
--  }, /* timeout= */ 15000);
-+  test(
-+    "attaching/detaching multi DB",
-+    async ({ expect }) => {
-+      // Attach db with invalid name fails
-+      await expect(async () => await attach("session")).rejects.toThrow();
-+
-+      const dbName = `db${runtime}`;
-+      const tableName = `'${dbName}'.'test'`;
-+
-+      await attach(dbName);
-+      await execute(`DROP TABLE IF EXISTS ${tableName};`);
-+      await execute(`CREATE TABLE ${tableName} (id INTEGER PRIMARY KEY)`);
-+
-+      for (let i = 0; i < 100; ++i) {
-+        await execute(
-+          `INSERT INTO ${tableName} (id) VALUES (${i * 3 + 0}), (${i * 3 + 1}), (${i * 3 + 2});`,
-+        );
-+      }
-+
-+      await detach(dbName);
-+      // Repeat detach fails:
-+      await expect(async () => await detach(dbName)).rejects.toThrow();
-+
-+      // COUNT fails after detach
-+      await expect(
-+        async () => await query(`SELECT COUNT(*) FROM ${tableName};`),
-+      ).rejects.toThrow();
-+
-+      // And succeeds after re-attach.
-+      await attach(dbName);
-+      expect(await query(`SELECT COUNT(*) FROM ${tableName};`)).toEqual("300");
-+
-+      // Finally detach to not clobber multiple executions.
-+      await detach(dbName);
-+    },
-+    /* timeout= */ 15000,
-+  );
- 
-   test("concurrent query & execute", async ({ expect }) => {
-     const responses = await Promise.all(
-```
-
-**File**: `crates/auth-ui/ui/package.json` (modified, +11/-11)
-```diff
-@@ -14,39 +14,39 @@
-   },
+@@ -15,39 +15,39 @@
    "dependencies": {
      "@astrojs/check": "^0.9.12",
--    "@astrojs/solid-js": "^7.1.2",
-+    "@astrojs/solid-js": "^7.1.6",
-     "@kobalte/core": "^0.13.14",
+     "@astrojs/solid-js": "^7.1.6",
+-    "@kobalte/core": "^0.13.15",
++    "@kobalte/core": "^0.13.14",
      "@nanostores/persistent": "^1.3.5",
      "@nanostores/solid": "^1.1.1",
--    "astro": "^7.4.4",
+-    "astro": "^7.5.1",
 +    "astro": "^7.4.12",
      "astro-icon": "^1.2.0",
      "class-variance-authority": "^0.7.1",
      "clsx": "^2.1.1",
      "nanostores": "^1.5.5",
      "solid-icons": "^1.2.0",
--    "solid-js": "^1.9.18",
+-    "solid-js": "^1.9.21",
+-    "tailwind-merge": "^3.7.3",
 +    "solid-js": "^1.9.19",
-     "tailwind-merge": "^3.7.0",
++    "tailwind-merge": "^3.7.0",
      "tailwindcss-animate": "^1.0.7",
      "trailbase": "file:../../assets/js/client"
    },
    "devDependencies": {
      "@eslint/js": "^10.0.1",
--    "@iconify-json/tabler": "^1.2.43",
+-    "@iconify-json/tabler": "^1.2.50",
 +    "@iconify-json/tabler": "^1.2.46",
      "@kobalte/tailwindcss": "^0.9.0",
      "@tailwindcss/typography": "^0.5.20",
--    "@tailwindcss/vite": "^4.3.3",
--    "eslint": "^10.14.0",
-+    "@tailwindcss/vite": "^4.3.5",
+     "@tailwindcss/vite": "^4.3.5",
+-    "eslint": "^10.17.0",
+-    "eslint-plugin-astro": "^3.2.3",
+-    "eslint-plugin-better-tailwindcss": "^4.12.0",
 +    "eslint": "^10.15.0",
-     "eslint-plugin-astro": "^3.2.1",
--    "eslint-plugin-better-tailwindcss": "^4.10.0",
++    "eslint-plugin-astro": "^3.2.1",
 +    "eslint-plugin-better-tailwindcss": "^4.11.0",
      "eslint-plugin-solid": "^0.18.1",
--    "globals": "^17.13.0",
--    "prettier": "^3.9.10",
+-    "globals": "^17.15.0",
+-    "prettier": "^3.10.2",
 +    "globals": "^17.14.0",
 +    "prettier": "^3.10.1",
      "prettier-plugin-astro": "^1.1.2",
      "prettier-plugin-tailwindcss": "^0.8.1",
-     "sharp": "^0.35.5",
--    "tailwindcss": "^4.3.3",
-+    "tailwindcss": "^4.3.5",
+-    "sharp": "^0.35.6",
++    "sharp": "^0.35.5",
+     "tailwindcss": "^4.3.5",
+     "trailbase-bindings": "file:../../assets/js/bindings",
      "tw-animate-css": "^1.4.0",
      "typescript": "^6.0.3",
--    "typescript-eslint": "^8.72.1"
-+    "typescript-eslint": "^8.72.2"
+-    "typescript-eslint": "^8.75.0"
++    "typescript-eslint": "^8.73.0"
    }
  }
 ```
 
-**File**: `docs/examples/record_api_ts/package.json` (modified, +3/-3)
+**File**: `docs/examples/record_api_ts/package.json` (modified, +4/-4)
 ```diff
-@@ -10,10 +10,10 @@
+@@ -9,11 +9,11 @@
+   },
    "devDependencies": {
      "@eslint/js": "^10.0.1",
-     "@types/node": "^26.6.6",
--    "eslint": "^10.14.0",
--    "prettier": "^3.9.10",
+-    "@types/node": "^26.6.12",
+-    "eslint": "^10.17.0",
+-    "prettier": "^3.10.2",
++    "@types/node": "^26.6.6",
 +    "eslint": "^10.15.0",
 +    "prettier": "^3.10.1",
      "typescript": "^6.0.3",
--    "typescript-eslint": "^8.72.1",
-+    "typescript-eslint": "^8.72.2",
+-    "typescript-eslint": "^8.75.0",
++    "typescript-eslint": "^8.73.0",
      "vitest": "^4.1.12"
    },
    "dependencies": {
 ```
 
----
-
-### Incident Patch 2: `5141b1bc` (2026-11-16)
-**Commit Message**: Fix file write error propagation.
-
-**File**: `crates/core/src/records/error.rs` (modified, +10/-3)
+**File**: `docs/examples/wasm-guest-ts/package.json` (modified, +6/-6)
 ```diff
-@@ -79,9 +79,16 @@ impl From<trailbase_sqlite::from_sql::FromSqlError> for RecordError {
+@@ -16,15 +16,15 @@
+     "trailbase-wasm": "workspace:*"
+   },
+   "devDependencies": {
+-    "@bytecodealliance/jco": "^1.43.0",
++    "@bytecodealliance/jco": "^1.42.0",
+     "@eslint/js": "^10.0.1",
+-    "@types/node": "^26.6.12",
++    "@types/node": "^26.6.6",
+     "commander": "^15.1.0",
+-    "eslint": "^10.17.0",
++    "eslint": "^10.15.0",
+     "nano-spawn": "^2.1.0",
+-    "prettier": "^3.10.2",
++    "prettier": "^3.10.1",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.75.0",
+-    "vite": "^8.4.2"
++    "typescript-eslint": "^8.73.0",
++    "vite": "^8.3.8"
    }
  }
- 
--impl From<Vec<crate::records::files::FileWriteError>> for RecordError {
--  fn from(err: Vec<crate::records::files::FileWriteError>) -> Self {
--    return RecordError::Internal(format!("{err:?}").into());
-+impl From<crate::records::files::FileWriteError> for RecordError {
-+  fn from(err: crate::records::files::FileWriteError) -> Self {
-+    return match err {
-+      crate::records::files::FileWriteError::StaleToken => {
-+        RecordError::BadRequest("stale file token")
-+      }
-+      crate::records::files::FileWriteError::Storage(_uuid, err) => {
-+        RecordError::Internal(format!("{err:?}").into())
-+      }
-+    };
+```
+
+**File**: `docs/package.json` (modified, +16/-16)
+```diff
+@@ -14,38 +14,38 @@
+   },
+   "dependencies": {
+     "@astrojs/check": "^0.9.12",
+-    "@astrojs/rss": "^4.0.20",
++    "@astrojs/rss": "^4.0.19",
+     "@astrojs/starlight": "^0.42.11",
+     "@astrojs/starlight-tailwind": "^5.0.0",
+-    "@iconify-json/tabler": "^1.2.50",
+-    "astro": "^7.5.1",
++    "@iconify-json/tabler": "^1.2.46",
++    "astro": "^7.4.12",
+     "astro-icon": "^1.2.0",
+-    "chart.js": "^4.6.3",
++    "chart.js": "^4.6.1",
+     "chartjs-chart-error-bars": "^4.4.5",
+     "chartjs-plugin-deferred": "^2.0.0",
+     "clsx": "^2.1.1",
+-    "sharp": "^0.35.6",
+-    "solid-js": "^1.9.21",
+-    "starlight-links-validator": "^0.27.2",
+-    "starlight-openapi": "^0.27.2",
+-    "tailwind-merge": "^3.7.3",
++    "sharp": "^0.35.5",
++    "solid-js": "^1.9.19",
++    "starlight-links-validator": "^0.27.0",
++    "starlight-openapi": "^0.27.1",
++    "tailwind-merge": "^3.7.0",
+     "tailwindcss": "^4.3.5"
+   },
+   "devDependencies": {
+-    "@astrojs/sitemap": "^3.7.8",
++    "@astrojs/sitemap": "^3.7.5",
+     "@astrojs/solid-js": "^7.1.6",
+     "@eslint/js": "^10.0.1",
+     "@tailwindcss/vite": "^4.3.5",
+     "astro-robots-txt": "^1.0.0",
+-    "eslint": "^10.17.0",
+-    "eslint-plugin-astro": "^3.2.3",
+-    "eslint-plugin-better-tailwindcss": "^4.12.0",
++    "eslint": "^10.15.0",
++    "eslint-plugin-astro": "^3.2.1",
++    "eslint-plugin-better-tailwindcss": "^4.11.0",
+     "eslint-plugin-solid": "^0.18.1",
+-    "globals": "^17.15.0",
+-    "prettier": "^3.10.2",
++    "globals": "^17.14.0",
++    "prettier": "^3.10.1",
+     "prettier-plugin-astro": "^1.1.2",
+     "prettier-plugin-tailwindcss": "^0.8.1",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.75.0"
++    "typescript-eslint": "^8.73.0"
    }
  }
- 
-```
-
-**File**: `crates/core/src/records/files.rs` (modified, +49/-36)
-```diff
-@@ -7,23 +7,22 @@ use log::*;
- use object_store::{ObjectStore, ObjectStoreExt};
- use std::collections::HashSet;
- use std::sync::Arc;
--use thiserror::Error;
- use trailbase_schema::db::{QualifiedName, QualifiedNameEscaped};
- use trailbase_schema::json_schema::{FileUpload, Payload};
- use trailbase_sqlite::{ConnectionType, params};
- 
- use crate::app_state::AppState;
- use crate::records::params::FileMetadataAndPayload;
- 
--#[derive(Debug, Error)]
-+#[derive(Debug, thiserror::Error)]
- pub enum FileError {
--  #[error("Storage error: {0}")]
-+  #[error("Storage: {0}")]
-   Storage(#[from] object_store::Error),
--  #[error("IO error: {0}")]
-+  #[error("IO: {0}")]
-   IO(#[from] std::io::Error),
--  #[error("Json serialization error: {0}")]
--  JsonSerialization(#[from] serde_json::Error),
--  #[error("SQL error: {0}")]
-+  #[error("Json: {0}")]
-+  Json(#[from] serde_json::Error),
-+  #[error("SQL: {0}")]
-   Sql(#[from] trailbase_sqlite::Error),
- }
- 
-@@ -280,7 +279,13 @@ pub(crate) async fn delete_pending_files_impl(
-   return Ok(());
- }
- 
--pub type FileWriteError = (String, object_store::Error);
-+#[derive(Debug, thiserror::Error)]
-+pub enum FileWriteError {
-+  #[error("Storage: {0}")]
-+  Storage(uuid::Uuid, object_store::Error),
-+  #[error("StaleToken")]
-+  StaleToken,
-+}
- 
- pub(crate) struct FileManager {
-   store: Arc<dyn ObjectStore>,
-@@ -291,23 +296,23 @@ impl FileManager {
-   pub(crate) async fn write(
-     store: &Arc<dyn ObjectStore>,
-     files: FileMetadataAndPayload,
--  ) -> Result<Self, Vec<FileWriteError>> {
-+  ) -> Result<Self, FileWriteError> {
-     let results = join_all(files.into_iter().map(|(metadata, payload)| {
-       return write_or_check_file(store.clone(), metadata, payload);
-     }))
-     .await;
- 
--    let (written_files, errs): (Vec<FileUpload>, Vec<FileWriteError>) =
-+    let (written_files, mut errs): (Vec<Option<FileUpload>>, Vec<FileWriteError>) =
-       results.into_iter().partition_map(|r| match r {
-         Ok(v) => Either::Left(v),
-         Err(e) => Either::Right(e),
-       });
- 
--    // NOTE: we don't do any clean-up for write failures, i.e. the DB may reference files that
--    // cannot be found later. This may just be ok resulting in subsequent NOT_FOUND :shrug:.
--    // We could retry or eventually unwind the DB write.
--    if written_files.is_empty() && !errs.is_empty() {
--      return Err(errs);
-+    let written_files = written_files.into_iter().flatten().collect();
-+
-+    if !errs.is_empty() {
-+      clean_up_written_files_async(store, written_files);
-+      return Err(errs.swap_remove(0));
-     }
- 
-     return Ok(Self {
-@@ -324,51 +329,59 @@ impl FileManager {
- 
- impl Drop for FileManager {
-   fn drop(&mut self) {
--    let written_files = std::mem::take(&mut self.written_files);
-+    // Unless files were explicitly released, clean up all written files.
-+    clean_up_written_files_async(&self.store, std::mem::take(&mut self.written_files));
-+  }
-+}
- 
--    if !written_files.is_empty() {
--      let store = self.store.clone();
-+fn clean_up_written_files_async(store: &Arc<dyn ObjectStore>, written_files: Vec<FileUpload>) {
-+  if written_files.is_empty() {
-+    return;
-+  }
- 
--      tokio::spawn(async move {
--        for file in written_files {
--          let path = object_store::path::Path::from(file.objectstore_id().to_string());
--          if let Err(err) = store.delete(&path).await {
--            warn!("Failed to cleanup just written file: {err}");
--          }
-+  tokio::spawn({
-+    let store = store.clone();
-+
-+    async move {
-+      for file in written_files {
-+        let path = object_store::path::Path::from(file.objectstore_id().to_string());
-+        if let Err(err) = store.delete(&path).await {
-+          warn!("Failed to cleanup just written file: {err}");
-         }
--      });
-+      }
-     }
--  }
-+  });
- }
- 
- async fn write_or_check_file(
-   store: Arc<dyn object_store::ObjectStore>,
-   metadata: FileUpload,
-   payload: Payload,
--) -> Result<FileUpload, FileWriteError> {
-+) -> Result<Option<FileUpload>, FileWriteError> {
-   let path = object_store::path::Path::from(metadata.objectstore_id().to_string());
--  let err = |err: object_store::Error| -> FileWriteError {
--    return (path.to_string(), err);
--  };
- 
--  match payload {
-+  return match payload {
-     Payload::Id | Payload::Token { .. } => {
-       // Existing, already written files are referenced. While we have nothing to write, we gotta
-       // make sure the file exists. The token (or id) may be stale, , e.g. if someone read, dropped
-       // the file and then still used the token.
--      //
--      // FIXME: We don't currently propagate the error to the user.
-       store
-         .head(&path)
-         .await
--        .map_err(|err| (path.to_string(), err))?;
-+        .map_err(|_| FileWriteError::StaleToken)?;
-+
-+      Ok(None)
-     }
-     Payload::Bytes(contents) => {
-+      let err = |err: object_store::Error| -> FileWriteError {
-+        return FileWriteError::Storage(*metadata.objectstore_id(), err);
-+      };
-
-```
-
-**File**: `crates/core/src/records/read_record.rs` (modified, +40/-6)
-```diff
-@@ -316,8 +316,11 @@ pub fn test_only_validate_api_json_schema(
- 
- #[cfg(test)]
- mod tests {
-+  use std::assert_matches;
-+
-   use axum::extract::{Path, Query, State};
-   use base64::prelude::*;
-+  use itertools::Itertools;
-   use object_store::ObjectStoreExt;
-   use serde::Serialize;
-   use serde_json::json;
-@@ -1102,8 +1105,14 @@ mod tests {
- 
-     let read_resp0: PartialResponseSchema = serde_json::from_str(read_resp0.get()).unwrap();
-     assert!(read_resp0.file.token.is_some());
--    assert!(read_resp0.files[0].token.is_some());
--    assert!(read_resp0.files[1].token.is_some());
-+    let Some((Some(file1_token), Some(file2_token))) = read_resp0
-+      .files
-+      .into_iter()
-+      .map(|f| f.token)
-+      .collect_tuple()
-+    else {
-+      panic!("expected two tokens");
-+    };
- 
-     // Update the first record, which will also trigger deletions.
-     let _ = update_record_handler(
-@@ -1113,11 +1122,11 @@ mod tests {
-       Either::Json(
-         json_row_from_value(
-           serde_json::to_value(&PartialRequestSchema {
--            // NOTE: We're overriding file1 with the same but fresh data, skipping file1 and
-+            // NOTE: We're overriding file0 with the same but fresh data, skipping file1 and
-             // round-tripping file2's token.
--            file: FileUploadRequest::Data(file1.clone()),
-+            file: FileUploadRequest::Data(file0.clone()),
-             files: vec![FileUploadRequest::Token {
--              token: read_resp0.files[1].token.clone().unwrap(),
-+              token: file2_token.clone(),
-             }],
-           })
-           .unwrap(),
-@@ -1153,6 +1162,31 @@ mod tests {
-     // Ok, all pending deletions have been processed:
-     assert_eq!(0, pending_deletions.len(), "{pending_deletions:?}");
- 
-+    // Try to use the stale file token for file1.
-+    let stale_result = update_record_handler(
-+      State(state.clone()),
-+      Path((API_NAME.to_string(), resp0.ids[0].clone())),
-+      None,
-+      Either::Json(
-+        json_row_from_value(json!({
-+          "files": vec![
-+              // Stale token.
-+              FileUploadRequest::Token { token: file1_token },
-+              // Valid token.
-+              FileUploadRequest::Token { token: file2_token }
-+          ],
-+        }))
-+        .unwrap()
-+        .into(),
-+      ),
-+    )
-+    .await;
-+
-+    assert_matches!(
-+      stale_result.err(),
-+      Some(RecordError::BadRequest("stale file token"))
-+    );
-+
-     // Check that the deleted files are actually gone, both in the store and on the fs.
-     assert!(!check_file_with_id_exists(&state, &record0_file_ids[0]).await);
-     assert!(!check_file_with_id_exists(&state, &record0_file_ids[1]).await);
-@@ -1172,7 +1206,7 @@ mod tests {
-       Ok(_) => true,
-       Err(object_store::Error::NotFound { .. }) => false,
-       Err(err) => {
--        panic!("unexpedted objectore error: {err}");
-+        panic!("unexpected object-store error: {err}");
-       }
-     };
- 
-```
-
-**File**: `crates/core/src/records/transaction.rs` (modified, +7/-2)
-```diff
-@@ -315,8 +315,13 @@ const INVALID_PARAMS_ERR: RecordError = RecordError::BadRequest("Invalid Paramet
- /// operation, which would not work in transaction mode w/o locking the entire DB for extended
- /// periods. In Batch mode we could break up execution into checking ACLs first, then writing files,
- /// and then committing the DB operations, however ACL checks can depend on prior operations, which
--/// makes this impossible. In either case, one would probably be better off to just submit N
--/// independent operations.
-+/// makes this impossible.
-+///
-+/// We could also be more optimistic, e.g. disallow only tokens and "hope" content writes will go
-+/// through (e.g. no disk space or permission issues), however this may lead to invalid file
-+/// references and hard-to-debug issues.
-+///
-+/// In the end, one is probably be better off to just submit N independent operations.
- pub(crate) const FILES_IN_BATCH_MODE_ERR: RecordError =
-   RecordError::BadRequest("Files are not supported in batch-mode/transactions");
- 
 ```
 
 ---
 
-### Incident Patch 3: `fe42dc0d` (2026-11-13)
-**Commit Message**: Fix test+release builds, e.g. benchmark builds.
+### Incident Patch 2: `fed0b136` (2026-12-13)
+**Commit Message**: Update JS deps and ignore security advisories in static website.
 
-**File**: `crates/schema/src/json_schema/file.rs` (modified, +3/-6)
+**File**: `client/testfixture/guests/typescript/package.json` (modified, +6/-6)
 ```diff
-@@ -47,8 +47,7 @@ pub type FileTokenDecoder<'a> = dyn Fn(&str) -> Result<FileToken, Error> + 'a;
+@@ -16,13 +16,13 @@
+     "trailbase-wasm": "workspace:*"
+   },
+   "devDependencies": {
+-    "@bytecodealliance/jco": "^1.42.0",
++    "@bytecodealliance/jco": "^1.43.0",
+     "@eslint/js": "^10.0.1",
+-    "@types/node": "^26.6.6",
+-    "eslint": "^10.15.0",
+-    "prettier": "^3.10.1",
++    "@types/node": "^26.6.12",
++    "eslint": "^10.17.0",
++    "prettier": "^3.10.2",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.73.0",
+-    "vite": "^8.3.8"
++    "typescript-eslint": "^8.75.0",
++    "vite": "^8.4.2"
+   }
+ }
+```
+
+**File**: `crates/assets/js/admin/package.json` (modified, +21/-21)
+```diff
+@@ -20,66 +20,66 @@
+     "@codemirror/lang-sql": "^6.10.0",
+     "@codemirror/language": "^6.13.1",
+     "@codemirror/state": "^6.7.6",
+-    "@codemirror/view": "^6.43.15",
++    "@codemirror/view": "^6.44.3",
+     "@corvu/resizable": "^0.2.5",
+-    "@kobalte/core": "^0.13.14",
++    "@kobalte/core": "^0.13.15",
+     "@kobalte/tailwindcss": "^0.9.0",
+-    "@kobalte/utils": "^0.9.2",
++    "@kobalte/utils": "^0.9.3",
+     "@lezer/highlight": "^1.2.5",
+     "@nanostores/persistent": "^1.3.5",
+     "@nanostores/solid": "^1.1.1",
+     "@panzoom/panzoom": "^4.6.2",
+-    "@solid-primitives/memo": "^1.5.1",
++    "@solid-primitives/memo": "^1.5.4",
+     "@solidjs/router": "^1.0.3",
+-    "@tanstack/solid-form": "^1.33.5",
+-    "@tanstack/solid-query": "^5.107.2",
++    "@tanstack/solid-form": "^1.33.6",
++    "@tanstack/solid-query": "^5.108.7",
+     "@tanstack/solid-table": "^9.3.1",
+     "@tanstack/table-core": "^9.3.1",
+     "@tiledb-inc/wkx": "github:TileDB-Inc/wkx",
+-    "chart.js": "^4.6.1",
++    "chart.js": "^4.6.3",
+     "class-variance-authority": "^0.7.1",
+     "clsx": "^2.1.1",
+     "codemirror": "^6.0.2",
+     "geojson": "^0.5.0",
+     "i18n-iso-countries": "^7.14.0",
+     "long": "^5.3.2",
+-    "maplibre-gl": "^6.18.0",
++    "maplibre-gl": "^6.22.0",
+     "nanostores": "^1.5.5",
+     "rapidoc": "^12.3.0",
+     "solid-icons": "^1.2.0",
+-    "solid-js": "^1.9.19",
+-    "tailwind-merge": "^3.7.0",
++    "solid-js": "^1.9.21",
++    "tailwind-merge": "^3.7.3",
+     "trailbase": "file:../client",
+     "uuid": "^14.0.3"
+   },
+   "devDependencies": {
+     "@eslint/js": "^10.0.1",
+-    "@iconify-json/tabler": "^1.2.46",
++    "@iconify-json/tabler": "^1.2.50",
+     "@solidjs/testing-library": "^0.8.10",
+     "@tailwindcss/typography": "^0.5.20",
+     "@tailwindcss/vite": "^4.3.5",
+     "@testing-library/jest-dom": "^7.0.1",
+-    "@testing-library/user-event": "^14.6.12",
++    "@testing-library/user-event": "^14.6.15",
+     "@types/geojson": "^7946.0.16",
+     "@types/wicg-file-system-access": "^2023.10.7",
+-    "autoprefixer": "^10.6.2",
+-    "eslint": "^10.15.0",
+-    "eslint-plugin-better-tailwindcss": "^4.11.0",
++    "autoprefixer": "^10.7.1",
++    "eslint": "^10.17.0",
++    "eslint-plugin-better-tailwindcss": "^4.12.0",
+     "eslint-plugin-solid": "^0.18.1",
+-    "globals": "^17.14.0",
++    "globals": "^17.15.0",
+     "jsdom": "^30.1.3",
+-    "prettier": "^3.10.1",
++    "prettier": "^3.10.2",
+     "prettier-plugin-tailwindcss": "^0.8.1",
+     "tailwindcss": "^4.3.5",
+     "tailwindcss-animate": "^1.0.7",
+     "trailbase-bindings": "file:../bindings",
+-    "ts-proto": "^2.22.0",
++    "ts-proto": "^2.24.3",
+     "tw-animate-css": "^1.4.0",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.73.0",
+-    "vite": "^8.3.8",
++    "typescript-eslint": "^8.75.0",
++    "vite": "^8.4.2",
+     "vite-plugin-csp-guard": "^4.0.1",
+-    "vite-plugin-solid": "^2.11.16",
++    "vite-plugin-solid": "^2.11.17",
+     "vite-tsconfig-paths": "6.1.1",
+     "vitest": "^4.1.12"
+   }
+```
+
+**File**: `crates/assets/js/bindings/package.json` (modified, +2/-2)
+```diff
+@@ -9,10 +9,10 @@
+     "build": "barrelize && vite build"
+   },
+   "devDependencies": {
+-    "@microsoft/api-extractor": "^7.60.1",
++    "@microsoft/api-extractor": "^7.61.0",
+     "barrelize": "^1.11.0",
+     "typescript": "=6.0.3",
+-    "vite": "^8.3.8",
++    "vite": "^8.4.2",
+     "vite-plugin-dts": "^5.1.2"
+   }
+ }
+```
+
+**File**: `crates/assets/js/client/package.json` (modified, +7/-7)
+```diff
+@@ -42,21 +42,21 @@
+   },
+   "devDependencies": {
+     "@eslint/js": "^10.0.1",
+-    "@microsoft/api-extractor": "^7.60.1",
++    "@microsoft/api-extractor": "^7.61.0",
+     "@types/geojson": "^7946.0.16",
+-    "eslint": "^10.15.0",
+-    "globals": "^17.14.0",
++    "eslint": "^10.17.0",
++    "globals": "^17.15.0",
+     "http-status": "^2.1.0",
+     "jsdom": "^30.1.3",
+     "nano-spawn": "^2.1.0",
+     "oauth2-mock-server": "^8.2.3",
+     "otplib": "^13.6.0",
+-    "prettier": "^3.10.1",
+-    "tinybench": "^6.2.3",
++    "prettier": "^3.10.2",
++    "tinybench": "^6.2.5",
+     "trailbase-bindings": "file:../bindings",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.73.0",
+-    "vite": "^8.3.8",
++    "typescript-eslint": "^8.75.0",
++    "vite": "^8.4.2",
+     "vite-node": "^6.0.0",
+     "vite-plugin-dts": "^5.1.2",
+     "vitest": "^4.1.12"
+```
+
+**File**: `crates/auth-ui/ui/package.json` (modified, +12/-12)
+```diff
+@@ -15,38 +15,38 @@
+   "dependencies": {
+     "@astrojs/check": "^0.9.12",
+     "@astrojs/solid-js": "^7.1.6",
+-    "@kobalte/core": "^0.13.14",
++    "@kobalte/core": "^0.13.15",
+     "@nanostores/persistent": "^1.3.5",
+     "@nanostores/solid": "^1.1.1",
+-    "astro": "^7.4.12",
++    "astro": "^7.5.1",
+     "astro-icon": "^1.2.0",
+     "class-variance-authority": "^0.7.1",
+     "clsx": "^2.1.1",
+     "nanostores": "^1.5.5",
+     "solid-icons": "^1.2.0",
+-    "solid-js": "^1.9.19",
+-    "tailwind-merge": "^3.7.0",
++    "solid-js": "^1.9.21",
++    "tailwind-merge": "^3.7.3",
+     "tailwindcss-animate": "^1.0.7",
+     "trailbase": "file:../../assets/js/client"
+   },
+   "devDependencies": {
+     "@eslint/js": "^10.0.1",
+-    "@iconify-json/tabler": "^1.2.46",
++    "@iconify-json/tabler": "^1.2.50",
+     "@kobalte/tailwindcss": "^0.9.0",
+     "@tailwindcss/typography": "^0.5.20",
+     "@tailwindcss/vite": "^4.3.5",
+-    "eslint": "^10.15.0",
+-    "eslint-plugin-astro": "^3.2.1",
+-    "eslint-plugin-better-tailwindcss": "^4.11.0",
++    "eslint": "^10.17.0",
++    "eslint-plugin-astro": "^3.2.3",
++    "eslint-plugin-better-tailwindcss": "^4.12.0",
+     "eslint-plugin-solid": "^0.18.1",
+-    "globals": "^17.14.0",
+-    "prettier": "^3.10.1",
++    "globals": "^17.15.0",
++    "prettier": "^3.10.2",
+     "prettier-plugin-astro": "^1.1.2",
+     "prettier-plugin-tailwindcss": "^0.8.1",
+-    "sharp": "^0.35.5",
++    "sharp": "^0.35.6",
+     "tailwindcss": "^4.3.5",
+     "tw-animate-css": "^1.4.0",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.73.0"
++    "typescript-eslint": "^8.75.0"
+   }
+ }
+```
+
+**File**: `docs/examples/record_api_ts/package.json` (modified, +4/-4)
+```diff
+@@ -9,11 +9,11 @@
+   },
+   "devDependencies": {
+     "@eslint/js": "^10.0.1",
+-    "@types/node": "^26.6.6",
+-    "eslint": "^10.15.0",
+-    "prettier": "^3.10.1",
++    "@types/node": "^26.6.12",
++    "eslint": "^10.17.0",
++    "prettier": "^3.10.2",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.73.0",
++    "typescript-eslint": "^8.75.0",
+     "vitest": "^4.1.12"
+   },
+   "dependencies": {
+```
+
+**File**: `docs/examples/wasm-guest-ts/package.json` (modified, +6/-6)
+```diff
+@@ -16,15 +16,15 @@
+     "trailbase-wasm": "workspace:*"
+   },
+   "devDependencies": {
+-    "@bytecodealliance/jco": "^1.42.0",
++    "@bytecodealliance/jco": "^1.43.0",
+     "@eslint/js": "^10.0.1",
+-    "@types/node": "^26.6.6",
++    "@types/node": "^26.6.12",
+     "commander": "^15.1.0",
+-    "eslint": "^10.15.0",
++    "eslint": "^10.17.0",
+     "nano-spawn": "^2.1.0",
+-    "prettier": "^3.10.1",
++    "prettier": "^3.10.2",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.73.0",
+-    "vite": "^8.3.8"
++    "typescript-eslint": "^8.75.0",
++    "vite": "^8.4.2"
+   }
+ }
+```
+
+**File**: `docs/package.json` (modified, +16/-16)
+```diff
+@@ -14,38 +14,38 @@
+   },
+   "dependencies": {
+     "@astrojs/check": "^0.9.12",
+-    "@astrojs/rss": "^4.0.19",
++    "@astrojs/rss": "^4.0.20",
+     "@astrojs/starlight": "^0.42.11",
+     "@astrojs/starlight-tailwind": "^5.0.0",
+-    "@iconify-json/tabler": "^1.2.46",
+-    "astro": "^7.4.12",
++    "@iconify-json/tabler": "^1.2.50",
++    "astro": "^7.5.1",
+     "astro-icon": "^1.2.0",
+-    "chart.js": "^4.6.1",
++    "chart.js": "^4.6.3",
+     "chartjs-chart-error-bars": "^4.4.5",
+     "chartjs-plugin-deferred": "^2.0.0",
+     "clsx": "^2.1.1",
+-    "sharp": "^0.35.5",
+-    "solid-js": "^1.9.19",
+-    "starlight-links-validator": "^0.27.0",
+-    "starlight-openapi": "^0.27.1",
+-    "tailwind-merge": "^3.7.0",
++    "sharp": "^0.35.6",
++    "solid-js": "^1.9.21",
++    "starlight-links-validator": "^0.27.2",
++    "starlight-openapi": "^0.27.2",
++    "tailwind-merge": "^3.7.3",
+     "tailwindcss": "^4.3.5"
+   },
+   "devDependencies": {
+-    "@astrojs/sitemap": "^3.7.5",
++    "@astrojs/sitemap": "^3.7.8",
+     "@astrojs/solid-js": "^7.1.6",
+     "@eslint/js": "^10.0.1",
+     "@tailwindcss/vite": "^4.3.5",
+     "astro-robots-txt": "^1.0.0",
+-    "eslint": "^10.15.0",
+-    "eslint-plugin-astro": "^3.2.1",
+-    "eslint-plugin-better-tailwindcss": "^4.11.0",
++    "eslint": "^10.17.0",
++    "eslint-plugin-astro": "^3.2.3",
++    "eslint-plugin-better-tailwindcss": "^4.12.0",
+     "eslint-plugin-solid": "^0.18.1",
+-    "globals": "^17.14.0",
+-    "prettier": "^3.10.1",
++    "globals": "^17.15.0",
++    "prettier": "^3.10.2",
+     "prettier-plugin-astro": "^1.1.2",
+     "prettier-plugin-tailwindcss": "^0.8.1",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.73.0"
++    "typescript-eslint": "^8.75.0"
+   }
+ }
+```
+
+---
+
+### Incident Patch 3: `c80ab1e2` (2026-12-14)
+**Commit Message**: Reject re-registrations of TOTP. Requires prior de-registration with current TOTP validation. Reported by Madhava.
+
+**File**: `crates/core/src/auth/api/totp.rs` (modified, +17/-8)
+```diff
+@@ -116,17 +116,29 @@ pub async fn register_totp_confirm_handler(
+     return Err(AuthError::BadRequest("invalid TOTP code"));
+   }
  
- /// Wire representation of upload requests, which may either contain data or use a token to
- /// represent round-tripped data for update operations.
--#[derive(Debug, Clone, PartialEq, Deserialize, JsonSchema)]
--#[cfg_attr(debug_assertions, derive(Serialize))]
-+#[derive(Debug, Clone, PartialEq, Deserialize, Serialize, JsonSchema)]
- #[serde(untagged)]
- #[schemars(description = "")]
- pub enum FileUploadRequest {
-@@ -97,8 +96,7 @@ impl FileUploadRequest {
- /// File input schema used both for multipart-form uploads (in which case the name is mapped to
- /// column names) and JSON where the column name is extracted from the corresponding key of the
- /// parent object.
--#[derive(Debug, Clone, PartialEq, Deserialize, JsonSchema)]
--#[cfg_attr(debug_assertions, derive(Serialize))]
-+#[derive(Debug, Clone, PartialEq, Deserialize, Serialize, JsonSchema)]
- #[cfg_attr(debug_assertions, serde(deny_unknown_fields))]
- #[schemars(description = "")]
- pub struct FileUploadData {
-@@ -145,8 +143,7 @@ impl FileUploadData {
+-  const UPDATE_QUERY: &str =
+-    formatcp!(r#"UPDATE "{USER_TABLE}" SET totp_secret = $1 WHERE id = $2"#);
++  // IMPORTANT: W/o explicitly checking against a pre-existing totp secrect we require it to be
++  // null. Otherwise, stolen tokens would be enough to lock out the actual account owner by
++  // overriding the TOTP secret.
++  const UPDATE_QUERY: &str = formatcp!(
++    r#"UPDATE "{USER_TABLE}" SET totp_secret = $1 WHERE id = $2 AND totp_secret IS NULL"#
++  );
+ 
+-  state
++  let affected_rows = state
+     .user_conn()
+     .execute(
+       UPDATE_QUERY,
+       params!(totp.secret().to_base32(), user.id.into_bytes()),
+     )
+     .await?;
+ 
++  if affected_rows == 0 {
++    return Err(AuthError::Precondition(
++      "TOTP already registered or user not found",
++    ));
++  }
++
++  debug_assert_eq!(1, affected_rows);
++
+   return Ok((StatusCode::OK, "TOTP enabled").into_response());
  }
  
- /// Wire-representation of FileUpload responses, e.g. read_file.
--#[derive(Debug, Clone, PartialEq, Serialize, JsonSchema)]
--#[cfg_attr(debug_assertions, derive(Deserialize))]
-+#[derive(Debug, Clone, PartialEq, Deserialize, Serialize, JsonSchema)]
- #[schemars(description = "")]
- pub struct FileUploadResponse {
-   /// An opaque token to reference this file in update-operations.
+@@ -181,14 +193,11 @@ pub async fn unregister_totp_handler(
+   }
+ 
+   const UPDATE_QUERY: &str =
+-    formatcp!(r#"UPDATE "{USER_TABLE}" SET totp_secret = $1 WHERE id = $2"#);
++    formatcp!(r#"UPDATE "{USER_TABLE}" SET totp_secret = NULL WHERE id = $1"#);
+ 
+   state
+     .user_conn()
+-    .execute(
+-      UPDATE_QUERY,
+-      params!(Option::<String>::None, user.id.into_bytes()),
+-    )
++    .execute(UPDATE_QUERY, params!(user.id.into_bytes()))
+     .await?;
+ 
+   return Ok((StatusCode::OK, "TOTP disabled").into_response());
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #317** (2026-12-08): fix(auth): look up unverified_email in verify_email/trigger and bind confirm to sub (@burggraf)
+- **PR #316** (2026-12-08): fix(auth): consume PKCE authorization codes atomically on exchange (@burggraf)
 - **PR #309** (closed): fix: stream record subscriptions through reverse proxies (@rb365)
 - **PR #308** (closed): docs: add Groundmail to the email provider examples (@Ktryberceo)
 - **PR #307** (closed): fix: ensure graceful SQLite close and WAL checkpoint on shutdown (@lbensaad)
 - **PR #302** (2026-10-14): fix(admin): use textarea for TEXT columns in row editor (@jessepeterson)
-- **PR #296** (closed): Add audit GitHub workflow (@0rzech)
-- **PR #293** (2026-09-18): Add built-in helpers for expanded types to Kotlin client (@Bnyro)
 
 ---
 
@@ -1663,13 +1710,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update JavaScript dependencies. Addresses security advisories.
+## X. Revert "Update JS deps and ignore security advisories in static website."
 
 **RULE**:
 When implementing operations in `client/testfixture/guests/typescript/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trailbaseio/trailbase. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ae955fe8`: Update JavaScript dependencies. Addresses security advisories.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f299c3da`: Revert "Update JS deps and ignore security advisories in static website.". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `client/testfixture/guests/typescript/package.json`.
@@ -1678,24 +1725,26 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```rust
 // Verified production-grade fix pattern:
     "@bytecodealliance/jco": "^1.42.0",
+    "@types/node": "^26.6.6",
     "eslint": "^10.15.0",
     "prettier": "^3.10.1",
-    "typescript-eslint": "^8.72.2",
+    "typescript-eslint": "^8.73.0",
     "vite": "^8.3.8"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    "@bytecodealliance/jco": "^1.40.0",
-    "eslint": "^10.14.0",
-    "prettier": "^3.9.10",
-    "typescript-eslint": "^8.72.1",
-    "vite": "^8.3.5"
+    "@bytecodealliance/jco": "^1.43.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.2",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ae955fe8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f299c3da` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

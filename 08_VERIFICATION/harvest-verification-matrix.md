@@ -19021,3 +19021,6 @@
 | `CYCLE-20261215-1B8B` | `2026-12-15T00:36:37.019Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14076` | Yes (`6ab00c60...`) |
 | `CYCLE-20261215-1GSE` | `2026-12-15T00:36:44.222Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14077` | Yes (`10d6bec5...`) |
 | `CYCLE-20261215-1M92` | `2026-12-15T00:36:51.302Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14078` | Yes (`6d58d117...`) |
+| `CYCLE-20261215-GRFT` | `2026-12-15T00:48:37.865Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14079` | Yes (`f67b17f2...`) |
+| `CYCLE-20261215-GY6C` | `2026-12-15T00:48:46.596Z` | `trailbaseio/trailbase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14080` | Yes (`62570401...`) |
+| `CYCLE-20261215-GZL9` | `2026-12-15T00:48:48.429Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14081` | Yes (`cfdcaaf5...`) |

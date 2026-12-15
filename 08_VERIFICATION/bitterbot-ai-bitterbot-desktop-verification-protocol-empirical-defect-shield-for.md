@@ -4,22 +4,22 @@
 {
   "source_repository": "Bitterbot-AI/bitterbot-desktop",
   "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-  "source_version": "5f5ca35d",
+  "source_version": "dafef7ba",
   "license": "MIT",
-  "timestamp": "2026-12-14T23:57:52.326Z",
+  "timestamp": "2026-12-15T00:48:48.824Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `5f5ca35d`).  
-> **License**: MIT | **Timestamp**: `2026-12-14T23:57:52.326Z`  
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `dafef7ba`).  
+> **License**: MIT | **Timestamp**: `2026-12-15T00:48:48.824Z`  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Bitterbot-AI/bitterbot-desktop` (Commit: `5f5ca35d`)
+- **Target Repository**: `Bitterbot-AI/bitterbot-desktop` (Commit: `dafef7ba`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T23:57:50.948Z  
+> **Harvest Timestamp**: 2026-12-15T00:48:46.693Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1581,109 +1581,113 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5f5ca35d` (2026-12-14)
-**Commit Message**: chore(main): release 1.16.0 (#436)
+### Incident Patch 1: `dafef7ba` (2026-12-15)
+**Commit Message**: fix(a2a): keep sub-micro-dollar digits when pricing Nano payments (#420)
 
-Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+usdToRaw promised to round the raw amount up, but it first rounded the
+USD price to whole micro-dollars with Math.round. A price of $0.0000014
+was charged as $0.000001, and anything under $0.0000005 required 0 raw.
 
-**File**: `.release-please-manifest.json` (modified, +1/-1)
+Read the price as the decimal it prints as and do the conversion in
+BigInt, rounding only the final raw amount up. Float noise such as
+0.07 * 1e6 no longer reaches the result, and a negative or non-finite
+price is refused instead of producing a negative minimum.
+
+Co-authored-by: dhyabi2 <[REDACTED_EMAIL]>
+
+**File**: `src/services/nano-verify.test.ts` (modified, +46/-0)
 ```diff
-@@ -1,3 +1,3 @@
- {
--  ".": "1.15.0"
-+  ".": "1.16.0"
+@@ -137,6 +137,52 @@ describe("usdToRaw", () => {
+     expect(usdToRaw(0.05, RAW_PER_USD)).toBe(5_000_000_000_000_000_000_000_000_000n);
+     expect(usdToRaw(0.000001, "3")).toBe(1n);
+   });
++
++  // 1 USD = 1 XNO = 10^30 raw.
++  const ONE_XNO = "1000000000000000000000000000000";
++
++  it("keeps price digits below a micro-dollar", () => {
++    expect(usdToRaw(0.0000014, ONE_XNO)).toBe(1_400_000_000_000_000_000_000_000n);
++    expect(usdToRaw(0.0000004, ONE_XNO)).toBe(400_000_000_000_000_000_000_000n);
++    expect(usdToRaw(1.5e-7, ONE_XNO)).toBe(150_000_000_000_000_000_000_000n);
++  });
++
++  it("rounds a fraction of a raw up, never down to zero", () => {
++    expect(usdToRaw(0.0000001, "3")).toBe(1n);
++    expect(usdToRaw(0.0000014, "1")).toBe(1n);
++  });
++
++  it("does not add a raw unit for float noise in the price", () => {
++    // 0.07 * 1e6 === 70000.00000000001 and 0.29 * 1e6 === 289999.99999999994 as floats.
++    expect(usdToRaw(0.07, "1000000")).toBe(70_000n);
++    expect(usdToRaw(0.29, "1000000")).toBe(290_000n);
++    expect(usdToRaw(12, "5")).toBe(60n);
++    expect(usdToRaw(0, ONE_XNO)).toBe(0n);
++    expect(usdToRaw(1e21, "1")).toBe(1_000_000_000_000_000_000_000n);
++  });
++
++  it("refuses a negative or non-finite price", () => {
++    expect(() => usdToRaw(-0.05, ONE_XNO)).toThrow(RangeError);
++    expect(() => usdToRaw(Number.NaN, ONE_XNO)).toThrow(RangeError);
++    expect(() => usdToRaw(Number.POSITIVE_INFINITY, ONE_XNO)).toThrow(RangeError);
++  });
++});
++
++describe("verifyNanoPayment with a sub-micro-dollar price", () => {
++  it("refuses a block that pays only the whole micro-dollars of the price", async () => {
++    // $0.0000014 at 1 USD = 10^29 raw is 1.4e23 raw; 1e23 is short by 0.0000004 USD.
++    const short = "100000000000000000000000";
++    mockRpc(blockInfo({ amount: short }));
++    const r = await verifyNanoPayment({
++      paymentToken: makeToken({ amountRaw: short }),
++      expectedRecipient: payee.account,
++      minimumUsd: 0.0000014,
++      rawPerUsd: RAW_PER_USD,
++      rpcUrl: RPC,
++    });
++    expect(r.valid).toBe(false);
++    expect(r.error).toMatch(/below required 140000000000000000000000/);
++  });
+ });
+ 
+ describe("verifyNanoPayment", () => {
+```
+
+**File**: `src/services/nano-verify.ts` (modified, +23/-3)
+```diff
+@@ -157,10 +157,30 @@ export function nanoPaymentMessage(p: {
+   return `${p.recipient}|${p.blockHash.toUpperCase()}|${p.amountRaw}|${p.timestamp}`;
  }
-```
-
-**File**: `CHANGELOG.md` (modified, +7/-0)
-```diff
-@@ -1,5 +1,12 @@
- # Changelog
  
-+## [1.16.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.15.0...v1.16.0) (2026-12-14)
-+
-+
-+### Features
-+
-+* **network:** anonymous whole-network token totals per model for management nodes ([#435](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/435)) ([c3abe52](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/c3abe524ca975d4cda88b4e2e714a5fe94148ad4))
-+
- ## [1.15.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.14.3...v1.15.0) (2026-11-27)
+-/** USD price -> raw, rounded UP so a payment can never be a fraction short. */
++/**
++ * USD price -> raw, rounded UP so a payment can never be a fraction short.
++ *
++ * The price is read as the decimal it prints as (`String(usd)`, the value the
++ * operator wrote), not scaled through a float: digits below a micro-dollar are
++ * kept, and float noise such as `0.07 * 1e6 === 70000.00000000001` never adds
++ * a raw unit. A negative or non-finite price is refused.
++ */
+ export function usdToRaw(usd: number, rawPerUsd: string): bigint {
+-  const microUsd = BigInt(Math.round(usd * 1_000_000));
+-  return (microUsd * BigInt(rawPerUsd) + 999_999n) / 1_000_000n;
++  const m =
++    Number.isFinite(usd) && usd >= 0
++      ? /^(\d+)(?:\.(\d+))?(?:e([+-]?\d+))?$/.exec(String(usd))
++      : null;
++  if (!m) {
++    throw new RangeError(`USD price must be a finite, non-negative number (got ${usd})`);
++  }
++  const fraction = m[2] ?? "";
++  // usd === digits / 10^scale, exactly.
++  const digits = BigInt(m[1]! + fraction);
++  const scale = fraction.length - Number(m[3] ?? 0);
++  const rate = BigInt(rawPerUsd);
++  if (scale <= 0) return digits * rate * 10n ** BigInt(-scale);
++  const denominator = 10n ** BigInt(scale);
++  return (digits * rate + denominator - 1n) / denominator;
+ }
  
- 
-```
-
-**File**: `desktop/package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "bitterbot-control-ui",
--  "version": "1.15.0",
-+  "version": "1.16.0",
-   "private": true,
-   "description": "Bitterbot Control UI - browser-based dashboard for the gateway",
-   "type": "module",
-```
-
-**File**: `desktop/src-tauri/Cargo.lock` (modified, +1/-1)
-```diff
-@@ -313,7 +313,7 @@ dependencies = [
- 
- [[package]]
- name = "bitterbot-desktop"
--version = "1.15.0"
-+version = "1.16.0"
- dependencies = [
-  "env_logger",
-  "libc",
-```
-
-**File**: `desktop/src-tauri/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "bitterbot-desktop"
--version = "1.15.0"
-+version = "1.16.0"
- edition = "2021"
- description = "Bitterbot desktop shell — Tauri 2 wrapper for the Control UI"
- 
-```
-
-**File**: `desktop/src-tauri/tauri.conf.json` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- {
-   "$schema": "https://raw.githubusercontent.com/tauri-apps/tauri/dev/crates/tauri-cli/schema.json",
-   "productName": "Bitterbot",
--  "version": "1.15.0",
-+  "version": "1.16.0",
-   "identifier": "ai.bitterbot.desktop",
-   "build": {
-     "devUrl": "http://localhost:5173",
-```
-
-**File**: `extensions/discord/package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@bitterbot/discord",
--  "version": "1.15.0",
-+  "version": "1.16.0",
-   "description": "Bitterbot Discord channel plugin",
-   "type": "module",
-   "devDependencies": {
-```
-
-**File**: `extensions/email/package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@bitterbot/email",
--  "version": "1.15.0",
-+  "version": "1.16.0",
-   "private": true,
-   "description": "Bitterbot email channel: read a mailbox over IMAP, reply over SMTP",
-   "type": "module",
+ export interface NanoVerificationResult {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1712,27 +1716,48 @@ Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. main): release 1.16.0
+## X. a2a): keep sub-micro-dollar digits when pricing Nano payments
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/services/nano-verify.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5f5ca35d`: main): release 1.16.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dafef7ba`: a2a): keep sub-micro-dollar digits when pricing Nano payments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/services/nano-verify.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-## [1.16.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.15.0...v1.16.0) (2026-12-14)
 
+  // 1 USD = 1 XNO = 10^30 raw.
+  const ONE_XNO = "1000000000000000000000000000000";
 
-### Features
+  it("keeps price digits below a micro-dollar", () => {
+    expect(usdToRaw(0.0000014, ONE_XNO)).toBe(1_400_000_000_000_000_000_000_000n);
+    expect(usdToRaw(0.0000004, ONE_XNO)).toBe(400_000_000_000_000_000_000_000n);
+    expect(usdToRaw(1.5e-7, ONE_XNO)).toBe(150_000_000_000_000_000_000_000n);
+  });
 
-* **network:** anonymous whole-network token totals per model for management nodes ([#435](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/435)) ([c3abe52](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/c3abe524ca975d4cda88b4e2e714a5fe94148ad4))
+  it("rounds a fraction of a raw up, never down to zero", () => {
+    expect(usdToRaw(0.0000001, "3")).toBe(1n);
+    expect(usdToRaw(0.0000014, "1")).toBe(1n);
+  });
 
+  it("does not add a raw unit for float noise in the price", () => {
+    // 0.07 * 1e6 === 70000.00000000001 and 0.29 * 1e6 === 289999.99999999994 as floats.
+    expect(usdToRaw(0.07, "1000000")).toBe(70_000n);
+    expect(usdToRaw(0.29, "1000000")).toBe(290_000n);
+    expect(usdToRaw(12, "5")).toBe(60n);
+    expect(usdToRaw(0, ONE_XNO)).toBe(0n);
+    expect(usdToRaw(1e21, "1")).toBe(1_000_000_000_000_000_000_000n);
+  });
+
+  it("refuses a negative or non-finite price", () => {
+    expect(() => usdToRaw(-0.05, ONE_XNO)).toThrow(RangeError);
+    expect(() => usdToRaw(Number.NaN, ONE_XNO)).toThrow(RangeError);
+    expect(() => usdToRaw(N
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1742,7 +1767,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5f5ca35d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dafef7ba` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

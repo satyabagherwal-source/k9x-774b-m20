@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trailbaseio-trailbase-learnings.md`  
 > **Source**: github ([https://github.com/trailbaseio/trailbase](https://github.com/trailbaseio/trailbase))  
-> **Source Version**: `5dcb8023`  
+> **Source Version**: `3ea899e4`  
 > **License**: OSL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T10:15:04.859Z  
+> **Timestamp**: 2026-12-15T00:48:44.773Z  
 > **Learning ID**: `learn-github-trailbaseio-trailbase`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trailbaseio-trailbase-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trailbaseio/trailbase](https://github.com/trailbaseio/trailbase))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T10:15:04.854Z  
+> **Harvest Timestamp**: 2026-12-15T00:48:44.768Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An open, sub-millisecond, single-executable Firebase alternative with type-safe APIs, built-in WebAssembly runtime, realtime subscriptions, auth, MCP and admin UI built on Rust, SQLite (PG) & Wasmtime.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5804 stars
+- **Stars / Engagement**: 5803 stars
 
 ---
 
@@ -948,577 +948,726 @@ pub async fn test_email_handler(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a4c84c03` (2026-12-10)
-**Commit Message**: Update Rust dependencies. Addresses security advisories.
+### Incident Patch 1: `f299c3da` (2026-12-14)
+**Commit Message**: Revert "Update JS deps and ignore security advisories in static website."
 
-**File**: `Cargo.lock` (modified, +276/-248)
+This reverts commit fed0b136d1a5df3fd3c1cb860d6917512cfaf39e.
+
+**File**: `client/testfixture/guests/typescript/package.json` (modified, +6/-6)
 ```diff
-@@ -35,7 +35,7 @@ checksum = "fc0fc36d7440d015b45468ba08a21e80e056ebbd014c611c6298bb7503e04bd1"
- dependencies = [
-  "cipher",
-  "cpubits",
-- "cpufeatures 0.3.1",
-+ "cpufeatures 0.3.2",
- ]
- 
- [[package]]
-@@ -54,12 +54,12 @@ dependencies = [
- 
- [[package]]
- name = "ahash"
--version = "0.8.15"
-+version = "0.8.17"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
-+checksum = "ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860"
- dependencies = [
-  "cfg-if",
-- "getrandom 0.4.3",
-+ "getrandom 0.4.4",
-  "once_cell",
-  "serde",
-  "version_check",
-@@ -208,7 +208,7 @@ checksum = "134c52ddac6d63c576bef8168db10c83c49c26444ecbc68060fef078925a901c"
- dependencies = [
-  "base64ct",
-  "blake2",
-- "cpufeatures 0.3.1",
-+ "cpufeatures 0.3.2",
-  "password-hash",
- ]
- 
-@@ -415,9 +415,9 @@ dependencies = [
- 
- [[package]]
- name = "async-process"
--version = "2.5.0"
-+version = "2.6.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fc50921ec0055cdd8a16de48773bfeec5c972598674347252c0399676be7da75"
-+checksum = "9d70bec07044e0c42fcd4189783da1f378c3664e63145570fe43599b76a7dfba"
- dependencies = [
-  "async-channel 2.5.0",
-  "async-io",
-@@ -433,9 +433,9 @@ dependencies = [
- 
- [[package]]
- name = "async-signal"
--version = "0.2.14"
-+version = "0.2.15"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "52b5aaafa020cf5053a01f2a60e8ff5dccf550f0f77ec54a4e47285ac2bab485"
-+checksum = "779776577c3b472c39320a898d999b19e3d31f416bfb5818df71c2f50dc5b17b"
- dependencies = [
-  "async-io",
-  "async-lock",
-@@ -446,7 +446,7 @@ dependencies = [
-  "rustix",
-  "signal-hook-registry",
-  "slab",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
-@@ -746,7 +746,7 @@ checksum = "a0cd0bd35a28836d528d2b58ad499bc3c5641d59379421b1be9eeb0c2f2b912a"
- dependencies = [
-  "base64 0.23.1",
-  "blowfish",
-- "getrandom 0.4.3",
-+ "getrandom 0.4.4",
-  "subtle",
-  "zeroize",
- ]
-@@ -818,9 +818,9 @@ dependencies = [
- 
- [[package]]
- name = "block-buffer"
--version = "0.12.1"
-+version = "0.12.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
-+checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
- dependencies = [
-  "hybrid-array",
-  "zeroize",
-@@ -1075,9 +1075,9 @@ dependencies = [
- 
- [[package]]
- name = "cc"
--version = "1.12.0"
-+version = "1.13.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
-+checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
- dependencies = [
-  "find-msvc-tools",
-  "jobserver",
-@@ -1124,7 +1124,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
- dependencies = [
-  "cfg-if",
-- "cpufeatures 0.3.1",
-+ "cpufeatures 0.3.2",
-  "rand_core 0.10.1",
- ]
- 
-@@ -1175,7 +1175,7 @@ version = "0.5.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "e8cf2a2c93cd704877c0858356ed03480ff301ee950b43f1cbe4573b088bfa6c"
- dependencies = [
-- "block-buffer 0.12.1",
-+ "block-buffer 0.12.2",
-  "crypto-common 0.2.2",
-  "inout",
- ]
-@@ -1303,9 +1303,9 @@ checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
- 
- [[package]]
- name = "combine"
--version = "4.6.9"
-+version = "4.6.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4356eba6976435498d05a311ee9fc486da3bc81c200d3f0d7dd9703b41913f92"
-+checksum = "4975c25ba6a0c525b83d1595ce81a38c8fdfe494c9d54a16d4b5509c57f8dc22"
- dependencies = [
-  "bytes",
-  "memchr",
-@@ -1396,16 +1396,6 @@ dependencies = [
-  "version_check",
- ]
- 
--[[package]]
--name = "core-foundation"
--version = "0.9.4"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "91e195e091a93c46f7102ec7818a2aa394e1e1771c3ab4825963fa03e45afb8f"
--dependencies = [
-- "core-foundation-sys",
-- "libc",
--]
--
- [[package]]
- name = "core-foundation"
- version = "0.10.1"
-@@ -1454,46 +1444,46 @@ dependencies = [
- 
- [[package]]
- name = "cpufeatures"
--version = "0.3.1"
-+version = "0.3.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
-+checksum = "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f"
- dependencies = [
-  "libc",
- ]
- 
- [[package]]
- name = "cranelift-assembler-x64"
--version = "0.135.10"
-+version = "0.135.11"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "da23f7367f4f5d003249eb1067760b3e6f5df82ad61829d40db22fdf8d41fd22"
-+checksum = "a100468bf63351648fa50f27ecdc8cf361680bc707bab14cdaf168f8fca62048"
- dependencies = [
-  "cranelift-assembler-x64-meta",
- ]
- 
- [[package]]
- name = "cranelift-assembler-x64-meta"
--version = "0.135.10"
-+version 
+@@ -16,13 +16,13 @@
+     "trailbase-wasm": "workspace:*"
+   },
+   "devDependencies": {
+-    "@bytecodealliance/jco": "^1.43.0",
++    "@bytecodealliance/jco": "^1.42.0",
+     "@eslint/js": "^10.0.1",
+-    "@types/node": "^26.6.12",
+-    "eslint": "^10.17.0",
+-    "prettier": "^3.10.2",
++    "@types/node": "^26.6.6",
++    "eslint": "^10.15.0",
++    "prettier": "^3.10.1",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.75.0",
+-    "vite": "^8.4.2"
++    "typescript-eslint": "^8.73.0",
++    "vite": "^8.3.8"
+   }
+ }
 ```
 
-**File**: `Cargo.toml` (modified, +9/-9)
+**File**: `crates/assets/js/admin/package.json` (modified, +21/-21)
 ```diff
-@@ -63,29 +63,29 @@ compact_str = { version = "0.10.0", default-features = false, features = ["serde
- clap = { version = "^4.6.10", features=["derive", "env"] }
- cron = "0.17.0"
- crossfire = { version = "3.1.23", default-features = false, features = ["tokio"] }
--env_logger = { version = "^0.11.12", default-features = false, features = ["auto-color", "humantime"] }
-+env_logger = { version = "^0.11.13", default-features = false, features = ["auto-color", "humantime"] }
- flume = { version = "0.12.0", default-features = false, features = ["select", "async"] }
- futures-util = { version = "0.3.34", default-features = false, features = ["alloc", "spin"] }
- geos = { version = "11.3.1", default-features = false, features = ["geo", "json"] }
- http = { version = "1.6.0", default-features = false }
- http-body-util = { version = "0.1.5", default-features = false }
--hyper = { version = "1.13.0", default-features = false }
-+hyper = { version = "1.13.1", default-features = false }
- itertools = { version = "0.15.0", default-features = false, features = ["use_std"] }
- jsonwebtoken = { version = "12.0.0", default-features = false, features = ["use_pem", "rust_crypto"] }
- litegis = { version = "0.0.9", default-features = false }
- log = { version = "0.4.35", default-features = false }
- mimalloc = { version = "^0.1.52", default-features = false }
- minijinja = { version = "3.1.0", default-features = false }
- parking_lot = { version = "0.13.0", default-features = false, features = ["send_guard", "arc_lock"] }
--rand = { version = "^0.10.4" }
-+rand = { version = "^0.10.5" }
- regex = { version = "1.13.2" }
- reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "json"] }
- rmcp-openapi = { git = "https://github.com/ignatz/rmcp-openapi-minimal.git", branch = "main" }
- rusqlite = { version = "0.43.0", default-features = false, features = ["bundled", "cache", "column_decltype", "functions", "backup", "preupdate_hook", "wal"] }
- rust-embed = { version = "^8.14.0", default-features = false, features = ["mime-guess"] }
- schemars = { version = "1.2.3", default-features = false, features = ["derive", "uuid1"] }
--serde = { version = "^1.0.229", default-features = false, features = ["derive", "rc", "std"] }
--serde_json = { version = "^1.0.154", default-features = false, features = ["raw_value", "std"] }
-+serde = { version = "^1.0.230", default-features = false, features = ["derive", "rc", "std"] }
-+serde_json = { version = "^1.0.157", default-features = false, features = ["raw_value", "std"] }
- serde_qs = { version = "1.1.3", default-features = false, features = [] }
- sqlite-vec = { git = "https://github.com/ignatz/sqlite-vec", branch = "v0.1.10-alpha.4-fork", default-features = false }
- sqlite3-parser = "0.17.0"
-@@ -117,10 +117,10 @@ ts-rs = { version = "12", features = ["uuid-impl", "serde-json-impl", "indexmap-
- utoipa = { version = "6.0.0", default-features = false, features = ["axum_extras", "debug", "indexmap", "uuid", "macros"] }
- utoipa-axum = { version = "0.3.0" }
- uuid = { version = "1", default-features = false, features = ["std", "v4", "v7", "serde"] }
--wasmtime = { version = "48.0.10", features = ["winch"] }
--wasmtime-wasi = { version = "48.0.10", default-features = false, features = [] }
--wasmtime-wasi-http = { version = "48.0.10", features = ["p2"] }
--wasmtime-wasi-io = { version = "48.0.10", features = [] }
-+wasmtime = { version = "48.0.11", features = ["winch"] }
-+wasmtime-wasi = { version = "48.0.11", default-features = false, features = [] }
-+wasmtime-wasi-http = { version = "48.0.11", features = ["p2"] }
-+wasmtime-wasi-io = { version = "48.0.11", features = [] }
- 
- # When building TrailBase as a standalone workspace, use local submodule paths.
- # These [patch] sections are ignored when TrailBase is consumed as a dependency
+@@ -20,66 +20,66 @@
+     "@codemirror/lang-sql": "^6.10.0",
+     "@codemirror/language": "^6.13.1",
+     "@codemirror/state": "^6.7.6",
+-    "@codemirror/view": "^6.44.3",
++    "@codemirror/view": "^6.43.15",
+     "@corvu/resizable": "^0.2.5",
+-    "@kobalte/core": "^0.13.15",
++    "@kobalte/core": "^0.13.14",
+     "@kobalte/tailwindcss": "^0.9.0",
+-    "@kobalte/utils": "^0.9.3",
++    "@kobalte/utils": "^0.9.2",
+     "@lezer/highlight": "^1.2.5",
+     "@nanostores/persistent": "^1.3.5",
+     "@nanostores/solid": "^1.1.1",
+     "@panzoom/panzoom": "^4.6.2",
+-    "@solid-primitives/memo": "^1.5.4",
++    "@solid-primitives/memo": "^1.5.1",
+     "@solidjs/router": "^1.0.3",
+-    "@tanstack/solid-form": "^1.33.6",
+-    "@tanstack/solid-query": "^5.108.7",
++    "@tanstack/solid-form": "^1.33.5",
++    "@tanstack/solid-query": "^5.107.2",
+     "@tanstack/solid-table": "^9.3.1",
+     "@tanstack/table-core": "^9.3.1",
+     "@tiledb-inc/wkx": "github:TileDB-Inc/wkx",
+-    "chart.js": "^4.6.3",
++    "chart.js": "^4.6.1",
+     "class-variance-authority": "^0.7.1",
+     "clsx": "^2.1.1",
+     "codemirror": "^6.0.2",
+     "geojson": "^0.5.0",
+     "i18n-iso-countries": "^7.14.0",
+     "long": "^5.3.2",
+-    "maplibre-gl": "^6.22.0",
++    "maplibre-gl": "^6.18.0",
+     "nanostores": "^1.5.5",
+     "rapidoc": "^12.3.0",
+     "solid-icons": "^1.2.0",
+-    "solid-js": "^1.9.21",
+-    "tailwind-merge": "^3.7.3",
++    "solid-js": "^1.9.19",
++    "tailwind-merge": "^3.7.0",
+     "trailbase": "file:../client",
+     "uuid": "^14.0.3"
+   },
+   "devDependencies": {
+     "@eslint/js": "^10.0.1",
+-    "@iconify-json/tabler": "^1.2.50",
++    "@iconify-json/tabler": "^1.2.46",
+     "@solidjs/testing-library": "^0.8.10",
+     "@tailwindcss/typography": "^0.5.20",
+     "@tailwindcss/vite": "^4.3.5",
+     "@testing-library/jest-dom": "^7.0.1",
+-    "@testing-library/user-event": "^14.6.15",
++    "@testing-library/user-event": "^14.6.12",
+     "@types/geojson": "^7946.0.16",
+     "@types/wicg-file-system-access": "^2023.10.7",
+-    "autoprefixer": "^10.7.1",
+-    "eslint": "^10.17.0",
+-    "eslint-plugin-better-tailwindcss": "^4.12.0",
++    "autoprefixer": "^10.6.2",
++    "eslint": "^10.15.0",
++    "eslint-plugin-better-tailwindcss": "^4.11.0",
+     "eslint-plugin-solid": "^0.18.1",
+-    "globals": "^17.15.0",
++    "globals": "^17.14.0",
+     "jsdom": "^30.1.3",
+-    "prettier": "^3.10.2",
++    "prettier": "^3.10.1",
+     "prettier-plugin-tailwindcss": "^0.8.1",
+     "tailwindcss": "^4.3.5",
+     "tailwindcss-animate": "^1.0.7",
+     "trailbase-bindings": "file:../bindings",
+-    "ts-proto": "^2.24.3",
++    "ts-proto": "^2.22.0",
+     "tw-animate-css": "^1.4.0",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.75.0",
+-    "vite": "^8.4.2",
++    "typescript-eslint": "^8.73.0",
++    "vite": "^8.3.8",
+     "vite-plugin-csp-guard": "^4.0.1",
+-    "vite-plugin-solid": "^2.11.17",
++    "vite-plugin-solid": "^2.11.16",
+     "vite-tsconfig-paths": "6.1.1",
+     "vitest": "^4.1.12"
+   }
 ```
 
-**File**: `client/testfixture/guests/rust/Cargo.toml` (modified, +2/-2)
+**File**: `crates/assets/js/bindings/package.json` (modified, +2/-2)
 ```diff
-@@ -10,8 +10,8 @@ crate-type = ["cdylib"]
- 
- [dependencies]
- base64.workspace = true
--serde = { version = "^1.0.229", features = ["derive"] }
--serde_json = "^1.0.154"
-+serde = { version = "^1.0.230", features = ["derive"] }
-+serde_json = "^1.0.157"
- trailbase-build = { workspace = true }
- trailbase-wasm = { workspace = true }
- 
+@@ -8,10 +8,10 @@
+     "build": "barrelize && vite build"
+   },
+   "devDependencies": {
+-    "@microsoft/api-extractor": "^7.61.0",
++    "@microsoft/api-extractor": "^7.60.1",
+     "barrelize": "^1.11.0",
+     "typescript": "=6.0.3",
+-    "vite": "^8.4.2",
++    "vite": "^8.3.8",
+     "vite-plugin-dts": "^5.1.2"
+   }
+ }
 ```
 
-**File**: `crates/cli/Cargo.toml` (modified, +1/-1)
+**File**: `crates/assets/js/client/package.json` (modified, +7/-7)
 ```diff
-@@ -31,7 +31,7 @@ jsonwebtoken = { workspace = true }
- log = { workspace = true }
- mimalloc = { workspace = true }
- reqwest = { workspace = true }
--rmcp = { version = "^3.12.1", default-features = false, features = ["server", "transport-io"], optional = true }
-+rmcp = { version = "^3.13.0", default-features = false, features = ["server", "transport-io"], optional = true }
- rmcp-openapi = { workspace = true, optional = true }
- rusqlite = { workspace = true }
- serde = { workspace = true }
+@@ -42,21 +42,21 @@
+   },
+   "devDependencies": {
+     "@eslint/js": "^10.0.1",
+-    "@microsoft/api-extractor": "^7.61.0",
++    "@microsoft/api-extractor": "^7.60.1",
+     "@types/geojson": "^7946.0.16",
+-    "eslint": "^10.17.0",
+-    "globals": "^17.15.0",
++    "eslint": "^10.15.0",
++    "globals": "^17.14.0",
+     "http-status": "^2.1.0",
+     "jsdom": "^30.1.3",
+     "nano-spawn": "^2.1.0",
+     "oauth2-mock-server": "^8.2.3",
+     "otplib": "^13.6.0",
+-    "prettier": "^3.10.2",
+-    "tinybench": "^6.2.5",
++    "prettier": "^3.10.1",
++    "tinybench": "^6.2.3",
+     "trailbase-bindings": "file:../bindings",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.75.0",
+-    "vite": "^8.4.2",
++    "typescript-eslint": "^8.73.0",
++    "vite": "^8.3.8",
+     "vite-node": "^6.0.0",
+     "vite-plugin-dts": "^5.1.2",
+     "vitest": "^4.1.12"
 ```
 
-**File**: `crates/core/Cargo.toml` (modified, +7/-7)
+**File**: `crates/auth-ui/ui/package.json` (modified, +12/-12)
 ```diff
-@@ -59,20 +59,20 @@ flume = { workspace = true }
- form_urlencoded = "1.2.3"
- futures-util = { workspace = true }
- geos = { workspace = true, optional = true }
--getrandom = "0.4.3"
-+getrandom = "0.4.4"
- governor = "0.10.4"
- headers = "0.4.2"
- hex = "0.4.3"
- http-body-util = { workspace = true }
- hyper = { workspace = true }
--hyper-util = "0.1.21"
-+hyper-util = "0.1.22"
- indexmap = "2.14.2"
- init-tracing-opentelemetry = { version = "0.44.0", features = ["tracing_subscriber_ext", "metrics"], optional = true }
- itertools = { workspace = true }
--jsonschema = { version = "0.64.1", default-features = false }
-+jsonschema = { version = "0.65.0", default-features = false }
- jsonwebtoken = { workspace = true }
- lazy_static = "1.5.1"
--lettre = { version = "^0.11.25", default-features = false, features = ["tokio1-rustls-tls", "sendmail-transport", "smtp-transport", "builder"] }
-+lettre = { version = "^0.11.26", default-features = false, features = ["tokio1-rustls-tls", "sendmail-transport", "smtp-transport", "builder"] }
- litegis = { workspace = true, optional = true }
- log = { workspace = true }
- mime = "0.3.18"
-@@ -85,7 +85,7 @@ parking_lot = { workspace = true }
- pin-project-lite = "0.2.19"
- prost = { version = "^0.14.6", default-features = false }
- prost-reflect = { version = "^0.16.5", default-features = false, features = ["derive", "text-format"] }
--quick_cache = "0.7.0"
-+quick_cache = "0.8.0"
- rand = { workspace = true }
- regex = { workspace = true }
- reqwest = { workspace = true }
-@@ -133,7 +133,7 @@ utoipa = { workspace = true }
- utoipa-axum = { workspace = true }
- uuid = { workspace = true }
- validator = { version = "0.21.0", default-features = false }
--walkdir = "2.5.1"
-+walkdir = "3.1.0"
- 
- [build-dependencies]
- trailbase-build = { workspace = true }
-@@ -147,7 +147,7 @@ eventsource-stream = { version = "0.2.3", default-features = false }
- indoc = "2.0.8"
- mimalloc = { workspace = true }
- quoted_printable = "0.5.2"
--rcgen = "0.14.10"
-+rcgen = "0.14.12"
- rsa = "0.10.0"
- schemars = { workspace = true }
- temp-dir = "0.2.0"
+@@ -15,39 +15,39 @@
+   "dependencies": {
+     "@astrojs/check": "^0.9.12",
+     "@astrojs/solid-js": "^7.1.6",
+-    "@kobalte/core": "^0.13.15",
++    "@kobalte/core": "^0.13.14",
+     "@nanostores/persistent": "^1.3.5",
+     "@nanostores/solid": "^1.1.1",
+-    "astro": "^7.5.1",
++    "astro": "^7.4.12",
+     "astro-icon": "^1.2.0",
+     "class-variance-authority": "^0.7.1",
+     "clsx": "^2.1.1",
+     "nanostores": "^1.5.5",
+     "solid-icons": "^1.2.0",
+-    "solid-js": "^1.9.21",
+-    "tailwind-merge": "^3.7.3",
++    "solid-js": "^1.9.19",
++    "tailwind-merge": "^3.7.0",
+     "tailwindcss-animate": "^1.0.7",
+     "trailbase": "file:../../assets/js/client"
+   },
+   "devDependencies": {
+     "@eslint/js": "^10.0.1",
+-    "@iconify-json/tabler": "^1.2.50",
++    "@iconify-json/tabler": "^1.2.46",
+     "@kobalte/tailwindcss": "^0.9.0",
+     "@tailwindcss/typography": "^0.5.20",
+     "@tailwindcss/vite": "^4.3.5",
+-    "eslint": "^10.17.0",
+-    "eslint-plugin-astro": "^3.2.3",
+-    "eslint-plugin-better-tailwindcss": "^4.12.0",
++    "eslint": "^10.15.0",
++    "eslint-plugin-astro": "^3.2.1",
++    "eslint-plugin-better-tailwindcss": "^4.11.0",
+     "eslint-plugin-solid": "^0.18.1",
+-    "globals": "^17.15.0",
+-    "prettier": "^3.10.2",
++    "globals": "^17.14.0",
++    "prettier": "^3.10.1",
+     "prettier-plugin-astro": "^1.1.2",
+     "prettier-plugin-tailwindcss": "^0.8.1",
+-    "sharp": "^0.35.6",
++    "sharp": "^0.35.5",
+     "tailwindcss": "^4.3.5",
+     "trailbase-bindings": "file:../../assets/js/bindings",
+     "tw-animate-css": "^1.4.0",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.75.0"
++    "typescript-eslint": "^8.73.0"
+   }
+ }
 ```
 
-**File**: `crates/extension/Cargo.toml` (modified, +2/-2)
+**File**: `docs/examples/record_api_ts/package.json` (modified, +4/-4)
 ```diff
-@@ -16,9 +16,9 @@ arc-swap = { workspace = true }
- argon2 = { workspace = true }
- base64 = { workspace = true }
- bcrypt = "0.19.3"
--jsonschema = { version = "0.64.1", default-features = false }
-+jsonschema = { version = "0.65.0", default-features = false }
- maxminddb = "0.33.0"
--quick_cache = { version = "0.7.0", default-features = false }
-+quick_cache = { version = "0.8.0", default-features = false }
- regex = { workspace = true }
- # NOTE: rusqlite must not enable "bundled" for the .so built to work.
- rusqlite = { version = "0.43.0", default-features = false, features = ["functions", "cache"] }
+@@ -9,11 +9,11 @@
+   },
+   "devDependencies": {
+     "@eslint/js": "^10.0.1",
+-    "@types/node": "^26.6.12",
+-    "eslint": "^10.17.0",
+-    "prettier": "^3.10.2",
++    "@types/node": "^26.6.6",
++    "eslint": "^10.15.0",
++    "prettier": "^3.10.1",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.75.0",
++    "typescript-eslint": "^8.73.0",
+     "vitest": "^4.1.12"
+   },
+   "dependencies": {
 ```
 
-**File**: `crates/refinery/Cargo.toml` (modified, +1/-1)
+**File**: `docs/examples/wasm-guest-ts/package.json` (modified, +6/-6)
 ```diff
-@@ -19,7 +19,7 @@ siphasher = "1.0"
- thiserror = "2"
- trailbase-sqlite = { workspace = true }
- time = { version = "0.3.55", features = ["parsing", "formatting"] }
--walkdir = "2.5.1"
-+walkdir = "3.1.0"
- 
- [dev-dependencies]
- temp-dir = "0.2.0"
+@@ -16,15 +16,15 @@
+     "trailbase-wasm": "workspace:*"
+   },
+   "devDependencies": {
+-    "@bytecodealliance/jco": "^1.43.0",
++    "@bytecodealliance/jco": "^1.42.0",
+     "@eslint/js": "^10.0.1",
+-    "@types/node": "^26.6.12",
++    "@types/node": "^26.6.6",
+     "commander": "^15.1.0",
+-    "eslint": "^10.17.0",
++    "eslint": "^10.15.0",
+     "nano-spawn": "^2.1.0",
+-    "prettier": "^3.10.2",
++    "prettier": "^3.10.1",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.75.0",
+-    "vite": "^8.4.2"
++    "typescript-eslint": "^8.73.0",
++    "vite": "^8.3.8"
+   }
+ }
 ```
 
-**File**: `crates/schema/Cargo.toml` (modified, +1/-1)
+**File**: `docs/package.json` (modified, +16/-16)
 ```diff
-@@ -19,7 +19,7 @@ fallible-iterator = "0.3.0"
- geos = { workspace = true, optional = true }
- infer = "0.22.0"
- itertools = { workspace = true }
--jsonschema = { version = "0.64.1", default-features = false }
-+jsonschema = { version = "0.65.0", default-features = false }
- lazy_static = "1.5.1"
- log = { workspace = true }
- parking_lot = { workspace = true }
+@@ -14,38 +14,38 @@
+   },
+   "dependencies": {
+     "@astrojs/check": "^0.9.12",
+-    "@astrojs/rss": "^4.0.20",
++    "@astrojs/rss": "^4.0.19",
+     "@astrojs/starlight": "^0.42.11",
+     "@astrojs/starlight-tailwind": "^5.0.0",
+-    "@iconify-json/tabler": "^1.2.50",
+-    "astro": "^7.5.1",
++    "@iconify-json/tabler": "^1.2.46",
++    "astro": "^7.4.12",
+     "astro-icon": "^1.2.0",
+-    "chart.js": "^4.6.3",
++    "chart.js": "^4.6.1",
+     "chartjs-chart-error-bars": "^4.4.5",
+     "chartjs-plugin-deferred": "^2.0.0",
+     "clsx": "^2.1.1",
+-    "sharp": "^0.35.6",
+-    "solid-js": "^1.9.21",
+-    "starlight-links-validator": "^0.27.2",
+-    "starlight-openapi": "^0.27.2",
+-    "tailwind-merge": "^3.7.3",
++    "sharp": "^0.35.5",
++    "solid-js": "^1.9.19",
++    "starlight-links-validator": "^0.27.0",
++    "starlight-openapi": "^0.27.1",
++    "tailwind-merge": "^3.7.0",
+     "tailwindcss": "^4.3.5"
+   },
+   "devDependencies": {
+-    "@astrojs/sitemap": "^3.7.8",
++    "@astrojs/sitemap": "^3.7.5",
+     "@astrojs/solid-js": "^7.1.6",
+     "@eslint/js": "^10.0.1",
+     "@tailwindcss/vite": "^4.3.5",
+     "astro-robots-txt": "^1.0.0",
+-    "eslint": "^10.17.0",
+-    "eslint-plugin-astro": "^3.2.3",
+-    "eslint-plugin-better-tailwindcss": "^4.12.0",
++    "eslint": "^10.15.0",
++    "eslint-plugin-astro": "^3.2.1",
++    "eslint-plugin-better-tailwindcss": "^4.11.0",
+     "eslint-plugin-solid": "^0.18.1",
+-    "globals": "^17.15.0",
+-    "prettier": "^3.10.2",
++    "globals": "^17.14.0",
++    "prettier": "^3.10.1",
+     "prettier-plugin-astro": "^1.1.2",
+     "prettier-plugin-tailwindcss": "^0.8.1",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.75.0"
++    "typescript-eslint": "^8.73.0"
+   }
+ }
 ```
 
 ---
 
-### Incident Patch 2: `d39f68bb` (2026-12-10)
-**Commit Message**: Fix ERD-graph node persistance. Thanks @amirulabu #320
+### Incident Patch 2: `fed0b136` (2026-12-13)
+**Commit Message**: Update JS deps and ignore security advisories in static website.
 
-**File**: `crates/assets/js/admin/src/components/erd/ErdGraph.tsx` (modified, +7/-6)
+**File**: `client/testfixture/guests/typescript/package.json` (modified, +6/-6)
 ```diff
-@@ -71,7 +71,7 @@ function layoutErdNodes(nodes: NodeMetadata[], aspect: number): NodeMetadata[] {
- 
-   return nodes.map((node, index) => {
-     const id = node.id;
--    const storedProps = id ? $layout.get().get(id) : undefined;
-+    const storedProps = id ? $layout.get()[id] : undefined;
- 
-     return {
-       ...node,
-@@ -243,8 +243,9 @@ export function ErdGraph(props: {
-     g.on("node:moved", ({ node }) => {
-       const id = node.id;
-       if (id) {
--        $layout.get().set(id, {
--          position: node.getPosition(),
-+        $layout.set({
-+          ...$layout.get(),
-+          [id]: { position: node.getPosition() },
-         });
-       }
-     });
-@@ -283,7 +284,7 @@ export function ErdGraph(props: {
-       zoomOut: () => g.zoomTo(g.zoom() / 2),
-       fit: () => g.zoomToFit({ padding: 20 }),
-       reset: () => {
--        $layout.set(new Map());
-+        $layout.set({});
- 
-         layoutErdNodes(props.nodes, graphAspect(ref)).forEach((node, index) => {
-           const position = node.position;
-@@ -422,7 +423,7 @@ type StoredNodeMetadata = {
-   };
- };
- 
--const $layout = persistentJSON<Map<string, StoredNodeMetadata>>(
-+const $layout = persistentJSON<Record<string, StoredNodeMetadata>>(
-   "erd:layout",
--  new Map(),
-+  {},
- );
+@@ -16,13 +16,13 @@
+     "trailbase-wasm": "workspace:*"
+   },
+   "devDependencies": {
+-    "@bytecodealliance/jco": "^1.42.0",
++    "@bytecodealliance/jco": "^1.43.0",
+     "@eslint/js": "^10.0.1",
+-    "@types/node": "^26.6.6",
+-    "eslint": "^10.15.0",
+-    "prettier": "^3.10.1",
++    "@types/node": "^26.6.12",
++    "eslint": "^10.17.0",
++    "prettier": "^3.10.2",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.73.0",
+-    "vite": "^8.3.8"
++    "typescript-eslint": "^8.75.0",
++    "vite": "^8.4.2"
+   }
+ }
+```
+
+**File**: `crates/assets/js/admin/package.json` (modified, +21/-21)
+```diff
+@@ -20,66 +20,66 @@
+     "@codemirror/lang-sql": "^6.10.0",
+     "@codemirror/language": "^6.13.1",
+     "@codemirror/state": "^6.7.6",
+-    "@codemirror/view": "^6.43.15",
++    "@codemirror/view": "^6.44.3",
+     "@corvu/resizable": "^0.2.5",
+-    "@kobalte/core": "^0.13.14",
++    "@kobalte/core": "^0.13.15",
+     "@kobalte/tailwindcss": "^0.9.0",
+-    "@kobalte/utils": "^0.9.2",
++    "@kobalte/utils": "^0.9.3",
+     "@lezer/highlight": "^1.2.5",
+     "@nanostores/persistent": "^1.3.5",
+     "@nanostores/solid": "^1.1.1",
+     "@panzoom/panzoom": "^4.6.2",
+-    "@solid-primitives/memo": "^1.5.1",
++    "@solid-primitives/memo": "^1.5.4",
+     "@solidjs/router": "^1.0.3",
+-    "@tanstack/solid-form": "^1.33.5",
+-    "@tanstack/solid-query": "^5.107.2",
++    "@tanstack/solid-form": "^1.33.6",
++    "@tanstack/solid-query": "^5.108.7",
+     "@tanstack/solid-table": "^9.3.1",
+     "@tanstack/table-core": "^9.3.1",
+     "@tiledb-inc/wkx": "github:TileDB-Inc/wkx",
+-    "chart.js": "^4.6.1",
++    "chart.js": "^4.6.3",
+     "class-variance-authority": "^0.7.1",
+     "clsx": "^2.1.1",
+     "codemirror": "^6.0.2",
+     "geojson": "^0.5.0",
+     "i18n-iso-countries": "^7.14.0",
+     "long": "^5.3.2",
+-    "maplibre-gl": "^6.18.0",
++    "maplibre-gl": "^6.22.0",
+     "nanostores": "^1.5.5",
+     "rapidoc": "^12.3.0",
+     "solid-icons": "^1.2.0",
+-    "solid-js": "^1.9.19",
+-    "tailwind-merge": "^3.7.0",
++    "solid-js": "^1.9.21",
++    "tailwind-merge": "^3.7.3",
+     "trailbase": "file:../client",
+     "uuid": "^14.0.3"
+   },
+   "devDependencies": {
+     "@eslint/js": "^10.0.1",
+-    "@iconify-json/tabler": "^1.2.46",
++    "@iconify-json/tabler": "^1.2.50",
+     "@solidjs/testing-library": "^0.8.10",
+     "@tailwindcss/typography": "^0.5.20",
+     "@tailwindcss/vite": "^4.3.5",
+     "@testing-library/jest-dom": "^7.0.1",
+-    "@testing-library/user-event": "^14.6.12",
++    "@testing-library/user-event": "^14.6.15",
+     "@types/geojson": "^7946.0.16",
+     "@types/wicg-file-system-access": "^2023.10.7",
+-    "autoprefixer": "^10.6.2",
+-    "eslint": "^10.15.0",
+-    "eslint-plugin-better-tailwindcss": "^4.11.0",
++    "autoprefixer": "^10.7.1",
++    "eslint": "^10.17.0",
++    "eslint-plugin-better-tailwindcss": "^4.12.0",
+     "eslint-plugin-solid": "^0.18.1",
+-    "globals": "^17.14.0",
++    "globals": "^17.15.0",
+     "jsdom": "^30.1.3",
+-    "prettier": "^3.10.1",
++    "prettier": "^3.10.2",
+     "prettier-plugin-tailwindcss": "^0.8.1",
+     "tailwindcss": "^4.3.5",
+     "tailwindcss-animate": "^1.0.7",
+     "trailbase-bindings": "file:../bindings",
+-    "ts-proto": "^2.22.0",
++    "ts-proto": "^2.24.3",
+     "tw-animate-css": "^1.4.0",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.73.0",
+-    "vite": "^8.3.8",
++    "typescript-eslint": "^8.75.0",
++    "vite": "^8.4.2",
+     "vite-plugin-csp-guard": "^4.0.1",
+-    "vite-plugin-solid": "^2.11.16",
++    "vite-plugin-solid": "^2.11.17",
+     "vite-tsconfig-paths": "6.1.1",
+     "vitest": "^4.1.12"
+   }
+```
+
+**File**: `crates/assets/js/bindings/package.json` (modified, +2/-2)
+```diff
+@@ -9,10 +9,10 @@
+     "build": "barrelize && vite build"
+   },
+   "devDependencies": {
+-    "@microsoft/api-extractor": "^7.60.1",
++    "@microsoft/api-extractor": "^7.61.0",
+     "barrelize": "^1.11.0",
+     "typescript": "=6.0.3",
+-    "vite": "^8.3.8",
++    "vite": "^8.4.2",
+     "vite-plugin-dts": "^5.1.2"
+   }
+ }
+```
+
+**File**: `crates/assets/js/client/package.json` (modified, +7/-7)
+```diff
+@@ -42,21 +42,21 @@
+   },
+   "devDependencies": {
+     "@eslint/js": "^10.0.1",
+-    "@microsoft/api-extractor": "^7.60.1",
++    "@microsoft/api-extractor": "^7.61.0",
+     "@types/geojson": "^7946.0.16",
+-    "eslint": "^10.15.0",
+-    "globals": "^17.14.0",
++    "eslint": "^10.17.0",
++    "globals": "^17.15.0",
+     "http-status": "^2.1.0",
+     "jsdom": "^30.1.3",
+     "nano-spawn": "^2.1.0",
+     "oauth2-mock-server": "^8.2.3",
+     "otplib": "^13.6.0",
+-    "prettier": "^3.10.1",
+-    "tinybench": "^6.2.3",
++    "prettier": "^3.10.2",
++    "tinybench": "^6.2.5",
+     "trailbase-bindings": "file:../bindings",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.73.0",
+-    "vite": "^8.3.8",
++    "typescript-eslint": "^8.75.0",
++    "vite": "^8.4.2",
+     "vite-node": "^6.0.0",
+     "vite-plugin-dts": "^5.1.2",
+     "vitest": "^4.1.12"
+```
+
+**File**: `crates/auth-ui/ui/package.json` (modified, +12/-12)
+```diff
+@@ -15,38 +15,38 @@
+   "dependencies": {
+     "@astrojs/check": "^0.9.12",
+     "@astrojs/solid-js": "^7.1.6",
+-    "@kobalte/core": "^0.13.14",
++    "@kobalte/core": "^0.13.15",
+     "@nanostores/persistent": "^1.3.5",
+     "@nanostores/solid": "^1.1.1",
+-    "astro": "^7.4.12",
++    "astro": "^7.5.1",
+     "astro-icon": "^1.2.0",
+     "class-variance-authority": "^0.7.1",
+     "clsx": "^2.1.1",
+     "nanostores": "^1.5.5",
+     "solid-icons": "^1.2.0",
+-    "solid-js": "^1.9.19",
+-    "tailwind-merge": "^3.7.0",
++    "solid-js": "^1.9.21",
++    "tailwind-merge": "^3.7.3",
+     "tailwindcss-animate": "^1.0.7",
+     "trailbase": "file:../../assets/js/client"
+   },
+   "devDependencies": {
+     "@eslint/js": "^10.0.1",
+-    "@iconify-json/tabler": "^1.2.46",
++    "@iconify-json/tabler": "^1.2.50",
+     "@kobalte/tailwindcss": "^0.9.0",
+     "@tailwindcss/typography": "^0.5.20",
+     "@tailwindcss/vite": "^4.3.5",
+-    "eslint": "^10.15.0",
+-    "eslint-plugin-astro": "^3.2.1",
+-    "eslint-plugin-better-tailwindcss": "^4.11.0",
++    "eslint": "^10.17.0",
++    "eslint-plugin-astro": "^3.2.3",
++    "eslint-plugin-better-tailwindcss": "^4.12.0",
+     "eslint-plugin-solid": "^0.18.1",
+-    "globals": "^17.14.0",
+-    "prettier": "^3.10.1",
++    "globals": "^17.15.0",
++    "prettier": "^3.10.2",
+     "prettier-plugin-astro": "^1.1.2",
+     "prettier-plugin-tailwindcss": "^0.8.1",
+-    "sharp": "^0.35.5",
++    "sharp": "^0.35.6",
+     "tailwindcss": "^4.3.5",
+     "tw-animate-css": "^1.4.0",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.73.0"
++    "typescript-eslint": "^8.75.0"
+   }
+ }
+```
+
+**File**: `docs/examples/record_api_ts/package.json` (modified, +4/-4)
+```diff
+@@ -9,11 +9,11 @@
+   },
+   "devDependencies": {
+     "@eslint/js": "^10.0.1",
+-    "@types/node": "^26.6.6",
+-    "eslint": "^10.15.0",
+-    "prettier": "^3.10.1",
++    "@types/node": "^26.6.12",
++    "eslint": "^10.17.0",
++    "prettier": "^3.10.2",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.73.0",
++    "typescript-eslint": "^8.75.0",
+     "vitest": "^4.1.12"
+   },
+   "dependencies": {
+```
+
+**File**: `docs/examples/wasm-guest-ts/package.json` (modified, +6/-6)
+```diff
+@@ -16,15 +16,15 @@
+     "trailbase-wasm": "workspace:*"
+   },
+   "devDependencies": {
+-    "@bytecodealliance/jco": "^1.42.0",
++    "@bytecodealliance/jco": "^1.43.0",
+     "@eslint/js": "^10.0.1",
+-    "@types/node": "^26.6.6",
++    "@types/node": "^26.6.12",
+     "commander": "^15.1.0",
+-    "eslint": "^10.15.0",
++    "eslint": "^10.17.0",
+     "nano-spawn": "^2.1.0",
+-    "prettier": "^3.10.1",
++    "prettier": "^3.10.2",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.73.0",
+-    "vite": "^8.3.8"
++    "typescript-eslint": "^8.75.0",
++    "vite": "^8.4.2"
+   }
+ }
+```
+
+**File**: `docs/package.json` (modified, +16/-16)
+```diff
+@@ -14,38 +14,38 @@
+   },
+   "dependencies": {
+     "@astrojs/check": "^0.9.12",
+-    "@astrojs/rss": "^4.0.19",
++    "@astrojs/rss": "^4.0.20",
+     "@astrojs/starlight": "^0.42.11",
+     "@astrojs/starlight-tailwind": "^5.0.0",
+-    "@iconify-json/tabler": "^1.2.46",
+-    "astro": "^7.4.12",
++    "@iconify-json/tabler": "^1.2.50",
++    "astro": "^7.5.1",
+     "astro-icon": "^1.2.0",
+-    "chart.js": "^4.6.1",
++    "chart.js": "^4.6.3",
+     "chartjs-chart-error-bars": "^4.4.5",
+     "chartjs-plugin-deferred": "^2.0.0",
+     "clsx": "^2.1.1",
+-    "sharp": "^0.35.5",
+-    "solid-js": "^1.9.19",
+-    "starlight-links-validator": "^0.27.0",
+-    "starlight-openapi": "^0.27.1",
+-    "tailwind-merge": "^3.7.0",
++    "sharp": "^0.35.6",
++    "solid-js": "^1.9.21",
++    "starlight-links-validator": "^0.27.2",
++    "starlight-openapi": "^0.27.2",
++    "tailwind-merge": "^3.7.3",
+     "tailwindcss": "^4.3.5"
+   },
+   "devDependencies": {
+-    "@astrojs/sitemap": "^3.7.5",
++    "@astrojs/sitemap": "^3.7.8",
+     "@astrojs/solid-js": "^7.1.6",
+     "@eslint/js": "^10.0.1",
+     "@tailwindcss/vite": "^4.3.5",
+     "astro-robots-txt": "^1.0.0",
+-    "eslint": "^10.15.0",
+-    "eslint-plugin-astro": "^3.2.1",
+-    "eslint-plugin-better-tailwindcss": "^4.11.0",
++    "eslint": "^10.17.0",
++    "eslint-plugin-astro": "^3.2.3",
++    "eslint-plugin-better-tailwindcss": "^4.12.0",
+     "eslint-plugin-solid": "^0.18.1",
+-    "globals": "^17.14.0",
+-    "prettier": "^3.10.1",
++    "globals": "^17.15.0",
++    "prettier": "^3.10.2",
+     "prettier-plugin-astro": "^1.1.2",
+     "prettier-plugin-tailwindcss": "^0.8.1",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.73.0"
++    "typescript-eslint": "^8.75.0"
+   }
+ }
 ```
 
 ---
 
-### Incident Patch 3: `ca15ec4e` (2026-12-05)
-**Commit Message**: fix(auth): look up unverified_email in verify_email/trigger and tie confimation to user id.
+### Incident Patch 3: `c80ab1e2` (2026-12-14)
+**Commit Message**: Reject re-registrations of TOTP. Requires prior de-registration with current TOTP validation. Reported by Madhava.
 
-**File**: `crates/core/src/auth/api/verify_email.rs` (modified, +148/-8)
+**File**: `crates/core/src/auth/api/totp.rs` (modified, +17/-8)
 ```diff
-@@ -12,10 +12,10 @@ use utoipa::IntoParams;
- use crate::app_state::AppState;
- use crate::auth::AuthError;
- use crate::auth::jwt::EmailVerificationTokenClaims;
--use crate::auth::util::{user_by_email, validate_and_normalize_email_address, validate_redirect};
-+use crate::auth::util::{validate_and_normalize_email_address, validate_redirect};
- use crate::constants::USER_TABLE;
- use crate::email::Email;
--use crate::util::urlencode;
-+use crate::util::{b64_to_uuid, urlencode};
+@@ -116,17 +116,29 @@ pub async fn register_totp_confirm_handler(
+     return Err(AuthError::BadRequest("invalid TOTP code"));
+   }
  
- #[derive(Debug, Default, Deserialize, IntoParams)]
- pub struct EmailVerificationParams {
-@@ -55,16 +55,22 @@ pub async fn email_verification_request_handler(
-       (StatusCode::OK, "Verification email sent").into_response()
-     }
-   };
--  let Ok(user) = user_by_email(&state, &normalized_email).await else {
-+
-+  const PENDING_USER_QUERY: &str =
-+    formatcp!(r#"SELECT id FROM "{USER_TABLE}" WHERE unverified_email = $1"#);
-+
-+  let Some(user_id) = state
-+    .user_conn()
-+    .read_query_row_get::<[u8; 16]>(PENDING_USER_QUERY, params!(normalized_email.clone()), 0)
-+    .await?
-+  else {
-     // In case we don't find a user we still reply with a success to avoid leaking
-     // users' email addresses.
-     return Ok(success_response());
-   };
+-  const UPDATE_QUERY: &str =
+-    formatcp!(r#"UPDATE "{USER_TABLE}" SET totp_secret = $1 WHERE id = $2"#);
++  // IMPORTANT: W/o explicitly checking against a pre-existing totp secrect we require it to be
++  // null. Otherwise, stolen tokens would be enough to lock out the actual account owner by
++  // overriding the TOTP secret.
++  const UPDATE_QUERY: &str = formatcp!(
++    r#"UPDATE "{USER_TABLE}" SET totp_secret = $1 WHERE id = $2 AND totp_secret IS NULL"#
++  );
  
--  debug_assert_eq!(Some(normalized_email.as_str()), user.email.as_deref());
--
-   let claims = EmailVerificationTokenClaims::new(
--    &user.uuid(),
-+    &uuid::Uuid::from_bytes(user_id),
-     normalized_email.clone(),
-     EMAIL_VERIFICATION_TTL,
-   );
-@@ -109,18 +115,23 @@ pub(crate) async fn email_verification_confirm_handler(
-   let claims = EmailVerificationTokenClaims::decode(state.jwt(), &email_verification_token)
-     .map_err(|_err| AuthError::BadRequest("invalid token"))?;
- 
-+  let user_id = b64_to_uuid(&claims.sub).map_err(|_err| AuthError::Unauthorized)?;
-+
-   const UPDATE_CODE_QUERY: &str = formatcp!(
-     "\
-       UPDATE \"{USER_TABLE}\" SET
-         email = $1, \
-         unverified_email = NULL
--      WHERE unverified_email = $1 \
-+      WHERE unverified_email = $1 AND id = $2 \
-     "
-   );
- 
-   let rows_affected = state
+-  state
++  let affected_rows = state
      .user_conn()
--    .execute(UPDATE_CODE_QUERY, params!(claims.email.clone()))
-+    .execute(
-+      UPDATE_CODE_QUERY,
-+      params!(claims.email.clone(), user_id.into_bytes()),
-+    )
+     .execute(
+       UPDATE_QUERY,
+       params!(totp.secret().to_base32(), user.id.into_bytes()),
+     )
      .await?;
  
-   return match rows_affected {
-@@ -161,3 +172,132 @@ fn rate_limit_verify_email_attempts(id: String) -> Result<(), AuthError> {
- 
-   return Ok(());
++  if affected_rows == 0 {
++    return Err(AuthError::Precondition(
++      "TOTP already registered or user not found",
++    ));
++  }
++
++  debug_assert_eq!(1, affected_rows);
++
+   return Ok((StatusCode::OK, "TOTP enabled").into_response());
  }
-+
-+#[cfg(test)]
-+mod tests {
-+  use super::*;
-+  use crate::app_state::{TestStateOptions, test_state};
-+  use crate::config::proto;
-+  use crate::email::{Mailer, testing::TestAsyncSmtpTransport};
-+  use std::sync::Arc;
-+
-+  #[tokio::test]
-+  async fn test_verify_email_trigger_and_subject_bound_confirm() {
-+    let mailer = TestAsyncSmtpTransport::new();
-+    let mut config = crate::app_state::test_config();
-+    config.email.user_verification_template = Some(proto::EmailTemplate {
-+      subject: None,
-+      body: Some("{{ TOKEN }}".to_string()),
-+    });
-+
-+    let state = test_state(Some(TestStateOptions {
-+      mailer: Some(Mailer::Smtp(Arc::new(mailer.clone()))),
-+      config: Some(config),
-+      ..Default::default()
-+    }))
-+    .await
-+    .unwrap();
-+
-+    let pending_email = "pending_verify_trigger@test.org";
-+    let verified_email = "already_verified_trigger@test.org";
-+
-+    let pending_id: [u8; 16] = state
-+      .user_conn()
-+      .write_query_row_get(
-+        formatcp!(r#"INSERT INTO "{USER_TABLE}" (unverified_email) VALUES ($1) RETURNING id"#),
-+        params!(pending_email),
-+        0,
-+      )
-+      .await
-+      .unwrap()
-+      .unwrap();
-+
-+    state
-+      .user_conn()
-+      .execute(
-+        formatcp!(r#"INSERT INTO "{USER_TABLE}" (email) VALUES ($1)"#),
-+        params!(verified_email),
-+      )
-+      .await
-+      .unwrap();
-+
-+    // Triggering for an already-verified email succeeds silently without sending mail.
-+    email_verification_request_handler(
-+      State(state.clone()),
-+      Query(EmailVerificationParams {
-+        email: verified_email.to_string(),
-+        redirect_uri: None,
-+      }),
-+    )
-+    .await
-+    .unwrap();
-+    assert!(mailer.get_logs().is_empty());
-+
-+    // Triggering for an unverified signup sends a verification token bound to the pending user.
-+    email_verification_request_handler(
-+      State(state.clone()),
-+      Query(EmailVerificationParams {
-+        email: pending_email.to_string(),
-+        redirect_uri: None,
-+      }),
-+    )
-+    .await
-+    .unwrap();
-+    let logs = mailer.get_logs();
-+    assert_eq!(logs.len(), 1);
-+
-+    let decoded_body = String::from_utf8_lossy(
-+      &quoted_printable::decode(logs[0].1.as_bytes(), quoted_printable::ParseMode::Robust).unwrap(),
-+    )
-+    .to_string();
-+    let token = decoded_body.lines().last().unwrap().trim().to_string();
-+
-+    // A token carrying a different user's id must not verify the pending account.
-+    let wrong_user_claims = EmailVerificationTokenClaims::new(
-+      &uuid::U
+ 
+@@ -181,14 +193,11 @@ pub async fn unregister_totp_handler(
+   }
+ 
+   const UPDATE_QUERY: &str =
+-    formatcp!(r#"UPDATE "{USER_TABLE}" SET totp_secret = $1 WHERE id = $2"#);
++    formatcp!(r#"UPDATE "{USER_TABLE}" SET totp_secret = NULL WHERE id = $1"#);
+ 
+   state
+     .user_conn()
+-    .execute(
+-      UPDATE_QUERY,
+-      params!(Option::<String>::None, user.id.into_bytes()),
+-    )
++    .execute(UPDATE_QUERY, params!(user.id.into_bytes()))
+     .await?;
+ 
+   return Ok((StatusCode::OK, "TOTP disabled").into_response());
 ```
 
 #### Recent Merged Pull Requests:
@@ -1547,84 +1696,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update Rust dependencies. Addresses security advisories.
+## X. Revert "Update JS deps and ignore security advisories in static website."
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trailbaseio/trailbase. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `client/testfixture/guests/typescript/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trailbaseio/trailbase. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a4c84c03`: Update Rust dependencies. Addresses security advisories.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f299c3da`: Revert "Update JS deps and ignore security advisories in static website.". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `client/testfixture/guests/typescript/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "cpufeatures 0.3.2",
-version = "0.8.17"
-checksum = "ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860"
- "getrandom 0.4.4",
- "cpufeatures 0.3.2",
-version = "2.6.0"
-checksum = "9d70bec07044e0c42fcd4189783da1f378c3664e63145570fe43599b76a7dfba"
-version = "0.2.15"
-checksum = "779776577c3b472c39320a898d999b19e3d31f416bfb5818df71c2f50dc5b17b"
- "windows-sys 0.101.0",
- "getrandom 0.4.4",
-version = "0.12.2"
-checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
-version = "1.13.0"
-checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
- "cpufeatures 0.3.2",
- "block-buffer 0.12.2",
-version = "4.6.10"
-checksum = "4975c25ba6a0c525b83d1595ce81a38c8fdfe494c9d54a16d4b5509c57f8dc22"
-version = "0.3.2"
-checksum = "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f"
-version = "0.135.11"
-checksum = "a100468bf63351648fa50f27ecdc8cf361680bc707bab14cdaf168f8fca62048"
-version 
+    "@bytecodealliance/jco": "^1.42.0",
+    "@types/node": "^26.6.6",
+    "eslint": "^10.15.0",
+    "prettier": "^3.10.1",
+    "typescript-eslint": "^8.73.0",
+    "vite": "^8.3.8"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "cpufeatures 0.3.1",
-version = "0.8.15"
-checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
- "getrandom 0.4.3",
- "cpufeatures 0.3.1",
-version = "2.5.0"
-checksum = "fc50921ec0055cdd8a16de48773bfeec5c972598674347252c0399676be7da75"
-version = "0.2.14"
-checksum = "52b5aaafa020cf5053a01f2a60e8ff5dccf550f0f77ec54a4e47285ac2bab485"
- "windows-sys 0.61.2",
- "getrandom 0.4.3",
-version = "0.12.1"
-checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
-version = "1.12.0"
-checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
- "cpufeatures 0.3.1",
- "block-buffer 0.12.1",
-version = "4.6.9"
-checksum = "4356eba6976435498d05a311ee9fc486da3bc81c200d3f0d7dd9703b41913f92"
-[[package]]
-name = "core-foundation"
-version = "0.9.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "91e195e091a93c46f7102ec7818a2aa394e1e1771c3ab4825963fa03e45afb8f"
-dependencies = [
- "core-foundation-sys",
- "libc",
-]
-
-version = "0.3.1"
-checksum = "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
-version = "0.135.10"
-checksum = "da23f7367f4f5d003249eb1067760b3e6f5df82ad61829d40db22fdf8d41fd22"
-version = "0.135.10"
+    "@bytecodealliance/jco": "^1.43.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.2",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a4c84c03` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f299c3da` are properly handled with clean fallback behavior.

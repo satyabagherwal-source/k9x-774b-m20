@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T14:05:10.861Z",
+  "timestamp": "2026-12-15T00:48:52.990Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-1jehuang-jcode-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [1jehuang-jcode-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T14:05:10.861Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T00:48:52.990Z`  
 > **Learning ID**: `LEARN-EVO-1jehuang-jcode-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source**: github ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
-> **Source Version**: `67932a83`  
+> **Source Version**: `0cc049e7`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T14:04:58.876Z  
+> **Timestamp**: 2026-12-15T00:48:35.959Z  
 > **Learning ID**: `learn-github-1jehuang-jcode`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T14:04:58.868Z  
+> **Harvest Timestamp**: 2026-12-15T00:48:35.811Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 22557 stars
+- **Stars / Engagement**: 22609 stars
 
 ---
 
@@ -1351,446 +1351,258 @@ impl Agent {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `67932a83` (2026-12-13)
-**Commit Message**: Checkpoint serverless relay history at context thresholds and on overflow without replaying tools
+### Incident Patch 1: `77b2bf87` (2026-12-14)
+**Commit Message**: refactor(tui): group reload notices and remote dispatch policies
 
-**File**: `crates/jcode-app-core/src/agent/compaction.rs` (modified, +33/-1)
+**File**: `crates/jcode-tui/src/tui/app/remote/server_events.rs` (modified, +2/-40)
 ```diff
-@@ -58,6 +58,36 @@ impl Agent {
-         event
-     }
+@@ -9,35 +9,14 @@ use super::*;
+ #[path = "server_events_event_dispatch.rs"]
+ mod event_dispatch;
+ pub(in crate::tui::app) use event_dispatch::handle_server_event;
++#[cfg(test)]
+ use event_dispatch::should_defer_history_for_runtime_identity_with_allow;
  
-+    // A relay summary request would execute another hosted agent turn. Use
-+    // the same thresholds, but build a synchronous local checkpoint instead.
-+    pub(super) fn preflight_relay_context(&mut self) {
-+        let compaction = self.registry.compaction();
-+        let due = {
-+            let Ok(manager) = compaction.try_read() else {
-+                return;
-+            };
-+            let history = self.session.provider_messages();
-+            manager.should_compact_with(history)
-+                || manager.hard_context_usage_with(history) >= crate::compaction::CRITICAL_THRESHOLD
-+        };
-+        if due {
-+            self.checkpoint_relay("threshold");
-+        }
-+    }
+ #[cfg(test)]
+ #[path = "turn_identity_tests.rs"]
+ mod turn_identity_tests;
+ 
+-// These gateway rejections require a different route or a later attempt, not
+-// another copy of the same prompt. Keep structured failover offers separate.
+-fn hosted_route_rejection(message: &str) -> Option<&'static str> {
+-    let (_, failure) = message.split_once("turn failed (")?;
+-    let (_, detail) = failure.split_once("): turn execution or persistence failed: ")?;
+-    match detail.trim() {
+-        "selected serverless account is cooling down" => Some(
+-            "Jcode received your message, but this account is temporarily unavailable. Wait for it to recover or choose another account with /model.",
+-        ),
+-        "selected serverless account has exhausted its usage quota" => Some(
+-            "Jcode received your message, but this account is out of quota. Check /account for the reset or choose another account with /model.",
+-        ),
+-        detail
+-            if detail.starts_with("OpenAI API error 400 ")
+-                && detail.contains("not supported when using Codex with a ChatGPT account") =>
+-        {
+-            Some(
+-                "Jcode received your message, but this ChatGPT account cannot use the selected model. Choose a supported model with /model.",
+-            )
+-        }
+-        _ => None,
+-    }
+-}
++use event_dispatch::{hosted_route_rejection, should_defer_history_for_runtime_identity};
+ 
+ use crate::tool::selfdev::ReloadContext;
+ use crate::tui::TuiState;
+@@ -47,29 +26,12 @@ use crate::tui::app::remote::swarm_plan_core::RemoteSwarmPlanSnapshot;
+ use crate::tui::app::remote::swarm_status_core::swarm_status_transition_notice;
+ use crate::tui::app::{KvCacheMissReason, KvCacheMissSample};
+ 
+-fn allow_runtime_identity_mismatch() -> bool {
+-    jcode_env::var_os("JCODE_ALLOW_SERVER_VERSION_MISMATCH").is_some()
+-}
+-
+ #[path = "release_comparison.rs"]
+ mod release_comparison;
+ #[cfg(test)]
+ use release_comparison::parse_release_semver;
+ use release_comparison::{client_release_version, server_release_is_older_than_client};
+ 
+-fn should_defer_history_for_runtime_identity(
+-    server_has_update: Option<bool>,
+-    server_version: Option<&str>,
+-) -> bool {
+-    let client_detected_stale =
+-        server_release_is_older_than_client(server_version, &client_release_version());
+-    should_defer_history_for_runtime_identity_with_allow(
+-        server_has_update,
+-        client_detected_stale,
+-        allow_runtime_identity_mismatch(),
+-    )
+-}
+-
+ #[cfg(test)]
+ #[path = "kv_cache_miss_tests.rs"]
+ mod kv_cache_miss_tests;
+```
+
+**File**: `crates/jcode-tui/src/tui/app/remote/server_events_event_dispatch.rs` (modified, +41/-0)
+```diff
+@@ -239,3 +239,44 @@ pub(super) fn should_defer_history_for_runtime_identity_with_allow(
+         None => false,
+     }
+ }
 +
-+    // The gateway may have executed tools before rejecting the next inference.
-+    // Prepare the next continuation, never replay the failed turn here.
-+    pub(super) fn checkpoint_relay_error(&mut self, message: &str) {
-+        if self.provider.name() == "serverless" && Self::is_context_limit_error(message) {
-+            self.checkpoint_relay("context rejection");
-+        }
-+    }
-+
-+    fn checkpoint_relay(&mut self, reason: &str) {
-+        let (notice, _) = self.request_manual_compaction();
-+        logging::info(&format!("Serverless checkpoint ({reason}): {notice}"));
-+    }
-+
-     pub fn request_manual_compaction(&mut self) -> (String, bool) {
-         if self.provider.name() == "serverless" {
-             // A summary request through this relay would start another real
-@@ -408,7 +438,9 @@ impl Agent {
-         cache_read_input_tokens: Option<u64>,
-         cache_creation_input_tokens: Option<u64>,
-     ) {
--        if !self.provider.uses_jcode_compaction() || input_tokens == 0 {
-+        if input_tokens == 0
-+            || (!self.provider.uses_jcode_compaction() && self.provider.name() != "serverless")
++// These gateway rejections require a different route or a later attempt, not
++// another copy of the same prompt. Keep structured failover offers separate.
++pub(super) fn hosted_route_rejection(message: &str) -> Option<&'static str> {
++    let (_, failure) = message.split_once("turn failed (")?;
++    let (_, detail) = failure.split_once("): turn execution or persistence failed: ")?;
++    match detail.trim() {
++        "selected serverless account is cooling down" => Some(
++            "Jcode received your message, but this account is temporarily unavailable. Wait for it to recover or choose another account with /model.",
++        ),
++        "selected serverless account has exhausted its usage quota" => Some(
++            "Jcode received your message, but this account is out of quota. Check /account for the reset or choose another account with /model.",
++        ),
++        detail
++            if detail.starts_with("OpenAI API error 400 ")
++                && detail.contains("not supported when using Codex with a ChatGPT account") =>
 +        {
-             return;
-         }
-         let observed = self.effective_context_tokens_from_usage(
-```
-
-**File**: `crates/jcode-app-core/src/agent/stream_request_preparation.rs` (modified, +1/-0)
-```diff
-@@ -7,6 +7,7 @@ impl Agent {
-     /// visible user input, never harness reminders or a synthesized inference prompt.
-     pub(in crate::agent) fn native_agent_messages(&mut self) -> Vec<Message> {
-         if self.provider.name() == "serverless" {
-+            self.preflight_relay_context();
-             // Send the active native history, including any restored summary.
-             // The gateway reconciles this prefix with its own tool rounds.
-             let (messages, _) = self.messages_for_provider();
-```
-
-**File**: `crates/jcode-app-core/src/agent/turn_loops.rs` (modified, +9/-2)
-```diff
-@@ -211,7 +211,10 @@ impl Agent {
-             self.sync_bound_account_route();
-             let mut stream = match completion {
-                 Ok(stream) => stream,
--                Err(e) if self.provider.owns_agent_loop() => return Err(e),
-+                Err(e) if self.provider.owns_agent_loop() => {
-+                    self.checkpoint_relay_error(&crate::util::format_error_chain(&e));
-+                    return Err(e);
-+                }
-                 Err(e) => {
-                     let err_chain = crate::util::format_error_chain(&e);
-                     if self.try_auto_compact_after_context_limit(&err_chain) {
-@@ -315,7 +318,10 @@ impl Agent {
-             while let Some(event) = stream.next().await {
-                 let event = match event {
-                     Ok(event) => event,
--                    Err(e) if self.provider.owns_agent_loop() => return Err(e),
-+                    Err(e) if self.provider.owns_agent_loop() => {
-+                        self.checkpoint_relay_error(&crate::util::format_error_chain(&e));
-+                        return Err(e);
-+                    }
-                     Err(e) => {
-                         let err_str = crate::util::format_error_chain(&e);
-                         usage_recorder.finish();
-@@ -843,6 +849,7 @@ impl Agent {
-                             eprintln!("[trace] stream_error {}", message);
-                         }
-                         usage_recorder.finish();
-+                        self.checkpoint_relay_error(&message);
-                         if self.try_auto_compact_after_context_limit(&message) {
-                             log_agent_provider_stream_lifecycle(
-                                 logging::LogLevel::Warn,
-```
-
-**File**: `crates/jcode-app-core/src/agent/turn_streaming_mpsc.rs` (modified, +6/-1)
-```diff
-@@ -235,7 +235,10 @@ impl Agent {
-                             self.sync_bound_account_route();
-                             match result {
-                                 Ok(stream) => break stream,
--                                Err(e) if self.provider.owns_agent_loop() => return Err(e),
-+                                Err(e) if self.provider.owns_agent_loop() => {
-+                                    self.checkpoint_relay_error(&crate::util::format_error_chain(&e));
-+                                    return Err(e);
-+                                }
-                                 Err(e) => {
-                                     let err_chain = crate::util::format_error_chain(&e);
-                                     if self.try_auto_compact_after_context_limit(&err_chain) {
-@@ -461,6 +464,7 @@ impl Agent {
-                     Ok(event) => event,
-                     Err(e) if self.provider.owns_agent_loop() => {
-                         usage_recorder.finish();
-+                        self.checkpoint_relay_error(&crate::util::format_error_chain(&e));
-                         return Err(e);
-                     }
-                     Err(e) => {
-@@ -1147,6 +1151,7 @@ impl Agent {
-                         retry_after_secs,
-                     } => {
-                         usage_recorder.finish();
-+                        self.checkpoint_relay_error(&message);
-                         if self.try_auto_compact_after_context_limit(&message) {
-                             log_agent_provider_stream_lifecycle(
-                                 logging::LogLevel::Warn,
-```
-
-**File**: `crates/jcode-app-core/src/agent_tests/native_agent_route.rs` (modified, +49/-0)
-```diff
-@@ -160,6 +160,7 @@ async fn native_acp_agent_errors_do_not_replay_tasks() {
- 
- #[derive(Default)]
- struct ServerlessRelayProvider {
-+    overflow: bool,
-     requests: Mutex<Vec<(Vec<Message>, String)>>,
- }
- 
-@@ -189,6 +190,11 @@ impl Provider for ServerlessRelayProvider {
-             .lock()
-             .unwrap()
-             .push((messages.to_vec(), system.to_string()));
-+        if self.overflow {
-+            anyhow::bail!(
-+                "turn failed (502 Bad Gateway): prompt is too long: 1514615 tokens > 1000000 maximum"
-+            );
++            Some(
++                "Jcode received your message, but this ChatGPT account cannot use the selected model. Choose a supported model with /model.",
++            )
 +        }
-         Ok(Box::pin(futures::stream::iter([
-             Ok(StreamEvent::TextDelta("relay final answer".into())),
-             Ok(StreamEvent::MessageEnd {
-@@ -198,6 +204,49 @@ impl Provider for ServerlessRelayProvider {
-     }
- }
- 
-+#[tokio::test]
-+async fn serverless_relay_checkpoints_usage_and_rejections_without_replay() {
-+    let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
-+    for streaming in [false, true] {
-+        for overflow in [false, true] {
-+            let provider = Arc::new(ServerlessRelayProvider {
-+                overflow,
-+                ..Default::default()
-+            });
-+            let mut agent = Agent::new(provider.clone(), Registry::empty());
-+            for _ in 0..20 {
-+                agent.add_message(Role::User, user_text("prior user"));
-+                agent.add_message(Role::Assistant, user_text("prior reply"));
-+            }
-+            agent.add_message(Role::User, user_text("latest task"));
-+            let before = agent.session.messages.len();
-+            if !overflow {
-+                agent
-+                    .registry
-+                    .compaction()
-+                    .write()
-+                    .await
-+                    .set_budget(1_000_000);
-+                agent.update_compaction_usage_from_stream(919_103, None, None);
-+            }
-+            let result = if streaming {
-+                let (tx, _rx) = tokio_mpsc::unbounded_channel();
-+                agent.run_turn_streaming_mpsc(tx).await
-+            } else {
-+                agent.run_turn(false).await.map(|_| ())
-+            };
-+            assert_eq!(result.is_err(), overflow);
-+            let requests = provider.requests.lock().unwrap();
-+            assert_eq!(requests.len(), 1);
-+            assert_eq!(requests[0].0.len() < before, !overflow);
-+            assert!(agent.session.compaction.is_some());
-+            assert!(agent.session.messages.len() >= before);
-+            agent.add_message(Role::User, user_text("continue"));
-+            assert!(agent.native_agent_messages().len() < before);
-+        }
++        _ => None,
 +    }
 +}
 +
- #[tokio::test]
- async fn serverless_relay_manual_compaction_does_not_execute_another_turn() {
-     let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
-```
-
----
-
-### Incident Patch 2: `88ef5689` (2026-12-13)
-**Commit Message**: Compact native serverless agent loops and carry reduced history across gateway turns
-
-**File**: `crates/jcode-app-core/src/agent/compaction.rs` (modified, +6/-0)
-```diff
-@@ -1,6 +1,12 @@
- use super::*;
- 
- impl Agent {
-+    pub(crate) async fn gateway_continuation_history(&mut self) -> Vec<Message> {
-+        let compaction = self.registry.compaction();
-+        let mut manager = compaction.write().await;
-+        manager.messages_for_api_with(self.session.provider_messages())
-+    }
-+
-     /// Flush an idle session before optional process replacement. Never abandon
-     /// a pending compaction or lose a completed summary that has not been polled.
-     pub(crate) fn checkpoint_idle_runtime_upgrade(&mut self) -> Result<()> {
-```
-
-**File**: `crates/jcode-app-core/src/serverless_runtime.rs` (modified, +6/-0)
-```diff
-@@ -419,6 +419,12 @@ impl ByokTenantProvider {
- 
- #[async_trait::async_trait]
- impl Provider for ByokTenantProvider {
-+    // The gateway owns the native tool loop and sees its full history. The
-+    // submitting relay only sees final answers and cannot compact these rounds.
-+    fn supports_compaction(&self) -> bool {
-+        true
-+    }
-+
-     async fn complete(
-         &self,
-         messages: &[crate::message::Message],
-```
-
-**File**: `crates/jcode-app-core/src/serverless_runtime/conversation.rs` (modified, +50/-1)
-```diff
-@@ -297,8 +297,10 @@ pub(super) async fn execute(agent: &mut Agent) -> Result<TurnResult> {
-         drain.abort();
-     }
-     result?;
-+    // A fresh agent restores this context next turn. Don't resurrect the
-+    // entire transcript that just triggered compaction.
-+    let messages = agent.gateway_continuation_history().await;
-     let session = agent.session_for_history();
--    let messages = session.messages_for_provider_uncached();
-     let response = session
-         .messages
-         .iter()
-@@ -349,6 +351,7 @@ mod tests {
-     struct ObservingProvider {
-         requests: Arc<Mutex<Vec<(Vec<Message>, String)>>>,
-         tool_first: bool,
-+        reject_first: Option<&'static str>,
-     }
- 
-     #[async_trait::async_trait]
-@@ -365,6 +368,11 @@ mod tests {
-                 requests.push((messages.to_vec(), system.to_string()));
-                 requests.len()
-             };
-+            if step == 1
-+                && let Some(error) = self.reject_first
-+            {
-+                anyhow::bail!(error);
-+            }
-             if self.tool_first && step == 1 {
-                 return Ok(Box::pin(futures::stream::iter(vec![
-                     Ok(StreamEvent::ToolUseStart { id: "gateway-env-1".into(), name: "env".into() }),
-@@ -380,6 +388,9 @@ mod tests {
-                 }),
-             ])))
-         }
-+        fn supports_compaction(&self) -> bool {
-+            self.reject_first.is_some()
-+        }
-         fn name(&self) -> &str {
-             "mock-native-conversation"
-         }
-@@ -399,6 +410,44 @@ mod tests {
-         }
-     }
- 
-+    #[tokio::test]
-+    async fn gateway_retries_context_overflow_and_saves_reduced_history() {
-+        let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
-+        for error in [
-+            "Stream error: invalid_request_error (context_length_exceeded): Your input exceeds the context window of this model.",
-+            "Anthropic API error (400 Bad Request): prompt is too long: 1478156 tokens > 1000000 maximum",
-+        ] {
-+            let observed = Arc::new(ObservingProvider {
-+                reject_first: Some(error),
-+                ..Default::default()
-+            });
-+            let mut session = Session::create(None, None);
-+            session.use_external_store();
-+            for i in 0..41 {
-+                let role = if i % 2 == 0 {
-+                    Role::User
-+                } else {
-+                    Role::Assistant
-+                };
-+                session.add_message(
-+                    role.clone(),
-+                    text_message(role, format!("turn {i}")).content,
-+                );
-+            }
-+            let registry = crate::serverless_runtime::serverless_registry(observed.clone()).await;
-+            let mut agent = Agent::new_with_session(observed.clone(), registry, session, None);
-+            let result = execute(&mut agent).await.unwrap();
-+            assert_eq!(result.response, "native answer");
-+            let requests = observed.requests.lock().unwrap();
-+            assert_eq!(requests.len(), 2);
-+            assert!(requests[1].0.len() < requests[0].0.len());
-+            let saved = result.context.unwrap().history;
-+            assert!(saved.len() < requests[0].0.len());
-+            assert!(saved.iter().any(|m| m.to_string().contains("turn 40")));
-+            assert!(saved.last().unwrap().to_string().contains("native answer"));
-+        }
-+    }
-+
-     #[tokio::test]
-     async fn gateway_provider_receives_native_history_and_legacy_second_turn_is_tenant_scoped() {
-         let _guard = crate::storage::lock_test_env();
-```
-
-**File**: `crates/jcode-app-core/src/serverless_runtime/worker_inference.rs` (modified, +5/-0)
-```diff
-@@ -61,6 +61,11 @@ impl Provider for WorkerInference {
-         )
-         .await
-     }
-+    fn supports_compaction(&self) -> bool {
-+        // An agent-style worker manages its own conversation. Raw inference
-+        // workers rely on the gateway to keep the native history in budget.
-+        !self.owns_loop
-+    }
-     fn owns_agent_loop(&self) -> bool {
-         self.owns_loop
-     }
-```
-
-**File**: `crates/jcode-app-core/src/serverless_runtime_tests.rs` (modified, +9/-0)
-```diff
-@@ -757,6 +757,15 @@ async fn byok_exact_route_missing_account_and_legacy_proxy_never_fetch_primary()
-     }
- }
- 
-+#[tokio::test]
-+async fn byok_gateway_compacts_both_native_providers() {
-+    for (provider, server) in [byok_mock(vec![]).await, openai_mock(vec![]).await] {
-+        assert!(provider.supports_compaction());
-+        assert!(provider.uses_jcode_compaction());
-+        server.await.unwrap();
-+    }
++fn allow_runtime_identity_mismatch() -> bool {
++    jcode_env::var_os("JCODE_ALLOW_SERVER_VERSION_MISMATCH").is_some()
 +}
 +
- #[tokio::test]
- async fn byok_exact_route_forks_own_model_and_account_state() {
-     let (provider, server) = byok_mock(vec![]).await;
++pub(super) fn should_defer_history_for_runtime_identity(
++    server_has_update: Option<bool>,
++    server_version: Option<&str>,
++) -> bool {
++    let client_detected_stale =
++        server_release_is_older_than_client(server_version, &client_release_version());
++    should_defer_history_for_runtime_identity_with_allow(
++        server_has_update,
++        client_detected_stale,
++        allow_runtime_identity_mismatch(),
++    )
++}
 ```
 
----
-
-### Incident Patch 3: `ff01781d` (2026-12-13)
-**Commit Message**: Skip local MCP announcements when the provider owns the agent loop
-
-**File**: `crates/jcode-app-core/src/agent/turn_execution.rs` (modified, +7/-6)
+**File**: `crates/jcode-tui/src/tui/app/state_ui_messages.rs` (modified, +1/-21)
 ```diff
-@@ -851,13 +851,14 @@ impl Agent {
-     /// Announce MCP tools that became available after the tool list locked,
-     /// by appending a note to the transcript before the next user message.
-     ///
--    /// Only used on the fixed `mcp` search/call surface (providers
--    /// without native deferred loading, in any mode but `eager`). The cached
--    /// tool list must never change, so this appended note, which carries
--    /// each tool's input schema, is how the model learns about servers that
--    /// finished connecting mid-session. Each tool is announced once.
-+    /// Only used on the fixed `mcp` search/call surface. Agents that own
-+    /// their loop receive no local tools, so advertising local names would
-+    /// tell them to call tools they cannot access (including on serverless).
-     pub(crate) async fn announce_late_mcp_tools(&mut self) {
--        if self.mcp_tools_mode == crate::config::McpToolsMode::Eager || self.native_deferred_mcp() {
-+        if self.provider.owns_agent_loop()
-+            || self.mcp_tools_mode == crate::config::McpToolsMode::Eager
-+            || self.native_deferred_mcp()
-+        {
-             return;
-         }
-         let current = self.build_filtered_tool_definitions_raw().await;
-```
-
-**File**: `crates/jcode-app-core/src/agent_tests/native_agent_route.rs` (modified, +26/-0)
-```diff
-@@ -198,6 +198,32 @@ impl Provider for ServerlessRelayProvider {
+@@ -1,3 +1,4 @@
++use crate::tui::reload_notice::reload_notice_rank;
+ #[path = "state_ui_messages_tool_durations.rs"]
+ mod tool_durations;
+ use tool_durations::carry_over_tool_durations;
+@@ -1204,24 +1205,3 @@ impl App {
+         );
      }
  }
+-
+-/// 1 = UI-only reconnect/reload notice, 2 = resume directive/summary.
+-fn reload_notice_rank(message: &DisplayMessage) -> Option<u8> {
+-    if message.role != "system" || message.title.is_some() || !message.tool_calls.is_empty() {
+-        return None;
+-    }
+-    let content = message.content.as_str();
+-    if content.starts_with("✓ Reconnected successfully")
+-        || content.starts_with("Reload complete - continuing")
+-    {
+-        return Some(1);
+-    }
+-    let stripped = content.strip_prefix("[auto] ").unwrap_or(content);
+-    if content.starts_with("[auto] Your session was interrupted by a server reload")
+-        || stripped.starts_with("Reload succeeded (")
+-        || stripped.starts_with("Reload complete.")
+-    {
+-        return Some(2);
+-    }
+-    None
+-}
+```
+
+**File**: `crates/jcode-tui/src/tui/mod.rs` (modified, +1/-2)
+```diff
+@@ -6,6 +6,7 @@ pub mod account_picker;
+ pub(crate) mod app;
+ pub mod jarvis;
+ pub mod justrust_status;
++mod reload_notice;
+ pub(crate) mod screen_context;
+ pub mod sync_wait_ratio;
  
-+#[tokio::test]
-+async fn serverless_relay_does_not_announce_local_mcp_tools() {
-+    let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
-+    let registry = Registry::empty();
-+    register_fake_deferred_mcp_surface(&registry).await;
-+    registry
-+        .register(
-+            "mcp__local__private".into(),
-+            Arc::new(FakeMcpTool {
-+                name: "private".into(),
-+            }),
-+        )
-+        .await;
-+    let mut agent = Agent::new(Arc::new(ServerlessRelayProvider::default()), registry);
-+    let initial_messages = agent.session.messages.len();
-+    for mode in [
-+        crate::config::McpToolsMode::Auto,
-+        crate::config::McpToolsMode::OnDemand,
-+    ] {
-+        agent.mcp_tools_mode = mode;
-+        agent.announce_late_mcp_tools().await;
-+        assert!(agent.announced_mcp_tools.is_empty());
-+        assert_eq!(agent.session.messages.len(), initial_messages);
+@@ -1856,9 +1857,7 @@ impl InlineInteractiveState {
+             "total_estimate_bytes": entries_bytes + filtered_bytes + filter_bytes,
+         })
+     }
+-}
+ 
+-impl InlineInteractiveState {
+     pub fn schema(&self) -> InlineInteractiveSchema {
+         if self.is_agent_target_picker() {
+             InlineInteractiveSchema {
+```
+
+**File**: `crates/jcode-tui/src/tui/reload_notice.rs` (added, +39/-0)
+```diff
+@@ -0,0 +1,39 @@
++use super::DisplayMessage;
++
++/// 1 = UI-only reconnect/reload notice, 2 = resume directive/summary.
++pub(super) fn reload_notice_rank(message: &DisplayMessage) -> Option<u8> {
++    if message.role != "system" || message.title.is_some() || !message.tool_calls.is_empty() {
++        return None;
 +    }
++    let content = message.content.as_str();
++    if content.starts_with("✓ Reconnected successfully")
++        || content.starts_with("Reload complete - continuing")
++    {
++        return Some(1);
++    }
++    let stripped = content.strip_prefix("[auto] ").unwrap_or(content);
++    if content.starts_with("[auto] Your session was interrupted by a server reload")
++        || stripped.starts_with("Reload succeeded (")
++        || stripped.starts_with("Reload complete.")
++    {
++        return Some(2);
++    }
++    None
 +}
 +
- #[tokio::test]
- async fn serverless_relay_outer_agent_forwards_native_history_and_saved_system() {
-     let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
++/// Extract the `Build: before → after` transition from a reload continuation
++/// directive so the collapsed notice can still show the version change.
++pub(super) fn reload_build_transition(content: &str) -> Option<(&str, &str)> {
++    let line = content
++        .lines()
++        .find_map(|line| line.trim().strip_prefix("Build: "))?;
++    let (before, after) = line.split_once(" → ")?;
++    let after = after
++        .split(". ")
++        .next()
++        .unwrap_or(after)
++        .trim()
++        .trim_end_matches('.');
++    let before = before.trim();
++    (!before.is_empty() && !after.is_empty()).then_some((before, after))
++}
+```
+
+**File**: `crates/jcode-tui/src/tui/ui_messages.rs` (modified, +1/-17)
+```diff
+@@ -1,3 +1,4 @@
++use crate::tui::reload_notice::reload_build_transition;
+ #[path = "ui_messages_overnight_progress.rs"]
+ mod overnight_progress;
+ use overnight_progress::{
+@@ -4440,20 +4441,3 @@ mod tests;
+ #[cfg(test)]
+ #[path = "ui_messages/kv_cache_footer_tests.rs"]
+ mod kv_cache_footer_tests;
+-
+-/// Extract the `Build: before → after` transition from a reload continuation
+-/// directive so the collapsed notice can still show the version change.
+-fn reload_build_transition(content: &str) -> Option<(&str, &str)> {
+-    let line = content
+-        .lines()
+-        .find_map(|line| line.trim().strip_prefix("Build: "))?;
+-    let (before, after) = line.split_once(" → ")?;
+-    let after = after
+-        .split(". ")
+-        .next()
+-        .unwrap_or(after)
+-        .trim()
+-        .trim_end_matches('.');
+-    let before = before.trim();
+-    (!before.is_empty() && !after.is_empty()).then_some((before, after))
+-}
 ```
 
 #### Recent Merged Pull Requests:
@@ -1819,58 +1631,50 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Checkpoint serverless relay history at context thresholds and on overflow withou
+## X. tui): group reload notices and remote dispatch policies
 
 **RULE**:
-When implementing operations in `crates/jcode-app-core/src/agent/compaction.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/jcode-tui/src/tui/app/remote/server_events.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `67932a83`: Checkpoint serverless relay history at context thresholds and on overflow without replaying tools. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `77b2bf87`: tui): group reload notices and remote dispatch policies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-app-core/src/agent/compaction.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-tui/src/tui/app/remote/server_events.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // A relay summary request would execute another hosted agent turn. Use
-    // the same thresholds, but build a synchronous local checkpoint instead.
-    pub(super) fn preflight_relay_context(&mut self) {
-        let compaction = self.registry.compaction();
-        let due = {
-            let Ok(manager) = compaction.try_read() else {
-                return;
-            };
-            let history = self.session.provider_messages();
-            manager.should_compact_with(history)
-                || manager.hard_context_usage_with(history) >= crate::compaction::CRITICAL_THRESHOLD
-        };
-        if due {
-            self.checkpoint_relay("threshold");
-        }
-    }
-
-    // The gateway may have executed tools before rejecting the next inference.
-    // Prepare the next continuation, never replay the failed turn here.
-    pub(super) fn checkpoint_relay_error(&mut self, message: &str) {
-        if self.provider.name() == "serverless" && Self::is_context_limit_error(message) {
-            self.checkpoint_relay("context rejection");
-        }
-    }
-
-    fn checkpoint_relay(&mut self, reason: &str) {
-        let (notice, _) = self.request_manual_compaction();
-        logging::inf
+#[cfg(test)]
+use event_dispatch::{hosted_route_rejection, should_defer_history_for_runtime_identity};
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        if !self.provider.uses_jcode_compaction() || input_tokens == 0 {
+// These gateway rejections require a different route or a later attempt, not
+// another copy of the same prompt. Keep structured failover offers separate.
+fn hosted_route_rejection(message: &str) -> Option<&'static str> {
+    let (_, failure) = message.split_once("turn failed (")?;
+    let (_, detail) = failure.split_once("): turn execution or persistence failed: ")?;
+    match detail.trim() {
+        "selected serverless account is cooling down" => Some(
+            "Jcode received your message, but this account is temporarily unavailable. Wait for it to recover or choose another account with /model.",
+        ),
+        "selected serverless account has exhausted its usage quota" => Some(
+            "Jcode received your message, but this account is out of quota. Check /account for the reset or choose another account with /model.",
+        ),
+        detail
+            if detail.starts_with("OpenAI API error 400 ")
+                && detail.contains("not supported when using Codex with a ChatGPT account") =>
+        {
+            Some(
+                "Jcode received your message, but this ChatGPT account cannot use the selected model. Choose a supported model with /model.",
+    
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `67932a83` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `77b2bf87` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

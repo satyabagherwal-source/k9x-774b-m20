@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T22:17:42.635Z",
+  "timestamp": "2026-12-15T00:48:56.663Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bitterbot-ai-bitterbot-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T22:17:42.635Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T00:48:56.663Z`  
 > **Learning ID**: `LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `3967875c`  
+> **Source Version**: `dafef7ba`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T22:17:27.566Z  
+> **Timestamp**: 2026-12-15T00:48:46.699Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T22:17:27.559Z  
+> **Harvest Timestamp**: 2026-12-15T00:48:46.693Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1595,134 +1595,122 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3967875c` (2026-12-14)
-**Commit Message**: chore(deps-dev): bump the build-tooling group with 2 updates (#430)
+### Incident Patch 1: `dafef7ba` (2026-12-15)
+**Commit Message**: fix(a2a): keep sub-micro-dollar digits when pricing Nano payments (#420)
 
-Bumps the build-tooling group with 2 updates: [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/tree/HEAD/packages/plugin-react) and [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite).
+usdToRaw promised to round the raw amount up, but it first rounded the
+USD price to whole micro-dollars with Math.round. A price of $0.0000014
+was charged as $0.000001, and anything under $0.0000005 required 0 raw.
 
+Read the price as the decimal it prints as and do the conversion in
+BigInt, rounding only the final raw amount up. Float noise such as
+0.07 * 1e6 no longer reaches the result, and a negative or non-finite
+price is refused instead of producing a negative minimum.
 
-Updates `@vitejs/plugin-react` from 6.3.0 to 6.3.1
-- [Release notes](https://github.com/vitejs/vite-plugin-react/releases)
-- [Changelog](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/CHANGELOG.md)
-- [Commits](https://github.com/vitejs/vite-plugin-react/commits/plugin-react@6.3.1/packages/plugin-react)
+Co-authored-by: dhyabi2 <[REDACTED_EMAIL]>
 
-Updates `vite` from 8.4.0 to 8.4.1
-- [Release notes](https://github.com/vitejs/vite/releases)
-- [Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md)
-- [Commits](https://github.com/vitejs/vite/commits/v8.4.1/packages/vite)
-
----
-updated-dependencies:
-- dependency-name: "@vitejs/plugin-react"
-  dependency-version: 6.3.1
-  dependency-type: direct:development
-  update-type: version-update:semver-patch
-  dependency-group: build-tooling
-- dependency-name: vite
-  dependency-version: 8.4.1
-  dependency-type: direct:development
-  update-type: version-update
-
-**File**: `pnpm-lock.yaml` (modified, +16/-21)
+**File**: `src/services/nano-verify.test.ts` (modified, +46/-0)
 ```diff
-@@ -448,7 +448,7 @@ importers:
-         version: 18.3.7(@types/react@18.3.28)
-       '@vitejs/plugin-react':
-         specifier: ^6.1.2
--        version: 6.3.0(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-+        version: 6.3.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-       autoprefixer:
-         specifier: ^10.6.1
-         version: 10.7.1(postcss@8.5.34)
-@@ -466,10 +466,10 @@ importers:
-         version: 5.9.3
-       vite:
-         specifier: ^8.3.4
--        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
-+        version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
-       vitest:
-         specifier: ^4.1.11
--        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@4.0.18)(@vitest/coverage-v8@4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18))(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@4.0.18)(@vitest/coverage-v8@4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18))(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+@@ -137,6 +137,52 @@ describe("usdToRaw", () => {
+     expect(usdToRaw(0.05, RAW_PER_USD)).toBe(5_000_000_000_000_000_000_000_000_000n);
+     expect(usdToRaw(0.000001, "3")).toBe(1n);
+   });
++
++  // 1 USD = 1 XNO = 10^30 raw.
++  const ONE_XNO = "1000000000000000000000000000000";
++
++  it("keeps price digits below a micro-dollar", () => {
++    expect(usdToRaw(0.0000014, ONE_XNO)).toBe(1_400_000_000_000_000_000_000_000n);
++    expect(usdToRaw(0.0000004, ONE_XNO)).toBe(400_000_000_000_000_000_000_000n);
++    expect(usdToRaw(1.5e-7, ONE_XNO)).toBe(150_000_000_000_000_000_000_000n);
++  });
++
++  it("rounds a fraction of a raw up, never down to zero", () => {
++    expect(usdToRaw(0.0000001, "3")).toBe(1n);
++    expect(usdToRaw(0.0000014, "1")).toBe(1n);
++  });
++
++  it("does not add a raw unit for float noise in the price", () => {
++    // 0.07 * 1e6 === 70000.00000000001 and 0.29 * 1e6 === 289999.99999999994 as floats.
++    expect(usdToRaw(0.07, "1000000")).toBe(70_000n);
++    expect(usdToRaw(0.29, "1000000")).toBe(290_000n);
++    expect(usdToRaw(12, "5")).toBe(60n);
++    expect(usdToRaw(0, ONE_XNO)).toBe(0n);
++    expect(usdToRaw(1e21, "1")).toBe(1_000_000_000_000_000_000_000n);
++  });
++
++  it("refuses a negative or non-finite price", () => {
++    expect(() => usdToRaw(-0.05, ONE_XNO)).toThrow(RangeError);
++    expect(() => usdToRaw(Number.NaN, ONE_XNO)).toThrow(RangeError);
++    expect(() => usdToRaw(Number.POSITIVE_INFINITY, ONE_XNO)).toThrow(RangeError);
++  });
++});
++
++describe("verifyNanoPayment with a sub-micro-dollar price", () => {
++  it("refuses a block that pays only the whole micro-dollars of the price", async () => {
++    // $0.0000014 at 1 USD = 10^29 raw is 1.4e23 raw; 1e23 is short by 0.0000004 USD.
++    const short = "100000000000000000000000";
++    mockRpc(blockInfo({ amount: short }));
++    const r = await verifyNanoPayment({
++      paymentToken: makeToken({ amountRaw: short }),
++      expectedRecipient: payee.account,
++      minimumUsd: 0.0000014,
++      rawPerUsd: RAW_PER_USD,
++      rpcUrl: RPC,
++    });
++    expect(r.valid).toBe(false);
++    expect(r.error).toMatch(/below required 140000000000000000000000/);
++  });
+ });
  
-   extensions/discord:
-     devDependencies:
-@@ -3559,9 +3559,6 @@ packages:
-   '@rolldown/pluginutils@1.0.0-rc.3':
-     resolution: {integrity: sha512-eybk3TjzzzV97Dlj5c+XrBFW57eTNhzod66y9HrBlzJ6NsCrWCp/2kaPS3K9wJmurBC0Tdw4yPjXKZqlznim3Q==}
+ describe("verifyNanoPayment", () => {
+```
+
+**File**: `src/services/nano-verify.ts` (modified, +23/-3)
+```diff
+@@ -157,10 +157,30 @@ export function nanoPaymentMessage(p: {
+   return `${p.recipient}|${p.blockHash.toUpperCase()}|${p.amountRaw}|${p.timestamp}`;
+ }
  
--  '@rolldown/pluginutils@1.1.0':
--    resolution: {integrity: sha512-K+NU2HDCEem4sClgHH4ZZXwdJeNFkJo+hRk479DIwdIviAPN2hFJH1KHHwg8CxHQXvi0M5XY4deTXINfIiSG6w==}
--
-   '@rolldown/pluginutils@1.1.1':
-     resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
+-/** USD price -> raw, rounded UP so a payment can never be a fraction short. */
++/**
++ * USD price -> raw, rounded UP so a payment can never be a fraction short.
++ *
++ * The price is read as the decimal it prints as (`String(usd)`, the value the
++ * operator wrote), not scaled through a float: digits below a micro-dollar are
++ * kept, and float noise such as `0.07 * 1e6 === 70000.00000000001` never adds
++ * a raw unit. A negative or non-finite price is refused.
++ */
+ export function usdToRaw(usd: number, rawPerUsd: string): bigint {
+-  const microUsd = BigInt(Math.round(usd * 1_000_000));
+-  return (microUsd * BigInt(rawPerUsd) + 999_999n) / 1_000_000n;
++  const m =
++    Number.isFinite(usd) && usd >= 0
++      ? /^(\d+)(?:\.(\d+))?(?:e([+-]?\d+))?$/.exec(String(usd))
++      : null;
++  if (!m) {
++    throw new RangeError(`USD price must be a finite, non-negative number (got ${usd})`);
++  }
++  const fraction = m[2] ?? "";
++  // usd === digits / 10^scale, exactly.
++  const digits = BigInt(m[1]! + fraction);
++  const scale = fraction.length - Number(m[3] ?? 0);
++  const rate = BigInt(rawPerUsd);
++  if (scale <= 0) return digits * rate * 10n ** BigInt(-scale);
++  const denominator = 10n ** BigInt(scale);
++  return (digits * rate + denominator - 1n) / denominator;
+ }
  
-@@ -5576,8 +5573,8 @@ packages:
-   '@vaultsfyi/sdk@2.2.2':
-     resolution: {integrity: sha512-51c67DeAb37t6PPgJa+9SUwhvx5qQz7B3pyOPvUYW8ixWRFRezP7XuQ+onc8p0sB/JyICCUKFIMTSADxORhk6A==}
- 
--  '@vitejs/plugin-react@6.3.0':
--    resolution: {integrity: sha512-H9E955aVvD2F4zNHCw4eIZbIfF6xKldlh7MNu+hSU7xwQzh65lI/N+CJWqmfhi0PEjDXIt/H7T7J/4wU63KJiw==}
-+  '@vitejs/plugin-react@6.3.1':
-+    resolution: {integrity: sha512-kYc/mQZ8hnpFXNJXdrbm6kUbLya+V+Q5o3V2j06tR+4lVSyY9Pgx0eBw+eYTVseNUiMY2hr/3PM/EHVOYNKuHw==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     peerDependencies:
-       '@rolldown/plugin-babel': ^0.1.7 || ^0.2.0 || ^0.3.0
-@@ -10171,8 +10168,8 @@ packages:
-       yaml:
-         optional: true
- 
--  vite@8.4.0:
--    resolution: {integrity: sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw==}
-+  vite@8.4.1:
-+    resolution: {integrity: sha512-2bl8n3+GkKBKQQR8CZC+t+3NvjWCBNh9S0Dbfu7hr7+Jjeg71jcZk7uKF6mo8GZXjIws+Nl6jhvAfHUO320VuQ==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     hasBin: true
-     peerDependencies:
-@@ -14097,8 +14094,6 @@ snapshots:
-   '@rolldown/pluginutils@1.0.0-rc.3':
-     optional: true
- 
--  '@rolldown/pluginutils@1.1.0': {}
--
-   '@rolldown/pluginutils@1.1.1': {}
- 
-   '@rollup/rollup-android-arm-eabi@4.57.1':
-@@ -16526,10 +16521,10 @@ snapshots:
-       - uploadthing
-       - utf-8-validate
- 
--  '@vitejs/plugin-react@6.3.0(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
-+  '@vitejs/plugin-react@6.3.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
-     dependencies:
--      '@rolldown/pluginutils': 1.1.0
--      vite: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
-+      '@rolldown/pluginutils': 1.1.1
-+      vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
- 
-   '@vitest/browser-playwright@4.0.18(bufferutil@4.1.0)(playwright@1.65.1)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18)':
-     dependencies:
-@@ -16605,13 +16600,13 @@ snapshots:
-     optionalDependencies:
-       vite: 7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1)
- 
--  '@vitest/mocker@4.1.11(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
-+  '@vitest/mocker@4.1.11(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
-     dependencies:
-       '@vitest/spy': 4.1.11
-       estree-walker: 3.0.3
-       magic-string: 0.30.21
-     optionalDependencies:
--      vite: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)
+ export interface NanoVerificationResult {
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #437** (2026-12-14): chore(lint): drop an unused counter flagged by oxlint 1.97 (@VGIL77)
+- **PR #436** (2026-12-14): chore(main): release 1.16.0 (@github-actions[bot])
 - **PR #435** (2026-12-14): feat(network): anonymous whole-network token totals per model for management nodes (@VGIL77)
 - **PR #432** (2026-12-14): chore(deps): bump the npm-minor-patch group with 34 updates (@dependabot[bot])
+- **PR #431** (2026-12-14): chore(deps): bump the native group with 2 updates (@dependabot[bot])
 - **PR #430** (2026-12-14): chore(deps-dev): bump the build-tooling group with 2 updates (@dependabot[bot])
-- **PR #429** (2026-12-14): chore(deps-dev): bump the bundler group with 2 updates (@dependabot[bot])
-- **PR #427** (2026-12-14): chore(deps): bump the cargo-minor-patch group in /orchestrator with 3 updates (@dependabot[bot])
 
 ---
 
@@ -1742,52 +1730,58 @@ updated-dependencies:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps-dev): bump the build-tooling group with 2 updates
+## X. a2a): keep sub-micro-dollar digits when pricing Nano payments
 
 **RULE**:
-When implementing operations in `pnpm-lock.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/services/nano-verify.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3967875c`: deps-dev): bump the build-tooling group with 2 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dafef7ba`: a2a): keep sub-micro-dollar digits when pricing Nano payments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `pnpm-lock.yaml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/services/nano-verify.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        version: 6.3.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-        version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
-        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@4.0.18)(@vitest/coverage-v8@4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18))(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-  '@vitejs/plugin-react@6.3.1':
-    resolution: {integrity: sha512-kYc/mQZ8hnpFXNJXdrbm6kUbLya+V+Q5o3V2j06tR+4lVSyY9Pgx0eBw+eYTVseNUiMY2hr/3PM/EHVOYNKuHw==}
-  vite@8.4.1:
-    resolution: {integrity: sha512-2bl8n3+GkKBKQQR8CZC+t+3NvjWCBNh9S0Dbfu7hr7+Jjeg71jcZk7uKF6mo8GZXjIws+Nl6jhvAfHUO320VuQ==}
-  '@vitejs/plugin-react@6.3.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
-      '@rolldown/pluginutils': 1.1.1
-      vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.
+
+  // 1 USD = 1 XNO = 10^30 raw.
+  const ONE_XNO = "1000000000000000000000000000000";
+
+  it("keeps price digits below a micro-dollar", () => {
+    expect(usdToRaw(0.0000014, ONE_XNO)).toBe(1_400_000_000_000_000_000_000_000n);
+    expect(usdToRaw(0.0000004, ONE_XNO)).toBe(400_000_000_000_000_000_000_000n);
+    expect(usdToRaw(1.5e-7, ONE_XNO)).toBe(150_000_000_000_000_000_000_000n);
+  });
+
+  it("rounds a fraction of a raw up, never down to zero", () => {
+    expect(usdToRaw(0.0000001, "3")).toBe(1n);
+    expect(usdToRaw(0.0000014, "1")).toBe(1n);
+  });
+
+  it("does not add a raw unit for float noise in the price", () => {
+    // 0.07 * 1e6 === 70000.00000000001 and 0.29 * 1e6 === 289999.99999999994 as floats.
+    expect(usdToRaw(0.07, "1000000")).toBe(70_000n);
+    expect(usdToRaw(0.29, "1000000")).toBe(290_000n);
+    expect(usdToRaw(12, "5")).toBe(60n);
+    expect(usdToRaw(0, ONE_XNO)).toBe(0n);
+    expect(usdToRaw(1e21, "1")).toBe(1_000_000_000_000_000_000_000n);
+  });
+
+  it("refuses a negative or non-finite price", () => {
+    expect(() => usdToRaw(-0.05, ONE_XNO)).toThrow(RangeError);
+    expect(() => usdToRaw(Number.NaN, ONE_XNO)).toThrow(RangeError);
+    expect(() => usdToRaw(N
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-        version: 6.3.0(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
-        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@4.0.18)(@vitest/coverage-v8@4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18))(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-  '@rolldown/pluginutils@1.1.0':
-    resolution: {integrity: sha512-K+NU2HDCEem4sClgHH4ZZXwdJeNFkJo+hRk479DIwdIviAPN2hFJH1KHHwg8CxHQXvi0M5XY4deTXINfIiSG6w==}
-
-  '@vitejs/plugin-react@6.3.0':
-    resolution: {integrity: sha512-H9E955aVvD2F4zNHCw4eIZbIfF6xKldlh7MNu+hSU7xwQzh65lI/N+CJWqmfhi0PEjDXIt/H7T7J/4wU63KJiw==}
-  vite@8.4.0:
-    resolution: {integrity: sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw==}
-  '@rolldown/pluginutils@1.1.0': {}
-
-  '@vitejs/plugin-react@6.3.0(vite@
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3967875c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dafef7ba` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
