@@ -19106,3 +19106,5 @@
 | `CYCLE-20261215-A5JM` | `2026-12-15T10:59:21.106Z` | `duongductrong/Snapzy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14158` | Yes (`bc15dfc1...`) |
 | `CYCLE-20261215-4I7U` | `2026-12-15T11:22:57.210Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14159` | Yes (`0b7fc479...`) |
 | `CYCLE-20261215-4MI4` | `2026-12-15T11:23:02.764Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14160` | Yes (`6dc78cb8...`) |
+| `CYCLE-20261215-RLGR` | `2026-12-15T11:40:54.507Z` | `lxml/lxml` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/lxml-lxml-learnings.md` | Yes (`a50704fa...`) |
+| `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T11:41:33.458Z` | `lxml-lxml` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-02D5EA94` [Domain D] | Yes (`5313a2dc...`) |

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-LNAE",
-    "timestamp": "2026-12-13T02:41:03.783Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "f14064eaf5c1dc8e78c413f7aa356bc6b9f71992b560aafcb77d47d5477fbb5f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-LR8J",
     "timestamp": "2026-12-13T02:41:08.899Z",
     "repository": "dathere/qsv",
@@ -7492,6 +7477,21 @@
     "contentHash": "6dc78cb854357db15b83e66e2dd2d9167667689db2698d225a02d62c233f0ca7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-RLGR",
+    "timestamp": "2026-12-15T11:40:54.507Z",
+    "repository": "lxml/lxml",
+    "learningId": "learn-github-lxml-lxml",
+    "contentHash": "a50704fa9135b8adc869272f9db0585ebd2a37a3351de917ba4738dda7b3e714",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

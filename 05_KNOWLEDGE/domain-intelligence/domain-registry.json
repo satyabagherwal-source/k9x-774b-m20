@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T11:23:09.705Z",
-  "total_records": 4117,
+  "last_updated": "2026-12-15T11:41:40.884Z",
+  "total_records": 4118,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1373,
+      "total": 1374,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1488,7 +1488,8 @@
         "DOM-D-D4E7EF71",
         "domain_intelligence-research-knowledge-intelligence-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-",
         "domain_intelligence-research-knowledge-intelligence-hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3",
-        "DOM-D-D8D55741"
+        "DOM-D-D8D55741",
+        "DOM-D-02D5EA94"
       ]
     },
     "E": {
@@ -13508,8 +13509,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "a09fb52dddefe9063e7988e1676fc20ff8b4c9de5c1afb7842fc532a777af1a2",
-      "created_at": "2026-12-15T08:21:29.766Z"
+      "content_hash": "c894847f67ccec3610e62e3834d708c6bbf44bd82356dd9d562181710d498e0e",
+      "created_at": "2026-12-15T11:41:40.884Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -16908,8 +16909,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "ccfe7e1d169db913ab0ab754351e6fc725694b08d9de0121071eee6a875a2434",
-      "created_at": "2026-12-15T10:14:50.236Z"
+      "content_hash": "a0c0fd8c6c5f4c6468071846aac6a6ec5d0baf60d287d9bc085384d8a1ea50c7",
+      "created_at": "2026-12-15T11:41:38.945Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -26420,8 +26421,8 @@
       "title": "Research & Knowledge Intelligence: lxml-lxml-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-lxml-lxml-learnings-research-knowledge-intelligence-lxml-lxml-learnings-core-inv.md",
       "repository": "lxml-lxml-learnings",
-      "content_hash": "8111317f69eb75f612e1d75a52e06b6471e1d9c610065fddb8ef65a419794a35",
-      "created_at": "2026-11-20T16:29:08.072Z"
+      "content_hash": "13b35f1deae5a1b6046a9aee97dbfd83c7d0f626084b09fd35b1ab48dfc7d74e",
+      "created_at": "2026-12-15T11:41:37.160Z"
     },
     "domain_intelligence-technical-construction-intelligence-gravitl-netmaker-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gravitl-netmaker-learnings-core-invariants",
@@ -38117,8 +38118,8 @@
       "title": "Research & Knowledge Intelligence: lxml/lxml Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-lxml-lxml-research-knowledge-intelligence-lxml-lxml-core-invariants.md",
       "repository": "lxml/lxml",
-      "content_hash": "94d03d7355fea19b55960a78153998fcb2c6ff199b4f54ced9b32a62ad35a7f7",
-      "created_at": "2026-11-20T16:28:26.295Z"
+      "content_hash": "c86890f73721f9312a4d53cebe7581ce11311d62cefa0152289660c0921463fe",
+      "created_at": "2026-12-15T11:40:54.918Z"
     },
     "DOM-D-E91F893C": {
       "record_id": "DOM-D-E91F893C",
@@ -73176,6 +73177,48 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-15T10:14:44.196Z"
+    },
+    "DOM-D-02D5EA94": {
+      "record_id": "DOM-D-02D5EA94",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): lxml/lxml",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lxml-lxml-learnings.md`  \n> **Source**: github ([https://github.com/lxml/lxml](https://github.com/lxml/lxml))  \n> **Source Version**: `bedd5205`  \n> **License**: BSD-3-Clause  \n> **Synthesized By**: zero-clone-structural-synthesizer  \n> **Times",
+      "content_hash": "5313a2dcb695f9051b47373e297bf7afdc22b12710c5f87fc3dfc5f71b28ec1f",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lxml-lxml-learnings.md`  \n> **Source**: github ([https://github.com/lxml/lxml](https -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lxml-lxml-learnings.md`  \n> **Source**: github ([https://github.com/lxml/lxml](https",
+      "provenance": {
+        "source_uri": "project://lxml-lxml/lxml-lxml-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-15T11:41:01.342Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (lxml-lxml)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of lxml-lxml"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-15T11:41:33.376Z"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T11:23:10.856Z",
+  "last_updated": "2026-12-15T11:41:41.524Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-15T08:50:31.172Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-15T08:21:28.644Z",
+      "processed_at": "2026-12-15T11:41:39.684Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-15T10:14:49.034Z",
+      "processed_at": "2026-12-15T11:41:37.613Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -653,9 +653,9 @@
       "staged_for_review": 1
     },
     "lxml-lxml-learnings.md": {
-      "processed_at": "2026-12-07T07:01:53.418Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-15T11:41:33.458Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "beclab-olares-learnings.md": {
       "processed_at": "2026-12-11T20:04:28.432Z",
@@ -4903,7 +4903,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11010,
-  "total_canonical_promoted": 978,
-  "total_staged_for_review": 8193
+  "total_dossiers_evaluated": 11013,
+  "total_canonical_promoted": 979,
+  "total_staged_for_review": 8195
 }

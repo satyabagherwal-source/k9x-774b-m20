@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T11:23:06.412Z",
-    "lastVerified": "2026-12-15T11:23:06.412Z",
+    "lastChecked": "2026-12-15T11:41:01.144Z",
+    "lastVerified": "2026-12-15T11:41:01.144Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -133,8 +133,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T10:10:08.509Z",
-    "lastVerified": "2026-12-15T10:10:08.509Z",
+    "lastChecked": "2026-12-15T11:41:01.135Z",
+    "lastVerified": "2026-12-15T11:41:01.135Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -845,9 +845,9 @@
   "devspace-sh-devspace": {
     "name": "devspace",
     "officialUrl": "https://github.com/devspace-sh/devspace",
-    "lastChecked": "2026-12-14T08:18:26.593Z",
+    "lastChecked": "2026-12-15T11:40:53.573Z",
     "revisionIdentifier": "8ff62607",
-    "lastVerified": "2026-12-14T08:18:26.593Z"
+    "lastVerified": "2026-12-15T11:40:53.573Z"
   },
   "bee-san-ciphey": {
     "name": "Ciphey",
@@ -1997,12 +1997,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "tailscale-tailscale": {
-    "name": "tailscale/tailscale",
+    "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T04:14:30.145Z",
-    "lastVerified": "2026-12-15T04:14:30.145Z",
+    "lastChecked": "2026-12-15T11:40:56.303Z",
+    "lastVerified": "2026-12-15T11:40:56.303Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
@@ -2011,7 +2011,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "584785ac"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -4915,9 +4916,9 @@
   "cloudwego-volo": {
     "name": "volo",
     "officialUrl": "https://github.com/cloudwego/volo",
-    "lastChecked": "2026-12-13T23:47:05.817Z",
+    "lastChecked": "2026-12-15T11:40:46.061Z",
     "revisionIdentifier": "aaa298e5",
-    "lastVerified": "2026-12-13T23:47:05.817Z"
+    "lastVerified": "2026-12-15T11:40:46.061Z"
   },
   "hf-aleph-alpha-kolibri-1": {
     "name": "Aleph-Alpha/Bienenelfe-1",
@@ -6746,9 +6747,9 @@
   "open-source-legal-opencontracts": {
     "name": "OpenContracts",
     "officialUrl": "https://github.com/Open-Source-Legal/OpenContracts",
-    "lastChecked": "2026-12-14T05:55:11.176Z",
+    "lastChecked": "2026-12-15T11:40:58.629Z",
     "revisionIdentifier": "5ae9e6d9",
-    "lastVerified": "2026-12-14T05:55:11.176Z"
+    "lastVerified": "2026-12-15T11:40:58.629Z"
   },
   "bgreenwell-doxx": {
     "name": "doxx",
@@ -9779,5 +9780,29 @@
     "lastChecked": "2026-12-15T11:22:48.081Z",
     "revisionIdentifier": "d05d75e7",
     "lastVerified": "2026-12-15T11:22:48.081Z"
+  },
+  "lxml-lxml": {
+    "name": "lxml/lxml",
+    "officialUrl": "https://github.com/lxml/lxml",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-15T11:40:53.475Z",
+    "lastVerified": "2026-12-15T11:40:53.475Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-lxml-lxml",
+    "contentHash": "a50704fa9135b8adc869272f9db0585ebd2a37a3351de917ba4738dda7b3e714",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 12,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "yannickl-dynamiccolor": {
+    "name": "DynamicColor",
+    "officialUrl": "https://github.com/yannickl/DynamicColor",
+    "lastChecked": "2026-12-15T11:40:51.028Z",
+    "revisionIdentifier": "cf7c6eed",
+    "lastVerified": "2026-12-15T11:40:51.028Z"
   }
 }

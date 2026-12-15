@@ -19139,3 +19139,5 @@ Every entry in this ledger must capture:
 | `learn-github-duongductrong-snapzy` | `https://github.com/duongductrong/Snapzy` | `d7d196aa` | Multi-dimensional audit evidence | 2026-12-15T10:59:21.111Z |
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `c089d101` | Multi-dimensional audit evidence | 2026-12-15T11:22:57.213Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `da660f9f` | Multi-dimensional audit evidence | 2026-12-15T11:23:02.768Z |
+| `learn-github-lxml-lxml` | `https://github.com/lxml/lxml` | `bedd5205` | Multi-dimensional audit evidence | 2026-12-15T11:40:54.512Z |
+| `learn-dom-d-02d5ea94` | `project://lxml-lxml` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lxml-lxml-learnings.md` | 2026-12-15T11:41:33.458Z |

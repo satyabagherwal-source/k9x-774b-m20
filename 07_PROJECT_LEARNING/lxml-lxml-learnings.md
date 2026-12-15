@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lxml-lxml-learnings.md`  
 > **Source**: github ([https://github.com/lxml/lxml](https://github.com/lxml/lxml))  
-> **Source Version**: `eb0210e0`  
+> **Source Version**: `bedd5205`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T07:01:44.949Z  
+> **Timestamp**: 2026-12-15T11:40:53.638Z  
 > **Learning ID**: `learn-github-lxml-lxml`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lxml-lxml-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lxml/lxml](https://github.com/lxml/lxml))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T07:01:44.762Z  
+> **Harvest Timestamp**: 2026-12-15T11:40:53.475Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The lxml XML toolkit for Python
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 3085 stars
+- **Stars / Engagement**: 3087 stars
 
 ---
 
@@ -41,629 +41,730 @@
 ```
 import copy
 from io import BytesIO
-from itertools import *
+from itertools import islice, repeat
 
-import benchbase
-from benchbase import (with_attributes, with_text, onlylib,
-                       serialized, children, nochange,
-                       anytree, widetree, widesubtree)
+import pytest
 
-TEXT  = "some ASCII text"
-UTEXT = u"some klingon: \uF8D2"
+# lxml.etree, or xml.etree.ElementTree with --lib=et.
+from trees import (
+    ALL_TREES, SEARCH_TAG, TEXT, UTEXT, attribute_variants, etree, on_trees,
+    text_attribute_variants, text_variants, get_tree,
+)
+
+# Variant combinations for the benchmarks that run on many trees and variants.
+# Dropped from the full matrix, as redundant: tree 1 (same size as tree 2, same
+# per-element work), and text/attribute pairs that only add a unicode and
+# attribute mix on top of the pairs below.
+SERIAL_TREES = on_trees(2, 3, 4)
+SERIAL_VARIANTS = text_attribute_variants((1, 0), (2, 0), (1, 1))
+COPY_VARIANTS = text_attribute_variants((0, 0), (1, 0), (2, 0), (1, 1))
+
 
 ############################################################
-# Benchmarks
+# Reading elements
 ############################################################
 
-class BenchMark(benchbase.TreeBenchMark):
-    @anytree
-    @nochange
-    def bench_iter_children(self, root):
+@on_trees(4)
+def test_iter_children(benchmark, root):
+    def run():
         for child in root:
             pass
+    benchmark(run)
 
-    @anytree
-    @nochange
-    def bench_iter_children_reversed(self, root):
+
+@on_trees(4)
+def test_iter_children_reversed(benchmark, root):
+    def run():
         for child in reversed(root):
             pass
+    benchmark(run)
 
-    @anytree
-    @nochange
-    def bench_first_child(self, root):
-        for i in self.repeat1000:
+
+@on_trees(4)
+def test_first_child(benchmark, root):
+    def run():
+        for i in range(1000):
             child = root[0]
+    benchmark(run)
 
-    @anytree
-    @nochange
-    def bench_last_child(self, root):
-        for i in self.repeat1000:
+
+@on_trees(4)
+def test_last_child(benchmark, root):
+    def run():
+        for i in range(1000):
             child = root[-1]
+    benchmark(run)
 
-    @widetree
-    @nochange
-    def bench_middle_child(self, root):
+
+@on_trees(2)
+def test_middle_child(benchmark, root):
+    def run():
         pos = len(root) // 2
-        for i in self.repeat1000:
+        for i in range(1000):
             child = root[pos]
+    benchmark(run)
 
-    @nochange
-    @with_attributes(False)
-    @with_text(text=True)
-    def bench_tostring_text_ascii(self, root):
-        self.etree.tostring(root, method="text")
 
-    @nochange
-    @with_attributes(False)
-    @with_text(text=True, utext=True)
-    def bench_tostring_text_unicode(self, root):
-        self.etree.tostring(root, method="text", encoding='unicode')
-
-    @nochange
-    @with_attributes(False)
-    @with_text(text=True, utext=True)
-    def bench_tostring_text_utf16(self, root):
-        self.etree.tostring(root, method="text", encoding='UTF-16')
-
-    @nochange
-    @with_attributes(False)
-    @with_text(text=True, utext=True)
-    @onlylib('lxe')
-    @children
-    def bench_tostring_text_utf8_with_tail(self, children):
+@on_trees(2)
+def test_len(benchmark, children):
+    def run():
         for child in children:
-            self.etree.tostring(child, method="text",
-                                encoding='UTF-8', with_tail=True)
+            for _ in map(len, repeat(child, 20)):
+                pass
+    benchmark(run)
 
-    @nochange
-    @with_attributes(True, False)
-    @with_text(text=True, utext=True)
-    def bench_tostring_utf8(self, root):
-        self.etree.tostring(root, encoding='UTF-8')
 
-    @nochange
-    @with_attributes(True, False)
-    @with_text(text=True, utext=True)
-    def bench_tostring_utf16(self, root):
-        self.etree.tostring(root, encoding='UTF-16')
+@on_trees(2)
+def test_tag(benchmark, children):
+    def run():
+        for child in children:
+            child.tag
+    benchmark(run)
 
-    @nochange
-    @with_attributes(True, False)
-    @with_text(text=True, utext=True)
-    def bench_tostring_utf8_unicode_XML(self, root):
-        xml = self.etree.tostring(root, encoding='UTF-8').decode('UTF-8')
-        self.etree.XML(xml)
 
-    @nochange
-    @with_attributes(True, False)
-    @with_text(text=True, utext=True)
-    def bench_write_utf8_parse_bytesIO(self, root):
-        f = BytesIO()
-        self.etree.ElementTree(root).write(f, encoding='UTF-8')
-        f.seek(0)
-        self.etree.parse(f)
+@on_trees(2)
+def test_tag_repeat(benchmark, children):
+    def run():
+        for child in children:
+            for i in range(100):
+                child.tag
+    benchmark(run)
 
-    @with_attributes(True, False)
-    @with_text(text=True, utext=True)
-    @serialized
-    def bench_parse_bytesIO(self, root_xml):
-        f = BytesIO(root_xml)
-        self.etree.parse(f)
 
-    @with_attributes(True, False)
-    @with_text(text=True, utext=True)
-    @serialized
-    def bench_XML(self, root_xml):
-        self.etree.XML(root_xml)
+@on_trees(2)
+@text_variants(0, 1, 2)
+def test_text(benchmark, children):
+    def run():
+        for child in children:
+            child.text
+    benchmark(run)
 
-    @with_attributes(True, False)
-    @with_text(text=True, utext=True)
-    @serialized
-    def bench_iterparse_bytesIO(self, root_xml):
-        f = BytesIO(root_xml)
-        for event, element in self.etree.iterparse(f):
-            pass
 
-    @with_attributes(True, False)
-    @with_text(text=True, utext=True)
-    @serialized
-    def bench_iterparse_bytesIO_clear(self, root_xml):
-        f = BytesIO(root_xml)
-        for event, element in self.etree.iterparse(f):
-            element.clear()
+@on_trees(2)
+@text_variants(0, 1, 2)
+def test_text_repeat(benchmark, children):
+    def run():
+        for child in children:
+            for i in range(100):
+                child.text
+    benchmark(run)
 
-    @anytree
-    def bench_append_from_document(self, root1, root2):
-        # == "1,2 2,3 1,3 3,1 3,2 2,1" # trees 1 and 2, or 2 and 3, or ...
+
+@on_trees(2)
+@attribute_variants(1)
+def test_get_attributes(benchmark, children):
+    def run():
+        for child in children:
+            child.get('bla1')
+            child.get('{attr}test1')
+    benchmark(run)
+
+
+@pytest.mark.lxml_only
+@on_trees(2)
+def test_root_getchildren(benchmark, root):
+    benchmark(root.getchildren)
+
+
+@on_trees(2)
+def test_root_list_children(benchmark, root):
+    benchmark(list, root)
+
+
+@pytest.mark.lxml_only
+@on_trees(1)
+def test_getchildren(benchmark, children):
+    def run():
+        for child in children:
+            child.getchildren()
+    benchmark(run)
+
+
+@on_trees(1)
+def test_get_children_slice(benchmark, children):
+    def run():
+        for child in children:
+            child[:]
+    benchmark(run)
+
+
+@on_trees(1)
+def test_get_children_slice_2x(benchmark, children):
+    def run():
+        for child in children:
+            child[:]
+            child[:]
+    benchmark(run)
+
+
+@pytest.mark.lxml_only
+@on_trees(2)
+def test_index(benchmark, root):
+    def run():
+        for child in root:
+            root.index(child)
+    benchmark(run)
+
+
+@pytest.mark.lxml_only
+@on_trees(2)
+def test_index_slice(benchmark, root):
+    def run():
+        for child in root[5:100]:
+            root.index(child, 5, 100)
+    benchmark(run)
+
+
+@pytest.mark.lxml_only
+@on_trees(2)
+def test_index_slice_neg(benchmark, root):
+    def run():
+        for child in root[-100:-5]:
+            root.index(child, start=-100, stop=-5)
+    benchmark(run)
+
+
+############################################################
+# Creating elements
+############################################################
+
+@on_trees(2)
+def test_makeelement(benchmark, children):
+    def run():
+        empty_attrib = {}
+        for child in children:
+            child.makeelement('{test}test', empty_attrib)
+    benchmark(run)
+
+
+@on_trees(2)
+def test_create_elements(benchmark, children):
+    Element = etree.Element
+
+    def run():
+        for child in children:
+            Element('{test}test')
+    benchmark(run)
+
+
+############################################################
+# Modifying the tree
+############################################################
+
+def two_fresh_trees():
+    "Setup function for `run_mutating()` that provides copies of trees 3 and 4."
+    return (copy.deepcopy(get_tree(3)), copy.deepcopy(get_tree(4))), {}
+
+
+def test_append_from_document(run_mutating):
+    # Moves the children of tree 4 into tree 3.
+    def run(root1, root2):
         for el in root2:
             root1.append(el)
+    run_mutating(run, two_fresh_trees)
 
-    @anytree
-    def bench_insert_from_document(self, root1, root2):
-        pos = len(root1)//2
+
+def test_insert_from_document(run_mutating):
+    def run(root1, root2):
+        pos = len(root1) // 2
         for el in root2:
             root1.insert(pos, el)
             pos = pos + 1
+    run_mutating(run, two_fresh_trees)
 
-    def bench_rotate_children(self, root):
-        # == "1 2 3" # runs on any single tree independently
+
+@ALL_TREES
+def test_rotate_children(run_mutating, fresh_root):
+    def run(root):
         for i in range(50):
             el = root[0]
             del root[0]
             root.append(el)
+    run_mutating(run, fresh_root)
 
-    @widetree
-    def bench_reorder(self, root):
-        for i in range(1,len(root)//2, 3):
+
+@on_trees(2)
+def test_reorder(run_mutating, fresh_root):
+    def run(root):
+        for i in range(1, len(root) // 2, 3):
             el = root[0]
             del root[0]
-            root[-i:-i] = [ el ]
+            root[-i:-i] = [el]
+    run_mutating(run, fresh_root)
 
-    @widetree
-    def bench_reorder_slice(self, root):
-        for i in range(1,len(root)//2, 3):
+
+@on_trees(2)
+def test_reorder_slice(run_mutating, fresh_root):
+    def run(root):
+        for i in range(1, len(root) // 2, 3):
             els = root[0:1]
             del root[0]
             root[-i:-i] = els
+    run_mutating(run, fresh_root)
 
-    def bench_clear(self, root):
+
+@ALL_TREES
+def test_clear(run_mutating, fresh_root):
+    def run(root):
         root.clear()
+    run_mutating(run, fresh_root)
 
-    @widetree
-    @nochange
-    @children
-    def bench_len(self, children):
-        for child in children:
-            map(len, repeat(child, 20))
 
-    @widetree
-    @children
-    def bench_create_subelements(self, children):
-        SubElement = self.etree.SubElement
+@on_trees(2)
+def test_create_subelements(run_mutating, fresh_children):
+    def run(children):
+        SubElement = etree.SubElement
         for child in children:
             SubElement(child, '{test}test')
+    run_mutating(run, fresh_children)
 
-    @widetree
-    @children
-    def bench_append_elements(self, children):
-        Element = self.etree.Element
+
+@on_trees(2)
+def test_append_elements(run_mutating, fresh_children):
+    def run(children):
+        Element = etree.Element
         for child in children:
             el = Element('{test}test')
             child.append(el)
+    run_mutating(run, fresh_children)
 
-    @widetree
-    @nochange
-    @children
-    def bench_makeelement(self, children):
-        empty_attrib = {}
-        for child in children:
-            child.makeelement('{test}test', empty_attrib)
 
-    @widetree
-    @nochange
-    @children
-    def bench_create_elements(self, children):
-        Element = self.etree.Element
-        for child in children:
-            Element('{test}test')
-
-    @widetree
-    @children
-    def bench_replace_children_element(self, children):
-        Element = self.etree.Element
+@on_trees(2)
+def test_replace_children_element(run_mutating, fresh_children):
+    def run(children):
+        Element = etree.Element
         for child in children:
             el = Element('{test}test')
             child[:] = [el]
+    run_mutating(run, fresh_children)
 
-    @widetree
-    @children
-    def bench_replace_children(self, children):
-        els = [ self.etree.Element("newchild") ]
+
+@on_trees(2)
+def test_replace_children(run_mutating, fresh_children):
+    def run(children):
+        els = [etree.Element("newchild")]
         for child in children:
             child[:] = els
+    run_mutating(run, fresh_children)
 
-    @widetree
-    def bench_remove_children(self, root):
+
+@on_trees(2)
+def test_remove_children(run_mutating, fresh_root):
+    def run(root):
         for child in islice(root, 0, 2**30, 7):
             root.remove(child)
+    run_mutating(run, fresh_root)
 
-    @widetree
-    def bench_remove_children_reversed(self, root):
+
+@on_trees(2)
+def test_remove_children_reversed(run_mutating, fresh_root):
+    def run(root):
         for child in islice(reversed(root), 0, 2**30, 7):
             root.remove(child)
+    run_mutating(run, fresh_root)
 
-    @widetree
-    @children
-    def bench_set_attributes(self, children):
+
+@on_trees(2)
+def test_set_attributes(run_mutating, fresh_children):
+    def run(children):
         for child in children:
             child.set('a', 'bla')
+    run_mutating(run, fresh_children)
 
-    @widetree
-    @with_attributes(True)
-    @children
-    @nochange
-    def bench_get_attributes(self, children):
-        for child in children:
-            child.get('bla1')
-            child.get('{attr}test1')
 
-    @widetree
-    @children
-    def bench_setget_attributes(self, children):
+@on_trees(2)
+def test_setget_attributes(run_mutating, fresh_children):
+    def run(children):
         for child in children:
             child.set('a', 'bla')
         for child in children:
             child.get('a')
+    run_mutating(run, fresh_children)
 
-    @widetree
-    @nochange
-    def bench_root_getchildren(self, root):
-        root.getchildren()
 
-    @widetree
-    @nochange
-    def bench_root_list_children(self, root):
-        list(root)
-
-    @widesubtree
-    @nochange
-    @children
-    def bench_getchildren(self, children):
-        for child in children:
-            child.getchildren()
-
-    @widesubtree
-    @nochange
-    @children
-    def bench_get_children_slice(self, children):
-        for child in children:
-            child[:]
-
-    @widesubtree
-    @nochange
-    @children
-    def bench_get_children_slice_2x(self, children):
-        for child in children:
-            child[:]
-            child[:]
-
-    @nochange
-    @children
-    @with_attributes(True, False)
-    @with_text(utext=True, text=True, no_text=True)
-    def bench_deepcopy(self, children):
-        for child in islice(children, 0, 2**30, 7):
-            copy.deepcopy(child)
-
-    @nochange
-    @with_attributes(True, False)
-    @with_text(utext=True, text=True, no_text=True)
-    def bench_deepcopy_all(self, root):
-        copy.deepcopy(root)
-
-    @widetree
-    @nochange
-    @children
-    def bench_tag(self, children):
-        for child in children:
-            child.tag
-
-    @widetree
-    @nochange
-    @children
-    def bench_tag_repeat(self, children):
-        for child in children:
-            for i in self.repeat100:
-                child.tag
-
-    @widetree
-    @nochange
-    @with_text(utext=True, text=True, no_text=True)
-    @children
-    def bench_text(self, children):
-        for child in children:
-            child.text
-
-    @widetree
-    @nochange
-    @with_text(utext=True, text=True, no_text=True)
-    @children
-    def bench_text_repeat(self, children):
-        for child in children:
-            for i in self.repeat100:
-                child.text
-
-    @widetree
-    @children
-    def bench_set_text(self, children):
+@on_trees(2)
+def test_set_text(run_mutating, fresh_children):
+    def run(children):
         text = TEXT
         for child in children:
             child.text = text
+    run_mutating(run, fresh_children)
 
-    @widetree
-    @children
-    def bench_set_utext(self, children):
+
+@on_trees(2)
+def test_set_utext(run_mutating, fresh_children):
+    def run(children):
         text = UTEXT
         for child in children:
             child.text = text
+    run_mutating(run, fresh_children)
 
-    @widetree
-    @nochange
-    @onlylib('lxe')
-    def bench_index(self, root):
-        for child in root:
-            root.index(child)
 
-    @widetree
-    @nochange
-    @onlylib('lxe')
-    def bench_index_slice(self, root):
-        for child in root[5:100]:
-            root.index(child, 5, 100)
+############################################################
+# Copying
+############################################################
 
-    @widetree
-    @nochange
-    @onlylib('lxe')
-    def bench_index_slice_neg(self, root):
-        for child in root[-100:-5]:
-            root.index(child, start=-100, stop=-5)
+@ALL_TREES
+@COPY_VARIANTS
+def test_deepcopy(benchmark, children):
+    def run():
+        for child in islice(children, 0, 2**30, 7):
+            copy.deepcopy(child)
+    benchmark(run)
 
-    @nochange
-    def bench_iter_all(self, root):
-        all(el is not None for el in root.iter())
 
-    @nochange
-    def bench_iter_one_at_a_time(self, root):
-        all(el is not None for el in islice(root.iter(), 2**30, None, 3))
+@ALL_TREES
+@COPY_VARIANTS
+def test_deepcopy_all(benchmark, root):
+    benchmark(copy.deepcopy, root)
 
-    @nochange
-    def bench_iter_islice(self, root):
-        all(el is not None for el in islice(root.iter(), 10, 110))
 
-    @nochange
-    def bench_iter_tag(self, root):
-        all(el is not None for el in islice(roo
+############################################################
+# Serialisation and parsing
+############################################################
+
+@SERIAL_TREES
+@text_variants(1)
+def test_tostring_text_ascii(benchmark, root):
+    benchmark(etree.tostring, root, method="text")
+
+
+@SERIAL_TREES
+@text_variants(1, 2)
+def test_tostring_text_unicode(benchmark, root):
+    benchmark(etree.tostring, root, method="text", encoding='unicode')
+
+
+@SERIAL_TREES
+@text_variants(1, 2)
+def test_tostring_text_utf16(benchmark, root):
+    benchmark(etree.tostring, root, method="text", encoding='UTF-16')
+
+
+@pytest.mark.lxml_only
+@SERIAL_TREES
+@text_variants(1, 2)
+def test_tostring_text_utf8_with_tail(benchmark, children):
+    def run():
+        for child in children:
+            etree.tostring(child, method="text", encoding='UTF-8', with_tail=True)
+    benchmark(run)
+
+
+@SERIAL_TREES
+@SERIAL_VARIANTS
+def test_tostring_utf8(benchmark, root):
+    benchmark(etree.tostring, root, encoding='UTF-8')
+
+
+@SERIAL_TREES
+@SERIAL_VARIANTS
+def test_tostring_utf16(benchmark, root):
+    benchmark(etree.tostring, root, encoding='UTF-16')
+
+
+@SERIAL_TREES
+@SERIAL_VARIANTS
+
 ```
 
 ### Core Architecture Module: `benchmark/bench_objectify.py`
 ```
-from itertools import *
+import pytest
+from lxml import etree, objectify
 
-import benchbase
-from benchbase import (with_text, children, nochange)
+import trees
+from trees import ALL_TREES, on_trees, text_variants
 
-############################################################
-# Benchmarks
-############################################################
+# The whole module needs lxml, so --lib=et deselects it.
+pytestmark = pytest.mark.lxml_only
 
-class BenchMark(benchbase.TreeBenchMark):
-    repeat100  = range(100)
-    repeat1000 = range(1000)
-    repeat3000 = range(3000)
+_objectify_trees = {}
 
-    def __init__(self, lib):
-        from lxml import etree, objectify
-        self.objectify = objectify
+
+@pytest.fixture
+def source_tree(tree_no, text_no, attrs_no):
+    "The shared tree, parsed into objectify elements."
+    key = (tree_no, text_no, attrs_no)
+    if key not in _objectify_trees:
         parser = etree.XMLParser(remove_blank_text=True)
-        lookup = objectify.ObjectifyElementClassLookup()
-        parser.set_element_class_lookup(lookup)
-        super(BenchMark, self).__init__(etree, parser)
+        parser.set_element_class_lookup(objectify.ObjectifyElementClassLookup())
+        _objectify_trees[key] = etree.XML(trees.get_xml(*key), parser)
+    return _objectify_trees[key]
 
-    @nochange
-    def bench_attribute(self, root):
-        "1 2 4"
-        for i in self.repeat3000:
+
+@pytest.fixture
+def children(source_tree):
+    # Slicing an objectify element returns its same-tag siblings, not its children.
+    return source_tree.getchildren()
+
+
+# The attribute lookups need a "{abc}zzzzz" child, which tree 3 does not have.
+ATTRIBUTE_TREES = on_trees(1, 2, 4)
+
+
+@ATTRIBUTE_TREES
+def test_attribute(benchmark, root):
+    def run():
+        for i in range(3000):
             root.zzzzz
+    benchmark(run)
 
-    def bench_attribute_assign_int(self, root):
-        "1 2 4"
-        for i in self.repeat3000:
+
+@ATTRIBUTE_TREES
+def test_attribute_assign_int(run_mutating, fresh_root):
+    def run(root):
+        for i in range(3000):
             root.XYZ = 5
+    run_mutating(run, fresh_root)
 
-    def bench_attribute_assign_string(self, root):
-        "1 2 4"
-        for i in self.repeat3000:
+
+@ATTRIBUTE_TREES
+def test_attribute_assign_string(run_mutating, fresh_root):
+    def run(root):
+        for i in range(3000):
             root.XYZ = "5"
+    run_mutating(run, fresh_root)
 
-    @nochange
-    def bench_attribute_cached(self, root):
-        "1 2 4"
+
+@ATTRIBUTE_TREES
+def test_attribute_cached(benchmark, root):
+    def run():
         cache = root.zzzzz
-        for i in self.repeat3000:
+        for i in range(3000):
             root.zzzzz
+    benchmark(run)
 
-    @nochange
-    def bench_attributes_deep(self, root):
-        "1 2 4"
-        for i in self.repeat3000:
+
+@ATTRIBUTE_TREES
+def test_attributes_deep(benchmark, root):
+    def run():
+        for i in range(3000):
             root.zzzzz['{cdefg}a00001']
+    benchmark(run)
 
-    @nochange
-    def bench_attributes_deep_cached(self, root):
-        "1 2 4"
+
+@ATTRIBUTE_TREES
+def test_attributes_deep_cached(benchmark, root):
+    def run():
         cache1 = root.zzzzz
         cache2 = cache1['{cdefg}a00001']
-        for i in self.repeat3000:
+        for i in range(3000):
             root.zzzzz['{cdefg}a00001']
+    benchmark(run)
 
-    @nochange
-    def bench_objectpath(self, root):
-        "1 2 4"
-        path = self.objectify.ObjectPath(".zzzzz")
-        for i in self.repeat3000:
+
+@ATTRIBUTE_TREES
+def test_objectpath(benchmark, root):
+    def run():
+        path = objectify.ObjectPath(".zzzzz")
+        for i in range(3000):
             path(root)
+    benchmark(run)
 
-    @nochange
-    def bench_objectpath_deep(self, root):
-        "1 2 4"
-        path = self.objectify.ObjectPath(".zzzzz.{cdefg}a00001")
-        for i in self.repeat3000:
+
+@ATTRIBUTE_TREES
+def test_objectpath_deep(benchmark, root):
+    def run():
+        path = objectify.ObjectPath(".zzzzz.{cdefg}a00001")
+        for i in range(3000):
             path(root)
+    benchmark(run)
 
-    @nochange
-    def bench_objectpath_deep_cached(self, root):
-        "1 2 4"
+
+@ATTRIBUTE_TREES
+def test_objectpath_deep_cached(benchmark, root):
+    def run():
         cache1 = root.zzzzz
         cache2 = cache1['{cdefg}a00001']
-        path = self.objectify.ObjectPath(".zzzzz.{cdefg}a00001")
-        for i in self.repeat3000:
+        path = objectify.ObjectPath(".zzzzz.{cdefg}a00001")
+        for i in range(3000):
             path(root)
+    benchmark(run)
 
-    @with_text(text=True, utext=True, no_text=True)
-    def bench_annotate(self, root):
-        self.objectify.annotate(root)
 
-    @nochange
-    def bench_descendantpaths(self, root):
-        root.descendantpaths()
+@ALL_TREES
+@text_variants(0, 1, 2)
+def test_annotate(run_mutating, fresh_root):
+    def run(root):
+        objectify.annotate(root)
+    run_mutating(run, fresh_root)
 
-    @nochange
-    @with_text(text=True)
-    def bench_type_inference(self, root):
-        "1 2 4"
+
+@ALL_TREES
+def test_descendantpaths(benchmark, root):
+    benchmark(root.descendantpaths)
+
+
+@ATTRIBUTE_TREES
+@text_variants(1)
+def test_type_inference(benchmark, root):
+    def run():
         el = root.aaaaa
-        for i in self.repeat1000:
+        for i in range(1000):
             el.getchildren()
+    benchmark(run)
 
-    @nochange
-    @with_text(text=True)
-    def bench_type_inference_annotated(self, root):
-        "1 2 4"
+
+@ATTRIBUTE_TREES
+@text_variants(1)
+def test_type_inference_annotated(run_mutating, fresh_root):
+    def run(root):
         el = root.aaaaa
-        self.objectify.annotate(el)
-        for i in self.repeat1000:
+        objectify.annotate(el)
+        for i in range(1000):
             el.getchildren()
+    run_mutating(run, fresh_root)
 
-    @nochange
-    @children
-    def bench_elementmaker(self, children):
-        E = self.objectify.E
+
+@ALL_TREES
+def test_elementmaker(benchmark, children):
+    def run():
+        E = objectify.E
         for child in children:
             root = E.this(
                 "test",
                 E.will(
                     E.do("nothing"),
                     E.special,
-                    )
                 )
+            )
+    benchmark(run)
 
-if __name__ == '__main__':
-    benchbase.main(BenchMark)
+```
+
+### Core Architecture Module: `benchmark/bench_setup.py`
+```
+"""Tree setup times, the grid in doc/performance.txt.
+
+These benchmarks add 24 benchmarks that regression checks do not need, so they
+only run with ``--setup-times``.
+"""
+
+import pytest
+
+import trees
+from trees import ALL_TREES, attribute_variants, text_variants
+
+pytestmark = pytest.mark.setup_times
+
+
+@ALL_TREES
+@text_variants(0, 1, 2)
+@attribute_variants(0, 1)
+def test_build_tree(benchmark, tree_no, text_no, attrs_no):
+    benchmark(trees.build_tree, tree_no, text_no, attrs_no)
 
 ```
 
 ### Core Architecture Module: `benchmark/bench_xpath.py`
 ```
-from itertools import *
+import pytest
+from lxml import etree
 
-import benchbase
-from benchbase import onlylib, children, nochange
+from trees import ALL_TREES
 
-############################################################
-# Benchmarks
-############################################################
+# The whole module needs lxml, so --lib=et deselects it.
+pytestmark = pytest.mark.lxml_only
 
-class XPathBenchMark(benchbase.TreeBenchMark):
-    @nochange
-    @onlylib('lxe')
-    @children
-    def bench_xpath_class(self, children):
-        xpath = self.etree.XPath("./*[1]")
+
+@ALL_TREES
+def test_xpath_class(benchmark, children):
+    def run():
+        xpath = etree.XPath("./*[1]")
         for child in children:
             xpath(child)
+    benchmark(run)
 
-    @nochange
-    @onlylib('lxe')
-    @children
-    def bench_xpath_class_repeat(self, children):
+
+@ALL_TREES
+def test_xpath_class_repeat(benchmark, children):
+    def run():
         for child in children:
-            xpath = self.etree.XPath("./*[1]")
+            xpath = etree.XPath("./*[1]")
             xpath(child)
+    benchmark(run)
 
-    @nochange
-    @onlylib('lxe')
-    def bench_xpath_element(self, root):
-        xpath = self.etree.XPathElementEvaluator(root)
+
+@ALL_TREES
+def test_xpath_element(benchmark, root):
+    def run():
+        xpath = etree.XPathElementEvaluator(root)
         for child in root:
             xpath("./*[1]")
+    benchmark(run)
 
-    @nochange
-    @onlylib('lxe')
-    @children
-    def bench_xpath_method(self, children):
+
+@ALL_TREES
+def test_xpath_method(benchmark, children):
+    def run():
         for child in children:
             child.xpath("./*[1]")
+    benchmark(run)
 
-    @nochange
-    @onlylib('lxe')
-    @children
-    def bench_multiple_xpath_or(self, children):
-        xpath = self.etree.XPath(".//p:a00001|.//p:b00001|.//p:c00001",
-                                 namespaces={'p':'cdefg'})
+
+@ALL_TREES
+def test_multiple_xpath_or(benchmark, children):
+    def run():
+        xpath = etree.XPath(".//p:a00001|.//p:b00001|.//p:c00001", namespaces={'p': 'cdefg'})
         for child in children:
             xpath(child)
+    benchmark(run)
 
-    @nochange
-    @onlylib('lxe')
-    @children
-    def bench_multiple_iter_tag(self, children):
+
+@ALL_TREES
+def test_multiple_iter_tag(benchmark, children):
+    def run():
         for child in children:
             list(child.iter("{cdefg}a00001"))
             list(child.iter("{cdefg}b00001"))
             list(child.iter("{cdefg}c00001"))
+    benchmark(run)
 
-    @nochange
-    @onlylib('lxe')
-    @children
-    def bench_xpath_old_extensions(self, children):
-        def return_child(_, elements):
-            if elements:
-                return elements[0][0]
-            else:
-                return ()
-        extensions = {("test", "child") : return_child}
-        xpath = self.etree.XPath("t:child(.)", namespaces={"t":"test"},
-                                 extensions=extensions)
+
+def return_child(_, elements):
+    if elements:
+        return elements[0][0]
+    else:
+        return ()
+
+
+@ALL_TREES
+def test_xpath_old_extensions(benchmark, children):
+    extensions = {("test", "child"): return_child}
+
+    def run():
+        xpath = etree.XPath("t:child(.)", namespaces={"t": "test"}, extensions=extensions)
         for child in children:
             xpath(child)
+    benchmark(run)
 
-    @nochange
-    @onlylib('lxe')
-    @children
-    def bench_xpath_extensions(self, children):
-        def return_child(_, elements):
-            if elements:
-                return elements[0][0]
-            else:
-                return ()
-        self.etree.FunctionNamespace("testns")["t"] = return_child
 
+@ALL_TREES
+def test_xpath_extensions(benchmark, children):
+    def run():
+        etree.FunctionNamespace("testns")["t"] = return_child
         try:
-            xpath = self.etree.XPath("test:t(.)", namespaces={"test":"testns"})
+            xpath = etree.XPath("test:t(.)", namespaces={"test": "testns"})
             for child in children:
                 xpath(child)
         finally:
-            del self.etree.FunctionNamespace("testns")["t"]
-
-if __name__ == '__main__':
-    benchbase.main(XPathBenchMark)
+            del etree.FunctionNamespace("testns")["t"]
+    benchmark(run)
 
 ```
 
 ### Core Architecture Module: `benchmark/bench_xslt.py`
 ```
-import benchbase
-from benchbase import onlylib
+import pytest
+from lxml import etree
 
+from trees import ALL_TREES
 
-############################################################
-# Benchmarks
-############################################################
+# The whole module needs lxml, so --lib=et deselects it.
+pytestmark = pytest.mark.lxml_only
 
-class XSLTBenchMark(benchbase.TreeBenchMark):
-    @onlylib('lxe')
-    def bench_xslt_document(self, root):
-        transform = self.etree.XSLT(self.etree.XML("""\
+STYLESHEET = """\
 <xsl:stylesheet version="1.0"
    xmlns:l="test"
    xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
@@ -676,786 +777,289 @@ class XSLTBenchMark(benchbase.TreeBenchMark):
     </l:result>
   </xsl:template>
 </xsl:stylesheet>
-"""))
+"""
+
+
+@ALL_TREES
+def test_xslt_document(benchmark, root):
+    def run():
+        transform = etree.XSLT(etree.XML(STYLESHEET))
         transform(root)
+    benchmark(run)
 
-
-if __name__ == '__main__':
-    benchbase.main(XSLTBenchMark)
-
-```
-
-### Core Architecture Module: `benchmark/benchbase.py`
-```
-import sys, re, string, copy, gc
-import itertools
-import time
-from contextlib import contextmanager
-from functools import partial
-
-
-TREE_FACTOR = 1 # increase tree size with '-l / '-L' cmd option
-DEFAULT_REPEAT = 7
-
-_TEXT  = "some ASCII text" * TREE_FACTOR
-_UTEXT = u"some klingon: \uF8D2" * TREE_FACTOR
-_ATTRIBUTES = {
-    '{attr}test1' : _TEXT,
-    '{attr}test2' : _TEXT,
-    'bla1'        : _TEXT,
-    'bla2'        : _TEXT,
-    'bla3'        : _TEXT
-    }
-
-
-def initArgs(argv):
-    global TREE_FACTOR
-    try:
-        argv.remove('-l')
-        # use large trees
-        TREE_FACTOR *= 2
-    except ValueError:
-        pass
-
-    try:
-        argv.remove('-L')
-        # use LARGE trees
-        TREE_FACTOR *= 2
-    except ValueError:
-        pass
-
-############################################################
-# benchmark decorators
-############################################################
-
-def with_attributes(*use_attributes):
-    "Decorator for benchmarks that use attributes"
-    vmap = {False : 0, True : 1}
-    values = [ vmap[bool(v)] for v in use_attributes ]
-    def set_value(function):
-        try:
-            function.ATTRIBUTES.update(values)
-        except AttributeError:
-            function.ATTRIBUTES = set(values)
-        return function
-    return set_value
-
-def with_text(no_text=False, text=False, utext=False):
-    "Decorator for benchmarks that use text"
-    values = []
-    if no_text:
-        values.append(0)
-    if text:
-        values.append(1)
-    if utext:
-        values.append(2)
-    def set_value(function):
-        try:
-            function.TEXT.add(values)
-        except AttributeError:
-            function.TEXT = set(values)
-        return function
-    return set_value
-
-def onlylib(*libs):
-    "Decorator to restrict benchmarks to specific libraries"
-    def set_libs(function):
-        if libs:
-            function.LIBS = libs
-        return function
-    return set_libs
-
-def serialized(function):
-    "Decorator for benchmarks that require serialized XML data"
-    function.STRING = True
-    return function
-
-def children(function):
-    "Decorator for benchmarks that require a list of root children"
-    function.CHILDREN = True
-    return function
-
-def nochange(function):
-    "Decorator for benchmarks that do not change the XML tree"
-    function.NO_CHANGE = True
-    return function
-
-def anytree(function):
-    "Decorator for benchmarks that do not depend on the concrete tree"
-    function.ANY_TREE = True
-    return function
-
-def widetree(function):
-    "Decorator for benchmarks that use only tree 2"
-    function.TREES = "2"
-    return function
-
-def widesubtree(function):
-    "Decorator for benchmarks that use only tree 1"
-    function.TREES = "1"
-    return function
-
-
-############################################################
-# benchmark baseclass
-############################################################
-
-class SkippedTest(Exception):
-    pass
-
-class TreeBenchMark:
-    atoz = string.ascii_lowercase
-    repeat100  = range(100)
-    repeat500  = range(500)
-    repeat1000 = range(1000)
-
-    _LIB_NAME_MAP = {
-        'etree'        : 'lxe',
-        'ElementTree'  : 'ET',
-        'cElementTree' : 'cET'
-        }
-
-    SEARCH_TAG = "{cdefg}a00001"
-
-    def __init__(self, etree, etree_parser=None):
-        self.etree = etree
-        libname = etree.__name__.split('.')[-1]
-        self.lib_name = self._LIB_NAME_MAP.get(libname, libname)
-
-        if libname == 'etree':
-            deepcopy = copy.deepcopy
-            def set_property(root, fname):
-                xml = self._serialize_tree(root)
-                if etree_parser is not None:
-                    setattr(self, fname, lambda : etree.XML(xml, etree_parser))
-                else:
-                    setattr(self, fname, lambda : deepcopy(root))
-                setattr(self, fname + '_xml', lambda : xml)
-                setattr(self, fname + '_children', lambda : root[:])
-        else:
-            def set_property(root, fname):
-                setattr(self, fname, self.et_make_clone_factory(root))
-                xml = self._serialize_tree(root)
-                setattr(self, fname + '_xml', lambda : xml)
-                setattr(self, fname + '_children', lambda : root[:])
-
-        attribute_list = list(enumerate( [{}, _ATTRIBUTES] ))
-        text_list = list(enumerate( [None, _TEXT, _UTEXT] ))
-        build_name = self._tree_builder_name
-
-        self.setup_times = []
-        for tree in self._all_trees():
-            times = []
-            self.setup_times.append(times)
-            setup = getattr(self, '_setup_tree%d' % tree)
-            for an, attributes in attribute_list:
-                for tn, text in text_list:
-                    root, t = setup(text, attributes)
-                    times.append(t)
-                    set_property(root, build_name(tree, tn, an))
-
-    def _tree_builder_name(self, tree, tn, an):
-        return '_root%d_T%d_A%d' % (tree, tn, an)
-
-    def tree_builder(self, tree, tn, an, serial, children):
-        name = self._tree_builder_name(tree, tn, an)
-        if serial:
-            name += '_xml'
-        elif children:
-            name += '_children'
-        return getattr(self, name)
-
-    def _serialize_tree(self, root):
-        return self.etree.tostring(root, encoding='UTF-8')
-
-    def et_make_clone_factory(self, elem):
-        def generate_elem(append, elem, level):
-            var = "e" + str(level)
-            arg = repr(elem.tag)
-            if elem.attrib:
-                arg += ", **%r" % elem.attrib
-            if level == 1:
-                append(" e1 = Element(%s)" % arg)
-            else:
-                append(" %s = SubElement(e%d, %s)" % (var, level-1, arg))
-            if elem.text:
-                append(" %s.text = %r" % (var, elem.text))
-            if elem.tail:
-                append(" %s.tail = %r" % (var, elem.tail))
-            for e in elem:
-                generate_elem(append, e, level+1)
-        # generate code for a function that creates a tree
-        output = ["def element_factory():"]
-        generate_elem(output.append, elem, 1)
-        output.append(" return e1")
-        # setup global function namespace
-        namespace = {
-            "Element"    : self.etree.Element,
-            "SubElement" : self.etree.SubElement
-            }
-
-        # create function object
-        exec("\n".join(output), namespace)
-        return namespace["element_factory"]
-
-    def _all_trees(self):
-        all_trees = []
-        for name in dir(self):
-            if name.startswith('_setup_tree'):
-                all_trees.append(int(name[11:]))
-        return all_trees
-
-    def _setup_tree1(self, text, attributes):
-        "tree with 26 2nd level and 520 * TREE_FACTOR 3rd level children"
-        atoz = self.atoz
-        SubElement = self.etree.SubElement
-        current_time = time.time
-        t = current_time()
-        root = self.etree.Element('{abc}rootnode')
-        for ch1 in atoz:
-            el = SubElement(root, "{abc}"+ch1*5, attributes)
-            el.text = text
-            for ch2 in atoz:
-                tag = "{cdefg}%s00001" % ch2
-                for i in range(20 * TREE_FACTOR):
-                    SubElement(el, tag).tail = text
-        t = current_time() - t
-        return root, t
-
-    def _setup_tree2(self, text, attributes):
-        "tree with 520 * TREE_FACTOR 2nd level and 26 3rd level children"
-        atoz = self.atoz
-        SubElement = self.etree.SubElement
-        current_time = time.time
-        t = current_time()
-        root = self.etree.Element('{abc}rootnode')
-        for ch1 in atoz:
-            for i in range(20 * TREE_FACTOR):
-                el = SubElement(root, "{abc}"+ch1*5, attributes)
-                el.text = text
-                for ch2 in atoz:
-                    SubElement(el, "{cdefg}%s00001" % ch2).tail = text
-        t = current_time() - t
-        return root, t
-
-    def _setup_tree3(self, text, attributes):
-        "tree of depth 8 + TREE_FACTOR with 3 children per node"
-        SubElement = self.etree.SubElement
-        current_time = time.time
-        t = current_time()
-        root = self.etree.Element('{abc}rootnode')
-        children = [root]
-        for i in range(6 + TREE_FACTOR):
-            children = [ SubElement(c, "{cdefg}a%05d" % (i%8), attributes)
-                         for i,c in enumerate(itertools.chain(children, children, children)) ]
-        for child in children:
-            child.text = text
-            child.tail = text
-        t = current_time() - t
-        return root, t
-
-    def _setup_tree4(self, text, attributes):
-        "small tree with 26 2nd level and 2 3rd level children"
-        SubElement = self.etree.SubElement
-        current_time = time.time
-        t = current_time()
-        root = self.etree.Element('{abc}rootnode')
-        for ch1 in self.atoz:
-            el = SubElement(root, "{abc}"+ch1*5, attributes)
-            el.text = text
-            SubElement(el, "{cdefg}a00001", attributes).tail = text
-            SubElement(el, "{cdefg}z00000", attributes).tail = text
-        t = current_time() - t
-        return root, t
-
-    def benchmarks(self):
-        """Returns a list of all benchmarks.
-
-        A benchmark is a tuple containing a method name and a list of tree
-        numbers.  Trees are prepared by the setup function.
-        """
-        all_trees = self._all_trees()
-        benchmarks = []
-        for name in dir(self):
-            if not name.startswith('bench_'):
-                continue
-
-            method = getattr(self, name)
-
-            serialized = getattr(method, 'STRING',    False)
-            children   = getattr(method, 'CHILDREN',  False)
-            no_change  = getattr(method, 'NO_CHANGE', False)
-            any_tree   = getattr(method, 'ANY_TREE',  False)
-            tree_sets  = getattr(method, 'TREES',     None)
-
-            if hasattr(method, 'LIBS') and self.lib_name not in method.LIBS:
-                method_call = None
-            else:
-                method_call = method
-
-     
 ```
 
 ### Core Architecture Module: `benchmark/report.py`
 ```
-"""
-Report benchmark results from CSV files in Markdown format.
-"""
+"""Write pytest-benchmark JSON comparisons as a Markdown table."""
 
-import csv
-import itertools
-import operator
-import string
+import argparse
+import json
 
 
-def unbreak(s):
-    return s.replace(' ', '\N{NO-BREAK SPACE}')
+def read_benchmarks(filename):
+    with open(filename) as report_file:
+        report = json.load(report_file)
+    return {
+        result["fullname"]: result
+        for result in report["benchmarks"]
+    }
 
 
-def concat_files(csv_files):
-    for csv_file in csv_files:
-        with open(csv_file) as f:
-            yield from f
+def time_unit(results):
+    values = [
+        result["stats"][metric]
+        for report in results
+        for result in report.values()
+        for metric in ("min", "median")
+    ]
+    largest = max(values)
+    if largest >= 1:
+        return "s", 1
+    if largest >= 1e-3:
+        return "ms", 1e-3
+    if largest >= 1e-6:
+        return "µs", 1e-6
+    return "ns", 1e-9
 
 
-def read_rows(csv_rows):
-    # CSV Format:
-    # benchmark_module, benchmark_name, params, revision_name, pyversion, flags, bm_time, diff
-    reader = csv.reader(csv_rows)
-
-    # Sort by benchmark name.
-    rows = sorted(reader, key=operator.itemgetter(0, 1, 2))
-    return rows
+def display_name(result):
+    name = result["name"]
+    return name.removeprefix("test_")
 
 
-def time_in_seconds(time_string):
-    units = {"nsec": 1e-9, "usec": 1e-6, "msec": 1e-3, "sec": 1.0}
-    number, unit = time_string.split()
-    return float(number) * units[unit]
+def format_time(result, metric, scale):
+    if result is None:
+        return ""
+    return f"{result['stats'][metric] / scale:.4f}"
 
 
-def warn_difference(reference, value, max_margin):
-    difference = abs(value - reference) / reference
-    is_better = value < reference
+def format_change(baseline, current, metric):
+    if baseline is None or current is None:
+        return ""
+    base_time = baseline["stats"][metric]
+    if base_time == 0:
+        return ""
+    change = (current["stats"][metric] / base_time - 1) * 100
+    return f"{change:+.1f}%{warn_difference(change, max_margin=5)}"
 
-    if difference < max_margin:
+
+def warn_difference(difference, max_margin):
+    abs_difference = abs(difference)
+    is_better = difference < 0
+
+    if abs_difference < max_margin:
         return ''
-    if difference < max_margin * 2:
+    elif abs_difference < max_margin * 2:
         return ' \N{BLACK MEDIUM DOWN-POINTING TRIANGLE}' if is_better else ' \N{UP-POINTING RED TRIANGLE}'
-    if difference < max_margin * 3:
+    elif abs_difference < max_margin * 3:
         return ' \N{LARGE GREEN CIRCLE}' if is_better else ' \N{LARGE RED CIRCLE}'
     else:
         return ' \N{LARGE GREEN SQUARE}' if is_better else ' \N{LARGE RED SQUARE}'
 
 
-def format_timings(tmin, diff, *, master_data=None, warn_margin=.1/3.):
-    warn = warn_difference(time_in_seconds(master_data[0]), time_in_seconds(tmin), warn_margin) if master_data else ''
-    diff_str = f" ({unbreak(diff.strip(' ()'))})" if diff else ''
-    return f"{unbreak(tmin)}{diff_str}{warn}"
-
-
-def format_sizes(size, diff, *, master_data=None, warn_margin=.01):
-    warn = warn_difference(int(master_data[0]), int(size), warn_margin) if master_data else ''
-    diff_str = f" ({unbreak(diff.strip(' ()'))})" if diff else ''
-    return f"{size}{diff_str}{warn}"
-
-
-def build_table(rows, title, data_formatter):
-    # Collect all revision names and Python versions, keeping their original order.
-    # (The set may not be the same for all benchmarks.)
-    revisions = list({row[3]: 1 for row in rows})
-    python_versions = list({row[4]: 1 for row in rows})
-
-    # Prepare table column mapping and header.
-    pos = itertools.count(1)
-    column_map = {
-        (pyversion, revision, flags):  next(pos)
-        for pyversion in python_versions
-        for flags in ('', 'L')
-        for revision in revisions
-    }
-    header = [title] + [
-        f"Py{pyversion}{'-' if flags else ''}{flags}: {revision.replace('origin/', '')[:16]}"
-        for (pyversion, revision, flags) in column_map
+def generate_markdown(baseline, current):
+    unit, scale = time_unit((baseline, current))
+    headers = [
+        "Benchmark", f"Base min ({unit})", f"HEAD min ({unit})", "Δ min",
+        f"Base median ({unit})", f"HEAD median ({unit})", "Δ median",
     ]
-    row_template = [''] * len(header)
+    rows = []
+    for fullname in sorted(baseline.keys() | current.keys()):
+        base_result = baseline.get(fullname)
+        current_result = current.get(fullname)
+        name = display_name(current_result or base_result).replace("|", "\\|")
+        rows.append([
+            name,
+            format_time(base_result, "min", scale),
+            format_time(current_result, "min", scale),
+            format_change(base_result, current_result, "min"),
+            format_time(base_result, "median", scale),
+            format_time(current_result, "median", scale),
+            format_change(base_result, current_result, "median"),
+        ])
 
-    # For each benchmark, report all timings in separate columns.
-    table = []
-    empty_column_indices = set(column_map.values())
-    for (bm_module, bm_name, bm_params), bm_rows in itertools.groupby(rows, key=operator.itemgetter(0, 1, 2)):
-        row = row_template[:]
-        table.append(row)
-
-        bm_rows = [
-            (pyversion, revision_name, flags, pyversion + flags, data)
-            for _, _, _, revision_name, pyversion, flags, *data in bm_rows
-        ]
-        master_data_seen = {
-            version_key: data
-            for _, revision_name, _, version_key, data in bm_rows
-            if 'master' in revision_name
-        }
-
-        bm_module = bm_module[6:] if bm_module.startswith('bench_') else bm_module
-        row[0] = f"{bm_module}:{bm_name}({bm_params.strip()})"
-        for pyversion, revision_name, flags, version_key, data in bm_rows:
-            column_index = column_map[(pyversion, revision_name, flags)]
-            empty_column_indices.discard(column_index)
-            master_data = master_data_seen.get(version_key) if 'HEAD' in revision_name else None
-            row[column_index] = data_formatter(*data, master_data=master_data)
-
-    # Strip empty columns, highest to lowest.
-    for column_index in sorted(empty_column_indices, reverse=True):
-        del header[column_index]
-        for row in table:
-            del row[column_index]
-
-    return header, table
+    yield "| " + " | ".join(headers) + " |\n"
+    yield "| " + " | ".join("---" for _ in headers) + " |\n"
+    for row in rows:
+        yield "| " + " | ".join(row) + " |\n"
 
 
-def generate_markdown(header, table):
-    # Size the table columns.
-    column_lengths = [
-        max(map(len, map(operator.itemgetter(i), itertools.chain([header], table))))
-        for i in range(len(header))
-    ]
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("baseline", help="pytest-benchmark JSON from the base run")
+    parser.add_argument("current", help="pytest-benchmark JSON from the HEAD run")
+    args = parser.parse_args()
 
-    # Generate Markdown formatted table lines.
-    row_format = ("| {:<%ds}" + " | {:>%ds}" * (len(column_lengths) - 1) + " |\n") % tuple(column_lengths)
-    format_row = row_format.format
-
-    yield format_row(*header)
-    yield format_row(*['-' * length for length in column_lengths])
-    yield from itertools.starmap(format_row, table)
-
-
-def parse_options(args):
-    from argparse import ArgumentParser, RawDescriptionHelpFormatter
-    parser = ArgumentParser(
-        description="Report benchmark numbers as markdown tables.",
-        formatter_class=RawDescriptionHelpFormatter,
-    )
-    parser.add_argument(
-        "-t", "--type",
-        dest="type", default='timings', choices=['timings', 'sizes'],
-        help="The type of report.",
-    )
-    parser.add_argument(
-        "csv_files",
-        nargs="*", default=[],
-        help="The CSV files to collect data from.",
-    )
-
-    return parser.parse_args(args)
-
-
-def main(args):
-    options = parse_options(args)
-
-    rows = read_rows(concat_files(options.csv_files))
-
-    if options.type == 'timings':
-        title = "Benchmark timings"
-        data_formatter = format_timings
-    else:
-        title = 'Module sizes'
-        data_formatter = format_sizes
-
-    header, table = build_table(rows, title, data_formatter)
-    for line in generate_markdown(header, table):
-        print(line, end='')
+    baseline = read_benchmarks(args.baseline)
+    current = read_benchmarks(args.current)
+    print("".join(generate_markdown(baseline, current)), end="")
 
 
 if __name__ == "__main__":
-    import sys
-    main(sys.argv[1:])
+    main()
 
 ```
 
-### Core Architecture Module: `benchmark/run_benchmarks.py`
+### Core Architecture Module: `benchmark/trees.py`
 ```
-import collections
-import io
+"""Test trees and parametrization helpers shared by the benchmarks.
+
+Four tree shapes are available, each in three text variants (none, ASCII,
+unicode) and two attribute variants (none, some).  Trees are built once per
+session and must not be modified by read-only benchmarks.  Benchmarks that
+modify a tree work on a deep copy that the "fresh_*" fixtures create outside
+of the measured code.
+"""
+
 import itertools
-import logging
-import os
-import pathlib
-import re
-import shutil
-import subprocess
-import sys
-import tempfile
-import time
-import zipfile
+import string
+import xml.etree.ElementTree as ElementTree
+
+import pytest
+from lxml import etree
+
+LIBRARIES = {'lxml': etree, 'et': ElementTree}
+
+ATOZ = string.ascii_lowercase
+
+TEXT = "some ASCII text"
+UTEXT = "some klingon: "
+ATTRIBUTES = {
+    '{attr}test1': TEXT,
+    '{attr}test2': TEXT,
+    'bla1': TEXT,
+    'bla2': TEXT,
+    'bla3': TEXT,
+}
+
+SEARCH_TAG = "{cdefg}a00001"
+
+TEXTS = (None, TEXT, UTEXT)
+ATTRIBUTE_SETS = ({}, ATTRIBUTES)
 
 
-BENCHMARKS_DIR = pathlib.Path(__file__).parent
+############################################################
+# Tree builders
+############################################################
 
-BENCHMARK_FILES = sorted(BENCHMARKS_DIR.glob("bench_*.py"))
-
-ALL_BENCHMARKS = [bm.stem for bm in BENCHMARK_FILES]
-
-LIMITED_API_VERSION = max((3, 11), sys.version_info[:2])
-
-PYTHON_VERSION = "%d.%d.%d" % sys.version_info[:3]
-if hasattr(sys, '_is_gil_enabled') and not sys._is_gil_enabled():
-    PYTHON_VERSION += 't'
-
-
-try:
-    from distutils import sysconfig
-    DISTUTILS_CFLAGS = sysconfig.get_config_var('CFLAGS')
-except ImportError:
-    DISTUTILS_CFLAGS = ''
+def _tree1(text, attributes):
+    "Tree with 26 2nd level and 520 3rd level children."
+    SubElement = etree.SubElement
+    root = etree.Element('{abc}rootnode')
+    for ch1 in ATOZ:
+        el = SubElement(root, "{abc}" + ch1 * 5, attributes)
+        el.text = text
+        for ch2 in ATOZ:
+            tag = "{cdefg}%s00001" % ch2
+            for _ in range(20):
+                SubElement(el, tag).tail = text
+    return root
 
 
-parse_timings = re.compile(
-    r"(?P<lib>\w+):\s*"
-    r"(?P<benchmark>\w+)\s+"
-    r"\((?P<params>[^)]+)\)\s*"
-    r"(?P<besttime>[0-9.]+)\s+"
-    r"(?P<timings>.*)"
-).match
+def _tree2(text, attributes):
+    "Tree with 520 2nd level and 26 3rd level children."
+    SubElement = etree.SubElement
+    root = etree.Element('{abc}rootnode')
+    for ch1 in ATOZ:
+        for _ in range(20):
+            el = SubElement(root, "{abc}" + ch1 * 5, attributes)
+            el.text = text
+            for ch2 in ATOZ:
+                SubElement(el, "{cdefg}%s00001" % ch2).tail = text
+    return root
 
 
-def run(command, cwd=None, pythonpath=None, c_macros=None, extra_env=None, capture_output=True):
-    env = None
-    if pythonpath:
-        env = env or os.environ.copy()
-        env['PYTHONPATH'] = pythonpath
-    if extra_env:
-        env = env or os.environ.copy()
-        env.update(extra_env)
-    if c_macros:
-        env = env or os.environ.copy()
-        env['CFLAGS'] = env.get('CFLAGS', '') + " " + ' '.join(f" -D{macro}" for macro in c_macros)
+def _tree3(text, attributes):
+    "Tree of depth 7 with 3 children per node."
+    SubElement = etree.SubElement
+    root = etree.Element('{abc}rootnode')
+    children = [root]
+    for _ in range(7):
+        children = [SubElement(c, "{cdefg}a%05d" % (i % 8), attributes)
+                    for i, c in enumerate(itertools.chain(children, children, children))]
+    for child in children:
+        child.text = text
+        child.tail = text
+    return root
 
+
+def _tree4(text, attributes):
+    "Small tree with 26 2nd level and 2 3rd level children."
+    SubElement = etree.SubElement
+    root = etree.Element('{abc}rootnode')
+    for ch1 in ATOZ:
+        el = SubElement(root, "{abc}" + ch1 * 5, attributes)
+        el.text = text
+        SubElement(el, "{cdefg}a00001", attributes).tail = text
+        SubElement(el, "{cdefg}z00000", attributes).tail = text
+    return root
+
+
+_BUILDERS = {1: _tree1, 2: _tree2, 3: _tree3, 4: _tree4}
+
+_tree_cache = {}
+
+
+def use_library(name):
+    "Build the trees with the library 'lxml' or 'et' (xml.etree.ElementTree).  The default is 'lxml'."
+    global etree
+    etree = LIBRARIES[name]
+    _tree_cache.clear()
+
+
+def build_tree(tree_no, text_no=0, attrs_no=0):
+    "Build a new tree for the given variants."
+    return _BUILDERS[tree_no](TEXTS[text_no], ATTRIBUTE_SETS[attrs_no])
+
+
+def get_tree(tree_no, text_no=0, attrs_no=0):
+    "Return the shared tree for the given variants.  Do not modify it."
+    key = (tree_no, text_no, attrs_no)
     try:
-        return subprocess.run(command, cwd=cwd, check=True, capture_output=capture_output, env=env)
-    except subprocess.CalledProcessError as exc:
-        logging.error(f"Command failed: {' '.join(map(str, command))}\nOutput:\n{exc.stderr.decode()}")
-        raise
+        return _tree_cache[key]
+    except KeyError:
+        tree = _tree_cache[key] = build_tree(*key)
+        return tree
 
 
-def copy_benchmarks(bm_dir: pathlib.Path, benchmarks=None):
-    bm_files = []
-    shutil.copy(BENCHMARKS_DIR / 'benchbase.py', bm_dir / 'benchbase.py')
-    for bm_src_file in BENCHMARK_FILES:
-        if benchmarks and bm_src_file.stem not in benchmarks:
-            continue
-        bm_file = bm_dir / bm_src_file.name
-        for benchmark_file in BENCHMARKS_DIR.glob(bm_src_file.stem + ".*"):
-            shutil.copy(benchmark_file, bm_dir / benchmark_file.name)
-        bm_files.append(bm_file)
-
-    return bm_files
+def get_xml(tree_no, text_no=0, attrs_no=0):
+    "Return the shared tree serialized as UTF-8 bytes."
+    return etree.tostring(get_tree(tree_no, text_no, attrs_no), encoding='UTF-8')
 
 
-def compile_lxml(lxml_dir: pathlib.Path, c_macros=None, env_vars=None):
-    rev_hash = get_git_rev(rev_dir=lxml_dir)
-    logging.info(f"Compiling lxml gitrev {rev_hash}")
-    run(
-        [sys.executable, "setup.py", "build_ext", "-i", "-j6"],
-        cwd=lxml_dir,
-        c_macros=c_macros,
-        extra_env=env_vars,
-        #capture_output=False,
-    )
+############################################################
+# Parametrization helpers
+############################################################
+
+_TEXT_IDS = {0: 'notext', 1: 'text', 2: 'utext'}
+_ATTRS_IDS = {0: 'noattrs', 1: 'attrs'}
 
 
-def get_git_rev(revision=None, rev_dir=None):
-    command = ["git", "describe", "--long"]
-    if revision:
-        command.append(revision)
-    output = run(command, cwd=rev_dir)
-    _, rev_hash = output.stdout.decode().strip().rsplit('-', 1)
-    return rev_hash[1:]
+def on_trees(*numbers):
+    "Run the benchmark on the given trees (1-4)."
+    return pytest.mark.parametrize("tree_no", numbers, ids=[f"T{n}" for n in numbers])
 
 
-def git_clone(rev_dir, revision):
-    rev_hash = get_git_rev(revision)
-    run(["git", "clone", "-n", "--no-single-branch", ".", str(rev_dir)])
-    run(["git", "checkout", rev_hash], cwd=rev_dir)
+def text_variants(*numbers):
+    "Run the benchmark with the given text variants (0: none, 1: ASCII, 2: unicode)."
+    return pytest.mark.parametrize("text_no", numbers, ids=[_TEXT_IDS[n] for n in numbers])
 
 
-def copy_profile(bm_dir, module_name, profiler):
-    timestamp = int(time.time() * 1000)
-    profile_input = bm_dir / "profile.out"
-    data_file_name = f"{profiler}_{module_name}_{timestamp:X}.data"
-
-    if profiler == 'callgrind':
-        bm_dir_str = str(bm_dir) + os.sep
-        with open(profile_input) as data_file_in:
-            with open(data_file_name, mode='w') as data_file_out:
-                for line in data_file_in:
-                    if bm_dir_str in line:
-                        # Remove absolute file paths to link to local file copy below.
-                        line = line.replace(bm_dir_str, "")
-                    data_file_out.write(line)
-    else:
-        shutil.move(profile_input, data_file_name)
-
-    for result_file_name in (f"{module_name}.c", f"{module_name}.html"):
-        result_file = bm_dir / result_file_name
-        if result_file.exists():
-            shutil.move(result_file, result_file_name)
-
-    for ext in bm_dir.glob(f"{module_name}.*so"):
-        shutil.move(str(ext), ext.name)
+def attribute_variants(*numbers):
+    "Run the benchmark with the given attribute variants (0: none, 1: some)."
+    return pytest.mark.parametrize("attrs_no", numbers, ids=[_ATTRS_IDS[n] for n in numbers])
 
 
-def run_benchmark(bm_dir, module_name, pythonpath=None, profiler=None):
-    logging.info(f"Running benchmark '{module_name}'.")
-
-    command = []
-
-    if profiler:
-        if profiler == 'perf':
-            command = ["perf", "record", "--quiet", "-g", "--output=profile.out"]
-        elif profiler == 'callgrind':
-            command = [
-                "valgrind", "--tool=callgrind",
-                "--dump-instr=yes", "--collect-jumps=yes",
-                "--callgrind-out-file=profile.out",
-            ]
-
-    command += [sys.executable, f"{module_name}.py"]
-
-    output = run(command, cwd=bm_dir, pythonpath=pythonpath)
-
-    if profiler:
-        copy_profile(bm_dir, module_name, profiler)
-
-    lines = filter(None, output.stdout.decode().splitlines())
-    for line in lines:
-        if line == "Setup times for trees in seconds:":
-            break
-
-    other_lines = []
-    timings = []
-    for line in lines:
-        match = parse_timings(line)
-        if match:
-            timings.append((match['benchmark'], match['params'].strip(), match['lib'], float(match['besttime']), match['timings']))
-        else:
-            other_lines.append(line)
-
-    return other_lines, timings
+def text_attribute_variants(*pairs):
+    "Run the benchmark with the given (text, attributes) variant pairs."
+    return pytest.mark.parametrize(
+        "text_no, attrs_no", pairs,
+        ids=[f"{_TEXT_IDS[t]}-{_ATTRS_IDS[a]}" for t, a in pairs])
 
 
-def run_benchmarks(bm_dir, benchmarks, pythonpath=None, profiler=None):
-    timings = {}
-    for benchmark in benchmarks:
-        timings[benchmark] = run_benchmark(bm_dir, benchmark, pythonpath=pythonpath, profiler=profiler)
-    return timings
+ALL_TREES = on_trees(1, 2, 3, 4)
 
-
-def benchmark_revisions(benchmarks, revisions, profiler=None, limited_revisions=(), deps_zipfile=None):
-    python_version = f"Python {PYTHON_VERSION}"
-    logging.info(f"### Comparing revisions in {python_version}: {' '.join(revisions)}.")
-    logging.info(f"CFLAGS={os.environ.get('CFLAGS', DISTUTILS_CFLAGS)}")
-
-    hashes = {}
-    timings = {}
-    for revision in revisions:
-        rev_hash = get_git_rev(revision)
-        if rev_hash in hashes:
-            logging.info(f"### Ignoring revision '{revision}': same as '{hashes[rev_hash]}'")
-            continue
-        hashes[rev_hash] = revision
-
-        logging.info(f"### Preparing benchmark run for lxml '{revision}'.")
-        timings[revision] = benchmark_revision(
-            revision, benchmarks, profiler,
-            deps_zipfile=deps_zipfile,
-        )
-
-        if revision in limited_revisions:
-            logging.info(
-                f"### Preparing benchmark run for lxml '{revision}' (Limited API {LIMITED_API_VERSION[0]}.{LIMITED_API_VERSION[1]}).")
-            timings['L-' + revision] = benchmark_revision(
-                revision, benchmarks, profiler,
-                deps_zipfile=deps_zipfile,
-                extra_env={
-                    'LXML_LIMITED_API': f'{LIMITED_API_VERSION[0]}.{LIMITED_API_VERSION[1]}',
-                }
-            )
-
-    return timings
-
-
-def cache_libs(lxml_dir, deps_zipfile, file_suffixes=None):
-    zip_content = set(deps_zipfile.namelist())
-    for dir_path, _, filenames in itertools.chain((lxml_dir / "build" / "tmp").walk(), (lxml_dir / "libs").walk()):
-        for filename in filenames:
-            path = dir_path / filename
-            if file_suffixes is None or path.suffix in file_suffixes:
-                rel_path = path.relative_to(lxml_dir)
-                if str(rel_path) not in zip_content:
-                    deps_zipfile.write(path, rel_path)
-
-
-def benchmark_revision(revision, benchmarks, profiler=None, c_macros=None, extra_env=None, deps_zipfile=None):
-    with tempfile.TemporaryDirectory() as base_dir_str:
-        base_dir = pathlib.Path(base_dir_str)
-        lxml_dir = base_dir / "lxml" / revision
-        bm_dir = base_dir / "benchmarks" / revision
-
-        git_clone(lxml_dir, revision=revision)
-
-        bm_dir.mkdir(parents=True)
-        bm_files = copy_benchmarks(bm_dir, benchmarks)
-
-        if deps_zipfile:
-            deps_zipfile.extractall(lxml_dir)
-
-        compile_lxml(lxml_dir, c_macros=c_macros, env_vars=extra_env)
-
-        if deps_zipfile:
-            cache_libs(lxml_dir, deps_zipfile)
-
-        logging.info(f"### Running benchmarks for {revision}: {' '.join(bm.stem for bm in bm_files)}")
-        return run_benchmarks(bm_dir, benchmarks, pythonpath=f"{bm_dir}:{lxml_dir / 'src'}", profiler=profiler)
-
-
-def report_revision_timings(rev_timings, csv_out=None):
-    units = {"nsec": 1e-9, "usec": 1e-6, "msec": 1e-3, "sec": 1.0}
-    scales = [(scale, unit) for unit, scale in reversed(units.items())]  # biggest first
-
-    def format_time(t):
-        pos_t = abs(t)
-        for scale, unit in scales:
-            if pos_t >= scale:
-                break
-        else:
-            raise RuntimeError(f"Timing is below nanoseconds: {t:f}")
-        return f"{t / scale :.3f} {unit}"
-
-    timings_by_benchmark = collections.defaultdict(list)
-    setup_times = []
-    for revision_name, bm_timings in rev_timings.items():
-        for benchmark_module, (output, timings) in bm_timings.items():
-            setup_times.append((benchmark_module, revision_name, output))
-            for benchmark_name, params, lib, best_time, result_text in timings:
-                timings_by_benchmark[(benchmark_module, benchmark_name, params)].append((lib, revision_name, best_time, result_text))
-
-    setup_times.sort()
-
-    for benchmark_module, revision_name, output in setup_times:
-        result = '\n'.join(output)
-        logging.info(f"Setup times for trees in seconds - {benchmark_module} / {revision_name}:\n{result}")
-
-    differences = collections.defaultdict(list)
-    for (benchmark_module, benchmark_name, params), timings in timings_by_benchmark.items():
-        logging.info(f"### Benchmark {benchmark_module} / {benchmark_name} ({params}):")
-        base_line = timings[0][2]
-        for lib, revision_name, bm_time, result_text in timings:
-            diff_str = ""
-            if base_line != bm_time:
-                pdiff = bm_time * 100 / base_line - 100
-                differences[(lib, revision_name)].append((abs(pdiff), pdiff, bm_time - base_line, benchmark_module, benchmark_name, params))
-               
 ```
 
 ### Core Architecture Module: `doc/api/conf.py`
@@ -2112,13 +1716,13 @@ def publish(dirname, lxml_path, release):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #635** (2026-12-05): **Build: Pass vcpkg an absolute downloads directory**
-  *Symptoms*: `build_libxml2xslt_via_vcpkg()` runs `vcpkg install --downloads-root=libs`. vcpkg resolves `libs` in the current directory and then changes into its root directory (https://github.com/microsoft/vcpkg-tool/blob/2026-10-29/src/vcpkg.cpp#L140-L144), but it passes the downloads directory on, as given, to the vcpkg processes that its build scripts start (https://github.com/microsoft/vcpkg-tool/blob/2026-10-29/src/vcpkg/vcpkgcmdarguments.cpp#L712-L714), and these resolve `libs` in the vcpkg root. One of them is the `vcpkg fetch ninja` of vcpkg's compiler detection (https://github.com/microsoft/vcpkg/blob/ba33ef1a2fb3c6519e819cd767bb8fd1677f1323/scripts/cmake/vcpkg_find_acquire_program%28NINJA%29.cmake), so on the windows-2022 runners ninja-win.zip ends up in `C:\vcpkg\libs`, not in `libs`. The `cache_libs` job therefore never caches it, and every windows-2022 job downloads it again from GitHub: that is the download that #624 retries when it fails with HTTP 618. The vcpkg documentation says of `VCPKG_DOWNLOADS`, the environment variable for this directory: "It should always be set to an absolute path." (https://learn.microsoft.com/en-us/vcpkg/users/config-environment#vcpkg_downloads)  Checked on Linux with the vcpkg of the current windows-2022 image (win22/20261129.381: vcpkg ba33ef1a2f, vcpkg-tool 2026-10-29), by calling `build_libxml2xslt_via_vcpkg('libs', [], [], download_only=True)` in the source tree, as `buildlibxml.py --download-only` does in `cache_libs`. On Linux the instal
-
-- **Issue #634** (2026-12-04): **Fix the dead webbrowser, Mercurial and hg-git links in the docs**
-  *Symptoms*: Three links in the docs do not work. `doc/lxmlhtml.txt` links the `webbrowser` module at `http://python.org/doc/current/lib/module-webbrowser.html`, which answers 404. `doc/build.txt` links Mercurial at `http://mercurial.selenic.com/`, which answers 404, and the `hg-git` plugin at `http://hg-git.github.com/`, which does not resolve.  This points them to `https://docs.python.org/3/library/webbrowser.html`, `https://www.mercurial-scm.org/` and `https://hg-git.github.io/`, the current pages of the same module and projects.  I opened the old and new addresses in a headless browser: the old ones do not load or show a 404 page, and the new ones load. Archived copies of the old Mercurial and hg-git addresses from 2019 and 2020 redirect to the new sites. I built the docs with `make html` before and after. Files changed: `doc/build.txt`, `doc/lxmlhtml.txt`. 
+- **Issue #652** (2026-12-14): **Match the libxml2/libxslt callback signatures exactly**
+  *Symptoms*: Calling Cython callbacks through incompatible libxml2 and libxslt function pointers is undefined behavior in C and fails indirect-call sanitizers and CFI. This aligns five callback families with the C headers: xmlGenericErrorFunc (with xslt.pxd setters), xmlOutputWriteCallback, xmlHashScanner (keeping the cast for pre-2.9.8 libxml2), xmlResourceLoader (with pre-2.14 fallback typedefs), and xsltTransformFunction. On Linux x86_64 (Python 3.13, Cython 3.3.2), Clang 19 libxml2/libxslt `-Wcast-function-type-strict` warnings drop from 16 to 0, `-fsanitize=function` library reports drop from 6 to 0, and 2192 tests match baseline on libxml2 2.14.6 and 2.9.2 (without iconv/zlib); non-Linux platforms were not run.  Note: Drafted and locally tested with AI coding assistance.
   **Post-Mortem & Fix Analysis**:
   > Thanks
+
+- **Issue #647** (2026-12-15): **Build: Download libiconv and zlib from mirrors if their sites fail**
+  *Symptoms*: Without a cached archive, the `cache_libs` job downloads the library archives from the project sites, which failed three times in Benchmarks runs between 2026-12-05 and 2026-12-07:  - ftp.gnu.org did not accept connections for at least nine minutes, twice: https://github.com/lxml/lxml/actions/runs/47570684883/job/145832549291 (the red `cache_libs (ubuntu-24.04)` check of #595) and https://github.com/lxml/lxml/actions/runs/47730926750/job/146339877590. All four attempts of each reported the error of the IPv6 address that urllib tries last (`[Errno 101] Network is unreachable`, the runners have no IPv6 route). - zlib.net served an HTML page instead of zlib-1.4.tar.gz: https://github.com/lxml/lxml/actions/runs/47651258468/job/146087602710 (`Downloaded incorrect file zlib-1.4.tar.gz: size 12058, first bytes: b'<!DOCTYPE html>\n<htm'`).  If all attempts fail, this downloads libiconv through GNU's mirror redirector ftpmirror.gnu.org and zlib from its GitHub release, but only archives whose checksum is listed in `ARCHIVE_HASHES` and checked (Python 3.11+), so a mirror cannot hand out anything else. Both currently serve the listed files: libiconv-1.19.tar.gz through ftpmirror.gnu.org (which redirected to mirrors.ibiblio.org) and https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz have the SHA-256 in `ARCHIVE_HASHES` (88dd96a8… and 02dd1597…).  Tests in `tools/test_library_downloads.py` (`python -m unittest discover -s tools -p test_library_downloads.py`, 10 tests OK
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2135,276 +1739,842 @@ def publish(dirname, lxml_path, release):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eb0210e0` (2026-12-05)
-**Commit Message**: Avoid quadratic text building in the ElementMaker factories (GH-584)
+### Incident Patch 1: `fe7d46c2` (2026-12-10)
+**Commit Message**: Tests: Run the tests that used to crash PyPy again.
 
-The `ElementMaker` of `lxml.builder` and `lxml.objectify` added each
-string child to the text or tail of the element under construction by
-reading the existing text, concatenating and setting it again, so
-`E.p(*chunks)` took O(N²) time for N strings
-(https://bugs.launchpad.net/lxml/+bug/2175648, part 1). Consecutive
-strings are now joined first and added in one go. Strings that are
-handled differently (string subclasses, custom typemap entries, bytes in
-objectify) are still added one by one, after the pending strings.
+test_parser_reentry_from_target(), test_pypy_proxy_collect() and
+test_concurrent_proxies() pass on the PyPy versions that the CI uses,
+PyPy 3.11 8.0.1 and PyPy 3.12 8.1.1.
 
-Tests: `test_many_strings`, `test_strings_and_other_children` and
-`test_cdata_after_strings` in `test_builder.py`,
-`test_efactory_value_concatenation_text` and
-`test_efactory_many_strings` in `test_objectify.py` (pass on master
-too). Full suite as `tools/ci-run.sh` runs it: 2156 tests OK on GitHub's
-CPython 3.14.10, 2156 on 3.14.10t. No new Cython or gcc warnings, and no
-new cython-lint, pyflakes or ruff findings in the changed files
-(compared with master; the repository has no lint configuration of its
-own). ASan+UBSan (gcc 15, CPython 3.14.7) with all branches of this
-series merged on top of eee8
+The two thread pipeline tests no longer crash either, but they fail on
+PyPy before 8.1.1: extend() raises "SystemError: <cyfunction
+_Element.extend> returned NULL without setting an error" when it
+iterates over an element or a child iterator, because PyPy did not let
+subtypes inherit all type slots (pypy/pypy#5736, first released in
+PyPy 8.1.1).  Skip them only there.
 
-**File**: `src/lxml/builder.pxd` (modified, +1/-0)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01GwUvhmzgfkiZ6vo4uGyesN
+
+**File**: `src/lxml/tests/test_etree.py` (modified, +0/-2)
 ```diff
-@@ -9,3 +9,4 @@ cdef class ElementMaker:
-     cdef readonly dict _typemap
-     cdef readonly object _namespace
-     cdef readonly object _makeelement
-+    cdef object _add_text
+@@ -903,7 +903,6 @@ def test_parse_premature_end_with_target(self):
+         parser = XMLParser(target=etree.TreeBuilder())
+         self.assertRaises(self.etree.XMLSyntaxError, fromstring, xml, parser)
+ 
+-    @unittest.skipIf(IS_PYPY, "currently crashes PyPy")
+     def test_parser_reentry_from_target(self):
+         fromstring = self.etree.fromstring
+         XMLParser = self.etree.XMLParser
+@@ -5423,7 +5422,6 @@ def test_tostring_unicode_pretty(self):
+         result = tostring(a, encoding='unicode', pretty_print=True)
+         self.assertEqual(result, "<a>\n  <b/>\n  <c/>\n</a>\n")
+ 
+-    @unittest.skipIf(IS_PYPY, "currently crashes PyPy")
+     def test_pypy_proxy_collect(self):
+         root = etree.Element('parent')
+         etree.SubElement(root, 'child')
 ```
 
-**File**: `src/lxml/builder.py` (modified, +19/-0)
+**File**: `src/lxml/tests/test_threading.py` (modified, +4/-3)
 ```diff
-@@ -195,6 +195,7 @@ def add_dict(elem, item):
-             typemap[dict] = add_dict
+@@ -529,7 +529,6 @@ def testrun():
+         # then, additionally include the main thread (and its parent dict)
+         self._run_threads(10, testrun, main_func=testrun)
  
-         self._typemap = typemap
-+        self._add_text = add_text
+-    @unittest.skipIf(IS_PYPY, "currently crashes PyPy")
+     def test_concurrent_proxies(self):
+         XML = self.etree.XML
+         root = XML(b'<root><a>A</a><b xmlns="test">B</b><c/></root>')
+@@ -716,7 +715,8 @@ def _build_pipeline(self, item_count, *classes, **kwargs):
+             last.start()
+         return in_queue, start, last
  
-     def __call__(self, tag, *children, **attrib):
-         typemap = self._typemap
-@@ -209,10 +210,26 @@ def __call__(self, tag, *children, **attrib):
-         if attrib:
-             typemap[dict](elem, attrib)
+-    @unittest.skipIf(IS_PYPY, "currently crashes PyPy")
++    @unittest.skipIf(IS_PYPY and sys.pypy_version_info < (8, 1, 1),
++                     "extend() fails with a SystemError on PyPy before 8.1.1")
+     def test_thread_pipeline_thread_parse(self):
+         item_count = self.item_count
+         xml = self.xml.replace(b'thread', b'THREAD')  # use fresh tag names
+@@ -751,7 +751,8 @@ def test_thread_pipeline_thread_parse(self):
+         for i, result in enumerate(results[1:]):
+             self.assertEqual(comparison, result)
  
-+        add_text = self._add_text
-+        # Pending string children: None, a string or a list of strings.
-+        # Consecutive strings are joined before adding them, adding them one by one
-+        # would copy the whole text or tail each time.
-+        text = None
-         for item in children:
-             if callable(item):
-                 item = item()
-             t = typemap.get(type(item))
-+            if t is add_text:
-+                if text is None:
-+                    text = item
-+                elif type(text) is list:
-+                    text.append(item)
-+                else:
-+                    text = [text, item]
-+                continue
-+            if text is not None:
-+                add_text(elem, text if type(text) is not list else ''.join(text))
-+                text = None
-             if t is None:
-                 if ET.iselement(item):
-                     elem.append(item)
-@@ -229,6 +246,8 @@ def __call__(self, tag, *children, **attrib):
-             if v:
-                 typemap.get(type(v))(elem, v)
- 
-+        if text is not None:
-+            add_text(elem, text if type(text) is not list else ''.join(text))
-         return elem
- 
-     def __getattr__(self, tag):
-```
-
-**File**: `src/lxml/objectify.pyx` (modified, +20/-0)
-```diff
-@@ -1425,8 +1425,25 @@ cdef class _ObjectifyElementMakerCaller:
-         pytype_name = None
-         has_children = False
-         has_string_value = False
-+        # Pending string children: None, a string or a list of strings.
-+        # Consecutive strings are joined before adding them, adding them one by one
-+        # would copy the whole text or tail each time.
-+        text = None
- 
-         for child in children:
-+            if type(child) is str:
-+                if text is None:
-+                    text = child
-+                elif type(text) is list:
-+                    (<list> text).append(child)
-+                else:
-+                    text = [text, child]
-+                has_string_value = True
-+                continue
-+            if text is not None:
-+                _add_text(element, text if type(text) is not list else ''.join(text))
-+                text = None
-+
-             if child is None:
-                 if len(children) == 1:
-                     cetree.setAttributeValue(
-@@ -1480,6 +1497,9 @@ cdef class _ObjectifyElementMakerCaller:
-                     child = str(child)
-                     _add_text(element, child)
- 
-+        if text is not None:
-+            _add_text(element, text if type(text) is not list else ''.join(text))
-+
-         if self._annotate and not has_children:
-             if has_string_value:
-                 cetree.setAttributeValue(element, PYTYPE_ATTRIBUTE, "str")
-```
-
-**File**: `src/lxml/tests/test_builder.py` (modified, +13/-0)
-```diff
-@@ -32,6 +32,19 @@ def test_cdata(self):
-     def test_cdata_solo(self):
-         self.assertRaises(ValueError, E.b, 'Hello', etree.CDATA('World'))
- 
-+    def test_many_strings(self):
-+        p = E.p(*['w%d ' % i for i in range(100)])
-+        self.assertEqual(''.join('w%d ' % i for i in range(100)), p.text)
-+
-+    def test_strings_and_other_children(self):
-+        class StringSubclass(str): pass
-+        p = E.p('a', 'b', E.i('x'), 'c', StringSubclass('d'), lambda: 'e', 'f',
-+                E.b(), 'g', 'h')
-+        self.assertEqual(b'<p>ab<i>x</i>cdef<b/>gh</p>', etree.tostring(p))
-+
-+    def test_cdata_after_strings(self):
-+        self.assertRaises(ValueError, E.b, 'Hello', 'World', etree.CDATA('!'))
-+
-     def test_html_builder(self):
-         html = HE.html(
-             HE.head(HE.title("H-T-M-L!")),
-```
-
-**File**: `src/lxml/tests/test_objectify.py` (modified, +15/-0)
-```diff
-@@ -2604,6 +2604,21 @@ def test_efactory_value_concatenation(self):
-         root = E.root(E.val(1, "foo", 2.0, "bar ", True, None))
-         self.assertTrue(isinstance(root.val, objectify.StringElement))
- 
-+    def test_efactory_value_concatenation_text(self):
-+        E = objectify.E
-+        root = E.root(E.val(1, "foo", "bar", 2.0, "baz", True, "end"),
-+                      "a", "b", E.x(), "c", "d")
-+        self.assertEqual("1foobar2.0baztrueend", root.val.text)
-+        self.assertEqual("str", root.val.get(objectify.PYTYPE_ATTRIBUTE))
-+        self.assertEqual("ab", root.val.tail)
-+        self.assertEqual("cd", root.x.tail)
-+
-+    def test_efactory_many_strings(self):
-+        E = objectify.E
-+        root = E.root(E.val(*['w%d ' % i for i in range(100)]))
-+        self.assertEqual(''.join('w%d ' % i for i in range(100)), root.val.text)
-+        self.assertEqual("str", root.val.get(objectify.PYTYPE_ATTRIBUTE))
-+
-     def test_efactory_attrib(self):
-         E = objectify.E
-         root = E.root(foo="bar")
+-    @unittest.skipIf(IS_PYPY, "currently crashes PyPy")
++    @unittest.skipIf(IS_PYPY and sys.pypy_version_info < (8, 1, 1),
++                     "extend() fails with a SystemError on PyPy before 8.1.1")
+     def test_thread_pipeline_global_parse(self):
+         item_count = self.item_count
+         xml = self.xml.replace(b'thread', b'GLOBAL')  # use fresh tag names
 ```
 
 ---
 
-### Incident Patch 2: `2c29828b` (2026-12-05)
-**Commit Message**: Build: Pass vcpkg an absolute downloads directory (GH-635)
+### Incident Patch 2: `2a3c6aae` (2026-12-10)
+**Commit Message**: Add a regression test for the proxy lock deadlock in moveNodeToDocument() (GH-640)
 
-`build_libxml2xslt_via_vcpkg()` runs `vcpkg install
---downloads-root=libs`. vcpkg resolves `libs` in the current directory
-and then changes into its root directory
-(https://github.com/microsoft/vcpkg-tool/blob/2026-10-29/src/vcpkg.cpp#L140-L144),
-but it passes the downloads directory on, as given, to the vcpkg
-processes that its build scripts start
-(https://github.com/microsoft/vcpkg-tool/blob/2026-10-29/src/vcpkg/vcpkgcmdarguments.cpp#L712-L714),
-and these resolve `libs` in the vcpkg root. One of them is the `vcpkg
-fetch ninja` of vcpkg's compiler detection
-(https://github.com/microsoft/vcpkg/blob/ba33ef1a2fb3c6519e819cd767bb8fd1677f1323/scripts/cmake/vcpkg_find_acquire_program%28NINJA%29.cmake),
-so on the windows-2022 runners ninja-win.zip ends up in `C:\vcpkg\libs`,
-not in `libs`. The `cache_libs` job therefore never caches it, and every
-windows-2022 job downloads it again from GitHub: that is the download
-that #624 retries when it fails with HTTP 618. The vcpkg documentation
-says of `VCPKG_DOWNLOADS`, the environment variable for this directory:
-"It should always be set to an absolute path."
-(https://learn.microsoft.co
+Adds a test for https://github.com/lxml/lxml/pull/572
 
-**File**: `buildlibxml.py` (modified, +4/-1)
+**File**: `src/lxml/tests/test_etree.py` (modified, +52/-0)
 ```diff
-@@ -52,7 +52,10 @@ def build_libxml2xslt_via_vcpkg(download_dir, static_include_dirs, static_librar
+@@ -20,6 +20,7 @@
+ import pathlib
+ import platform
+ import shutil
++import subprocess
+ import tempfile
+ import textwrap
+ import zlib
+@@ -5610,6 +5611,57 @@ def test_proxy_collect_siblings_text(self):
+         self.assertEqual('child1', c2.getprevious().tag)
+         self.assertEqual('abc', c2.getprevious().tail)
  
-     triplet = f'{vcpkg_arch}-windows-static-md'
-     install_root = Path('build/vcpkg_installed')
--    command = ['vcpkg', 'install', f'--downloads-root={download_dir}', f'--triplet={triplet}', f'--x-install-root={install_root}']
-+    # vcpkg hands the downloads directory on, as given, to the vcpkg processes that its build
-+    # scripts start (e.g. to fetch ninja), and these run in the vcpkg root directory.
-+    downloads_root = Path(download_dir).absolute()
-+    command = ['vcpkg', 'install', f'--downloads-root={downloads_root}', f'--triplet={triplet}', f'--x-install-root={install_root}']
-     if download_only:
-         command += ["--only-downloads"]
- 
-```
-
-**File**: `tools/test_library_downloads.py` (modified, +5/-0)
-```diff
-@@ -113,6 +113,11 @@ def test_does_not_wait_when_the_install_works(self):
-         self.assertEqual(run.call_count, 1)
-         self.assertEqual(self.sleeps, [])
- 
-+    def test_passes_an_absolute_downloads_directory(self):
-+        # Nested vcpkg processes would resolve a relative path in the vcpkg root directory.
-+        command = self.install(None).call_args.args[0]
-+        self.assertIn(f'--downloads-root={Path("libs").absolute()}', command)
++    @unittest.skipIf(IS_PYPY, "relies on CPython reference counting")
++    def test_move_releases_looked_up_proxies_outside_proxy_lock(self):
++        # GH-572: moveNodeToDocument() looks up the proxies of the moved subtree
++        # while it holds the non-reentrant proxy lock.  If it releases the last
++        # reference to one of them under that lock, _Element.__del__ takes the
++        # same lock and deadlocks.
++        #
++        # An element factory of TreeBuilder returns a root element 'x' with a
++        # child 'c' from its own document.  TreeBuilder then moves 'x' into the
++        # tree without holding on to its document, so that the document is only
++        # kept alive by the proxies that moveNodeToDocument() is about to update.
++        # The moved element is still referenced by the builder.  Deallocating the
++        # document inside the locked section drops the last reference to its
++        # parser, whose finalizer clears the only other reference to 'c' there.
++        script = textwrap.dedent("""
++            from lxml import etree
 +
- 
- if __name__ == '__main__':
-     unittest.main()
++            holder = []
++
++            class Parser(etree.XMLParser):
++                def __del__(self):
++                    holder.clear()
++
++            def factory(tag, attrib):
++                if tag == 'root':
++                    return etree.Element(tag)
++                element = etree.fromstring('<x><c/></x>', Parser())
++                holder.append(element[0])
++                return element
++
++            builder = etree.TreeBuilder(element_factory=factory)
++            builder.start('root', {})
++            builder.start('x', {})
++            builder.end('x')
++            builder.end('root')
++            assert not holder
++        """)
++        env = dict(os.environ)
++        lxml_parent = os.path.dirname(os.path.dirname(os.path.abspath(etree.__file__)))
++        env['PYTHONPATH'] = os.pathsep.join(
++            [lxml_parent] + ([env['PYTHONPATH']] if env.get('PYTHONPATH') else []))
++
++        try:
++            result = subprocess.run(
++                [sys.executable, '-c', script], env=env, timeout=30,
++                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
++                universal_newlines=True)
++        except subprocess.TimeoutExpired:
++            self.fail("moveNodeToDocument() deadlocked on the proxy lock")
++        self.assertEqual(0, result.returncode, result.stdout)
++
+     def test_parse_source_pathlike(self):
+         etree = self.etree
+         tounicode = self.etree.tounicode
 ```
 
 ---
 
-### Incident Patch 3: `7f25557e` (2026-12-03)
-**Commit Message**: Build: bump softprops/action-gh-release (GH-632)
+### Incident Patch 3: `39049108` (2026-12-14)
+**Commit Message**: Benchmarks: Port the benchmark suite to pytest-benchmark (GH-633)
 
-Bumps the github-actions group with 1 update: [softprops/action-gh-release](https://github.com/softprops/action-gh-release).
+This PR replaces the custom benchmark runner with pytest and pytest-benchmark.
+
+- `make bench` runs the benchmarks.
+- `make bench-save` and `make bench-compare` compare the current build with a saved baseline.
+  If a benchmark is more than 15% slower, `bench-compare` fails.
+- `make bench-docs` updates the timings in `doc/performance.txt`.
+- The pytest option `--lib=et` runs the etree benchmarks against `xml.etree.ElementTree`.
+  It replaces the `-a` option of the old runner.
+
+For each Python version, the `Benchmarks` workflow compares HEAD with
+`origin/master` and writes the result to the job summary.
+
+The new suite drops 79 redundant variants of the parse, serialize and
+`deepcopy` benchmarks. All benchmarks of the old suite are still in the suite.
+
+The port corrects two errors in the old suite:
+
+1. Some benchmarks changed the original test tree, not a copy.
+  This changed the timings of all later benchmarks on that tree.
+2. `bench_len` did not call `len()`, because it did not read the result of `map()`.
+
+Total run times have drastically improved:
+
+| Suite | Results | Full run |
+|---|---|---|
+| Old | 440 | 1038 s |
 
 
-Updates `softprops/action-gh-release` from 3.0.4 to 3.0.5
-- [Release notes](https://github.com/softprops/action-gh-release/releases)
-- [Changelog](https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/softprops/action-gh-release/compare/8a0cd651e5b2365bd640854a3fa5dfc70e4875f3...88b783939ccdbabad21b9a37510aed7fad5f2e60)
-
----
-updated-dependencies:
-- dependency-name: softprops/action-gh-release
-  dependency-version: 3.0.5
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: github-actions
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/wheels.yml` (modified, +1/-1)
+**File**: `.github/workflows/benchmarks.yml` (modified, +41/-9)
 ```diff
-@@ -327,7 +327,7 @@ jobs:
-           exit ${RESULT_CODE}
+@@ -5,6 +5,8 @@ on:
+     paths:
+       - 'src/**'
+       - 'benchmark/**'
++      - 'requirements.txt'
++      - 'benchmark-requirements.txt'
+       - '.github/workflows/benchmarks.yml'
+       - '.github/workflows/cache_libs.yml'
+       - setup*.py
+@@ -13,6 +15,8 @@ on:
+     paths:
+       - 'src/**'
+       - 'benchmark/**'
++      - 'requirements.txt'
++      - 'benchmark-requirements.txt'
+       - '.github/workflows/benchmarks.yml'
+       - '.github/workflows/cache_libs.yml'
+       - setup*.py
+@@ -88,31 +92,59 @@ jobs:
+             3.12
  
-       - name: Release
--        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
-+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
-         if: github.ref_type == 'tag'
+       - name: Run Benchmarks
++        shell: bash
+         run: |
++          HEAD_SHA=$(git rev-parse HEAD)
++
+           # Run benchmarks in all Python versions.
+           for PYTHON in  python3.15  python3.15t  python3.12  ; do
+-              ${PYTHON} -m pip install setuptools -r requirements.txt
+-              # Compare against arbitrary 6.0-pre baseline revision (compatible with Cython 3.1) and current master.
+-              ${PYTHON} benchmark/run_benchmarks.py  --report benchmark_results_${PYTHON}.csv \
+-                  "0eb4f0029497957e58a9f15280b3529bdb18d117"  "origin/master" "HEAD"
+-          done | tee benchmarks.log
++              STORAGE=benchmark_results/${PYTHON}
++              ${PYTHON} -m pip install setuptools -r requirements.txt -r benchmark-requirements.txt
++
++              # Save the timings of origin/master.
++              # Build origin/master and run the benchmark directory of HEAD against it,
++              # because master may have older benchmarks and Makefile targets.
++              git checkout -q -f --detach origin/master
++              git rm -rq benchmark
++              git checkout -q "${HEAD_SHA}" -- benchmark
++              make PYTHON=${PYTHON} CYTHON_WITH_COVERAGE= inplace
++              PYTHONPATH=src ${PYTHON} -m pytest benchmark --benchmark-storage=${STORAGE} --benchmark-save=base
++
++              # Compare HEAD against it.
++              git checkout -q -f --detach "${HEAD_SHA}"
++              make PYTHON=${PYTHON} CYTHON_WITH_COVERAGE= inplace
++              BASE=$(ls ${STORAGE}/*/*_base.json | tail -n 1)
++              PYTHONPATH=src ${PYTHON} -m pytest benchmark \
++                  --benchmark-storage=${STORAGE} --benchmark-save=compare --benchmark-compare=${BASE}
++              NEW=$(ls ${STORAGE}/*/*_compare.json | tail -n 1)
++              ${PYTHON} -m pytest_benchmark compare --between=min,median --group-by=group --name=short --sort=name \
++                  ${BASE} ${NEW} | tee benchmark_compare_${PYTHON}.txt
++              ${PYTHON} benchmark/report.py "${BASE}" "${NEW}" > benchmark_compare_${PYTHON}.md
++          done 2>&1 | tee benchmarks.log
+ 
+       - name: Create summary
++        if: ${{ !cancelled() }}
++        shell: bash
+         run: |
+-          { echo "## Benchmark results:";
+-            echo; python benchmark/report.py -t timings benchmark_results_*.csv;
++          shopt -s nullglob
++          { echo "## Benchmark results: origin/master vs. HEAD";
++            for RESULT in benchmark_compare_*.md; do
++                echo; echo "### ${RESULT%.md}"; echo; cat "${RESULT}";
++            done
+           } >> $GITHUB_STEP_SUMMARY
+ 
+       - name: Upload Log
++        if: ${{ !cancelled() }}
+         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
          with:
-           files: |
+           name: benchmark_log.txt
+           path: benchmarks.log
+           if-no-files-found: ignore
+ 
+       - name: Upload timings
++        if: ${{ !cancelled() }}
+         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+         with:
+-          name: benchmark_results_csv
+-          path: benchmark_results_*.csv
++          name: benchmark_results_json
++          path: benchmark_results/
+           if-no-files-found: ignore
+```
+
+**File**: `.gitignore` (modified, +1/-0)
+```diff
+@@ -61,3 +61,4 @@ src/lxml/etree_api.h
+ src/lxml/lxml.etree.c
+ src/lxml/lxml.etree.h
+ src/lxml/lxml.etree_api.h
++.benchmarks/
+```
+
+**File**: `MANIFEST.in` (modified, +2/-2)
+```diff
+@@ -3,7 +3,7 @@ include setup.py setupinfo.py versioninfo.py buildlibxml.py
+ include patch_lxml_deplibs.py libxslt-*backport*.patch
+ include test.py
+ include update-error-constants.py
+-include MANIFEST.in Makefile requirements.txt
++include MANIFEST.in Makefile requirements.txt benchmark-requirements.txt
+ include CHANGES.txt CREDITS.txt INSTALL.txt LICENSES.txt README.rst TODO.txt
+ include tools/*.py tools/manylinux/*.sh
+ include src/lxml/*.c src/lxml/html/*.c
+@@ -15,7 +15,7 @@ recursive-include src/lxml/isoschematron *.rng *.xsl *.txt
+ recursive-include src/lxml/tests *.rng *.rnc *.xslt *.xml *.dtd *.xsd *.sch *.html *.txt
+ recursive-include src/lxml/html/tests *.data *.txt
+ recursive-include samples *.xml
+-recursive-include benchmark *.py
++recursive-include benchmark *.py *.ini *.rst
+ recursive-include doc *.py *.txt *.html *.css *.xml *.mgp pubkey.asc Makefile
+ recursive-include doc/html/apidoc *.js *.png *.inv
+ recursive-include doc/s5/ui *.gif *.htc *.png *.js
+```
+
+**File**: `Makefile` (modified, +37/-5)
+```diff
+@@ -31,7 +31,7 @@ MANYLINUX_IMAGES= \
+ 	musllinux_1_1_x86_64 \
+     musllinux_1_1_aarch64
+ 
+-.PHONY: all inplace rebuild-sdist sdist build require-cython wheel_manylinux wheel
++.PHONY: bench bench_inplace bench-save bench-compare bench-docs all inplace rebuild-sdist sdist build require-cython wheel_manylinux wheel
+ 
+ all: inplace
+ 
+@@ -112,11 +112,43 @@ gdb_test_inplace: inplace
+ 	@echo "file $(PYTHON)\nrun test.py" > .gdb.command
+ 	gdb -x .gdb.command -d src -d src/lxml
+ 
++# The benchmarks need the pytest plugins from benchmark-requirements.txt.
++BENCH_PYTEST=PYTHONPATH=src $(PYTHON) -m pytest benchmark
++BENCHFLAGS=
++# Fail 'bench-compare' if a benchmark gets slower than this, e.g. "mean:5%".
++BENCH_THRESHOLD?=min:15%
++
++# Coverage tracing slows down the compiled modules, so the benchmarks never use a coverage build.
++# Run "make clean" first if the modules in src/ were built with coverage.
++bench_inplace bench-save bench-compare bench-docs: CYTHON_WITH_COVERAGE=
++
+ bench_inplace: inplace
+-	$(PYTHON) benchmark/bench_etree.py -i
+-	$(PYTHON) benchmark/bench_xpath.py -i
+-	$(PYTHON) benchmark/bench_xslt.py -i
+-	$(PYTHON) benchmark/bench_objectify.py -i
++	$(BENCH_PYTEST) $(BENCHFLAGS)
++
++# Save the timings of the current build as the baseline for 'bench-compare'.
++bench-save: inplace
++	$(BENCH_PYTEST) --benchmark-save=base $(BENCHFLAGS)
++
++# Compare against the latest 'bench-save' run of the current Python and print a one-line-per-benchmark table.
++# The table is printed even if a benchmark exceeds BENCH_THRESHOLD, and the target then still fails.
++bench-compare: inplace
++	@dir=.benchmarks/`$(PYTHON) -c 'from pytest_benchmark.utils import get_machine_id; print(get_machine_id())'`; \
++	base=`ls $$dir/*_base.json | tail -n 1`; \
++	$(BENCH_PYTEST) --benchmark-save=compare --benchmark-compare=$$base \
++		--benchmark-compare-fail=$(BENCH_THRESHOLD) $(BENCHFLAGS); \
++	status=$$?; \
++	new=`ls $$dir/*_compare.json | tail -n 1`; \
++	$(PYTHON) -m pytest_benchmark compare --between=min,median --group-by=group --name=short --sort=name $$base $$new; \
++	exit $$status
++
++# Refresh the timings in doc/performance.txt, for lxml and for xml.etree.ElementTree.
++# This runs every benchmark plus the tree setup times and rewrites the doc file in place.
++# The timings go to .benchmarks/doc/ and not into the saved runs of 'bench-compare'.
++bench-docs: inplace
++	mkdir -p .benchmarks/doc
++	$(BENCH_PYTEST) --setup-times --benchmark-json=.benchmarks/doc/lxml.json $(BENCHFLAGS)
++	$(BENCH_PYTEST) --setup-times --lib=et --benchmark-json=.benchmarks/doc/et.json $(BENCHFLAGS)
++	$(PYTHON) doc/update_performance_results.py .benchmarks/doc/lxml.json .benchmarks/doc/et.json
+ 
+ ftest_build: build
+ 	$(PYTHON) test.py -f $(TESTFLAGS) $(TESTOPTS)
+```
+
+**File**: `benchmark-requirements.txt` (added, +2/-0)
+```diff
+@@ -0,0 +1,2 @@
++pytest>=8.0
++pytest-benchmark>=5.1
+```
+
+**File**: `benchmark/README.rst` (added, +94/-0)
+```diff
+@@ -0,0 +1,94 @@
++lxml benchmarks
++===============
++
++The benchmarks are pytest tests that use the ``benchmark`` fixture. pytest-benchmark
++runs them.
++
++Setup
++-----
++
++Build lxml in place and install the benchmark dependencies::
++
++    python -m pip install -r requirements.txt -r benchmark-requirements.txt
++    make inplace
++
++``make bench`` builds lxml in place, runs every benchmark with pytest-benchmark
++and prints a table of timings. pytest-benchmark calibrates the number of rounds
++for each benchmark, so a benchmark runs many times. The build never uses coverage
++tracing. ``BENCHFLAGS`` passes extra options to pytest, for example
++``make bench BENCHFLAGS="-k xpath"``.
++
++``python -m pytest benchmark --benchmark-disable`` calls each benchmark once
++without timing it, which checks that the benchmarks work. Run it with
++``PYTHONPATH=src`` for an in-place build.
++
++Compare two versions locally
++----------------------------
++
++1. Save the timings of the baseline, for example on ``master``::
++
++       make bench-save
++
++2. Switch to your change and compare::
++
++       make bench-compare
++
++``bench-compare`` builds lxml in place, runs the benchmarks and compares them with the
++latest saved run. It exits with an error if a benchmark is more than 15% slower
++in its fastest round. Choose another threshold with
++``make bench-compare BENCH_THRESHOLD=mean:5%``. The format is ``STAT:PERCENT``,
++as in the pytest-benchmark option ``--benchmark-compare-fail``.
++
++The saved runs are in ``.benchmarks/``. Timings on a laptop are noisy, so close other
++programs and repeat a run before trusting a small difference.
++
++Refresh the timings in the documentation
++----------------------------------------
++
++``doc/performance.txt`` (published as ``performance.html``) lists timings for lxml
++and for ``xml.etree.ElementTree`` ("cET"), plus the tree setup times::
++
++    make bench-docs
++
++This builds lxml in place, runs the benchmarks for both libraries and rewrites the
++numbers in ``doc/performance.txt``. The raw results are in ``.benchmarks/doc/``.
++Review the diff, because the numbers depend on the machine. It takes a while, as
++pytest-benchmark calibrates each benchmark.
++
++The make target uses these options, which also work directly:
++
++- ``--lib=et`` runs the etree benchmarks against ``xml.etree.ElementTree``. Benchmarks
++  that need lxml (XPath, XSLT, objectify and the lxml-only parts of the etree API) are
++  marked ``lxml_only`` and deselected. The default is ``--lib=lxml``.
++- ``--setup-times`` adds the tree setup benchmarks of ``bench_setup.py``. They fill
++  the setup grid of the page and stay off by default, because regression checks do not
++  need them.
++- ``--benchmark-json=FILE`` saves the results for ``doc/update_performance_results.py``.
++  The make target does not use ``--benchmark-save``, so it leaves the baseline of
++  ``bench-compare`` alone.
++
++The script matches results to the lines of the page by benchmark name, tree and
++configuration. It leaves a line unchanged and prints it if the run has no matching
++benchmark, for example for combinations that the pytest benchmarks no longer run.
++
++The benchmark workflow on pull requests
++---------------------------------------
++
++The ``Benchmarks`` workflow runs on every pull request and every push that changes the
++sources, the benchmarks or the build. For Python 3.15, 3.15t
++and 3.12 it builds ``origin/master`` in place and saves the timings, builds the
++checked out revision and compares it with the saved timings. The comparison table is in
++the job summary, and the raw timings and the log are artifacts of the run. The job does
++not fail if a benchmark gets slower, because timings on shared runners are noisy.
++
++Write a benchmark
++-----------------
++
++- Put benchmarks in ``bench_*.py`` and name the functions ``test_*``.
++- Time only the operation. Build trees with the fixtures in ``conftest.py`` and
++  the helpers in ``trees.py``. The trees are shared between benchmarks, so a
++  benchmark must not change them.
++- Use the ``run_mutating`` fixture for benchmarks that modify a tree. It calls the
++  benchmark with a fresh copy of the tree for each round and keeps the copy out of the timing.
++- Keep the number of parameter combinations small, because pytest-benchmark runs each
++  benchmark many times.
+```
+
+**File**: `benchmark/bench_etree.py` (modified, +523/-368)
+```diff
+@@ -1,495 +1,650 @@
+ import copy
+ from io import BytesIO
+-from itertools import *
++from itertools import islice, repeat
+ 
+-import benchbase
+-from benchbase import (with_attributes, with_text, onlylib,
+-                       serialized, children, nochange,
+-                       anytree, widetree, widesubtree)
++import pytest
++
++# lxml.etree, or xml.etree.ElementTree with --lib=et.
++from trees import (
++    ALL_TREES, SEARCH_TAG, TEXT, UTEXT, attribute_variants, etree, on_trees,
++    text_attribute_variants, text_variants, get_tree,
++)
++
++# Variant combinations for the benchmarks that run on many trees and variants.
++# Dropped from the full matrix, as redundant: tree 1 (same size as tree 2, same
++# per-element work), and text/attribute pairs that only add a unicode and
++# attribute mix on top of the pairs below.
++SERIAL_TREES = on_trees(2, 3, 4)
++SERIAL_VARIANTS = text_attribute_variants((1, 0), (2, 0), (1, 1))
++COPY_VARIANTS = text_attribute_variants((0, 0), (1, 0), (2, 0), (1, 1))
+ 
+-TEXT  = "some ASCII text"
+-UTEXT = u"some klingon: \uF8D2"
+ 
+ ############################################################
+-# Benchmarks
++# Reading elements
+ ############################################################
+ 
+-class BenchMark(benchbase.TreeBenchMark):
+-    @anytree
+-    @nochange
+-    def bench_iter_children(self, root):
++@on_trees(4)
++def test_iter_children(benchmark, root):
++    def run():
+         for child in root:
+             pass
++    benchmark(run)
+ 
+-    @anytree
+-    @nochange
+-    def bench_iter_children_reversed(self, root):
++
++@on_trees(4)
++def test_iter_children_reversed(benchmark, root):
++    def run():
+         for child in reversed(root):
+             pass
++    benchmark(run)
++
+ 
+-    @anytree
+-    @nochange
+-    def bench_first_child(self, root):
+-        for i in self.repeat1000:
++@on_trees(4)
++def test_first_child(benchmark, root):
++    def run():
++        for i in range(1000):
+             child = root[0]
++    benchmark(run)
+ 
+-    @anytree
+-    @nochange
+-    def bench_last_child(self, root):
+-        for i in self.repeat1000:
++
++@on_trees(4)
++def test_last_child(benchmark, root):
++    def run():
++        for i in range(1000):
+             child = root[-1]
++    benchmark(run)
++
+ 
+-    @widetree
+-    @nochange
+-    def bench_middle_child(self, root):
++@on_trees(2)
++def test_middle_child(benchmark, root):
++    def run():
+         pos = len(root) // 2
+-        for i in self.repeat1000:
++        for i in range(1000):
+             child = root[pos]
++    benchmark(run)
++
+ 
+-    @nochange
+-    @with_attributes(False)
+-    @with_text(text=True)
+-    def bench_tostring_text_ascii(self, root):
+-        self.etree.tostring(root, method="text")
+-
+-    @nochange
+-    @with_attributes(False)
+-    @with_text(text=True, utext=True)
+-    def bench_tostring_text_unicode(self, root):
+-        self.etree.tostring(root, method="text", encoding='unicode')
+-
+-    @nochange
+-    @with_attributes(False)
+-    @with_text(text=True, utext=True)
+-    def bench_tostring_text_utf16(self, root):
+-        self.etree.tostring(root, method="text", encoding='UTF-16')
+-
+-    @nochange
+-    @with_attributes(False)
+-    @with_text(text=True, utext=True)
+-    @onlylib('lxe')
+-    @children
+-    def bench_tostring_text_utf8_with_tail(self, children):
++@on_trees(2)
++def test_len(benchmark, children):
++    def run():
+         for child in children:
+-            self.etree.tostring(child, method="text",
+-                                encoding='UTF-8', with_tail=True)
+-
+-    @nochange
+-    @with_attributes(True, False)
+-    @with_text(text=True, utext=True)
+-    def bench_tostring_utf8(self, root):
+-        self.etree.tostring(root, encoding='UTF-8')
+-
+-    @nochange
+-    @with_attributes(True, False)
+-    @with_text(text=True, utext=True)
+-    def bench_tostring_utf16(self, root):
+-        self.etree.tostring(root, encoding='UTF-16')
+-
+-    @nochange
+-    @with_attributes(True, False)
+-    @with_text(text=True, utext=True)
+-    def bench_tostring_utf8_unicode_XML(self, root):
+-        xml = self.etree.tostring(root, encoding='UTF-8').decode('UTF-8')
+-        self.etree.XML(xml)
+-
+-    @nochange
+-    @with_attributes(True, False)
+-    @with_text(text=True, utext=True)
+-    def bench_write_utf8_parse_bytesIO(self, root):
+-        f = BytesIO()
+-        self.etree.ElementTree(root).write(f, encoding='UTF-8')
+-        f.seek(0)
+-        self.etree.parse(f)
++            for _ in map(len, repeat(child, 20)):
++                pass
++    benchmark(run)
+ 
+-    @with_attributes(True, False)
+-    @with_text(text=True, utext=True)
+-    @serialized
+-    def bench_parse_bytesIO(self, root_xml):
+-        f = BytesIO(root_xml)
+-        self.etree.parse(f)
+-
+-    @with_attributes(True, False)
+-    @with_text(text=True, utext=True)
+-    @serialized
+-    def bench_XML(self, root_xml):
+-        self.etree.XML(root_xml)
+-
+-    @with_attributes(True, False)
+-    @with_text(text=True, utext=True)
+-    @serialized
+-    def bench_iterparse_bytesIO(self, root_
+```
+
+**File**: `benchmark/bench_objectify.py` (modified, +117/-79)
+```diff
+@@ -1,122 +1,160 @@
+-from itertools import *
++import pytest
++from lxml import etree, objectify
+ 
+-import benchbase
+-from benchbase import (with_text, children, nochange)
++import trees
++from trees import ALL_TREES, on_trees, text_variants
+ 
+-############################################################
+-# Benchmarks
+-############################################################
++# The whole module needs lxml, so --lib=et deselects it.
++pytestmark = pytest.mark.lxml_only
+ 
+-class BenchMark(benchbase.TreeBenchMark):
+-    repeat100  = range(100)
+-    repeat1000 = range(1000)
+-    repeat3000 = range(3000)
++_objectify_trees = {}
+ 
+-    def __init__(self, lib):
+-        from lxml import etree, objectify
+-        self.objectify = objectify
++
++@pytest.fixture
++def source_tree(tree_no, text_no, attrs_no):
++    "The shared tree, parsed into objectify elements."
++    key = (tree_no, text_no, attrs_no)
++    if key not in _objectify_trees:
+         parser = etree.XMLParser(remove_blank_text=True)
+-        lookup = objectify.ObjectifyElementClassLookup()
+-        parser.set_element_class_lookup(lookup)
+-        super(BenchMark, self).__init__(etree, parser)
+-
+-    @nochange
+-    def bench_attribute(self, root):
+-        "1 2 4"
+-        for i in self.repeat3000:
++        parser.set_element_class_lookup(objectify.ObjectifyElementClassLookup())
++        _objectify_trees[key] = etree.XML(trees.get_xml(*key), parser)
++    return _objectify_trees[key]
++
++
++@pytest.fixture
++def children(source_tree):
++    # Slicing an objectify element returns its same-tag siblings, not its children.
++    return source_tree.getchildren()
++
++
++# The attribute lookups need a "{abc}zzzzz" child, which tree 3 does not have.
++ATTRIBUTE_TREES = on_trees(1, 2, 4)
++
++
++@ATTRIBUTE_TREES
++def test_attribute(benchmark, root):
++    def run():
++        for i in range(3000):
+             root.zzzzz
++    benchmark(run)
++
+ 
+-    def bench_attribute_assign_int(self, root):
+-        "1 2 4"
+-        for i in self.repeat3000:
++@ATTRIBUTE_TREES
++def test_attribute_assign_int(run_mutating, fresh_root):
++    def run(root):
++        for i in range(3000):
+             root.XYZ = 5
++    run_mutating(run, fresh_root)
++
+ 
+-    def bench_attribute_assign_string(self, root):
+-        "1 2 4"
+-        for i in self.repeat3000:
++@ATTRIBUTE_TREES
++def test_attribute_assign_string(run_mutating, fresh_root):
++    def run(root):
++        for i in range(3000):
+             root.XYZ = "5"
++    run_mutating(run, fresh_root)
+ 
+-    @nochange
+-    def bench_attribute_cached(self, root):
+-        "1 2 4"
++
++@ATTRIBUTE_TREES
++def test_attribute_cached(benchmark, root):
++    def run():
+         cache = root.zzzzz
+-        for i in self.repeat3000:
++        for i in range(3000):
+             root.zzzzz
++    benchmark(run)
++
+ 
+-    @nochange
+-    def bench_attributes_deep(self, root):
+-        "1 2 4"
+-        for i in self.repeat3000:
++@ATTRIBUTE_TREES
++def test_attributes_deep(benchmark, root):
++    def run():
++        for i in range(3000):
+             root.zzzzz['{cdefg}a00001']
++    benchmark(run)
+ 
+-    @nochange
+-    def bench_attributes_deep_cached(self, root):
+-        "1 2 4"
++
++@ATTRIBUTE_TREES
++def test_attributes_deep_cached(benchmark, root):
++    def run():
+         cache1 = root.zzzzz
+         cache2 = cache1['{cdefg}a00001']
+-        for i in self.repeat3000:
++        for i in range(3000):
+             root.zzzzz['{cdefg}a00001']
++    benchmark(run)
++
+ 
+-    @nochange
+-    def bench_objectpath(self, root):
+-        "1 2 4"
+-        path = self.objectify.ObjectPath(".zzzzz")
+-        for i in self.repeat3000:
++@ATTRIBUTE_TREES
++def test_objectpath(benchmark, root):
++    def run():
++        path = objectify.ObjectPath(".zzzzz")
++        for i in range(3000):
+             path(root)
++    benchmark(run)
++
+ 
+-    @nochange
+-    def bench_objectpath_deep(self, root):
+-        "1 2 4"
+-        path = self.objectify.ObjectPath(".zzzzz.{cdefg}a00001")
+-        for i in self.repeat3000:
++@ATTRIBUTE_TREES
++def test_objectpath_deep(benchmark, root):
++    def run():
++        path = objectify.ObjectPath(".zzzzz.{cdefg}a00001")
++        for i in range(3000):
+             path(root)
++    benchmark(run)
+ 
+-    @nochange
+-    def bench_objectpath_deep_cached(self, root):
+-        "1 2 4"
++
++@ATTRIBUTE_TREES
++def test_objectpath_deep_cached(benchmark, root):
++    def run():
+         cache1 = root.zzzzz
+         cache2 = cache1['{cdefg}a00001']
+-        path = self.objectify.ObjectPath(".zzzzz.{cdefg}a00001")
+-        for i in self.repeat3000:
++        path = objectify.ObjectPath(".zzzzz.{cdefg}a00001")
++        for i in range(3000):
+             path(root)
++    benchmark(run)
++
+ 
+-    @with_text(text=True, utext=True, no_text=True)
+-    def bench_annotate(self, root):
+-        self.objectify.annotate(root)
++@ALL_TREES
++@text_variants(0, 1, 2)
++def test_annotate(run_mutating, fresh_root):
++    def run(root):
++        objectify.annotate(root)
++    run_mutating(run, fresh_root)
+ 
+-    @nochange
+-
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #635** (2026-12-05): Build: Pass vcpkg an absolute downloads directory (@pylaterreur)
-- **PR #634** (2026-12-04): Fix the dead webbrowser, Mercurial and hg-git links in the docs (@JuanFKurucz)
-- **PR #632** (2026-12-03): Build: bump softprops/action-gh-release from 3.0.4 to 3.0.5 in the github-actions group (@dependabot[bot])
-- **PR #627** (2026-12-05): Build: Use local Windows library archives without looking up the latest release first (@pylaterreur)
-- **PR #626** (2026-12-05): Tests: Remove the Windows library download tests again (@pylaterreur)
-- **PR #625** (2026-12-02): Tests: Fix the two PyPy test failures and stop writing test.xml into the current directory (@pylaterreur)
+- **PR #652** (2026-12-14): Match the libxml2/libxslt callback signatures exactly (@mkruskal-google)
+- **PR #647** (2026-12-15): Build: Download libiconv and zlib from mirrors if their sites fail (@pylaterreur)
+- **PR #645** (2026-12-11): CI: Make the PyPy jobs count, and remove outdated CI workarounds (@pylaterreur)
+- **PR #642** (2026-12-14): Create the DTD before calling the doctype() method of a parser target (@marco8154)
+- **PR #640** (2026-12-10): Add a regression test for the proxy lock deadlock in moveNodeToDocument() (@PLPeeters)
+- **PR #638** (2026-12-11): Do not resolve character references again in the soupparser (@Nayana-Naik73)
 
 ---
 
@@ -2418,34 +2588,3 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Avoid quadratic text building in the ElementMaker factories (GH-584)
-
-**RULE**:
-When implementing operations in `src/lxml/builder.pxd`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lxml/lxml. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `eb0210e0`: Avoid quadratic text building in the ElementMaker factories (GH-584). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/lxml/builder.pxd`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
-// Verified production-grade fix pattern:
-    cdef object _add_text
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eb0210e0` are properly handled with clean fallback behavior.
