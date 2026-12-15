@@ -6463,10 +6463,10 @@
     "repository": "temporalio/temporal",
     "platform": "github",
     "sourceUrl": "https://github.com/temporalio/temporal",
-    "sourceVersion": "d97384f4",
+    "sourceVersion": "8375b914",
     "license": "MIT",
-    "contentHash": "29f41dfea898d34ba14c8f40175b4953ed18f6cf472f6ce39b5a48653dd1d7de",
-    "lastHarvestedAt": "2026-12-14T04:51:08.015Z",
+    "contentHash": "0cfaff506db5570de82f5e8d23fb7cff36d7f9136cc40b5926fcc655a56ebf2e",
+    "lastHarvestedAt": "2026-12-15T06:48:01.700Z",
     "learningId": "learn-github-temporalio-temporal"
   },
   "mintplex-labs-anything-llm": {
@@ -8843,10 +8843,10 @@
     "repository": "kamgurgul/cpu-info",
     "platform": "github",
     "sourceUrl": "https://github.com/kamgurgul/cpu-info",
-    "sourceVersion": "0593252c",
+    "sourceVersion": "6953bf18",
     "license": "Apache-2.0",
-    "contentHash": "d1e0b537aa003188cf71cca6a0ff0fd525fe970b4afb92692e4f3462b111b544",
-    "lastHarvestedAt": "2026-12-08T12:44:47.555Z",
+    "contentHash": "a5f9857af95638625eafdf41689ca72ff21faf5b5150175bb7d67d8f8c2c130c",
+    "lastHarvestedAt": "2026-12-15T06:47:58.762Z",
     "learningId": "learn-github-kamgurgul-cpu-info"
   },
   "ugolbck-seofordev": {

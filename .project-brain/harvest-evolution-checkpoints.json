@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T06:36:18.078Z",
+  "last_updated": "2026-12-15T06:48:11.254Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-15T06:24:41.601Z",
+      "processed_at": "2026-12-15T06:48:09.301Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -213,7 +213,7 @@
       "staged_for_review": 1
     },
     "temporalio-temporal-learnings.md": {
-      "processed_at": "2026-12-14T04:51:18.100Z",
+      "processed_at": "2026-12-15T06:48:07.668Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1333,7 +1333,7 @@
       "staged_for_review": 1
     },
     "kamgurgul-cpu-info-learnings.md": {
-      "processed_at": "2026-12-08T12:45:00.948Z",
+      "processed_at": "2026-12-15T06:48:05.924Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4898,7 +4898,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10962,
+  "total_dossiers_evaluated": 10965,
   "total_canonical_promoted": 972,
-  "total_staged_for_review": 8148
+  "total_staged_for_review": 8151
 }

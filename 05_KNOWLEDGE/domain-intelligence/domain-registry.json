@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T06:36:17.596Z",
+  "last_updated": "2026-12-15T06:48:10.406Z",
   "total_records": 4107,
   "domains": {
     "A": {
@@ -9922,8 +9922,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "6c645896709f4c8f2c27c91a707954fba962ae94a79b5d39c08f06b45d91292d",
-      "created_at": "2026-12-15T06:24:42.718Z"
+      "content_hash": "665c8db3c55f1c49d26d68b0f7d8be424de2027acd9fc8fc4a678622157df516",
+      "created_at": "2026-12-15T06:48:10.406Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -21936,8 +21936,8 @@
       "title": "Architecture Intelligence: temporalio/temporal Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-temporalio-temporal-architecture-intelligence-temporalio-temporal-core-invariant.md",
       "repository": "temporalio/temporal",
-      "content_hash": "500b46d469a4595841f43bc116d941b28233bb0f89dae20573b5eda343f3fe39",
-      "created_at": "2026-12-12T08:59:47.121Z"
+      "content_hash": "d08bf1cf2ad477e1592924ebed9616d780d77a591dbdf1614188cb204744fb77",
+      "created_at": "2026-12-15T06:48:02.464Z"
     },
     "DOM-D-3FA9CA89": {
       "record_id": "DOM-D-3FA9CA89",
@@ -21996,8 +21996,8 @@
       "title": "Architecture Intelligence: temporalio-temporal-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-temporalio-temporal-learnings-architecture-intelligence-temporalio-temporal-lear.md",
       "repository": "temporalio-temporal-learnings",
-      "content_hash": "3378e76ecdb203f8d6f4635e0824756592735432c9d55202cfb48a102f517279",
-      "created_at": "2026-12-12T09:00:26.624Z"
+      "content_hash": "7d2b71fe842d92aaa5b12102d6918ecb5722312d34ac0536589148738a95541f",
+      "created_at": "2026-12-15T06:48:08.671Z"
     },
     "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants",
@@ -37582,8 +37582,8 @@
       "title": "Architecture Intelligence: kamgurgul/cpu-info Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kamgurgul-cpu-info-architecture-intelligence-kamgurgul-cpu-info-core-invariants.md",
       "repository": "kamgurgul/cpu-info",
-      "content_hash": "4527f53fe2d2932fbd9e99dc9e39156862e06f96b7356cb14a2f872db8c75528",
-      "created_at": "2026-12-08T12:44:48.133Z"
+      "content_hash": "253608e69401e39df63a9107d0372100d8f3a2584e82c66b0964b88d17e6b5da",
+      "created_at": "2026-12-15T06:47:59.583Z"
     },
     "domain_intelligence-architecture-intelligence-kamgurgul-cpu-info-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kamgurgul-cpu-info-learnings-core-invariants",
@@ -37591,8 +37591,8 @@
       "title": "Architecture Intelligence: kamgurgul-cpu-info-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kamgurgul-cpu-info-learnings-architecture-intelligence-kamgurgul-cpu-info-learni.md",
       "repository": "kamgurgul-cpu-info-learnings",
-      "content_hash": "55fa6093cfb2f6ffadbf3f40ebe59586e2580b0ef259b1c5dc82ee7f94a243fa",
-      "created_at": "2026-12-08T12:45:01.715Z"
+      "content_hash": "e6c1ec10aa6331147d218b74cc3e4075fe3f9640527f1060d06e728b86bfc719",
+      "created_at": "2026-12-15T06:48:07.038Z"
     },
     "domain_intelligence-design-intelligence-kianuni-erosion-cn-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-kianuni-erosion-cn-core-invariants",

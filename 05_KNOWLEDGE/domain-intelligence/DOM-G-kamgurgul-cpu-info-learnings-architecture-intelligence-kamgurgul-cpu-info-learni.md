@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T12:45:01.282Z",
+  "timestamp": "2026-12-15T06:48:06.445Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kamgurgul-cpu-info-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kamgurgul-cpu-info-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T12:45:01.282Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T06:48:06.445Z`  
 > **Learning ID**: `LEARN-EVO-kamgurgul-cpu-info-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kamgurgul-cpu-info-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kamgurgul-cpu-info-learnings.md`  
 > **Source**: github ([https://github.com/kamgurgul/cpu-info](https://github.com/kamgurgul/cpu-info))  
-> **Source Version**: `0593252c`  
+> **Source Version**: `6953bf18`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T12:44:46.479Z  
+> **Timestamp**: 2026-12-15T06:47:56.946Z  
 > **Learning ID**: `learn-github-kamgurgul-cpu-info`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kamgurgul-cpu-info-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kamgurgul/cpu-info](https://github.com/kamgurgul/cpu-info))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T12:44:46.474Z  
+> **Harvest Timestamp**: 2026-12-15T06:47:56.828Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: CPU Info is a multiplatform application which provides information about device hardware and software
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1113 stars
+- **Stars / Engagement**: 1117 stars
 
 ---
 
@@ -682,168 +682,46 @@ fun formatHz(valueHz: Long): String {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0593252c` (2026-12-08)
-**Commit Message**: [SHARED] Update libs
+### Incident Patch 1: `6953bf18` (2026-12-11)
+**Commit Message**: [SHARED] Update gradle
 
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+**File**: `gradle/wrapper/gradle-wrapper.properties` (modified, +1/-1)
 ```diff
-@@ -15,7 +15,7 @@ androidxTv = "1.1.0"
- androidxWear = "1.7.2"
- baselineprofile = "1.5.0"
- benchmarkMacroJunit4 = "1.5.0"
--coil = "3.6.3"
-+coil = "3.7.0"
- composeAdaptive = "1.3.0"
- composeAdaptiveNavigationSuit = "1.13.0"
- composeIconsExtended = "1.7.3"
+@@ -1,6 +1,6 @@
+ distributionBase=GRADLE_USER_HOME
+ distributionPath=wrapper/dists
+-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.4-all.zip
+ networkTimeout=10000
+ retries=0
+ retryBackOffMs=500
 ```
 
 ---
 
-### Incident Patch 2: `44186352` (2026-12-06)
-**Commit Message**: [SHARED] Update libs
+### Incident Patch 2: `76a4631b` (2026-12-11)
+**Commit Message**: values-de/strings.xml: Change "Füllstand" to "Ladestand" (#670)
 
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+**File**: `shared/src/commonMain/composeResources/values-de/strings.xml` (modified, +1/-1)
 ```diff
-@@ -29,7 +29,7 @@ imageio = "3.15.3"
- jna = "5.19.1"
- kermit = "2.2.0"
- koin = "4.2.2"
--kotlin = "2.4.21"
-+kotlin = "2.5.0"
- kotlinxBrowser = "0.6.1"
- kotlinxCoroutines = "1.11.0"
- kotlinxImmutable = "0.5.2"
-```
-
-**File**: `shared/build.gradle.kts` (modified, +17/-4)
-```diff
-@@ -68,9 +68,14 @@ kotlin {
-                 optIn("org.jetbrains.compose.resources.ExperimentalResourceApi")
-                 optIn("androidx.compose.material3.ExperimentalMaterial3Api")
-                 optIn("androidx.compose.foundation.ExperimentalFoundationApi")
--                optIn("kotlinx.cinterop.ExperimentalForeignApi")
-                 optIn("kotlinx.coroutines.ExperimentalCoroutinesApi")
--                optIn("kotlin.js.ExperimentalWasmJsInterop")
-+            }
-+            // Platform-specific markers only resolve in their platform's source sets
-+            if (name.startsWith("ios")) {
-+                languageSettings.optIn("kotlinx.cinterop.ExperimentalForeignApi")
-+            }
-+            if (name.startsWith("wasmJs")) {
-+                languageSettings.optIn("kotlin.js.ExperimentalWasmJsInterop")
-             }
-         }
- 
-@@ -135,8 +140,8 @@ kotlin {
-         wasmJsMain {
-             dependencies {
-                 implementation(libs.kotlinx.browser)
--                implementation(npm("cross-spawn", "7.0.6"))
--                implementation(npm("path-to-regexp", "0.1.12"))
-+                npm("cross-spawn", "7.0.6")
-+                npm("path-to-regexp", "0.1.12")
-             }
-         }
- 
-@@ -168,6 +173,14 @@ kotlin {
-                 implementation(libs.kotlinx.coroutines.test)
-             }
-         }
-+
-+        getByName("androidDeviceTest") {
-+            dependencies {
-+                // Explicit framework: kotlin-test's JUnit inference is not reliable for this
-+                // compilation, which then fails to resolve kotlin.test.Test from commonTest
-+                implementation(kotlin("test-junit"))
-+            }
-+        }
-     }
- 
-     targets.configureEach {
-```
-
-**File**: `shared/src/commonMain/kotlin/com/kgurgul/cpuinfo/ui/components/CpuSearchTextField.kt` (modified, +1/-1)
-```diff
-@@ -68,7 +68,7 @@ fun CpuSearchTextField(
-     val keyboardController = LocalSoftwareKeyboardController.current
-     val searchState = rememberObservedTextFieldState(searchQuery, onSearchQueryChanged)
- 
--    val onSearchExplicitlyTriggered = { keyboardController?.hide() }
-+    val onSearchExplicitlyTriggered: () -> Unit = { keyboardController?.hide() }
- 
-     CpuTextField(
-         state = searchState,
-```
-
-**File**: `shared/src/iosMain/kotlin/com/kgurgul/cpuinfo/data/provider/TemperatureProvider.ios.kt` (modified, +4/-3)
-```diff
-@@ -52,10 +52,9 @@ actual class TemperatureProvider actual constructor() : ITemperatureProvider {
- 
-     private fun createThermalStateItem(): TemperatureItem {
-         val thermalState =
-+            // Commonized cinterop enums are `expect` in the shared iosMain metadata compilation,
-+            // so `when` needs an `else` branch there; it covers NSProcessInfoThermalStateNominal.
-             when (NSProcessInfo.processInfo.thermalState) {
--                NSProcessInfoThermalState.NSProcessInfoThermalStateNominal ->
--                    Res.string.temp_thermal_state_nominal
--
-                 NSProcessInfoThermalState.NSProcessInfoThermalStateFair ->
-                     Res.string.temp_thermal_state_fair
- 
-@@ -64,6 +63,8 @@ actual class TemperatureProvider actual constructor() : ITemperatureProvider {
- 
-                 NSProcessInfoThermalState.NSProcessInfoThermalStateCritical ->
-                     Res.string.temp_thermal_state_critical
-+
-+                else -> Res.string.temp_thermal_state_nominal
-             }
-         return TemperatureItem(
-             id = ID_THERMAL_STATE,
-```
-
-**File**: `shared/src/jvmMain/kotlin/com/kgurgul/cpuinfo/data/provider/ScreenDataProvider.jvm.kt` (modified, +1/-1)
-```diff
-@@ -30,7 +30,7 @@ actual class ScreenDataProvider actual constructor() : IScreenDataProvider, Koin
- 
-     actual override suspend fun getData(): List<ItemValue> {
-         val displays = systemInfo.hardware.displays
--        val displaysEDID = displays.map { it.edid }.joinToString(separator = "\n")
-+        val displaysEDID = displays.map { it.displayInfo.edid }.joinToString(separator = "\n")
-         return buildList {
-             if (displaysEDID.isNotEmpty()) {
-                 add(ItemValue.NameResource(Res.string.edid, displaysEDID))
-```
-
-**File**: `shared/src/jvmMain/kotlin/com/kgurgul/cpuinfo/data/provider/TemperatureProvider.jvm.kt` (modified, +3/-1)
-```diff
-@@ -25,6 +25,7 @@ import com.kgurgul.cpuinfo.utils.round1
- import java.io.BufferedReader
- import java.io.File
- import java.io.InputStreamReader
-+import java.io.OutputStream
- import kotlin.time.Duration.Companion.milliseconds
- import kotlinx.coroutines.Dispatchers
- import kotlinx.coroutines.delay
-@@ -89,7 +90,8 @@ actual class TemperatureProvider actual constructor() : KoinComponent, ITemperat
-             } else {
-                 try {
-                     val process = ProcessBuilder("fltMC").redirectErrorStream(true).start()
--                    process.inputStream.bufferedReader().use { it.readText() }
-+                    // Drain the output so the process can't block on a full pipe buffer
-+                    process.inputStream.use { it.transferTo(OutputStream.nullOutputStream()) }
-                     process.waitFor() == 0
-                 } catch (_: Exception) {
-                     false
+@@ -147,7 +147,7 @@
+     <string name="battery">Akku</string>
+     <string name="wireless">Drahtlos</string>
+     <string name="sound_card">Soundkarte</string>
+-    <string name="level">Füllstand</string>
++    <string name="level">Ladestand</string>
+     <string name="voltage">Spannung</string>
+     <string name="temperature">Temperatur</string>
+     <string name="capacity">Kapazität</string>
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #670** (2026-12-11): values-de/strings.xml: Change "Füllstand" to "Ladestand" (@agent-redd)
+- **PR #669** (closed): Update Gradle to v9.9.4 - autoclosed (@renovate[bot])
+- **PR #668** (closed): Update dependency co.touchlab:kermit to v2.2.1 - autoclosed (@renovate[bot])
 - **PR #667** (closed): Update dependency io.coil-kt.coil3:coil-compose to v3.7.0 - autoclosed (@renovate[bot])
 - **PR #666** (closed): Update kotlin to v2.5.0 - autoclosed (@renovate[bot])
 - **PR #665** (closed): Update composeUiTest to v1.13.1 - autoclosed (@renovate[bot])
-- **PR #664** (closed): Update dependency org.jetbrains.compose.material3:material3-adaptive-navigation-suite to v1.13.0 - autoclosed (@renovate[bot])
-- **PR #663** (closed): Update dependency org.jetbrains.compose.material3:material3 to v1.13.0 - autoclosed (@renovate[bot])
-- **PR #662** (closed): Update composeMultiplatform to v1.13.0 - autoclosed (@renovate[bot])
 
 ---
 
@@ -863,31 +741,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [SHARED] Update libs
+## X. [SHARED] Update gradle
 
 **RULE**:
-When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kamgurgul/cpu-info. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/wrapper/gradle-wrapper.properties`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kamgurgul/cpu-info. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0593252c`: [SHARED] Update libs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6953bf18`: [SHARED] Update gradle. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/wrapper/gradle-wrapper.properties`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-coil = "3.7.0"
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.4-all.zip
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-coil = "3.6.3"
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-all.zip
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0593252c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6953bf18` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

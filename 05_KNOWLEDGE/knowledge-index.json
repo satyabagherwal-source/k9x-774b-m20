@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T06:36:17.854Z",
+  "last_updated": "2026-12-15T06:48:10.982Z",
   "total_verified_learnings": 9322,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35859,
+  "total_items": 35863,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c645896709f4c8f2c27c91a707954fba962ae94a79b5d39c08f06b45d91292d",
+      "content_hash": "665c8db3c55f1c49d26d68b0f7d8be424de2027acd9fc8fc4a678622157df516",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T06:24:42.718Z"
+      "persisted_at": "2026-12-15T06:48:10.406Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "d68aaf46125ef4cca141d96dad717768094fa289629433a3fe3ac325f774d147",
+      "content_hash": "7d0ef479af664791cad29d39e1da77e4b93416d45acb3853911cff33378667c1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T06:24:43.286Z"
+      "persisted_at": "2026-12-15T06:48:10.982Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -217000,8 +217000,8 @@
       "slug": "temporalio-temporal",
       "platform": "github",
       "source_url": "https://github.com/temporalio/temporal",
-      "source_version": "d97384f4",
-      "content_hash": "29f41dfea898d34ba14c8f40175b4953ed18f6cf472f6ce39b5a48653dd1d7de",
+      "source_version": "8375b914",
+      "content_hash": "0cfaff506db5570de82f5e8d23fb7cff36d7f9136cc40b5926fcc655a56ebf2e",
       "dossier_path": "07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
       "promoted_rules": [
@@ -217124,6 +217124,11 @@
           "number": 13918,
           "title": "missing go.temporal.io/api checksum in mixedbrain go.sum",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14120,
+          "title": "Preventing writes after graceful failover for non-buffered events",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217131,7 +217136,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T04:51:07.549Z",
+      "verified_at": "2026-12-15T06:48:01.298Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217185,10 +217190,10 @@
       "relative_path": "08_VERIFICATION/temporalio-temporal-verification-protocol-empirical-defect-shield-for-temporalio.md",
       "title": "Verification Protocol: Empirical Defect Shield for temporalio/temporal",
       "repository": "temporalio/temporal",
-      "source_version": "d97384f4",
-      "content_hash": "7c016d3563d065a3f047900cd382d5f108f739caa9999a7391bc70c61bc6f86d",
+      "source_version": "8375b914",
+      "content_hash": "bd95241947ef9186175319b287a81f29775d0791b7fe71cfd45d436391f12c59",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T04:51:09.361Z"
+      "persisted_at": "2026-12-15T06:48:02.862Z"
     },
     "learn-github-alibaba-zvec": {
       "learning_id": "learn-github-alibaba-zvec",
@@ -217390,9 +217395,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for temporalio-temporal-learnings",
       "repository": "temporalio-temporal-learnings",
       "source_version": "HEAD",
-      "content_hash": "cddc6b9c77e3d742e8fd43cfb7cc868b998dfb7d023db1690458abd52425358b",
+      "content_hash": "2735757c13066a8115db78817a7f51ba2564346fdce5122a6c0ed08bcd7aae16",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T04:51:20.072Z"
+      "persisted_at": "2026-12-15T06:48:08.976Z"
     },
     "candidate_directive-turbo-constrain-record-int8-kernels-to-dispatched-isa": {
       "item_id": "candidate_directive-turbo-constrain-record-int8-kernels-to-dispatched-isa",
@@ -257541,10 +257546,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-temporalio-temporal-architecture-intelligence-temporalio-temporal-core-invariant.md",
       "title": "Architecture Intelligence: temporalio/temporal Core Invariants",
       "repository": "temporalio/temporal",
-      "source_version": "33f8ae8b",
-      "content_hash": "500b46d469a4595841f43bc116d941b28233bb0f89dae20573b5eda343f3fe39",
+      "source_version": "8375b914",
+      "content_hash": "d08bf1cf2ad477e1592924ebed9616d780d77a591dbdf1614188cb204744fb77",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T08:59:47.121Z"
+      "persisted_at": "2026-12-15T06:48:02.464Z"
     },
     "rule-7277": {
       "learning_id": "rule-7277",
@@ -257592,9 +257597,9 @@
       "title": "Architecture Intelligence: temporalio-temporal-learnings Core Invariants",
       "repository": "temporalio-temporal-learnings",
       "source_version": "HEAD",
-      "content_hash": "3378e76ecdb203f8d6f4635e0824756592735432c9d55202cfb48a102f517279",
+      "content_hash": "7d2b71fe842d92aaa5b12102d6918ecb5722312d34ac0536589148738a95541f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T09:00:26.624Z"
+      "persisted_at": "2026-12-15T06:48:08.671Z"
     },
     "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants",
@@ -271664,8 +271669,8 @@
       "slug": "kamgurgul-cpu-info",
       "platform": "github",
       "source_url": "https://github.com/kamgurgul/cpu-info",
-      "source_version": "0593252c",
-      "content_hash": "d1e0b537aa003188cf71cca6a0ff0fd525fe970b4afb92692e4f3462b111b544",
+      "source_version": "6953bf18",
+      "content_hash": "a5f9857af95638625eafdf41689ca72ff21faf5b5150175bb7d67d8f8c2c130c",
       "dossier_path": "07_PROJECT_LEARNING/kamgurgul-cpu-info-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kamgurgul-cpu-info-learnings.md",
       "promoted_rules": [
@@ -271688,6 +271693,11 @@
           "number": 11853,
           "title": "[SHARED] Update storage UI",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14119,
+          "title": "[SHARED] Update gradle",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -271695,7 +271705,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T12:44:47.224Z",
+      "verified_at": "2026-12-15T06:47:58.300Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271749,10 +271759,10 @@
       "relative_path": "08_VERIFICATION/kamgurgul-cpu-info-verification-protocol-empirical-defect-shield-for-kamgurgul-c.md",
       "title": "Verification Protocol: Empirical Defect Shield for kamgurgul/cpu-info",
       "repository": "kamgurgul/cpu-info",
-      "source_version": "0593252c",
-      "content_hash": "5035a02afa929849731173cce6d1f229c21de0299ec7dc15395b0214b17e3f76",
+      "source_version": "6953bf18",
+      "content_hash": "9ba80d2146975e5b79c8e1e47fb55a8545d0e38879108947656da9e7a2441725",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T12:44:48.387Z"
+      "persisted_at": "2026-12-15T06:48:00.016Z"
     },
     "candidate_directive-run-validateandnormalizeconfig-in-ordered-phases": {
       "item_id": "candidate_directive-run-validateandnormalizeconfig-in-ordered-phases",
@@ -271950,9 +271960,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kamgurgul-cpu-info-learnings",
       "repository": "kamgurgul-cpu-info-learnings",
       "source_version": "HEAD",
-      "content_hash": "9836db95f32fdad4fb49a1f8b6ae8701b1275a75fec55486efd87874673cb2e9",
+      "content_hash": "a756b23a779a7e04696e659180efb54c19725b0e420c4a46db446865dc957724",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T12:45:01.965Z"
+      "persisted_at": "2026-12-15T06:48:07.344Z"
     },
     "candidate_directive-normalize-run-validateandnormalizeconfig-in-ordered-phases": {
       "item_id": "candidate_directive-normalize-run-validateandnormalizeconfig-in-ordered-phases",
@@ -323231,10 +323241,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kamgurgul-cpu-info-architecture-intelligence-kamgurgul-cpu-info-core-invariants.md",
       "title": "Architecture Intelligence: kamgurgul/cpu-info Core Invariants",
       "repository": "kamgurgul/cpu-info",
-      "source_version": "0593252c",
-      "content_hash": "4527f53fe2d2932fbd9e99dc9e39156862e06f96b7356cb14a2f872db8c75528",
+      "source_version": "6953bf18",
+      "content_hash": "253608e69401e39df63a9107d0372100d8f3a2584e82c66b0964b88d17e6b5da",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T12:44:48.133Z"
+      "persisted_at": "2026-12-15T06:47:59.583Z"
     },
     "rule-9553": {
       "learning_id": "rule-9553",
@@ -323381,9 +323391,9 @@
       "title": "Architecture Intelligence: kamgurgul-cpu-info-learnings Core Invariants",
       "repository": "kamgurgul-cpu-info-learnings",
       "source_version": "HEAD",
-      "content_hash": "55fa6093cfb2f6ffadbf3f40ebe59586e2580b0ef259b1c5dc82ee7f94a243fa",
+      "content_hash": "e6c1ec10aa6331147d218b74cc3e4075fe3f9640527f1060d06e728b86bfc719",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T12:45:01.715Z"
+      "persisted_at": "2026-12-15T06:48:07.038Z"
     },
     "learn-github-kianuni-erosion-cn": {
       "learning_id": "learn-github-kianuni-erosion-cn",
@@ -464952,9 +464962,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e4ba86312da355fbb8b6f7bdab65b3c742ff99f598fba90b3bb63d1fc5755490",
+      "content_hash": "387dd0d409585f14a2699eedfc43935661578ef6db79048039ac82b6d70280a2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T06:24:43.024Z"
+      "persisted_at": "2026-12-15T06:48:10.711Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -491733,13 +491743,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GYGJ-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-B4LU-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea4262321e51e82b7294be1885bf6d5161a4ee59df8c7b493973139ee6a69d4e",
+      "content_hash": "e2ded05372a84f03cc17beea0d4015cc81d6f2dcaea47215b8cd5648e4bfcd06",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T06:24:42.361Z"
+      "persisted_at": "2026-12-15T06:48:10.003Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
@@ -501615,6 +501625,58 @@
       "content_hash": "8ceb6a99f000dad4e6049025837f2d840f72d8bceb1bc7c08f1ecc3f70bb1f61",
       "domain_letter": "H",
       "persisted_at": "2026-12-15T06:36:15.838Z"
+    },
+    "rule-14119": {
+      "learning_id": "rule-14119",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14119,
+      "title": "[SHARED] Update gradle",
+      "source_url": "https://github.com/kamgurgul/cpu-info",
+      "source_version": "6953bf18",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T06:47:58.300Z"
+    },
+    "candidate_directive-shared-update-gradle": {
+      "item_id": "candidate_directive-shared-update-gradle",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B1ZK-shared-update-gradle.md",
+      "title": "[SHARED] Update gradle",
+      "repository": "kamgurgul-cpu-info-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bc34714310843625e7b823a2e9ea387bd871b066c77850885fcab1202c9c90f3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T06:48:06.609Z"
+    },
+    "rule-14120": {
+      "learning_id": "rule-14120",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14120,
+      "title": "Preventing writes after graceful failover for non-buffered events",
+      "source_url": "https://github.com/temporalio/temporal",
+      "source_version": "8375b914",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T06:48:01.298Z"
+    },
+    "candidate_directive-preventing-writes-after-graceful-failover-for-non-buffered-events": {
+      "item_id": "candidate_directive-preventing-writes-after-graceful-failover-for-non-buffered-events",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B3BJ-preventing-writes-after-graceful-failover-for-non-buffered-events.md",
+      "title": "Preventing writes after graceful failover for non-buffered events",
+      "repository": "temporalio-temporal-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4773ebace2769b2c329300790ef1263271457c2a3954e90cb76aeb7e493055b0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T06:48:08.342Z"
     }
   },
   "ai-builder-brain": {

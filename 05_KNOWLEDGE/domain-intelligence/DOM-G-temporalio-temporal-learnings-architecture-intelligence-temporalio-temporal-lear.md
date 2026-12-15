@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T09:00:26.131Z",
+  "timestamp": "2026-12-15T06:48:08.168Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-temporalio-temporal-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [temporalio-temporal-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T09:00:26.131Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T06:48:08.168Z`  
 > **Learning ID**: `LEARN-EVO-temporalio-temporal-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 82%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from temporalio-temporal-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source**: github ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
-> **Source Version**: `33f8ae8b`  
+> **Source Version**: `8375b914`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T08:59:45.220Z  
+> **Timestamp**: 2026-12-15T06:47:59.881Z  
 > **Learning ID**: `learn-github-temporalio-temporal`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T08:59:45.216Z  
+> **Harvest Timestamp**: 2026-12-15T06:47:59.875Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Temporal service
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 25027 stars
+- **Stars / Engagement**: 25072 stars
 
 ---
 
@@ -2129,705 +2129,559 @@ func (x *WorkflowMutableStateMutation) ProtoReflect() protoreflect.Message {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `33f8ae8b` (2026-12-11)
-**Commit Message**: Dynamic partitioning: merge scale state when switching backlog managers (#13390)
+### Incident Patch 1: `94484641` (2026-12-14)
+**Commit Message**: Preventing writes after graceful failover for non-buffered events (#13708)
 
 ## What changed?
-When switching backlog managers, merge partition scaling state to
-initialize the new metadata.
+Check if a triggering write after graceful failover is a buffered event
+or not.
 
 ## Why?
-The priority and fairness backlog managers maintain separate metadata
-records, and dynamic partitioning scaling state is stored in the
-metadata. When switching metadata, we need to merge+copy the scale state
-to avoid losing track of partitions that may have backlog.
+It's possible for a write on the standby to be made using the
+lastWriteVersion when LoadMutableState is called. This creates a losing
+branch that shouldn't impact the winning workflow history but is still
+conflict resolution occurring on a graceful failover.
 
 ## How did you test it?
-- [ ] built
+- [x] built
 - [ ] run locally and tested manually
 - [ ] covered by existing tests
 - [x] added new unit test(s)
 - [x] added new functional test(s)
 
-**File**: `service/matching/backlog_manager_test.go` (modified, +1/-1)
+**File**: `service/history/workflow/mutable_state_impl.go` (modified, +7/-1)
 ```diff
-@@ -99,7 +99,7 @@ func (s *BacklogManagerTestSuite) SetupTest() {
- 	s.ptqMgr = NewMockphysicalTaskQueueManager(s.controller)
- 	s.ptqMgr.EXPECT().QueueKey().Return(queue).AnyTimes()
- 	s.ptqMgr.EXPECT().GetFairnessWeightOverrides().AnyTimes().Return(fairnessWeightOverrides{ /* To avoid deadlock with gomock method */ })
--	s.ptqMgr.EXPECT().StartScaleManager(gomock.Any()).AnyTimes()
-+	s.ptqMgr.EXPECT().StartScaleManager(gomock.Any(), gomock.Any()).AnyTimes()
- 	// New task queues assume the other table may have tasks (to allow migration), so draining gets set up.
- 	s.ptqMgr.EXPECT().SetupDraining().AnyTimes()
- 
-```
-
-**File**: `service/matching/bits.go` (modified, +16/-1)
-```diff
-@@ -1,6 +1,9 @@
- package matching
- 
--import "math/bits"
-+import (
-+	"math/bits"
-+	"slices"
-+)
- 
- // bitSet encapsulates simple bit manipulation functions on a uint64 slice.
- type bitSet []uint64
-@@ -32,6 +35,18 @@ func (bs bitSet) set(i int32) bitSet {
- 	return bs
- }
- 
-+// union returns the bitwise or of two bit sets. It does not modify either input.
-+func (bs bitSet) union(other bitSet) bitSet {
-+	if len(bs) < len(other) {
-+		bs, other = other, bs
-+	}
-+	out := slices.Clone(bs)
-+	for i, w := range other {
-+		out[i] |= w
-+	}
-+	return out
-+}
-+
- // clear clears a bit (and shrinks the slice to the minimum required).
- // note: caller must assign the result, as with append.
- func (bs bitSet) clear(i int32) bitSet {
-```
-
-**File**: `service/matching/bits_test.go` (modified, +13/-0)
-```diff
-@@ -6,6 +6,19 @@ import (
- 	"github.com/stretchr/testify/require"
- )
- 
-+func TestBitSetUnion(t *testing.T) {
-+	a := bitSet{0b0101}
-+	b := bitSet{0b0011, 1}
-+	require.Equal(t, bitSet{0b0111, 1}, a.union(b))
-+	require.Equal(t, bitSet{0b0111, 1}, b.union(a))
-+	require.Equal(t, bitSet{0b0101}, a, "must not modify input")
-+	require.Equal(t, bitSet{0b0011, 1}, b, "must not modify input")
-+
-+	require.Equal(t, a, a.union(nil))
-+	require.Equal(t, a, bitSet(nil).union(a))
-+	require.Empty(t, bitSet(nil).union(nil))
-+}
-+
- func TestBitSet(t *testing.T) {
- 	var bs bitSet
- 
-```
-
-**File**: `service/matching/db.go` (modified, +6/-0)
-```diff
-@@ -488,6 +488,12 @@ func (db *taskQueueDB) SetOtherHasTasks(ctx context.Context, value bool) error {
- 	return db.updateTaskQueueLocked(ctx, false)
- }
- 
-+func (db *taskQueueDB) getScaleState() *persistencespb.PartitionScaleState {
-+	db.Lock()
-+	defer db.Unlock()
-+	return db.scaleState
-+}
-+
- // UpdateScaleState sets the partition scale state (in memory). If syncToDB is true, it also tries to persist it to the DB.
- // If syncToDB is false, ctx is not used.
- func (db *taskQueueDB) UpdateScaleState(ctx context.Context, scaleState *persistencespb.PartitionScaleState, syncToDB bool) error {
-```
-
-**File**: `service/matching/fair_backlog_manager.go` (modified, +3/-2)
-```diff
-@@ -144,8 +144,9 @@ func (c *fairBacklogManagerImpl) initState(state taskQueueState, err error) {
- 
- 	// Pass scale info back to physical tq from unversioned (default) queue.
- 	// This must be done before c.initializedError.Set().
--	if c.queueKey().Partition().IsRoot() && !c.queueKey().IsVersioned() && !c.isDraining {
--		c.pqMgr.StartScaleManager(state.scaleState)
-+	// If we're going to set up draining, let the draining manager do it, so it can merge state.
-+	if c.queueKey().Partition().IsRoot() && !c.queueKey().IsVersioned() && (c.isDraining || !state.otherHasTasks) {
-+		c.pqMgr.StartScaleManager(state.scaleState, c.isDraining)
+@@ -9655,7 +9655,7 @@ func (ms *MutableStateImpl) startTransactionHandleWorkflowTaskFailover() (bool,
+ 	// NOTE: namespace cache version change may occur after seeing events with higher version
+ 	//  meaning that the flush buffer logic in NDC branch manager should be kept.
+ 	//
+-	// 1. active -> passive => fail workflow task & flush buffer using last write version
++	// 1. active -> passive => fail workflow task & flush buffer using last write version, only if there are buffered events
+ 	// 2. active -> active => fail workflow task & flush buffer using last write version
+ 	// 3. passive -> active => fail workflow task using current version, no buffered events
+ 	// 4. passive -> passive => no buffered events, since always passive, nothing to be done
+@@ -9669,6 +9669,12 @@ func (ms *MutableStateImpl) startTransactionHandleWorkflowTaskFailover() (bool,
+ 		return false, nil
  	}
  
- 	if state.otherHasTasks {
-```
-
-**File**: `service/matching/physical_task_queue_manager.go` (modified, +35/-2)
-```diff
-@@ -305,8 +305,41 @@ func (c *physicalTaskQueueManagerImpl) WaitUntilInitialized(ctx context.Context)
- 	return err
- }
- 
--// StartScaleManager is called by backlog manager after it's loaded metadata from the default queue. (New matcher only.)
--func (c *physicalTaskQueueManagerImpl) StartScaleManager(scaleState *persistencespb.PartitionScaleState) {
-+// StartScaleManager is called by a backlog manager of the root partition's default queue after
-+// it's loaded metadata. If there's no draining backlog manager, the active one calls this with
-+// its scale state. Otherwise, the draining one calls this with fromDraining=true and the scale
-+// state from the other table.
-+//
-+// Scale state is stored in task queue metadata, and the fairness and non-fairness tables have
-+// separate metadata, so when we switch, the active one may have missing or stale scale state.
-+// The active backlog manager defers starting the scale manager when it has a draining backlog
-+// manager, so we can merge in the other table's scale state here first.
-+//
-+// This is sufficient to never lose track of partitions with backlog, without having to read
-+// both metadata records on every load:
-+//   - The draining backlog manager always writes OtherHasTasks=true to its own (the other)
-+//     record. So the first time the root loads after a switch, the active record will have
-+//     OtherHasTasks=true, and we'll get here.
-+//   - The scale manager doesn't start, so scale state in the active record doesn't change,
-+//     until after the draining backlog manager has taken ownership of the other record.
-+//   - The merged state is in the active db in memory before the drain can finish, so the
-+//     write that sets OtherHasTasks=false on the active record also persists the merged state.
-+//
-+// So whenever the active record has OtherHasTasks=false, its scale state supersedes the other.
-+func (c *physicalTaskQueueManagerImpl) StartScaleManager(scaleState *persistencespb.PartitionScaleState, fromDraining bool) {
-+	if fromDraining {
-+		db := c.backlogMgr.getDB()
-+		merged, changed := mergeScaleStates(db.getScaleState(), scaleState, time.Now())
-+		if changed {
-+			c.logger.Info("merged partition scale state from draining queue",
-+				tag.Int32("read", scaleStateToReadCount(merged)),
-+				tag.Int32("target", merged.GetTarget()))
-+			// Update in memory only (ctx is unused). This will be persisted on the next metadata
-+			// write, which will be no later than the write that clears OtherHasTasks.
-+			_ = db.UpdateScaleState(c.tqCtx, merged, false)
-+		}
-+		scaleState = merged
++	// handle case 1 without buffered events: nothing to flush, so don't write as active after losing active.
++	// The write would land on a branch that loses to the new active, which fails the task itself (case 3).
++	if lastWriteCluster == currentCluster && currentVersionCluster != currentCluster && !ms.HasBufferedEvents() {
++		return false, nil
 +	}
- 	c.partitionMgr.StartScaleManager(scaleState)
- }
++
+ 	// handle case 1 & 2
+ 	flushBufferVersion := lastWriteVersion
  
 ```
 
-**File**: `service/matching/physical_task_queue_manager_interface.go` (modified, +5/-3)
+**File**: `service/history/workflow/mutable_state_impl_test.go` (modified, +56/-0)
 ```diff
-@@ -18,9 +18,11 @@ type (
- 		Start()
- 		Stop(unloadCause)
- 		WaitUntilInitialized(context.Context) error
--		// StartScaleManager is called by backlog manager after it's loaded metadata from the
--		// default queue. (New matcher only.)
--		StartScaleManager(*persistencespb.PartitionScaleState)
-+		// StartScaleManager is called by a backlog manager of the root partition's default
-+		// queue after it's loaded metadata: by the active one if there's no draining one,
-+		// otherwise by the draining one (with fromDraining=true), which merges the scale state
-+		// from its own table into the active one's scale state first.
-+		StartScaleManager(scaleState *persistencespb.PartitionScaleState, fromDraining bool)
- 		// UpdateScaleState is called from the scale manager to update the scale state in the db.
- 		UpdateScaleState(*persistencespb.PartitionScaleState, bool) error
- 		SetupDraining()
+@@ -2886,6 +2886,62 @@ func (s *mutableStateSuite) TestTransientWorkflowTaskStart_CurrentVersionChanged
+ 	s.Equal("tq", attrs.TaskQueue.Name)
+ }
+ 
++// After losing active, the old active must only write to flush buffered events; otherwise its write
++// lands on a branch that loses to the new active.
++func (s *mutableStateSuite) TestStartTransactionHandleWorkflowTaskFailover_ActiveToPassive() {
++	version := int64(2000)
++	newVersion := version + 1
++	s.mockShard.Resource.ClusterMetadata.EXPECT().ClusterNameForFailoverVersion(gomock.Any(), gomock.Any()).DoAndReturn(
++		func(_ bool, v int64) string {
++			if v == newVersion {
++				return cluster.TestAlternativeClusterName
++			}
++			return cluster.TestCurrentClusterName
++		}).AnyTimes()
++
++	for _, tc := range []struct {
++		name     string
++		buffered bool
++	}{
++		{name: "NoBufferedEvents"},
++		{name: "BufferedEvents", buffered: true},
++	} {
++		s.Run(tc.name, func() {
++			workflowID, runID := "wf-"+uuid.NewString(), uuid.NewString()
++			s.mutableState = TestGlobalMutableState(s.mockShard, s.mockEventsCache, s.logger, version, workflowID, runID)
++			_, _ = s.prepareTransientWorkflowTaskCompletionFirstBatchApplied(version, workflowID, runID)
++			versionHistory, err := versionhistory.GetCurrentVersionHistory(s.mutableState.GetExecutionInfo().GetVersionHistories())
++			s.NoError(err)
++			s.NoError(versionhistory.AddOrUpdateVersionHistoryItem(versionHistory, &historyspb.VersionHistoryItem{
++				EventId: s.mutableState.GetNextEventID() - 1,
++				Version: version,
++			}))
++			if tc.buffered {
++				s.NoError(s.mutableState.UpdateCurrentVersion(version, true))
++				_, err = s.mutableState.AddWorkflowExecutionSignaled("signal", &commonpb.Payloads{}, "identity", &commonpb.Header{}, "", nil)
++				s.NoError(err)
++				// Persist the buffer, as a load after failover reads buffered events from the DB.
++				_, _, err = s.mutableState.CloseTransactionAsMutation(s.T().Context(), historyi.TransactionPolicyActive)
++				s.NoError(err)
++				s.True(s.mutableState.HasBufferedEvents())
++			}
++			startedTask := s.mutableState.GetStartedWorkflowTask()
++			s.NotNil(startedTask)
++
++			// The namespace failed over to the other cluster.
++			s.NoError(s.mutableState.UpdateCurrentVersion(newVersion, true))
++			flushBeforeReady, err := s.mutableState.startTransactionHandleWorkflowTaskFailover()
++			s.NoError(err)
++
++			s.Equal(tc.buffered, flushBeforeReady)
++			if !tc.buffered {
++				s.Equal(startedTask.ScheduledEventID, s.mutableState.GetStartedWorkflowTask().ScheduledEventID)
++				s.Equal(newVersion, s.mutableState.GetCurrentVersion())
++			}
++		})
++	}
++}
++
+ func (s *mutableStateSuite) TestNewMutableStateInChain() {
+ 	executionTimerTaskStatuses := []int32{
+ 		TimerTaskStatusNone,
 ```
 
-**File**: `service/matching/physical_task_queue_manager_mock.go` (modified, +4/-4)
+**File**: `tests/xdc/handover_stray_workflow_task_test.go` (added, +211/-0)
 ```diff
-@@ -370,15 +370,15 @@ func (mr *MockphysicalTaskQueueManagerMockRecorder) Start() *gomock.Call {
- }
- 
- // StartScaleManager mocks base method.
--func (m *MockphysicalTaskQueueManager) StartScaleManager(arg0 *persistence.PartitionScaleState) {
-+func (m *MockphysicalTaskQueueManager) StartScaleManager(scaleState *persistence.PartitionScaleState, fromDraining bool) {
- 	m.ctrl.T.Helper()
--	m.ctrl.Call(m, "StartScaleManager", arg0)
-+	m.ctrl.Call(m, "StartScaleManager", scaleState, fromDraining)
- }
- 
- // StartScaleManager indicates an expected call of StartScaleManager.
--func (mr *MockphysicalTaskQueueManagerMockRecorder) StartScaleManager(arg0 any) *gomock.Call {
-+func (mr *MockphysicalTaskQueueManagerMockRecorder) StartScaleManager(scaleState, fromDraining any) *gomock.Call {
- 	mr.mock.ctrl.T.Helper()
--	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "StartScaleManager", reflect.TypeOf((*MockphysicalTaskQueueManager)(nil).StartScaleManager), arg0)
-+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "StartScaleManager", reflect.TypeOf((*MockphysicalTaskQueueManager)(nil).StartScaleManager), scaleState, fromDraining)
- }
- 
- // Stop mocks base method.
+@@ -0,0 +1,211 @@
++package xdc
++
++import (
++	"context"
++	"fmt"
++	"strings"
++	"time"
++
++	"github.com/google/uuid"
++	"github.com/stretchr/testify/require"
++	commonpb "go.temporal.io/api/common/v1"
++	enumspb "go.temporal.io/api/enums/v1"
++	taskqueuepb "go.temporal.io/api/taskqueue/v1"
++	"go.temporal.io/api/workflowservice/v1"
++	sdkclient "go.temporal.io/sdk/client"
++	"go.temporal.io/server/api/adminservice/v1"
++	historyspb "go.temporal.io/server/api/history/v1"
++	"go.temporal.io/server/chasm"
++	"go.temporal.io/server/common/primitives"
++	"go.temporal.io/server/common/testing/await"
++	"go.temporal.io/server/service/worker/migration"
++	"google.golang.org/protobuf/types/known/durationpb"
++)
++
++// TestGracefulHandover_NoWriteOnOldActive checks that a workflow task started on the old active cluster
++// before a graceful handover does not make the old active write after the handover. Today the first
++// mutable state load on the old active runs startTransactionHandleWorkflowTaskFailover case 1
++// ("active -> passive"), which fails the started task, schedules a new one at the old failover version,
++// and persists it as active. The new active resolves the conflict, leaving the write on a losing branch.
++func (s *FunctionalClustersTestSuite) TestGracefulHandover_NoWriteOnOldActive() {
++	for _, tc := range []struct {
++		name      string
++		transient bool
++	}{
++		{name: "StartedWorkflowTask"},
++		{name: "TransientWorkflowTask", transient: true},
++	} {
++		s.Run(tc.name, func() { s.gracefulHandoverNoWriteOnOldActive(tc.transient) })
++	}
++}
++
++func (s *FunctionalClustersTestSuite) gracefulHandoverNoWriteOnOldActive(transient bool) {
++	const wftTimeout = 5 * time.Second
++	ctx, cancel := context.WithTimeout(s.T().Context(), 3*time.Minute)
++	defer cancel()
++
++	ns := s.createGlobalNamespace()
++	oldActive, newActive := s.clusters[0], s.clusters[1]
++	oldVersion := s.namespaceFailoverVersion(ctx, 0, ns)
++
++	queue := &taskqueuepb.TaskQueue{Name: "handover-stray-" + uuid.NewString(), Kind: enumspb.TASK_QUEUE_KIND_NORMAL}
++	start, err := oldActive.FrontendClient().StartWorkflowExecution(ctx, &workflowservice.StartWorkflowExecutionRequest{
++		RequestId:           uuid.NewString(),
++		Namespace:           ns,
++		WorkflowId:          queue.Name,
++		WorkflowType:        &commonpb.WorkflowType{Name: "handover-stray-type"},
++		TaskQueue:           queue,
++		WorkflowRunTimeout:  durationpb.New(5 * time.Minute),
++		WorkflowTaskTimeout: durationpb.New(wftTimeout),
++		Identity:            "worker",
++	})
++	s.NoError(err)
++	execution := &commonpb.WorkflowExecution{WorkflowId: queue.Name, RunId: start.RunId}
++
++	poll := func() *workflowservice.PollWorkflowTaskQueueResponse {
++		resp, err := oldActive.FrontendClient().PollWorkflowTaskQueue(ctx, &workflowservice.PollWorkflowTaskQueueRequest{
++			Namespace: ns, TaskQueue: queue, Identity: "worker",
++		})
++		s.NoError(err)
++		s.NotEmpty(resp.GetTaskToken())
++		return resp
++	}
++	task := poll()
++	if transient {
++		// Fail once so the next attempt is a transient task, like a continuously failing workflow.
++		_, err = oldActive.FrontendClient().RespondWorkflowTaskFailed(ctx, &workflowservice.RespondWorkflowTaskFailedRequest{
++			Namespace: ns, TaskToken: task.TaskToken, Identity: "worker",
++			Cause: enumspb.WORKFLOW_TASK_FAILED_CAUSE_WORKFLOW_WORKER_UNHANDLED_FAILURE,
++		})
++		s.NoError(err)
++		task = poll()
++		s.Equal(int32(2), task.GetAttempt())
++	}
++	// Hold the task: it stays started on the old active across the handover, as when a worker is
++	// mid-task or a failing attempt is waiting out its timeout.
++	preHandoverLastEventID := s.lastEventID(ctx, 0, ns, execution)
++
++	s.gracefulHandover(ctx, ns, newActive.ClusterName())
++
++	// Do not touch the old active. The worker moves to the new active, which writes at its own version;
++	// replicating that write is what loads the workflow on the old active (a timer firing would too).
++	// The new active reschedules the held task once it loads the workflow, at the latest when the task times out.
++	await.Require(ctx, s.T(), func(t *await.T) {
++		newTask, err := newActive.FrontendClient().PollWorkflowTaskQueue(t.Context(), &workflowservice.PollWorkflowTaskQueueRequest{
++			Namespace: ns, TaskQueue: queue, Identity: "worker",
++		})
++		require.NoError(t, err)
++		require.NotEmpty(t, newTask.GetTaskToken())
++	}, await.Timeout(time.Minute))
++	newVersion := s.namespaceFailoverVersion(ctx, 1, ns)
++	await.Require(ctx, s.T(), func(t *await.T) {
++		resp, err := newActive.FrontendClient().GetWorkflowExecutionHistory(t.Context(), &workflowservice.GetWorkflowExecutionHistoryRequest{
++			Namespace: ns, Execution: execution,
++		})
++		require.NoError(t, err)
++		events := resp.GetHistory().GetEvents()
++		last := events[len(events)-1]
++		require.Greater(t, last.GetEventId(), preHandoverLastEventID)
++		require.Equal(t, newVersion, last.GetVersion())
++	}, replicationAwait)
++
++	// Let the clusters converge before inspecting both sides.
++	s.waitForClusterSynced()
++	for i := range 
 ```
 
 ---
 
-### Incident Patch 2: `5ae82cbf` (2026-12-11)
-**Commit Message**: multi-session queries go to the normal queue on bound worker's death (#13476)
+### Incident Patch 2: `6098eee7` (2026-12-14)
+**Commit Message**: Fix Elasticsearch 9 rejecting List pages after the first (#13818)
 
 ## What changed?
-- WISOTT
+`buildPaginationQuery` now filters on the previous page's last sort
+values with the store's `rangeQuery`, which writes `gt` and `lt`,
+instead of `elastic.NewRangeQuery`.
 
 ## Why?
-Queries on a workflow bound to a multi-session worker failed whenever
-that worker hadn't polled recently, even if it was alive, and an idle
-workflow of a dead worker stayed unqueryable
-([MTC-919](https://linear.app/temporal/issue/MTC-919)). This changes
-that.
+olivere's `elastic.RangeQuery` always writes `from`, `to`,
+`include_lower` and `include_upper`, and Elasticsearch 9 rejects those
+keys. On ES9, every List page after the first fails with:
+
+```
+elastic: Error 400 (Bad Request): [bool] failed to parse field [should] ... root causes: [range] query does not support [from]
+```
+
+This is the error reported in #9959. The query converter already sends
+`rangeQuery` for user queries, so pagination now uses the same form.
+
+## How did you test it?
+- [x] built
+- [x] run locally and tested manually
+- [x] covered by existing tests
+- [x] added new unit test(s)
+- [ ] added new functional test(s)
+
+The existing pagination tests now expect `gt`/`lt` bounds. I also ran
+272 List, Count and Get queries over the same 436 workflows against
+Elasticsearch 8.19.25, 9.5.5 and 9.6.0. With this change all three
+return identical results. Without it, the only differences are the List
+pages ES9 rejects. The 
+
+**File**: `common/persistence/visibility/store/elasticsearch/admin_visibility_store_test.go` (modified, +8/-4)
+```diff
+@@ -133,16 +133,20 @@ func (s *ESVisibilitySuite) TestListExecutions_OrQueryPagination() {
+ 					Filter(orQuery).
+ 					Should(
+ 						elastic.NewBoolQuery().Filter(
+-							elastic.NewRangeQuery(sadefs.CloseTime).
+-								Lt(closeTime.Format(paginationDatetimeFormat)),
++							&rangeQuery{
++								field: sadefs.CloseTime,
++								upper: &rangeQueryBound{value: closeTime.Format(paginationDatetimeFormat)},
++							},
+ 						),
+ 						elastic.NewBoolQuery().Filter(
+ 							elastic.NewTermQuery(
+ 								sadefs.CloseTime,
+ 								closeTime.Format(paginationDatetimeFormat),
+ 							),
+-							elastic.NewRangeQuery(sadefs.StartTime).
+-								Lt(startTime.Format(paginationDatetimeFormat)),
++							&rangeQuery{
++								field: sadefs.StartTime,
++								upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)},
++							},
+ 						),
+ 					),
+ 				p.Query,
+```
+
+**File**: `common/persistence/visibility/store/elasticsearch/visibility_store.go` (modified, +3/-2)
+```diff
+@@ -1414,9 +1414,10 @@ func buildPaginationQuery(
+ 				if value == nil {
+ 					bq.Filter(elastic.NewExistsQuery(field.name))
+ 				} else if field.desc {
+-					bq.Filter(elastic.NewRangeQuery(field.name).Lt(value))
++					// rangeQuery, not elastic.RangeQuery: olivere writes from/to, which Elasticsearch 9 rejects.
++					bq.Filter(&rangeQuery{field: field.name, upper: &rangeQueryBound{value: value}})
+ 				} else {
+-					bq.Filter(elastic.NewRangeQuery(field.name).Gt(value))
++					bq.Filter(&rangeQuery{field: field.name, lower: &rangeQueryBound{value: value}})
+ 				}
+ 			} else {
+ 				if value == nil {
+```
+
+**File**: `common/persistence/visibility/store/elasticsearch/visibility_store_read_test.go` (modified, +28/-9)
+```diff
+@@ -1492,11 +1492,11 @@ func (s *ESVisibilitySuite) TestProcessPageToken() {
+ 	// Pagination clauses appended for a page token at closeTime/startTime.
+ 	paginationClauses := []elastic.Query{
+ 		elastic.NewBoolQuery().Filter(
+-			elastic.NewRangeQuery(sadefs.CloseTime).Lt(closeTime.Format(paginationDatetimeFormat)),
++			&rangeQuery{field: sadefs.CloseTime, upper: &rangeQueryBound{value: closeTime.Format(paginationDatetimeFormat)}},
+ 		),
+ 		elastic.NewBoolQuery().Filter(
+ 			elastic.NewTermQuery(sadefs.CloseTime, closeTime.Format(paginationDatetimeFormat)),
+-			elastic.NewRangeQuery(sadefs.StartTime).Lt(startTime.Format(paginationDatetimeFormat)),
++			&rangeQuery{field: sadefs.StartTime, upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)}},
+ 		),
+ 	}
+ 	// A query whose top level is a disjunction, e.g. `WorkflowId = "a" OR WorkflowId = "b"`,
+@@ -1705,7 +1705,7 @@ func (s *ESVisibilitySuite) Test_buildPaginationQuery() {
+ 			searchAfter:  []any{json.Number(fmt.Sprintf("%d", startTime.UnixNano()))},
+ 			res: []elastic.Query{
+ 				elastic.NewBoolQuery().Filter(
+-					elastic.NewRangeQuery(sadefs.StartTime).Lt(startTime.Format(paginationDatetimeFormat)),
++					&rangeQuery{field: sadefs.StartTime, upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)}},
+ 				),
+ 			},
+ 			err: nil,
+@@ -1725,7 +1725,7 @@ func (s *ESVisibilitySuite) Test_buildPaginationQuery() {
+ 				elastic.NewBoolQuery().
+ 					MustNot(elastic.NewExistsQuery(sadefs.CloseTime)).
+ 					Filter(
+-						elastic.NewRangeQuery(sadefs.StartTime).Lt(startTime.Format(paginationDatetimeFormat)),
++						&rangeQuery{field: sadefs.StartTime, upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)}},
+ 					),
+ 			},
+ 			err: nil,
+@@ -1742,12 +1742,12 @@ func (s *ESVisibilitySuite) Test_buildPaginationQuery() {
+ 			},
+ 			res: []elastic.Query{
+ 				elastic.NewBoolQuery().Filter(
+-					elastic.NewRangeQuery(sadefs.CloseTime).Lt(closeTime.Format(paginationDatetimeFormat)),
++					&rangeQuery{field: sadefs.CloseTime, upper: &rangeQueryBound{value: closeTime.Format(paginationDatetimeFormat)}},
+ 				),
+ 				elastic.NewBoolQuery().
+ 					Filter(
+ 						elastic.NewTermQuery(sadefs.CloseTime, closeTime.Format(paginationDatetimeFormat)),
+-						elastic.NewRangeQuery(sadefs.StartTime).Lt(startTime.Format(paginationDatetimeFormat)),
++						&rangeQuery{field: sadefs.StartTime, upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)}},
+ 					),
+ 			},
+ 			err: nil,
+@@ -1766,18 +1766,18 @@ func (s *ESVisibilitySuite) Test_buildPaginationQuery() {
+ 			},
+ 			res: []elastic.Query{
+ 				elastic.NewBoolQuery().Filter(
+-					elastic.NewRangeQuery(sadefs.CloseTime).Lt(closeTime.Format(paginationDatetimeFormat)),
++					&rangeQuery{field: sadefs.CloseTime, upper: &rangeQueryBound{value: closeTime.Format(paginationDatetimeFormat)}},
+ 				),
+ 				elastic.NewBoolQuery().
+ 					Filter(
+ 						elastic.NewTermQuery(sadefs.CloseTime, closeTime.Format(paginationDatetimeFormat)),
+-						elastic.NewRangeQuery(sadefs.StartTime).Lt(startTime.Format(paginationDatetimeFormat)),
++						&rangeQuery{field: sadefs.StartTime, upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)}},
+ 					),
+ 				elastic.NewBoolQuery().
+ 					Filter(
+ 						elastic.NewTermQuery(sadefs.CloseTime, closeTime.Format(paginationDatetimeFormat)),
+ 						elastic.NewTermQuery(sadefs.StartTime, startTime.Format(paginationDatetimeFormat)),
+-						elastic.NewRangeQuery(sadefs.RunID).Gt("random-run-id"),
++						&rangeQuery{field: sadefs.RunID, lower: &rangeQueryBound{value: "random-run-id"}},
+ 					),
+ 			},
+ 			err: nil,
+@@ -2309,3 +2309,22 @@ func TestPaginationDatetimeFormat(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestBuildPaginationQueryOmitsFromTo(t *testing.T) {
++	startTime := time.Now().UTC()
++	queries, err := buildPaginationQuery(
++		[]fieldSort{{sadefs.StartTime, true, true}, {sadefs.RunID, false, false}},
++		[]any{json.Number(fmt.Sprintf("%d", startTime.UnixNano())), "run-id"},
++		searchattribute.TestEsNameTypeMap(),
++	)
++	require.NoError(t, err)
++	src, err := elastic.NewBoolQuery().Should(queries...).Source()
++	require.NoError(t, err)
++	body, err := json.Marshal(src)
++	require.NoError(t, err)
++	for _, key := range []string{`"from"`, `"to"`, `"include_lower"`, `"include_upper"`} {
++		require.NotContains(t, string(body), key)
++	}
++	require.Contains(t, string(body), `"lt"`)
++	require.Contains(t, string(body), `"gt"`)
++}
+```
+
+---
+
+### Incident Patch 3: `3d00c14e` (2026-12-14)
+**Commit Message**: Check all prerequisites for Workflow Update callback capability (#13913)
+
+## What changed?
+`DescribeNamespace` advertises `WorkflowUpdateCallbacks` only when
+`history.enableChasm`, `history.enableCHASMCallbacks`, and
+`history.enableUpdateCallbacks` are all enabled for the namespace.
+
+## Why?
+The capability currently checks only `history.enableUpdateCallbacks`, so
+it can advertise support when History cannot register Update callbacks.
+Checking all three flags aligns capability reporting with the
+registration prerequisites.
 
 ## How did you test it?
 - [x] built
 - [ ] run locally and tested manually
 - [x] covered by existing tests
 - [x] added new unit test(s)
-- [x] added new functional test(s)
+- [ ] added new functional test(s)
 
-## Potential risks
-
-<!-- CURSOR_SUMMARY -->
----
-
-> [!NOTE]
-> **Medium Risk**
-> Changes query routing and sticky-worker availability for session-bound
-workflows without unbinding on fallback, which can affect operability
-and latency for multi-session sessions.
-> 
-> **Overview**
-> Fixes **MTC-919** so workflow queries on multi-session bindings behave
-like tasks: Matching treats a bound worker as available when it has
-recent polls **or** heartbeats, lets the query wait on the sticky queue
-for a live worker, and returns `StickyWorkerUnavailable` only when the
-worker is gone.
-> 
-> **History** retries failed sticky queries on the **normal task queue**
-
-
-**File**: `common/metrics/metric_defs.go` (modified, +4/-0)
+**File**: `service/frontend/namespace_handler.go` (modified, +4/-1)
 ```diff
-@@ -1948,6 +1948,10 @@ var (
- 		"workflow_unbound_from_session_worker",
- 		WithDescription("Workflows released from a dead multi-session worker; their pending work waits for the next bind."),
- 	)
-+	SessionQueryFallbackCounter = NewCounterDef(
-+		"session_query_fallback",
-+		WithDescription("Queries on a workflow bound to a dead multi-session worker, answered from the normal task queue; the workflow stays bound until the drain or a task moves it."),
-+	)
- 	SessionWorkerQueueDrainCounter = NewCounterDef(
- 		"session_worker_queue_drain",
- 		WithDescription("Drains of a dead multi-session worker's sticky queue, by outcome: completed (emptied and unloaded), stopped (ended early; the drain is best effort), or start_failed."),
-```
-
-**File**: `service/history/api/queryworkflow/api.go` (modified, +12/-11)
-```diff
-@@ -368,8 +368,8 @@ func queryDirectlyThroughMatching(
- 		false,
- 	)
+@@ -1302,6 +1302,9 @@ func (d *namespaceHandler) createResponse(
+ 	replicationConfig *persistencespb.NamespaceReplicationConfig,
+ ) (*namespacepb.NamespaceInfo, *namespacepb.NamespaceConfig, *replicationpb.NamespaceReplicationConfig, []*replicationpb.FailoverStatus) {
+ 	numConsecutiveWorkflowTaskProblemsToTriggerSearchAttribute := d.config.NumConsecutiveWorkflowTaskProblemsToTriggerSearchAttribute(info.Name)
++	updateCallbacksEnabled := d.config.EnableChasm(info.Name) &&
++		d.config.EnableCHASMCallbacks(info.Name) &&
++		d.config.EnableWorkflowUpdateCallbacks(info.Name)
  
--	// A workflow bound to a worker servicing sessions always has its worker's sticky queue set. Its query does not fall
--	// back to the normal task queue: never for an exclusive worker, and for now not for a multi-session one (MTC-919).
-+	// A workflow bound to a worker servicing sessions always has its worker's sticky queue set. Its query waits for a
-+	// live worker, and falls back to the normal task queue only when a multi-session worker is dead.
- 	sessionBound := msResp.GetSessionState() != nil
- 	if msResp.GetIsStickyTaskQueueEnabled() &&
- 		len(msResp.GetStickyTaskQueue().GetName()) != 0 &&
-@@ -407,20 +407,21 @@ func queryDirectlyThroughMatching(
- 					QueryRejected: matchingResp.GetQueryRejected(),
- 				}}, nil
- 		}
--		if sessionBound {
--			// A query never moves a workflow off its bound worker, so its error is returned as is.
--			// TODO (Shivam): For a non-exclusive binding, Matching rejects the query at once when the bound worker has
--			// not polled recently, so the query fails even if the worker is alive, and an idle workflow of a dead worker
--			// stays unqueryable until something else moves it. Agreed approach (MTC-919): Matching checks the worker's
--			// heartbeats for queries as it does for tasks, so a live worker's query waits until the caller's deadline;
--			// only when the worker is dead does History unbind the workflow (unbindsession.UnbindFromDeadWorker)
--			// and retry the query on the normal queue.
-+		// A query doesn't change a bound workflow, not even its sticky queue, so it never moves the workflow off a dead
-+		// multi-session worker: the drain or the next task does. Its query is answered from the normal queue, as it is
-+		// once the workflow has moved.
-+		if sessionBound && (!common.IsStickyWorkerUnavailable(err) || msResp.GetSessionState().GetExclusiveWorker()) {
- 			return nil, err
- 		}
-+		// TODO (Shivam): unbind the workflow here, as resetstickytaskqueue does for a workflow without sessions, once a
-+		// persisted write on the query path is acceptable.
-+		if sessionBound {
-+			metrics.SessionQueryFallbackCounter.With(metricsHandler).Record(1, metrics.NamespaceTag(nsEntry.Name().String()))
-+		}
- 		if !common.IsContextDeadlineExceededErr(err) && !common.IsContextCanceledErr(err) && !common.IsStickyWorkerUnavailable(err) {
- 			return nil, err
- 		}
--		if msResp.GetWorkflowStatus() == enumspb.WORKFLOW_EXECUTION_STATUS_RUNNING {
-+		if !sessionBound && msResp.GetWorkflowStatus() == enumspb.WORKFLOW_EXECUTION_STATUS_RUNNING {
- 			resetContext, cancel := rpc.ResetContextTimeout(ctx, 5*time.Second)
- 			clearStickinessStartTime := time.Now().UTC()
- 			_, err := resetstickytaskqueue.Invoke(resetContext, &historyservice.ResetStickyTaskQueueRequest{
+ 	// Config settings for standalone Nexus operations.
+ 	sanoEnabled := d.config.EnableChasm(info.Name) && d.config.StandaloneNexusOperationsEnabled(info.Name)
+@@ -1332,7 +1335,7 @@ func (d *namespaceHandler) createResponse(
+ 			StandaloneNexusOperationNexusHandlerCallbacks: sanoEnabled && slices.Contains(sanoCallbackKinds, callbacks.KindNexusHandler),
+ 			WorkerPollCompleteOnShutdown:                  d.config.EnableCancelWorkerPollsOnShutdown(info.Name),
+ 			WorkerCommands:                                d.config.WorkerCommandsEnabled(info.Name),
+-			WorkflowUpdateCallbacks:                       d.config.EnableWorkflowUpdateCallbacks(info.Name),
++			WorkflowUpdateCallbacks:                       updateCallbacksEnabled,
+ 			PollerAutoscaling:                             true,
+ 			PollerAutoscalingAutoEnroll:                   d.config.PollerAutoscalingAutoEnroll(info.Name),
+ 			WorkflowTaskCompletionPagination:              d.config.EnableWorkflowTaskCompletionPagination(info.Name),
 ```
 
-**File**: `service/history/history_engine_test.go` (modified, +19/-8)
+**File**: `service/frontend/namespace_handler_test.go` (modified, +53/-0)
 ```diff
-@@ -733,12 +733,13 @@ func (s *engineSuite) TestQueryWorkflow_DirectlyThroughMatching() {
+@@ -37,6 +37,7 @@ import (
+ 	"go.temporal.io/server/common/primitives"
+ 	"go.temporal.io/server/common/testing/protoassert"
+ 	"go.temporal.io/server/common/testing/protorequire"
++	"go.temporal.io/server/common/testing/testvars"
+ 	"go.temporal.io/server/common/wideevents"
+ 	"go.uber.org/mock/gomock"
+ 	"google.golang.org/protobuf/types/known/durationpb"
+@@ -820,6 +821,58 @@ func (s *namespaceHandlerCommonSuite) TestCapabilitiesAndLimits() {
+ 	s.False(resp.NamespaceInfo.Capabilities.StandaloneNexusOperationBatchOperations)
  }
  
- /*
--TestSessionQueryDoesNotFallback tests queries for a workflow bound to worker S, exclusively or not:
-+TestSessionQuery tests queries for a workflow bound to worker S, exclusively or not:
- 1. Load the persisted workflow binding and issue a query with a caller deadline.
- 2. Send exactly one query to sticky queue S while preserving that deadline.
--3. Return the result or Matching error without unbinding the workflow or retrying on the normal queue.
-+3. Return the result or Matching error without changing the workflow. Only when a multi-session S is dead is the query
-+retried on the normal queue, still without unbinding the workflow.
- */
--func (s *engineSuite) TestSessionQueryDoesNotFallback() {
-+func (s *engineSuite) TestSessionQuery() {
- 	s.historyEngine.matchingClient = s.mockMatchingClient
- 	s.historyEngine.rawMatchingClient = s.mockMatchingClient
- 	for _, exclusive := range []bool{true, false} {
-@@ -764,7 +765,8 @@ func (s *engineSuite) TestSessionQueryDoesNotFallback() {
- 				addWorkflowTaskCompletedEvent(&s.Suite, ms, wt.ScheduledEventID, started.GetEventId(), "worker")
- 				s.Require().NoError(ms.SetStickyTaskQueue("S", nil))
- 				ms.GetExecutionInfo().SessionState = &persistencespb.SessionState{ExclusiveWorker: exclusive}
--				// The workflow is never updated: a failed query does not unbind it.
-+				// The workflow is never updated: a failed query does not unbind it, even when it falls back to the normal queue.
-+				fallsBack := !exclusive && common.IsStickyWorkerUnavailable(tc.err)
- 				s.mockExecutionMgr.EXPECT().GetWorkflowExecution(gomock.Any(), gomock.Any()).Return(
- 					&persistence.GetWorkflowExecutionResponse{State: workflow.TestCloneToProto(t.Context(), ms)}, nil)
- 
-@@ -782,19 +784,28 @@ func (s *engineSuite) TestSessionQueryDoesNotFallback() {
- 						require.Equal(t, callerDeadline, deadline)
- 						return &matchingservice.QueryWorkflowResponse{QueryResult: expectedResult}, tc.err
- 					}).Times(1)
-+				if fallsBack {
-+					s.mockMatchingClient.EXPECT().QueryWorkflow(gomock.Any(), gomock.Any()).DoAndReturn(
-+						func(_ context.Context, req *matchingservice.QueryWorkflowRequest, _ ...grpc.CallOption) (*matchingservice.QueryWorkflowResponse, error) {
-+							require.Equal(t, "foo", req.GetTaskQueue().GetName())
-+							require.Equal(t, enumspb.TASK_QUEUE_KIND_NORMAL, req.GetTaskQueue().GetKind())
-+							require.Nil(t, req.GetSessionDirective())
-+							return &matchingservice.QueryWorkflowResponse{QueryResult: expectedResult}, nil
-+						}).Times(1)
-+				}
- 				response, err := s.historyEngine.QueryWorkflow(ctx, &historyservice.QueryWorkflowRequest{
- 					NamespaceId: tests.NamespaceID.String(),
- 					Request: &workflowservice.QueryWorkflowRequest{
- 						Execution: execution,
- 						Query:     &querypb.WorkflowQuery{},
- 					},
- 				})
--				if tc.err != nil {
--					require.ErrorIs(t, err, tc.err)
--					require.Nil(t, response)
--				} else {
-+				if fallsBack || tc.err == nil {
- 					require.NoError(t, err)
- 					protorequire.ProtoEqual(t, expectedResult, response.GetResponse().GetQueryResult())
-+				} else {
-+					require.ErrorIs(t, err, tc.err)
-+					require.Nil(t, response)
- 				}
- 			})
- 		}
-```
-
-**File**: `service/matching/matching_engine.go` (modified, +44/-52)
-```diff
-@@ -840,26 +840,15 @@ func (e *matchingEngineImpl) AddWorkflowTask(
- 	// Session context permits loading a sticky partition even if there are no pollers, since session workflow tasks
- 	// should be spooled to the backlog
- 	sessionDirective := addRequest.GetSessionDirective()
--	exclusiveSession := sessionDirective.GetIsExclusiveWorkerAssigned()
- 	// TODO (Shivam): for a multi-session task, load with create=false first, run checkBoundWorker, and load with
- 	// create=true only if the worker is alive, so a dead worker's sticky queue is not created or loaded for nothing.
- 	pm, _, err := e.getTaskQueuePartitionManager(ctx, partition, !sticky || sessionDirective != nil, loadCauseTask)
- 	if err != nil {
- 		return "", false, err
- 	}
- 	if sticky {
--		switch {
--		case sessionDirective == nil:
--			// An ordinary sticky task: its worker is gone if it has not polled recently.
--			if !stickyWorkerAvailable(pm) {
--				return "", false, serviceerrors.NewStickyWorkerUnavailable()
--			}
--		case !exclusiveSession:
--			if err := e.checkBoundWorker(ctx, pm); err != nil {
--				return "", false, err
--			}
--		default:
--			// An exclusive binding's tasks wait for their worker, so it is never checked.
-+		if err := e.checkBoundWorker(ctx, pm, sessionDirective); err != nil {
-+			return "", false, err
- 		}
- 	}
- 
-@@ -920,18 +909,8 @@ func (e *matchingEngineImpl) AddActivityTask(
- 		return "", false, err
- 	}
- 	if sticky {
--		switch {
--		case sessionDirective == nil:
--			// An ordinary sticky task: its worker is gone if it has not polled recently.
--			if !stickyWorkerAvailable(pm) {
--				return "", false, serviceerrors.NewStickyWorkerUnavailable()
--			}
--		case !sessionDirective.GetIsExclusiveWorkerAssigned():
--			if err := e.checkBoundWorker(ctx, pm); err != nil {
--				return "", false, err
--			}
--		default:
--			// An exclusive binding's tasks wait for their worker, so it is never checked.
-+		if err := e.checkBoundWorker(ctx, pm, sessionDirective); err != nil {
-+			return "", false, err
- 		}
- 	}
- 
-@@ -1467,22 +1446,18 @@ func (e *matchingEngineImpl) QueryWorkflow(
- 		"QueryWorkflow called with unexpected partition kind") {
- 		return nil, serviceerror.NewInternal("QueryWorkflow called with unexpected partition kind")
- 	}
--	// Assigned sessions accept queries even without recent pollers.
--	pm, _, err := e.getTaskQueuePartitionManager(ctx, partition, !sticky, loadCauseQuery)
-+	// A bound workflow's query waits for its live worker, so its sticky partition is loaded even if there are no pollers.
-+	sessionDirective := queryRequest.GetSessionDirective()
-+	// TODO (Shivam): for a multi-session query, load with create=false first, run checkBoundWorker, and load with
-+	// create=true only if the worker is alive, so a dead worker's sticky queue is not created or loaded for nothing.
-+	pm, _, err := e.getTaskQueuePartitionManager(ctx, partition, !sticky || sessionDirective != nil, loadCauseQuery)
- 	if err != nil {
- 		return nil, err
- 	}
--	if sticky && !stickyWorkerAvailable(pm) {
--		// Only a workflow bound to a single-session worker waits for it; other sticky queries are reported unavailable.
--		// TODO (Shivam): A query on a workflow bound to a multi-session worker fails here instead of waiting for a live worker (MTC-919).
--		if !queryRequest.GetSessionDirective().GetIsExclusiveWorkerAssigned() {
--			return nil, serviceerrors.NewStickyWorkerUnavailable()
--		}
--		if pm == nil {
--			pm, _, err = e.getTaskQueuePartitionManager(ctx, partition, true, loadCauseQuery)
--			if err != nil {
--				return nil, err
--			}
-+	if sticky {
-+		// History answers a dead multi-session worker's query from the normal queue; a live one's query waits for it.
-+		if err := e.checkBoundWorker(ctx, pm, sessionDirective); err != nil {
-+			return nil, err
- 		}
- 	}
- 
-@@ -4306,21 +4281,37 @@ func stickyWorkerAvailable(pm taskQueuePartitionManager) bool {
- 	return pm != nil && pm.HasPollerAfter("", time.Now().Add(-stickyPollerUnavailableWindow))
- }
- 
--// checkBoundWorker returns StickyWorkerUnavailable when the multi-session worker that owns this sticky queue is dead,
--// so History unbinds the workflow. The worker counts as alive if it polled the queue recently, or if it still appears
--// in the worker heartbeat registry.
--func (e *matchingEngineImpl) checkBoundWorker(ctx context.Context, pm taskQueuePartitionManager) error {
--	if stickyWorkerAvailable(pm) {
-+// checkBoundWorker returns StickyWorkerUnavailable when the worker that owns this sticky queue is gone, so History
-+// sends the task or query elsewhere:
-+//   - no session directive: an ordinary sticky worker is gone if it has not polled the queue recently.
-+//   - multi-session binding: the worker is alive if it polled the queue recently, or if it still appears in the worker
-+//     heartbeat registry; otherwise History unbinds the workflow for a task, and answers a query from the normal queue.
-+//   - exclusive binding: never checked; its tasks and queries wait for their worker.
-+func (e *matchingEngineImpl) checkBoundWork
-```
-
-**File**: `service/matching/matching_engine_test.go` (modified, +115/-10)
-```diff
-@@ -8541,20 +8541,125 @@ func (s *matchingEngineSuite) TestDrainSessionWorkerQueue() {
- 	}
- }
- 
--// TestQueryWorkflowStickyWithoutExclusiveDirective tests that a sticky query for a workflow without an exclusive binding
-+// TestQueryWorkflowStickyWithoutSessionDirective tests that a sticky query for a workflow that is not bound to a worker
- // fails at once when the queue has no recent poller, without reading the queue's metadata, as for any sticky query.
--func TestQueryWorkflowStickyWithoutExclusiveDirective(t *testing.T) {
-+func TestQueryWorkflowStickyWithoutSessionDirective(t *testing.T) {
- 	t.Parallel()
- 	tv := testvars.New(t)
--	for _, directive := range []*taskqueuespb.TaskSessionDirective{nil, {}} {
--		// The strict mock fails the test on any metadata read.
--		engine := &matchingEngineImpl{taskManager: persistence.NewMockTaskManager(gomock.NewController(t)), logger: log.NewTestLogger()}
--		response, err := engine.QueryWorkflow(t.Context(), &matchingservice.QueryWorkflowRequest{
--			NamespaceId: tv.NamespaceID().String(), TaskQueue: tv.StickyTaskQueue(), SessionDirective: directive,
-+	// The strict mock fails the test on any metadata read.
-+	engine := &matchingEngineImpl{taskManager: persistence.NewMockTaskManager(gomock.NewController(t)), logger: log.NewTestLogger()}
-+	response, err := engine.QueryWorkflow(t.Context(), &matchingservice.QueryWorkflowRequest{
-+		NamespaceId: tv.NamespaceID().String(), TaskQueue: tv.StickyTaskQueue(),
-+	})
-+	require.ErrorAs(t, err, new(*serviceerrors.StickyWorkerUnavailable))
-+	require.Nil(t, response)
-+	require.Empty(t, engine.partitions)
-+}
++func TestDescribeNamespaceWorkflowUpdateCallbacks(t *testing.T) {
++	t.Parallel()
 +
-+// TestMultiSessionQueryAdmission verifies that a query on a workflow bound to a multi-session worker waits for a worker
-+// that heartbeats or polled recently, even after its sticky partition was unloaded, and is reported unavailable only
-+// when the worker is dead, so History answers it from the normal queue. A registry failure is not a death signal.
-+func (s *matchingEngineSuite) TestMultiSessionQueryAdmission() {
 +	for _, tc := range []struct {
-+		name      string
-+		recent    bool
-+		unloaded  bool
-+		lookup    bool
-+		lookupErr error
-+		admitted  bool
++		name                   string
++		chasmEnabled           bool
++		chasmCallbacksEnabled  bool
++		updateCallbacksEnabled bool
++		expected               bool
 +	}{
-+		{name: "live worker without poll history", lookup: true, admitted: true},
-+		{name: "recent poller", recent: true, admitted: true},
-+		{name: "reloaded partition, worker still heartbeating", unloaded: true, lookup: true, admitted: true},
-+		{name: "dead worker", lookup: true, lookupErr: serviceerror.NewNotFound("worker missing")},
-+		{name: "namespace has no worker observations", lookup: true, lookupErr: serviceerror.NewNamespaceNotFound("empty registry")},
-+		{name: "reloaded partition, worker gone", unloaded: true, lookup: true, lookupErr: serviceerror.NewNotFound("worker missing")},
-+		{name: "registry RPC failure", lookup: true, lookupErr: serviceerror.NewUnavailable("registry unavailable")},
++		{name: "all disabled"},
++		{name: "only CHASM enabled", chasmEnabled: true},
++		{name: "only CHASM callbacks enabled", chasmCallbacksEnabled: true},
++		{name: "only Update callbacks enabled", updateCallbacksEnabled: true},
++		{name: "CHASM disabled", chasmCallbacksEnabled: true, updateCallbacksEnabled: true},
++		{name: "CHASM callbacks disabled", chasmEnabled: true, updateCallbacksEnabled: true},
++		{name: "Update callbacks disabled", chasmEnabled: true, chasmCallbacksEnabled: true},
++		{name: "all enabled", chasmEnabled: true, chasmCallbacksEnabled: true, updateCallbacksEnabled: true, expected: true},
 +	} {
-+		s.Run(tc.name, func() {
-+			t := s.T()
-+			ctx := t.Context()
-+			tv := testvars.New(t).WithNamespaceID(s.ns.ID())
-+			partition := newTestTaskQueue(tv.NamespaceID().String(), tv.TaskQueue().GetName(), enumspb.TASK_QUEUE_TYPE_WORKFLOW).
-+				StickyPartition(tv.StickyTaskQueue().GetName())
-+			pm, _, err := s.matchingEngine.getTaskQueuePartitionManager(ctx, partition, true, loadCauseUnspecified)
-+			require.NoError(t, err)
-+			require.NoError(t, pm.WaitUntilInitialized(ctx))
-+			queue := pm.(*taskQueuePartitionManagerImpl).defaultQueue().(*physicalTaskQueueManagerImpl)
-+			metadata := &pollMetadata{
-+				workerInstanceKey: tv.WorkerInstanceKey(),
-+				sessionOptions:    multiSessionOptions(),
-+				conditions:        &matchingservice.PollConditions{NoWait: true},
-+			}
-+			_, _, err = pm.PollTask(context.WithValue(ctx, identityKey, tv.WorkerIdentity()), metadata)
-+			require.ErrorIs(t, err, errNoTasks)
-+			if !tc.recent {
-+				queue.RemovePoller(pollerIdentity(tv.WorkerIdentity()))
-+				require.False(t, stickyWorkerAvailable(pm))
-+			}
-+			if tc.lookup {
-+				s.mockMatchingClient.EXPECT().DescribeWorker(gomock.Any(), &matchingservice.DescribeWorkerRequest{
-+					NamespaceId: tv.NamespaceID().String(),
-+					Request:     &workflowservice.DescribeWorkerRequest{Namespace: s.ns.Name().String(), WorkerInstanceKey: partition.RpcName()},
-+				}).Return(&matchingservice.DescribeWorkerResponse{}, tc.lookupErr)
-+			}
-+			if tc.unloaded {
-+				s.matchingEngine.unloadTaskQueuePartition(pm, unloadCauseUnspecified)
-+			}
++		t.Run(tc.name, func(t *testing.T) {
++			t.Parallel()
 +
-+			request := &matchingservice.QueryWorkflowRequest{
-+				NamespaceId: tv.NamespaceID().String(), TaskQueue: tv.StickyTaskQueue(),
-+				QueryRequest: &workflowservice.QueryWorkflowRequest{
-+					Namespace: s.ns.Name().String(), Execution: tv.WorkflowExecution(),
-+					Query: &querypb.WorkflowQuery{QueryType: "q"},
++			tv := testvars.New(t)
++			collection := dc.NewCollection(dc.StaticClient{
++				dc.EnableChasm.Key():                   tc.chasmEnabled,
++				dc.EnableCHASMCallbacks.Key():          tc.chasmCallbacksEnabled,
++				dc.EnableWorkflowUpdateCallbacks.Key(): tc.updateCallbacksEnabled,
++			}, log.NewNoopLogger())
++			metadataMgr := persistence.NewMockMetadataManager(gomock.NewController(t))
++			metadataMgr.EXPECT().GetNamespace(gomock.Any(), &persistence.GetNamespaceRequest{
++				Name: tv.NamespaceName().String(),
++			}).Return(&persistence.GetNamespaceResponse{
++				Namespace: &persistencespb.NamespaceDetail{
++					Info:              &persistencespb.NamespaceInfo{Name: tv.NamespaceName().String()},
++					Config:            &persistencespb.NamespaceConfig{},
++					ReplicationConfig: &persistencespb.NamespaceReplicationConfig{},
 +				},
-+				SessionDirective: &taskqueuespb.TaskSessionDirective{},
++			}, nil)
++			handler := &namespaceHandler{
++				metadataMgr: metadataMgr,
++				config:      NewConfig(collection, 1024),
 +			}
-+			if !tc.admitted {
-+				_, err := s.matchingEngine.QueryWorkflow(ctx, request)
-+				if _, unavailable := errors.AsType[*serviceerror.Unavailable](tc.lookupErr); unavailable {
 +
++			resp, err := handler.DescribeNamespace(t.Context(), &workflowservice.DescribeNamespaceRequest{
++				Namespace: tv.NamespaceName().String(),
++			})
++			require.NoError(t, err)
++			require.Equal(t, tc.expected, resp.GetNamespaceInfo().GetCapabilities().GetWorkflowUpdateCallbacks())
++		})
++	}
++}
++
+ func (s *namespaceHandlerCommonSuite) TestRegisterNamespace_WithOneCluster() {
+ 	const namespace = "namespace-to-register"
+ 	clusterName := "cluster1"
 ```
 
-**File**: `tests/multi_session_test.go` (modified, +97/-0)
+**File**: `service/frontend/service.go` (modified, +2/-0)
 ```diff
-@@ -130,6 +130,31 @@ func (e *sessionMoveEnv) pollWorkflowTask(
- 	return err
- }
+@@ -228,6 +228,7 @@ type Config struct {
  
-+type queryResult struct {
-+	response *workflowservice.QueryWorkflowResponse
-+	err      error
-+}
-+
-+// queryInBackground sends a query and returns where its result arrives.
-+func (e *sessionMoveEnv) queryInBackground() <-chan queryResult {
-+	results := make(chan queryResult, 1)
-+	go func() {
-+		response, err := e.env.FrontendClient().QueryWorkflow(e.t.Context(), &workflowservice.QueryWorkflowRequest{
-+			Namespace: e.env.Namespace().String(), Execution: e.tv.WorkflowExecution(), Query: e.tv.Query(),
-+		})
-+		results <- queryResult{response: response, err: err}
-+	}()
-+	return results
-+}
-+
-+// answerLegacyQuery answers a query task on queue as worker.
-+func (e *sessionMoveEnv) answerLegacyQuery(worker string, queue *taskqueuepb.TaskQueue) {
-+	_, err := e.poller.PollWorkflowTask(e.workflowPollRequest(worker, queue)).HandleLegacyQuery(e.tv, func(*workflowservice.PollWorkflowTaskQueueResponse) (*workflowservice.RespondQueryTaskCompletedRequest, error) {
-+		return &workflowservice.RespondQueryTaskCompletedRequest{CompletedType: enumspb.QUERY_RESULT_TYPE_ANSWERED}, nil
-+	}, taskpoller.WithTimeout(30*time.Second))
-+	require.NoError(e.t, err)
-+}
-+
- // stickyPollTimeout is just above the frontend's 2s minimum long-poll timeout, below which a poll is rejected
- // before reaching Matching. Short polls leave more room inside Matching's 10s sticky poller window, which is
- // what keeps a registered worker "alive" in these tests.
-@@ -798,6 +823,78 @@ func TestWorkflowSessionUpdateUnbindsFromDeadWorker(t *testing.T) {
- 	}
- }
+ 	EnableUpdateWorkflowExecution                              dynamicconfig.BoolPropertyFnWithNamespaceFilter
+ 	EnableUpdateWorkflowExecutionAsyncAccepted                 dynamicconfig.BoolPropertyFnWithNamespaceFilter
++	EnableCHASMCallbacks                                       dynamicconfig.BoolPropertyFnWithNamespaceFilter
+ 	EnableWorkflowUpdateCallbacks                              dynamicconfig.BoolPropertyFnWithNamespaceFilter
+ 	NumConsecutiveWorkflowTaskProblemsToTriggerSearchAttribute dynamicconfig.IntPropertyFnWithNamespaceFilter
  
-+// WorkflowSessionQuerySuite tests queries on workflows bound to a multi-session worker.
-+type WorkflowSessionQuerySuite struct {
-+	parallelsuite.Suite[*WorkflowSessionQuerySuite]
-+}
-+
-+func TestWorkflowSessionQuerySuite(t *testing.T) {
-+	parallelsuite.Run(t, &WorkflowSessionQuerySuite{})
-+}
-+
-+/*
-+TestQueryOnDeadWorker tests a query on an idle workflow whose multi-session worker is dead:
-+ 1. Worker A binds the session and dies: it never polls its sticky queue and records no heartbeat.
-+ 2. The query is sent to A's sticky queue; Matching reports A unavailable, so the query is answered from the normal queue.
-+ 3. The query doesn't change the workflow: it stays bound to A until the drain or a task moves it.
-+*/
-+func (s *WorkflowSessionQuerySuite) TestQueryOnDeadWorker() {
-+	e := newSessionMoveEnv(s.T(), 10*time.Second)
-+	e.bindToAWith(time.Second)
-+
-+	results := e.queryInBackground()
-+	e.answerLegacyQuery("B", e.tv.TaskQueue())
-+	s.NoError(s.Rcv(results).err)
-+	s.ProtoEqual(&sessionpb.SessionInfo{WorkerQueue: e.instanceKey("A")}, persistedBinding(s.T(), e.env, e.tv.WorkflowExecution()))
-+}
-+
-+/*
-+TestQueryOnClosedWorkflow tests a query on a workflow that closed on its multi-session worker:
-+ 1. Worker A binds the session and completes the workflow, which releases the binding.
-+ 2. The query is answered from the normal queue.
-+*/
-+func (s *WorkflowSessionQuerySuite) TestQueryOnClosedWorkflow() {
-+	e := newSessionMoveEnv(s.T(), 10*time.Second)
-+	e.bindToAWith(time.Second, &commandpb.Command{
-+		CommandType: enumspb.COMMAND_TYPE_COMPLETE_WORKFLOW_EXECUTION,
-+		Attributes:  &commandpb.Command_CompleteWorkflowExecutionCommandAttributes{CompleteWorkflowExecutionCommandAttributes: &commandpb.CompleteWorkflowExecutionCommandAttributes{}},
-+	})
-+	s.Nil(persistedBinding(s.T(), e.env, e.tv.WorkflowExecution()))
-+
-+	results := e.queryInBackground()
-+	e.answerLegacyQuery("B", e.tv.TaskQueue())
-+	s.NoError(s.Rcv(results).err)
-+}
-+
-+/*
-+TestQueryWaitsForLiveWorker tests a query on a workflow whose multi-session worker is alive but not
-+polling, as when it is busy:
-+ 1. Worker A binds the session, never polls its sticky queue, and records a heartbeat, so it is alive only through the
-+    worker heartbeat registry.
-+ 2. A query waits on A's sticky queue until the caller's deadline, and the workflow stays bound to A.
-+ 3. A later query is answered by A from its sticky queue.
-+*/
-+func (s *WorkflowSessionQuerySuite) TestQueryWaitsForLiveWorker() {
-+	e := newSessionMoveEnv(s.T(), 10*time.Second)
-+	e.bindToAWith(time.Second)
-+	e.recordHeartbeat("A")
-+
-+	ctx, cancel := context.WithTimeout(s.Context(), 3*time.Second)
-+	defer cancel()
-+	_, err := e.env.FrontendClient().QueryWorkflow(ctx, &workflowservice.QueryWorkflowRequest{
-+		Namespace: e.env.Namespace().String(), Execution: e.tv.WorkflowExecution(), Query: e.tv.Query(),
-+	})
-+	// Matching uses the last second of the query's deadline to report that the queue had no recent poller, as for any
-+	// query whose worker does not poll in time.
-+	var failedPrecondition *serviceerror.FailedPrecondition
-+	s.ErrorAs(err, &failedPrecondition)
-+	s.ProtoEqual(&sessionpb.SessionInfo{WorkerQueue: e.instanceKey("A")}, persistedBinding(s.T(), e.env, e.tv.WorkflowExecution()))
-+
-+	results := e.queryInBackground()
-+	e.answerLegacyQuery("A", e.stickyQueue("A"))
-+	s.NoError(s.Rcv(results).err)
-+}
-+
- /*
- TestWor
+@@ -443,6 +444,7 @@ func NewConfig(
+ 
+ 		EnableUpdateWorkflowExecution:                              dynamicconfig.FrontendEnableUpdateWorkflowExecution.Get(dc),
+ 		EnableUpdateWorkflowExecutionAsyncAccepted:                 dynamicconfig.FrontendEnableUpdateWorkflowExecutionAsyncAccepted.Get(dc),
++		EnableCHASMCallbacks:                                       dynamicconfig.EnableCHASMCallbacks.Get(dc),
+ 		EnableWorkflowUpdateCallbacks:                              dynamicconfig.EnableWorkflowUpdateCallbacks.Get(dc),
+ 		NumConsecutiveWorkflowTaskProblemsToTriggerSearchAttribute: dynamicconfig.NumConsecutiveWorkflowTaskProblemsToTriggerSearchAttribute.Get(dc),
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13840** (2026-12-12): [v1.32.x] Bump default admin-tools CLI to 1.10.2 (@chanric)
-- **PR #13839** (2026-12-12): [v1.31.x] Bump default admin-tools CLI to 1.10.2 (@chanric)
-- **PR #13832** (closed): Add functional test for reads from a shard context that lost its lease (@stephanos)
-- **PR #13821** (closed): Declare the request scope of a persistence request next to its type (@stephanos)
-- **PR #13819** (2026-12-11): [v1.33.x] Make CreateSchedule cross-path retries recover from their own sentinels (#13293, #13702) (@davidporter-id-au)
-- **PR #13815** (2026-12-11): Move calendar matcher tests into calendar_test.go (@davidporter-id-au)
+- **PR #13926** (2026-12-14): [v1.33.x] Revert "Enable CHASM (V2) schedule creation by default" (#13923) (@davidporter-id-au)
+- **PR #13924** (closed): fix: reset backfill backoff after a batch makes progress (@jialunwa)
+- **PR #13923** (2026-12-14): [v1.33.x] Enable CHASM (V2) schedule creation by default (#13253, #13886) (@davidporter-id-au)
+- **PR #13921** (2026-12-14): [v1.33.x] Change default value of system.visibilityAllowList to false (#13914) (@chanric)
+- **PR #13920** (2026-12-14): 1.34.0: Prepare release branch (@temporal-cicd[bot])
+- **PR #13915** (closed): visibility: Break List ties on RunId in the default ES sort (@lmarburger)
 
 ---
 
@@ -2847,31 +2701,37 @@ worker is gone.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Dynamic partitioning: merge scale state when switching backlog managers
+## X. Preventing writes after graceful failover for non-buffered events
 
 **RULE**:
-When implementing operations in `service/matching/backlog_manager_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `service/history/workflow/mutable_state_impl.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `33f8ae8b`: Dynamic partitioning: merge scale state when switching backlog managers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `94484641`: Preventing writes after graceful failover for non-buffered events. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `service/matching/backlog_manager_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `service/history/workflow/mutable_state_impl.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	s.ptqMgr.EXPECT().StartScaleManager(gomock.Any(), gomock.Any()).AnyTimes()
+	// 1. active -> passive => fail workflow task & flush buffer using last write version, only if there are buffered events
+	// handle case 1 without buffered events: nothing to flush, so don't write as active after losing active.
+	// The write would land on a branch that loses to the new active, which fails the task itself (case 3).
+	if lastWriteCluster == currentCluster && currentVersionCluster != currentCluster && !ms.HasBufferedEvents() {
+		return false, nil
+	}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	s.ptqMgr.EXPECT().StartScaleManager(gomock.Any()).AnyTimes()
+	// 1. active -> passive => fail workflow task & flush buffer using last write version
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `33f8ae8b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `94484641` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

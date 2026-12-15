@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T06:36:09.737Z",
-  "total_cycles_completed": 17958,
-  "total_learnings_persisted": 17958,
-  "total_rules_promoted": 15282,
+  "last_updated": "2026-12-15T06:48:01.706Z",
+  "total_cycles_completed": 17960,
+  "total_learnings_persisted": 17960,
+  "total_rules_promoted": 15284,
   "history": [
-    {
-      "timestamp": "2026-12-14T09:03:43.298Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T09:04:04.434Z",
-      "repository": "CrossPaste/crosspaste-desktop",
-      "learningId": "learn-github-crosspaste-crosspaste-desktop",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T09:04:10.384Z",
       "repository": "microsoft/FrogNano-4B-2609",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-15T06:36:09.737Z",
       "repository": "gravitl/netmaker",
       "learningId": "learn-github-gravitl-netmaker",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T06:47:58.769Z",
+      "repository": "kamgurgul/cpu-info",
+      "learningId": "learn-github-kamgurgul-cpu-info",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T06:48:01.706Z",
+      "repository": "temporalio/temporal",
+      "learningId": "learn-github-temporalio-temporal",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

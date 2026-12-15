@@ -19063,3 +19063,5 @@
 | `CYCLE-20261215-VK7S` | `2026-12-15T06:36:03.736Z` | `chrisbanes/skills` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14116` | Yes (`6578536e...`) |
 | `CYCLE-20261215-VMN1` | `2026-12-15T06:36:06.877Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14117` | Yes (`aedab402...`) |
 | `CYCLE-20261215-VOU7` | `2026-12-15T06:36:09.727Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14118` | Yes (`44af8423...`) |
+| `CYCLE-20261215-AVXG` | `2026-12-15T06:47:58.756Z` | `kamgurgul/cpu-info` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14119` | Yes (`a5f9857a...`) |
+| `CYCLE-20261215-AY73` | `2026-12-15T06:48:01.695Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14120` | Yes (`0cfaff50...`) |

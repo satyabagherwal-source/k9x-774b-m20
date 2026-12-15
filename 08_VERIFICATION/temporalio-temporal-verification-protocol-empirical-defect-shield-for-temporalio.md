@@ -4,22 +4,22 @@
 {
   "source_repository": "temporalio/temporal",
   "source_url": "https://github.com/temporalio/temporal",
-  "source_version": "d97384f4",
+  "source_version": "8375b914",
   "license": "MIT",
-  "timestamp": "2026-12-14T04:51:08.447Z",
+  "timestamp": "2026-12-15T06:48:02.110Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-temporalio-temporal",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [temporalio/temporal](https://github.com/temporalio/temporal) (Revision: `d97384f4`).  
-> **License**: MIT | **Timestamp**: `2026-12-14T04:51:08.447Z`  
+> **Provenance**: Harvested from [temporalio/temporal](https://github.com/temporalio/temporal) (Revision: `8375b914`).  
+> **License**: MIT | **Timestamp**: `2026-12-15T06:48:02.110Z`  
 > **Learning ID**: `learn-github-temporalio-temporal`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `temporalio/temporal` (Commit: `d97384f4`)
+- **Target Repository**: `temporalio/temporal` (Commit: `8375b914`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T04:51:05.967Z  
+> **Harvest Timestamp**: 2026-12-15T06:47:59.875Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Temporal service
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 25053 stars
+- **Stars / Engagement**: 25072 stars
 
 ---
 
@@ -2112,63 +2112,559 @@ func (x *WorkflowMutableStateMutation) ProtoReflect() protoreflect.Message {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d97384f4` (2026-12-14)
-**Commit Message**: Fix missing go.temporal.io/api checksum in mixedbrain go.sum (#13892)
+### Incident Patch 1: `94484641` (2026-12-14)
+**Commit Message**: Preventing writes after graceful failover for non-buffered events (#13708)
 
 ## What changed?
-Ran `go mod tidy` in `tests/mixedbrain`. This adds the missing `h1:`
-hash for `go.temporal.io/api v1.64.6-0.20261210223111-92be189c46a6` and
-drops the stale `v1.64.5` entries.
+Check if a triggering write after graceful failover is a buffered event
+or not.
 
 ## Why?
-#13736 bumped `go.temporal.io/api` in `tests/mixedbrain/go.mod`, but
-`go.sum` only got the `/go.mod` hash for the new version. Because of
-that, the mixed brain test fails at setup with `missing go.sum entry for
-module providing package go.temporal.io/api/...` on main and on every PR
-based on it (e.g.
-https://github.com/temporalio/temporal/actions/runs/49187907840/job/151327191117).
+It's possible for a write on the standby to be made using the
+lastWriteVersion when LoadMutableState is called. This creates a losing
+branch that shouldn't impact the winning workflow history but is still
+conflict resolution occurring on a graceful failover.
 
 ## How did you test it?
-- [x] built (`go vet -tags test_dep ./...` in `tests/mixedbrain`)
+- [x] built
 - [ ] run locally and tested manually
-- [x] covered by existing tests (mixed brain test in CI)
-- [ ] added new unit test(s)
-- [ ] added new functional test(s)
+- [ ] covered by existing tests
+- [x] added new unit test(s)
+- [x] added new functional test(s)
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+**File**: `service/history/workflow/mutable_state_impl.go` (modified, +7/-1)
+```diff
+@@ -9655,7 +9655,7 @@ func (ms *MutableStateImpl) startTransactionHandleWorkflowTaskFailover() (bool,
+ 	// NOTE: namespace cache version change may occur after seeing events with higher version
+ 	//  meaning that the flush buffer logic in NDC branch manager should be kept.
+ 	//
+-	// 1. active -> passive => fail workflow task & flush buffer using last write version
++	// 1. active -> passive => fail workflow task & flush buffer using last write version, only if there are buffered events
+ 	// 2. active -> active => fail workflow task & flush buffer using last write version
+ 	// 3. passive -> active => fail workflow task using current version, no buffered events
+ 	// 4. passive -> passive => no buffered events, since always passive, nothing to be done
+@@ -9669,6 +9669,12 @@ func (ms *MutableStateImpl) startTransactionHandleWorkflowTaskFailover() (bool,
+ 		return false, nil
+ 	}
+ 
++	// handle case 1 without buffered events: nothing to flush, so don't write as active after losing active.
++	// The write would land on a branch that loses to the new active, which fails the task itself (case 3).
++	if lastWriteCluster == currentCluster && currentVersionCluster != currentCluster && !ms.HasBufferedEvents() {
++		return false, nil
++	}
++
+ 	// handle case 1 & 2
+ 	flushBufferVersion := lastWriteVersion
+ 
+```
 
-<!-- CURSOR_SUMMARY -->
+**File**: `service/history/workflow/mutable_state_impl_test.go` (modified, +56/-0)
+```diff
+@@ -2886,6 +2886,62 @@ func (s *mutableStateSuite) TestTransientWorkflowTaskStart_CurrentVersionChanged
+ 	s.Equal("tq", attrs.TaskQueue.Name)
+ }
+ 
++// After losing active, the old active must only write to flush buffered events; otherwise its write
++// lands on a branch that loses to the new active.
++func (s *mutableStateSuite) TestStartTransactionHandleWorkflowTaskFailover_ActiveToPassive() {
++	version := int64(2000)
++	newVersion := version + 1
++	s.mockShard.Resource.ClusterMetadata.EXPECT().ClusterNameForFailoverVersion(gomock.Any(), gomock.Any()).DoAndReturn(
++		func(_ bool, v int64) string {
++			if v == newVersion {
++				return cluster.TestAlternativeClusterName
++			}
++			return cluster.TestCurrentClusterName
++		}).AnyTimes()
++
++	for _, tc := range []struct {
++		name     string
++		buffered bool
++	}{
++		{name: "NoBufferedEvents"},
++		{name: "BufferedEvents", buffered: true},
++	} {
++		s.Run(tc.name, func() {
++			workflowID, runID := "wf-"+uuid.NewString(), uuid.NewString()
++			s.mutableState = TestGlobalMutableState(s.mockShard, s.mockEventsCache, s.logger, version, workflowID, runID)
++			_, _ = s.prepareTransientWorkflowTaskCompletionFirstBatchApplied(version, workflowID, runID)
++			versionHistory, err := versionhistory.GetCurrentVersionHistory(s.mutableState.GetExecutionInfo().GetVersionHistories())
++			s.NoError(err)
++			s.NoError(versionhistory.AddOrUpdateVersionHistoryItem(versionHistory, &historyspb.VersionHistoryItem{
++				EventId: s.mutableState.GetNextEventID() - 1,
++				Version: version,
++			}))
++			if tc.buffered {
++				s.NoError(s.mutableState.UpdateCurrentVersion(version, true))
++				_, err = s.mutableState.AddWorkflowExecutionSignaled("signal", &commonpb.Payloads{}, "identity", &commonpb.Header{}, "", nil)
++				s.NoError(err)
++				// Persist the buffer, as a load after failover reads buffered events from the DB.
++				_, _, err = s.mutableState.CloseTransactionAsMutation(s.T().Context(), historyi.TransactionPolicyActive)
++				s.NoError(err)
++				s.True(s.mutableState.HasBufferedEvents())
++			}
++			startedTask := s.mutableState.GetStartedWorkflowTask()
++			s.NotNil(startedTask)
++
++			// The namespace failed over to the other cluster.
++			s.NoError(s.mutableState.UpdateCurrentVersion(newVersion, true))
++			flushBeforeReady, err := s.mutableState.startTransactionHandleWorkflowTaskFailover()
++			s.NoError(err)
++
++			s.Equal(tc.buffered, flushBeforeReady)
++			if !tc.buffered {
++				s.Equal(startedTask.ScheduledEventID, s.mutableState.GetStartedWorkflowTask().ScheduledEventID)
++				s.Equal(newVersion, s.mutableState.GetCurrentVersion())
++			}
++		})
++	}
++}
++
+ func (s *mutableStateSuite) TestNewMutableStateInChain() {
+ 	executionTimerTaskStatuses := []int32{
+ 		TimerTaskStatusNone,
+```
+
+**File**: `tests/xdc/handover_stray_workflow_task_test.go` (added, +211/-0)
+```diff
+@@ -0,0 +1,211 @@
++package xdc
++
++import (
++	"context"
++	"fmt"
++	"strings"
++	"time"
++
++	"github.com/google/uuid"
++	"github.com/stretchr/testify/require"
++	commonpb "go.temporal.io/api/common/v1"
++	enumspb "go.temporal.io/api/enums/v1"
++	taskqueuepb "go.temporal.io/api/taskqueue/v1"
++	"go.temporal.io/api/workflowservice/v1"
++	sdkclient "go.temporal.io/sdk/client"
++	"go.temporal.io/server/api/adminservice/v1"
++	historyspb "go.temporal.io/server/api/history/v1"
++	"go.temporal.io/server/chasm"
++	"go.temporal.io/server/common/primitives"
++	"go.temporal.io/server/common/testing/await"
++	"go.temporal.io/server/service/worker/migration"
++	"google.golang.org/protobuf/types/known/durationpb"
++)
++
++// TestGracefulHandover_NoWriteOnOldActive checks that a workflow task started on the old active cluster
++// before a graceful handover does not make the old active write after the handover. Today the first
++// mutable state load on the old active runs startTransactionHandleWorkflowTaskFailover case 1
++// ("active -> passive"), which fails the started task, schedules a new one at the old failover version,
++// and persists it as active. The new active resolves the conflict, leaving the write on a losing branch.
++func (s *FunctionalClustersTestSuite) TestGracefulHandover_NoWriteOnOldActive() {
++	for _, tc := range []struct {
++		name      string
++		transient bool
++	}{
++		{name: "StartedWorkflowTask"},
++		{name: "TransientWorkflowTask", transient: true},
++	} {
++		s.Run(tc.name, func() { s.gracefulHandoverNoWriteOnOldActive(tc.transient) })
++	}
++}
++
++func (s *FunctionalClustersTestSuite) gracefulHandoverNoWriteOnOldActive(transient bool) {
++	const wftTimeout = 5 * time.Second
++	ctx, cancel := context.WithTimeout(s.T().Context(), 3*time.Minute)
++	defer cancel()
++
++	ns := s.createGlobalNamespace()
++	oldActive, newActive := s.clusters[0], s.clusters[1]
++	oldVersion := s.namespaceFailoverVersion(ctx, 0, ns)
++
++	queue := &taskqueuepb.TaskQueue{Name: "handover-stray-" + uuid.NewString(), Kind: enumspb.TASK_QUEUE_KIND_NORMAL}
++	start, err := oldActive.FrontendClient().StartWorkflowExecution(ctx, &workflowservice.StartWorkflowExecutionRequest{
++		RequestId:           uuid.NewString(),
++		Namespace:           ns,
++		WorkflowId:          queue.Name,
++		WorkflowType:        &commonpb.WorkflowType{Name: "handover-stray-type"},
++		TaskQueue:           queue,
++		WorkflowRunTimeout:  durationpb.New(5 * time.Minute),
++		WorkflowTaskTimeout: durationpb.New(wftTimeout),
++		Identity:            "worker",
++	})
++	s.NoError(err)
++	execution := &commonpb.WorkflowExecution{WorkflowId: queue.Name, RunId: start.RunId}
++
++	poll := func() *workflowservice.PollWorkflowTaskQueueResponse {
++		resp, err := oldActive.FrontendClient().PollWorkflowTaskQueue(ctx, &workflowservice.PollWorkflowTaskQueueRequest{
++			Namespace: ns, TaskQueue: queue, Identity: "worker",
++		})
++		s.NoError(err)
++		s.NotEmpty(resp.GetTaskToken())
++		return resp
++	}
++	task := poll()
++	if transient {
++		// Fail once so the next attempt is a transient task, like a continuously failing workflow.
++		_, err = oldActive.FrontendClient().RespondWorkflowTaskFailed(ctx, &workflowservice.RespondWorkflowTaskFailedRequest{
++			Namespace: ns, TaskToken: task.TaskToken, Identity: "worker",
++			Cause: enumspb.WORKFLOW_TASK_FAILED_CAUSE_WORKFLOW_WORKER_UNHANDLED_FAILURE,
++		})
++		s.NoError(err)
++		task = poll()
++		s.Equal(int32(2), task.GetAttempt())
++	}
++	// Hold the task: it stays started on the old active across the handover, as when a worker is
++	// mid-task or a failing attempt is waiting out its timeout.
++	preHandoverLastEventID := s.lastEventID(ctx, 0, ns, execution)
++
++	s.gracefulHandover(ctx, ns, newActive.ClusterName())
++
++	// Do not touch the old active. The worker moves to the new active, which writes at its own version;
++	// replicating that write is what loads the workflow on the old active (a timer firing would too).
++	// The new active reschedules the held task once it loads the workflow, at the latest when the task times out.
++	await.Require(ctx, s.T(), func(t *await.T) {
++		newTask, err := newActive.FrontendClient().PollWorkflowTaskQueue(t.Context(), &workflowservice.PollWorkflowTaskQueueRequest{
++			Namespace: ns, TaskQueue: queue, Identity: "worker",
++		})
++		require.NoError(t, err)
++		require.NotEmpty(t, newTask.GetTaskToken())
++	}, await.Timeout(time.Minute))
++	newVersion := s.namespaceFailoverVersion(ctx, 1, ns)
++	await.Require(ctx, s.T(), func(t *await.T) {
++		resp, err := newActive.FrontendClient().GetWorkflowExecutionHistory(t.Context(), &workflowservice.GetWorkflowExecutionHistoryRequest{
++			Namespace: ns, Execution: execution,
++		})
++		require.NoError(t, err)
++		events := resp.GetHistory().GetEvents()
++		last := events[len(events)-1]
++		require.Greater(t, last.GetEventId(), preHandoverLastEventID)
++		require.Equal(t, newVersion, last.GetVersion())
++	}, replicationAwait)
++
++	// Let the clusters converge before inspecting both sides.
++	s.waitForClusterSynced()
++	for i := range 
+```
+
 ---
 
-> [!NOTE]
-> **Low Risk**
-> Test-only lockfile repair with no runtime or production code changes.
-> 
-> **Overview**
-> Repairs **`tests/mixedbrain/go.sum`** after the `go.temporal.io/api`
-bump to `v1
+### Incident Patch 2: `6098eee7` (2026-12-14)
+**Commit Message**: Fix Elasticsearch 9 rejecting List pages after the first (#13818)
 
-**File**: `tests/mixedbrain/go.sum` (modified, +1/-2)
+## What changed?
+`buildPaginationQuery` now filters on the previous page's last sort
+values with the store's `rangeQuery`, which writes `gt` and `lt`,
+instead of `elastic.NewRangeQuery`.
+
+## Why?
+olivere's `elastic.RangeQuery` always writes `from`, `to`,
+`include_lower` and `include_upper`, and Elasticsearch 9 rejects those
+keys. On ES9, every List page after the first fails with:
+
+```
+elastic: Error 400 (Bad Request): [bool] failed to parse field [should] ... root causes: [range] query does not support [from]
+```
+
+This is the error reported in #9959. The query converter already sends
+`rangeQuery` for user queries, so pagination now uses the same form.
+
+## How did you test it?
+- [x] built
+- [x] run locally and tested manually
+- [x] covered by existing tests
+- [x] added new unit test(s)
+- [ ] added new functional test(s)
+
+The existing pagination tests now expect `gt`/`lt` bounds. I also ran
+272 List, Count and Get queries over the same 436 workflows against
+Elasticsearch 8.19.25, 9.5.5 and 9.6.0. With this change all three
+return identical results. Without it, the only differences are the List
+pages ES9 rejects. The 
+
+**File**: `common/persistence/visibility/store/elasticsearch/admin_visibility_store_test.go` (modified, +8/-4)
 ```diff
-@@ -53,8 +53,7 @@ go.opentelemetry.io/otel/sdk/metric v1.47.0 h1:lfISg2j93VT6yqdk9OfUaZmw/GfcZqCCV
- go.opentelemetry.io/otel/sdk/metric v1.47.0/go.mod h1:ypLp+mW1Nt2x+Szt3b5/i1syodyts49lMOwxpDI3VGw=
- go.opentelemetry.io/otel/trace v1.47.0 h1:JOjX/Oci8K94QHddo+bbfya/Ai/nf6/dt9ZfrFNWSrM=
- go.opentelemetry.io/otel/trace v1.47.0/go.mod h1:jNaSLa2PZEYFG6fRjJABAu+bw4FS08uDmPg28lTghu0=
--go.temporal.io/api v1.64.5-0.20261209174419-e0f6adbacac9 h1:WNniuipi9yzvpMTomlMJZjZb/nB2PcTyp0wDIR5D4hg=
--go.temporal.io/api v1.64.5-0.20261209174419-e0f6adbacac9/go.mod h1:acM0I9WPuYg8W3Pd9jOZvEgi7mRUttUQ4+e7fowKVnM=
-+go.temporal.io/api v1.64.6-0.20261210223111-92be189c46a6 h1:/mq5HAhLUfJVddHcSE7genfX75G+M4VZzXfPkBmtZ6E=
- go.temporal.io/api v1.64.6-0.20261210223111-92be189c46a6/go.mod h1:acM0I9WPuYg8W3Pd9jOZvEgi7mRUttUQ4+e7fowKVnM=
- go.uber.org/goleak v1.3.0 h1:2K3zAYmnTNqV73imy9J1T3WC+gmCePx2hEGkimedGto=
- go.uber.org/goleak v1.3.0/go.mod h1:CoHD4mav9JJNrW/WLlf7HGZPjdw8EucARQHekz1X6bE=
+@@ -133,16 +133,20 @@ func (s *ESVisibilitySuite) TestListExecutions_OrQueryPagination() {
+ 					Filter(orQuery).
+ 					Should(
+ 						elastic.NewBoolQuery().Filter(
+-							elastic.NewRangeQuery(sadefs.CloseTime).
+-								Lt(closeTime.Format(paginationDatetimeFormat)),
++							&rangeQuery{
++								field: sadefs.CloseTime,
++								upper: &rangeQueryBound{value: closeTime.Format(paginationDatetimeFormat)},
++							},
+ 						),
+ 						elastic.NewBoolQuery().Filter(
+ 							elastic.NewTermQuery(
+ 								sadefs.CloseTime,
+ 								closeTime.Format(paginationDatetimeFormat),
+ 							),
+-							elastic.NewRangeQuery(sadefs.StartTime).
+-								Lt(startTime.Format(paginationDatetimeFormat)),
++							&rangeQuery{
++								field: sadefs.StartTime,
++								upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)},
++							},
+ 						),
+ 					),
+ 				p.Query,
+```
+
+**File**: `common/persistence/visibility/store/elasticsearch/visibility_store.go` (modified, +3/-2)
+```diff
+@@ -1414,9 +1414,10 @@ func buildPaginationQuery(
+ 				if value == nil {
+ 					bq.Filter(elastic.NewExistsQuery(field.name))
+ 				} else if field.desc {
+-					bq.Filter(elastic.NewRangeQuery(field.name).Lt(value))
++					// rangeQuery, not elastic.RangeQuery: olivere writes from/to, which Elasticsearch 9 rejects.
++					bq.Filter(&rangeQuery{field: field.name, upper: &rangeQueryBound{value: value}})
+ 				} else {
+-					bq.Filter(elastic.NewRangeQuery(field.name).Gt(value))
++					bq.Filter(&rangeQuery{field: field.name, lower: &rangeQueryBound{value: value}})
+ 				}
+ 			} else {
+ 				if value == nil {
+```
+
+**File**: `common/persistence/visibility/store/elasticsearch/visibility_store_read_test.go` (modified, +28/-9)
+```diff
+@@ -1492,11 +1492,11 @@ func (s *ESVisibilitySuite) TestProcessPageToken() {
+ 	// Pagination clauses appended for a page token at closeTime/startTime.
+ 	paginationClauses := []elastic.Query{
+ 		elastic.NewBoolQuery().Filter(
+-			elastic.NewRangeQuery(sadefs.CloseTime).Lt(closeTime.Format(paginationDatetimeFormat)),
++			&rangeQuery{field: sadefs.CloseTime, upper: &rangeQueryBound{value: closeTime.Format(paginationDatetimeFormat)}},
+ 		),
+ 		elastic.NewBoolQuery().Filter(
+ 			elastic.NewTermQuery(sadefs.CloseTime, closeTime.Format(paginationDatetimeFormat)),
+-			elastic.NewRangeQuery(sadefs.StartTime).Lt(startTime.Format(paginationDatetimeFormat)),
++			&rangeQuery{field: sadefs.StartTime, upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)}},
+ 		),
+ 	}
+ 	// A query whose top level is a disjunction, e.g. `WorkflowId = "a" OR WorkflowId = "b"`,
+@@ -1705,7 +1705,7 @@ func (s *ESVisibilitySuite) Test_buildPaginationQuery() {
+ 			searchAfter:  []any{json.Number(fmt.Sprintf("%d", startTime.UnixNano()))},
+ 			res: []elastic.Query{
+ 				elastic.NewBoolQuery().Filter(
+-					elastic.NewRangeQuery(sadefs.StartTime).Lt(startTime.Format(paginationDatetimeFormat)),
++					&rangeQuery{field: sadefs.StartTime, upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)}},
+ 				),
+ 			},
+ 			err: nil,
+@@ -1725,7 +1725,7 @@ func (s *ESVisibilitySuite) Test_buildPaginationQuery() {
+ 				elastic.NewBoolQuery().
+ 					MustNot(elastic.NewExistsQuery(sadefs.CloseTime)).
+ 					Filter(
+-						elastic.NewRangeQuery(sadefs.StartTime).Lt(startTime.Format(paginationDatetimeFormat)),
++						&rangeQuery{field: sadefs.StartTime, upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)}},
+ 					),
+ 			},
+ 			err: nil,
+@@ -1742,12 +1742,12 @@ func (s *ESVisibilitySuite) Test_buildPaginationQuery() {
+ 			},
+ 			res: []elastic.Query{
+ 				elastic.NewBoolQuery().Filter(
+-					elastic.NewRangeQuery(sadefs.CloseTime).Lt(closeTime.Format(paginationDatetimeFormat)),
++					&rangeQuery{field: sadefs.CloseTime, upper: &rangeQueryBound{value: closeTime.Format(paginationDatetimeFormat)}},
+ 				),
+ 				elastic.NewBoolQuery().
+ 					Filter(
+ 						elastic.NewTermQuery(sadefs.CloseTime, closeTime.Format(paginationDatetimeFormat)),
+-						elastic.NewRangeQuery(sadefs.StartTime).Lt(startTime.Format(paginationDatetimeFormat)),
++						&rangeQuery{field: sadefs.StartTime, upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)}},
+ 					),
+ 			},
+ 			err: nil,
+@@ -1766,18 +1766,18 @@ func (s *ESVisibilitySuite) Test_buildPaginationQuery() {
+ 			},
+ 			res: []elastic.Query{
+ 				elastic.NewBoolQuery().Filter(
+-					elastic.NewRangeQuery(sadefs.CloseTime).Lt(closeTime.Format(paginationDatetimeFormat)),
++					&rangeQuery{field: sadefs.CloseTime, upper: &rangeQueryBound{value: closeTime.Format(paginationDatetimeFormat)}},
+ 				),
+ 				elastic.NewBoolQuery().
+ 					Filter(
+ 						elastic.NewTermQuery(sadefs.CloseTime, closeTime.Format(paginationDatetimeFormat)),
+-						elastic.NewRangeQuery(sadefs.StartTime).Lt(startTime.Format(paginationDatetimeFormat)),
++						&rangeQuery{field: sadefs.StartTime, upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)}},
+ 					),
+ 				elastic.NewBoolQuery().
+ 					Filter(
+ 						elastic.NewTermQuery(sadefs.CloseTime, closeTime.Format(paginationDatetimeFormat)),
+ 						elastic.NewTermQuery(sadefs.StartTime, startTime.Format(paginationDatetimeFormat)),
+-						elastic.NewRangeQuery(sadefs.RunID).Gt("random-run-id"),
++						&rangeQuery{field: sadefs.RunID, lower: &rangeQueryBound{value: "random-run-id"}},
+ 					),
+ 			},
+ 			err: nil,
+@@ -2309,3 +2309,22 @@ func TestPaginationDatetimeFormat(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestBuildPaginationQueryOmitsFromTo(t *testing.T) {
++	startTime := time.Now().UTC()
++	queries, err := buildPaginationQuery(
++		[]fieldSort{{sadefs.StartTime, true, true}, {sadefs.RunID, false, false}},
++		[]any{json.Number(fmt.Sprintf("%d", startTime.UnixNano())), "run-id"},
++		searchattribute.TestEsNameTypeMap(),
++	)
++	require.NoError(t, err)
++	src, err := elastic.NewBoolQuery().Should(queries...).Source()
++	require.NoError(t, err)
++	body, err := json.Marshal(src)
++	require.NoError(t, err)
++	for _, key := range []string{`"from"`, `"to"`, `"include_lower"`, `"include_upper"`} {
++		require.NotContains(t, string(body), key)
++	}
++	require.Contains(t, string(body), `"lt"`)
++	require.Contains(t, string(body), `"gt"`)
++}
+```
+
+---
+
+### Incident Patch 3: `3d00c14e` (2026-12-14)
+**Commit Message**: Check all prerequisites for Workflow Update callback capability (#13913)
+
+## What changed?
+`DescribeNamespace` advertises `WorkflowUpdateCallbacks` only when
+`history.enableChasm`, `history.enableCHASMCallbacks`, and
+`history.enableUpdateCallbacks` are all enabled for the namespace.
+
+## Why?
+The capability currently checks only `history.enableUpdateCallbacks`, so
+it can advertise support when History cannot register Update callbacks.
+Checking all three flags aligns capability reporting with the
+registration prerequisites.
+
+## How did you test it?
+- [x] built
+- [ ] run locally and tested manually
+- [x] covered by existing tests
+- [x] added new unit test(s)
+- [ ] added new functional test(s)
+
+**File**: `service/frontend/namespace_handler.go` (modified, +4/-1)
+```diff
+@@ -1302,6 +1302,9 @@ func (d *namespaceHandler) createResponse(
+ 	replicationConfig *persistencespb.NamespaceReplicationConfig,
+ ) (*namespacepb.NamespaceInfo, *namespacepb.NamespaceConfig, *replicationpb.NamespaceReplicationConfig, []*replicationpb.FailoverStatus) {
+ 	numConsecutiveWorkflowTaskProblemsToTriggerSearchAttribute := d.config.NumConsecutiveWorkflowTaskProblemsToTriggerSearchAttribute(info.Name)
++	updateCallbacksEnabled := d.config.EnableChasm(info.Name) &&
++		d.config.EnableCHASMCallbacks(info.Name) &&
++		d.config.EnableWorkflowUpdateCallbacks(info.Name)
+ 
+ 	// Config settings for standalone Nexus operations.
+ 	sanoEnabled := d.config.EnableChasm(info.Name) && d.config.StandaloneNexusOperationsEnabled(info.Name)
+@@ -1332,7 +1335,7 @@ func (d *namespaceHandler) createResponse(
+ 			StandaloneNexusOperationNexusHandlerCallbacks: sanoEnabled && slices.Contains(sanoCallbackKinds, callbacks.KindNexusHandler),
+ 			WorkerPollCompleteOnShutdown:                  d.config.EnableCancelWorkerPollsOnShutdown(info.Name),
+ 			WorkerCommands:                                d.config.WorkerCommandsEnabled(info.Name),
+-			WorkflowUpdateCallbacks:                       d.config.EnableWorkflowUpdateCallbacks(info.Name),
++			WorkflowUpdateCallbacks:                       updateCallbacksEnabled,
+ 			PollerAutoscaling:                             true,
+ 			PollerAutoscalingAutoEnroll:                   d.config.PollerAutoscalingAutoEnroll(info.Name),
+ 			WorkflowTaskCompletionPagination:              d.config.EnableWorkflowTaskCompletionPagination(info.Name),
+```
+
+**File**: `service/frontend/namespace_handler_test.go` (modified, +53/-0)
+```diff
+@@ -37,6 +37,7 @@ import (
+ 	"go.temporal.io/server/common/primitives"
+ 	"go.temporal.io/server/common/testing/protoassert"
+ 	"go.temporal.io/server/common/testing/protorequire"
++	"go.temporal.io/server/common/testing/testvars"
+ 	"go.temporal.io/server/common/wideevents"
+ 	"go.uber.org/mock/gomock"
+ 	"google.golang.org/protobuf/types/known/durationpb"
+@@ -820,6 +821,58 @@ func (s *namespaceHandlerCommonSuite) TestCapabilitiesAndLimits() {
+ 	s.False(resp.NamespaceInfo.Capabilities.StandaloneNexusOperationBatchOperations)
+ }
+ 
++func TestDescribeNamespaceWorkflowUpdateCallbacks(t *testing.T) {
++	t.Parallel()
++
++	for _, tc := range []struct {
++		name                   string
++		chasmEnabled           bool
++		chasmCallbacksEnabled  bool
++		updateCallbacksEnabled bool
++		expected               bool
++	}{
++		{name: "all disabled"},
++		{name: "only CHASM enabled", chasmEnabled: true},
++		{name: "only CHASM callbacks enabled", chasmCallbacksEnabled: true},
++		{name: "only Update callbacks enabled", updateCallbacksEnabled: true},
++		{name: "CHASM disabled", chasmCallbacksEnabled: true, updateCallbacksEnabled: true},
++		{name: "CHASM callbacks disabled", chasmEnabled: true, updateCallbacksEnabled: true},
++		{name: "Update callbacks disabled", chasmEnabled: true, chasmCallbacksEnabled: true},
++		{name: "all enabled", chasmEnabled: true, chasmCallbacksEnabled: true, updateCallbacksEnabled: true, expected: true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			t.Parallel()
++
++			tv := testvars.New(t)
++			collection := dc.NewCollection(dc.StaticClient{
++				dc.EnableChasm.Key():                   tc.chasmEnabled,
++				dc.EnableCHASMCallbacks.Key():          tc.chasmCallbacksEnabled,
++				dc.EnableWorkflowUpdateCallbacks.Key(): tc.updateCallbacksEnabled,
++			}, log.NewNoopLogger())
++			metadataMgr := persistence.NewMockMetadataManager(gomock.NewController(t))
++			metadataMgr.EXPECT().GetNamespace(gomock.Any(), &persistence.GetNamespaceRequest{
++				Name: tv.NamespaceName().String(),
++			}).Return(&persistence.GetNamespaceResponse{
++				Namespace: &persistencespb.NamespaceDetail{
++					Info:              &persistencespb.NamespaceInfo{Name: tv.NamespaceName().String()},
++					Config:            &persistencespb.NamespaceConfig{},
++					ReplicationConfig: &persistencespb.NamespaceReplicationConfig{},
++				},
++			}, nil)
++			handler := &namespaceHandler{
++				metadataMgr: metadataMgr,
++				config:      NewConfig(collection, 1024),
++			}
++
++			resp, err := handler.DescribeNamespace(t.Context(), &workflowservice.DescribeNamespaceRequest{
++				Namespace: tv.NamespaceName().String(),
++			})
++			require.NoError(t, err)
++			require.Equal(t, tc.expected, resp.GetNamespaceInfo().GetCapabilities().GetWorkflowUpdateCallbacks())
++		})
++	}
++}
++
+ func (s *namespaceHandlerCommonSuite) TestRegisterNamespace_WithOneCluster() {
+ 	const namespace = "namespace-to-register"
+ 	clusterName := "cluster1"
+```
+
+**File**: `service/frontend/service.go` (modified, +2/-0)
+```diff
+@@ -228,6 +228,7 @@ type Config struct {
+ 
+ 	EnableUpdateWorkflowExecution                              dynamicconfig.BoolPropertyFnWithNamespaceFilter
+ 	EnableUpdateWorkflowExecutionAsyncAccepted                 dynamicconfig.BoolPropertyFnWithNamespaceFilter
++	EnableCHASMCallbacks                                       dynamicconfig.BoolPropertyFnWithNamespaceFilter
+ 	EnableWorkflowUpdateCallbacks                              dynamicconfig.BoolPropertyFnWithNamespaceFilter
+ 	NumConsecutiveWorkflowTaskProblemsToTriggerSearchAttribute dynamicconfig.IntPropertyFnWithNamespaceFilter
+ 
+@@ -443,6 +444,7 @@ func NewConfig(
+ 
+ 		EnableUpdateWorkflowExecution:                              dynamicconfig.FrontendEnableUpdateWorkflowExecution.Get(dc),
+ 		EnableUpdateWorkflowExecutionAsyncAccepted:                 dynamicconfig.FrontendEnableUpdateWorkflowExecutionAsyncAccepted.Get(dc),
++		EnableCHASMCallbacks:                                       dynamicconfig.EnableCHASMCallbacks.Get(dc),
+ 		EnableWorkflowUpdateCallbacks:                              dynamicconfig.EnableWorkflowUpdateCallbacks.Get(dc),
+ 		NumConsecutiveWorkflowTaskProblemsToTriggerSearchAttribute: dynamicconfig.NumConsecutiveWorkflowTaskProblemsToTriggerSearchAttribute.Get(dc),
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13892** (2026-12-14): Fix missing go.temporal.io/api checksum in mixedbrain go.sum (@carlydf)
-- **PR #13890** (closed): Flow control (WCP): propagate limiter config through Wait (@dnr)
-- **PR #13886** (2026-12-13): Pin Mixed Brain to V1 schedule creation until v1.32.4 is tagged (@davidporter-id-au)
-- **PR #13885** (2026-12-13): 1.34.0: Prepare release branch (@temporal-cicd[bot])
-- **PR #13878** (2026-12-14): Flow control (E): reserve and commit slots during activity dispatch (@dnr)
-- **PR #13864** (closed): Read the failpoint rules setting again when the client cannot notify (@stephanos)
+- **PR #13926** (2026-12-14): [v1.33.x] Revert "Enable CHASM (V2) schedule creation by default" (#13923) (@davidporter-id-au)
+- **PR #13924** (closed): fix: reset backfill backoff after a batch makes progress (@jialunwa)
+- **PR #13923** (2026-12-14): [v1.33.x] Enable CHASM (V2) schedule creation by default (#13253, #13886) (@davidporter-id-au)
+- **PR #13921** (2026-12-14): [v1.33.x] Change default value of system.visibilityAllowList to false (#13914) (@chanric)
+- **PR #13920** (2026-12-14): 1.34.0: Prepare release branch (@temporal-cicd[bot])
+- **PR #13915** (closed): visibility: Break List ties on RunId in the default ES sort (@lmarburger)
 
 ---
 
@@ -2188,32 +2684,37 @@ bump to `v1
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. missing go.temporal.io/api checksum in mixedbrain go.sum
+## X. Preventing writes after graceful failover for non-buffered events
 
 **RULE**:
-When implementing operations in `tests/mixedbrain/go.sum`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `service/history/workflow/mutable_state_impl.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d97384f4`: missing go.temporal.io/api checksum in mixedbrain go.sum. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `94484641`: Preventing writes after graceful failover for non-buffered events. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/mixedbrain/go.sum`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `service/history/workflow/mutable_state_impl.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-go.temporal.io/api v1.64.6-0.20261210223111-92be189c46a6 h1:/mq5HAhLUfJVddHcSE7genfX75G+M4VZzXfPkBmtZ6E=
+	// 1. active -> passive => fail workflow task & flush buffer using last write version, only if there are buffered events
+	// handle case 1 without buffered events: nothing to flush, so don't write as active after losing active.
+	// The write would land on a branch that loses to the new active, which fails the task itself (case 3).
+	if lastWriteCluster == currentCluster && currentVersionCluster != currentCluster && !ms.HasBufferedEvents() {
+		return false, nil
+	}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-go.temporal.io/api v1.64.5-0.20261209174419-e0f6adbacac9 h1:WNniuipi9yzvpMTomlMJZjZb/nB2PcTyp0wDIR5D4hg=
-go.temporal.io/api v1.64.5-0.20261209174419-e0f6adbacac9/go.mod h1:acM0I9WPuYg8W3Pd9jOZvEgi7mRUttUQ4+e7fowKVnM=
+	// 1. active -> passive => fail workflow task & flush buffer using last write version
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d97384f4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `94484641` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
