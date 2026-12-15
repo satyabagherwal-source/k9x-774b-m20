@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "84036a71",
+  "source_version": "7d40b34b",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-15T02:33:28.996Z",
+  "timestamp": "2026-12-15T13:00:21.829Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `84036a71`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-15T02:33:28.996Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `7d40b34b`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-15T13:00:21.829Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `84036a71`)
+- **Target Repository**: `dathere/qsv` (Commit: `7d40b34b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T02:33:26.852Z  
+> **Harvest Timestamp**: 2026-12-15T13:00:19.725Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3930 stars
+- **Stars / Engagement**: 3928 stars
 
 ---
 
@@ -2236,270 +2236,57 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `84036a71` (2026-12-15)
-**Commit Message**: deps: bump Polars to 8aad316 (29 commits past a7162da); enable dtype-u128 (#5206)
+### Incident Patch 1: `7d40b34b` (2026-12-15)
+**Commit Message**: build(deps): bump anthropics/claude-code-action from 1.0.296 to 1.0.298 (#5207)
 
-* deps: bump Polars to 8aad316 (29 commits past a7162da); enable dtype-u128
+Bumps [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) from 1.0.296 to 1.0.298.
+- [Release notes](https://github.com/anthropics/claude-code-action/releases)
+- [Commits](https://github.com/anthropics/claude-code-action/compare/d305b0f28abc435c6c13fb5a49abec683fbfc74f...bbf0250c9672175517039bce8e01e0ec1dfc7b23)
 
-- Repin polars, polars-core and polars-arrow to 8aad316. Only the polars
-  source lines change in Cargo.lock (fs4 was already in the tree).
-- Enable polars' dtype-u128 feature: COUNT(*) over a UNION ALL (with or
-  without LIMIT) panicked with "not implemented for dtype UInt128"
-  (pola-rs/polars#30523). Upstream's fix needs that feature. Un-ignore
-  sqlp_count_over_limited_union and add the no-LIMIT form.
-- pola-rs/polars#31578: the streaming engine's spill-to-disk budget is now
-  80% of the spill disk's free space when POLARS_OOC_DISK_BUDGET_MB is
-  unset (was a fixed 256 GB), plus a new POLARS_OOC_MIN_FREE_DISK_MB
-  (default 1 GB). Document both; CHANGELOG advises setting the budget
-  explicitly on shared servers.
-- README badge and generated ToC updated.
+---
+updated-dependencies:
+- dependency-name: anthropics/claude-code-action
+  dependency-version: 1.0.298
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
 
-No sqlp result changes found: 40 probes (plain and --streaming) identical
-on both pins; sqlp+joinp tests green x20.
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(changelog): cite #5206 for the Polars 8aad316 bump
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_
-
-**File**: `CHANGELOG.md` (modified, +2/-1)
+**File**: `.github/workflows/claude-code-review.yml` (modified, +1/-1)
 ```diff
-@@ -47,7 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
- - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
- - **Security:** `rustls` 0.23.48 always prefers post-quantum TLS key exchange. All of qsv's HTTPS requests go through `reqwest` with `rustls` and the `aws-lc-rs` provider, so they use post-quantum key exchange whenever the server supports it. qsv never builds `ring`, which has no post-quantum support. `ring` still appears in `Cargo.lock` because the lockfile also lists dependencies that only optional features would build: `rustls-webpki` (built here with `aws-lc-rs` only) and `quinn-proto` (reqwest's HTTP/3 support, which qsv doesn't enable). See the Rust Foundation's [Rust, Post-Quantum Cryptography, and You](https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/).
--- Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)), then to [bb50785](https://github.com/pola-rs/polars/commit/bb50785ef016b8eddbf5c637c9ee31761558aab8) (16 more), which brings faster bounded-slice CSV reads, streaming joins and semi/anti joins ([#5168](https://github.com/dathere/qsv/pull/5168)). Then to [082aa0a](https://github.com/pola-rs/polars/commit/082aa0ad604f5fe1b978b0ba4999634335c6772e) (38 more), mostly fixes (Parquet decoding of unknown logical types and page offsets, float-to-decimal overflow, time-vs-string comparisons) and faster float min/max and float-to-integer casts. `APPROX_COUNT_DISTINCT` estimates can differ slightly because Polars fixed a HyperLogLog constant ([pola-rs/polars#31480](https://github.com/pola-rs/polars/pull/31480)). Our `polars-readstat-rs` fork gained a commit for the new struct dtype ([pola-rs/polars#31257](https://github.com/pola-rs/polars/pull/31257)) ([#5185](https://github.com/dathere/qsv/pull/5185)). Then to [a7162da](https://github.com/pola-rs/polars/commit/a7162da387927c15cbfd4bdfde0abd8191f1abda) (22 more), mostly SQL fixes (see Breaking Changes and Fixed); the streaming engine's default cap on temporary spill-to-disk space rises from 64 GB to 256 GB, so a large `sqlp`/`joinp` streaming query can now fill a small temp disk (e.g. a DataPusher+ server or container) that the old cap would have protected — set `POLARS_OOC_DISK_BUDGET_MB=64000` to keep the old cap ([pola-rs/polars#31543](https://github.com/pola-rs/polars/pull/31543)), and our `polars-readstat-rs` fork gained a commit for the removed `SchemaRef` alias ([pola-rs/polars#31540](https://github.com/pola-rs/polars/pull/31540)) ([#5192](https://github.com/dathere/qsv/pull/5192)).
-+- Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)), then to [bb50785](https://github.com/pola-rs/polars/commit/bb50785ef016b8eddbf5c637c9ee31761558aab8) (16 more), which brings faster bounded-slice CSV reads, streaming joins and semi/anti joins ([#5168](https://github.com/dathere/qsv/pull/5168)). Then to [082aa0a](https://github.com/pola-rs/polars/commit/082aa0ad604f5fe1b978b0ba4999634335c6772e) (38 more), mostly fixes (Parquet decoding of unknown logical types and page offsets, float-to-decimal overflow, time-vs-string comparisons) and faster float min/max and float-to-integer casts. `APPROX_COUNT_DISTINCT` estimates can differ slightly because Polars fixed a HyperLogLog constant ([pola-rs/polars#31480](https://github.com/pola-rs/polars/pull/31480)). Our `polars-readstat-rs` fork gained a commit for the new struct dtype ([pola-rs/polars#31257](https://github.com/pola-rs/polars/pull/31257)) ([#5185](https://github.com/dathere/qsv/pull/5185)). Then to [a7162da](https://github.com/pola-rs/polars/commit/a7162da387927c15cbfd4bdfde0abd8191f1abda) (22 more), mostly SQL fixes (see Breaking Changes and Fixed); the streaming engine's default cap on temporary spill-to-disk space rises from 64 GB to 256 GB, so a large `sqlp`/`joinp` streaming query can now fill a small temp disk (e.g. a DataPusher+ server or container) that the old cap would have protected — set `POLARS_OOC_DISK_BUDGET_MB=64000` to keep the old cap ([pola-rs/polars#31543](https://github.com/pola-rs/polars/pull/31543)), and our `polars-
-```
-
-**File**: `Cargo.lock` (modified, +28/-27)
-```diff
-@@ -5988,7 +5988,7 @@ dependencies = [
- [[package]]
- name = "polars"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
-+source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
- dependencies = [
-  "getrandom 0.2.17",
-  "getrandom 0.4.4",
-@@ -6013,7 +6013,7 @@ dependencies = [
- [[package]]
- name = "polars-arrow"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
-+source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
- dependencies = [
-  "avro-schema",
-  "bitflags 2.13.2",
-@@ -6056,7 +6056,7 @@ dependencies = [
- [[package]]
- name = "polars-async"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
-+source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
- dependencies = [
-  "atomic-waker",
-  "crossbeam-channel",
-@@ -6075,7 +6075,7 @@ dependencies = [
- [[package]]
- name = "polars-buffer"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
-+source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
- dependencies = [
-  "bytemuck",
-  "either",
-@@ -6087,7 +6087,7 @@ dependencies = [
- [[package]]
- name = "polars-compute"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
-+source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
- dependencies = [
-  "atoi_simd",
-  "bytemuck",
-@@ -6113,7 +6113,7 @@ dependencies = [
- [[package]]
- name = "polars-config"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
-+source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
- dependencies = [
-  "polars-error",
-  "serde",
-@@ -6123,7 +6123,7 @@ dependencies = [
- [[package]]
- name = "polars-core"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
-+source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
- dependencies = [
-  "atoi_simd",
-  "bitflags 2.13.2",
-@@ -6164,7 +6164,7 @@ dependencies = [
- [[package]]
- name = "polars-defs"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
-+source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
- dependencies = [
-  "chrono",
-  "chrono-tz",
-@@ -6179,7 +6179,7 @@ dependencies = [
- [[package]]
- name = "polars-descriptions"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
-+source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
- dependencies = [
-  "serde",
-  "strum_macros 0.28.0",
-@@ -6188,7 +6188,7 @@ dependencies = [
- [[package]]
- name = "polars-dtype"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
-+source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
- dependencies = [
-  "boxcar",
-  "hashbrown 0.17.1",
-@@ -6202,7 +6202,7 @@ dependencies = [
- [[package]]
- name = "polars-error"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
-+source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
- dependencies = [
-  "avro-schema",
-  "parking_lot 0.12.5",
-@@ -6215,7 +6215,7 @@ dependencies = [
- [[package]]
- name = "polars-expr"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
-+source = "git+https://github.com/pola-rs/polars?rev=8aad31615fd89a415198265154df7893f7535983#8aad31615fd89a415198265154df7893f7535983"
- dependencies = 
-```
-
-**File**: `Cargo.toml` (modified, +8/-4)
-```diff
-@@ -379,6 +379,10 @@ polars = { version = "0.55", features = [
-     "dtype-i16",
-     "dtype-u8",
-     "dtype-u16",
-+    # Polars sums a UInt128 column for COUNT(*) over a UNION ALL, with or without
-+    # LIMIT (pola-rs/polars#30523); without dtype-u128, those sqlp queries panic
-+    # with "not implemented for dtype UInt128".
-+    "dtype-u128",
-     "dtype-date",
-     "dtype-datetime",
-     "dtype-time",
-@@ -555,8 +559,8 @@ serial_test = { version = "4.0", features = ["file_locks"] }
- [patch.crates-io]
- # polars-readstat-rs depends on these directly; redirect them onto the same git polars
- # revision qsv pins, otherwise a second, incompatible polars tree resolves from crates.io. (#5021)
--polars-core  = { git = "https://github.com/pola-rs/polars", rev = "a7162da387927c15cbfd4bdfde0abd8191f1abda" }
--polars-arrow = { git = "https://github.com/pola-rs/polars", rev = "a7162da387927c15cbfd4bdfde0abd8191f1abda" }
-+polars-core  = { git = "https://github.com/pola-rs/polars", rev = "8aad31615fd89a415198265154df7893f7535983" }
-+polars-arrow = { git = "https://github.com/pola-rs/polars", rev = "8aad31615fd89a415198265154df7893f7535983" }
- # polars-readstat-rs 0.27.1 calls DataFrame/Series::slice(offset, len), which polars main
- # replaced with slice(impl Into<Slice>) (pola-rs/polars#30887), polars main's struct dtype
- # now holds a Schema (pola-rs/polars#31257), and polars-core dropped the SchemaRef alias
-@@ -634,9 +638,9 @@ compact_bytes = { git = "https://github.com/jqnatividad/compact_bytes", branch =
- #      and the commit hash 52ea381)
- # ================================
- # Keep the next line bare: build.rs reads everything after `=` into --version.
--# QSV_POLARS_REV=py-2.2.0:a7162da
-+# QSV_POLARS_REV=py-2.2.0:8aad316
- # polars = { git = "https://github.com/pola-rs/polars", tag = "py-2.2.0", optional = true }
--polars = { git = "https://github.com/pola-rs/polars", rev = "a7162da387927c15cbfd4bdfde0abd8191f1abda", optional = true }
-+polars = { git = "https://github.com/pola-rs/polars", rev = "8aad31615fd89a415198265154df7893f7535983", optional = true }
+@@ -34,7 +34,7 @@ jobs:
  
- # Apache DataSketches (t-digest, HLL, Frequent Items) — upstream C++ does not
- # support big-endian targets, so we exclude the crate on big-endian builds.
+       - name: Run Claude Code Review
+         id: claude-review
+-        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
++        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
+         with:
+           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+           plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'
 ```
 
-**File**: `README.md` (modified, +1/-1)
+**File**: `.github/workflows/claude.yml` (modified, +1/-1)
 ```diff
-@@ -116,7 +116,7 @@
- 🧠: expensive operations are memoized with available inter-session Redis/Disk caching for fetch commands.  
- 🗄️: [Extended input support](#extended-input-support).  
- 🗃️: [Limited Extended input support](#limited-extended-input-support).  
--🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:a7162da](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:a7162da-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
-+🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:8aad316](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:8aad316-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
- 🤖: command uses Natural Language Processing or Generative AI.  
- 🏎️: multithreaded and/or faster when an index (📇) is available.  
- 🚀: multithreaded even without an index.  
-```
-
-**File**: `docs/ENVIRONMENT_VARIABLES.md` (modified, +2/-1)
-```diff
-@@ -110,7 +110,8 @@ Several dependencies also have environment variables that influence qsv's perfor
-   * `POLARS_VERBOSE` - if set to 1, polars will output logging messages to stderr.
-   * `POLARS_PANIC_ON_ERR` - if set to 1, panics on polars-related errors, instead of returning an error.
-   * `POLARS_BACKTRACE_IN_ERR` - if set to 1, includes backtrace in polars-related error messages.
--  * `POLARS_OOC_DISK_BUDGET_MB` - the most temporary disk space, in MB (1 MB = 1,000,000 bytes), polars' streaming engine may use to spill data that doesn't fit in memory (e.g. `sqlp`/`joinp` with `--streaming`). Defaults to 256000 (256 GB). On hosts with small temp disks, such as servers or containers, set it lower (e.g. `64000`, the default before qsv's Polars a7162da bump).
-+  * `POLARS_OOC_DISK_BUDGET_MB` - the most temporary disk space, in MB (1 MB = 1,000,000 bytes), polars' streaming engine may use to spill data that doesn't fit in memory (e.g. `sqlp`/`joinp` with `--streaming`). If not set, the budget is 80% of the free space on the spill directory's disk, or 64000 (64 GB) if that can't be measured. (Before qsv's Polars 8aad316 bump, the default was a fixed 256000.)
-+  * `POLARS_OOC_MIN_FREE_DISK_MB` - the least disk space, in MB, spilling always leaves free on the spill directory's disk. Defaults to 1000 (1 GB).
-   
- > ℹ️ **NOTE:** To get a list of all active qsv-relevant environment variables, run `qsv --envlist`.
- > Beyond the `QSV_*` and proxy variables, `--envlist` also reports `_RJEM_MALLOC_CONF` and — in
-```
-
-**File**: `docs/help/TableOfContents.md` (modified, +1/-1)
-```diff
-@@ -97,7 +97,7 @@
- 🧠: expensive operations are memoized with available inter-session Redis/Disk caching for fetch commands.  
- 🗄️: [Extended input support](../../README.md#extended-input-support).  
- 🗃️: [Limited Extended input support](../../README.md#limited-extended-input-support).  
--🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:a7162da](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:a7162da-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
-+🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:8aad316](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:8aad316-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
- 🤖: command uses Natural Language Processing or Generative AI.  
- 🏎️: multithreaded and/or faster when an index (📇) is available.  
- 🚀: multithreaded even without an index.  
-```
-
-**File**: `tests/test_sqlp.rs` (modified, +9/-3)
-```diff
-@@ -6844,11 +6844,10 @@ fn tu_fixture(wrk: &Workdir) {
- }
+@@ -34,7 +34,7 @@ jobs:
  
- #[test]
--#[ignore = "regressed upstream by pola-rs/polars#30363; un-ignore when pola-rs/polars#30523 is \
--            fixed"]
- fn sqlp_count_over_limited_union() {
-     // pola-rs/polars#30150: len() is no longer pushed into a sliced union.
--    // Both queries panicked in polars-expr's sum reducer on c7da28c.
-+    // Both queries panicked in polars-expr's sum reducer on c7da28c, and again from
-+    // 0b47007 (pola-rs/polars#30523) until qsv enabled polars' `dtype-u128` feature.
-     let wrk = Workdir::new("sqlp_count_over_limited_union");
-     tu_fixture(&wrk);
+       - name: Run Claude Code
+         id: claude
+-        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
++        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
+         with:
+           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
  
-@@ -6865,6 +6864,13 @@ fn sqlp_count_over_limited_union() {
-     );
-     let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-     assert_eq!(got, vec![svec!["n"], svec!["5"]]);
-+
-+    // without LIMIT it panicked too (UInt128), on every pin before `dtype-u128`
-+    let mut cmd = wrk.command("sqlp");
-+    cmd.args(["t.csv", "u.csv"])
-+        .arg("SELECT COUNT(*) AS n FROM (SELECT g FROM t UNION ALL SELECT g FROM u)");
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(got, vec![svec!["n"], svec!["8"]]);
- }
- 
- #[test]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5207** (2026-12-15): build(deps): bump anthropics/claude-code-action from 1.0.296 to 1.0.298 (@dependabot[bot])
 - **PR #5206** (2026-12-15): deps: bump Polars to 8aad316 (29 commits past a7162da); enable dtype-u128 (@jqnatividad)
 - **PR #5205** (2026-12-14): refactor(util): move single-use constants into the submodules that use them (@jqnatividad)
 - **PR #5204** (2026-12-14): fix(geoconvert): valid WKT for mixed 2D/3D geometries and NaN ordinates (@jqnatividad)
 - **PR #5203** (2026-12-14): feat(geoconvert): keep Z (elevation), and add --elevation for CSV input (@jqnatividad)
 - **PR #5202** (2026-12-14): fix(geoconvert): stop GeoJSON → GeoJSONL writing a stray comma before geometries (@jqnatividad)
-- **PR #5200** (2026-12-14): feat(geoconvert): reproject coordinates with --from-crs/--to-crs (@jqnatividad)
 
 ---
 
@@ -2519,31 +2306,31 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: bump Polars to 8aad316 (29 commits past a7162da); enable dtype-u128
+## X. build(deps): bump anthropics/claude-code-action from 1.0.296 to 1.0.298
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/claude-code-review.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `84036a71`: deps: bump Polars to 8aad316 (29 commits past a7162da); enable dtype-u128. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7d40b34b`: build(deps): bump anthropics/claude-code-action from 1.0.296 to 1.0.298. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/claude-code-review.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)), then to [bb50785](https://github.com/pola-rs/polars/commit/bb50785ef016b8eddbf5c637c9ee31761558aab8) (16 more), which brings faster bounded-slice CSV reads, streaming joins and semi/anti joins ([#5168](https://github.com/dathere/qsv/pull/5168)). Then to [082aa0a](https://github.com/pola-rs/polars/commit/082aa0ad604f5fe1b978b0ba4999634335c6772e) (38 more), mostly fixes (Parquet decoding of unknown logical types and page offsets, float-to-decimal overflow, time-vs-string comparisons) and faster float min/max and float-to-integer casts. `APPROX_COUNT_DISTINCT` estimates can differ slightly because Polars fixed a HyperLogLog constant ([pola-rs/polars#31480](https://github.com/pola-rs/polars/pull/31480)). Our `polars-readstat-rs` fork gained a commit for the new struct dtype ([pola-rs/polars#31257](https://github.com/pola-rs/polars/pull/31257)) ([#5185](https://github.com/dathere/qsv/pull/5185)). Then to [a7162da](https://github.com/pola-rs/polars/
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)), then to [bb50785](https://github.com/pola-rs/polars/commit/bb50785ef016b8eddbf5c637c9ee31761558aab8) (16 more), which brings faster bounded-slice CSV reads, streaming joins and semi/anti joins ([#5168](https://github.com/dathere/qsv/pull/5168)). Then to [082aa0a](https://github.com/pola-rs/polars/commit/082aa0ad604f5fe1b978b0ba4999634335c6772e) (38 more), mostly fixes (Parquet decoding of unknown logical types and page offsets, float-to-decimal overflow, time-vs-string comparisons) and faster float min/max and float-to-integer casts. `APPROX_COUNT_DISTINCT` estimates can differ slightly because Polars fixed a HyperLogLog constant ([pola-rs/polars#31480](https://github.com/pola-rs/polars/pull/31480)). Our `polars-readstat-rs` fork gained a commit for the new struct dtype ([pola-rs/polars#31257](https://github.com/pola-rs/polars/pull/31257)) ([#5185](https://github.com/dathere/qsv/pull/5185)). Then to [a7162da](https://github.com/pola-rs/polars/
+        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `84036a71` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7d40b34b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

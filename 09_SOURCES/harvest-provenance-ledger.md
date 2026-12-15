@@ -19149,3 +19149,8 @@ Every entry in this ledger must capture:
 | `learn-github-fb55-htmlparser2` | `https://github.com/fb55/htmlparser2` | `133f4c6e` | Multi-dimensional audit evidence | 2026-12-15T12:24:34.487Z |
 | `learn-github-inikulin-parse5` | `https://github.com/inikulin/parse5` | `33bbf0ea` | Multi-dimensional audit evidence | 2026-12-15T12:42:05.726Z |
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `b047cdd0` | Multi-dimensional audit evidence | 2026-12-15T12:42:15.689Z |
+| `learn-github-0xcub3-wblock` | `https://github.com/0xCUB3/wBlock` | `fa5c136b` | Multi-dimensional audit evidence | 2026-12-15T13:00:12.011Z |
+| `learn-github-fb55-css-select` | `https://github.com/fb55/css-select` | `4c1b4c83` | Multi-dimensional audit evidence | 2026-12-15T13:00:14.270Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `48190973` | Multi-dimensional audit evidence | 2026-12-15T13:00:15.871Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `a93796b1` | Multi-dimensional audit evidence | 2026-12-15T13:00:19.506Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `7d40b34b` | Multi-dimensional audit evidence | 2026-12-15T13:00:21.468Z |

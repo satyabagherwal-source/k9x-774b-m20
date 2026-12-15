@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T12:42:26.564Z",
+  "last_updated": "2026-12-15T13:00:34.669Z",
   "total_records": 4118,
   "domains": {
     "A": {
@@ -14166,8 +14166,8 @@
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "8af858e9ab8c89c08d2f316e653a504ce83064f248225055ba5a15bf95966c59",
-      "created_at": "2026-12-14T09:47:11.345Z"
+      "content_hash": "b4a2988a1ee082675d9ae3f89a8b22b06331dc55cee9be4f818be60d52cf5ed4",
+      "created_at": "2026-12-15T13:00:16.501Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants",
@@ -14175,8 +14175,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "a20906ebca52f48e54275998cec4bbedbca9ffc9432d0766571883156329def7",
-      "created_at": "2026-12-15T02:33:29.302Z"
+      "content_hash": "3f6615b74242d5e1cad6579576f97f5f03367698f9257602a5dacfd4be40186c",
+      "created_at": "2026-12-15T13:00:22.132Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -14235,8 +14235,8 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-learnings-content-information-intelligence-pingcap-tidb-learnings-c.md",
       "repository": "pingcap-tidb-learnings",
-      "content_hash": "fa42bf0b3e49a33fa191ad403737a278d2de42d2dc83e60fc31dea2d9f19b9bc",
-      "created_at": "2026-12-14T09:47:19.846Z"
+      "content_hash": "f5bdd4dfa1d4dbf3cc2d3d19636c0bc36f9d71e44add50c75cd23d621fbf1ae3",
+      "created_at": "2026-12-15T13:00:34.669Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants",
@@ -18913,8 +18913,8 @@
       "title": "Content & Information Intelligence: apache/pinot Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-content-information-intelligence-apache-pinot-core-invariants.md",
       "repository": "apache/pinot",
-      "content_hash": "d17795d9a521bf35a4d70bd855d8391b69397fd718bc028880c3c6d21148885f",
-      "created_at": "2026-12-14T06:46:03.994Z"
+      "content_hash": "42c67c3509adecb7196426739cfcba35a88ef85eaa287bf90f720e6fdb90dc8b",
+      "created_at": "2026-12-15T13:00:20.168Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -26084,8 +26084,8 @@
       "title": "Technical Construction Intelligence: 0xCUB3/wBlock Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-0xcub3-wblock-technical-construction-intelligence-0xcub3-wblock-core-invariants.md",
       "repository": "0xCUB3/wBlock",
-      "content_hash": "0bc3c2e077eebd5cc00d7e5a0c78631d1eda2959261cc8691f5fe3399c14fe5c",
-      "created_at": "2026-12-05T16:49:04.819Z"
+      "content_hash": "6c333a6fa0baefe57276d7f8583350699aa4d42ca545105ef6b8fac329f7670c",
+      "created_at": "2026-12-15T13:00:12.689Z"
     },
     "DOM-L-497D3321": {
       "record_id": "DOM-L-497D3321",
@@ -26136,8 +26136,8 @@
       "title": "Technical Construction Intelligence: 0xcub3-wblock-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-0xcub3-wblock-learnings-technical-construction-intelligence-0xcub3-wblock-learni.md",
       "repository": "0xcub3-wblock-learnings",
-      "content_hash": "94d00018e10dbe4782ef298ed0085b6d92de83ed1bec9b4c0ffeba5837b1b796",
-      "created_at": "2026-12-05T16:49:12.918Z"
+      "content_hash": "4536bcc93828bafd4d3ff97085daa6babbcff565f2078fd37c81ea0f0b6c95f0",
+      "created_at": "2026-12-15T13:00:33.080Z"
     },
     "domain_intelligence-architecture-intelligence-louis-cfm-coucou-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-louis-cfm-coucou-core-invariants",
@@ -26556,8 +26556,8 @@
       "title": "Technical Construction Intelligence: fb55/css-select Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fb55-css-select-technical-construction-intelligence-fb55-css-select-core-invaria.md",
       "repository": "fb55/css-select",
-      "content_hash": "d33d869b7741d85bea5a5974eceb238edab53346d39eb8bfe3389c05209ad27b",
-      "created_at": "2026-12-07T07:50:40.367Z"
+      "content_hash": "cfcb5d11bb378ce43d396b59a719a2b9c4d5daaf7651d646932ff8c758cff110",
+      "created_at": "2026-12-15T13:00:14.943Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-css-select-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-css-select-learnings-core-invariants",
@@ -26565,8 +26565,8 @@
       "title": "Technical Construction Intelligence: fb55-css-select-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fb55-css-select-learnings-technical-construction-intelligence-fb55-css-select-le.md",
       "repository": "fb55-css-select-learnings",
-      "content_hash": "3ea79a0b91b99aa8444359230335cde7173f06efbdcb51d7bd535c401c78b11a",
-      "created_at": "2026-12-07T07:51:33.980Z"
+      "content_hash": "49ade14e1f5bc7365c69b6bb968ad42c63ae6e22d201371cb084ab89bb2fecb5",
+      "created_at": "2026-12-15T13:00:27.961Z"
     },
     "domain_intelligence-technical-construction-intelligence-cheeriojs-dom-serializer-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cheeriojs-dom-serializer-core-invariants",

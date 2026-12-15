@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "84036a71",
+    "sourceVersion": "7d40b34b",
     "license": "NOASSERTION",
-    "contentHash": "2797a41156c7ef97dc1345015ad9e6a70806250bffc5ae6781f6b272a9f49d20",
-    "lastHarvestedAt": "2026-12-15T02:33:28.640Z",
+    "contentHash": "45b802fdcf328ed4b2b41e46b65dbba959a6f927487567613d68b1e97b4a4914",
+    "lastHarvestedAt": "2026-12-15T13:00:21.468Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "0a8ebe40",
+    "sourceVersion": "48190973",
     "license": "Apache-2.0",
-    "contentHash": "3c305aaad9c4a7e9e7941d544263f74fb63b51bedfa8f5d095d6e54caa9d7eaf",
-    "lastHarvestedAt": "2026-12-14T09:47:10.466Z",
+    "contentHash": "24c8c8858e65da13b4cab0641885ac3a08f732911899b43254c3e35b6ac86917",
+    "lastHarvestedAt": "2026-12-15T13:00:15.871Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {
@@ -9273,10 +9273,10 @@
     "repository": "0xCUB3/wBlock",
     "platform": "github",
     "sourceUrl": "https://github.com/0xCUB3/wBlock",
-    "sourceVersion": "e1563b0c",
+    "sourceVersion": "fa5c136b",
     "license": "GPL-3.0",
-    "contentHash": "ef202372c231f4c14bab5cc74b93b82329766b46e3503c0f0846fd800eef59d8",
-    "lastHarvestedAt": "2026-12-08T17:18:40.189Z",
+    "contentHash": "c644fbddd972ae8ee421950d358568745cf851997a73bde50af9136cb76d25a5",
+    "lastHarvestedAt": "2026-12-15T13:00:12.011Z",
     "learningId": "learn-github-0xcub3-wblock"
   },
   "archivebox-archivebox": {
@@ -9393,10 +9393,10 @@
     "repository": "fb55/css-select",
     "platform": "github",
     "sourceUrl": "https://github.com/fb55/css-select",
-    "sourceVersion": "166a9ca5",
+    "sourceVersion": "4c1b4c83",
     "license": "BSD-2-Clause",
-    "contentHash": "58e04e32343b9e8dea0dfbe68dfb2bcfee365ec6b1775b3de1a0811c2155dd92",
-    "lastHarvestedAt": "2026-12-07T07:50:39.614Z",
+    "contentHash": "17432bb079516c4281aa59c130f11d8c55a3bcea2ac8bcfeea1c6e72ad5f378d",
+    "lastHarvestedAt": "2026-12-15T13:00:14.270Z",
     "learningId": "learn-github-fb55-css-select"
   },
   "sindresorhus-keyboardshortcuts": {
@@ -11963,10 +11963,10 @@
     "repository": "apache/pinot",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/pinot",
-    "sourceVersion": "dcfe4dba",
+    "sourceVersion": "a93796b1",
     "license": "Apache-2.0",
-    "contentHash": "3a07edd3f1d09b7d10e824e9183b48fb6c1de4e28d107f14b959eb4f57ddd624",
-    "lastHarvestedAt": "2026-12-14T06:46:03.351Z",
+    "contentHash": "fff6579022cace51f9e1252931dbd96b6c3dcb58882d39dcf4513c250581a161",
+    "lastHarvestedAt": "2026-12-15T13:00:19.506Z",
     "learningId": "learn-github-apache-pinot"
   },
   "n1neman-sapper-v2": {

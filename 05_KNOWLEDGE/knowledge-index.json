@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T12:42:26.564Z",
+  "last_updated": "2026-12-15T13:00:35.173Z",
   "total_verified_learnings": 9323,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35991,
+  "total_items": 36005,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "84036a71",
-      "content_hash": "d6ceadb69411b2c52fc027ea7187539fcfe18287acf2a9b24d43f4033699e63a",
+      "source_version": "7d40b34b",
+      "content_hash": "1b937a85cd802d8868fa884889778f6f3971e89602d6a95d4fc9d31b44c70043",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T02:33:29.642Z"
+      "persisted_at": "2026-12-15T13:00:22.413Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -223416,8 +223416,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "84036a71",
-      "content_hash": "2797a41156c7ef97dc1345015ad9e6a70806250bffc5ae6781f6b272a9f49d20",
+      "source_version": "7d40b34b",
+      "content_hash": "45b802fdcf328ed4b2b41e46b65dbba959a6f927487567613d68b1e97b4a4914",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -223940,6 +223940,11 @@
           "number": 14092,
           "title": "bump Polars to 8aad316 (29 commits past a7162da); enable dtype-u128",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14173,
+          "title": "build(deps): bump anthropics/claude-code-action from 1.0.296 to 1.0.298",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223947,7 +223952,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T02:33:28.271Z",
+      "verified_at": "2026-12-15T13:00:21.118Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225291,8 +225296,8 @@
       "slug": "pingcap-tidb",
       "platform": "github",
       "source_url": "https://github.com/pingcap/tidb",
-      "source_version": "0a8ebe40",
-      "content_hash": "3c305aaad9c4a7e9e7941d544263f74fb63b51bedfa8f5d095d6e54caa9d7eaf",
+      "source_version": "48190973",
+      "content_hash": "24c8c8858e65da13b4cab0641885ac3a08f732911899b43254c3e35b6ac86917",
       "dossier_path": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "promoted_rules": [
@@ -225435,6 +225440,11 @@
           "number": 13957,
           "title": "fix BIT masking in point reads",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14171,
+          "title": "fix GROUP_CONCAT ORDER BY sorting ENUM by internal index",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225442,7 +225452,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T09:47:09.956Z",
+      "verified_at": "2026-12-15T13:00:15.496Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225484,10 +225494,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "repository": "pingcap/tidb",
-      "source_version": "0a8ebe40",
-      "content_hash": "8af858e9ab8c89c08d2f316e653a504ce83064f248225055ba5a15bf95966c59",
+      "source_version": "48190973",
+      "content_hash": "b4a2988a1ee082675d9ae3f89a8b22b06331dc55cee9be4f818be60d52cf5ed4",
       "domain_letter": "I",
-      "persisted_at": "2026-12-14T09:47:11.345Z"
+      "persisted_at": "2026-12-15T13:00:16.501Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb",
@@ -225496,10 +225506,10 @@
       "relative_path": "08_VERIFICATION/pingcap-tidb-verification-protocol-empirical-defect-shield-for-pingcap-tidb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pingcap/tidb",
       "repository": "pingcap/tidb",
-      "source_version": "0a8ebe40",
-      "content_hash": "704ef102096cbe09f23873aeffa44efbdee56ad914ab9edb9b4567e5945bef17",
+      "source_version": "48190973",
+      "content_hash": "9e4b6e7757463e8b0b6ec07906de74d603adc00ff69577a80a7af3bd699e4b64",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T09:47:11.707Z"
+      "persisted_at": "2026-12-15T13:00:17.093Z"
     },
     "rule-8415": {
       "learning_id": "rule-8415",
@@ -225534,10 +225544,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "84036a71",
-      "content_hash": "a20906ebca52f48e54275998cec4bbedbca9ffc9432d0766571883156329def7",
+      "source_version": "7d40b34b",
+      "content_hash": "3f6615b74242d5e1cad6579576f97f5f03367698f9257602a5dacfd4be40186c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T02:33:29.302Z"
+      "persisted_at": "2026-12-15T13:00:22.132Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -225571,9 +225581,9 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa42bf0b3e49a33fa191ad403737a278d2de42d2dc83e60fc31dea2d9f19b9bc",
+      "content_hash": "f5bdd4dfa1d4dbf3cc2d3d19636c0bc36f9d71e44add50c75cd23d621fbf1ae3",
       "domain_letter": "I",
-      "persisted_at": "2026-12-14T09:47:19.846Z"
+      "persisted_at": "2026-12-15T13:00:34.669Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb-learnings",
@@ -225583,9 +225593,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pingcap-tidb-learnings",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "a1cd1cbf813b74f25b86e6d15f95f7799725cc0610de30846f517bba2f853e64",
+      "content_hash": "69fc21f46062bce346a54b321d7f2e91b26550847624e7f4c654ff5171805744",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T09:47:20.216Z"
+      "persisted_at": "2026-12-15T13:00:35.173Z"
     },
     "candidate_directive-deps-bump-lock-file": {
       "item_id": "candidate_directive-deps-bump-lock-file",
@@ -243897,8 +243907,8 @@
       "slug": "apache-pinot",
       "platform": "github",
       "source_url": "https://github.com/apache/pinot",
-      "source_version": "dcfe4dba",
-      "content_hash": "3a07edd3f1d09b7d10e824e9183b48fb6c1de4e28d107f14b959eb4f57ddd624",
+      "source_version": "a93796b1",
+      "content_hash": "fff6579022cace51f9e1252931dbd96b6c3dcb58882d39dcf4513c250581a161",
       "dossier_path": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "promoted_rules": [
@@ -244011,6 +244021,11 @@
           "number": 13927,
           "title": "Plan IS NULL / IS NOT NULL as a constant filter when the column has no nulls",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14172,
+          "title": "Sum0AggregationFunctionTest compilation after SegmentIndexCreationDriver rename",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244018,7 +244033,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T06:46:02.937Z",
+      "verified_at": "2026-12-15T13:00:19.158Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244060,10 +244075,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-content-information-intelligence-apache-pinot-core-invariants.md",
       "title": "Content & Information Intelligence: apache/pinot Core Invariants",
       "repository": "apache/pinot",
-      "source_version": "dcfe4dba",
-      "content_hash": "d17795d9a521bf35a4d70bd855d8391b69397fd718bc028880c3c6d21148885f",
+      "source_version": "a93796b1",
+      "content_hash": "42c67c3509adecb7196426739cfcba35a88ef85eaa287bf90f720e6fdb90dc8b",
       "domain_letter": "I",
-      "persisted_at": "2026-12-14T06:46:03.994Z"
+      "persisted_at": "2026-12-15T13:00:20.168Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-pinot": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-pinot",
@@ -244072,10 +244087,10 @@
       "relative_path": "08_VERIFICATION/apache-pinot-verification-protocol-empirical-defect-shield-for-apache-pinot.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/pinot",
       "repository": "apache/pinot",
-      "source_version": "dcfe4dba",
-      "content_hash": "f13b49aeac4b0223582b4c70b2774d786940454e2d5cae49be38154b5e3d74c7",
+      "source_version": "a93796b1",
+      "content_hash": "0f05a166f0abb4f4c49041ac9c894878c113606cbca03a161b8f8ae2ecd5535b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T06:46:04.242Z"
+      "persisted_at": "2026-12-15T13:00:20.527Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -274616,8 +274631,8 @@
       "slug": "0xcub3-wblock",
       "platform": "github",
       "source_url": "https://github.com/0xCUB3/wBlock",
-      "source_version": "e1563b0c",
-      "content_hash": "ef202372c231f4c14bab5cc74b93b82329766b46e3503c0f0846fd800eef59d8",
+      "source_version": "fa5c136b",
+      "content_hash": "c644fbddd972ae8ee421950d358568745cf851997a73bde50af9136cb76d25a5",
       "dossier_path": "07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
       "promoted_rules": [
@@ -274660,6 +274675,11 @@
           "number": 12954,
           "title": "use AdGuard Safari build for Cookie Notices and preserve scriptlet arg",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14169,
+          "title": "roll back partial content-blocking pause outputs on failed resume",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -274667,7 +274687,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T17:18:39.790Z",
+      "verified_at": "2026-12-15T13:00:11.650Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -274709,10 +274729,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-0xcub3-wblock-technical-construction-intelligence-0xcub3-wblock-core-invariants.md",
       "title": "Technical Construction Intelligence: 0xCUB3/wBlock Core Invariants",
       "repository": "0xCUB3/wBlock",
-      "source_version": "2123441a",
-      "content_hash": "0bc3c2e077eebd5cc00d7e5a0c78631d1eda2959261cc8691f5fe3399c14fe5c",
+      "source_version": "fa5c136b",
+      "content_hash": "6c333a6fa0baefe57276d7f8583350699aa4d42ca545105ef6b8fac329f7670c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T16:49:04.819Z"
+      "persisted_at": "2026-12-15T13:00:12.689Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-0xcub3-wblock": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-0xcub3-wblock",
@@ -274721,10 +274741,10 @@
       "relative_path": "08_VERIFICATION/0xcub3-wblock-verification-protocol-empirical-defect-shield-for-0xcub3-wblock.md",
       "title": "Verification Protocol: Empirical Defect Shield for 0xCUB3/wBlock",
       "repository": "0xCUB3/wBlock",
-      "source_version": "e1563b0c",
-      "content_hash": "156642861f1de4e87d50e917edaf3ed89366b7818c9a0278ae199ae33fb7e32c",
+      "source_version": "fa5c136b",
+      "content_hash": "cb461e2c090eba4b206cc89227001074cad74a9fcde6333b0d6100c0c9fb6e77",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T17:18:41.326Z"
+      "persisted_at": "2026-12-15T13:00:13.092Z"
     },
     "candidate_directive-update-cilium-runtime-builder": {
       "item_id": "candidate_directive-update-cilium-runtime-builder",
@@ -274936,9 +274956,9 @@
       "title": "Technical Construction Intelligence: 0xcub3-wblock-learnings Core Invariants",
       "repository": "0xcub3-wblock-learnings",
       "source_version": "HEAD",
-      "content_hash": "94d00018e10dbe4782ef298ed0085b6d92de83ed1bec9b4c0ffeba5837b1b796",
+      "content_hash": "4536bcc93828bafd4d3ff97085daa6babbcff565f2078fd37c81ea0f0b6c95f0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T16:49:12.918Z"
+      "persisted_at": "2026-12-15T13:00:33.080Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-0xcub3-wblock-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-0xcub3-wblock-learnings",
@@ -274948,9 +274968,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for 0xcub3-wblock-learnings",
       "repository": "0xcub3-wblock-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a97d0fe0c8d27901bf638d7c1924dc523e94a93edb562ae613874c40bd17290",
+      "content_hash": "ad7590f72fb7ab48d11082b441604995ad38058dd438a6778b70b6bd01f045b5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T17:18:58.573Z"
+      "persisted_at": "2026-12-15T13:00:33.349Z"
     },
     "learn-github-louis-cfm-coucou": {
       "learning_id": "learn-github-louis-cfm-coucou",
@@ -277684,8 +277704,8 @@
       "slug": "fb55-css-select",
       "platform": "github",
       "source_url": "https://github.com/fb55/css-select",
-      "source_version": "166a9ca5",
-      "content_hash": "58e04e32343b9e8dea0dfbe68dfb2bcfee365ec6b1775b3de1a0811c2155dd92",
+      "source_version": "4c1b4c83",
+      "content_hash": "17432bb079516c4281aa59c130f11d8c55a3bcea2ac8bcfeea1c6e72ad5f378d",
       "dossier_path": "07_PROJECT_LEARNING/fb55-css-select-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fb55-css-select-learnings.md",
       "promoted_rules": [
@@ -277718,6 +277738,11 @@
           "number": 12721,
           "title": "match parentless elements for :nth-*(n)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14170,
+          "title": "search a document root when a selector tests next siblings",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -277725,7 +277750,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T07:50:39.231Z",
+      "verified_at": "2026-12-15T13:00:13.897Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -277741,10 +277766,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fb55-css-select-technical-construction-intelligence-fb55-css-select-core-invaria.md",
       "title": "Technical Construction Intelligence: fb55/css-select Core Invariants",
       "repository": "fb55/css-select",
-      "source_version": "166a9ca5",
-      "content_hash": "d33d869b7741d85bea5a5974eceb238edab53346d39eb8bfe3389c05209ad27b",
+      "source_version": "4c1b4c83",
+      "content_hash": "cfcb5d11bb378ce43d396b59a719a2b9c4d5daaf7651d646932ff8c758cff110",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T07:50:40.367Z"
+      "persisted_at": "2026-12-15T13:00:14.943Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fb55-css-select": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fb55-css-select",
@@ -277792,9 +277817,9 @@
       "title": "Technical Construction Intelligence: fb55-css-select-learnings Core Invariants",
       "repository": "fb55-css-select-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ea79a0b91b99aa8444359230335cde7173f06efbdcb51d7bd535c401c78b11a",
+      "content_hash": "49ade14e1f5bc7365c69b6bb968ad42c63ae6e22d201371cb084ab89bb2fecb5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T07:51:33.980Z"
+      "persisted_at": "2026-12-15T13:00:27.961Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fb55-css-select-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fb55-css-select-learnings",
@@ -277804,9 +277829,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fb55-css-select-learnings",
       "repository": "fb55-css-select-learnings",
       "source_version": "HEAD",
-      "content_hash": "45e6f931d957b0d45f30225f34a321b1dda090da575f94293bce877c03c4196e",
+      "content_hash": "4a757b3eff048d0437715d246405ed2c2c79d5df8e46d30443b9246a031f7a50",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T07:51:34.336Z"
+      "persisted_at": "2026-12-15T13:00:28.236Z"
     },
     "learn-github-cheeriojs-dom-serializer": {
       "learning_id": "learn-github-cheeriojs-dom-serializer",
@@ -503563,6 +503588,184 @@
       "content_hash": "2a548df26b1b2f9e04a65a07f26ad3ff45f07d9394bd64eed7db4ad207923bb1",
       "domain_letter": "H",
       "persisted_at": "2026-12-15T12:42:23.628Z"
+    },
+    "rule-14169": {
+      "learning_id": "rule-14169",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14169,
+      "title": "roll back partial content-blocking pause outputs on failed resume",
+      "source_url": "https://github.com/0xCUB3/wBlock",
+      "source_version": "fa5c136b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T13:00:11.650Z"
+    },
+    "candidate_directive-roll-back-partial-content-blocking-pause-outputs-on-failed-resume": {
+      "item_id": "candidate_directive-roll-back-partial-content-blocking-pause-outputs-on-failed-resume",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LKN8-roll-back-partial-content-blocking-pause-outputs-on-failed-resume.md",
+      "title": "roll back partial content-blocking pause outputs on failed resume",
+      "repository": "0xCUB3/wBlock",
+      "source_version": "fa5c136b",
+      "content_hash": "1779f58b1e359089fefedbdcfbacb2df9e901fc92c2cef314e1c38624579d4e1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T13:00:12.358Z"
+    },
+    "rule-14170": {
+      "learning_id": "rule-14170",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14170,
+      "title": "search a document root when a selector tests next siblings",
+      "source_url": "https://github.com/fb55/css-select",
+      "source_version": "4c1b4c83",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T13:00:13.897Z"
+    },
+    "candidate_directive-search-a-document-root-when-a-selector-tests-next-siblings": {
+      "item_id": "candidate_directive-search-a-document-root-when-a-selector-tests-next-siblings",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LWFZ-search-a-document-root-when-a-selector-tests-next-siblings.md",
+      "title": "search a document root when a selector tests next siblings",
+      "repository": "fb55-css-select-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fcd7a0b3b894b2af18ff87f94955be37fa111a37edd398f07d46bf357f818071",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-15T13:00:27.648Z"
+    },
+    "rule-14171": {
+      "learning_id": "rule-14171",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14171,
+      "title": "fix GROUP_CONCAT ORDER BY sorting ENUM by internal index",
+      "source_url": "https://github.com/pingcap/tidb",
+      "source_version": "48190973",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T13:00:15.496Z"
+    },
+    "candidate_directive-fix-group_concat-order-by-sorting-enum-by-internal-index": {
+      "item_id": "candidate_directive-fix-group_concat-order-by-sorting-enum-by-internal-index",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LNM6-fix-group_concat-order-by-sorting-enum-by-internal-index.md",
+      "title": "fix GROUP_CONCAT ORDER BY sorting ENUM by internal index",
+      "repository": "pingcap/tidb",
+      "source_version": "48190973",
+      "content_hash": "ec245a61ef27cdf6ddf312f7ee077e7016de9cf7d75984d28cc4dcb4dea8e2cf",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-15T13:00:16.207Z"
+    },
+    "agent_contract-agent-contract-pingcap-tidb-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-pingcap-tidb-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/pingcap-tidb-agent-contract-pingcap-tidb-autonomous-specialist-persona.md",
+      "title": "Agent Contract: pingcap/tidb Autonomous Specialist Persona",
+      "repository": "pingcap/tidb",
+      "source_version": "48190973",
+      "content_hash": "f4eb66bb8a9b696c8596774472207b99ab1ca859fc26ce66ecf99ce98b0efe02",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-15T13:00:16.856Z"
+    },
+    "rule-14172": {
+      "learning_id": "rule-14172",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14172,
+      "title": "Sum0AggregationFunctionTest compilation after SegmentIndexCreationDriver rename",
+      "source_url": "https://github.com/apache/pinot",
+      "source_version": "a93796b1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T13:00:19.158Z"
+    },
+    "candidate_directive-sum0aggregationfunctiontest-compilation-after-segmentindexcreationdriver-rename": {
+      "item_id": "candidate_directive-sum0aggregationfunctiontest-compilation-after-segmentindexcreationdriver-rename",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LQFO-sum0aggregationfunctiontest-compilation-after-segmentindexcreationdriver-rename.md",
+      "title": "Sum0AggregationFunctionTest compilation after SegmentIndexCreationDriver rename",
+      "repository": "apache/pinot",
+      "source_version": "a93796b1",
+      "content_hash": "fcf88b51f4230af328a662ea7a21ceff9cb054b4df86bfa9f74628b01e0742be",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-15T13:00:19.862Z"
+    },
+    "rule-14173": {
+      "learning_id": "rule-14173",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14173,
+      "title": "build(deps): bump anthropics/claude-code-action from 1.0.296 to 1.0.298",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "7d40b34b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T13:00:21.118Z"
+    },
+    "candidate_directive-build-deps-bump-anthropics-claude-code-action-from-1-0-296-to-1-0-298": {
+      "item_id": "candidate_directive-build-deps-bump-anthropics-claude-code-action-from-1-0-296-to-1-0-298",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LRYC-build-deps-bump-anthropics-claude-code-action-from-1-0-296-to-1-0-298.md",
+      "title": "build(deps): bump anthropics/claude-code-action from 1.0.296 to 1.0.298",
+      "repository": "dathere/qsv",
+      "source_version": "7d40b34b",
+      "content_hash": "308519308cb1f1fde478906caa296c1ea995953bc7b4b00f742fbd8b497ff608",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T13:00:21.829Z"
+    },
+    "candidate_directive-app-roll-back-partial-content-blocking-pause-outputs-on-failed-resume": {
+      "item_id": "candidate_directive-app-roll-back-partial-content-blocking-pause-outputs-on-failed-resume",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M0EY-app-roll-back-partial-content-blocking-pause-outputs-on-failed-resume.md",
+      "title": "app): roll back partial content-blocking pause outputs on failed resume",
+      "repository": "0xcub3-wblock-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a16179d9209200ccd9a55d65c880299d55f488e18d462dce1ed3d79d0aaab5dd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T13:00:32.795Z"
+    },
+    "candidate_directive-executor-fix-group_concat-order-by-sorting-enum-by-internal-index": {
+      "item_id": "candidate_directive-executor-fix-group_concat-order-by-sorting-enum-by-internal-index",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M1MO-executor-fix-group_concat-order-by-sorting-enum-by-internal-index.md",
+      "title": "executor: fix GROUP_CONCAT ORDER BY sorting ENUM by internal index",
+      "repository": "pingcap-tidb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a7d3ee5041ac17c935d30b0b53d3a29863670de484d10e223ace939028a6f78e",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-15T13:00:34.368Z"
+    },
+    "agent_contract-agent-contract-pingcap-tidb-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-pingcap-tidb-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/pingcap-tidb-learnings-agent-contract-pingcap-tidb-learnings-autonomous-speciali.md",
+      "title": "Agent Contract: pingcap-tidb-learnings Autonomous Specialist Persona",
+      "repository": "pingcap-tidb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3ab23bde99cde2ae58c010864f9806869b37cc17c3781e9165ccc0aab3e060ce",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-15T13:00:34.938Z"
     }
   },
   "ai-builder-brain": {

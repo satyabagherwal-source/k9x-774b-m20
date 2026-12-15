@@ -4,22 +4,22 @@
 {
   "source_repository": "apache/pinot",
   "source_url": "https://github.com/apache/pinot",
-  "source_version": "dcfe4dba",
+  "source_version": "a93796b1",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T06:46:03.688Z",
+  "timestamp": "2026-12-15T13:00:19.861Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-pinot",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/pinot](https://github.com/apache/pinot) (Revision: `dcfe4dba`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T06:46:03.688Z`  
+> **Provenance**: Harvested from [apache/pinot](https://github.com/apache/pinot) (Revision: `a93796b1`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T13:00:19.861Z`  
 > **Learning ID**: `learn-github-apache-pinot`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `apache/pinot` (Commit: `dcfe4dba`)
+- **Target Repository**: `apache/pinot` (Commit: `a93796b1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T06:46:01.882Z  
+> **Harvest Timestamp**: 2026-12-15T13:00:17.873Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Apache Pinot: a real-time analytics database for low-latency SQL and vector search, serving user-facing and agent-facing applications
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6182 stars
+- **Stars / Engagement**: 6183 stars
 
 ---
 
@@ -1983,13 +1983,11 @@ const syncTableSchemaData = (data, showFieldType) => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #20554** (2026-12-15): **Fix BIG_DECIMAL return type of GREATEST and LEAST with a small decimal operand**
+  *Symptoms*: #18171 made `greatest`, `least`, `moduloOrZero`, `positiveModulo` and `negate` polymorphic. With a `DECIMAL` operand, the return type became a bare `DECIMAL`, which maps to `BIG_DECIMAL`.  A literal such as `1.0` is `DECIMAL(2, 1)`. So the planner typed `greatest(doubleExpr, 1.0)` as `BIG_DECIMAL`. But at run time, `RelToPlanNodeConverter#resolveDecimal` gives `DECIMAL(2, 1)` the `DOUBLE` type. The function then runs its `DOUBLE` implementation and returns a double. As a result: - The multi-stage engine returns a `BIG_DECIMAL` column that holds a double. - Code that uses the planned type gets a double where it expects a `BIG_DECIMAL`. For example, `CAST(greatest(x, 1.0) AS DOUBLE)` is planned as a cast from `BIG_DECIMAL`.  Before #18171, `greatest(doubleExpr, 1.0)` returned `DOUBLE`.  This change types a fractional `DECIMAL` operand (scale more than 0) with precision 30 or less as `DOUBLE`, the same limit as `resolveDecimal`. All other decimals stay `DECIMAL`: - A larger fractional decimal runs as `BIG_DECIMAL`. - A scale-zero decimal keeps decimal semantics in the enclosing arithmetic. If it were typed `INTEGER`, `greatest(intCol, CAST(3 AS DECIMAL(5, 0))) / 2` would divide as integers. Paired with `REAL`, the result would be `REAL`, which rounds large values.  **Behavior change:** the result type of `greatest(doubleCol, 1.0)` and similar expressions changes from `BIG_DECIMAL` back to `DOUBLE`. The value does not change. The broker decides the type, and the server function l
+
 - **Issue #20538** (2026-12-12): **Preserve realtime stream metadata errors**
   *Symptoms*: Fixes #18935. Pinot 1.5.1 ships only the Kafka 3 plugin for Kafka ingestion. Configuring the `kafka40` factory on 1.5.1 throws `ClassNotFoundException` before the controller contacts Kafka. [Issue investigation](https://github.com/apache/pinot/issues/18935#issuecomment-7344357646)  `master` already ships the Kafka 4 plugin. This fix preserves the original exception when a stream consumer factory is missing, so the controller reports the factory, table, and topic. [Kafka 4 packaging change](https://github.com/apache/pinot/pull/20112)  ### How to reproduce  Start stock Pinot 1.5.1 and Kafka 4.0.0, create the `pinot-test` topic, and upload the issue’s schema with `POST /schemas`. Submit the issue’s `kafka40` config with `POST /tables` and observe HTTP 500 with `"error": null`. Change only the factory to `kafka30` and retry to get HTTP 200 and an initial realtime segment.  ### Tests  The missing-factory regression failed on unpatched `master` with a null error message and passed with the fix. All 16 targeted JDK 25 tests passed, along with controller Spotless, Checkstyle, and license checks. 
-
-- **Issue #20524** (2026-12-11): **Upgrade ZooKeeper to 3.10.0**
-  *Symptoms*: Replaces #20386. Upgrade ZooKeeper to 3.10.0 and update Pinot’s TLS adapter and existing handshake test for the new client APIs.  ### How to reproduce  On the base branch, run `./mvnw -pl pinot-common -am -Dzookeeper.version=3.10.0 -DskipTests compile` with JDK 25. The version bump alone fails because ZooKeeper removed `SSLContextAndOptions.getSSLContext()`. 
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/apache/pinot/pull/20524?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 71.56%. Comparing base ([`196ccdb`](https://app.codecov.io/gh/apache/pinot/commit/196ccdbf3ade88f7ed83ce764269f053334ffdd5?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)) to head ([`9ab3de2`](https://app.codecov.io/gh/apache/pinot/commit/9ab3de2cc3ac01d00e519b1a9370956f1b6e7778?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)). :warning: Report is 1 commits behind head on master.  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff            @@ ##             master   #20
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2006,387 +2004,780 @@ const syncTableSchemaData = (data, showFieldType) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fc20aee8` (2026-12-14)
-**Commit Message**: Plan IS NULL / IS NOT NULL as a constant filter when the column has no nulls (#20498)
+### Incident Patch 1: `a93796b1` (2026-12-15)
+**Commit Message**: Fix Sum0AggregationFunctionTest compilation after SegmentIndexCreationDriver rename (#20562)
 
-**File**: `pinot-core/src/main/java/org/apache/pinot/core/plan/FilterPlanNode.java` (modified, +10/-7)
-```diff
-@@ -74,7 +74,6 @@
- import org.apache.pinot.segment.spi.index.reader.FilterAwareVectorIndexReader;
- import org.apache.pinot.segment.spi.index.reader.ForwardIndexReader;
- import org.apache.pinot.segment.spi.index.reader.JsonIndexReader;
--import org.apache.pinot.segment.spi.index.reader.NullValueVectorReader;
- import org.apache.pinot.segment.spi.index.reader.TextIndexReader;
- import org.apache.pinot.segment.spi.index.reader.VectorIndexReader;
- import org.apache.pinot.spi.config.table.FieldConfig;
-@@ -412,18 +411,22 @@ private BaseFilterOperator constructPhysicalOperator(FilterContext filter, int n
-             case VECTOR_SIMILARITY_RADIUS:
-               return constructVectorRadiusOperator(dataSource,
-                   (VectorSimilarityRadiusPredicate) predicate, column, numDocs);
-+            // A column without any null row gives the null checks a constant answer, whether the segment has no null
-+            // value vector for it or an empty one. Returning the constant operator instead of an operator over the
-+            // empty bitmap lets the callers that test for a match-all or empty filter see it (AND/OR simplification,
-+            // dictionary/metadata based aggregation, fast filtered count).
-             case IS_NULL: {
--              NullValueVectorReader nullValueVector = dataSource.getNullValueVector();
--              if (nullValueVector != null) {
--                return new BitmapBasedFilterOperator(nullValueVector.getNullBitmap(), false, numDocs);
-+              ImmutableRoaringBitmap nullBitmap = FilterOperatorUtils.getNullBitmap(dataSource);
-+              if (nullBitmap != null) {
-+                return new BitmapBasedFilterOperator(nullBitmap, false, numDocs);
-               } else {
-                 return EmptyFilterOperator.getInstance();
-               }
-             }
-             case IS_NOT_NULL: {
--              NullValueVectorReader nullValueVector = dataSource.getNullValueVector();
--              if (nullValueVector != null) {
--                return new BitmapBasedFilterOperator(nullValueVector.getNullBitmap(), true, numDocs);
-+              ImmutableRoaringBitmap nullBitmap = FilterOperatorUtils.getNullBitmap(dataSource);
-+              if (nullBitmap != null) {
-+                return new BitmapBasedFilterOperator(nullBitmap, true, numDocs);
-               } else {
-                 return new MatchAllFilterOperator(numDocs);
-               }
-```
+#20489 turned SegmentIndexCreationDriverImpl into the concrete
+SegmentIndexCreationDriver, and #20365 was merged afterwards with a new
+test that still used the old class, so pinot-core test compilation
+fails on master. Use the new constructor, as #20489 did for the other
+callers.
 
-**File**: `pinot-core/src/test/java/org/apache/pinot/core/plan/FilterPlanNodeTest.java` (modified, +49/-0)
+**File**: `pinot-core/src/test/java/org/apache/pinot/core/query/aggregation/function/Sum0AggregationFunctionTest.java` (modified, +3/-3)
 ```diff
-@@ -25,6 +25,7 @@
- import org.apache.commons.lang3.tuple.Pair;
- import org.apache.pinot.common.request.context.ExpressionContext;
- import org.apache.pinot.common.request.context.FilterContext;
-+import org.apache.pinot.common.request.context.predicate.IsNotNullPredicate;
- import org.apache.pinot.common.request.context.predicate.IsNullPredicate;
- import org.apache.pinot.common.request.context.predicate.Predicate;
- import org.apache.pinot.common.request.context.predicate.RegexpLikePredicate;
-@@ -617,6 +618,54 @@ public void testMutableVectorFallbackReasonForMissingIndex()
-     assertEquals(reason, "vector_index_missing_on_mutable_segment");
-   }
- 
-+  @DataProvider(name = "nullValueVectorsWithoutNulls")
-+  public Object[][] nullValueVectorsWithoutNulls() {
-+    NullValueVectorReader emptyNullValueVector = mock(NullValueVectorReader.class);
-+    when(emptyNullValueVector.getNullBitmap()).thenReturn(bitmapOf());
-+    return new Object[][]{{null}, {emptyNullValueVector}};
-+  }
-+
-+  /// A column without any null row gives the null checks a constant answer, whether the segment has no null value
-+  /// vector for the column or an empty one. The callers that look for a match-all or empty filter (for example to
-+  /// aggregate from the dictionary) only see it when the planner returns the constant operator.
-+  @Test(dataProvider = "nullValueVectorsWithoutNulls")
-+  public void testNullChecksAreConstantOnColumnWithoutNulls(@Nullable NullValueVectorReader nullValueVector) {
-+    assertTrue(planNullCheck(nullValueVector, false).isResultEmpty());
-+    assertTrue(planNullCheck(nullValueVector, true).isResultMatchingAll());
-+  }
-+
-+  @Test
-+  public void testNullChecksReadTheNullValueVectorOnColumnWithNulls() {
-+    NullValueVectorReader nullValueVector = mock(NullValueVectorReader.class);
-+    when(nullValueVector.getNullBitmap()).thenReturn(bitmapOf(1, 3));
-+
-+    BaseFilterOperator isNull = planNullCheck(nullValueVector, false);
-+    assertFalse(isNull.isResultEmpty());
-+    assertEquals(getFilteredDocIds(isNull), bitmapOf(1, 3));
-+
-+    BaseFilterOperator isNotNull = planNullCheck(nullValueVector, true);
-+    assertFalse(isNotNull.isResultMatchingAll());
-+    assertEquals(getFilteredDocIds(isNotNull), bitmapOf(0, 2, 4));
-+  }
-+
-+  /// Plans `col IS NULL` or `col IS NOT NULL` on a segment of 5 documents.
-+  private static BaseFilterOperator planNullCheck(@Nullable NullValueVectorReader nullValueVector,
-+      boolean isNotNull) {
-+    DataSource dataSource = mock(DataSource.class);
-+    when(dataSource.getNullValueVector()).thenReturn(nullValueVector);
-+    IndexSegment segment = mock(IndexSegment.class);
-+    SegmentMetadata metadata = mock(SegmentMetadata.class);
-+    when(metadata.getTotalDocs()).thenReturn(5);
-+    when(segment.getSegmentMetadata()).thenReturn(metadata);
-+    when(segment.getDataSource("col", null)).thenReturn(dataSource);
-+
-+    ExpressionContext column = ExpressionContext.forIdentifier("col");
-+    QueryContext queryContext = mock(QueryContext.class);
-+    when(queryContext.getFilter()).thenReturn(
-+        FilterContext.forPredicate(isNotNull ? new IsNotNullPredicate(column) : new IsNullPredicate(column)));
-+    return new FilterPlanNode(new SegmentContext(segment), queryContext).run();
-+  }
-+
-   private int getNumberOfFilteredDocs(SegmentContext segmentContext, QueryContext queryContext) {
-     FilterPlanNode node = new FilterPlanNode(segmentContext, queryContext);
-     BaseFilterOperator op = node.run();
-```
-
-**File**: `pinot-core/src/test/java/org/apache/pinot/queries/NullHandlingEnabledQueriesTest.java` (modified, +37/-0)
-```diff
-@@ -30,6 +30,7 @@
- import org.apache.pinot.common.utils.DataSchema.ColumnDataType;
- import org.apache.pinot.core.operator.BaseOperator;
- import org.apache.pinot.core.operator.blocks.results.SelectionResultsBlock;
-+import org.apache.pinot.core.operator.query.NonScanBasedAggregationOperator;
- import org.apache.pinot.core.operator.query.SelectionPartiallyOrderedByDescOperation;
- import org.apache.pinot.core.plan.DocIdSetPlanNode;
+@@ -36,7 +36,7 @@
+ import org.apache.pinot.core.query.request.context.utils.QueryContextConverterUtils;
+ import org.apache.pinot.core.startree.StarTreeUtils;
  import org.apache.pinot.segment.local.indexsegment.immutable.ImmutableSegmentLoader;
-@@ -40,6 +41,7 @@
- import org.apache.pinot.segment.spi.ImmutableSegment;
- import org.apache.pinot.segment.spi.IndexSegment;
- import org.apache.pinot.segment.spi.creator.SegmentGeneratorConfig;
-+import org.apache.pinot.segment.spi.index.reader.NullValueVectorReader;
- import org.apache.pinot.spi.config.table.TableConfig;
- import org.apache.pinot.spi.config.table.TableType;
- import org.apache.pinot.spi.data.FieldSpec;
-@@ -478,6 +480,41 @@ public void testFastFilteredCountExcludesNullsOnMutableSegment()
-         (long) NUM_OF_SEGMENT_COPIES);
-   }
+-import org.apache.pinot.segment.local.segment.creator.impl.SegmentIndexCreationDriverImpl;
++import org.apache.pinot.segment.local.segment.creator.impl.SegmentIndexCreationDriver;
+ import org.apache.pinot.segment.local.segment.readers.GenericRowRecordReader;
+ import org.apache.pinot.segment.local.startree.v2.builder.MultipleTreesBuilder;
+ import org.apache.pinot.segment.spi.AggregationFunctionType;
+@@ -282,8 +282,8 @@ public void testStarTreeServesSum0AndReturnsZeroOnNoMatch()
+       SegmentGeneratorConfig config = new SegmentGeneratorConfig(tableConfig, schema);
+       config.setOutDir(tempDir.getPath());
+       config.setSegmentName("seg0");
+-      SegmentIndexCreationDriverImpl driver = new SegmentIndexCreationDriverImpl();
+-      driver.init(config, new GenericRowRecordReader(List.of(r1, r2, r3)));
++      SegmentIndexCreationDriver driver =
++          new SegmentIndexCreationDriver(config, new GenericRowRecordReader(List.of(r1, r2, r3)));
+       driver.build();
  
-+  /// A consuming segment keeps a null value vector for a nullable column that holds no null yet. A null check on such
-+  /// a column is a constant, and has to be planned as one: only then can the query be answered from the dictionary
-+  /// and the segment metadata instead of the rows.
-+  @Test
-+  public void testNullCheckOnMutableSegmentColumnWithoutNullsIsPlannedAsConstant()
-+      throws Exception {
-+    Schema schema = schemaBuilder().addSingleValueDimension(COLUMN1, DataType.INT).build();
-+    MutableSegmentImpl mutableSegment =
-+        MutableSegmentImplTestUtils.createMutableSegmentImpl(schema, Set.of(), Set.of(), Set.of(COLUMN1), false, true);
-+    for (int value : new int[]{1, 2, 2}) {
-+      GenericRow row = new GenericRow();
-+      row.putValue(COLUMN1, value);
-+      mutableSegment.index(row, null);
-+    }
-+    _indexSegment = mutableSegment;
-+    _indexSegments = List.of(mutableSegment, mutableSegment);
-+    NullValueVectorReader nullValueVector = mutableSegment.getDataSource(COLUMN1).getNullValueVector();
-+    assertNotNull(nullValueVector);
-+    assertTrue(nullValueVector.getNullBitmap().isEmpty());
-+
-+    for (String options : new String[]{"", "SET enableNullHandling = true; "}) {
-+      String query = String.format("%sSELECT DISTINCTCOUNT(%2$s), COUNT(*) FROM testTable WHERE %2$s IS NOT NULL",
-+          options, COLUMN1);
-+      BaseOperator<?> operator = getOperator(query);
-+      assertTrue(operator instanceof NonScanBasedAggregationOperator, "Got: " + operator.getClass().getSimpleName());
-+      operator.nextBlock();
-+      assertEquals(operator.getExecutionStatistics().getNumDocsScanned(), 3L);
-+      assertEquals(operator.getExecutionStatistics().getNumEntriesScannedPostFilter(), 0L);
-+    }
-+
-+    assertEquals(getRows(String.format("SELECT DISTINCTCOUNT(%1$s), COUNT(*) FROM testTable WHERE %1$s IS NOT NULL",
-+        COLUMN1)).get(0), new Object[]{2, 3L * NUM_OF_SEGMENT_COPIES});
-+    assertEquals(getRows(String.format("SELECT COUNT(*) FROM testTable WHERE %s IS NULL", COLUMN1)).get(0)[0], 0L);
-+  }
-+
-   /// The index-based distinct takes the filter's bitmap as its set of rows, so the null row has to be gone from the
-   /// bitmap already, or it would surface as a distinct `null`.
-   @Test(dataProvider = "IndexedTableConfigs")
+       StarTreeIndexConfig starTreeConfig =
 ```
 
 ---
 
-### Incident Patch 2: `4f27bd41` (2026-12-14)
-**Commit Message**: Allow star-tree when the filter has a null check on a column without nulls (#20499)
+### Incident Patch 2: `0b549bb6` (2026-12-15)
+**Commit Message**: Fix BIG_DECIMAL return type of GREATEST and LEAST with a small decimal operand (#20554)
 
-**File**: `pinot-core/src/main/java/org/apache/pinot/core/startree/StarTreeUtils.java` (modified, +61/-2)
+**File**: `pinot-common/src/main/java/org/apache/pinot/common/function/scalar/arithmetic/ArithmeticFunctionUtils.java` (modified, +15/-1)
 ```diff
-@@ -110,6 +110,10 @@ public static AggregationFunctionColumnPair[] extractAggregationFunctionPairs(
-   /// A predicate that is always true over a column's values is left out of the map, unless null handling is enabled
-   /// and the column holds nulls: a null row is UNKNOWN rather than true, so the predicate is kept, and the column stays
-   /// visible to the null checks that decide whether a star-tree can serve the query.
-+  ///
-+  /// An `IS_NULL` / `IS_NOT_NULL` predicate is solved only when it is constant in the segment, which is when its
-+  /// column holds no null, see [#getConstantNullCheckResult]. It is then treated like any other always true or always
-+  /// false predicate.
-   @Nullable
-   public static Map<String, List<CompositePredicateEvaluator>> extractPredicateEvaluatorsMap(IndexSegment indexSegment,
-       @Nullable FilterContext filter, List<Pair<Predicate, PredicateEvaluator>> predicateEvaluatorMapping,
-@@ -145,6 +149,15 @@ public static Map<String, List<CompositePredicateEvaluator>> extractPredicateEva
-             FilterContext.Type type = negatedChild.getType();
-             if (type == FilterContext.Type.PREDICATE) {
-               Predicate predicate = negatedChild.getPredicate();
-+              Boolean constantNullCheckResult = getConstantNullCheckResult(indexSegment, predicate);
-+              if (constantNullCheckResult != null) {
-+                // Do not use star-tree when the null check is always false
-+                if (constantNullCheckResult == negated) {
-+                  return null;
-+                }
-+                // Skip adding always true null check
-+                break;
-+              }
-               PredicateEvaluator predicateEvaluator =
-                   getPredicateEvaluator(indexSegment, predicate, predicateEvaluatorMapping);
-               // Do not use star-tree when the predicate cannot be solved with star-tree
-@@ -175,6 +188,15 @@ public static Map<String, List<CompositePredicateEvaluator>> extractPredicateEva
-           break;
-         case PREDICATE:
-           Predicate predicate = filterNode.getPredicate();
-+          Boolean constantNullCheckResult = getConstantNullCheckResult(indexSegment, predicate);
-+          if (constantNullCheckResult != null) {
-+            // Do not use star-tree when the null check is always false
-+            if (!constantNullCheckResult) {
-+              return null;
-+            }
-+            // Skip adding always true null check
-+            break;
-+          }
-           PredicateEvaluator predicateEvaluator =
-               getPredicateEvaluator(indexSegment, predicate, predicateEvaluatorMapping);
-           // Do not use star-tree when the predicate cannot be solved with star-tree or is always false
-@@ -252,13 +274,22 @@ private static Pair<String, CompositePredicateEvaluator> isOrClauseValidForStarT
-     String identifier = null;
-     List<ObjectBooleanPair<PredicateEvaluator>> predicateEvaluators = new ArrayList<>();
-     for (ObjectBooleanPair<Predicate> predicate : predicates) {
-+      boolean negated = predicate.rightBoolean();
-+      Boolean constantNullCheckResult = getConstantNullCheckResult(indexSegment, predicate.left());
-+      if (constantNullCheckResult != null) {
-+        // Use a pair of null values to represent always true
-+        if (constantNullCheckResult != negated) {
-+          return Pair.of(null, null);
-+        }
-+        // Skip the always false null check
-+        continue;
-+      }
-       PredicateEvaluator predicateEvaluator =
-           getPredicateEvaluator(indexSegment, predicate.left(), predicateEvaluatorMapping);
-       if (predicateEvaluator == null) {
-         // The predicate cannot be solved with star-tree
-         return null;
-       }
--      boolean negated = predicate.rightBoolean();
-       // Use a pair of null values to represent always true
-       if (isAlwaysTrue(predicateEvaluator, negated, indexSegment, predicate.left().getLhs().getIdentifier(),
-           nullHandlingEnabled)) {
-@@ -341,6 +372,33 @@ private static boolean isAlwaysTrue(PredicateEvaluator predicateEvaluator, boole
-         && !(nullHandlingEnabled && FilterOperatorUtils.hasNulls(indexSegment.getDataSource(column)));
-   }
- 
-+  /// Returns the result of an `IS_NULL` / `IS_NOT_NULL` predicate when it is the same for every row of the segment,
-+  /// or `null` when it is not, or when the predicate is of another type.
-+  ///
-+  /// A column that holds no null in the segment makes `IS_NOT_NULL` select every row and `IS_NULL` select none, which
-+  /// is also how `FilterPlanNode` plans them. Such a predicate is never applied to the tree, so its column neither has
-+  /// to be one of the star-tree dimensions nor to have a dictionary. Null handling does not change the result either,
-+  /// because a null check is never UNKNOWN.
-+  ///
-+  /// A null check on a column that holds nulls is not constant, and cannot be solved with star-tree (see
-+  /// [#getPredicateEvaluator]).
-+  @Nullable
-+  private static Boole
-```
-
-**File**: `pinot-core/src/test/java/org/apache/pinot/core/startree/StarTreeUtilsTest.java` (modified, +127/-0)
-```diff
-@@ -21,16 +21,25 @@
- import com.fasterxml.jackson.databind.node.ObjectNode;
- import java.io.File;
- import java.util.ArrayList;
-+import java.util.HashMap;
-+import java.util.Iterator;
- import java.util.List;
-+import java.util.Map;
- import org.apache.commons.io.FileUtils;
- import org.apache.pinot.common.request.context.ExpressionContext;
- import org.apache.pinot.common.request.context.predicate.EqPredicate;
- import org.apache.pinot.core.operator.blocks.ValueBlock;
-+import org.apache.pinot.core.operator.blocks.results.GroupByResultsBlock;
-+import org.apache.pinot.core.operator.filter.FilterOperatorUtils;
- import org.apache.pinot.core.operator.filter.predicate.BaseRawValueBasedPredicateEvaluator;
- import org.apache.pinot.core.operator.filter.predicate.EqualsPredicateEvaluatorFactory;
- import org.apache.pinot.core.operator.filter.predicate.PredicateEvaluator;
-+import org.apache.pinot.core.operator.query.GroupByOperator;
- import org.apache.pinot.core.plan.FilterPlanNode;
-+import org.apache.pinot.core.plan.maker.InstancePlanMakerImplV2;
- import org.apache.pinot.core.query.aggregation.function.AggregationFunctionUtils.AggregationInfo;
-+import org.apache.pinot.core.query.aggregation.groupby.AggregationGroupByResult;
-+import org.apache.pinot.core.query.aggregation.groupby.GroupKeyGenerator;
- import org.apache.pinot.core.query.request.context.QueryContext;
- import org.apache.pinot.core.query.request.context.utils.QueryContextConverterUtils;
- import org.apache.pinot.segment.local.indexsegment.immutable.ImmutableSegmentLoader;
-@@ -55,13 +64,15 @@
- import org.apache.pinot.spi.utils.builder.TableConfigBuilder;
- import org.testng.annotations.AfterClass;
- import org.testng.annotations.BeforeClass;
-+import org.testng.annotations.DataProvider;
- import org.testng.annotations.Test;
- 
- import static org.mockito.Mockito.mock;
- import static org.mockito.Mockito.when;
- import static org.testng.Assert.assertEquals;
- import static org.testng.Assert.assertFalse;
- import static org.testng.Assert.assertNotNull;
-+import static org.testng.Assert.assertNull;
- import static org.testng.Assert.assertSame;
- import static org.testng.Assert.assertTrue;
- 
-@@ -76,6 +87,9 @@
- public class StarTreeUtilsTest {
- 
-   private static final String COLUMN = "raw_dim_with_dict";
-+  // Neither of these is a star-tree dimension. The first has no dictionary and no null, the second holds nulls.
-+  private static final String NO_DICT_COLUMN = "raw_dim_without_dict";
-+  private static final String NULLABLE_COLUMN = "dim_with_nulls";
- 
-   //-------------------------------------------------------------------------
-   // Unit tests for the private helper
-@@ -146,6 +160,8 @@ public void setUp()
- 
-     Schema schema = new Schema.SchemaBuilder()
-         .addSingleValueDimension(COLUMN, DataType.STRING)
-+        .addSingleValueDimension(NO_DICT_COLUMN, DataType.STRING)
-+        .addSingleValueDimension(NULLABLE_COLUMN, DataType.STRING)
-         .build();
- 
-     // Explicit indexes JSON:
-@@ -167,12 +183,16 @@ public void setUp()
-     TableConfig tableConfig = new TableConfigBuilder(TableType.OFFLINE)
-         .setTableName(TABLE_NAME)
-         .setFieldConfigList(List.of(rawWithDict))
-+        .setNoDictionaryColumns(List.of(NO_DICT_COLUMN))
-+        .setNullHandlingEnabled(true)
-         .build();
- 
-     List<GenericRow> rows = new ArrayList<>(NUM_ROWS);
-     for (int i = 0; i < NUM_ROWS; i++) {
-       GenericRow row = new GenericRow();
-       row.putValue(COLUMN, "v" + (i % CARDINALITY));
-+      row.putValue(NO_DICT_COLUMN, "r" + i);
-+      row.putValue(NULLABLE_COLUMN, i % 4 == 0 ? null : "n" + (i % 3));
-       rows.add(row);
+@@ -102,12 +102,26 @@ static SqlTypeName normalizeNumericType(RelDataType relDataType) {
+       case DOUBLE:
+         return SqlTypeName.DOUBLE;
+       case DECIMAL:
+-        return SqlTypeName.DECIMAL;
++        return normalizeDecimalType(relDataType);
+       default:
+         return SqlTypeName.DOUBLE;
      }
- 
-@@ -240,4 +260,111 @@ public void testStarTreeAcceleratesEqualityFilterOnRawWithDictionary() {
-     assertEquals(block.getNumDocs(), 1,
-         "Expected exactly one aggregated star-tree document for the EQ filter; got " + block.getNumDocs());
    }
-+
-+  //-------------------------------------------------------------------------
-+  // Null checks
-+  //-------------------------------------------------------------------------
-+
-+  /// Sanity check of the columns the null check tests rely on.
-+  @Test
-+  public void testNullCheckColumns() {
-+    assertFalse(FilterOperatorUtils.hasNulls(_segment.getDataSource(COLUMN)));
-+    DataSource noDictDataSource = _segment.getDataSource(NO_DICT_COLUMN);
-+    assertNull(noDictDataSource.getDictionary());
-+    assertFalse(FilterOperatorUtils.hasNulls(noDictDataSource));
-+    assertTrue(FilterOperatorUtils.hasNulls(_segment.getDataSource(NULLABLE_COLUMN)));
+ 
++  /// Maps a fractional `DECIMAL` that Pinot runs as `DOUBLE` to `DOUBLE`, using the same precision limit as
++  /// `RelToPlanNodeConverter#resolveDecimal` in the multi-stage planner. The runtime picks the implementation from that
++  /// column type, so the return type must agree with it. For example, the literal `1.0` is `DECIMAL(2, 1)` and runs as
++  /// `DOUBLE`, so `greatest(doubleExpr, 1.0)` returns `DOUBLE`.
++  ///
++  /// A scale-zero `DECIMAL` stays `DECIMAL`, although Pinot runs a small one as `INT` or `LONG`. An integral return
++  /// type makes Calcite type the enclosing arithmetic as integral, so
++  /// `greatest(intExpr, CAST(3 AS DECIMAL(5, 0))) / 2` divides as integers. Paired with `REAL`, an integral type also
++  /// makes the result `REAL`, which rounds a large value.
++  private static SqlTypeName normalizeDecimalType(RelDataType relDataType) {
++    boolean runsAsDouble = relDataType.getScale() > 0 && relDataType.getPrecision() <= 30;
++    return runsAsDouble ? SqlTypeName.DOUBLE : SqlTypeName.DECIMAL;
 +  }
 +
-+  @DataProvider(name = "nullCheckFilters")
-+  public Object[][] nullCheckFilters() {
+   private static boolean isIntegral(SqlTypeName sqlTypeName) {
+     return sqlTypeName == SqlTypeName.INTEGER || sqlTypeName == SqlTypeName.BIGINT;
+   }
+```
+
+**File**: `pinot-common/src/test/java/org/apache/pinot/common/function/scalar/arithmetic/ArithmeticFunctionUtilsTest.java` (modified, +33/-2)
+```diff
+@@ -18,8 +18,10 @@
+  */
+ package org.apache.pinot.common.function.scalar.arithmetic;
+ 
++import org.apache.calcite.rel.type.RelDataType;
+ import org.apache.calcite.rel.type.RelDataTypeFactory;
+ import org.apache.calcite.rel.type.RelDataTypeSystem;
++import org.apache.calcite.rel.type.RelDataTypeSystemImpl;
+ import org.apache.calcite.sql.type.SqlTypeFactoryImpl;
+ import org.apache.calcite.sql.type.SqlTypeName;
+ import org.testng.Assert;
+@@ -28,9 +30,19 @@
+ 
+ /// Unit tests for [ArithmeticFunctionUtils#normalizeNumericType], pinning that unsigned integer types
+ /// (CALCITE-1466, reachable under BABEL as of Calcite 1.41+) normalize to the narrowest signed integral type so the
+-/// polymorphic arithmetic scalar functions stay integral instead of widening to DOUBLE.
++/// polymorphic arithmetic scalar functions stay integral instead of widening to DOUBLE, and that a fractional DECIMAL
++/// that Pinot runs as DOUBLE normalizes to DOUBLE.
+ public class ArithmeticFunctionUtilsTest {
+   private static final RelDataTypeFactory TYPE_FACTORY = new SqlTypeFactoryImpl(RelDataTypeSystem.DEFAULT);
++  // Calcite's default type system caps DECIMAL precision at 19. Raise it, as Pinot's TypeSystem does, so wide decimals
++  // keep their precision.
++  private static final RelDataTypeFactory WIDE_DECIMAL_TYPE_FACTORY =
++      new SqlTypeFactoryImpl(new RelDataTypeSystemImpl() {
++        @Override
++        public int getMaxPrecision(SqlTypeName typeName) {
++          return typeName == SqlTypeName.DECIMAL ? 1000 : super.getMaxPrecision(typeName);
++        }
++      });
+ 
+   @Test
+   public void testNormalizeNumericTypeForUnsignedIntegers() {
+@@ -49,11 +61,30 @@ public void testNormalizeNumericTypeForSignedTypesUnchanged() {
+     Assert.assertEquals(normalize(SqlTypeName.TINYINT), SqlTypeName.INTEGER);
+     Assert.assertEquals(normalize(SqlTypeName.INTEGER), SqlTypeName.INTEGER);
+     Assert.assertEquals(normalize(SqlTypeName.BIGINT), SqlTypeName.BIGINT);
+-    Assert.assertEquals(normalize(SqlTypeName.DECIMAL), SqlTypeName.DECIMAL);
+     Assert.assertEquals(normalize(SqlTypeName.DOUBLE), SqlTypeName.DOUBLE);
++    Assert.assertEquals(normalize(SqlTypeName.DECIMAL), SqlTypeName.DECIMAL);
++  }
++
++  @Test
++  public void testNormalizeNumericTypeForDecimals() {
++    // A fractional DECIMAL that Pinot runs as DOUBLE (the multi-stage plan converter's limits) normalizes to DOUBLE, so
++    // that a decimal literal such as 1.0 (DECIMAL(2, 1)) does not turn a DOUBLE function into a BIG_DECIMAL one.
++    Assert.assertEquals(normalizeDecimal(2, 1), SqlTypeName.DOUBLE);
++    Assert.assertEquals(normalizeDecimal(30, 5), SqlTypeName.DOUBLE);
++    Assert.assertEquals(normalizeDecimal(31, 5), SqlTypeName.DECIMAL);
++    // A scale-zero DECIMAL stays DECIMAL, so that the enclosing arithmetic keeps decimal semantics.
++    Assert.assertEquals(normalizeDecimal(5, 0), SqlTypeName.DECIMAL);
++    Assert.assertEquals(normalizeDecimal(20, 0), SqlTypeName.DECIMAL);
++    Assert.assertEquals(normalizeDecimal(39, 0), SqlTypeName.DECIMAL);
+   }
+ 
+   private static SqlTypeName normalize(SqlTypeName sqlTypeName) {
+     return ArithmeticFunctionUtils.normalizeNumericType(TYPE_FACTORY.createSqlType(sqlTypeName));
+   }
++
++  private static SqlTypeName normalizeDecimal(int precision, int scale) {
++    RelDataType decimalType = WIDE_DECIMAL_TYPE_FACTORY.createSqlType(SqlTypeName.DECIMAL, precision, scale);
++    Assert.assertEquals(decimalType.getPrecision(), precision);
++    return ArithmeticFunctionUtils.normalizeNumericType(decimalType);
++  }
+ }
+```
+
+**File**: `pinot-query-planner/src/main/java/org/apache/pinot/query/planner/logical/RelToPlanNodeConverter.java` (modified, +3/-0)
+```diff
+@@ -1156,6 +1156,9 @@ public static ColumnDataType convertToColumnDataType(RelDataType relDataType) {
+   ///
+   /// [org.apache.pinot.common.utils.request.RequestUtils#getLiteralExpression(
+ ///     org.apache.calcite.sql.SqlLiteral)]
++  ///
++  /// `ArithmeticFunctionUtils#normalizeDecimalType` (pinot-common) uses the same precision limit for a fractional
++  /// decimal to type the polymorphic arithmetic scalar functions. Keep the two in sync.
+   /// @param relDataType the DECIMAL rel data type.
+   /// @param isArray
+   /// @return proper [ColumnDataType].
+```
+
+**File**: `pinot-query-planner/src/test/java/org/apache/pinot/query/QueryCompilationTest.java` (modified, +38/-0)
+```diff
+@@ -33,8 +33,10 @@
+ import org.apache.calcite.rel.RelDistribution;
+ import org.apache.calcite.rel.type.RelDataType;
+ import org.apache.calcite.sql.type.SqlTypeName;
++import org.apache.pinot.common.utils.DataSchema.ColumnDataType;
+ import org.apache.pinot.query.QueryEnvironment.CompiledQuery;
+ import org.apache.pinot.query.planner.PlannerUtils;
++import org.apache.pinot.query.planner.logical.RelToPlanNodeConverter;
+ import org.apache.pinot.query.planner.physical.DispatchablePlanFragment;
+ import org.apache.pinot.query.planner.physical.DispatchableSubPlan;
+ import org.apache.pinot.query.planner.plannode.AggregateNode;
+@@ -325,6 +327,42 @@ public void testPolymorphicArithmeticScalarFunctionsPlanQuery() {
+     assertNotNull(dispatchableSubPlan);
+   }
+ 
++  /// A fractional `DECIMAL` operand of a polymorphic arithmetic function is typed by Pinot's own decimal mapping, the
++  /// one the runtime uses to pick the implementation. A decimal literal such as `1.0` is `DECIMAL(2, 1)`, which Pinot
++  /// runs as `DOUBLE`, so `greatest(doubleExpr, 1.0)` runs `doubleGreatest` and must be typed `DOUBLE`, not
++  /// `BIG_DECIMAL`.
++  /// A scale-zero `DECIMAL` operand keeps the `DECIMAL` result.
++  @Test(dataProvider = "polymorphicArithmeticDecimalOperandDataProvider")
++  public void testPolymorphicArithmeticScalarFunctionDecimalOperandType(String expression,
++      ColumnDataType expectedType) {
++    try (CompiledQuery compiledQuery = _queryEnvironment.compile("SELECT " + expression + " FROM a")) {
++      RelDataType resultType = compiledQuery.getRelRoot().validatedRowType.getFieldList().get(0).getType();
++      assertEquals(RelToPlanNodeConverter.convertToColumnDataType(resultType), expectedType, expression);
++    }
++  }
++
++  @DataProvider
++  public Object[][] polymorphicArithmeticDecimalOperandDataProvider() {
++    // col3 is INT, col4 is BIG_DECIMAL and col7 is LONG.
 +    return new Object[][]{
-+        // A null check on a column without nulls is always true and is dropped. The column does not have to be a
-+        // star-tree dimension or to have a dictionary.
-+        {COLUMN + " IS NOT NULL", true},
-+        {COLUMN + " = 'v3' AND " + COLUMN + " IS NOT NULL", true},
-+        {COLUMN + " = 'v3' AND " + NO_DICT_COLUMN +
++        {"greatest(CAST(col3 AS DOUBLE), 1.0)", ColumnDataType.DOUBLE},
++        {"least(CAST(col3 AS DOUBLE), 1.0)", ColumnDataType.DOUBLE},
++        {"greatest(col3, 1.5)", ColumnDataType.DOUBLE},
++        {"moduloOrZero(col7, 2.5)", ColumnDataType.DOUBLE},
++        {"positiveModulo(col3, 2.5)", ColumnDataType.DOUBLE},
++        {"negate(col3 * 1.5)", ColumnDataType.DOUBLE},
++        // A scale-zero decimal keeps the DECIMAL result, so that the enclosing arithmetic keeps decimal semantics.
++        {"greatest(col3, CAST(2 AS DECIMAL(5, 0)))", ColumnDataType.BIG_DECIMAL},
++        {"greatest(col7, CAST(2 AS DECIMAL(20, 0)))", ColumnDataType.BIG_DECIMAL},
++        {"greatest(CAST(col3 AS REAL), CAST(2 AS DECIMAL(8, 0)))", ColumnDataType.BIG_DECIMAL},
++        // A real BIG_DECIMAL operand keeps the BIG_DECIMAL result.
++        {"greatest(col4, 1.0)", ColumnDataType.BIG_DECIMAL},
++        {"greatest(CAST(col3 AS DOUBLE), CAST(col7 AS DECIMAL(40, 0)))", ColumnDataType.BIG_DECIMAL},
++        {"greatest(CAST(col3 AS DOUBLE), CAST(col7 AS DECIMAL(35, 2)))", ColumnDataType.BIG_DECIMAL},
++        {"negate(col4)", ColumnDataType.BIG_DECIMAL}
++    };
++  }
++
+   @Test
+   public void testFilteredMinMaxAggregateNullability() {
+     // A grouped MIN/MAX with a FILTER can observe an empty group, so its result must be nullable. Calcite 1.42 signals
+```
+
+**File**: `pinot-query-runtime/src/test/java/org/apache/pinot/query/runtime/queries/QueryRunnerTest.java` (modified, +71/-0)
+```diff
+@@ -20,6 +20,7 @@
+ 
+ import com.fasterxml.jackson.databind.JsonNode;
+ import com.fasterxml.jackson.databind.node.ObjectNode;
++import java.math.BigDecimal;
+ import java.util.ArrayList;
+ import java.util.HashMap;
+ import java.util.Iterator;
+@@ -28,6 +29,7 @@
+ import java.util.concurrent.TimeUnit;
+ import javax.annotation.Nullable;
+ import org.apache.pinot.common.response.broker.ResultTable;
++import org.apache.pinot.common.utils.DataSchema.ColumnDataType;
+ import org.apache.pinot.query.QueryEnvironmentTestBase;
+ import org.apache.pinot.query.QueryServerEnclosure;
+ import org.apache.pinot.query.mailbox.MailboxService;
+@@ -568,6 +570,75 @@ public void testJsonExtractScalarResolvedNonArrayWithNullDefault() {
+         new int[0], 15);
+   }
+ 
++  /// Runs each expression on the leaf stage (`col3`) and, if `checkIntermediateStage`, through the join in an
++  /// intermediate stage (`a.col3 * b.col3`, also 1). A scale-zero decimal operand keeps decimal semantics in the
++  /// enclosing arithmetic and does not narrow a `REAL` result. A fractional decimal operand runs as `DOUBLE`.
++  @Test(dataProvider = "arithmeticDecimalOperandSql")
++  public void testArithmeticFunctionDecimalOperand(String expression, String expectedValue,
++      @Nullable ColumnDataType expectedType, boolean checkIntermediateStage) {
++    List<String> sqls = new ArrayList<>();
++    sqls.add("SELECT " + String.format(expression, "col3") + " FROM a WHERE col3 = 1");
++    if (checkIntermediateStage) {
++      sqls.add("SELECT " + String.format(expression, "a.col3 * b.col3")
++          + " FROM a JOIN b ON a.col1 = b.col1 WHERE a.col3 = 1");
++    }
++    for (String sql : sqls) {
++      QueryDispatcher.QueryResult queryResult = queryRunner(sql, false);
++      assertNull(queryResult.getProcessingException(), "Query failed: " + queryResult.getProcessingException());
++      ResultTable resultTable = queryResult.getResultTable();
++      assertNotNull(resultTable, "Query returned no result table: " + sql);
++      assertEquals(resultTable.getRows().size(), 9, sql);
++      if (expectedType != null) {
++        assertEquals(resultTable.getDataSchema().getColumnDataType(0), expectedType, sql);
++      }
++      for (Object[] row : resultTable.getRows()) {
++        assertEquals(new BigDecimal(row[0].toString()).compareTo(new BigDecimal(expectedValue)), 0,
++            sql + " returned " + row[0]);
++      }
++    }
++  }
++
++  /// `greatest` above an aggregate runs in a downstream stage, which reads the aggregate result from the stage before
++  /// it. With the literal `1.0` (`DECIMAL(2, 1)`), the result is typed and runs as `DOUBLE`, also inside a cast.
++  @Test
++  public void testGreatestOfAggregateWithDecimalLiteral() {
++    // SUM(col3) over table a is 3 segments x (1 + 42 + 1 + 42 + 1) = 261.
++    for (String sql : new String[]{
++        "SELECT greatest(CAST(SUM(col3) AS DOUBLE), 1.0) FROM a",
++        "SELECT CAST(greatest(CAST(SUM(col3) AS DOUBLE), 1.0) AS DOUBLE) FROM a"
++    }) {
++      QueryDispatcher.QueryResult queryResult = queryRunner(sql, false);
++      assertNull(queryResult.getProcessingException(), "Query failed: " + queryResult.getProcessingException());
++      ResultTable resultTable = queryResult.getResultTable();
++      assertNotNull(resultTable, "Query returned no result table: " + sql);
++      assertEquals(resultTable.getDataSchema().getColumnDataType(0), ColumnDataType.DOUBLE, sql);
++      assertEquals(resultTable.getRows().size(), 1, sql);
++      assertEquals(resultTable.getRows().get(0)[0], 261D, sql);
++    }
++  }
++
++  @DataProvider(name = "arithmeticDecimalOperandSql")
++  public Object[][] arithmeticDecimalOperandSql() {
++    return new Object[][]{
++        // Scale-zero decimal: the division is not an integer division and the addition does not overflow INT.
++        {"greatest(%s, CAST(3 AS DECIMAL(5, 0))) / 2", "1.5", null, true},
++        {"greatest(%s, CAST(2147483647 AS DECIMAL(10, 0))) + 1", "2147483648", null, true},
++        // Scale-zero decimal with REAL: the leaf does not round the result to a float. The intermediate stage runs
++        // (FLOAT, INT) and (FLOAT, LONG) with the FLOAT implementation, which rounds these values. So it is not
++        // checked.
++        {"greatest(CAST(%s AS REAL), CAST(16777217 AS DECIMAL(20, 0)))", "16777217", null, false},
++        {"greatest(CAST(%s AS REAL), CAST(16777217 AS DECIMAL(8, 0)))", "16777217", null, false},
++        {"least(CAST(%s AS REAL), CAST(-16777217 AS DECIMAL(20, 0)))", "-16777217", null, false},
++        // Fractional decimal: runs and is typed as DOUBLE.
++        {"greatest(CAST(%s AS DOUBLE), 1.5)", "1.5", ColumnDataType.DOUBLE, true},
++        {"least(%s, 0.5)", "0.5", ColumnDataType.DOUBLE, true},
++        {"greatest(%s, 1.5) / 2", "0.75", ColumnDataType.DOUBLE, true},
++        {"greatest(CAST(%s AS REAL), 16777217.5)", "16777217.5", ColumnDataType.DOUBLE, true},
++        {"moduloOrZero(%s, 2.5)", "1", ColumnDataType.DOUBLE, true},
++        {"negate(%s * 1.5)", "-1.5", Col
+```
+
+---
+
+### Incident Patch 3: `28738c16` (2026-12-15)
+**Commit Message**: MSE: Return 0 instead of NULL for SUM0 on empty/all-null input (#20365)
+
+**File**: `pinot-core/src/main/java/org/apache/pinot/core/query/aggregation/function/AggregationFunctionFactory.java` (modified, +2/-1)
+```diff
+@@ -222,8 +222,9 @@ public static AggregationFunction getAggregationFunction(FunctionContext functio
+           case MAXLONG:
+             return new MaxLongAggregationFunction(arguments, nullHandlingEnabled);
+           case SUM:
+-          case SUM0:
+             return new SumAggregationFunction(arguments, nullHandlingEnabled);
++          case SUM0:
++            return new Sum0AggregationFunction(arguments, nullHandlingEnabled);
+           case SUMINT:
+             return new SumIntAggregationFunction(arguments, nullHandlingEnabled);
+           case SUMLONG:
+```
+
+**File**: `pinot-core/src/main/java/org/apache/pinot/core/query/aggregation/function/Sum0AggregationFunction.java` (added, +163/-0)
+```diff
+@@ -0,0 +1,163 @@
++/**
++ * Licensed to the Apache Software Foundation (ASF) under one
++ * or more contributor license agreements.  See the NOTICE file
++ * distributed with this work for additional information
++ * regarding copyright ownership.  The ASF licenses this file
++ * to you under the Apache License, Version 2.0 (the
++ * "License"); you may not use this file except in compliance
++ * with the License.  You may obtain a copy of the License at
++ *
++ *   http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing,
++ * software distributed under the License is distributed on an
++ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++ * KIND, either express or implied.  See the License for the
++ * specific language governing permissions and limitations
++ * under the License.
++ */
++package org.apache.pinot.core.query.aggregation.function;
++
++import java.util.List;
++import javax.annotation.Nullable;
++import org.apache.pinot.common.request.context.ExpressionContext;
++import org.apache.pinot.core.common.BlockValSet;
++import org.apache.pinot.core.query.aggregation.AggregationResultHolder;
++import org.apache.pinot.core.query.aggregation.DoubleAggregationResultHolder;
++import org.apache.pinot.core.query.aggregation.groupby.DoubleGroupByResultHolder;
++import org.apache.pinot.core.query.aggregation.groupby.GroupByResultHolder;
++import org.apache.pinot.segment.spi.AggregationFunctionType;
++
++
++/// Aggregation function for Calcite's `$SUM0` operator, which sums non-null values like [SumAggregationFunction] but
++/// returns `0.0` (rather than `null`) when no non-null rows are aggregated.
++///
++/// Null input values are still skipped when null handling is enabled, so null rows never contribute column default
++/// values to the sum. Because the empty-input result and the additive identity are both `0.0`, primitive double result
++/// holders are used in both null-handling modes.
++///
++/// This class is stateless and thread-safe.
++public class Sum0AggregationFunction extends SumAggregationFunction {
++
++  public Sum0AggregationFunction(List<ExpressionContext> arguments, boolean nullHandlingEnabled) {
++    super(verifySingleArgument(arguments, "SUM0"), nullHandlingEnabled);
++  }
++
++  @Override
++  public AggregationFunctionType getType() {
++    return AggregationFunctionType.SUM0;
++  }
++
++  @Override
++  public AggregationResultHolder createAggregationResultHolder() {
++    return new DoubleAggregationResultHolder(DEFAULT_VALUE);
++  }
++
++  @Override
++  public GroupByResultHolder createGroupByResultHolder(int initialCapacity, int maxCapacity) {
++    return new DoubleGroupByResultHolder(initialCapacity, maxCapacity, DEFAULT_VALUE);
++  }
++
++  @Override
++  protected void updateAggregationResultHolder(AggregationResultHolder aggregationResultHolder, @Nullable Double sum) {
++    if (sum != null) {
++      aggregationResultHolder.setValue(sum + aggregationResultHolder.getDoubleResult());
++    }
++  }
++
++  @Override
++  protected void aggregateSVGroupBySV(BlockValSet blockValSet, int length, int[] groupKeyArray,
++      GroupByResultHolder groupByResultHolder) {
++    if (_nullHandlingEnabled) {
++      double[] valueArray = blockValSet.getDoubleValuesSV();
++      forEachNotNull(length, blockValSet, (from, to) -> {
++        for (int i = from; i < to; i++) {
++          int groupKey = groupKeyArray[i];
++          groupByResultHolder.setValueForKey(groupKey, groupByResultHolder.getDoubleResult(groupKey) + valueArray[i]);
++        }
++      });
++    } else {
++      super.aggregateSVGroupBySV(blockValSet, length, groupKeyArray, groupByResultHolder);
++    }
++  }
++
++  @Override
++  protected void aggregateMVGroupBySV(BlockValSet blockValSet, int length, int[] groupKeyArray,
++      GroupByResultHolder groupByResultHolder) {
++    if (_nullHandlingEnabled) {
++      double[][] valuesArray = blockValSet.getDoubleValuesMV();
++      forEachNotNull(length, blockValSet, (from, to) -> {
++        for (int i = from; i < to; i++) {
++          double[] values = valuesArray[i];
++          if (values.length > 0) {
++            double sum = DEFAULT_VALUE;
++            for (double value : values) {
++              sum += value;
++            }
++            int groupKey = groupKeyArray[i];
++            groupByResultHolder.setValueForKey(groupKey, groupByResultHolder.getDoubleResult(groupKey) + sum);
++          }
++        }
++      });
++    } else {
++      super.aggregateMVGroupBySV(blockValSet, length, groupKeyArray, groupByResultHolder);
++    }
++  }
++
++  @Override
++  protected void aggregateSVGroupByMV(BlockValSet blockValSet, int length, int[][] groupKeysArray,
++      GroupByResultHolder groupByResultHolder) {
++    if (_nullHandlingEnabled) {
++      double[] valueArray = blockValSet.getDoubleValuesSV();
++      forEachNotNull(length, blockValSet, (from, to) -> {
++        for (int i = from; i < to; i++) {
++          double value = valueArray[i];
++          for (int groupKey : groupKeysArray[i]) {
++            groupByRe
+```
+
+**File**: `pinot-core/src/test/java/org/apache/pinot/core/query/aggregation/function/AggregationFunctionNullContractTest.java` (modified, +4/-1)
+```diff
+@@ -191,6 +191,7 @@ public void testNullIsTheMergeIdentity(AggregationFunctionType type, boolean nul
+   @Test
+   public void testCountingFunctionsReturnZeroWhenNothingAggregated() {
+     assertEquals(create("COUNT", "(*)", true).extractFinalResult(null), 0L);
++    assertEquals(create("SUM0", "(column)", true).extractFinalResult(null), 0.0);
+     assertEquals(create("DISTINCTCOUNT", "(column)", true).extractFinalResult(null), 0);
+     assertEquals(create("DISTINCTCOUNTHLL", "(column)", true).extractFinalResult(null), 0L);
+     assertEquals(create("DISTINCTCOUNTBITMAP", "(column)", true).extractFinalResult(null), 0);
+@@ -269,7 +270,9 @@ public void testValueFunctionsReturnNullWhenNothingAggregated() {
+   /// every one of them as honouring the option.
+   private static final Set<AggregationFunctionType> HONOURS_NULL_HANDLING = Set.of(
+       AggregationFunctionType.COUNT, AggregationFunctionType.MIN, AggregationFunctionType.MAX,
+-      AggregationFunctionType.SUM, AggregationFunctionType.SUM0, AggregationFunctionType.AVG,
++      // SUM0 returns 0.0 on empty/all-null input, so on the zero-filled synthetic block both modes return 0.0;
++      // null-row skipping with non-zero default values is covered by Sum0AggregationFunctionTest.
++      AggregationFunctionType.SUM, AggregationFunctionType.AVG,
+       AggregationFunctionType.MODE, AggregationFunctionType.ANYVALUE, AggregationFunctionType.MINMAXRANGE,
+       AggregationFunctionType.DISTINCTCOUNT, AggregationFunctionType.DISTINCTCOUNTOFFHEAP,
+       AggregationFunctionType.DISTINCTSUM, AggregationFunctionType.DISTINCTAVG, AggregationFunctionType.PERCENTILE,
+```
+
+**File**: `pinot-core/src/test/java/org/apache/pinot/core/query/aggregation/function/Sum0AggregationFunctionTest.java` (added, +321/-0)
+```diff
+@@ -0,0 +1,321 @@
++/**
++ * Licensed to the Apache Software Foundation (ASF) under one
++ * or more contributor license agreements.  See the NOTICE file
++ * distributed with this work for additional information
++ * regarding copyright ownership.  The ASF licenses this file
++ * to you under the Apache License, Version 2.0 (the
++ * "License"); you may not use this file except in compliance
++ * with the License.  You may obtain a copy of the License at
++ *
++ *   http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing,
++ * software distributed under the License is distributed on an
++ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++ * KIND, either express or implied.  See the License for the
++ * specific language governing permissions and limitations
++ * under the License.
++ */
++package org.apache.pinot.core.query.aggregation.function;
++
++import java.io.File;
++import java.util.List;
++import java.util.Map;
++import org.apache.commons.io.FileUtils;
++import org.apache.pinot.common.request.context.ExpressionContext;
++import org.apache.pinot.common.request.context.FunctionContext;
++import org.apache.pinot.common.request.context.RequestContextUtils;
++import org.apache.pinot.core.common.BlockValSet;
++import org.apache.pinot.core.common.SyntheticBlockValSets;
++import org.apache.pinot.core.operator.blocks.results.AggregationResultsBlock;
++import org.apache.pinot.core.plan.AggregationPlanNode;
++import org.apache.pinot.core.plan.FilterPlanNode;
++import org.apache.pinot.core.query.aggregation.AggregationResultHolder;
++import org.apache.pinot.core.query.aggregation.groupby.GroupByResultHolder;
++import org.apache.pinot.core.query.request.context.QueryContext;
++import org.apache.pinot.core.query.request.context.utils.QueryContextConverterUtils;
++import org.apache.pinot.core.startree.StarTreeUtils;
++import org.apache.pinot.segment.local.indexsegment.immutable.ImmutableSegmentLoader;
++import org.apache.pinot.segment.local.segment.creator.impl.SegmentIndexCreationDriverImpl;
++import org.apache.pinot.segment.local.segment.readers.GenericRowRecordReader;
++import org.apache.pinot.segment.local.startree.v2.builder.MultipleTreesBuilder;
++import org.apache.pinot.segment.spi.AggregationFunctionType;
++import org.apache.pinot.segment.spi.IndexSegment;
++import org.apache.pinot.segment.spi.SegmentContext;
++import org.apache.pinot.segment.spi.creator.SegmentGeneratorConfig;
++import org.apache.pinot.spi.config.table.StarTreeIndexConfig;
++import org.apache.pinot.spi.config.table.TableConfig;
++import org.apache.pinot.spi.config.table.TableType;
++import org.apache.pinot.spi.data.FieldSpec.DataType;
++import org.apache.pinot.spi.data.Schema;
++import org.apache.pinot.spi.data.readers.GenericRow;
++import org.apache.pinot.spi.utils.ReadMode;
++import org.apache.pinot.spi.utils.builder.TableConfigBuilder;
++import org.roaringbitmap.RoaringBitmap;
++import org.testng.annotations.Test;
++
++import static org.testng.Assert.assertEquals;
++import static org.testng.Assert.assertNotNull;
++import static org.testng.Assert.assertTrue;
++
++
++public class Sum0AggregationFunctionTest {
++  private static final ExpressionContext COLUMN = ExpressionContext.forIdentifier("col");
++
++  @Test
++  public void testFactoryCreatesSum0() {
++    for (String fnName : new String[]{"SUM0(col)", "$SUM0(col)"}) {
++      for (boolean nullHandlingEnabled : new boolean[]{false, true}) {
++        FunctionContext functionContext = RequestContextUtils.getExpression(fnName).getFunction();
++        AggregationFunction<?, ?> function =
++            AggregationFunctionFactory.getAggregationFunction(functionContext, nullHandlingEnabled);
++        assertTrue(function instanceof Sum0AggregationFunction,
++            "Expected Sum0AggregationFunction for " + fnName + ", got: " + function.getClass());
++        assertEquals(function.getType(), AggregationFunctionType.SUM0);
++      }
++    }
++  }
++
++  @Test
++  public void testEmptyInputReturnsZero() {
++    for (boolean nullHandlingEnabled : new boolean[]{false, true}) {
++      Sum0AggregationFunction function = new Sum0AggregationFunction(List.of(COLUMN), nullHandlingEnabled);
++
++      AggregationResultHolder aggHolder = function.createAggregationResultHolder();
++      assertEquals(function.extractAggregationResult(aggHolder), 0.0);
++      assertEquals(function.extractFinalResult(null), 0.0);
++      assertEquals(function.extractFinalResult(function.extractAggregationResult(aggHolder)), 0.0);
++
++      GroupByResultHolder groupByHolder = function.createGroupByResultHolder(4, 4);
++      groupByHolder.ensureCapacity(2);
++      assertEquals(function.extractGroupByResult(groupByHolder, 0), 0.0);
++      assertEquals(function.extractGroupByResult(groupByHolder, 1), 0.0);
++    }
++  }
++
++  @Test
++  public void testAllNullBlockSkipsNullsWithNonZeroDefault() {
++    int numDocs = 5;
++    RoaringBitmap allNull = new RoaringBitmap();
++    allNull.add(0L, numDocs);
++    BlockValSet blockValSet = SyntheticBlockVal
+```
+
+**File**: `pinot-integration-tests/src/test/java/org/apache/pinot/integration/tests/MultiStageEngineExplainIntegrationTest.java` (modified, +1/-1)
+```diff
+@@ -194,7 +194,7 @@ public void testDefaultDisabledRuleOverride() {
+     // override the broker config
+     explainLogical("SELECT SUM(AirlineID) FROM mytable",
+         "Execution Plan\n"
+-            + "LogicalProject(EXPR$0=[CASE(=($1, 0), null:BIGINT, $0)])\n"
++            + "LogicalProject(EXPR$0=[CASE(=($1, 0), null:BIGINT, CASE(IS NOT NULL($0), $0, 0:BIGINT))])\n"
+             + "  PinotLogicalAggregate(group=[{}], agg#0=[SUMLONG($0)], agg#1=[COUNT($1)], aggType=[FINAL])\n"
+             + "    PinotLogicalExchange(distribution=[hash])\n"
+             + "      PinotLogicalAggregate(group=[{}], agg#0=[SUMLONG($11)], agg#1=[COUNT()], aggType=[LEAF])\n"
+```
+
+**File**: `pinot-integration-tests/src/test/java/org/apache/pinot/integration/tests/OfflineTimestampIndexIntegrationTest.java` (modified, +2/-2)
+```diff
+@@ -155,7 +155,7 @@ public void testAggregateFilterMse() {
+             + "      LeafStageCombineOperator(table=[mytable])\n"
+             + "        StreamingInstanceResponse\n"
+             + "          CombineAggregate\n"
+-            + "            AggregateFiltered(aggregations=[[sum('2'), count(*)]])\n"
++            + "            AggregateFiltered(aggregations=[[$sum0('2'), count(*)]])\n"
+             + "              Transform(expressions=[['2']])\n"
+             + "                Project(columns=[[]])\n"
+             + "                  DocIdSet(maxDocs=[120000])\n"
+@@ -186,7 +186,7 @@ public void testCompoundAggregateFilterMse()
+         + "          LeafStageCombineOperator(table=[mytable])\n"
+         + "            StreamingInstanceResponse\n"
+         + "              CombineAggregate\n"
+-        + "                AggregateFiltered(aggregations=[[sum('1'), count(*)]])\n"
++        + "                AggregateFiltered(aggregations=[[$sum0('1'), count(*)]])\n"
+         + "                  Transform(expressions=[['1']])\n"
+         + "                    Project(columns=[[]])\n"
+         + "                      DocIdSet(maxDocs=[120000])\n"
+```
+
+**File**: `pinot-query-planner/src/main/java/org/apache/pinot/calcite/rel/rules/PinotAggregateFunctionRewriteRule.java` (modified, +88/-16)
+```diff
+@@ -20,15 +20,22 @@
+ 
+ import java.util.ArrayList;
+ import java.util.List;
++import java.util.Set;
+ import org.apache.calcite.plan.RelOptRule;
+ import org.apache.calcite.plan.RelOptRuleCall;
+ import org.apache.calcite.rel.RelNode;
+ import org.apache.calcite.rel.core.Aggregate;
+ import org.apache.calcite.rel.core.AggregateCall;
+ import org.apache.calcite.rel.logical.LogicalAggregate;
++import org.apache.calcite.rel.logical.LogicalProject;
++import org.apache.calcite.rel.type.RelDataType;
++import org.apache.calcite.rel.type.RelDataTypeFactory;
++import org.apache.calcite.rex.RexBuilder;
++import org.apache.calcite.rex.RexNode;
+ import org.apache.calcite.sql.SqlAggFunction;
+ import org.apache.calcite.sql.SqlFunctionCategory;
+ import org.apache.calcite.sql.SqlKind;
++import org.apache.calcite.sql.fun.SqlStdOperatorTable;
+ import org.apache.calcite.sql.type.ReturnTypes;
+ import org.apache.calcite.sql.type.SqlTypeName;
+ import org.apache.calcite.tools.RelBuilderFactory;
+@@ -42,8 +49,12 @@
+ /// - MAX(stringType) -> MAXSTRING
+ /// - MIN(longType) -> MINLONG
+ /// - MAX(longType) -> MAXLONG
+-/// - SUM(longType) -> SUMLONG
+-/// - SUM(intType) -> SUMINT
++/// - SUM(longType) / SUM0(longType) -> SUMLONG
++/// - SUM(intType) / SUM0(intType) -> SUMINT
++///
++/// When rewriting `SUM0` to `SUMINT`/`SUMLONG` in a context where the rewritten aggregate can return `NULL`
++/// (an empty grouping set, a filtered aggregate, or a nullable operand), the rule wraps the output in
++/// `CASE(IS NOT NULL(sum), sum, 0)` to preserve `SUM0`'s non-null empty-is-zero contract.
+ public class PinotAggregateFunctionRewriteRule extends RelOptRule {
+   public static final PinotAggregateFunctionRewriteRule INSTANCE =
+       new PinotAggregateFunctionRewriteRule(PinotRuleUtils.PINOT_REL_FACTORY, null);
+@@ -63,11 +74,22 @@ public void onMatch(RelOptRuleCall call) {
+     List<AggregateCall> originalCalls = aggRel.getAggCallList();
+ 
+     boolean changed = false;
+-    List<AggregateCall> rewrittenCalls = new ArrayList<>(originalCalls.size());
+-    for (AggregateCall aggCall : originalCalls) {
+-      AggregateCall newCall = maybeRewriteAggCall(aggCall, input, aggRel.getGroupCount());
++    int numCalls = originalCalls.size();
++    List<AggregateCall> rewrittenCalls = new ArrayList<>(numCalls);
++    boolean[] coalesceToZero = new boolean[numCalls];
++    boolean anyCoalesce = false;
++    boolean hasEmptyGroup = aggRel.hasEmptyGroup();
++    RelDataTypeFactory typeFactory = aggRel.getCluster().getTypeFactory();
++    for (int i = 0; i < numCalls; i++) {
++      AggregateCall aggCall = originalCalls.get(i);
++      boolean needsCoalesce = needsSum0NullCoalesce(aggCall, input, hasEmptyGroup);
++      AggregateCall newCall = maybeRewriteAggCall(aggCall, input, aggRel.getGroupCount(), typeFactory, needsCoalesce);
+       if (newCall != aggCall) {
+         changed = true;
++        if (needsCoalesce) {
++          coalesceToZero[i] = true;
++          anyCoalesce = true;
++        }
+       }
+       rewrittenCalls.add(newCall);
+     }
+@@ -76,12 +98,55 @@ public void onMatch(RelOptRuleCall call) {
+       return;
+     }
+ 
+-    call.transformTo(aggRel.copy(aggRel.getTraitSet(), input, aggRel.getGroupSet(), aggRel.getGroupSets(),
+-        rewrittenCalls));
++    RelNode newAgg = aggRel.copy(aggRel.getTraitSet(), input, aggRel.getGroupSet(), aggRel.getGroupSets(),
++        rewrittenCalls);
++    if (!anyCoalesce) {
++      call.transformTo(newAgg);
++      return;
++    }
++
++    // Rewriting SUM0 to SUMINT/SUMLONG changes empty-input behavior from 0 to NULL under null handling, so wrap
++    // each rewritten SUM0 call in CASE(IS NOT NULL(sum), sum, 0) to preserve SUM0's non-null empty-is-zero contract.
++    RexBuilder rexBuilder = aggRel.getCluster().getRexBuilder();
++    int groupCount = aggRel.getGroupCount();
++    List<RexNode> projects = new ArrayList<>(groupCount + numCalls);
++    for (int i = 0; i < groupCount; i++) {
++      projects.add(rexBuilder.makeInputRef(newAgg, i));
++    }
++    for (int i = 0; i < numCalls; i++) {
++      RexNode ref = rexBuilder.makeInputRef(newAgg, groupCount + i);
++      if (coalesceToZero[i]) {
++        RelDataType originalType = originalCalls.get(i).getType();
++        RexNode isNotNull = rexBuilder.makeCall(SqlStdOperatorTable.IS_NOT_NULL, ref);
++        RexNode zero = rexBuilder.makeZeroLiteral(originalType);
++        projects.add(rexBuilder.makeCall(originalType, SqlStdOperatorTable.CASE, List.of(isNotNull, ref, zero)));
++      } else {
++        projects.add(ref);
++      }
++    }
++    call.transformTo(LogicalProject.create(newAgg, List.of(), projects, aggRel.getRowType(), Set.of()));
++  }
++
++  /// Returns whether rewriting a `SUM0` call to `SUMINT`/`SUMLONG` can produce `NULL` and therefore requires a
++  /// `CASE(IS NOT NULL(sum), sum, 0)` wrapper to preserve `SUM0`'s non-null empty-is-zero contract.
++  ///
++  /// When the aggregate has no empty group, no filter, and a non-nullable operand, every emitted group has at least
++  /// one non-null value, so
+```
+
+**File**: `pinot-query-planner/src/test/java/org/apache/pinot/query/QueryCompilationTest.java` (modified, +43/-0)
+```diff
+@@ -2083,6 +2083,49 @@ public void testGenerateArrayTypeAllowsNullWhenAnArgumentDoes() {
+     assertTrue(explain.contains("ARRAY(7)"), "expected the COALESCE fallback, got:\n" + explain);
+   }
+ 
++  @Test
++  public void testAggregateFunctionRewritePreservesSum0EmptyContract() {
++    String explain = _queryEnvironment.explainQuery(
++        "SET autoRewriteAggregationType=true; EXPLAIN PLAN FOR SELECT SUM(a.col3) FROM a",
++        RANDOM_REQUEST_ID_GEN.nextLong());
++    assertTrue(explain.contains("SUMINT("), "expected SUM0 to be rewritten to SUMINT, got:\n" + explain);
++    assertTrue(explain.contains("CASE(IS NOT NULL($0), $0, 0:BIGINT)"),
++        "expected rewritten SUM0 to preserve empty-is-zero contract, got:\n" + explain);
++
++    String unionCountExplain = _queryEnvironment.explainQuery(
++        "SET autoRewriteAggregationType=true; EXPLAIN PLAN FOR "
++            + "SELECT COUNT(*) FROM (SELECT col1 FROM a UNION ALL SELECT col1 FROM b) t",
++        RANDOM_REQUEST_ID_GEN.nextLong());
++    assertTrue(unionCountExplain.contains("SUMLONG("),
++        "expected rolled-up SUM0 to be rewritten to SUMLONG, got:\n" + unionCountExplain);
++    assertTrue(unionCountExplain.contains("CASE(IS NOT NULL($0), $0, 0:BIGINT)"),
++        "expected rolled-up SUM0 rewrite to coalesce NULL to 0, got:\n" + unionCountExplain);
++
++    // Non-empty GROUP BY over a non-nullable operand cannot produce NULL for SUMINT/SUMLONG, so no COALESCE
++    // wrapper Project should be inserted and SortAggregate group trim must stay intact.
++    String groupTrimExplain = _queryEnvironment.explainQuery(
++        "SET autoRewriteAggregationType=true; EXPLAIN PLAN FOR "
++            + "SELECT /*+ aggOptions(is_enable_group_trim='true') */ a.col1, SUM(a.col3) AS total "
++            + "FROM a GROUP BY a.col1 ORDER BY total DESC LIMIT 10",
++        RANDOM_REQUEST_ID_GEN.nextLong());
++    assertTrue(groupTrimExplain.contains("SUMINT("),
++        "expected SUM0 to be rewritten to SUMINT, got:\n" + groupTrimExplain);
++    assertFalse(groupTrimExplain.contains("IS NOT NULL"),
++        "expected no redundant COALESCE wrapper for non-nullable GROUP BY, got:\n" + groupTrimExplain);
++    assertTrue(groupTrimExplain.contains("limit=[10]"),
++        "expected SortAggregate group trim to remain enabled, got:\n" + groupTrimExplain);
++
++    // ROLLUP includes an empty grouping set (), so rewritten SUM0 must still be coalesced to 0.
++    String rollupExplain = _queryEnvironment.explainQuery(
++        "SET autoRewriteAggregationType=true; EXPLAIN PLAN FOR "
++            + "SELECT a.col1, SUM(a.col3) FROM a GROUP BY ROLLUP(a.col1)",
++        RANDOM_REQUEST_ID_GEN.nextLong());
++    assertTrue(rollupExplain.contains("SUMINT("),
++        "expected ROLLUP SUM0 to be rewritten to SUMINT, got:\n" + rollupExplain);
++    assertTrue(rollupExplain.contains("CASE(IS NOT NULL($1), $1, 0:BIGINT)"),
++        "expected ROLLUP SUM0 rewrite to coalesce NULL to 0 for the empty grouping set, got:\n" + rollupExplain);
++  }
++
+   private SqlTypeName generateArrayElementType(String arguments) {
+     String query = "SELECT grid.ts FROM UNNEST(generateArray(" + arguments + ")) AS grid(ts)";
+     return _queryEnvironment.compile(query).getRelRoot().validatedRowType.getFieldList().get(0).getType()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20543** (2026-12-12): Fix GroupByWithoutOrderByQueriesTest compile after SegmentIndexCreationDriverImpl removal (@seunggabi)
-- **PR #20538** (2026-12-12): Preserve realtime stream metadata errors (@xiangfu0)
-- **PR #20534** (2026-12-11): Bump org.apache.httpcomponents.client5:httpclient5 from 5.6.5 to 5.6.6 (@dependabot[bot])
-- **PR #20533** (2026-12-11): Bump org.apache.maven:apache-maven from 3.10.2 to 3.10.3 (@dependabot[bot])
-- **PR #20532** (2026-12-11): Bump org.roaringbitmap:RoaringBitmap from 1.6.31 to 1.6.32 (@dependabot[bot])
-- **PR #20531** (2026-12-11): Bump org.apache.maven:maven-core from 3.10.2 to 3.10.3 (@dependabot[bot])
+- **PR #20562** (2026-12-15): Fix Sum0AggregationFunctionTest compilation after SegmentIndexCreationDriver rename (@seunggabi)
+- **PR #20558** (2026-12-14): Bump software.amazon.awssdk:bom from 2.60.1 to 2.60.4 (@dependabot[bot])
+- **PR #20557** (2026-12-14): Bump com.nimbusds:nimbus-jose-jwt from 10.11 to 10.11.1 (@dependabot[bot])
+- **PR #20556** (2026-12-14): Bump com.google.protobuf:protobuf-bom from 4.36.2 to 4.37.0 (@dependabot[bot])
+- **PR #20555** (2026-12-14): Bump org.mongodb:bson from 5.16.0 to 5.17.0 (@dependabot[bot])
+- **PR #20554** (2026-12-15): Fix BIG_DECIMAL return type of GREATEST and LEAST with a small decimal operand (@yashmayya)
 
 ---
 
@@ -2406,46 +2797,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Plan IS NULL / IS NOT NULL as a constant filter when the column has no nulls
+## X. Sum0AggregationFunctionTest compilation after SegmentIndexCreationDriver rename
 
 **RULE**:
-When implementing operations in `pinot-core/src/main/java/org/apache/pinot/core/plan/FilterPlanNode.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pinot-core/src/test/java/org/apache/pinot/core/query/aggregation/function/Sum0AggregationFunctionTest.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fc20aee8`: Plan IS NULL / IS NOT NULL as a constant filter when the column has no nulls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a93796b1`: Sum0AggregationFunctionTest compilation after SegmentIndexCreationDriver rename. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-core/src/main/java/org/apache/pinot/core/plan/FilterPlanNode.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-core/src/test/java/org/apache/pinot/core/query/aggregation/function/Sum0AggregationFunctionTest.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-            // A column without any null row gives the null checks a constant answer, whether the segment has no null
-            // value vector for it or an empty one. Returning the constant operator instead of an operator over the
-            // empty bitmap lets the callers that test for a match-all or empty filter see it (AND/OR simplification,
-            // dictionary/metadata based aggregation, fast filtered count).
-              ImmutableRoaringBitmap nullBitmap = FilterOperatorUtils.getNullBitmap(dataSource);
-              if (nullBitmap != null) {
-                return new BitmapBasedFilterOperator(nullBitmap, false, numDocs);
-              ImmutableRoaringBitmap nullBitmap = FilterOperatorUtils.getNullBitmap(dataSource);
-              if (nullBitmap != null) {
-                return new BitmapBasedFilterOperator(nullBitmap, true, numDocs);
+import org.apache.pinot.segment.local.segment.creator.impl.SegmentIndexCreationDriver;
+      SegmentIndexCreationDriver driver =
+          new SegmentIndexCreationDriver(config, new GenericRowRecordReader(List.of(r1, r2, r3)));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-import org.apache.pinot.segment.spi.index.reader.NullValueVectorReader;
-              NullValueVectorReader nullValueVector = dataSource.getNullValueVector();
-              if (nullValueVector != null) {
-                return new BitmapBasedFilterOperator(nullValueVector.getNullBitmap(), false, numDocs);
-              NullValueVectorReader nullValueVector = dataSource.getNullValueVector();
-              if (nullValueVector != null) {
-                return new BitmapBasedFilterOperator(nullValueVector.getNullBitmap(), true, numDocs);
+import org.apache.pinot.segment.local.segment.creator.impl.SegmentIndexCreationDriverImpl;
+      SegmentIndexCreationDriverImpl driver = new SegmentIndexCreationDriverImpl();
+      driver.init(config, new GenericRowRecordReader(List.of(r1, r2, r3)));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fc20aee8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a93796b1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source**: github ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
-> **Source Version**: `0a8ebe40`  
+> **Source Version**: `48190973`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T09:47:08.387Z  
+> **Timestamp**: 2026-12-15T13:00:14.077Z  
 > **Learning ID**: `learn-github-pingcap-tidb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T09:47:08.380Z  
+> **Harvest Timestamp**: 2026-12-15T13:00:14.072Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40832 stars
+- **Stars / Engagement**: 40834 stars
 
 ---
 
@@ -1926,11 +1926,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #74665** (2026-12-14): **server: correct the comment for ValueHandler.ServeHTTP**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #17029  Problem Summary: The comment on `ValueHandler.ServeHTTP` says it lists schemas. The handler actually decodes a column value from an encoded row.  ### What changed and how does it work?  Describe the column decoding operation and identify `rowBin` as the query parameter that carries the Base64-encoded row. Only the method comment changes.  ### Check List  Tests <!-- At least one of them must be included. -->  - [ ] Unit test - [ ] Integration test - [ ] Manual test (add detailed scripts or steps below) - [x] No need to test   > Only a Go comment changed. Verified the diff against the handler implementation and ran `git diff --check` and `gofmt -l pkg/server/handler/tikvhandler/tikv_handler.go`.   > - [ ] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->  Side effects  - [ ] Performance regression: Consumes more CPU - [ ] Performance regression: Consumes more Memory - [ ] Breaking backward compatibility  Documentation  - [ ] Affects user beha
+- **Issue #74715** (2026-12-15): **ingestor: organize duplicate detection scans and streams**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #72437  Problem Summary:  Duplicate detection keeps scanned regions and their clipped key ranges in parallel slices. This obscures their pairing across scan and dispatch. Local and remote duplicate KV stream implementations also interrupt the detector orchestration in duplicate.go.  ### What changed and how does it work?  - Return each region together with its clipped key range from the region scan. - Dispatch duplicate detection using these paired values, preserving existing scan and error behavior. - Move the existing local and remote duplicate KV stream implementations into duplicate_stream.go without changing their executable code. - Test clipped and aligned boundaries, empty intersections, malformed region keys, cancellation, and scan error propagation.  This is extracted from #74049; the original PR retains the change until this PR merges.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [ ] Integration test - [ ] Manual test (add detailed scripts or st
 
-- **Issue #74659** (2026-12-13): **planner: multi-column index range estimate can fall below the rows of fully covered histogram buckets**
-  *Symptoms*: ## Bug Report  Please answer these questions before submitting your issue. Thanks!  ### 1. Minimal reproduce step (Required)  <!-- a step by step guide for reproducing the bug. -->  ```sql create table t(a int, b int, c int, key iabc(a, b, c)); set @@cte_max_recursion_depth = 10000; -- b always equals a insert into t with recursive r(n) as (select 0 union all select n + 1 from r where n < 9999) select n % 10, n % 10, n from r; analyze table t all columns with 256 buckets, 0 topn; explain select a, b, c from t use index(iabc) where a = 1 and b = 1; ```  ### 2. What did you expect to see? (Required)  An estimate near 1,000 rows for the `IndexRangeScan`. The range covers about 25 buckets of the `iabc` histogram (about 39 rows each), and all but the two at its ends lie entirely inside the range, so the index statistics alone show that at least about 900 rows match.  ### 3. What did you see instead (Required)  `estRows` is 316.23.  For a range on a multi-column index, `getIndexRowCountForStatsV2` combines the single-column selectivities with exponential backoff (`0.1 * sqrt(0.1)` here) and then only caps the result from above, at the row count of every histogram bucket the range touches. Nothing bounds it from below, and the index histogram's own estimate of the range is not consulted when the backoff succeeds. When the columns are correlated the backoff can therefore fall well below what the same index's histogram proves is inside the range.  The same pattern on a larger table (5
+- **Issue #74711** (2026-12-15): **br: rebuild global indexes when restoring read-only databases**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #73645  Problem Summary:  Restoring a read-only database with a partitioned table and a global index fails with error 3989. The database's read-only flag is restored before index repair runs, and replaying the checkpointed repair SQL fails at the same check.  ### What changed and how does it work?  Reuse BR's database-scoped read-only authorization for the internal DDL that rebuilds each index. The worker restores its previous session authorization on exit. The database remains read-only throughout index repair.  Add a RealTiKV regression test for a fresh SQL restore and for a retry from the original checkpoint after an interruption between dropping and recreating the global index. Both cases verify the read-only flag, the rejection of ordinary writes, and index consistency.  ### Check List  Tests <!-- At least one of them must be included. -->  - [ ] Unit test - [x] Integration test - [ ] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no code files
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1947,295 +1947,453 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0a8ebe40` (2026-12-14)
-**Commit Message**: executor: fix BIT masking in point reads (#74571)
+### Incident Patch 1: `48190973` (2026-12-15)
+**Commit Message**: executor: fix GROUP_CONCAT ORDER BY sorting ENUM by internal index (#74415)
 
-close pingcap/tidb#74015
+close pingcap/tidb#74354
 
-**File**: `pkg/executor/point_get.go` (modified, +9/-0)
+**File**: `pkg/executor/aggfuncs/func_group_concat.go` (modified, +17/-1)
 ```diff
-@@ -513,6 +513,15 @@ func applyMaskingExprs(sctx sessionctx.Context, schema *expression.Schema, maski
- 				if err != nil {
- 					return err
- 				}
-+				if fieldType := fieldTypes[colIdx]; fieldType.GetType() == mysql.TypeBit {
-+					// BIT expressions can return integers, but the chunk stores BIT values as bytes.
-+					switch result.Kind() {
-+					case types.KindInt64:
-+						result.SetMysqlBit(types.EncodeBitValue(uint64(result.GetInt64()), fieldType.GetFlen()))
-+					case types.KindUint64:
-+						result.SetMysqlBit(types.EncodeBitValue(result.GetUint64(), fieldType.GetFlen()))
-+					}
-+				}
- 				maskedChunk.AppendDatum(colIdx, &result)
- 			} else {
- 				datum := row.GetDatum(colIdx, schema.Columns[colIdx].RetType)
-```
-
-**File**: `pkg/expression/chunk_executor.go` (modified, +3/-4)
-```diff
-@@ -118,12 +118,12 @@ func evalOneVec(ctx EvalContext, expr Expression, input *chunk.Chunk, output *ch
- 			i64s := result.Int64s()
- 			buf := chunk.NewColumn(ft, input.NumRows())
- 			buf.ReserveBytes(input.NumRows())
--			byteSize := (ft.GetFlen() + 7) >> 3
-+			bitWidth := ft.GetFlen()
- 			for i := range i64s {
- 				if result.IsNull(i) {
- 					buf.AppendNull()
- 				} else {
--					buf.AppendBytes(types.NewBinaryLiteralFromUint(uint64(i64s[i]), byteSize))
-+					buf.AppendBytes(types.EncodeBitValue(uint64(i64s[i]), bitWidth))
- 				}
- 			}
- 			// TODO: recycle all old Columns returned here.
-@@ -286,8 +286,7 @@ func executeToInt(ctx EvalContext, expr Expression, fieldType *types.FieldType,
- 		return nil
- 	}
- 	if fieldType.GetType() == mysql.TypeBit {
--		byteSize := (fieldType.GetFlen() + 7) >> 3
--		output.AppendBytes(colID, types.NewBinaryLiteralFromUint(uint64(res), byteSize))
-+		output.AppendBytes(colID, types.EncodeBitValue(uint64(res), fieldType.GetFlen()))
- 		return nil
- 	}
- 	if fieldType.GetType() == mysql.TypeEnum {
-```
-
-**File**: `pkg/planner/core/masking_policy_projection_test.go` (modified, +50/-0)
-```diff
-@@ -451,6 +451,56 @@ func TestMaskingPolicyFastPathRepresentations(t *testing.T) {
- 		}
- 		tk.MustQuery(sql).Check(rows)
- 	}
-+
-+	t.Run("nullable_bit", func(t *testing.T) {
-+		tk := testkit.NewTestKit(t, store)
-+		tk.MustExec("use test")
-+		tk.MustExec("create table t_repr_nullable_bit(id int primary key, c bit(9), wide bit(64))")
-+		tk.MustExec("insert into t_repr_nullable_bit values (1, 1, x'8000000000000000'), (2, 0, 0), (3, null, null)")
-+		tk.MustExec("create masking policy p_repr_nullable_bit on t_repr_nullable_bit(c) as case when c <> 0 then c end enable")
-+		tk.MustExec("create masking policy p_repr_wide_bit on t_repr_nullable_bit(wide) as case when wide <> 0 then wide end enable")
-+
-+		checkRows := func(t *testing.T, suffix, planType string, want map[int64][2][]byte) {
-+			t.Helper()
-+			sql := "select id, c, wide from t_repr_nullable_bit" + suffix
-+			rs, err := tk.Exec(sql)
-+			require.NoError(t, err, sql)
-+			defer func() { require.NoError(t, rs.Close()) }()
-+			plan, ok := tk.Session().GetSessionVars().StmtCtx.GetPlan().(base.Plan)
-+			require.True(t, ok, sql)
-+			require.Equal(t, planType, plan.TP(), sql)
-+			for i, width := range []int{9, 64} {
-+				field := rs.Fields()[i+1].Column
-+				require.Equal(t, mysql.TypeBit, field.GetType(), sql)
-+				require.Equal(t, width, field.GetFlen(), sql)
-+			}
-+			rows, err := session.GetRows4Test(context.Background(), tk.Session(), rs)
-+			require.NoError(t, err, sql)
-+			require.Len(t, rows, len(want), sql)
-+			got := make(map[int64][2][]byte, len(rows))
-+			for _, row := range rows {
-+				var bits [2][]byte
-+				for i := range bits {
-+					if !row.IsNull(i + 1) {
-+						bits[i] = row.GetBytes(i + 1)
-+					}
-+				}
-+				got[row.GetInt64(0)] = bits
-+			}
-+			require.Equal(t, want, got, sql)
+@@ -16,6 +16,7 @@ package aggfuncs
+ 
+ import (
+ 	"bytes"
++	"cmp"
+ 	"container/heap"
+ 	"sort"
+ 	"sync/atomic"
+@@ -401,10 +402,25 @@ func (h topNRows) Len() int {
+ 	return len(h.rows)
+ }
+ 
++// compareByItem compares two ORDER BY values with the same semantics as a plain
++// ORDER BY. ENUM and SET are sorted by their index/value instead of their string
++// name, so types.Datum.Compare cannot be used directly for them.
++func compareByItem(ctx types.Context, l, r *types.Datum, ctor collate.Collator) (int, error) {
++	if l.Kind() == r.Kind() {
++		switch l.Kind() {
++		case types.KindMysqlEnum:
++			return cmp.Compare(l.GetMysqlEnum().Value, r.GetMysqlEnum().Value), nil
++		case types.KindMysqlSet:
++			return cmp.Compare(l.GetMysqlSet().Value, r.GetMysqlSet().Value), nil
 +		}
-+
-+		first := [2][]byte{{0, 1}, {0x80, 0, 0, 0, 0, 0, 0, 0}}
-+		all := map[int64][2][]byte{1: first, 2: {}, 3: {}}
-+		checkRows(t, "", "Projection", all)
-+		t.Run("PointGet", func(t *testing.T) {
-+			checkRows(t, " where id = 1", "Point_Get", map[int64][2][]byte{1: first})
-+			checkRows(t, " where id = 2", "Point_Get", map[int64][2][]byte{2: {}})
-+		})
-+		t.Run("BatchPointGet", func(t *testing.T) {
-+			checkRows(t, " where id in (1, 2, 3)", "Batch_Point_Get", all)
-+		})
-+	})
- }
- 
- func TestMaskingPolicyMultiSchemaRename(t *testing.T) {
-```
-
-**File**: `pkg/types/binary_literal.go` (modified, +5/-0)
-```diff
-@@ -68,6 +68,11 @@ func NewBinaryLiteralFromUint(value uint64, byteSize int) BinaryLiteral {
- 	return buf
- }
- 
-+// EncodeBitValue encodes an integer as a binary literal sized to the declared BIT width.
-+func EncodeBitValue(value uint64, bitWidth int) BinaryLiteral {
-+	return NewBinaryLiteralFromUint(value, (bitWidth+7)>>3)
++	}
++	return l.Compare(ctx, r, ctor)
 +}
 +
- // String implements fmt.Stringer interface.
- func (b BinaryLiteral) String() string {
- 	if len(b) == 0 {
+ func (h topNRows) Less(i, j int) bool {
+ 	n := len(h.rows[i].byItems)
+ 	for k := range n {
+-		ret, err := h.rows[i].byItems[k].Compare(h.sctx.TypeCtx(), h.rows[j].byItems[k], h.collators[k])
++		ret, err := compareByItem(h.sctx.TypeCtx(), h.rows[i].byItems[k], h.rows[j].byItems[k], h.collators[k])
+ 		if err != nil {
+ 			// TODO: check whether it's appropriate to just ignore the error here.
+ 			//
 ```
 
-**File**: `tests/integrationtest/r/privilege/column_masking_policy.result` (modified, +21/-0)
+**File**: `pkg/executor/aggfuncs/func_group_concat_test.go` (modified, +42/-0)
 ```diff
-@@ -743,6 +743,27 @@ DROP USER IF EXISTS cmp_snapshot, cmp_snapshot_stale;
- DELETE FROM mysql.tidb
- WHERE VARIABLE_NAME = 'tikv_gc_safe_point'
- AND COMMENT = 'mock for masking snapshot compatibility test';
-+DROP TABLE IF EXISTS privilege__column_masking_policy.t_bit_point_reads;
-+Level	Code	Message
-+Note	1051	Unknown table 'privilege__column_masking_policy.t_bit_point_reads'
-+CREATE TABLE privilege__column_masking_policy.t_bit_point_reads(id INT PRIMARY KEY, c BIT(15));
-+INSERT INTO privilege__column_masking_policy.t_bit_point_reads VALUES (1, x'4142'), (2, 0), (3, NULL);
-+CREATE MASKING POLICY p_bit_point_reads ON privilege__column_masking_policy.t_bit_point_reads(c)
-+AS CASE WHEN c <> 0 THEN c END ENABLE;
-+SELECT id, c FROM privilege__column_masking_policy.t_bit_point_reads ORDER BY id;
-+id	c
-+1	AB
-+2	NULL
-+3	NULL
-+SELECT id, c FROM privilege__column_masking_policy.t_bit_point_reads WHERE id = 1;
-+id	c
-+1	AB
-+SELECT id, c FROM privilege__column_masking_policy.t_bit_point_reads WHERE id IN (1, 2, 3);
-+id	c
-+1	AB
-+2	NULL
-+3	NULL
-+DROP TABLE privilege__column_masking_policy.t_bit_point_reads;
- ALTER TABLE privilege__column_masking_policy.t_lifecycle DROP MASKING POLICY p_lifecycle;
- ALTER TABLE privilege__column_masking_policy.t_role DROP MASKING POLICY p_role;
- ALTER TABLE privilege__column_masking_policy.src_restrict DROP MASKING POLICY p_restrict;
-```
-
-**File**: `tests/integrationtest/t/privilege/column_masking_policy.test` (modified, +12/-0)
-```diff
-@@ -745,6 +745,18 @@ DELETE FROM mysql.tidb
-   WHERE VARIABLE_NAME = 'tikv_gc_safe_point'
-     AND COMMENT = 'mock for masking snapshot compatibility test';
+@@ -49,6 +49,48 @@ func TestGroupConcat(t *testing.T) {
+ 	test2.orderBy = true
+ 	testMultiArgsAggFunc(t, ctx, test2)
  
-+# IT-MASK-P1-011 TestColumnMaskPolicyBitPointReads
-+DROP TABLE IF EXISTS privilege__column_masking_policy.t_bit_point_reads;
-+CREATE TABLE privilege__column_masking_policy.t_bit_point_reads(id INT PRIMARY KEY, c BIT(15));
-+INSERT INTO privilege__column_masking_policy.t_bit_point_reads VALUES (1, x'4142'), (2, 0), (3, NULL);
-+CREATE MASKING POLICY p_bit_point_reads ON privilege__column_masking_policy.t_bit_point_reads(c)
-+  AS CASE WHEN c <> 0 THEN c END ENABLE;
-+SELECT id, c FROM privilege__column_masking_policy.t_bit_point_reads ORDER BY id;
-+SELECT id, c FROM privilege__column_masking_policy.t_bit_point_reads WHERE id = 1;
-+--sorted_result
-+SELECT id, c FROM privilege__column_masking_policy.t_bit_point_reads WHERE id IN (1, 2, 3);
-+DROP TABLE privilege__column_masking_policy.t_bit_point_reads;
++	// GROUP_CONCAT ... ORDER BY on an ENUM column should sort by the enum index,
++	// consistent with a plain ORDER BY, instead of by the element name.
++	elems := []string{"b", "a", "C"}
++	enumTp := types.NewFieldType(mysql.TypeEnum)
++	enumTp.SetElems(elems)
++	enumTp.SetCollate("utf8mb4_general_ci")
++	testMultiArgsAggFunc(t, ctx, multiArgsAggTest{
++		dataTypes: []*types.FieldType{enumTp},
++		retType:   types.NewFieldType(mysql.TypeString),
++		numRows:   len(elems),
++		dataGens: []func(i int) types.Datum{
++			func(i int) types.Datum {
++				e, err := types.ParseEnumValue(elems, uint64(i+1))
++				require.NoError(t, err)
++				return types.NewCollateMysqlEnumDatum(e, enumTp.GetCollate())
++			},
++		},
++		funcName: ast.AggFuncGroupConcat,
++		results:  []types.Datum{types.NewDatum(nil), types.NewDatum("C a b")},
++		orderBy:  true,
++	})
 +
- # Cleanup
- ALTER TABLE privilege__column_masking_policy.t_lifecycle DROP MASKING POLICY p_lifecycle;
- ALTER TABLE privilege__column_masking_policy.t_role DROP MASKING POLICY p_role;
++	// SET is also ordered by its numeric value, so cover it as well.
++	setTp := types.NewFieldType(mysql.TypeSet)
++	setTp.SetElems(elems)
++	setTp.SetCollate("utf8mb4_general_ci")
++	testMultiArgsAggFunc(t, ctx, multiArgsAggTest{
++		dataTypes: []*types.FieldType{setTp},
++		retType:   types.NewFieldType(mysql.TypeString),
++		numRows:   len(elems),
++		dataGens: []func(i int) types.Datum{
++			func(i int) types.Datum {
++				e, err := types.ParseSetValue(elems, uint64(1)<<i)
++				require.NoError(t, err)
++				return types.NewMysqlSetDatum(e, setTp.GetCollate())
++			},
++		},
++		funcName: ast.AggFuncGroupConcat,
++		results:  []types.Datum{types.NewDatum(nil), types.NewDatum("C a b")},
++		orderBy:  true,
++	})
++
+ 	defer func() {
+ 		err := ctx.GetSessionVars().SetSystemVar(vardef.GroupConcatMaxLen, "1024")
+ 		require.NoError(t, err)
 ```
 
 ---
 
-### Incident Patch 2: `83227502` (2026-12-14)
-**Commit Message**: planner: skip partition column names for non-partitioned tables in buildPhysPlanPartInfo (#72826)
+### Incident Patch 2: `73dee4a1` (2026-12-15)
+**Commit Message**: br: rebuild global indexes when restoring read-only databases (#74711)
 
-ref pingcap/tidb#63856
+close pingcap/tidb#73645
 
-**File**: `pkg/planner/core/find_best_task.go` (modified, +11/-0)
+**File**: `br/pkg/restore/indexrepair/BUILD.bazel` (modified, +1/-0)
 ```diff
-@@ -87,6 +87,17 @@ type enumerateState struct {
- }
- 
- func buildPhysPlanPartInfo(ds *logicalop.DataSource) *physicalop.PhysPlanPartInfo {
-+	// ColumnNames is only read by partition pruning. Reconstructing it allocates
-+	// one FieldName per table column, and this runs for every access path turned
-+	// into a task, which is costly for wide tables. Skip it for non-partitioned
-+	// tables.
-+	if ds.TableInfo.GetPartitionInfo() == nil {
-+		return &physicalop.PhysPlanPartInfo{
-+			PruningConds:   ds.AllConds,
-+			PartitionNames: ds.PartitionNames,
-+			Columns:        ds.TblCols,
-+		}
-+	}
- 	columnNames, err := rule.ReconstructTableColNames(ds)
- 	if err != nil {
- 		// Keep planning resilient. If reconstructing names fails, fall back to output
+@@ -13,6 +13,7 @@ go_library(
+         "//pkg/meta/model",
+         "//pkg/objstore/storeapi",
+         "//pkg/parser/ast",
++        "//pkg/privilege",
+         "//pkg/util",
+         "//pkg/util/sqlescape",
+         "@com_github_fatih_color//:color",
 ```
 
-**File**: `pkg/planner/core/find_best_task_test.go` (modified, +49/-0)
+**File**: `br/pkg/restore/indexrepair/index_repair.go` (modified, +4/-0)
 ```diff
-@@ -31,6 +31,7 @@ import (
- 	"github.com/pingcap/tidb/pkg/planner/util"
- 	"github.com/pingcap/tidb/pkg/planner/util/coretestsdk"
- 	"github.com/pingcap/tidb/pkg/statistics"
-+	"github.com/pingcap/tidb/pkg/table/tables"
- 	"github.com/pingcap/tidb/pkg/types"
- 	"github.com/pingcap/tidb/pkg/util/ranger"
- 	"github.com/stretchr/testify/require"
-@@ -45,6 +46,54 @@ func TestFindBestTaskSuite(t *testing.T) {
- 	t.Run("RangeCountSkyline", testRangeCountSkyline)
- 	t.Run("MissingStatsIndexVsFullScan", testMissingStatsIndexVsFullScan)
- 	t.Run("MergeJoinLazyFD", testMergeJoinLazyFD)
-+	t.Run("PhysPlanPartInfoColumnNames", testPhysPlanPartInfoColumnNames)
-+}
-+
-+// testPhysPlanPartInfoColumnNames checks that buildPhysPlanPartInfo only
-+// reconstructs the column names, which only partition pruning reads, for
-+// partitioned tables.
-+func testPhysPlanPartInfoColumnNames(t *testing.T) {
-+	ctx := coretestsdk.MockContext()
-+	defer domain.GetDomain(ctx).StatsHandle().Close()
-+	for _, tc := range []struct {
-+		name      string
-+		tblInfo   *model.TableInfo
-+		wantNames bool
-+	}{
-+		{"non-partitioned", coretestsdk.MockSignedTable(), false},
-+		{"range partitioned", coretestsdk.MockRangePartitionTable(), true},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			ds := logicalop.DataSource{
-+				TableInfo: tc.tblInfo,
-+				Table:     tables.MockTableFromMeta(tc.tblInfo),
-+				DBName:    ast.NewCIStr("test"),
-+			}.Init(ctx.GetPlanCtx(), 0)
-+			for _, col := range tc.tblInfo.Columns {
-+				ds.TblCols = append(ds.TblCols, &expression.Column{
-+					ID:       col.ID,
-+					UniqueID: ctx.GetSessionVars().AllocPlanColumnID(),
-+					RetType:  &col.FieldType,
-+				})
+@@ -30,6 +30,7 @@ import (
+ 	"github.com/pingcap/tidb/pkg/meta/model"
+ 	"github.com/pingcap/tidb/pkg/objstore/storeapi"
+ 	"github.com/pingcap/tidb/pkg/parser/ast"
++	"github.com/pingcap/tidb/pkg/privilege"
+ 	tidbutil "github.com/pingcap/tidb/pkg/util"
+ 	"github.com/pingcap/tidb/pkg/util/sqlescape"
+ 	"go.uber.org/zap"
+@@ -386,6 +387,9 @@ func RepairIndexes(
+ 			defer w.Done()
+ 
+ 			indexSession := indexSessions[id%uint64(len(indexSessions))]
++			if sctx := indexSession.GetSessionCtx(); sctx != nil {
++				defer privilege.WithInternalSchemaReadOnlyBypass(sctx, sql.SchemaName.L)()
 +			}
-+			ds.AllConds = []expression.Expression{expression.NewOne()}
-+			ds.PartitionNames = []ast.CIStr{ast.NewCIStr("p1")}
-+
-+			info := buildPhysPlanPartInfo(ds)
-+			require.Equal(t, ds.AllConds, info.PruningConds)
-+			require.Equal(t, ds.PartitionNames, info.PartitionNames)
-+			require.Equal(t, ds.TblCols, info.Columns)
-+			if !tc.wantNames {
-+				require.Nil(t, info.ColumnNames)
-+				return
-+			}
-+			require.Len(t, info.ColumnNames, len(ds.TblCols))
-+			for i, col := range tc.tblInfo.Columns {
-+				require.Equal(t, col.Name, info.ColumnNames[i].ColName)
-+				require.Equal(t, tc.tblInfo.Name, info.ColumnNames[i].TblName)
-+			}
-+		})
-+	}
+ 			// TODO: When the TiDB supports the DROP and CREATE the same name index in one SQL,
+ 			//   the checkpoint for ingest recorder can be removed and directly use the SQL:
+ 			//      ALTER TABLE db.tbl DROP INDEX `i_1`, ADD IDNEX `i_1` ...
+```
+
+**File**: `tests/realtikvtest/brietest/BUILD.bazel` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@ go_test(
+     ],
+     flaky = True,
+     race = "on",
+-    shard_count = 32,
++    shard_count = 33,
+     deps = [
+         "//br/pkg/checkpoint",
+         "//br/pkg/gc",
+```
+
+**File**: `tests/realtikvtest/brietest/brie_test.go` (modified, +55/-0)
+```diff
+@@ -51,6 +51,61 @@ func makeTempDirForBackup(t *testing.T) string {
+ 	return d
  }
  
- // fdCountingChild is a join child that counts how often its FDs are extracted.
++func TestRestoreReadOnlyDatabaseWithGlobalIndex(t *testing.T) {
++	for _, tc := range []struct {
++		name      string
++		interrupt bool
++	}{
++		{name: "initial_restore"},
++		{name: "checkpoint_retry", interrupt: true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			tk := initTestKit(t)
++			cleanupRestoreRegistry(tk)
++			testfailpoint.Enable(t, "github.com/pingcap/tidb/pkg/ddl/mockModifySchemaReadOnlyDDL", "return")
++			db := "br_read_only_" + tc.name
++			table := db + ".t"
++			tk.MustExec("CREATE DATABASE " + db)
++			t.Cleanup(func() {
++				cleanupRestoreRegistry(tk)
++				if len(tk.MustQuery("SELECT 1 FROM information_schema.schemata WHERE schema_name = '"+db+"'").Rows()) > 0 {
++					tk.MustExec("ALTER DATABASE " + db + " READ ONLY = 0")
++					tk.MustExec("DROP DATABASE " + db)
++				}
++			})
++			tk.MustExec("CREATE TABLE " + table + ` (id INT PRIMARY KEY CLUSTERED, a INT, KEY idx(a) GLOBAL)
++				PARTITION BY RANGE(id) (PARTITION p0 VALUES LESS THAN (10), PARTITION p1 VALUES LESS THAN MAXVALUE)`)
++			tk.MustExec("INSERT INTO " + table + " VALUES (1, 1), (11, 2)")
++			tk.MustExec("ALTER DATABASE " + db + " READ ONLY = 1")
++
++			storage := "'local://" + strings.ReplaceAll(makeTempDirForBackup(t), "'", "''") + "'"
++			tk.MustQuery("BACKUP DATABASE " + db + " TO " + storage)
++			tk.MustExec("ALTER DATABASE " + db + " READ ONLY = 0")
++			tk.MustExec("DROP DATABASE " + db)
++
++			restoreSQL := "RESTORE DATABASE " + db + " FROM " + storage
++			if tc.interrupt {
++				const failBeforeCreate = "github.com/pingcap/tidb/br/pkg/restore/indexrepair/failed-before-create-ingest-index"
++				testfailpoint.Enable(t, failBeforeCreate, "return(true)")
++				rs, err := tk.Exec(restoreSQL)
++				require.NoError(t, err)
++				_, err = session.GetRows4Test(context.Background(), tk.Session(), rs)
++				require.NoError(t, rs.Close())
++				require.ErrorContains(t, err, "failed before create ingest index")
++				testfailpoint.Disable(t, failBeforeCreate)
++				tk.MustQuery("SHOW CREATE DATABASE " + db).CheckContain("READ ONLY = 1")
++				tk.MustQuery("SHOW INDEX FROM " + table + " WHERE Key_name = 'idx'").Check(testkit.Rows())
++			}
++			tk.MustQuery(restoreSQL)
++			tk.MustQuery("SHOW CREATE DATABASE " + db).CheckContain("READ ONLY = 1")
++			tk.MustGetErrCode("INSERT INTO "+table+" VALUES (2, 3)", 3989)
++			tk.MustExec("SET tidb_enable_fast_table_check=0")
++			tk.MustExec("ADMIN CHECK TABLE " + table)
++			tk.MustQuery("SELECT id, a FROM " + table + " FORCE INDEX(idx) ORDER BY id").Check(testkit.Rows("1 1", "11 2"))
++		})
++	}
++}
++
+ func TestShowBackupQuery(t *testing.T) {
+ 	tk := initTestKit(t)
+ 	executor.ResetGlobalBRIEQueueForTest()
+```
+
+---
+
+### Incident Patch 3: `bb878540` (2026-12-15)
+**Commit Message**: planner: consider prefix scans for large IN lists on composite unique indexes (#73772)
+
+close pingcap/tidb#73346
+
+**File**: `pkg/planner/core/find_best_task.go` (modified, +31/-13)
+```diff
+@@ -1821,8 +1821,10 @@ func getIndexCandidate(ds *logicalop.DataSource, path *util.AccessPath, prop *pr
+ }
+ 
+ // buildPrunedRangeAccessPath creates a new AccessPath that uses only the first `cutoff` index columns
+-// for range construction. This reduces the number of ranges when IN-list columns are dropped.
+-func buildPrunedRangeAccessPath(ds *logicalop.DataSource, originalPath *util.AccessPath, cutoff int) (*util.AccessPath, error) {
++// for range construction, reducing the number of ranges when IN-list columns are dropped.
++// uniquePointLookup indicates originalPath probes single unique keys whose CountAfterAccess reflects
++// probe count (at most one row per key, including misses) rather than matching rows.
++func buildPrunedRangeAccessPath(ds *logicalop.DataSource, originalPath *util.AccessPath, cutoff int, uniquePointLookup bool) (*util.AccessPath, error) {
+ 	if cutoff >= len(originalPath.IdxCols) || cutoff < 1 {
+ 		return nil, nil
+ 	}
+@@ -1901,20 +1903,32 @@ func buildPrunedRangeAccessPath(ds *logicalop.DataSource, originalPath *util.Acc
+ 	if needPruneEstimateRange {
+ 		count = cardinality.AdjustRowCountForAppendedHandleColumns(sctx, ds.TableStats.HistColl, prunedPath.Ranges, prunedPath.IdxCols, len(indexCols), count)
+ 	}
+-	// The pruned ranges are a superset of the original ranges, so they cannot return fewer rows.
+-	// Bound the estimate by the original path's CountAfterAccess, which has already been through
+-	// adjustCountAfterAccess. Calling adjustCountAfterAccess here instead would charge the
+-	// SelectionFactor penalty a second time whenever the original multi-range estimate exceeds
+-	// the coarser prefix estimate, which is common because per-range estimates are summed.
+-	prunedPath.CountAfterAccess = max(count.Est, originalPath.CountAfterAccess)
++	filteredLowerBound := ds.StatsInfo().RowCount
++	if uniquePointLookup {
++		// For a unique point lookup, originalPath.CountAfterAccess counts probes
++		// (including missing keys) rather than actual matches. A sparse prefix can
++		// scan fewer rows than probes (where max would inflate scan cost), while a
++		// dense prefix can scan many more (where min would undercount it). Use the
++		// prefix estimate directly and cap the post-filter floor so CountAfterIndex
++		// cannot exceed CountAfterAccess.
++		prunedPath.CountAfterAccess = count.Est
++		filteredLowerBound = min(filteredLowerBound, count.Est)
++	} else {
++		// Prefix ranges are a superset of the original ranges, so they cannot return
++		// fewer rows. Floor by originalPath.CountAfterAccess, which already passed
++		// through adjustCountAfterAccess; calling adjustCountAfterAccess here would
++		// charge the SelectionFactor penalty twice whenever summed per-range estimates
++		// exceed the coarser prefix estimate.
++		prunedPath.CountAfterAccess = max(count.Est, originalPath.CountAfterAccess)
++	}
+ 	prunedPath.MinCountAfterAccess = count.MinEst
+ 	prunedPath.MaxCountAfterAccess = max(count.MaxEst, prunedPath.CountAfterAccess)
+ 	if prunedPath.IndexFilters != nil {
+ 		selectivity, sErr := cardinality.Selectivity(sctx, ds.TableStats.HistColl, prunedPath.IndexFilters, nil)
+ 		if sErr != nil {
+ 			selectivity = cost.SelectionFactor
+ 		}
+-		prunedPath.CountAfterIndex = max(prunedPath.CountAfterAccess*selectivity, ds.StatsInfo().RowCount)
++		prunedPath.CountAfterIndex = max(prunedPath.CountAfterAccess*selectivity, filteredLowerBound)
+ 	} else {
+ 		prunedPath.CountAfterIndex = prunedPath.CountAfterAccess
+ 	}
+@@ -1957,15 +1971,19 @@ func appendPrunedRangeCandidates(ds *logicalop.DataSource, prop *property.Physic
+ 		if (path.EqCondCount <= 1 && inListCount < 2) || !indexHasAnalyzedStats(ds, path) {
+ 			continue
+ 		}
+-		// Full-key ranges on a unique index read at most one row each and can become a
+-		// [Batch]PointGet; shortening them saves no meaningful work.
+-		if path.Index.Unique && rangesCoverAllIndexColumns(path) {
++		// Full-key ranges on a unique index match at most one row each and can become a
++		// [Batch]PointGet, so shortening them normally adds scan work for no benefit.
++		// Above a positive RangeMaxCount, still consider shorter prefixes in case
++		// probing many missing keys costs more than scanning a prefix.
++		threshold := ds.SCtx().GetSessionVars().RangeMaxCount
++		if path.Index.Unique && rangesCoverAllIndexColumns(path) && (threshold == 0 || int64(len(path.Ranges)) <= threshold) {
+ 			continue
+ 		}
++		uniquePointLookup := isPointGetPath(ds, path)
+ 		for cutoff := max(1, path.EqCondCount); cutoff < path.EqOrInCondCount; cutoff++ {
+ 			// The pruned path is only an optional alternative: if building it fails, log it and
+ 			// skip it, keeping the original path.
+-			prunedPath, err := buildPrunedRangeAccessPath(ds, path, cutoff)
++			prunedPath, err := buildPrunedRangeAccessPath(ds, path, cutoff, uniquePointLookup)
+ 			if err != nil {
+ 				logSkippedPrunedRangePath(path, cutoff, err)
+ 				continue
+```
+
+**File**: `pkg/planner/core/issuetest/BUILD.bazel` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@ go_test(
+     ],
+     data = glob(["testdata/**"]),
+     flaky = True,
+-    shard_count = 8,
++    shard_count = 9,
+     deps = [
+         "//pkg/errno",
+         "//pkg/parser",
+```
+
+**File**: `pkg/planner/core/issuetest/planner_issue_test.go` (modified, +75/-0)
+```diff
+@@ -1258,3 +1258,78 @@ func TestExpressionIndexMergeSort(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestIssue73346(t *testing.T) {
++	store, dom := testkit.CreateMockStoreAndDomain(t)
++	tk := testkit.NewTestKit(t, store)
++	tk.MustExec("use test")
++	tk.MustExec("create table p (id bigint primary key, state varchar(20) not null)")
++	tk.MustExec("create table i (id bigint primary key, p_id bigint not null, e_id bigint not null, excluded tinyint not null, unique key uk(p_id,e_id), key pe(p_id,excluded,e_id), key ep(excluded,p_id,e_id))")
++	tk.MustExec(`insert into p with recursive c(n) as (select 1 union all select n+1 from c where n<1000)
++		select n, if(n%9=0,'pending','paid') from c`)
++	tk.MustExec(`insert into i select p.id*10+k, p.id, p.id*10+k, (p.id*10+k)%6=0
++		from p join (select 0 k union all select 1 union all select 2 union all select 3 union all select 4 union all select 5) d`)
++	h := dom.StatsHandle()
++	analyze := func(table string) {
++		require.NoError(t, h.Usage().DumpStatsDeltaToKV(true))
++		tk.MustExec("analyze table " + table)
++		require.NoError(t, h.Cache().Update(context.Background(), dom.InfoSchema()))
++	}
++	analyze("p")
++	analyze("i")
++	parents := make([]string, 100)
++	allChildren := make([]string, len(parents))
++	for i := range parents {
++		id := 100 + i*7
++		parents[i] = fmt.Sprint(id)
++		allChildren[i] = fmt.Sprint(id*10 + 1)
++	}
++	children := allChildren[:50]
++	query := func(p, e []string) string {
++		return "select i.id from p join i on p.id=i.p_id where p.state in ('paid','pending') and i.excluded=0 and p.id in (" +
++			strings.Join(p, ",") + ") and i.e_id in (" + strings.Join(e, ",") + ")"
++	}
++	plan := func(sql string) string {
++		return fmt.Sprint(tk.MustQuery("explain format='plan_tree' " + sql).Rows())
++	}
++	large := query(parents, children)
++	// At the threshold, the 5,000 unique keys still use BatchPointGet.
++	// Lowering it by one lets the same query choose the sparse p_id prefix.
++	tk.MustExec("set @@tidb_opt_range_max_count = 5000")
++	require.Contains(t, plan(large), "Batch_Point_Get root table:i")
++	tk.MustExec("set @@tidb_opt_range_max_count = 4999")
++	sparsePlan := plan(large)
++	require.Contains(t, sparsePlan, "index:uk(p_id, e_id) range:[100,100]")
++	require.Contains(t, sparsePlan, "in(test.i.e_id")
++	tk.MustQuery(large).Sort().Check(testkit.Rows(children...))
++	require.Contains(t, plan(query(parents[:2], children[:2])), "Batch_Point_Get root table:i")
++
++	// Swap the list widths so the single-table scans have 50 prefixes for the same 5,000 keys.
++	where := " where p_id in (" + strings.Join(parents[:50], ",") + ") and e_id in (" + strings.Join(allChildren, ",") + ")"
++	for _, tc := range []struct{ columns, reader string }{
++		{"e_id", "IndexReader"},
++		{"e_id, excluded", "IndexLookUp"},
++	} {
++		query := "select " + tc.columns + " from i"
++		singlePlan := plan(query + where)
++		require.Contains(t, singlePlan, tc.reader)
++		require.Contains(t, singlePlan, "index:uk(p_id, e_id) range:[100,100]")
++		tk.MustQuery(query + where).Sort().Check(tk.MustQuery(query + " use index(primary)" + where).Sort().Rows())
++	}
++
++	// Disabling the threshold keeps full-key BatchPointGet on i. With threshold 32,
++	// a single IN on p.id (100 values) cannot shorten further and still uses BatchPointGet on p.
++	tk.MustExec("set @@tidb_opt_range_max_count = 0")
++	require.Contains(t, plan(large), "Batch_Point_Get root table:i")
++	tk.MustExec("set @@tidb_opt_range_max_count = 32")
++	require.Contains(t, plan(large), "Batch_Point_Get root table:p")
++	tk.MustExec("set @@tidb_opt_range_max_count = default")
++
++	// Keep the same lookup keys, but populate dense prefixes so prefix scans cost more than BatchPointGet.
++	for _, parent := range parents {
++		tk.MustExec(`insert into i with recursive d(k) as (select 1 union all select k+1 from d where k<500)
++			select 100000+?*500+k, ?, 100000+?*500+k, 0 from d`, parent, parent, parent)
++	}
++	analyze("i")
++	require.Contains(t, plan(large), "Batch_Point_Get root table:i")
++}
+```
+
+**File**: `pkg/sessionctx/vardef/tidb_vars.go` (modified, +4/-3)
+```diff
+@@ -1092,8 +1092,9 @@ const (
+ 	// ranges would exceed the limit, it chooses less accurate ranges such as full range. 0 indicates that there is no memory
+ 	// limit for ranges.
+ 	TiDBOptRangeMaxSize = "tidb_opt_range_max_size"
+-	// TiDBOptRangeMaxCount is the range-count threshold above which skyline pruning does not prefer an access path
+-	// for having more equality/IN predicates. It does not limit range construction. 0 disables the threshold.
++	// TiDBOptRangeMaxCount is the range-count threshold above which skyline pruning stops preferring an access path
++	// solely for having more equality/IN predicates, and full-key unique index lookups may consider shorter prefix-scan
++	// alternatives. It does not limit range construction. 0 disables the threshold.
+ 	TiDBOptRangeMaxCount = "tidb_opt_range_max_count"
+ 
+ 	// TiDBOptAdvancedJoinHint indicates whether the join method hint is compatible with join order hint.
+@@ -1887,7 +1888,7 @@ const (
+ 	DefTiDBOptAdvancedJoinHint                = true
+ 	DefTiDBAnalyzePartitionConcurrency        = 2
+ 	DefTiDBOptRangeMaxSize                    = 64 * int64(size.MB) // 64 MB
+-	// DefTiDBOptRangeMaxCount is the default range-count threshold for equality/IN preference in skyline pruning.
++	// DefTiDBOptRangeMaxCount is the default range-count threshold for equality/IN access path selection.
+ 	DefTiDBOptRangeMaxCount             int64 = 1000
+ 	DefTiDBCostModelVer                       = 2
+ 	DefTiDBServerMemoryLimitSessMinSize       = 128 << 20
+```
+
+**File**: `pkg/sessionctx/variable/session.go` (modified, +2/-1)
+```diff
+@@ -1739,7 +1739,8 @@ type SessionVars struct {
+ 	// ranges would exceed the limit, it chooses less accurate ranges such as full range. 0 indicates that there is no
+ 	// memory limit for ranges.
+ 	RangeMaxSize int64
+-	// RangeMaxCount is the range-count threshold for preferring more equality/IN predicates in skyline pruning.
++	// RangeMaxCount is the range-count threshold above which skyline pruning stops preferring more equality/IN
++	// predicates and full-key unique index lookups may consider shorter prefix-scan alternatives.
+ 	// It does not limit range construction. 0 disables the threshold.
+ 	RangeMaxCount int64
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #74715** (2026-12-15): ingestor: organize duplicate detection scans and streams (@D3Hunter)
+- **PR #74711** (2026-12-15): br: rebuild global indexes when restoring read-only databases (@expxiaoli)
+- **PR #74666** (2026-12-14): ingestor: isolate and simplify range property handling (@D3Hunter)
 - **PR #74665** (closed): server: correct the comment for ValueHandler.ServeHTTP (@qw4990)
 - **PR #74572** (closed): [release-8.5] Makefile: inherit Jenkins Bazel resource limits for unit tests (@joechenrh)
 - **PR #74571** (2026-12-14): executor: fix BIT masking in point reads (@expxiaoli)
-- **PR #74566** (2026-12-11): resourcegroup: avoid allocations when evaluating RU formulas (@qw4990)
-- **PR #74563** (2026-12-14): ingestor: share duplicate task range encoding (@D3Hunter)
-- **PR #74560** (closed): ci: run release-8.5 unit-test baseline for #74469 (@joechenrh)
 
 ---
 
@@ -2255,36 +2413,44 @@ ref pingcap/tidb#63856
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. executor: fix BIT masking in point reads
+## X. executor: fix GROUP_CONCAT ORDER BY sorting ENUM by internal index
 
 **RULE**:
-When implementing operations in `pkg/executor/point_get.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/executor/aggfuncs/func_group_concat.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0a8ebe40`: executor: fix BIT masking in point reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `48190973`: executor: fix GROUP_CONCAT ORDER BY sorting ENUM by internal index. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/executor/point_get.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/executor/aggfuncs/func_group_concat.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-				if fieldType := fieldTypes[colIdx]; fieldType.GetType() == mysql.TypeBit {
-					// BIT expressions can return integers, but the chunk stores BIT values as bytes.
-					switch result.Kind() {
-					case types.KindInt64:
-						result.SetMysqlBit(types.EncodeBitValue(uint64(result.GetInt64()), fieldType.GetFlen()))
-					case types.KindUint64:
-						result.SetMysqlBit(types.EncodeBitValue(result.GetUint64(), fieldType.GetFlen()))
-					}
-				}
+	"cmp"
+// compareByItem compares two ORDER BY values with the same semantics as a plain
+// ORDER BY. ENUM and SET are sorted by their index/value instead of their string
+// name, so types.Datum.Compare cannot be used directly for them.
+func compareByItem(ctx types.Context, l, r *types.Datum, ctor collate.Collator) (int, error) {
+	if l.Kind() == r.Kind() {
+		switch l.Kind() {
+		case types.KindMysqlEnum:
+			return cmp.Compare(l.GetMysqlEnum().Value, r.GetMysqlEnum().Value), nil
+		case types.KindMysqlSet:
+			return cmp.Compare(l.GetMysqlSet().Value, r.GetMysqlSet().Value), nil
+		}
+	}
+	return l.Compare(ctx, r, ctor)
+}
+
+		ret, err := compareByItem(h.sctx.TypeCtx(), h.rows[i].byItems[k], h.rows[j].byItems[k], h.collators[k])
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+		ret, err := h.rows[i].byItems[k].Compare(h.sctx.TypeCtx(), h.rows[j].byItems[k], h.collators[k])
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0a8ebe40` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `48190973` are properly handled with clean fallback behavior.

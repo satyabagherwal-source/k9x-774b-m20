@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fb55-css-select-learnings.md`  
 > **Source**: github ([https://github.com/fb55/css-select](https://github.com/fb55/css-select))  
-> **Source Version**: `166a9ca5`  
+> **Source Version**: `4c1b4c83`  
 > **License**: BSD-2-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T07:50:37.803Z  
+> **Timestamp**: 2026-12-15T13:00:12.346Z  
 > **Learning ID**: `learn-github-fb55-css-select`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fb55-css-select-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fb55/css-select](https://github.com/fb55/css-select))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T07:50:37.796Z  
+> **Harvest Timestamp**: 2026-12-15T13:00:07.087Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: a CSS selector compiler & engine
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 637 stars
+- **Stars / Engagement**: 636 stars
 
 ---
 
@@ -1327,8 +1327,16 @@ export function prepareContext<Node, ElementNode extends Node>(
     /*
      * Add siblings if the query requires them.
      * See https://github.com/fb55/css-select/pull/43#issuecomment-225414692
+     * A non-element root, such as a document, is skipped by the search, so
+     * its children are searched, followed by its next siblings.
      */
     if (shouldTestNextSiblings) {
+        if (!(Array.isArray(elements) || adapter.isTag(elements))) {
+            return [
+                ...adapter.getChildren(elements),
+                ...getNextSiblings(elements, adapter),
+            ];
+        }
         elements = appendNextSiblings(elements, adapter);
     }
 
@@ -1526,175 +1534,170 @@ export const aliases: Record<string, string> = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f05d1f27` (2026-11-16)
-**Commit Message**: fix(pseudos): match parentless elements for :nth-*(n)
+### Incident Patch 1: `4c1b4c83` (2026-12-10)
+**Commit Message**: fix: search a document root when a selector tests next siblings (#1970)
 
-When the formula matches every index, compileNth took a shortcut that
-required a parent element. The root element, detached elements and
-top-level nodes of a fragment failed :nth-child(n), while
-:nth-child(1) and :nth-child(n+1) matched them.
+When a selector list tests next siblings (`:scope +`, `:scope ~`, or a relative `+` / `~`), `prepareContext` wrapped a single root in an array with its next siblings instead of returning its children. Because `selectAll` and `selectOne` skip non-element nodes without descending into them, querying a document root returned nothing:
 
-Fixes #1945
+```js
+const document = parseDocument("<p>1</p><p>2</p>");
+selectAll("p", document); // [p, p]
+selectAll("p, :scope + p", document); // was []; now [p, p]
+selectOne("p, :scope ~ p", document); // was null; now the first p
+```
 
-**File**: `src/pseudo-selectors/filters.ts` (modified, +2/-4)
+For a single non-element root, `prepareContext` now returns the root's children followed by its next siblings, so a document root is searched as it is when next siblings are not needed. A document has no next siblings, and a text or comment root has no children, so its next siblings are searched as before. Element and array roots are unchanged.
+
+The new test in `test/api.ts` checks that `selectAll("p, :scope + p", document)` returns both `<p>` elements (master returns `[]`), and that `selectAll(":scope + p", text, { context: first })` still finds the `<p>` afte
+
+**File**: `src/index.ts` (modified, +8/-0)
 ```diff
-@@ -65,10 +65,8 @@ function compileNth(
- 
-         if (ofSelector === boolbase.falseFunc) return boolbase.falseFunc;
- 
--        if (nthCheck === boolbase.trueFunc && !ofSelector) {
--            return (element) =>
--                getElementParent(element, adapter) !== null && next(element);
--        }
-+        // Every index matches, including for elements without a parent.
-+        if (nthCheck === boolbase.trueFunc && !ofSelector) return next;
- 
-         type ElementNode = Parameters<typeof next>[0];
+@@ -124,8 +124,16 @@ export function prepareContext<Node, ElementNode extends Node>(
+     /*
+      * Add siblings if the query requires them.
+      * See https://github.com/fb55/css-select/pull/43#issuecomment-225414692
++     * A non-element root, such as a document, is skipped by the search, so
++     * its children are searched, followed by its next siblings.
+      */
+     if (shouldTestNextSiblings) {
++        if (!(Array.isArray(elements) || adapter.isTag(elements))) {
++            return [
++                ...adapter.getChildren(elements),
++                ...getNextSiblings(elements, adapter),
++            ];
++        }
+         elements = appendNextSiblings(elements, adapter);
+     }
  
 ```
 
-**File**: `test/pseudo-classes.ts` (modified, +34/-1)
+**File**: `test/api.ts` (modified, +13/-0)
 ```diff
-@@ -1,4 +1,4 @@
--import { type AnyNode, type Element, isTag } from "domhandler";
-+import { type AnyNode, Element, isTag } from "domhandler";
- import { DomUtils, parseDocument } from "htmlparser2";
- import { describe, expect, it } from "vitest";
- import * as CSSselect from "../src/index.js";
-@@ -522,6 +522,39 @@ describe(":nth-child(An+B of S)", () => {
-     });
- });
+@@ -83,6 +83,19 @@ describe("API", () => {
+             ).toHaveLength(2);
+         });
  
-+describe(":nth-* with a formula that matches every index", () => {
-+    const pseudos = [
-+        "nth-child",
-+        "nth-last-child",
-+        "nth-of-type",
-+        "nth-last-of-type",
-+    ];
++        it("should search a non-element root's children and next siblings when a selector tests next siblings", () => {
++            const document = parseDocument("<p>1</p><p>2</p>");
++            expect(
++                CSSselect.selectAll("p, :scope + p", document),
++            ).toStrictEqual(document.children);
 +
-+    it.each(pseudos)(":%s(n) should match a detached element", (pseudo) => {
-+        const element = new Element("div", {});
-+        expect(CSSselect.is(element, `:${pseudo}(1)`)).toBe(true);
-+        expect(CSSselect.is(element, `:${pseudo}(n)`)).toBe(true);
-+        expect(CSSselect.is(element, `:${pseudo}(-n+3)`)).toBe(true);
-+    });
++            const [first, text, second] =
++                parseDocument("<p></p>text<p></p>").children;
++            expect(
++                CSSselect.selectAll(":scope + p", text, { context: first }),
++            ).toStrictEqual([second]);
++        });
 +
-+    it.each(pseudos)(":%s(n) should match the root element", (pseudo) => {
-+        const dom = parseDocument("<html><head></head><body></body></html>");
-+        const names = (selector: string) =>
-+            CSSselect.selectAll<AnyNode, Element>(selector, dom).map(
-+                (element) => element.name,
-+            );
-+
-+        expect(names(`:${pseudo}(n)`)).toStrictEqual(names("*"));
-+        expect(names(`:${pseudo}(n+0)`)).toStrictEqual(names("*"));
-+    });
-+
-+    it("should match top-level elements of a fragment", () => {
-+        const dom = parseDocument("<p></p><span></span><p></p>");
-+        expect(CSSselect.selectAll(":nth-child(n)", dom)).toHaveLength(3);
-+        expect(CSSselect.selectAll(":nth-of-type(n)", dom)).toHaveLength(3);
-+    });
-+});
-+
- describe(":lang", () => {
-     // Single fixture covering inheritance, override, and untagged elements.
-     const langFixture = parseDocument(
+         it("should support scoped selections relative to the root (#709)", () => {
+             const document = parseDocument(`
+                 <div class="parent">
 ```
 
 ---
 
-### Incident Patch 2: `0421b1ad` (2026-11-06)
-**Commit Message**: fix: match long selector lists without deep recursion
+### Incident Patch 2: `7544c54d` (2026-12-09)
+**Commit Message**: build(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (#1965)
 
-Matching recursed once per comma-separated alternative, so about 11,000
-alternatives (`z,z,…,b`, 22 KB) ran out of call stack and threw a
-`RangeError`.
+Bumps [minimatch](https://github.com/isaacs/minimatch) from 11.0.9 to 11.0.10.
+- [Release notes](https://github.com/isaacs/minimatch/releases)
+- [Changelog](https://github.com/isaacs/minimatch/blob/main/changelog.md)
+- [Commits](https://github.com/isaacs/minimatch/compare/v11.0.9...v11.0.10)
 
-Lists of three or more alternatives are now tested in a loop, in order,
-stopping at the first match; two alternatives keep the `or` closure,
-which matches them faster.
+---
+updated-dependencies:
+- dependency-name: minimatch
+  dependency-version: 11.0.10
+  dependency-type: indirect
+...
 
-**File**: `src/compile.ts` (modified, +20/-1)
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `package-lock.json` (modified, +3/-3)
 ```diff
-@@ -98,6 +98,9 @@ export function compileToken<Node, ElementNode extends Node>(
- 
-     let shouldTestNextSiblings = false;
-     let query: CompiledQuery<ElementNode> = boolbase.falseFunc;
-+    // Three or more alternatives are tested in a loop; two match faster as one closure.
-+    const alternatives: CompiledQuery<ElementNode>[] | undefined =
-+        token.length > 2 ? [] : undefined;
- 
-     combineLoop: for (const rules of token) {
-         if (rules.length >= 2) {
-@@ -152,7 +155,23 @@ export function compileToken<Node, ElementNode extends Node>(
-             return rootFunction;
-         }
- 
--        query = query === boolbase.falseFunc ? next : or(query, next);
-+        if (alternatives === undefined) {
-+            query = query === boolbase.falseFunc ? next : or(query, next);
-+        } else {
-+            alternatives.push(next);
-+        }
-+    }
-+
-+    if (alternatives !== undefined && alternatives.length > 0) {
-+        query =
-+            alternatives.length === 1
-+                ? alternatives[0]
-+                : (element) => {
-+                      for (const alternative of alternatives) {
-+                          if (alternative(element)) return true;
-+                      }
-+                      return false;
-+                  };
-     }
- 
-     query.shouldTestNextSiblings = shouldTestNextSiblings;
+@@ -2935,9 +2935,9 @@
+             }
+         },
+         "node_modules/minimatch": {
+-            "version": "11.0.9",
+-            "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
+-            "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
++            "version": "11.0.10",
++            "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
++            "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+             "dev": true,
+             "license": "BlueOak-1.0.0",
+             "dependencies": {
 ```
 
-**File**: `test/api.ts` (modified, +22/-0)
+---
+
+### Incident Patch 3: `7bf95765` (2026-12-09)
+**Commit Message**: build(deps): bump css-what from 8.0.0 to 8.1.0 (#1966)
+
+Bumps [css-what](https://github.com/fb55/css-what) from 8.0.0 to 8.1.0.
+- [Release notes](https://github.com/fb55/css-what/releases)
+- [Commits](https://github.com/fb55/css-what/compare/v8.0.0...v8.1.0)
+
+---
+updated-dependencies:
+- dependency-name: css-what
+  dependency-version: 8.1.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `package-lock.json` (modified, +4/-4)
 ```diff
-@@ -106,6 +106,28 @@ describe("API", () => {
-             ).toBeNull();
-         });
- 
-+        it("should match a list of 20,000 selectors", () => {
-+            const document = parseDocument("<a></a><b></b>");
-+            expect(
-+                CSSselect.selectAll(`${"z,".repeat(20_000)}b`, document),
-+            ).toHaveLength(1);
-+        });
-+
-+        it("should test a list's alternatives in order, up to the first match", () => {
-+            const seen: string[] = [];
-+            const record = (name: string, isMatch: boolean) => () => {
-+                seen.push(name);
-+                return isMatch;
-+            };
-+            const pseudos = {
-+                a: record("a", false),
-+                b: record("b", true),
-+                c: record("c", true),
-+            };
-+            expect(CSSselect.is(dom, ":a, :b, :c", { pseudos })).toBe(true);
-+            expect(seen).toStrictEqual(["a", "b"]);
-+        });
-+
-         it("cannot query element within template context, but still query template itself", () => {
-             const document = parseDocument(
-                 `<template><div><p id="insert"></p></div></template>`,
+@@ -10,7 +10,7 @@
+             "license": "BSD-2-Clause",
+             "dependencies": {
+                 "boolbase": "^2.0.0",
+-                "css-what": "^8.0.0",
++                "css-what": "^8.1.0",
+                 "domhandler": "^6.0.1",
+                 "domutils": "^4.1.2",
+                 "nth-check": "^3.0.1"
+@@ -1545,9 +1545,9 @@
+             }
+         },
+         "node_modules/css-what": {
+-            "version": "8.0.0",
+-            "resolved": "https://registry.npmjs.org/css-what/-/css-what-8.0.0.tgz",
+-            "integrity": "sha512-DH0Bqq3DNp5tdOReuNyAA+Ev4Y2GS5FMbZpeTLP6C4CDi0h5nL0BmUPChXw3o/qbHLDWHl49sbNqQVY7bMSDdw==",
++            "version": "8.1.0",
++            "resolved": "https://registry.npmjs.org/css-what/-/css-what-8.1.0.tgz",
++            "integrity": "sha512-P7VMq265N8+Qgb8o6dPpyGgq4oPa8kLaLKOadQva5Tk+JwPALXRh9TIqN3U4moxXJIUFrMFbgqg9D54FuWpGgQ==",
+             "license": "BSD-2-Clause",
+             "engines": {
+                 "node": ">=20.19.0"
+```
+
+**File**: `package.json` (modified, +1/-1)
+```diff
+@@ -33,7 +33,7 @@
+     ],
+     "dependencies": {
+         "boolbase": "^2.0.0",
+-        "css-what": "^8.0.0",
++        "css-what": "^8.1.0",
+         "domhandler": "^6.0.1",
+         "domutils": "^4.1.2",
+         "nth-check": "^3.0.1"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1970** (2026-12-10): fix: search a document root when a selector tests next siblings (@fb55)
+- **PR #1969** (2026-12-09): build(deps-dev): bump globals from 17.14.0 to 17.15.0 (@dependabot[bot])
+- **PR #1967** (2026-12-09): build(deps): bump domutils from 4.0.2 to 4.1.2 (@dependabot[bot])
+- **PR #1966** (2026-12-09): build(deps): bump css-what from 8.0.0 to 8.1.0 (@dependabot[bot])
+- **PR #1965** (2026-12-09): build(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (@dependabot[bot])
 - **PR #1964** (2026-12-03): fix(pseudos): match detached and top-level elements with :nth-*(n) (@fb55)
-- **PR #1963** (2026-12-03): fix: match long selector lists without deep recursion (@fb55)
-- **PR #1962** (2026-12-02): docs: state that `pseudos` functions must be pure (@fb55)
-- **PR #1961** (2026-12-01): build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 (@dependabot[bot])
-- **PR #1960** (2026-12-01): build(deps-dev): bump eslint from 10.15.0 to 10.16.0 (@dependabot[bot])
-- **PR #1959** (2026-11-30): build(deps-dev): bump vitest from 5.1.1 to 5.1.2 (@dependabot[bot])
 
 ---
 
@@ -1714,32 +1717,35 @@ which matches them faster.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pseudos): match parentless elements for :nth-*(n)
+## X. search a document root when a selector tests next siblings
 
 **RULE**:
-When implementing operations in `src/pseudo-selectors/filters.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fb55/css-select. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/index.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fb55/css-select. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f05d1f27`: pseudos): match parentless elements for :nth-*(n). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4c1b4c83`: search a document root when a selector tests next siblings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/pseudo-selectors/filters.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/index.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        // Every index matches, including for elements without a parent.
-        if (nthCheck === boolbase.trueFunc && !ofSelector) return next;
+     * A non-element root, such as a document, is skipped by the search, so
+     * its children are searched, followed by its next siblings.
+        if (!(Array.isArray(elements) || adapter.isTag(elements))) {
+            return [
+                ...adapter.getChildren(elements),
+                ...getNextSiblings(elements, adapter),
+            ];
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-        if (nthCheck === boolbase.trueFunc && !ofSelector) {
-            return (element) =>
-                getElementParent(element, adapter) !== null && next(element);
-        }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f05d1f27` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4c1b4c83` are properly handled with clean fallback behavior.

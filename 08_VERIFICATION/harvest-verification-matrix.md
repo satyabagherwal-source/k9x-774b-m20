@@ -19116,3 +19116,8 @@
 | `CYCLE-20261215-BR1T` | `2026-12-15T12:24:34.481Z` | `fb55/htmlparser2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14166` | Yes (`586ca1e9...`) |
 | `CYCLE-20261215-YA6W` | `2026-12-15T12:42:05.720Z` | `inikulin/parse5` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14167` | Yes (`a7b380bc...`) |
 | `CYCLE-20261215-YHVN` | `2026-12-15T12:42:15.683Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14168` | Yes (`19c68138...`) |
+| `CYCLE-20261215-LKDH` | `2026-12-15T13:00:12.005Z` | `0xCUB3/wBlock` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14169` | Yes (`c644fbdd...`) |
+| `CYCLE-20261215-LM48` | `2026-12-15T13:00:14.264Z` | `fb55/css-select` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14170` | Yes (`17432bb0...`) |
+| `CYCLE-20261215-LNCQ` | `2026-12-15T13:00:15.866Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14171` | Yes (`24c8c885...`) |
+| `CYCLE-20261215-LQ5O` | `2026-12-15T13:00:19.500Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14172` | Yes (`fff65790...`) |
+| `CYCLE-20261215-LRO6` | `2026-12-15T13:00:21.462Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14173` | Yes (`45b802fd...`) |
