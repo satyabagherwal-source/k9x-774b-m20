@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T20:24:52.446Z",
+  "last_updated": "2026-12-15T20:36:24.285Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-15T19:43:26.411Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-15T19:43:24.091Z",
+      "processed_at": "2026-12-15T20:36:22.743Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1063,7 +1063,7 @@
       "staged_for_review": 1
     },
     "google-closure-compiler-learnings.md": {
-      "processed_at": "2026-12-07T15:02:06.071Z",
+      "processed_at": "2026-12-15T20:36:18.845Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1718,7 +1718,7 @@
       "staged_for_review": 0
     },
     "wzh4869-appports-learnings.md": {
-      "processed_at": "2026-12-08T22:43:36.659Z",
+      "processed_at": "2026-12-15T20:36:21.025Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4928,7 +4928,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11103,
+  "total_dossiers_evaluated": 11106,
   "total_canonical_promoted": 987,
-  "total_staged_for_review": 8278
+  "total_staged_for_review": 8281
 }

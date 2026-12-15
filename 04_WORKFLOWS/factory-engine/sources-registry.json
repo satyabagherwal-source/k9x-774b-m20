@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-15T19:43:15.892Z",
-    "lastVerified": "2026-12-15T19:43:15.892Z",
+    "lastChecked": "2026-12-15T20:36:18.626Z",
+    "lastVerified": "2026-12-15T20:36:18.626Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T20:24:44.677Z",
-    "lastVerified": "2026-12-15T20:24:44.677Z",
+    "lastChecked": "2026-12-15T20:36:18.633Z",
+    "lastVerified": "2026-12-15T20:36:18.633Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1609,9 +1609,9 @@
   "memvid-memvid": {
     "name": "memvid",
     "officialUrl": "https://github.com/memvid/memvid",
-    "lastChecked": "2026-12-14T14:45:48.307Z",
+    "lastChecked": "2026-12-15T20:36:16.399Z",
     "revisionIdentifier": "e6bd9f7b",
-    "lastVerified": "2026-12-14T14:45:48.307Z"
+    "lastVerified": "2026-12-15T20:36:16.399Z"
   },
   "michael-a-kuykendall-shimmy": {
     "name": "shimmy",
@@ -2323,9 +2323,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-15T12:42:06.517Z",
+    "lastChecked": "2026-12-15T20:36:14.038Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-15T12:42:06.517Z"
+    "lastVerified": "2026-12-15T20:36:14.038Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -3070,9 +3070,9 @@
   "aliyuncontainerservice-pouch": {
     "name": "pouch",
     "officialUrl": "https://github.com/AliyunContainerService/pouch",
-    "lastChecked": "2026-12-14T18:03:20.608Z",
+    "lastChecked": "2026-12-15T20:36:11.164Z",
     "revisionIdentifier": "ba854f2d",
-    "lastVerified": "2026-12-14T18:03:20.608Z"
+    "lastVerified": "2026-12-15T20:36:11.164Z"
   },
   "vearch-vearch": {
     "name": "vearch",
@@ -6642,9 +6642,9 @@
   "arxanas-git-branchless": {
     "name": "git-branchless",
     "officialUrl": "https://github.com/arxanas/git-branchless",
-    "lastChecked": "2026-12-14T05:15:21.002Z",
+    "lastChecked": "2026-12-15T20:36:03.641Z",
     "revisionIdentifier": "425e7c52",
-    "lastVerified": "2026-12-14T05:15:21.002Z"
+    "lastVerified": "2026-12-15T20:36:03.641Z"
   },
   "hf-jialinyyzz-humanizer": {
     "name": "jialinyyzz/humanizer",
@@ -10640,5 +10640,39 @@
     "lastChecked": "2026-12-15T20:24:26.476Z",
     "revisionIdentifier": "0955baef",
     "lastVerified": "2026-12-15T20:24:26.476Z"
+  },
+  "google-closure-compiler": {
+    "name": "google/closure-compiler",
+    "officialUrl": "https://github.com/google/closure-compiler",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-15T20:36:10.468Z",
+    "lastVerified": "2026-12-15T20:36:10.468Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-google-closure-compiler",
+    "contentHash": "86c8f08217c17f6de3bef415f1c3f99e30f66b1dcb3ad2f29e0cd3f361efd8e1",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "wzh4869-appports": {
+    "name": "wzh4869/AppPorts",
+    "officialUrl": "https://github.com/wzh4869/AppPorts",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-15T20:36:12.865Z",
+    "lastVerified": "2026-12-15T20:36:12.865Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-wzh4869-appports",
+    "contentHash": "eac300523768b86b80e9d91f72be1aa194ad4ceedcbc40803cbb457efe34f66c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

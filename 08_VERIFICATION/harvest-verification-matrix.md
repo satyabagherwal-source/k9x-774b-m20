@@ -19194,3 +19194,5 @@
 | `CYCLE-20261215-GYGS` | `2026-12-15T20:24:30.844Z` | `scrapinghub/dateparser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14218` | Yes (`bd4dce61...`) |
 | `CYCLE-20261215-H2ZH` | `2026-12-15T20:24:36.701Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7938` | Yes (`c9234d60...`) |
 | `CYCLE-20261215-H60Z` | `2026-12-15T20:24:40.643Z` | `SeaQL/sea-orm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14219` | Yes (`f78eba0c...`) |
+| `CYCLE-20261215-VZNZ` | `2026-12-15T20:36:12.239Z` | `google/closure-compiler` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14220` | Yes (`86c8f082...`) |
+| `CYCLE-20261215-W1G7` | `2026-12-15T20:36:14.551Z` | `wzh4869/AppPorts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14221` | Yes (`eac30052...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T20:24:51.842Z",
+  "last_updated": "2026-12-15T20:36:23.784Z",
   "total_records": 4142,
   "domains": {
     "A": {
@@ -10875,8 +10875,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "d7635e31e6995f61dd19887135b725f14531b3e43cbdb1d2b4672a4468878c64",
-      "created_at": "2026-12-15T19:43:25.566Z"
+      "content_hash": "9c578b8c89e792d6e64f36fede12c217b9e5dddf619da41e8bab75090ea897ce",
+      "created_at": "2026-12-15T20:36:23.784Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -27000,8 +27000,8 @@
       "title": "Architecture Intelligence: wzh4869/AppPorts Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wzh4869-appports-architecture-intelligence-wzh4869-appports-core-invariants.md",
       "repository": "wzh4869/AppPorts",
-      "content_hash": "f0e2ca75cc2477ffbf915cbe9d2f95a44ab595ee25a8774834e5749cbbfe67ee",
-      "created_at": "2026-12-08T22:43:25.935Z"
+      "content_hash": "2805fa4221bedae8232884cd19095ba3861848b8fb4e0eb0f775b037d602bdc5",
+      "created_at": "2026-12-15T20:36:15.190Z"
     },
     "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-core-invariants",
@@ -27027,8 +27027,8 @@
       "title": "Architecture Intelligence: wzh4869-appports-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wzh4869-appports-learnings-architecture-intelligence-wzh4869-appports-learnings-.md",
       "repository": "wzh4869-appports-learnings",
-      "content_hash": "a12eaf36a75acf9220a72407f550cf9cfc17b0910ecd22f9838e3a525d42299f",
-      "created_at": "2026-12-08T22:43:37.845Z"
+      "content_hash": "cf9d422b20c74282b3c5f9330497fdc85fca1984e964c9efbeb671f760026b6d",
+      "created_at": "2026-12-15T20:36:21.946Z"
     },
     "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants",
@@ -27635,8 +27635,8 @@
       "title": "Technical Construction Intelligence: google/closure-compiler Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-closure-compiler-technical-construction-intelligence-google-closure-compi.md",
       "repository": "google/closure-compiler",
-      "content_hash": "c72909f4f147d00046d7ad67a34ec74da4b5e899e855c0ec90a052decde413dc",
-      "created_at": "2026-12-07T15:01:56.590Z"
+      "content_hash": "b49a2a308175fd58d61ba72d9d66b40b78f3fc4c6d59360133808eeb75f95df5",
+      "created_at": "2026-12-15T20:36:12.880Z"
     },
     "domain_intelligence-technical-construction-intelligence-google-closure-compiler-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-google-closure-compiler-learnings-core-invar",
@@ -27644,8 +27644,8 @@
       "title": "Technical Construction Intelligence: google-closure-compiler-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-closure-compiler-learnings-technical-construction-intelligence-google-clo.md",
       "repository": "google-closure-compiler-learnings",
-      "content_hash": "0a7d7438cba206c911ba8e6f13d5dbb88d5e0e3f03208949d7b14c1248acd44f",
-      "created_at": "2026-12-07T15:02:07.575Z"
+      "content_hash": "93fd5ea70524e228f76178bdeac6bfb8ad74eeb7a5b614924550a0f18a637d1d",
+      "created_at": "2026-12-15T20:36:20.475Z"
     },
     "DOM-H-7AD63040": {
       "record_id": "DOM-H-7AD63040",

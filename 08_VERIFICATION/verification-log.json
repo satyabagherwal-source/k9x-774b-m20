@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-WDYF",
-    "timestamp": "2026-12-13T12:09:17.223Z",
-    "repository": "lancedb/lancedb",
-    "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "a65ebeddd64236da16d0670324e33f9a0953b09ec14b9c805f5bf030b3ff3076",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-EH8Y",
-    "timestamp": "2026-12-13T12:23:21.298Z",
-    "repository": "HemmingwayAI/Hemmingway-1",
-    "learningId": "learn-huggingface-altworld-hemmingway-1",
-    "contentHash": "7156a637419867768a697a4f874db5b6f0aee709e42bef708344778c20cf8c81",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-Y0A2",
     "timestamp": "2026-12-13T12:38:32.426Z",
     "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -7490,6 +7460,36 @@
     "repository": "SeaQL/sea-orm",
     "learningId": "learn-github-seaql-sea-orm",
     "contentHash": "f78eba0c36c7d56417902b9d389729358c129ce17a2d20e850b987239fd6fe7e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-VZNZ",
+    "timestamp": "2026-12-15T20:36:12.239Z",
+    "repository": "google/closure-compiler",
+    "learningId": "learn-github-google-closure-compiler",
+    "contentHash": "86c8f08217c17f6de3bef415f1c3f99e30f66b1dcb3ad2f29e0cd3f361efd8e1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-W1G7",
+    "timestamp": "2026-12-15T20:36:14.551Z",
+    "repository": "wzh4869/AppPorts",
+    "learningId": "learn-github-wzh4869-appports",
+    "contentHash": "eac300523768b86b80e9d91f72be1aa194ad4ceedcbc40803cbb457efe34f66c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

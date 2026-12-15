@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T20:24:40.661Z",
+  "last_updated": "2026-12-15T20:36:14.567Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -14781,14 +14781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-wzh4869-appports",
-      "content_hash": "bc670467489d1a929895d4ac005c4b1814e6d2a121f6e9ce5d4af6b138392110",
-      "verified_at": "2026-12-08T22:43:25.344Z",
+      "content_hash": "eac300523768b86b80e9d91f72be1aa194ad4ceedcbc40803cbb457efe34f66c",
+      "verified_at": "2026-12-15T20:36:14.566Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T22:43:25.344Z"
+      "last_updated": "2026-12-15T20:36:14.566Z"
     },
     "AndyTheFactory/newspaper4k": {
       "repository": "AndyTheFactory/newspaper4k",
@@ -14946,14 +14946,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-google-closure-compiler",
-      "content_hash": "5d8b9c22976a1a1c739ccf6b9a76b942a2f83698dfac2ff05a73b56e59a598f7",
-      "verified_at": "2026-12-07T15:01:56.003Z",
+      "content_hash": "86c8f08217c17f6de3bef415f1c3f99e30f66b1dcb3ad2f29e0cd3f361efd8e1",
+      "verified_at": "2026-12-15T20:36:12.253Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T15:01:56.003Z"
+      "last_updated": "2026-12-15T20:36:12.253Z"
     },
     "Shpigford/chops": {
       "repository": "Shpigford/chops",

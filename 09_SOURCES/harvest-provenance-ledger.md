@@ -19227,3 +19227,5 @@ Every entry in this ledger must capture:
 | `learn-github-scrapinghub-dateparser` | `https://github.com/scrapinghub/dateparser` | `07608423` | Multi-dimensional audit evidence | 2026-12-15T20:24:30.850Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `a19c324f` | Multi-dimensional audit evidence | 2026-12-15T20:24:36.708Z |
 | `learn-github-seaql-sea-orm` | `https://github.com/SeaQL/sea-orm` | `84f933dc` | Multi-dimensional audit evidence | 2026-12-15T20:24:40.649Z |
+| `learn-github-google-closure-compiler` | `https://github.com/google/closure-compiler` | `93c3946a` | Multi-dimensional audit evidence | 2026-12-15T20:36:12.244Z |
+| `learn-github-wzh4869-appports` | `https://github.com/wzh4869/AppPorts` | `3d3951a3` | Multi-dimensional audit evidence | 2026-12-15T20:36:14.557Z |

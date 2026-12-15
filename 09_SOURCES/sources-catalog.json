@@ -9823,10 +9823,10 @@
     "repository": "wzh4869/AppPorts",
     "platform": "github",
     "sourceUrl": "https://github.com/wzh4869/AppPorts",
-    "sourceVersion": "799ca8fb",
+    "sourceVersion": "3d3951a3",
     "license": "Apache-2.0",
-    "contentHash": "bc670467489d1a929895d4ac005c4b1814e6d2a121f6e9ce5d4af6b138392110",
-    "lastHarvestedAt": "2026-12-08T22:43:25.335Z",
+    "contentHash": "eac300523768b86b80e9d91f72be1aa194ad4ceedcbc40803cbb457efe34f66c",
+    "lastHarvestedAt": "2026-12-15T20:36:14.557Z",
     "learningId": "learn-github-wzh4869-appports"
   },
   "andythefactory-newspaper4k": {
@@ -9933,10 +9933,10 @@
     "repository": "google/closure-compiler",
     "platform": "github",
     "sourceUrl": "https://github.com/google/closure-compiler",
-    "sourceVersion": "34afe221",
+    "sourceVersion": "93c3946a",
     "license": "Apache-2.0",
-    "contentHash": "5d8b9c22976a1a1c739ccf6b9a76b942a2f83698dfac2ff05a73b56e59a598f7",
-    "lastHarvestedAt": "2026-12-07T15:01:55.995Z",
+    "contentHash": "86c8f08217c17f6de3bef415f1c3f99e30f66b1dcb3ad2f29e0cd3f361efd8e1",
+    "lastHarvestedAt": "2026-12-15T20:36:12.244Z",
     "learningId": "learn-github-google-closure-compiler"
   },
   "shpigford-chops": {
