@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "893f0615",
+    "sourceVersion": "496e93e0",
     "license": "MIT",
-    "contentHash": "45bd85a43d8b5425b74fc985a35a89b13a4348bd65b39c2f9fbe25722e72474b",
-    "lastHarvestedAt": "2026-12-15T16:24:03.344Z",
+    "contentHash": "cd505507b2bfa34ca3aa76dedb0842016e999e6863ed65aa4e0e282c1170369f",
+    "lastHarvestedAt": "2026-12-15T17:41:57.314Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -2563,10 +2563,10 @@
     "repository": "nats-io/nats.go",
     "platform": "github",
     "sourceUrl": "https://github.com/nats-io/nats.go",
-    "sourceVersion": "76396969",
+    "sourceVersion": "4f89caaa",
     "license": "Apache-2.0",
-    "contentHash": "cdb68df611d1ffa9b65bae1669a17a3b31a9efca1bd55f75ec4a0e7680f6aa6f",
-    "lastHarvestedAt": "2026-12-14T14:27:32.021Z",
+    "contentHash": "4c763aa4e0c1ede0390d2f076cb8c42bc3a426b92f741b087a91157bd8278e5e",
+    "lastHarvestedAt": "2026-12-15T17:41:51.833Z",
     "learningId": "learn-github-nats-io-nats-go"
   },
   "chrispybacon-dev-dockflare": {
@@ -6713,10 +6713,10 @@
     "repository": "qdrant/qdrant",
     "platform": "github",
     "sourceUrl": "https://github.com/qdrant/qdrant",
-    "sourceVersion": "9195906a",
+    "sourceVersion": "f3b7a4fb",
     "license": "Apache-2.0",
-    "contentHash": "37c6750756d656fedff5ab3274b75f1a08ad9b46e2f60ab366c7d6acf6345428",
-    "lastHarvestedAt": "2026-12-08T08:33:11.915Z",
+    "contentHash": "1e7d34a856f920fd5d54992c1a37d97fa50d43a370afe68d1ca8d47249be0cb4",
+    "lastHarvestedAt": "2026-12-15T17:41:55.695Z",
     "learningId": "learn-github-qdrant-qdrant"
   },
   "vuetifyjs-vuetify": {

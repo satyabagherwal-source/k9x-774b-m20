@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T17:19:06.741Z",
+  "last_updated": "2026-12-15T17:41:57.446Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "45bd85a43d8b5425b74fc985a35a89b13a4348bd65b39c2f9fbe25722e72474b",
-      "verified_at": "2026-12-15T16:24:03.355Z",
+      "content_hash": "cd505507b2bfa34ca3aa76dedb0842016e999e6863ed65aa4e0e282c1170369f",
+      "verified_at": "2026-12-15T17:41:57.445Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T16:24:03.355Z"
+      "last_updated": "2026-12-15T17:41:57.445Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -3981,14 +3981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nats-io-nats-go",
-      "content_hash": "cdb68df611d1ffa9b65bae1669a17a3b31a9efca1bd55f75ec4a0e7680f6aa6f",
-      "verified_at": "2026-12-14T14:27:32.030Z",
+      "content_hash": "4c763aa4e0c1ede0390d2f076cb8c42bc3a426b92f741b087a91157bd8278e5e",
+      "verified_at": "2026-12-15T17:41:51.845Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T14:27:32.030Z"
+      "last_updated": "2026-12-15T17:41:51.845Z"
     },
     "ChrispyBacon-dev/DockFlare": {
       "repository": "ChrispyBacon-dev/DockFlare",
@@ -10131,14 +10131,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-qdrant-qdrant",
-      "content_hash": "37c6750756d656fedff5ab3274b75f1a08ad9b46e2f60ab366c7d6acf6345428",
-      "verified_at": "2026-12-08T08:33:11.924Z",
+      "content_hash": "1e7d34a856f920fd5d54992c1a37d97fa50d43a370afe68d1ca8d47249be0cb4",
+      "verified_at": "2026-12-15T17:41:55.707Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T08:33:11.924Z"
+      "last_updated": "2026-12-15T17:41:55.707Z"
     },
     "vuetifyjs/vuetify": {
       "repository": "vuetifyjs/vuetify",

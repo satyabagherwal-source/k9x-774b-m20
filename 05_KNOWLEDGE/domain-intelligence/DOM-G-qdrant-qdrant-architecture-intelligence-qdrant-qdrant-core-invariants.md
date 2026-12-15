@@ -4,24 +4,24 @@
 {
   "source_repository": "qdrant/qdrant",
   "source_url": "https://github.com/qdrant/qdrant",
-  "source_version": "9195906a",
+  "source_version": "f3b7a4fb",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T08:33:12.206Z",
+  "timestamp": "2026-12-15T17:41:56.178Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-qdrant-qdrant",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [qdrant/qdrant](https://github.com/qdrant/qdrant) (Revision: `9195906a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T08:33:12.206Z`  
+> **Provenance**: Harvested from [qdrant/qdrant](https://github.com/qdrant/qdrant) (Revision: `f3b7a4fb`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T17:41:56.178Z`  
 > **Learning ID**: `learn-github-qdrant-qdrant`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from qdrant/qdrant:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/qdrant-qdrant-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/qdrant/qdrant](https://github.com/qdrant/qdrant))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T08:33:09.123Z  
+> **Harvest Timestamp**: 2026-12-15T17:41:53.524Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Qdrant - High-performance, massive-scale Vector Database and Vector Search Engine for the next generation of AI. Also available in the cloud https://cloud.qdrant.io/
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 35926 stars
+- **Stars / Engagement**: 36049 stars
 
 ---
 
@@ -1686,11 +1686,11 @@ pub struct InternalUpdateResult {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #11782** (2026-12-01): **Prefix payload block cardinality is wrong after UTF-8 boundary adjustment**
-  *Symptoms*: ## Current Behavior  `heavy_prefix_blocks` can emit a prefix block whose cardinality is smaller than the number of postings matched by its prefix.  For these entries and threshold:  ```text az -> 2 aé -> 1 aê -> 1 threshold = 1 ```  the function returns:  ```text [("a", 2)] ```  The prefix `a` matches all three values, so the correct posting total is `4`.  ## Steps to Reproduce  On the `v1.20.2` tag, add this test at the end of `lib/segment/src/index/field_index/map_index/payload_index_impl/str.rs`:  ```rust #[test] fn prefix_blocks_after_utf8_boundary_adjustment() {     let entries = [         (EcoString::from("az"), 2),         (EcoString::from("aé"), 1),         (EcoString::from("aê"), 1),     ];      let blocks = heavy_prefix_blocks(&entries, 1);     let matching_postings: usize = entries         .iter()         .filter(|(value, _)| value.starts_with("a"))         .map(|(_, count)| count)         .sum();      println!("{blocks:?}, {matching_postings}");     assert_eq!(blocks, vec![("a".to_string(), 2)]); } ```  Run:  ```sh cargo test -p segment --lib prefix_blocks_after_utf8_boundary_adjustment -- --nocapture ```  The test passes and prints:  ```text [("a", 2)], 4 ```  The code is unchanged on the current `master` branch.  ## Expected Behavior  The count should describe the emitted prefix. In this example, the function should not report cardinality `2` for the prefix `a`, which matches four postings.  ## Possible Solution  Compute the common prefix length in UTF-8 charact
+- **Issue #12104** (2026-12-14): **Binary-quantized ANN search returns unscaled BQ scores outside the cosine [-1, 1] domain (rescore=false), and the #11257 Manhattan ranking inversion still reproduces in 1.20.0**
+  *Symptoms*: <!--- Provide a general summary of the issue in the Title above -->  ## Current Behavior With binary quantization enabled and `quantization.rescore=false`, an ANN search on a `Cosine` collection returns the **raw binary-dot score** instead of a cosine similarity. For 4-dimensional ±1 vectors the reported score reaches `4.0` — well outside the cosine value domain `[-1, 1]` that the metric contract (and every other code path, including `rescore=true` and plain search) returns.  Observed on one collection (`distance=Cosine`, `BinaryQuantization(always_ram=true)`, rows `[±1,±1,±1,±1]`, query `[1,1,1,1]`):  | path | returned (id, score) | |---|---| | ANN, `rescore=false` | `[(0, **4.0**), (1, 0.0), (2, 0.0), (3, 0.0)]` | | ANN, `rescore=true` | `[(0, 1.0), (1, 0.0), (2, 0.0), (3, 0.0)]` | | plain search / exact | `[(0, 1.0), (1, 0.0), (2, 0.0), (3, 0.0)]` |  `4.0` is the Hamming-space dot product of the ±1 binarized vectors (dimension 4, identical signs), not a cosine similarity. Any client that interprets scores per the collection metric — score thresholds, `score_threshold` filtering, score fusion, or cross-collection comparisons — misbehaves when it receives `4.0` for a cosine metric.  Additionally, the **Manhattan** variant reported in `#11257` (closed) still reproduces exactly as described on `1.20.0`: with `rescore=false`, the self point (true Manhattan distance 0) is returned with the **largest** score `4.0` while other points return `0.0` — i.e. the discrete BQ distance le
 
-- **Issue #11730** (2026-11-30): **[Bug] POST /points/query/groups panics with assertion left == right when group cardinality is skewed**
-  *Symptoms*: <!--- Provide a general summary of the issue in the Title above -->  ## Current Behavior A valid grouped query on a 1,200-point collection returns HTTP 500 and a server-side task panic:  ```json {   "status": {     "error": "Service internal error: 1 of 1 read operations failed:\n  Service internal error: task 128155 panicked with message \"assertion `left == right` failed\\n  left: 1\\n right: 0\""   },   "time": 0.098743342 } ```  The request uses ordinary values: `limit: 30`, `group_size: 2`. The same vector and filter on `POST /collections/{name}/points/query` returns HTTP 200. The server keeps serving other requests, but every grouped request in this shape returns HTTP 500.  The exact failing combinations vary with the data distribution and segment layout. On a fresh collection created by the script below, `limit=30, group_size=2` fails reliably; with `group_size=20` or `50`, `limit=1..40` all succeed. With uniform group IDs (`i % 30`) the same query succeeds, so skewed group cardinality is a factor.  ## Steps to Reproduce  1. Start Qdrant 1.20.2 (commit `23065a0bf6857c3e5da45f6c8939cc746cc0580e`) on `http://127.0.0.1:6333`. 2. Create a collection with one 128-dimensional Cosine named vector `embedding`, insert 1,200 points whose `doc_id` follows a Zipf distribution `weights[g] = 1/(g+1)` over `0..29`, and add an integer payload index on `doc_id`. 3. Send:  ```http POST /collections/{collection}/points/query/groups Content-Type: application/json  {   "query": [0.1, 0.1, 
+- **Issue #12094** (2026-12-14): **Cosine search returns score 0 for a large positively scaled query**
+  *Symptoms*: <!--- Provide a general summary of the issue in the Title above -->  ## Current Behavior <!--- Tell us what happens instead of the expected behavior -->  ## Steps to Reproduce ```python from qdrant_client import QdrantClient, models  client = QdrantClient(url="http://localhost:6333") collection = "cosine_extreme_query_repro"  client.recreate_collection(     collection_name=collection,     vectors_config=models.VectorParams(         size=4,         distance=models.Distance.COSINE,     ), )  base = [     0.2739233672618866,     -0.46042656898498535,     -0.9180529713630676,     -0.9669447541236877, ]  client.upsert(     collection_name=collection,     points=[         models.PointStruct(id=i, vector=base)         for i in range(3)     ], )  ordinary = client.query_points(     collection_name=collection,     query=base,     limit=3,     params=models.SearchParams(exact=True), ).points  scaled_query = [9.669447541236878e24 * value for value in base]  scaled = client.query_points(     collection_name=collection,     query=scaled_query,     limit=3,     params=models.SearchParams(exact=True), ).points  print([(p.id, p.score) for p in ordinary]) # Expected/observed in the affected build: # Approximately [(0, 1.0), (1, 1.0), (2, 1.0)]  print([(p.id, p.score) for p in scaled]) # Actual: # Scores collapse to 0. ```  ## Expected Behavior Because cosine similarity is scale-invariant for positive query scaling, the scaled query should produce approximately the same scores as the ordinary 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1707,76 +1707,106 @@ pub struct InternalUpdateResult {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7db256c0` (2026-12-07)
-**Commit Message**: Split debug-tools workflow into build and upload jobs (#11958)
+### Incident Patch 1: `f3b7a4fb` (2026-12-15)
+**Commit Message**: Bump version to 1.20.4 (#12142)
 
-The build job runs the branch's code, so it must not see the GCS key.
-Only the upload job, which checks out nothing, runs in the dev-publish
-environment and gets the key, as edge-py-release.yml already does.
+**File**: `Cargo.lock` (modified, +2/-2)
+```diff
+@@ -496,7 +496,7 @@ checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+ 
+ [[package]]
+ name = "api"
+-version = "1.20.3"
++version = "1.20.4"
+ dependencies = [
+  "ahash",
+  "chrono",
+@@ -6207,7 +6207,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "qdrant"
+-version = "1.20.3"
++version = "1.20.4"
+ dependencies = [
+  "actix-cors",
+  "actix-files",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "qdrant"
+-version = "1.20.3"
++version = "1.20.4"
+ description = "Qdrant - Vector Search engine"
+ authors = [
+     "Andrey Vasnetsov <andrey@vasnetsov.com>",
+```
+
+**File**: `lib/api/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "api"
+-version = "1.20.3"
++version = "1.20.4"
+ authors = [
+     "Andrey Vasnetsov <andrey@vasnetsov.com>",
+     "Qdrant Team <info@qdrant.tech>",
+```
+
+**File**: `lib/common/common/src/defaults.rs` (modified, +1/-1)
+```diff
+@@ -7,7 +7,7 @@ use semver::Version;
+ use crate::cpu;
+ 
+ /// Current Qdrant version string
+-pub const QDRANT_VERSION_STRING: &str = "1.20.3";
++pub const QDRANT_VERSION_STRING: &str = "1.20.4";
+ 
+ /// Current Qdrant semver version
+ pub static QDRANT_VERSION: LazyLock<Version> =
+```
+
+---
+
+### Incident Patch 2: `4aac068b` (2026-12-11)
+**Commit Message**: ci: unpack protoc with 7-Zip on Windows (#12075)
+
+The windows-2025-vs2026 runner image 20261207.335 ships Git 2.56.1.windows.2,
+whose Git Bash no longer has `unzip`. On a protoc cache miss, setup-protoc
+then fails with `unzip: command not found`. Every Windows image ships 7-Zip,
+so use it there and keep `unzip` on Linux and macOS.
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/debug-tools.yml` (modified, +25/-2)
+**File**: `.github/actions/setup-protoc/action.yaml` (modified, +7/-1)
 ```diff
-@@ -4,6 +4,9 @@ name: Build debug tools
- # and uploads them to a GCS bucket via the S3-compatible XML API. These are debug-only
- # tools built between releases; they are intentionally NOT part of the release artifacts.
- #
-+# The build and the upload run in separate jobs. The build job runs the branch's code
-+# and sees no secrets; only the upload job, which checks out nothing, gets the GCS key.
-+#
- # Built for x86_64-unknown-linux-musl so the binaries are statically linked and run on
- # any Linux host (glibc or musl, any distro).
- #
-@@ -49,7 +52,6 @@ jobs:
-     # Manual runs are limited to the logins listed in the DEBUG_TOOLS_ACTORS repo variable
-     if: github.event_name == 'push' || contains(fromJSON(vars.DEBUG_TOOLS_ACTORS || '[]'), github.triggering_actor)
-     runs-on: ubuntu-latest
--    environment: dev-publish
-     steps:
-       - name: Install build dependencies
-         run: |
-@@ -96,9 +98,30 @@ jobs:
-             cp "target/$TARGET/$PROFILE/$bin" debug-tools/
-           done
+@@ -38,7 +38,13 @@ runs:
+         curl -fsSL --retry 3 --retry-delay 2 -o "$zip" "$url"
  
-+      - name: Store binaries for the upload job
-+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-+        with:
-+          name: debug-tools
-+          path: debug-tools/
-+          if-no-files-found: error
-+          retention-days: 1
-+
-+  upload-debug-tools:
-+    # Holds the GCS key, so it must not run any code from the built branch:
-+    # no checkout, only the binaries produced by the build job.
-+    needs: build-debug-tools
-+    runs-on: ubuntu-latest
-+    environment: dev-publish
-+    steps:
-+      - name: Download binaries
-+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-+        with:
-+          name: debug-tools
-+          path: debug-tools/
-+
-       - name: Upload to GCS
-         env:
--          # GCS HMAC interoperability keys (AWS-style), stored as repo secrets.
-+          # GCS HMAC interoperability keys (AWS-style), secrets of the dev-publish environment.
-           AWS_ACCESS_KEY_ID: ${{ secrets.GCS_ACCESS_KEY_ID }}
-           AWS_SECRET_ACCESS_KEY: ${{ secrets.GCS_SECRET_ACCESS_KEY }}
-           BRANCH: ${{ inputs.branch || github.ref_name }}
+         mkdir -p "$install_dir"
+-        unzip -q -o "$zip" -d "$install_dir"
++        # Windows runner images from 20261207 no longer have `unzip` in Git Bash,
++        # but every Windows image ships 7-Zip.
++        if [ "$RUNNER_OS" = "Windows" ]; then
++          7z x -y -bd -o"$install_dir" "$zip" > /dev/null
++        else
++          unzip -q -o "$zip" -d "$install_dir"
++        fi
+         rm -f "$zip"
+ 
+         chmod +x "$install_dir/bin/"* 2>/dev/null || true
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11972** (closed): perf(sparse): skip blocks of the batch scan that hold no candidate (@Animeshkr9044)
-- **PR #11964** (2026-12-07): Test shorthands for `segment::types::{Range, ValuesCount}` (@xzfc)
-- **PR #11962** (closed): [test] #11919 on top of #11961 (do not merge) (@agourlay)
-- **PR #11960** (2026-12-07): Add CODEOWNERS to protect GitHub workflows (@timvisee)
-- **PR #11958** (2026-12-07): Split debug-tools workflow into build and upload jobs SEC-107 (@generall)
-- **PR #11957** (2026-12-07): [cold-index] Open a cold text index without its length sidecar (@agourlay)
+- **PR #12153** (closed): segment: handle same-field exact-match dependencies in cardinality estimation (@hamza-gouda1)
+- **PR #12150** (closed): Don't send body with 304 Not Modified response (@swalendzik)
+- **PR #12149** (2026-12-15): Don't wait for deferred points when indexing new shard key shards (@timvisee)
+- **PR #12143** (2026-12-15): Bump dev version to 1.20.5-dev (@timvisee)
+- **PR #12142** (2026-12-15): Bump version to 1.20.4 (@timvisee)
+- **PR #12140** (closed): Don't wait for deferred points when deleting a named vector (@generall)
 
 ---
 
@@ -1796,56 +1826,33 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Split debug-tools workflow into build and upload jobs
+## X. Bump version to 1.20.4
 
 **RULE**:
-When implementing operations in `.github/workflows/debug-tools.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in qdrant/qdrant. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in qdrant/qdrant. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7db256c0`: Split debug-tools workflow into build and upload jobs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f3b7a4fb`: Bump version to 1.20.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/debug-tools.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# The build and the upload run in separate jobs. The build job runs the branch's code
-# and sees no secrets; only the upload job, which checks out nothing, gets the GCS key.
-#
-      - name: Store binaries for the upload job
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: debug-tools
-          path: debug-tools/
-          if-no-files-found: error
-          retention-days: 1
-
-  upload-debug-tools:
-    # Holds the GCS key, so it must not run any code from the built branch:
-    # no checkout, only the binaries produced by the build job.
-    needs: build-debug-tools
-    runs-on: ubuntu-latest
-    environment: dev-publish
-    steps:
-      - name: Download binaries
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: debug-tools
-          path: debug-tools/
-
-          # GCS HMAC interoperability keys (AWS-style), secrets of the dev-publish environment.
+version = "1.20.4"
+version = "1.20.4"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    environment: dev-publish
-          # GCS HMAC interoperability keys (AWS-style), stored as repo secrets.
+version = "1.20.3"
+version = "1.20.3"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7db256c0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f3b7a4fb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

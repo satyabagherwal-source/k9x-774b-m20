@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T17:20:04.482Z",
+  "last_updated": "2026-12-15T17:42:09.919Z",
   "total_verified_learnings": 9327,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36103,
+  "total_items": 36109,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114542,10 +114542,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-qdrant-qdrant-architecture-intelligence-qdrant-qdrant-core-invariants.md",
       "title": "Architecture Intelligence: qdrant/qdrant Core Invariants",
       "repository": "qdrant/qdrant",
-      "source_version": "9195906a",
-      "content_hash": "284a593d63ebe2d6c716939b60a6a33f361baf584cda5383e7cb03d2b89b34c7",
+      "source_version": "f3b7a4fb",
+      "content_hash": "302fcb6115d1c410772803bc8159db18b740e116f3e87f26c8aff7940ee92d9d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T08:33:12.459Z"
+      "persisted_at": "2026-12-15T17:41:56.686Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-qdrant-qdrant": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-qdrant-qdrant",
@@ -114554,10 +114554,10 @@
       "relative_path": "08_VERIFICATION/qdrant-qdrant-verification-protocol-empirical-defect-shield-for-qdrant-qdrant.md",
       "title": "Verification Protocol: Empirical Defect Shield for qdrant/qdrant",
       "repository": "qdrant/qdrant",
-      "source_version": "9195906a",
-      "content_hash": "fc794bf6eb1acd936dbb30d11c8bc93efaf7efd901aceb120f5364454ea5d106",
+      "source_version": "f3b7a4fb",
+      "content_hash": "08b66ac745831db4edfb2a4a197d3da672058c649efddefd579517e94014f67b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T08:33:12.704Z"
+      "persisted_at": "2026-12-15T17:41:57.347Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-pro-rl-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-pro-rl-learnings-core-in",
@@ -221911,9 +221911,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "fda4811d3fc9af6cc3450dd82e7b85d6dee4713e351931a52ae08aaad8b76105",
+      "content_hash": "368e297e069b07c79e0efa3a01bd089d0cb1b3b6c2038800682fc3feb2e9f8ed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T16:24:15.607Z"
+      "persisted_at": "2026-12-15T17:42:09.919Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -251492,10 +251492,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "893f0615",
-      "content_hash": "e24385626ff63272ea16690c7e8a54579c6a7cd029f6dcfe4aa2a73603560f47",
+      "source_version": "496e93e0",
+      "content_hash": "5098d4d831d40846616028c10473900d334cef774056d43c4fca811ad012e2a7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T16:24:04.202Z"
+      "persisted_at": "2026-12-15T17:41:58.371Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -263615,8 +263615,8 @@
       "slug": "nats-io-nats.go",
       "platform": "github",
       "source_url": "https://github.com/nats-io/nats.go",
-      "source_version": "76396969",
-      "content_hash": "cdb68df611d1ffa9b65bae1669a17a3b31a9efca1bd55f75ec4a0e7680f6aa6f",
+      "source_version": "4f89caaa",
+      "content_hash": "4c763aa4e0c1ede0390d2f076cb8c42bc3a426b92f741b087a91157bd8278e5e",
       "dossier_path": "07_PROJECT_LEARNING/nats-io-nats.go-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nats-io-nats.go-learnings.md",
       "promoted_rules": [
@@ -263709,6 +263709,11 @@
           "number": 13999,
           "title": "[FIXED] Remove pending requests when sending fails",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14202,
+          "title": "[FIXED] Avoid panic in Header.Get for empty value slices",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -263716,7 +263721,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T14:27:31.632Z",
+      "verified_at": "2026-12-15T17:41:51.154Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263758,10 +263763,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-technical-construction-intelligence-nats-io-nats-go-core-invaria.md",
       "title": "Technical Construction Intelligence: nats-io/nats.go Core Invariants",
       "repository": "nats-io/nats.go",
-      "source_version": "76396969",
-      "content_hash": "438be951582d1cb369ed73a1532bf29c32a2059dae63cb258234795913692c10",
+      "source_version": "4f89caaa",
+      "content_hash": "cca5977ee36b480189d72ea271de34812930a993c5566e4719bbf0ffca518fb5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T14:27:32.668Z"
+      "persisted_at": "2026-12-15T17:41:52.777Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go",
@@ -263770,10 +263775,10 @@
       "relative_path": "08_VERIFICATION/nats-io-nats-go-verification-protocol-empirical-defect-shield-for-nats-io-nats-g.md",
       "title": "Verification Protocol: Empirical Defect Shield for nats-io/nats.go",
       "repository": "nats-io/nats.go",
-      "source_version": "9668b88d",
-      "content_hash": "146193c6e3de87bc628ca779e8fffabee4d404ae4d81421eea3867ae54370e1e",
+      "source_version": "4f89caaa",
+      "content_hash": "c9b7b5d9f8f767bcd444d3d3d13c244812f77bdcc6931a3b7c82c9547daf0497",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T09:12:08.483Z"
+      "persisted_at": "2026-12-15T17:41:53.213Z"
     },
     "rule-8635": {
       "learning_id": "rule-8635",
@@ -263821,9 +263826,9 @@
       "title": "Technical Construction Intelligence: nats-io-nats.go-learnings Core Invariants",
       "repository": "nats-io-nats.go-learnings",
       "source_version": "HEAD",
-      "content_hash": "606bbdee0ab03cfa652786b05f57c154d8ffc1a2a8346a9b62482e279c592412",
+      "content_hash": "f60461b3ed9e2c81182ad310a6a68399474faf705ef8b91337350d53eb4a044c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T14:27:55.757Z"
+      "persisted_at": "2026-12-15T17:42:03.456Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go-learnings",
@@ -263833,9 +263838,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nats-io-nats.go-learnings",
       "repository": "nats-io-nats.go-learnings",
       "source_version": "HEAD",
-      "content_hash": "84af187fd1f7134b1494a42bb6b3f3876c21d779ada03a8627bec96ceeff05a5",
+      "content_hash": "d3f0f1c45669794275c0e0812467deb8e3a0ff4a7fc636658537ec3c3bc45128",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T14:27:56.018Z"
+      "persisted_at": "2026-12-15T17:42:03.883Z"
     },
     "candidate_directive-security-drop-hardcoded-cloudflare-credentials-from-sync_status-py": {
       "item_id": "candidate_directive-security-drop-hardcoded-cloudflare-credentials-from-sync_status-py",
@@ -274076,8 +274081,8 @@
       "slug": "qdrant-qdrant",
       "platform": "github",
       "source_url": "https://github.com/qdrant/qdrant",
-      "source_version": "9195906a",
-      "content_hash": "37c6750756d656fedff5ab3274b75f1a08ad9b46e2f60ab366c7d6acf6345428",
+      "source_version": "f3b7a4fb",
+      "content_hash": "1e7d34a856f920fd5d54992c1a37d97fa50d43a370afe68d1ca8d47249be0cb4",
       "dossier_path": "07_PROJECT_LEARNING/qdrant-qdrant-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/qdrant-qdrant-learnings.md",
       "promoted_rules": [
@@ -274095,6 +274100,11 @@
           "number": 12910,
           "title": "Split debug-tools workflow into build and upload jobs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14203,
+          "title": "Bump version to 1.20.4",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -274102,7 +274112,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T08:33:11.618Z",
+      "verified_at": "2026-12-15T17:41:55.181Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -274193,9 +274203,9 @@
       "title": "Architecture Intelligence: qdrant-qdrant-learnings Core Invariants",
       "repository": "qdrant-qdrant-learnings",
       "source_version": "HEAD",
-      "content_hash": "b56b279ad675d3f8b442874ec7d5d6a055aef5bcc167f1c5f952f7597f600d05",
+      "content_hash": "9bac1368f133b6940442353faf48b3192b91a0cbea765dbbd4f93e8b5b62e6b1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T11:54:28.930Z"
+      "persisted_at": "2026-12-15T17:42:05.623Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-qdrant-qdrant-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-qdrant-qdrant-learnings",
@@ -274205,9 +274215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for qdrant-qdrant-learnings",
       "repository": "qdrant-qdrant-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa04b24e3e823f21767cdfd945b7d682a86e528cfb7537ce40ac6bffb232219e",
+      "content_hash": "b4d725db9c0e9237dc3e219dd8031e586fefaee28659978220a32d1b5febbf42",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T11:54:29.268Z"
+      "persisted_at": "2026-12-15T17:42:06.043Z"
     },
     "rule-8749": {
       "learning_id": "rule-8749",
@@ -294507,9 +294517,9 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b9aed1f9fafc8fa450f1cb8b6b1ac865a8c1a7ce14be53ca8f0ddaf39b2fc98",
+      "content_hash": "b6eac5ba9caa5f3fa8b5515a1dc389c02f098e46ddc0804350c5b66b5b5bd1e2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T16:24:15.252Z"
+      "persisted_at": "2026-12-15T17:42:09.437Z"
     },
     "learn-huggingface-lodestones-kromoss": {
       "learning_id": "learn-huggingface-lodestones-kromoss",
@@ -505217,6 +505227,82 @@
       "content_hash": "9bcd481581f0a376f46e5f8339f52916f0dcebca5e11845459460f40f1bfc75b",
       "domain_letter": "H",
       "persisted_at": "2026-12-15T17:20:03.633Z"
+    },
+    "rule-14202": {
+      "learning_id": "rule-14202",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14202,
+      "title": "[FIXED] Avoid panic in Header.Get for empty value slices",
+      "source_url": "https://github.com/nats-io/nats.go",
+      "source_version": "4f89caaa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T17:41:51.154Z"
+    },
+    "candidate_directive-fixed-avoid-panic-in-header-get-for-empty-value-slices": {
+      "item_id": "candidate_directive-fixed-avoid-panic-in-header-get-for-empty-value-slices",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O0YZ-fixed-avoid-panic-in-header-get-for-empty-value-slices.md",
+      "title": "[FIXED] Avoid panic in Header.Get for empty value slices",
+      "repository": "nats-io-nats.go-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a009ddf1d8be5327da9b7270ad1a28c9ecd5d3adce6062096b85ac2fd8dcae04",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T17:42:02.988Z"
+    },
+    "rule-14203": {
+      "learning_id": "rule-14203",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14203,
+      "title": "Bump version to 1.20.4",
+      "source_url": "https://github.com/qdrant/qdrant",
+      "source_version": "f3b7a4fb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T17:41:55.181Z"
+    },
+    "candidate_directive-bump-version-to-1-20-4": {
+      "item_id": "candidate_directive-bump-version-to-1-20-4",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O2NK-bump-version-to-1-20-4.md",
+      "title": "Bump version to 1.20.4",
+      "repository": "qdrant-qdrant-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0701eca8df090a96c5c4dbf3091e0b9ac934da4d30c423d4ee74790372a8771e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T17:42:05.169Z"
+    },
+    "candidate_directive-release-1-17-0": {
+      "item_id": "candidate_directive-release-1-17-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NX2E-release-1-17-0.md",
+      "title": "release 1.17.0",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "496e93e0",
+      "content_hash": "499abe7f4453f30f009bb35beff5717654d4fce65430ddd1667fe484bfab53d9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T17:41:57.937Z"
+    },
+    "candidate_directive-main-release-1-17-0": {
+      "item_id": "candidate_directive-main-release-1-17-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O5LA-main-release-1-17-0.md",
+      "title": "main): release 1.17.0",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0bc7052ed103535198d97691f6f5a17335261d0e86e076a2556a96014c98b9c0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T17:42:08.974Z"
     }
   },
   "ai-builder-brain": {

@@ -19165,3 +19165,6 @@
 | `CYCLE-20261215-P736` | `2026-12-15T17:14:57.954Z` | `VectifyAI/PageIndex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14198` | Yes (`54b7c0d7...`) |
 | `CYCLE-20261215-UJ1C` | `2026-12-15T17:19:06.720Z` | `aio-libs/aiohttp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14199, Rule 14200, Rule 14201` | Yes (`13041b45...`) |
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T17:19:53.408Z` | `aio-libs-aiohttp` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-675F9622` [Domain H] | Yes (`df39805f...`) |
+| `CYCLE-20261215-NSCY` | `2026-12-15T17:41:51.826Z` | `nats-io/nats.go` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14202` | Yes (`4c763aa4...`) |
+| `CYCLE-20261215-NVC8` | `2026-12-15T17:41:55.688Z` | `qdrant/qdrant` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14203` | Yes (`1e7d34a8...`) |
+| `CYCLE-20261215-NWL7` | `2026-12-15T17:41:57.307Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md` | Yes (`cd505507...`) |

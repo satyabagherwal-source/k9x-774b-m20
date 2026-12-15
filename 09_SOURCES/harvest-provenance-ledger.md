@@ -19198,3 +19198,6 @@ Every entry in this ledger must capture:
 | `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `d6edcddf` | Multi-dimensional audit evidence | 2026-12-15T17:14:57.960Z |
 | `learn-github-aio-libs-aiohttp` | `https://github.com/aio-libs/aiohttp` | `65aa0802` | Multi-dimensional audit evidence | 2026-12-15T17:19:06.726Z |
 | `learn-dom-h-675f9622` | `project://aio-libs-aiohttp` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aio-libs-aiohttp-learnings.md` | 2026-12-15T17:19:53.408Z |
+| `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `4f89caaa` | Multi-dimensional audit evidence | 2026-12-15T17:41:51.833Z |
+| `learn-github-qdrant-qdrant` | `https://github.com/qdrant/qdrant` | `f3b7a4fb` | Multi-dimensional audit evidence | 2026-12-15T17:41:55.695Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `496e93e0` | Multi-dimensional audit evidence | 2026-12-15T17:41:57.314Z |

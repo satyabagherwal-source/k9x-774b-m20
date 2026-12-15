@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T17:19:06.735Z",
-  "total_cycles_completed": 18049,
-  "total_learnings_persisted": 18049,
-  "total_rules_promoted": 15375,
+  "last_updated": "2026-12-15T17:41:57.441Z",
+  "total_cycles_completed": 18052,
+  "total_learnings_persisted": 18052,
+  "total_rules_promoted": 15377,
   "history": [
-    {
-      "timestamp": "2026-12-14T18:03:25.536Z",
-      "repository": "TableProApp/TablePro",
-      "learningId": "learn-github-tableproapp-tablepro",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T18:15:55.764Z",
-      "repository": "sxyazi/yazi",
-      "learningId": "learn-github-sxyazi-yazi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T18:16:05.168Z",
-      "repository": "kumahq/kuma",
-      "learningId": "learn-github-kumahq-kuma",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T18:16:07.116Z",
       "repository": "DefGuard/defguard",
@@ -1403,6 +1382,27 @@
       "repository": "aio-libs/aiohttp",
       "learningId": "learn-github-aio-libs-aiohttp",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T17:41:51.841Z",
+      "repository": "nats-io/nats.go",
+      "learningId": "learn-github-nats-io-nats-go",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T17:41:55.704Z",
+      "repository": "qdrant/qdrant",
+      "learningId": "learn-github-qdrant-qdrant",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T17:41:57.441Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

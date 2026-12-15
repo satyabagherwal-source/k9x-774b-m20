@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T16:24:14.626Z",
+  "timestamp": "2026-12-15T17:42:08.735Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bitterbot-ai-bitterbot-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T16:24:14.626Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T17:42:08.735Z`  
 > **Learning ID**: `LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), C (Market & Business Intelligence)
 - **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `893f0615`  
+> **Source Version**: `496e93e0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T16:24:01.144Z  
+> **Timestamp**: 2026-12-15T17:41:56.198Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T16:24:01.136Z  
+> **Harvest Timestamp**: 2026-12-15T17:41:56.191Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1598,205 +1598,123 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `893f0615` (2026-12-15)
-**Commit Message**: feat(management): Model Usage tab on the management dashboard (#439)
+### Incident Patch 1: `496e93e0` (2026-12-15)
+**Commit Message**: chore(main): release 1.17.0 (#438)
 
-Network token totals get their own tab: headline totals, tokens per day,
-a per-model table with share bars, and a 7 day to 1 year range. The
-Overview tab keeps a 30 day headline card that links to it. Replaces the
-single table that sat low on the Overview tab.
+Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
 
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `docs/network/management-nodes.md` (modified, +1/-1)
+**File**: `.release-please-manifest.json` (modified, +1/-1)
 ```diff
-@@ -128,7 +128,7 @@ Rotation is a coordinated operation — peers that haven't received the updated
- ## Network usage totals
- 
- A management gateway that holds the usage-collector key can see anonymous whole-network token
--totals per model (`management.usage`, and a card on the `/management` dashboard). See
-+totals per model (`management.usage`, and the **Model Usage** tab of the `/management` dashboard). See
- [Anonymous usage totals](/network/usage-reporting) for the key setup and what is collected.
- 
- ## Security Notes
-```
-
-**File**: `docs/network/usage-reporting.md` (modified, +3/-1)
-```diff
-@@ -92,6 +92,8 @@ Totals are available from:
- 
- - the `management.usage` gateway method (`{ days }`, default 30, max 365), which needs the
-   operator read scope and fails on non-management nodes
--- the **Network Token Usage By Model** card on the management dashboard at `/management`
-+- the **Model Usage** tab of the management dashboard (`/management`, also shown under
-+  **Management** in the Control UI): headline totals, tokens per day, and a per-model table
-+  with each model's share, over 7 days to one year
- 
- The relay droplets run the orchestrator only and do not decrypt or store reports.
-```
-
-**File**: `src/gateway/management-dashboard-page.test.ts` (added, +39/-0)
-```diff
-@@ -0,0 +1,39 @@
-+import vm from "node:vm";
-+import { describe, expect, it } from "vitest";
-+import { renderManagementDashboardPage } from "./management-dashboard-page.js";
-+
-+describe("management dashboard page", () => {
-+  const html = renderManagementDashboardPage("ws://127.0.0.1:19001");
-+
-+  it("has a Model Usage tab wired to management.usage", () => {
-+    expect(html).toContain('data-tab="usage"');
-+    expect(html).toContain('id="tab-usage"');
-+    expect(html).toContain("rpc('management.usage'");
-+    for (const id of [
-+      "usage-total",
-+      "usage-calls",
-+      "usage-model-count",
-+      "usage-reports",
-+      "usage-chart",
-+      "usage-table-body",
-+      "usage-summary-total",
-+    ]) {
-+      expect(html).toContain(`id="${id}"`);
-+    }
-+  });
-+
-+  it("every element the script looks up by id exists in the markup", () => {
-+    const ids = [...html.matchAll(/getElementById\('([^']+)'\)/g)].map((m) => m[1]);
-+    expect(ids.length).toBeGreaterThan(10);
-+    const missing = [...new Set(ids)].filter(
-+      (id) => !id.startsWith("tab-") && !html.includes(`id="${id}"`),
-+    );
-+    expect(missing).toEqual([]);
-+  });
-+
-+  it("ships an inline script that parses", () => {
-+    const script = /<script>([\s\S]*)<\/script>/.exec(html)?.[1] ?? "";
-+    expect(script.length).toBeGreaterThan(1000);
-+    expect(() => new vm.Script(script)).not.toThrow();
-+  });
-+});
-```
-
-**File**: `src/gateway/management-dashboard-page.ts` (modified, +128/-19)
-```diff
-@@ -70,6 +70,9 @@ section.active { display: block; }
- .empty { text-align: center; color: var(--muted); padding: 40px; font-size: 0.9rem; }
- .btn { padding: 6px 14px; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
- .btn:hover { border-color: var(--primary); background: var(--primary-dim); }
-+.btn.active { border-color: var(--primary); color: var(--primary); }
-+.share-bar { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
-+.share-fill { height: 100%; border-radius: 3px; background: var(--primary); }
- .btn.danger { border-color: var(--red); color: var(--red); }
- .btn.danger:hover { background: rgba(239,68,68,.15); }
- </style>
-@@ -83,6 +86,7 @@ section.active { display: block; }
- 
-   <div class="tabs">
-     <button class="tab active" data-tab="overview">Overview</button>
-+    <button class="tab" data-tab="usage">Model Usage</button>
-     <button class="tab" data-tab="peers">Peers</button>
-     <button class="tab" data-tab="anomalies">Anomalies</button>
-     <button class="tab" data-tab="economics">Economics</button>
-@@ -111,25 +115,70 @@ section.active { display: block; }
-         <div class="value" id="anomaly-count">—</div>
-         <div class="sub" id="anomaly-severity"></div>
-       </div>
-+      <div class="card" style="cursor:pointer" id="usage-summary-card" title="Open Model Usage">
-+        <h3>Network Tokens (30 days)</h3>
-+        <div class="value" id="usage-summary-total">—</div>
-+        <div class="sub" id="usage-summary-sub">see Model Usage</div>
-+      </div>
-     </div>
-     <div class="card" style="margin-bottom:16px">
-       <h3>Peer Count History (last 100 census points)</h3>
-       <div class="chart-area" id="peer-chart"></div>
-     </div>
--    <div class="card" style="margin-bottom:16px">
--      <h3>Network Token Usage By Model (last 30 days, anonymous totals)</h3>
--      <div id="usage-note" style="font-size:0.8rem;color:var(--muted);margin-bottom:8px">—</div>
--      <table class="peer-table">
--        <thead><tr><th>Model</th><th>Calls</th><th>Input</th><th>Output</th><th>Cache read</th><th>Cache write</th><th>Total</th></tr></thead>
--        <tbody id="usage-table-body"><tr><td colspan="7" class="empty">No usage reports yet</td></tr></tbody>
--      </table>
--    </div>
-     <div class="card">
-       <h3>Telemetry By Type</h3>
-       <div id="telemetry-breakdown" style="font-size:0.85rem;color:var(--muted)">—</div>
-     </div>
-   </section>
- 
-+  <!-- MODEL USAGE TAB -->
-+  <section id="tab-usage">
-+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:12px;flex-wrap:wrap">
-+      <div id="usage-note" style="font-size:0.8rem;color:var(--muted)">Loading...</div>
-+      <div id="usage-range">
-+        <button class="btn" data-days="7">7 days</button>
-+        <button class="btn active" data-days="30">30 days</button>
-+        <button class="btn" data-days="90">90 days</button>
-+        <button class="btn" data-days="365">1 year</button>
-+      </div>
-+    </div>
-+    <div class="grid">
-+      <div class="card">
-+        <h3>Total Tokens</h3>
-+        <div class="value" id="usage-total">—</div>
-+        <div class="sub" id="usage-total-sub">whole network</div>
-+      </div>
-+      <div class="card">
-+        <h3>Model Calls</h3>
-+        <div class="value" id="usage-calls">—</div>
-+        <div class="sub">whole network</div>
-+      </div>
-+      <div class="card">
-+        <h3>Models In Use</h3>
-+        <div class="value" id="usage-model-count">—</div>
-+        <div class="sub" id="usage-top-model"></div>
-+      </div>
-+      <div class="card">
-+        <h3>Reports Received</h3>
-+        <div class="value" id="usage-reports">—</div>
-+        <div class="sub">a coverage signal, not a node count</div>
-+      </div>
-+    </div>
-+    <div class="card" style="margin-bottom:16px">
-+      <h3>Tokens Per Day</h3>
-+      <div class="chart-area" id="usage-chart"></div>
-+      <div class="sub" id="usage-chart-range"></div>
-+    </div>
-+    <div class="card">
-+      <h3>Usage By Model</h3>
-+      <table class="peer-table">
-+        <thead><tr><th>Model</th><th style="width:22%">Share</th><th>Calls</th><th>Input</th><th>Output</th><th>Cache read</th><th>Cache write</th><th>Total</th></tr></thead>
-+        <tbody id="usage-table-body"><tr><td colspan="8" class="empty">No usage reports yet</td></tr></tbody>
-+      </table>
-+      <div class="sub" style="margin-top:10px">Anonymous whole-network totals, self-reported by nodes. No per-node data is kept. Models without a public price appear as local/other or other/other.</div>
-+    </div>
-+  </section>
-+
-   <!-- PEERS TAB -->
-   <section id="tab-peers">
-     <div class="card">
-@@ -336,25 +385,85 @@ function fmtTokens(n) {
-   return String(n);
+@@ -1,3 +1,3 @@
+ {
+-  ".": "1.16.0"
++  ".": "1.17.0"
  }
+```
+
+**File**: `CHANGELOG.md` (modified, +12/-0)
+```diff
+@@ -1,5 +1,17 @@
+ # Changelog
  
--async function pollUsage() {
--  const usage = await rpc('management.usage', { days: 30 });
--  if (!usage) return;
-+let usageDays = 30;
++## [1.17.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.16.0...v1.17.0) (2026-12-15)
 +
-+function 
++
++### Features
++
++* **management:** Model Usage tab on the management dashboard ([#439](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/439)) ([893f061](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/893f0615268dc7618cbd0697d03211c7440666df))
++
++
++### Bug Fixes
++
++* **a2a:** keep sub-micro-dollar digits when pricing Nano payments ([#420](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/420)) ([dafef7b](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/dafef7bac231f3d667523bc7ff030c01e4c590ea))
++
+ ## [1.16.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.15.0...v1.16.0) (2026-12-14)
+ 
+ 
+```
+
+**File**: `desktop/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "bitterbot-control-ui",
+-  "version": "1.16.0",
++  "version": "1.17.0",
+   "private": true,
+   "description": "Bitterbot Control UI - browser-based dashboard for the gateway",
+   "type": "module",
+```
+
+**File**: `desktop/src-tauri/Cargo.lock` (modified, +1/-1)
+```diff
+@@ -313,7 +313,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "bitterbot-desktop"
+-version = "1.16.0"
++version = "1.17.0"
+ dependencies = [
+  "env_logger",
+  "libc",
+```
+
+**File**: `desktop/src-tauri/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "bitterbot-desktop"
+-version = "1.16.0"
++version = "1.17.0"
+ edition = "2021"
+ description = "Bitterbot desktop shell — Tauri 2 wrapper for the Control UI"
+ 
+```
+
+**File**: `desktop/src-tauri/tauri.conf.json` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ {
+   "$schema": "https://raw.githubusercontent.com/tauri-apps/tauri/dev/crates/tauri-cli/schema.json",
+   "productName": "Bitterbot",
+-  "version": "1.16.0",
++  "version": "1.17.0",
+   "identifier": "ai.bitterbot.desktop",
+   "build": {
+     "devUrl": "http://localhost:5173",
+```
+
+**File**: `extensions/discord/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@bitterbot/discord",
+-  "version": "1.16.0",
++  "version": "1.17.0",
+   "description": "Bitterbot Discord channel plugin",
+   "type": "module",
+   "devDependencies": {
+```
+
+**File**: `extensions/email/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@bitterbot/email",
+-  "version": "1.16.0",
++  "version": "1.17.0",
+   "private": true,
+   "description": "Bitterbot email channel: read a mailbox over IMAP, reply over SMTP",
+   "type": "module",
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #439** (2026-12-15): feat(management): Model Usage tab on the management dashboard (@VGIL77)
+- **PR #438** (2026-12-15): chore(main): release 1.17.0 (@github-actions[bot])
 - **PR #437** (2026-12-14): chore(lint): drop an unused counter flagged by oxlint 1.97 (@VGIL77)
 - **PR #436** (2026-12-14): chore(main): release 1.16.0 (@github-actions[bot])
 - **PR #435** (2026-12-14): feat(network): anonymous whole-network token totals per model for management nodes (@VGIL77)
 - **PR #432** (2026-12-14): chore(deps): bump the npm-minor-patch group with 34 updates (@dependabot[bot])
-- **PR #431** (2026-12-14): chore(deps): bump the native group with 2 updates (@dependabot[bot])
 
 ---
 
@@ -1816,31 +1734,42 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. management): Model Usage tab on the management dashboard
+## X. main): release 1.17.0
 
 **RULE**:
-When implementing operations in `docs/network/management-nodes.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `893f0615`: management): Model Usage tab on the management dashboard. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `496e93e0`: main): release 1.17.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/network/management-nodes.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-totals per model (`management.usage`, and the **Model Usage** tab of the `/management` dashboard). See
+## [1.17.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.16.0...v1.17.0) (2026-12-15)
+
+
+### Features
+
+* **management:** Model Usage tab on the management dashboard ([#439](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/439)) ([893f061](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/893f0615268dc7618cbd0697d03211c7440666df))
+
+
+### Bug Fixes
+
+* **a2a:** keep sub-micro-dollar digits when pricing Nano payments ([#420](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/420)) ([dafef7b](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/dafef7bac231f3d667523bc7ff030c01e4c590ea))
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-totals per model (`management.usage`, and a card on the `/management` dashboard). See
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `893f0615` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `496e93e0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

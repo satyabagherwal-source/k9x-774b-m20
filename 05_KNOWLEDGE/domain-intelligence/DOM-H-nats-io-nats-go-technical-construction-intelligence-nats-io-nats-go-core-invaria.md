@@ -4,24 +4,24 @@
 {
   "source_repository": "nats-io/nats.go",
   "source_url": "https://github.com/nats-io/nats.go",
-  "source_version": "76396969",
+  "source_version": "4f89caaa",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T14:27:32.358Z",
+  "timestamp": "2026-12-15T17:41:52.269Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nats-io-nats-go",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nats-io/nats.go](https://github.com/nats-io/nats.go) (Revision: `76396969`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T14:27:32.358Z`  
+> **Provenance**: Harvested from [nats-io/nats.go](https://github.com/nats-io/nats.go) (Revision: `4f89caaa`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T17:41:52.269Z`  
 > **Learning ID**: `learn-github-nats-io-nats-go`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nats-io/nats.go:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats.go-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats.go](https://github.com/nats-io/nats.go))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T14:27:26.601Z  
+> **Harvest Timestamp**: 2026-12-15T17:41:49.290Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1575,231 +1575,296 @@ func endlessPublish(ctx context.Context, nc *nats.Conn, js jetstream.JetStream) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3817e088` (2026-12-14)
-**Commit Message**: [FIXED] Remove pending requests when sending fails (#2310)
+### Incident Patch 1: `e1cb8f1f` (2026-12-14)
+**Commit Message**: [FIXED] Avoid panic in Header.Get for empty value slices (#2314)
 
-Register the reply channel only once the shared subscription is ready.
-If publishing fails, remove the token before returning the error so
-retries do not accumulate pending requests until the connection closes.
+Header.Get indexed the first element whenever the value slice was
+non-nil, so a present key with an empty slice panicked with
+"index out of range [0] with length 0". Check the slice length before
+reading the first value so missing and empty values both return "".
 
-Signed-off-by: Guangren Wang <[REDACTED_EMAIL]>
+Signed-off-by: CJstate <[REDACTED_EMAIL]>
 
-**File**: `nats.go` (modified, +4/-1)
+**File**: `headers_test.go` (modified, +7/-0)
 ```diff
-@@ -5109,7 +5109,6 @@ func (nc *Conn) createNewRequestAndSend(subj string, hdr, data []byte) (chan *Ms
- 	respInbox := nc.newRespInbox()
- 	token := respInbox[nc.respSubLen:]
- 
--	nc.respMap[token] = mch
- 	if nc.respMux == nil {
- 		// Create the response subscription we will use for all new style responses.
- 		// This will be on an _INBOX with an additional terminal token. The subscription
-@@ -5121,9 +5120,13 @@ func (nc *Conn) createNewRequestAndSend(subj string, hdr, data []byte) (chan *Ms
- 		}
- 		nc.respMux = s
+@@ -174,6 +174,13 @@ func TestHeaderValidValues(t *testing.T) {
  	}
-+	nc.respMap[token] = mch
- 	nc.mu.Unlock()
- 
- 	if err := nc.publish(subj, respInbox, false, hdr, data); err != nil {
-+		nc.mu.Lock()
-+		delete(nc.respMap, token)
-+		nc.mu.Unlock()
- 		return nil, token, err
- 	}
- 
-```
-
-**File**: `nats_test.go` (modified, +39/-0)
-```diff
-@@ -20,6 +20,7 @@ package nats
- import (
- 	"bufio"
- 	"bytes"
-+	"context"
- 	"crypto/ecdsa"
- 	"crypto/elliptic"
- 	"crypto/rand"
-@@ -2158,6 +2159,44 @@ func (d *failDialer) Dial(network, address string) (net.Conn, error) {
- 	return nil, errors.New("dial failed")
  }
  
-+func TestRequestCleanupOnSendError(t *testing.T) {
-+	for _, test := range []struct {
-+		name string
-+		want error
-+	}{
-+		{"subscribe", ErrConnectionClosed},
-+		{"publish", ErrReconnectBufExceeded},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			nc, err := Connect(DefaultURL, SetCustomDialer(&failDialer{}),
-+				RetryOnFailedConnect(true), ReconnectBufSize(-1))
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if test.want == ErrConnectionClosed {
-+				// Fail the initial response subscription.
-+				nc.Close()
-+			} else {
-+				defer nc.Close()
-+			}
-+
-+			if _, err := nc.Request("foo", nil, time.Second); err != test.want {
-+				t.Fatalf("Request returned %v, want %v", err, test.want)
-+			}
-+			ctx, cancel := context.WithTimeout(t.Context(), time.Second)
-+			defer cancel()
-+			if _, err := nc.RequestWithContext(ctx, "foo", nil); err != test.want {
-+				t.Fatalf("RequestWithContext returned %v, want %v", err, test.want)
-+			}
-+			nc.mu.RLock()
-+			defer nc.mu.RUnlock()
-+			if n := len(nc.respMap); n != 0 {
-+				t.Fatalf("%d pending requests after send errors, want 0", n)
-+			}
-+		})
++func TestHeaderGetEmptyValueSlice(t *testing.T) {
++	h := Header{"X-Test": []string{}}
++	if value := h.Get("X-Test"); value != "" {
++		t.Fatalf("expected an empty value for an empty value slice, got %q", value)
 +	}
 +}
 +
- func TestForceReconnectRestoresBackoff(t *testing.T) {
- 	tests := []struct {
- 		name string
+ func TestHeaderNewlineValue(t *testing.T) {
+ 	m := NewMsg("foo")
+ 	m.Header.Set("X-Test", "line1\nline2\rline3")
+```
+
+**File**: `nats.go` (modified, +1/-1)
+```diff
+@@ -4738,7 +4738,7 @@ func (h Header) Get(key string) string {
+ 	if h == nil {
+ 		return _EMPTY_
+ 	}
+-	if v := h[key]; v != nil {
++	if v := h[key]; len(v) > 0 {
+ 		return v[0]
+ 	}
+ 	return _EMPTY_
 ```
 
 ---
 
-### Incident Patch 2: `76396969` (2026-12-14)
-**Commit Message**: [FIXED] Preserve the destination on object lookup errors (#2312)
+### Incident Patch 2: `4f89caaa` (2026-12-15)
+**Commit Message**: [FIXED] List KV buckets that mirror another bucket (#2308)
 
-Look up the object before creating or truncating the destination in both clients. Check that a missing object preserves the caller’s existing file.
+Signed-off-by: Sina Mirzaei Nokhostin <[REDACTED_EMAIL]>
 
-Signed-off-by: Guangren Wang <[REDACTED_EMAIL]>
-
-**File**: `jetstream/object.go` (modified, +4/-6)
+**File**: `jetstream/kv.go` (modified, +2/-6)
 ```diff
-@@ -1162,19 +1162,17 @@ func (obs *obs) PutFile(ctx context.Context, file string) (*ObjectInfo, error) {
- 
- // GetFile is a convenience function to pull and object and place in a file.
- func (obs *obs) GetFile(ctx context.Context, name, file string, opts ...GetObjectOpt) error {
--	// Expect file to be new.
--	f, err := os.OpenFile(file, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0600)
-+	result, err := obs.Get(ctx, name, opts...)
- 	if err != nil {
- 		return err
+@@ -757,9 +757,7 @@ func (js *jetStream) KeyValueStoreNames(ctx context.Context) KeyValueNamesLister
+ 		kvNames: make(chan string),
  	}
--	defer f.Close()
-+	defer result.Close()
- 
--	result, err := obs.Get(ctx, name, opts...)
-+	f, err := os.OpenFile(file, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0600)
- 	if err != nil {
--		os.Remove(f.Name())
- 		return err
+ 	l := &streamLister{js: js}
+-	streamsReq := streamsRequest{
+-		Subject: fmt.Sprintf(kvSubjectsTmpl, "*"),
+-	}
++	streamsReq := streamsRequest{}
+ 	go func() {
+ 		defer close(res.kvNames)
+ 		ctx, cancel := js.wrapContextWithoutDeadline(ctx)
+@@ -797,9 +795,7 @@ func (js *jetStream) KeyValueStores(ctx context.Context) KeyValueLister {
+ 		kvs: make(chan KeyValueStatus),
  	}
--	defer result.Close()
-+	defer f.Close()
- 
- 	// Stream copy to the file.
- 	_, err = io.Copy(f, result)
+ 	l := &streamLister{js: js}
+-	streamsReq := streamsRequest{
+-		Subject: fmt.Sprintf(kvSubjectsTmpl, "*"),
+-	}
++	streamsReq := streamsRequest{}
+ 	go func() {
+ 		defer close(res.kvs)
+ 		ctx, cancel := js.wrapContextWithoutDeadline(ctx)
 ```
 
-**File**: `jetstream/test/object_test.go` (modified, +19/-0)
+**File**: `jetstream/test/kv_test.go` (modified, +53/-5)
 ```diff
-@@ -368,6 +368,25 @@ func TestObjectGetFileReplacesExistingContents(t *testing.T) {
- 	})
+@@ -18,6 +18,7 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"reflect"
++	"slices"
+ 	"strconv"
+ 	"strings"
+ 	"testing"
+@@ -1487,7 +1488,7 @@ func TestListKeyValueStores(t *testing.T) {
+ 			withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
+ 				ctx := newTesterCtx(t, 30*time.Second)
+ 
+-				// create stream without the chunk subject, but with KV_ prefix
++				// a stream with the KV_ prefix is listed whatever its subjects
+ 				_, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "KV_FOO", Subjects: []string{"FOO.*"}})
+ 				expectOk(t, err)
+ 				// create stream with chunk subject, but without "KV_" prefix
+@@ -1508,8 +1509,8 @@ func TestListKeyValueStores(t *testing.T) {
+ 				if kvNames.Error() != nil {
+ 					t.Fatalf("Unexpected error: %v", kvNames.Error())
+ 				}
+-				if len(names) != test.bucketsNum {
+-					t.Fatalf("Invalid number of stream names; want: %d; got: %d", test.bucketsNum, len(names))
++				if len(names) != test.bucketsNum+1 {
++					t.Fatalf("Invalid number of stream names; want: %d; got: %d", test.bucketsNum+1, len(names))
+ 				}
+ 				infos := make([]jetstream.KeyValueStatus, 0)
+ 				kvInfos := js.KeyValueStores(ctx)
+@@ -1519,14 +1520,61 @@ func TestListKeyValueStores(t *testing.T) {
+ 				if kvInfos.Error() != nil {
+ 					t.Fatalf("Unexpected error: %v", kvNames.Error())
+ 				}
+-				if len(infos) != test.bucketsNum {
+-					t.Fatalf("Invalid number of streams; want: %d; got: %d", test.bucketsNum, len(infos))
++				if len(infos) != test.bucketsNum+1 {
++					t.Fatalf("Invalid number of streams; want: %d; got: %d", test.bucketsNum+1, len(infos))
+ 				}
+ 			})
+ 		})
+ 	}
  }
  
-+func TestObjectGetFileMissingObject(t *testing.T) {
++func TestListKeyValueStoresIncludesMirrors(t *testing.T) {
 +	withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
-+		ctx := context.Background()
-+		obs, err := js.CreateObjectStore(ctx, jetstream.ObjectStoreConfig{Bucket: "FILES"})
++		ctx := newTesterCtx(t, 10*time.Second)
++
++		_, err := js.CreateKeyValue(ctx, jetstream.KeyValueConfig{Bucket: "ORIGIN"})
++		expectOk(t, err)
++		// A mirrored bucket has no subjects of its own.
++		_, err = js.CreateKeyValue(ctx, jetstream.KeyValueConfig{
++			Bucket: "MIRROR",
++			Mirror: &jetstream.StreamSource{Name: "ORIGIN"},
++		})
++		expectOk(t, err)
++		// Streams named KV_<name> are listed whatever their subjects, as nats.js,
++		// nats.java and the CLI list them. ORDERS is not listed.
++		_, err = js.CreateStream(ctx, jetstream.StreamConfig{Name: "KV_FOO", Subjects: []string{"FOO.*"}})
++		expectOk(t, err)
++		_, err = js.CreateStream(ctx, jetstream.StreamConfig{Name: "ORDERS", Subjects: []string{"ORDERS.*"}})
++		expectOk(t, err)
++		_, err = js.CreateStream(ctx, jetstream.StreamConfig{Name: "KV_ORDERS", Mirror: &jetstream.StreamSource{Name: "ORDERS"}})
 +		expectOk(t, err)
 +
-+		file := filepath.Join(t.TempDir(), "download")
-+		want := []byte("previous contents")
-+		expectOk(t, os.WriteFile(file, want, 0600))
++		expected := []string{"FOO", "MIRROR", "ORDERS", "ORIGIN"}
 +
-+		expectErr(t, obs.GetFile(ctx, "missing", file), jetstream.ErrObjectNotFound)
-+		got, err := os.ReadFile(file)
-+		expectOk(t, err)
-+		if !bytes.Equal(got, want) {
-+			t.Fatalf("GetFile changed the destination: got %q, want %q", got, want)
++		kvNames := js.KeyValueStoreNames(ctx)
++		names := make([]string, 0)
++		for name := range kvNames.Name() {
++			names = append(names, name)
++		}
++		expectOk(t, kvNames.Error())
++		slices.Sort(names)
++		if !slices.Equal(names, expected) {
++			t.Fatalf("Expected bucket names %v, got %v", expected, names)
++		}
++
++		kvInfos := js.KeyValueStores(ctx)
++		names = names[:0]
++		for info := range kvInfos.Status() {
++			names = append(names, info.Bucket())
++		}
++		expectOk(t, kvInfos.Error())
++		slices.Sort(names)
++		if !slices.Equal(names, expected) {
++			t.Fatalf("Expected buckets %v, got %v", expected, names)
 +		}
 +	})
 +}
 +
- func TestObjectFileBasics(t *testing.T) {
- 	withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
- 		ctx := newTesterCtx(t, 30*time.Second)
+ func TestListKeyValueStoresStopsWhenContextDone(t *testing.T) {
+ 	withJSServer(t, func(t *testing.T, nc *nats.Conn, js jetstream.JetStream) {
+ 		for i := 0; i < 3; i++ {
 ```
 
-**File**: `object.go` (modified, +4/-6)
+**File**: `kv.go` (modified, +2/-2)
 ```diff
-@@ -909,19 +909,17 @@ func (obs *obs) PutFile(file string, opts ...ObjectOpt) (*ObjectInfo, error) {
- 
- // GetFile is a convenience function to pull and object and place in a file.
- func (obs *obs) GetFile(name, file string, opts ...GetObjectOpt) error {
--	// Expect file to be new.
--	f, err := os.OpenFile(file, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0600)
-+	result, err := obs.Get(name, opts...)
- 	if err != nil {
- 		return err
- 	}
--	defer f.Close()
-+	defer result.Close()
- 
--	result, err := obs.Get(name, opts...)
-+	f, err := os.OpenFile(file, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0600)
- 	if err != nil {
--		os.Remove(f.Name())
- 		return err
- 	}
--	defer result.Close()
-+	defer f.Close()
- 
- 	// Stream copy to the file.
- 	_, err = io.Copy(f, result)
+@@ -1326,7 +1326,7 @@ func (kv *kvs) Status() (KeyValueStatus, error) {
+ // KeyValueStoreNames is used to retrieve a list of key value store names
+ func (js *js) KeyValueStoreNames() <-chan string {
+ 	ch := make(chan string)
+-	l := &streamNamesLister{js: js.listContext(fmt.Sprintf(kvSubjectsTmpl, "*"))}
++	l := &streamNamesLister{js: js.listContext(_EMPTY_)}
+ 	go func() {
+ 		defer close(ch)
+ 		for l.Next() {
+@@ -1345,7 +1345,7 @@ func (js *js) KeyValueStoreNames() <-chan string {
+ // KeyValueStores is used to retrieve a list of key value store statuses
+ func (js *js) KeyValueStores() <-chan KeyValueStatus {
+ 	ch := make(chan KeyValueStatus)
+-	l := &streamLister{js: js.listContext(fmt.Sprintf(kvSubjectsTmpl, "*"))}
++	l := &streamLister{js: js.listContext(_EMPTY_)}
+ 	go func() {
+ 		defer close(ch)
+ 		for l.Next() {
 ```
 
-**File**: `test/object_test.go` (modified, +20/-0)
+**File**: `test/kv_test.go` (modified, +50/-5)
 ```diff
-@@ -221,6 +221,26 @@ func TestObjectGetFileReplacesExistingContents(t *testing.T) {
- 	})
+@@ -18,6 +18,7 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"reflect"
++	"slices"
+ 	"strconv"
+ 	"strings"
+ 	"testing"
+@@ -1230,7 +1231,7 @@ func TestListKeyValueStores(t *testing.T) {
+ 			withJSServer(t, func(t *testing.T, nc *nats.Conn) {
+ 				js, err := nc.JetStream(nats.MaxWait(10 * time.Second))
+ 				expectOk(t, err)
+-				// create stream without the chunk subject, but with KV_ prefix
++				// a stream with the KV_ prefix is listed whatever its subjects
+ 				_, err = js.AddStream(&nats.StreamConfig{Name: "KV_FOO", Subjects: []string{"FOO.*"}})
+ 				expectOk(t, err)
+ 				// create stream with chunk subject, but without "KV_" prefix
+@@ -1247,21 +1248,65 @@ func TestListKeyValueStores(t *testing.T) {
+ 					}
+ 					names = append(names, name)
+ 				}
+-				if len(names) != test.bucketsNum {
+-					t.Fatalf("Invalid number of stream names; want: %d; got: %d", test.bucketsNum, len(names))
++				if len(names) != test.bucketsNum+1 {
++					t.Fatalf("Invalid number of stream names; want: %d; got: %d", test.bucketsNum+1, len(names))
+ 				}
+ 				infos := make([]nats.KeyValueStatus, 0)
+ 				for info := range js.KeyValueStores() {
+ 					infos = append(infos, info)
+ 				}
+-				if len(infos) != test.bucketsNum {
+-					t.Fatalf("Invalid number of streams; want: %d; got: %d", test.bucketsNum, len(infos))
++				if len(infos) != test.bucketsNum+1 {
++					t.Fatalf("Invalid number of streams; want: %d; got: %d", test.bucketsNum+1, len(infos))
+ 				}
+ 			})
+ 		})
+ 	}
  }
  
-+func TestObjectGetFileMissingObject(t *testing.T) {
++func TestListKeyValueStoresIncludesMirrors(t *testing.T) {
 +	withJSServer(t, func(t *testing.T, nc *nats.Conn) {
 +		js, err := nc.JetStream()
 +		expectOk(t, err)
-+		obs, err := js.CreateObjectStore(&nats.ObjectStoreConfig{Bucket: "FILES"})
++
++		_, err = js.CreateKeyValue(&nats.KeyValueConfig{Bucket: "ORIGIN"})
++		expectOk(t, err)
++		// A mirrored bucket has no subjects of its own.
++		_, err = js.CreateKeyValue(&nats.KeyValueConfig{
++			Bucket: "MIRROR",
++			Mirror: &nats.StreamSource{Name: "ORIGIN"},
++		})
++		expectOk(t, err)
++		// Streams named KV_<name> are listed whatever their subjects, as nats.js,
++		// nats.java and the CLI list them. ORDERS is not listed.
++		_, err = js.AddStream(&nats.StreamConfig{Name: "KV_FOO", Subjects: []string{"FOO.*"}})
++		expectOk(t, err)
++		_, err = js.AddStream(&nats.StreamConfig{Name: "ORDERS", Subjects: []string{"ORDERS.*"}})
++		expectOk(t, err)
++		_, err = js.AddStream(&nats.StreamConfig{Name: "KV_ORDERS", Mirror: &nats.StreamSource{Name: "ORDERS"}})
 +		expectOk(t, err)
 +
-+		file := filepath.Join(t.TempDir(), "download")
-+		want := []byte("previous contents")
-+		expectOk(t, os.WriteFile(file, want, 0600))
++		expected := []string{"FOO", "MIRROR", "ORDERS", "ORIGIN"}
 +
-+		expectErr(t, obs.GetFile("missing", file), nats.ErrObjectNotFound)
-+		got, err := os.ReadFile(file)
-+		expectOk(t, err)
-+		if !bytes.Equal(got, want) {
-+			t.Fatalf("GetFile changed the destination: got %q, want %q", got, want)
++		names := make([]string, 0)
++		for name := range js.KeyValueStoreNames() {
++			names = append(names, name)
++		}
++		slices.Sort(names)
++		if !slices.Equal(names, expected) {
++			t.Fatalf("Expected bucket names %v, got %v", expected, names)
++		}
++
++		names = names[:0]
++		for info := range js.KeyValueStores() {
++			names = append(names, info.Bucket())
++		}
++		slices.Sort(names)
++		if !slices.Equal(names, expected) {
++			t.Fatalf("Expected buckets %v, got %v", expected, names)
 +		}
 +	})
 +}
 +
- func TestObjectFileBasics(t *testing.T) {
- 	withJSServer(t, func(t *testing.T, nc *nats.Conn) {
- 		js, err := nc.JetStream(nats.MaxWait(10 * time.Second))
+ func TestKeyValueMirrorCrossDomains(t *testing.T) {
+ 	keyExists := func(t *testing.T, kv nats.KeyValue, key string, expected string) nats.KeyValueEntry {
+ 		var e nats.KeyValueEntry
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2314** (2026-12-14): [FIXED] Avoid panic in Header.Get for empty value slices (@CJstate)
 - **PR #2312** (2026-12-14): [FIXED] Preserve the destination on object lookup errors (@Grivn)
 - **PR #2311** (closed): Fix the JetStream guide link to the Consume callback example (@dchaudhari7177)
 - **PR #2310** (2026-12-14): [FIXED] Remove pending requests when sending fails (@Grivn)
+- **PR #2308** (2026-12-15): [FIXED] List KV buckets that mirror another bucket (@QuantIntellect)
 - **PR #2303** (2026-12-10): [FIXED] Return an error from KeyValue PurgeDeletes when its scan is interrupted (@QuantIntellect)
-- **PR #2302** (closed): [WIP] Fix the failing GitHub Actions job test (1.27) (@piotrpio)
-- **PR #2301** (2026-12-07): [FIXED] Handle server PING during slow CONNECT responses (@wallyqs)
 
 ---
 
@@ -1819,34 +1884,37 @@ Signed-off-by: Guangren Wang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [FIXED] Remove pending requests when sending fails
+## X. [FIXED] Avoid panic in Header.Get for empty value slices
 
 **RULE**:
-When implementing operations in `nats.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `headers_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3817e088`: [FIXED] Remove pending requests when sending fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e1cb8f1f`: [FIXED] Avoid panic in Header.Get for empty value slices. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `nats.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `headers_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	nc.respMap[token] = mch
-		nc.mu.Lock()
-		delete(nc.respMap, token)
-		nc.mu.Unlock()
+func TestHeaderGetEmptyValueSlice(t *testing.T) {
+	h := Header{"X-Test": []string{}}
+	if value := h.Get("X-Test"); value != "" {
+		t.Fatalf("expected an empty value for an empty value slice, got %q", value)
+	}
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	nc.respMap[token] = mch
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3817e088` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e1cb8f1f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

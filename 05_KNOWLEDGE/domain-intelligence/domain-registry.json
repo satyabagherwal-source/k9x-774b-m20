@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T17:20:04.071Z",
+  "last_updated": "2026-12-15T17:42:09.437Z",
   "total_records": 4136,
   "domains": {
     "A": {
@@ -11406,8 +11406,8 @@
       "title": "Architecture Intelligence: qdrant/qdrant Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-qdrant-qdrant-architecture-intelligence-qdrant-qdrant-core-invariants.md",
       "repository": "qdrant/qdrant",
-      "content_hash": "284a593d63ebe2d6c716939b60a6a33f361baf584cda5383e7cb03d2b89b34c7",
-      "created_at": "2026-12-08T08:33:12.459Z"
+      "content_hash": "302fcb6115d1c410772803bc8159db18b740e116f3e87f26c8aff7940ee92d9d",
+      "created_at": "2026-12-15T17:41:56.686Z"
     },
     "DOM-D-C9A75DC2": {
       "record_id": "DOM-D-C9A75DC2",
@@ -20414,8 +20414,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "e24385626ff63272ea16690c7e8a54579c6a7cd029f6dcfe4aa2a73603560f47",
-      "created_at": "2026-12-15T16:24:04.202Z"
+      "content_hash": "5098d4d831d40846616028c10473900d334cef774056d43c4fca811ad012e2a7",
+      "created_at": "2026-12-15T17:41:58.371Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -23784,8 +23784,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats.go Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-technical-construction-intelligence-nats-io-nats-go-core-invaria.md",
       "repository": "nats-io/nats.go",
-      "content_hash": "438be951582d1cb369ed73a1532bf29c32a2059dae63cb258234795913692c10",
-      "created_at": "2026-12-14T14:27:32.668Z"
+      "content_hash": "cca5977ee36b480189d72ea271de34812930a993c5566e4719bbf0ffca518fb5",
+      "created_at": "2026-12-15T17:41:52.777Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants",
@@ -23793,8 +23793,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats.go-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-learnings-technical-construction-intelligence-nats-io-nats-go-le.md",
       "repository": "nats-io-nats.go-learnings",
-      "content_hash": "606bbdee0ab03cfa652786b05f57c154d8ffc1a2a8346a9b62482e279c592412",
-      "created_at": "2026-12-14T14:27:55.757Z"
+      "content_hash": "f60461b3ed9e2c81182ad310a6a68399474faf705ef8b91337350d53eb4a044c",
+      "created_at": "2026-12-15T17:42:03.456Z"
     },
     "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i": {
       "record_id": "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i",
@@ -26048,8 +26048,8 @@
       "title": "Architecture Intelligence: qdrant-qdrant-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-qdrant-qdrant-learnings-architecture-intelligence-qdrant-qdrant-learnings-core-i.md",
       "repository": "qdrant-qdrant-learnings",
-      "content_hash": "b56b279ad675d3f8b442874ec7d5d6a055aef5bcc167f1c5f952f7597f600d05",
-      "created_at": "2026-12-01T11:54:28.930Z"
+      "content_hash": "9bac1368f133b6940442353faf48b3192b91a0cbea765dbbd4f93e8b5b62e6b1",
+      "created_at": "2026-12-15T17:42:05.623Z"
     },
     "domain_intelligence-architecture-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-topoteretes-cognee-core-invariants",
@@ -30026,8 +30026,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "1b9aed1f9fafc8fa450f1cb8b6b1ac865a8c1a7ce14be53ca8f0ddaf39b2fc98",
-      "created_at": "2026-12-15T16:24:15.252Z"
+      "content_hash": "b6eac5ba9caa5f3fa8b5515a1dc389c02f098e46ddc0804350c5b66b5b5bd1e2",
+      "created_at": "2026-12-15T17:42:09.437Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",
