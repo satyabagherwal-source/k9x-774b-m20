@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T13:50:34.355Z",
-  "total_cycles_completed": 18014,
-  "total_learnings_persisted": 18014,
-  "total_rules_promoted": 15344,
+  "last_updated": "2026-12-15T14:07:22.738Z",
+  "total_cycles_completed": 18016,
+  "total_learnings_persisted": 18016,
+  "total_rules_promoted": 15346,
   "history": [
-    {
-      "timestamp": "2026-12-14T14:27:50.918Z",
-      "repository": "pyannote/speaker-diarization-community-1",
-      "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T14:45:56.489Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T14:47:43.191Z",
       "repository": "goodrain/rainbond",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-15T13:50:34.355Z",
       "repository": "kividbio/kividb",
       "learningId": "learn-github-kividbio-kividb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T14:07:13.295Z",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T14:07:22.738Z",
+      "repository": "smallstep/cli",
+      "learningId": "learn-github-smallstep-cli",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T13:51:20.761Z",
+  "last_updated": "2026-12-15T14:07:32.218Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-15T08:50:31.172Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-15T12:42:24.553Z",
+      "processed_at": "2026-12-15T14:07:30.051Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3073,7 +3073,7 @@
       "staged_for_review": 0
     },
     "dicklesworthstone-destructive_command_guard-learnings.md": {
-      "processed_at": "2026-12-12T05:48:06.975Z",
+      "processed_at": "2026-12-15T14:07:28.518Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3438,7 +3438,7 @@
       "staged_for_review": 1
     },
     "smallstep-cli-learnings.md": {
-      "processed_at": "2026-12-14T23:58:00.313Z",
+      "processed_at": "2026-12-15T14:07:26.671Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4903,7 +4903,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11031,
+  "total_dossiers_evaluated": 11034,
   "total_canonical_promoted": 981,
-  "total_staged_for_review": 8212
+  "total_staged_for_review": 8215
 }

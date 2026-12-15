@@ -2283,10 +2283,10 @@
     "repository": "smallstep/cli",
     "platform": "github",
     "sourceUrl": "https://github.com/smallstep/cli",
-    "sourceVersion": "fa2a3b4a",
+    "sourceVersion": "b685c866",
     "license": "Apache-2.0",
-    "contentHash": "7d7c9a4f77604cb86453fa6f37ba70fbffa5927068468e27a517f36a2c50d196",
-    "lastHarvestedAt": "2026-12-14T23:57:47.472Z",
+    "contentHash": "6b0300649c6f5612e996a3a60e7c8b5d9caa91953fb5e96859b5e63ac0b23fde",
+    "lastHarvestedAt": "2026-12-15T14:07:22.732Z",
     "learningId": "learn-github-smallstep-cli"
   },
   "ontos-ai-knowhere": {
@@ -6143,10 +6143,10 @@
     "repository": "Dicklesworthstone/destructive_command_guard",
     "platform": "github",
     "sourceUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
-    "sourceVersion": "4d962a93",
+    "sourceVersion": "7902c96a",
     "license": "NOASSERTION",
-    "contentHash": "9569b936fdaa2e8adefce7fcdd11ab9fbaabd618e8170897fc1f4ad7d19866b8",
-    "lastHarvestedAt": "2026-12-12T05:47:56.081Z",
+    "contentHash": "1c309d15852a896ade1f74e38ccf399e39bc8ba3c603ac8b5d4cc780405c7a73",
+    "lastHarvestedAt": "2026-12-15T14:07:13.289Z",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard"
   },
   "xinthink-react-native-material-kit": {

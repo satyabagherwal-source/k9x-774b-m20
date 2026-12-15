@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T13:51:20.084Z",
+  "last_updated": "2026-12-15T14:07:31.934Z",
   "total_records": 4122,
   "domains": {
     "A": {
@@ -19772,8 +19772,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "0e311b4f77cfe85a09c0bf54f1abdb4ee7dc763eaa2f6b9a4b6dbcb4161e6350",
-      "created_at": "2026-12-15T12:42:26.564Z"
+      "content_hash": "6480ec6e96d430d0b061ea269f02c66a8d036114e10e029d5fc9609b2fea400d",
+      "created_at": "2026-12-15T14:07:31.934Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -24553,8 +24553,8 @@
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "content_hash": "daa7a444e71fabb1d049556e50f29303df0dec4d07269cbc358058101fca2fc0",
-      "created_at": "2026-12-12T05:47:56.721Z"
+      "content_hash": "1e8ebf88c7bb9889ecbbce6c1950a040a11630df051d1b7ad609fd37cd1852b6",
+      "created_at": "2026-12-15T14:07:13.973Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants",
@@ -24571,8 +24571,8 @@
       "title": "Architecture Intelligence: dicklesworthstone-destructive_command_guard-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-learnings-architecture-intelligence-.md",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
-      "content_hash": "b0da2fe61306e087f44520ccda9e2bce4f7ffa07e901fa56072f3d2816a5ce7d",
-      "created_at": "2026-12-12T05:48:07.675Z"
+      "content_hash": "92f9e90cb52a56b0cdae6d8713f176c2c4f6af930ebc84b3b1aa35d19e7ebc65",
+      "created_at": "2026-12-15T14:07:29.262Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-learnings-core-invariants",
@@ -33443,8 +33443,8 @@
       "title": "Technical Construction Intelligence: smallstep/cli Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-smallstep-cli-technical-construction-intelligence-smallstep-cli-core-invariants.md",
       "repository": "smallstep/cli",
-      "content_hash": "8d8af081b1669430f349657fa7cefb6f6cb21f260455e85e4b25925f05c3bad6",
-      "created_at": "2026-12-14T23:57:48.198Z"
+      "content_hash": "c66b08357aedb24d7cddc5cdf11e983af4d1fda156ba74ee74f823440b047a0c",
+      "created_at": "2026-12-15T14:07:23.384Z"
     },
     "domain_intelligence-technical-construction-intelligence-smallstep-cli-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-smallstep-cli-learnings-core-invariants",
@@ -33452,8 +33452,8 @@
       "title": "Technical Construction Intelligence: smallstep-cli-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-smallstep-cli-learnings-technical-construction-intelligence-smallstep-cli-learni.md",
       "repository": "smallstep-cli-learnings",
-      "content_hash": "9069ef5bcb376304d4f825188f79ad24ced2832b42d4c17ea014ecdda92e2630",
-      "created_at": "2026-12-14T23:58:01.586Z"
+      "content_hash": "c3206cce6d7f5930a400df9fd2dcb45c8340076963affc4917604b78ce8f2860",
+      "created_at": "2026-12-15T14:07:27.969Z"
     },
     "domain_intelligence-architecture-intelligence-karmada-io-karmada-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-karmada-io-karmada-core-invariants",

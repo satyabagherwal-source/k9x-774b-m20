@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T13:51:20.439Z",
+  "last_updated": "2026-12-15T14:07:31.934Z",
   "total_verified_learnings": 9323,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36015,
+  "total_items": 36018,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -247879,9 +247879,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e311b4f77cfe85a09c0bf54f1abdb4ee7dc763eaa2f6b9a4b6dbcb4161e6350",
+      "content_hash": "6480ec6e96d430d0b061ea269f02c66a8d036114e10e029d5fc9609b2fea400d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T12:42:26.564Z"
+      "persisted_at": "2026-12-15T14:07:31.934Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -266139,8 +266139,8 @@
       "slug": "dicklesworthstone-destructive_command_guard",
       "platform": "github",
       "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
-      "source_version": "4d962a93",
-      "content_hash": "9569b936fdaa2e8adefce7fcdd11ab9fbaabd618e8170897fc1f4ad7d19866b8",
+      "source_version": "7902c96a",
+      "content_hash": "1c309d15852a896ade1f74e38ccf399e39bc8ba3c603ac8b5d4cc780405c7a73",
       "dossier_path": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "promoted_rules": [
@@ -266218,6 +266218,11 @@
           "number": 13618,
           "title": "Repair three cli_e2e tests that fail on build workers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14176,
+          "title": "a recursive Deno.remove outside a temp dir blocks like fs.rmSync [skip",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -266225,7 +266230,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T05:47:55.709Z",
+      "verified_at": "2026-12-15T14:07:12.929Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266267,10 +266272,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "source_version": "4d962a93",
-      "content_hash": "daa7a444e71fabb1d049556e50f29303df0dec4d07269cbc358058101fca2fc0",
+      "source_version": "7902c96a",
+      "content_hash": "1e8ebf88c7bb9889ecbbce6c1950a040a11630df051d1b7ad609fd37cd1852b6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T05:47:56.721Z"
+      "persisted_at": "2026-12-15T14:07:13.973Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma",
@@ -266280,9 +266285,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in dicklesworthstone-destructive_command_guard-learnings",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
       "source_version": "HEAD",
-      "content_hash": "f1f02684915602089a2f9a3e50bc20382842815241a49e23a891e8ef84ad6f55",
+      "content_hash": "180be8369fe5078266df1f3675a37611f721f61a5ebdc59af1278f4c2e30f5df",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T05:48:07.959Z"
+      "persisted_at": "2026-12-15T14:07:29.520Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_",
@@ -266292,9 +266297,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dicklesworthstone-destructive_command_guard-learnings",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
       "source_version": "HEAD",
-      "content_hash": "b439c1bb702772b39606480ce64bc4213618eaf547474e794247b95d0a6268a6",
+      "content_hash": "6e260ed9d961381081fc506aeb2bb6a1941c6c0e28b7e0f43e52194b76c7447a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T05:48:08.425Z"
+      "persisted_at": "2026-12-15T14:07:29.751Z"
     },
     "rule-8661": {
       "learning_id": "rule-8661",
@@ -266366,9 +266371,9 @@
       "title": "Architecture Intelligence: dicklesworthstone-destructive_command_guard-learnings Core Invariants",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
       "source_version": "HEAD",
-      "content_hash": "b0da2fe61306e087f44520ccda9e2bce4f7ffa07e901fa56072f3d2816a5ce7d",
+      "content_hash": "92f9e90cb52a56b0cdae6d8713f176c2c4f6af930ebc84b3b1aa35d19e7ebc65",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T05:48:07.675Z"
+      "persisted_at": "2026-12-15T14:07:29.262Z"
     },
     "rule-8662": {
       "learning_id": "rule-8662",
@@ -285933,25 +285938,25 @@
       "rule_number": 8879,
       "title": "Empirical Invariant Guard in go.mod",
       "source_url": "https://github.com/smallstep/cli",
-      "source_version": "fa2a3b4a",
+      "source_version": "b685c866",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-14T23:57:47.099Z"
+      "verified_at": "2026-12-15T14:07:22.377Z"
     },
     "candidate_directive-empirical-invariant-guard-in-go-mod": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-go-mod",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-NOBT-empirical-invariant-guard-in-go-mod.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-02BS-empirical-invariant-guard-in-go-mod.md",
       "title": "Empirical Invariant Guard in go.mod",
       "repository": "smallstep-cli-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3fda4766e2823bf2f94047eed8046aab7de47ae2fee719036bc1972bbc4cd4b",
+      "content_hash": "59f4ae2f06501e502a3a7fe37b899eb35aaba3ee95ec94109bfc5141edd981b2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T23:58:01.193Z"
+      "persisted_at": "2026-12-15T14:07:27.689Z"
     },
     "domain_intelligence-architecture-intelligence-krakend-krakend-ce-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-krakend-krakend-ce-core-invariants",
@@ -309409,8 +309414,8 @@
       "slug": "smallstep-cli",
       "platform": "github",
       "source_url": "https://github.com/smallstep/cli",
-      "source_version": "fa2a3b4a",
-      "content_hash": "7d7c9a4f77604cb86453fa6f37ba70fbffa5927068468e27a517f36a2c50d196",
+      "source_version": "b685c866",
+      "content_hash": "6b0300649c6f5612e996a3a60e7c8b5d9caa91953fb5e96859b5e63ac0b23fde",
       "dossier_path": "07_PROJECT_LEARNING/smallstep-cli-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/smallstep-cli-learnings.md",
       "promoted_rules": [
@@ -309435,7 +309440,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T23:57:47.099Z",
+      "verified_at": "2026-12-15T14:07:22.377Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -309451,10 +309456,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-smallstep-cli-technical-construction-intelligence-smallstep-cli-core-invariants.md",
       "title": "Technical Construction Intelligence: smallstep/cli Core Invariants",
       "repository": "smallstep/cli",
-      "source_version": "fa2a3b4a",
-      "content_hash": "8d8af081b1669430f349657fa7cefb6f6cb21f260455e85e4b25925f05c3bad6",
+      "source_version": "b685c866",
+      "content_hash": "c66b08357aedb24d7cddc5cdf11e983af4d1fda156ba74ee74f823440b047a0c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T23:57:48.198Z"
+      "persisted_at": "2026-12-15T14:07:23.384Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-smallstep-cli": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-smallstep-cli",
@@ -309463,10 +309468,10 @@
       "relative_path": "08_VERIFICATION/smallstep-cli-verification-protocol-empirical-defect-shield-for-smallstep-cli.md",
       "title": "Verification Protocol: Empirical Defect Shield for smallstep/cli",
       "repository": "smallstep/cli",
-      "source_version": "fa2a3b4a",
-      "content_hash": "476caafc5578c3f5b8582f6280c61b9e11471f925170f6ea6ee12836718f20b7",
+      "source_version": "b685c866",
+      "content_hash": "8c37b28d3e7ccc5e9fbf8de6c3a9e01e529e5797bfed46d5d168c99fb49c63db",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T23:57:48.499Z"
+      "persisted_at": "2026-12-15T14:07:23.663Z"
     },
     "rule-9246": {
       "learning_id": "rule-9246",
@@ -309502,9 +309507,9 @@
       "title": "Technical Construction Intelligence: smallstep-cli-learnings Core Invariants",
       "repository": "smallstep-cli-learnings",
       "source_version": "HEAD",
-      "content_hash": "9069ef5bcb376304d4f825188f79ad24ced2832b42d4c17ea014ecdda92e2630",
+      "content_hash": "c3206cce6d7f5930a400df9fd2dcb45c8340076963affc4917604b78ce8f2860",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T23:58:01.586Z"
+      "persisted_at": "2026-12-15T14:07:27.969Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-smallstep-cli-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-smallstep-cli-learnings",
@@ -309514,9 +309519,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for smallstep-cli-learnings",
       "repository": "smallstep-cli-learnings",
       "source_version": "HEAD",
-      "content_hash": "39d5292365c389dc1e2774588acd5413027fcdfedaeb65bfc761e9497f71c764",
+      "content_hash": "9ca98f43a32509235a57e52f7b986bfb347a3d0434cbbb3637eb4d6215777b0a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T23:58:01.892Z"
+      "persisted_at": "2026-12-15T14:07:28.235Z"
     },
     "candidate_directive-map-network-and-auth-token-errors-to-callable-error-codes": {
       "item_id": "candidate_directive-map-network-and-auth-token-errors-to-callable-error-codes",
@@ -503907,6 +503912,44 @@
       "content_hash": "67b904e0bbcbfb2499f76ee4178f6a5cd1557fc8e43f8b243baf2e3a7763f129",
       "domain_letter": "F",
       "persisted_at": "2026-12-15T13:51:17.251Z"
+    },
+    "rule-14176": {
+      "learning_id": "rule-14176",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14176,
+      "title": "a recursive Deno.remove outside a temp dir blocks like fs.rmSync [skip",
+      "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
+      "source_version": "7902c96a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T14:07:12.929Z"
+    },
+    "candidate_directive-a-recursive-deno-remove-outside-a-temp-dir-blocks-like-fs-rmsync-skip": {
+      "item_id": "candidate_directive-a-recursive-deno-remove-outside-a-temp-dir-blocks-like-fs-rmsync-skip",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZRI3-a-recursive-deno-remove-outside-a-temp-dir-blocks-like-fs-rmsync-skip.md",
+      "title": "a recursive Deno.remove outside a temp dir blocks like fs.rmSync [skip",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "source_version": "7902c96a",
+      "content_hash": "c2daa00eba87d8aba05be7ebfb83126726d077e51758b51b5b3fc770ce8edbba",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T14:07:13.661Z"
+    },
+    "candidate_directive-heredoc-a-recursive-deno-remove-outside-a-temp-dir-blocks-like-fs-rmsync-skip": {
+      "item_id": "candidate_directive-heredoc-a-recursive-deno-remove-outside-a-temp-dir-blocks-like-fs-rmsync-skip",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-03AW-heredoc-a-recursive-deno-remove-outside-a-temp-dir-blocks-like-fs-rmsync-skip.md",
+      "title": "heredoc): a recursive Deno.remove outside a temp dir blocks like fs.rmSync [skip",
+      "repository": "dicklesworthstone-destructive_command_guard-learnings",
+      "source_version": "HEAD",
+      "content_hash": "11df8146b621e51fe0fb43378d3bba84d5ec005b460ba5c2344b639be7052c27",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T14:07:28.953Z"
     }
   },
   "ai-builder-brain": {

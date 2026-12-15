@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T13:50:34.359Z",
+  "last_updated": "2026-12-15T14:07:22.741Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3561,14 +3561,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-smallstep-cli",
-      "content_hash": "7d7c9a4f77604cb86453fa6f37ba70fbffa5927068468e27a517f36a2c50d196",
-      "verified_at": "2026-12-14T23:57:47.482Z",
+      "content_hash": "6b0300649c6f5612e996a3a60e7c8b5d9caa91953fb5e96859b5e63ac0b23fde",
+      "verified_at": "2026-12-15T14:07:22.741Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T23:57:47.482Z"
+      "last_updated": "2026-12-15T14:07:22.741Z"
     },
     "Ontos-AI/knowhere": {
       "repository": "Ontos-AI/knowhere",
@@ -9336,14 +9336,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
-      "content_hash": "9569b936fdaa2e8adefce7fcdd11ab9fbaabd618e8170897fc1f4ad7d19866b8",
-      "verified_at": "2026-12-12T05:47:56.091Z",
+      "content_hash": "1c309d15852a896ade1f74e38ccf399e39bc8ba3c603ac8b5d4cc780405c7a73",
+      "verified_at": "2026-12-15T14:07:13.298Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T05:47:56.091Z"
+      "last_updated": "2026-12-15T14:07:13.298Z"
     },
     "xinthink/react-native-material-kit": {
       "repository": "xinthink/react-native-material-kit",

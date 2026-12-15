@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-15T12:42:11.329Z",
-    "lastVerified": "2026-12-15T12:42:11.329Z",
+    "lastChecked": "2026-12-15T14:07:21.486Z",
+    "lastVerified": "2026-12-15T14:07:21.486Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T13:50:38.291Z",
-    "lastVerified": "2026-12-15T13:50:38.291Z",
+    "lastChecked": "2026-12-15T14:07:26.440Z",
+    "lastVerified": "2026-12-15T14:07:26.440Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -446,22 +446,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "smallstep-cli": {
-    "name": "cli",
+    "name": "smallstep/cli",
     "officialUrl": "https://github.com/smallstep/cli",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T05:49:41.671Z",
-    "lastVerified": "2026-12-15T05:49:41.671Z",
+    "lastChecked": "2026-12-15T14:07:21.588Z",
+    "lastVerified": "2026-12-15T14:07:21.588Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-smallstep-cli",
-    "contentHash": "7d7c9a4f77604cb86453fa6f37ba70fbffa5927068468e27a517f36a2c50d196",
+    "contentHash": "6b0300649c6f5612e996a3a60e7c8b5d9caa91953fb5e96859b5e63ac0b23fde",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "fa2a3b4a"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -1381,9 +1380,9 @@
   "go-kratos-kratos": {
     "name": "kratos",
     "officialUrl": "https://github.com/go-kratos/kratos",
-    "lastChecked": "2026-12-14T10:44:26.087Z",
+    "lastChecked": "2026-12-15T14:07:14.026Z",
     "revisionIdentifier": "56cfd65d",
-    "lastVerified": "2026-12-14T10:44:26.087Z"
+    "lastVerified": "2026-12-15T14:07:14.026Z"
   },
   "build-trust-ockam": {
     "name": "ockam",
@@ -5350,11 +5349,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dicklesworthstone-destructive_command_guard": {
-    "name": "destructive_command_guard",
+    "name": "Dicklesworthstone/destructive_command_guard",
     "officialUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
-    "lastChecked": "2026-12-14T01:10:42.128Z",
-    "revisionIdentifier": "4d962a93",
-    "lastVerified": "2026-12-14T01:10:42.128Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-15T14:07:11.489Z",
+    "lastVerified": "2026-12-15T14:07:11.489Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
+    "contentHash": "1c309d15852a896ade1f74e38ccf399e39bc8ba3c603ac8b5d4cc780405c7a73",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 19,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-sentence-transformers-all-mpnet-base-v2": {
     "name": "sentence-transformers/all-mpnet-base-v2",
@@ -7121,9 +7130,9 @@
   "oracle-devrel-oracle-ai-developer-hub": {
     "name": "oracle-ai-developer-hub",
     "officialUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
-    "lastChecked": "2026-12-14T07:20:40.677Z",
+    "lastChecked": "2026-12-15T14:07:18.852Z",
     "revisionIdentifier": "5ea8ccdc",
-    "lastVerified": "2026-12-14T07:20:40.677Z"
+    "lastVerified": "2026-12-15T14:07:18.852Z"
   },
   "hf-nokeepai-qwen4-35b-a3b-unbound-gguf": {
     "name": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
@@ -9978,5 +9987,19 @@
     "lastChecked": "2026-12-15T13:50:20.320Z",
     "revisionIdentifier": "19825faa",
     "lastVerified": "2026-12-15T13:50:20.320Z"
+  },
+  "rehypejs-rehype": {
+    "name": "rehype",
+    "officialUrl": "https://github.com/rehypejs/rehype",
+    "lastChecked": "2026-12-15T14:07:08.926Z",
+    "revisionIdentifier": "f144d7f7",
+    "lastVerified": "2026-12-15T14:07:08.926Z"
+  },
+  "relatedcode-progresshud": {
+    "name": "ProgressHUD",
+    "officialUrl": "https://github.com/relatedcode/ProgressHUD",
+    "lastChecked": "2026-12-15T14:07:11.301Z",
+    "revisionIdentifier": "25471d6e",
+    "lastVerified": "2026-12-15T14:07:11.301Z"
   }
 }

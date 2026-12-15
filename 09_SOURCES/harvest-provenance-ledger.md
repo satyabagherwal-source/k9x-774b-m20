@@ -19161,3 +19161,5 @@ Every entry in this ledger must capture:
 | `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `854dbca6` | Multi-dimensional audit evidence | 2026-12-15T13:50:28.593Z |
 | `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `cb78c223` | Multi-dimensional audit evidence | 2026-12-15T13:50:34.348Z |
 | `learn-dom-d-1c608839` | `project://kividbio-kividb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kividbio-kividb-learnings.md` | 2026-12-15T13:51:16.422Z |
+| `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `7902c96a` | Multi-dimensional audit evidence | 2026-12-15T14:07:13.289Z |
+| `learn-github-smallstep-cli` | `https://github.com/smallstep/cli` | `b685c866` | Multi-dimensional audit evidence | 2026-12-15T14:07:22.732Z |

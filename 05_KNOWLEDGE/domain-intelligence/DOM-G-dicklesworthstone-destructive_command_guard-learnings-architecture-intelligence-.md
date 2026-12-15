@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T05:48:07.224Z",
+  "timestamp": "2026-12-15T14:07:28.782Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dicklesworthstone-destructive_command_guard-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dicklesworthstone-destructive_command_guard-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T05:48:07.224Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T14:07:28.782Z`  
 > **Learning ID**: `LEARN-EVO-dicklesworthstone-destructive_command_guard-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dicklesworthstone-destructive_command_guard-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source**: github ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
-> **Source Version**: `4d962a93`  
+> **Source Version**: `7902c96a`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T05:47:54.421Z  
+> **Timestamp**: 2026-12-15T14:07:11.649Z  
 > **Learning ID**: `learn-github-dicklesworthstone-destructive_command_guard`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T05:47:54.414Z  
+> **Harvest Timestamp**: 2026-12-15T14:07:11.489Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fast Rust safety hook that blocks destructive shell, git, and filesystem commands before AI coding agents run them. 50+ security packs (databases, Kubernetes, Docker, cloud, Terraform), heredoc/inline-script scanning, CI scan mode, and explain mode; works with Claude Code, Codex, Gemini, Copilot, Cursor, and more.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6429 stars
+- **Stars / Engagement**: 6437 stars
 
 ---
 
@@ -2537,373 +2537,343 @@ pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanErr
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ceb2470a` (2026-12-12)
-**Commit Message**: Repair three cli_e2e tests that fail on build workers
+### Incident Patch 1: `63f1ea0d` (2026-12-15)
+**Commit Message**: fix(heredoc): a recursive Deno.remove outside a temp dir blocks like fs.rmSync [skip ci]
 
-allow_rejects_group_prefix_pack_id still expected `dcg allow` to succeed
-without a terminal. 91eeaa91 made approval grants require one, so the
-valid-pack half failed and the rejected-pack half could pass for the wrong
-reason. Both halves now answer the dialog through the approval terminal
-helper, and the rejection must name the unknown pack.
+`rmSync('/project', {recursive: true})` in a TypeScript heredoc blocks
+(heredoc.typescript.fs_rmsync.non_temp, #455), but the Deno spelling of
+the same tree delete was warn-only:
 
-doctor_fix_installs_hook_and_config and
-project_install_hook_runs_without_interactive_path compared the recorded
-hook with Cargo's path for the binary. Linux reports a running executable
-with symlinks resolved, and the workers reach this checkout through a
-linked directory, so a correct hook did not match. They now expect the
-resolved path on Linux.
+  deno run - <<'TS'
+  await Deno.remove('/project', {recursive: true});
+  TS
 
-The failures predate c77ea71c (bd-r0j4), which only changes self-heal.
-cli_e2e: 295 passed. codex_hook_protocol: 104 passed. Clippy is clean.
+The TypeScript refinement already treats deno_remove as a delete that
+needs `recursive: true` and blocks catastrophic paths; the rule was
+missing only from is_recursive_delete_rule, the list that gives a
+literal non-temp target the #455 block. It is added there, so the
+row a0ab9bb4 put in typescript_runners_apply_the_embedded_program_rules
+(failing since it landed) now passes. The same holds for `deno eval`.
+
+Unchanged: a non-recursive `Deno.remove('./notes.txt')`, a recursive
+delete under a temp directory (`/tmp/scratch/x`), and dynamic targets.
+Both are added to the test's allow rows. The regex fallback used when
+the AST pass times out has no Deno sink at all; that is unchanged here.
+
+docs/patterns.md notes the new `.non_temp` id for deno_remove.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `tests/cli_e2e.rs` (modified, +27/-12)
+**File**: `docs/patterns.md` (modified, +3/-1)
 ```diff
-@@ -21,6 +21,19 @@ fn dcg_binary() -> std::path::PathBuf {
-     std::path::PathBuf::from(env!("CARGO_BIN_EXE_dcg"))
+@@ -368,7 +368,9 @@ Some patterns refine their rule IDs based on detected arguments:
+   (example: `heredoc.javascript.fs_rmsync.catastrophic`). The receiver is a
+   metavariable, so one rule covers every spelling — `fs.rm`, `fs.promises.rm`,
+   `fsPromises.rm` and `require('fs').promises.rm` all report `fs_rm`.
+-- For TypeScript `deno_remove`, a catastrophic path appends `.catastrophic`.
++- For TypeScript `deno_remove`, a catastrophic path appends `.catastrophic`,
++  and a `recursive: true` delete of another literal path outside a temp
++  directory appends `.non_temp`, as `fs.rmSync` does.
+ - For Ruby `FileUtils`/`File`/`Dir` patterns, catastrophic paths append
+   `.catastrophic`. Every operand counts, including list and `%w[...]` elements
+   and parenless calls (`FileUtils.rm_rf ["/tmp/x", "/"]` is catastrophic).
+```
+
+**File**: `src/ast_pattern_engine.rs` (modified, +4/-0)
+```diff
+@@ -6551,6 +6551,10 @@ fn is_recursive_delete_rule(rule_id: &str) -> bool {
+             | "heredoc.typescript.fs_rmdirsync"
+             | "heredoc.typescript.fs_rm"
+             | "heredoc.typescript.fs_rmdir"
++            // `Deno.remove`/`removeSync` with `recursive: true` deletes a tree
++            // like `fs.rmSync`; the TypeScript arm already requires that
++            // option, so only the literal non-temp target was missing.
++            | "heredoc.typescript.deno_remove"
+     )
  }
  
-+/// The path dcg records for itself when it installs a hook. Linux reports a
-+/// running executable with symlinks resolved, so a checkout reached through a
-+/// linked directory is recorded by its real path.
-+fn recorded_dcg_path() -> String {
-+    let binary = dcg_binary();
-+    let recorded = if cfg!(target_os = "linux") {
-+        binary.canonicalize().expect("resolve the test binary")
-+    } else {
-+        binary
-+    };
-+    recorded.to_string_lossy().into_owned()
-+}
-+
- /// Helper to run dcg with arguments and capture output.
- ///
- /// Hermetic, for the same reason `tests/golden_artifacts.rs` is: without an
-@@ -788,38 +801,40 @@ fn fail_closed_oversized_input_is_denied() {
-     );
- }
- 
--/// Run a `dcg` subcommand with an isolated HOME/XDG and capture output.
--fn run_dcg_subcmd(args: &[&str]) -> std::process::Output {
-+/// Run a `dcg` subcommand with an isolated HOME/XDG on a terminal where the
-+/// operator confirms any approval dialog, and capture output.
-+fn run_dcg_subcmd_confirmed(args: &[&str]) -> std::process::Output {
-     let temp = tempfile::tempdir().expect("failed to create temp dir");
-     let home_dir = temp.path().join("home");
-     let xdg_config_dir = temp.path().join("xdg_config");
-     std::fs::create_dir_all(&home_dir).unwrap();
-     std::fs::create_dir_all(&xdg_config_dir).unwrap();
--    Command::new(dcg_binary())
-+    let mut command = Command::new(dcg_binary());
-+    command
-         .env_clear()
-         .env("HOME", &home_dir)
-         .env("USERPROFILE", &home_dir)
-         .env("XDG_CONFIG_HOME", &xdg_config_dir)
-         .env("DCG_ALLOWLIST_SYSTEM_PATH", "")
-         .current_dir(temp.path())
--        .args(args)
--        .output()
--        .expect("failed to run dcg subcommand")
-+        .args(args);
-+    approval_terminal::run(&command, "y")
- }
- 
- #[test]
- fn allow_rejects_group_prefix_pack_id() {
-     // Regression (issue #162): a bare group prefix like `core` can never match
-     // (allowlist matching is on the full concrete pack id), so it must be
-     // rejected rather than written as a silent no-op entry.
--    let bad = run_dcg_subcmd(&["allow", "--reason", "test", "core:reset-hard"]);
-+    let bad = run_dcg_subcmd_confirmed(&["allow", "--reason", "test", "core:reset-hard"]);
-+    let bad_stderr = String::from_utf8_lossy(&bad.stderr);
-     assert!(
--        !bad.status.success(),
--        "`dcg allow core:reset-hard` must be rejected (group prefix never matches)"
-+        !bad.status.success() && bad_stderr.contains("Unknown pack ID 'core'"),
-+        "`dcg allow core:reset-hard` must be rejected (group prefix never matches).\nstderr: {bad_stderr}"
-     );
- 
-     // The exact concrete pack id is still accepted.
--    let good = run_dcg_subcmd(&["allow", "--reason", "ok", "core.git:reset-hard"]);
-+    let good = run_dcg_subcmd_confirmed(&["allow", "--reason", "ok", "core.git:reset-hard"]);
-     assert!(
-         good.status.success(),
-         "`dcg allow core.git:reset-hard` (valid concrete pack) must succeed.\nstderr: {}",
-@@ -7307,7 +7322,7 @@ mod config_tests {
-             .and_then(|h| h.get("PreToolUse"))
-             .and_then(|arr| arr.as_array())
-             .expect("PreToolUse array");
--        let expected_dcg = dcg_binary().to_string_lossy().into_owned();
-+        let expected_dcg = recorded_dcg_path();
-         let has_dcg = hooks.iter().any(|entry| {
-             entry.get("matcher").and_then(|m| m.as_str()) == Some("Bash|PowerShell|Monitor")
-                 && entry
-@@ -7393,7 +7408,7 @@ mod config_tests {
-             .expect("hook command");
-         assert_ne!(command, "dcg");
-         assert!(
--            command.contains(binary.to_string_lossy().as_ref()),
-+            command.contains(&recorded_dcg_path()),
-             "hook must name the exact test binary: {command}"
-         );
- 
+```
+
+**File**: `src/evaluator.rs` (modified, +4/-0)
+```diff
+@@ -57424,6 +57424,10 @@ mod tests {
+             "ts-node -e 'const n: number = 1; console.log(n)'",
+             r#"env printf '%s' tsx -e 'require("fs").rmSync("/project", {recursive: true})'"#,
+             r#"env npx other-tool tsx -e 'require("fs").rmSync("/project", {recursive: true})'"#,
++            // A recursive Deno delete under a temp directory, and a
++            // non-recursive one, keep the ordinary policy.
++            "deno run - <<'TS'\nawait Deno.remove('/tmp/scratch/x', {recursive: true});\nTS",
++            "deno run - <<'TS'\nawait Deno.remove('./notes.txt');\nTS",
+         ] {
+             let result = evaluate_with_pack_ids_in_dialect(
+                 command,
 ```
 
 ---
 
-### Incident Patch 2: `c77ea71c` (2026-12-12)
-**Commit Message**: Keep a Cargo build of dcg from replacing the installed hook
+### Incident Patch 2: `a9f262d4` (2026-12-14)
+**Commit Message**: fix(posix): a path executable's plain argument expansions cannot rebind it (#710) [skip ci]
 
-Self-heal registered whichever dcg binary was running. A cargo run, a
-piped repro, or an integration test with the real HOME wrote that build
-tree path into the user's Claude settings. After the target directory
-was cleaned, the hook named a missing file and Claude Code ran every
-command unguarded. The installed dcg was no longer the binary being
-invoked, so nothing healed the setting. That is bd-r0j4, seen on fleet
-workers whose hook pointed at a reaped debug/dcg.
+`S=/opt/x/tool; $S zoom "$B"; $S zoom "$B"` denied the second `$S` as
+"an earlier executable-variable invocation can change this shell binding":
+the hazard check treated any `$` in the first call's arguments as able to
+assign in the parent shell.
 
-ensure_hook_registered_inner now returns before registration when the
-running executable is a Cargo artifact and DCG_SELF_HEAL_HOOK is not an
-explicit true value. is_cargo_build_output treats deps/ as the parent
-artifact directory and recognizes a sibling .cargo-lock, a .fingerprint
-directory, or a dep-info file beside the binary. An installed
-.local/bin/dcg and a directory that is merely named deps are not build
-trees. parse_env_bool is pub(crate) so the hook path and the config
-parser share one reading of the override. The override exists for tests
-that redirect HOME and still need to exercise self-heal.
+A command named by a path (`/opt/x/tool`) is always a file to run, never a
+builtin or a function that could rebind, so for it only expansions that can
+assign now count (`posix_words_may_assign`): `${x:=y}`, `${x=y}` and any other
+non-plain `${…}`, `$((…))`, `$[…]`, and command substitutions
+(conservatively). A plain `$B`, `"$B"`, `${B}`, `$1` or `$@` only reads;
+`$'…'` is skipped with the shared ANSI-C reader. Bare names keep the broad
+check, since they may name a function.
 
-The unit test builds those layouts under a temp direc
+Tests: tests/repro_710_path_executable_rebinding.rs and
+`only_assigning_expansions_can_rebind_after_a_path_executable_issue_710`.
 
-**File**: `src/cli.rs` (modified, +83/-0)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/evaluator.rs` (modified, +95/-1)
 ```diff
-@@ -21643,10 +21643,50 @@ fn ensure_hook_registered_inner(
-         crate::agent::Agent::ClaudeCode | crate::agent::Agent::Unknown => claude_settings_path(),
-         _ => default_claude_settings_path(),
-     };
-+    if is_cargo_build_output(&current_dcg_executable()?) && !self_heal_explicitly_enabled() {
-+        return Ok(());
+@@ -17659,7 +17659,75 @@ fn modeled_posix_invocation_may_mutate_bindings(command: &str) -> bool {
+         }
+         // Arithmetic and parameter expansions can also assign in the parent
+         // shell even when the receiving command itself is an external tool.
+-        || contains_dynamic_shell_output(command)
++        // A command named by a path (`/opt/x/tool`) is always a file to run,
++        // never a builtin or a function that could rebind, so only its
++        // arguments' assigning expansions count (#710); any other name keeps
++        // the broad reading.
++        || if first.contains('/') {
++            posix_words_may_assign(command)
++        } else {
++            contains_dynamic_shell_output(command)
++        }
++}
++
++/// Whether expanding `command`'s words can assign a variable in the current
++/// shell (#710): an arithmetic expansion (`$((x=1))`, `$[…]`), a
++/// parameter expansion other than a plain name, positional or special
++/// parameter (`${x:=y}`, `${x=y}`, bash's `${ cmd; }`), or a command
++/// substitution (conservatively). A plain `$NAME`, `"$NAME"`, `${NAME}`, `$1`
++/// or `$@` only reads. Single-quoted text is literal.
++fn posix_words_may_assign(command: &str) -> bool {
++    let bytes = command.as_bytes();
++    let mut index = 0usize;
++    let mut in_single = false;
++    let mut in_double = false;
++    while index < bytes.len() {
++        let byte = bytes[index];
++        if in_single {
++            if byte == b'\'' {
++                in_single = false;
++            }
++            index += 1;
++            continue;
++        }
++        match byte {
++            b'\\' => {
++                index += 2;
++                continue;
++            }
++            b'\'' if !in_double => in_single = true,
++            b'"' => in_double = !in_double,
++            b'`' => return true,
++            // `$'…'` escapes its quotes with a backslash (#696); skip it whole
++            // so a following expansion is not read as quoted.
++            b'$' if !in_double && bytes.get(index + 1) == Some(&b'\'') => {
++                index = crate::context::skip_ansi_c_quoted(bytes, index + 2);
++                continue;
++            }
++            b'$' => match bytes.get(index + 1) {
++                Some(b'(' | b'[') => return true,
++                Some(b'{') => {
++                    let Some(close) = bytes[index + 2..].iter().position(|&b| b == b'}') else {
++                        return true;
++                    };
++                    let inner = &command[index + 2..index + 2 + close];
++                    let plain = (inner.starts_with(|c: char| c.is_ascii_alphabetic() || c == '_')
++                        && inner.chars().all(|c| c.is_ascii_alphanumeric() || c == '_'))
++                        || (!inner.is_empty() && inner.chars().all(|c| c.is_ascii_digit()))
++                        || matches!(inner, "@" | "*" | "#" | "?" | "$" | "!" | "-");
++                    if !plain {
++                        return true;
++                    }
++                    index += 3 + close;
++                    continue;
++                }
++                _ => {}
++            },
++            _ => {}
++        }
++        index += 1;
 +    }
-     let lock_path = self_heal_lock_path(&settings_path);
-     ensure_hook_registered_at(&settings_path, &lock_path)
++    false
  }
  
-+/// Whether `executable` is an artifact in a directory Cargo builds into.
-+///
-+/// Self-heal registers the running binary as the user's hook. Run from a
-+/// build tree (`cargo run`, a piped repro, an integration test without
-+/// `DCG_SELF_HEAL_HOOK=0`), it replaced the installed dcg in the real
-+/// settings with that build. Once the build tree was cleaned the hook named
-+/// a missing file, Claude Code ran every command unguarded, and nothing
-+/// healed it because the installed dcg was no longer invoked (bd-r0j4: root
-+/// on two fleet workers pointed at reaped `debug/dcg` builds).
-+///
-+/// Cargo marks each artifact directory with `.cargo-lock` (classic layout:
-+/// also `.fingerprint/`, with test binaries in `deps/`) and writes a
-+/// `<binary>.d` dep-info file beside uplifted binaries.
-+fn is_cargo_build_output(executable: &std::path::Path) -> bool {
-+    let Some(directory) = executable.parent() else {
-+        return false;
-+    };
-+    let artifacts = if directory.file_name().is_some_and(|name| name == "deps") {
-+        directory.parent().unwrap_or(directory)
-+    } else {
-+        directory
-+    };
-+    artifacts.join(".cargo-lock").is_file()
-+        || artifacts.join(".fingerprint").is_dir()
-+        || executable.with_extension("d").is_file()
-+}
-+
-+/// `DCG_SELF_HEAL_HOOK` set to a true value lets a build-tree binary heal,
-+/// for tests that redirect HOME to check self-heal itself.
-+fn self_heal_explicitly_enabled() -> bool {
-+    std::env::var("DCG_SELF_HEAL_HOOK")
-+        .ok()
-+        .as_deref()
-+        .and_then(crate::config::parse_env_bool)
-+        == Some(true)
-+}
-+
- /// Path to the advisory lock file that serializes concurrent self-heal
- /// writers of `settings_path`.
- ///
-@@ -37835,6 +37875,49 @@ added_at = 2026-08-01T12:00:00Z
-         );
+ fn invalidate_modeled_posix_bindings(
+@@ -56789,6 +56857,32 @@ mod tests {
+         }
      }
  
 +    #[test]
-+    fn build_tree_binaries_are_cargo_build_output_installed_ones_are_not() {
-+        let root = tempfile::tempdir().unwrap();
-+        let place = |relative: &str, markers: &[&str]| {
-+            let executable = root.path().join(relative);
-+            let directory = executable.parent().unwrap();
-+            std::fs::create_dir_all(directory).unwrap();
-+            std::fs::write(&executable, b"").unwrap();
-+            for marker in markers {
-+                let marker = root.path().join(marker);
-+                if marker.extension().is_some_and(|ext| ext == "d")
-+                    || marker.file_name().is_some_and(|name| name == ".cargo-lock")
-+                {
-+                    std::fs::write(marker, b"").unwrap();
-+                } else {
-+                    std::fs::create_dir_all(marker).unwrap();
-+                }
-+            }
-+            executable
-+        };
-+        // The layout found on vmi1152480: .cargo-lock and dcg.d, no .fingerprint.
-+        let uplifted = place(
-+            "target-revdcg/debug/dcg",
-+            &[
-+                "target-revdcg/debug/.cargo-lock",
-+                "target-revdcg/debug/dcg.d",
-+            ],
-+        );
-+        assert!(is_cargo_build_output(&uplifted));
-+        let test_binary = place("t/debug/deps/dcg-0123abcd", &["t/debug/.cargo-lock"]);
-+        assert!(is_cargo_build_output(&test_binary));
-+        let classic = place("c/release/dcg", &["c/release/.fingerprint"]);
-+        assert!(is_cargo_build_output(&classic));
-+        let dep_info_only = place("odd/dcg", &["odd/dcg.d"]);
-+        assert!(is_cargo_build_output(&dep_info_only));
-+
-+        let installed = place(".local/bin/dcg", &[]);
-+        assert!(!is_cargo_build_output(&installed));
-+        // A directory merely named deps is not a build tree.
-+        let deps_named = place("opt/deps/dcg", &[]);
-+        assert!(!is_cargo_build_output(&deps_named));
++    fn only_assigning_expansions_can_rebind_after_a_path_executable_issue_710() {
++        for command in [
++            r#"/opt/x/tool zoom "$B""#,
++            "/opt/x/tool zoom $B ${B} $1 $@ \"${10}\"",
++            "/opt/x/tool zoom 'a ${x:=y} $((x=1))'",
++            r"/opt/x/tool zoom $'it\'s'",
++            "/opt/x/tool *.txt ~/x {a,b}",
++        ] {
++            assert!(!posix_words_may_assign(command), "{command:?}");
++        }
++        for command in [
++            "/opt/x/tool zoom ${S:=bash}",
++            "/opt/x/tool zoom ${S=bash}",
++            "/opt/x/tool zoom \"${S:-x}\"",
++            "/opt/x/tool zoom $((S=1))",
++            "/opt/x/tool zoom $[S=1]",
++            "/opt/x/tool zoom $(true)",
++            "/opt/x/tool zoom `true`",
++            r"/opt/x/tool zoom $'\''${S:=bash}",
++            "/opt/x/tool zoom ${S",
++        ] {
++            assert!(posix_words_may_assign(command), "{command:?}");
++        }
 +    }
 +
-     #[test]
-     fn self_heal_at_repairs_isolated_settings_end_to_end() {
-         // End-to-end through the real repair path (lock + atomic replace)
+     fn assert_xargs_branch_rule(command: &str, segment: &str, expected: &str) {
+         for dialect in [ShellDialect::Posix, ShellDialect::Unknown] {
+             let result = evaluate_with_pack_ids_in_dialect(command, &["core.git"], dialect);
 ```
 
-**File**: `src/config.rs` (modified, +1/-1)
+**File**: `tests/repro_710_path_executable_rebinding.rs` (added, +45/-0)
 ```diff
-@@ -6288,7 +6288,7 @@ history_window = "24h"
-     }
- }
- 
--fn parse_env_bool(value: &str) -> Option<bool> {
-+pub(crate) fn parse_env_bool(value: &str) -> Option<bool> {
-     match value.trim().to_ascii_lowercase().as_str() {
-         "1" | "true" | "yes" | "y" | "on" => Some(true),
-         "0" | "false" | "no" | "n" | "off" => Some(false),
-```
-
-**File**: `tests/codex_hook_protocol.rs` (modified, +66/-0)
-```diff
-@@ -3242,6 +3242,8 @@ fn redirected_home_receives_every_hook_write() {
-         .env("PATH", std::env::var("PATH").unwrap_or_default())
-         .env("HOME", home.path())
-         .env("USERPROFILE", home.path())
-+        // A build-tree binary self-heals only on explicit request (bd-r0j4).
-+        .env("DCG_SELF_HEAL_HOOK", "1")
-         .env("NO_COLOR", "1")
-         .env("DCG_HOOK_TIMEOUT_MS", SEMANTIC_TEST_TIMEOUT_MS)
-         .stdin(Stdio::piped())
-@@ -3302,6 +3304,70 @@ fn redirected_home_receives_every_hook_write() {
-     );
- }
- 
-+/// A dcg run from its build tree must not take over the user's hook (bd-r0j4).
-+///
-+/// Self-heal used to register whichever binary ran in hook mode. A `cargo
-+/// run` or piped repro with the real HOME replaced the installed dcg in the
-+/// real settings with a `debug/dcg` build; after the build tree was cleaned the
-+/// hook named a missing file and every command ran unguarded. With self-heal
-+/// left at its default, the build-tree binary still evaluates and denies, and
-+/// the settings file stays byte-identical.
+@@ -0,0 +1,45 @@
++//! Regression tests for issue #710: `S=/opt/x/tool; $S zoom "$B"; $S zoom "$B"`
++//! was denied because the first call's `"$B"` argument was taken as able to
++//! rebind `S`. A command named by a path is a file to run, never a builtin or
++//! a function, and a plain `$B` only reads. Commands are data only.
++
++use destructive_command_guard::packs::REGISTRY;
++use destructive_command_guard::{
++    config::Config, evaluator::evaluate_command, load_default_allowlists,
++};
++
++fn denied(cmd: &str) -> bool {
++    let config = Config::default();
++    let compiled_overrides = config.overrides.compile();
++    let allowlists = load_default_allowlists();
++    let enabled_packs = config.enabled_pack_ids();
++    let keywords = REGISTRY.collect_enabled_keywords(&enabled_packs);
++    evaluate_command(cmd, &config, &keywords, &compiled_overrides, &allowlists).is_denied()
++}
++
 +#[test]
-+fn build_tree_binary_never_replaces_the_installed_hook() {
-+    let home = make_hermetic_home();
-+    let claude_dir = home.path().join(".claude");
-+    std::fs::create_dir_all(&claude_dir).unwrap();
-+    let settings = claude_dir.join("settings.json");
-+    let installed = r#"{
-+  "hooks": {
-+    "PreToolUse": [
-+      {
-+        "matcher": "Bash",
-+        "hooks": [{ "type": "command", "command": "dcg" }]
-+      }
-+    ]
-+  }
-+}
-+"#;
-+    std::fs::write(&settings, installed).unwrap();
-+
-+    let mut cmd = Command::new(dcg_binary());
-+    cmd.env_clear()
-+        .env("PATH", std::env::var("PATH").unwrap_or_default())
-+        .env("HOME", home.path())
-+        .env("USERPROFILE", home.path())
-+        .env("NO_COLOR", "1")
-+        .env("DCG_HOOK_TIMEOUT_MS", SEMANTIC_TEST_TIMEOUT_MS)
-+        .stdin(Stdio::piped())
-+        .stdout(Stdio::piped())
-+        .stderr(Stdio::piped());
-+    let mut child = cmd.spawn().expect("failed to spawn dcg process");
-+    child
-+        .stdin
-+        .as_mut()
-+        .unwrap()
-+        .write_all(
-+            with_payload_cwd(
-+                &build_claude_payload("git reset --hard HEAD~1"),
-+                home.path(),
-+            )
-+            .as_bytes(),
-+        )
-+        .unwrap();
-+    let output = child.wait_with_output().unwrap();
-+    let stderr = String::from_utf8_lossy(&output.stderr);
-+    assert!(
-+        String::from_utf8_lossy(&output.stdout).contains("\"permissionDecision\":\"deny\""),
-+        "the build-tree binary must still deny; stderr={stderr}"
-+    );
-+    assert_eq!(
-+        std::fs::read_to_string(&settings).unwrap(),
-+        installed,
-+        "a build-tree binary rewrote the installed hook; stderr={stderr}"
-+    );
-+    assert!(!stderr.contains("repaired automatically"), "{stderr}");
++fn a_path_executable_with_plain_expansions_keeps_its_binding_issue_710() {
++    for cmd in [
++        r#"S=/opt/x/tool; $S zoom "$B"; $S zoom "$B""#,
++        r#"S=/opt/x/tool; "$S" zoom "$B"; "$S" zoom "$B""#,
++        r#"S=/opt/x/tool; $S zoom "$B"; $S list"#,
++    ] {
++        assert!(!denied(cmd), "must be allowed: {cmd:?}");
++    }
 +}
 +
- // ---------------------------------------------------------------------------
- // P2.14.4 — Mixed protocol parallel: Codex + Claude in same storm
- // ---------------------------------------------------------------------------
++#[test]
++fn rebinding_shapes_stay_denied_issue_710() {
++    for cmd in [
++        // A builtin can rebind.
++        r#"S=eval; $S "$B"; $S "$B""#,
++        // Nothing binds `S`.
++        r#"$S zoom "$B"; $S -c "$B""#,
++        // An assigning expansion in the first call can rebind `S`.
++        r#"S=/opt/x/tool; $S zoom ${S:=bash}; $S -c "rm -rf /""#,
++        // A bare name could be a function that rebinds.
++        r#"S=tool; $S zoom "$B"; $S -c "rm -rf /""#,
++    ] {
++        assert!(denied(cmd), "must stay denied: {cmd:?}");
++    }
++}
 ```
 
 ---
 
-### Incident Patch 3: `03a3e294` (2026-12-11)
-**Commit Message**: beads: file bd-r0j4 (hook self-heal hijacks real settings with test/scratch dcg builds)
+### Incident Patch 3: `e98f1ad2` (2026-12-15)
+**Commit Message**: test(regex): rebuild callsite interest and retry an empty #643 log capture [skip ci]
 
-Fleet sweep 2026-12-11 found root hooks on vmi1149989 and vmi1152480 pointing
-at reaped or review-lane debug dcg builds, and a stale scratch dcg hook on trj.
-Hooks repaired on the hosts; the code fix is tracked in the bead.
+regex_failure_logging_does_not_expose_pattern_or_command_text_issue_643
+failed once in a full `cargo test --lib --tests` run: the compile
+failure was recorded (the RegexFailure asserts passed) but the captured
+log text was empty.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+tracing caches each callsite's interest globally. `set_default`
+recomputes it for callsites already registered, but with this test's
+dispatcher the only one registered, tracing-core takes its "just one"
+path: a callsite first registered afterwards on another thread computes
+its interest from that thread's default (no subscriber) and caches
+"never". The failure log in record_evaluation_failure is shared with
+parallel tests such as
+lazy_compile_errors_also_leave_evaluation_incomplete, so when one of
+them reached it first, inside the window between `set_default` and this
+test's own `find`, the event never reached the capture.
 
-**File**: `.beads/issues.jsonl` (modified, +1/-0)
+Each attempt now recomputes callsite interest on the test's own thread
+(tracing::callsite::rebuild_interest_cache, which with one registered
+dispatcher reads this thread's default) and retries, up to 50 times,
+only while nothing at all was captured. A
+
+**File**: `src/packs/regex_engine.rs` (modified, +26/-8)
 ```diff
-@@ -118,6 +118,7 @@
- {"id":"bd-ps-posix-sanitizer-crosses-statements-7sda","title":"PowerShell: POSIX sanitizer masks echo data across a PowerShell statement separator","description":"In the PowerShell dialect (no external pack needed), these allow:\n- `echo \"x\\\"; git reset --hard; \\\"y\"`\n- `echo \"x\\\" ; git push --force ; \\\"y\"`\n- `echo \"x\\\" | git reset --hard | \\\"y\"`\n\nThe same arguments after `Write-Output` deny (reset-hard, push-force-long). PowerShell does not\nescape with a backslash, so `\"x\\\"` ends at its second quote and `git reset --hard` is its own\nstatement; `echo` is PowerShell's alias for Write-Output. Step 5 runs the POSIX sanitizer\n(`sanitize_for_pattern_matching`) for every dialect but cmd. It reads `\"x\\\"; git ...; \\\"y\"` as\none double-quoted string and masks it as echo data, across the PowerShell statement separators.\nStep 5 already skips the POSIX sanitizer for cmd for the same hazard.\n\nFix direction: for PowerShell, when the POSIX-sanitized view blanks a byte that the PowerShell\ntokenizer (`tokenize_for_shell_dialect(_, PowerShell)`) reads as a statement separator, start from\nthe raw command instead; `mask_powershell_output_argument_data` still masks Write-Output/echo data\nin PowerShell's own syntax. Measure with the PowerShell corpus differential.\n","status":"closed","priority":1,"issue_type":"bug","created_at":"2026-11-03T04:35:04.018597Z","created_by":"jemanuel","updated_at":"2026-11-03T06:01:07.034477Z","closed_at":"2026-11-03T06:01:07.024768Z","close_reason":"Fixed in b25dc1f4: PowerShell keeps the raw command where the POSIX mask blanks a PS separator; Step 6 gates each PS statement; a PS statement-start keyword is never inert; all comment-aware.","source_repo":"destructive_command_guard","compaction_level":0,"original_size":0}
- {"id":"bd-pwvp","title":"fix(core.filesystem): 'bq rm -r -f' attributed to rm-r-f-separate, not the bq rule","description":"'bq rm -r -f my_project:my_dataset' is blocked by core.filesystem:rm-r-f-separate rather than database.bigquery:bq-rm-recursive. Reproduced with database.bigquery DISABLED, so it predates that pack — core.filesystem is always enabled (tier 1) and matches the 'rm -r -f' token run before any tier-7 database pack is consulted.\n\nThe command IS blocked, so this is not a safety hole; it is a wrong-guidance / wrong-rule_id bug of the #288 class (a rule firing on tokens belonging to a different command). The agent is told about filesystem deletion and offered filesystem alternatives for what is actually a BigQuery dataset drop, and the rule_id recorded in history/stats/allowlists is misleading.\n\nOther forms attribute correctly: 'bq rm -r my_dataset' and 'bq rm --recursive my_dataset' -> database.bigquery:bq-rm-recursive; 'bq rm my_dataset.t' -> database.bigquery:bq-rm.\n\nLikely fix: core.filesystem's rm rules should require rm to be the resolved argv0 (parse_rm_command / executables= scoping, per #289-B) rather than matching the token run anywhere. Touching core.filesystem is high-risk — it is the always-on tier-1 pack — so this needs its own careful change with the full corpus as the guard.\n\nFound 2026-08-10 while implementing bd-sysv.","status":"closed","priority":3,"issue_type":"bug","created_at":"2026-08-11T00:22:08.258796Z","created_by":"jemanuel","updated_at":"2026-08-11T04:17:34.362061Z","closed_at":"2026-08-11T04:17:34.360578Z","close_reason":"Fixed the symptom (misleading guidance), deliberately NOT by scoping. Scoping core.filesystem's recursive-force rules to executables=[rm] would turn a recursive-force `git rm` (no core.git rule) and the `bq` equivalent (bigquery is opt-in, core.filesystem always-on) into ALLOW, plus an unbounded class of future CLIs whose subcommand is literally rm. Blocking with imperfect guidance beats not blocking. Explanation now names the subcommand case and points at the owning pack; a test pins the coverage so a future scoping attempt fails loudly. Related pack-layer anchoring issue filed as bd-migo. Verified: lib 3646/3646, corpus+explanations+audit suites pass, fmt and clippy -D warnings clean.","source_repo":"destructive_command_guard","compaction_level":0,"original_size":0}
- {"id":"bd-qny3","title":"install.sh --no-configure still writes shell completions, overwriting an existing _dcg with no backup","description":"`maybe_install_completions` runs after every `install.sh` run. `--no-configure` skips agent configuration only. So a `--no-configure --dest <dir>` install still writes `$XDG_DATA_HOME/zsh/site-functions/_dcg` (or the bash or fish completion file) in the caller's home, and it overwrites an existing file there with no backup.\n\nSeen on 2026-11-01. A 0.15.3 → 0.16.0 upgrade on an agent host, run with `--no-configure --require-minisign --dest <staging dir>`, replaced the user's existing `_dcg`. The completion directory's mtime did not change, so the file was overwritten in place, not created. Nothing outside `--dest` was expected to change.\n\nFix, eith
+@@ -1272,14 +1272,32 @@ mod tests {
+             .with_writer(move || Writer(sink.clone()))
+             .finish();
+         let _tracing = tracing::subscriber::set_default(subscriber);
+-        let invalid = LazyCompiledRegex::new("SECRET_PATTERN[")
+-            .with_rule_identity("test.private", Some("broken-rule"));
+-        let scope = RegexEvaluationScope::enter();
+-        assert!(invalid.find("SECRET_SUBMITTED_COMMAND").is_none());
+-        let failure = scope.failure().unwrap();
+-        assert_eq!(failure.operation, RegexOperation::Compile);
+-        assert_eq!(failure.cause, RegexFailureCause::CompileError);
+-        let text = String::from_utf8(captured.lock().unwrap().clone()).unwrap();
++        // tracing caches each callsite's interest globally, and with this the
++        // only registered dispatcher it takes its "just one" path: a parallel
++        // test (such as `lazy_compile_errors_also_leave_evaluation_incomplete`)
++        // that registers the failure log's callsite on its own thread caches
++        // that thread's no-subscriber "never", even after `set_default`
++        // recomputed the callsites it knew about. The event then never reaches
++        // this capture although the failure was recorded. Recompute on this
++        // thread before each attempt, and retry only while nothing at all was
++        // captured: a missing identity or a leaked secret still fails on the
++        // first capture, and a log that is never emitted fails every attempt.
++        let mut text = String::new();
++        for _ in 0..50 {
++            tracing::callsite::rebuild_interest_cache();
++            let invalid = LazyCompiledRegex::new("SECRET_PATTERN[")
++                .with_rule_identity("test.private", Some("broken-rule"));
++            let scope = RegexEvaluationScope::enter();
++            assert!(invalid.find("SECRET_SUBMITTED_COMMAND").is_none());
++            let failure = scope.failure().unwrap();
++            assert_eq!(failure.operation, RegexOperation::Compile);
++            assert_eq!(failure.cause, RegexFailureCause::CompileError);
++            text = String::from_utf8(captured.lock().unwrap().clone()).unwrap();
++            if !text.is_empty() {
++                break;
++            }
++            std::thread::sleep(std::time::Duration::from_millis(2));
++        }
+         assert!(text.contains("test.private:broken-rule"), "{text}");
+         assert!(text.contains("operation: compile"), "{text}");
+         assert!(!text.contains("SECRET_PATTERN"), "{text}");
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #724** (closed): deps(deps): bump walkdir from 2.5.1 to 3.1.0 (@dependabot[bot])
+- **PR #723** (2026-12-14): deps(deps): bump rusqlite from 0.43.0 to 0.44.0 (@dependabot[bot])
+- **PR #722** (2026-12-14): deps(deps): bump rust-mcp-sdk from 1.1.1 to 2.1.0 (@dependabot[bot])
+- **PR #721** (2026-12-14): deps(deps): bump the serde group with 2 updates (@dependabot[bot])
+- **PR #720** (2026-12-14): deps(deps): bump the rust-minor-patch group with 5 updates (@dependabot[bot])
 - **PR #694** (2026-12-07): deps(deps): bump rust-mcp-sdk from 1.1.0 to 2.1.0 (@dependabot[bot])
-- **PR #693** (2026-12-07): deps(deps): bump fancy-regex from 0.20.2 to 0.21.0 (@dependabot[bot])
-- **PR #692** (2026-12-07): deps(deps): bump the rust-minor-patch group with 3 updates (@dependabot[bot])
-- **PR #683** (2026-11-30): deps(deps): bump the rust-minor-patch group with 4 updates (@dependabot[bot])
-- **PR #682** (2026-11-30): ci(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4 in the actions group (@dependabot[bot])
-- **PR #678** (closed): feat(cli): guard unhooked shells with PATH shims (@nihal697)
 
 ---
 
@@ -2923,66 +2893,33 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Repair three cli_e2e tests that fail on build workers
+## X. heredoc): a recursive Deno.remove outside a temp dir blocks like fs.rmSync [skip
 
 **RULE**:
-When implementing operations in `tests/cli_e2e.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/patterns.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ceb2470a`: Repair three cli_e2e tests that fail on build workers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `63f1ea0d`: heredoc): a recursive Deno.remove outside a temp dir blocks like fs.rmSync [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/cli_e2e.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/patterns.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// The path dcg records for itself when it installs a hook. Linux reports a
-/// running executable with symlinks resolved, so a checkout reached through a
-/// linked directory is recorded by its real path.
-fn recorded_dcg_path() -> String {
-    let binary = dcg_binary();
-    let recorded = if cfg!(target_os = "linux") {
-        binary.canonicalize().expect("resolve the test binary")
-    } else {
-        binary
-    };
-    recorded.to_string_lossy().into_owned()
-}
-
-/// Run a `dcg` subcommand with an isolated HOME/XDG on a terminal where the
-/// operator confirms any approval dialog, and capture output.
-fn run_dcg_subcmd_confirmed(args: &[&str]) -> std::process::Output {
-    let mut command = Command::new(dcg_binary());
-    command
-        .args(args);
-    approval_terminal::run(&command, "y")
-    let bad = run_dcg_subcmd_confirmed(&["allow", "--reason", "test", "core:reset-hard"]);
-    let bad_stderr = String::from_utf8_lossy(&bad.stderr);
-        !bad.status.success() && bad_stderr.contains("Unknown pack ID 'core'"),
-        "`dcg allow core:reset-hard` must be rejected (group prefix never matches).\nstderr: {bad_stderr}"
-    let good = run_dcg_subcmd_confirmed(&["allow", "--reason
+- For TypeScript `deno_remove`, a catastrophic path appends `.catastrophic`,
+  and a `recursive: true` delete of another literal path outside a temp
+  directory appends `.non_temp`, as `fs.rmSync` does.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-/// Run a `dcg` subcommand with an isolated HOME/XDG and capture output.
-fn run_dcg_subcmd(args: &[&str]) -> std::process::Output {
-    Command::new(dcg_binary())
-        .args(args)
-        .output()
-        .expect("failed to run dcg subcommand")
-    let bad = run_dcg_subcmd(&["allow", "--reason", "test", "core:reset-hard"]);
-        !bad.status.success(),
-        "`dcg allow core:reset-hard` must be rejected (group prefix never matches)"
-    let good = run_dcg_subcmd(&["allow", "--reason", "ok", "core.git:reset-hard"]);
-        let expected_dcg = dcg_binary().to_string_lossy().into_owned();
-            command.contains(binary.to_string_lossy().as_ref()),
+- For TypeScript `deno_remove`, a catastrophic path appends `.catastrophic`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ceb2470a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `63f1ea0d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

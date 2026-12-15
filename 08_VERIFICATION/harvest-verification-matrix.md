@@ -19128,3 +19128,5 @@
 | `CYCLE-20261215-E7ZG` | `2026-12-15T13:50:28.588Z` | `goharbor/harbor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14174` | Yes (`b7808426...`) |
 | `CYCLE-20261215-ECFA` | `2026-12-15T13:50:34.342Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14175` | Yes (`e76385de...`) |
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T13:51:16.422Z` | `kividbio-kividb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-1C608839` [Domain D] | Yes (`672528ce...`) |
+| `CYCLE-20261215-ZR7N` | `2026-12-15T14:07:13.283Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14176` | Yes (`1c309d15...`) |
+| `CYCLE-20261215-ZYHX` | `2026-12-15T14:07:22.725Z` | `smallstep/cli` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`6b030064...`) |

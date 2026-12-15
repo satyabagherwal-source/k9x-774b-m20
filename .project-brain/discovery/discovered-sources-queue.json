@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T13:50:39.509Z",
+  "updated_at": "2026-12-15T14:07:27.203Z",
   "stats": {
-    "total_discovered": 18670,
-    "approved_pending_harvest": 17763,
+    "total_discovered": 18671,
+    "approved_pending_harvest": 17764,
     "harvested_count": 0,
     "rejected_count": 907,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17700,
+      "COMMUNITY_AND_EXPERT": 17701,
       "OFFICIAL_DOCUMENTATION": 553,
       "STANDARDS_AND_SPECIFICATIONS": 235,
       "ENGINEERING_BLOGS": 10,
@@ -404421,6 +404421,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
         "fileName": "goharbor-harbor-learnings.md"
+      }
+    },
+    "SRC-2F5BE245A58B": {
+      "id": "SRC-2F5BE245A58B",
+      "url": "https://github.com/ccoveille/go-safecast/compare/v2.1.1...v2.1.2",
+      "title": "https://github.com/ccoveille/go-safecast/compare/v2.1.1...v2.1.2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T14:07:27.202Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/smallstep-cli-learnings.md",
+        "fileName": "smallstep-cli-learnings.md"
       }
     }
   }
