@@ -19081,3 +19081,4 @@ Every entry in this ledger must capture:
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `a44fdaa9` | Multi-dimensional audit evidence | 2026-12-15T04:29:31.124Z |
 | `learn-github-prof18-feed-flow` | `https://github.com/prof18/feed-flow` | `3fa549eb` | Multi-dimensional audit evidence | 2026-12-15T04:41:51.259Z |
 | `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `444d9e00` | Multi-dimensional audit evidence | 2026-12-15T04:41:58.935Z |
+| `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `2a2486fb` | Multi-dimensional audit evidence | 2026-12-15T04:53:37.998Z |

@@ -5013,10 +5013,10 @@
     "repository": "arangodb/arangodb",
     "platform": "github",
     "sourceUrl": "https://github.com/arangodb/arangodb",
-    "sourceVersion": "ce358568",
+    "sourceVersion": "2a2486fb",
     "license": "NOASSERTION",
-    "contentHash": "2d35b2e9c718b3e3fd2156e44d409cee21a06dda161d3347f7f5174b1373b524",
-    "lastHarvestedAt": "2026-12-13T05:44:27.678Z",
+    "contentHash": "81492b5023d4fb0d39fbe90a081ce0ff356174c7bd86e35e85c18a9e66d9a672",
+    "lastHarvestedAt": "2026-12-15T04:53:37.998Z",
     "learningId": "learn-github-arangodb-arangodb"
   },
   "chakra-ui-ark": {

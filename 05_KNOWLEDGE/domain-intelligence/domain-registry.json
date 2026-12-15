@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T04:42:07.348Z",
+  "last_updated": "2026-12-15T04:53:47.274Z",
   "total_records": 4107,
   "domains": {
     "A": {
@@ -18260,8 +18260,8 @@
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "repository": "arangodb/arangodb",
-      "content_hash": "6436ee8e378b02f9f6569328be8e13caf73bf1917b6f5fb810fa523da815cf31",
-      "created_at": "2026-12-13T05:44:28.418Z"
+      "content_hash": "f3b5a4196d396d0f8856c9dc2d30ea01ee33f8d0388353ad66fd2c9ca0b3fb43",
+      "created_at": "2026-12-15T04:53:38.641Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -18329,8 +18329,8 @@
       "title": "Technical Construction Intelligence: arangodb-arangodb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-learnings-technical-construction-intelligence-arangodb-arangod.md",
       "repository": "arangodb-arangodb-learnings",
-      "content_hash": "72ff107f0b905995c63f8bb5dcab5375b7b2dce6cfbadd9b09946569cd6f503b",
-      "created_at": "2026-12-13T05:44:35.918Z"
+      "content_hash": "88daca8496daad00185954863cb3b3cee3dc3d900a88c8494c4241e62d574510",
+      "created_at": "2026-12-15T04:53:44.300Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-3-core-invariants",
@@ -19757,8 +19757,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "4a347bb18edc89ed15286bb4d3293c570f8473db8bd9a2d2d6020111c1dc3bd4",
-      "created_at": "2026-12-15T03:54:16.421Z"
+      "content_hash": "ddb46eb0cc1350fea75f4873b4fb70ab23d7e90a7f60b785a4f1b8db6fa09de7",
+      "created_at": "2026-12-15T04:53:47.274Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",

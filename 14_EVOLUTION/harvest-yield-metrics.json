@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T04:41:58.941Z",
-  "total_cycles_completed": 17943,
-  "total_learnings_persisted": 17943,
-  "total_rules_promoted": 15267,
+  "last_updated": "2026-12-15T04:53:38.004Z",
+  "total_cycles_completed": 17944,
+  "total_learnings_persisted": 17944,
+  "total_rules_promoted": 15268,
   "history": [
-    {
-      "timestamp": "2026-12-14T07:20:34.200Z",
-      "repository": "agent-of-empires/agent-of-empires",
-      "learningId": "learn-github-agent-of-empires-agent-of-empires",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T07:20:38.823Z",
       "repository": "tw93/Mole",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-15T04:41:58.941Z",
       "repository": "apple/foundationdb",
       "learningId": "learn-github-apple-foundationdb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T04:53:38.004Z",
+      "repository": "arangodb/arangodb",
+      "learningId": "learn-github-arangodb-arangodb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

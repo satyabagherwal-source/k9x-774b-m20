@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T04:41:58.945Z",
+  "last_updated": "2026-12-15T04:53:38.007Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7641,14 +7641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-arangodb-arangodb",
-      "content_hash": "2d35b2e9c718b3e3fd2156e44d409cee21a06dda161d3347f7f5174b1373b524",
-      "verified_at": "2026-12-13T05:44:27.688Z",
+      "content_hash": "81492b5023d4fb0d39fbe90a081ce0ff356174c7bd86e35e85c18a9e66d9a672",
+      "verified_at": "2026-12-15T04:53:38.006Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T05:44:27.688Z"
+      "last_updated": "2026-12-15T04:53:38.006Z"
     },
     "chakra-ui/ark": {
       "repository": "chakra-ui/ark",

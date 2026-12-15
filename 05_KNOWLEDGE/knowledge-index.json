@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T04:42:07.641Z",
+  "last_updated": "2026-12-15T04:53:47.274Z",
   "total_verified_learnings": 9322,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35826,
+  "total_items": 35828,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -241047,8 +241047,8 @@
       "slug": "arangodb-arangodb",
       "platform": "github",
       "source_url": "https://github.com/arangodb/arangodb",
-      "source_version": "ce358568",
-      "content_hash": "2d35b2e9c718b3e3fd2156e44d409cee21a06dda161d3347f7f5174b1373b524",
+      "source_version": "2a2486fb",
+      "content_hash": "81492b5023d4fb0d39fbe90a081ce0ff356174c7bd86e35e85c18a9e66d9a672",
       "dossier_path": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "promoted_rules": [
@@ -241171,6 +241171,11 @@
           "number": 13796,
           "title": "Remove the unused pebble binary from the Docker images",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14105,
+          "title": "Empirical Invariant Guard in ResignShardLeadership.cpp",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241178,7 +241183,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T05:44:27.219Z",
+      "verified_at": "2026-12-15T04:53:37.648Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241220,10 +241225,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "repository": "arangodb/arangodb",
-      "source_version": "ce358568",
-      "content_hash": "6436ee8e378b02f9f6569328be8e13caf73bf1917b6f5fb810fa523da815cf31",
+      "source_version": "2a2486fb",
+      "content_hash": "f3b5a4196d396d0f8856c9dc2d30ea01ee33f8d0388353ad66fd2c9ca0b3fb43",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T05:44:28.418Z"
+      "persisted_at": "2026-12-15T04:53:38.641Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb",
@@ -241232,10 +241237,10 @@
       "relative_path": "08_VERIFICATION/arangodb-arangodb-verification-protocol-empirical-defect-shield-for-arangodb-ara.md",
       "title": "Verification Protocol: Empirical Defect Shield for arangodb/arangodb",
       "repository": "arangodb/arangodb",
-      "source_version": "ce358568",
-      "content_hash": "41e1fb7d820df0b6e2fc9908fa8b74ee3cc8135d0e93bb73e97a33cb5ba4657c",
+      "source_version": "2a2486fb",
+      "content_hash": "de7dcca76337e6d2c9298a2241d41e03414b701fdbaa721ca8e0050536e15b13",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T05:44:28.724Z"
+      "persisted_at": "2026-12-15T04:53:38.966Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -241281,9 +241286,9 @@
       "title": "Technical Construction Intelligence: arangodb-arangodb-learnings Core Invariants",
       "repository": "arangodb-arangodb-learnings",
       "source_version": "HEAD",
-      "content_hash": "72ff107f0b905995c63f8bb5dcab5375b7b2dce6cfbadd9b09946569cd6f503b",
+      "content_hash": "88daca8496daad00185954863cb3b3cee3dc3d900a88c8494c4241e62d574510",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T05:44:35.918Z"
+      "persisted_at": "2026-12-15T04:53:44.300Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb-learnings",
@@ -241293,9 +241298,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for arangodb-arangodb-learnings",
       "repository": "arangodb-arangodb-learnings",
       "source_version": "HEAD",
-      "content_hash": "a01b663e83480d58322b88aa337cee98d252037724b04f49e9a06d60bf79b649",
+      "content_hash": "d8a8bb526b9d444765b0214e525b6c05e3d688d826ac343efade50a9f433b51c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T05:44:36.261Z"
+      "persisted_at": "2026-12-15T04:53:44.557Z"
     },
     "learn-huggingface-zai-org-glm-5-3": {
       "learning_id": "learn-huggingface-zai-org-glm-5-3",
@@ -247729,9 +247734,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a347bb18edc89ed15286bb4d3293c570f8473db8bd9a2d2d6020111c1dc3bd4",
+      "content_hash": "ddb46eb0cc1350fea75f4873b4fb70ab23d7e90a7f60b785a4f1b8db6fa09de7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T03:54:16.421Z"
+      "persisted_at": "2026-12-15T04:53:47.274Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -484852,13 +484857,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GMNX-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7ZNX-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4685359b628b45bc2dd60e492eae0163aa20ebca1a6aa9e1545b4f9ea04096ee",
+      "content_hash": "d1f7e4204a8830267b2ed03c38f4b910d284e68ba24f32599db6c1dbfb4c3001",
       "domain_letter": "M",
-      "persisted_at": "2026-12-15T04:04:28.989Z"
+      "persisted_at": "2026-12-15T04:53:45.166Z"
     },
     "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant": {
       "item_id": "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant",
@@ -501116,6 +501121,32 @@
       "content_hash": "46fefe31531a0ac6be9b0828fbf8032aa5003196cfa5f97a7f71b577f475dbcf",
       "domain_letter": "K",
       "persisted_at": "2026-12-15T04:42:05.306Z"
+    },
+    "rule-14105": {
+      "learning_id": "rule-14105",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14105,
+      "title": "Empirical Invariant Guard in ResignShardLeadership.cpp",
+      "source_url": "https://github.com/arangodb/arangodb",
+      "source_version": "2a2486fb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T04:53:37.648Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-resignshardleadership-cpp": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-resignshardleadership-cpp",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7YSE-empirical-invariant-guard-in-resignshardleadership-cpp.md",
+      "title": "Empirical Invariant Guard in ResignShardLeadership.cpp",
+      "repository": "arangodb-arangodb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "65c419b42064e785468025df860c0e56cd64d0981435f1296ff096cd3f2fcec0",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-15T04:53:44.031Z"
     }
   },
   "ai-builder-brain": {

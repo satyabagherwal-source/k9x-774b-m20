@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-85OU",
-    "timestamp": "2026-12-12T19:02:40.590Z",
-    "repository": "momenbasel/PureMac",
-    "learningId": "learn-github-momenbasel-puremac",
-    "contentHash": "85ab26d7cff30459f77f3b44956bfb2d75845dad3d42561dceb2928193d8ec87",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-87LO",
     "timestamp": "2026-12-12T19:02:43.068Z",
     "repository": "beclab/Olares",
@@ -7490,6 +7475,21 @@
     "repository": "apple/foundationdb",
     "learningId": "learn-github-apple-foundationdb",
     "contentHash": "d287c24f1067eb6cc80082281e2aaf0b96081d14ae7d46c96ad2bb584f9fc55d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-7U4O",
+    "timestamp": "2026-12-15T04:53:37.992Z",
+    "repository": "arangodb/arangodb",
+    "learningId": "learn-github-arangodb-arangodb",
+    "contentHash": "81492b5023d4fb0d39fbe90a081ce0ff356174c7bd86e35e85c18a9e66d9a672",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
