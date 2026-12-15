@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T17:42:01.739Z",
-    "lastVerified": "2026-12-15T17:42:01.739Z",
+    "lastChecked": "2026-12-15T17:56:16.899Z",
+    "lastVerified": "2026-12-15T17:56:16.899Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -142,8 +142,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T16:36:13.103Z",
-    "lastVerified": "2026-12-15T16:36:13.103Z",
+    "lastChecked": "2026-12-15T17:56:10.457Z",
+    "lastVerified": "2026-12-15T17:56:10.457Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -754,14 +754,14 @@
     "officialUrl": "https://github.com/topoteretes/cognee",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-14T11:20:55.842Z",
-    "lastVerified": "2026-12-14T11:20:55.842Z",
+    "lastChecked": "2026-12-15T17:56:11.536Z",
+    "lastVerified": "2026-12-15T17:56:11.536Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-topoteretes-cognee",
-    "contentHash": "f7e243cfec97dcd557d3bccf43eeb457cc7ab129108de2f0f884ae7f2bee976e",
+    "contentHash": "befe56c3fe33bc06aa7a31b42382133b0a823935f8f3c351b6446564d8116fef",
     "promotedRulesCount": 1,
-    "recentFixesCount": 18,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1436,9 +1436,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-15T08:46:45.672Z",
+    "lastChecked": "2026-12-15T17:56:05.173Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-15T08:46:45.672Z"
+    "lastVerified": "2026-12-15T17:56:05.173Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2416,14 +2416,14 @@
     "officialUrl": "https://github.com/goodrain/rainbond",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-14T14:45:50.535Z",
-    "lastVerified": "2026-12-14T14:45:50.535Z",
+    "lastChecked": "2026-12-15T17:56:06.919Z",
+    "lastVerified": "2026-12-15T17:56:06.919Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goodrain-rainbond",
-    "contentHash": "313cb1934aa351f84210cb94a9104849fadb177deb7463f73ca3d4c474d0bd65",
+    "contentHash": "aa0180c4de9e68947562eb74de1271992eddcce69af5c93ab3273b7f5cec4ae1",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5981,9 +5981,9 @@
   "dalance-procs": {
     "name": "procs",
     "officialUrl": "https://github.com/dalance/procs",
-    "lastChecked": "2026-12-14T03:11:52.270Z",
+    "lastChecked": "2026-12-15T17:55:55.116Z",
     "revisionIdentifier": "31039376",
-    "lastVerified": "2026-12-14T03:11:52.270Z"
+    "lastVerified": "2026-12-15T17:55:55.116Z"
   },
   "hf-qwen-qwen3-8b": {
     "name": "Qwen/Qwen3-8B",
@@ -10368,5 +10368,19 @@
     "lastChecked": "2026-12-15T17:41:41.180Z",
     "revisionIdentifier": "1211aa6b",
     "lastVerified": "2026-12-15T17:41:41.180Z"
+  },
+  "rdfjs-n3.js": {
+    "name": "N3.js",
+    "officialUrl": "https://github.com/rdfjs/N3.js",
+    "lastChecked": "2026-12-15T17:55:57.615Z",
+    "revisionIdentifier": "50e869d7",
+    "lastVerified": "2026-12-15T17:55:57.615Z"
+  },
+  "jasonjmcghee-rem": {
+    "name": "rem",
+    "officialUrl": "https://github.com/jasonjmcghee/rem",
+    "lastChecked": "2026-12-15T17:56:00.131Z",
+    "revisionIdentifier": "f4f68049",
+    "lastVerified": "2026-12-15T17:56:00.131Z"
   }
 }

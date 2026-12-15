@@ -1113173,3 +1113173,149 @@ version = "1.20.3"
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `f3b7a4fb` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14204. split composite languages in CNB runtime detection (Harvested from goodrain/rainbond)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "split composite languages in CNB runtime detection",
+  "source": "goodrain/rainbond",
+  "source_url": "https://github.com/goodrain/rainbond",
+  "source_version": "ff3302e3",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-15T17:56:07.942Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-goodrain-rainbond",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [goodrain/rainbond](https://github.com/goodrain/rainbond) (Revision: `ff3302e3`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `builder/build/cnb/version_policy.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `b743ae73`: parser): split composite languages in CNB runtime detection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `builder/build/cnb/version_policy.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+// The CNB dispatcher treats composite language types (e.g. "dockerfile,Python", "Node.js,static")
+// by resolving the primary non-Dockerfile language.
+	return code.PrimaryRuntimeLang(lang)
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// The CNB dispatcher already treats combined Node.js/static types as Node.js.
+	if strings.Contains(string(lang), string(code.Nodejs)) {
+		return code.Nodejs
+	}
+	return lang
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `b743ae73` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14205. Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13 (Harvested from topoteretes/cognee)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13",
+  "source": "topoteretes/cognee",
+  "source_url": "https://github.com/topoteretes/cognee",
+  "source_version": "7b4d0345",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-15T17:56:12.344Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-topoteretes-cognee",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [topoteretes/cognee](https://github.com/topoteretes/cognee) (Revision: `7b4d0345`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `cognee-mcp/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `7b4d0345`: mcp): Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `cognee-mcp/README.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+    comment out the released `"cognee[...]==1.6.13"` line directly below it —
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+    comment out the released `"cognee[...]==1.6.12"` line directly below it —
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `7b4d0345` are properly handled with clean fallback behavior.

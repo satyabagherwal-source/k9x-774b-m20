@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T17:41:57.441Z",
-  "total_cycles_completed": 18052,
-  "total_learnings_persisted": 18052,
-  "total_rules_promoted": 15377,
+  "last_updated": "2026-12-15T17:56:13.188Z",
+  "total_cycles_completed": 18054,
+  "total_learnings_persisted": 18054,
+  "total_rules_promoted": 15379,
   "history": [
-    {
-      "timestamp": "2026-12-14T18:16:07.116Z",
-      "repository": "DefGuard/defguard",
-      "learningId": "learn-github-defguard-defguard",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T18:16:08.493Z",
-      "repository": "crate/crate",
-      "learningId": "learn-github-crate-crate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T18:34:06.157Z",
       "repository": "jacklandrin/OnlySwitch",
@@ -1403,6 +1389,20 @@
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T17:56:08.748Z",
+      "repository": "goodrain/rainbond",
+      "learningId": "learn-github-goodrain-rainbond",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T17:56:13.188Z",
+      "repository": "topoteretes/cognee",
+      "learningId": "learn-github-topoteretes-cognee",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T17:42:09.919Z",
+  "last_updated": "2026-12-15T17:56:51.179Z",
   "total_verified_learnings": 9327,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36109,
+  "total_items": 36115,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114710,10 +114710,10 @@
       "relative_path": "08_VERIFICATION/topoteretes-cognee-verification-protocol-empirical-defect-shield-for-topoteretes.md",
       "title": "Verification Protocol: Empirical Defect Shield for topoteretes/cognee",
       "repository": "topoteretes/cognee",
-      "source_version": "e05a87be",
-      "content_hash": "00a3d985d93aaa6d3b9162b0a20aa30f951337376e0297928318232894c420ca",
+      "source_version": "7b4d0345",
+      "content_hash": "20b0b40bd52ea35a95e0a3968a240e72f2f3029917bb7f7940f9eee6ac87e9e3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T11:20:58.346Z"
+      "persisted_at": "2026-12-15T17:56:14.148Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prithivmlmods-gender-classifier-mini-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-prithivmlmods-gender-classifier-mini-learning",
@@ -263986,8 +263986,8 @@
       "slug": "goodrain-rainbond",
       "platform": "github",
       "source_url": "https://github.com/goodrain/rainbond",
-      "source_version": "5ef81651",
-      "content_hash": "313cb1934aa351f84210cb94a9104849fadb177deb7463f73ca3d4c474d0bd65",
+      "source_version": "ff3302e3",
+      "content_hash": "aa0180c4de9e68947562eb74de1271992eddcce69af5c93ab3273b7f5cec4ae1",
       "dossier_path": "07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
       "promoted_rules": [
@@ -264080,6 +264080,11 @@
           "number": 14001,
           "title": "adapt KubeVirt VM domain spec for ARM64 nodes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14204,
+          "title": "split composite languages in CNB runtime detection",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -264087,7 +264092,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T14:47:42.687Z",
+      "verified_at": "2026-12-15T17:56:08.402Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264129,10 +264134,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-technical-construction-intelligence-goodrain-rainbond-core-inv.md",
       "title": "Technical Construction Intelligence: goodrain/rainbond Core Invariants",
       "repository": "goodrain/rainbond",
-      "source_version": "5ef81651",
-      "content_hash": "a58bb43740480e5d9227b7ca721d982ccd4c7311d860b1e9f0d0a356b656b250",
+      "source_version": "ff3302e3",
+      "content_hash": "63cd1e142b747206a91dd2fae16e360ad5eba5ce394b3512146bafd2bcec4c3c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T14:47:43.996Z"
+      "persisted_at": "2026-12-15T17:56:09.374Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond",
@@ -264141,10 +264146,10 @@
       "relative_path": "08_VERIFICATION/goodrain-rainbond-verification-protocol-empirical-defect-shield-for-goodrain-rai.md",
       "title": "Verification Protocol: Empirical Defect Shield for goodrain/rainbond",
       "repository": "goodrain/rainbond",
-      "source_version": "5ef81651",
-      "content_hash": "3e88687c51d0257824e4576b65b15afdeb7668a3958f89d9376993b4a636c29b",
+      "source_version": "ff3302e3",
+      "content_hash": "1a65ef20b05902574231c1e4fe0144874cab58ebb7d7817ba7ab44804fcfa638",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T14:47:44.300Z"
+      "persisted_at": "2026-12-15T17:56:09.710Z"
     },
     "learn-github-seekstorm-seekstorm": {
       "learning_id": "learn-github-seekstorm-seekstorm",
@@ -264262,9 +264267,9 @@
       "title": "Technical Construction Intelligence: goodrain-rainbond-learnings Core Invariants",
       "repository": "goodrain-rainbond-learnings",
       "source_version": "HEAD",
-      "content_hash": "b30953de0ba53f451feebb2a90e439a682e51a22f23bd0114be7b3620f3803f3",
+      "content_hash": "a602718953ea83fec0a5b5c93121bd057bf44c1e60ceb622f5250626a8b82a8b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T14:48:52.187Z"
+      "persisted_at": "2026-12-15T17:56:48.476Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond-learnings",
@@ -264274,9 +264279,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for goodrain-rainbond-learnings",
       "repository": "goodrain-rainbond-learnings",
       "source_version": "HEAD",
-      "content_hash": "20853fd63e77962131c24113a4a45338ac0a3832303efd0f837a6f1bd29601d3",
+      "content_hash": "020a9cd5a7b5e024734d18415e034d72342e08c2f17379b5b5c7c7cec0bfe1bd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T14:48:52.522Z"
+      "persisted_at": "2026-12-15T17:56:48.800Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -274253,8 +274258,8 @@
       "slug": "topoteretes-cognee",
       "platform": "github",
       "source_url": "https://github.com/topoteretes/cognee",
-      "source_version": "e05a87be",
-      "content_hash": "f7e243cfec97dcd557d3bccf43eeb457cc7ab129108de2f0f884ae7f2bee976e",
+      "source_version": "7b4d0345",
+      "content_hash": "befe56c3fe33bc06aa7a31b42382133b0a823935f8f3c351b6446564d8116fef",
       "dossier_path": "07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
       "promoted_rules": [
@@ -274307,6 +274312,11 @@
           "number": 13979,
           "title": "Skip old dlt staging that cannot be deleted (SDK-910)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14205,
+          "title": "Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -274314,7 +274324,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T11:20:57.110Z",
+      "verified_at": "2026-12-15T17:56:12.825Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -274356,10 +274366,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topoteretes-cognee-architecture-intelligence-topoteretes-cognee-core-invariants.md",
       "title": "Architecture Intelligence: topoteretes/cognee Core Invariants",
       "repository": "topoteretes/cognee",
-      "source_version": "f63e43e4",
-      "content_hash": "0b2ce39c4224024cd7299625bcff8012768101425d12416c288831d2832fac3c",
+      "source_version": "7b4d0345",
+      "content_hash": "cf54bf9c579b6d5e1c0df516eebcd085e07a18d047861165325f7674b53e3197",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T05:28:35.356Z"
+      "persisted_at": "2026-12-15T17:56:13.823Z"
     },
     "candidate_directive-hermes-move-the-hermes-plugin-into-cognee-integrations-sdk-1489": {
       "item_id": "candidate_directive-hermes-move-the-hermes-plugin-into-cognee-integrations-sdk-1489",
@@ -274381,9 +274391,9 @@
       "title": "Architecture Intelligence: topoteretes-cognee-learnings Core Invariants",
       "repository": "topoteretes-cognee-learnings",
       "source_version": "HEAD",
-      "content_hash": "b173aa53792cc748e8a1db3fa6d800247e745033d08bfbdda0f2f7ef0354bfa8",
+      "content_hash": "c76a2659b7fc17e12d5c32d7f5c5de6db7d350519d13598abf51cf5f465a949e",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T05:28:39.714Z"
+      "persisted_at": "2026-12-15T17:56:50.143Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-topoteretes-cognee-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-topoteretes-cognee-learnings",
@@ -274393,9 +274403,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for topoteretes-cognee-learnings",
       "repository": "topoteretes-cognee-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa724e3fd67f81c4af3c7dc55685e91f556626736f91dfd24685db9a15921dbd",
+      "content_hash": "f2febaa7f71668adb438885b0323fdcd7769f9fe2d774f776037d9b2024b9faa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T11:21:04.988Z"
+      "persisted_at": "2026-12-15T17:56:50.446Z"
     },
     "learn-github-nguyenphutrong-quotio": {
       "learning_id": "learn-github-nguyenphutrong-quotio",
@@ -485337,13 +485347,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-MZ2G-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-72AZ-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "b80035e58fc6c3a224f27b94c9908ade105da6d83bfb791c02f905b38a5e149d",
+      "content_hash": "887e38ab4a817112f56cee4b967ab2a6f139fd40b37ac0b6131edc23c4837e01",
       "domain_letter": "M",
-      "persisted_at": "2026-12-15T14:53:16.169Z"
+      "persisted_at": "2026-12-15T17:56:51.179Z"
     },
     "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant": {
       "item_id": "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant",
@@ -505303,6 +505313,82 @@
       "content_hash": "0bc7052ed103535198d97691f6f5a17335261d0e86e076a2556a96014c98b9c0",
       "domain_letter": "G",
       "persisted_at": "2026-12-15T17:42:08.974Z"
+    },
+    "rule-14204": {
+      "learning_id": "rule-14204",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14204,
+      "title": "split composite languages in CNB runtime detection",
+      "source_url": "https://github.com/goodrain/rainbond",
+      "source_version": "ff3302e3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T17:56:08.402Z"
+    },
+    "candidate_directive-split-composite-languages-in-cnb-runtime-detection": {
+      "item_id": "candidate_directive-split-composite-languages-in-cnb-runtime-detection",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-65TL-split-composite-languages-in-cnb-runtime-detection.md",
+      "title": "split composite languages in CNB runtime detection",
+      "repository": "goodrain/rainbond",
+      "source_version": "ff3302e3",
+      "content_hash": "62c131909a8c37e8cf5ff549bf09640d6ae4ab6cd6d08f574487230052d2717e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T17:56:09.082Z"
+    },
+    "rule-14205": {
+      "learning_id": "rule-14205",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14205,
+      "title": "Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13",
+      "source_url": "https://github.com/topoteretes/cognee",
+      "source_version": "7b4d0345",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T17:56:12.825Z"
+    },
+    "candidate_directive-pin-and-lock-cognee-1-6-13-in-cognee-mcp-0-5-13": {
+      "item_id": "candidate_directive-pin-and-lock-cognee-1-6-13-in-cognee-mcp-0-5-13",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6994-pin-and-lock-cognee-1-6-13-in-cognee-mcp-0-5-13.md",
+      "title": "Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13",
+      "repository": "topoteretes/cognee",
+      "source_version": "7b4d0345",
+      "content_hash": "6c5c6e814173fe7a7d7c1224ff290b70425ddc306b602822f7ed2f7f52146971",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T17:56:13.529Z"
+    },
+    "candidate_directive-parser-split-composite-languages-in-cnb-runtime-detection": {
+      "item_id": "candidate_directive-parser-split-composite-languages-in-cnb-runtime-detection",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6Z5V-parser-split-composite-languages-in-cnb-runtime-detection.md",
+      "title": "parser): split composite languages in CNB runtime detection",
+      "repository": "goodrain-rainbond-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f1dafccb47fa12b018b8830e1d07d44eaf465ffd432bbde6769b3a68abe12d78",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T17:56:47.108Z"
+    },
+    "candidate_directive-mcp-pin-and-lock-cognee-1-6-13-in-cognee-mcp-0-5-13": {
+      "item_id": "candidate_directive-mcp-pin-and-lock-cognee-1-6-13-in-cognee-mcp-0-5-13",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-718W-mcp-pin-and-lock-cognee-1-6-13-in-cognee-mcp-0-5-13.md",
+      "title": "mcp): Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13",
+      "repository": "topoteretes-cognee-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2f5c49b6d18f311bcc23e264bbbb2195e4dafed6eddd963e15f1a77dcc4acfc6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T17:56:49.808Z"
     }
   },
   "ai-builder-brain": {

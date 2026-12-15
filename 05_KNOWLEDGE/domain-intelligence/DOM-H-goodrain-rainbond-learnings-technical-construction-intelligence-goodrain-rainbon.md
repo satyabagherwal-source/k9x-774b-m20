@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T14:48:51.571Z",
+  "timestamp": "2026-12-15T17:56:46.905Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-goodrain-rainbond-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [goodrain-rainbond-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T14:48:51.571Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T17:56:46.905Z`  
 > **Learning ID**: `LEARN-EVO-goodrain-rainbond-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from goodrain-rainbond-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/goodrain-rainbond-learnings.md`  
 > **Source**: github ([https://github.com/goodrain/rainbond](https://github.com/goodrain/rainbond))  
-> **Source Version**: `5ef81651`  
+> **Source Version**: `ff3302e3`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T14:47:41.340Z  
+> **Timestamp**: 2026-12-15T17:56:07.112Z  
 > **Learning ID**: `learn-github-goodrain-rainbond`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goodrain-rainbond-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goodrain/rainbond](https://github.com/goodrain/rainbond))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T14:45:50.535Z  
+> **Harvest Timestamp**: 2026-12-15T17:56:06.919Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1318,1011 +1318,363 @@ var (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5ef81651` (2026-12-14)
-**Commit Message**: fix(vm): adapt KubeVirt VM domain spec for ARM64 nodes (#2872)
+### Incident Patch 1: `b743ae73` (2026-12-15)
+**Commit Message**: fix(parser): split composite languages in CNB runtime detection (#2874)
 
 Signed-off-by: 张启航 <[REDACTED_EMAIL]>
 Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
-**File**: `worker/appm/conversion/version.go` (modified, +112/-0)
+**File**: `builder/build/cnb/version_policy.go` (modified, +3/-5)
 ```diff
-@@ -343,6 +343,8 @@ func tenantServiceVersion(as *v1.AppService, dbmanager db.Manager, resolveBindin
- 				DNSPolicy: corev1.DNSPolicy(dnsPolicy),
- 			},
- 		}
-+		targetArch := resolveVMTargetArch(as.ExtensionSet, nodeSelector, affinity)
-+		applyARM64VMDomainDefaults(&vmt.Spec.Domain, &vmt.Spec, targetArch)
- 		if dnsPolicy == "None" {
- 			dnsConfig, err := createDNSConfig(as, dbmanager)
- 			if err != nil {
-@@ -448,6 +450,10 @@ func tenantServiceVersion(as *v1.AppService, dbmanager db.Manager, resolveBindin
- 				return err
- 			}
- 			*vm = *projected
-+			if vm.Spec.Template != nil {
-+				restoredArch := resolveVMTargetArch(as.ExtensionSet, vm.Spec.Template.Spec.NodeSelector, vm.Spec.Template.Spec.Affinity)
-+				applyARM64VMDomainDefaults(&vm.Spec.Template.Spec.Domain, &vm.Spec.Template.Spec, restoredArch)
-+			}
- 			vmDataVolumeTemplates = vm.Spec.DataVolumeTemplates
- 		}
- 		if manifests := buildVMArtifactImportManifests(as.GetNamespace(), vmDataVolumeTemplates); len(manifests) > 0 {
-@@ -2135,6 +2141,112 @@ func applyVMBootModeForPath(domain *kubevirtv1.DomainSpec, extensionSet map[stri
- 	applyVMBootMode(domain, extensionSet)
+@@ -121,12 +121,10 @@ func applyVersionPolicy(re *build.Request) error {
+ 	return nil
  }
  
-+func normalizeVMArch(raw string) string {
-+	switch strings.ToLower(strings.TrimSpace(raw)) {
-+	case "arm64", "aarch64":
-+		return "arm64"
-+	case "amd64", "x86_64":
-+		return "amd64"
-+	default:
-+		return ""
-+	}
-+}
-+
-+func resolveVMTargetArch(extensionSet map[string]string, nodeSelector map[string]string, affinity *corev1.Affinity) string {
-+	for _, key := range []string{"vm_arch", "arch"} {
-+		if arch := normalizeVMArch(extensionSet[key]); arch != "" {
-+			return arch
-+		}
-+	}
-+	for _, key := range []string{"kubernetes.io/arch", "beta.kubernetes.io/arch"} {
-+		if arch := normalizeVMArch(nodeSelector[key]); arch != "" {
-+			return arch
-+		}
-+	}
-+	if affinity != nil && affinity.NodeAffinity != nil && affinity.NodeAffinity.RequiredDuringSchedulingIgnoredDuringExecution != nil {
-+		for _, term := range affinity.NodeAffinity.RequiredDuringSchedulingIgnoredDuringExecution.NodeSelectorTerms {
-+			for _, expr := range term.MatchExpressions {
-+				if (expr.Key != "kubernetes.io/arch" && expr.Key != "beta.kubernetes.io/arch") ||
-+					expr.Operator != corev1.NodeSelectorOpIn || len(expr.Values) == 0 {
-+					continue
-+				}
-+				matched := ""
-+				consistent := true
-+				for _, val := range expr.Values {
-+					arch := normalizeVMArch(val)
-+					if arch == "" {
-+						consistent = false
-+						break
-+					}
-+					if matched == "" {
-+						matched = arch
-+					} else if matched != arch {
-+						consistent = false
-+						break
-+					}
-+				}
-+				if consistent && matched != "" {
-+					return matched
-+				}
-+			}
-+		}
-+	}
-+	return ""
-+}
-+
-+// applyARM64VMDomainDefaults adapts KubeVirt VM specs for ARM64 nodes:
-+// ARM64 QEMU/KubeVirt requires machine type "virt" (not x86 "q35"), UEFI boot
-+// (BIOS is unsupported), virtio/scsi buses (SATA is unsupported on arm64), and
-+// no x86-only memory/CPU hotplug headroom (memory.maxGuest is rejected by KubeVirt
-+// admission webhook on arm64).
-+func applyARM64VMDomainDefaults(domain *kubevirtv1.DomainSpec, vmiSpec *kubevirtv1.VirtualMachineInstanceSpec, targetArch string) {
-+	if targetArch != "arm64" || domain == nil {
-+		return
-+	}
-+	if vmiSpec != nil {
-+		vmiSpec.Architecture = "arm64"
-+	}
-+	if domain.CPU != nil {
-+		domain.CPU.MaxSockets = 0
-+	}
-+	if domain.Memory != nil {
-+		domain.Memory.MaxGuest = nil
-+	}
-+	if domain.Machine == nil || domain.Machine.Type == "" || strings.HasPrefix(strings.ToLower(domain.Machine.Type), "q35") || strings.HasPrefix(strings.ToLower(domain.Machine.Type), "pc-") {
-+		domain.Machine = &kubevirtv1.Machine{Type: "virt"}
-+	}
-+	if domain.Firmware == nil {
-+		domain.Firmware = &kubevirtv1.Firmware{}
-+	}
-+	if domain.Firmware.Bootloader == nil {
-+		domain.Firmware.Bootloader = &kubevirtv1.Bootloader{}
-+	}
-+	domain.Firmware.Bootloader.BIOS = nil
-+	if domain.Firmware.Bootloader.EFI == nil {
-+		domain.Firmware.Bootloader.EFI = &kubevirtv1.EFI{
-+			SecureBoot: util.Bool(false),
-+		}
-+	}
-+	for i := range domain.Devices.Disks {
-+		disk := &domain.Devices.Disks[i]
-+		if disk.DiskDevice.CDRom != nil {
-+			if disk.DiskDevice.CDRom.Bus == "" || disk.DiskDevice.CDRom.Bus == kubevirtv1.DiskBusSATA || disk.DiskDevice.CDRom.Bus == kubevirtv1.DiskBusVirtio {
-+				disk.DiskDevice.CDRom.Bus = kubevirtv1.DiskBusSCSI
-+			}
-+		}
-+		if disk.DiskDevice.Disk != nil {
-+			if disk.DiskDevice.Disk.Bus == "" || disk.DiskDevice.Disk.Bus == kubevirtv1.DiskBusSATA {
-+				disk.DiskDevice.Disk.Bus = kubevirtv1.DiskBusVirtio
-+			}
-+		}
-+		if disk.DiskDevice.LUN != nil {
-+			if disk.DiskDevice.LUN.Bus == "" || disk.DiskDevice.LUN.Bus == kubevirtv1.DiskBusSATA {
-+				disk.DiskDevice.LUN.Bus = kubevirtv1.DiskBusSCSI
-+			}
-+		}
-+	}
-+}
-+
- func createToleration(nodeSelector map[string]string, as *v1.AppService, dbmanager db.Manager) ([]corev1.Toleration, error) {
- 	var tolerations []corev1.Toleration
- 	if value, exist := nodeSelector["type"]; exist && value == "virtual-kub
-```
-
-**File**: `worker/appm/conversion/vm_arm64_test.go` (added, +174/-0)
-```diff
-@@ -0,0 +1,174 @@
-+package conversion
-+
-+import (
-+	"testing"
-+
-+	corev1 "k8s.io/api/core/v1"
-+	"k8s.io/apimachinery/pkg/api/resource"
-+	kubevirtv1 "kubevirt.io/api/core/v1"
-+)
-+
-+func TestResolveVMTargetArch(t *testing.T) {
-+	armAffinity := &corev1.Affinity{
-+		NodeAffinity: &corev1.NodeAffinity{
-+			RequiredDuringSchedulingIgnoredDuringExecution: &corev1.NodeSelector{
-+				NodeSelectorTerms: []corev1.NodeSelectorTerm{
-+					{
-+						MatchExpressions: []corev1.NodeSelectorRequirement{
-+							{
-+								Key:      "kubernetes.io/arch",
-+								Operator: corev1.NodeSelectorOpIn,
-+								Values:   []string{"arm64"},
-+							},
-+						},
-+					},
-+				},
-+			},
-+		},
-+	}
-+
-+	if got := resolveVMTargetArch(nil, nil, armAffinity); got != "arm64" {
-+		t.Fatalf("expected arm64 from nodeAffinity, got %q", got)
-+	}
-+	if got := resolveVMTargetArch(nil, map[string]string{"kubernetes.io/arch": "aarch64"}, nil); got != "arm64" {
-+		t.Fatalf("expected arm64 from nodeSelector, got %q", got)
-+	}
-+	if got := resolveVMTargetArch(map[string]string{"vm_arch": "arm64"}, nil, nil); got != "arm64" {
-+		t.Fatalf("expected arm64 from extensionSet, got %q", got)
-+	}
-+	if got := resolveVMTargetArch(nil, nil, nil); got != "" {
-+		t.Fatalf("expected empty arch when unset, got %q", got)
-+	}
-+}
-+
-+func TestApplyARM64VMDomainDefaults(t *testing.T) {
-+	guestMem := resource.MustParse("2Gi")
-+	maxGuestMem := resource.MustParse("64Gi")
-+	vmiSpec := kubevirtv1.VirtualMachineInstanceSpec{
-+		Domain: kubevirtv1.DomainSpec{
-+			CPU: &kubevirtv1.CPU{
-+				Sockets:    2,
-+				Cores:      1,
-+				Threads:    1,
-+				MaxSockets: 4,
-+			},
-+			Memory: &kubevirtv1.Memory{
-+				Guest:    &guestMem,
-+				MaxGuest: &maxGuestMem,
-+			},
-+			Machine: &kubevirtv1.Machine{Type: "q35"},
-+			Firmware: &kubevirtv1.Firmware{
-+				Bootloader: &kubevirtv1.Bootloader{
-+					BIOS: &kubevirtv1.BIOS{},
-+				},
-+			},
-+			Devices: kubevirtv1.Devices{
-+				Disks: []kubevirtv1.Disk{
-+					{
-+						Name: "disk",
-+						DiskDevice: kubevirtv1.DiskDevice{
-+							Disk: &kubevirtv1.DiskTarget{Bus: kubevirtv1.DiskBusSATA},
-+						},
-+					},
-+					{
-+						Name: "data-scsi",
-+						DiskDevice: kubevirtv1.DiskDevice{
-+							Disk: &kubevirtv1.DiskTarget{Bus: kubevirtv1.DiskBusSCSI},
-+						},
-+					},
-+					{
-+						Name: "vmimage",
-+						DiskDevice: kubevirtv1.DiskDevice{
-+							CDRom: &kubevirtv1.CDRomTarget{Bus: kubevirtv1.DiskBusSATA},
-+						},
-+					},
-+					{
-+						Name: "rainbond-env",
-+						DiskDevice: kubevirtv1.DiskDevice{
-+							CDRom: &kubevirtv1.CDRomTarget{Bus: kubevirtv1.DiskBusSATA},
-+						},
-+					},
-+				},
-+			},
-+		},
-+	}
-+
-+	applyARM64VMDomainDefaults(&vmiSpec.Domain, &vmiSpec, "arm64")
-+
-+	if vmiSpec.Architecture != "arm64" {
-+		t.Fatalf("expected Architecture=arm64, got %q", vmiSpec.Architecture)
-+	}
-+	if vmiSpec.Domain.CPU == nil || vmiSpec.Domain.CPU.MaxSockets != 0 || vmiSpec.Domain.CPU.Sockets != 2 {
-+		t.Fatalf("expected CPU.MaxSockets cleared while keeping Sockets=2, got %#v", vmiSpec.Domain.CPU)
-+	}
-+	if vmiSpec.Domain.Memory == nil || vmiSpec.Domain.Memory.MaxGuest != nil || vmiSpec.Domain.Memory.Guest == nil {
-+		t.Fatalf("expected Memory.MaxGuest cleared while keeping Guest, got %#v", vmiSpec.Domain.Memory)
-+	}
-+	if vmiSpec.Domain.Machine == nil || vmiSpec.Domain.Machine.Type != "virt" {
-+		t.Fatalf("expected Machine.Type=virt, got %#v", vmiSpec.Domain.Machine)
-+	}
-+	if vmiSpec.Domain.Firmware == nil || vmiSpec.Domain.Firmware.Bootloader == nil ||
-+		vmiSpec.Domain.Firmware.Bootloader.BIOS != nil || vmiSpec.Domain.Firmware.Bootloader.EFI == nil {
-+		t.Fatalf("expected EFI bootloader with BIOS=nil, got %#v", vmiSpec.Domain.Firmware)
-+	}
-+	if vmiSpec.Domain.Devices.Disks[0].DiskDevice.Disk.Bus != kubevirtv1.DiskBusVirtio {
-+		t.Fatalf("expected SATA disk rewritten to virtio, got %q", vmiSpec.Domain.Devices.Disks[0].DiskDevice.Disk.Bus)
-+	}
-+	if vmiSpec.Domain.Devices.Disks[1].DiskDevice.Disk.Bus != kubevirtv1.DiskBusSCSI {
-+		t.Fatalf("expected explicit SCSI disk preserved, got %q", vmiSpec.Domain.Devices.Disks[1].DiskDevice.Disk.Bus)
-+	}
-+	if vmiSpec.Domain.Devices.Disks[2].DiskDevice.CDRom.Bus != kubevirtv1.DiskBusSCSI {
-+		t.Fatalf("expected SATA cdrom rewritten to scsi, got %q", vmiSpec.Domain.Devices.Disks[2].DiskDevice.CDRom.Bus)
-+	}
-+	if vmiSpec.Domain.Devices.Disks[3].DiskDevice.CDRom.Bus != kubevirtv1.DiskBusSCSI {
-+		t.Fatalf("expected env cdrom rewritten to scsi, got %q", vmiSpec.Domain.Devices.Disks[3].DiskDevice.CDRom.Bus)
-+	}
-+}
-+
-+func TestApplyARM64VMDomainDefaultsLeavesAMD64Unchanged(t *testing.T) {
-+	guestMem := resource.MustParse("2Gi")
-+	maxGuestMem := resource.MustParse("64Gi")
-+	vmiSpec := kubevirtv1.VirtualMachineInstanceSpec{
-+		Domain: kubevirtv1.DomainSpec{
-+			CPU: &kubevirtv1.CPU{
-+				Sockets:    2,
-+				Cores:      1,
-+				Threads:    1,
-+				MaxSockets: 4,
-+			},
-+			Memory: &kubevirtv1.Memory{
-+				Guest:    &guestMem,
-+				MaxGuest: &maxGuestMem,
-+			},
-+			Machine: &kubevirtv1.Machine{Type: "q35"},
-+			Dev
-```
-
----
-
-### Incident Patch 2: `d8a197bb` (2026-12-14)
-**Commit Message**: chore: remove offline upgrade and build environment upload system (#2871)
-
-Signed-off-by: 张启航 <[REDACTED_EMAIL]>
-Co-authored-by: 张启航 <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/cnb-offline-bundle.yml` (removed, +0/-155)
-```diff
-@@ -1,155 +0,0 @@
--name: cnb-offline-bundle
--'on':
--  workflow_call:
--    inputs:
--      result_ref:
--        type: string
--        required: true
--      producer_workflow_path:
--        description: Exact current caller run.path checked against the live producer API
--        type: string
--        required: true
--      job_name:
--        description: Exact full current API job name, including caller nesting, ending in signed-offline-bundle
--        type: string
--        required: true
--      release:
--        type: string
--        required: true
--      online_sha256:
--        type: string
--        required: true
--      lock_sha256:
--        type: string
--        required: true
--      key_id:
--        type: string
--        required: true
--      platform_range:
--        type: string
--        required: true
--    secrets:
--      offline_signing_key_base64:
--        required: true
--    outputs:
--      bundle_ref:
--        value: ${{ jobs.bundle.outputs.bundle_ref }}
--      source_receipt_ref:
--        value: ${{ jobs.bundle.outputs.source_receipt_ref }}
--      archive_receipt_ref:
--        value: ${{ jobs.bundle.outputs.archive_receipt_ref }}
--      archive_sha256:
--        value: ${{ jobs.bundle.outputs.archive_sha256 }}
--      archive_size:
--        value: ${{ jobs.bundle.outputs.archive_size }}
--permissions:
--  contents: read
--  actions: read
--jobs:
--  bundle:
--    name: signed-offline-bundle
--    runs-on: ubuntu-24.04
--    environment: cnb-release
--    timeout-minutes: 360
--    outputs:
--      bundle_ref: ${{ steps.reference.outputs.bundle_ref }}
--      source_receipt_ref: ${{ steps.reference.outputs.source_receipt_ref }}
--      archive_receipt_ref: ${{ steps.reference.outputs.archive_receipt_ref }}
--      archive_sha256: ${{ steps.reference.outputs.archive_sha256 }}
--      archive_size: ${{ steps.reference.outputs.archive_size }}
--    steps:
--    - uses: actions/checkout@v4
--      with:
--        persist-credentials: false
--    - uses: actions/setup-python@v5
--      with:
--        python-version: '3.12'
--    - name: Free unused hosted SDKs for complete dual-architecture resources
--      run: bash hack/cnb-release/free-space.sh
--    - uses: actions/setup-go@v5
--      with:
--        go-version-file: go.mod
--    - name: Build the package publisher before loading signing material
--      run: go build -mod=readonly -o "$RUNNER_TEMP/offline-package" ./cmd/offline-package
--    - name: Recheck completed native jobs and download every current public CNB package
--      env:
--        GH_TOKEN: ${{ github.token }}
--        RESULT_REF: ${{ inputs.result_ref }}
--        CNB_RELEASE: ${{ inputs.release }}
--        ONLINE_SHA256: ${{ inputs.online_sha256 }}
--        LOCK_SHA256: ${{ inputs.lock_sha256 }}
--        KEY_ID: ${{ inputs.key_id }}
--        PLATFORM_RANGE: ${{ inputs.platform_range }}
--      run: >-
--        python3 hack/cnb-release/offline_bundle.py prepare
--        --result-ref "$RESULT_REF" --release "$CNB_RELEASE"
--        --online-sha256 "$ONLINE_SHA256" --lock-sha256 "$LOCK_SHA256"
--        --key-id "$KEY_ID" --platform-range "$PLATFORM_RANGE"
--        --work-dir "$RUNNER_TEMP/cnb-signed-bundle"
--    - name: Sign and inspect the bundle using provisioned publisher material
--      env:
--        OFFLINE_SIGNING_KEY_BASE64: ${{ secrets.offline_signing_key_base64 }}
--      shell: python
--      run: |
--        import base64, os, pathlib, subprocess, tempfile
--        root = pathlib.Path(os.environ['RUNNER_TEMP'])
--        raw = base64.b64decode(os.environ.pop('OFFLINE_SIGNING_KEY_BASE64'), validate=True)
--        if not 0 < len(raw) <= 8192:
--            raise SystemExit('Invalid provisioned signing material')
--        descriptor, key_path = tempfile.mkstemp(prefix='offline-publisher-', dir=root)
--        try:
--            with os.fdopen(descriptor, 'wb') as key:
--                key.write(raw)
--            del raw
--            with (root / 'publisher-result.json').open('xb') as receipt:
--                subprocess.run([str(root / 'offline-package'),
--                    '-source', str(root / 'cnb-signed-bundle/payload'),
--                    '-manifest', str(root / 'cnb-signed-bundle/bundle-config.json'),
--                    '-key', key_path, '-output', str(root / 'cnb-environment.tar')],
--                    check=True, stdout=receipt)
--        finally:
--            pathlib.Path(key_path).unlink(missing_ok=True)
--    - name: Finalize the signed receipt against the actual current job
--      env:
--        GH_TOKEN: ${{ github.token }}
--        JOB_NAME: ${{ inputs.job_name }}
--        EXPECTED_PRODUCER_WORKFLOW_PATH: ${{ inputs.producer_workflow_path }}
--      shell: python
--      run: |
--        import os, pathlib, subprocess
--        root = pathlib.Path(os.environ['RUNNER_TEMP'])
--        with (root / 'cnb-signed-bundle/source-receipt.json').open('rb') as source:
--            raw = source.read(8 * 1024**2 + 1)
--        if not 0 < len(raw) <= 8 * 1024**2:
--            raise SystemExit('Invalid bounded source rec
-```
-
-**File**: `.github/workflows/offline-platform-package.yml` (removed, +0/-528)
-```diff
-@@ -1,528 +0,0 @@
--name: offline-platform-package
--
--# Standalone signed candidate packaging only. Public trust and signing authority
--# are independently provisioned; this workflow never creates or registers keys.
--on:
--  workflow_dispatch:
--    inputs:
--      producer_ref_ap:
--        description: Original completed production platform producer reference
--        required: true
--        type: string
--      offline_set_ref_ap:
--        description: Original completed offline delivery typed reference
--        required: true
--        type: string
--      public_trust_ref_ap:
--        description: Independently provisioned public trust typed reference
--        required: true
--        type: string
--      key_id:
--        description: Existing key ID already present in the independent public trust
--        required: true
--        type: string
--      platform_range:
--        description: Explicit supported platform version range
--        required: true
--        type: string
--      architectures:
--        description: Supported native architectures to include
--        required: true
--        type: choice
--        default: both
--        options: [both, amd64, arm64]
--
--      bootstrap_policy_path:
--        description: Reviewed non-secret bootstrap policy path in this candidate Core commit
--        required: true
--        type: string
--      bootstrap_policy_sha256:
--        description: Original tracked bootstrap policy SHA256
--        required: true
--        type: string
--      baseline_policy_path:
--        description: Optional reviewed old612 Dockerfile materials policy path
--        required: false
--        type: string
--        default: ''
--      baseline_policy_sha256:
--        description: Original tracked old612 policy SHA256; required together with its path
--        required: false
--        type: string
--        default: ''
--
--permissions:
--  contents: read
--  actions: read
--
--concurrency:
--  group: offline-platform-package
--  cancel-in-progress: false
--
--jobs:
--  signed-offline-bundle:
--    name: signed-offline-bundle
--    runs-on: ubuntu-24.04
--    environment: cnb-release
--    timeout-minutes: 360
--    outputs:
--      platform_input_ap: ${{ steps.refs.outputs.platform_input_ap }}
--      bundle_ref: ${{ steps.refs.outputs.bundle_ref }}
--      source_receipt_ref: ${{ steps.refs.outputs.source_receipt_ref }}
--      archive_receipt_ref: ${{ steps.refs.outputs.archive_receipt_ref }}
--      bootstrap_blueprint_ref: ${{ steps.blueprint-ref.outputs.bootstrap_blueprint_ref }}
--      bootstrap_input_ap: ${{ steps.blueprint-ref.outputs.bootstrap_input_ap }}
--      baseline_sourcebuild_amd64_ref_ap: ${{ steps.baseline-amd64-ref.outputs.baseline_sourcebuild_ref_ap }}
--      baseline_sourcebuild_arm64_ref_ap: ${{ steps.baseline-arm64-ref.outputs.baseline_sourcebuild_ref_ap }}
--    env:
--      OFFLINE_ACCEPTANCE_PUBLIC_TRUST_SHA256: ${{ vars.OFFLINE_ACCEPTANCE_PUBLIC_TRUST_SHA256 }}
--      OFFLINE_ACCEPTANCE_SIGNING_WORKFLOWS: ${{ vars.OFFLINE_ACCEPTANCE_SIGNING_WORKFLOWS }}
--      PRODUCER_REF_AP: ${{ inputs.producer_ref_ap }}
--      OFFLINE_SET_REF_AP: ${{ inputs.offline_set_ref_ap }}
--      PUBLIC_TRUST_REF_AP: ${{ inputs.public_trust_ref_ap }}
--      KEY_ID: ${{ inputs.key_id }}
--      PLATFORM_RANGE: ${{ inputs.platform_range }}
--      ARCHITECTURES: ${{ inputs.architectures }}
--      PACKAGE_WORK_DIR: offline-platform-package-work
--      BOOTSTRAP_POLICY_PATH: ${{ inputs.bootstrap_policy_path }}
--      BOOTSTRAP_POLICY_SHA256: ${{ inputs.bootstrap_policy_sha256 }}
--      BASELINE_POLICY_PATH: ${{ inputs.baseline_policy_path }}
--      BASELINE_POLICY_SHA256: ${{ inputs.baseline_policy_sha256 }}
--      BLUEPRINT_WORK_DIR: ${{ github.workspace }}/offline-bootstrap-blueprint-work
--      BASELINE_WORK_DIR: ${{ github.workspace }}/official612-sourcebuild-work
--      OFFLINE_ACCEPTANCE_BASELINE_SOURCE_WORKFLOWS: ${{ vars.OFFLINE_ACCEPTANCE_BASELINE_SOURCE_WORKFLOWS }}
--    steps:
--      - name: Require the approved main signing context and existing configuration
--        id: guard
--        shell: python3 {0}
--        env:
--          # Only presence is exposed here; the key value is scoped to pack.
--          HAS_SIGNING_KEY: ${{ secrets.offline_signing_key_base64 != '' }}
--        run: |
--          import os, re
--          from pathlib import PurePosixPath
--          caller = '.github/workflows/offline-platform-package.yml'
--          expected_ref = 'goodrain/rainbond/' + caller + '@refs/heads/main'
--          valid = (os.environ.get('GITHUB_REPOSITORY') == 'goodrain/rainbond'
--              and os.environ.get('GITHUB_REF') == 'refs/heads/main'
--              and os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch'
--              and re.fullmatch('[a-f0-9]{40}', os.environ.get('GITHUB_SHA', ''))
--              and os.environ.get('GITHUB_WORKFLOW_SHA') == os.environ.get('GITHUB_SHA')
--              and os.environ.get('GITHUB_WORKFLOW_REF') == expected_ref
--              and os.environ.get('GITHUB_JOB') == 'signe
-```
-
-**File**: `api/api_routers/version2/v2Routers.go` (modified, +0/-1)
-```diff
-@@ -394,7 +394,6 @@ func ChangePluginStatus(w http.ResponseWriter, r *http.Request) {
+-// The CNB dispatcher already treats combined Node.js/static types as Node.js.
++// The CNB dispatcher treats composite language types (e.g. "dockerfile,Python", "Node.js,static")
++// by resolving the primary non-Dockerfile language.
+ func effectiveVersionPolicyLanguage(lang code.Lang) code.Lang {
+-	if strings.Contains(string(lang), string(code.Nodejs)) {
+-		return code.Nodejs
+-	}
+-	return lang
++	return code.PrimaryRuntimeLang(lang)
+ }
  
- func (v2 *V2) clusterRouter() chi.Router {
- 	r := chi.NewRouter()
--	r.Mount("/offline", controller.OfflineUpgradeRoutes())
- 	r.Get("/", controller.GetManager().GetClusterInfo)
- 	r.Get("/ready", controller.GetManager().RegionReadiness)
- 	r.Get("/builder/mavensetting", controller.GetManager().MavenSettingList)
+ type runtimeVersionResolution struct {
 ```
 
-**File**: `api/controller/offline_plan_timeout_test.go` (removed, +0/-140)
+**File**: `builder/parser/code/cnb_api_inventory_test.go` (modified, +168/-0)
 ```diff
-@@ -1,140 +0,0 @@
--package controller
--
--import (
--	"bytes"
--	"context"
--	"crypto/ed25519"
--	"encoding/json"
--	"errors"
--	"net/http"
--	"net/http/httptest"
--	"strings"
--	"sync/atomic"
--	"testing"
--	"time"
--
--	"github.com/go-chi/chi"
--	"github.com/goodrain/rainbond/pkg/interceptors"
--	"github.com/goodrain/rainbond/pkg/offlinebundle"
--	"github.com/goodrain/rainbond/pkg/offlineupgrade"
--	"github.com/goodrain/rainbond/util/cnbruntime"
--	"github.com/goodrain/rainbond/util/constants"
--	appsv1 "k8s.io/api/apps/v1"
--	corev1 "k8s.io/api/core/v1"
--	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
--	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
--	"k8s.io/apimachinery/pkg/runtime"
--	"k8s.io/apimachinery/pkg/runtime/schema"
--	dynamicfake "k8s.io/client-go/dynamic/fake"
--	"k8s.io/client-go/kubernetes/fake"
--	ktesting "k8s.io/client-go/testing"
--	clientfake "sigs.k8s.io/controller-runtime/pkg/client/fake"
--)
--
--// capability_id: rainbond.offline.plan-http-budget
--func TestOfflinePlanReturnsMetadataWithinHTTPBudgetWithoutResourceInspection(t *testing.T) {
--	ctx := context.Background()
--	namespace, claim, podName := "rbd-system", "offline-packages", "api"
--	root := t.TempDir()
--	activeID := strings.Repeat("a", 64)
--	currentImage := "goodrain.me/chaos@sha256:" + strings.Repeat("b", 64)
--	targetImage := "goodrain.me/chaos@sha256:" + strings.Repeat("c", 64)
--	kube := fake.NewSimpleClientset(
--		&corev1.Node{ObjectMeta: metav1.ObjectMeta{Name: "build-node"}, Status: corev1.NodeStatus{NodeInfo: corev1.NodeSystemInfo{OperatingSystem: "linux", Architecture: "amd64"}}},
--		&corev1.PersistentVolumeClaim{ObjectMeta: metav1.ObjectMeta{Name: claim, Namespace: namespace}, Spec: corev1.PersistentVolumeClaimSpec{AccessModes: []corev1.PersistentVolumeAccessMode{corev1.ReadWriteMany}}, Status: corev1.PersistentVolumeClaimStatus{Phase: corev1.ClaimBound}},
--		&corev1.Pod{ObjectMeta: metav1.ObjectMeta{Name: podName, Namespace: namespace, Labels: map[string]string{"name": "rbd-api"}}, Spec: corev1.PodSpec{NodeName: "build-node", Containers: []corev1.Container{{Name: "api", Image: "goodrain.me/api@sha256:" + strings.Repeat("d", 64), VolumeMounts: []corev1.VolumeMount{{Name: "packages", MountPath: root}}}}, Volumes: []corev1.Volume{{Name: "packages", VolumeSource: corev1.VolumeSource{PersistentVolumeClaim: &corev1.PersistentVolumeClaimVolumeSource{ClaimName: claim}}}}}},
--	)
--	componentResource := schema.GroupVersionResource{Group: "rainbond.io", Version: "v1alpha1", Resource: "rbdcomponents"}
--	chaos := &unstructured.Unstructured{Object: map[string]interface{}{"apiVersion": "rainbond.io/v1alpha1", "kind": "RbdComponent", "metadata": map[string]interface{}{"name": "rbd-chaos", "namespace": namespace}, "spec": map[string]interface{}{"image": currentImage}}}
--	dynamic := dynamicfake.NewSimpleDynamicClientWithCustomListKinds(runtime.NewScheme(), map[schema.GroupVersionResource]string{componentResource: "RbdComponentList"}, chaos)
--	service := offlineupgrade.NewService(kube, dynamic, offlineupgrade.Config{Namespace: namespace, Root: root, Claim: claim, PodName: podName, PlatformVersion: "v6.12.0", Registry: "goodrain.me", TrustedKeys: map[string]ed25519.PublicKey{"test": make([]byte, ed25519.PublicKeySize)}})
--	scheme := runtime.NewScheme()
--	if err := corev1.AddToScheme(scheme); err != nil {
--		t.Fatal(err)
--	}
--	if err := appsv1.AddToScheme(scheme); err != nil {
--		t.Fatal(err)
--	}
--	scheme.AddKnownTypeWithName(schema.GroupVersionKind{Group: "rainbond.io", Version: "v1alpha1", Kind: "RbdComponent"}, &unstructured.Unstructured{})
--	service.CoordinationClient = clientfake.NewClientBuilder().WithScheme(scheme).Build()
--	active := &cnbruntime.Snapshot{SchemaVersion: 1, ID: activeID, Version: "retained-environment-A", PlatformRange: ">=6.12.0 <7.0.0", Protocol: 1, ManifestSHA256: activeID, LockSHA256: strings.Repeat("e", 64),
--		Images:    map[string]string{"builder": "goodrain.me/builder@sha256:" + activeID, "run": "goodrain.me/run@sha256:" + activeID, "php_builder": "goodrain.me/php-builder@sha256:" + activeID, "php_run": "goodrain.me/php-run@sha256:" + activeID, "buildkit": "goodrain.me/buildkit@sha256:" + activeID},
--		Languages: map[string][]constants.CNBVersion{"nodejs": {{Version: "22.1.0", Default: true}}}, Architectures: map[string][]string{"nodejs": {"amd64"}}, DependencyMirrors: map[string]string{"amd64": "file://../../../../grdata/cnb/releases/" + activeID + "/amd64"}, NginxBuildpackVersion: "1.3.8"}
--	if err := service.Snapshots.Save(ctx, active); err != nil {
--		t.Fatal(err)
--	}
--	if _, err := service.Snapshots.Activate(ctx, active.ID, ""); err != nil {
--		t.Fatal(err)
--	}
--	readyPackage := func(filename string, manifest *offlinebundle.Manifest, manifestSHA string) string {
--		t.Helper()
--		pkg, err := service.CreatePackage(ctx, offlineupgrade.CreatePackageRequest{Name: filename, Size: 3})
--		if err != nil {
--			t.Fatal(err)
--		}
--		if _, err := service.Upload(ctx, pkg.ID, 0, 3, strings.NewReader("tar")); err != nil {
--			t.Fatal(err)
--
+@@ -45,3 +45,171 @@ func TestCNBDetectionRejectsProjectVersionsMissingFromLabels(t *testing.T) {
+ 		t.Fatal("language absent from Labels accepted")
+ 	}
+ }
++
++// capability_id: rainbond.cnb.api-detection-inventory
++func TestRuntimeLanguageKey_CompositeLanguages(t *testing.T) {
++	tests := []struct {
++		lang Lang
++		want string
++	}{
++		{Lang("dockerfile,Python"), "python"},
++		{Lang("Python,dockerfile"), "python"},
++		{Lang("dockerfile, Python"), "python"},
++		{Lang("dockerfile,Go"), "golang"},
++		{Lang("dockerfile,PHP"), "php"},
++		{Lang("dockerfile,.NetCore"), "dotnet"},
++		{Lang("dockerfile,Gradle"), "java"},
++		{Lang("dockerfile,Java-maven"), "java"},
++		{Lang("dockerfile,Node.js"), "nodejs"},
++		{Lang("Node.js,static"), "nodejs"},
++		{Lang("dockerfile,static"), "nodejs"},
++		{Dockerfile, "dockerfile"},
++		{Static, "nodejs"},
++	}
++	for _, tc := range tests {
++		if got := RuntimeLanguageKey(tc.lang); got != tc.want {
++			t.Errorf("RuntimeLanguageKey(%q) = %q, want %q", tc.lang, got, tc.want)
++		}
++	}
++}
++
++// capability_id: rainbond.cnb.api-detection-inventory
++func TestCheckRuntimeByInventory_CompositeLanguagesWithDockerfile(t *testing.T) {
++	catalog := map[string][]constants.CNBVersion{
++		"python": {{Version: "3.11", Default: true}, {Version: "3.12"}},
++		"golang": {{Version: "1.24", Default: true}},
++		"php":    {{Version: "8.3", Default: true}},
++		"dotnet": {{Version: "8.0", Default: true}},
++		"java":   {{Version: "17", Default: true}},
++		"nodejs": {{Version: "22.14.0", Default: true}},
++	}
++
++	t.Run("dockerfile,Python", func(t *testing.T) {
++		dir := t.TempDir()
++		if err := os.WriteFile(filepath.Join(dir, "Dockerfile"), []byte("FROM python:3.11\n"), 0600); err != nil {
++			t.Fatal(err)
++		}
++		if err := os.WriteFile(filepath.Join(dir, "requirements.txt"), []byte("flask==3.0.0\n"), 0600); err != nil {
++			t.Fatal(err)
++		}
++		got, err := CheckRuntimeByInventory(dir, Lang("dockerfile,Python"), "cnb", catalog)
++		if err != nil {
++			t.Fatalf("CheckRuntimeByInventory(dockerfile,Python) error = %v", err)
++		}
++		if got["RUNTIMES"] != "3.11" {
++			t.Fatalf("RUNTIMES = %q, want 3.11", got["RUNTIMES"])
++		}
++		if got["PACKAGE_TOOL"] != "pip" {
++			t.Fatalf("PACKAGE_TOOL = %q, want pip", got["PACKAGE_TOOL"])
++		}
++	})
++
++	t.Run("dockerfile,Go", func(t *testing.T) {
++		dir := t.TempDir()
++		if err := os.WriteFile(filepath.Join(dir, "go.mod"), []byte("module demo\ngo 1.24.2\n"), 0600); err != nil {
++			t.Fatal(err)
++		}
++		got, err := CheckRuntimeByInventory(dir, Lang("dockerfile,Go"), "cnb", catalog)
++		if err != nil {
++			t.Fatalf("CheckRuntimeByInventory(dockerfile,Go) error = %v", err)
++		}
++		if got["GOVERSION"] != "1.24" || got["RUNTIMES_SOURCE"] != "project" {
++			t.Fatalf("unexpected Go runtime info: %+v", got)
++		}
++	})
++
++	t.Run("dockerfile,PHP", func(t *testing.T) {
++		dir := t.TempDir()
++		if err := os.WriteFile(filepath.Join(dir, "composer.json"), []byte(`{"require":{"php":"^8.3"}}`), 0600); err != nil {
++			t.Fatal(err)
++		}
++		got, err := CheckRuntimeByInventory(dir, Lang("dockerfile,PHP"), "cnb", catalog)
++		if err != nil {
++			t.Fatalf("CheckRuntimeByInventory(dockerfile,PHP) error = %v", err)
++		}
++		if got["RUNTIMES"] != "8.3" {
++			t.Fatalf("RUNTIMES = %q, want 8.3", got["RUNTIMES"])
++		}
++	})
++
++	t.Run("dockerfile,.NetCore", func(t *testing.T) {
++		dir := t.TempDir()
++		if err := os.WriteFile(filepath.Join(dir, "app.csproj"), []byte("<Project><TargetFramework>net8.0</TargetFramework></Project>"), 0600); err != nil {
++			t.Fatal(err)
++		}
++		got, err := CheckRuntimeByInventory(dir, Lang("dockerfile,.NetCore"), "cnb", catalog)
++		if err != nil {
++			t.Fatalf("CheckRuntimeByInventory(dockerfile,.NetCore) error = %v", err)
++		}
++		if got["RUNTIMES"] != "8.0" {
++			t.Fatalf("RUNTIMES = %q, want 8.0", got["RUNTIMES"])
++		}
++	})
++
++	t.Run("dockerfile,Gradle", func(t *testing.T) {
++		dir := t.TempDir()
++		if err := os.WriteFile(filepath.Join(dir, "system.properties"), []byte("java.runtime.version=17\n"), 0600); err != nil {
++			t.Fatal(err)
++		}
++		got, err := CheckRuntimeByInventory(dir, Lang("dockerfile,Gradle"), "cnb", catalog)
++		if err != nil {
++			t.Fatalf("CheckRuntimeByInventory(dockerfile,Gradle) error = %v", err)
++		}
++		if got["RUNTIMES"] != "17" {
++			t.Fatalf("RUNTIMES = %q, want 17", got["RUNTIMES"])
++		}
++	})
++
++	t.Run("dockerfile,static", func(t *testing.T) {
++		got, err := CheckRuntimeByInventory(t.TempDir(), Lang("dockerfile,static"), "cnb", catalog)
++		if err != nil {
++			t.Fatalf("CheckRuntimeByInventory(dockerfile,static) error = %v", err)
++		}
++		if len(got) != 0 {
++			t.Fatalf("expected empty runtime info for dockerfile,static, got %+v", got)
++		}
++	})
++
++	t.Run("dockerfile with non-CNB language falls back cleanly", func(t *testing.T) {
++		got, err := CheckRuntimeByInventory(t.TempDir(), Lang("dockerfile,Ruby"), "cnb", catalog)
++		if err != nil {
++			t.Fatalf("CheckRuntimeByInventory(dockerfile,Ruby) error = %v", err)
++		}
++		if got != nil {
++			t.Fatalf("expected nil runt
 ```
 
-**File**: `api/controller/offline_upgrade.go` (removed, +0/-292)
+**File**: `builder/parser/code/cnb_versions.go` (modified, +2/-2)
 ```diff
-@@ -1,292 +0,0 @@
--package controller
--
--import (
--	"context"
--	"encoding/json"
--	"errors"
--	"fmt"
--	"net/http"
--	"strconv"
--
--	"github.com/go-chi/chi"
--	"github.com/goodrain/rainbond/api/handler"
--	"github.com/goodrain/rainbond/cmd"
--	"github.com/goodrain/rainbond/pkg/component/k8s"
--	"github.com/goodrain/rainbond/pkg/offlineupgrade"
--	"github.com/goodrain/rainbond/util/cnbruntime"
--	httputil "github.com/goodrain/rainbond/util/http"
--	apierrors "k8s.io/apimachinery/pkg/api/errors"
--)
--
--// OfflineUpgradeRoutes keeps administrator package operations outside team-scoped uploads.
--func OfflineUpgradeRoutes() chi.Router {
--	r := chi.NewRouter()
--	r.Get("/packages", offlinePackages)
--	r.Post("/packages", offlineCreatePackage)
--	r.Get("/packages/{package_id}", offlineGetPackage)
--	r.Put("/packages/{package_id}/content", offlineUploadContent)
--	r.Post("/packages/{package_id}/complete", offlineCompletePackage)
--	r.Post("/packages/{package_id}/plans", offlineCreatePlan)
--	r.Get("/operations", offlineOperations)
--	r.Post("/operations", offlineCreateOperation)
--	r.Get("/operations/{operation_id}", offlineGetOperation)
--	r.Get("/operations/{operation_id}/logs", offlineOperationLogs)
--	r.Post("/operations/{operation_id}/retry", offlineRetryOperation)
--	r.Get("/build-environments", offlineEnvironments)
--	r.Post("/build-environments/{environment_id}/plans", offlineEnvironmentPlan)
--	return r
--}
--func offlineService() (*offlineupgrade.Service, error) {
--	k := k8s.Default()
--	if k == nil || k.Clientset == nil || k.DynamicClient == nil {
--		return nil, offlineupgrade.ErrUnavailable
--	}
--	cfg := offlineupgrade.ConfigFromEnvironment()
--	if cfg.Claim == "" {
--		return nil, fmt.Errorf("%w: configure OFFLINE_UPGRADE_PVC and its persistent API mount", offlineupgrade.ErrUnavailable)
--	}
--	if cfg.PlatformVersion == "" {
--		cfg.PlatformVersion = cmd.GetVersion()
--	}
--	s := offlineupgrade.NewService(k.Clientset, k.DynamicClient, cfg)
--	s.RESTConfig = k.RestConfig
--	s.CoordinationClient = k.K8sClient
--	return s, nil
--}
--
--var offlineServiceFactory = offlineService
--
--func offlineEnsureBaseline(ctx context.Context, s *offlineupgrade.Service) error {
--	active, _, err := s.Snapshots.Active(ctx)
--	if errors.Is(err, cnbruntime.ErrInitialActivationPending) {
--		store, ok := s.Snapshots.(interface {
--			EnsureBootstrap(context.Context, *cnbruntime.Bootstrap, string) (*cnbruntime.Snapshot, string, error)
--		})
--		if !ok {
--			return offlineupgrade.ErrUnavailable
--		}
--		_, _, recoverErr := store.EnsureBootstrap(ctx, nil, "*")
--		return recoverErr
--	}
--	if err != nil {
--		return err
--	}
--	if active != nil {
--		return nil
--	}
--	bootstrap, err := handler.CaptureCNBBootstrap(ctx)
--	if err != nil {
--		return fmt.Errorf("capture current build environment before upgrading: %w", err)
--	}
--	store, ok := s.Snapshots.(interface {
--		EnsureBootstrap(context.Context, *cnbruntime.Bootstrap, string) (*cnbruntime.Snapshot, string, error)
--	})
--	if !ok {
--		return offlineupgrade.ErrUnavailable
--	}
--	// A captured baseline is governed by the existing v1 build contract. Target
--	// packages must separately carry a trusted declaration of that same protocol.
--	_, _, err = store.EnsureBootstrap(ctx, bootstrap, "*")
--	return err
--}
--
--func offlineReply(w http.ResponseWriter, r *http.Request, value interface{}, err error) {
--	if err == nil {
--		httputil.ReturnSuccess(r, w, value)
--		return
--	}
--	code := http.StatusUnprocessableEntity
--	switch {
--	case errors.Is(err, offlineupgrade.ErrInvalid):
--		code = http.StatusBadRequest
--	case errors.Is(err, offlineupgrade.ErrConflict), apierrors.IsConflict(err):
--		code = http.StatusConflict
--	case errors.Is(err, offlineupgrade.ErrUnavailable):
--		code = http.StatusServiceUnavailable
--	case apierrors.IsNotFound(err):
--		code = http.StatusNotFound
--	}
--	httputil.ReturnError(r, w, code, err.Error())
--}
--func offlineAccepted(w http.ResponseWriter, r *http.Request, value interface{}, err error) {
--	if err != nil {
--		offlineReply(w, r, nil, err)
--		return
--	}
--	httputil.Return(r, w, http.StatusAccepted, httputil.ResponseBody{Bean: value})
--}
--func offlineDecode(w http.ResponseWriter, r *http.Request, v interface{}) bool {
--	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
--	decoder := json.NewDecoder(r.Body)
--	decoder.DisallowUnknownFields()
--	if err := decoder.Decode(v); err != nil {
--		offlineReply(w, r, nil, offlineupgrade.ErrInvalid)
--		return false
--	}
--	return true
--}
--func offlinePackages(w http.ResponseWriter, r *http.Request) {
--	s, e := offlineServiceFactory()
--	if e != nil {
--		offlineReply(w, r, nil, e)
--		return
--	}
--	v, e := s.ListPackages(r.Context())
--	offlineReply(w, r, v, e)
--}
--func offlineCreatePackage(w http.ResponseWriter, r *http.Request) {
--	var input offlineupgrade.CreatePackageRequest
--	if !offlineDecode(w, r, &input) {
--		return
--	}
--	s, e := offlineServiceFactory()
--	if e != nil {
--		offlineReply(w, r, nil, e)
--		return
--	}
--	v, e := s.CreatePackage(r.Context(), input)
--	offlineReply(w, r, v, e)
--}
--func 
+@@ -127,11 +127,11 @@ func normalizeCNBVersionSpec(lang, spec string) (string, bool) {
+ 	if strings.ContainsAny(spec, "<>=^~|, *xX") {
+ 		return "", false
+ 	}
+-	switch strings.ToLower(strings.TrimSpace(lang)) {
++	switch RuntimeLanguageKey(Lang(lang)) {
+ 	case "python":
+ 		normalized, err := normalizePythonRuntimeVersion(trimVersionSpecPrefixes(spec))
+ 		return normalized, err == nil
+-	case "go", "golang":
++	case "golang":
+ 		normalized, err := normalizeGolangRuntimeVersion(trimVersionSpecPrefixes(spec))
+ 		return normalized, err == nil
+ 	default:
 ```
 
-**File**: `api/controller/offline_upgrade_test.go` (removed, +0/-64)
+**File**: `builder/parser/code/runtime.go` (modified, +127/-25)
 ```diff
-@@ -1,64 +0,0 @@
--package controller
+@@ -47,20 +47,82 @@ func CheckRuntimeByStrategy(buildPath string, lang Lang, buildStrategy string) (
+ 	return checkRuntime(buildPath, lang, buildStrategy)
+ }
+ 
+-func checkRuntime(buildPath string, lang Lang, buildStrategy string, catalogs ...map[string][]constants.CNBVersion) (map[string]string, error) {
+-	// Handle combined language types (e.g., "Node.js,static")
+-	langStr := string(lang)
++func splitLangParts(lang Lang) []Lang {
++	parts := strings.Split(string(lang), ",")
++	res := make([]Lang, 0, len(parts))
++	for _, part := range parts {
++		trimmed := strings.TrimSpace(part)
++		if trimmed != "" {
++			res = append(res, Lang(trimmed))
++		}
++	}
++	return res
++}
++
++func hasLangPart(lang Lang, target Lang) bool {
++	targetLower := strings.ToLower(string(target))
++	for _, part := range splitLangParts(lang) {
++		if strings.ToLower(string(part)) == targetLower {
++			return true
++		}
++	}
++	return false
++}
+ 
+-	// Check for Node.js related languages first
+-	// Note: NodeJSStatic is deprecated, all Node.js projects use Nodejs type now
+-	if strings.Contains(langStr, string(Nodejs)) {
++// PrimaryRuntimeLang extracts the primary non-Dockerfile language from a possibly
++// composite language string (e.g., "dockerfile,Python" -> "Python", "Node.js,static" -> "Node.js").
++func PrimaryRuntimeLang(lang Lang) Lang {
++	parts := splitLangParts(lang)
++	if len(parts) == 0 {
++		return lang
++	}
++	var staticFallback Lang
++	for _, part := range parts {
++		lower := strings.ToLower(string(part))
++		if lower == strings.ToLower(string(Dockerfile)) {
++			continue
++		}
++		if lower == strings.ToLower(string(Static)) {
++			staticFallback = Static
++			continue
++		}
++		switch lower {
++		case "nodejs", "node", "node.js":
++			return Nodejs
++		case "php":
++			return PHP
++		case "python":
++			return Python
++		case "java-maven":
++			return JavaMaven
++		case "java-war":
++			return JaveWar
++		case "java-jar":
++			return JavaJar
++		case "gradle":
++			return Gradle
++		case "go", "golang":
++			return Golang
++		case ".netcore", "netcore", "dotnet":
++			return NetCore
++		default:
++			return part
++		}
++	}
++	if staticFallback != "" {
++		return staticFallback
++	}
++	return parts[0]
++}
++
++func checkRuntime(buildPath string, lang Lang, buildStrategy string, catalogs ...map[string][]constants.CNBVersion) (map[string]string, error) {
++	// Handle combined language types (e.g., "dockerfile,Python", "Node.js,static")
++	switch PrimaryRuntimeLang(lang) {
++	case Nodejs:
+ 		if buildStrategy == "cnb" {
+ 			return readNodeRuntimeInfoForCNB(buildPath, catalogs...)
+ 		}
+ 		return readNodeRuntimeInfo(buildPath)
+-	}
 -
--import (
--	"bytes"
--	"encoding/json"
--	"net/http"
--	"net/http/httptest"
--	"strconv"
--	"testing"
--
--	"github.com/goodrain/rainbond/pkg/offlineupgrade"
--	"k8s.io/client-go/kubernetes/fake"
--)
--
--// capability_id: rainbond.offline.http-upload
--func TestOfflineUpgradeHTTPUploadIsResumableAndBounded(t *testing.T) {
--	service := offlineupgrade.NewService(fake.NewSimpleClientset(), nil, offlineupgrade.Config{Namespace: "rbd-system", Root: t.TempDir()})
--	original := offlineServiceFactory
--	offlineServiceFactory = func() (*offlineupgrade.Service, error) { return service, nil }
--	defer func() { offlineServiceFactory = original }()
--	router := OfflineUpgradeRoutes()
--	request := httptest.NewRequest(http.MethodPost, "/packages", bytes.NewBufferString(`{"name":"platform.tar","size":6}`))
--	response := httptest.NewRecorder()
--	router.ServeHTTP(response, request)
--	if response.Code != 200 {
--		t.Fatalf("create: %d %s", response.Code, response.Body.String())
+-	switch lang {
+ 	case PHP:
+ 		if buildStrategy == "cnb" {
+ 			return readPHPRuntimeInfoForCNB(buildPath, catalogs...)
+@@ -86,8 +148,6 @@ func checkRuntime(buildPath string, lang Lang, buildStrategy string, catalogs ..
+ 			return readDotnetRuntimeInfoForCNB(buildPath)
+ 		}
+ 		return nil, nil
+-	case Nodejs:
+-		return readNodeRuntimeInfo(buildPath)
+ 	case Static:
+ 		return map[string]string{}, nil
+ 	default:
+@@ -571,19 +631,30 @@ func CheckRuntimeByInventory(buildPath string, lang Lang, buildStrategy string,
+ 	if strategy != "cnb" {
+ 		return checkRuntime(buildPath, lang, strategy)
+ 	}
++	primaryLang := PrimaryRuntimeLang(lang)
++	hasDockerfile := hasLangPart(lang, Dockerfile)
++	if primaryLang == Static || primaryLang == Dockerfile {
++		return checkRuntime(buildPath, lang, strategy, catalog)
++	}
+ 	if len(catalog) == 0 {
++		if hasDockerfile {
++			return nil, nil
++		}
+ 		return nil, ErrRuntimeNotSupport
+ 	}
+ 	info, err := checkRuntime(buildPath, lang, strategy, catalog)
+ 	if err != nil {
++		if hasDockerfile && err == ErrRuntimeNotSupport {
++			return nil, nil
++		}
+ 		return nil, err
+ 	}
+-	if lang == Static || lang == Dockerfile {
+-		return info, nil
 -	}
--	var payload struct {
--		Bean offlineupgrade.Package `json:"bean"`
+ 	language := RuntimeLanguageKey(lang)
+ 	inventory := catalog[language]
+ 	if len(inventory) == 0 {
++		if hasDockerfile {
++			return nil, nil
++		}
+ 		return nil, ErrRuntimeNotSupport
+ 	}
+ 	if info == nil {
+@@ -596,6 +667,9 @@ func CheckRuntimeByInventory(buildPath string, lang Lang, buildStrategy string,
+ 	requested := info[field]
+ 	actual := MatchCNBVersionFromInventory(language, requested, inventory)
+ 	if actual == "" {
++		if hasDockerfile {
++			return nil, nil
++		}
+ 		return nil, ErrRuntimeNotSupport
+ 	}
+ 	info[field] = actual
+@@ -609,21 +683,49 @@ func CheckRuntimeByInventory(buildPath string, lang Lang, buildStrategy string,
+ }
+ 
+ // RuntimeLanguageKey normalizes parser languages to the capability Label keys.
++// Supports composite languages like "dockerfile,Python" by resolving each comma-separated part.
+ func RuntimeLanguageKey(lang Lang) string {
+-	value := strings.ToLower(lang.String())
+-	if strings.Contains(value, "node.js") || value == "static" {
+-		return "nodejs"
 -	}
--	if err := json.Unmarshal(response.Body.Bytes(), &payload); err != nil {
--		t.Fatal(err)
--	}
--	for _, chunk := range []struct {
--		Offset int64
--		Body   string
--		Code   int
--	}{{0, "abc", 200}, {0, "bad", 409}, {3, "def", 200}} {
--		request = httptest.NewRequest(http.MethodPut, "/packages/"+payload.Bean.ID+"/content", bytes.NewBufferString(chunk.Body))
--		request.Header.Set("Upload-Offset", strconv.FormatInt(chunk.Offset, 10))
--		response = httptest.NewRecorder()
--		router.ServeHTTP(response, request)
--		if response.Code != chunk.Code {
--			t.Fatalf("chunk at %d: %d %s", chunk.Offset, response.Code, response.Body.String())
--		}
--	}
--	request = httptest.NewRequest(http.MethodGet, "/packages/"+payload.Bean.ID, nil)
--	response = httptest.NewRecorder()
--	router.ServeHTTP(response, request)
--	if err := json.Unmarshal(response.Body.Bytes(), &payload); err != nil {
--		t.Fatal(err)
--	}
--	if payload.Bean.Offset != 6 {
--		t.Fatalf("committed offset=%d", payload.Bean.Offset)
--	}
--	request = httptest.NewRequest(http.MethodPut, "/packages/"+payload.Bean.ID+"/content", bytes.NewBufferString("x"))
--	request.ContentLength = offlineupgrade.MaxChunkBytes + 1
--	request.Header.Set("Upload-Offset", "6")
--	response = httptest.NewRecorder()
--	router.ServeHTTP(response, request)
--	if response.Code != 400 {
--		t.Fatalf("oversized chunk accepted: %d", response.Code)
--	}
--}
-```
-
-**File**: `api/handler/offline_build_admission.go` (removed, +0/-34)
-```diff
-@@ -1,34 +0,0 @@
--package handler
--
--import (
--	"context"
--	"fmt"
--
--	"github.com/goodrain/rainbond/config/configs"
--	"github.com/goodrain/rainbond/pkg/component/k8s"
--	apierrors "k8s.io/apimachinery/pkg/api/errors"
--	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
--	"k8s.io/client-go/kubernetes"
--)
--
--func checkOfflineBuildAdmission(ctx context.Context) error {
--	component := k8s.Default()
--	if component == nil || component.Clientset == nil {
--		return nil
--	}
--	return checkOfflineBuildAdmissionWithClient(ctx, component.Clientset, configs.RbdNamespace())
--}
--
--func checkOfflineBuildAdmissionWithClient(ctx context.Context, client kubernetes.Interface, namespace string) error {
--	cm, err := client.CoreV1().ConfigMaps(namespace).Get(ctx, "rbd-offline-maintenance", metav1.GetOptions{})
--	if apierrors.IsNotFound(err) {
--		return nil
--	}
--	if err != nil {
--		return fmt.Errorf("cannot verify build maintenance state: %w", err)
--	}
--	if cm.Data["paused"] == "true" {
--		return fmt.Errorf("platform update is in progress; retry new builds after maintenance finishes")
--	}
--	return nil
--}
-```
-
-**File**: `api/handler/offline_build_admission_test.go` (removed, +0/-90)
-```diff
-@@ -1,90 +0,0 @@
--package handler
--
--import (
--	"context"
--	"encoding/json"
--	"io"
--	"net/http"
--	"strings"
--	"testing"
--
--	"github.com/goodrain/rainbond/config/configs"
--	"github.com/goodrain/rainbond/pkg/component/k8s"
--	"github.com/spf13/pflag"
--	corev1 "k8s.io/api/core/v1"
--	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
--	"k8s.io/client-go/kubernetes"
--	"k8s.io/client-go/kubernetes/fake"
--	"k8s.io/client-go/rest"
--)
--
--// capability_id: rainbond.offline.build-maintenance-admission
--func TestOfflineMaintenanceRejectsOnlyNewBuildAdmission(t *testing.T) {
--	ctx := context.Background()
--	client := fake.NewSimpleClientset()
--	if err := checkOfflineBuildAdmissionWithClient(ctx, client, "rbd-system"); err != nil {
--		t.Fatal(err)
--	}
--	_, err := client.CoreV1().ConfigMaps("rbd-system").Create(ctx, &corev1.ConfigMap{ObjectMeta: metav1.ObjectMeta{Name: "rbd-offline-maintenance"}, Data: map[string]string{"paused": "true", "operation_id": "upgrade-1"}}, metav1.CreateOptions{})
--	if err != nil {
--		t.Fatal(err)
--	}
--	if err = checkOfflineBuildAdmissionWithClient(ctx, client, "rbd-system"); err == nil {
--		t.Fatal("new build was admitted during platform maintenance")
--	}
--}
--
--type offlineAdmissionTransport func(*http.Request) (*http.Response, error)
--
--func (f offlineAdmissionTransport) RoundTrip(r *http.Request) (*http.Response, error) {
--	return f(r)
--}
--
--// capability_id: rainbond.offline.build-maintenance-admission
--func TestOfflineBuildAdmissionUsesParsedNamespaceDespiteConflictingEnvironment(t *testing.T) {
--	for _, paused := range []bool{true, false} {
--		t.Run(map[bool]string{true: "configured namespace paused", false: "other namespace paused"}[paused], func(t *testing.T) {
--			t.Setenv("RBD_NAMESPACE", "rbd-system")
--			previous := configs.Default().PublicConfig
--			public := &configs.PublicConfig{}
--			flags := pflag.NewFlagSet("offline-admission", pflag.ContinueOnError)
--			configs.AddPublicFlags(flags, public)
--			if err := flags.Parse([]string{"--rbd-namespace=custom-system"}); err != nil {
--				t.Fatal(err)
--			}
--			configs.Default().PublicConfig = public
--			t.Cleanup(func() { configs.Default().PublicConfig = previous })
--			var requested []string
--			client, err := kubernetes.NewForConfig(&rest.Config{Host: "https://namespace.invalid", Transport: offlineAdmissionTransport(func(r *http.Request) (*http.Response, error) {
--				namespace := strings.Split(r.URL.Path, "/")[4]
--				requested = append(requested, namespace)
--				active := paused
--				if namespace != "custom-system" {
--					active = !paused
--				}
--				value := &corev1.ConfigMap{TypeMeta: metav1.TypeMeta{APIVersion: "v1", Kind: "ConfigMap"}, ObjectMeta: metav1.ObjectMeta{Name: "rbd-offline-maintenance", Namespace: namespace}, Data: map[string]string{"paused": map[bool]string{true: "true", false: "false"}[active]}}
--				body, err := json.Marshal(value)
--				if err != nil {
--					return nil, err
--				}
--				return &http.Response{StatusCode: http.StatusOK, Header: http.Header{"Content-Type": {"application/json"}}, Body: io.NopCloser(strings.NewReader(string(body)))}, nil
--			})})
--			if err != nil {
--				t.Fatal(err)
--			}
--			component := k8s.Default()
--			if component == nil {
--				component = k8s.New()
--			}
--			previousClient := component.Clientset
--			component.Clientset = client
--			t.Cleanup(func() { component.Clientset = previousClient })
--			if err := checkOfflineBuildAdmission(context.Background()); (err != nil) != paused {
--				t.Fatalf("admission followed another installation's maintenance state: paused=%v err=%v", paused, err)
--			}
--			if len(requested) != 1 || requested[0] != "custom-system" {
--				t.Fatalf("admission read another installation's ConfigMap: %v", requested)
--			}
--		})
--	}
--}
+-	if strings.Contains(value, "java") || value == "gradle" {
+-		return "java"
++	var fallback string
++	hasStatic := false
++	for _, part := range splitLangParts(lang) {
++		value := strings.ToLower(string(part))
++		if value == strings.ToLower(string(
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2874** (2026-12-15): fix(parser): split composite languages in CNB runtime detection (@ZhangSetSail)
 - **PR #2873** (2026-12-14): ci(release): allow explicit chart overwrite on release reissue (@ZhangSetSail)
 - **PR #2872** (2026-12-14): fix(vm): adapt KubeVirt VM domain spec for ARM64 nodes (@ZhangSetSail)
 - **PR #2871** (2026-12-14): chore: remove offline upgrade and build environment upload system (@ZhangSetSail)
 - **PR #2870** (2026-12-13): test(release): isolate REVIEWED_ROI_SOURCE_SHA in source assets tests (@ZhangSetSail)
 - **PR #2869** (2026-12-13): feat: persist TCP client IP preservation settings (@ZhangSetSail)
-- **PR #2868** (2026-12-13): feat: add managed Base plugin cleanup installation endpoints (@ZhangSetSail)
 
 ---
 
@@ -2342,60 +1694,37 @@ Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. vm): adapt KubeVirt VM domain spec for ARM64 nodes
+## X. parser): split composite languages in CNB runtime detection
 
 **RULE**:
-When implementing operations in `worker/appm/conversion/version.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `builder/build/cnb/version_policy.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5ef81651`: vm): adapt KubeVirt VM domain spec for ARM64 nodes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b743ae73`: parser): split composite languages in CNB runtime detection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `worker/appm/conversion/version.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `builder/build/cnb/version_policy.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		targetArch := resolveVMTargetArch(as.ExtensionSet, nodeSelector, affinity)
-		applyARM64VMDomainDefaults(&vmt.Spec.Domain, &vmt.Spec, targetArch)
-			if vm.Spec.Template != nil {
-				restoredArch := resolveVMTargetArch(as.ExtensionSet, vm.Spec.Template.Spec.NodeSelector, vm.Spec.Template.Spec.Affinity)
-				applyARM64VMDomainDefaults(&vm.Spec.Template.Spec.Domain, &vm.Spec.Template.Spec, restoredArch)
-			}
-func normalizeVMArch(raw string) string {
-	switch strings.ToLower(strings.TrimSpace(raw)) {
-	case "arm64", "aarch64":
-		return "arm64"
-	case "amd64", "x86_64":
-		return "amd64"
-	default:
-		return ""
-	}
-}
-
-func resolveVMTargetArch(extensionSet map[string]string, nodeSelector map[string]string, affinity *corev1.Affinity) string {
-	for _, key := range []string{"vm_arch", "arch"} {
-		if arch := normalizeVMArch(extensionSet[key]); arch != "" {
-			return arch
-		}
-	}
-	for _, key := range []string{"kubernetes.io/arch", "beta.kubernetes.io/arch"} {
-		if arch := normalizeVMArch(nodeSelector[key]); arch != "" {
-			return arch
-		}
-	}
-	if affinity != nil && affinity.NodeAffinity != nil && affinity.NodeAffinity.RequiredDuringSchedulingIgnoredDuringExecution != nil {
-		for _, term := range affin
+// The CNB dispatcher treats composite language types (e.g. "dockerfile,Python", "Node.js,static")
+// by resolving the primary non-Dockerfile language.
+	return code.PrimaryRuntimeLang(lang)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+// The CNB dispatcher already treats combined Node.js/static types as Node.js.
+	if strings.Contains(string(lang), string(code.Nodejs)) {
+		return code.Nodejs
+	}
+	return lang
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5ef81651` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b743ae73` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

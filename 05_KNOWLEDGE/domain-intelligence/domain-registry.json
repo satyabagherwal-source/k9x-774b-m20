@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T17:42:09.437Z",
-  "total_records": 4136,
+  "last_updated": "2026-12-15T17:56:50.143Z",
+  "total_records": 4137,
   "domains": {
     "A": {
       "total": 44,
@@ -2357,7 +2357,7 @@
       ]
     },
     "H": {
-      "total": 1089,
+      "total": 1090,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3447,7 +3447,8 @@
         "domain_intelligence-technical-construction-intelligence-louis-cfm-coucou-core-invariants",
         "DOM-H-C9913E5E",
         "domain_intelligence-technical-construction-intelligence-louis-cfm-coucou-learnings-core-invariants",
-        "DOM-H-675F9622"
+        "DOM-H-675F9622",
+        "DOM-H-5AEC24F8"
       ]
     },
     "I": {
@@ -23820,8 +23821,8 @@
       "title": "Technical Construction Intelligence: goodrain/rainbond Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-technical-construction-intelligence-goodrain-rainbond-core-inv.md",
       "repository": "goodrain/rainbond",
-      "content_hash": "a58bb43740480e5d9227b7ca721d982ccd4c7311d860b1e9f0d0a356b656b250",
-      "created_at": "2026-12-14T14:47:43.996Z"
+      "content_hash": "63cd1e142b747206a91dd2fae16e360ad5eba5ce394b3512146bafd2bcec4c3c",
+      "created_at": "2026-12-15T17:56:09.374Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants",
@@ -23889,8 +23890,8 @@
       "title": "Technical Construction Intelligence: goodrain-rainbond-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-learnings-technical-construction-intelligence-goodrain-rainbon.md",
       "repository": "goodrain-rainbond-learnings",
-      "content_hash": "b30953de0ba53f451feebb2a90e439a682e51a22f23bd0114be7b3620f3803f3",
-      "created_at": "2026-12-14T14:48:52.187Z"
+      "content_hash": "a602718953ea83fec0a5b5c93121bd057bf44c1e60ceb622f5250626a8b82a8b",
+      "created_at": "2026-12-15T17:56:48.476Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -26057,8 +26058,8 @@
       "title": "Architecture Intelligence: topoteretes/cognee Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topoteretes-cognee-architecture-intelligence-topoteretes-cognee-core-invariants.md",
       "repository": "topoteretes/cognee",
-      "content_hash": "0b2ce39c4224024cd7299625bcff8012768101425d12416c288831d2832fac3c",
-      "created_at": "2026-11-29T05:28:35.356Z"
+      "content_hash": "cf54bf9c579b6d5e1c0df516eebcd085e07a18d047861165325f7674b53e3197",
+      "created_at": "2026-12-15T17:56:13.823Z"
     },
     "domain_intelligence-architecture-intelligence-topoteretes-cognee-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-topoteretes-cognee-learnings-core-invariants",
@@ -26066,8 +26067,8 @@
       "title": "Architecture Intelligence: topoteretes-cognee-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topoteretes-cognee-learnings-architecture-intelligence-topoteretes-cognee-learni.md",
       "repository": "topoteretes-cognee-learnings",
-      "content_hash": "b173aa53792cc748e8a1db3fa6d800247e745033d08bfbdda0f2f7ef0354bfa8",
-      "created_at": "2026-11-29T05:28:39.714Z"
+      "content_hash": "c76a2659b7fc17e12d5c32d7f5c5de6db7d350519d13598abf51cf5f465a949e",
+      "created_at": "2026-12-15T17:56:50.143Z"
     },
     "domain_intelligence-technical-construction-intelligence-nguyenphutrong-quotio-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nguyenphutrong-quotio-core-invariants",
@@ -73515,6 +73516,48 @@
       "repository": "authzed-spicedb-learnings",
       "content_hash": "b21861a2e65203ea46440bc65e8aeee14a913be17b1d582e630e46c121664c63",
       "created_at": "2026-12-15T17:20:01.917Z"
+    },
+    "DOM-H-5AEC24F8": {
+      "record_id": "DOM-H-5AEC24F8",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "parser): split composite languages in CNB runtime detection",
+      "content": "When implementing operations in `builder/build/cnb/version_policy.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "7f5d30d9d02209ca25e189e195e523c2412afb40a79798379000550a169d6ca3",
+      "summary": "Prevents defects observed in production commit `b743ae73`: parser): split composite languages in CNB runtime detection. Unvalidated executio -> When implementing operations in `builder/build/cnb/version_policy.go`, engineers MUST enforce rigorous boundary validation, safe state trans",
+      "provenance": {
+        "source_uri": "project://goodrain-rainbond/goodrain-rainbond-learnings.md",
+        "source_version": "ff3302e3",
+        "observed_at": "2026-12-15T17:56:07.112Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (goodrain-rainbond)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of goodrain-rainbond"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.86,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-15T17:56:46.184Z"
     }
   }
 }

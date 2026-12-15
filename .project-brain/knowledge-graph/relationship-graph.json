@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-15T17:19:53.402Z",
+  "updated_at": "2026-12-15T17:56:46.232Z",
   "statistics": {
-    "total_nodes": 996,
-    "total_edges": 356,
+    "total_nodes": 997,
+    "total_edges": 357,
     "domain_distribution": {
       "D": 506,
       "M": 1,
-      "H": 249,
+      "H": 250,
       "J": 31,
       "K": 85,
       "L": 24,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 345,
+      "CONSTRAINED_BY_ARCHITECTURE": 346,
       "VERIFIED_BY_TEST": 7,
       "STYLED_BY_DESIGN": 4
     }
@@ -22196,6 +22196,29 @@
       ],
       "created_at": "2026-12-15T17:19:53.402Z",
       "updated_at": "2026-12-15T17:19:53.402Z"
+    },
+    "DOM-H-5AEC24F8": {
+      "id": "DOM-H-5AEC24F8",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "parser): split composite languages in CNB runtime detection",
+      "summary": "Prevents defects observed in production commit `b743ae73`: parser): split composite languages in CNB runtime detection. Unvalidated executio -> When implementing operations in `builder/build/cnb/version_policy.go`, engineers MUST enforce rigorous boundary validation, safe state trans",
+      "confidence": 0.86,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://goodrain-rainbond/goodrain-rainbond-learnings.md",
+        "source_version": "ff3302e3",
+        "observed_at": "2026-12-15T17:56:07.112Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (goodrain-rainbond)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-15T17:56:46.232Z",
+      "updated_at": "2026-12-15T17:56:46.232Z"
     }
   },
   "edges": [
@@ -25758,6 +25781,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-C9913E5E [H] with Domain G",
       "created_at": "2026-12-15T13:28:25.011Z"
+    },
+    {
+      "id": "EDGE-B7798D4A6AA6",
+      "sourceId": "DOM-H-5AEC24F8",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-5AEC24F8 [H] with Domain G",
+      "created_at": "2026-12-15T17:56:46.232Z"
     }
   ]
 }

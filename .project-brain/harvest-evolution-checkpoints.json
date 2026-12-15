@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T17:42:10.285Z",
+  "last_updated": "2026-12-15T17:56:51.509Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-15T15:53:05.977Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-15T14:53:15.775Z",
+      "processed_at": "2026-12-15T17:56:50.758Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3038,9 +3038,9 @@
       "staged_for_review": 0
     },
     "goodrain-rainbond-learnings.md": {
-      "processed_at": "2026-12-14T14:48:50.658Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-15T17:56:46.237Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "hf-diffuspace-clover-35b-a3b-preview-learnings.md": {
       "processed_at": "2026-12-08T13:56:41.858Z",
@@ -3178,7 +3178,7 @@
       "staged_for_review": 1
     },
     "topoteretes-cognee-learnings.md": {
-      "processed_at": "2026-12-14T11:21:03.729Z",
+      "processed_at": "2026-12-15T17:56:49.126Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4923,7 +4923,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11070,
-  "total_canonical_promoted": 983,
-  "total_staged_for_review": 8249
+  "total_dossiers_evaluated": 11073,
+  "total_canonical_promoted": 984,
+  "total_staged_for_review": 8251
 }

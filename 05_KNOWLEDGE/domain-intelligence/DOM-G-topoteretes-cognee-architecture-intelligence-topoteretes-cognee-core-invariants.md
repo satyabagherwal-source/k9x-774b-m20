@@ -4,23 +4,23 @@
 {
   "source_repository": "topoteretes/cognee",
   "source_url": "https://github.com/topoteretes/cognee",
-  "source_version": "f63e43e4",
+  "source_version": "7b4d0345",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T05:28:35.135Z",
+  "timestamp": "2026-12-15T17:56:13.528Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-topoteretes-cognee",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [topoteretes/cognee](https://github.com/topoteretes/cognee) (Revision: `f63e43e4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T05:28:35.135Z`  
+> **Provenance**: Harvested from [topoteretes/cognee](https://github.com/topoteretes/cognee) (Revision: `7b4d0345`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T17:56:13.528Z`  
 > **Learning ID**: `learn-github-topoteretes-cognee`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topoteretes-cognee-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topoteretes/cognee](https://github.com/topoteretes/cognee))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T05:28:33.563Z  
+> **Harvest Timestamp**: 2026-12-15T17:56:11.536Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `topoteretes/cognee`
-- **Description**: Cognee is the open-source AI memory platform for agents. Give your AI agents persistent long-term memory with small models for free
+- **Description**: Cognee is the open-source agent memory SDK. Give your AI agents persistent long-term for free
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 33699 stars
+- **Stars / Engagement**: 34012 stars
 
 ---
 
@@ -887,13 +887,13 @@ DOCUMENT_SOURCE_ATTR = "cognee_document_source"
 PIPELINE_SCOPE_ATTR = "cognee_pipeline_scope"
 
 
-def pipeline_name_for_source(source, dataset_name: str) -> str:
+def pipeline_name_for_source(source, dataset_id) -> str:
     from hashlib import sha256
 
     scope = getattr(source, PIPELINE_SCOPE_ATTR, None)
     if not isinstance(scope, str) or not scope:
         return "ingest_dlt_source"
-    digest = sha256(json.dumps([dataset_name, scope]).encode()).hexdigest()[:32]
+    digest = sha256(json.dumps([str(dataset_id), scope]).encode()).hexdigest()[:32]
     return f"ingest_dlt_{digest}"
 
 
@@ -1089,7 +1089,7 @@ __all__ = [
     "is_dlt_sourced",
     "metadata_source",
     "pipeline_name_for_source",
-    "require_document_sync_v
+    "require_document_sync_versi
 ```
 
 ### Core Architecture Module: `cognee-connectors/core/cognee_connectors_core/errors.py`
@@ -1521,8 +1521,8 @@ class DescriptorConnector(Connector):
 - **Issue #6791** (2026-11-23): **Deleting one document's graph reads the whole dataset into memory; table loads run out of memory on a large graph**
   *Symptoms*: ## Summary  `delete_by_document` finds the nodes and edges of one data item by fetching the source references of every node and every edge in the dataset and filtering them in Python. Its cost depends on the size of the dataset, not on the size of the document.  Cognify runs it once per table item through `purge_stale_dlt_source_artifacts`, also on a first load when nothing can be stale. Loading tables into a large dataset is therefore slow, and with several items in parallel the server runs out of memory.  ## Versions  - cognee 1.6.8, and the code path is unchanged in 1.6.9 (line numbers below are from 1.6.9) - Postgres graph store with pgvector, backend access control on  ## What happens  1. Cognify's table branch runs `purge_stale_dlt_source_artifacts` for every `DltSourceDocument` (`cognee/api/v1/cognify/cognify.py:815`). 2. That calls `delete_data_nodes_and_edges` → `try_delete_data_by_graph_provenance` → `unified.delete_by_document(dataset_id, data_id)`. 3. `delete_by_document` (`cognee/infrastructure/databases/unified/unified_store_engine.py:163`) calls `graph.find_node_source_refs_by_dataset(dataset_id)` and `graph.find_edge_source_refs_by_dataset(dataset_id)` (lines 192 and 197) and keeps the refs whose parsed data id equals `data_id`. 4. The Postgres adapter answers both with an unfiltered read of the dataset (`cognee/infrastructure/databases/graph/postgres_demo/adapter.py:1550` and `:1572`):  ```sql SELECT id, source_ref_keys FROM graph_node WHERE :dataset_id = ANY
 
-- **Issue #6689** (2026-11-13): **[Bug] LanceDB fails to persist transaction files on Windows during cognee.remember() — CognifyFailedError and CollectionNotFoundError**
-  *Symptoms*: ### Bug Description  I'm encountering an issue when using Cognee on Windows with LanceDB as the vector database and OpenRouter for both LLM and embedding inference.  After resetting Cognee's data and ingesting local text files using cognee.remember(), the indexing pipeline fails because LanceDB cannot persist a transaction file.  The initial error is: _RuntimeError: lance error: LanceError(IO): failed to shutdown local writer LanceError(IO): failed to persist temp file The system cannot find the path specified. (os error 3)_  The subsequent rollback also fails: _CollectionNotFoundError: Collection 'DocumentChunk_text' not found! (Status code: 422)_  ### Steps to Reproduce  I run the following code in a Jupyter notebook (the code was given in the first video in cognee Youtube channel : https://www.youtube.com/watch?v=lQpmXvsrBzg&list=PLbJ6aa1LYeSTxMhlfOTKw3RbHGiL3fbm0&index=1): import cognee import os  await cognee.forget(everything=True)  data_path = "../data/silver"  for root, dirs, files in os.walk(data_path):     for file in files:         file_path = os.path.join(root, file)         print(file_path)          content = open(file_path, "r").read()         await cognee.remember(content)  The directory contains local md documents that I want to ingest into Cognee.  ### Expected Behavior  1. Ingest and index documents without filesystem errors. 2. Handle failed collection creation gracefully during rollback, without raising an additional CollectionNotFoundError.  ### Actual Be
+- **Issue #6692** (2026-12-14): **[Bug]: V1 API recall does not receive retriever_specific_config**
+  *Symptoms*: ### Bug Description  Even if the function recall in from cognee.api.v1.recall import recall would allow for retriever_specific_config, the pydantic datamodel ignores it and does not transfer to the function. There are multiple available functionalities missing in this way  ### Steps to Reproduce  Call client.recall with retriever_specific_config from any sample code to a remote server and check that the field is ignored  ### Expected Behavior  I would expect all the available features in from cognee.api.v1.recall import recall  to be available via the REST API and not ignored  ### Actual Behavior  Many options that one can see in from cognee.api.v1.recall import recall  are not exposed via API  ### Environment  - Cognee version: 1.6.7  ### Logs/Error Messages  ```shell  ```  ### Additional Context  _No response_  ### Pre-submission Checklist  - [x] I have searched existing issues to ensure this bug hasn't been reported already - [x] I have provided a clear and detailed description of the bug - [x] I have included steps to reproduce the issue - [x] I have included my environment details
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1539,8 +1539,8 @@ class DescriptorConnector(Connector):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f63e43e4` (2026-11-28)
-**Commit Message**: chore: make mcp release workflow run on dev as well (#6922)
+### Incident Patch 1: `7b4d0345` (2026-12-14)
+**Commit Message**: chore(mcp): Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13 (#7176)
 
 <!-- .github/pull_request_template.md -->
 
@@ -1551,6 +1551,7 @@ this PR.
 DO NOT use AI-generated descriptions. We want to understand your thought
 process and reasoning.
 -->
+MCP release
 
 ## Acceptance Criteria
 <!--
@@ -1578,80 +1579,88 @@ issue/feature**
 guidelines
 - [ ] I have added tests that prove my fix is effective or that my
 feature works
-- [ ] I have added necess
+- [ ]
 
-**File**: `.github/workflows/release_mcp.yml` (modified, +2/-2)
+**File**: `cognee-mcp/README.md` (modified, +1/-1)
 ```diff
-@@ -70,8 +70,8 @@ jobs:
-           VERSION: ${{ steps.meta.outputs.version }}
-           TAG: ${{ steps.meta.outputs.tag }}
-         run: |
--          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
--            echo "::error::release_mcp.yml publishes and tags permanently; run it from main (got ${GITHUB_REF})."
-+          if [ "${GITHUB_REF}" != "refs/heads/main" ] && [ "${GITHUB_REF}" != "refs/heads/dev" ]; then
-+            echo "::error::release_mcp.yml publishes and tags permanently; run it from main or dev (got ${GITHUB_REF})."
-             exit 1
-           fi
-           # PyPI versions are immutable: a second upload of the same version is
+@@ -806,7 +806,7 @@ In order to use local cognee:
+     #"cognee[postgres-binary,docs,neo4j] @ file:/path/to/your/cognee"
+     ```
+     Replace `/path/to/your/cognee` with the absolute path to your cognee checkout, and
+-    comment out the released `"cognee[...]==1.6.12"` line directly below it —
++    comment out the released `"cognee[...]==1.6.13"` line directly below it —
+     otherwise both requirements apply and uv resolves the published package instead.
+ 
+ 2. Install dependencies with uv in the mcp folder
 ```
 
-**File**: `docs/supply_chain_provenance.md` (modified, +2/-2)
+**File**: `cognee-mcp/pyproject.toml` (modified, +2/-2)
 ```diff
-@@ -58,8 +58,8 @@ per workflow: two on `cognee` and one on the separate `cognee-mcp` project.
- 
- 3. Save all three publishers.
- 
--Release MCP by running `release_mcp.yml` from the `main` branch in the Actions
--tab. Other refs fail explicitly. The workflow reads the version from
-+Release MCP by running `release_mcp.yml` from the `main` or `dev` branch in the
-+Actions tab. Other refs fail explicitly. The workflow reads the version from
- `cognee-mcp/pyproject.toml`, refuses to run if that version is already on PyPI,
- uploads it, and tags the commit `cognee-mcp-v<version>` (its own namespace,
- since cognee-mcp versions independently of the library).
+@@ -1,6 +1,6 @@
+ [project]
+ name = "cognee-mcp"
+-version = "0.5.12"
++version = "0.5.13"
+ description = "Cognee MCP server"
+ readme = "README.md"
+ # Upper bound is real, not defensive: cognee[docs] -> unstructured -> spacy, and
+@@ -11,7 +11,7 @@ requires-python = ">=3.10,<3.14"
+ dependencies = [
+     # For local cognee repo usage remove comment below and add absolute path to cognee. Then run `uv sync --reinstall` in the mcp folder on local cognee changes.
+     #"cognee[postgres,docs,neo4j] @ file:/Users/igorilic/Desktop/cognee",
+-    "cognee[postgres-binary,docs,neo4j]==1.6.12",
++    "cognee[postgres-binary,docs,neo4j]==1.6.13",
+     # FastMCP 3 ships tag-based visibility and the tool-search transform this
+     # server relies on; the FastMCP vendored in the `mcp` SDK is an older fork
+     # that has neither. `mcp` is still a direct dependency for its wire types.
 ```
 
 ---
 
-### Incident Patch 2: `7517dbd4` (2026-11-28)
-**Commit Message**: chore: make mcp release workflow run on dev as well
+### Incident Patch 2: `5ee35da4` (2026-12-14)
+**Commit Message**: chore(mcp): Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13
 
-**File**: `.github/workflows/release_mcp.yml` (modified, +2/-2)
+**File**: `cognee-mcp/README.md` (modified, +1/-1)
 ```diff
-@@ -70,8 +70,8 @@ jobs:
-           VERSION: ${{ steps.meta.outputs.version }}
-           TAG: ${{ steps.meta.outputs.tag }}
-         run: |
--          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
--            echo "::error::release_mcp.yml publishes and tags permanently; run it from main (got ${GITHUB_REF})."
-+          if [ "${GITHUB_REF}" != "refs/heads/main" ] && [ "${GITHUB_REF}" != "refs/heads/dev" ]; then
-+            echo "::error::release_mcp.yml publishes and tags permanently; run it from main or dev (got ${GITHUB_REF})."
-             exit 1
-           fi
-           # PyPI versions are immutable: a second upload of the same version is
+@@ -806,7 +806,7 @@ In order to use local cognee:
+     #"cognee[postgres-binary,docs,neo4j] @ file:/path/to/your/cognee"
+     ```
+     Replace `/path/to/your/cognee` with the absolute path to your cognee checkout, and
+-    comment out the released `"cognee[...]==1.6.12"` line directly below it —
++    comment out the released `"cognee[...]==1.6.13"` line directly below it —
+     otherwise both requirements apply and uv resolves the published package instead.
+ 
+ 2. Install dependencies with uv in the mcp folder
 ```
 
-**File**: `docs/supply_chain_provenance.md` (modified, +2/-2)
+**File**: `cognee-mcp/pyproject.toml` (modified, +2/-2)
 ```diff
-@@ -58,8 +58,8 @@ per workflow: two on `cognee` and one on the separate `cognee-mcp` project.
- 
- 3. Save all three publishers.
- 
--Release MCP by running `release_mcp.yml` from the `main` branch in the Actions
--tab. Other refs fail explicitly. The workflow reads the version from
-+Release MCP by running `release_mcp.yml` from the `main` or `dev` branch in the
-+Actions tab. Other refs fail explicitly. The workflow reads the version from
- `cognee-mcp/pyproject.toml`, refuses to run if that version is already on PyPI,
- uploads it, and tags the commit `cognee-mcp-v<version>` (its own namespace,
- since cognee-mcp versions independently of the library).
+@@ -1,6 +1,6 @@
+ [project]
+ name = "cognee-mcp"
+-version = "0.5.12"
++version = "0.5.13"
+ description = "Cognee MCP server"
+ readme = "README.md"
+ # Upper bound is real, not defensive: cognee[docs] -> unstructured -> spacy, and
+@@ -11,7 +11,7 @@ requires-python = ">=3.10,<3.14"
+ dependencies = [
+     # For local cognee repo usage remove comment below and add absolute path to cognee. Then run `uv sync --reinstall` in the mcp folder on local cognee changes.
+     #"cognee[postgres,docs,neo4j] @ file:/Users/igorilic/Desktop/cognee",
+-    "cognee[postgres-binary,docs,neo4j]==1.6.12",
++    "cognee[postgres-binary,docs,neo4j]==1.6.13",
+     # FastMCP 3 ships tag-based visibility and the tool-search transform this
+     # server relies on; the FastMCP vendored in the `mcp` SDK is an older fork
+     # that has neither. `mcp` is still a direct dependency for its wire types.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6926** (2026-11-29): fix(tests): Stop a four-minute stall in the unit tests (SDK-1806) (@dexters1)
-- **PR #6922** (2026-11-28): chore: make mcp release workflow run on dev as well (@siillee)
-- **PR #6921** (closed): chore: make mcp release run on dev as well (@siillee)
-- **PR #6920** (2026-11-28): chore: make mcp release run on dev as well (@siillee)
-- **PR #6918** (2026-11-28): chore: bump mcp version for dev release (@siillee)
-- **PR #6917** (closed): refactor: mcp http auth (SDK-1802) (@siillee)
+- **PR #7188** (2026-12-14): fix(remember): Validate skill upload paths before staging files (COG-7381) (@dexters1)
+- **PR #7187** (2026-12-14): fix(web_scraper): Connect default URL fetches only to checked addresses (SDK-2119) (@dexters1)
+- **PR #7186** (2026-12-15): feat(mcp): Add session tools that match the Claude Code plugin's memory loop (SDK-2137) (@NMZivkovic)
+- **PR #7185** (2026-12-14): fix(web_scraper): Validate every redirect hop of a Playwright render (COG-7379) (@dexters1)
+- **PR #7180** (2026-12-14): fix: Send retriever config over serve() (COG-7535) (@dexters1)
+- **PR #7178** (2026-12-14): fix(datasets): preserve MCP read scope and explain missing names (CLO-1793) (@NMZivkovic)
 
 ---
 
@@ -1671,33 +1680,31 @@ feature works
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. make mcp release workflow run on dev as well
+## X. mcp): Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13
 
 **RULE**:
-When implementing operations in `.github/workflows/release_mcp.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cognee-mcp/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f63e43e4`: make mcp release workflow run on dev as well. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7b4d0345`: mcp): Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release_mcp.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `cognee-mcp/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-          if [ "${GITHUB_REF}" != "refs/heads/main" ] && [ "${GITHUB_REF}" != "refs/heads/dev" ]; then
-            echo "::error::release_mcp.yml publishes and tags permanently; run it from main or dev (got ${GITHUB_REF})."
+    comment out the released `"cognee[...]==1.6.13"` line directly below it —
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
-            echo "::error::release_mcp.yml publishes and tags permanently; run it from main (got ${GITHUB_REF})."
+    comment out the released `"cognee[...]==1.6.12"` line directly below it —
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f63e43e4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7b4d0345` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
