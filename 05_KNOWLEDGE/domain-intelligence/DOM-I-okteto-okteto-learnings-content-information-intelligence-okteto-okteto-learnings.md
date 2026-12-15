@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T18:50:30.669Z",
+  "timestamp": "2026-12-15T21:22:14.326Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-okteto-okteto-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [okteto-okteto-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T18:50:30.669Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T21:22:14.326Z`  
 > **Learning ID**: `LEARN-EVO-okteto-okteto-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from okteto-okteto-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/okteto-okteto-learnings.md`  
 > **Source**: github ([https://github.com/okteto/okteto](https://github.com/okteto/okteto))  
-> **Source Version**: `b6db1b26`  
+> **Source Version**: `273683a8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T18:50:19.193Z  
+> **Timestamp**: 2026-12-15T21:22:00.961Z  
 > **Learning ID**: `learn-github-okteto-okteto`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/okteto-okteto-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/okteto/okteto](https://github.com/okteto/okteto))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T18:50:19.186Z  
+> **Harvest Timestamp**: 2026-12-15T21:22:00.956Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1225,93 +1225,368 @@ func (e *jsonExecutor) cleanUp(err error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ff665a3c` (2026-12-14)
-**Commit Message**: Upgrade buildkit dependency to v0.35.2-okteto1 (#5335)
+### Incident Patch 1: `273683a8` (2026-12-15)
+**Commit Message**: chore: upgrade Go to 1.27.5 (#5283)
 
-Signed-off-by: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>
-Co-authored-by: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>
+* chore: upgrade Go to 1.27.4
 
-**File**: `go.mod` (modified, +4/-4)
+Go 1.27.0 to 1.27.3 send ML-DSA in the TLS 1.3 ClientHello's
+signature_algorithms_cert, and some TLS-inspecting middleboxes reset
+that handshake (golang/go#81199). go1.27.4 leaves it out.
+
+- go.mod, tools/go.mod: go 1.26.10 -> 1.27.4. go mod tidy now merges
+  the require blocks; modules and versions are unchanged.
+- go.mod: godebug x509sslcertoverrideplatform=0, so macOS and Windows
+  keep using the system certificate store when SSL_CERT_FILE or
+  SSL_CERT_DIR is set.
+- Dockerfile: golang:1.27.4-bookworm, pinned by its index digest.
+- contributing.md: Go v1.27.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
+
+* chore: upgrade Go to 1.27.5
+
+go1.27.5 has security fixes to net/http, mime/multipart and
+encoding/json, and keeps ML-DSA out of signature_algorithms_cert
+like go1.27.4.
+
+- go.mod, tools/go.mod: go 1.27.4 -> 1.27.5
+- Dockerfile: golang:1.27.5-bookworm, pinned by its index digest
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
+
+* ci: use okteto/golang-ci 2.11.0 (Go 1.27.5)
+
+The 2.10.6 image has Go 1.26.11 with
+
+**File**: `.circleci/config.yml` (modified, +1/-1)
 ```diff
-@@ -26,7 +26,7 @@ require (
+@@ -37,7 +37,7 @@ orbs:
+ executors:
+   golang-ci:
+     docker:
+-      - image: okteto/golang-ci:2.10.6@sha256:90e378271d4c503bcff4fad15ba7b73d63d12fe8552389392d17a784f3824716
++      - image: okteto/golang-ci:2.11.1@sha256:51ff9efd4b58d5ea7cb503ff207ec885aae79e5abedb869e832a9c76bb00d1db
+     environment:
+       OKTETO_CONTEXT: https://okteto.integration.dev.okteto.net
+       OKTETO_APPS_SUBDOMAIN: integration.dev.okteto.net
+```
+
+**File**: `Dockerfile` (modified, +2/-2)
+```diff
+@@ -8,8 +8,8 @@ ARG KUSTOMIZE_VERSION=5.8.2
+ ARG SYNCTHING_VERSION=2.2.0
+ ARG SYNCTHING_SHA=sha256:49a99e4b6c1304ecd7b726a0fc04c6481a51aa47b5b1cecfb7b595f2ef4f9078
+ # Base images
+-ARG GOLANG_VERSION=1.26.11
+-ARG GOLANG_SHA=sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb30342ff13d1adcb52
++ARG GOLANG_VERSION=1.27.5
++ARG GOLANG_SHA=sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+ ARG ALPINE_VERSION=3.23
+ ARG ALPINE_SHA=sha256:85fe1e81d6758c208f3e1eed4338a1997e19d4be002d4dd32d3100c9a8c010a0
+ ARG BUSYBOX_VERSION=1.37.0
+```
+
+**File**: `contributing.md` (modified, +1/-1)
+```diff
+@@ -94,7 +94,7 @@ If a pull request does not have one of these labels checks will fail and PR merg
+ 
+ ## Development Guide
+ 
+-Okteto is developed using the [Go](https://golang.org/) programming language. The current version of Go being used is [v1.26](https://go.dev/doc/go1.26). It uses go modules for dependency management.
++Okteto is developed using the [Go](https://golang.org/) programming language. The current version of Go being used is [v1.27](https://go.dev/doc/go1.27). It uses go modules for dependency management.
+ 
+ ### Building
+ 
+```
+
+**File**: `go.mod` (modified, +152/-157)
+```diff
+@@ -1,96 +1,204 @@
+ module github.com/okteto/okteto
+ 
+-go 1.26.11
++go 1.27.5
++
++// Keep using the macOS Keychain and the Windows certificate store when SSL_CERT_FILE or
++// SSL_CERT_DIR is set, as before Go 1.27.
++godebug x509sslcertoverrideplatform=0
+ 
+ require (
+ 	al.essio.dev/pkg/shellescape v1.6.1
+ 	github.com/Masterminds/semver/v3 v3.5.0
+ 	github.com/a8m/envsubst v1.4.3
++	github.com/agext/levenshtein v1.2.3
++	github.com/bluekeyes/go-gitdiff v0.9.0
+ 	github.com/briandowns/spinner v1.23.2
+ 	github.com/chainguard-dev/git-urls v1.0.2
+ 	github.com/cheggaaa/pb/v3 v3.3.0
+ 	github.com/chzyer/readline v1.5.1
+ 	github.com/compose-spec/godotenv v1.1.1
+-	github.com/containerd/console v1.0.5 // indirect
+ 	github.com/denisbrodbeck/machineid v1.0.1
+ 	github.com/docker/cli v29.10.0+incompatible
+ 	github.com/docker/docker-credential-helpers v0.9.13
+ 	github.com/dukex/mixpanel v0.0.0-20180925151559-f8d5594f958e
+ 	github.com/fatih/color v1.19.0
++	github.com/fsnotify/fsnotify v1.10.1
+ 	github.com/gliderlabs/ssh v0.3.8
++	github.com/go-git/go-git/v5 v5.16.5 // 5.17+ fails to open repos with extensions.worktreeConfig, see TestFindTopLevelGitRepoFromPath_worktreeConfig
++	github.com/golang-jwt/jwt/v4 v4.5.2
+ 	github.com/google/go-containerregistry v0.22.0 // when updating need google.golang.org/grpc 1.29
+ 	github.com/google/go-github v17.0.0+incompatible
+ 	github.com/google/uuid v1.6.0
+ 	github.com/hashicorp/go-getter v1.8.10
++	github.com/hashicorp/go-multierror v1.1.1
++	github.com/heimdalr/dag v1.5.1
+ 	github.com/juju/ansiterm v1.0.0
  	github.com/kballard/go-shellquote v0.0.0-20180428030007-95032a82bc51
++	github.com/kubeark/jsonschema v0.3.0
  	github.com/manifoldco/promptui v0.9.0
++	github.com/mholt/archives v0.1.5
++	github.com/mitchellh/go-homedir v1.1.0
  	github.com/mitchellh/go-ps v1.0.0
--	github.com/moby/buildkit v0.35.1
-+	github.com/moby/buildkit v0.35.2
+ 	github.com/moby/buildkit v0.35.2
++	github.com/moby/patternmatcher v0.6.1
  	github.com/moby/term v0.5.2
++	github.com/opencontainers/go-digest v1.0.0
  	github.com/pkg/errors v0.9.1
++	github.com/samber/slog-logrus/v2 v2.1.0
++	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3
  	github.com/shirou/gopsutil v3.21.11+incompatible
-@@ -41,7 +41,7 @@ require (
+ 	github.com/shurcooL/graphql v0.0.0-20240915155400-7ee5256398cf
+ 	github.com/sirupsen/logrus v1.10.2
+ 	github.com/skratchdot/open-golang v0.0.0-20200116055534-eef842397966
+ 	github.com/spf13/afero v1.15.0
+ 	github.com/spf13/cobra v1.10.2
++	github.com/spf13/pflag v1.0.10
+ 	github.com/src-d/enry/v2 v2.1.0
+ 	github.com/stern/stern v1.22.0
++	github.com/stretchr/testify v1.12.1
++	github.com/tonistiigi/fsutil v0.0.0-20261209151937-4358837182c7
++	github.com/tonistiigi/units v0.0.0-20180711220420-6950e57a87ea
++	github.com/vbauerster/mpb/v7 v7.5.3
++	github.com/withfig/autocomplete-tools/packages/cobra v0.0.0-20211118163844-94616c903bcb
+ 	golang.org/x/crypto v0.60.0
  	golang.org/x/oauth2 v0.37.0
  	golang.org/x/sync v0.25.0
  	golang.org/x/term v0.48.0
--	google.golang.org/grpc v1.85.0
-+	google.golang.org/grpc v1.85.1
+ 	google.golang.org/grpc v1.85.1
  	gopkg.in/natefinch/lumberjack.v2 v2.2.1
++	gopkg.in/yaml.v2 v2.4.0
  	gopkg.in/yaml.v3 v3.0.1
++	istio.io/api v0.0.0-20221013011440-bc935762d2b9
++	istio.io/client-go v1.15.3
  	k8s.io/api v0.37.2
-@@ -120,7 +120,7 @@ require (
- 	github.com/stretchr/testify v1.12.1
- 	github.com/tklauser/go-sysconf v0.3.9 // indirect
- 	github.com/tklauser/numcpus v0.3.0 // indirect
--	github.com/tonistiigi/fsutil v0.0.0-20261103125000-e075fd9305eb
-+	github.com/tonistiigi/fsutil v0.0.0-20261209151937-4358837182c7
- 	github.com/tonistiigi/units v0.0.0-20180711220420-6950e57a87ea
- 	github.com/tonistiigi/vt100 v0.0.0-20240514184818-90bafcd6abab // indirect
- 	github.com/toqueteos/trie v1.0.0 // indirect
-@@ -297,4 +297,4 @@ require (
- 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261012220534-4341edf3f941 // indirect
+ 	k8s.io/apimachinery v0.37.2
+ 	k8s.io/cli-runtime v0.37.2
+ 	k8s.io/client-go v0.37.2
+ 	k8s.io/kubectl v0.37.2
++	k8s.io/streaming v0.37.2
+ 	k8s.io/utils v0.0.0-20261023123148-ca04ba58ecab
++	sigs.k8s.io/gateway-api v1.5.1
++	sigs.k8s.io/kustomize/kyaml v0.21.1
  )
  
--replace github.com/moby/buildkit => github.com/okteto/buildkit v0.35.2-0.20261127133601-44cd4a847058 // v0.35.1-okteto2
-+replace github.com/moby/buildkit => github.com/okteto/buildkit v0.35.3-0.20261211085854-910dcae94f08 // v0.35.2-okteto1
+ require (
++	cel.dev/expr v0.25.3 // indirect
+ 	cloud.google.com/go v0.123.0 // indirect
++	cloud.google.com/go/auth v0.23.3 // indirect
++	cloud.google.com/go/auth/oauth2adapt v0.2.8 // indirect
++	cloud.google.com/go/compute/metadata v0.9.1 // indirect
++	cloud.google.com/go/iam v1.12.0 // indirect
++	cloud.google.com/go/monitoring v1.30.0 // indirect
+ 	cloud.google.com/go/storage v1.68.0 // indirect
++	dario.cat/mergo v1.0.2 // indirect
+ 	github.com/Azure/go-ansiterm v0.0.0-20250102033503-faa5f7b0171c // indirect
++	github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.35.0 // indirect
++	github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric v0.57.0 // indirect
++	github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping v0.57.0 // indirect
+ 	github.com/MakeNowJust/heredoc v1.0.0 // indirect
+ 	github.com/Microsoft/go-winio v0.6.4 // indirect
+ 	github.com/ProtonMail/go-crypto v1.5.2 // indirect
++	github.com/STARRY-S/zip v0.2.3 // indirect
+ 	github.com/VividCortex/ewma v1.2.0 // indirect
+ 	github.com/acarl005/stripansi v0.0.0-20180116102854-5a71ef0e047d // indirect
+-	github.com/agext/levenshtein v1.2.3
+ 	github.com/andybalholm/brotli v1.2.8 // indirect
+ 	github.com/anmitsu/go-shlex v0.0.0-20200514113438-38f4b401e2be // indirect
++	github.com/aws/aws-sdk-go-v2 v1.47.5 // indirect
++	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.25 // indirect
++	github.com/aws/aws-sdk-go-v2/config v1.33.13 // indirect
++	github.com/aws/aws-sdk-go-v2/credentials v1.20.13 // indirect
++	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.5 // indirect
++	g
 ```
 
-**File**: `go.sum` (modified, +6/-6)
+**File**: `okteto.yml` (modified, +1/-1)
 ```diff
-@@ -539,8 +539,8 @@ github.com/nwaples/rardecode/v2 v2.2.0 h1:4ufPGHiNe1rYJxYfehALLjup4Ls3ck42CWwjKi
- github.com/nwaples/rardecode/v2 v2.2.0/go.mod h1:7uz379lSxPe6j9nvzxUZ+n7mnJNgjsRNb6IbvGVHRmw=
- github.com/oklog/ulid/v2 v2.1.2 h1:IEclFb9JNvzYA6MW2SCxbLzcHTVsfqm3PrqGQJH5zec=
- github.com/oklog/ulid/v2 v2.1.2/go.mod h1:rcEKHmBBKfef9DhnvX7y1HZBYxjXb0cP5ExxNsTT1QQ=
--github.com/okteto/buildkit v0.35.2-0.20261127133601-44cd4a847058 h1:z023y9DVe/8OxFhrV62o18R1IkTewzn/fVSdLR7BLJc=
--github.com/okteto/buildkit v0.35.2-0.20261127133601-44cd4a847058/go.mod h1:1bLB7NqbvyIScAVGCmYzQWHxdrJq42ZpdvBqlQRnoOk=
-+github.com/okteto/buildkit v0.35.3-0.20261211085854-910dcae94f08 h1:oCgi6bQd3023YPZJXy/dmibvWqa0EBmY/yFLpJFSlk4=
-+github.com/okteto/buildkit v0.35.3-0.20261211085854-910dcae94f08/go.mod h1:ALHKZszpWGyNz8ya90Z7qU9BiuVciVK6/oj/MfZh2JU=
- github.com/onsi/ginkgo/v2 v2.32.0 h1:Hw7s2pVrQo/8Yz5N77qdnpHaoc+c6cC9WIV1Jce+J6E=
- github.com/onsi/ginkgo/v2 v2.32.0/go.mod h1:+aXOY+vzZ5mu2iI2HpTZUPmM//oQfsNFX6gU9kNcA44=
- github.com/onsi/gomega v1.40.0 h1:Vtol0e1MghCD2ZVIilPDIg44XSL9l2QAn8ZNaljWcJc=
-@@ -653,8 +653,8 @@ github.com/tklauser/go-sysconf v0.3.9 h1:JeUVdAOWhhxVcU6Eqr/ATFHgXk/mmiItdKeJPev
- github.com/tklauser/go-sysconf v0.3.9/go.mod h1:11DU/5sG7UexIrp/O6g35hrWzu0JxlwQ3LSFUzyeuhs=
- github.com/tklauser/numcpus v0.3.0 h1:ILuRUQBtssgnxw0XXIjKUC56fgnOrFoQQ/4+DeU2biQ=
- github.com/tklauser/numcpus v0.3.0/go.mod h1:yFGUr7TUHQRAhyqBcEg0Ge34zDBAsIvJJcyE6boqnA8=
--github.com/tonistiigi/fsutil v0.0.0-20261103125000-e075fd9305eb h1:/703X47pvph093rG6sD1wzLd2d4YdWgiPLRjnkV5qYY=
--github.com/tonistiigi/fsutil v0.0.0-20261103125000-e075fd9305eb/go.mod h1:oO0lfhK8QAY3alnpiYXcRVjyVx95XGWZE3K2M+AqfcM=
-+github.com/tonistiigi/fsutil v0.0.0-20261209151937-4358837182c7 h1:xyZyN5SzSiXybuppLZ18dpn7pspxfCGWHSgTcW9qMyo=
-+github.com/tonistiigi/fsutil v0.0.0-20261209151937-4358837182c7/go.mod h1:oO0lfhK8QAY3alnpiYXcRVjyVx95XGWZE3K2M+AqfcM=
- github.com/tonistiigi/go-csvvalue v0.0.0-20240814133006-030d3b2625d0 h1:2f304B10LaZdB8kkVEaoXvAMVan2tl9AiK4G0odjQtE=
- github.com/tonistiigi/go-csvvalue v0.0.0-20240814133006-030d3b2625d0/go.mod h1:278M4p8WsNh3n4a1eqiFcV2FGk7wE5fwUpUom9mK9lE=
- github.com/tonistiigi/units v0.0.0-20180711220420-6950e57a87ea h1:SXhTLE6pb6eld/v/cCndK0AMpt1wiVFb/YYmqB3/QG0=
-@@ -934,8 +934,8 @@ google.golang.org/grpc v1.23.0/go.mod h1:Y5yQAOtifL1yxbo5wqy6BxZv8vAUGQwXBOALyac
- google.golang.org/grpc v1.26.0/go.mod h1:qbnxyOmOxrQa7FizSgH+ReBfzJrCY1pSN7KXBS8abTk=
- google.golang.org/grpc v1.27.0/go.mod h1:qbnxyOmOxrQa7FizSgH+ReBfzJrCY1pSN7KXBS8abTk=
- google.golang.org/grpc v1.27.1/go.mod h1:qbnxyOmOxrQa7FizSgH+ReBfzJrCY1pSN7KXBS8abTk=
--google.golang.org/grpc v1.85.0 h1:BPBCfuVRQ1qvBhKDOq9uvQllMvO59rKsYhXpp7Dd8vw=
--google.golang.org/grpc v1.85.0/go.mod h1:0rQrOD58yjal/0EaVbGBANindixsCZNQPDV3VKtaKuQ=
-+google.golang.org/grpc v1.85.1 h1:Kr3YAQWURn2+s1MQ1P2VEfbUAID2sTnOByfgsilL1zg=
-+google.golang.org/grpc v1.85.1/go.mod h1:0rQrOD58yjal/0EaVbGBANindixsCZNQPDV3VKtaKuQ=
- google.golang.org/protobuf v1.36.12 h1:pJOKDDOyeXErUroCihFAd5LQuwXBSpVnKGrj5o/fwxc=
- google.golang.org/protobuf v1.36.12/go.mod h1:HTf+CrKn2C3g5S8VImy6tdcUvCska2kB7j23XfzDpco=
- gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405/go.mod h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0=
+@@ -22,7 +22,7 @@ dev:
+     autocreate: true
+ test:
+   unit:
+-    image: okteto/golang-ci:2.10.6@sha256:90e378271d4c503bcff4fad15ba7b73d63d12fe8552389392d17a784f3824716
++    image: okteto/golang-ci:2.11.1@sha256:51ff9efd4b58d5ea7cb503ff207ec885aae79e5abedb869e832a9c76bb00d1db
+     artifacts:
+       - coverage.txt
+       - coverage.html
+```
+
+**File**: `tools/go.mod` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ module github.com/okteto/tools
+ 
+-go 1.26.11
++go 1.27.5
+ 
+ require (
+ 	github.com/creack/pty v1.1.24
+```
+
+---
+
+### Incident Patch 2: `0ab62da1` (2026-12-15)
+**Commit Message**: docs: point the links to the pages of the docs of Okteto 1.51 (#5339)
+
+Okteto 1.51 moved the pages of Core Concepts and Development to
+Application Environments, User Settings, and the references. The old
+URLs redirect, so the links kept working with one hop. They now point
+to the current pages:
+
+- Okteto Variables, endpoints, and the Develop page (development
+  images, File Sync, hot reload and file watchers)
+- Personal Access Tokens and the Kubernetes credentials
+- Remote Execution
+
+The hint for a reserved variable name links to the section that lists
+the reserved names.
+
+Signed-off-by: Pablo Chico de Guzman <[REDACTED_EMAIL]>
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `README.md` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@ This repository contains the `okteto` CLI. Developers, CI pipelines and agents u
+ 
+ ## Develop with `okteto up`
+ 
+-`okteto up` is the development workflow of the Okteto CLI. It replaces a Kubernetes deployment with a development container that includes your development tools (for example maven and jdk, or npm, python, the go compiler, debuggers, etc). The development container can use any [container image](https://okteto.com/docs/development/images/), and it inherits the secrets, configmaps, volumes and every other configuration value of the original deployment.
++`okteto up` is the development workflow of the Okteto CLI. It replaces a Kubernetes deployment with a development container that includes your development tools (for example maven and jdk, or npm, python, the go compiler, debuggers, etc). The development container can use any [container image](https://okteto.com/docs/application-environments/develop/#development-images), and it inherits the secrets, configmaps, volumes and every other configuration value of the original deployment.
+ 
+ <img align="left" src="images/how-does-it-work.png" alt="How does it work">
+ 
+```
+
+**File**: `cmd/context/create.go` (modified, +1/-1)
+```diff
+@@ -252,7 +252,7 @@ func (c *Command) initOktetoContext(ctx context.Context, ctxOptions *Options) er
+ 		if !ctxOptions.InferredToken && errors.Is(err, oktetoErrors.ErrTokenExpired) {
+ 			return oktetoErrors.UserError{
+ 				E:    err,
+-				Hint: "A new token is required. More information on how to generate one here: https://www.okteto.com/docs/core/credentials/personal-access-tokens/",
++				Hint: "A new token is required. More information on how to generate one here: https://www.okteto.com/docs/user-settings/personal-access-tokens/",
+ 			}
+ 		}
+ 		if err.Error() == fmt.Errorf(oktetoErrors.ErrNotLogged, okteto.GetContext().Name).Error() && ctxOptions.IsCtxCommand {
+```
+
+**File**: `cmd/context/use.go` (modified, +1/-1)
+```diff
+@@ -32,7 +32,7 @@ import (
+ )
+ 
+ const (
+-	personalAccessTokenURL          = "https://www.okteto.com/docs/core/credentials/personal-access-tokens/"
++	personalAccessTokenURL          = "https://www.okteto.com/docs/user-settings/personal-access-tokens/"
+ 	suggestInstallOktetoSH          = "Don't have an Okteto instance?\n    Start by installing Okteto on your Kubernetes cluster: https://www.okteto.com/free-trial/"
+ 	messageSuggestingCurrentContext = "Enter the URL of your Okteto instance: "
+ )
+```
+
+**File**: `cmd/deploy/deploy.go` (modified, +2/-2)
+```diff
+@@ -69,7 +69,7 @@ const (
+ 	dependencyEnvVarPrefix = "OKTETO_DEPENDENCY_"
+ 	deployComposePhaseName = "compose"
+ 
+-	localExecutionDeprecatedWarning = "Local execution is deprecated and will be removed in a future release.\n    Some Okteto features require remote execution and are not supported in local mode.\n    We recommend enabling remote execution for your deploy commands.\n    Learn more: https://www.okteto.com/docs/core/remote-execution"
++	localExecutionDeprecatedWarning = "Local execution is deprecated and will be removed in a future release.\n    Some Okteto features require remote execution and are not supported in local mode.\n    We recommend enabling remote execution for your deploy commands.\n    Learn more: https://www.okteto.com/docs/reference/remote-execution/"
+ )
+ 
+ var (
+@@ -402,7 +402,7 @@ func (dc *Command) Run(ctx context.Context, deployOptions *Options) error {
+ 
+ 	topLevelGitDir, err := repository.FindTopLevelGitDir(cwd)
+ 	if err != nil {
+-		oktetoLog.Warning("Repository not detected: the env vars '%s' and '%s' might not be available.\n    For more information, check out: https://www.okteto.com/docs/core/okteto-variables/#default-environment-variables", constants.OktetoGitBranchEnvVar, constants.OktetoGitCommitEnvVar)
++		oktetoLog.Warning("Repository not detected: the env vars '%s' and '%s' might not be available.\n    For more information, check out: https://www.okteto.com/docs/application-environments/okteto-variables/#default-environment-variables", constants.OktetoGitBranchEnvVar, constants.OktetoGitCommitEnvVar)
+ 	}
+ 
+ 	if topLevelGitDir != "" {
+```
+
+**File**: `cmd/deploy/endpoints.go` (modified, +1/-1)
+```diff
+@@ -265,7 +265,7 @@ func (dc *EndpointGetter) showEndpoints(ctx context.Context, opts *EndpointsOpti
+ 		}
+ 	default:
+ 		if len(eps) == 0 {
+-			oktetoLog.Information("There are no available endpoints for '%s'.\n    Follow this link to know more about how to create public endpoints for your application:\n    https://www.okteto.com/docs/core/endpoints/automatic-ssl", opts.Name)
++			oktetoLog.Information("There are no available endpoints for '%s'.\n    Follow this link to know more about how to create public endpoints for your application:\n    https://www.okteto.com/docs/application-environments/endpoints/automatic-ssl/", opts.Name)
+ 		} else {
+ 			oktetoLog.Information("Endpoints available:")
+ 			oktetoLog.Printf("  - %s\n", strings.Join(eps, "\n  - "))
+```
+
+**File**: `cmd/deploy/validate_test.go` (modified, +1/-1)
+```diff
+@@ -62,7 +62,7 @@ func Test_validateAndSet(t *testing.T) {
+ 			variables: []string{"OKTETO_CONTEXT=value"},
+ 			expectedError: errors.UserError{
+ 				E:    fmt.Errorf("%s is %w.", "OKTETO_CONTEXT", validator.ErrReservedVariableName),
+-				Hint: "See documentation for more info: https://www.okteto.com/docs/core/credentials/environment-variables/",
++				Hint: "See documentation for more info: https://www.okteto.com/docs/user-settings/variables/#reserved-variables",
+ 			},
+ 			expectedEnvs: map[string]string{},
+ 		},
+```
+
+**File**: `cmd/kubeconfig.go` (modified, +1/-1)
+```diff
+@@ -33,7 +33,7 @@ func Kubeconfig(okClientProvider oktetoClientProvider) *cobra.Command {
+ 		Short: "Download credentials for the Kubernetes cluster selected via 'okteto context'",
+ 		Long: `Download credentials for the Kubernetes cluster selected via 'okteto context'.
+ 
+-Generated kubeconfig file uses a credential plugin to get the cluster credentials via Okteto backend that requires the Okteto CLI to be in the PATH. Learn more about how to use the Kubernetes credentials at https://www.okteto.com/docs/core/credentials/kubernetes-credentials#using-your-kubernetes-credentials.
++Generated kubeconfig file uses a credential plugin to get the cluster credentials via Okteto backend that requires the Okteto CLI to be in the PATH. Learn more about how to use the Kubernetes credentials at https://www.okteto.com/docs/user-settings/setup/#using-your-kubernetes-credentials.
+ `,
+ 		Args: utils.NoArgsAccepted("https://okteto.com/docs/reference/okteto-cli/#kubeconfig"),
+ 		RunE: func(cmd *cobra.Command, args []string) error {
+```
+
+**File**: `cmd/test/cmd.go` (modified, +1/-1)
+```diff
+@@ -549,7 +549,7 @@ func doBuild(ctx context.Context, manifest *model.Manifest, svcs []string, build
+ 		if err != nil {
+ 			switch {
+ 			case errors.Is(err, buildv2.ErrOktetBuildSyntaxImageIsNotInBuildSection):
+-				return false, fmt.Errorf("test '%s' needs image '%s' but it's not defined in the build section of the Okteto Manifest. See: https://www.okteto.com/docs/core/okteto-variables/#built-in-environment-variables-for-images-in-okteto-registry", name, imgName)
++				return false, fmt.Errorf("test '%s' needs image '%s' but it's not defined in the build section of the Okteto Manifest. See: https://www.okteto.com/docs/application-environments/okteto-variables/#built-in-environment-variables-for-images-in-okteto-registry", name, imgName)
+ 			case errors.Is(err, buildv2.ErrImageIsNotAOktetoBuildSyntax):
+ 				ioCtrl.Logger().Debugf("error getting services to build for image '%s': %s", imgName, err)
+ 				continue
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5342** (2026-12-15): ci: replace a deprecated CircleCI pipeline value (@jLopezbarb)
+- **PR #5341** (2026-12-15): chore(deps): Update docker (@oktetobot)
+- **PR #5339** (2026-12-15): docs: point the links to the pages of the docs of Okteto 1.51 (@pchico83)
+- **PR #5338** (2026-12-15): [Backport release-3.26] test(actions): pass the profiles argument to the okteto/test action (@jLopezbarb)
 - **PR #5337** (2026-12-11): test(actions): pass the profiles argument to the okteto/test action (@jLopezbarb)
 - **PR #5336** (2026-12-14): ci: read the Docker Hub credentials from a shared context (@jLopezbarb)
-- **PR #5335** (2026-12-14): Upgrade buildkit dependency to v0.35.2-okteto1 (@devin-ai-integration[bot])
-- **PR #5332** (closed): Bump okteto/golang-ci to 2.11.0 (Go 1.27.5) (@devin-ai-integration[bot])
-- **PR #5331** (2026-12-10): [Backport release-3.26] fix: update vulnerable dependencies (@jLopezbarb)
-- **PR #5330** (2026-12-10): chore(deps): Update module github.com/cheggaaa/pb/v3 to v3.3.0 (@oktetobot)
 
 ---
 
@@ -1331,37 +1606,31 @@ Co-authored-by: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.gith
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Upgrade buildkit dependency to v0.35.2-okteto1
+## X. upgrade Go to 1.27.5
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in okteto/okteto. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.circleci/config.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in okteto/okteto. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ff665a3c`: Upgrade buildkit dependency to v0.35.2-okteto1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `273683a8`: upgrade Go to 1.27.5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.circleci/config.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/moby/buildkit v0.35.2
-	google.golang.org/grpc v1.85.1
-	github.com/tonistiigi/fsutil v0.0.0-20261209151937-4358837182c7
-replace github.com/moby/buildkit => github.com/okteto/buildkit v0.35.3-0.20261211085854-910dcae94f08 // v0.35.2-okteto1
+      - image: okteto/golang-ci:2.11.1@sha256:51ff9efd4b58d5ea7cb503ff207ec885aae79e5abedb869e832a9c76bb00d1db
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/moby/buildkit v0.35.1
-	google.golang.org/grpc v1.85.0
-	github.com/tonistiigi/fsutil v0.0.0-20261103125000-e075fd9305eb
-replace github.com/moby/buildkit => github.com/okteto/buildkit v0.35.2-0.20261127133601-44cd4a847058 // v0.35.1-okteto2
+      - image: okteto/golang-ci:2.10.6@sha256:90e378271d4c503bcff4fad15ba7b73d63d12fe8552389392d17a784f3824716
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ff665a3c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `273683a8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -19240,3 +19240,5 @@ Every entry in this ledger must capture:
 | `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `9a34cb44` | Multi-dimensional audit evidence | 2026-12-15T21:09:14.995Z |
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `f73fb3d6` | Multi-dimensional audit evidence | 2026-12-15T21:09:17.626Z |
 | `learn-dom-k-55be42c2` | `project://solidjs-solid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/solidjs-solid-learnings.md` | 2026-12-15T21:10:02.401Z |
+| `learn-github-vitejs-vite` | `https://github.com/vitejs/vite` | `c88b7c42` | Multi-dimensional audit evidence | 2026-12-15T21:21:57.237Z |
+| `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `273683a8` | Multi-dimensional audit evidence | 2026-12-15T21:22:02.763Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T21:10:10.986Z",
+  "last_updated": "2026-12-15T21:22:17.315Z",
   "total_verified_learnings": 9328,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36177,
+  "total_items": 36182,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "243c86f457c72c30e96a0794faca084b9210c2e001f8fc8940dea3b1ab9aa622",
+      "content_hash": "81bfaacd3742ceda233993e50f56321a9544ed42fb47795972c55360737f99c3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T20:54:44.353Z"
+      "persisted_at": "2026-12-15T21:22:16.790Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "047bad5a464f2e98dc274a798a27bcad157eef54793a8c3537a16912bc884367",
+      "content_hash": "33d16b151586e91734a4fbc1811b6c55980e92c89fe8d38942de81d5afd39335",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T20:54:44.714Z"
+      "persisted_at": "2026-12-15T21:22:17.067Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8182c55aa3f828cd7c7eb85c9f5bea506c5638fc37e14a3c1782a671085e1aa2",
+      "content_hash": "c348bab44ecfe9c5f2c9774a5b710dac5247df21f1db171f01ae54152a2c4afd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T20:54:45.040Z"
+      "persisted_at": "2026-12-15T21:22:17.315Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -236615,8 +236615,8 @@
       "slug": "okteto-okteto",
       "platform": "github",
       "source_url": "https://github.com/okteto/okteto",
-      "source_version": "b6db1b26",
-      "content_hash": "b79834d3c6277698d96e8a9a62ee88f1045706b60851d5973326845579a19657",
+      "source_version": "273683a8",
+      "content_hash": "4e16d0e6edeff0755ed5e120e4f911c08b68b9dc23737e9d75e0dd20594d3693",
       "dossier_path": "07_PROJECT_LEARNING/okteto-okteto-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/okteto-okteto-learnings.md",
       "promoted_rules": [
@@ -236694,6 +236694,11 @@
           "number": 14031,
           "title": "Upgrade buildkit dependency to v0.35.2-okteto1",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14231,
+          "title": "upgrade Go to 1.27.5",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236701,7 +236706,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T18:50:20.936Z",
+      "verified_at": "2026-12-15T21:22:02.387Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236743,10 +236748,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-content-information-intelligence-okteto-okteto-core-invariants.md",
       "title": "Content & Information Intelligence: okteto/okteto Core Invariants",
       "repository": "okteto/okteto",
-      "source_version": "b6db1b26",
-      "content_hash": "f7dbc3bb778e240ec687b0885ad751defa881c5dfbd25ab13b8e8468aeaab6e4",
+      "source_version": "273683a8",
+      "content_hash": "a650a4e572d6bae9b62fbd17dd7ac8852fc2ba3ada657c727bc0b38da9612d0b",
       "domain_letter": "I",
-      "persisted_at": "2026-12-14T18:50:22.290Z"
+      "persisted_at": "2026-12-15T21:22:03.429Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto",
@@ -236755,10 +236760,10 @@
       "relative_path": "08_VERIFICATION/okteto-okteto-verification-protocol-empirical-defect-shield-for-okteto-okteto.md",
       "title": "Verification Protocol: Empirical Defect Shield for okteto/okteto",
       "repository": "okteto/okteto",
-      "source_version": "b6db1b26",
-      "content_hash": "33078c0e4c54ee503b25e6423a99559113c717604712d9762d56a455dd852bc3",
+      "source_version": "273683a8",
+      "content_hash": "6a7774c762d3b4f12531f9256425a17cca0f314c0acfaa0dbc1fbde6350c14da",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T18:50:22.650Z"
+      "persisted_at": "2026-12-15T21:22:03.777Z"
     },
     "learn-github-slatedb-slatedb": {
       "learning_id": "learn-github-slatedb-slatedb",
@@ -237630,9 +237635,9 @@
       "title": "Content & Information Intelligence: okteto-okteto-learnings Core Invariants",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8acbd7bccc8517017124c7f2e3c73e2c6cdeda35fd25cc5e3c5db95ce61959e",
+      "content_hash": "6f2ec08b3bff9d14ccfcc72ceb90f9172487d8ea8a7890a656e64b6c28995871",
       "domain_letter": "I",
-      "persisted_at": "2026-12-14T18:50:31.309Z"
+      "persisted_at": "2026-12-15T21:22:14.820Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto-learnings",
@@ -237642,9 +237647,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for okteto-okteto-learnings",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "0abaa607e4099e8f16f8ef24adc87a69dce9035ac90c7c066ad292d61b9fc366",
+      "content_hash": "c281e2009158abe935c48cac7a1a9d94b6eb37ea7131dfdd449d1eeadcac51c1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T18:50:31.671Z"
+      "persisted_at": "2026-12-15T21:22:15.115Z"
     },
     "learn-huggingface-nomic-ai-nomic-embed-text-v1-5": {
       "learning_id": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
@@ -284703,8 +284708,8 @@
       "slug": "vitejs-vite",
       "platform": "github",
       "source_url": "https://github.com/vitejs/vite",
-      "source_version": "c126c33a",
-      "content_hash": "b437c23f8228f8a87bcffe113ad6c1862fdf0e4efc8e4ffdb4e35adcdc416f49",
+      "source_version": "c88b7c42",
+      "content_hash": "4c9f7ff003d7b39766cd5bf9ae6f5987ce90f5e92d0e927f1a015c8db24f71c0",
       "dossier_path": "07_PROJECT_LEARNING/vitejs-vite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vitejs-vite-learnings.md",
       "promoted_rules": [
@@ -284727,6 +284732,11 @@
           "number": 11949,
           "title": "scan imports in Svelte components with `#snippet`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14230,
+          "title": "clear stale command locks held by inaccessible processes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -284734,7 +284744,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T08:06:33.831Z",
+      "verified_at": "2026-12-15T21:21:56.858Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284776,10 +284786,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vitejs-vite-technical-construction-intelligence-vitejs-vite-core-invariants.md",
       "title": "Technical Construction Intelligence: vitejs/vite Core Invariants",
       "repository": "vitejs/vite",
-      "source_version": "35674719",
-      "content_hash": "8ec82961aea1f7af0c6975cf8d6f3bca8a02058a19cb476681f7b87c1b0d5e07",
+      "source_version": "c88b7c42",
+      "content_hash": "51ef742eb3ddd928393e069fe9588ed1ad5db2fe9c5921d5cc902c59ec5ffb29",
       "domain_letter": "H",
-      "persisted_at": "2026-11-20T23:29:54.144Z"
+      "persisted_at": "2026-12-15T21:21:57.897Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vitejs-vite": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vitejs-vite",
@@ -284788,10 +284798,10 @@
       "relative_path": "08_VERIFICATION/vitejs-vite-verification-protocol-empirical-defect-shield-for-vitejs-vite.md",
       "title": "Verification Protocol: Empirical Defect Shield for vitejs/vite",
       "repository": "vitejs/vite",
-      "source_version": "1bec96ef",
-      "content_hash": "54049b33dfc557e7d4c43750e6fb8e32bb51dff91b923c660a686378f137c314",
+      "source_version": "c88b7c42",
+      "content_hash": "ea98fa7e558f69983a1cf5428c8559b10007f4c1114dfc0a7571ff4574250efe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T15:38:16.524Z"
+      "persisted_at": "2026-12-15T21:21:58.245Z"
     },
     "learn-github-tauri-apps-tauri": {
       "learning_id": "learn-github-tauri-apps-tauri",
@@ -284969,9 +284979,9 @@
       "title": "Technical Construction Intelligence: vitejs-vite-learnings Core Invariants",
       "repository": "vitejs-vite-learnings",
       "source_version": "HEAD",
-      "content_hash": "842548171453d48261d014c1b764cef6b205ab44358b30f9b2530e5e4a35bfd9",
+      "content_hash": "82397f1f0bfd153ca2a8545595dfd89cb8968ad267eebca8773ff2a49bee5ab9",
       "domain_letter": "H",
-      "persisted_at": "2026-11-20T23:30:00.568Z"
+      "persisted_at": "2026-12-15T21:22:09.825Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vitejs-vite-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vitejs-vite-learnings",
@@ -284981,9 +284991,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vitejs-vite-learnings",
       "repository": "vitejs-vite-learnings",
       "source_version": "HEAD",
-      "content_hash": "4281460de314b40edda9211cd6ef1d9e2f40d0424f517fef6531c5912f60e964",
+      "content_hash": "9be9bb742a7fae1128653408de32fdf0774ee3310158eaf096afe106c2f562cc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T15:39:06.149Z"
+      "persisted_at": "2026-12-15T21:22:10.114Z"
     },
     "candidate_directive-cli-accept-an-inherited-package-version-in-the-cargo-manifest": {
       "item_id": "candidate_directive-cli-accept-an-inherited-package-version-in-the-cargo-manifest",
@@ -506169,37 +506179,37 @@
       "item_id": "candidate_directive-dual-lock-location-arbitration-state-invalidation-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JSW8-dual-lock-location-arbitration-state-invalidation-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-J83O-dual-lock-location-arbitration-state-invalidation-invariant.md",
       "title": "Dual-Lock Location Arbitration & State Invalidation Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b558a529e6c4dc836c32efac00d876dacac4bb1b0bf33c7fba6418594be6da5",
+      "content_hash": "e803a3bbd671fc6d0601b4e51092c425af1d34a232fb665cc2ede2596adc3f38",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T20:54:43.210Z"
+      "persisted_at": "2026-12-15T21:22:15.891Z"
     },
     "candidate_directive-static-native-c-runtime-dependency-isolation-invariant": {
       "item_id": "candidate_directive-static-native-c-runtime-dependency-isolation-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JSW8-static-native-c-runtime-dependency-isolation-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-J83P-static-native-c-runtime-dependency-isolation-invariant.md",
       "title": "Static Native C-Runtime Dependency Isolation Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ed12a60dfc82a69b8fbe6dfec33683a589e1e50ac8784f5d4c102e472e30925",
+      "content_hash": "cf19da438756572c18580eb66c80eed493943f70a0aea4d4dd5c0f1a289975d9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T20:54:43.587Z"
+      "persisted_at": "2026-12-15T21:22:16.198Z"
     },
     "candidate_directive-immediate-deserialization-buffer-release-invariant": {
       "item_id": "candidate_directive-immediate-deserialization-buffer-release-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JSW9-immediate-deserialization-buffer-release-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-J842-immediate-deserialization-buffer-release-invariant.md",
       "title": "Immediate Deserialization Buffer Release Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "659c312d3fdd326869cef760a19dace45ad0c197a7b8118dd47accf2fc8f2dd2",
+      "content_hash": "e74bf61ccf3643b3ec85b25e554d882d1ab87b4a8665da293578dea245baf24e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T20:54:43.967Z"
+      "persisted_at": "2026-12-15T21:22:16.495Z"
     },
     "rule-14227": {
       "learning_id": "rule-14227",
@@ -506302,6 +506312,70 @@
       "content_hash": "1316f0b526193ef7af36079f4bb31a4dc4e9f0cf1d82d399ce36fc12861e1a2a",
       "domain_letter": "G",
       "persisted_at": "2026-12-15T21:10:07.001Z"
+    },
+    "rule-14230": {
+      "learning_id": "rule-14230",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14230,
+      "title": "clear stale command locks held by inaccessible processes",
+      "source_url": "https://github.com/vitejs/vite",
+      "source_version": "c88b7c42",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T21:21:56.858Z"
+    },
+    "candidate_directive-clear-stale-command-locks-held-by-inaccessible-processes": {
+      "item_id": "candidate_directive-clear-stale-command-locks-held-by-inaccessible-processes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ITZI-clear-stale-command-locks-held-by-inaccessible-processes.md",
+      "title": "clear stale command locks held by inaccessible processes",
+      "repository": "vitejs/vite",
+      "source_version": "c88b7c42",
+      "content_hash": "65b728cb95bfbbd866df571db7c208f3d84804f8828f5a76ea974f93eef5547c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T21:21:57.583Z"
+    },
+    "rule-14231": {
+      "learning_id": "rule-14231",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14231,
+      "title": "upgrade Go to 1.27.5",
+      "source_url": "https://github.com/okteto/okteto",
+      "source_version": "273683a8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T21:22:02.387Z"
+    },
+    "candidate_directive-upgrade-go-to-1-27-5": {
+      "item_id": "candidate_directive-upgrade-go-to-1-27-5",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J71W-upgrade-go-to-1-27-5.md",
+      "title": "upgrade Go to 1.27.5",
+      "repository": "okteto-okteto-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2f6b6ca73a8e5f53fe8f24286e7e63fd4c4ebc62780fa8f7d4b840c0f8331a3c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-15T21:22:14.516Z"
+    },
+    "candidate_directive-cli-clear-stale-command-locks-held-by-inaccessible-processes": {
+      "item_id": "candidate_directive-cli-clear-stale-command-locks-held-by-inaccessible-processes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J36J-cli-clear-stale-command-locks-held-by-inaccessible-processes.md",
+      "title": "cli): clear stale command locks held by inaccessible processes",
+      "repository": "vitejs-vite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ed4d6414ca79111d5416abc91b45eb182d960262f2650a89a88008ef0648401c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T21:22:09.499Z"
     }
   },
   "ai-builder-brain": {

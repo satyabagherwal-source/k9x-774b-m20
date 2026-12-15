@@ -3463,10 +3463,10 @@
     "repository": "okteto/okteto",
     "platform": "github",
     "sourceUrl": "https://github.com/okteto/okteto",
-    "sourceVersion": "b6db1b26",
+    "sourceVersion": "273683a8",
     "license": "Apache-2.0",
-    "contentHash": "b79834d3c6277698d96e8a9a62ee88f1045706b60851d5973326845579a19657",
-    "lastHarvestedAt": "2026-12-14T18:50:21.447Z",
+    "contentHash": "4e16d0e6edeff0755ed5e120e4f911c08b68b9dc23737e9d75e0dd20594d3693",
+    "lastHarvestedAt": "2026-12-15T21:22:02.763Z",
     "learningId": "learn-github-okteto-okteto"
   },
   "supervc-stack-vectorchord": {
@@ -9993,10 +9993,10 @@
     "repository": "vitejs/vite",
     "platform": "github",
     "sourceUrl": "https://github.com/vitejs/vite",
-    "sourceVersion": "1bec96ef",
+    "sourceVersion": "c88b7c42",
     "license": "MIT",
-    "contentHash": "f008942688c9ea8fcf1f7e64b20a769b61722e19b55f67cb261b35d057083d10",
-    "lastHarvestedAt": "2026-12-07T15:38:15.449Z",
+    "contentHash": "4c9f7ff003d7b39766cd5bf9ae6f5987ce90f5e92d0e927f1a015c8db24f71c0",
+    "lastHarvestedAt": "2026-12-15T21:21:57.237Z",
     "learningId": "learn-github-vitejs-vite"
   },
   "keyboardkit-keyboardkit": {

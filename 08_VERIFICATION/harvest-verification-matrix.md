@@ -19207,3 +19207,5 @@
 | `CYCLE-20261215-2HKD` | `2026-12-15T21:09:14.989Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12979` | Yes (`f37f3ca4...`) |
 | `CYCLE-20261215-2JLG` | `2026-12-15T21:09:17.620Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14229` | Yes (`e0c4b8ae...`) |
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T21:10:02.401Z` | `solidjs-solid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-55BE42C2` [Domain K] | Yes (`042550d2...`) |
+| `CYCLE-20261215-ITPR` | `2026-12-15T21:21:57.231Z` | `vitejs/vite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14230` | Yes (`4c9f7ff0...`) |
+| `CYCLE-20261215-IXZ8` | `2026-12-15T21:22:02.756Z` | `okteto/okteto` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14231` | Yes (`4e16d0e6...`) |

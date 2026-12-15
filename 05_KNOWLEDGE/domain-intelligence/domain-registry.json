@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T21:10:10.212Z",
+  "last_updated": "2026-12-15T21:22:16.790Z",
   "total_records": 4144,
   "domains": {
     "A": {
@@ -9914,8 +9914,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "243c86f457c72c30e96a0794faca084b9210c2e001f8fc8940dea3b1ab9aa622",
-      "created_at": "2026-12-15T20:54:44.353Z"
+      "content_hash": "81bfaacd3742ceda233993e50f56321a9544ed42fb47795972c55360737f99c3",
+      "created_at": "2026-12-15T21:22:16.790Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -17205,8 +17205,8 @@
       "title": "Content & Information Intelligence: okteto/okteto Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-content-information-intelligence-okteto-okteto-core-invariants.md",
       "repository": "okteto/okteto",
-      "content_hash": "f7dbc3bb778e240ec687b0885ad751defa881c5dfbd25ab13b8e8468aeaab6e4",
-      "created_at": "2026-12-14T18:50:22.290Z"
+      "content_hash": "a650a4e572d6bae9b62fbd17dd7ac8852fc2ba3ada657c727bc0b38da9612d0b",
+      "created_at": "2026-12-15T21:22:03.429Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-core-invariants",
@@ -17292,8 +17292,8 @@
       "title": "Content & Information Intelligence: okteto-okteto-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-learnings-content-information-intelligence-okteto-okteto-learnings.md",
       "repository": "okteto-okteto-learnings",
-      "content_hash": "f8acbd7bccc8517017124c7f2e3c73e2c6cdeda35fd25cc5e3c5db95ce61959e",
-      "created_at": "2026-12-14T18:50:31.309Z"
+      "content_hash": "6f2ec08b3bff9d14ccfcc72ceb90f9172487d8ea8a7890a656e64b6c28995871",
+      "created_at": "2026-12-15T21:22:14.820Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",
@@ -27814,8 +27814,8 @@
       "title": "Technical Construction Intelligence: vitejs/vite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vitejs-vite-technical-construction-intelligence-vitejs-vite-core-invariants.md",
       "repository": "vitejs/vite",
-      "content_hash": "8ec82961aea1f7af0c6975cf8d6f3bca8a02058a19cb476681f7b87c1b0d5e07",
-      "created_at": "2026-11-20T23:29:54.144Z"
+      "content_hash": "51ef742eb3ddd928393e069fe9588ed1ad5db2fe9c5921d5cc902c59ec5ffb29",
+      "created_at": "2026-12-15T21:21:57.897Z"
     },
     "domain_intelligence-technical-construction-intelligence-tauri-apps-tauri-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tauri-apps-tauri-core-invariants",
@@ -27841,8 +27841,8 @@
       "title": "Technical Construction Intelligence: vitejs-vite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vitejs-vite-learnings-technical-construction-intelligence-vitejs-vite-learnings-.md",
       "repository": "vitejs-vite-learnings",
-      "content_hash": "842548171453d48261d014c1b764cef6b205ab44358b30f9b2530e5e4a35bfd9",
-      "created_at": "2026-11-20T23:30:00.568Z"
+      "content_hash": "82397f1f0bfd153ca2a8545595dfd89cb8968ad267eebca8773ff2a49bee5ab9",
+      "created_at": "2026-12-15T21:22:09.825Z"
     },
     "domain_intelligence-technical-construction-intelligence-tauri-apps-tauri-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tauri-apps-tauri-learnings-core-invariants",

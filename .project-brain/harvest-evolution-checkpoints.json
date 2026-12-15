@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T21:10:11.347Z",
+  "last_updated": "2026-12-15T21:22:17.600Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-15T19:43:26.411Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-15T20:54:42.208Z",
+      "processed_at": "2026-12-15T21:22:15.371Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -738,7 +738,7 @@
       "staged_for_review": 0
     },
     "okteto-okteto-learnings.md": {
-      "processed_at": "2026-12-14T18:50:29.472Z",
+      "processed_at": "2026-12-15T21:22:10.424Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1103,9 +1103,9 @@
       "staged_for_review": 1
     },
     "vitejs-vite-learnings.md": {
-      "processed_at": "2026-12-07T15:39:04.451Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-15T21:22:06.811Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "milvus-io-milvus-learnings.md": {
       "processed_at": "2026-12-13T07:33:39.780Z",
@@ -4928,7 +4928,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11112,
+  "total_dossiers_evaluated": 11115,
   "total_canonical_promoted": 989,
-  "total_staged_for_review": 8285
+  "total_staged_for_review": 8287
 }

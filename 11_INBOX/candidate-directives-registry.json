@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T21:10:09.782Z",
+  "last_updated": "2026-12-15T21:22:16.495Z",
   "directives": [
     {
       "id": "CD-001",
@@ -152775,22 +152775,22 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-JSW8",
+      "id": "CD-J83P",
       "directive_title": "Static Native C-Runtime Dependency Isolation Invariant",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-JSW8-static-native-c-runtime-dependency-isolation-invariant.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-J83P-static-native-c-runtime-dependency-isolation-invariant.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-15",
       "domain_letter": "K"
     },
     {
-      "id": "CD-JSW9",
+      "id": "CD-J842",
       "directive_title": "Immediate Deserialization Buffer Release Invariant",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-JSW9-immediate-deserialization-buffer-release-invariant.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-J842-immediate-deserialization-buffer-release-invariant.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-15",
@@ -152868,6 +152868,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-469F3D-deps-dev-update-uvicorn-requirement.md",
       "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-ITZI",
+      "directive_title": "clear stale command locks held by inaccessible processes",
+      "source_repo": "vitejs/vite",
+      "source_commit": "c88b7c42",
+      "staged_file": "11_INBOX/candidate-directives/CD-ITZI-clear-stale-command-locks-held-by-inaccessible-processes.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-J71W",
+      "directive_title": "upgrade Go to 1.27.5",
+      "source_repo": "okteto-okteto-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-J71W-upgrade-go-to-1-27-5.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-J36J",
+      "directive_title": "cli): clear stale command locks held by inaccessible processes",
+      "source_repo": "vitejs-vite-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-J36J-cli-clear-stale-command-locks-held-by-inaccessible-processes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-111308",
+      "directive_title": "upgrade Go to 1.27.5",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "okteto-okteto",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-111308-upgrade-go-to-1-27-5.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-J83O",
+      "directive_title": "Dual-Lock Location Arbitration & State Invalidation Invariant",
+      "source_repo": "zvec-ai-zvec-grep-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-J83O-dual-lock-location-arbitration-state-invalidation-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
     }
   ]
 }

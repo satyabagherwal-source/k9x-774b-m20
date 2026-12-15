@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T21:09:17.634Z",
-  "total_cycles_completed": 18085,
-  "total_learnings_persisted": 18085,
-  "total_rules_promoted": 15405,
+  "last_updated": "2026-12-15T21:22:02.769Z",
+  "total_cycles_completed": 18087,
+  "total_learnings_persisted": 18087,
+  "total_rules_promoted": 15407,
   "history": [
-    {
-      "timestamp": "2026-12-14T22:17:26.490Z",
-      "repository": "SeekStorm/SeekStorm",
-      "learningId": "learn-github-seekstorm-seekstorm",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T22:17:29.643Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T22:29:29.673Z",
       "repository": "infinitary-labs/infinitary-apps",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-15T21:09:17.634Z",
       "repository": "langchain4j/langchain4j",
       "learningId": "learn-github-langchain4j-langchain4j",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T21:21:57.243Z",
+      "repository": "vitejs/vite",
+      "learningId": "learn-github-vitejs-vite",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T21:22:02.769Z",
+      "repository": "okteto/okteto",
+      "learningId": "learn-github-okteto-okteto",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
