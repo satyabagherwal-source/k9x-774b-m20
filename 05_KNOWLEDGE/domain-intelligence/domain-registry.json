@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T03:36:42.332Z",
+  "last_updated": "2026-12-15T03:54:17.676Z",
   "total_records": 4105,
   "domains": {
     "A": {
@@ -16896,8 +16896,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "37dd96dab02ade36556ae1f4e32fbe0df759dc46b46217df453f5d949decffa2",
-      "created_at": "2026-12-15T03:13:19.323Z"
+      "content_hash": "844409dc09cad46050897d587a8cd727815c3086a6a4cf7400424fbbe6e5aa68",
+      "created_at": "2026-12-15T03:54:17.676Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19755,8 +19755,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "395950d23829645503dfa44ca11e21a862331a73b5d4f848a9117810e12a935a",
-      "created_at": "2026-12-15T03:13:17.956Z"
+      "content_hash": "4a347bb18edc89ed15286bb4d3293c570f8473db8bd9a2d2d6020111c1dc3bd4",
+      "created_at": "2026-12-15T03:54:16.421Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -39472,8 +39472,8 @@
       "title": "Architecture Intelligence: etcd-io/etcd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-etcd-io-etcd-architecture-intelligence-etcd-io-etcd-core-invariants.md",
       "repository": "etcd-io/etcd",
-      "content_hash": "5c043183b9c95f2b27ba12aa248eecb9dece5e360455cf0ed17af312e32f2c62",
-      "created_at": "2026-11-21T08:52:48.858Z"
+      "content_hash": "d27f505a8ba9c1db98e1b817564d061050c00c746b31c50751503cea6cd7bcb9",
+      "created_at": "2026-12-15T03:54:09.617Z"
     },
     "domain_intelligence-architecture-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -39481,8 +39481,8 @@
       "title": "Architecture Intelligence: etcd-io-etcd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-etcd-io-etcd-learnings-architecture-intelligence-etcd-io-etcd-learnings-core-inv.md",
       "repository": "etcd-io-etcd-learnings",
-      "content_hash": "4fd52202d29d654285ea7a597b20604e473cc8325f24528e5da9d4d9063fa6e1",
-      "created_at": "2026-11-21T08:54:44.362Z"
+      "content_hash": "f866fd096d84acacf17275b0094e74f8a421354e124ce053be19cb2191311766",
+      "created_at": "2026-12-15T03:54:14.075Z"
     },
     "domain_intelligence-deployment-operations-intelligence-appwrite-appwrite-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-appwrite-appwrite-core-invariants",

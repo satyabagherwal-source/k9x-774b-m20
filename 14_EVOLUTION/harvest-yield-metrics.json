@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T03:36:32.200Z",
-  "total_cycles_completed": 17936,
-  "total_learnings_persisted": 17936,
-  "total_rules_promoted": 15258,
+  "last_updated": "2026-12-15T03:54:08.422Z",
+  "total_cycles_completed": 17937,
+  "total_learnings_persisted": 17937,
+  "total_rules_promoted": 15261,
   "history": [
-    {
-      "timestamp": "2026-12-14T06:34:49.353Z",
-      "repository": "volcengine/OpenViking",
-      "learningId": "learn-github-volcengine-openviking",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T06:45:48.326Z",
       "repository": "LiquidAI/d1-3B",
@@ -1403,6 +1396,13 @@
       "repository": "sqlpage/SQLPage",
       "learningId": "learn-github-sqlpage-sqlpage",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T03:54:08.422Z",
+      "repository": "etcd-io/etcd",
+      "learningId": "learn-github-etcd-io-etcd",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

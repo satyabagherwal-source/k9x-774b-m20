@@ -19041,3 +19041,4 @@
 | `CYCLE-20261215-17NH` | `2026-12-15T03:24:30.077Z` | `Kuberwastaken/claurst` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14093` | Yes (`42d7c07b...`) |
 | `CYCLE-20261215-GO03` | `2026-12-15T03:36:31.107Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14094` | Yes (`ab8c7593...`) |
 | `CYCLE-20261215-GOU1` | `2026-12-15T03:36:32.185Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14095` | Yes (`d3fd05ed...`) |
+| `CYCLE-20261215-3BTM` | `2026-12-15T03:54:08.410Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14096, Rule 14097, Rule 14098` | Yes (`594ef6ea...`) |

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-F9IK",
-    "timestamp": "2026-12-12T18:40:12.524Z",
-    "repository": "OpenMOSS-Team/MOSS-Image-Base",
-    "learningId": "learn-huggingface-openmoss-team-moss-image-base",
-    "contentHash": "12df3f2d4c8c23ac5734ea262cb8040e81ae144322d71b7c7e414e4bd7fe1fbc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-FB5L",
     "timestamp": "2026-12-12T18:40:14.649Z",
     "repository": "ShayanAbbas1/dbdelve",
@@ -7492,6 +7477,21 @@
     "contentHash": "d3fd05ed7bb5f806c30fbb383cb991471af5a15efc81bceb1634814adada8289",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-3BTM",
+    "timestamp": "2026-12-15T03:54:08.410Z",
+    "repository": "etcd-io/etcd",
+    "learningId": "learn-github-etcd-io-etcd",
+    "contentHash": "594ef6ea2da48662efb00781c1af2fb4809a64ac70015e32a979cc75defd322a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T03:36:42.656Z",
+  "last_updated": "2026-12-15T03:54:17.944Z",
   "total_verified_learnings": 9321,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35802,
+  "total_items": 35808,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -235425,9 +235425,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "37dd96dab02ade36556ae1f4e32fbe0df759dc46b46217df453f5d949decffa2",
+      "content_hash": "844409dc09cad46050897d587a8cd727815c3086a6a4cf7400424fbbe6e5aa68",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T03:13:19.323Z"
+      "persisted_at": "2026-12-15T03:54:17.676Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -235437,9 +235437,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "318d6056c1face83ce917724b321b7d2abc1f0c79c223552b2cfc3ae51dd9ce9",
+      "content_hash": "0c2124ef614232c650cca6c1d20d4208e27e73cd7fd8be5fcd3abee802a7d49a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T03:13:19.606Z"
+      "persisted_at": "2026-12-15T03:54:17.944Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -247714,9 +247714,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "395950d23829645503dfa44ca11e21a862331a73b5d4f848a9117810e12a935a",
+      "content_hash": "4a347bb18edc89ed15286bb4d3293c570f8473db8bd9a2d2d6020111c1dc3bd4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T03:13:17.956Z"
+      "persisted_at": "2026-12-15T03:54:16.421Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -266936,8 +266936,8 @@
       "slug": "etcd-io-etcd",
       "platform": "github",
       "source_url": "https://github.com/etcd-io/etcd",
-      "source_version": "f889d44f",
-      "content_hash": "a279a67e54e67834c25328171bf94f41a09f1963ea7a9901647596dd1273e25a",
+      "source_version": "7f541681",
+      "content_hash": "594ef6ea2da48662efb00781c1af2fb4809a64ac70015e32a979cc75defd322a",
       "dossier_path": "07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
       "promoted_rules": [
@@ -267025,6 +267025,21 @@
           "number": 13898,
           "title": "Empirical Invariant Guard in CHANGELOG-3.5.md",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14096,
+          "title": "POSIX Open File Descriptor (OFD) Locking over Standard Process-Wide Locks",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14097,
+          "title": "Disambiguation of Nil vs. Empty-Slice Bounds in Key-Range Access Control",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14098,
+          "title": "Absolute Transport Deadline Propagation Across Multiplexed Peer Conduits",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -267032,7 +267047,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T23:47:24.937Z",
+      "verified_at": "2026-12-15T03:54:08.066Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267072,10 +267087,10 @@
       "relative_path": "08_VERIFICATION/etcd-io-etcd-verification-protocol-empirical-defect-shield-for-etcd-io-etcd.md",
       "title": "Verification Protocol: Empirical Defect Shield for etcd-io/etcd",
       "repository": "etcd-io/etcd",
-      "source_version": "f889d44f",
-      "content_hash": "80a6adbf597f24b1dba135eb15a18052f898c48c9ce609a1fb08b36c11f5bc79",
+      "source_version": "7f541681",
+      "content_hash": "f0678b0a39322572b4c8157e8dada5d183c80a166f128ab1fb97acd257294010",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T23:47:26.567Z"
+      "persisted_at": "2026-12-15T03:54:09.914Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-webai-official-twil-8b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-webai-official-twil-8b-learnings-core-invaria",
@@ -267121,9 +267136,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for etcd-io-etcd-learnings",
       "repository": "etcd-io-etcd-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb96e689f9753b6ee17cf48efc9d620db91d5de9d3f7234ee22ebcaa4c549257",
+      "content_hash": "2f3921fcb9667f059c6ccefd18b9ef01ae4ea1802f8398272758f9b983b01ed8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T23:47:40.305Z"
+      "persisted_at": "2026-12-15T03:54:14.337Z"
     },
     "learn-github-metrolistgroup-metrolist": {
       "learning_id": "learn-github-metrolistgroup-metrolist",
@@ -332829,10 +332844,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-etcd-io-etcd-architecture-intelligence-etcd-io-etcd-core-invariants.md",
       "title": "Architecture Intelligence: etcd-io/etcd Core Invariants",
       "repository": "etcd-io/etcd",
-      "source_version": "f872eb46",
-      "content_hash": "5c043183b9c95f2b27ba12aa248eecb9dece5e360455cf0ed17af312e32f2c62",
+      "source_version": "7f541681",
+      "content_hash": "d27f505a8ba9c1db98e1b817564d061050c00c746b31c50751503cea6cd7bcb9",
       "domain_letter": "G",
-      "persisted_at": "2026-11-21T08:52:48.858Z"
+      "persisted_at": "2026-12-15T03:54:09.617Z"
     },
     "rule-9762": {
       "learning_id": "rule-9762",
@@ -332868,9 +332883,9 @@
       "title": "Architecture Intelligence: etcd-io-etcd-learnings Core Invariants",
       "repository": "etcd-io-etcd-learnings",
       "source_version": "HEAD",
-      "content_hash": "4fd52202d29d654285ea7a597b20604e473cc8325f24528e5da9d4d9063fa6e1",
+      "content_hash": "f866fd096d84acacf17275b0094e74f8a421354e124ce053be19cb2191311766",
       "domain_letter": "G",
-      "persisted_at": "2026-11-21T08:54:44.362Z"
+      "persisted_at": "2026-12-15T03:54:14.075Z"
     },
     "rule-9763": {
       "learning_id": "rule-9763",
@@ -455640,13 +455655,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-MTUP-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3IR2-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d28370617fde31995110a90adf22857151c3c1dd0bbb069873f010f267afc06",
+      "content_hash": "31fd6d6b5cf5b471de400c3e2cef505db2a56c32ac2585bce6912e7ebf7731f1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-15T03:13:19.010Z"
+      "persisted_at": "2026-12-15T03:54:17.390Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -500749,6 +500764,84 @@
       "content_hash": "19df0f46d83feaa7741b7a1e5c903dc83ee5adfba2165c68b61a20cc1b4230c9",
       "domain_letter": "B",
       "persisted_at": "2026-12-15T03:36:37.446Z"
+    },
+    "rule-14096": {
+      "learning_id": "rule-14096",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14096,
+      "title": "POSIX Open File Descriptor (OFD) Locking over Standard Process-Wide Locks",
+      "source_url": "https://github.com/etcd-io/etcd",
+      "source_version": "7f541681",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T03:54:08.066Z"
+    },
+    "rule-14097": {
+      "learning_id": "rule-14097",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14097,
+      "title": "Disambiguation of Nil vs. Empty-Slice Bounds in Key-Range Access Control",
+      "source_url": "https://github.com/etcd-io/etcd",
+      "source_version": "7f541681",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T03:54:08.066Z"
+    },
+    "rule-14098": {
+      "learning_id": "rule-14098",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14098,
+      "title": "Absolute Transport Deadline Propagation Across Multiplexed Peer Conduits",
+      "source_url": "https://github.com/etcd-io/etcd",
+      "source_version": "7f541681",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T03:54:08.066Z"
+    },
+    "candidate_directive-posix-open-file-descriptor-ofd-locking-over-standard-process-wide-locks": {
+      "item_id": "candidate_directive-posix-open-file-descriptor-ofd-locking-over-standard-process-wide-locks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3FJ8-posix-open-file-descriptor-ofd-locking-over-standard-process-wide-locks.md",
+      "title": "POSIX Open File Descriptor (OFD) Locking over Standard Process-Wide Locks",
+      "repository": "etcd-io-etcd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "20cdb369124e371ec69ead03e2c6459e0545057837e44293425bd8423ed540db",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T03:54:13.222Z"
+    },
+    "candidate_directive-disambiguation-of-nil-vs-empty-slice-bounds-in-key-range-access-control": {
+      "item_id": "candidate_directive-disambiguation-of-nil-vs-empty-slice-bounds-in-key-range-access-control",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3FJ8-disambiguation-of-nil-vs-empty-slice-bounds-in-key-range-access-control.md",
+      "title": "Disambiguation of Nil vs. Empty-Slice Bounds in Key-Range Access Control",
+      "repository": "etcd-io-etcd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "78646b64ff647195bdfa4e6c12749d9f29ccdae93ac8e6a6572529e694c6bdce",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T03:54:13.503Z"
+    },
+    "candidate_directive-absolute-transport-deadline-propagation-across-multiplexed-peer-conduits": {
+      "item_id": "candidate_directive-absolute-transport-deadline-propagation-across-multiplexed-peer-conduits",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3FJ9-absolute-transport-deadline-propagation-across-multiplexed-peer-conduits.md",
+      "title": "Absolute Transport Deadline Propagation Across Multiplexed Peer Conduits",
+      "repository": "etcd-io-etcd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "54e4a0a38303f6e7d2d420c72f7bf3f086e0bd0dbdf5cb7a50086f3427af5eb0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T03:54:13.801Z"
     }
   },
   "ai-builder-brain": {

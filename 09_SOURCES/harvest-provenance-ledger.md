@@ -19074,3 +19074,4 @@ Every entry in this ledger must capture:
 | `learn-github-kuberwastaken-claurst` | `https://github.com/Kuberwastaken/claurst` | `79ab519c` | Multi-dimensional audit evidence | 2026-12-15T03:24:30.083Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `09fafd13` | Multi-dimensional audit evidence | 2026-12-15T03:36:31.115Z |
 | `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `fe3ef336` | Multi-dimensional audit evidence | 2026-12-15T03:36:32.193Z |
+| `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `7f541681` | Multi-dimensional audit evidence | 2026-12-15T03:54:08.416Z |

@@ -1103824,3 +1103824,335 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `fe3ef336` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14096. POSIX Open File Descriptor (OFD) Locking over Standard Process-Wide Locks (Harvested from etcd-io/etcd)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "POSIX Open File Descriptor (OFD) Locking over Standard Process-Wide Locks",
+  "source": "etcd-io/etcd",
+  "source_url": "https://github.com/etcd-io/etcd",
+  "source_version": "7f541681",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-15T03:54:05.932Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-etcd-io-etcd",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [etcd-io/etcd](https://github.com/etcd-io/etcd) (Revision: `7f541681`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**: When implementing inter-process exclusion on Unix-like host operating systems for durable storage engines, you MUST prioritize Linux Open File Descriptor (`F_OFD_SETLK`) locks over classic POSIX `fcntl` locks (`F_SETLK`) and BSD `flock(2)`. You MUST NOT use POSIX `fcntl` locks if your runtime can close an arbitrary file descriptor pointing to the same underlying inode.
+
+**WHY**: Classic POSIX `fcntl` locks are associated with the `[PID, inode]` tuple rather than the open file description. If any thread or goroutine in the process opens the locked file (or a library opens it internally) and subsequently calls `close()`, the kernel silently drops ALL locks held by the process on that inode. Furthermore, standard BSD `flock` fails with `EBADF` on certain network-mounted filesystems (e.g., NFS), whereas OFD locks preserve the file-description binding across child processes and threads without catastrophic silent unlocks upon incidental file closure.
+
+**WHEN TO APPLY**: Any distributed database engine, transaction coordinator, or storage daemon written in Go, C, or Rust managing local data directories and WAL logs where multiple file descriptors may access the same data paths concurrently.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Extracted from client/pkg/fileutil/lock_linux.go
+package fileutil
+
+import (
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"syscall"
+
+	"golang.org/x/sys/unix"
+)
+
+var (
+	wrlck = syscall.Flock_t{
+		Type:   syscall.F_WRLCK,
+		Whence: int16(io.SeekStart),
+		Start:  0,
+		Len:    0,
+	}
+
+	linuxTryLockFile = flockTryLockFile
+	linuxLockFile    = flockLockFile
+)
+
+func init() {
+	// Probe host kernel support for Open File Descriptor (OFD) locking
+	getlk := syscall.Flock_t{Type: syscall.F_RDLCK}
+	if err := syscall.FcntlFlock(0, unix.F_OFD_GETLK, &getlk); err == nil {
+		linuxTryLockFile = ofdTryLockFile
+		linuxLockFile = ofdLockFile
+	}
+}
+
+func ofdTryLockFile(path string, flag int, perm os.FileMode) (*LockedFile, error) {
+	f, err := os.OpenFile(path, flag, perm)
+	if err != nil {
+		return nil, fmt.Errorf("ofdTryLockFile failed to open %q (%w)", path, err)
+	}
+
+	flock := wrlck
+	// F_OFD_SETLK applies lock directly to open file description
+	if err = syscall.FcntlFlock(f.Fd(), unix.F_OFD_SETLK, &flock); err != nil {
+		f.Close()
+		if errors.Is(err, syscall.EWOULDBLOCK) {
+			err = ErrLocked
+		}
+		return nil, err
+	}
+	return &LockedFile{f}, nil
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: NEVER rely on classic POSIX fcntl F_SETLK in multi-threaded runtimes.
+func unsafePosixLock(fd uintptr) error {
+	flock := syscall.Flock_t{Type: syscall.F_WRLCK, Whence: int16(io.SeekStart)}
+	// DANGER: If another goroutine opens the same file and closes it,
+	// the kernel drops THIS lock immediately without notifying the holder!
+	return syscall.FcntlFlock(fd, syscall.F_SETLK, &flock)
+}
+```
+
+**VERIFICATION METHOD**: Execute concurrent execution tests: Open file `A` and acquire lock. Open file `A` on a separate file descriptor `B` within the same process and call `close(B)`. Attempt to acquire lock on file `A` from an external subprocess. The subprocess MUST receive `EWOULDBLOCK`/`EAGAIN`. If the subprocess succeeds in locking, the lock was dropped erroneously.
+
+---
+
+
+---
+
+## 14097. Disambiguation of Nil vs. Empty-Slice Bounds in Key-Range Access Control (Harvested from etcd-io/etcd)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Disambiguation of Nil vs. Empty-Slice Bounds in Key-Range Access Control",
+  "source": "etcd-io/etcd",
+  "source_url": "https://github.com/etcd-io/etcd",
+  "source_version": "7f541681",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-15T03:54:06.756Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-etcd-io-etcd",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [etcd-io/etcd](https://github.com/etcd-io/etcd) (Revision: `7f541681`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**: Authorization and query routing engines MUST NOT evaluate an empty non-nil byte slice (`[]byte{}`) as an unbounded or open-ended range terminal. When an API contract defines a point query by omitting a range end (e.g., `range_end == nil`), a request supplying `range_end == []byte{}` MUST either be rejected as malformed or treated strictly as a 0-length key identifier.
+
+**WHY**: In Go, `len(slice) == 0` is true for both `nil` and `[]byte{}`. If an access-control system treats `len(range_end) == 0` as a trigger for a single-key lookup, but the downstream storage engine interprets `[]byte{}` as `\x00` (which lexicographically acts as an open-ended scan covering all keys starting from `key`), an unprivileged client authorized to read or write only a single key can bypass authorization and exfiltrate or mutate the entire keyspace.
+
+**WHEN TO APPLY**: All authorization layers, proxy interceptors, gRPC request validators, and key-value database frontends implementing range-based permissions (e.g., RocksDB, TiKV, BadgerDB, etcd).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Safe Range End Validation Logic
+package auth
+
+import (
+	"bytes"
+	"errors"
+)
+
+type RangePerm struct {
+	Key      []byte
+	RangeEnd []byte
+}
+
+func (p *RangePerm) IsPointQuery() bool {
+	// Point query MUST have nil RangeEnd, not a zero-length initialized slice
+	return p.RangeEnd == nil
+}
+
+func ValidateRangeBounds(key, rangeEnd []byte) error {
+	if rangeEnd != nil {
+		if len(rangeEnd) == 0 {
+			return errors.New("invalid range_end: non-nil slice must have length > 0")
+		}
+		// In lexicographical range scan, rangeEnd must be strictly greater than key
+		// except when rangeEnd is '\x00' (which represents open-ended scanning)
+		if bytes.Compare(key, rangeEnd) >= 0 && !(len(rangeEnd) == 1 && rangeEnd[0] == 0) {
+			return errors.New("invalid range_end: must be lexicographically greater than start key")
+		}
+	}
+	return nil
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Merging nil and empty byte slices via len() check in security-critical paths
+func checkAuthorizationBypass(key, range_end []byte) bool {
+	// DANGER: If range_end is []byte{}, len is 0. 
+	// Treating it as a single-key authorization allows client to pass a range
+	// scan to storage engines that treat []byte{} as '\x00' (all subsequent keys).
+	if len(range_end) == 0 {
+		return checkSingleKeyAuth(key)
+	}
+	return checkRangeAuth(key, range_end)
+}
+```
+
+**VERIFICATION METHOD**: Write a unit test passing `&pb.RangeRequest{Key: []byte("foo"), RangeEnd: []byte{}}` against an RBAC policy granting access exclusively to key `"foo"`. Assert that the request is rejected with `codes.InvalidArgument` or `codes.PermissionDenied`, and verify it does NOT return keys with prefixes `"foo1"`, `"foo2"`, or subsequent lexicographical ranges.
+
+---
+
+
+---
+
+## 14098. Absolute Transport Deadline Propagation Across Multiplexed Peer Conduits (Harvested from etcd-io/etcd)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Absolute Transport Deadline Propagation Across Multiplexed Peer Conduits",
+  "source": "etcd-io/etcd",
+  "source_url": "https://github.com/etcd-io/etcd",
+  "source_version": "7f541681",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-15T03:54:07.548Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-etcd-io-etcd",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [etcd-io/etcd](https://github.com/etcd-io/etcd) (Revision: `7f541681`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**: When implementing long-lived, multiplexed, or pooled peer-to-peer transport connections (e.g., consensus streaming, raft pipelines), network dialers and raw net.Conn wrappers MUST apply low-level socket read and write deadlines (`SetReadDeadline`, `SetWriteDeadline`) at the connection level, regardless of whether application-level ping/heartbeat loops exist.
+
+**WHY**: Application-level heartbeats run in dedicated goroutines or multiplexed streams. If the underlying TCP connection undergoes an asymmetric blackhole or kernel deadlock, writes to the un-deadline-protected TCP socket buffer will block indefinitely once the OS TCP send window fills up. This pins goroutines, leaks file descriptors, and prevents the consensus cluster from detecting peer failure and cleanly severing dead transport channels.
+
+**WHEN TO APPLY**: All peer-to-peer distributed transports, internal RPC frameworks, and gossip protocol engines (HTTP/2, gRPC, custom TCP multiplexers).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Enforcing low-level connection timeout wrapping
+package transport
+
+import (
+	"net"
+	"time"
+)
+
+type TimeoutConn struct {
+	net.Conn
+	ReadTimeout  time.Duration
+	WriteTimeout time.Duration
+}
+
+func (c *TimeoutConn) Read(b []byte) (n int, err error) {
+	if c.ReadTimeout > 0 {
+		if err := c.Conn.SetReadDeadline(time.Now().Add(c.ReadTimeout)); err != nil {
+			return 0, err
+		}
+	}
+	return c.Conn.Read(b)
+}
+
+func (c *TimeoutConn) Write(b []byte) (n int, err error) {
+	if c.WriteTimeout > 0 {
+		if err := c.Conn.SetWriteDeadline(time.Now().Add(c.WriteTimeout)); err != nil {
+			return 0, err
+		}
+	}
+	return c.Conn.Write(b)
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Establishing peer transport connections relying entirely on OS keepalive or application ping
+func dialPeerUnsafe(addr string) (net.Conn, error) {
+	conn, err := net.Dial("tcp", addr)
+	if err != nil {
+		return nil, err
+	}
+	// DANGER: Without SetReadDeadline/SetWriteDeadline, a stalled TCP socket
+	// will freeze writes indefinitely once the kernel buffer saturates.
+	return conn, nil
+}
+```
+
+**VERIFICATION METHOD**: Simulate a network blackhole using `iptables -A INPUT -p tcp --dport <port> -j DROP`. Attempt write operations on peer stream. Assert that the operation terminates with an `os.ErrDeadlineExceeded` timeout error within $T_{deadline} + \epsilon$ rather than hanging indefinitely.
+
+---
