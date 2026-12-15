@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-UVDK",
-    "timestamp": "2026-12-12T18:52:20.696Z",
-    "repository": "yyjeqhc/webcodex",
-    "learningId": "learn-github-yyjeqhc-webcodex",
-    "contentHash": "ce738fd19df87cd09b0c65d0598b8b8735bd247c2f4f22b101d818f6b80fc618",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-V5FE",
-    "timestamp": "2026-12-12T18:52:33.722Z",
-    "repository": "databendlabs/databend",
-    "learningId": "learn-github-databendlabs-databend",
-    "contentHash": "9715aae70913b96ea658d62d5843c62d8fe9c9a9b66d36333f58af245dd40b03",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-7ZT9",
     "timestamp": "2026-12-12T19:02:32.973Z",
     "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -7490,6 +7460,36 @@
     "repository": "apache/shardingsphere",
     "learningId": "learn-github-apache-shardingsphere",
     "contentHash": "ba033a8c4e95404e5f60639fa455576967e5aaa0f1aa81c1a7bba84392211c02",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-CK7V",
+    "timestamp": "2026-12-15T04:29:18.811Z",
+    "repository": "beautifulrem/tdl-next",
+    "learningId": "learn-github-beautifulrem-tdl-next",
+    "contentHash": "c2dc042deaa8de159ed7552d045eba1bae61841ecb97d3c62874529e13727799",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-CTPP",
+    "timestamp": "2026-12-15T04:29:31.117Z",
+    "repository": "rqlite/rqlite",
+    "learningId": "learn-github-rqlite-rqlite",
+    "contentHash": "78694f082703e3fbad88531221f242d015afdf242727ca22a545e0f04b055ac2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

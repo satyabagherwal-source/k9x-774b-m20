@@ -19077,3 +19077,5 @@ Every entry in this ledger must capture:
 | `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `7f541681` | Multi-dimensional audit evidence | 2026-12-15T03:54:08.416Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `584785ac` | Multi-dimensional audit evidence | 2026-12-15T04:14:31.841Z |
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `ff5f38e0` | Multi-dimensional audit evidence | 2026-12-15T04:14:34.408Z |
+| `learn-github-beautifulrem-tdl-next` | `https://github.com/beautifulrem/tdl-next` | `650ff2ee` | Multi-dimensional audit evidence | 2026-12-15T04:29:18.819Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `a44fdaa9` | Multi-dimensional audit evidence | 2026-12-15T04:29:31.124Z |

@@ -5964,3 +5964,7 @@ https://github.com/infinitary-labs/infinitary-apps
 # --- Automatically Discovered by AI Scout Engine [2026-12-15T03:01:34.096Z] ---
 # [HUGGINGFACE-AI-MODELS] shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB (5360 score) - Verified Hugging Face Model: shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.
 https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-15T04:29:06.764Z] ---
+# [HIGH-PERF-SYSTEMS] beautifulrem/tdl-next (1671 score) - A fast, resumable Telegram downloader, uploader and exporter, written in Rust. C
+https://github.com/beautifulrem/tdl-next

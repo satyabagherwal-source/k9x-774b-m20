@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T04:14:34.417Z",
+  "last_updated": "2026-12-15T04:29:31.138Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7491,14 +7491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rqlite-rqlite",
-      "content_hash": "cf17be825166bb53df8798d88b2c9ba1b3b19c8e29e7633f61f58f3b8dfabe62",
-      "verified_at": "2026-12-13T05:17:20.590Z",
+      "content_hash": "78694f082703e3fbad88531221f242d015afdf242727ca22a545e0f04b055ac2",
+      "verified_at": "2026-12-15T04:29:31.137Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T05:17:20.590Z"
+      "last_updated": "2026-12-15T04:29:31.137Z"
     },
     "arco-design/arco-design": {
       "repository": "arco-design/arco-design",
@@ -22529,6 +22529,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-15T03:01:41.339Z"
+    },
+    "beautifulrem/tdl-next": {
+      "repository": "beautifulrem/tdl-next",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-beautifulrem-tdl-next",
+      "content_hash": "c2dc042deaa8de159ed7552d045eba1bae61841ecb97d3c62874529e13727799",
+      "verified_at": "2026-12-15T04:29:18.832Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-15T04:29:18.832Z"
     }
   },
   "repos": {

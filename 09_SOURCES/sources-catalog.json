@@ -4913,10 +4913,10 @@
     "repository": "rqlite/rqlite",
     "platform": "github",
     "sourceUrl": "https://github.com/rqlite/rqlite",
-    "sourceVersion": "d602346b",
+    "sourceVersion": "a44fdaa9",
     "license": "MIT",
-    "contentHash": "cf17be825166bb53df8798d88b2c9ba1b3b19c8e29e7633f61f58f3b8dfabe62",
-    "lastHarvestedAt": "2026-12-13T05:17:20.580Z",
+    "contentHash": "78694f082703e3fbad88531221f242d015afdf242727ca22a545e0f04b055ac2",
+    "lastHarvestedAt": "2026-12-15T04:29:31.124Z",
     "learningId": "learn-github-rqlite-rqlite"
   },
   "arco-design-arco-design": {
@@ -14878,5 +14878,15 @@
     "contentHash": "1ab5e5822fa219db9408e7a5adf4ae91ba417748830ce867ff8cbbf01125ece9",
     "lastHarvestedAt": "2026-12-15T03:01:41.327Z",
     "learningId": "learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb"
+  },
+  "beautifulrem-tdl-next": {
+    "repository": "beautifulrem/tdl-next",
+    "platform": "github",
+    "sourceUrl": "https://github.com/beautifulrem/tdl-next",
+    "sourceVersion": "650ff2ee",
+    "license": "AGPL-3.0",
+    "contentHash": "c2dc042deaa8de159ed7552d045eba1bae61841ecb97d3c62874529e13727799",
+    "lastHarvestedAt": "2026-12-15T04:29:18.819Z",
+    "learningId": "learn-github-beautifulrem-tdl-next"
   }
 }

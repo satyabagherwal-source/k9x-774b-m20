@@ -19044,3 +19044,5 @@
 | `CYCLE-20261215-3BTM` | `2026-12-15T03:54:08.410Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14096, Rule 14097, Rule 14098` | Yes (`594ef6ea...`) |
 | `CYCLE-20261215-TJTP` | `2026-12-15T04:14:31.837Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14099` | Yes (`2f48e473...`) |
 | `CYCLE-20261215-TLT0` | `2026-12-15T04:14:34.404Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14100` | Yes (`ba033a8c...`) |
+| `CYCLE-20261215-CK7V` | `2026-12-15T04:29:18.811Z` | `beautifulrem/tdl-next` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14101` | Yes (`c2dc042d...`) |
+| `CYCLE-20261215-CTPP` | `2026-12-15T04:29:31.117Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14102` | Yes (`78694f08...`) |

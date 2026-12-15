@@ -24193,5 +24193,20 @@
     "downloads": 101865,
     "qualityScore": 5360,
     "discoveredAt": "2026-12-15T02:59:25.779Z"
+  },
+  {
+    "name": "tdl-next",
+    "fullName": "beautifulrem/tdl-next",
+    "url": "https://github.com/beautifulrem/tdl-next",
+    "type": "github",
+    "domain": "high-perf-systems",
+    "description": "A fast, resumable Telegram downloader, uploader and exporter, written in Rust. Command-line tool and full-screen TUI.",
+    "stars": 3001,
+    "forks": 63,
+    "openIssues": 1,
+    "language": "Rust",
+    "qualityScore": 1671,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-15T04:26:34.816Z"
   }
 ]
