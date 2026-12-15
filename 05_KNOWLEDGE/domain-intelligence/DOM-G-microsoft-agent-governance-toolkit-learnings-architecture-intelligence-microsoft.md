@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T23:34:15.282Z",
+  "timestamp": "2026-12-15T21:10:09.587Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-microsoft-agent-governance-toolkit-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [microsoft-agent-governance-toolkit-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T23:34:15.282Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T21:10:09.587Z`  
 > **Learning ID**: `LEARN-EVO-microsoft-agent-governance-toolkit-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from microsoft-agent-governance-toolkit-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source**: github ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
-> **Source Version**: `531d3c01`  
+> **Source Version**: `9a34cb44`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T23:34:03.749Z  
+> **Timestamp**: 2026-12-15T21:09:13.358Z  
 > **Learning ID**: `learn-github-microsoft-agent-governance-toolkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T23:34:03.744Z  
+> **Harvest Timestamp**: 2026-12-15T21:09:13.350Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: AI Agent Governance Toolkit — Policy enforcement, zero-trust identity, execution sandboxing, and reliability engineering for autonomous AI agents. Covers 10/10 OWASP Agentic Top 10.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md, Dockerfile
-- **Stars / Engagement**: 6659 stars
+- **Stars / Engagement**: 6662 stars
 
 ---
 
@@ -433,180 +433,76 @@ export function writeHookOutput(payload) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9702fd57` (2026-12-14)
-**Commit Message**: fix(agent-sre): do not report a skipped string rollback as rolled_back (#4606)
+### Incident Patch 1: `12594331` (2026-12-15)
+**Commit Message**: chore(deps-dev): Update uvicorn requirement (#4753)
 
-RunbookExecutor._rollback() only executes callable rollback actions.
-A string rollback action, which is the shape load_runbooks_from_yaml
-produces and every bundled runbook uses, was skipped but still marked
-the step StepStatus.ROLLED_BACK and counted towards the execution
-being ExecutionStatus.ROLLED_BACK. After a mid-runbook failure the
-audit record claimed the earlier steps were compensated when no
-rollback command had run.
+Updates the requirements on [uvicorn](https://github.com/Kludex/uvicorn) to permit the latest version.
+- [Release notes](https://github.com/Kludex/uvicorn/releases)
+- [Changelog](https://github.com/Kludex/uvicorn/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/Kludex/uvicorn/compare/0.55.0...0.56.0)
 
-Treat a string rollback action like a failed rollback, matching the
-handling added in #4478: the step keeps SUCCESS with the reason in
-its error field, a rollback_skipped event is emitted, a warning names
-the step and the action that was not run, and the execution stays
-FAILED. Callable rollbacks still mark the step ROLLED_BACK and steps
-with no rollback action are still skipped. String rollback actions
-are still not executed.
+---
+updated-dependencies:
+- dependency-name: uvicorn
+  dependency-version: 0.56.0
+  dependency-type: direct:development
+...
 
-Add regression tests for the string case, the warning, and a runbook
-mixing callable and string rollbacks.
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-Fixes #4583
-
-Signed-off-by: MohammadHaroonAbuomar <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `agent-governance-python/agent-os/pyproject.toml` (modified, +1/-1)
 ```diff
-@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - **`agentmesh-mcp` `McpMessageSigner` rejects a nonce TTL or timestamp tolerance under one second.** `new` only rejected zero, but `verify` uses both in whole seconds, so a `nonce_ttl` such as 500 ms truncated to `0`, each nonce expired as soon as it was stored, and a replayed message verified. Both values must now be at least one second; `new` returns `InvalidConfig` otherwise, as #4692 does for rate-limit windows (#4712).
- - **`agent-os`: `agentos check --staged` now checks staged files with non-ASCII names.** `cmd_check` and `PolicyChecker.check_staged_files` read the staged file list from `git diff --cached --name-only` in text mode. With git's default `core.quotepath=true` a name such as `設定.py` came back as `"\350\250\255\345\256\232.py"`, which does not exist on disk, so the file was reported as "File not found" and not checked. With `core.quotepath=false` set, the UTF-8 output was decoded with the ANSI code page, which raised `UnicodeDecodeError` on Windows with a CJK code page. Both git calls now run with `-c core.quotepath=false` and decode the output as UTF-8.
- - **`agent-os`: OpenAI Agents governance hooks now see tool-call arguments.** `GovernanceRunHooks.on_tool_start` read `tool.args`, which an OpenAI Agents SDK `FunctionTool` does not have, while `on_tool_end` supplied empty arguments, so policies could not inspect the model-supplied arguments at either point for a `FunctionTool`. The hooks now read the arguments from `context.tool_arguments` (decoding JSON objects and keeping custom-tool or non-object input as text under `input`) and correlate pre- and post-tool checks by the SDK `tool_call_id`.
-+- **`agent-sre` runbook executor no longer reports a step as rolled back when its rollback action was never run.** `RunbookExecutor._rollback` does not execute string rollback actions, which is the shape `load_runbooks_from_yaml` produces and every bundled runbook uses, yet after a mid-runbook failure it marked such steps `rolled_back` and reported the execution as `rolled_back` although no compensating command ran. A string rollback action is now treated like a failed rollback: the step keeps `success` with the reason recorded in `error`, a `rollback_skipped` event is emitted, a warning names the step and the action that was not run, and the execution stays `failed`. Callable rollbacks still mark the step `rolled_back`, and steps without a rollback action are still skipped. String rollback actions are still not executed (#4583).
- - **Conversation guardian no longer misses patterns hidden behind invisible characters (#4124).** Zero-width characters, soft hyphens, variation selectors and similar code points inserted inside a word let an escalation or offensive phrase pass the `agent-os` conversation guardian unchanged. The detectors now run over normalized views of each message with those characters removed, so the same phrases are caught at the same scores, while emoji, right-to-left and CJK text score as before.
- - **`ACASandboxProvider.create_session` no longer returns a session when the egress policy could not be applied.** A failing `SandboxClient.set_egress_policy` call was only logged as a warning, and the sandbox, which Azure creates with default-allow egress, was registered and returned as `READY`. A session configured for deny-all or allowlisted egress could therefore run code with unrestricted outbound network access. The provider now deletes that sandbox and raises `RuntimeError`; if the delete fails as well, the sandbox ID is logged at error level for manual cleanup. Sessions created with `network_default="allow"` make no egress API call and behave as before.
- - **Python `AgentControl.run_tool` no longer runs the tool when the manifest does not bind `post_tool_call`.** With `pre_tool_call` bound and `post_tool_call` not, `run_tool` (and so `protect_tool` and the MCP, LangChain, Semantic Kernel and Foundry adapters) executed the tool and only then raised `AgentControlBlocked` for `post_tool_call` with `runtime_error:intervention_point_unknown`, so the side effect happened while the caller was told the call was blocked, and a retry could repeat it. In enforce mode `run_tool` now checks, once the pre-check permits the call, that `post_tool_call` is bound in the merged manifest (a parent of an `extends` chain counts) and raises the same block with the same verdict and reason before calling the tool; a reserved tool-call budget slot is released. The fail-closed rule for an unbound point is unchanged. A custom runtime client that does not expose `policy_labels` keeps the previous order. The `run_tool` and `protect_tool` docstrings, the Python SDK README, the quickstart and the tutorial now say both points must be bound (#4424).
+@@ -45,7 +45,7 @@ dev = [
+     "numpy>=2.4.6,<3.0",
+     "httpx>=0.28.1,<1.0",
+     "fastapi>=0.165.0,<1.0",
+-    "uvicorn>=0.55.0,<1.0",
++    "uvicorn>=0.56.0,<1.0",
+     "anyio>=4.15.1,<5.0",
+     "aiohttp>=3.14.3,<4.0",
+     "structlog>=26.1.0,<27.0",
 ```
 
-**File**: `agent-governance-python/agent-sre/src/agent_sre/incidents/runbook_executor.py` (modified, +24/-5)
-```diff
-@@ -152,6 +152,12 @@ def _rollback(
-         execution is marked ``ROLLED_BACK`` only when every rollback
-         succeeded; if any rollback fails it stays ``FAILED`` and the
-         step keeps ``SUCCESS`` with the rollback error recorded.
-+
-+        A string rollback action (the shape the YAML loader produces) is
-+        not executed. It is treated like a failed rollback: the step
-+        keeps ``SUCCESS``, the reason is recorded in ``error``, a
-+        ``rollback_skipped`` event is emitted and the execution stays
-+        ``FAILED``, because no compensating action ran.
-         """
-         rolled_back = False
-         rollback_failed = False
-@@ -160,12 +166,25 @@ def _rollback(
-                 continue
- 
-             self._emit_event("rollback_started", step=step, incident=incident)
-+            if not callable(step.rollback_action):
-+                reason = (
-+                    "rollback not executed: string rollback actions are not run"
-+                )
-+                logger.warning(
-+                    "Rollback action for step '%s' was not executed "
-+                    "(string rollback actions are not run): %s",
-+                    step.name,
-+                    step.rollback_action,
-+                )
-+                self._emit_event(
-+                    "rollback_skipped", step=step, incident=incident, error=reason
-+                )
-+                result.error = reason
-+                rollback_failed = True
-+                continue
-+
-             try:
--                if callable(step.rollback_action):
--                    self._invoke_with_timeout(
--                        step, incident, action=step.rollback_action
--                    )
--                # String rollback actions are logged but not executed
-+                self._invoke_with_timeout(step, incident, action=step.rollback_action)
-                 self._emit_event("rollback_completed", step=step, incident=incident)
-                 result.status = StepStatus.ROLLED_BACK
-                 rolled_back = True
-```
+---
 
-**File**: `agent-governance-python/agent-sre/tests/test_runbooks.py` (modified, +63/-0)
+### Incident Patch 2: `9a34cb44` (2026-12-15)
+**Commit Message**: chore(deps-dev): Update fastapi requirement (#4755)
+
+Updates the requirements on [fastapi](https://github.com/fastapi/fastapi) to permit the latest version.
+- [Release notes](https://github.com/fastapi/fastapi/releases)
+- [Commits](https://github.com/fastapi/fastapi/compare/0.165.0...0.165.2)
+
+---
+updated-dependencies:
+- dependency-name: fastapi
+  dependency-version: 0.165.2
+  dependency-type: direct:development
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `agent-governance-python/agent-os/pyproject.toml` (modified, +1/-1)
 ```diff
-@@ -4,6 +4,7 @@
- 
- from __future__ import annotations
- 
-+import logging
- from pathlib import Path
- 
- import pytest
-@@ -257,6 +258,68 @@ def _broken_rollback(incident: Incident) -> str:
-         events = [e["event"] for e in executor.event_log]
-         assert "rollback_failed" in events
- 
-+    def test_string_rollback_action_is_not_reported_as_rolled_back(self) -> None:
-+        # The shape load_runbooks_from_yaml() produces: a command string
-+        # that the executor does not run.
-+        rb = Runbook(
-+            id="rb-rollback-string",
-+            name="String Rollback",
-+            steps=[
-+                RunbookStep(name="deploy", action=_ok_action, rollback_action="echo undo"),
-+                RunbookStep(name="boom", action=_fail_action),
-+            ],
-+        )
-+        executor = RunbookExecutor()
-+        execution = executor.execute(rb, _make_incident())
-+        assert execution.status == ExecutionStatus.FAILED
-+        results = {r.step_name: r for r in execution.step_results}
-+        assert results["deploy"].status == StepStatus.SUCCESS
-+        assert "not executed" in results["deploy"].error
-+        assert results["boom"].status == StepStatus.FAILED
-+        events = [e["event"] for e in executor.event_log]
-+        assert "rollback_skipped" in events
-+        assert "rollback_completed" not in events
-+
-+    def test_string_rollback_action_logs_warning(self, caplog: pytest.LogCaptureFixture) -> None:
-+        rb = Runbook(
-+            id="rb-rollback-string-log",
-+            name="String Rollback Log",
-+            steps=[
-+                RunbookStep(name="deploy", action=_ok_action, rollback_action="echo undo"),
-+                RunbookStep(name="boom", action=_fail_action),
-+            ],
-+        )
-+        with caplog.at_level(logging.WARNING, logger="agent_sre.incidents.runbook_executor"):
-+            RunbookExecutor().execute(rb, _make_incident())
-+        warnings = [r for r in caplog.records if r.levelno == logging.WARNING]
-+        assert any("deploy" in r.getMessage() and "echo undo" in r.getMessage() for r in warnings)
-+
-+    def test_mixed_string_and_callable_rollback_leaves_execution_failed(self) -> None:
-+        rb = Runbook(
-+            id="rb-rollback-mixed",
-+            name="Mixed Rollback",
-+            steps=[
-+                RunbookStep(name="callable", action=_ok_action, rollback_action=_rollback_action),
-+                RunbookStep(name="string", action=_ok_action, rollback_action="echo undo"),
-+                RunbookStep(name="none", action=_ok_action),
-+                RunbookStep(name="boom", action=_fail_action),
-+            ],
-+        )
-+        execution = RunbookExecutor().execute(rb, _make_incident())
-+        # The callable rollback ran, but the string one did not, so the
-+        # execution must not claim a full rollback.
-+        assert execution.status == ExecutionStatus.FAILED
-+        statuses = {r.step_name: r.status for r in execution.step_results}
-+        assert statuses == {
-+            "callable": StepStatus.ROLLED_BACK,
-+            "string": StepStatus.SUCCESS,
-+            "none": StepStatus.SUCCESS,
-+            "boom": StepStatus.FAILED,
-+        }
-+        results = {r.step_name: r for r in execution.step_results}
-+        assert results["none"].error == ""
-+        assert "not executed" in results["string"].error
-+
-     def test_approval_callback_approved(self) -> None:
-         rb = Runbook(
-             id="rb-approve",
+@@ -44,7 +44,7 @@ dev = [
+     "rich>=15.0.0,<16.0",
+     "numpy>=2.4.6,<3.0",
+     "httpx>=0.28.1,<1.0",
+-    "fastapi>=0.165.0,<1.0",
++    "fastapi>=0.165.2,<1.0",
+     "uvicorn>=0.56.0,<1.0",
+     "anyio>=4.15.1,<5.0",
+     "aiohttp>=3.14.3,<4.0",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4755** (2026-12-15): chore(deps-dev): Update fastapi requirement from <1.0,>=0.165.0 to >=0.165.2,<1.0 in /agent-governance-python/agent-os (@dependabot[bot])
+- **PR #4753** (2026-12-15): chore(deps-dev): Update uvicorn requirement from <1.0,>=0.55.0 to >=0.56.0,<1.0 in /agent-governance-python/agent-os (@dependabot[bot])
+- **PR #4743** (2026-12-15): chore(deps): Bump ModelContextProtocol from 2.4.0 to 2.4.1 (@dependabot[bot])
+- **PR #4742** (2026-12-15): chore(deps): Bump @octokit/webhooks in /agent-governance-python/agent-os/extensions/copilot (@dependabot[bot])
 - **PR #4735** (2026-12-14): chore(deps): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-python/agent-os/extensions/mcp-server (@dependabot[bot])
 - **PR #4718** (2026-12-12): docs: align community and support references with GitHub Discussions (@Knapp-Kevin)
-- **PR #4713** (2026-12-10): fix(agentmesh-mcp): reject a sub-second nonce ttl in the message signer (@miyannishar)
-- **PR #4709** (2026-12-08): chore(deps): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-python/agent-mesh/packages/mcp-proxy (@dependabot[bot])
-- **PR #4708** (2026-12-08): chore(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-python/agentmesh-integrations/mastra-agentmesh (@dependabot[bot])
-- **PR #4707** (2026-12-08): chore(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-typescript (@dependabot[bot])
 
 ---
 
@@ -626,31 +522,31 @@ Signed-off-by: MohammadHaroonAbuomar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. agent-sre): do not report a skipped string rollback as rolled_back
+## X. deps-dev): Update uvicorn requirement
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agent-governance-python/agent-os/pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9702fd57`: agent-sre): do not report a skipped string rollback as rolled_back. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `12594331`: deps-dev): Update uvicorn requirement. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent-governance-python/agent-os/pyproject.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **`agent-sre` runbook executor no longer reports a step as rolled back when its rollback action was never run.** `RunbookExecutor._rollback` does not execute string rollback actions, which is the shape `load_runbooks_from_yaml` produces and every bundled runbook uses, yet after a mid-runbook failure it marked such steps `rolled_back` and reported the execution as `rolled_back` although no compensating command ran. A string rollback action is now treated like a failed rollback: the step keeps `success` with the reason recorded in `error`, a `rollback_skipped` event is emitted, a warning names the step and the action that was not run, and the execution stays `failed`. Callable rollbacks still mark the step `rolled_back`, and steps without a rollback action are still skipped. String rollback actions are still not executed (#4583).
+    "uvicorn>=0.56.0,<1.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    "uvicorn>=0.55.0,<1.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9702fd57` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `12594331` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

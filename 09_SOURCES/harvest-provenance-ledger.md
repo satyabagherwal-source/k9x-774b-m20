@@ -19235,3 +19235,8 @@ Every entry in this ledger must capture:
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `4bda9089` | Multi-dimensional audit evidence | 2026-12-15T20:51:49.563Z |
 | `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `b750627e` | Multi-dimensional audit evidence | 2026-12-15T20:54:36.683Z |
 | `learn-dom-d-081d6bb4` | `project://mikelikesdesign-swiftui-experiments` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md` | 2026-12-15T20:55:26.571Z |
+| `learn-github-solidjs-solid` | `https://github.com/solidjs/solid` | `59c0ad9c` | Multi-dimensional audit evidence | 2026-12-15T21:09:07.017Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `3905d800` | Multi-dimensional audit evidence | 2026-12-15T21:09:12.131Z |
+| `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `9a34cb44` | Multi-dimensional audit evidence | 2026-12-15T21:09:14.995Z |
+| `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `f73fb3d6` | Multi-dimensional audit evidence | 2026-12-15T21:09:17.626Z |
+| `learn-dom-k-55be42c2` | `project://solidjs-solid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/solidjs-solid-learnings.md` | 2026-12-15T21:10:02.401Z |

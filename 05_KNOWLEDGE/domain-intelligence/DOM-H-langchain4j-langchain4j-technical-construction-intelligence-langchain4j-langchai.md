@@ -4,24 +4,24 @@
 {
   "source_repository": "langchain4j/langchain4j",
   "source_url": "https://github.com/langchain4j/langchain4j",
-  "source_version": "779187cb",
+  "source_version": "f73fb3d6",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T17:47:54.669Z",
+  "timestamp": "2026-12-15T21:09:18.113Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-langchain4j-langchain4j",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [langchain4j/langchain4j](https://github.com/langchain4j/langchain4j) (Revision: `779187cb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T17:47:54.669Z`  
+> **Provenance**: Harvested from [langchain4j/langchain4j](https://github.com/langchain4j/langchain4j) (Revision: `f73fb3d6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T21:09:18.113Z`  
 > **Learning ID**: `learn-github-langchain4j-langchain4j`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from langchain4j/langchain4j:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T17:47:52.703Z  
+> **Harvest Timestamp**: 2026-12-15T21:09:15.520Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13505 stars
+- **Stars / Engagement**: 13514 stars
 
 ---
 
@@ -855,11 +855,11 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7586** (2026-12-15): **[BUG] AgentMonitor drops the tool executions of agents running inside a parallel mapper**
+  *Symptoms*: This is an issue I ran into when I generated the html report of the monitoring agent.   Claude Code analysed it & concluded there was a bug in the current generation. Posted it in discord and was told to create the issue here and ping @mariofusco :)  Below is what Claude suggests to fix it.    **Describe the bug** When an agent that uses tools runs as a subagent of `parallelMapperBuilder()`, the `AgentMonitor` records the agent invocations but none of their tool executions. The HTML report (`HtmlReportGenerator`) shows each mapped invocation (`<name>_0`, `<name>_1`, ...) with its duration and tokens, but no tool rows under it. The same agent outside a mapper does get its tool rows.  Cause, as far as I can see in 1.25.0-beta35: - `MapperAgentInvoker` gives each copy its own id: `instanceAgentId = delegate.agentId() + "_" + instanceIndex`.   The monitor's `beforeAgentInvocation` registers the ongoing invocation under that id. - The tool events are fired by the delegate's AI service, so `AfterAgentToolExecution.agentInstance().agentId()`   is the plain `delegate.agentId()`, without the suffix. - `MonitoredExecution.afterToolExecution` looks up `ongoingInvocations.get(agentId)` with the plain id, finds   nothing, and silently drops the tool execution.  Other listeners still receive the event (a custom `AgentListener` with `afterAgentToolExecution` sees every call), so only the monitor's bookkeeping is affected.  **Log and Stack trace** None: nothing fails, the tool executions are
+
 - **Issue #7464** (2026-12-08): **[BUG] gen_ai.client.token.usage under-reports output tokens for Gemini thinking models**
   *Symptoms*: **Describe the bug**  With Gemini thinking models, the `output` value of `gen_ai.client.token.usage` counts only the answer tokens. Thinking tokens are billed as output but are not included.  `MicrometerMetricsChatModelListener` records `tokenUsage().outputTokenCount()` ([code](https://github.com/langchain4j/langchain4j/blob/8bdc1df790358a666d6ce951fc07a4b8bb547894/langchain4j-micrometer-metrics/src/main/java/dev/langchain4j/micrometer/metrics/listeners/MicrometerMetricsChatModelListener.java#L149-L160)). The Gemini modules set that to `candidatesTokenCount` and keep thinking tokens separately in `thoughtsTokenCount()` ([google-genai](https://github.com/langchain4j/langchain4j/blob/8bdc1df790358a666d6ce951fc07a4b8bb547894/langchain4j-google-genai/src/main/java/dev/langchain4j/model/google/genai/GoogleGenAiContentMapper.java#L285-L292), [google-ai-gemini](https://github.com/langchain4j/langchain4j/blob/8bdc1df790358a666d6ce951fc07a4b8bb547894/langchain4j-google-ai-gemini/src/main/java/dev/langchain4j/model/googleai/BaseGeminiChatModel.java#L324-L331)).  For a response with 20 answer tokens and 80 thinking tokens, the metric reports 20 while 100 output tokens are billed. For OpenAI the same metric does include reasoning tokens, because `completion_tokens` already contains them.  **Log and Stack trace**  No exception. Output of the snippet below:  ``` outputTokenCount   = 20 thoughtsTokenCount = 80 totalTokenCount    = 220 output metric      = 20.0 ```  **To Reproduce**  <detail
-
-- **Issue #7402** (2026-12-02): **[BUG] Support streaming cancellation in `GoogleGenAiStreamingChatModel` in the Google GenAI module (langchain4j-google-genai)**
-  *Symptoms*: **Describe the bug**   `GoogleGenAiStreamingChatModel` appears to report streamed text using `StreamingChatResponseHandler.onPartialResponse(String)`, without providing a `PartialResponseContext` containing a usable `StreamingHandle`. When a chatbot with streaming support attempts to cancel the stream from its partial response callback, cancellation fails with `UnsupportedFeatureException` instead of stopping the Google GenAI response stream.  The stack trace points to the streaming callback in `GoogleGenAiStreamingChatModel#doChat`.  **Log and Stack trace** ```text LLM Error --> Provider:[GOOGLE_GENAI] - Error:[Streaming cancellation is not supported by this StreamingChatModel implementation. It should invoke StreamingChatResponseHandler.onPartialResponse(PartialResponse, PartialResponseContext) instead of StreamingChatResponseHandler.onPartialResponse(String).] dev.langchain4j.exception.UnsupportedFeatureException: Streaming cancellation is not supported by this StreamingChatModel implementation. It should invoke StreamingChatResponseHandler.onPartialResponse(PartialResponse, PartialResponseContext) instead of StreamingChatResponseHandler.onPartialResponse(String). ...dev.langchain4j.model.google.genai.GoogleGenAiStreamingChatModel.lambda$doChat$0(GoogleGenAiStreamingChatModel.java:211)     at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) ```  **To Reproduce** 1. Configure and use `GoogleGenAiStreamingChatModel` through a streamin
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -876,369 +876,912 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3c96e337` (2026-12-11)
-**Commit Message**: Add TokenStream.cancel() and fix tool loop bugs found by the Quarkus extension (#7526)
-
-<!--
-Thank you so much for your contribution!
-
-Please fill in all the sections below.
-Please open the PR as ready for review (not as a draft), with tests and
-documentation already included.
-Please note that PRs with breaking changes, or without tests and
-documentation, will be rejected.
-
-Please note that PRs will be reviewed based on the priority of the
-issues they address.
-We ask for your patience. We are doing our best to review your PR as
-quickly as possible.
-Please refrain from pinging and asking when it will be reviewed. Thank
-you for understanding!
--->
+### Incident Patch 1: `c3e4fbec` (2026-12-15)
+**Commit Message**: fix: Record tool executions of parallel mapper copies in AgentMonitor (#7588)
 
 ## Issue
 
-No issue. Follow-up of #7490: with it, quarkus-langchain4j runs the AI
-Service tool loop instead of its own for blocking, `TokenStream` and
-`Multi` methods. That work found four bugs that affect every user, and a
-few gaps the extension has to work around.
-
-Closes #
+Closes #7586
 
 ## Change
 
-### Bugs fixed
+When a tool-using agent runs as a subagent of `parallelMapperBuilder()`,
+each mapped copy is invoked under its own agent id (`<agentId>_0`,
+`<agentId>_1`, ...), but the tool events are fired by the AI service of
+the shared subagent, which only knows the plain agent id.
+`MonitoredExecution.afterToolExecution` therefore found no ongoing
+invocation for the plain id and silently dropped the tool executions, so
+the `AgentMonitor` (and the HTML report) showed the mapped invocations
+without any tool rows.
 
-- **A method with a direct return type returned `null` after an
-immediate tool.** When the LLM first called an ordinary tool and then,
-in a later response, a tool with `ReturnBehavior.IMMEDIATE`, `String
-chat(...)` returned `null` (`Result<St
+This change carries the running instance through the invocation, the
+same way `AgentModelResponse` already is:
 
-**File**: `docs/docs/tutorials/ai-services.md` (modified, +53/-19)
+- New internal `CurrentAgentInvocation` (a `LangChain4jManaged`) holding
+the `AgentInstance` of one invocation.
+- `AgentInvoker` puts it into the managed parameters of the invocation,
+next to the `AgenticScope` and the `AgentModelResponse`, preserving the
+caller's other managed parameters and restoring them afterwards. Because
+it travels in the managed parameters, it is present in the
+`InvocationContext` of the tool executions even if a tool runs on
+another thread.
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/agent/AgentBuilder.java` (modified, +10/-5)
 ```diff
-@@ -725,7 +725,21 @@ it is called instead of `onCompleteResponse(...)` when the invocation suspends.
+@@ -19,6 +19,7 @@
+ import dev.langchain4j.agentic.internal.AgentUtil;
+ import dev.langchain4j.agentic.internal.AgenticScopeOwner;
+ import dev.langchain4j.agentic.internal.Context;
++import dev.langchain4j.agentic.internal.CurrentAgentInvocation;
+ import dev.langchain4j.agentic.internal.InternalAgent;
+ import dev.langchain4j.agentic.observability.AgentListener;
+ import dev.langchain4j.agentic.observability.AgentMonitor;
+@@ -57,6 +58,7 @@
+ import dev.langchain4j.service.guardrail.ToolInputGuardrails;
+ import dev.langchain4j.service.guardrail.ToolOutputGuardrails;
+ import dev.langchain4j.service.memory.ChatMemoryAccess;
++import dev.langchain4j.service.tool.AiServiceTool;
+ import dev.langchain4j.service.tool.ToolArgumentsErrorHandler;
+ import dev.langchain4j.service.tool.ToolExecutionErrorHandler;
+ import dev.langchain4j.service.tool.ToolExecutor;
+@@ -75,7 +77,6 @@
+ import java.util.function.Function;
+ import java.util.function.Predicate;
+ import java.util.function.UnaryOperator;
+-import dev.langchain4j.service.tool.AiServiceTool;
  
- ### Streaming Cancellation
+ public class AgentBuilder<T, B extends AgentBuilder<T, ?>> {
  
--If you wish to cancel the streaming, you can do so from one of the following callbacks:
-+If you wish to cancel the streaming, call `cancel()` on the `TokenStream`, from any thread:
-+```java
-+TokenStream tokenStream = assistant.chat("Tell me a joke");
-+tokenStream
-+    .onPartialResponse((String partialResponse) -> process(partialResponse))
-+    .onCompleteResponse((ChatResponse response) -> futureResponse.complete(response))
-+    .onCancelled(() -> futureResponse.cancel(false))
-+    .onError((Throwable error) -> futureResponse.completeExceptionally(error))
-+    .start();
-+
-+// later, for example when the user presses "Stop":
-+tokenStream.cancel();
-+```
-+
-+You can also cancel from one of the following callbacks, with the `StreamingHandle` of their context:
- - `onPartialResponseWithContext(BiConsumer<PartialResponse, PartialResponseContext>)`
- - `onPartialThinkingWithContext(BiConsumer<PartialThinking, PartialThinkingContext>)`
- 
-@@ -739,29 +753,49 @@ tokenStream
+@@ -281,10 +282,14 @@ T build(DefaultAgenticScope agenticScope) {
          }
-     })
-     .onCompleteResponse((ChatResponse response) -> futureResponse.complete(response))
-+    .onCancelled(() -> futureResponse.cancel(false))
-     .onError((Throwable error) -> futureResponse.completeExceptionally(error))
-     .start();
- ```
  
--When `StreamingHandle.cancel()` is called, LangChain4j will close the connection and stop the streaming,
--so the response that is being streamed delivers no further partial responses.
--Work that is already under way still reports through its callbacks:
-+The `TokenStream` of an AI Service always supports cancellation. A `TokenStream` that you implement yourself does not
-+support it unless it overrides `cancel()` and `onCancelled(...)`: by default, both throw an
-+`UnsupportedFeatureException`.
+         if (agentListener != null) {
+-            aiServices.beforeToolExecution(
+-                    beforeToolExecution -> beforeAgentToolExecution(agentListener, agent, beforeToolExecution));
+-            aiServices.afterToolExecution(
+-                    afterToolExecution -> afterAgentToolExecution(agentListener, agent, afterToolExecution));
++            aiServices.beforeToolExecution(beforeToolExecution -> beforeAgentToolExecution(
++                    agentListener,
++                    CurrentAgentInvocation.resolve(agent, beforeToolExecution.invocationContext()),
++                    beforeToolExecution));
++            aiServices.afterToolExecution(afterToolExecution -> afterAgentToolExecution(
++                    agentListener,
++                    CurrentAgentInvocation.resolve(agent, afterToolExecution.invocationContext()),
++                    afterToolExecution));
+         }
+ 
+         if (compensateOnError) {
+```
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/agent/AgentInvocationHandler.java` (modified, +9/-4)
+```diff
+@@ -14,6 +14,7 @@
+ import dev.langchain4j.agentic.internal.AgentModelResponse;
+ import dev.langchain4j.agentic.internal.AgenticScopeOwner;
+ import dev.langchain4j.agentic.internal.CrossAgentCompensation;
++import dev.langchain4j.agentic.internal.CurrentAgentInvocation;
+ import dev.langchain4j.agentic.internal.InternalAgent;
+ import dev.langchain4j.agentic.observability.AgentListener;
+ import dev.langchain4j.agentic.observability.AgentMonitor;
+@@ -309,10 +310,14 @@ public void registerInheritedParentListener(AgentListener parentListener) {
+                 && parentListener.inheritedBySubagents()
+                 && isNewListener(agentListener, parentListener)) {
+             agentListener = composeWithInherited(agentListener, parentListener);
+-            context.toolService.beforeToolExecution(
+-                    beforeToolExecution -> beforeAgentToolExecution(agentListener, this, beforeToolExecution));
+-            context.toolService.afterToolExecution(
+-                    toolExecution -> afterAgentToolExecution(agentListener, this, toolExecution));
++            context.toolService.beforeToolExecution(beforeToolExecution -> beforeAgentToolExecution(
++                    agentListener,
++                    CurrentAgentInvocation.resolve(this, beforeToolExecution.invocationContext()),
++                    beforeToolExecution));
++            context.toolService.afterToolExecution(toolExecution -> afterAgentToolExecution(
++                    agentListener,
++                    CurrentAgentInvocation.resolve(this, toolExecution.invocationContext()),
++                    toolExecution));
+         }
+     }
+ 
+```
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/internal/AgentInvoker.java` (modified, +58/-20)
+```diff
+@@ -1,5 +1,11 @@
+ package dev.langchain4j.agentic.internal;
+ 
++import static dev.langchain4j.agentic.internal.AgentUtil.AGENTIC_SCOPE_ARG_NAME;
++import static dev.langchain4j.agentic.observability.ListenerNotifierUtil.afterAgentInvocation;
++import static dev.langchain4j.agentic.observability.ListenerNotifierUtil.agentError;
++import static dev.langchain4j.agentic.observability.ListenerNotifierUtil.beforeAgentInvocation;
 +
-+Both cancel the whole call of the AI Service, not only the response that is being streamed: a `StreamingHandle`
-+that you kept from an earlier response of the LLM still cancels the call when the LLM is streaming its next
-+response, after the tools ran. `TokenStream.cancel()` needs no callback, so it also works before the first partial
-+response, between two requests to the LLM, and with a model that gives no `StreamingHandle`. Such a model cannot be
-+stopped: it generates its response to the end, and what it streams is dropped.
-+
-+When the call is cancelled, LangChain4j will close the connection and stop the streaming, call `onCancelled`, and
-+invoke no callback any more: no further partial responses, no `onCompleteResponse`, and no `onError` either, also
-+when something fails after the cancellation. So register `onCancelled` to end what waits for `onCompleteResponse` or
-+`onError` (like the `futureResponse.join()` above).
-+Only work that is already under way still reports through its callbacks:
- - a tool call that is already running calls `onToolExecuted` when it finishes;
--- a response that had fully arrived and is being processed when you cancel is processed to the end:
--  `onIntermediateResponse`, `beforeToolExecution` and `onToolExecuted` for the tool calls that started,
--  `onCompleteResponse` when it is the final answer,
--  and `onError` when one of its tool calls fails with an error that ends the call.
++import dev.langchain4j.agentic.UntypedAgent;
+ import dev.langchain4j.agentic.agent.AgentInvocationException;
+ import dev.langchain4j.agentic.agent.MissingArgumentException;
+ import dev.langchain4j.agentic.observability.AgentListener;
+@@ -8,7 +14,6 @@
+ import dev.langchain4j.agentic.planner.AgentInstance;
+ import dev.langchain4j.agentic.scope.AgenticScope;
+ import dev.langchain4j.agentic.scope.AgenticSystemSuspendedException;
+-import dev.langchain4j.agentic.UntypedAgent;
+ import dev.langchain4j.agentic.scope.DefaultAgenticScope;
+ import dev.langchain4j.invocation.LangChain4jManaged;
+ import dev.langchain4j.service.ParameterNameResolver;
+@@ -18,11 +23,6 @@
+ import java.util.Map;
+ import java.util.Optional;
+ 
+-import static dev.langchain4j.agentic.internal.AgentUtil.AGENTIC_SCOPE_ARG_NAME;
+-import static dev.langchain4j.agentic.observability.ListenerNotifierUtil.afterAgentInvocation;
+-import static dev.langchain4j.agentic.observability.ListenerNotifierUtil.agentError;
+-import static dev.langchain4j.agentic.observability.ListenerNotifierUtil.beforeAgentInvocation;
 -
--A tool call that has not started when you cancel does not start, for example one that is still waiting for a
--thread of the tool executor of `executeToolsConcurrently(..)`: its tool does not run, and it calls neither
--`beforeToolExecution` nor `onToolExecuted`.
--Tool calls that are executed one after the other (the default, without `executeToolsConcurrently(..)`) never wait
--for a thread of an executor, so the remaining tool calls of a response that is being processed when you cancel
--still run.
--
--A response that arrives after the cancellation is not processed: no further request is sent to the LLM, and
--nothing more is delivered. If the AI Service is built with `.compensateOnToolErrors(true)`, cancelling also
--rolls back the tool calls that already succeeded
-+- a response with tool calls that had fully arrived and is being processed when you cancel can still call
-+  `onIntermediateResponse`.
-+
-+A call ends once, either as completed or as cancelled. If you cancel while the final answer is being processed,
-+for example while its output guardrails run, it is not delivered: `onCompleteResponse` is not called, `onCancelled`
-+is, and listeners get an `AiServiceCancelledEvent`. Once `onCompleteResponse` is called, the call has completed, and
-+cancelling does nothing: `onCancelled` is not called. The same holds for `onToolApprovalRequested`.
-+The code that calls `cancel()` cannot tell which of the two happened, because the response can complete on another
-+thread at the same moment. That is why it should not end what waits for the response itself, and leave that to
-+`onCancelled`.
-+
-+`onCancelled` is called on the thread that cancels, before `cancel()` returns, when t
+ public interface AgentInvoker extends AgentInstance, InternalAgent {
+ 
+     Method method();
+@@ -39,47 +39,84 @@ public interface AgentInvoker extends AgentInstance, InternalAgent {
+      *                    {@link CrossAgentCompensation}). The agent cannot tell it: it can be a subagent of several
+      *                    workflows, and it only knows the last one that got it.
+      */
+-    default Object invoke(DefaultAgenticScope agenticScope, Object agent, AgentInvocationArguments args, boolean compensated)
++    default Object invoke(
++            DefaultAgenticScope agenticScope, Object agent, AgentInvocationArguments args, boolean compensated)
+             throws AgentInvocationException {
+         AgentListener listener = listener();
+         beforeAgentInvocation(listener, agenticScope, this, args.namedArgs());
+         AgentModelResponse modelResponse = new AgentModelResponse();
+         Object result = internalInvoke(agenticScope, listener, agent, args, modelResponse, compensated);
+-        afterAgentInvocation(listener, new AgentResponse(agenticScope, this, args.namedArgs(), result,
+-                modelResponse.chatRequest(), modelResponse.chatResponse(), modelResponse.decisionResponse()));
++        afterAgentInvocation(
++                listener,
++                new AgentResponse(
++                        agenticScope,
++                        this,
++                        args.namedArgs(),
++                        result,
++                        modelResponse.chatRequest(),
++                        modelResponse.chatResponse(),
++                        modelResponse.decisionResponse()));
+         agenticScope.registerContext(this, agent, modelResponse.lastUserMessage(), result);
+         return result;
+     }
+ 
+-    private Object internalInvoke(DefaultAgenticScope agenticScope, AgentListener listener, Object agent, AgentInvocationArguments args,
+-                                  AgentModelResponse modelResponse, boolean compensated) {
++    private Object internalInvoke(
++            DefaultAgenticScope agenticScope,
++            AgentListener listener,
++            Object agent,
++            AgentInvocationArguments args,
++            AgentModelResponse modelResponse,
++            boolean compensated) {
+         Map<Class<? extends LangChain4jManaged>, LangChain4jManaged> callerParameters = LangChain4jManaged.current();
+-        LangChain4jManaged.setCurrent(compensated
+-                ? Map.of(AgenticScope.class, agenticScope, AgentModelResponse.class, modelResponse,
+-                        CrossAgentCompensation.class, CrossAgentCompensation.ENABLED)
+-                : Map.of(AgenticScope.class, agenticScope, AgentModelResponse.class, modelResponse));
++        LangChain4jManaged.setCurrent(managedParameters(agenticScope, modelResponse, compensated));
+         try {
+             return method().invoke(agent, args.positionalArgs());
+         } catch (Exception e) {
+             Throwable cause = e instanceof java.lang.reflect.InvocationTargetException ? e.getCause() : e;
+             if (cause instanceof AgenticSystemSuspendedException suspended) {
+                 throw suspended;
+             }
+-            AgentInvocationException invocationException = new AgentInvocationException("Failed to invoke agent method: " + method(), e);
++            AgentInvocationException invocationException =
++                    new AgentInvocationException("Failed to invoke agent method: " + method(), e);
+             agent
 ```
 
-**File**: `docs/docs/tutorials/observability.md` (modified, +1/-1)
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/internal/CurrentAgentInvocation.java` (added, +49/-0)
 ```diff
-@@ -34,7 +34,7 @@ The following types of events are currently available:
- | [`AiServiceResponseReceivedEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceResponseReceivedEvent.java) | Invoked when a response from an LLM is received. Contains the LLM response along with the corresponding request. It is important to note that this can be invoked multiple times during a single AiService invocation when tools exist or an output guardrail reprompts the LLM.<br/><br/> Contains information such as the system message and the user message.<br/><br/>Not every invocation will receive this event. If an invocation fails it will receive an [`AiServiceErrorEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceErrorEvent.java) instead, and if it is cancelled, an [`AiServiceCancelledEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceCancelledEvent.java). |
- | [`AiServiceErrorEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceErrorEvent.java)                       | Fired when an invocation with an LLM fails. The failure could be because of network failure, AiService unavailable, input/output guardrails blocking the request, or many other reasons.<br/><br/>Contains information about the failure that occurred.                                                                                                                                                                                                                                                                                                                                                                       |
- | [`AiServiceCompletedEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceCompletedEvent.java)               | Invoked when an LLM invocation has completed successfully.<br/><br/>Not every invocation will receive this event. If an invocation fails it will receive an [`AiServiceErrorEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceErrorEvent.java) instead, and if it is cancelled, an [`AiServiceCancelledEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceCancelledEvent.java).<br/><br/>Contains information about the result of the invocation.                                                                                                                                                                                                          |
--| [`AiServiceCancelledEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceCancelledEvent.java) | Invoked when an invocation is cancelled before it completes: the returned `CompletableFuture` or `Flow.Publisher` subscription is cancelled, or `StreamingHandle.cancel()` is called from a `TokenStream` callback that receives a context, such as `onPartialResponseWithContext` (see [Streaming Cancellation](/tutorials/ai-services#streaming-cancellation)). It means that cancellation was requested: the model provider or a tool may still finish work that was already running. A cancelled invocation receives neither an `AiServiceCompletedEvent` nor an `AiServiceErrorEvent`. No token usage is reported for a request that was cancelled, although the provider may still bill for it. Experimental. |
-+| [`AiServiceCancelledEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceCancelledEvent.java) | Invoked when an invocation is cancelled before it completes: the returned `CompletableFuture` or `Flow.Publisher` subscription is cancelled, `TokenStream.cancel()` is called, or `StreamingHandle.cancel()` is called from a `TokenStream` callback that receives a context, such as `onPartialResponseWithContext` (see [Streaming Cancellation](/tutorials/ai-services#streaming-cancellation)). It means that cancellation was requested: the model provider or a tool may still finish work that was already running. A cancelled invocation receives neither an `AiServiceCompletedEvent` nor an `AiServiceErrorEvent`. No token usage is reported for a request that was cancelled, although the provider may still bill for it. Experimental. |
- | [`AiServiceInvocationSummaryEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceInvocationSummaryEvent.java) | Invoked once per AiService invocation, after its [`AiS
+@@ -0,0 +1,49 @@
++package dev.langchain4j.agentic.internal;
++
++import dev.langchain4j.Internal;
++import dev.langchain4j.agentic.planner.AgentInstance;
++import dev.langchain4j.invocation.InvocationContext;
++import dev.langchain4j.invocation.LangChain4jManaged;
++import java.util.Map;
++
++/**
++ * The agent instance of one invocation, as reported to its listeners before and after the invocation. The invoker
++ * of the agent puts it, next to the {@code AgenticScope}, in the {@link LangChain4jManaged} parameters of the
++ * invocation, so that the tool executions of the agent are reported for the instance that is actually running.
++ * <p>
++ * This matters for a parallel mapper: each copy of its subagent runs under its own agent id
++ * ({@code <agentId>_<index>}), but the tool events are fired by the AI service of the shared subagent, which only
++ * knows the plain agent id. Without the instance of the running copy, a listener such as the
++ * {@code AgentMonitor} cannot tell the copies apart and drops their tool executions.
++ */
++@Internal
++public final class CurrentAgentInvocation implements LangChain4jManaged {
++
++    private final AgentInstance agent;
++
++    public CurrentAgentInvocation(AgentInstance agent) {
++        this.agent = agent;
++    }
++
++    public AgentInstance agent() {
++        return agent;
++    }
++
++    /**
++     * Returns the agent instance a tool execution of {@code agent} must be reported for: the running
++     * parallel mapper copy when it is a copy of {@code agent}, and {@code agent} itself otherwise, for
++     * instance when the agent was invoked directly, without an invoker, or from inside another agent.
++     */
++    public static AgentInstance resolve(AgentInstance agent, InvocationContext invocationContext) {
++        if (invocationContext == null) {
++            return agent;
++        }
++        Map<Class<? extends LangChain4jManaged>, LangChain4jManaged> managedParameters =
++                invocationContext.managedParameters();
++        if (managedParameters == null
++                || !(managedParameters.get(CurrentAgentInvocation.class) instanceof CurrentAgentInvocation current)) {
++            return agent;
++        }
++        return current.agent instanceof MapperAgentInvoker mapper && mapper.isCopyOf(agent) ? mapper : agent;
++    }
++}
 ```
 
-**File**: `docs/docs/tutorials/response-streaming.md` (modified, +3/-0)
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/internal/MapperAgentInvoker.java` (modified, +43/-0)
 ```diff
-@@ -304,3 +304,6 @@ model.chat(userMessage, new StreamingChatResponseHandler() {
+@@ -2,7 +2,12 @@
  
- When `StreamingHandle.cancel()` is called, LangChain4j will close the connection and stop the streaming.
- Once `StreamingHandle.cancel()` has been called, `StreamingChatResponseHandler` will not receive any further callbacks.
-+
-+To cancel a streaming [AI Service](/tutorials/ai-services), call `cancel()` on its `TokenStream`
-+(see [Streaming Cancellation](/tutorials/ai-services#streaming-cancellation)).
-```
-
-**File**: `docs/docs/tutorials/tools.md` (modified, +33/-8)
-```diff
-@@ -1616,18 +1616,40 @@ of those calls, and an immediate return does not keep sensitive data away from t
+ import dev.langchain4j.agentic.agent.MissingArgumentException;
+ import dev.langchain4j.agentic.planner.AgentArgument;
++import dev.langchain4j.agentic.planner.AgentInstance;
+ import dev.langchain4j.agentic.scope.AgenticScope;
++import dev.langchain4j.agentic.scope.DefaultAgenticScope;
++import dev.langchain4j.invocation.LangChain4jManaged;
++import java.lang.reflect.Proxy;
++import java.util.HashMap;
+ import java.util.Map;
  
- Output guardrails (`@OutputGuardrails`) do not run on an immediate return, because the LLM has not produced a final answer to check. [Tool guardrails](/tutorials/tool-guardrails) do run: the guarded result is what the `Result` holds, and a call that a tool input or output guardrail rejects does not return immediately (the LLM gets the failure message instead).
- 
-+:::note
-+A tool choice of `ToolChoice.REQUIRED`, set in the default request parameters of the model or in the
-+`ChatRequestParameters` of the AI Service method, applies to every request of an AI Service invocation, also to the
-+requests that follow the tool calls. The LLM is then forced to call a tool again after each tool call, until the
-+invocation fails because `maxToolCallingRoundTrips` is exceeded. Such an AI Service needs a tool that returns
-+immediately, which ends the invocation without another request, or a
-+[`chatRequestTransformer`](/tutorials/ai-services#programmatic-chatrequest-rewriting) that sets the tool choice to
-+`AUTO` once the request has tool results.
-+:::
-+
- #### Non-`Result` AI Service method Return Types
- 
- If your AI Service method signatures do not return a `Result` type, then your
- chat method calls may or may not succeed when there are immediate tool calls based on the following rules:
- 
- * If an AI Service method return type is void, the request will succeed.
--* If there are any non-immediate tool calls, the request will fail with a `IllegalConfigurationException` exception.
-+* If there are any non-immediate tool calls (a `TO_LLM` tool before a last `IMMEDIATE_IF_LAST` tool), the request will fail with a `IllegalConfigurationException` exception.
- * If all tool executions have a null (or void) result and the return type is not a primitive, the request will succeed and the return value will be `null`.
- * If there is one and only one non-null tool execution result, and the result can be resolved to the return type, then the request will succeed and return that tool result.
- * If there are multiple non-null tool execution results, the request will fail with a `IllegalConfigurationException` exception.
- * If there is one tool execution result and it cannot be resolved to the return type, the request will fail with a `IllegalConfigurationException` exception.
- 
-+These rules are about the tool calls of the LLM response that ended the loop, which is the response the
-+[immediate-return rule](#immediate-return-rule-with-multiple-tool-calls-in-a-single-response) was applied to. The tool
-+calls of the earlier LLM responses, whose results were sent to the LLM, do not count: the LLM can look something up
-+with an ordinary tool, then call an immediate tool whose value the method returns. A `Result` lists the tool
-+executions of every LLM response.
-+
-+Whether a request fails under these rules depends on the tools the LLM chose to call in that response, and it is
-+only known once they ran: a tool that fails makes the LLM process the results instead of returning immediately. The
-+tools have run by then, and their results are in the `ChatMemory`, so the conversation can go on. If the LLM can call
-+a tool with `IMMEDIATE_IF_LAST` together with ordinary tools, or several immediate tools that return a value, use
-+`Result` as the return type, which has no such limits.
-+
- The tool execution result in these rules is the Java object that a `@Tool` method returned
- (`ToolExecution.resultObject()`), not the text the LLM would see. A programmatic `ToolExecutor` or an MCP tool usually
- has no such object, so its result counts as `null`. A
-@@ -2357,8 +2379,9 @@ To let the LLM correct wrong tool arguments instead of ending the call, configur
- :::
- 
- The rollback also happens when you cancel the call: when you cancel the returned `CompletableFuture`,
--cancel the subscription to the `Flow.Publisher`, or call `cancel()` on the `StreamingHandle` that a
--`TokenStream` callback receives in its context, for example in `onPartialResponseWithContext`
-+cancel the subscription to the `Flow.Publisher`, or call `cancel()` on the `TokenStream` or on the
-+`StreamingHandle` that a `TokenStream` callback receives in its context, for example in
-+`onPartialResponseWithContext`
- (see [Streaming Cancellation](/tutorials/ai-services#streaming-cancellation)).
- This also applies to a "stop" button that cancels the call while the final answer is streaming:
- the tool calls that already ran are undone, even though only the answer was stopped.
-@@ -2367,16 +2390,18 @@ compensating action is undone. So the rollback can still be running after the ca
- A tool call that has not started yet when you cancel (for example, one that is still waiting for a thread of the
- tool executor) does not start at all: its tool does not run, `beforeToolExecution` and `afterToolExecution` are
- not called, and it fires no `ToolExecutedEvent` or `ToolCompensatedEvent`, since there is nothing to un
-```
-
-**File**: `langchain4j-core/src/main/java/dev/langchain4j/agent/tool/ReturnBehavior.java` (modified, +12/-6)
-```diff
-@@ -48,10 +48,14 @@
-  * If the AI Service has a chat memory, the tool results are added to it before the AI Service returns,
-  * whatever the behavior, so they are sent to the LLM on later calls that use the same memory.
-  * <p>
-- * {@link #IMMEDIATE} and {@link #IMMEDIATE_IF_LAST} are only allowed on AI services declaring
-- * {@code dev.langchain4j.service.Result} as their return type. Using either on a service with
-- * a different return type causes an {@code IllegalConfigurationException} the first time an
-- * immediate return would occur.
-+ * {@link #IMMEDIATE} and {@link #IMMEDIATE_IF_LAST} are meant for AI Service methods declaring
-+ * {@code dev.langchain4j.service.Result} as their return type, which holds the result of every tool.
-+ * A method with another return type can end with an immediate return too, with the tools of the LLM
-+ * response that ended the loop (the tools of the earlier responses do not count): a {@code void}
-+ * method returns; any other method returns {@code null} when none of these tools returned a value,
-+ * or the value that exactly one of them returned, when it is of the return type of the method. In
-+ * every other case (one of these tools is {@link #TO_LLM}, several of them returned a value, the
-+ * value is of another type) the invocation fails with an {@code IllegalConfigurationException}.
+ /**
+@@ -12,6 +17,7 @@
   */
- @Experimental
- public enum ReturnBehavior {
-@@ -81,7 +85,8 @@ public enum ReturnBehavior {
-      *   [IMMEDIATE, TO_LLM]                      -&gt; reprocess
-      * </pre>
-      * <p>
--     * Only allowed on AI services returning {@code dev.langchain4j.service.Result}.
-+     * For AI Service methods that do not return {@code dev.langchain4j.service.Result}, see the
-+     * {@link ReturnBehavior class-level Javadoc}.
-      */
-     IMMEDIATE,
+ public class MapperAgentInvoker extends AbstractAgentInvoker {
  
-@@ -110,7 +115,8 @@ public enum ReturnBehavior {
-      *   [TO_LLM, IMMEDIATE_IF_LAST, IMMEDIATE]   -&gt; reprocess  (not last; TO_LLM disqualifies all-immediate rule)
-      * </pre>
-      * <p>
--     * Only allowed on AI services returning {@code dev.langchain4j.service.Result}.
-+     * For AI Service methods that do not return {@code dev.langchain4j.service.Result}, see the
-+     * {@link ReturnBehavior class-level Javadoc}.
-      */
-     IMMEDIATE_IF_LAST;
++    private final AgentInvoker delegate;
+     private final Object item;
+     private final String injectionKey;
+     private final String instanceName;
+@@ -20,6 +26,7 @@ public class MapperAgentInvoker extends AbstractAgentInvoker {
+ 
+     public MapperAgentInvoker(AgentInvoker delegate, Object item, int instanceIndex, String outputKeyPrefix) {
+         super(delegate.method(), delegate);
++        this.delegate = delegate;
+         this.item = item;
+         this.injectionKey = itemArgumentName(delegate);
+         this.instanceName = delegate.name() + "_" + instanceIndex;
+@@ -61,4 +68,40 @@ public AgentInvocationArguments toInvocationArguments(AgenticScope agenticScope)
+         }
+         return AgentUtil.agentInvocationArguments(agenticScope, arguments(), Map.of(injectionKey, item));
+     }
++
++    /**
++     * A mapped copy also registers itself as the {@link CurrentAgentInvocation}, so that the tool executions
++     * of the shared subagent are reported for this copy and not for the plain subagent.
++     */
++    @Override
++    public Map<Class<? extends LangChain4jManaged>, LangChain4jManaged> managedParameters(
++            DefaultAgenticScope agenticScope, AgentModelResponse modelResponse, boolean compensated) {
++        Map<Class<? extends LangChain4jManaged>, LangChain4jManaged> managedParameters =
++                new HashMap<>(super.managedParameters(agenticScope, modelResponse, compensated));
++        managedParameters.put(CurrentAgentInvocation.class, new CurrentAgentInvocation(this));
++        return managedParameters;
++    }
++
++    /**
++     * Whether this copy runs {@code agent}: the delegate chain ends at the invoker of that agent, whose
++     * agent is the agent itself or the proxy backed by it. This is a structural check on purpose, agent ids
++     * are user-chosen names, so an id like {@code report_2} can be a sibling agent and not a copy of
++     * {@code report}.
++     */
++    boolean isCopyOf(AgentInstance agent) {
++        if (delegate instanceof MapperAgentInvoker mapperDelegate) {
++            return mapperDelegate.isCopyOf(agent);
++        }
++        return delegate instanceof AbstractAgentInvoker invoker && isSameAgent(invoker.agent, agent);
++    }
++
++    private static boolean isSameAgent(Object candidate, AgentInstance agent) {
++        if (candidate == agent) {
++            return true;
++        }
++        if (candidate != null && Proxy.isProxyClass(candidate.getClass())) {
++            return Proxy.getInvocationHandler(candidate) == agent;
++        }
++        return Proxy.isProxyClass(agent.getClass()) && Proxy.getInvocationHandler(agent) == candidate;
++    }
  }
 ```
 
-**File**: `langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/ToolExecutedEvent.java` (modified, +6/-0)
+**File**: `langchain4j-agentic/src/test/java/dev/langchain4j/agentic/ParallelMapperAgentMonitorTest.java` (added, +100/-0)
 ```diff
-@@ -11,6 +11,12 @@
- /**
-  * Invoked after the tool is executed.
-  * It is important to note that this can be invoked multiple times within a single AI Service invocation.
-+ * <p>
-+ * The LLM can call several tools in one response. AI Services fire the events of these tool calls together, once
-+ * every tool of the response has ended, in the order of the tool calls in the response, also when the tools ran
-+ * concurrently or one of them failed the invocation. So an event is not fired at the time its tool ended, and it
-+ * carries no time: to measure a tool, use {@code AiServices.beforeToolExecution(...)} and
-+ * {@code AiServices.afterToolExecution(...)}, which are called right before and right after each tool.
-  */
- public interface ToolExecutedEvent extends AiServiceEvent {
- 
-```
-
-**File**: `langchain4j-kotlin/revapi.json` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+[
-+  {
-+    "extension": "revapi.differences",
-+    "configuration": {
-+      "ignore": true,
-+      "differences": [
-+        {
-+          "code": "java.annotation.attributeValueChanged",
-+          "new": "class dev.langchain4j.kotlin.service.TokenStreamExtensionsKt",
-+          "annotationType": "kotlin.Metadata",
-+          "justification": "kotlin.Metadata is written by the Kotlin compiler and lists every function of the file, private ones included; its new private functions change no public signature"
+@@ -0,0 +1,100 @@
++package dev.langchain4j.agentic;
++
++import static org.assertj.core.api.Assertions.assertThat;
++
++import dev.langchain4j.agent.tool.P;
++import dev.langchain4j.agent.tool.Tool;
++import dev.langchain4j.agent.tool.ToolExecutionRequest;
++import dev.langchain4j.agentic.observability.AgentInvocation;
++import dev.langchain4j.agentic.observability.AgentMonitor;
++import dev.langchain4j.data.message.AiMessage;
++import dev.langchain4j.data.message.ToolExecutionResultMessage;
++import dev.langchain4j.model.chat.ChatModel;
++import dev.langchain4j.model.chat.request.ChatRequest;
++import dev.langchain4j.model.chat.response.ChatResponse;
++import dev.langchain4j.service.UserMessage;
++import dev.langchain4j.service.V;
++import java.util.List;
++import java.util.Map;
++import org.junit.jupiter.api.Test;
++
++/**
++ * The tool executions of an agent running inside a parallel mapper are recorded by the {@link AgentMonitor}
++ * under the mapped invocation that made them ({@code <name>_0}, {@code <name>_1}, ...), not dropped because the
++ * tool events carry the plain agent id of the shared subagent.
++ */
++class ParallelMapperAgentMonitorTest {
++
++    public interface Searcher {
++
++        @UserMessage("Search {{topic}}")
++        @Agent(name = "searcher", outputKey = "result")
++        String search(@V("topic") String topic);
++    }
++
++    public static class SearchTools {
++
++        @Tool("Searches for a topic")
++        public String lookup(@P(name = "topic") String topic) {
++            return "results for " + topic;
 +        }
-+      ]
 +    }
-+  }
-+]
++
++    private static ChatModel modelCallingLookupBeforeAnswering() {
++        return new ChatModel() {
++            @Override
++            public ChatResponse doChat(ChatRequest chatRequest) {
++                boolean toolAlreadyCalled = chatRequest.messages().stream()
++                        .anyMatch(message -> message instanceof ToolExecutionResultMessage);
++                if (toolAlreadyCalled) {
++                    return ChatResponse.builder()
++                            .aiMessage(AiMessage.from("done"))
++                            .build();
++                }
++                dev.langchain4j.data.message.UserMessage userMessage = (dev.langchain4j.data.message.UserMessage)
++                        chatRequest.messages().get(chatRequest.messages().size() - 1);
++                String topic = userMessage.singleText().substring("Search ".length());
++                return ChatResponse.builder()
++                        .aiMessage(AiMessage.from(ToolExecutionRequest.builder()
++                                .id("1")
++                                .name("lookup")
++                                .arguments("{\"topic\": \"" + topic + "\"}")
++                                .build()))
++                        .build();
++            }
++        };
++    }
++
++    @Test
++    void agent_monitor_records_the_tool_executions_of_each_mapped_invocation() {
++        AgentMonitor monitor = new AgentMonitor();
++
++        Searcher searcher = AgenticServices.agentBuilder(Searcher.class)
++                .chatModel(modelCallingLookupBeforeAnswering())
++                .tools(new SearchTools())
++                .build();
++
++        UntypedAgent mapper = AgenticServices.parallelMapperBuilder()
++                .subAgents(searcher)
++                .itemsProvider("topics")
++                .outputKey("results")
++                .listener(monitor)
++                .build();
++
++        mapper.invoke(Map.of("topics", List.of("first topic", "second topic")));
++
++        List<AgentInvocation> mappedInvocations =
++                monitor.successfulExecutions().get(0).topLevelInvocations().nestedInvocations();
++        assertThat(mappedInvocations).hasSize(2);
++        assertThat(mappedInvocations)
++                .extracting(invocation -> invocation.agent().agentId())
++                .containsExactlyInAnyOrder("searcher$0_0", "searcher$0_1");
++        for (AgentInvocation mappedInvocation : mappedInvocations) {
++            assertThat(mappedInvocation.toolExecutions()).hasSize(1);
++            assertThat(mappedInvocation.toolExecutions().get(0).request().name())
++                    .isEqualTo("lookup");
++            String topic = (String) mappedInvocation.inputs().get("topic");
++            assertThat(mappedInvocation.toolExecutions().get(0).result()).isEqualTo("results for " + topic);
++        }
++    }
++}
 ```
 
-**File**: `langchain4j-kotlin/src/main/kotlin/dev/langchain4j/kotlin/service/TokenStreamExtensions.kt` (modified, +27/-3)
+---
+
+### Incident Patch 2: `02d9fd23` (2026-12-15)
+**Commit Message**: Decision Services: add instructions to the builder (#7595)
+
+## Change
+
+`DecisionRequest.Builder.instructions(String)` (since 1.25.0) lets the
+low-level API send rules that apply to all questions of a request, such
+as definitions of terms or what to ignore in the input. Decision
+Services had no way to set them.
+
+`DecisionServices.Builder` now has `instructions(String)`: one text for
+all methods of the service, sent with every request (synchronous and
+asynchronous). Blank instructions fail at `build()`, like in the
+low-level builder.
+
+```java
+SupportDesk supportDesk = DecisionServices.builder(SupportDesk.class)
+        .decisionModel(decisionModel)
+        .instructions("The tickets come from users of an invoicing app. "
+                + "An 'export' is a PDF export of an invoice. Ignore greetings and signatures.")
+        .build();
+```
+
+New API (the class is `@Experimental`):
+- `DecisionServices.Builder.instructions(String)`, and the `protected`
+getter `instructions()` for `DecisionServicesFactory` implementations
+- `DecisionServiceConfig.instructions()` and
+`DecisionServiceConfig.Builder.instructions(String)` (`@Internal`, for
+frameworks)
+
+A request built by a framework with `Deci
+
+**File**: `docs/docs/tutorials/decision-services.md` (modified, +16/-1)
 ```diff
-@@ -1,8 +1,11 @@
- package dev.langchain4j.kotlin.service
+@@ -333,7 +333,7 @@ Team team = supportDesk.route(ticket, DecisionRequestParameters.builder()
  
-+import dev.langchain4j.exception.UnsupportedFeatureException
- import dev.langchain4j.kotlin.model.chat.StreamingChatModelReply
- import dev.langchain4j.service.TokenStream
-+import kotlinx.coroutines.CancellationException
- import kotlinx.coroutines.channels.BufferOverflow
-+import kotlinx.coroutines.channels.ProducerScope
- import kotlinx.coroutines.channels.awaitClose
- import kotlinx.coroutines.flow.Flow
- import kotlinx.coroutines.flow.buffer
-@@ -21,6 +24,8 @@ public const val DEFAULT_BUFFER_CAPACITY: Int = 32768
-  *
-  * Converts a [TokenStream] into a [Flow] of strings which emits partial responses
-  * as they are streamed, and closes when the stream is complete or encounters an error.
-+ * Cancelling the collector of the flow cancels the [TokenStream] (see [TokenStream.cancel]), and a [TokenStream]
-+ * that is cancelled elsewhere ends the flow with a [CancellationException].
-  *
-  * @param bufferCapacity The capacity of the buffer used in the flow to control backpressure.
-  *    Defaults to [DEFAULT_BUFFER_CAPACITY] if not specified.
-@@ -46,8 +51,9 @@ public fun TokenStream.asFlow(
-             close()
-         }
-         onError { close(it) }
-+        endWhenCancelled(this@asFlow)
-         start()
--        awaitClose()
-+        awaitClose { cancelIfSupported(this@asFlow) }
-     }.buffer(
-         capacity = bufferCapacity, onBufferOverflow = onBufferOverflow
-     )
-@@ -59,7 +65,8 @@ public fun TokenStream.asFlow(
-  * This function utilizes a coroutine-based flow to provide real-time updates of the
-  * streaming response. The flow handles partial responses, the final complete response, and
-  * errors that may occur during the streaming process. Responses are buffered with the specified
-- * capacity.
-+ * capacity. Cancelling the collector of the flow cancels the `TokenStream` (see [TokenStream.cancel]), and a
-+ * `TokenStream` that is cancelled elsewhere ends the flow with a [CancellationException].
-  *
-  * @param bufferCapacity The capacity of the flow buffer, which determines how many items can
-  *                       be collected before backpressure occurs. Defaults to [DEFAULT_BUFFER_CAPACITY].
-@@ -82,6 +89,23 @@ public fun TokenStream.asReplyFlow(
-             close()
-         }
-         onError { throwable -> close(throwable) }
-+        endWhenCancelled(this@asReplyFlow)
-         start()
--        awaitClose()
-+        awaitClose { cancelIfSupported(this@asReplyFlow) }
-     }.buffer(capacity = bufferCapacity, onBufferOverflow = onBufferOverflow)
+ Often the answer depends on rules: what counts as spam, what a community allows, when a ticket is urgent.
+ The model uses such rules wherever they appear, in the question or in the input,
+-so Decision Services have no separate attributes for them. Use whichever is simpler:
++so `@Decide` has no separate attributes for them. Use whichever is simpler:
+ 
+ - **Rules that never change** belong in the question.
+   Java text blocks keep longer questions readable:
+@@ -346,6 +346,21 @@ so Decision Services have no separate attributes for them. Use whichever is simp
+ boolean isSpam(String comment);
+ ```
+ 
++- **Rules that apply to all questions of the service**, such as definitions of terms or what to ignore in the input,
++  are set once with `instructions(...)` on the builder (since 1.26.0), and are sent with every request
++  (see [Instructions for all questions](/tutorials/decision-models#instructions-for-all-questions)):
 +
-+private fun ProducerScope<*>.endWhenCancelled(tokenStream: TokenStream) {
-+    try {
-+        tokenStream.onCancelled { close(CancellationException("The TokenStream was cancelled")) }
-+    } catch (ignored: UnsupportedFeatureException) {
-+        // a TokenStream that does not support cancellation is not cancelled elsewhere either
-+    }
-+}
++```java
++SupportDesk supportDesk = DecisionServices.builder(SupportDesk.class)
++        .decisionModel(decisionModel)
++        .instructions("The tickets come from users of an invoicing app. "
++                + "An 'export' is a PDF export of an invoice. Ignore greetings and signatures.")
++        .build();
++```
 +
-+private fun cancelIfSupported(tokenStream: TokenStream) {
-+    try {
-+        tokenStream.cancel() // does nothing when the stream has ended
-+    } catch (ignored: UnsupportedFeatureException) {
-+        // a TokenStream that does not support cancellation runs to its end
++  Only put text you trust in the instructions: text written by users, or taken from documents or tool results,
++  belongs in the arguments of the methods.
++
+ - **Rules that differ per call** (per customer, per tenant, loaded from a database or from configuration)
+   are passed as a parameter, and are sent as part of the input:
+ 
+```
+
+**File**: `langchain4j/src/main/java/dev/langchain4j/service/decision/DecisionServices.java` (modified, +36/-0)
+```diff
+@@ -9,13 +9,15 @@
+ 
+ import dev.langchain4j.Experimental;
+ import dev.langchain4j.model.decision.DecisionModel;
++import dev.langchain4j.model.decision.request.DecisionRequest;
+ import dev.langchain4j.spi.services.DecisionServicesFactory;
+ import java.lang.reflect.InvocationHandler;
+ import java.lang.reflect.Method;
+ import java.lang.reflect.Modifier;
+ import java.lang.reflect.Proxy;
+ import java.util.HashMap;
+ import java.util.Map;
++import org.jspecify.annotations.Nullable;
+ 
+ /**
+  * Creates implementations of Java interfaces whose methods are answered by a {@link DecisionModel}.
+@@ -107,6 +109,7 @@ public static class Builder<T> {
+         private final Class<T> serviceInterface;
+         private DecisionModel decisionModel;
+         private ThresholdProvider thresholdProvider;
++        private @Nullable String instructions;
+ 
+         protected Builder(Class<T> serviceInterface) {
+             this.serviceInterface = ensureNotNull(serviceInterface, "serviceInterface");
+@@ -128,6 +131,27 @@ public Builder<T> thresholdProvider(ThresholdProvider thresholdProvider) {
+             return this;
+         }
+ 
++        /**
++         * Sets instructions that apply to all questions of every method of the service, for example context about
++         * the inputs or definitions of the terms used in the questions ("The tickets come from users of an invoicing
++         * app. An 'export' is a PDF export of an invoice."). They are sent with every request, see
++         * {@link DecisionRequest.Builder#instructions(String)}.
++         * <p>
++         * Only put text you trust here: never content written by users or taken from documents or tool results, as
++         * such content can contain text written to influence the decision (prompt injection). That kind of content
++         * belongs in the arguments of the methods.
++         *
++         * @param instructions the instructions, or {@code null} (the default) for none. Must not be blank:
++         *                     {@link #build()} throws an {@link IllegalArgumentException} for empty or blank
++         *                     instructions.
++         * @return {@code this}.
++         * @since 1.26.0
++         */
++        public Builder<T> instructions(@Nullable String instructions) {
++            this.instructions = instructions;
++            return this;
++        }
++
+         protected Class<T> serviceInterface() {
+             return serviceInterface;
+         }
+@@ -140,6 +164,17 @@ protected ThresholdProvider thresholdProvider() {
+             return thresholdProvider;
+         }
+ 
++        /**
++         * The instructions set with {@link #instructions(String)}, or {@code null} when none are set. A builder that
++         * overrides {@link #build()} passes them to {@link DecisionServiceConfig.Builder#instructions(String)}, so that
++         * they are sent.
++         *
++         * @since 1.26.0
++         */
++        protected @Nullable String instructions() {
++            return instructions;
++        }
++
+         public T build() {
+             if (decisionModel == null) {
+                 throw illegalConfiguration(
+@@ -162,6 +197,7 @@ public T build() {
+                     .serviceInterface(serviceInterface)
+                     .decisionModel(decisionModel)
+                     .thresholdProvider(thresholdProvider)
++                    .instructions(instructions)
+                     .build();
+             InvocationHandler handler = (proxy, method, args) -> {
+                 if (method.getDeclaringClass() == Object.class) {
+```
+
+**File**: `langchain4j/src/main/java/dev/langchain4j/service/decision/internal/DecisionMethod.java` (modified, +11/-2)
+```diff
+@@ -356,13 +356,15 @@ public Object invoke(DecisionServiceConfig config, Object[] args) {
+ 
+     /**
+      * Invokes this method synchronously with the given request, typically created with {@link #toRequest(Object[])},
+-     * and returns both its result and the response of the decision model, for frameworks that need the raw answers
++     * with the {@linkplain DecisionServiceConfig#instructions() instructions} of the service unless the request has
++     * its own, and returns both its result and the response of the decision model, for frameworks that need the raw answers
+      * (for example their probabilities or the token usage) whatever the declared return type of the method.
+      *
+      * @return the result of the method as {@link DecisionResult#content() content} (itself a {@link DecisionResult}
+      * when the method declares one) and the response of the model as {@link DecisionResult#response() response}.
+      */
+     public DecisionResult<Object> invokeWithResponse(DecisionServiceConfig config, DecisionRequest request) {
++        request = withInstructions(config, request);
+         DecisionResponse response = config.decisionModel().decide(request);
+         Object result = toResult(response, thresholds(config, request, response));
+         return DecisionResult.builder().content(result).response(response).build();
+@@ -378,7 +380,7 @@ public CompletableFuture<Object> invokeAsync(DecisionServiceConfig config, Objec
+         DecisionRequest request;
+         CompletableFuture<DecisionResponse> source;
+         try {
+-            request = toRequest(args);
++            request = withInstructions(config, toRequest(args));
+             source = ensureNotNull(config.decisionModel().decideAsync(request), "decideAsync result");
+         } catch (RuntimeException e) {
+             return CompletableFuture.failedFuture(e);
+@@ -389,6 +391,13 @@ public CompletableFuture<Object> invokeAsync(DecisionServiceConfig config, Objec
+         return result;
+     }
+ 
++    private static DecisionRequest withInstructions(DecisionServiceConfig config, DecisionRequest request) {
++        if (config.instructions() == null || request.instructions() != null) {
++            return request;
++        }
++        return request.toBuilder().instructions(config.instructions()).build();
 +    }
-+}
++
+     private Function<String, Double> thresholds(
+             DecisionServiceConfig config, DecisionRequest request, DecisionResponse response) {
+         ThresholdProvider thresholdProvider = config.thresholdProvider();
+```
+
+**File**: `langchain4j/src/main/java/dev/langchain4j/service/decision/internal/DecisionServiceConfig.java` (modified, +32/-3)
+```diff
+@@ -5,11 +5,12 @@
+ import dev.langchain4j.Internal;
+ import dev.langchain4j.model.decision.DecisionModel;
+ import dev.langchain4j.service.decision.ThresholdProvider;
++import org.jspecify.annotations.Nullable;
+ 
+ /**
+- * The configuration of a decision service, shared by all its methods: the service interface, the decision model and
+- * the optional {@link ThresholdProvider}. New options are added here, so that the signatures of
+- * {@link DecisionMethod#invoke(DecisionServiceConfig, Object[])} and
++ * The configuration of a decision service, shared by all its methods: the service interface, the decision model, the
++ * optional {@link ThresholdProvider} and the optional instructions. New options are added here, so that the signatures
++ * of {@link DecisionMethod#invoke(DecisionServiceConfig, Object[])} and
+  * {@link DecisionMethod#invokeAsync(DecisionServiceConfig, Object[])} stay stable for frameworks.
+  */
+ @Internal
+@@ -18,11 +19,16 @@ public final class DecisionServiceConfig {
+     private final Class<?> serviceInterface;
+     private final DecisionModel decisionModel;
+     private final ThresholdProvider thresholdProvider;
++    private final @Nullable String instructions;
+ 
+     private DecisionServiceConfig(Builder builder) {
+         this.serviceInterface = ensureNotNull(builder.serviceInterface, "serviceInterface");
+         this.decisionModel = ensureNotNull(builder.decisionModel, "decisionModel");
+         this.thresholdProvider = builder.thresholdProvider;
++        if (builder.instructions != null && builder.instructions.isBlank()) {
++            throw new IllegalArgumentException("instructions must not be blank; set them to null for no instructions");
++        }
++        this.instructions = builder.instructions;
+     }
+ 
+     public Class<?> serviceInterface() {
+@@ -40,6 +46,16 @@ public ThresholdProvider thresholdProvider() {
+         return thresholdProvider;
+     }
+ 
++    /**
++     * The instructions of the service, or {@code null} when none are set. They are sent with every request of the
++     * service that has no instructions of its own: instructions set on a request by a framework replace them.
++     *
++     * @since 1.26.0
++     */
++    public @Nullable String instructions() {
++        return instructions;
++    }
++
+     public static Builder builder() {
+         return new Builder();
+     }
+@@ -49,6 +65,7 @@ public static final class Builder {
+         private Class<?> serviceInterface;
+         private DecisionModel decisionModel;
+         private ThresholdProvider thresholdProvider;
++        private @Nullable String instructions;
+ 
+         public Builder serviceInterface(Class<?> serviceInterface) {
+             this.serviceInterface = serviceInterface;
+@@ -65,6 +82,18 @@ public Builder thresholdProvider(ThresholdProvider thresholdProvider) {
+             return this;
+         }
+ 
++        /**
++         * Sets the instructions of the service, see {@link DecisionServiceConfig#instructions()}.
++         *
++         * @param instructions the instructions, or {@code null} for none. Must not be blank: {@link #build()} throws an
++         *                     {@link IllegalArgumentException} for empty or blank instructions.
++         * @since 1.26.0
++         */
++        public Builder instructions(@Nullable String instructions) {
++            this.instructions = instructions;
++            return this;
++        }
++
+         public DecisionServiceConfig build() {
+             return new DecisionServiceConfig(this);
+         }
+```
+
+**File**: `langchain4j/src/test/java/dev/langchain4j/service/decision/DecisionServicesTest.java` (modified, +133/-0)
+```diff
+@@ -41,6 +41,8 @@
+ import java.util.concurrent.CompletableFuture;
+ import java.util.concurrent.CompletionStage;
+ import org.junit.jupiter.api.Test;
++import org.junit.jupiter.params.provider.ValueSource;
++import org.junit.jupiter.params.ParameterizedTest;
+ 
+ class DecisionServicesTest {
+ 
+@@ -393,6 +395,137 @@ interface SpamFilterWithParameters {
+         boolean isSpam(@V("message") String message, DecisionRequestParameters parameters);
+     }
+ 
++    // instructions
++
++    @Test
++    void should_send_instructions_with_every_request() {
++
++        MockDecisionModel model = MockDecisionModel.thatAnswersYesNoQuestions(question -> 0.9).thenRepeats();
++        SpamFilter spamFilter = DecisionServices.builder(SpamFilter.class)
++                .decisionModel(model)
++                .instructions("The messages come from a forum about gardening.")
++                .build();
++
++        spamFilter.isSpam("Buy cheap seeds!");
++        spamFilter.isSpam("My tomatoes are yellow.");
++
++        assertThat(model.requests())
++                .extracting(DecisionRequest::instructions)
++                .containsExactly(
++                        "The messages come from a forum about gardening.",
++                        "The messages come from a forum about gardening.");
++    }
++
++    @Test
++    void should_send_instructions_with_async_requests() {
++
++        MockDecisionModel model = MockDecisionModel.thatAnswersYesNoQuestions(question -> 0.9);
++        AsyncSpamFilter spamFilter = DecisionServices.builder(AsyncSpamFilter.class)
++                .decisionModel(model)
++                .instructions("The messages come from a forum about gardening.")
++                .build();
++
++        assertThat(spamFilter.isSpam("Buy cheap seeds!", DecisionRequestParameters.builder()
++                                .modelName("per-call-model")
++                                .build())
++                        .join())
++                .isTrue();
++
++        assertThat(model.request().instructions()).isEqualTo("The messages come from a forum about gardening.");
++        assertThat(model.request().parameters().modelName()).isEqualTo("per-call-model");
++    }
++
++    @Test
++    void should_send_instructions_together_with_per_call_parameters() {
++
++        MockDecisionModel model = MockDecisionModel.thatAnswersYesNoQuestions(question -> 0.9);
++        SpamFilterWithParameters spamFilter = DecisionServices.builder(SpamFilterWithParameters.class)
++                .decisionModel(model)
++                .instructions("The messages come from a forum about gardening.")
++                .build();
++
++        spamFilter.isSpam(
++                "Buy cheap seeds!",
++                DecisionRequestParameters.builder().modelName("per-call-model").build());
++
++        assertThat(model.request().instructions()).isEqualTo("The messages come from a forum about gardening.");
++        assertThat(model.request().parameters().modelName()).isEqualTo("per-call-model");
++    }
++
++    @Test
++    void should_send_no_instructions_by_default() {
++
++        MockDecisionModel model = MockDecisionModel.thatAnswersYesNoQuestions(question -> 0.9);
++        SpamFilter spamFilter = DecisionServices.create(SpamFilter.class, model);
++
++        spamFilter.isSpam("Buy cheap seeds!");
++
++        assertThat(model.request().instructions()).isNull();
++    }
++
++    @Test
++    void should_send_no_instructions_when_they_are_reset_to_null() {
++
++        MockDecisionModel model = MockDecisionModel.thatAnswersYesNoQuestions(question -> 0.9);
++        SpamFilter spamFilter = DecisionServices.builder(SpamFilter.class)
++                .decisionModel(model)
++                .instructions("The messages come from a forum about gardening.")
++                .instructions(null)
++                .build();
++
++        spamFilter.isSpam("Buy cheap seeds!");
++
++        assertThat(model.request().instructions()).isNull();
++    }
++
++    @Test
++    void should_add_the_service_instructions_to_a_request_built_by_a_framework() throws Exception {
++
++        MockDecisionModel model = MockDecisionModel.thatAnswersYesNoQuestions(question -> 0.9);
++        DecisionMethod method = DecisionMethod.from(SpamFilter.class.getMethod("isSpam", String.class));
++        DecisionServiceConfig config = DecisionServiceConfig.builder()
++                .serviceInterface(SpamFilter.class)
++                .decisionModel(model)
++                .instructions("service instructions")
++                .build();
++
++        method.invokeWithResponse(config, method.toRequest(new Object[] {"Buy cheap seeds!"}));
++
++        assertThat(model.request().instructions()).isEqualTo("service instructions");
++    }
++
++    @Test
++    void should_keep_the_instructions_of_a_request_built_by_a_framework() throws Exception {
++
++        MockDecisionModel model = MockDecisionModel.thatAnswersYesNoQuestions(question -> 0.9);
++        DecisionMethod method = DecisionMethod.from(SpamFilter.class.getMethod("isSpam", String.class));
++        DecisionServiceC
+```
+
+---
+
+### Incident Patch 3: `25a6e1d2` (2026-12-15)
+**Commit Message**: Docs: fix the ambiguous tools(List.of(..)) snippets in tools.md (#7603)
+
+## Change
+
+Two snippets in `docs/docs/tutorials/tools.md` ("Specifying Tools
+Programmatically" and the return behavior example) pass `List.of(..)` of
+`AiServiceTool`s directly to `AiServices.tools(..)`. That does not
+compile:
+
+```
+reference to tools is ambiguous: both method tools(java.util.Collection<java.lang.Object>) and method tools(java.util.List<dev.langchain4j.service.tool.AiServiceTool>) in dev.langchain4j.service.AiServices match
+```
+
+`List.of(..)` is a poly expression, so both overloads apply. The
+snippets now declare a `List<AiServiceTool>` first and pass it, and a
+short note explains why.
+
+Docs only, no code change.
+
+## General checklist
+- [x] There are no breaking changes
+- [ ] I have added unit and/or integration tests for my change
+- [ ] The tests cover both positive and negative cases
+- [ ] I have manually run all the unit and integration tests in the
+module I have added/changed, and they are all green
+- [x] I have added/updated the
+[documentation](https://github.com/langchain4j/langchain4j/tree/main/docs/docs)
+- [ ] I have added an example in the [examples
+repo](https://github.com/langchain4j/
+
+**File**: `docs/docs/tutorials/tools.md` (modified, +10/-2)
+```diff
+@@ -1241,12 +1241,18 @@ AiServiceTool tool = AiServiceTool.builder()
+         .toolExecutor(toolExecutor)
+         .build();
+ 
++List<AiServiceTool> aiServiceTools = List.of(tool);
++
+ Assistant assistant = AiServices.builder(Assistant.class)
+     .chatModel(chatModel)
+-    .tools(List.of(tool))
++    .tools(aiServiceTools)
+     .build();
+ ```
+ 
++Declare the list as a `List<AiServiceTool>` before you pass it, as above. Written directly in the call,
++`.tools(List.of(tool))` does not compile: the call is ambiguous, because `tools(...)` also accepts a collection of
++objects with `@Tool` methods.
++
+ To guard a programmatic tool, set its [tool guardrails](/tutorials/tool-guardrails#aiservicetool) on the
+ `AiServiceTool` builder:
+ 
+@@ -1308,9 +1314,11 @@ AiServiceTool weatherTool = AiServiceTool.builder()
+         // ReturnBehavior.TO_LLM by default
+         .build();
+ 
++List<AiServiceTool> aiServiceTools = List.of(bookingTool, closeTool, weatherTool);
++
+ Assistant assistant = AiServices.builder(Assistant.class)
+     .chatModel(chatModel)
+-    .tools(List.of(bookingTool, closeTool, weatherTool))
++    .tools(aiServiceTools)
+     .build();
+ ```
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7554** (2026-12-11): Docs: link the planned release dates from the stability page (@dliubarskyi)
-- **PR #7551** (2026-12-11): Caching proxy ITs: reach the caching proxies over HTTPS (@dliubarskyi)
-- **PR #7550** (2026-12-11): Docs: trailing-slash URLs, new RAG introduction, page descriptions, release versions, community version workflow, 404 page and context7.json (@dliubarskyi)
-- **PR #7548** (2026-12-11): Docs: add a blog, with a highlights post for 1.25 (@dliubarskyi)
-- **PR #7547** (2026-12-11): Docs: add a "Stability and Versioning" page (@dliubarskyi)
-- **PR #7546** (2026-12-11): Docs: proof line under the hero, "AI Agents in Java" and "When to Use What" pages (@dliubarskyi)
+- **PR #7603** (2026-12-15): Docs: fix the ambiguous tools(List.of(..)) snippets in tools.md (@dliubarskyi)
+- **PR #7599** (2026-12-15): Add the TypeSafe Spring Boot starters to the BOM and document them (@dliubarskyi)
+- **PR #7598** (closed): fix(agentic): do not truncate or wrap around a number converted to an integral agent argument (@harmeet651)
+- **PR #7596** (2026-12-15): Tool hints: let tool call policies decide by what a tool does (@dliubarskyi)
+- **PR #7595** (2026-12-15): Decision Services: add instructions to the builder (@dliubarskyi)
+- **PR #7594** (2026-12-15): DecisionScoringModel: score refused segments instead of failing the whole call (@dliubarskyi)
 
 ---
 
@@ -1258,69 +1801,44 @@ chat(...)` returned `null` (`Result<St
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add TokenStream.cancel() and fix tool loop bugs found by the Quarkus extension
+## X. Record tool executions of parallel mapper copies in AgentMonitor
 
 **RULE**:
-When implementing operations in `docs/docs/tutorials/ai-services.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/agent/AgentBuilder.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3c96e337`: Add TokenStream.cancel() and fix tool loop bugs found by the Quarkus extension. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c3e4fbec`: Record tool executions of parallel mapper copies in AgentMonitor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/tutorials/ai-services.md`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/agent/AgentBuilder.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-If you wish to cancel the streaming, call `cancel()` on the `TokenStream`, from any thread:
-```java
-TokenStream tokenStream = assistant.chat("Tell me a joke");
-tokenStream
-    .onPartialResponse((String partialResponse) -> process(partialResponse))
-    .onCompleteResponse((ChatResponse response) -> futureResponse.complete(response))
-    .onCancelled(() -> futureResponse.cancel(false))
-    .onError((Throwable error) -> futureResponse.completeExceptionally(error))
-    .start();
-
-// later, for example when the user presses "Stop":
-tokenStream.cancel();
-```
-
-You can also cancel from one of the following callbacks, with the `StreamingHandle` of their context:
-    .onCancelled(() -> futureResponse.cancel(false))
-The `TokenStream` of an AI Service always supports cancellation. A `TokenStream` that you implement yourself does not
-support it unless it overrides `cancel()` and `onCancelled(...)`: by default, both throw an
-`UnsupportedFeatureException`.
-
-Both cancel the whole call of the AI Service, not only the response that is being streamed: a `StreamingHandle`
-that you kept from an earlier response of the LLM still cancels the call when the LLM is streaming its next
-response, after the to
+import dev.langchain4j.agentic.internal.CurrentAgentInvocation;
+import dev.langchain4j.service.tool.AiServiceTool;
+            aiServices.beforeToolExecution(beforeToolExecution -> beforeAgentToolExecution(
+                    agentListener,
+                    CurrentAgentInvocation.resolve(agent, beforeToolExecution.invocationContext()),
+                    beforeToolExecution));
+            aiServices.afterToolExecution(afterToolExecution -> afterAgentToolExecution(
+                    agentListener,
+                    CurrentAgentInvocation.resolve(agent, afterToolExecution.invocationContext()),
+                    afterToolExecution));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-If you wish to cancel the streaming, you can do so from one of the following callbacks:
-When `StreamingHandle.cancel()` is called, LangChain4j will close the connection and stop the streaming,
-so the response that is being streamed delivers no further partial responses.
-Work that is already under way still reports through its callbacks:
-- a response that had fully arrived and is being processed when you cancel is processed to the end:
-  `onIntermediateResponse`, `beforeToolExecution` and `onToolExecuted` for the tool calls that started,
-  `onCompleteResponse` when it is the final answer,
-  and `onError` when one of its tool calls fails with an error that ends the call.
-
-A tool call that has not started when you cancel does not start, for example one that is still waiting for a
-thread of the tool executor of `executeToolsConcurrently(..)`: its tool does not run, and it calls neither
-`beforeToolExecution` nor `onToolExecuted`.
-Tool calls that are executed one after the other (the default, without `executeToolsConcurrently(..)`) never wait
-for a thread of an executor, so the remaining tool calls of a response that is being processed when you cancel
-still run.
-
-A response that arrives 
+import dev.langchain4j.service.tool.AiServiceTool;
+            aiServices.beforeToolExecution(
+                    beforeToolExecution -> beforeAgentToolExecution(agentListener, agent, beforeToolExecution));
+            aiServices.afterToolExecution(
+                    afterToolExecution -> afterAgentToolExecution(agentListener, agent, afterToolExecution));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3c96e337` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c3e4fbec` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

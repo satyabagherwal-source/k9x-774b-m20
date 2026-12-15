@@ -2123,10 +2123,10 @@
     "repository": "microsoft/agent-governance-toolkit",
     "platform": "github",
     "sourceUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "sourceVersion": "531d3c01",
+    "sourceVersion": "9a34cb44",
     "license": "MIT",
-    "contentHash": "0a9312af2a7d9891fb4be29ff62a757b9a4f50b95fb468c8c39238f5d25a32ab",
-    "lastHarvestedAt": "2026-12-14T23:34:05.453Z",
+    "contentHash": "f37f3ca48392a14bf22eb9ceb12a435641f175333265bd76d33377c184a6508f",
+    "lastHarvestedAt": "2026-12-15T21:09:14.995Z",
     "learningId": "learn-github-microsoft-agent-governance-toolkit"
   },
   "synalinks-synalinks-skills": {
@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "25e19f35",
+    "sourceVersion": "3905d800",
     "license": "Apache-2.0",
-    "contentHash": "dc972be78ec29ac669b5cf041f9e45f5560fb1e2c915735d72a9d25ce4dca80a",
-    "lastHarvestedAt": "2026-12-13T17:03:51.728Z",
+    "contentHash": "9d69757154c40d28bb34f27c7b208b0d5b022f82041b639ffaeac6395de3e402",
+    "lastHarvestedAt": "2026-12-15T21:09:12.131Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {
@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "b736da08",
+    "sourceVersion": "f73fb3d6",
     "license": "Apache-2.0",
-    "contentHash": "048b0b8de07aff21f980739b460215a8e88555d87e20e0c6633b849044f8614e",
-    "lastHarvestedAt": "2026-12-14T15:23:54.686Z",
+    "contentHash": "e0c4b8ae55037bd7eda2601317fd17513d75d973b857e94f9e72962bd929e074",
+    "lastHarvestedAt": "2026-12-15T21:09:17.626Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {
@@ -9973,10 +9973,10 @@
     "repository": "solidjs/solid",
     "platform": "github",
     "sourceUrl": "https://github.com/solidjs/solid",
-    "sourceVersion": "c6b68980",
+    "sourceVersion": "59c0ad9c",
     "license": "MIT",
-    "contentHash": "131a71cf46726c147cf7d99d8f85a4da32fc4744d44ec36dad870050d0d4dae9",
-    "lastHarvestedAt": "2026-12-07T15:24:18.580Z",
+    "contentHash": "3a72221960a0d24a98ca36dc918580733362fa68bd4d855680765b333b779edb",
+    "lastHarvestedAt": "2026-12-15T21:09:07.017Z",
     "learningId": "learn-github-solidjs-solid"
   },
   "zekunyan-ttgtagcollectionview": {

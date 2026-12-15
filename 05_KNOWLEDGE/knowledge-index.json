@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T20:55:27.384Z",
+  "last_updated": "2026-12-15T21:10:10.986Z",
   "total_verified_learnings": 9328,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36169,
+  "total_items": 36177,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113414,10 +113414,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-architecture-intelligence-microsoft-agent-gov.md",
       "title": "Architecture Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "531d3c01",
-      "content_hash": "b0b453873a0b909db6b0e3e272b661e920553f3008d8e856fb749d0ad29f5f2c",
+      "source_version": "9a34cb44",
+      "content_hash": "a75cefe0f6fdbb16083ecd0ff4ccabacead40a9e01307e2025394cbc339114f6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T23:34:06.107Z"
+      "persisted_at": "2026-12-15T21:09:15.900Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit",
@@ -113426,10 +113426,10 @@
       "relative_path": "12_DECISIONS/ADR-microsoft-agent-governance-toolkit-adr-subsystem-boundary-modular-decoupling-in-.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in microsoft/agent-governance-toolkit",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "531d3c01",
-      "content_hash": "e45e89ca6a12317a12fd9fd547151594eeaa5207085e609d537e7ba5df81664a",
+      "source_version": "9a34cb44",
+      "content_hash": "7010c52d6f67917cadb789810ffea5d5ea00adc722c2bf42ddcea8ee9a70367f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T23:34:06.398Z"
+      "persisted_at": "2026-12-15T21:09:16.289Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too",
@@ -113439,9 +113439,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for microsoft-agent-governance-toolkit-learnings",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "7a3d833edfa973f54d81510a83c3b4422f715a81fba5b3e30f6f6d98b92d46b2",
+      "content_hash": "4151d6a9dc7713bf8f7116754bfe5e8109a26404db43eacc3db69a75cabd5191",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T23:34:16.355Z"
+      "persisted_at": "2026-12-15T21:10:10.986Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari",
@@ -113463,9 +113463,9 @@
       "title": "Architecture Intelligence: microsoft-agent-governance-toolkit-learnings Core Invariants",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c420e7aa0464a81f9696301fb9b16a760c679a4d3990ff4b654d25c51ee00bc",
+      "content_hash": "4f2a674fceb2c1542c15212dc0c7a87389cdf01e94b5f97d8b668865a730f6c9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T23:34:15.808Z"
+      "persisted_at": "2026-12-15T21:10:10.212Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit-": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit-",
@@ -113475,9 +113475,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in microsoft-agent-governance-toolkit-learnings",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "29482f91f7697db3631f0430dcba3c460af399d010ee513461ce91b1a210b6ba",
+      "content_hash": "ee8cdd19a6fe35c18d24f4eaadde5c5b6ae3cd6f1ad220580ce87a55b906d0b6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T23:34:16.098Z"
+      "persisted_at": "2026-12-15T21:10:10.615Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants",
@@ -218147,8 +218147,8 @@
       "slug": "langchain4j-langchain4j",
       "platform": "github",
       "source_url": "https://github.com/langchain4j/langchain4j",
-      "source_version": "779187cb",
-      "content_hash": "153eca1d01dc71b1a37db46f74dc0ced389755c6f2a05ce59ac57e7eb5345f60",
+      "source_version": "f73fb3d6",
+      "content_hash": "e0c4b8ae55037bd7eda2601317fd17513d75d973b857e94f9e72962bd929e074",
       "dossier_path": "07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
       "promoted_rules": [
@@ -218261,6 +218261,11 @@
           "number": 13735,
           "title": "Add TokenStream.cancel() and fix tool loop bugs found by the Quarkus extension",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14229,
+          "title": "Record tool executions of parallel mapper copies in AgentMonitor",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218268,7 +218273,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T17:47:53.986Z",
+      "verified_at": "2026-12-15T21:09:17.170Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218310,10 +218315,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "repository": "langchain4j/langchain4j",
-      "source_version": "779187cb",
-      "content_hash": "befa541c57d9a8c0a6607be26451c2eb1819fce6d98e382c419178f38b93aa22",
+      "source_version": "f73fb3d6",
+      "content_hash": "e536afa2706b3f433934626bc7c0a4a977bc1f867cb64bf51b4db96171b5c843",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T17:47:54.992Z"
+      "persisted_at": "2026-12-15T21:09:18.513Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j",
@@ -218322,10 +218327,10 @@
       "relative_path": "08_VERIFICATION/langchain4j-langchain4j-verification-protocol-empirical-defect-shield-for-langch.md",
       "title": "Verification Protocol: Empirical Defect Shield for langchain4j/langchain4j",
       "repository": "langchain4j/langchain4j",
-      "source_version": "b736da08",
-      "content_hash": "e50019dfaeae354a05fa484eb09eea8a801250c5bbc87504ee6b6649d57ecb86",
+      "source_version": "f73fb3d6",
+      "content_hash": "0aa179c9f9f33138372ede9825af8f2ba8672ddb0aa08c5e10d4acc31f05cf0c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T15:23:56.105Z"
+      "persisted_at": "2026-12-15T21:09:18.972Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-electra-base-discriminator-learnings-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-electra-base-discriminator-learnings-c",
@@ -219830,8 +219835,8 @@
       "slug": "microsoft-agent-governance-toolkit",
       "platform": "github",
       "source_url": "https://github.com/microsoft/agent-governance-toolkit",
-      "source_version": "531d3c01",
-      "content_hash": "0a9312af2a7d9891fb4be29ff62a757b9a4f50b95fb468c8c39238f5d25a32ab",
+      "source_version": "9a34cb44",
+      "content_hash": "f37f3ca48392a14bf22eb9ceb12a435641f175333265bd76d33377c184a6508f",
       "dossier_path": "07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md",
       "promoted_rules": [
@@ -219873,7 +219878,7 @@
         {
           "number": 12979,
           "title": "Update uvicorn requirement",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 13302,
@@ -219896,7 +219901,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T23:34:05.074Z",
+      "verified_at": "2026-12-15T21:09:14.539Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236122,8 +236127,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "25e19f35",
-      "content_hash": "dc972be78ec29ac669b5cf041f9e45f5560fb1e2c915735d72a9d25ce4dca80a",
+      "source_version": "3905d800",
+      "content_hash": "9d69757154c40d28bb34f27c7b208b0d5b022f82041b639ffaeac6395de3e402",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -236271,6 +236276,11 @@
           "number": 13877,
           "title": "keep the namespace pick when opening GitOps objects",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14228,
+          "title": "handle digest-pinned tags in version checks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236278,7 +236288,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T17:03:51.429Z",
+      "verified_at": "2026-12-15T21:09:11.672Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236320,10 +236330,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "25e19f35",
-      "content_hash": "7aa7562a90374afa3485cfe05c3af8354247f9409a7333bb5a73dceab4f2fd61",
+      "source_version": "3905d800",
+      "content_hash": "6c3f5510ad6c699a8f9e3782edff093b75e155c1c0f95edeccac11081fe387d6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T17:03:52.390Z"
+      "persisted_at": "2026-12-15T21:09:13.035Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar",
@@ -236332,10 +236342,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "25e19f35",
-      "content_hash": "d298021788264e47a4248c48b9c62d94b59697c03a574237f4c4c9a3ac3533d7",
+      "source_version": "3905d800",
+      "content_hash": "5a34a0549467330facfb9cb1623cefafa6281226037141b45db90757ccb015d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T17:03:52.687Z"
+      "persisted_at": "2026-12-15T21:09:13.572Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -236369,9 +236379,9 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "8bc1619c021990de75d3c5c91fe20ba9503c87482bb8dde7ed96bc9268a13141",
+      "content_hash": "00b9559b5f9fa972731dfc9922424eeb5ca99be81d30722e95aa2d25df31c330",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T17:03:57.380Z"
+      "persisted_at": "2026-12-15T21:10:07.440Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings",
@@ -236381,9 +236391,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "31261bd155ede4d328c1e00f61b270ab3729ffc2fef88d7f6d3fab8d36c17f0f",
+      "content_hash": "10d4b76a9b05d59d40b060840ad6d3a9fc17ac82e99cd3d1a06754a1a3097a8f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T17:03:57.649Z"
+      "persisted_at": "2026-12-15T21:10:07.848Z"
     },
     "learn-huggingface-qwen-qwen3-vl-8b-instruct": {
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
@@ -284364,8 +284374,8 @@
       "slug": "solidjs-solid",
       "platform": "github",
       "source_url": "https://github.com/solidjs/solid",
-      "source_version": "c6b68980",
-      "content_hash": "131a71cf46726c147cf7d99d8f85a4da32fc4744d44ec36dad870050d0d4dae9",
+      "source_version": "59c0ad9c",
+      "content_hash": "3a72221960a0d24a98ca36dc918580733362fa68bd4d855680765b333b779edb",
       "dossier_path": "07_PROJECT_LEARNING/solidjs-solid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/solidjs-solid-learnings.md",
       "promoted_rules": [
@@ -284398,6 +284408,11 @@
           "number": 12786,
           "title": "keep pending sibling boundaries and hold hydration for root preloads",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14227,
+          "title": "avoid recomputing closing zombies with lane-dirty or lane-owned owners",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -284405,7 +284420,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T15:24:18.280Z",
+      "verified_at": "2026-12-15T21:09:06.557Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284459,10 +284474,10 @@
       "relative_path": "08_VERIFICATION/solidjs-solid-verification-protocol-empirical-defect-shield-for-solidjs-solid.md",
       "title": "Verification Protocol: Empirical Defect Shield for solidjs/solid",
       "repository": "solidjs/solid",
-      "source_version": "c6b68980",
-      "content_hash": "ad59e346d79007686a186761d713d5c968d27da47a68cf36ba7fe3b64e7480fb",
+      "source_version": "59c0ad9c",
+      "content_hash": "3a2e131b1cfd5407559d7c7022c3cd7443f73a1dac2fc0d6f3cc1001e7472e90",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T15:24:19.381Z"
+      "persisted_at": "2026-12-15T21:09:08.391Z"
     },
     "learn-github-software-mansion-react-native-screens": {
       "learning_id": "learn-github-software-mansion-react-native-screens",
@@ -284628,9 +284643,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for solidjs-solid-learnings",
       "repository": "solidjs-solid-learnings",
       "source_version": "HEAD",
-      "content_hash": "710bfe3df0e9e8a87ad836bfe29a2f570e857ac74ca432fbbc346c1b3f8d1684",
+      "content_hash": "76dbae934ea3354164a058b04ffae63b86ea6190722041923a0c78d031c2c5b0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T15:25:05.255Z"
+      "persisted_at": "2026-12-15T21:10:05.473Z"
     },
     "candidate_directive-ios-follow-the-gesture-in-interactive-fade-and-fade_from_bottom-pops": {
       "item_id": "candidate_directive-ios-follow-the-gesture-in-interactive-fade-and-fade_from_bottom-pops",
@@ -329064,10 +329079,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-solidjs-solid-quality-verification-intelligence-solidjs-solid-core-invariants.md",
       "title": "Quality & Verification Intelligence: solidjs/solid Core Invariants",
       "repository": "solidjs/solid",
-      "source_version": "a50909b1",
-      "content_hash": "bfe7743002b915afae9b548038e21b6747fa014e77afffb823cc25a5b2b6a043",
+      "source_version": "59c0ad9c",
+      "content_hash": "233e4b1b465829592c02bc25ddb30e177b215e9c8a76ad6c954e12ddafc64e83",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:54:20.918Z"
+      "persisted_at": "2026-12-15T21:09:07.910Z"
     },
     "rule-9661": {
       "learning_id": "rule-9661",
@@ -329127,9 +329142,9 @@
       "title": "Quality & Verification Intelligence: solidjs-solid-learnings Core Invariants",
       "repository": "solidjs-solid-learnings",
       "source_version": "HEAD",
-      "content_hash": "f328a143c585dc5e5b6cd9488863b95837e57d34c90cddbaf32aa8be80dffcac",
+      "content_hash": "5fc0e472e7c0c9e8a1ee75aeecc43cd9eb96bd7da0df6d0f337b76ea5033edd6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:55:05.112Z"
+      "persisted_at": "2026-12-15T21:10:05.059Z"
     },
     "candidate_directive-site-give-the-homepage-watch-section-a-plain-heading": {
       "item_id": "candidate_directive-site-give-the-homepage-watch-section-a-plain-heading",
@@ -459229,25 +459244,25 @@
       "rule_number": 12979,
       "title": "Update uvicorn requirement",
       "source_url": "https://github.com/microsoft/agent-governance-toolkit",
-      "source_version": "2a3d2529",
+      "source_version": "9a34cb44",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-08T20:42:20.826Z"
+      "verified_at": "2026-12-15T21:09:14.539Z"
     },
     "candidate_directive-update-uvicorn-requirement": {
       "item_id": "candidate_directive-update-uvicorn-requirement",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-0XXY-update-uvicorn-requirement.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2HXS-update-uvicorn-requirement.md",
       "title": "Update uvicorn requirement",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "2a3d2529",
-      "content_hash": "d85a5b64101657c7e29e4a1345a3bdcc9ee60b3656936399d3ee4a93c1efb0d0",
+      "source_version": "9a34cb44",
+      "content_hash": "e306e5a5fb86224f30f758332a6587f1010642e951224677cd8df6a6b5e5f7a5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T20:42:21.527Z"
+      "persisted_at": "2026-12-15T21:09:15.473Z"
     },
     "domain_intelligence-technical-construction-intelligence-rerun-io-rerun-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-rerun-io-rerun-learnings-core-invariants",
@@ -459277,13 +459292,13 @@
       "item_id": "candidate_directive-deps-dev-update-uvicorn-requirement",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-15PJ-deps-dev-update-uvicorn-requirement.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3NUD-deps-dev-update-uvicorn-requirement.md",
       "title": "deps-dev): Update uvicorn requirement",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "d31380d19c4eadaed6c8a320288afb0076d955604e66d57233422d39da8dd68c",
+      "content_hash": "bc5cc6f20867451d83ef2c5a8c50699814bf31f096faf27d72358b833a804c72",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T20:42:31.592Z"
+      "persisted_at": "2026-12-15T21:10:09.782Z"
     },
     "rule-12980": {
       "learning_id": "rule-12980",
@@ -506185,6 +506200,108 @@
       "content_hash": "659c312d3fdd326869cef760a19dace45ad0c197a7b8118dd47accf2fc8f2dd2",
       "domain_letter": "H",
       "persisted_at": "2026-12-15T20:54:43.967Z"
+    },
+    "rule-14227": {
+      "learning_id": "rule-14227",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14227,
+      "title": "avoid recomputing closing zombies with lane-dirty or lane-owned owners",
+      "source_url": "https://github.com/solidjs/solid",
+      "source_version": "59c0ad9c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T21:09:06.557Z"
+    },
+    "candidate_directive-avoid-recomputing-closing-zombies-with-lane-dirty-or-lane-owned-owners": {
+      "item_id": "candidate_directive-avoid-recomputing-closing-zombies-with-lane-dirty-or-lane-owned-owners",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2BSO-avoid-recomputing-closing-zombies-with-lane-dirty-or-lane-owned-owners.md",
+      "title": "avoid recomputing closing zombies with lane-dirty or lane-owned owners",
+      "repository": "solidjs/solid",
+      "source_version": "59c0ad9c",
+      "content_hash": "bb2401094ef7071ad4003ca4d239b80dc0ddaf57c37f6069bbefc1d8fc089f87",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-15T21:09:07.514Z"
+    },
+    "rule-14228": {
+      "learning_id": "rule-14228",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14228,
+      "title": "handle digest-pinned tags in version checks",
+      "source_url": "https://github.com/skyhook-io/radar",
+      "source_version": "3905d800",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T21:09:11.672Z"
+    },
+    "candidate_directive-handle-digest-pinned-tags-in-version-checks": {
+      "item_id": "candidate_directive-handle-digest-pinned-tags-in-version-checks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2FQU-handle-digest-pinned-tags-in-version-checks.md",
+      "title": "handle digest-pinned tags in version checks",
+      "repository": "skyhook-io/radar",
+      "source_version": "3905d800",
+      "content_hash": "fe8a8d9eaa1133bf95c5248ce3ee4f4c1afdd9aa004bb581d4e0c145de8de33a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T21:09:12.632Z"
+    },
+    "rule-14229": {
+      "learning_id": "rule-14229",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14229,
+      "title": "Record tool executions of parallel mapper copies in AgentMonitor",
+      "source_url": "https://github.com/langchain4j/langchain4j",
+      "source_version": "f73fb3d6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T21:09:17.170Z"
+    },
+    "candidate_directive-record-tool-executions-of-parallel-mapper-copies-in-agentmonitor": {
+      "item_id": "candidate_directive-record-tool-executions-of-parallel-mapper-copies-in-agentmonitor",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2JZ5-record-tool-executions-of-parallel-mapper-copies-in-agentmonitor.md",
+      "title": "Record tool executions of parallel mapper copies in AgentMonitor",
+      "repository": "langchain4j/langchain4j",
+      "source_version": "f73fb3d6",
+      "content_hash": "43b737204b037a5fed1e8b9bded39d3184750819d5bdbc5b8354d0a17971261c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T21:09:18.114Z"
+    },
+    "candidate_directive-signals-avoid-recomputing-closing-zombies-with-lane-dirty-or-lane-owned-owners": {
+      "item_id": "candidate_directive-signals-avoid-recomputing-closing-zombies-with-lane-dirty-or-lane-owned-owners",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3IQS-signals-avoid-recomputing-closing-zombies-with-lane-dirty-or-lane-owned-owners.md",
+      "title": "signals): avoid recomputing closing zombies with lane-dirty or lane-owned owners",
+      "repository": "solidjs-solid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "55846263427c73a0876ef6613814f1140b8c1958bd8e1d01448fb7170ad27201",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-15T21:10:03.173Z"
+    },
+    "candidate_directive-chart-handle-digest-pinned-tags-in-version-checks": {
+      "item_id": "candidate_directive-chart-handle-digest-pinned-tags-in-version-checks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3LP4-chart-handle-digest-pinned-tags-in-version-checks.md",
+      "title": "chart): handle digest-pinned tags in version checks",
+      "repository": "skyhook-io-radar-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1316f0b526193ef7af36079f4bb31a4dc4e9f0cf1d82d399ce36fc12861e1a2a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T21:10:07.001Z"
     }
   },
   "ai-builder-brain": {

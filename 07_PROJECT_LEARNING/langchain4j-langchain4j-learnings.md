@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source**: github ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
-> **Source Version**: `b736da08`  
+> **Source Version**: `f73fb3d6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T15:23:52.473Z  
+> **Timestamp**: 2026-12-15T21:09:15.530Z  
 > **Learning ID**: `learn-github-langchain4j-langchain4j`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T15:23:52.464Z  
+> **Harvest Timestamp**: 2026-12-15T21:09:15.520Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13508 stars
+- **Stars / Engagement**: 13514 stars
 
 ---
 
@@ -841,11 +841,11 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7586** (2026-12-15): **[BUG] AgentMonitor drops the tool executions of agents running inside a parallel mapper**
+  *Symptoms*: This is an issue I ran into when I generated the html report of the monitoring agent.   Claude Code analysed it & concluded there was a bug in the current generation. Posted it in discord and was told to create the issue here and ping @mariofusco :)  Below is what Claude suggests to fix it.    **Describe the bug** When an agent that uses tools runs as a subagent of `parallelMapperBuilder()`, the `AgentMonitor` records the agent invocations but none of their tool executions. The HTML report (`HtmlReportGenerator`) shows each mapped invocation (`<name>_0`, `<name>_1`, ...) with its duration and tokens, but no tool rows under it. The same agent outside a mapper does get its tool rows.  Cause, as far as I can see in 1.25.0-beta35: - `MapperAgentInvoker` gives each copy its own id: `instanceAgentId = delegate.agentId() + "_" + instanceIndex`.   The monitor's `beforeAgentInvocation` registers the ongoing invocation under that id. - The tool events are fired by the delegate's AI service, so `AfterAgentToolExecution.agentInstance().agentId()`   is the plain `delegate.agentId()`, without the suffix. - `MonitoredExecution.afterToolExecution` looks up `ongoingInvocations.get(agentId)` with the plain id, finds   nothing, and silently drops the tool execution.  Other listeners still receive the event (a custom `AgentListener` with `afterAgentToolExecution` sees every call), so only the monitor's bookkeeping is affected.  **Log and Stack trace** None: nothing fails, the tool executions are
+
 - **Issue #7464** (2026-12-08): **[BUG] gen_ai.client.token.usage under-reports output tokens for Gemini thinking models**
   *Symptoms*: **Describe the bug**  With Gemini thinking models, the `output` value of `gen_ai.client.token.usage` counts only the answer tokens. Thinking tokens are billed as output but are not included.  `MicrometerMetricsChatModelListener` records `tokenUsage().outputTokenCount()` ([code](https://github.com/langchain4j/langchain4j/blob/8bdc1df790358a666d6ce951fc07a4b8bb547894/langchain4j-micrometer-metrics/src/main/java/dev/langchain4j/micrometer/metrics/listeners/MicrometerMetricsChatModelListener.java#L149-L160)). The Gemini modules set that to `candidatesTokenCount` and keep thinking tokens separately in `thoughtsTokenCount()` ([google-genai](https://github.com/langchain4j/langchain4j/blob/8bdc1df790358a666d6ce951fc07a4b8bb547894/langchain4j-google-genai/src/main/java/dev/langchain4j/model/google/genai/GoogleGenAiContentMapper.java#L285-L292), [google-ai-gemini](https://github.com/langchain4j/langchain4j/blob/8bdc1df790358a666d6ce951fc07a4b8bb547894/langchain4j-google-ai-gemini/src/main/java/dev/langchain4j/model/googleai/BaseGeminiChatModel.java#L324-L331)).  For a response with 20 answer tokens and 80 thinking tokens, the metric reports 20 while 100 output tokens are billed. For OpenAI the same metric does include reasoning tokens, because `completion_tokens` already contains them.  **Log and Stack trace**  No exception. Output of the snippet below:  ``` outputTokenCount   = 20 thoughtsTokenCount = 80 totalTokenCount    = 220 output metric      = 20.0 ```  **To Reproduce**  <detail
-
-- **Issue #7402** (2026-12-02): **[BUG] Support streaming cancellation in `GoogleGenAiStreamingChatModel` in the Google GenAI module (langchain4j-google-genai)**
-  *Symptoms*: **Describe the bug**   `GoogleGenAiStreamingChatModel` appears to report streamed text using `StreamingChatResponseHandler.onPartialResponse(String)`, without providing a `PartialResponseContext` containing a usable `StreamingHandle`. When a chatbot with streaming support attempts to cancel the stream from its partial response callback, cancellation fails with `UnsupportedFeatureException` instead of stopping the Google GenAI response stream.  The stack trace points to the streaming callback in `GoogleGenAiStreamingChatModel#doChat`.  **Log and Stack trace** ```text LLM Error --> Provider:[GOOGLE_GENAI] - Error:[Streaming cancellation is not supported by this StreamingChatModel implementation. It should invoke StreamingChatResponseHandler.onPartialResponse(PartialResponse, PartialResponseContext) instead of StreamingChatResponseHandler.onPartialResponse(String).] dev.langchain4j.exception.UnsupportedFeatureException: Streaming cancellation is not supported by this StreamingChatModel implementation. It should invoke StreamingChatResponseHandler.onPartialResponse(PartialResponse, PartialResponseContext) instead of StreamingChatResponseHandler.onPartialResponse(String). ...dev.langchain4j.model.google.genai.GoogleGenAiStreamingChatModel.lambda$doChat$0(GoogleGenAiStreamingChatModel.java:211)     at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) ```  **To Reproduce** 1. Configure and use `GoogleGenAiStreamingChatModel` through a streamin
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -862,485 +862,912 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b736da08` (2026-12-14)
-**Commit Message**: Update Jackson to 2.23.1 and 3.3.1 (#7585)
+### Incident Patch 1: `c3e4fbec` (2026-12-15)
+**Commit Message**: fix: Record tool executions of parallel mapper copies in AgentMonitor (#7588)
+
+## Issue
+
+Closes #7586
 
 ## Change
 
-Updates Jackson 2 from 2.23.0 to 2.23.1 and Jackson 3 from 3.3.0 to
-3.3.1.
+When a tool-using agent runs as a subagent of `parallelMapperBuilder()`,
+each mapped copy is invoked under its own agent id (`<agentId>_0`,
+`<agentId>_1`, ...), but the tool events are fired by the AI service of
+the shared subagent, which only knows the plain agent id.
+`MonitoredExecution.afterToolExecution` therefore found no ongoing
+invocation for the plain id and silently dropped the tool executions, so
+the `AgentMonitor` (and the HTML report) showed the mapped invocations
+without any tool rows.
 
-Both releases fix security advisories in `jackson-databind`:
-- 2.23.1:
-[GHSA-x6mh-m44j-q5vw](https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-x6mh-m44j-q5vw)
-(CVE-2026-142548), and the fix for CVE-2026-142546
-(FasterXML/jackson-databind#6482)
-- 3.3.1:
-[GHSA-wvjw-39xc-4jxc](https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-wvjw-39xc-4jxc)
-(CVE-2026-142546) and
-[GHSA-6rrf-47c2-6jh9](https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-6rrf-47c2-6jh9)
-(CVE-2026-150521)
+This change carries the running instance through the invocation, the
+same way `AgentModelResponse` already is:
 
-Renovate waits 7 days after a release, so it would open this update only
-after about 2026-12-20.
+- New internal `CurrentAgentInvocation` (a `LangChain4jManaged`) holding
+the `AgentInstance` of one invocation.
+- `AgentInvoker` puts it into the managed parameters of the invocation,
+next to the `AgenticScope` and the `AgentModelResponse`, preserving the
+caller's other managed parameters and restoring them afterwards. Because
+it travels in the managed parameters, it is present in the
+`InvocationContext` of the tool executions even if a tool runs on
+another thread.
 
-## Jackson 3 defaults
-
-Jackson 3.3.1 adds `MapperFeature.DEFAULT_VIEW_INCLUSION` to
-`configureForJackson2()`. `Jackson3DefaultsTest` caught this.
-`Jackson3Defaults` now enables it as well, like the other Jackson 2
-defaults that Jackson 3 changed.
-The LangChain4j codecs never activate a JSON view, so their output does
-not change.
-
-## Checks
-
-- Unit tests of `langchain4j-core`, `langchain4j-core-jackson3`,
-`langchain4j-http-client`, `la
-
-**File**: `langchain4j-core-jackson3/src/main/java/dev/langchain4j/jackson3/Jackson3Defaults.java` (modified, +1/-0)
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/agent/AgentBuilder.java` (modified, +10/-5)
 ```diff
-@@ -35,6 +35,7 @@ public static JsonMapper.Builder pinJackson2Defaults(JsonMapper.Builder builder)
-                 // silently left empty on deserialization
-                 .enable(MapperFeature.ALLOW_FINAL_FIELDS_AS_MUTATORS)
-                 .enable(MapperFeature.USE_GETTERS_AS_SETTERS)
-+                .enable(MapperFeature.DEFAULT_VIEW_INCLUSION)
-                 .enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
-                 .enable(SerializationFeature.FAIL_ON_EMPTY_BEANS)
-                 // Deliberately more lenient than Jackson 2, which fails on "" for an enum: providers
+@@ -19,6 +19,7 @@
+ import dev.langchain4j.agentic.internal.AgentUtil;
+ import dev.langchain4j.agentic.internal.AgenticScopeOwner;
+ import dev.langchain4j.agentic.internal.Context;
++import dev.langchain4j.agentic.internal.CurrentAgentInvocation;
+ import dev.langchain4j.agentic.internal.InternalAgent;
+ import dev.langchain4j.agentic.observability.AgentListener;
+ import dev.langchain4j.agentic.observability.AgentMonitor;
+@@ -57,6 +58,7 @@
+ import dev.langchain4j.service.guardrail.ToolInputGuardrails;
+ import dev.langchain4j.service.guardrail.ToolOutputGuardrails;
+ import dev.langchain4j.service.memory.ChatMemoryAccess;
++import dev.langchain4j.service.tool.AiServiceTool;
+ import dev.langchain4j.service.tool.ToolArgumentsErrorHandler;
+ import dev.langchain4j.service.tool.ToolExecutionErrorHandler;
+ import dev.langchain4j.service.tool.ToolExecutor;
+@@ -75,7 +77,6 @@
+ import java.util.function.Function;
+ import java.util.function.Predicate;
+ import java.util.function.UnaryOperator;
+-import dev.langchain4j.service.tool.AiServiceTool;
+ 
+ public class AgentBuilder<T, B extends AgentBuilder<T, ?>> {
+ 
+@@ -281,10 +282,14 @@ T build(DefaultAgenticScope agenticScope) {
+         }
+ 
+         if (agentListener != null) {
+-            aiServices.beforeToolExecution(
+-                    beforeToolExecution -> beforeAgentToolExecution(agentListener, agent, beforeToolExecution));
+-            aiServices.afterToolExecution(
+-                    afterToolExecution -> afterAgentToolExecution(agentListener, agent, afterToolExecution));
++            aiServices.beforeToolExecution(beforeToolExecution -> beforeAgentToolExecution(
++                    agentListener,
++                    CurrentAgentInvocation.resolve(agent, beforeToolExecution.invocationContext()),
++                    beforeToolExecution));
++            aiServices.afterToolExecution(afterToolExecution -> afterAgentToolExecution(
++                    agentListener,
++                    CurrentAgentInvocation.resolve(agent, afterToolExecution.invocationContext()),
++                    afterToolExecution));
+         }
+ 
+         if (compensateOnError) {
 ```
 
-**File**: `langchain4j-parent/pom.xml` (modified, +2/-2)
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/agent/AgentInvocationHandler.java` (modified, +9/-4)
 ```diff
-@@ -56,8 +56,8 @@
-         <aws.java.sdk.version>2.60.2</aws.java.sdk.version>
-         <azure-sdk.version>1.3.10</azure-sdk.version>
-         <blockhound.version>1.0.18.RELEASE</blockhound.version>
--        <jackson.version>2.23.0</jackson.version>
--        <jackson3.version>3.3.0</jackson3.version>
-+        <jackson.version>2.23.1</jackson.version>
-+        <jackson3.version>3.3.1</jackson3.version>
-         <jspecify.version>1.0.1</jspecify.version>
-         <jtokkit.version>1.1.0</jtokkit.version>
-         <junit.version>6.0.3</junit.version>
+@@ -14,6 +14,7 @@
+ import dev.langchain4j.agentic.internal.AgentModelResponse;
+ import dev.langchain4j.agentic.internal.AgenticScopeOwner;
+ import dev.langchain4j.agentic.internal.CrossAgentCompensation;
++import dev.langchain4j.agentic.internal.CurrentAgentInvocation;
+ import dev.langchain4j.agentic.internal.InternalAgent;
+ import dev.langchain4j.agentic.observability.AgentListener;
+ import dev.langchain4j.agentic.observability.AgentMonitor;
+@@ -309,10 +310,14 @@ public void registerInheritedParentListener(AgentListener parentListener) {
+                 && parentListener.inheritedBySubagents()
+                 && isNewListener(agentListener, parentListener)) {
+             agentListener = composeWithInherited(agentListener, parentListener);
+-            context.toolService.beforeToolExecution(
+-                    beforeToolExecution -> beforeAgentToolExecution(agentListener, this, beforeToolExecution));
+-            context.toolService.afterToolExecution(
+-                    toolExecution -> afterAgentToolExecution(agentListener, this, toolExecution));
++            context.toolService.beforeToolExecution(beforeToolExecution -> beforeAgentToolExecution(
++                    agentListener,
++                    CurrentAgentInvocation.resolve(this, beforeToolExecution.invocationContext()),
++                    beforeToolExecution));
++            context.toolService.afterToolExecution(toolExecution -> afterAgentToolExecution(
++                    agentListener,
++                    CurrentAgentInvocation.resolve(this, toolExecution.invocationContext()),
++                    toolExecution));
+         }
+     }
+ 
+```
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/internal/AgentInvoker.java` (modified, +58/-20)
+```diff
+@@ -1,5 +1,11 @@
+ package dev.langchain4j.agentic.internal;
+ 
++import static dev.langchain4j.agentic.internal.AgentUtil.AGENTIC_SCOPE_ARG_NAME;
++import static dev.langchain4j.agentic.observability.ListenerNotifierUtil.afterAgentInvocation;
++import static dev.langchain4j.agentic.observability.ListenerNotifierUtil.agentError;
++import static dev.langchain4j.agentic.observability.ListenerNotifierUtil.beforeAgentInvocation;
++
++import dev.langchain4j.agentic.UntypedAgent;
+ import dev.langchain4j.agentic.agent.AgentInvocationException;
+ import dev.langchain4j.agentic.agent.MissingArgumentException;
+ import dev.langchain4j.agentic.observability.AgentListener;
+@@ -8,7 +14,6 @@
+ import dev.langchain4j.agentic.planner.AgentInstance;
+ import dev.langchain4j.agentic.scope.AgenticScope;
+ import dev.langchain4j.agentic.scope.AgenticSystemSuspendedException;
+-import dev.langchain4j.agentic.UntypedAgent;
+ import dev.langchain4j.agentic.scope.DefaultAgenticScope;
+ import dev.langchain4j.invocation.LangChain4jManaged;
+ import dev.langchain4j.service.ParameterNameResolver;
+@@ -18,11 +23,6 @@
+ import java.util.Map;
+ import java.util.Optional;
+ 
+-import static dev.langchain4j.agentic.internal.AgentUtil.AGENTIC_SCOPE_ARG_NAME;
+-import static dev.langchain4j.agentic.observability.ListenerNotifierUtil.afterAgentInvocation;
+-import static dev.langchain4j.agentic.observability.ListenerNotifierUtil.agentError;
+-import static dev.langchain4j.agentic.observability.ListenerNotifierUtil.beforeAgentInvocation;
+-
+ public interface AgentInvoker extends AgentInstance, InternalAgent {
+ 
+     Method method();
+@@ -39,47 +39,84 @@ public interface AgentInvoker extends AgentInstance, InternalAgent {
+      *                    {@link CrossAgentCompensation}). The agent cannot tell it: it can be a subagent of several
+      *                    workflows, and it only knows the last one that got it.
+      */
+-    default Object invoke(DefaultAgenticScope agenticScope, Object agent, AgentInvocationArguments args, boolean compensated)
++    default Object invoke(
++            DefaultAgenticScope agenticScope, Object agent, AgentInvocationArguments args, boolean compensated)
+             throws AgentInvocationException {
+         AgentListener listener = listener();
+         beforeAgentInvocation(listener, agenticScope, this, args.namedArgs());
+         AgentModelResponse modelResponse = new AgentModelResponse();
+         Object result = internalInvoke(agenticScope, listener, agent, args, modelResponse, compensated);
+-        afterAgentInvocation(listener, new AgentResponse(agenticScope, this, args.namedArgs(), result,
+-                modelResponse.chatRequest(), modelResponse.chatResponse(), modelResponse.decisionResponse()));
++        afterAgentInvocation(
++                listener,
++                new AgentResponse(
++                        agenticScope,
++                        this,
++                        args.namedArgs(),
++                        result,
++                        modelResponse.chatRequest(),
++                        modelResponse.chatResponse(),
++                        modelResponse.decisionResponse()));
+         agenticScope.registerContext(this, agent, modelResponse.lastUserMessage(), result);
+         return result;
+     }
+ 
+-    private Object internalInvoke(DefaultAgenticScope agenticScope, AgentListener listener, Object agent, AgentInvocationArguments args,
+-                                  AgentModelResponse modelResponse, boolean compensated) {
++    private Object internalInvoke(
++            DefaultAgenticScope agenticScope,
++            AgentListener listener,
++            Object agent,
++            AgentInvocationArguments args,
++            AgentModelResponse modelResponse,
++            boolean compensated) {
+         Map<Class<? extends LangChain4jManaged>, LangChain4jManaged> callerParameters = LangChain4jManaged.current();
+-        LangChain4jManaged.setCurrent(compensated
+-                ? Map.of(AgenticScope.class, agenticScope, AgentModelResponse.class, modelResponse,
+-                        CrossAgentCompensation.class, CrossAgentCompensation.ENABLED)
+-                : Map.of(AgenticScope.class, agenticScope, AgentModelResponse.class, modelResponse));
++        LangChain4jManaged.setCurrent(managedParameters(agenticScope, modelResponse, compensated));
+         try {
+             return method().invoke(agent, args.positionalArgs());
+         } catch (Exception e) {
+             Throwable cause = e instanceof java.lang.reflect.InvocationTargetException ? e.getCause() : e;
+             if (cause instanceof AgenticSystemSuspendedException suspended) {
+                 throw suspended;
+             }
+-            AgentInvocationException invocationException = new AgentInvocationException("Failed to invoke agent method: " + method(), e);
++            AgentInvocationException invocationException =
++                    new AgentInvocationException("Failed to invoke agent method: " + method(), e);
+             agent
+```
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/internal/CurrentAgentInvocation.java` (added, +49/-0)
+```diff
+@@ -0,0 +1,49 @@
++package dev.langchain4j.agentic.internal;
++
++import dev.langchain4j.Internal;
++import dev.langchain4j.agentic.planner.AgentInstance;
++import dev.langchain4j.invocation.InvocationContext;
++import dev.langchain4j.invocation.LangChain4jManaged;
++import java.util.Map;
++
++/**
++ * The agent instance of one invocation, as reported to its listeners before and after the invocation. The invoker
++ * of the agent puts it, next to the {@code AgenticScope}, in the {@link LangChain4jManaged} parameters of the
++ * invocation, so that the tool executions of the agent are reported for the instance that is actually running.
++ * <p>
++ * This matters for a parallel mapper: each copy of its subagent runs under its own agent id
++ * ({@code <agentId>_<index>}), but the tool events are fired by the AI service of the shared subagent, which only
++ * knows the plain agent id. Without the instance of the running copy, a listener such as the
++ * {@code AgentMonitor} cannot tell the copies apart and drops their tool executions.
++ */
++@Internal
++public final class CurrentAgentInvocation implements LangChain4jManaged {
++
++    private final AgentInstance agent;
++
++    public CurrentAgentInvocation(AgentInstance agent) {
++        this.agent = agent;
++    }
++
++    public AgentInstance agent() {
++        return agent;
++    }
++
++    /**
++     * Returns the agent instance a tool execution of {@code agent} must be reported for: the running
++     * parallel mapper copy when it is a copy of {@code agent}, and {@code agent} itself otherwise, for
++     * instance when the agent was invoked directly, without an invoker, or from inside another agent.
++     */
++    public static AgentInstance resolve(AgentInstance agent, InvocationContext invocationContext) {
++        if (invocationContext == null) {
++            return agent;
++        }
++        Map<Class<? extends LangChain4jManaged>, LangChain4jManaged> managedParameters =
++                invocationContext.managedParameters();
++        if (managedParameters == null
++                || !(managedParameters.get(CurrentAgentInvocation.class) instanceof CurrentAgentInvocation current)) {
++            return agent;
++        }
++        return current.agent instanceof MapperAgentInvoker mapper && mapper.isCopyOf(agent) ? mapper : agent;
++    }
++}
+```
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/internal/MapperAgentInvoker.java` (modified, +43/-0)
+```diff
+@@ -2,7 +2,12 @@
+ 
+ import dev.langchain4j.agentic.agent.MissingArgumentException;
+ import dev.langchain4j.agentic.planner.AgentArgument;
++import dev.langchain4j.agentic.planner.AgentInstance;
+ import dev.langchain4j.agentic.scope.AgenticScope;
++import dev.langchain4j.agentic.scope.DefaultAgenticScope;
++import dev.langchain4j.invocation.LangChain4jManaged;
++import java.lang.reflect.Proxy;
++import java.util.HashMap;
+ import java.util.Map;
+ 
+ /**
+@@ -12,6 +17,7 @@
+  */
+ public class MapperAgentInvoker extends AbstractAgentInvoker {
+ 
++    private final AgentInvoker delegate;
+     private final Object item;
+     private final String injectionKey;
+     private final String instanceName;
+@@ -20,6 +26,7 @@ public class MapperAgentInvoker extends AbstractAgentInvoker {
+ 
+     public MapperAgentInvoker(AgentInvoker delegate, Object item, int instanceIndex, String outputKeyPrefix) {
+         super(delegate.method(), delegate);
++        this.delegate = delegate;
+         this.item = item;
+         this.injectionKey = itemArgumentName(delegate);
+         this.instanceName = delegate.name() + "_" + instanceIndex;
+@@ -61,4 +68,40 @@ public AgentInvocationArguments toInvocationArguments(AgenticScope agenticScope)
+         }
+         return AgentUtil.agentInvocationArguments(agenticScope, arguments(), Map.of(injectionKey, item));
+     }
++
++    /**
++     * A mapped copy also registers itself as the {@link CurrentAgentInvocation}, so that the tool executions
++     * of the shared subagent are reported for this copy and not for the plain subagent.
++     */
++    @Override
++    public Map<Class<? extends LangChain4jManaged>, LangChain4jManaged> managedParameters(
++            DefaultAgenticScope agenticScope, AgentModelResponse modelResponse, boolean compensated) {
++        Map<Class<? extends LangChain4jManaged>, LangChain4jManaged> managedParameters =
++                new HashMap<>(super.managedParameters(agenticScope, modelResponse, compensated));
++        managedParameters.put(CurrentAgentInvocation.class, new CurrentAgentInvocation(this));
++        return managedParameters;
++    }
++
++    /**
++     * Whether this copy runs {@code agent}: the delegate chain ends at the invoker of that agent, whose
++     * agent is the agent itself or the proxy backed by it. This is a structural check on purpose, agent ids
++     * are user-chosen names, so an id like {@code report_2} can be a sibling agent and not a copy of
++     * {@code report}.
++     */
++    boolean isCopyOf(AgentInstance agent) {
++        if (delegate instanceof MapperAgentInvoker mapperDelegate) {
++            return mapperDelegate.isCopyOf(agent);
++        }
++        return delegate instanceof AbstractAgentInvoker invoker && isSameAgent(invoker.agent, agent);
++    }
++
++    private static boolean isSameAgent(Object candidate, AgentInstance agent) {
++        if (candidate == agent) {
++            return true;
++        }
++        if (candidate != null && Proxy.isProxyClass(candidate.getClass())) {
++            return Proxy.getInvocationHandler(candidate) == agent;
++        }
++        return Proxy.isProxyClass(agent.getClass()) && Proxy.getInvocationHandler(agent) == candidate;
++    }
+ }
+```
+
+**File**: `langchain4j-agentic/src/test/java/dev/langchain4j/agentic/ParallelMapperAgentMonitorTest.java` (added, +100/-0)
+```diff
+@@ -0,0 +1,100 @@
++package dev.langchain4j.agentic;
++
++import static org.assertj.core.api.Assertions.assertThat;
++
++import dev.langchain4j.agent.tool.P;
++import dev.langchain4j.agent.tool.Tool;
++import dev.langchain4j.agent.tool.ToolExecutionRequest;
++import dev.langchain4j.agentic.observability.AgentInvocation;
++import dev.langchain4j.agentic.observability.AgentMonitor;
++import dev.langchain4j.data.message.AiMessage;
++import dev.langchain4j.data.message.ToolExecutionResultMessage;
++import dev.langchain4j.model.chat.ChatModel;
++import dev.langchain4j.model.chat.request.ChatRequest;
++import dev.langchain4j.model.chat.response.ChatResponse;
++import dev.langchain4j.service.UserMessage;
++import dev.langchain4j.service.V;
++import java.util.List;
++import java.util.Map;
++import org.junit.jupiter.api.Test;
++
++/**
++ * The tool executions of an agent running inside a parallel mapper are recorded by the {@link AgentMonitor}
++ * under the mapped invocation that made them ({@code <name>_0}, {@code <name>_1}, ...), not dropped because the
++ * tool events carry the plain agent id of the shared subagent.
++ */
++class ParallelMapperAgentMonitorTest {
++
++    public interface Searcher {
++
++        @UserMessage("Search {{topic}}")
++        @Agent(name = "searcher", outputKey = "result")
++        String search(@V("topic") String topic);
++    }
++
++    public static class SearchTools {
++
++        @Tool("Searches for a topic")
++        public String lookup(@P(name = "topic") String topic) {
++            return "results for " + topic;
++        }
++    }
++
++    private static ChatModel modelCallingLookupBeforeAnswering() {
++        return new ChatModel() {
++            @Override
++            public ChatResponse doChat(ChatRequest chatRequest) {
++                boolean toolAlreadyCalled = chatRequest.messages().stream()
++                        .anyMatch(message -> message instanceof ToolExecutionResultMessage);
++                if (toolAlreadyCalled) {
++                    return ChatResponse.builder()
++                            .aiMessage(AiMessage.from("done"))
++                            .build();
++                }
++                dev.langchain4j.data.message.UserMessage userMessage = (dev.langchain4j.data.message.UserMessage)
++                        chatRequest.messages().get(chatRequest.messages().size() - 1);
++                String topic = userMessage.singleText().substring("Search ".length());
++                return ChatResponse.builder()
++                        .aiMessage(AiMessage.from(ToolExecutionRequest.builder()
++                                .id("1")
++                                .name("lookup")
++                                .arguments("{\"topic\": \"" + topic + "\"}")
++                                .build()))
++                        .build();
++            }
++        };
++    }
++
++    @Test
++    void agent_monitor_records_the_tool_executions_of_each_mapped_invocation() {
++        AgentMonitor monitor = new AgentMonitor();
++
++        Searcher searcher = AgenticServices.agentBuilder(Searcher.class)
++                .chatModel(modelCallingLookupBeforeAnswering())
++                .tools(new SearchTools())
++                .build();
++
++        UntypedAgent mapper = AgenticServices.parallelMapperBuilder()
++                .subAgents(searcher)
++                .itemsProvider("topics")
++                .outputKey("results")
++                .listener(monitor)
++                .build();
++
++        mapper.invoke(Map.of("topics", List.of("first topic", "second topic")));
++
++        List<AgentInvocation> mappedInvocations =
++                monitor.successfulExecutions().get(0).topLevelInvocations().nestedInvocations();
++        assertThat(mappedInvocations).hasSize(2);
++        assertThat(mappedInvocations)
++                .extracting(invocation -> invocation.agent().agentId())
++                .containsExactlyInAnyOrder("searcher$0_0", "searcher$0_1");
++        for (AgentInvocation mappedInvocation : mappedInvocations) {
++            assertThat(mappedInvocation.toolExecutions()).hasSize(1);
++            assertThat(mappedInvocation.toolExecutions().get(0).request().name())
++                    .isEqualTo("lookup");
++            String topic = (String) mappedInvocation.inputs().get("topic");
++            assertThat(mappedInvocation.toolExecutions().get(0).result()).isEqualTo("results for " + topic);
++        }
++    }
++}
 ```
 
 ---
 
-### Incident Patch 2: `b4495f5c` (2026-12-14)
-**Commit Message**: TypeSafe: support images in decision model input (#6754)
-
-## Issue
-Closes #6713
-
-Supersedes #6714 (closed after its fork was deleted). Same change,
-rebased on the typed `DecisionInput` from #6739/#6741.
+### Incident Patch 2: `02d9fd23` (2026-12-15)
+**Commit Message**: Decision Services: add instructions to the builder (#7595)
 
 ## Change
 
-`TypeSafeDecisionModel` now accepts PNG/JPEG images (base64), sent as
-System One [`assets`](https://docs.typesafe.ai/go/images) with the
-`TypeSafe-Danger-Zone-Images: true` header. Other formats and URL images
-throw `UnsupportedFeatureException`; size limits are left to the server.
-Requests without images are unchanged. Images inside a conversation
-(`inputMessages(...)`) are still unsupported and throw
-`UnsupportedFeatureException`, as before.
+`DecisionRequest.Builder.instructions(String)` (since 1.25.0) lets the
+low-level API send rules that apply to all questions of a request, such
+as definitions of terms or what to ignore in the input. Decision
+Services had no way to set them.
 
-Each image is replaced in the input by a random reference that is new
-for each request, because the server replaces every occurrence of a
-reference in the request: text of the input cannot contain it by chance.
-
-A list of contents:
+`DecisionServices.Builder` now has `instructions(String)`: one text for
+all methods of the service, sent with every request (synchronous and
+asynchronous). Blank instructions fail at `build()`, like in the
+low-level builder.
 
 ```java
-DecisionRequest.builder()
-        .inputContents(List.of(
-                TextContent.from("Is it damaged?"),
-                ImageContent.from(base64Png, "image/png"),
-                ImageContent.from(base64Jpeg, "image/jpeg")))
-        .question("damaged", YesNoQuestion.from("Is the item dam
-
-**File**: `docs/docs/integrations/decision-models/index.md` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@ sidebar_position: 0
- | [Ollama](/integrations/decision-models/ollama)                      | `langchain4j-ollama`           | ✅/✅/✅                             | ✅                     | text, structured, image, conversation | ✅                            | ❌                                               | ✅                                         | ✅                                                               | ✅                                                                                  | 🆘                                                 |
- | [OpenAI](/integrations/decision-models/open-ai)                     | `langchain4j-open-ai`          | ✅/✅/✅                             | ✅                     | text, structured, image, conversation | ✅                            | ✅                                               | ✅                                         | ✅                                                               | ❌                                                                                  | ✅                                                 |
- | [OpenAI Official](/integrations/decision-models/open-ai)            | `langchain4j-open-ai-official` | ✅/✅/✅                             | ✅                     | text, structured, image, conversation | ✅                            | ✅                                               | ✅                                         |                                                                 | ❌                                                                                  | ✅                                                 |
--| [TypeSafe](/integrations/decision-models/typesafe)                  | `langchain4j-typesafe`         | ✅/✅/✅                             | ✅                     | text, structured, conversation | ✅                            | ❌                                               | ✅                                         | ✅                                                               | ✅ (any server implementing the System One API, see [here](/integrations/decision-models/typesafe#other-servers)) | 🆘                                                 |
-+| [TypeSafe](/integrations/decision-models/typesafe)                  | `langchain4j-typesafe`         | ✅/✅/✅                             | ✅                     | text, structured, image, conversation | ✅                            | ❌                                               | ✅                                         | ✅                                                               | ✅ (any server implementing the System One API, see [here](/integrations/decision-models/typesafe#other-servers)) | 🆘                                                 |
- 
- Legend:
- 
+SupportDesk supportDesk = DecisionServices.builder(SupportDesk.class)
+        .decisionModel(decisionModel)
+        .instructions("The tickets come from users of an invoicing app. "
+                + "An 'export' is a PDF export of an invoice. Ignore greetings and signatures.")
+        .build();
 ```
 
-**File**: `docs/docs/integrations/decision-models/typesafe.md` (modified, +30/-5)
+New API (the class is `@Experimental`):
+- `DecisionServices.Builder.instructions(String)`, and the `protected`
+getter `instructions()` for `DecisionServicesFactory` implementations
+- `DecisionServiceConfig.instructions()` and
+`DecisionServiceConfig.Builder.instructions(String)` (`@Internal`, for
+frameworks)
+
+A request built by a framework with `Deci
+
+**File**: `docs/docs/tutorials/decision-services.md` (modified, +16/-1)
 ```diff
-@@ -86,12 +86,35 @@ The model supports the `YesNoQuestion`, `ChoiceQuestion` and `ScaleQuestion` que
- In the TypeSafe documentation, yes/no questions are called "noul" questions, scale questions are called "score"
- questions, and the input is called the "state". A scale level with a description (`level(label, description)`) is
- sent as an object with a `label` and a `description`.
--The API accepts text only: text contents are sent as their text, and images throw an `UnsupportedFeatureException`
--without calling the API. A conversation (`inputMessages(...)`) is sent as a
--[transcript](/tutorials/decision-models#conversations), as `{"messages": [...]}`; images in it throw an
--`UnsupportedFeatureException`.
-+Text contents are sent as their text, and images as described in [Images](#images). A conversation
-+(`inputMessages(...)`) is sent as a [transcript](/tutorials/decision-models#conversations), as `{"messages": [...]}`;
-+images in it throw an `UnsupportedFeatureException`.
- The confidence of choice and scale answers is computed by the server.
+@@ -333,7 +333,7 @@ Team team = supportDesk.route(ticket, DecisionRequestParameters.builder()
  
-+### Images
-+
-+Jev 1.13 and later can judge images. This is an [experimental feature](https://docs.typesafe.ai/go/images) of the
-+API: TypeSafe says it is not ready for production yet, and its format and limits can change between releases.
-+Images can be part of a list of contents (`inputContents(...)`), or values of named fields (`inputFields(...)`), so
-+that a question can refer to them by name:
+ Often the answer depends on rules: what counts as spam, what a community allows, when a ticket is urgent.
+ The model uses such rules wherever they appear, in the question or in the input,
+-so Decision Services have no separate attributes for them. Use whichever is simpler:
++so `@Decide` has no separate attributes for them. Use whichever is simpler:
+ 
+ - **Rules that never change** belong in the question.
+   Java text blocks keep longer questions readable:
+@@ -346,6 +346,21 @@ so Decision Services have no separate attributes for them. Use whichever is simp
+ boolean isSpam(String comment);
+ ```
+ 
++- **Rules that apply to all questions of the service**, such as definitions of terms or what to ignore in the input,
++  are set once with `instructions(...)` on the builder (since 1.26.0), and are sent with every request
++  (see [Instructions for all questions](/tutorials/decision-models#instructions-for-all-questions)):
 +
 +```java
-+DecisionRequest request = DecisionRequest.builder()
-+        .inputFields(Map.of(
-+                "comment", "Arrived like this",
-+                "photo", ImageContent.from(base64Image, "image/jpeg")))
-+        .question("damaged", YesNoQuestion.from("Is the item in `photo` damaged?"))
++SupportDesk supportDesk = DecisionServices.builder(SupportDesk.class)
++        .decisionModel(decisionModel)
++        .instructions("The tickets come from users of an invoicing app. "
++                + "An 'export' is a PDF export of an invoice. Ignore greetings and signatures.")
 +        .build();
 +```
 +
-+Each image is sent as an asset, and replaced in the input by a random reference that the server replaces with the
-+image. When the request contains images, the `TypeSafe-Danger-Zone-Images: true` header is sent to enable the feature.
-+Only PNG and JPEG images given as base64 data are supported: other formats and images given by URL throw an
-+`UnsupportedFeatureException` without calling the API. Other limits are checked by the server, see the
-+[TypeSafe documentation](https://docs.typesafe.ai/go/images): for example, each side must be 280 to 1568 pixels, an
-+image can be at most 16 MiB and the request body at most 32 MiB.
-+Like all models, decision models answer less reliably about images than about text, so keep the questions simple.
++  Only put text you trust in the instructions: text written by users, or taken from documents or tool results,
++  belongs in the arguments of the methods.
 +
- Answers are validated against the request: a missing answer, an answer of the wrong type, an option that was not
- offered, a probability outside of 0 to 1, or a scale mean outside of the levels throws
- `InvalidDecisionResponseException`. Levels of a scale answer without a reported probability get a probability of 0.
-@@ -129,7 +152,9 @@ Values are written to JSON as they are, so a `Map` value becomes a JSON object a
- A custom parameter with the same name as a parameter that LangChain4j sends, such as `model`, replaces it. To choose
- the model, use `modelName(...)`: a `model` custom parameter is not reflected in `modelName()` or in what listeners
- receive. Answers are always read against the questions of the `DecisionRequest`, so do not replace `questions` or
--`state`.
-+`state`. Images in the input are sent as `assets` that the `state` refers to, so a request with images and a custom
-+`state` or `assets` fails with an `IllegalArgumentException`. If the request has no images but a custom `assets`, the
-+`TypeSafe-Danger-Zone-Images: true` header is sent.
+ - **Rules that differ per call** (per customer, per tenant, loaded from a database or from configuration)
+   are passed as a parameter, and are sent as part of the input:
  
- Passing the parameters class of another decision model to `TypeSafeDecisionModel` fails with an
- `IllegalArgumentException`. `DecisionRequestParameters.builder()`, which has only the parameters common to all
 ```
 
-**File**: `langchain4j-typesafe/src/main/java/dev/langchain4j/model/typesafe/TypeSafeDecisionModel.java` (modified, +4/-3)
+**File**: `langchain4j/src/main/java/dev/langchain4j/service/decision/DecisionServices.java` (modified, +36/-0)
 ```diff
-@@ -41,9 +41,10 @@
-  *         .modelName("jev-latest")
-  *         .build();
-  * }</pre>
-- * The input can be text, named fields (sent as a JSON object), a list of text contents, or a conversation (sent as a
-- * JSON transcript, {@code {"messages": [...]}}); images are not supported and throw an
-- * {@link dev.langchain4j.exception.UnsupportedFeatureException}.
-+ * The input can be text, named fields (sent as a JSON object), a list of contents, or a conversation (sent as a
-+ * JSON transcript, {@code {"messages": [...]}}). PNG and JPEG images given as base64 data are supported in a list of
-+ * contents and as values of named fields (sent as System One assets); images in a conversation, images given by URL and
-+ * other formats throw an {@link dev.langchain4j.exception.UnsupportedFeatureException}.
-  *
-  * @since 1.21.0
-  */
-```
-
-**File**: `langchain4j-typesafe/src/main/java/dev/langchain4j/model/typesafe/internal/TypeSafeClient.java` (modified, +5/-0)
-```diff
-@@ -81,6 +81,11 @@ private HttpRequest toHttpRequest(TypeSafeRequest request) {
-         if (authorizationHeader != null) {
-             builder.addHeader("Authorization", authorizationHeader);
-         }
-+        if (request.assets != null
-+                || request.customParameters != null && request.customParameters.containsKey("assets")) {
-+            // images are an experimental feature that the API accepts only with this header
-+            builder.addHeader("TypeSafe-Danger-Zone-Images", "true");
-+        }
-         Map<String, String> customHeaders = customHeadersSupplier.get();
-         if (customHeaders != null) {
-             customHeaders.forEach(builder::addHeader);
-```
-
-**File**: `langchain4j-typesafe/src/main/java/dev/langchain4j/model/typesafe/internal/TypeSafeMapper.java` (modified, +74/-16)
-```diff
-@@ -7,7 +7,9 @@
+@@ -9,13 +9,15 @@
  
- import dev.langchain4j.Internal;
- import dev.langchain4j.exception.InvalidDecisionResponseException;
-+import dev.langchain4j.data.image.Image;
- import dev.langchain4j.data.message.Content;
-+import dev.langchain4j.data.message.ImageContent;
- import dev.langchain4j.data.message.ToolExecutionResultMessage;
- import dev.langchain4j.data.message.UserMessage;
- import dev.langchain4j.data.message.ChatMessage;
-@@ -34,7 +36,9 @@
- import java.util.ArrayList;
- import java.util.LinkedHashMap;
- import java.util.List;
-+import java.util.Locale;
+ import dev.langchain4j.Experimental;
+ import dev.langchain4j.model.decision.DecisionModel;
++import dev.langchain4j.model.decision.request.DecisionRequest;
+ import dev.langchain4j.spi.services.DecisionServicesFactory;
+ import java.lang.reflect.InvocationHandler;
+ import java.lang.reflect.Method;
+ import java.lang.reflect.Modifier;
+ import java.lang.reflect.Proxy;
+ import java.util.HashMap;
  import java.util.Map;
-+import java.util.UUID;
- import org.jspecify.annotations.Nullable;
++import org.jspecify.annotations.Nullable;
  
  /**
-@@ -46,6 +50,9 @@ public final class TypeSafeMapper {
+  * Creates implementations of Java interfaces whose methods are answered by a {@link DecisionModel}.
+@@ -107,6 +109,7 @@ public static class Builder<T> {
+         private final Class<T> serviceInterface;
+         private DecisionModel decisionModel;
+         private ThresholdProvider thresholdProvider;
++        private @Nullable String instructions;
  
-     private static final double PROBABILITY_TOLERANCE = 1e-6;
+         protected Builder(Class<T> serviceInterface) {
+             this.serviceInterface = ensureNotNull(serviceInterface, "serviceInterface");
+@@ -128,6 +131,27 @@ public Builder<T> thresholdProvider(ThresholdProvider thresholdProvider) {
+             return this;
+         }
  
-+    private static final Map<String, String> IMAGE_FORMATS =
-+            Map.of("image/png", "png", "image/jpeg", "jpeg", "image/jpg", "jpg");
++        /**
++         * Sets instructions that apply to all questions of every method of the service, for example context about
++         * the inputs or definitions of the terms used in the questions ("The tickets come from users of an invoicing
++         * app. An 'export' is a PDF export of an invoice."). They are sent with every request, see
++         * {@link DecisionRequest.Builder#instructions(String)}.
++         * <p>
++         * Only put text you trust here: never content written by users or taken from documents or tool results, as
++         * such content can contain text written to influence the decision (prompt injection). That kind of content
++         * belongs in the arguments of the methods.
++         *
++         * @param instructions the instructions, or {@code null} (the default) for none. Must not be blank:
++         *                     {@link #build()} throws an {@link IllegalArgumentException} for empty or blank
++         *                     instructions.
++         * @return {@code this}.
++         * @since 1.26.0
++         */
++        public Builder<T> instructions(@Nullable String instructions) {
++            this.instructions = instructions;
++            return this;
++        }
 +
-     private TypeSafeMapper() {}
- 
-     public static TypeSafeRequest toTypeSafeRequest(DecisionRequest request) {
-@@ -56,7 +63,9 @@ public static TypeSafeRequest toTypeSafeRequest(DecisionRequest request) {
+         protected Class<T> serviceInterface() {
+             return serviceInterface;
          }
-         TypeSafeRequest typeSafeRequest = new TypeSafeRequest();
-         typeSafeRequest.model = request.modelName();
--        typeSafeRequest.state = state(request.input());
-+        Assets assets = new Assets();
-+        typeSafeRequest.state = state(request.input(), assets);
-+        typeSafeRequest.assets = assets.byReference.isEmpty() ? null : assets.byReference;
-         typeSafeRequest.questions = new LinkedHashMap<>();
-         request.questions()
-                 .forEach((name, question) ->
-@@ -70,29 +79,40 @@ public static TypeSafeRequest toTypeSafeRequest(DecisionRequest request) {
-                         + "Either add the instructions to the questions in the custom 'questions', "
-                         + "or remove the custom 'questions'");
-             }
-+            if (typeSafeRequest.assets != null
-+                    && (customParameters.containsKey("state") || customParameters.containsKey("assets"))) {
-+                throw new IllegalArgumentException("Images in the input of the DecisionRequest cannot be combined "
-+                        + "with the custom parameter 'state' or 'assets': the images are sent as assets that the state "
-+                        + "refers to. Either send the images only in the input, or send both 'state' and 'assets' as "
-+                        + "custom parameters");
-+            }
-             typeSafeRequest.customParameters = customParameters;
-             // a custom parameter replaces the field of the same name, which is then omitted (not sent twice)
-             if (customParameters.containsKey("model")) typeSafeRequest.model = null;
-             if (customParameters.containsKey("state")) typeSafeRequest.state = null;
-             if (customParameters.containsKey("questions")) typeSafeRequest.questions = null;
-+            if (customParameters.containsKey("assets")) typeSafeRequest.assets = null;
+@@ -140,6 +164,17 @@ protected ThresholdProvider thresholdProvider() {
+             return thresholdProvider;
          }
-         return typeSafeRequest;
-     }
  
--    private static Object state(DecisionInput input) {
-+    private static Object state(DecisionInput input, Assets assets) {
-         if (input instanceof TextInput text) {
-             return text.text();
-         } else if (input instanceof FieldsInput fields) {
--            // text contents are sent as their text, other contents (such as images) are not supported
-             Map<String, Object> state = new LinkedHashMap<>();
--            fields.fields().forEach((name, value) -> state.put(
--                    name,
--                    value instanceof Content || value instanceof List<?> list && !list.isEmpty() && list.get(0) instanceof Content
--                            ? text(value instanceof Content ? List.of(value) : (List<?>) value)
--                            : value));
-+            fields.fields().forEach((name, value) -> {
-+                if (value instanceof Content content) {
-+                    state.put(name, text(List.of(content), assets));
-+                } else if (value instanceof List<?> list && !list.isEmpty() && list.get(0) instanceof Content) {
-+                    state.put(name, text(list, assets));
-+                } else {
-+                    state.put(name, value);
-+                }
-+            });
-             return state;
-         } else if (input instanceof ContentsInput contents) {
--            return text(contents.contents());
-+            return text(contents.contents(), assets);
-         } else if (input instanceof MessagesInput messages) {
-             for (ChatMessage message : messages.messages()) {
-                 List<Content> contents = message instanceof UserMessage userMessage
-@@ -101,7 +121,7 @@ private static Object state(DecisionInput input) {
-                 for (Content content : contents) {
-                     if (!(content instanceof TextContent)) {
-                         throw new UnsupportedFeatureException(
--   
++        /**
++         * The instructions set with {@link #instructions(String)}, or {@code null} when none are set. A builder that
++         * overrides {@link #build()} passes them to {@link DecisionServiceConfig.Builder#instructions(String)}, so that
++         * they are sent.
++         *
++         * @since 1.26.0
++         */
++        protected @Nullable String instructions() {
++            return instructions;
++        }
++
+         public T build() {
+             if (decisionModel == null) {
+                 throw illegalConfiguration(
+@@ -162,6 +197,7 @@ public T build() {
+                     .serviceInterface(serviceInterface)
+                     .decisionModel(decisionModel)
+                     .thresholdProvider(thresholdProvider)
++                    .instructions(instructions)
+                     .build();
+             InvocationHandler handler = (proxy, method, args) -> {
+                 if (method.getDeclaringClass() == Object.class) {
 ```
 
-**File**: `langchain4j-typesafe/src/main/java/dev/langchain4j/model/typesafe/internal/TypeSafeRequest.java` (modified, +6/-0)
+**File**: `langchain4j/src/main/java/dev/langchain4j/service/decision/internal/DecisionMethod.java` (modified, +11/-2)
 ```diff
-@@ -20,6 +20,12 @@ public class TypeSafeRequest {
-     @JsonInclude(NON_NULL)
-     public Map<String, TypeSafeQuestion> questions;
+@@ -356,13 +356,15 @@ public Object invoke(DecisionServiceConfig config, Object[] args) {
+ 
+     /**
+      * Invokes this method synchronously with the given request, typically created with {@link #toRequest(Object[])},
+-     * and returns both its result and the response of the decision model, for frameworks that need the raw answers
++     * with the {@linkplain DecisionServiceConfig#instructions() instructions} of the service unless the request has
++     * its own, and returns both its result and the response of the decision model, for frameworks that need the raw answers
+      * (for example their probabilities or the token usage) whatever the declared return type of the method.
+      *
+      * @return the result of the method as {@link DecisionResult#content() content} (itself a {@link DecisionResult}
+      * when the method declares one) and the response of the model as {@link DecisionResult#response() response}.
+      */
+     public DecisionResult<Object> invokeWithResponse(DecisionServiceConfig config, DecisionRequest request) {
++        request = withInstructions(config, request);
+         DecisionResponse response = config.decisionModel().decide(request);
+         Object result = toResult(response, thresholds(config, request, response));
+         return DecisionResult.builder().content(result).response(response).build();
+@@ -378,7 +380,7 @@ public CompletableFuture<Object> invokeAsync(DecisionServiceConfig config, Objec
+         DecisionRequest request;
+         CompletableFuture<DecisionResponse> source;
+         try {
+-            request = toRequest(args);
++            request = withInstructions(config, toRequest(args));
+             source = ensureNotNull(config.decisionModel().decideAsync(request), "decideAsync result");
+         } catch (RuntimeException e) {
+             return CompletableFuture.failedFuture(e);
+@@ -389,6 +391,13 @@ public CompletableFuture<Object> invokeAsync(DecisionServiceConfig config, Objec
+         return result;
+     }
+ 
++    private static DecisionRequest withInstructions(DecisionServiceConfig config, DecisionRequest request) {
++        if (config.instructions() == null || request.instructions() != null) {
++            return request;
++        }
++        return request.toBuilder().instructions(config.instructions()).build();
++    }
++
+     private Function<String, Double> thresholds(
+             DecisionServiceConfig config, DecisionRequest request, DecisionResponse response) {
+         ThresholdProvider thresholdProvider = config.thresholdProvider();
+```
+
+**File**: `langchain4j/src/main/java/dev/langchain4j/service/decision/internal/DecisionServiceConfig.java` (modified, +32/-3)
+```diff
+@@ -5,11 +5,12 @@
+ import dev.langchain4j.Internal;
+ import dev.langchain4j.model.decision.DecisionModel;
+ import dev.langchain4j.service.decision.ThresholdProvider;
++import org.jspecify.annotations.Nullable;
+ 
+ /**
+- * The configuration of a decision service, shared by all its methods: the service interface, the decision model and
+- * the optional {@link ThresholdProvider}. New options are added here, so that the signatures of
+- * {@link DecisionMethod#invoke(DecisionServiceConfig, Object[])} and
++ * The configuration of a decision service, shared by all its methods: the service interface, the decision model, the
++ * optional {@link ThresholdProvider} and the optional instructions. New options are added here, so that the signatures
++ * of {@link DecisionMethod#invoke(DecisionServiceConfig, Object[])} and
+  * {@link DecisionMethod#invokeAsync(DecisionServiceConfig, Object[])} stay stable for frameworks.
+  */
+ @Internal
+@@ -18,11 +19,16 @@ public final class DecisionServiceConfig {
+     private final Class<?> serviceInterface;
+     private final DecisionModel decisionModel;
+     private final ThresholdProvider thresholdProvider;
++    private final @Nullable String instructions;
+ 
+     private DecisionServiceConfig(Builder builder) {
+         this.serviceInterface = ensureNotNull(builder.serviceInterface, "serviceInterface");
+         this.decisionModel = ensureNotNull(builder.decisionModel, "decisionModel");
+         this.thresholdProvider = builder.thresholdProvider;
++        if (builder.instructions != null && builder.instructions.isBlank()) {
++            throw new IllegalArgumentException("instructions must not be blank; set them to null for no instructions");
++        }
++        this.instructions = builder.instructions;
+     }
+ 
+     public Class<?> serviceInterface() {
+@@ -40,6 +46,16 @@ public ThresholdProvider thresholdProvider() {
+         return thresholdProvider;
+     }
  
 +    /**
-+     * The images, by the reference that stands for each of them in the {@link #state}.
++     * The instructions of the service, or {@code null} when none are set. They are sent with every request of the
++     * service that has no instructions of its own: instructions set on a request by a framework replace them.
++     *
++     * @since 1.26.0
 +     */
-+    @JsonInclude(NON_NULL)
-+    public Map<String, Map<String, String>> assets;
++    public @Nullable String instructions() {
++        return instructions;
++    }
 +
-     @JsonIgnore
-     public Map<String, Object> customParameters;
+     public static Builder builder() {
+         return new Builder();
+     }
+@@ -49,6 +65,7 @@ public static final class Builder {
+         private Class<?> serviceInterface;
+         private DecisionModel decisionModel;
+         private ThresholdProvider thresholdProvider;
++        private @Nullable String instructions;
  
+         public Builder serviceInterface(Class<?> serviceInterface) {
+             this.serviceInterface = serviceInterface;
+@@ -65,6 +82,18 @@ public Builder thresholdProvider(ThresholdProvider thresholdProvider) {
+             return this;
+         }
+ 
++        /**
++         * Sets the instructions of the service, see {@link DecisionServiceConfig#instructions()}.
++         *
++         * @param instructions the instructions, or {@code null} for none. Must not be blank: {@link #build()} throws an
++         *                     {@link IllegalArgumentException} for empty or blank instructions.
++         * @since 1.26.0
++         */
++        public Builder instructions(@Nullable String instructions) {
++            this.instructions = instructions;
++            return this;
++        }
++
+         public DecisionServiceConfig build() {
+             return new DecisionServiceConfig(this);
+         }
 ```
 
-**File**: `langchain4j-typesafe/src/test/java/dev/langchain4j/model/typesafe/TypeSafeDecisionModelIT.java` (modified, +26/-0)
+**File**: `langchain4j/src/test/java/dev/langchain4j/service/decision/DecisionServicesTest.java` (modified, +133/-0)
 ```diff
-@@ -3,6 +3,7 @@
- import static org.assertj.core.api.Assertions.assertThat;
- import static org.assertj.core.api.Assertions.assertThatThrownBy;
- 
-+import dev.langchain4j.data.message.ImageContent;
- import dev.langchain4j.model.decision.DecisionModel;
- import dev.langchain4j.model.decision.common.AbstractDecisionModelIT;
- import dev.langchain4j.model.decision.listener.DecisionModelListener;
-@@ -12,6 +13,7 @@
- import dev.langchain4j.exception.AuthenticationException;
- import dev.langchain4j.model.decision.request.DecisionRequestParameters;
- import java.util.List;
-+import java.util.Map;
+@@ -41,6 +41,8 @@
+ import java.util.concurrent.CompletableFuture;
+ import java.util.concurrent.CompletionStage;
  import org.junit.jupiter.api.Test;
- import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
++import org.junit.jupiter.params.provider.ValueSource;
++import org.junit.jupiter.params.ParameterizedTest;
  
-@@ -71,6 +73,30 @@ void should_decide_async_with_model_name_from_request() throws Exception {
-         assertThat(response.modelName()).isEqualTo("jev-1.13.0");
+ class DecisionServicesTest {
+ 
+@@ -393,6 +395,137 @@ interface SpamFilterWithParameters {
+         boolean isSpam(@V("message") String message, DecisionRequestParameters parameters);
      }
  
-+    // 400 × 400 pixels: TypeSafe needs at least 280 pixels on each side
-+    private static final String RED_SQUARE_ON_WHITE_PNG =
-+            "iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEX////cFBTlJRwCAAAAQklEQVR42u3LMQ0AAAgDsPk3DQYQsJD2bwIAAAAAAAAAAAC0moOiKIqiKIqiKIqiKIqiKIqiKIqiKIqiKF0FAPhrAe2WdDU3mpMPAAAAAElFTkSuQmCC";
++    // instructions
 +
 +    @Test
-+    void should_decide_about_images() {
++    void should_send_instructions_with_every_request() {
 +
-+        // given
-+        DecisionRequest request = DecisionRequest.builder()
-+                .inputFields(Map.of(
-+                        "comment", "The photo of my order",
-+                        "photo", ImageContent.from(RED_SQUARE_ON_WHITE_PNG, "image/png")))
-+                .question("red", YesNoQuestion.from("Does `photo` show a red square?"))
-+                .question("blue", YesNoQuestion.from("Does `photo` show a blue circle?"))
++        MockDecisionModel model = MockDecisionModel.thatAnswersYesNoQuestions(question -> 0.9).thenRepeats();
++        SpamFilter spamFilter = DecisionServices.builder(SpamFilter.class)
++                .decisionModel(model)
++                .instructions("The messages come from a forum about gardening.")
 +                .build();
 +
-+        // when
-+        DecisionResponse response = model.decide(request);
++        spamFilter.isSpam("Buy cheap seeds!");
++        spamFilter.isSpam("My tomatoes are yellow.");
 +
-+        // then
-+        assertThat(response.yesNo("red").probability()).isGreaterThan(0.5);
-+        assertThat(response.yesNo("blue").probability()).isLessThan(0.5);
++        assertThat(model.requests())
++                .extracting(DecisionRequest::instructions)
++                .containsExactly(
++                        "The messages come from a forum about gardening.",
++                        "The messages come from a forum about gardening.");
 +    }
 +
-     @Test
-     void should_fail_with_wrong_api_key() {
- 
++    @Test
++    void should_send_instructions_with_async_requests() {
++
++        MockDecisionModel model = MockDecisionModel.thatAnswersYesNoQuestions(question -> 0.9);
++        AsyncSpamFilter spamFilter = DecisionServices.builder(AsyncSpamFilter.class)
++                .decisionModel(model)
++                .instructions("The messages come from a forum about gardening.")
++                .build();
++
++        assertThat(spamFilter.isSpam("Buy cheap seeds!", DecisionRequestParameters.builder()
++                                .modelName("per-call-model")
++                                .build())
++                        .join())
++                .isTrue();
++
++        assertThat(model.request().instructions()).isEqualTo("The messages come from a forum about gardening.");
++        assertThat(model.request().parameters().modelName()).isEqualTo("per-call-model");
++    }
++
++    @Test
++    void should_send_instructions_together_with_per_call_parameters() {
++
++        MockDecisionModel model = MockDecisionModel.thatAnswersYesNoQuestions(question -> 0.9);
++        SpamFilterWithParameters spamFilter = DecisionServices.builder(SpamFilterWithParameters.class)
++                .decisionModel(model)
++                .instructions("The messages come from a forum about gardening.")
++                .build();
++
++        spamFilter.isSpam(
++                "Buy cheap seeds!",
++                DecisionRequestParameters.builder().modelName("per-call-model").build());
++
++        assertThat(model.request().instructions()).isEqualTo("The messages come from a forum about gardening.");
++        assertThat(model.request().parameters().modelName()).isEqualTo("per-call-model");
++    }
++
++    @Test
++    void should_send_no_instructions_by_default() {
++
++        MockDecisionModel model = MockDecisionModel.thatAnswersYesNoQuestions(question -> 0.9);
++        SpamFilter spamFilter = DecisionServices.create(SpamFilter.class, model);
++
++        spamFilter.isSpam("Buy cheap seeds!");
++
++        assertThat(model.request().instructions()).isNull();
++    }
++
++    @Test
++    void should_send_no_instructions_when_they_are_reset_to_null() {
++
++        MockDecisionModel model = MockDecisionModel.thatAnswersYesNoQuestions(question -> 0.9);
++        SpamFilter spamFilter = DecisionServices.builder(SpamFilter.class)
++                .decisionModel(model)
++                .instructions("The messages come from a forum about gardening.")
++                .instructions(null)
++                .build();
++
++        spamFilter.isSpam("Buy cheap seeds!");
++
++        assertThat(model.request().instructions()).isNull();
++    }
++
++    @Test
++    void should_add_the_service_instructions_to_a_request_built_by_a_framework() throws Exception {
++
++        MockDecisionModel model = MockDecisionModel.thatAnswersYesNoQuestions(question -> 0.9);
++        DecisionMethod method = DecisionMethod.from(SpamFilter.class.getMethod("isSpam", String.class));
++        DecisionServiceConfig config = DecisionServiceConfig.builder()
++                .serviceInterface(SpamFilter.class)
++                .decisionModel(model)
++                .instructions("service instructions")
++                .build();
++
++        method.invokeWithResponse(config, method.toRequest(new Object[] {"Buy cheap seeds!"}));
++
++        assertThat(model.request().instructions()).isEqualTo("service instructions");
++    }
++
++    @Test
++    void should_keep_the_instructions_of_a_request_built_by_a_framework() throws Exception {
++
++        MockDecisionModel model = MockDecisionModel.thatAnswersYesNoQuestions(question -> 0.9);
++        DecisionMethod method = DecisionMethod.from(SpamFilter.class.getMethod("isSpam", String.class));
++        DecisionServiceC
 ```
 
-**File**: `langchain4j-typesafe/src/test/java/dev/langchain4j/model/typesafe/TypeSafeDecisionModelTest.java` (modified, +201/-26)
+---
+
+### Incident Patch 3: `25a6e1d2` (2026-12-15)
+**Commit Message**: Docs: fix the ambiguous tools(List.of(..)) snippets in tools.md (#7603)
+
+## Change
+
+Two snippets in `docs/docs/tutorials/tools.md` ("Specifying Tools
+Programmatically" and the return behavior example) pass `List.of(..)` of
+`AiServiceTool`s directly to `AiServices.tools(..)`. That does not
+compile:
+
+```
+reference to tools is ambiguous: both method tools(java.util.Collection<java.lang.Object>) and method tools(java.util.List<dev.langchain4j.service.tool.AiServiceTool>) in dev.langchain4j.service.AiServices match
+```
+
+`List.of(..)` is a poly expression, so both overloads apply. The
+snippets now declare a `List<AiServiceTool>` first and pass it, and a
+short note explains why.
+
+Docs only, no code change.
+
+## General checklist
+- [x] There are no breaking changes
+- [ ] I have added unit and/or integration tests for my change
+- [ ] The tests cover both positive and negative cases
+- [ ] I have manually run all the unit and integration tests in the
+module I have added/changed, and they are all green
+- [x] I have added/updated the
+[documentation](https://github.com/langchain4j/langchain4j/tree/main/docs/docs)
+- [ ] I have added an example in the [examples
+repo](https://github.com/langchain4j/
+
+**File**: `docs/docs/tutorials/tools.md` (modified, +10/-2)
 ```diff
-@@ -158,6 +158,63 @@ void should_send_custom_parameters_set_on_builder() throws Exception {
-         assertThat(body).containsOnlyOnce("\"questions\"");
-     }
+@@ -1241,12 +1241,18 @@ AiServiceTool tool = AiServiceTool.builder()
+         .toolExecutor(toolExecutor)
+         .build();
  
-+    @ParameterizedTest
-+    @CsvSource({"state", "assets"})
-+    void should_reject_images_together_with_custom_state_or_assets_without_calling_the_api(String parameter) {
++List<AiServiceTool> aiServiceTools = List.of(tool);
 +
-+        // given
-+        MockHttpClient httpClient = MockHttpClient.thatAlwaysResponds(ok(DAMAGED_RESPONSE));
-+        TypeSafeDecisionModel model = model(httpClient);
-+        DecisionRequest request = DecisionRequest.builder()
-+                .inputFields(Map.of("photo", ImageContent.from("iVBORw0KGgo=", "image/png")))
-+                .question("damaged", YesNoQuestion.from("Is the item in `photo` damaged?"))
-+                .parameters(TypeSafeDecisionRequestParameters.builder()
-+                        .customParameters(Map.of(parameter, Map.of()))
-+                        .build())
-+                .build();
-+
-+        // when-then
-+        assertThatThrownBy(() -> model.decide(request))
-+                .isInstanceOf(IllegalArgumentException.class)
-+                .hasMessage("Images in the input of the DecisionRequest cannot be combined with the custom parameter "
-+                        + "'state' or 'assets': the images are sent as assets that the state refers to. Either send "
-+                        + "the images only in the input, or send both 'state' and 'assets' as custom parameters");
-+        assertThat(model.decideAsync(request))
-+                .failsWithin(Duration.ofSeconds(1))
-+                .withThrowableOfType(ExecutionException.class)
-+                .withCauseInstanceOf(IllegalArgumentException.class);
-+        assertThat(httpClient.requests()).isEmpty();
-+    }
-+
-+    @Test
-+    void should_send_images_header_with_custom_assets() {
-+
-+        // given
-+        MockHttpClient httpClient = MockHttpClient.thatAlwaysResponds(ok(DAMAGED_RESPONSE));
-+        Map<String, Object> assets =
-+                Map.of("{{photo}}", Map.of("type", "image", "format", "png", "data_base64", "iVBORw0KGgo="));
-+        TypeSafeDecisionModel model = TypeSafeDecisionModel.builder()
-+                .httpClientBuilder(new MockHttpClientBuilder(httpClient))
-+                .apiKey("test-key")
-+                .modelName("jev-latest")
-+                .customParameters(Map.of("state", Map.of("photo", "{{photo}}"), "assets", assets))
-+                .build();
-+
-+        // when
-+        model.decide(DecisionRequest.builder()
-+                .input("replaced by the custom state")
-+                .question("damaged", YesNoQuestion.from("Is the item in `photo` damaged?"))
-+                .build());
-+
-+        // then
-+        HttpRequest request = httpClient.request();
-+        assertThat(request.headers().get("TypeSafe-Danger-Zone-Images")).containsExactly("true");
-+        assertThat(Json.fromJson(request.body(), Map.class))
-+                .containsEntry("state", Map.of("photo", "{{photo}}"))
-+                .containsEntry("assets", assets);
-+        assertThat(request.body()).containsOnlyOnce("\"assets\"");
-+    }
-+
-     @Test
-     void should_replace_builder_custom_parameters_per_request() throws Exception {
+ Assistant assistant = AiServices.builder(Assistant.class)
+     .chatModel(chatModel)
+-    .tools(List.of(tool))
++    .tools(aiServiceTools)
+     .build();
+ ```
  
-@@ -371,27 +428,167 @@ void should_reject_images_in_conversation_without_calling_the_api() {
-         // when-then
-         assertThatThrownBy(() -> model(httpClient).decide(request))
-                 .isInstanceOf(UnsupportedFeatureException.class)
--                .hasMessage("TypeSafe supports only text input, but the input contains IMAGE");
-+                .hasMessage("TypeSafe supports only text in a conversation, but it contains IMAGE");
-         assertThat(httpClient.requests()).isEmpty();
-     }
++Declare the list as a `List<AiServiceTool>` before you pass it, as above. Written directly in the call,
++`.tools(List.of(tool))` does not compile: the call is ambiguous, because `tools(...)` also accepts a collection of
++objects with `@Tool` methods.
++
+ To guard a programmatic tool, set its [tool guardrails](/tutorials/tool-guardrails#aiservicetool) on the
+ `AiServiceTool` builder:
  
-+    private static final String DAMAGED_RESPONSE = """
-+            {"model": "jev-1.14.0", "answers": {"damaged": {"type": "noul", "noul": 0.9}}}
-+            """;
+@@ -1308,9 +1314,11 @@ AiServiceTool weatherTool = AiServiceTool.builder()
+         // ReturnBehavior.TO_LLM by default
+         .build();
+ 
++List<AiServiceTool> aiServiceTools = List.of(bookingTool, closeTool, weatherTool);
 +
-+    @Test
-+    void should_send_images_as_assets() {
-+
-+        // given
-+        MockHttpClient httpClient = MockHttpClient.thatAlwaysResponds(ok(DAMAGED_RESPONSE));
-+        TypeSafeDecisionModel model = model(httpClient);
-+
-+        // when
-+        model.decide(DecisionRequest.builder()
-+                .inputContents(List.of(
-+                        TextContent.from("Is it damaged?"),
-+                        ImageContent.from("iVBORw0KGgo=", "image/png"),
-+                        ImageContent.from("/9j/4AAQ", "image/jpeg")))
-+                .question("damaged", YesNoQuestion.from("Is the item damaged?"))
-+                .build());
-+
-+        // then
-+        HttpRequest request = httpClient.request();
-+        assertThat(request.headers().get("TypeSafe-Danger-Zone-Images")).containsExactly("true");
-+        Map<?, ?> body = Json.fromJson(request.body(), Map.class);
-+        List<String> references = imageReferences(body);
-+        assertThat(references).hasSize(2).allMatch(reference -> reference.matches(IMAGE_REFERENCE));
-+        assertThat(body.get("state"))
-+             
+ Assistant assistant = AiServices.builder(Assistant.class)
+     .chatModel(chatModel)
+-    .tools(List.of(bookingTool, closeTool, weatherTool))
++    .tools(aiServiceTools)
+     .build();
+ ```
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7585** (2026-12-14): Update Jackson to 2.23.1 and 3.3.1 (@dliubarskyi)
-- **PR #7584** (2026-12-14): Update JSqlParser from 4.9 to 5.2 and keep SQL filter behaviour (@dliubarskyi)
-- **PR #7577** (2026-12-14): Update dependency org.apache.httpcomponents.core5:httpcore5 to v5.5.1 (@renovate[bot])
-- **PR #7554** (2026-12-11): Docs: link the planned release dates from the stability page (@dliubarskyi)
-- **PR #7552** (2026-12-14): Update Node.js to v26 (@renovate[bot])
-- **PR #7551** (2026-12-11): Caching proxy ITs: reach the caching proxies over HTTPS (@dliubarskyi)
+- **PR #7603** (2026-12-15): Docs: fix the ambiguous tools(List.of(..)) snippets in tools.md (@dliubarskyi)
+- **PR #7599** (2026-12-15): Add the TypeSafe Spring Boot starters to the BOM and document them (@dliubarskyi)
+- **PR #7598** (closed): fix(agentic): do not truncate or wrap around a number converted to an integral agent argument (@harmeet651)
+- **PR #7596** (2026-12-15): Tool hints: let tool call policies decide by what a tool does (@dliubarskyi)
+- **PR #7595** (2026-12-15): Decision Services: add instructions to the builder (@dliubarskyi)
+- **PR #7594** (2026-12-15): DecisionScoringModel: score refused segments instead of failing the whole call (@dliubarskyi)
 
 ---
 
@@ -1360,28 +1787,41 @@ DecisionRequest.builder()
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update Jackson to 2.23.1 and 3.3.1
+## X. Record tool executions of parallel mapper copies in AgentMonitor
 
 **RULE**:
-When implementing operations in `langchain4j-core-jackson3/src/main/java/dev/langchain4j/jackson3/Jackson3Defaults.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/agent/AgentBuilder.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b736da08`: Update Jackson to 2.23.1 and 3.3.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c3e4fbec`: Record tool executions of parallel mapper copies in AgentMonitor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `langchain4j-core-jackson3/src/main/java/dev/langchain4j/jackson3/Jackson3Defaults.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/agent/AgentBuilder.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-                .enable(MapperFeature.DEFAULT_VIEW_INCLUSION)
+import dev.langchain4j.agentic.internal.CurrentAgentInvocation;
+import dev.langchain4j.service.tool.AiServiceTool;
+            aiServices.beforeToolExecution(beforeToolExecution -> beforeAgentToolExecution(
+                    agentListener,
+                    CurrentAgentInvocation.resolve(agent, beforeToolExecution.invocationContext()),
+                    beforeToolExecution));
+            aiServices.afterToolExecution(afterToolExecution -> afterAgentToolExecution(
+                    agentListener,
+                    CurrentAgentInvocation.resolve(agent, afterToolExecution.invocationContext()),
+                    afterToolExecution));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+import dev.langchain4j.service.tool.AiServiceTool;
+            aiServices.beforeToolExecution(
+                    beforeToolExecution -> beforeAgentToolExecution(agentListener, agent, beforeToolExecution));
+            aiServices.afterToolExecution(
+                    afterToolExecution -> afterAgentToolExecution(agentListener, agent, afterToolExecution));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b736da08` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c3e4fbec` are properly handled with clean fallback behavior.

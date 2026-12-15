@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T20:55:26.761Z",
+  "updated_at": "2026-12-15T21:10:09.153Z",
   "stats": {
-    "total_discovered": 18874,
-    "approved_pending_harvest": 17961,
+    "total_discovered": 18876,
+    "approved_pending_harvest": 17963,
     "harvested_count": 0,
     "rejected_count": 913,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17899,
+      "COMMUNITY_AND_EXPERT": 17901,
       "OFFICIAL_DOCUMENTATION": 555,
       "STANDARDS_AND_SPECIFICATIONS": 236,
       "ENGINEERING_BLOGS": 11,
@@ -408867,6 +408867,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md",
         "fileName": "mikelikesdesign-swiftui-experiments-learnings.md"
+      }
+    },
+    "SRC-0E61CD1C14B9": {
+      "id": "SRC-0E61CD1C14B9",
+      "url": "https://github.com/Kludex/uvicorn/compare/0.55.0...0.56.0",
+      "title": "https://github.com/Kludex/uvicorn/compare/0.55.0...0.56.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T21:10:08.743Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md",
+        "fileName": "microsoft-agent-governance-toolkit-learnings.md"
+      }
+    },
+    "SRC-2232D029038B": {
+      "id": "SRC-2232D029038B",
+      "url": "https://github.com/fastapi/fastapi/compare/0.165.0...0.165.2",
+      "title": "https://github.com/fastapi/fastapi/compare/0.165.0...0.165.2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T21:10:09.153Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md",
+        "fileName": "microsoft-agent-governance-toolkit-learnings.md"
       }
     }
   }

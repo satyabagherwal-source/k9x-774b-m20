@@ -19202,3 +19202,8 @@
 | `CYCLE-20261215-G2WL` | `2026-12-15T20:51:49.557Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14223` | Yes (`85948e28...`) |
 | `CYCLE-20261215-JNUT` | `2026-12-15T20:54:36.677Z` | `zvec-ai/zvec-grep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14224, Rule 14225, Rule 14226` | Yes (`e0ba03fd...`) |
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T20:55:26.571Z` | `mikelikesdesign-swiftui-experiments` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-081D6BB4` [Domain D] | Yes (`97e828ae...`) |
+| `CYCLE-20261215-2BEQ` | `2026-12-15T21:09:07.010Z` | `solidjs/solid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14227` | Yes (`3a722219...`) |
+| `CYCLE-20261215-2FCT` | `2026-12-15T21:09:12.125Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14228` | Yes (`9d697571...`) |
+| `CYCLE-20261215-2HKD` | `2026-12-15T21:09:14.989Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12979` | Yes (`f37f3ca4...`) |
+| `CYCLE-20261215-2JLG` | `2026-12-15T21:09:17.620Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14229` | Yes (`e0c4b8ae...`) |
+| `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T21:10:02.401Z` | `solidjs-solid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-55BE42C2` [Domain K] | Yes (`042550d2...`) |

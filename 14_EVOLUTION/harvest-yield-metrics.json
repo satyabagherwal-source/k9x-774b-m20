@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T20:54:36.690Z",
-  "total_cycles_completed": 18081,
-  "total_learnings_persisted": 18081,
-  "total_rules_promoted": 15401,
+  "last_updated": "2026-12-15T21:09:17.634Z",
+  "total_cycles_completed": 18085,
+  "total_learnings_persisted": 18085,
+  "total_rules_promoted": 15405,
   "history": [
-    {
-      "timestamp": "2026-12-14T21:50:28.926Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T22:03:17.094Z",
-      "repository": "FalkorDB/FalkorDB",
-      "learningId": "learn-github-falkordb-falkordb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T22:03:23.773Z",
-      "repository": "doobidoo/mcp-memory-service",
-      "learningId": "learn-github-doobidoo-mcp-memory-service",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T22:17:24.407Z",
-      "repository": "trufflesecurity/trufflehog",
-      "learningId": "learn-github-trufflesecurity-trufflehog",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T22:17:26.490Z",
       "repository": "SeekStorm/SeekStorm",
@@ -1403,6 +1375,34 @@
       "repository": "zvec-ai/zvec-grep",
       "learningId": "learn-github-zvec-ai-zvec-grep",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T21:09:07.024Z",
+      "repository": "solidjs/solid",
+      "learningId": "learn-github-solidjs-solid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T21:09:12.139Z",
+      "repository": "skyhook-io/radar",
+      "learningId": "learn-github-skyhook-io-radar",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T21:09:15.003Z",
+      "repository": "microsoft/agent-governance-toolkit",
+      "learningId": "learn-github-microsoft-agent-governance-toolkit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T21:09:17.634Z",
+      "repository": "langchain4j/langchain4j",
+      "learningId": "learn-github-langchain4j-langchain4j",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T20:55:27.384Z",
-  "total_records": 4143,
+  "last_updated": "2026-12-15T21:10:10.212Z",
+  "total_records": 4144,
   "domains": {
     "A": {
       "total": 44,
@@ -3802,7 +3802,7 @@
       ]
     },
     "K": {
-      "total": 329,
+      "total": 330,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4132,7 +4132,8 @@
         "domain_intelligence-quality-verification-intelligence-mohamedrejeb-calf-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-trufflesecurity-trufflehog-core-invariants",
         "domain_intelligence-quality-verification-intelligence-trufflesecurity-trufflehog-learnings-core-inva",
-        "DOM-K-80E49DAD"
+        "DOM-K-80E49DAD",
+        "DOM-K-55BE42C2"
       ]
     },
     "L": {
@@ -10633,8 +10634,8 @@
       "title": "Architecture Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-architecture-intelligence-microsoft-agent-gov.md",
       "repository": "microsoft/agent-governance-toolkit",
-      "content_hash": "b0b453873a0b909db6b0e3e272b661e920553f3008d8e856fb749d0ad29f5f2c",
-      "created_at": "2026-12-14T23:34:06.107Z"
+      "content_hash": "a75cefe0f6fdbb16083ecd0ff4ccabacead40a9e01307e2025394cbc339114f6",
+      "created_at": "2026-12-15T21:09:15.900Z"
     },
     "DOM-D-21095CB7": {
       "record_id": "DOM-D-21095CB7",
@@ -10693,8 +10694,8 @@
       "title": "Architecture Intelligence: microsoft-agent-governance-toolkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-learnings-architecture-intelligence-microsoft.md",
       "repository": "microsoft-agent-governance-toolkit-learnings",
-      "content_hash": "5c420e7aa0464a81f9696301fb9b16a760c679a4d3990ff4b654d25c51ee00bc",
-      "created_at": "2026-12-14T23:34:15.808Z"
+      "content_hash": "4f2a674fceb2c1542c15212dc0c7a87389cdf01e94b5f97d8b668865a730f6c9",
+      "created_at": "2026-12-15T21:10:10.212Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants",
@@ -12604,8 +12605,8 @@
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "repository": "langchain4j/langchain4j",
-      "content_hash": "befa541c57d9a8c0a6607be26451c2eb1819fce6d98e382c419178f38b93aa22",
-      "created_at": "2026-12-12T17:47:54.992Z"
+      "content_hash": "e536afa2706b3f433934626bc7c0a4a977bc1f867cb64bf51b4db96171b5c843",
+      "created_at": "2026-12-15T21:09:18.513Z"
     },
     "DOM-D-9936936B": {
       "record_id": "DOM-D-9936936B",
@@ -17066,8 +17067,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "7aa7562a90374afa3485cfe05c3af8354247f9409a7333bb5a73dceab4f2fd61",
-      "created_at": "2026-12-13T17:03:52.390Z"
+      "content_hash": "6c3f5510ad6c699a8f9e3782edff093b75e155c1c0f95edeccac11081fe387d6",
+      "created_at": "2026-12-15T21:09:13.035Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -17177,8 +17178,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "8bc1619c021990de75d3c5c91fe20ba9503c87482bb8dde7ed96bc9268a13141",
-      "created_at": "2026-12-13T17:03:57.380Z"
+      "content_hash": "00b9559b5f9fa972731dfc9922424eeb5ca99be81d30722e95aa2d25df31c330",
+      "created_at": "2026-12-15T21:10:07.440Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",
@@ -38776,8 +38777,8 @@
       "title": "Quality & Verification Intelligence: solidjs/solid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-solidjs-solid-quality-verification-intelligence-solidjs-solid-core-invariants.md",
       "repository": "solidjs/solid",
-      "content_hash": "bfe7743002b915afae9b548038e21b6747fa014e77afffb823cc25a5b2b6a043",
-      "created_at": "2026-12-03T07:54:20.918Z"
+      "content_hash": "233e4b1b465829592c02bc25ddb30e177b215e9c8a76ad6c954e12ddafc64e83",
+      "created_at": "2026-12-15T21:09:07.910Z"
     },
     "DOM-K-B3BE81E5": {
       "record_id": "DOM-K-B3BE81E5",
@@ -38827,8 +38828,8 @@
       "title": "Quality & Verification Intelligence: solidjs-solid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-solidjs-solid-learnings-quality-verification-intelligence-solidjs-solid-learning.md",
       "repository": "solidjs-solid-learnings",
-      "content_hash": "f328a143c585dc5e5b6cd9488863b95837e57d34c90cddbaf32aa8be80dffcac",
-      "created_at": "2026-12-03T07:55:05.112Z"
+      "content_hash": "5fc0e472e7c0c9e8a1ee75aeecc43cd9eb96bd7da0df6d0f337b76ea5033edd6",
+      "created_at": "2026-12-15T21:10:05.059Z"
     },
     "domain_intelligence-quality-verification-intelligence-webpack-webpack-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-webpack-webpack-core-invariants",
@@ -73750,6 +73751,40 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-15T20:55:26.494Z"
+    },
+    "DOM-K-55BE42C2": {
+      "record_id": "DOM-K-55BE42C2",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "`docs/RULES-FUNDAMENTALS.md:61`: errored-heal-disposed-reader-4373testts1 errored-heal-memo-reader-4644testt",
+      "content": "errored-heal-disposed-reader-4373.test.ts×1 errored-heal-memo-reader-4644.test.ts×1 errored-memo-over-output-held-reject-4640.test.ts×1 lane-dissolve-disposed-member-4613.test.ts×2 lane-hold-staged-error-4841.test.ts×1 lean.test.ts×2 loading-on-errorboundary-through-4639.test.ts×1 repark-drops-disposed-source.test.ts×1",
+      "content_hash": "042550d2fa6521bffed406cc1cebc8b9532a1a5f9f45b72c31339bc572f758a6",
+      "summary": "boundaries.ts×6 async.ts×1 core.ts×3 lanes.ts×1 scheduler.ts×1 verdict.ts×2 index.ts×1 thinProjection.ts×1 -> errored-heal-disposed-reader-4373.test.ts×1 errored-heal-memo-reader-4644.test.ts×1 errored-memo-over-output-held-reject-4640.test.ts×1 lane",
+      "provenance": {
+        "source_uri": "project://solidjs-solid/solidjs-solid-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "F-3",
+        "author_or_entity": "AI-Builder-Brain Project Learning (solidjs-solid)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of solidjs-solid"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-15T21:10:02.328Z"
     }
   }
 }

@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-15T20:55:26.566Z",
+  "updated_at": "2026-12-15T21:10:02.395Z",
   "statistics": {
-    "total_nodes": 1001,
+    "total_nodes": 1002,
     "total_edges": 357,
     "domain_distribution": {
       "D": 509,
       "M": 1,
       "H": 251,
       "J": 31,
-      "K": 85,
+      "K": 86,
       "L": 24,
       "G": 1,
       "F": 62,
@@ -22307,6 +22307,28 @@
       ],
       "created_at": "2026-12-15T20:55:26.565Z",
       "updated_at": "2026-12-15T20:55:26.565Z"
+    },
+    "DOM-K-55BE42C2": {
+      "id": "DOM-K-55BE42C2",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "`docs/RULES-FUNDAMENTALS.md:61`: errored-heal-disposed-reader-4373testts1 errored-heal-memo-reader-4644testt",
+      "summary": "boundaries.ts×6 async.ts×1 core.ts×3 lanes.ts×1 scheduler.ts×1 verdict.ts×2 index.ts×1 thinProjection.ts×1 -> errored-heal-disposed-reader-4373.test.ts×1 errored-heal-memo-reader-4644.test.ts×1 errored-memo-over-output-held-reject-4640.test.ts×1 lane",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://solidjs-solid/solidjs-solid-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "F-3",
+        "author_or_entity": "AI-Builder-Brain Project Learning (solidjs-solid)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-15T21:10:02.395Z",
+      "updated_at": "2026-12-15T21:10:02.395Z"
     }
   },
   "edges": [

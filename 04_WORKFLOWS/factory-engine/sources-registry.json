@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T20:54:41.958Z",
-    "lastVerified": "2026-12-15T20:54:41.958Z",
+    "lastChecked": "2026-12-15T21:09:21.845Z",
+    "lastVerified": "2026-12-15T21:09:21.845Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-15T20:10:55.184Z",
+    "lastChecked": "2026-12-15T21:09:14.221Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-15T20:10:55.184Z"
+    "lastVerified": "2026-12-15T21:09:14.221Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -294,22 +294,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "microsoft-agent-governance-toolkit": {
-    "name": "agent-governance-toolkit",
+    "name": "microsoft/agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-15T13:27:34.419Z",
-    "lastVerified": "2026-12-15T13:27:34.419Z",
+    "lastChecked": "2026-12-15T21:09:13.350Z",
+    "lastVerified": "2026-12-15T21:09:13.350Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
-    "contentHash": "0a9312af2a7d9891fb4be29ff62a757b9a4f50b95fb468c8c39238f5d25a32ab",
+    "contentHash": "f37f3ca48392a14bf22eb9ceb12a435641f175333265bd76d33377c184a6508f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "531d3c01"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -1775,14 +1774,14 @@
     "officialUrl": "https://github.com/langchain4j/langchain4j",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-14T15:23:52.464Z",
-    "lastVerified": "2026-12-14T15:23:52.464Z",
+    "lastChecked": "2026-12-15T21:09:15.520Z",
+    "lastVerified": "2026-12-15T21:09:15.520Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-langchain4j-langchain4j",
-    "contentHash": "048b0b8de07aff21f980739b460215a8e88555d87e20e0c6633b849044f8614e",
+    "contentHash": "e0c4b8ae55037bd7eda2601317fd17513d75d973b857e94f9e72962bd929e074",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3188,22 +3187,21 @@
     "lastVerified": "2026-12-13T17:03:43.658Z"
   },
   "skyhook-io-radar": {
-    "name": "radar",
+    "name": "skyhook-io/radar",
     "officialUrl": "https://github.com/skyhook-io/radar",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-14T18:34:00.133Z",
-    "lastVerified": "2026-12-14T18:34:00.133Z",
+    "lastChecked": "2026-12-15T21:09:10.043Z",
+    "lastVerified": "2026-12-15T21:09:10.043Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-skyhook-io-radar",
-    "contentHash": "dc972be78ec29ac669b5cf041f9e45f5560fb1e2c915735d72a9d25ce4dca80a",
+    "contentHash": "9d69757154c40d28bb34f27c7b208b0d5b022f82041b639ffaeac6395de3e402",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "25e19f35"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "tensorchord-pgvecto.rs": {
     "name": "pgvecto.rs",
@@ -6837,9 +6835,9 @@
   "ouch-org-ouch": {
     "name": "ouch",
     "officialUrl": "https://github.com/ouch-org/ouch",
-    "lastChecked": "2026-12-14T05:54:58.647Z",
+    "lastChecked": "2026-12-15T21:08:58.761Z",
     "revisionIdentifier": "6df14b05",
-    "lastVerified": "2026-12-14T05:54:58.647Z"
+    "lastVerified": "2026-12-15T21:08:58.761Z"
   },
   "hf-google-embeddinggemma-2": {
     "name": "google/embeddinggemma-2",
@@ -10718,5 +10716,29 @@
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "solidjs-solid": {
+    "name": "solidjs/solid",
+    "officialUrl": "https://github.com/solidjs/solid",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-15T21:09:04.794Z",
+    "lastVerified": "2026-12-15T21:09:04.794Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-solidjs-solid",
+    "contentHash": "3a72221960a0d24a98ca36dc918580733362fa68bd4d855680765b333b779edb",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 24,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "jaywcjlove-devhub": {
+    "name": "DevHub",
+    "officialUrl": "https://github.com/jaywcjlove/DevHub",
+    "lastChecked": "2026-12-15T21:09:03.694Z",
+    "revisionIdentifier": "15d258ec",
+    "lastVerified": "2026-12-15T21:09:03.694Z"
   }
 }
