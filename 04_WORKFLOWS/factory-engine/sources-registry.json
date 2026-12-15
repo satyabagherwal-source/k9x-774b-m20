@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-15T04:53:32.687Z",
-    "lastVerified": "2026-12-15T04:53:32.687Z",
+    "lastChecked": "2026-12-15T05:49:46.675Z",
+    "lastVerified": "2026-12-15T05:49:46.675Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T05:38:15.607Z",
-    "lastVerified": "2026-12-15T05:38:15.607Z",
+    "lastChecked": "2026-12-15T05:49:46.682Z",
+    "lastVerified": "2026-12-15T05:49:46.682Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -418,12 +418,12 @@
     "lastVerified": "2026-12-14T07:09:23.485Z"
   },
   "smallstep-cli": {
-    "name": "smallstep/cli",
+    "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-14T23:57:46.189Z",
-    "lastVerified": "2026-12-14T23:57:46.189Z",
+    "lastChecked": "2026-12-15T05:49:41.671Z",
+    "lastVerified": "2026-12-15T05:49:41.671Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-smallstep-cli",
@@ -432,7 +432,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "fa2a3b4a"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -3575,9 +3576,9 @@
   "pimalaya-himalaya": {
     "name": "himalaya",
     "officialUrl": "https://github.com/pimalaya/himalaya",
-    "lastChecked": "2026-12-13T19:18:11.608Z",
+    "lastChecked": "2026-12-15T05:49:31.687Z",
     "revisionIdentifier": "4a408ddc",
-    "lastVerified": "2026-12-13T19:18:11.608Z"
+    "lastVerified": "2026-12-15T05:49:31.687Z"
   },
   "hf-comfy-org-minimax-h3": {
     "name": "Comfy-Org/MiniMax-H3",
@@ -5472,9 +5473,9 @@
   "pingcap-talent-plan": {
     "name": "talent-plan",
     "officialUrl": "https://github.com/pingcap/talent-plan",
-    "lastChecked": "2026-12-14T01:37:42.977Z",
+    "lastChecked": "2026-12-15T05:49:44.166Z",
     "revisionIdentifier": "8e91311a",
-    "lastVerified": "2026-12-14T01:37:42.977Z"
+    "lastVerified": "2026-12-15T05:49:44.166Z"
   },
   "graykode-abtop": {
     "name": "abtop",
@@ -6030,9 +6031,9 @@
   "databricks-click": {
     "name": "click",
     "officialUrl": "https://github.com/databricks/click",
-    "lastChecked": "2026-12-14T03:47:36.735Z",
+    "lastChecked": "2026-12-15T05:49:39.159Z",
     "revisionIdentifier": "47ff7d1b",
-    "lastVerified": "2026-12-14T03:47:36.735Z"
+    "lastVerified": "2026-12-15T05:49:39.159Z"
   },
   "mariadb-server": {
     "name": "server",
@@ -9255,5 +9256,19 @@
     "lastChecked": "2026-12-15T05:37:58.174Z",
     "revisionIdentifier": "f7213dca",
     "lastVerified": "2026-12-15T05:37:58.174Z"
+  },
+  "m0ntydad0n-pseo-engine-oss": {
+    "name": "pseo-engine-oss",
+    "officialUrl": "https://github.com/m0ntydad0n/pseo-engine-oss",
+    "lastChecked": "2026-12-15T05:49:34.219Z",
+    "revisionIdentifier": "945ce349",
+    "lastVerified": "2026-12-15T05:49:34.219Z"
+  },
+  "touchlab-droidconkotlin": {
+    "name": "DroidconKotlin",
+    "officialUrl": "https://github.com/touchlab/DroidconKotlin",
+    "lastChecked": "2026-12-15T05:49:36.669Z",
+    "revisionIdentifier": "27f3e87c",
+    "lastVerified": "2026-12-15T05:49:36.669Z"
   }
 }
