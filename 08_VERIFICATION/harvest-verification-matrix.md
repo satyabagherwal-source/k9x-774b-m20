@@ -19161,3 +19161,7 @@
 | `CYCLE-20261215-BH0V` | `2026-12-15T16:36:18.031Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14195` | Yes (`e2aea03d...`) |
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T16:36:56.640Z` | `urllib3-urllib3` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-EF5242EA` [Domain D] | Yes (`d000d98c...`) |
 | `CYCLE-20261215-Y4SM` | `2026-12-15T16:53:55.270Z` | `alexellis/k3sup` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14196` | Yes (`9838df39...`) |
+| `CYCLE-20261215-P40E` | `2026-12-15T17:14:53.966Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14197` | Yes (`2835ece3...`) |
+| `CYCLE-20261215-P736` | `2026-12-15T17:14:57.954Z` | `VectifyAI/PageIndex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14198` | Yes (`54b7c0d7...`) |
+| `CYCLE-20261215-UJ1C` | `2026-12-15T17:19:06.720Z` | `aio-libs/aiohttp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14199, Rule 14200, Rule 14201` | Yes (`13041b45...`) |
+| `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T17:19:53.408Z` | `aio-libs-aiohttp` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-675F9622` [Domain H] | Yes (`df39805f...`) |

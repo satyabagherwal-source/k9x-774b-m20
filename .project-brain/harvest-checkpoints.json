@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T16:53:55.286Z",
+  "last_updated": "2026-12-15T17:19:06.741Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3891,14 +3891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authzed-spicedb",
-      "content_hash": "e0c2ea7248768dd8654872325d661bd4bb4dfa56a672953fb398583a342ab998",
-      "verified_at": "2026-12-14T14:06:27.519Z",
+      "content_hash": "2835ece3747af8960f3a2fd87e1a33be1446186bf65aee9bfe783735b265797c",
+      "verified_at": "2026-12-15T17:14:53.984Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T14:06:27.519Z"
+      "last_updated": "2026-12-15T17:14:53.984Z"
     },
     "hashicorp/boundary": {
       "repository": "hashicorp/boundary",
@@ -9996,14 +9996,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vectifyai-pageindex",
-      "content_hash": "71c5df5e63c45addbf2c764f23391df3654655a7d84424cb446968954f883641",
-      "verified_at": "2026-12-14T10:47:35.721Z",
+      "content_hash": "54b7c0d77408a1f6c885f9a42492652b77f7a49dc56b548adea9f05577c86392",
+      "verified_at": "2026-12-15T17:14:57.971Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T10:47:35.721Z"
+      "last_updated": "2026-12-15T17:14:57.971Z"
     },
     "dalance/procs": {
       "repository": "dalance/procs",
@@ -14556,14 +14556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aio-libs-aiohttp",
-      "content_hash": "eaf5cbb4c08c04275c9cc1593ee8ec29dc453b8faba0bacaa5f43c0b7c3f39af",
-      "verified_at": "2026-12-07T12:27:40.767Z",
+      "content_hash": "13041b45fe1327077b8ac3cbc6f86091aeccc843526908dd9033cc2b72fae347",
+      "verified_at": "2026-12-15T17:19:06.740Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T12:27:40.767Z"
+      "last_updated": "2026-12-15T17:19:06.740Z"
     },
     "iPlug2/iPlug2": {
       "repository": "iPlug2/iPlug2",

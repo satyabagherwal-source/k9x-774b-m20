@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-CGDI",
-    "timestamp": "2026-12-13T09:33:49.158Z",
-    "repository": "sharkdp/fd",
-    "learningId": "learn-github-sharkdp-fd",
-    "contentHash": "28ee9706c2c7bc88b36be0cf7d158b172bf0dfa4df2b07382755a7bb2b9b0d93",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-RRP3",
-    "timestamp": "2026-12-13T09:45:43.671Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "a5d7a752f2bc36c9d0ca620df3fe1f54902ad659fe15f9e0c1beab3c7a536b1e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-TL3W",
-    "timestamp": "2026-12-13T09:47:08.444Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "ebd7c87525f1c1146e6471545bfd788844960208323032b0e0a4b954023eb2e1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-TSU7",
     "timestamp": "2026-12-13T09:47:18.463Z",
     "repository": "Qwen/Qwen-Image-2.1",
@@ -7492,6 +7447,51 @@
     "contentHash": "9838df39cb847863b5280f2e62451f29b636dbf6471bbe657ad840ee6e44020c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-P40E",
+    "timestamp": "2026-12-15T17:14:53.966Z",
+    "repository": "authzed/spicedb",
+    "learningId": "learn-github-authzed-spicedb",
+    "contentHash": "2835ece3747af8960f3a2fd87e1a33be1446186bf65aee9bfe783735b265797c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-P736",
+    "timestamp": "2026-12-15T17:14:57.954Z",
+    "repository": "VectifyAI/PageIndex",
+    "learningId": "learn-github-vectifyai-pageindex",
+    "contentHash": "54b7c0d77408a1f6c885f9a42492652b77f7a49dc56b548adea9f05577c86392",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-UJ1C",
+    "timestamp": "2026-12-15T17:19:06.720Z",
+    "repository": "aio-libs/aiohttp",
+    "learningId": "learn-github-aio-libs-aiohttp",
+    "contentHash": "13041b45fe1327077b8ac3cbc6f86091aeccc843526908dd9033cc2b72fae347",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

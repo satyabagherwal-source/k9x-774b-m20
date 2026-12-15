@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T16:54:06.291Z",
+  "last_updated": "2026-12-15T17:20:04.849Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-15T15:53:05.977Z",
@@ -578,7 +578,7 @@
       "staged_for_review": 1
     },
     "authzed-spicedb-learnings.md": {
-      "processed_at": "2026-12-14T14:06:33.455Z",
+      "processed_at": "2026-12-15T17:19:59.035Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -873,9 +873,9 @@
       "staged_for_review": 1
     },
     "aio-libs-aiohttp-learnings.md": {
-      "processed_at": "2026-12-07T12:27:57.483Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-15T17:19:53.408Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "agent-field-agentfield-learnings.md": {
       "processed_at": "2026-12-11T23:58:43.162Z",
@@ -3168,8 +3168,8 @@
       "staged_for_review": 0
     },
     "vectifyai-pageindex-learnings.md": {
-      "processed_at": "2026-12-14T10:48:49.542Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-15T17:20:02.761Z",
+      "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "qdrant-qdrant-learnings.md": {
@@ -4923,7 +4923,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11064,
-  "total_canonical_promoted": 982,
-  "total_staged_for_review": 8244
+  "total_dossiers_evaluated": 11067,
+  "total_canonical_promoted": 983,
+  "total_staged_for_review": 8246
 }

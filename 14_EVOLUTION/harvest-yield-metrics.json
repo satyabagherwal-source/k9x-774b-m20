@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T16:53:55.283Z",
-  "total_cycles_completed": 18046,
-  "total_learnings_persisted": 18046,
-  "total_rules_promoted": 15370,
+  "last_updated": "2026-12-15T17:19:06.735Z",
+  "total_cycles_completed": 18049,
+  "total_learnings_persisted": 18049,
+  "total_rules_promoted": 15375,
   "history": [
-    {
-      "timestamp": "2026-12-14T17:13:57.897Z",
-      "repository": "paradedb/paradedb",
-      "learningId": "learn-github-paradedb-paradedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T17:47:36.605Z",
-      "repository": "mesamirh/MovieBox-Tui",
-      "learningId": "learn-github-mesamirh-moviebox-tui",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T18:03:21.088Z",
-      "repository": "rtk-ai/rtk",
-      "learningId": "learn-github-rtk-ai-rtk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T18:03:25.536Z",
       "repository": "TableProApp/TablePro",
@@ -1403,6 +1382,27 @@
       "repository": "alexellis/k3sup",
       "learningId": "learn-github-alexellis-k3sup",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T17:14:53.980Z",
+      "repository": "authzed/spicedb",
+      "learningId": "learn-github-authzed-spicedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T17:14:57.967Z",
+      "repository": "VectifyAI/PageIndex",
+      "learningId": "learn-github-vectifyai-pageindex",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T17:19:06.735Z",
+      "repository": "aio-libs/aiohttp",
+      "learningId": "learn-github-aio-libs-aiohttp",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

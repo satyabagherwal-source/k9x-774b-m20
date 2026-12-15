@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T16:53:59.322Z",
-    "lastVerified": "2026-12-15T16:53:59.322Z",
+    "lastChecked": "2026-12-15T17:19:12.017Z",
+    "lastVerified": "2026-12-15T17:19:12.017Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -318,12 +318,12 @@
     "lastVerified": "2026-12-15T16:05:21.462Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T16:05:28.732Z",
-    "lastVerified": "2026-12-15T16:05:28.732Z",
+    "lastChecked": "2026-12-15T17:14:52.815Z",
+    "lastVerified": "2026-12-15T17:14:52.815Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -332,7 +332,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "acec6253"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -579,13 +580,13 @@
     "officialUrl": "https://github.com/VectifyAI/PageIndex",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-14T10:44:34.417Z",
-    "lastVerified": "2026-12-14T10:44:34.417Z",
+    "lastChecked": "2026-12-15T17:14:55.946Z",
+    "lastVerified": "2026-12-15T17:14:55.946Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vectifyai-pageindex",
-    "contentHash": "71c5df5e63c45addbf2c764f23391df3654655a7d84424cb446968954f883641",
-    "promotedRulesCount": 3,
+    "contentHash": "54b7c0d77408a1f6c885f9a42492652b77f7a49dc56b548adea9f05577c86392",
+    "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -1280,9 +1281,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-15T08:00:50.109Z",
+    "lastChecked": "2026-12-15T17:14:47.830Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-15T08:00:50.109Z"
+    "lastVerified": "2026-12-15T17:14:47.830Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -2278,14 +2279,14 @@
     "officialUrl": "https://github.com/authzed/spicedb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-14T14:06:25.802Z",
-    "lastVerified": "2026-12-14T14:06:25.802Z",
+    "lastChecked": "2026-12-15T17:14:51.694Z",
+    "lastVerified": "2026-12-15T17:14:51.694Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-authzed-spicedb",
-    "contentHash": "e0c2ea7248768dd8654872325d661bd4bb4dfa56a672953fb398583a342ab998",
+    "contentHash": "2835ece3747af8960f3a2fd87e1a33be1446186bf65aee9bfe783735b265797c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 13,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5870,9 +5871,9 @@
   "vercel-labs-opensrc": {
     "name": "opensrc",
     "officialUrl": "https://github.com/vercel-labs/opensrc",
-    "lastChecked": "2026-12-14T02:49:16.880Z",
+    "lastChecked": "2026-12-15T17:14:37.789Z",
     "revisionIdentifier": "b51de608",
-    "lastVerified": "2026-12-14T02:49:16.880Z"
+    "lastVerified": "2026-12-15T17:14:37.789Z"
   },
   "hf-intfloat-multilingual-e5-small": {
     "name": "intfloat/multilingual-e5-small",
@@ -10319,5 +10320,29 @@
     "lastChecked": "2026-12-15T16:53:46.088Z",
     "revisionIdentifier": "0d07d106",
     "lastVerified": "2026-12-15T16:53:46.088Z"
+  },
+  "aio-libs-aiohttp": {
+    "name": "aio-libs/aiohttp",
+    "officialUrl": "https://github.com/aio-libs/aiohttp",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-15T17:14:46.906Z",
+    "lastVerified": "2026-12-15T17:14:46.906Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-aio-libs-aiohttp",
+    "contentHash": "13041b45fe1327077b8ac3cbc6f86091aeccc843526908dd9033cc2b72fae347",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 10,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sdwebimage-sdwebimageswiftui": {
+    "name": "SDWebImageSwiftUI",
+    "officialUrl": "https://github.com/SDWebImage/SDWebImageSwiftUI",
+    "lastChecked": "2026-12-15T17:14:42.838Z",
+    "revisionIdentifier": "d1f7b2b4",
+    "lastVerified": "2026-12-15T17:14:42.838Z"
   }
 }

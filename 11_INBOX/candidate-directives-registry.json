@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T16:54:05.478Z",
+  "last_updated": "2026-12-15T17:20:03.633Z",
   "directives": [
     {
       "id": "CD-001",
@@ -152061,6 +152061,81 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9CBF63-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-VPAG",
+      "directive_title": "stop LR2 and LR3 dispatches from sharing cache entries",
+      "source_repo": "authzed-spicedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VPAG-stop-lr2-and-lr3-dispatches-from-sharing-cache-entries.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-P7GL",
+      "directive_title": "version 0.8.13, whose extract() docs name page-extract-2 as the default m",
+      "source_repo": "VectifyAI/PageIndex",
+      "source_commit": "d6edcddf",
+      "staged_file": "11_INBOX/candidate-directives/CD-P7GL-version-0-8-13-whose-extract-docs-name-page-extract-2-as-the-default-m.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-VLFS",
+      "directive_title": "Mandatory Frame Traceback Unlinking in Error Accumulator Loops",
+      "source_repo": "aio-libs-aiohttp-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VLFS-mandatory-frame-traceback-unlinking-in-error-accumulator-loops.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-VLFT",
+      "directive_title": "Multi-Part Boundary-Aware Chunk Allocation Invariant",
+      "source_repo": "aio-libs-aiohttp-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VLFT-multi-part-boundary-aware-chunk-allocation-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-VLFU",
+      "directive_title": "Asynchronous Worker Graceful Lifecycle Handshake Invariant",
+      "source_repo": "aio-libs-aiohttp-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VLFU-asynchronous-worker-graceful-lifecycle-handshake-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-F86C8A",
+      "directive_title": "stop LR2 and LR3 dispatches from sharing cache entries",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "authzed-spicedb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F86C8A-stop-lr2-and-lr3-dispatches-from-sharing.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-VQY8",
+      "directive_title": "build: version 0.8.13, whose extract() docs name page-extract-2 as the default m",
+      "source_repo": "vectifyai-pageindex-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VQY8-build-version-0-8-13-whose-extract-docs-name-page-extract-2-as-the-default-m.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
     }
   ]
 }

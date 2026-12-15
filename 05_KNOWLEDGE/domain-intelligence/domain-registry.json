@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T16:54:05.778Z",
-  "total_records": 4131,
+  "last_updated": "2026-12-15T17:20:04.071Z",
+  "total_records": 4136,
   "domains": {
     "A": {
-      "total": 42,
+      "total": 44,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -48,7 +48,9 @@
         "domain_intelligence-human-need-intelligence-dnscontrol-dnscontrol-core-invariants",
         "domain_intelligence-human-need-intelligence-dnscontrol-dnscontrol-learnings-core-invariants",
         "domain_intelligence-human-need-intelligence-alexellis-k3sup-core-invariants",
-        "domain_intelligence-human-need-intelligence-alexellis-k3sup-learnings-core-invariants"
+        "domain_intelligence-human-need-intelligence-alexellis-k3sup-learnings-core-invariants",
+        "domain_intelligence-human-need-intelligence-authzed-spicedb-core-invariants",
+        "domain_intelligence-human-need-intelligence-authzed-spicedb-learnings-core-invariants"
       ]
     },
     "B": {
@@ -1703,7 +1705,7 @@
       ]
     },
     "G": {
-      "total": 645,
+      "total": 647,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2349,11 +2351,13 @@
         "domain_intelligence-architecture-intelligence-oblador-hush-core-invariants",
         "domain_intelligence-architecture-intelligence-oblador-hush-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-walidboulanouar-freefall-core-invariants",
-        "domain_intelligence-architecture-intelligence-walidboulanouar-freefall-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-walidboulanouar-freefall-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-aio-libs-aiohttp-core-invariants",
+        "domain_intelligence-architecture-intelligence-aio-libs-aiohttp-learnings-core-invariants"
       ]
     },
     "H": {
-      "total": 1088,
+      "total": 1089,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3442,7 +3446,8 @@
         "DOM-H-0323A2CA",
         "domain_intelligence-technical-construction-intelligence-louis-cfm-coucou-core-invariants",
         "DOM-H-C9913E5E",
-        "domain_intelligence-technical-construction-intelligence-louis-cfm-coucou-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-louis-cfm-coucou-learnings-core-invariants",
+        "DOM-H-675F9622"
       ]
     },
     "I": {
@@ -21321,8 +21326,8 @@
       "title": "Technical Construction Intelligence: VectifyAI/PageIndex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vectifyai-pageindex-technical-construction-intelligence-vectifyai-pageindex-core.md",
       "repository": "VectifyAI/PageIndex",
-      "content_hash": "58adca3e7f4cb6bc868adfa979534b62bf71d6f1c570b2f891aa60184fa712da",
-      "created_at": "2026-12-14T10:47:36.821Z"
+      "content_hash": "065b957fcd836cf2555bab7402c7d1632fe6fa168e74473d19d0798c7afd02cc",
+      "created_at": "2026-12-15T17:14:58.830Z"
     },
     "DOM-D-1DE3F011": {
       "record_id": "DOM-D-1DE3F011",
@@ -35348,8 +35353,8 @@
       "title": "Technical Construction Intelligence: vectifyai-pageindex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vectifyai-pageindex-learnings-technical-construction-intelligence-vectifyai-page.md",
       "repository": "vectifyai-pageindex-learnings",
-      "content_hash": "4bb82a95e30f0c39f4c889980cb128b8bda555d5a8c821ade4dc14277ee2f64e",
-      "created_at": "2026-12-14T10:48:51.075Z"
+      "content_hash": "ce676e5d90b29b0446f76341198457c6d55339a168dc962c86297f51532f0577",
+      "created_at": "2026-12-15T17:20:04.071Z"
     },
     "domain_intelligence-technical-construction-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-topoteretes-cognee-core-invariants",
@@ -73440,6 +73445,76 @@
       "repository": "alexellis-k3sup-learnings",
       "content_hash": "efda36c63407feeeb20051d952c328d8d8922ee7daec36b99c9e5f06411780c3",
       "created_at": "2026-12-15T16:54:01.685Z"
+    },
+    "domain_intelligence-human-need-intelligence-authzed-spicedb-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-authzed-spicedb-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: authzed/spicedb Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-authzed-spicedb-human-need-intelligence-authzed-spicedb-core-invariants.md",
+      "repository": "authzed/spicedb",
+      "content_hash": "3980bdfcb26abfde168480c03b0ca05de3607dfdde5780223049cfc8633f7941",
+      "created_at": "2026-12-15T17:14:54.838Z"
+    },
+    "domain_intelligence-architecture-intelligence-aio-libs-aiohttp-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-aio-libs-aiohttp-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: aio-libs/aiohttp Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aio-libs-aiohttp-architecture-intelligence-aio-libs-aiohttp-core-invariants.md",
+      "repository": "aio-libs/aiohttp",
+      "content_hash": "a1e0d4cb0048d0130f15bd32f98133cb8ac214c8dbcd4be7416d63feea558e15",
+      "created_at": "2026-12-15T17:19:08.370Z"
+    },
+    "DOM-H-675F9622": {
+      "record_id": "DOM-H-675F9622",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Multipart Parser Crash on Boundaries > 28 Chars and Split Charsets (BUG-AIOHTTP-02)",
+      "content": "Stream chunk sizes must never be passed as arbitrary literals without calculating protocol minimum constraints (`max(min_limit, boundary_len)`), and stream token reads must always loop until delimiter/EOF.",
+      "content_hash": "df39805f26f91612fac878321949f97629c9d32d8d3d4e56b571d9b18d4c6e85",
+      "summary": "Hardcoded buffer size assumption (`32`) without checking parser boundary length requirements, coupled with lack of an accumulator loop over  -> Stream chunk sizes must never be passed as arbitrary literals without calculating protocol minimum constraints (`max(min_limit, boundary_len",
+      "provenance": {
+        "source_uri": "project://aio-libs-aiohttp/aio-libs-aiohttp-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-15T17:19:12.248Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aio-libs-aiohttp)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `f04d973d`, Issue `#14634`, File: `CHANGES/14634.bugfix.rst`, Tests: `tests/test_multipart.py`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-15T17:19:53.327Z"
+    },
+    "domain_intelligence-architecture-intelligence-aio-libs-aiohttp-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-aio-libs-aiohttp-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: aio-libs-aiohttp-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aio-libs-aiohttp-learnings-architecture-intelligence-aio-libs-aiohttp-learnings-.md",
+      "repository": "aio-libs-aiohttp-learnings",
+      "content_hash": "efa565a60f5117ea74665530a56b672b165bc8e35eb904cc52d7780c0d218caf",
+      "created_at": "2026-12-15T17:19:57.808Z"
+    },
+    "domain_intelligence-human-need-intelligence-authzed-spicedb-learnings-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-authzed-spicedb-learnings-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: authzed-spicedb-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-authzed-spicedb-learnings-human-need-intelligence-authzed-spicedb-learnings-core.md",
+      "repository": "authzed-spicedb-learnings",
+      "content_hash": "b21861a2e65203ea46440bc65e8aeee14a913be17b1d582e630e46c121664c63",
+      "created_at": "2026-12-15T17:20:01.917Z"
     }
   }
 }
