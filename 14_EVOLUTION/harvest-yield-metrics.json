@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T19:55:04.542Z",
-  "total_cycles_completed": 18070,
-  "total_learnings_persisted": 18070,
+  "last_updated": "2026-12-15T20:10:47.122Z",
+  "total_cycles_completed": 18071,
+  "total_learnings_persisted": 18071,
   "total_rules_promoted": 15391,
   "history": [
-    {
-      "timestamp": "2026-12-14T20:21:16.470Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T20:38:24.517Z",
       "repository": "igorescodro/alkaa",
@@ -1403,6 +1396,13 @@
       "repository": "t8y2/dbx",
       "learningId": "learn-github-t8y2-dbx",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T20:10:47.122Z",
+      "repository": "miso-belica/jusText",
+      "learningId": "learn-github-miso-belica-justext",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

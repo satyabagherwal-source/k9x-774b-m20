@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T19:55:45.648Z",
+  "last_updated": "2026-12-15T20:10:59.714Z",
   "directives": [
     {
       "id": "CD-001",
@@ -121750,11 +121750,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-D2L2",
+      "id": "CD-ZKLE",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-D2L2-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZKLE-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-15",
@@ -152601,6 +152601,44 @@
       "source_repo": "tailscale-tailscale",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-49F1A3-cmd-tailscale-cli-fix-lock-revoke-keys-h.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-ZHWV",
+      "directive_title": "Bump version: v5.0.0 → v5.1.0",
+      "source_repo": "miso-belica-justext-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZHWV-bump-version-v5-0-0-v5-1-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-D39017",
+      "directive_title": "Bump version: v5.0.0 → v5.1.0",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "miso-belica-justext",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D39017-bump-version-v5-0-0-v5-1-0.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-REV-70EBB6",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-70EBB6-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-REV-9785EC",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9785EC-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-15"
     }
   ]

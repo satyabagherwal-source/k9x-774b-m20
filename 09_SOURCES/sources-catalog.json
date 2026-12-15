@@ -9893,10 +9893,10 @@
     "repository": "miso-belica/jusText",
     "platform": "github",
     "sourceUrl": "https://github.com/miso-belica/justext",
-    "sourceVersion": "541ce3b4",
+    "sourceVersion": "129eee70",
     "license": "BSD-2-Clause",
-    "contentHash": "e7206fb3de05717a2d9edd1bacaf1e73890d170b864c03807f51d6054e30977f",
-    "lastHarvestedAt": "2026-12-07T14:39:48.148Z",
+    "contentHash": "52ad5769976c61450dae7d852db8750f579f28e57eec257adb0225eea87dc874",
+    "lastHarvestedAt": "2026-12-15T20:10:47.048Z",
     "learningId": "learn-github-miso-belica-justext"
   },
   "heckj-swiftui-notes": {

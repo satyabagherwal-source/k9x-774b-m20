@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T14:40:00.356Z",
+  "timestamp": "2026-12-15T20:10:56.101Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-miso-belica-justext-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [miso-belica-justext-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T14:40:00.356Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T20:10:56.101Z`  
 > **Learning ID**: `LEARN-EVO-miso-belica-justext-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/miso-belica-justext-learnings.md`  
 > **Source**: github ([https://github.com/miso-belica/justext](https://github.com/miso-belica/justext))  
-> **Source Version**: `541ce3b4`  
+> **Source Version**: `129eee70`  
 > **License**: BSD-2-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T14:39:46.686Z  
+> **Timestamp**: 2026-12-15T20:10:46.301Z  
 > **Learning ID**: `learn-github-miso-belica-justext`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/miso-belica-justext-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/miso-belica/justext](https://github.com/miso-belica/justext))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T14:39:46.572Z  
+> **Harvest Timestamp**: 2026-12-15T20:10:46.134Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Heuristic based boilerplate removal tool
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 833 stars
+- **Stars / Engagement**: 834 stars
 
 ---
 
@@ -71,13 +71,14 @@ This software is licensed as described in the file LICENSE.rst.
 """
 
 import codecs
+import copy
 import re
 from contextlib import suppress
 from xml.sax.handler import ContentHandler
 
+import lxml.etree
 import lxml.html
 import lxml.sax
-from lxml.html.clean import Cleaner
 
 from .paragraph import Paragraph
 from .utils import is_blank
@@ -96,6 +97,9 @@ MAX_HEADING_DISTANCE_DEFAULT = 200
 MAX_GOOD_DISTANCE_DEFAULT = None
 PARAGRAPH_TAGS = frozenset(
     {
+        "address",
+        "article",
+        "aside",
         "body",
         "blockquote",
         "caption",
@@ -103,17 +107,29 @@ PARAGRAPH_TAGS = frozenset(
         "col",
         "colgroup",
         "dd",
+        "details",
+        "dir",
         "div",
         "dl",
         "dt",
         "fieldset",
         "figcaption",
+        "figure",
+        "footer",
         "form",
+        "header",
+        "hgroup",
+        "hr",
         "legend",
+        "main",
+        "ol",
         "optgroup",
         "option",
         "p",
         "pre",
+        "search",
+        "section",
+        "summary",
         "table",
         "td",
         "textarea",
@@ -226,12 +242,16 @@ def html_to_dom(html, default_encoding=DEFAULT_ENCODING, encoding=None, errors=D
         decoded_html = decode_html(html, default_encoding, encoding, errors)
 
     try:
-        dom = lxml.html.fromstring(decoded_html, parser=lxml.html.HTMLParser())
-    except ValueError:
-        # Unicode strings with encoding declaration are not supported.
-        # for XHTML files with encoding declaration, use the declared encoding
-        # the HTML parser ignores the XML declaration, so pass the already decoded text in a known encoding
-        dom = lxml.html.fromstring(decoded_html.encode("utf-8"), parser=lxml.html.HTMLParser(encoding="utf-8"))
+        try:
+            dom = lxml.html.fromstring(decoded_html, parser=lxml.html.HTMLParser())
+        except ValueError:
+            # Unicode strings with encoding declaration are not supported.
+            # for XHTML files with encoding declaration, use the declared encoding
+            # the HTML parser ignores the XML declaration, so pass the already decoded text in a known encoding
+            dom = lxml.html.fromstring(decoded_html.encode("utf-8"), parser=lxml.html.HTMLParser(encoding="utf-8"))
+    except lxml.etree.ParserError:
+        # only the document without any element (empty, white-space or comments only) behaves like `<html></html>`
+        dom = lxml.html.Element("html")
 
     return dom
 
@@ -291,105 +311,75 @@ def decode_html(html, default_encoding=DEFAULT_ENCODING, encoding=None, errors=D
         return _decode(html, default_encoding, errors)
 
 
-def preprocessor(dom):
-    "Removes unwanted parts of DOM."
-    options = {
-        "processing_instructions": False,
-        "remove_unknown_tags": False,
-        "safe_attrs_only": False,
-        "page_structure": False,
-        "annoying_tags": False,
-        "frames": False,
-        "meta": False,
-        "links": False,
-        "javascript": False,
-        "scripts": True,
-        "comments": True,
-        "style": True,
-        "embedded": True,
-        "forms": True,
-        "kill_tags": ("head", "nav", "noscript", "svg", "menu", "dialog", "canvas", "audio", "video", "template"),
-    }
-    cleaner = Cleaner(**options)
-    dom = cleaner.clean_html(dom)
+_ELEMENTS_REMOVED_WITH_CONTENT = frozenset(
+    (
+        lxml.etree.Comment,  # the "tag" of a comment
+        "script",
+        "style",
+        "head",
+        "base",
+        "noscript",
+        "svg",
+        "canvas",
+        "audio",
+        "video",
+        "template",
+        "applet",
+        "button",
+        "input",
+        "select",
+        "textarea",
+    )
+)
+_ELEMENTS_REMOVED_BUT_CONTENT_KEPT = frozenset(("form", "iframe", "embed", "layer", "object", "param"))
+# "link" is here for the stylesheet ones
+_ELEMENTS_TO_CHECK = (*_ELEMENTS_REMOVED_WITH_CONTENT, *_ELEMENTS_REMOVED_BUT_CONTENT_KEPT, "link")
 
-    # <footer> inside <blockquote> holds the attribution of the quote
-    for footer in dom.xpath("//footer[not(ancestor::blockquote)]"):
-        footer.drop_tree()
+
+def preprocessor(dom):
+    "Removes unwanted parts of DOM. The given DOM stays as it is, the cleaned copy is returned."
+    return _remove_unwanted_parts(copy.deepcopy(dom))
+
+
+def _remove_unwanted_parts(dom):
+    "Removes unwanted parts right in the given DOM and returns it."
+    # Block elements removed below leave an empty <div> behind to keep the paragraph break they were.
+    for element in dom.xpath("//nav | //menu | //dialog | //footer[not(ancestor::blockquote)]"):
+        _replace_with_empty_div(element)
+
+    lxml.html.xhtml_to_html(dom)  # no XHTML namespace in tags, so they match the names below
+    root = dom.getroot() if hasattr(dom, "getroot") else dom  # ElementTree or element
+    lxml.etree.strip_attributes(root, "style")
+    for element in root.iter("image"):  # browsers treat it as <img>
+        element.tag = "img"
+
+    # From the last element, so the ancestors of an element are still in place when it is checked.
+    for element in reversed(list(root.iterdescendants(*_ELEMENTS_TO_CHECK))):
+        if (
+            element.tag in _ELEMENTS_REMOVED_WITH_CONTENT
+            or _is_stylesheet_link(element)
+            or _is_param_outside_of_object(element)
+        ):
+            element.drop_tree()
+        elif element.tag in _ELEMENTS_REMOVED_BUT_CONTENT_KEPT:
+            element.drop_tag()
+
+    # The root has no parent to be dropped from, so it turns to <div>.
+    if root.tag in _ELEMENTS_REMOVED_WITH_CONTENT or _is_stylesheet_link(root) or _is_param_outside_of_object(root):
+        root.clear()
+        root.tag = "div"
+    elif root.tag in _ELEMENTS_REMOVED_BUT_CONTENT_KEPT:
+        root.attrib.clear()
+        root.tag = "div"
 
     return dom
 
 
-class ParagraphMaker(ContentHandler):
-    """
-    A class for converting a HTML page represented as a DOM object into a list
-    of paragraphs.
-    """
+def _is_stylesheet_link(element):
+    return element.tag == "link" and "stylesheet" in element.get("rel", "").lower()
 
-    @classmethod
-    def make_paragraphs(cls, root):
-        """Converts DOM into paragraphs."""
-        handler = cls()
-        lxml.sax.saxify(root, handler)
-        return handler.paragraphs
 
-    def __init__(self):
-        super().__init__()
-        self.path = PathInfo()
-        self.paragraphs = []
-        self.paragraph = None
-        self.link = False
-        self.br = False
-        self._start_new_pragraph()
-
-    def _start_new_pragraph(self):
-        if self.paragraph and self.paragraph.contains_text():
-            self.paragraphs.append(self.paragraph)
-
-        self.paragraph = Paragraph(self.path)
-
-    def startElementNS(self, name, qname, attrs):
-        name = name[1]
-        self.path.append(name)
-
-        if name in PARAGRAPH_TAGS or (name == "br" and self.br):
-            if name == "br":
-                # the <br><br> is a paragraph separator and should
-                # not be included in the number of tags within the
-                # paragraph
-                self.paragraph.tags_count -= 1
-            self._start_new_pragraph()
-        else:
-            self.br = bool(name == "br")
-            if self.br:
-                self.paragraph.append_text(" ")
-            elif name == "a":
-                self.link = True
-            self.paragraph.tags_count += 1
-
-    def endElementNS(self, name, qname):
-        name = name[1]
-        self.path.pop()
-
-        if name in PARAGRAPH_TAGS:
-            self._start_new_pragraph()
-        if name == "a":
-            self.link = False
-
-    def endDocument(self):
-        self._start_new_pragraph()
-
-    def characters(self, content):
-        if is_blank(content):
-            # keep as word separator, but don't reset <br> state or count it as link text
-            self.paragraph.append_text(content)
-            return
-
-        text = self.paragraph.append_text(content)
-
-        if self.link:
-            self.paragraph.chars_count_in_links += len(text)
-        s
+def _is_param_outside_of_object(elem
 ```
 
 ### Core Architecture Module: `justext/utils.py`
@@ -754,6 +744,7 @@ class Paragraph:
         self.dom_path = path.dom
         self.xpath = path.xpath
         self.text_nodes = []
+        self._text = None
         self.chars_count_in_links = 0
         self.tags_count = 0
         self.class_type = ""  # short | neargood | good | bad
@@ -768,8 +759,10 @@ class Paragraph:
 
     @property
     def text(self):
-        text = "".join(self.text_nodes)
-        return normalize_whitespace(text.strip())
+        if self._text is None:
+            text = "".join(self.text_nodes)
+            self._text = normalize_whitespace(text.strip())
+        return self._text
 
     def __len__(self):
         return len(self.text)
@@ -784,6 +777,7 @@ class Paragraph:
     def append_text(self, text):
         text = normalize_whitespace(text)
         self.text_nodes.append(text)
+        self._text = None
         return text
 
     def stopwords_count(self, stopwords):
@@ -878,11 +872,11 @@ function hide_paragraph_details(paragraph, pdid) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #95** (2026-12-08): **Return an empty html element for documents without any element**
+  *Symptoms*: Fixes #91  `html_to_dom()` crashed with `lxml.etree.ParserError: Document is empty` on a document without any element (empty, white-space only, comment only, BOM only). Now it returns an empty `<html>` element, the same as for `<html></html>`.  ```diff  html_to_dom(html)    decode +  try      try        lxml.html.fromstring(decoded)      except ValueError        # str with an XML encoding declaration        lxml.html.fromstring(decoded as utf-8) +  except ParserError         # raised by fromstring() only when no element was found +    return empty <html> ```  So `justext()` returns `[]` and the command line tool prints nothing and exits with 0.  ## Evidence  - **Before:** `test_document_without_element_gives_empty_html` on `main`: 9 failed, `ParserError: Document is empty`   **After:** 9 passed (bytes and str for each input, plus an XML declaration with only a comment). Full suite: 187 passed, ruff clean.  ```text html_to_dom(b"" | "   " | "<!-- x -->" | BOM | ...)  -> <html> with no children justext(same input)                                  -> [] echo -n "" | python -m justext -s French              -> no output, exit 0 ```  ## Merge Danger  **Door:** two-way  Reverting the commit brings the old exception back.  **Blast Radius:** small  Only input that used to raise `ParserError` behaves differently. A caller that caught `ParserError` to detect empty pages now gets `[]` instead. 
+
 - **Issue #87** (2026-12-05): **The stoplist can be any iterable of words**
   *Symptoms*: ## Summary  `classify_paragraphs` lower-cases the stoplist through an `lru_cache` wrapper (added in #39). The cache needs a hashable argument, so a `set` or `list` stoplist crashed, and so did the CLI with `-s None` or `-s FILE`, which both pass a `set`.  ```diff -@lru_cache(maxsize=128)  # 100 stoplists -def define_stoplist(stoplist): -    stoplist = frozenset(w.lower() for w in stoplist) -    return stoplist -  def classify_paragraphs(paragraphs, stoplist, ...): -    stoplist = define_stoplist(stoplist) +    stoplist = frozenset(w.lower() for w in stoplist) ```  The cache only saved lower-casing ~450 words, about 0.2 ms per call, which is under 2% of a `justext()` call on a small page. The `backports.functools_lru_cache` fallback import goes too.  ## Evidence  ```text test_stoplist_accepts_any_iterable[set | list | frozenset]   classify_paragraphs([paragraph], stoplist)   assert paragraph.cf_class == "good" ```  - **Before:** set and list fail with `TypeError: unhashable type: 'set'` / `'list'`   **After:** all three pass, full suite and ruff clean - **Before:** `python -m justext -s None page.html` raises `TypeError`   **After:** exits 0  ## Merge Danger  **Door:** two-way  Revert the commit to bring the cache back.  **Blast Radius:** small  `justext.core.define_stoplist` is gone. It was never documented, but code importing it directly breaks. Callers passing the same frozenset in a hot loop lose ~0.2 ms per call.  Original report and fix by @mokshupadhyay, reworked to dro
-
-- **Issue #86** (2026-12-03): **Drop non-content elements before extraction**
-  *Symptoms*: Text inside several non-content elements ended up in the extracted paragraphs, for example "please enable JavaScript" from `<noscript>`, SVG labels, cookie consent dialogs and the fallback text of `<video>`.  This adds `noscript`, `svg`, `menu`, `dialog`, `canvas`, `audio`, `video` and `template` to the tags the preprocessor removes together with their content.  `pre`, `code` and `figcaption` are kept on purpose. Code blocks can be real content, and `figcaption` already starts its own paragraph here.  Notes: - `video` was not covered by the cleaner's `embedded` option, so it needed to be added explicitly. - SVG with an `xmlns` declaration is removed too, since the HTML parser drops the namespace. - Real content inside `<menu>` or `<dialog>` is removed as well. Some old pages use `<menu>` as a plain list.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -899,312 +893,72 @@ function hide_paragraph_details(paragraph, pdid) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ddefd941` (2026-12-05)
-**Commit Message**: Lint with ruff's defaults + extra security and robustness rules
+### Incident Patch 1: `129eee70` (2026-12-09)
+**Commit Message**: Bump version: v5.0.0 → v5.1.0
 
-**File**: `.github/workflows/run-tests.yml` (modified, +3/-2)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -19,8 +19,9 @@ jobs:
-         with:
-           enable-cache: true
+@@ -1,6 +1,8 @@
+ # Changelog
  
--      - run: uv run --locked ruff check --output-format=github .
--      - run: uv run --locked ruff format --check .
-+      # only the dev tools, linting needs neither jusText nor lxml installed
-+      - run: uv run --locked --only-group dev ruff check --output-format=github .
-+      - run: uv run --locked --only-group dev ruff format --diff .
- 
-   tests:
-     runs-on: ubuntu-latest
-```
-
-**File**: `.pre-commit-config.yaml` (added, +18/-0)
-```diff
-@@ -0,0 +1,18 @@
-+# Install once with `uvx pre-commit install`.
-+# Local hooks run ruff through uv, so they use the version locked in uv.lock, the same as CI.
-+repos:
-+  - repo: local
-+    hooks:
-+      # before the formatter, its fixes may need reformatting
-+      - id: ruff-check
-+        name: ruff check
-+        entry: uv run --locked ruff check --fix --force-exclude
-+        language: system
-+        files: \.pyi?$|^web_demo/index\.cgi$
-+        require_serial: true
-+      - id: ruff-format
-+        name: ruff format
-+        entry: uv run --locked ruff format --force-exclude
-+        language: system
-+        files: \.pyi?$|^web_demo/index\.cgi$
-+        require_serial: true
-```
-
-**File**: `README.md` (modified, +2/-0)
-```diff
-@@ -86,6 +86,8 @@ $ uv run ruff check
- $ uv run ruff format
- ```
- 
-+To run the linter and the formatter on every commit, run `uvx pre-commit install` once.
+ ## Unreleased
 +
- To skip formatting-only commits in `git blame`, run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once.
- 
- ## Releasing
++## 5.1.0 (2026-12-09)
+ - **FEATURE:** Paragraph classification is about 3 times faster, the paragraph text is normalized only once instead of on every access [#94](https://github.com/miso-belica/jusText/pull/94).
+ - **BUG FIX:** `<ol>`, `<hr>`, HTML5 block elements and removed elements start a new paragraph [#96](https://github.com/miso-belica/jusText/pull/96).
+ - **BUG FIX:** A document without any element (empty, white-space or comment only) no longer raises `ParserError`, `justext()` returns no paragraphs.
 ```
 
-**File**: `justext/__init__.py` (modified, +1/-2)
+**File**: `pyproject.toml` (modified, +1/-1)
 ```diff
-@@ -6,9 +6,8 @@
+@@ -4,7 +4,7 @@ build-backend = "uv_build"
  
- from importlib.metadata import PackageNotFoundError, version
- 
--from .utils import get_stoplists, get_stoplist
- from .core import justext
--
-+from .utils import get_stoplist, get_stoplists
- 
- try:
-     __version__ = version("jusText")
+ [project]
+ name = "jusText"
+-version = "5.0.0"
++version = "5.1.0"
+ description = "Heuristic based boilerplate removal tool"
+ readme = "README.md"
+ license = "BSD-2-Clause"
 ```
 
-**File**: `justext/__main__.py` (modified, +48/-62)
+**File**: `uv.lock` (modified, +1/-1)
 ```diff
-@@ -10,19 +10,20 @@
+@@ -305,7 +305,7 @@ wheels = [
  
- 
- def usage():
--    return """Usage: %(progname)s -s STOPLIST [OPTIONS] [HTML_FILE]
-+    progname = os.path.basename(sys.argv[0])
-+    return f"""Usage: {progname} -s STOPLIST [OPTIONS] [HTML_FILE]
- Convert HTML to plain text and remove boilerplate.
- 
-   -o OUTPUT_FILE   if not specified, output is written to stdout
-   --encoding=...   default character encoding to be used if not specified
--                   in the HTML meta tags (default: %(default_encoding)s)
-+                   in the HTML meta tags (default: {DEFAULT_ENCODING})
-   --enc-force      force specified encoding, ignore HTML meta tags
-   --enc-errors=... errors handling for character encoding conversion:
-                      strict: fail on error
-                      ignore: ignore characters which can't be converted
-                      replace: replace characters which can't be converted
-                               with U+FFFD unicode replacement characters
--                   (default: %(default_enc_errors)s)
-+                   (default: {DEFAULT_ENC_ERRORS})
-   --format=...     output format; possible values:
-                      default: one paragraph per line, each preceded with
-                               <p> or <h> (headings)
-@@ -42,30 +43,20 @@ def usage():
- 
- STOPLIST must be one of the following:
-   - one of the inbuilt stoplists; see:
--      %(progname)s --list-stoplists
-+      {progname} --list-stoplists
-   - path to a file with the most frequent words for given language,
-     one per line, in UTF-8 encoding
-   - None - this activates a language-independent mode
- 
- Advanced options:
--  --length-low=INT (default %(length_low)i)
--  --length-high=INT (default %(length_high)i)
--  --stopwords-low=FLOAT (default %(stopwords_low)f)
--  --stopwords-high=FLOAT (default %(stopwords_high)f)
--  --max-link-density=FLOAT (default %(max_link_density)f)
--  --max-heading-distance=INT (default %(max_heading_distance)i)
-+  --length-low=INT (default {LENGTH_LOW_DEFAULT:d})
-+  --length-high=INT (default {LENGTH_HIGH_DEFAULT:d})
-+  --stopwords-low=FLOAT (default {STOPWORDS_LOW_DEFAULT:f})
-+  --stopwords-high=FLOAT (default {STOPWORDS_HIGH_DEFAULT:f})
-+  --max-link-density=FLOAT (default {MAX_LINK_DENSITY_DEFAULT:f})
-+  --max-heading-distance=INT (default {MAX_HEADING_DISTANCE_DEFAULT:d})
-   --max-good-distance=INT (default no limit)
--""" % {
--        "progname": os.path.basename(os.path.basename(sys.argv[0])),
--        "length_low": LENGTH_LOW_DEFAULT,
--        "length_high": LENGTH_HIGH_DEFAULT,
--        "stopwords_low": STOPWORDS_LOW_DEFAULT,
--        "stopwords_high": STOPWORDS_HIGH_DEFAULT,
--        "max_link_density": MAX_LINK_DENSITY_DEFAULT,
--        "max_heading_distance": MAX_HEADING_DISTANCE_DEFAULT,
--        "default_encoding": DEFAULT_ENCODING,
--        "default_enc_errors": DEFAULT_ENC_ERRORS,
--    }
-+"""
- 
- 
- def output_default(paragraphs, fp=sys.stdout, no_boilerplate=True):
-@@ -88,7 +79,7 @@ def output_default(paragraphs, fp=sys.stdout, no_boilerplate=True):
-         else:
-             tag = "b"
- 
--        print("<%s> %s" % (tag, escape(paragraph.text, quote=False)), file=fp)
-+        print(f"<{tag}> {escape(paragraph.text, quote=False)}", file=fp)
- 
- 
- def output_detailed(paragraphs, fp=sys.stdout):
-@@ -97,14 +88,11 @@ def output_detailed(paragraphs, fp=sys.stdout):
-     attributes are added: class, cfclass and heading.
-     """
-     for paragraph in paragraphs:
--        output = '<p class="%s" cfclass="%s" heading="%i" xpath="%s"> %s' % (
--            paragraph.class_type,
--            paragraph.cf_class,
--            int(paragraph.heading),
--            paragraph.xpath,
--            escape(paragraph.text, quote=False),
-+        print(
-+            f'<p class="{paragraph.class_type}" cfclass="{paragraph.cf_class}" heading="{int(paragraph.heading)}"'
-+            f' xpath="{paragraph.xpath}"> {escape(paragraph.text, quote=False)}',
-+            file=fp,
-         )
--        print(output, file=fp)
- 
- 
- def output_krdwrd(paragraphs, fp=sys.stdout):
-@@ -127,11 +115,12 @@ def output_krdwrd(paragraphs, fp=sys.stdout):
-             cls = 1
- 
-         for text_node in paragraph.text_nodes:
--            print("%i\t%s" % (cls, text_node.strip()), file=fp)
-+            print(f"{cls}\t{text_node.strip()}", file=fp)
- 
- 
- def main():
-     import getopt
-+
-     from justext import __version__ as VERSION
- 
-     try:
-@@ -162,8 +151,6 @@ def main():
-         sys.exit(1)
- 
-     stream_writer = codecs.lookup("utf8")[-1]
--    # read the input as bytes, so the encoding is detected by justext() and not by the locale
--    fp_in = sys.stdin.buffer
-     fp_out = stream_writer(sys.stdout.buffer)
-     stoplist = None
-     format = "default"
-@@ -187,8 +174,7 @@ def main():
-                 sys.exit(0)
-             if o in ("-V", "--version"):
-                 print(
--                    "%s: jusText v%s\n\nCopyright (c) 2011 Jan Pomikalek <jan.pomikalek@gmail.com>"
--                    % (os.path.basename(sys.argv[0]), VERSION)
-+  
-```
-
-**File**: `justext/core.py` (modified, +5/-7)
-```diff
-@@ -7,15 +7,15 @@
- import codecs
- import re
- from contextlib import suppress
-+from xml.sax.handler import ContentHandler
-+
- import lxml.html
- import lxml.sax
--
- from lxml.html.clean import Cleaner
--from xml.sax.handler import ContentHandler
-+
- from .paragraph import Paragraph
- from .utils import is_blank
- 
--
- MAX_LINK_DENSITY_DEFAULT = 0.2
- LENGTH_LOW_DEFAULT = 70
- LENGTH_HIGH_DEFAULT = 200
-@@ -337,7 +337,7 @@ def dom(self):
- 
-     @property
-     def xpath(self):
--        return "/" + "/".join("%s[%d]" % e[:2] for e in self._elements)
-+        return "/" + "/".join(f"{tag}[{index}]" for tag, index, _ in self._elements)
- 
-     def append(self, tag_name):
-         children = self._get_children()
-@@ -379,9 +379,7 @@ def classify_paragraphs(
-         link_density = paragraph.links_density()
-         paragraph.heading = bool(not no_headings and paragraph.is_heading)
- 
--        if link_density > max_link_density:
--            paragraph.cf_class = "bad"
--        elif "select" in paragraph.dom_path:
-+        if link_density > max_link_density or "select" in paragraph.dom_path:
-             paragraph.cf_class = "bad"
-         elif length < length_low:
-             if paragraph.chars_count_in_links > 0:
-```
-
-**File**: `justext/paragraph.py` (modified, +0/-1)
-```diff
-@@ -2,7 +2,6 @@
- 
- from .utils import normalize_whitespace
- 
--
- HEADINGS_PATTERN = re.compile(r"\bh\d\b")
- 
- 
-```
-
-**File**: `justext/utils.py` (modified, +5/-5)
-```diff
-@@ -1,7 +1,7 @@
--import re
- import os
--import sys
- import pkgutil
-+import re
-+import sys
- 
- # BOM (U+FEFF) and its byte-swapped counterpart (U+FFFE) are not matched by
- # `\s` but they carry no visible content, so treat them as white-space.
-@@ -48,14 +48,14 @@ def get_stoplists():
- 
- def get_stoplist(language):
-     """Returns an built-in stop-list for the language as a set of words."""
--    file_path = os.path.join("stoplists", "%s.txt" % language)
-+    file_path = os.path.join("stoplists", f"{language}.txt")
-     try:
-         stopwords = pkgutil.get_data("justext", file_path)
-     except OSError:
-         raise ValueError(
--            "Stoplist for language '%s' is missing. "
-+            f"Stoplist for language '{language}' is missing. "
-             "Please use function 'get_stoplists' for complete list of stoplists "
--            "and feel free to contribute by your own stoplist." % language
-+            "and feel free to contribute by your own stoplist."
-         )
- 
-     return frozenset(w.decode("utf8").lower() for w in stopwords.splitlines())
+ [[package]]
+ name = "justext"
+-version = "5.0.0"
++version = "5.1.0"
+ source = { editable = "." }
+ dependencies = [
+     { name = "lxml" },
 ```
 
 ---
 
-### Incident Patch 2: `2f854cc0` (2026-12-05)
-**Commit Message**: Add the command line input fix to the changelog
+### Incident Patch 2: `bc6a8e97` (2026-12-09)
+**Commit Message**: Add missing changelog entry for #96
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -1,6 +1,7 @@
- # Changelog
+@@ -2,6 +2,7 @@
  
  ## Unreleased
-+- **BUG FIX:** The command line tool reads its input as bytes and decodes similar to browsers [#84](https://github.com/miso-belica/jusText/pull/84).
- - **BUG FIX:** The stoplist can be any iterable of words [#87](https://github.com/miso-belica/jusText/pull/87).
- - **INCOMPATIBLE CHANGE:** Python 2 is officially not supported anymore and the code keeping it alive is removed.
- 
+ - **FEATURE:** Paragraph classification is about 3 times faster, the paragraph text is normalized only once instead of on every access [#94](https://github.com/miso-belica/jusText/pull/94).
++- **BUG FIX:** `<ol>`, `<hr>`, HTML5 block elements and removed elements start a new paragraph [#96](https://github.com/miso-belica/jusText/pull/96).
+ - **BUG FIX:** A document without any element (empty, white-space or comment only) no longer raises `ParserError`, `justext()` returns no paragraphs.
+ - **FEATURE:** jusText requires plain `lxml` instead of `lxml[html_clean]`, the `lxml_html_clean` package is no longer installed with it. The same elements are removed before paragraph extraction as before [#97](https://github.com/miso-belica/jusText/issues/97).
+ - **BUG FIX:** A document whose root element is removed and contains another removed element, e.g. `<canvas><script>…</script></canvas>`, no longer raises `AssertionError`, `justext()` returns no paragraphs.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #99** (closed): Keep short list items next to a bad item of a list (@miso-belica)
+- **PR #98** (2026-12-09): Replace lxml.html.clean.Cleaner in preprocessor() with plain lxml (@miso-belica)
+- **PR #96** (2026-12-08): Start a new paragraph at HTML5 block elements, `<ol>`, `<hr>` and removed elements (@arsalankhan786777)
+- **PR #95** (2026-12-08): Return an empty html element for documents without any element (@arsalankhan786777)
+- **PR #94** (2026-12-07): Compute paragraph text only once (@miso-belica)
 - **PR #90** (2026-12-05): Test the oldest Python and dependencies, and the stop-word tools in CI (@miso-belica)
-- **PR #89** (2026-12-05): Lint with ruff's defaults, pyupgrade, isort and security rules (@miso-belica)
-- **PR #88** (2026-12-05): Drop Python 2 code and port the web demo to Python 3 (@miso-belica)
-- **PR #87** (2026-12-05): The stoplist can be any iterable of words (@mokshupadhyay)
-- **PR #86** (2026-12-03): Drop non-content elements before extraction (@miso-belica)
-- **PR #85** (2026-12-03): Keep whitespace between inline elements as a word separator (@miso-belica)
 
 ---
 
@@ -1224,34 +978,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Lint with ruff's defaults + extra security and robustness rules
+## X. Bump version: v5.0.0 → v5.1.0
 
 **RULE**:
-When implementing operations in `.github/workflows/run-tests.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in miso-belica/jusText. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in miso-belica/jusText. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ddefd941`: Lint with ruff's defaults + extra security and robustness rules. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `129eee70`: Bump version: v5.0.0 → v5.1.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/run-tests.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-      # only the dev tools, linting needs neither jusText nor lxml installed
-      - run: uv run --locked --only-group dev ruff check --output-format=github .
-      - run: uv run --locked --only-group dev ruff format --diff .
+
+## 5.1.0 (2026-12-09)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-      - run: uv run --locked ruff check --output-format=github .
-      - run: uv run --locked ruff format --check .
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ddefd941` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `129eee70` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

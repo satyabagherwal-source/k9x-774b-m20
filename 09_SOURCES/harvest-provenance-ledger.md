@@ -19223,3 +19223,4 @@ Every entry in this ledger must capture:
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `68e9e9dd` | Multi-dimensional audit evidence | 2026-12-15T19:55:00.907Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `afb9c109` | Multi-dimensional audit evidence | 2026-12-15T19:55:04.536Z |
 | `learn-dom-d-7f68ab7e` | `project://sozercan-kaset` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sozercan-kaset-learnings.md` | 2026-12-15T19:55:43.773Z |
+| `learn-github-miso-belica-justext` | `https://github.com/miso-belica/justext` | `129eee70` | Multi-dimensional audit evidence | 2026-12-15T20:10:47.048Z |

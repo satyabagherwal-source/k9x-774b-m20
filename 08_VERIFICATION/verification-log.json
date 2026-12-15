@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-BQBR",
-    "timestamp": "2026-12-13T11:53:13.479Z",
-    "repository": "streetwriters/notesnook",
-    "learningId": "learn-github-streetwriters-notesnook",
-    "contentHash": "50b1e57ef9ad48ee145b9b5ba623e34afaf101f1043fb2deed883b288057df73",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-BUQ3",
     "timestamp": "2026-12-13T11:53:19.179Z",
     "repository": "cilium/cilium",
@@ -7492,6 +7477,21 @@
     "contentHash": "e60d70baeccc58d003c50243a375106ca9d067879a3a936cc0e0bca6eb3aed32",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-ZATG",
+    "timestamp": "2026-12-15T20:10:47.044Z",
+    "repository": "miso-belica/jusText",
+    "learningId": "learn-github-miso-belica-justext",
+    "contentHash": "52ad5769976c61450dae7d852db8750f579f28e57eec257adb0225eea87dc874",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
