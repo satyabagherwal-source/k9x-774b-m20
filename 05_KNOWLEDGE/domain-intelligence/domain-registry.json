@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T16:37:05.858Z",
-  "total_records": 4129,
+  "last_updated": "2026-12-15T16:54:05.778Z",
+  "total_records": 4131,
   "domains": {
     "A": {
-      "total": 40,
+      "total": 42,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -46,7 +46,9 @@
         "domain_intelligence-human-need-intelligence-alejandrobujan-tendedero-core-invariants",
         "domain_intelligence-human-need-intelligence-alejandrobujan-tendedero-learnings-core-invariants",
         "domain_intelligence-human-need-intelligence-dnscontrol-dnscontrol-core-invariants",
-        "domain_intelligence-human-need-intelligence-dnscontrol-dnscontrol-learnings-core-invariants"
+        "domain_intelligence-human-need-intelligence-dnscontrol-dnscontrol-learnings-core-invariants",
+        "domain_intelligence-human-need-intelligence-alexellis-k3sup-core-invariants",
+        "domain_intelligence-human-need-intelligence-alexellis-k3sup-learnings-core-invariants"
       ]
     },
     "B": {
@@ -16920,8 +16922,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "a0c0fd8c6c5f4c6468071846aac6a6ec5d0baf60d287d9bc085384d8a1ea50c7",
-      "created_at": "2026-12-15T11:41:38.945Z"
+      "content_hash": "c8733a594b842935dd509ad8c0dd6d14c64260108f4495504e934fe251f1a717",
+      "created_at": "2026-12-15T16:54:05.778Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19779,8 +19781,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "0978670256675fc572f33ee1cc809c6746b97a8d9113d7f5c761d8c7b51c946d",
-      "created_at": "2026-12-15T14:53:18.582Z"
+      "content_hash": "3e811492002aa6188df33a94d40518ddd368644f981c19d0ee147a7fc06a1cae",
+      "created_at": "2026-12-15T16:54:04.460Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -73420,6 +73422,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-15T16:36:56.582Z"
+    },
+    "domain_intelligence-human-need-intelligence-alexellis-k3sup-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-alexellis-k3sup-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: alexellis/k3sup Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-alexellis-k3sup-human-need-intelligence-alexellis-k3sup-core-invariants.md",
+      "repository": "alexellis/k3sup",
+      "content_hash": "2a17909cfdd2956275a0bf07a6470deacfe41416516f9cc2aea8d032426f7e3e",
+      "created_at": "2026-12-15T16:53:55.935Z"
+    },
+    "domain_intelligence-human-need-intelligence-alexellis-k3sup-learnings-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-alexellis-k3sup-learnings-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: alexellis-k3sup-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-alexellis-k3sup-learnings-human-need-intelligence-alexellis-k3sup-learnings-core.md",
+      "repository": "alexellis-k3sup-learnings",
+      "content_hash": "efda36c63407feeeb20051d952c328d8d8922ee7daec36b99c9e5f06411780c3",
+      "created_at": "2026-12-15T16:54:01.685Z"
     }
   }
 }

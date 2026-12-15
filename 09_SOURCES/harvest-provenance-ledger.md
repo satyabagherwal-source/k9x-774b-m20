@@ -19193,3 +19193,4 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `a19c324f` | Multi-dimensional audit evidence | 2026-12-15T16:36:14.267Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `6fd9b847` | Multi-dimensional audit evidence | 2026-12-15T16:36:18.037Z |
 | `learn-dom-d-ef5242ea` | `project://urllib3-urllib3` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/urllib3-urllib3-learnings.md` | 2026-12-15T16:36:56.640Z |
+| `learn-github-alexellis-k3sup` | `https://github.com/alexellis/k3sup` | `2b748185` | Multi-dimensional audit evidence | 2026-12-15T16:53:55.276Z |

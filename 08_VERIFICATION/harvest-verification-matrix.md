@@ -19160,3 +19160,4 @@
 | `CYCLE-20261215-BE45` | `2026-12-15T16:36:14.261Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7938` | Yes (`8dbf7a91...`) |
 | `CYCLE-20261215-BH0V` | `2026-12-15T16:36:18.031Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14195` | Yes (`e2aea03d...`) |
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T16:36:56.640Z` | `urllib3-urllib3` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-EF5242EA` [Domain D] | Yes (`d000d98c...`) |
+| `CYCLE-20261215-Y4SM` | `2026-12-15T16:53:55.270Z` | `alexellis/k3sup` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14196` | Yes (`9838df39...`) |

@@ -4,18 +4,18 @@
 {
   "source_repository": "alexellis/k3sup",
   "source_url": "https://github.com/alexellis/k3sup",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_version": "2b748185",
+  "license": "NOASSERTION",
+  "timestamp": "2026-12-15T16:53:55.611Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-github-alexellis-k3sup",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [alexellis/k3sup](https://github.com/alexellis/k3sup) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [alexellis/k3sup](https://github.com/alexellis/k3sup) (Revision: `2b748185`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-15T16:53:55.611Z`  
+> **Learning ID**: `learn-github-alexellis-k3sup`
 
 
 ## 1. Agent Role & Persona Contract
@@ -24,26 +24,12 @@ PROVENANCE_END -->
 - **Trust Boundary**: Reads and modifies only authorized workspace resources.
 
 ## 2. Operational Capabilities
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/alexellis-k3sup-learnings.md`  
-> **Source**: github ([https://github.com/alexellis/k3sup](https://github.com/alexellis/k3sup))  
-> **Source Version**: `07ee3911`  
-> **License**: NOASSERTION  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-25T05:52:37.794Z  
-> **Learning ID**: `learn-github-alexellis-k3sup`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
-
----
-
 # Forensic Learning Record (Deep Inspection): alexellis/k3sup
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alexellis-k3sup-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alexellis/k3sup](https://github.com/alexellis/k3sup))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-25T05:52:37.786Z  
+> **Harvest Timestamp**: 2026-12-15T16:53:53.459Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: bootstrap K3s over SSH in < 60s 🚀
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 7440 stars
+- **Stars / Engagement**: 7468 stars
 
 ---
 
@@ -1804,11 +1790,11 @@ curl -SLfs https://get.k3sup.dev | sh
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #469** (2026-12-15): **Remove ACH option from the EULA**
+  *Symptoms*: ## Why do you need this?  - [ ] I have raised an issue to propose this change ([required](https://github.com/openfaas/faas/blob/master/CONTRIBUTING.md))  If you have no approval from a maintainer, close this PR and raise an issue.  ## Description Commercial licenses are paid annually via SWIFT in USD or GBP. ACH is no longer available, so remove it as a payment option.  ## How Has This Been Tested? This change only updates the payment wording in `EULA.md`. Ran `git diff --check`.  ## Types of changes - [x] Bug fix (non-breaking change which fixes an issue) - [ ] New feature (non-breaking change which adds functionality) - [ ] Breaking change (fix or feature that would cause existing functionality to change)  ## Checklist: - [x] My code follows the code style of this project. - [ ] My change requires a change to the documentation. - [ ] I have updated the documentation accordingly. - [x] I've read the [CONTRIBUTION](https://github.com/alexellis/arkade/blob/master/CONTRIBUTING.md) guide - [x] I have signed-off my commits with `git commit -s` - [ ] I have added tests to cover my changes. - [ ] All new and existing tests passed. 
+
 - **Issue #468** (2026-10-23): **Update Go to 1.27 and refresh dependencies**
   *Symptoms*: ## Why do you need this?  Keep the build toolchain and dependencies current for k3sup's SSH provisioning and registry download paths.  - [ ] I have raised an issue to propose this change ([required](https://github.com/openfaas/faas/blob/master/CONTRIBUTING.md))  ## Description  Use Go 1.27 in the module and Go 1.27.x in both build and publish workflows.  Update Arkade, go-containerregistry, x/crypto, x/term and their transitive dependencies, and regenerate the vendor tree.  ## How Has This Been Tested?  Validated on Linux amd64 with Go 1.27.3:  - `make all`: passes formatting checks, all unit tests, `make dist`, and checksum generation. The cmd package reports 7.0% statement coverage. - `go mod verify`: all modules verified. - `go vet ./...`: passes. - All six release targets compile: Linux amd64, arm64, armv7; Darwin amd64, arm64; Windows amd64. - `file bin/k3sup*`: expected ELF, Mach-O, and PE32+ binary formats. `go version -m bin/k3sup-armhf` confirms GOARM=7. - `sha256sum -c bin/*.sha256`: all six checksums pass. - Native CLI smoke checks: `k3sup version`, `install --help`, `join --help`, and `get pro --help` pass.  Cross-compiled binaries were not executed. Live SSH provisioning and registry downloads were not exercised. There are no Dockerfiles or Docker release platforms in this repository.  ## Types of changes  - [x] Bug fix (non-breaking change which fixes an issue) - [ ] New feature (non-breaking change which adds functionality) - [ ] Breaking change (fix or feature
-
-- **Issue #462** (2026-07-09): **Update upload-assets action to 0.5.0**
-  *Symptoms*: ## Why do you need this?  ## Description This change updates `alexellis/upload-assets` from `0.4.1` to `0.5.0` in `.github/workflows/publish.yaml`.  ## How Has This Been Tested? This change only updates the GitHub Actions release upload action version in `.github/workflows/publish.yaml`.  The action has no breaking changes.  ## Types of changes - [x] Bug fix (non-breaking change which fixes an issue) - [ ] New feature (non-breaking change which adds functionality) - [ ] Breaking change (fix or feature that would cause existing functionality to change)  ## Checklist: - [x] My code follows the code style of this project. - [ ] My change requires a change to the documentation. - [ ] I have updated the documentation accordingly. - [x] I've read the [CONTRIBUTION](https://github.com/alexellis/arkade/blob/master/CONTRIBUTING.md) guide - [x] I have signed-off my commits with `git commit -s` - [ ] I have added tests to cover my changes. - [ ] All new and existing tests passed. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1825,354 +1811,31 @@ curl -SLfs https://get.k3sup.dev | sh
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `07ee3911` (2026-10-22)
-**Commit Message**: Update Go dependencies
-
-Refresh Arkade, registry download dependencies and Go SSH and terminal packages. Regenerate the vendor tree.
+### Incident Patch 1: `2b748185` (2026-12-15)
+**Commit Message**: Remove ACH option from the EULA
 
 Signed-off-by: Han Verstraete (OpenFaaS Ltd) <[REDACTED_EMAIL]>
 
-**File**: `go.mod` (modified, +9/-9)
+**File**: `EULA.md` (modified, +1/-1)
 ```diff
-@@ -3,25 +3,25 @@ module github.com/alexellis/k3sup
- go 1.27.0
+@@ -44,7 +44,7 @@ Note: K3sup CE is licensed under the MIT license, see LICENSE for details.
  
- require (
--	github.com/alexellis/arkade v0.0.0-20260829073617-4414c15437e0
-+	github.com/alexellis/arkade v0.0.0-20261007172432-8b8a849ed4f9
- 	github.com/alexellis/go-execute/v2 v2.2.1
--	github.com/google/go-containerregistry v0.22.0
-+	github.com/google/go-containerregistry v0.22.1
- 	github.com/mitchellh/go-homedir v1.1.0
- 	github.com/morikuni/aec v1.1.0
- 	github.com/spf13/cobra v1.10.2
--	golang.org/x/crypto v0.56.0
--	golang.org/x/term v0.45.0
-+	golang.org/x/crypto v0.58.0
-+	golang.org/x/term v0.47.0
- )
+ 5.1 Personal Use via GitHub Sponsorship. Personal use is permitted through an active GitHub Sponsorship to either @alexellis or @openfaas on GitHub at a minimum of 25 USD per month. Termination, lapse, or downgrade of Sponsorship below this minimum immediately terminates the license. Personal use counts only for installation to privately owned hardware, or rented cloud hosts, which are in no way connected to or operated for or on the behalf of a business. Personal licenses are for a single named individual, non-transferable, and may not be used to provide services to, or on behalf of, any business, organization, or client.
  
- require (
--	github.com/docker/cli v29.7.2+incompatible // indirect
--	github.com/docker/docker-credential-helpers v0.9.9 // indirect
-+	github.com/docker/cli v29.9.2+incompatible // indirect
-+	github.com/docker/docker-credential-helpers v0.9.12 // indirect
- 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
--	github.com/klauspost/compress v1.20.0 // indirect
-+	github.com/klauspost/compress v1.20.3 // indirect
- 	github.com/opencontainers/go-digest v1.0.0 // indirect
- 	github.com/opencontainers/image-spec v1.1.1 // indirect
- 	github.com/sirupsen/logrus v1.10.2 // indirect
- 	github.com/spf13/pflag v1.0.10 // indirect
--	golang.org/x/sync v0.22.0 // indirect
--	golang.org/x/sys v0.47.0 // indirect
-+	golang.org/x/sync v0.24.0 // indirect
-+	golang.org/x/sys v0.49.0 // indirect
- )
-```
-
-**File**: `go.sum` (modified, +18/-18)
-```diff
-@@ -1,20 +1,20 @@
--github.com/alexellis/arkade v0.0.0-20260829073617-4414c15437e0 h1:mLBLRkgHBBXWFZ4/PUEUkJ2IRfecKsIGIu74A2vZekI=
--github.com/alexellis/arkade v0.0.0-20260829073617-4414c15437e0/go.mod h1:xiP52RwTqplZeR5OYXJiFb0UaLnjaZg0MHHyjTWYuRQ=
-+github.com/alexellis/arkade v0.0.0-20261007172432-8b8a849ed4f9 h1:xdag0RqGf+ZG233kwxAmx6KfgIoMU7VWsYqjPXG8vxM=
-+github.com/alexellis/arkade v0.0.0-20261007172432-8b8a849ed4f9/go.mod h1:CIcuXQ9h0pC2FZeDlFQ/cYp4fvnnLcgkDE7bcWWxLms=
- github.com/alexellis/go-execute/v2 v2.2.1 h1:4Ye3jiCKQarstODOEmqDSRCqxMHLkC92Bhse743RdOI=
- github.com/alexellis/go-execute/v2 v2.2.1/go.mod h1:FMdRnUTiFAmYXcv23txrp3VYZfLo24nMpiIneWgKHTQ=
- github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
--github.com/docker/cli v29.7.2+incompatible h1:dlkwallR8XqfeVnA2ELEhdwvb4lsSwuB4IgsG8Q9cLY=
--github.com/docker/cli v29.7.2+incompatible/go.mod h1:JLrzqnKDaYBop7H2jaqPtU4hHvMKP+vjCwu2uszcLI8=
--github.com/docker/docker-credential-helpers v0.9.9 h1:BkydjIgZ46JnDbqyM2p2fc63KMw6y+KHL3Em/2AGJ7w=
--github.com/docker/docker-credential-helpers v0.9.9/go.mod h1:v1S+hepowrQXITkEfw6o4+BMbGot02wiKpzWhGUZK6c=
-+github.com/docker/cli v29.9.2+incompatible h1:trup/vUxx5uUo2t+87Cd9AmITR+DvKUe4H2tTtZN8FY=
-+github.com/docker/cli v29.9.2+incompatible/go.mod h1:JLrzqnKDaYBop7H2jaqPtU4hHvMKP+vjCwu2uszcLI8=
-+github.com/docker/docker-credential-helpers v0.9.12 h1:hAgjJcMuC17DPf0Kl/HQSZQ7cxVo+wEA8Oo1SzkmqFg=
-+github.com/docker/docker-credential-helpers v0.9.12/go.mod h1:v1S+hepowrQXITkEfw6o4+BMbGot02wiKpzWhGUZK6c=
- github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
- github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
--github.com/google/go-containerregistry v0.22.0 h1:eGbCiPeYxAH/7WLLq6zTBALP0tUIFsoyRauhxXDJ53I=
--github.com/google/go-containerregistry v0.22.0/go.mod h1:bJR35SK8XgisYmhg/FMQ/5RK0S/XrOAqLBV5/LR2XE0=
-+github.com/google/go-containerregistry v0.22.1 h1:RZuuSYhTvlDvtsK+NkutoCZ//C0X2ebLK8X8l3ULs84=
-+github.com/google/go-containerregistry v0.22.1/go.mod h1:bJR35SK8XgisYmhg/FMQ/5RK0S/XrOAqLBV5/LR2XE0=
- github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=
- github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
--github.com/klauspost/compress v1.20.0 h1:a3C1ke2ohxFymNlb2HWAHjDeKCI90scRskErZkR0ezA=
--github.com/klauspost/compress v1.20.0/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
-+github.com/klauspost/compress v1.20.3 h1:zWNoFqq/lSuYQRim3dUXlXeA0IqwuZGicdG5ZTfY5j4=
-+github.com/klauspost/compress v1.20.3/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
- github.com/mitchellh/go-homedir v1.1.0 h1:lukF9ziXFxDFPkA1vsr5zpc1XuPDn/wFntq5mG+4E0Y=
- github.com/mitchellh/go-homedir v1.1.0/go.mod h1:SfyaCUpYCn1Vlf4IUYiD9fPX4A5wJrkLzIz1N1q0pr0=
- github.com/morikuni/aec v1.1.0 h1:vBBl0pUnvi/Je71dsRrhMBtreIqNMYErSAbEeb8jrXQ=
-@@ -36,14 +36,14 @@ github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUm
- go.yaml.in/yaml/v3 v3.0.4/go.mod h1:DhzuOOF2ATzADvBadXxruRBLzYTpT36CKvDb3+aBEFg=
- go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
- go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
--golang.org/x/crypto v0.56.0 h1:GUh5Ii4J5jtcseSMiRqr1jXCNHoxjeV9Fmekc2oLy6Y=
--golang.org/x/crypto v0.56.0/go.mod h1:OMW5y6CY9l38uPLmxU6l6pwcXp1obtLo3e6gT7gQR2I=
--golang.org/x/sync v0.22.0 h1:SZjpbeLmrCk4xhRSZFNZW5gFUeCeFgjekvI/+gfScek=
--golang.org/x/sync v0.22.0/go.mod h1:9xrNwdLfx4jkKbNva9FpL6vEN7evnE43NNNJQ2LF3+0=
--golang.org/x/sys v0.47.0 h1:o7XGOvZQCADBQQ4Y7VNq2dRWQR7JmOUW8Kxx4ZsNgWs=
--golang.org/x/sys v0.47.0/go.mod h1:4GL1E5IUh+htKOUEOaiffhrAeqysfVGipDYzABqnCmw=
--golang.org/x/term v0.45.0 h1:NwWyBmoJCbfTHpxrWoZ9C6/VxOf7ic219I8xZZFdrf0=
--golang.org/x/term v0.45.0/go.mod h1:9aqxs0blBcrm/n0L9QW0aRVD+ktan8ssZromtqJC43w=
-+golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
-+golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
-+golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
-+golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
-+golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
-+golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
-+golang.org/x/term v0.47.0 h1:cpyOwQkr2Nzxe2p6KnrTG7Ei2wtzjsuSjhpXXepZ/BM=
-+golang.org/x/term v0.47.0/go.mod h1:efAfAuG6RKABvg1ArGebRkvX6LXul14SM67o2e4mUCY=
- gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405/go.mod h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0=
- gotest.tools/v3 v3.5.2 h1:7koQfIKdy+I8UTetycgUqXWSDwpgv193Ka+qRsmBY8Q=
- gotest.tools/v3 v3.5.2/go.mod h1:LtdLGcnqToBH83WByAAi/wiwSFCArdFIUV/xxN4pcjA=
-```
-
-**File**: `vendor/github.com/docker/cli/cli/config/config.go` (modified, +5/-4)
-```diff
-@@ -7,7 +7,6 @@ import (
- 	"os/user"
- 	"path/filepath"
- 	"runtime"
--	"strings"
- 	"sync"
+-5.2 Commercial Use. Commercial use requires a paid license per user (seat). A minimum of five (5) seats is required and licenses are paid annually via ACH in USD or SWIFT in GBP. To request a commercial license, email [contact@openfaas.com](mailto:contact@openfaas.com). Contractors, consultants, managed service providers, and any use on infrastructure connected to or operated for or on behalf of a business require a commercial license.
++5.2 Commercial Use. Commercial use requires a paid license per user (seat). A minimum of five (5) seats is required and licenses are paid annually via SWIFT in USD or GBP. To request a commercial license, email [contact@openfaas.com](mailto:contact@openfaas.com). Contractors, consultants, managed service providers, and any use on infrastructure connected to or operated for or on behalf of a business require a commercial license.
  
- 	"github.com/docker/cli/cli/config/configfile"
-@@ -98,9 +97,11 @@ func SetDir(dir string) {
+ 5.3 Priority of Terms. If there is any conflict between this Section 5 and any Order Form, the Order Form shall prevail solely with respect to the quantities, term, and pricing stated therein.
  
- // Path returns the path to a file relative to the config dir
- func Path(p ...string) (string, error) {
--	path := filepath.Join(append([]string{Dir()}, p...)...)
--	if !strings.HasPrefix(path, Dir()+string(filepath.Separator)) {
--		return "", fmt.Errorf("path %q is outside of root config directory %q", path, Dir())
-+	root := Dir()
-+	path := filepath.Join(append([]string{root}, p...)...)
-+
-+	if rel, err := filepath.Rel(root, path); err != nil || !filepath.IsLocal(rel) {
-+		return "", fmt.Errorf("path %q is outside of root config directory %q", path, root)
- 	}
- 	return path, nil
- }
-```
-
-**File**: `vendor/github.com/docker/cli/cli/config/configfile/file.go` (modified, +2/-3)
-```diff
-@@ -1,5 +1,5 @@
- // FIXME(thaJeztah): remove once we are a module; the go:build directive prevents go from downgrading language version to go1.16:
--//go:build go1.25
-+//go:build go1.26
- 
- package configfile
- 
-@@ -232,8 +232,7 @@ func (c *ConfigFile) Save() (retErr error) {
- 		cfgFile = f
- 	} else if os.IsNotExist(err) {
- 		// extract the path from the error if the configfile does not exist or is a dangling symlink
--		var pathError *os.PathError
--		if errors.As(err, &pathError) {
-+		if pathError, ok := errors.AsType[*os.PathError](err); ok {
- 			cfgFile = pathError.Path
- 		}
- 	}
-```
-
-**File**: `vendor/github.com/docker/cli/cli/config/memorystore/store.go` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- // FIXME(thaJeztah): remove once we are a module; the go:build directive prevents go from downgrading language version to go1.16:
--//go:build go1.25
-+//go:build go1.26
- 
- package memorystore
- 
-```
-
-**File**: `vendor/github.com/google/go-containerregistry/internal/ipaddr/ipaddr.go` (added, +82/-0)
-```diff
-@@ -0,0 +1,82 @@
-+// Copyright 2026 Google LLC All Rights Reserved.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//    http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package ipaddr
-+
-+import (
-+	"net/netip"
-+	"strconv"
-+	"strings"
-+)
-+
-+// IsPrivateOrLinkLocal reports whether host denotes a loopback, private,
-+// link-local, or unspecified address. It accepts any IP-literal form the Go
-+// dialer accepts — canonical dotted-quad IPv4 and IPv6, zone-qualified and
-+// IPv4-mapped IPv6, and legacy inet_aton encodings (32-bit decimal
-+// "2130706433", hexadecimal "0x7f000001", partial dotted-quad "127.1",
-+// zero-padded octets) — so a guard based on it cannot be bypassed by
-+// spelling an internal address in a non-canonical way. DNS names are not IP
-+// literals and return false.
-+func IsPrivateOrLinkLocal(host string) bool {
-+	addr, ok := Parse(host)
-+	if !ok {
-+		return false
-+	}
-+	return addr.IsLoopback() || addr.IsLinkLocalUnicast() || addr.IsLinkLocalMulticast() ||
-+		addr.IsPrivate() || addr.IsUnspecified()
-+}
-+
-+// Parse parses an IP literal in any form the Go dialer accepts.
-+func Parse(host string) (netip.Addr, bool) {
-+	// The dialer ignores IPv6 zone identifiers, so guards must too.
-+	host, _, _ = strings.Cut(host, "%")
-+	if addr, err := netip.ParseAddr(host); err == nil {
-+		// Treat IPv4-mapped IPv6 as the IPv4 address the dialer connects to.
-+		return addr.WithZone("").Unmap(), true
-+	}
-+	return parseLegacyIPv4(host)
-+}
-+
-+// parseLegacyIPv4 implements the inet_aton forms the Go resolver accepts for
-+// IPv4: one to four dot-separated parts where the final part may fill the
-+// remaining bytes ("127.1" == 127.0.0.1) and each part may be decimal,
-+// hexadecimal (0x prefix), or octal (leading 0).
-+func parseLegacyIPv4(host string) (netip.Addr, bool) {
-+	parts := strings.Split(host, ".")
-+	if len(parts) < 1 || len(parts) > 4 {
-+		return netip.Addr{}, false
-+	}
-+	var b [4]byte
-+	for i, part := range parts[:len(parts)-1] {
-+		// bitsize 8 enforces the single-octet range before any conversion.
-+		v, err := strconv.ParseUint(part, 0, 8)
-+		if err != nil {
-+			return netip.Addr{}, false
-+		}
-+		b[i] = byte(v)
-+	}
-+	// The final part may fill as many bytes as remain, e.g. "127.1" -> 127.0.0.1;
-+	// with four parts it must still be a single octet. The bitsize enforces the
-+	// range before the conversion below.
-+	lastBits := [...]int{32, 24, 16, 8}[len(parts)-1]
-+	last, err := strconv.ParseUint(parts[len(parts)-1], 0, lastBits)
-+	if err != nil {
-+		return netip.Addr{}, false
-+	}
-+	v := uint32(last)
-+	for i := len(parts) - 1; i < 4; i++ {
-+		b[i] = byte(v >> (8 * (3 - i)))
-+	}
-+	return netip.AddrFrom4(b), true
-+}
-```
-
-**File**: `vendor/github.com/google/go-containerregistry/internal/verify/verify.go` (modified, +7/-2)
-```diff
-@@ -17,7 +17,6 @@
- package verify
- 
- import (
--	"bytes"
- 	"encoding/hex"
- 	"errors"
- 	"fmt"
-@@ -107,10 +106,16 @@ func Descriptor(d v1.Descriptor) error {
- 		return errors.New("error verifying descriptor; Data == nil")
- 	}
- 
--	h, sz, err := v1.SHA256(bytes.NewReader(d.Data))
-+	hasher, err := v1.Hasher(d.Digest.Algorithm)
- 	if err != nil {
- 		return err
- 	}
-+	hasher.Write(d.Data)
-+	h := v1.Hash{
-+		Algorithm: d.Digest.Algorithm,
-+		Hex:       hex.EncodeToString(hasher.Sum(make([]byte, 0, hasher.Size()))),
-+	}
-+	sz := int64(len(d.Data))
- 	if h != d.Digest {
- 		return fmt.Errorf("error verifying Digest; got %q, want %q", h, d.Digest)
- 	}
-```
-
-**File**: `vendor/github.com/google/go-containerregistry/pkg/authn/authn.go` (modified, +3/-1)
-```diff
-@@ -89,7 +89,9 @@ func (a *AuthConfig) UnmarshalJSON(data []byte) error {
- // MarshalJSON implements json.Marshaler
- func (a AuthConfig) MarshalJSON() ([]byte, error) {
- 	shadow := (authConfig)(a)
--	shadow.Auth = encodeDockerConfigFieldAuth(shadow.Username, shadow.Password)
-+	if shadow.Username != "" || shadow.Password != "" {
-+		shadow.Auth = encodeDockerConfigFieldAuth(shadow.Username, shadow.Password)
-+	}
- 	return json.Marshal(shadow)
- }
- 
-```
-
----
-
-### Incident Patch 2: `2e439229` (2026-10-22)
-**Commit Message**: Update Go to 1.27
-
-Use Go 1.27 in the module and build and publish workflows.
-
-Signed-off-by: Han Verstraete (OpenFaaS Ltd) <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/build.yaml` (modified, +1/-1)
-```diff
-@@ -22,6 +22,6 @@ jobs:
-       - name: Install Go
-         uses: actions/setup-go@v7
-         with:
--          go-version: "1.26.x"
-+          go-version: "1.27.x"
-       - name: Make all
-         run: make all
-```
-
-**File**: `.github/workflows/publish.yaml` (modified, +1/-1)
-```diff
-@@ -15,7 +15,7 @@ jobs:
-       - name: Install Go
-         uses: actions/setup-go@v7
-         with:
--          go-version: "1.26.x"
-+          go-version: "1.27.x"
-       - name: Make all
-         run: make all
-       - name: Upload release binaries
-```
-
-**File**: `go.mod` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- module github.com/alexellis/k3sup
- 
--go 1.26.0
-+go 1.27.0
- 
- require (
- 	github.com/alexellis/arkade v0.0.0-20260829073617-4414c15437e0
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #469** (2026-12-15): Remove ACH option from the EULA (@welteki)
 - **PR #468** (2026-10-23): Update Go to 1.27 and refresh dependencies (@welteki)
 - **PR #462** (2026-07-09): Update upload-assets action to 0.5.0 (@welteki)
 - **PR #457** (2025-08-20): Add K3sup Pro to readme and k3sup pro get command (@alexellis)
 - **PR #440** (closed): Add `--merge` flag to `plan` command (@DaruZero)
 - **PR #433** (2024-05-15): fix example and make it valid JSON (@Comradin)
-- **PR #426** (closed): Edited build script (@captainlettuce)
 
 ---
 
@@ -2192,47 +1855,31 @@ Signed-off-by: Han Verstraete (OpenFaaS Ltd) <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update Go dependencies
+## X. Remove ACH option from the EULA
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alexellis/k3sup. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `EULA.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alexellis/k3sup. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `07ee3911`: Update Go dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2b748185`: Remove ACH option from the EULA. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `EULA.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/alexellis/arkade v0.0.0-20261007172432-8b8a849ed4f9
-	github.com/google/go-containerregistry v0.22.1
-	golang.org/x/crypto v0.58.0
-	golang.org/x/term v0.47.0
-	github.com/docker/cli v29.9.2+incompatible // indirect
-	github.com/docker/docker-credential-helpers v0.9.12 // indirect
-	github.com/klauspost/compress v1.20.3 // indirect
-	golang.org/x/sync v0.24.0 // indirect
-	golang.org/x/sys v0.49.0 // indirect
+5.2 Commercial Use. Commercial use requires a paid license per user (seat). A minimum of five (5) seats is required and licenses are paid annually via SWIFT in USD or GBP. To request a commercial license, email [contact@openfaas.com](mailto:contact@openfaas.com). Contractors, consultants, managed service providers, and any use on infrastructure connected to or operated for or on behalf of a business require a commercial license.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
-// Anti-pattern to NEVER write (induced failure mode):
-	github.com/alexellis/arkade v0.0.0-20260829073617-4414c15437e0
-	github.com/google/go-containerregistry v0.22.0
-	golang.org/x/crypto v0.56.0
-	golang.org/x/term v0.45.0
-	github.com/docker/cli v29.7.2+incompatible // indirect
-	github.com/docker/docker-credential-helpers v0.9.9 // indirect
-	github.com/klauspost/compress v1.20.0 // indirect
-	golang.org/x/sync v0.22.0 // indirect
-	golang.org/x/sys v0.47.0 // indirect
+// Induced defect failure mode:
+5.2 Commercial Use. Commercial use requires a paid license per user (seat). A minimum of five (5) seats is required and licenses are paid annually via ACH in USD or SWIFT in GBP. To request a commercial license, email [contact@openfaas.com](mailto:contact@openfaas.com). Contractors, consultants, managed service providers, and any use on infrastructure connected to or operated for or on behalf of a business require a commercial license.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `07ee3911` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2b748185` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

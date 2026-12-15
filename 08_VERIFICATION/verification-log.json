@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-CFQF",
-    "timestamp": "2026-12-13T09:33:48.327Z",
-    "repository": "XingChen-AGI/TeleOCR",
-    "learningId": "learn-huggingface-xingchen-agi-teleocr",
-    "contentHash": "a9e7beefdf6a997a62c95ff905cf8accf2e8075ca403650e0ebe39619eadc4fb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-CGDI",
     "timestamp": "2026-12-13T09:33:49.158Z",
     "repository": "sharkdp/fd",
@@ -7490,6 +7475,21 @@
     "repository": "milvus-io/milvus",
     "learningId": "learn-github-milvus-io-milvus",
     "contentHash": "e2aea03d62a1c5c214df8d2153890946218b837ed64b5e4cc32042958dcd254a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-Y4SM",
+    "timestamp": "2026-12-15T16:53:55.270Z",
+    "repository": "alexellis/k3sup",
+    "learningId": "learn-github-alexellis-k3sup",
+    "contentHash": "9838df39cb847863b5280f2e62451f29b636dbf6471bbe657ad840ee6e44020c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

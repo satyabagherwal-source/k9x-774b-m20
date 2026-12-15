@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T16:37:01.249Z",
+  "updated_at": "2026-12-15T16:54:00.960Z",
   "stats": {
-    "total_discovered": 18801,
-    "approved_pending_harvest": 17892,
+    "total_discovered": 18811,
+    "approved_pending_harvest": 17902,
     "harvested_count": 0,
     "rejected_count": 909,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17827,
+      "COMMUNITY_AND_EXPERT": 17837,
       "OFFICIAL_DOCUMENTATION": 555,
       "STANDARDS_AND_SPECIFICATIONS": 235,
       "ENGINEERING_BLOGS": 11,
@@ -407289,6 +407289,226 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/urllib3-urllib3-learnings.md",
         "fileName": "urllib3-urllib3-learnings.md"
+      }
+    },
+    "SRC-0D2443FF57DA": {
+      "id": "SRC-0D2443FF57DA",
+      "url": "https://github.com/alexellis/k3sup",
+      "title": "https://github.com/alexellis/k3sup",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:53:59.621Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/alexellis-k3sup-learnings.md",
+        "fileName": "alexellis-k3sup-learnings.md"
+      }
+    },
+    "SRC-023255AE892C": {
+      "id": "SRC-023255AE892C",
+      "url": "https://update.k3s.io/v1-release/channels",
+      "title": "https://update.k3s.io/v1-release/channels",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:53:59.759Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/alexellis-k3sup-learnings.md",
+        "fileName": "alexellis-k3sup-learnings.md"
+      }
+    },
+    "SRC-0467CB52858B": {
+      "id": "SRC-0467CB52858B",
+      "url": "https://get.k3s.io/",
+      "title": "https://get.k3s.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:53:59.910Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/alexellis-k3sup-learnings.md",
+        "fileName": "alexellis-k3sup-learnings.md"
+      }
+    },
+    "SRC-B36E41D77CBE": {
+      "id": "SRC-B36E41D77CBE",
+      "url": "https://rancher.com/docs/k3s/latest/en/installation/ha",
+      "title": "https://rancher.com/docs/k3s/latest/en/installation/ha",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:54:00.057Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/alexellis-k3sup-learnings.md",
+        "fileName": "alexellis-k3sup-learnings.md"
+      }
+    },
+    "SRC-A7AB5CE97153": {
+      "id": "SRC-A7AB5CE97153",
+      "url": "https://slicervm.com/",
+      "title": "https://slicervm.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:54:00.208Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/alexellis-k3sup-learnings.md",
+        "fileName": "alexellis-k3sup-learnings.md"
+      }
+    },
+    "SRC-DBEBF9469F14": {
+      "id": "SRC-DBEBF9469F14",
+      "url": "https://github.com/kubernetes-sigs/kind/blob/main/pkg/cluster/internal/create/actions/waitforready/waitforready.go",
+      "title": "https://github.com/kubernetes-sigs/kind/blob/main/pkg/cluster/internal/create/actions/waitforready/waitforready.go",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:54:00.357Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/alexellis-k3sup-learnings.md",
+        "fileName": "alexellis-k3sup-learnings.md"
+      }
+    },
+    "SRC-39E02AE9A824": {
+      "id": "SRC-39E02AE9A824",
+      "url": "https://get.k3sup.dev/",
+      "title": "https://get.k3sup.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:54:00.504Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/alexellis-k3sup-learnings.md",
+        "fileName": "alexellis-k3sup-learnings.md"
+      }
+    },
+    "SRC-ECF4130B1797": {
+      "id": "SRC-ECF4130B1797",
+      "url": "https://github.com/alexellis/k3sup/releases",
+      "title": "https://github.com/alexellis/k3sup/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:54:00.650Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/alexellis-k3sup-learnings.md",
+        "fileName": "alexellis-k3sup-learnings.md"
+      }
+    },
+    "SRC-4E3EA64E8041": {
+      "id": "SRC-4E3EA64E8041",
+      "url": "https://github.com/openfaas/faas/blob/master/CONTRIBUTING.md",
+      "title": "https://github.com/openfaas/faas/blob/master/CONTRIBUTING.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:54:00.821Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/alexellis-k3sup-learnings.md",
+        "fileName": "alexellis-k3sup-learnings.md"
+      }
+    },
+    "SRC-A678789A46C4": {
+      "id": "SRC-A678789A46C4",
+      "url": "https://github.com/alexellis/arkade/blob/master/CONTRIBUTING.md",
+      "title": "https://github.com/alexellis/arkade/blob/master/CONTRIBUTING.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:54:00.960Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/alexellis-k3sup-learnings.md",
+        "fileName": "alexellis-k3sup-learnings.md"
       }
     }
   }

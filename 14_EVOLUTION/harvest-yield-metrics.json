@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T16:36:18.044Z",
-  "total_cycles_completed": 18045,
-  "total_learnings_persisted": 18045,
-  "total_rules_promoted": 15369,
+  "last_updated": "2026-12-15T16:53:55.283Z",
+  "total_cycles_completed": 18046,
+  "total_learnings_persisted": 18046,
+  "total_rules_promoted": 15370,
   "history": [
-    {
-      "timestamp": "2026-12-14T17:13:45.072Z",
-      "repository": "NeuralNomadsAI/CodeNomad",
-      "learningId": "learn-github-neuralnomadsai-codenomad",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T17:13:57.897Z",
       "repository": "paradedb/paradedb",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-15T16:36:18.044Z",
       "repository": "milvus-io/milvus",
       "learningId": "learn-github-milvus-io-milvus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T16:53:55.283Z",
+      "repository": "alexellis/k3sup",
+      "learningId": "learn-github-alexellis-k3sup",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

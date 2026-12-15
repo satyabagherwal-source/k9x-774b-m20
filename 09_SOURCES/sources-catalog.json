@@ -2433,10 +2433,10 @@
     "repository": "alexellis/k3sup",
     "platform": "github",
     "sourceUrl": "https://github.com/alexellis/k3sup",
-    "sourceVersion": "07ee3911",
+    "sourceVersion": "2b748185",
     "license": "NOASSERTION",
-    "contentHash": "c70fbce74dca37ab64262cfcf709cd9729d44aae7732c5bd25ab2b5aaaec3f2e",
-    "lastHarvestedAt": "2026-10-25T05:52:38.057Z",
+    "contentHash": "9838df39cb847863b5280f2e62451f29b636dbf6471bbe657ad840ee6e44020c",
+    "lastHarvestedAt": "2026-12-15T16:53:55.276Z",
     "learningId": "learn-github-alexellis-k3sup"
   },
   "defguard-defguard": {

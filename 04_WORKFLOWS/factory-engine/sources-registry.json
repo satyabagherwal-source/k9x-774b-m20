@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T16:36:21.846Z",
-    "lastVerified": "2026-12-15T16:36:21.846Z",
+    "lastChecked": "2026-12-15T16:53:59.322Z",
+    "lastVerified": "2026-12-15T16:53:59.322Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -230,9 +230,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-15T15:52:46.380Z",
+    "lastChecked": "2026-12-15T16:53:56.652Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-15T15:52:46.380Z"
+    "lastVerified": "2026-12-15T16:53:56.652Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -511,9 +511,9 @@
   "surrealdb-surrealdb": {
     "name": "surrealdb",
     "officialUrl": "https://github.com/surrealdb/surrealdb",
-    "lastChecked": "2026-12-14T10:18:14.653Z",
+    "lastChecked": "2026-12-15T16:53:53.653Z",
     "revisionIdentifier": "1b73f91b",
-    "lastVerified": "2026-12-14T10:18:14.653Z"
+    "lastVerified": "2026-12-15T16:53:53.653Z"
   },
   "hf-baai-bge-small-en-v1.5": {
     "name": "BAAI/bge-small-en-v1.5",
@@ -1185,12 +1185,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "freenet-freenet-core": {
-    "name": "freenet/freenet-core",
+    "name": "freenet-core",
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T07:49:11.906Z",
-    "lastVerified": "2026-12-15T07:49:11.906Z",
+    "lastChecked": "2026-12-15T16:53:51.136Z",
+    "lastVerified": "2026-12-15T16:53:51.136Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
@@ -1199,7 +1199,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "1b07817e"
   },
   "tursodatabase-turso": {
     "name": "tursodatabase/turso",
@@ -2180,11 +2181,21 @@
     "lastVerified": "2026-12-13T13:06:42.095Z"
   },
   "alexellis-k3sup": {
-    "name": "k3sup",
+    "name": "alexellis/k3sup",
     "officialUrl": "https://github.com/alexellis/k3sup",
-    "lastChecked": "2026-12-14T13:42:07.621Z",
-    "revisionIdentifier": "07ee3911",
-    "lastVerified": "2026-12-14T13:42:07.621Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-15T16:53:53.459Z",
+    "lastVerified": "2026-12-15T16:53:53.459Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-alexellis-k3sup",
+    "contentHash": "9838df39cb847863b5280f2e62451f29b636dbf6471bbe657ad840ee6e44020c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "aleo-labs-protocol-snarkos": {
     "name": "snarkOS",
@@ -5814,9 +5825,9 @@
   "graphprotocol-graph-node": {
     "name": "graph-node",
     "officialUrl": "https://github.com/graphprotocol/graph-node",
-    "lastChecked": "2026-12-14T02:37:43.411Z",
+    "lastChecked": "2026-12-15T16:53:41.145Z",
     "revisionIdentifier": "b87b4c0c",
-    "lastVerified": "2026-12-14T02:37:43.411Z"
+    "lastVerified": "2026-12-15T16:53:41.145Z"
   },
   "hf-google-gemma-4-26b-a4b-it": {
     "name": "google/gemma-4-26B-A4B-it",
@@ -10294,5 +10305,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "encode-httpx": {
+    "name": "httpx",
+    "officialUrl": "https://github.com/encode/httpx",
+    "lastChecked": "2026-12-15T16:53:43.619Z",
+    "revisionIdentifier": "e347fb5e",
+    "lastVerified": "2026-12-15T16:53:43.619Z"
+  },
+  "ming1016-swiftpamphletapp": {
+    "name": "SwiftPamphletApp",
+    "officialUrl": "https://github.com/ming1016/SwiftPamphletApp",
+    "lastChecked": "2026-12-15T16:53:46.088Z",
+    "revisionIdentifier": "0d07d106",
+    "lastVerified": "2026-12-15T16:53:46.088Z"
   }
 }

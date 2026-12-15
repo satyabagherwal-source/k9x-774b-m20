@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T16:36:18.048Z",
+  "last_updated": "2026-12-15T16:53:55.286Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3786,14 +3786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-alexellis-k3sup",
-      "content_hash": "c70fbce74dca37ab64262cfcf709cd9729d44aae7732c5bd25ab2b5aaaec3f2e",
-      "verified_at": "2026-10-25T05:52:38.075Z",
+      "content_hash": "9838df39cb847863b5280f2e62451f29b636dbf6471bbe657ad840ee6e44020c",
+      "verified_at": "2026-12-15T16:53:55.286Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-25T05:52:38.075Z"
+      "last_updated": "2026-12-15T16:53:55.286Z"
     },
     "DefGuard/defguard": {
       "repository": "DefGuard/defguard",
