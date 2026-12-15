@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T23:35:51.204Z",
-  "total_records": 4148,
+  "last_updated": "2026-12-15T23:48:36.590Z",
+  "total_records": 4149,
   "domains": {
     "A": {
       "total": 44,
@@ -2363,7 +2363,7 @@
       ]
     },
     "H": {
-      "total": 1092,
+      "total": 1093,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3456,7 +3456,8 @@
         "DOM-H-675F9622",
         "DOM-H-5AEC24F8",
         "DOM-H-7CAF8D6E",
-        "DOM-H-3BF280C9"
+        "DOM-H-3BF280C9",
+        "DOM-H-7F78AFF7"
       ]
     },
     "I": {
@@ -11514,8 +11515,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "7209f5f5dc55bc59a007548a4e019cbb57a0a44ea3c4112453b8e4fb6d2be674",
-      "created_at": "2026-12-15T07:49:14.139Z"
+      "content_hash": "a5fb0552d5825cbf042a1c056b74d8f19ff1abfec4794515d710a057ba441c29",
+      "created_at": "2026-12-15T23:47:56.987Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11592,8 +11593,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "0bf10dc8387e009b302fc90c91105b5b87ffc5dc43f08ef6d2b54df58c2aeff2",
-      "created_at": "2026-12-15T07:49:19.943Z"
+      "content_hash": "03ea1f12f151814c833b01b62e026350f836473659af2dfba1fab94f194b5446",
+      "created_at": "2026-12-15T23:48:36.590Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -17989,8 +17990,8 @@
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "64c0c3802790a0ccf67fe85cbe85ff7de2250f552d73b29148c3c0d500c25636",
-      "created_at": "2026-12-14T09:03:44.860Z"
+      "content_hash": "2c347bce68f187a03d4b4a794c1fa6a05edd5b647dbeec5f09803ccac5d7203a",
+      "created_at": "2026-12-15T23:47:47.423Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -17998,8 +17999,8 @@
       "title": "Architecture Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-learnings-architecture-intelligence-codewhale-hq-codewhal.md",
       "repository": "codewhale-hq-codewhale-learnings",
-      "content_hash": "58e37145e68b86469888d9624d97a3bff711834ecb300f09545f53e23a7c4bda",
-      "created_at": "2026-12-14T09:04:51.186Z"
+      "content_hash": "b572709cd29d9a7eb53be929b80fbae89ede77c5a8b59a6201712847b87edef2",
+      "created_at": "2026-12-15T23:48:01.277Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants",
@@ -39008,8 +39009,8 @@
       "title": "Quality & Verification Intelligence: webdriverio/webdriverio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-webdriverio-webdriverio-quality-verification-intelligence-webdriverio-webdriveri.md",
       "repository": "webdriverio/webdriverio",
-      "content_hash": "de9710cffa3b1a18c3d3672803881e6218de57e1bc15e00afc0959d6fd44fa70",
-      "created_at": "2026-12-03T10:46:12.356Z"
+      "content_hash": "ecf4f4ff4dc5b642bfd700ca8d8cd5c04d1754d29ed6fbbe30193bf678945269",
+      "created_at": "2026-12-15T23:47:49.109Z"
     },
     "domain_intelligence-quality-verification-intelligence-webdriverio-webdriverio-learnings-core-invaria": {
       "record_id": "domain_intelligence-quality-verification-intelligence-webdriverio-webdriverio-learnings-core-invaria",
@@ -39017,8 +39018,8 @@
       "title": "Quality & Verification Intelligence: webdriverio-webdriverio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-webdriverio-webdriverio-learnings-quality-verification-intelligence-webdriverio-.md",
       "repository": "webdriverio-webdriverio-learnings",
-      "content_hash": "01a77f29cd009904b3a6afe98665328197dec87b5977b5a9db4338d240885ec3",
-      "created_at": "2026-12-03T10:46:20.008Z"
+      "content_hash": "4079f235974abb81f597466f5f27a82a67a2c114ec2c1f301a056a10b5ad574a",
+      "created_at": "2026-12-15T23:48:34.822Z"
     },
     "domain_intelligence-architecture-intelligence-mswjs-msw-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mswjs-msw-core-invariants",
@@ -73933,6 +73934,40 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-15T22:42:24.891Z"
+    },
+    "DOM-H-7F78AFF7": {
+      "record_id": "DOM-H-7F78AFF7",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "auto: Write the devtools-artifacts-sessionIdjson manifest  the generic index rep",
+      "content": "Write the `devtools-artifacts-<sessionId>.json` manifest — the generic index reporters/CI consume to discover produced artifacts — next to the trace. Off by default; **auto-enables** when an `allure-js-commons` runtime is active. Trace mode only.",
+      "content_hash": "0a47544536bd1bff486f751f384221781d7b984b7f7153d63b315eb8003ce806",
+      "summary": "Write the `devtools-artifacts-<sessionId>.json` manifest — the generic index reporters/CI consume to discover produced artifacts — next to t -> Write the `devtools-artifacts-<sessionId>.json` manifest — the generic index reporters/CI consume to discover produced artifacts — next to t",
+      "provenance": {
+        "source_uri": "project://webdriverio-webdriverio/webdriverio-webdriverio-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`emitArtifactsManifest`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (webdriverio-webdriverio)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of webdriverio-webdriverio"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-15T23:48:32.381Z"
     }
   }
 }

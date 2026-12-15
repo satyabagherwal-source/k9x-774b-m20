@@ -1953,10 +1953,10 @@
     "repository": "webdriverio/webdriverio",
     "platform": "github",
     "sourceUrl": "https://github.com/webdriverio/webdriverio",
-    "sourceVersion": "ef46c800",
+    "sourceVersion": "53126ea3",
     "license": "MIT",
-    "contentHash": "d188c041fc076f413347cc969b95f5e6b72c84f9217ac4db4fbc4530eca8eb19",
-    "lastHarvestedAt": "2026-12-03T10:46:11.819Z",
+    "contentHash": "4c5c818050b5346d5a2038acd60685233367c8a2ed9588a9496c73ac28874e8e",
+    "lastHarvestedAt": "2026-12-15T23:47:48.497Z",
     "learningId": "learn-github-webdriverio-webdriverio"
   },
   "rubenverborgh-sparql.js": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "1b07817e",
+    "sourceVersion": "805cfba0",
     "license": "NOASSERTION",
-    "contentHash": "b52af7a08fe73c0dbaa4172f70c3d7d469e02e84be54e60e602f00f69722bc1a",
-    "lastHarvestedAt": "2026-12-15T07:49:13.505Z",
+    "contentHash": "364cf3fd8d49e39cb1df836063a9df4496d62f8bd0877a34789614a36163120b",
+    "lastHarvestedAt": "2026-12-15T23:47:56.396Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7803,10 +7803,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/codewhale-hq/Codewhale",
-    "sourceVersion": "dd8238db",
+    "sourceVersion": "903acff1",
     "license": "MIT",
-    "contentHash": "1c47625c5c3f31b498f8fea974720772e2c87a01710650ab959d464230912875",
-    "lastHarvestedAt": "2026-12-14T09:03:43.292Z",
+    "contentHash": "47e714a5b6abc2c76e1298f53b22cd928d5e0f437af5db46ef3eae03eedfb6fc",
+    "lastHarvestedAt": "2026-12-15T23:47:46.715Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "meshtastic-meshtastic-android": {

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T23:35:48.372Z",
+  "updated_at": "2026-12-15T23:48:32.593Z",
   "stats": {
-    "total_discovered": 18945,
-    "approved_pending_harvest": 18023,
+    "total_discovered": 18946,
+    "approved_pending_harvest": 18024,
     "harvested_count": 0,
     "rejected_count": 922,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17970,
+      "COMMUNITY_AND_EXPERT": 17971,
       "OFFICIAL_DOCUMENTATION": 555,
       "STANDARDS_AND_SPECIFICATIONS": 236,
       "ENGINEERING_BLOGS": 11,
@@ -410366,6 +410366,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md",
         "fileName": "typewhisper-typewhisper-mac-learnings.md"
+      }
+    },
+    "SRC-5DC863F5113A": {
+      "id": "SRC-5DC863F5113A",
+      "url": "https://github.com/webdriverio/webdriverio/actions/runs/48714079054/job/149747458986",
+      "title": "https://github.com/webdriverio/webdriverio/actions/runs/48714079054/job/149747458986",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T23:48:32.593Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webdriverio-webdriverio-learnings.md",
+        "fileName": "webdriverio-webdriverio-learnings.md"
       }
     }
   }

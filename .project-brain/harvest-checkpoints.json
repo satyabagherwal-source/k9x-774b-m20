@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T23:35:41.180Z",
+  "last_updated": "2026-12-15T23:47:56.405Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3066,14 +3066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-webdriverio-webdriverio",
-      "content_hash": "d188c041fc076f413347cc969b95f5e6b72c84f9217ac4db4fbc4530eca8eb19",
-      "verified_at": "2026-12-03T10:46:11.827Z",
+      "content_hash": "4c5c818050b5346d5a2038acd60685233367c8a2ed9588a9496c73ac28874e8e",
+      "verified_at": "2026-12-15T23:47:48.505Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T10:46:11.827Z"
+      "last_updated": "2026-12-15T23:47:48.505Z"
     },
     "RubenVerborgh/SPARQL.js": {
       "repository": "RubenVerborgh/SPARQL.js",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "a48f3e53f92952b71637dc2be2cd12bf0a0e93af9c92fa7c5fc1bc5c8174bfbe",
-      "verified_at": "2026-12-14T20:51:55.344Z",
+      "content_hash": "47e714a5b6abc2c76e1298f53b22cd928d5e0f437af5db46ef3eae03eedfb6fc",
+      "verified_at": "2026-12-15T23:47:46.723Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T20:51:55.344Z"
+      "last_updated": "2026-12-15T23:47:46.723Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "b52af7a08fe73c0dbaa4172f70c3d7d469e02e84be54e60e602f00f69722bc1a",
-      "verified_at": "2026-12-15T07:49:13.514Z",
+      "content_hash": "364cf3fd8d49e39cb1df836063a9df4496d62f8bd0877a34789614a36163120b",
+      "verified_at": "2026-12-15T23:47:56.404Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T07:49:13.514Z"
+      "last_updated": "2026-12-15T23:47:56.404Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",

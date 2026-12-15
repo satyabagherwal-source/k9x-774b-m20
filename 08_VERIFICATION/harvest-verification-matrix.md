@@ -19234,3 +19234,7 @@
 | `CYCLE-20261215-VR7T` | `2026-12-15T23:23:58.985Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14251` | Yes (`e86154a9...`) |
 | `CYCLE-20261215-ARH3` | `2026-12-15T23:35:39.159Z` | `cypress-io/cypress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14252` | Yes (`55f0017d...`) |
 | `CYCLE-20261215-AT0U` | `2026-12-15T23:35:41.166Z` | `TypeWhisper/typewhisper-mac` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14253` | Yes (`cbaa29c0...`) |
+| `CYCLE-20261215-QCUU` | `2026-12-15T23:47:46.710Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14254` | Yes (`47e714a5...`) |
+| `CYCLE-20261215-QE8D` | `2026-12-15T23:47:48.493Z` | `webdriverio/webdriverio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14255` | Yes (`4c5c8180...`) |
+| `CYCLE-20261215-QKBS` | `2026-12-15T23:47:56.392Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14256` | Yes (`364cf3fd...`) |
+| `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T23:48:32.451Z` | `webdriverio-webdriverio` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-7F78AFF7` [Domain H] | Yes (`0a475445...`) |

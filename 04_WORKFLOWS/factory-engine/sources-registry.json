@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T23:35:45.114Z",
-    "lastVerified": "2026-12-15T23:35:45.114Z",
+    "lastChecked": "2026-12-15T23:48:00.118Z",
+    "lastVerified": "2026-12-15T23:48:00.118Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-15T22:54:12.476Z",
+    "lastChecked": "2026-12-15T23:47:54.666Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-15T22:54:12.476Z"
+    "lastVerified": "2026-12-15T23:47:54.666Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1201,22 +1201,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "freenet-freenet-core": {
-    "name": "freenet-core",
+    "name": "freenet/freenet-core",
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T16:53:51.136Z",
-    "lastVerified": "2026-12-15T16:53:51.136Z",
+    "lastChecked": "2026-12-15T23:47:54.948Z",
+    "lastVerified": "2026-12-15T23:47:54.948Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "b52af7a08fe73c0dbaa4172f70c3d7d469e02e84be54e60e602f00f69722bc1a",
+    "contentHash": "364cf3fd8d49e39cb1df836063a9df4496d62f8bd0877a34789614a36163120b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "1b07817e"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "tursodatabase-turso": {
     "name": "tursodatabase/turso",
@@ -2653,8 +2652,8 @@
     "officialUrl": "https://github.com/giancarloerra/SocratiCode",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-14T18:50:12.573Z",
-    "lastVerified": "2026-12-14T18:50:12.573Z",
+    "lastChecked": "2026-12-15T23:47:52.141Z",
+    "lastVerified": "2026-12-15T23:47:52.141Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-giancarloerra-socraticode",
@@ -3888,9 +3887,9 @@
   "apptainer-singularity": {
     "name": "singularity",
     "officialUrl": "https://github.com/apptainer/singularity",
-    "lastChecked": "2026-12-14T21:25:32.589Z",
+    "lastChecked": "2026-12-15T23:47:47.571Z",
     "revisionIdentifier": "9dceb424",
-    "lastVerified": "2026-12-14T21:25:32.589Z"
+    "lastVerified": "2026-12-15T23:47:47.571Z"
   },
   "risingwavelabs-risingwave": {
     "name": "risingwavelabs/risingwave",
@@ -7500,14 +7499,14 @@
     "officialUrl": "https://github.com/codewhale-hq/Codewhale",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T09:01:34.591Z",
-    "lastVerified": "2026-12-14T09:01:34.591Z",
+    "lastChecked": "2026-12-15T23:47:44.979Z",
+    "lastVerified": "2026-12-15T23:47:44.979Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "1c47625c5c3f31b498f8fea974720772e2c87a01710650ab959d464230912875",
-    "promotedRulesCount": 3,
-    "recentFixesCount": 11,
+    "contentHash": "47e714a5b6abc2c76e1298f53b22cd928d5e0f437af5db46ef3eae03eedfb6fc",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11022,5 +11021,29 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "webdriverio-webdriverio": {
+    "name": "webdriverio/webdriverio",
+    "officialUrl": "https://github.com/webdriverio/webdriverio",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-15T23:47:46.879Z",
+    "lastVerified": "2026-12-15T23:47:46.879Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-webdriverio-webdriverio",
+    "contentHash": "4c5c818050b5346d5a2038acd60685233367c8a2ed9588a9496c73ac28874e8e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mijick-popups": {
+    "name": "Popups",
+    "officialUrl": "https://github.com/Mijick/Popups",
+    "lastChecked": "2026-12-15T23:47:44.697Z",
+    "revisionIdentifier": "3aa55233",
+    "lastVerified": "2026-12-15T23:47:44.697Z"
   }
 }

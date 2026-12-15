@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-15T22:42:24.941Z",
+  "updated_at": "2026-12-15T23:48:32.445Z",
   "statistics": {
-    "total_nodes": 1006,
+    "total_nodes": 1007,
     "total_edges": 358,
     "domain_distribution": {
       "D": 509,
       "M": 1,
-      "H": 252,
+      "H": 253,
       "J": 31,
       "K": 87,
       "L": 25,
@@ -22418,6 +22418,28 @@
       ],
       "created_at": "2026-12-15T22:42:24.941Z",
       "updated_at": "2026-12-15T22:42:24.941Z"
+    },
+    "DOM-H-7F78AFF7": {
+      "id": "DOM-H-7F78AFF7",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "auto: Write the devtools-artifacts-sessionIdjson manifest  the generic index rep",
+      "summary": "Write the `devtools-artifacts-<sessionId>.json` manifest — the generic index reporters/CI consume to discover produced artifacts — next to t -> Write the `devtools-artifacts-<sessionId>.json` manifest — the generic index reporters/CI consume to discover produced artifacts — next to t",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://webdriverio-webdriverio/webdriverio-webdriverio-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`emitArtifactsManifest`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (webdriverio-webdriverio)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-15T23:48:32.445Z",
+      "updated_at": "2026-12-15T23:48:32.445Z"
     }
   },
   "edges": [
