@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-KSN7",
-    "timestamp": "2026-12-12T17:20:31.747Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "ab3d464c8b7d84d03d25f04d4d5a38e27bbecf2c15a3e7772222bee5fd0c0245",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-2V3P",
     "timestamp": "2026-12-12T17:34:34.741Z",
     "repository": "pyannote/speaker-diarization-community-1",
@@ -7490,6 +7475,21 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
     "contentHash": "cfdcaaf57f4b00d64ab068ee7d6ddecad13dea882e081f914cd352ed7c09cb91",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-Y8MF",
+    "timestamp": "2026-12-15T01:02:13.287Z",
+    "repository": "encoredev/encore",
+    "learningId": "learn-github-encoredev-encore",
+    "contentHash": "1dc58666ce8fa06f32283281e998b41f952d2a5bfdb30adde99498f9260c1600",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

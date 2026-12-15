@@ -4903,10 +4903,10 @@
     "repository": "encoredev/encore",
     "platform": "github",
     "sourceUrl": "https://github.com/encoredev/encore",
-    "sourceVersion": "4fbf217c",
+    "sourceVersion": "1d889fea",
     "license": "MPL-2.0",
-    "contentHash": "f7da3d990cc17b865396f9af4e90d4f531c20279efddd9062e69cd5e5b9ddc27",
-    "lastHarvestedAt": "2026-12-13T23:10:58.759Z",
+    "contentHash": "1dc58666ce8fa06f32283281e998b41f952d2a5bfdb30adde99498f9260c1600",
+    "lastHarvestedAt": "2026-12-15T01:02:13.293Z",
     "learningId": "learn-github-encoredev-encore"
   },
   "rqlite-rqlite": {

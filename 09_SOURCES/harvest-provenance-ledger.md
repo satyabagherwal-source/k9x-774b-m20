@@ -19057,3 +19057,4 @@ Every entry in this ledger must capture:
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `0cc049e7` | Multi-dimensional audit evidence | 2026-12-15T00:48:37.875Z |
 | `learn-github-trailbaseio-trailbase` | `https://github.com/trailbaseio/trailbase` | `3ea899e4` | Multi-dimensional audit evidence | 2026-12-15T00:48:46.601Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `dafef7ba` | Multi-dimensional audit evidence | 2026-12-15T00:48:48.434Z |
+| `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `1d889fea` | Multi-dimensional audit evidence | 2026-12-15T01:02:13.293Z |

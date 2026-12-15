@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T00:48:57.542Z",
+  "last_updated": "2026-12-15T01:02:23.262Z",
   "total_verified_learnings": 9320,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35763,
+  "total_items": 35766,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112370,10 +112370,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "repository": "encoredev/encore",
-      "source_version": "4fbf217c",
-      "content_hash": "6648daa894a2ac69953169394a2561132c42b46e640fb50f7604ff512d423225",
+      "source_version": "1d889fea",
+      "content_hash": "26b130f7e3d396bb90ac0689a00f11c1408989015b3e04c8584766ddefeaa1f5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T23:10:59.713Z"
+      "persisted_at": "2026-12-15T01:02:14.147Z"
     },
     "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona",
@@ -112394,10 +112394,10 @@
       "relative_path": "08_VERIFICATION/encoredev-encore-verification-protocol-empirical-defect-shield-for-encoredev-enc.md",
       "title": "Verification Protocol: Empirical Defect Shield for encoredev/encore",
       "repository": "encoredev/encore",
-      "source_version": "4fbf217c",
-      "content_hash": "db7237bfaa6c85fb55f866974b8c24ca6486249bf366ff2710744e9bb5f35672",
+      "source_version": "1d889fea",
+      "content_hash": "15fbf45dab1007fd48c1063fcc76b2efa379cc1f165c6738b2fe3ccdbbb7f427",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T23:11:00.134Z"
+      "persisted_at": "2026-12-15T01:02:14.597Z"
     },
     "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335": {
       "item_id": "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335",
@@ -112515,9 +112515,9 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "16782cdd3d96def6b1ce9928025b44f3360326385aa233c418ee26a704986017",
+      "content_hash": "4b40c595c7340792b4f2828b5b95e1b121136e95fb61c2184d89585a2eae754f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T23:11:05.412Z"
+      "persisted_at": "2026-12-15T01:02:18.883Z"
     },
     "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona",
@@ -112539,9 +112539,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for encoredev-encore-learnings",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "adc459d7acf61c74f685890ab13bc631cad59676b745237bebb90dbe96c7463b",
+      "content_hash": "28e9359df2ebbf5c68947cab7f27cae1bdb5a6a0fc462f8e83792efdcec9bf0b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T23:11:05.816Z"
+      "persisted_at": "2026-12-15T01:02:19.252Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -222054,9 +222054,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "c130f7f15f2184046ffb44ea84233969fc0263cd81d0d1e04b77f776978b0b7c",
+      "content_hash": "b9dc49edbe0a38623109df0397aa0a2b7fa089b6b72f4d92a78588f109b55757",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T23:45:02.332Z"
+      "persisted_at": "2026-12-15T01:02:22.897Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222066,9 +222066,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "a343fd392f5638a946c670e8c41780bae96067099b03fba8dc86728f4838e986",
+      "content_hash": "7bb74b974f9f04bb736578ce1a32643b48bc32c475e2425835b32a9717b027da",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T23:45:02.619Z"
+      "persisted_at": "2026-12-15T01:02:23.262Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -235400,9 +235400,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "48a5d172ba181416621956dcd591d516c514cb686bfc4ce1138c499bb6d6a7b5",
+      "content_hash": "e7990ae515f8b95b7ca623728c37f24b7216f178a7d089aff3077ddcf28139e2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T23:21:55.534Z"
+      "persisted_at": "2026-12-15T01:02:21.001Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -235412,9 +235412,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ec9eb390ea75f721078714030601220c7cc7b12f749f6d8c2800cab1bb54f1c",
+      "content_hash": "3a9680a4f736a80361904b57d348024f8f67959b537ea092a16e642574aa7d53",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T23:21:55.801Z"
+      "persisted_at": "2026-12-15T01:02:21.367Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -352229,8 +352229,8 @@
       "slug": "encoredev-encore",
       "platform": "github",
       "source_url": "https://github.com/encoredev/encore",
-      "source_version": "4fbf217c",
-      "content_hash": "f7da3d990cc17b865396f9af4e90d4f531c20279efddd9062e69cd5e5b9ddc27",
+      "source_version": "1d889fea",
+      "content_hash": "1dc58666ce8fa06f32283281e998b41f952d2a5bfdb30adde99498f9260c1600",
       "dossier_path": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "promoted_rules": [
@@ -352293,6 +352293,11 @@
           "number": 13894,
           "title": "overlap test database cleanup and reuse maintenance sessions",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14082,
+          "title": "make the MCP apps readable on a phone",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -352300,7 +352305,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T23:10:58.237Z",
+      "verified_at": "2026-12-15T01:02:12.851Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -455575,13 +455580,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-D92A-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-YE9B-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf54a27e7b851431a602ab03cbc68b9a0f59fd4adca1a034c64c219196adc10d",
+      "content_hash": "53c0052edd120c3e9006ab1c12ae38d69c5eb20d5530c2ca8f57294e1b97a688",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T23:21:55.234Z"
+      "persisted_at": "2026-12-15T01:02:20.592Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -477186,13 +477191,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6Z1L-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-YFQU-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "0520d55638038bbf58e6e0cf00b4f01ecd595eb036f4794c65d83997a13ecf7d",
+      "content_hash": "e3490388c4699fdbd1c36ddee06b2a293a000de70b195eb350fd0e5ffd9e7699",
       "domain_letter": "I",
-      "persisted_at": "2026-12-14T23:45:01.930Z"
+      "persisted_at": "2026-12-15T01:02:22.518Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -500175,6 +500180,44 @@
       "content_hash": "aec1d0af7507a67b47050d1c8c96e2847f016640991e6abfe062bb1943503ec9",
       "domain_letter": "C",
       "persisted_at": "2026-12-15T00:48:56.828Z"
+    },
+    "rule-14082": {
+      "learning_id": "rule-14082",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14082,
+      "title": "make the MCP apps readable on a phone",
+      "source_url": "https://github.com/encoredev/encore",
+      "source_version": "1d889fea",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T01:02:12.851Z"
+    },
+    "candidate_directive-make-the-mcp-apps-readable-on-a-phone": {
+      "item_id": "candidate_directive-make-the-mcp-apps-readable-on-a-phone",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y8ZD-make-the-mcp-apps-readable-on-a-phone.md",
+      "title": "make the MCP apps readable on a phone",
+      "repository": "encoredev/encore",
+      "source_version": "1d889fea",
+      "content_hash": "9ec43de7b1d23722313d0be6a93c9fd7d39f8adff6cdddd3d6d1db5a9d4a1aa2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T01:02:13.754Z"
+    },
+    "candidate_directive-cli-make-the-mcp-apps-readable-on-a-phone": {
+      "item_id": "candidate_directive-cli-make-the-mcp-apps-readable-on-a-phone",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YCN4-cli-make-the-mcp-apps-readable-on-a-phone.md",
+      "title": "cli): make the MCP apps readable on a phone",
+      "repository": "encoredev-encore-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7378f8c531126c255c59eae439fd920e50a613be189a4e637a37b4545c733879",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T01:02:18.498Z"
     }
   },
   "ai-builder-brain": {

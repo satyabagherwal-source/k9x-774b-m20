@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T23:11:04.789Z",
+  "timestamp": "2026-12-15T01:02:18.271Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-encoredev-encore-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [encoredev-encore-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T23:11:04.789Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T01:02:18.271Z`  
 > **Learning ID**: `LEARN-EVO-encoredev-encore-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source**: github ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
-> **Source Version**: `4fbf217c`  
+> **Source Version**: `1d889fea`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T23:10:56.660Z  
+> **Timestamp**: 2026-12-15T01:02:11.280Z  
 > **Learning ID**: `learn-github-encoredev-encore`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T23:10:56.653Z  
+> **Harvest Timestamp**: 2026-12-15T01:02:11.146Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Encore lets AI agents ship to production safely, at scale, in your own cloud.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 12837 stars
+- **Stars / Engagement**: 12846 stars
 
 ---
 
@@ -1731,318 +1731,764 @@ impl Variant {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4fbf217c` (2026-12-13)
-**Commit Message**: cli: overlap test database cleanup and reuse maintenance sessions
+### Incident Patch 1: `fbc6b98e` (2026-12-14)
+**Commit Message**: fix(cli): make the MCP apps readable on a phone (#2731)
 
-Detach released SQL instances from their stream immediately. Bound the
-number of outstanding drops and drain them before releasing the run.
-Reuse maintenance connections within a run and keep fewer spare clones
-so parallel packages do less speculative work.
+The CLI's MCP apps were broken on a phone:
+- **Trace and metrics lists, validation test list:** a column got
+squeezed to a few pixels, so requests, metric names and test names broke
+every few letters.
+- **Secrets:** the Set/Change buttons sat off-screen.
+- **Shared header:** the title shrank to nothing once a back button and
+a summary sat beside it.
+- **Metrics chart:** the chart is scaled down from a fixed 560px
+drawing, so its labels shrank to about 5px.
 
-**File**: `crates/encore_cli/src/daemon/infra/postgres/mod.rs` (modified, +2/-3)
+Below 520px, each app now fits its width:
+
+- **Tables:** they drop the columns that an opened view repeats (trace
+list, metrics list). The secrets table stacks each secret with its
+button beside it. In the validation list, the recording goes under the
+test name.
+- **Header (`common.css`):** anything after the title wraps onto its own
+line instead of squeezing the title. In `ask`, the title (the config key
+and file, or the variable) wraps instead of being cut off.
+- **Trace waterfall:** the time axis shows only its two ends.
+- **Metrics charts:** they are drawn at the frame's width, as the
+platform's metrics app already does, so the labels keep their size. They
+are redrawn 
+
+**File**: `crates/encore_cli/src/daemon/mcp/apps/ask.html` (modified, +3/-0)
 ```diff
-@@ -403,9 +403,8 @@ pub trait Driver: Send + Sync {
-     async fn check_requirements(&self) -> Result<()>;
+@@ -6,6 +6,9 @@
+ <title>Value</title>
+ <!-- encore:shared -->
+ <style>
++  /* The title names what is asked for (a config key and its file, a
++     variable): it wraps rather than losing its end. */
++  header h1 { white-space: normal; overflow-wrap: anywhere; }
+   .reason {
+     margin: 0 0 12px; padding: 10px 12px;
+     border: 1px solid var(--border-default); border-radius: var(--radius-lg);
+```
+
+**File**: `crates/encore_cli/src/daemon/mcp/apps/metrics.html` (modified, +40/-3)
+```diff
+@@ -11,6 +11,18 @@
+   /* Six columns in a narrow frame: tighter cells, and the services wrap. */
+   #metrics th, #metrics td, #exemplar th, #exemplar td { padding-left: 8px; padding-right: 8px; }
+   td.name, td.services { white-space: normal; overflow-wrap: anywhere; }
++  /* Wrapped, not squeezed to a letter a line by the columns that can't. */
++  #metrics td.name { min-width: 160px; }
++  #metrics td.services { min-width: 90px; }
++  /* A phone keeps the name (with its kind after it), the window and the
++     trend; an opened metric's series show the services and attributes. */
++  #metrics .kind { display: none; }
++  @media (max-width: 520px) {
++    #metrics tr > :nth-child(2), #metrics tr > :nth-child(3), #metrics tr > :nth-child(4), #metrics .attrs { display: none; }
++    #metrics td.name { min-width: 0; }
++    #metrics td.num { white-space: normal; }
++    #metrics .kind { display: inline; }
++  }
+   td.name .muted { font-size: var(--text-xs); }
+   .attrs { font-family: var(--font-mono); font-size: var(--text-xs); }
  
-     /// Reports whether the cluster clones a database by sharing its storage —
--    /// its blocks (reflinks), or its files (the page store) — which makes a
--    /// clone instant and free until written to. `false` when the driver cannot
--    /// tell.
-+    /// its blocks (reflinks), or its files (the page store). Returns `false`
-+    /// when the driver cannot tell.
-     async fn clones_by_reflink(&self, _id: &ClusterId) -> bool {
-         false
+@@ -141,11 +153,17 @@ <h1 id="title">Metrics</h1>
+     return `<svg width="80" height="18" viewBox="0 0 80 18"><path class="line" d="${line(points)}"/></svg>`;
+   }
+ 
++  // How wide a chart is drawn: as wide as the frame, so that its labels are
++  // drawn at their own size rather than scaled down with it on a phone.
++  function chartWidth() {
++    return Math.max(200, document.querySelector("main").clientWidth - 2 * 14 - 2 * 13);
++  }
++
+   // A series' trend as a line chart: time from `start` in steps of
+   // `stepMs` across, its value in `yUnit` up.
+   function chart(trend, start, stepMs, yUnit) {
+     if (!trend.some((v) => v !== null)) return '<p class="muted">No points in the window.</p>';
+-    const [w, h, left, bottom] = [560, 110, 46, 16];
++    const [w, h, left, bottom] = [chartWidth(), 110, 46, 16];
+     const base = h - bottom;
+     const { points, lo, hi } = scaled(trend, w - left, base);
+     const at = points.map((p) => p && [p[0] + left, p[1]]);
+@@ -155,7 +173,7 @@ <h1 id="title">Metrics</h1>
+       ? `<circle class="dot" r="2" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}"><title>${esc(time(t0 + i * stepMs))} · ${esc(num(trend[i]))} ${esc(yUnit)}</title></circle>`
+       : "").join("");
+     return `
+-      <svg width="100%" viewBox="0 0 ${w} ${h}">
++      <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+         <line class="grid" x1="${left}" y1="0" x2="${w}" y2="0"/>
+         <line class="grid" x1="${left}" y1="${base}" x2="${w}" y2="${base}"/>
+         <text x="${left - 4}" y="8" text-anchor="end">${esc(num(hi))}</text>
+@@ -204,7 +222,7 @@ <h1 id="title">Metrics</h1>
      }
+     const rows = data.metrics.map((m, i) => `
+       <tr data-i="${i}" tabindex="0" title="${esc(m.description || "")}">
+-        <td class="name">${esc(m.name).replace(/\./g, ".<wbr>")}${m.built_in ? ' <span class="muted">built-in</span>' : ""}${attributes(m.attributes)}</td>
++        <td class="name">${esc(m.name).replace(/\./g, ".<wbr>")}${m.built_in ? ' <span class="muted">built-in</span>' : ""}<span class="kind muted"> · ${esc(m.kind)}</span>${attributes(m.attributes)}</td>
+         <td class="muted services">${esc((m.services || []).join(", "))}</td>
+         <td class="muted">${esc(m.kind)}</td>
+         <td class="muted">${esc(unit(m.unit))}</td>
+@@ -242,6 +260,7 @@ <h1 id="title">Metrics</h1>
+   }
+ 
+   function renderMetric(data) {
++    shownMetric = data;
+     $("title").textContent = picked || args.name || "Metric";
+     $("total").textContent = `${data.series.length} series · since ${time(Date.parse(data.start))}`;
+     $("back").classList.toggle("hidden", !list);
+@@ -331,6 +350,24 @@ <h2>Trace ${esc(trace.trace_id)} · ${esc(num(trace.duration_ms))} ms</h2>
+     say(args.name ? `Loading ${args.name}…` : "Loading the metrics…");
+   });
+   app.on("ui/notifications/tool-result", render);
++
++  // The charts drawn again when the frame's width changes (the host changes
++  // its height to fit them, which is no reason to).
++  let shownMetric = null;
++  let resized = null;
++  let drawnWidth = window.innerWidth;
++  window.addEventListener("resize", () => {
++    clearTimeout(resized);
++    resized = setTimeout(() => {
++      if (window.innerWidth === drawnWidth) return;
++      drawnWidth = window.innerWidth;
++      if (!shownMetric || $("metric").classList.contains("hidden")) return;
++      // Drawing the series again hides an exemplar's trace opened under them.
++      const exemplar = !$("exemplar").classList.contains("hidden");
++      renderMetric(shownMetric);
++      if (exemplar) $("exemplar").classList.remove("hidden");
++    }, 150);
++  });
+   app.on("ui/notifications/tool-cancelled", ({ reason }) => say(`Cancelled${reason ? `: ${reason}` : "."}`));
+ 
+   app.start("encore-metrics").then(() => {
 ```
 
-**File**: `crates/encore_cli/src/daemon/infra/postgres/roles.rs` (modified, +6/-5)
+**File**: `crates/encore_cli/src/daemon/mcp/apps/secrets.html` (modified, +13/-0)
 ```diff
-@@ -1068,7 +1068,7 @@ mod tests {
-         postgis: bool,
-     ) {
-         use super::super::setup::{
--            DatabaseSetup, PostgresProvisioner, clone_database_from_template,
-+            DatabaseSetup, PostgresProvisioner, clone_database_from_template, connect_maintenance,
-             create_template_database, ensure_app_roles,
-         };
-         use super::super::{
-@@ -1353,12 +1353,13 @@ mod tests {
-         // A test database's template and its clones are the admin's too, and
-         // share its roles.
-         drop((superuser, reader, writer, admin, none, app));
--        create_template_database(&setup("main_tmpl", Some(roles.clone())))
--            .await
--            .unwrap();
--        clone_database_from_template(&setup("main_clone", Some(roles.clone())), "main_tmpl", None)
-+        let template = setup("main_tmpl", Some(roles.clone()));
-+        create_template_database(&template).await.unwrap();
-+        let client = connect_maintenance(&template).await.unwrap();
-+        clone_database_from_template(&client, "main_clone", "main_tmpl", Some(&roles), None)
-             .await
-             .unwrap();
-+        drop(client);
-         let writer = connect(&conn, "svc_writer", "main_clone").await;
-         writer
-             .batch_execute("INSERT INTO legacy (v) VALUES ('clone')")
+@@ -11,6 +11,19 @@
+   td.name { font-family: var(--font-mono); font-size: var(--text-xs); white-space: nowrap; }
+   td.scope { white-space: nowrap; }
+   td.action { text-align: right; white-space: nowrap; padding-top: 1px; padding-bottom: 1px; }
++  /* On a phone a secret is a row of lines, with its button beside them. */
++  @media (max-width: 520px) {
++    #list thead { display: none; }
++    #list tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; border-top: 1px solid var(--border-default); }
++    #list tbody tr:first-child { border-top: none; }
++    #list td { border-top: none; height: auto; padding: 2px 12px; grid-column: 1; }
++    #list td.name { padding-top: 8px; white-space: normal; overflow-wrap: anywhere; }
++    #list td.scope { white-space: normal; }
++    #list td:nth-child(3) { padding-bottom: 8px; }
++    #list td.action { grid-column: 2; grid-row: 1 / span 3; }
++    #list td.action:empty { display: none; }
++    #list td[colspan] { grid-column: 1 / -1; padding: 8px 12px; }
++  }
+   .status { display: inline-flex; align-items: center; gap: 6px; }
+   tr.editing td { background: color-mix(in srgb, var(--bg-neutral) 40%, transparent); }
+   /* Not a <form>: hosts sandbox a view without allow-forms, and a form's
 ```
 
-**File**: `crates/encore_cli/src/daemon/infra/postgres/setup.rs` (modified, +27/-19)
+**File**: `crates/encore_cli/src/daemon/mcp/apps/trace.html` (modified, +13/-1)
 ```diff
-@@ -380,13 +380,12 @@ async fn freeze_in_page_store(
-     }
+@@ -67,7 +67,19 @@
+   .detail dt { color: var(--text-subdued); font-size: var(--text-xs); }
+   .detail dd { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono); font-size: var(--text-xs); max-height: 220px; overflow: auto; }
+ 
+-  td.root { white-space: normal; word-break: break-word; }
++  td.root { white-space: normal; word-break: break-word; min-width: 140px; }
++  #traces td:nth-child(2) { white-space: normal; }
++  /* On a phone: no span count or start time (the list is newest first), a
++     narrower waterfall name column, and the time axis's ends only, which is
++     all its lane has room for. */
++  @media (max-width: 520px) {
++    #traces tr > :nth-child(4), #traces tr > :nth-child(5) { display: none; }
++    #traces th, #traces td { padding-left: 8px; padding-right: 8px; }
++    #traces td.root { min-width: 120px; }
++    .row { grid-template-columns: minmax(110px, 38%) 1fr 64px; }
++    .row .took { white-space: nowrap; }
++    .axis .lane span:not(:first-child):not(:last-child) { display: none; }
++  }
+   .row:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+ </style>
+ </head>
+```
+
+**File**: `crates/encore_cli/src/daemon/mcp/apps/validation.html` (modified, +7/-0)
+```diff
+@@ -32,6 +32,13 @@
+   .test .rec { font-size: var(--text-xs); white-space: nowrap; color: var(--text-subdued); }
+   .test .why { grid-column: 2 / -1; color: color-mix(in srgb, var(--negative) 85%, var(--text-default)); font-size: var(--text-xs); white-space: pre-wrap; }
+   .test .num { color: var(--text-subdued); }
++  .test .why { overflow-wrap: anywhere; }
++  /* On a phone the recording goes under the test's name, which wraps. */
++  @media (max-width: 520px) {
++    .test { grid-template-columns: 8px minmax(0, 1fr) auto; row-gap: 2px; }
++    .test .name { white-space: normal; overflow-wrap: anywhere; }
++    .test .rec { grid-row: 2; grid-column: 2 / -1; }
++  }
+ 
+   #player { margin-top: 10px; }
+   #player iframe {
+```
+
+**File**: `pkg/mcpapps/README.md` (modified, +7/-0)
+```diff
+@@ -22,3 +22,10 @@ platform's tests fail on a copy edited there instead.
+ 
+ The views themselves are not shared: each server's data is its own, so each
+ server has its own views, written with the same classes and bridge.
++
++A view fits a phone, where a client draws it about 320–380px wide. The
++shared header wraps what follows the title onto a line of its own. A view
++with tables has a `@media (max-width: 520px)` block in which they drop the
++columns an opened row repeats, or stack each row, so no column is left too
++narrow for a word. Its charts are drawn at the frame's width rather than scaled to
++it.
+```
+
+**File**: `pkg/mcpapps/common.css` (modified, +5/-1)
+```diff
+@@ -67,8 +67,11 @@ html, body {
+ 
+ main { padding: 12px 14px; }
+ 
++/* On a narrow frame what follows the title goes to a line of its own
++   rather than leaving the title no room. */
+ header {
+   display: flex;
++  flex-wrap: wrap;
+   align-items: center;
+   gap: 8px;
+   margin-bottom: 10px;
+@@ -78,12 +81,13 @@ header h1 {
+   font-size: 14px;
+   font-weight: 600;
+   margin: 0;
+-  flex: 1;
++  flex: 1 1 10em;
+   min-width: 0;
+   overflow: hidden;
+   text-overflow: ellipsis;
+   white-space: nowrap;
  }
++header > span { white-space: nowrap; }
  
--/// Creates `setup.cloud_name` as a clone of the `template` database, sharing
-+/// Creates `database` as a clone of the `template` database, sharing
- /// its files where the server can.
- ///
- /// A server with Encore's page store clones with `STRATEGY = SNAPSHOT`: the
--/// clone gets links to the template's frozen files, so it takes the same time
--/// whatever the template's size and on any filesystem, and no space until
--/// written to. Any other server rejects that strategy, and gets the clone by
-+/// clone reads the template's frozen files and stores its own writes.
-+/// Other servers reject that strategy and get the clone by
- /// copying the template's files (`STRATEGY = FILE_COPY`), as a clone where it
- /// can (`file_copy_method`, Postgres 18). On a filesystem with reflinks that
- /// shares the template's blocks too; on one without it is an in-kernel copy. A
-@@ -396,26 +395,25 @@ async fn freeze_in_page_store(
- /// migrating/closing it first. Used to give each test instance its own copy of
- /// a migrated database.
- pub async fn clone_database_from_template(
--    setup: &DatabaseSetup<'_>,
-+    client: &Client,
-+    database: &str,
-     template: &str,
-+    roles: Option<&DatabaseRoles>,
-     mark: Option<&TestMark>,
- ) -> Result<(), SetupError> {
--    let client = connect(setup, setup.root_database).await?;
-     let create_error = |source| SetupError::CreateDatabase {
--        database: setup.cloud_name.to_string(),
-+        database: database.to_string(),
-         source,
-     };
-     // A clone is its admin's, as its template is: what is inside it is
-     // copied, but not who owns it, nor what its roles hold on it.
--    let owner = setup
--        .roles
--        .as_ref()
-+    let owner = roles
-         .map(|roles| format!(" OWNER {}", quote_ident(&roles.admin)))
-         .unwrap_or_default();
-     let snapshot = client
-         .batch_execute(&format!(
-             "CREATE DATABASE {} TEMPLATE {} STRATEGY = SNAPSHOT{owner}",
--            quote_ident(setup.cloud_name),
-+            quote_ident(database),
-             quote_ident(template),
-         ))
-         .await;
-@@ -434,29 +432,29 @@ pub async fn clone_database_from_template(
-             client
-                 .batch_execute(&format!(
-                     "CREATE DATABASE {} TEMPLATE {} STRATEGY = FILE_COPY{owner}",
--                    quote_ident(setup.cloud_name),
-+                    quote_ident(database),
-                     quote_ident(template),
-                 ))
-                 .await
-                 .map_err(create_error)?;
+ /* Buttons: outlined; .primary is filled in the text colour. */
+ button {
+```
+
+---
+
+### Incident Patch 2: `0da732ae` (2026-12-11)
+**Commit Message**: fix(cli): fail deploy check on empty env filter or unknown env type
+
+**File**: `crates/encore_cli/src/deploy/check.rs` (modified, +105/-8)
+```diff
+@@ -414,19 +414,28 @@ fn evaluate(
+                     None,
+                 );
+             }
+-            if let (Some(et), _) = map_platform_env_kind(&env.kind) {
+-                config_targets.push(ConfigTarget {
++            match map_platform_env_kind(&env.kind).0 {
++                Some(et) => config_targets.push(ConfigTarget {
+                     label: env.name.clone(),
+                     env_type: et,
+                     env_name: env.name.clone(),
+-                });
++                }),
++                None => report.error(
++                    "platform",
++                    format!(
++                        "environment {:?} has unknown type {:?}; cannot validate app config",
++                        env.name, env.kind
++                    ),
++                    None,
++                    None,
++                ),
+             }
+             env_labels.push(env.name.clone());
          }
-         Err(err) => return Err(create_error(err)),
-     }
--    if let Some(roles) = &setup.roles {
-+    if let Some(roles) = roles {
-         client
--            .batch_execute(&roles::database_statements(setup.cloud_name, roles))
-+            .batch_execute(&roles::database_statements(database, roles))
-             .await
-             .map_err(|source| SetupError::Roles {
--                database: setup.cloud_name.to_string(),
-+                database: database.to_string(),
-                 source,
-             })?;
-     }
-     match mark {
-         Some(mark) => client
--            .batch_execute(&mark_statement(setup.cloud_name, mark))
-+            .batch_execute(&mark_statement(database, mark))
-             .await
-             .map_err(|source| SetupError::Query {
--                database: setup.cloud_name.to_string(),
-+                database: database.to_string(),
-                 source,
-             }),
-         None => Ok(()),
-@@ -637,14 +635,19 @@ pub async fn freeze_database(setup: &DatabaseSetup<'_>) -> Result<(), SetupError
- /// down a test instance's cloned database when the instance is released.
- pub async fn drop_database_force(setup: &DatabaseSetup<'_>) -> Result<(), SetupError> {
-     let client = connect(setup, setup.root_database).await?;
-+    drop_database_on(&client, setup.cloud_name).await
-+}
-+
-+/// Drops a database on an already connected maintenance session.
-+pub(crate) async fn drop_database_on(client: &Client, database: &str) -> Result<(), SetupError> {
-     client
-         .batch_execute(&format!(
-             "DROP DATABASE IF EXISTS {} WITH (FORCE)",
--            quote_ident(setup.cloud_name),
-+            quote_ident(database),
-         ))
-         .await
-         .map_err(|source| SetupError::DropDatabase {
--            database: setup.cloud_name.to_string(),
-+            database: database.to_string(),
-             source,
-         })
- }
-@@ -1339,6 +1342,11 @@ fn plural<'a>(n: u64, singular: &'a str, plural: &'a str) -> &'a str {
-     if n == 1 { singular } else { plural }
- }
  
-+/// Connects to the maintenance database, never to the template or a clone.
-+pub(crate) async fn connect_maintenance(setup: &DatabaseSetup<'_>) -> Result<Client, SetupError> {
-+    connect(setup, setup.root_database).await
-+}
+         if selected.is_empty() {
+             let type_list: Vec<&str> = requested_types.iter().map(|t| t.as_str()).collect();
+-            report.warn(
++            report.error(
+                 "platform",
+                 format!(
+                     "none of the requested environments matched --env-type {}",
+@@ -502,12 +511,21 @@ fn evaluate(
+                     None,
+                 );
+             }
+-            if let (Some(et), _) = map_platform_env_kind(&env.kind) {
+-                config_targets.push(ConfigTarget {
++            match map_platform_env_kind(&env.kind).0 {
++                Some(et) => config_targets.push(ConfigTarget {
+                     label: env.name.clone(),
+                     env_type: et,
+                     env_name: env.name.clone(),
+-                });
++                }),
++                None => report.error(
++                    "platform",
++                    format!(
++                        "environment {:?} has unknown type {:?}; cannot validate app config",
++                        env.name, env.kind
++                    ),
++                    None,
++                    None,
++                ),
+             }
+             env_labels.push(env.name.clone());
+         }
+@@ -527,7 +545,7 @@ fn evaluate(
+ 
+         if persistent.is_empty() && !check_new_preview {
+             let type_list: Vec<&str> = requested_types.iter().map(|t| t.as_str()).collect();
+-            report.warn(
++            report.error(
+                 "platform",
+                 format!(
+                     "no non-deleted environments matched --env-type {}",
+@@ -1512,5 +1530,84 @@ var SharedKey = secrets.New[string]("SharedKey", secrets.Config{Scope: secrets.S
+         assert!(!report.valid);
+         assert_eq!(report.errors, 1, "findings: {:?}", report.findings);
+         assert!(report.findings[0].message.contains("\"staging\""));
 +
- /// Opens a superuser connection to `database` on the cluster, driving the
- /// connectio
++        // 5. `--env production --env-type development` matches nothing and must fail.
++        let (targets, report) = evaluate(
++            dir.path(),
++            Some("shop-1234"),
++            "shop-1234",
++            &Check {
++                app: None,
++                envs: vec!["production".to_string()],
++                env_types: vec!["development".to_string()],
++                skip_tests: false,
++                json: false,
++                format: None,
++            },
++            &make_platform(),
++            false,
++        )
++        .unwrap();
++        assert_eq!(targets, CheckedTargets::All { envs: Vec::new() });
++        assert!(!report.valid);
++        assert!(
++            report.findings.iter().any(|f| {
++                f.severity == Severity::Error
++                    && f.category == "platform"
++                    && f.message.contains("matched --env-type")
++            }),
++            "findings: {:?}",
++            report.findings
++        );
++
++        // 6. Multi-env check with an incomplete/unknown env `kind` fails instead of
++        //    silently skipping config validation.
++        let unknown_kind_env = CloudEnv {
++            id: "env_custom".to_string(),
++            name: "custom".to_string(),
++            kind: String::new(),
++            cloud: "gcp".to_string(),
++            state: "ready".to_string(),
++            route: String::new(),
++            static_frontends: Vec::new(),
++            gateway_urls: BTreeMap::new(),
++        };
++        let platform_with_unknown = FakePlatform {
++            app: Some(App {
++                slug: "shop-1234".to_string(),
++                app_root_relpath: ".".to_string(),
++                ..Default::default()
++            }),
++            env: std::cell::RefCell::new(None),
++            listed_envs: vec![prod_env(), unknown_kind_env],
++            env_names: vec!["production".to_string(), "custom".to_string()],
++            secrets: secrets.clone(),
++        };
++        let (_, report) = evaluate(
++            dir.path(),
++            Some("shop-1234"),
++            "shop-1234",
++            &Check {
++                app: None,
++                envs: v
 ```
 
-**File**: `crates/encore_cli/src/daemon/test/mod.rs` (modified, +163/-18)
+---
+
+### Incident Patch 3: `10feea15` (2026-12-14)
+**Commit Message**: fix(cli): respect optional secret requirements in deploy checks
+
+**File**: `crates/encore_cli/src/daemon/build/check.rs` (modified, +30/-42)
 ```diff
-@@ -89,8 +89,9 @@ use super::infra::postgres::claims::{AccessClaim, AccessClaims};
- use super::infra::postgres::roles::{self, AppAccess, DatabaseRoles, role_password};
- use super::infra::postgres::setup::ensure_app_roles;
- use super::infra::postgres::setup::{
--    DatabaseSetup, TestMark, clone_database_from_template, create_template_database,
--    drop_database_force, freeze_database, mark_databases, marked_databases, migrations_hash,
-+    DatabaseSetup, TestMark, clone_database_from_template, connect_maintenance,
-+    create_template_database, drop_database_force, drop_database_on, freeze_database,
-+    mark_databases, marked_databases, migrations_hash,
- };
- use super::infra::postgres::{
-     ClusterId, ConnConfig, CreateParams, MAX_DB_IDENT, base32_u64, cloud_database_name, shorten,
-@@ -445,12 +446,18 @@ fn destroy_when_idle(
-     });
+@@ -27,6 +27,7 @@ use crate::daemon::config;
+ use crate::daemon::js_install;
+ use crate::daemon::parser;
+ use crate::daemon::python::PythonTool;
++use crate::secret::{Declared, Key, Requirement};
+ 
+ /// CLI arguments for `encore build check`.
+ #[derive(Debug, Clone, Default, Args)]
+@@ -332,8 +333,7 @@ pub struct ParsedSummary {
+     /// Whether the parse had zero errors (secrets list is complete).
+     pub parse_complete: bool,
+     /// Secrets declared in code or referenced by `.env` / app configs.
+-    /// Each entry is `(service, name)` (`service = None` for app-wide).
+-    pub required_secrets: BTreeSet<(Option<String>, String)>,
++    pub(crate) required_secrets: BTreeMap<Key, Requirement>,
  }
  
--/// How many spare clones of a database a run keeps ready when a clone shares
--/// its template's blocks: it costs neither time nor space to have them waiting.
--const WARM_CLONES_REFLINK: usize = 8;
-+/// Even a clone that shares its template's blocks costs a database creation
-+/// and a checkpoint on drop. Keep enough to overlap provisioning with use.
-+const WARM_CLONES_REFLINK: usize = 2;
- 
- /// How many when a clone is a copy of the template, in time and in space.
--const WARM_CLONES_COPY: usize = 2;
-+const WARM_CLONES_COPY: usize = 1;
-+
-+/// Bound the number of connections a stream can use for background drops.
-+const MAX_PENDING_DROPS: usize = 2;
-+
-+/// Keep idle maintenance sessions bounded even for highly parallel runs.
-+const MAX_IDLE_MAINTENANCE: usize = 8;
- 
- /// The spare clones of one template — a database's migrated one, or one a
- /// fixture saved — ready to hand to a test.
-@@ -596,6 +603,9 @@ pub(crate) struct TestRun {
-     objects_base: PathBuf,
-     /// Pools of spare clones (template's physical name -> pool).
-     pools: Mutex<HashMap<String, Arc<ClonePool>>>,
-+    /// Idle superuser connections to this run's maintenance database.
-+    /// Each operation takes one exclusively, across all of its statements.
-+    maintenance: Mutex<Vec<tokio_postgres::Client>>,
-     /// Numbers the run's clones.
-     next_clone: AtomicU64,
-     /// The run's fixtures, by name.
-@@ -943,6 +953,38 @@ impl TestRun {
-         pool
+ /// Output of [`evaluate`].
+@@ -861,53 +861,41 @@ pub fn evaluate(params: &CheckParams) -> CheckOutcome {
+ fn collect_required_secrets(
+     meta: &metapb::Data,
+     decls: &[encore_parser::secrets::SecretDecl],
+-) -> BTreeSet<(Option<String>, String)> {
+-    let mut required = BTreeSet::new();
+-    let mut service_own: HashSet<(String, String)> = HashSet::new();
+-
++) -> BTreeMap<Key, Requirement> {
++    let mut required = BTreeMap::new();
+     for decl in decls {
+-        let svc = match decl.scope {
+-            SecretScope::Service => decl.service.clone(),
+-            SecretScope::Shared | SecretScope::Global => None,
+-        };
+-        if let Some(s) = &svc {
+-            service_own.insert((s.clone(), decl.name.clone()));
+-        }
+-        required.insert((svc, decl.name.clone()));
++        required
++            .entry(Declared::key_of(decl))
++            .or_insert_with(|| Requirement::Optional(Vec::new()))
++            .add(decl.optional, decl.required_in.as_deref());
      }
  
-+    /// Reuse the maintenance sessions (and their page store indexes) across
-+    /// tests. Never pool connections from a test or across cluster lifetimes.
-+    async fn maintenance_client(
-+        &self,
-+        conn: &ConnConfig,
-+    ) -> Result<tokio_postgres::Client, ProvisionError> {
-+        if let Some(client) = self
-+            .maintenance
-+            .lock()
-+            .await
-+            .pop()
-+            .filter(|c| !c.is_closed())
+     if let Some(resources) = &meta.resources {
+-        for secret in resources.secrets.values() {
+-            let svc = match &secret.scope {
+-                Some(metapb::secret::Scope::Local(local)) => {
+-                    service_own.insert((local.service.clone(), secret.name.clone()));
+-                    Some(local.service.clone())
+-                }
+-                _ => None,
+-            };
+-            required.insert((svc, secret.name.clone()));
+-        }
+-
+-        // App-root `.env` `${secret:<name>}` references are app-wide unless a
+-        // service declares its own secret of that name.
+-        for var in &resources.dotenv {
+-            let value = encore_lib::dotenv::Value::of_meta(var);
+-            for name in value.secrets() {
+-                required.insert((None, name.to_string()));
+-            }
++        // Metadata also includes the declarations above, once per key.
++        for (key, secret) in &resources.secrets {
++            required.entry(Key::of_cloud(key)).or_insert_with(|| {
++                let mut requirement = Requirement::Optional(Vec::new());
++                requirement.add(
++                    secret.optional,
++                    secret.required_in.as_ref().map(|set| set.source.as_str()),
++                );
++                requirement
++            });
+         }
+ 
+-        // Per-service `.env` `${secret:<name>}` references resolve to the
+-        // service's own secret when declared, else app-wide.
+-        for (svc_name, svc) in &resources.services {
+-            if let Some(def) = &svc.def {
+-                for var in &def.dotenv {
+-                    let value = encore_lib::dotenv::Value::of_meta(var);
+-                    for name in value.secrets() {
+-                        let own = service_own.contains(&(svc_name.clone(), name.to_string()));
+-                        required.insert((own.then(|| svc_name.clone()), name.to_string()));
+-                    }
++        // A template needs a value even for an optional secret. Resolve root
++        // variables after service overrides, in the scope of each reader.
++        for service in resources.services.keys() {
++            let vars = crate::daemon::meta_dotenv(Some(meta), Some(service));
++            for name in vars.values().flat_map(|value| value.secrets()) {
++                let mut key = Key {
++                    service: Some(service.clone()),
++                    name: name.to_string(),
++                };
++                if !required.contains_key(&key) {
++                    key.service = None;
+                 }
++                required.insert(key, Requirement::Always);
+             }
+         }
+     }
+```
+
+**File**: `crates/encore_cli/src/deploy/check.rs` (modified, +105/-4)
+```diff
+@@ -635,12 +635,15 @@ fn check_secrets_coverage(
+ 
+     let by_key: HashMap<&str, &SecretKey> = cloud.iter().map(|s| (s.key.as_str(), s)).collect();
+ 
+-    for (service, name) in &parsed.required_secrets {
+-        let key = cloud_secrets::key(service.as_deref(), name);
++    for (secret, requirement) in &parsed.required_secrets {
++        let key = secret.cloud_key();
+         let found = by_key.get(key.as_str()).copied();
+ 
+         for env in target_envs {
+             let (_, env_type) = map_platform_env_kind(&env.kind);
++            if !requirement.required_in_env(&env.name, env_type) {
++                continue;
++            }
+             let covered_for_env = found.is_some_and(|sk| covers_env(sk, env, env_type));
+             if !covered_for_env {
+                 let hint = match env_type {
+@@ -666,12 +669,13 @@ fn check_secrets_coverage(
+             }
+         }
+ 
++        let covered_names = found.map(SecretKey::specific_envs).unwrap_or_default();
+         for &et in hypothetical_types {
+             let Some(secret_type) = secret_env_type(et) else {
+                 continue;
+             };
+             let covered = found.is_some_and(|sk| sk.covers(secret_type));
+-            if !covered {
++            if !covered && requirement.may_match_type(secret_type, &covered_names) {
+                 report.error(
+                     "secrets",
+                     format!(
+@@ -687,7 +691,7 @@ fn check_secrets_coverage(
+             }
+         }
+ 
+-        if !skip_tests {
++        if !skip_tests && requirement.required_for_tests() {
+             let covered_for_local = found.is_some_and(|sk| sk.covers(SecretEnvType::Local));
+             if !covered_for_local {
+                 report.warn(
+@@ -914,6 +918,103 @@ var SharedKey = secrets.New[string]("SharedKey", secrets.Config{Scope: secrets.S
+         assert_eq!(json["env_type"], "production");
+     }
+ 
++    #[test]
++    fn optional_secrets_are_checked_only_where_required() {
++        let dir = tempfile::tempdir().unwrap();
++        make_go_app_with_secret(dir.path(), "shop-1234");
++        std::fs::write(
++            dir.path().join("billing/secrets.go"),
++            r#"package billing
++
++import "sdk.encore.dev/v2/secrets"
++
++var Analytics = secrets.NewOptional[string]("Analytics")
++var Webhook = secrets.NewOptional[string]("Webhook", secrets.OptionalConfig{Scope: secrets.Shared})
++var Payments = secrets.NewOptional[string]("Payments", secrets.OptionalConfig{RequiredIn: "production ~ name(canary)"})
++var LocalOnly = secrets.NewOptional[string]("LocalOnly", secrets.OptionalConfig{RequiredIn: "local"})
++var TestsOnly = secrets.NewOptional[string]("TestsOnly", secrets.OptionalConfig{RequiredIn: "test"})
++"#,
++        )
++        .unwrap();
++        let outcome = build_check::evaluate(&CheckParams::from_args(
++            dir.path().to_path_buf(),
++            &Default::default(),
++            false,
++        ));
++        assert!(outcome.report.valid, "{:?}", outcome.report.findings);
++        let canary = CloudEnv {
++            name: "canary".into(),
++            ..prod_env()
++        };
++
++        let mut report = Report::new();
++        check_secrets_coverage(
++            &outcome.parsed,
++            &[],
++            &[canary],
++            &[EnvType::Preview],
++            true,
++            &mut report,
++        );
++        assert!(report.findings.is_empty(), "{:?}", report.findings);
++
++        check_secrets_coverage(
++            &outcome.parsed,
++            &[],
++            &[prod_env()],
++            &[EnvType::Production, EnvType::Development],
++            false,
++            &mut report,
++        );
++        assert_eq!(
++            (report.errors, report.warnings),
++            (2, 2),
++            "{:?}",
++            report.findings
++        );
++        let has = |secret: &str, target: &str| {
++            report
++                .findings
++                .iter()
++                .any(|f| f.message.contains(secret) && f.message.contains(target))
++        };
++        assert!(has("billing.Payments", "environment \"production\""));
++        assert!(has("billing.Payments", "new production"));
++        assert!(has("billing.LocalOnly", "`local`"));
++        assert!(has("billing.TestsOnly", "`local`"));
++    }
++
++    #[test]
++    fn dotenv_still_needs_a_value_for_an_optional_secret() {
++        let dir = tempfile::tempdir().unwrap();
++        make_go_app_with_secret(dir.path(), "shop-1234");
++        std::fs::write(
++            dir.path().join("billing/secrets.go"),
++            r#"package billing
++import "sdk.encore.dev/v2/secrets"
++var Token = secrets.NewOptional[string]("Token")
++var Unused = secrets.NewOptional[string]("Unused")
++"#,
++        )
++        .unwrap();
++        std::fs::write(
++            dir.path().join(".env"),
++            "TOKEN=${secret:Token}\nOVERRIDE=${secret:Unused}\n",
++        )
++        .unwrap();
++        std::fs::write(dir.path().join("billing/.env"), "OVERRIDE=public\n").unwrap();
++        let outcome = bui
+```
+
+**File**: `crates/encore_cli/src/secret/mod.rs` (modified, +78/-14)
+```diff
+@@ -572,6 +572,76 @@ impl std::fmt::Display for Key {
+     }
+ }
+ 
++/// A key is required wherever any of its declarations requires it.
++#[derive(Debug, Clone)]
++pub(crate) enum Requirement {
++    Always,
++    Optional(Vec<encore_envset::EnvSet>),
++}
++
++impl Requirement {
++    pub(crate) fn add(&mut self, optional: bool, required_in: Option<&str>) {
++        if !optional {
++            *self = Self::Always;
++        } else if let Self::Optional(sets) = self
++            && let Some(expr) = required_in
 +        {
-+            return Ok(client);
-+        }
-+        Ok(connect_maintenance(&Self::setup(conn, "", None)).await?)
-+    }
-+
-+    async fn recycle_client(&self, client: tokio_postgres::Client) {
-+        let mut idle = self.maintenance.lock().await;
-+        if idle.len() < MAX_IDLE_MAINTENANCE {
-+            idle.push(client);
++            match encore_envset::EnvSet::parse(expr) {
++                Ok(set) => sets.push(set),
++                // A malformed condition must not hide a missing value.
++                Err(_) => *self = Self::Always,
++            }
 +        }
 +    }
 +
-+    async fn drop_clone(&self, conn: &ConnConfig, database: &str) -> Result<(), ProvisionError> {
-+        let client = self.maintenance_client(conn).await?;
-+        drop_database_on(&client, database).await?;
-+        self.recycle_client(client).await;
-+        Ok(())
++    fn matches(&self, name: &str, env_type: encore_envset::EnvType) -> bool {
++        let env = encore_envset::EnvInfo { name, env_type };
++        match self {
++            Self::Always => true,
++            Self::Optional(sets) => sets.iter().any(|set| set.matches(&env)),
++        }
 +    }
 +
-     /// Clones `pool`'s template into a new physical database, returning its name.
-     async fn create_clone(
-         &self,
-@@ -956,15 +998,16 @@ impl TestRun {
-         let mark = TestMark::Run {
-             owner: self.owner.clone(),
-         };
-+        let client = self.maintenance_client(conn).await?;
-         clone_database_from_template(
--            &DatabaseSetup {
--                roles: pool.roles.clone(),
--                ..Self::setup(conn, &clone, None)
--            },
-+            &client,
-+            &clone,
-             &pool.template,
-+            pool.roles.as_ref(),
-             self.keeps_cluster().then_some(&mark),
-         )
-         .await?;
-+        self.recycle_client(client).await;
-         self.created_dbs.lock().await.push(clone.clone());
-         Ok(clone)
-     }
-@@ -1446,16 +1489,16 @@ impl TestRun {
-         Ok((delta, clone))
++    pub(crate) fn required_in_env(&self, name: &str, ty: Option<cloud_secrets::EnvType>) -> bool {
++        match ty {
++            Some(ty) => self.matches(name, envset_type(ty)),
++            // For an unfamiliar platform kind, keep the known name and
++            // conservatively consider every deployed type.
++            None => encore_envset::EnvType::DEPLOYED
++                .into_iter()
++                .any(|ty| self.matches(name, ty)),
++        }
++    }
++
++    /// Platform tests receive the same secret values as local runs.
++    pub(crate) fn required_for_tests(&self) -> bool {
++        self.matches("local", encore_envset::EnvType::Local)
++            || self.matches("test", encore_envset::EnvType::Test)
++    }
++
++    pub(crate) fn may_match_type(
++        &self,
++        env_type: cloud_secrets::EnvType,
++        covered_names: &[&str],
++    ) -> bool {
++        match self {
++            Self::Always => true,
++            Self::Optional(sets) => sets.iter().any(|set| {
++                set.may_match_type_excluding_names(envset_type(env_type), covered_names)
++            }),
++        }
++    }
++}
++
++fn envset_type(ty: cloud_secrets::EnvType) -> encore_envset::EnvType {
++    match ty {
++        cloud_secrets::EnvType::Production => encore_envset::EnvType::Production,
++        cloud_secrets::EnvType::Development => encore_envset::EnvType::Development,
++        cloud_secrets::EnvType::Preview => encore_envset::EnvType::Preview,
++        cloud_secrets::EnvType::Local => encore_envset::EnvType::Local,
++    }
++}
++
+ /// The secrets an app declares, as far as it could be read.
+ pub(crate) struct Declared {
+     root: PathBuf,
+@@ -582,7 +652,7 @@ pub(crate) struct Declared {
+ 
+ impl Declared {
+     /// The key a declaration is read through.
+-    fn key_of(decl: &SecretDecl) -> Key {
++    pub(crate) fn key_of(decl: &SecretDecl) -> Key {
+         Key {
+             service: match decl.scope {
+                 SecretScope::Service => decl.service.clone(),
+@@ -660,21 +730,15 @@ impl Declared {
+         if !self.is_optional(key) {
+             return true;
+         }
+-        let ty = match env_type {
+-            encore_platform::secrets::EnvType::Production => encore_envset::EnvType::Production,
+-            encore_platform::secrets::EnvType::Development => encore_envset::EnvType::Development,
+-            encore_platform::secrets::EnvType::Preview => encore_envset::EnvType::Preview,
+-            encore_platform::secrets::EnvType::Local => encore_envset::EnvType::Local,
+-        };
+-        self.declarations
++        let mut requirement = Requirement::Optional(Vec::new());
++        for decl in self
++            .declarations
+             .iter()
+             .filter(|decl| Self::key_of(decl) == *key)
+-            .filter_map(|decl| decl.required_in.as_deref())
+-            .any(|expr| {
+-                encore_envset::EnvSet::parse(expr)
+-                    .map(|set| set.may_match_type_excluding_names(ty, covered_names))
+-                    .unwrap_or(true)
+-            })
++        {
++            requirement.add(decl.optional, decl.required_in.as_deref());
++        }
++        requirement.may_match_type(env_type, covered_names)
      }
  
--    /// Drops a per-instance cloned database (best-effort), forgetting it.
-+    /// Forget a clone only after a successful drop so teardown can retry.
-     async fn drop_sql_clone(&self, clone: &str) {
-         let conn = match self.conn.get() {
-             Some(conn) => conn.clone(),
-             None => return,
-         };
--        let setup = Self::setup(&conn, clone, None);
-         tracing::info!(database = clone, "test db: dropping instance database");
--        if let Err(e) = drop_database_force(&setup).await {
-+        if let Err(e) = self.drop_clone(&conn, clone).await {
-             tracing::warn!(database = clone, error = %e, "failed to drop test database");
-+            return;
-  
+     fn place(&self, decl: &SecretDecl) -> String {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2729** (2026-12-13): cli: overlap test database cleanup and reuse maintenance sessions (@eandre)
-- **PR #2727** (2026-12-12): cli: install optional components from direct release deltas (@eandre)
-- **PR #2726** (2026-12-12): fix(cli): explain how to resolve an empty service selection (@jaglyserx)
-- **PR #2725** (2026-12-11): fix(v1): redact more sensitive data in traces (@fredr)
-- **PR #2724** (2026-12-11): feat(cli): support gateway:// and service:// targets in encore check (@eandre)
-- **PR #2722** (2026-12-11): fix(v1): stop sending a second upload checksum that R2 rejects (@eandre)
+- **PR #2760** (2026-12-14): sdk/py: complete buffered object upload writes inline (@eandre)
+- **PR #2759** (2026-12-14): appconfig: index repeated lookups in large enums (@eandre)
+- **PR #2758** (2026-12-14): sdk/go: cache resolved secret values across reads (@eandre)
+- **PR #2757** (2026-12-14): gateway: reuse path segments and avoid per-glob matching tables (@eandre)
+- **PR #2756** (2026-12-14): pubsub: publish independent ordered batches concurrently (@eandre)
+- **PR #2755** (2026-12-14): appconfig: avoid quadratic duplicate checks for large sets (@eandre)
 
 ---
 
@@ -2062,34 +2508,33 @@ so parallel packages do less speculative work.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli: overlap test database cleanup and reuse maintenance sessions
+## X. cli): make the MCP apps readable on a phone
 
 **RULE**:
-When implementing operations in `crates/encore_cli/src/daemon/infra/postgres/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/encore_cli/src/daemon/mcp/apps/ask.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4fbf217c`: cli: overlap test database cleanup and reuse maintenance sessions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fbc6b98e`: cli): make the MCP apps readable on a phone. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/encore_cli/src/daemon/infra/postgres/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/encore_cli/src/daemon/mcp/apps/ask.html`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// its blocks (reflinks), or its files (the page store). Returns `false`
-    /// when the driver cannot tell.
+  /* The title names what is asked for (a config key and its file, a
+     variable): it wraps rather than losing its end. */
+  header h1 { white-space: normal; overflow-wrap: anywhere; }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /// its blocks (reflinks), or its files (the page store) — which makes a
-    /// clone instant and free until written to. `false` when the driver cannot
-    /// tell.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4fbf217c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fbc6b98e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

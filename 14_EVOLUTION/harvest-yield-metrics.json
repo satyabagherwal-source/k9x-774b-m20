@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T00:48:48.441Z",
-  "total_cycles_completed": 17920,
-  "total_learnings_persisted": 17920,
-  "total_rules_promoted": 15243,
+  "last_updated": "2026-12-15T01:02:13.300Z",
+  "total_cycles_completed": 17921,
+  "total_learnings_persisted": 17921,
+  "total_rules_promoted": 15244,
   "history": [
-    {
-      "timestamp": "2026-12-14T05:02:31.088Z",
-      "repository": "envoyproxy/envoy",
-      "learningId": "learn-github-envoyproxy-envoy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T05:15:24.672Z",
       "repository": "jialinyyzz/humanizer",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-15T00:48:48.441Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T01:02:13.300Z",
+      "repository": "encoredev/encore",
+      "learningId": "learn-github-encoredev-encore",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

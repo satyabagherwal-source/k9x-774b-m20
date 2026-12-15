@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T00:48:52.423Z",
-    "lastVerified": "2026-12-15T00:48:52.423Z",
+    "lastChecked": "2026-12-15T01:02:17.501Z",
+    "lastVerified": "2026-12-15T01:02:17.501Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -133,8 +133,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T00:10:04.215Z",
-    "lastVerified": "2026-12-15T00:10:04.215Z",
+    "lastChecked": "2026-12-15T01:02:15.488Z",
+    "lastVerified": "2026-12-15T01:02:15.488Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -756,9 +756,9 @@
   "chrispybacon-dev-dockflare": {
     "name": "DockFlare",
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
-    "lastChecked": "2026-12-14T18:50:09.778Z",
+    "lastChecked": "2026-12-15T01:02:09.824Z",
     "revisionIdentifier": "9c7bed82",
-    "lastVerified": "2026-12-14T18:50:09.778Z"
+    "lastVerified": "2026-12-15T01:02:09.824Z"
   },
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
@@ -2388,9 +2388,9 @@
   "rigellute-spotify-tui": {
     "name": "spotify-tui",
     "officialUrl": "https://github.com/Rigellute/spotify-tui",
-    "lastChecked": "2026-12-13T14:17:15.744Z",
+    "lastChecked": "2026-12-15T01:01:59.847Z",
     "revisionIdentifier": "c4dcf6b9",
-    "lastVerified": "2026-12-13T14:17:15.744Z"
+    "lastVerified": "2026-12-15T01:01:59.847Z"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash": {
     "name": "deepseek-ai/DeepSeek-V4.1-Flash",
@@ -4044,9 +4044,9 @@
   "malisper-pgrust": {
     "name": "pgrust",
     "officialUrl": "https://github.com/malisper/pgrust",
-    "lastChecked": "2026-12-13T20:56:16.725Z",
+    "lastChecked": "2026-12-15T01:02:12.388Z",
     "revisionIdentifier": "df8a9bb4",
-    "lastVerified": "2026-12-13T20:56:16.725Z"
+    "lastVerified": "2026-12-15T01:02:12.388Z"
   },
   "hf-cloudflare-clef-2": {
     "name": "Cloudflare/clef-2",
@@ -4664,14 +4664,14 @@
     "officialUrl": "https://github.com/encoredev/encore",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T23:10:56.653Z",
-    "lastVerified": "2026-12-13T23:10:56.653Z",
+    "lastChecked": "2026-12-15T01:02:11.146Z",
+    "lastVerified": "2026-12-15T01:02:11.146Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-encoredev-encore",
-    "contentHash": "f7da3d990cc17b865396f9af4e90d4f531c20279efddd9062e69cd5e5b9ddc27",
+    "contentHash": "1dc58666ce8fa06f32283281e998b41f952d2a5bfdb30adde99498f9260c1600",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 11,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8756,5 +8756,19 @@
     "lastChecked": "2026-12-15T00:48:32.983Z",
     "revisionIdentifier": "20d2e73081",
     "lastVerified": "2026-12-15T00:48:32.983Z"
+  },
+  "kaimodev-trivium": {
+    "name": "trivium",
+    "officialUrl": "https://github.com/KaiMOdev/trivium",
+    "lastChecked": "2026-12-15T01:02:02.367Z",
+    "revisionIdentifier": "6f50e34a69",
+    "lastVerified": "2026-12-15T01:02:02.367Z"
+  },
+  "sayaka-sh-spmp": {
+    "name": "spmp",
+    "officialUrl": "https://github.com/sayaka-sh/spmp",
+    "lastChecked": "2026-12-15T01:02:04.855Z",
+    "revisionIdentifier": "2fb03e84",
+    "lastVerified": "2026-12-15T01:02:04.855Z"
   }
 }
