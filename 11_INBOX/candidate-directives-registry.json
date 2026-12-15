@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T09:56:41.302Z",
+  "last_updated": "2026-12-15T10:14:49.846Z",
   "directives": [
     {
       "id": "CD-001",
@@ -121750,11 +121750,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-83Q3",
+      "id": "CD-OWDY",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-83Q3-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-OWDY-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-15",
@@ -150866,6 +150866,57 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-15",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-OUY5",
+      "directive_title": "Avoid rebuilding incoming dependencies in DependencyManager::AlterObject on in-p",
+      "source_repo": "duckdb-duckdb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OUY5-avoid-rebuilding-incoming-dependencies-in-dependencymanager-alterobject-on-in-p.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-OST3",
+      "directive_title": "Character-Set Normalization Invariant for Metadata-Driven Stream Decoders",
+      "source_repo": "webrecorder-pywb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OST3-character-set-normalization-invariant-for-metadata-driven-stream-decoders.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-OST4",
+      "directive_title": "Bidirectional Asymmetric Hash-State Synchronization Barrier",
+      "source_repo": "webrecorder-pywb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OST4-bidirectional-asymmetric-hash-state-synchronization-barrier.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-45C9E0",
+      "directive_title": "Avoid rebuilding incoming dependencies in DependencyManager::AlterObject on in-p",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "duckdb-duckdb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-45C9E0-avoid-rebuilding-incoming-dependencies-i.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-REV-4CAA4B",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4CAA4B-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-15"
     }
   ]
 }

@@ -19127,3 +19127,7 @@ Every entry in this ledger must capture:
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `26d39100` | Multi-dimensional audit evidence | 2026-12-15T09:56:29.164Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `00ec80e4` | Multi-dimensional audit evidence | 2026-12-15T09:56:29.221Z |
 | `learn-github-kubernetes-sigs-aws-load-balancer-controller` | `https://github.com/kubernetes-sigs/aws-load-balancer-controller` | `1091d982` | Multi-dimensional audit evidence | 2026-12-15T09:56:33.454Z |
+| `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `4c173439` | Multi-dimensional audit evidence | 2026-12-15T10:10:19.511Z |
+| `learn-github-webrecorder-pywb` | `https://github.com/webrecorder/pywb` | `c67763d2` | Multi-dimensional audit evidence | 2026-12-15T10:13:36.152Z |
+| `learn-dom-j-9b235a89` | `project://webrecorder-pywb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md` | 2026-12-15T10:14:09.606Z |
+| `learn-dom-h-0323a2ca` | `project://webrecorder-pywb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md` | 2026-12-15T10:14:44.265Z |

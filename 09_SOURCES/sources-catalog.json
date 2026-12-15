@@ -6173,10 +6173,10 @@
     "repository": "duckdb/duckdb",
     "platform": "github",
     "sourceUrl": "https://github.com/duckdb/duckdb",
-    "sourceVersion": "bdceff3c",
+    "sourceVersion": "4c173439",
     "license": "MIT",
-    "contentHash": "e7530e1048b777bbeac4894dcbcdc7218ac567e111a269cafcda7b96bf339d02",
-    "lastHarvestedAt": "2026-12-12T09:28:32.803Z",
+    "contentHash": "cbc9138832bfcb0c148b2dd8eca32e2df360ce8895c8b110106d90cf202a0c89",
+    "lastHarvestedAt": "2026-12-15T10:10:19.511Z",
     "learningId": "learn-github-duckdb-duckdb"
   },
   "megh-bari-pattern-craft": {
@@ -9233,10 +9233,10 @@
     "repository": "webrecorder/pywb",
     "platform": "github",
     "sourceUrl": "https://github.com/webrecorder/pywb",
-    "sourceVersion": "7a7fc3b0",
+    "sourceVersion": "c67763d2",
     "license": "GPL-3.0",
-    "contentHash": "09cd30bb4eabe47da36b8f513825b1de30c07d59c7be0d9fa1e74a40f1c64667",
-    "lastHarvestedAt": "2026-12-07T06:21:53.282Z",
+    "contentHash": "2e51a62f8293e2a6dfba6d6de336d088ac7b1a4d2d4d74155619df22cd4363f6",
+    "lastHarvestedAt": "2026-12-15T10:13:36.152Z",
     "learningId": "learn-github-webrecorder-pywb"
   },
   "kruszoneq-macusb": {

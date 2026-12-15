@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-15T09:32:50.673Z",
+  "updated_at": "2026-12-15T10:14:44.262Z",
   "statistics": {
-    "total_nodes": 989,
-    "total_edges": 354,
+    "total_nodes": 991,
+    "total_edges": 355,
     "domain_distribution": {
       "D": 503,
       "M": 1,
-      "H": 246,
-      "J": 30,
+      "H": 247,
+      "J": 31,
       "K": 85,
       "L": 24,
       "G": 1,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 343,
+      "CONSTRAINED_BY_ARCHITECTURE": 344,
       "VERIFIED_BY_TEST": 7,
       "STYLED_BY_DESIGN": 4
     }
@@ -22040,6 +22040,51 @@
       ],
       "created_at": "2026-12-15T09:32:50.672Z",
       "updated_at": "2026-12-15T09:32:50.672Z"
+    },
+    "DOM-J-9B235A89": {
+      "id": "DOM-J-9B235A89",
+      "domain": "J",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Double-Encoding of Non-ASCII CSS URLs Under Uppercase Meta Charset (BUG-PYWB-01)",
+      "summary": "`m.group(1)` returned the raw string from the HTML buffer without `.strip().lower()`. While `Content-Type` headers had normalization, the HT -> Parsing extraction points from heterogeneous sources (HTTP headers vs. in-band HTML meta tags) must converge on identical sanitization pipel",
+      "confidence": 0.67,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://webrecorder-pywb/webrecorder-pywb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-15T10:13:40.821Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (webrecorder-pywb)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "J",
+        "Search & Distribution Intelligence",
+        "F"
+      ],
+      "created_at": "2026-12-15T10:14:09.585Z",
+      "updated_at": "2026-12-15T10:14:09.585Z"
+    },
+    "DOM-H-0323A2CA": {
+      "id": "DOM-H-0323A2CA",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Denial of Service via Unbounded Index Scans During Fuzzy Matching (BUG-PYWB-02)",
+      "summary": "The CDX processing pipeline only enforced `cdx_limit` *after* applying query filters. It lacked an upstream `cdx_scan_limit` iterator wrappe -> Never apply query-limiting predicates solely at the pipeline egress; enforce a maximum bounding filter at the pipeline ingress to protect th",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://webrecorder-pywb/webrecorder-pywb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-15T10:13:40.821Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (webrecorder-pywb)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-15T10:14:44.262Z",
+      "updated_at": "2026-12-15T10:14:44.262Z"
     }
   },
   "edges": [
@@ -25582,6 +25627,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-K-5F7F04B9 [K] with Domain L",
       "created_at": "2026-12-14T15:50:23.350Z"
+    },
+    {
+      "id": "EDGE-79578D28CE6D",
+      "sourceId": "DOM-J-9B235A89",
+      "targetId": "NODE-F-domain-bridge-f",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-J-9B235A89 [J] with Domain F",
+      "created_at": "2026-12-15T10:14:09.585Z"
     }
   ]
 }

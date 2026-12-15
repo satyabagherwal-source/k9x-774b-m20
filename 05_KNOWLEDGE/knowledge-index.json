@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T09:56:41.865Z",
+  "last_updated": "2026-12-15T10:14:50.530Z",
   "total_verified_learnings": 9323,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35945,
+  "total_items": 35955,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112454,10 +112454,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "repository": "duckdb/duckdb",
-      "source_version": "6a96cedd",
-      "content_hash": "e72d04a772ccbc2c95817f8df7edc049d91e36c2c0cf209ca7be9546a3cb6b7a",
+      "source_version": "4c173439",
+      "content_hash": "e54b79c581b7b2ac8f362557b924fa661281457619a50233e6b70f5693bacf53",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T06:27:00.610Z"
+      "persisted_at": "2026-12-15T10:10:20.170Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb",
@@ -112466,10 +112466,10 @@
       "relative_path": "08_VERIFICATION/duckdb-duckdb-verification-protocol-empirical-defect-shield-for-duckdb-duckdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for duckdb/duckdb",
       "repository": "duckdb/duckdb",
-      "source_version": "bdceff3c",
-      "content_hash": "f6a07a329037ac7466f2d29e8fc6b7d2e5d86604e81c9e66f8af4a19a06035e7",
+      "source_version": "4c173439",
+      "content_hash": "28527fdb484dfe1e0eeec470134cef2373b1591c7739e9934ce38d427945267b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T09:28:34.149Z"
+      "persisted_at": "2026-12-15T10:10:20.447Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants",
@@ -235500,9 +235500,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c2736b902f6bb1560dfc3148403ec5ae93ae249ce0119a663d8b37d85ebcd7d",
+      "content_hash": "ccfe7e1d169db913ab0ab754351e6fc725694b08d9de0121071eee6a875a2434",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T05:49:49.967Z"
+      "persisted_at": "2026-12-15T10:14:50.236Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -235512,9 +235512,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5ece37161e5ac58dc347f472e1c3ef754c9aa3485abd24cca82718389f776a3",
+      "content_hash": "a9dac536a12fdffe08592a96ad6d0a40606cd90e810d7d4d9c7912b573505688",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T05:49:50.239Z"
+      "persisted_at": "2026-12-15T10:14:50.530Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -250598,8 +250598,8 @@
       "slug": "duckdb-duckdb",
       "platform": "github",
       "source_url": "https://github.com/duckdb/duckdb",
-      "source_version": "bdceff3c",
-      "content_hash": "e7530e1048b777bbeac4894dcbcdc7218ac567e111a269cafcda7b96bf339d02",
+      "source_version": "4c173439",
+      "content_hash": "cbc9138832bfcb0c148b2dd8eca32e2df360ce8895c8b110106d90cf202a0c89",
       "dossier_path": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "promoted_rules": [
@@ -250727,6 +250727,11 @@
           "number": 13659,
           "title": "Open-Addressing Hash Table Shift-Deletion Invariant Under Quadratic/Linear Probing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14150,
+          "title": "Avoid rebuilding incoming dependencies in DependencyManager::AlterObject on in-p",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250734,7 +250739,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T09:28:32.451Z",
+      "verified_at": "2026-12-15T10:10:19.021Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250825,9 +250830,9 @@
       "title": "Architecture Intelligence: duckdb-duckdb-learnings Core Invariants",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "b133e018b40c9a6230b12eefde6b4b13664c4bf044cce96f81c09a5828f808c0",
+      "content_hash": "1e12a6bbae3ed809e99b7264bd1a6caace507934af8aeeb5213e2b30e879dd21",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T06:27:06.079Z"
+      "persisted_at": "2026-12-15T10:14:48.357Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb-learnings",
@@ -250837,9 +250842,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for duckdb-duckdb-learnings",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef4b1be446c8b8af557aed1e71df512680f92338bde92de6b035fa809aca399a",
+      "content_hash": "ade220455c692401f2a78f39dd5fe87d16d3e4206e34bf35b943aa7dd027150d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T09:29:35.127Z"
+      "persisted_at": "2026-12-15T10:14:48.710Z"
     },
     "learn-github-clickhouse-clickhouse": {
       "learning_id": "learn-github-clickhouse-clickhouse",
@@ -274448,8 +274453,8 @@
       "slug": "webrecorder-pywb",
       "platform": "github",
       "source_url": "https://github.com/webrecorder/pywb",
-      "source_version": "7a7fc3b0",
-      "content_hash": "09cd30bb4eabe47da36b8f513825b1de30c07d59c7be0d9fa1e74a40f1c64667",
+      "source_version": "c67763d2",
+      "content_hash": "2e51a62f8293e2a6dfba6d6de336d088ac7b1a4d2d4d74155619df22cd4363f6",
       "dossier_path": "07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
       "promoted_rules": [
@@ -274477,6 +274482,21 @@
           "number": 12704,
           "title": "change prefix of metric names for replay",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14151,
+          "title": "Pre-Filter Boundary Enclosure for Sorted Index Scans",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14152,
+          "title": "Character-Set Normalization Invariant for Metadata-Driven Stream Decoders",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14153,
+          "title": "Bidirectional Asymmetric Hash-State Synchronization Barrier",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -274484,7 +274504,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T06:21:52.871Z",
+      "verified_at": "2026-12-15T10:13:35.753Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -274526,10 +274546,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrecorder-pywb-technical-construction-intelligence-webrecorder-pywb-core-invar.md",
       "title": "Technical Construction Intelligence: webrecorder/pywb Core Invariants",
       "repository": "webrecorder/pywb",
-      "source_version": "7a7fc3b0",
-      "content_hash": "2acdcba4b219c5b6558c8945b2dcf78653a17f47d3a55b22049297604f852e24",
+      "source_version": "c67763d2",
+      "content_hash": "2393f264733063cefaf7af9df52f5bb6b8ced83f2c3daed669ee50bfaecd52d8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T06:21:54.073Z"
+      "persisted_at": "2026-12-15T10:13:37.340Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webrecorder-pywb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webrecorder-pywb",
@@ -274538,10 +274558,10 @@
       "relative_path": "08_VERIFICATION/webrecorder-pywb-verification-protocol-empirical-defect-shield-for-webrecorder-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for webrecorder/pywb",
       "repository": "webrecorder/pywb",
-      "source_version": "7a7fc3b0",
-      "content_hash": "2e37937358678ddd0e3c8cf44da970313833aa718fbd938ccf7f99e2771f6d91",
+      "source_version": "c67763d2",
+      "content_hash": "556a1633179bf6c2abe6058cce89a1fba9c31f42db3d8ddd2979a07cb3a77369",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T06:21:54.445Z"
+      "persisted_at": "2026-12-15T10:13:37.867Z"
     },
     "learn-github-0xcub3-wblock": {
       "learning_id": "learn-github-0xcub3-wblock",
@@ -274835,9 +274855,9 @@
       "title": "Technical Construction Intelligence: webrecorder-pywb-learnings Core Invariants",
       "repository": "webrecorder-pywb-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ee955ce1fdd5d7024af397ed108fbdfcf4fc027334a7b9ce5fbcc3d49e9ce48",
+      "content_hash": "a78520bf20759555ff3d55f9395e9805d6148ff16c7a51a17dacb5788d7aa70c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T06:22:04.197Z"
+      "persisted_at": "2026-12-15T10:14:46.263Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webrecorder-pywb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webrecorder-pywb-learnings",
@@ -274847,9 +274867,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for webrecorder-pywb-learnings",
       "repository": "webrecorder-pywb-learnings",
       "source_version": "HEAD",
-      "content_hash": "6995d85e75fb3f1cd4fcf538d1d46b96a11ec3e2ef35d7c23c30987ac0b40584",
+      "content_hash": "e858370b5160f8a58b640d29a1cbfd4a3f2eeed31b51747255c8a82ff85d4cf9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T06:22:04.577Z"
+      "persisted_at": "2026-12-15T10:14:46.847Z"
     },
     "candidate_directive-engine-respect-spotify-music-exceptions-across-blockers": {
       "item_id": "candidate_directive-engine-respect-spotify-music-exceptions-across-blockers",
@@ -455895,13 +455915,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-83Q3-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-OWDY-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "a76f805909d40392093b8ac27e3fc695100cd6782a24ba4bf90c4e67c1d66f2e",
+      "content_hash": "9a900d0e6c488413bd294dad8f786f406ec6ba0386301981745300837fbfddea",
       "domain_letter": "D",
-      "persisted_at": "2026-12-15T05:49:49.660Z"
+      "persisted_at": "2026-12-15T10:14:49.846Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -502880,6 +502900,134 @@
       "content_hash": "f77b0423032030b04b55780acf41889174b7ecca13632d9b86ca537f21dad88a",
       "domain_letter": "K",
       "persisted_at": "2026-12-15T09:56:41.302Z"
+    },
+    "rule-14150": {
+      "learning_id": "rule-14150",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14150,
+      "title": "Avoid rebuilding incoming dependencies in DependencyManager::AlterObject on in-p",
+      "source_url": "https://github.com/duckdb/duckdb",
+      "source_version": "4c173439",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T10:10:19.021Z"
+    },
+    "candidate_directive-avoid-rebuilding-incoming-dependencies-in-dependencymanager-alterobject-on-in-p": {
+      "item_id": "candidate_directive-avoid-rebuilding-incoming-dependencies-in-dependencymanager-alterobject-on-in-p",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OUY5-avoid-rebuilding-incoming-dependencies-in-dependencymanager-alterobject-on-in-p.md",
+      "title": "Avoid rebuilding incoming dependencies in DependencyManager::AlterObject on in-p",
+      "repository": "duckdb-duckdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6c526f8d308c05720fabc37a56f6a80c279aac9c30325e9bd3d43a9936191727",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T10:14:47.981Z"
+    },
+    "rule-14151": {
+      "learning_id": "rule-14151",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14151,
+      "title": "Pre-Filter Boundary Enclosure for Sorted Index Scans",
+      "source_url": "https://github.com/webrecorder/pywb",
+      "source_version": "c67763d2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T10:13:35.753Z"
+    },
+    "rule-14152": {
+      "learning_id": "rule-14152",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14152,
+      "title": "Character-Set Normalization Invariant for Metadata-Driven Stream Decoders",
+      "source_url": "https://github.com/webrecorder/pywb",
+      "source_version": "c67763d2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T10:13:35.753Z"
+    },
+    "rule-14153": {
+      "learning_id": "rule-14153",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14153,
+      "title": "Bidirectional Asymmetric Hash-State Synchronization Barrier",
+      "source_url": "https://github.com/webrecorder/pywb",
+      "source_version": "c67763d2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T10:13:35.753Z"
+    },
+    "candidate_directive-pre-filter-boundary-enclosure-for-sorted-index-scans": {
+      "item_id": "candidate_directive-pre-filter-boundary-enclosure-for-sorted-index-scans",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OST3-pre-filter-boundary-enclosure-for-sorted-index-scans.md",
+      "title": "Pre-Filter Boundary Enclosure for Sorted Index Scans",
+      "repository": "webrecorder-pywb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b717484d7ce5432113c9327163faef28404206df70008e43fde59130561c8699",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T10:14:45.209Z"
+    },
+    "candidate_directive-character-set-normalization-invariant-for-metadata-driven-stream-decoders": {
+      "item_id": "candidate_directive-character-set-normalization-invariant-for-metadata-driven-stream-decoders",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OST3-character-set-normalization-invariant-for-metadata-driven-stream-decoders.md",
+      "title": "Character-Set Normalization Invariant for Metadata-Driven Stream Decoders",
+      "repository": "webrecorder-pywb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "355ce80bc6d0193828a848b7740df7a30928d99456880a3d726e426d35d9294e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T10:14:45.635Z"
+    },
+    "candidate_directive-bidirectional-asymmetric-hash-state-synchronization-barrier": {
+      "item_id": "candidate_directive-bidirectional-asymmetric-hash-state-synchronization-barrier",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OST4-bidirectional-asymmetric-hash-state-synchronization-barrier.md",
+      "title": "Bidirectional Asymmetric Hash-State Synchronization Barrier",
+      "repository": "webrecorder-pywb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a7747e0a762d371c11ec0c88ecfc94472d05e0aaa44bbdc7f2d2505a39af0016",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-15T10:14:45.947Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-webrecorder-pywb": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-webrecorder-pywb",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-webrecorder-pywb-adr-subsystem-boundary-modular-decoupling-in-webrecorder-pywb.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in webrecorder/pywb",
+      "repository": "webrecorder/pywb",
+      "source_version": "c67763d2",
+      "content_hash": "6d9275774f0feb3759bfff8cb3e1e14adf32649459ab3f7ff001067a0ad88678",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T10:13:37.645Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-webrecorder-pywb-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-webrecorder-pywb-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-webrecorder-pywb-learnings-adr-subsystem-boundary-modular-decoupling-in-webrecor.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in webrecorder-pywb-learnings",
+      "repository": "webrecorder-pywb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1b1a815328f94e3796cc8dcb6af4d9c845e51aece877c9f8432becd63ec4693f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T10:14:46.569Z"
     }
   },
   "ai-builder-brain": {

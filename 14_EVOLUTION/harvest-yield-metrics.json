@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T09:56:33.460Z",
-  "total_cycles_completed": 17985,
-  "total_learnings_persisted": 17985,
-  "total_rules_promoted": 15315,
+  "last_updated": "2026-12-15T10:13:36.157Z",
+  "total_cycles_completed": 17987,
+  "total_learnings_persisted": 17987,
+  "total_rules_promoted": 15319,
   "history": [
-    {
-      "timestamp": "2026-12-14T11:33:07.991Z",
-      "repository": "loft-sh/vcluster",
-      "learningId": "learn-github-loft-sh-vcluster",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T11:48:14.891Z",
-      "repository": "openbmb/MiniCPM-V-4.7-1B",
-      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T11:48:17.416Z",
       "repository": "apache/arrow",
@@ -1403,6 +1389,20 @@
       "repository": "kubernetes-sigs/aws-load-balancer-controller",
       "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T10:10:19.517Z",
+      "repository": "duckdb/duckdb",
+      "learningId": "learn-github-duckdb-duckdb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T10:13:36.157Z",
+      "repository": "webrecorder/pywb",
+      "learningId": "learn-github-webrecorder-pywb",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

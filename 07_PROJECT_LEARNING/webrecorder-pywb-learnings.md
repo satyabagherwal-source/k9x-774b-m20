@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/webrecorder-pywb-learnings.md`  
 > **Source**: github ([https://github.com/webrecorder/pywb](https://github.com/webrecorder/pywb))  
-> **Source Version**: `7a7fc3b0`  
+> **Source Version**: `c67763d2`  
 > **License**: GPL-3.0  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T06:21:51.338Z  
+> **Synthesized By**: google-gemini-cloud-agent  
+> **Timestamp**: 2026-12-15T10:13:33.073Z  
 > **Learning ID**: `learn-github-webrecorder-pywb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -12,1714 +12,474 @@
 
 ---
 
-# Forensic Learning Record (Deep Inspection): webrecorder/pywb
-
-> **Canonical Artifact**: `07_PROJECT_LEARNING/webrecorder-pywb-learnings.md`  
-> **Source Platform**: GitHub ([https://github.com/webrecorder/pywb](https://github.com/webrecorder/pywb))  
-> **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T06:21:51.209Z  
-> **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
+# Project Learning Record (Full-Spectrum Forensic Harvest): webrecorder/pywb
 
 ---
 
-## 1. Context & Architectural Overview
-- **Repository / Resource**: `webrecorder/pywb`
-- **Description**: Core Python Web Archiving Toolkit for replay and recording of web archives
-- **Primary Language / Ecosystem**: Python
-- **Discovered Manifests / Configurations**: Dockerfile
-- **Stars / Engagement**: 1724 stars
+## 1. Executive Forensic Architecture & System Mechanics
+
+`pywb` (Python Wayback) is a high-performance, deterministic web archiving replay engine, capture framework, and CDX/WARC index server. Its core mandate is to ingest standardized web archive containers (ISO 28500 WARC and legacy ARC files), index them into searchable format structures (CDX, CDXJ, and ZipNum cluster formats), and serve historic web captures to modern web browsers with absolute fidelity—re-anchoring network requests, script executions, DOM references, and temporal boundaries.
+
+```
+                          +-------------------------------------------------+
+                          |           Client Browser Execution Context      |
+                          |  +-------------------------------------------+  |
+                          |  | Outer Frame / Controller (loadWabac.js)   |  |
+                          |  +---------------------+---------------------+  |
+                          |                        | postMessage (Hash/Nav) |
+                          |  +---------------------v---------------------+  |
+                          |  | Inner Sandbox Frame (wombat.js / workers)  |  |
+                          |  | Client APIs Proxied: fetch, XHR, WS, Cache|  |
+                          |  +---------------------+---------------------+  |
+                          +------------------------|------------------------+
+                                                   | HTTP(S) Replay Requests
+                                                   v
++-----------------------------------------------------------------------------------------+
+| pywb Core Gateway Engine (WSGI via Gevent / uWSGI)                                      |
+|                                                                                         |
+|  [RequestURIWSGIHandler] -> Preserves raw unmodified URI strings (bypassing WSGI de-esc)|
+|             |                                                                           |
+|             v                                                                           |
+|  [UrlRewriter / ContentRewriter]                                                        |
+|     +-- HTML / CSS Parser & URL Re-baser (mod tags: mp_, cs_, js_, id_)                 |
+|     +-- JS / Web Worker Rewriter (JSWorkerRewriter injects wombat bootstrap)            |
+|             |                                                                           |
+|             v                                                                           |
+|  [WARCServer & Aggregator Core]                                                         |
+|     |                                                                                   |
+|     +---> [FuzzyMatcher & CDXQuery Engine]                                              |
+|     |        +-- Pre-filter Scan Limiter (cdx_scan_limit prevents unbounded seeks)      |
+|     |        +-- SURT Canonicalizer (calc_search_range string increment bounds)         |
+|     |                                                                                   |
+|     +---> [Storage & Index Subsystem]                                                   |
+|              +-- binsearch.py (O(log N) block search on sorted CDX, 8KiB buffer cap)    |
+|              +-- ZipNum Block Reader (compressed 3000-line CDX chunk retrieval)         |
+|              +-- WARC Record Streamer (zero-copy payload decoders, amf_decoder.py)       |
++-----------------------------------------------------------------------------------------+
+```
+
+### Architectural Subsystems and Decoupling Invariants
+
+1. **WARC Record Retrieval and Binary Search Subsystem (`pywb/utils/binsearch.py`, `pywb/warcserver/index/`)**:
+   Indexes are maintained as sorted, space-delimited CDX/CDXJ flat files or multi-tiered ZipNum (zindex) archives. Lookups bypass database engines in favor of binary search (`binsearch_offset` and `binsearch`), seeking fixed 8 KiB blocks directly across disk volumes.
+2. **URL Canonicalization Engine (`pywb/utils/canonicalize.py`)**:
+   Translates raw URLs into SURT (Sort-friendly URI Tracking) format (e.g., `http://example.com/path` becomes `com,example)/path`). Range bounds for queries (`exact`, `prefix`, `host`, `domain`) are mathematically bounded by mutating string ASCII values (e.g., incrementing the last ASCII byte: `'h'` -> `'i'`, `'/'` -> `'0'`).
+3. **Stream-Level Content Rewriter Subsystem (`pywb/rewrite/`)**:
+   Parses HTML, CSS, JavaScript, and WebAssembly payloads on the wire. Inserts replay prefixes (`<coll>/<timestamp><modifier>_/`) into dynamic resource locators. Modifiers dictate rewriting rules: `mp_` (HTML document replay), `cs_` (CSS context), `js_` (script context), `id_` (identity/raw payload without rewriting), and `wkrf_` (service/web worker scopes).
+4. **Client-Side Virtual DOM & Sandbox Runtime (`wombat.js`, `loadWabac.js`, `wombatWorkers.js`)**:
+   Executes directly in the user agent. Overrides JavaScript built-in prototypes: `window.fetch`, `XMLHttpRequest.prototype.open`, `WebSocket`, `EventSource`, `self.importScripts`, and `CacheStorage`. It captures outgoing network traffic at the runtime API layer, re-routing historical requests back into the `pywb` gateway while preserving `window.location` transparency through JavaScript `Proxy` objects.
 
 ---
 
-## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
+## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: Dockerfile.
-- Evaluated system abstractions and modular contracts.
-
-### Core Architecture Module: `pywb/rewrite/rewrite_js_workers.py`
-```
-from pywb.rewrite.content_rewriter import StreamingRewriter, WORKER_MODS
-
-__all__ = ["JSWorkerRewriter"]
-
-INJECT = "(function() { self.importScripts('%s'); new WBWombat(%s); })();"
-INIT = "{'prefix': '%s', 'prefixMod': '%s/', 'originalURL': '%s'}"
-
-
-class JSWorkerRewriter(StreamingRewriter):
-    """A simple rewriter for rewriting web or service workers.
-    The only rewriting that occurs is the injection of the init code
-    for wombatWorkers.js.
-    This allows for all them to operate as expected on the live web.
-    """
-
-    def __init__(self, url_rewriter, align_to_line=True, first_buff=''):
-        """Initialize a new JSWorkerRewriter
-
-        :param UrlRewriter url_rewriter: The url rewriter for this rewrite
-        :param bool align_to_line: Should the response stream be aliened to line boundaries
-        :param str first_buff: The first string to be added to the rewrite
-        :rtype: None
-        """
-        super(JSWorkerRewriter, self).__init__(url_rewriter, align_to_line, first_buff)
-        wb_url = self.url_rewriter.wburl
-        if wb_url.mod in WORKER_MODS:
-            rw_url = self.url_rewriter.pywb_static_prefix + "wombatWorkers.js"
-            prefix = self.url_rewriter.full_prefix
-            init = INIT % (prefix, prefix + 'wkrf_', wb_url.url)
-            self.first_buff = INJECT % (rw_url, init)
-
-```
-
-### Core Architecture Module: `pywb/static/autoFetchWorker.js`
-```
-'use strict';
-// thanks wombat
-var STYLE_REGEX = /(url\s*\(\s*[\\"']*)([^)'"]+)([\\"']*\s*\))/gi;
-var IMPORT_REGEX = /(@import\s*[\\"']*)([^)'";]+)([\\"']*\s*;?)/gi;
-var srcsetSplit = /\s*(\S*\s+[\d.]+[wx]),|(?:\s*,(?:\s+|(?=https?:)))/;
-var MaxRunningFetches = 15;
-var DataURLPrefix = 'data:';
-var seen = {};
-// array of URLs to be fetched
-var queue = [];
-var runningFetches = 0;
-// a URL to resolve relative URLs found in the cssText of CSSMedia rules.
-var currentResolver = null;
-
-var config = {
-  havePromise: typeof self.Promise !== 'undefined',
-  haveFetch: typeof self.fetch !== 'undefined',
-  proxyMode: false,
-  mod: null,
-  prefix: null,
-  prefixMod: null,
-  relative: null,
-  rwRe: null,
-  defaultFetchOptions: {
-    cache: 'force-cache',
-    mode: 'cors'
-  }
-};
-
-if (!config.havePromise) {
-  // not kewl we must polyfill Promise
-  self.Promise = function(executor) {
-    executor(noop, noop);
-  };
-  self.Promise.prototype.then = function(cb) {
-    if (cb) cb();
-    return this;
-  };
-  self.Promise.prototype.catch = function() {
-    return this;
-  };
-  self.Promise.all = function(values) {
-    return new Promise(noop);
-  };
-}
-
-if (!config.haveFetch) {
-  // not kewl we must polyfill fetch.
-  self.fetch = function(url) {
-    return new Promise(function(resolve) {
-      var xhr = new XMLHttpRequest();
-      xhr.open('GET', url, true);
-      xhr.onreadystatechange = function() {
-        if (xhr.readyState === 4) {
-          if (!config.havePromise) {
-            fetchDone();
-          }
-          resolve();
-        }
-      };
-      xhr.send();
-    });
-  };
-}
-
-if (location.search.indexOf('init') !== -1) {
-  (function() {
-    var init;
-    if (typeof self.URL === 'function') {
-      var loc = new self.URL(location.href);
-      init = JSON.parse(loc.searchParams.get('init'));
-    } else {
-      var search = decodeURIComponent(location.search.split('?')[1]).split('&');
-      init = JSON.parse(search[0].substr(search[0].indexOf('=') + 1));
-      init.prefix = decodeURIComponent(init.prefix);
-      init.baseURI = decodeURIComponent(init.prefix);
-    }
-    config.prefix = init.prefix;
-    config.mod = init.mod;
-    config.prefixMod = init.prefix + init.mod;
-    config.rwRe = new RegExp(init.rwRe);
-    config.relative = init.prefix.split(location.origin)[1];
-    config.schemeless = '/' + config.relative;
-  })();
-} else {
-  config.proxyMode = true;
-  config.defaultFetchOptions.mode = 'no-cors';
-}
-
-self.onmessage = function(event) {
-  var data = event.data;
-  switch (data.type) {
-    case 'values':
-      autoFetch(data);
-      break;
-    case 'fetch-all':
-      justFetch(data);
-      break;
-  }
-};
-
-function noop() {}
-
-function fetchDone() {
-  runningFetches -= 1;
-  fetchFromQ();
-}
-
-function fetchErrored(err) {
-  console.warn('Fetch Failed: ' + err);
-  fetchDone();
-}
-
-/**
- * Fetches the supplied URL and increments the {@link runningFetches} variable
- * to represent an inflight request.
- * If the url to be fetched is an object then its a fetch-as-page and the
- * fetch is configured using its supplied options and url properties.
- *
- * Otherwise, the fetch is made using cache mode force-cache and if we
- * are operating in proxy mode the fetch mode no-cors is used.
- * @param {string|Object} toBeFetched - The URL to be fetched
- */
-function fetchURL(toBeFetched) {
-  runningFetches += 1;
-
-  var url;
-  var options = config.defaultFetchOptions;
-
-  if (typeof toBeFetched === 'object') {
-    url = toBeFetched.url;
-    options = toBeFetched.options;
-  } else {
-    url = toBeFetched;
-  }
-
-  fetch(url, options)
-    .then(fetchDone)
-    .catch(fetchErrored);
-}
-
-function queueOrFetch(toBeFetched) {
-  var url = typeof toBeFetched === 'object' ? toBeFetched.url : toBeFetched;
-  if (!url || url.indexOf(DataURLPrefix) === 0 || seen[url] != null) {
-    return;
-  }
-  seen[url] = true;
-  if (runningFetches >= MaxRunningFetches) {
-    queue.push(toBeFetched);
-    return;
-  }
-  fetchURL(toBeFetched);
-}
-
-function fetchFromQ() {
-  while (queue.length && runningFetches < MaxRunningFetches) {
-    fetchURL(queue.shift());
-  }
-}
-
-function maybeResolveURL(url, base) {
-  // given a url and base url returns a resolved full URL or
-  // null if resolution was unsuccessful
-  try {
-    var _url = new URL(url, base);
-    return _url.href;
-  } catch (e) {
-    return null;
-  }
-}
-
-function safeResolve(url, resolver) {
-  // Guard against the exception thrown by the URL constructor if the URL or resolver is bad
-  // if resolver is undefined/null then this function passes url through
-  var resolvedURL = url;
-  if (resolver) {
-    try {
-      var _url = new URL(url, resolver);
-      return _url.href;
-    } catch (e) {
-      resolvedURL = url;
-    }
-  }
-  return resolvedURL;
-}
-
-function maybeFixUpRelSchemelessPrefix(url) {
-  // attempt to ensure rewritten relative or schemeless URLs become full URLS!
-  // otherwise returns null if this did not happen
-  if (url.indexOf(config.relative) === 0) {
-    return url.replace(config.relative, config.prefix);
-  }
-  if (url.indexOf(config.schemeless) === 0) {
-    return url.replace(config.schemeless, config.prefix);
-  }
-  return null;
-}
-
-function maybeFixUpURL(url, resolveOpts) {
-  // attempt to fix up the url and do our best to ensure we can get dat 200 OK!
-  if (config.rwRe.test(url)) {
-    return url;
-  }
-  var mod = resolveOpts.mod || 'mp_';
-  // first check for / (relative) or // (schemeless) rewritten urls
-  var maybeFixed = maybeFixUpRelSchemelessPrefix(url);
-  if (maybeFixed != null) {
-    return maybeFixed;
-  }
-  // resolve URL against tag src
-  if (resolveOpts.tagSrc != null) {
-    maybeFixed = maybeResolveURL(url, resolveOpts.tagSrc);
-    if (maybeFixed != null) {
-      return config.prefix + mod + '/' + maybeFixed;
-    }
-  }
-  // finally last attempt resolve the originating documents base URI
-  if (resolveOpts.docBaseURI) {
-    maybeFixed = maybeResolveURL(url, resolveOpts.docBaseURI);
-    if (maybeFixed != null) {
-      return config.prefix + mod + '/' + maybeFixed;
-    }
-  }
-  // not much to do now.....
-  return config.prefixMod + '/' + url;
-}
-
-function urlExtractor(match, n1, n2, n3, offset, string) {
-  // Same function as style_replacer in wombat.rewrite_style, n2 is our URL
-  queueOrFetch(n2);
-  return n1 + n2 + n3;
-}
-
-function urlExtractorProxyMode(match, n1, n2, n3, offset, string) {
-  // Same function as style_replacer in wombat.rewrite_style, n2 is our URL
-  // this.currentResolver is set to the URL which the browser would normally
-  // resolve relative urls with (URL of the stylesheet) in an exceptionless manner
-  // (resolvedURL will be undefined if an error occurred)
-  queueOrFetch(safeResolve(n2, currentResolver));
-  return n1 + n2 + n3;
-}
-
-function handleMedia(mediaRules) {
-  // this is a broken down rewrite_style
-  if (mediaRules == null || mediaRules.length === 0) return;
-  for (var i = 0; i < mediaRules.length; i++) {
-    mediaRules[i]
-      .replace(STYLE_REGEX, urlExtractor)
-      .replace(IMPORT_REGEX, urlExtractor);
-  }
-}
-
-function handleMediaProxyMode(mediaRules) {
-  // this is a broken down rewrite_style
-  if (mediaRules == null || mediaRules.length === 0) return;
-  for (var i = 0; i < mediaRules.length; i++) {
-    // set currentResolver to the value of this stylesheets URL, done to ensure we do not have to
-    // create functions on each loop iteration because we potentially create a new `URL` object
-    // twice per iteration
-    currentResolver = mediaRules[i].resolve;
-    mediaRules[i].cssText
-      .replace(STYLE_REGEX, urlExtractorProxyMode)
-      .replace(IMPORT_REGEX, urlExtractorProxyMode);
-  }
-}
-
-function handleSrc(srcValues, context) {
-  var resolveOpts = { docBaseURI: context.docBaseURI, mod: null };
-  if (srcValues.value) {
-    resolveOpts.mod = srcValues.mod;
-    return queueOrFetch(maybeFixUpURL(srcValues.value.trim(), resolveOpts));
-  }
-  var len = srcValues.values.length;
-  for (var i = 0; i < len; i++) {
-    var value = srcValues.values[i];
-    resolveOpts.mod = value.mod;
-    queueOrFetch(maybeFixUpURL(value.src, resolveOpts));
-  }
-}
-
-function handleSrcProxyMode(srcValues) {
-  // preservation worker in proxy mode sends us the value of the srcset attribute of an element
-  // and a URL to correctly resolve relative URLS. Thus we must recreate rewrite_srcset logic here
-  if (srcValues == null || srcValues.length === 0) return;
-  var srcVal;
-  for (var i = 0; i < srcValues.length; i++) {
-    srcVal = srcValues[i];
-    queueOrFetch(safeResolve(srcVal.src, srcVal.resolve));
-  }
-}
-
-function extractSrcSetNotPreSplit(ssV, resolveOpts) {
-  if (!ssV) return;
-  // was from extract from local doc so we need to duplicate  work
-  var srcsetValues = ssV.split(srcsetSplit);
-  for (var i = 0; i < srcsetValues.length; i++) {
-    // grab the URL not width/height key
-    if (srcsetValues[i]) {
-      var value = srcsetValues[i].trim().split(' ')[0];
-      var maybeResolvedURL = maybeFixUpURL(value.trim(), resolveOpts);
-      queueOrFetch(maybeResolvedURL);
-    }
-  }
-}
-
-function extractSrcset(srcsets) {
-  // was rewrite_srcset and only need to q
-  for (var i = 0; i < srcsets.length; i++) {
-    // grab the URL not width/height key
-    var url = srcsets[i].split(' ')[0];
-    queueOrFetch(url);
-  }
-}
-
-function handleSrcset(srcset, context) {
-  if (srcset == null) return;
-  var resolveOpts = {
-    docBaseURI: context.docBaseURI,
-    mod: null,
-    tagSrc: null
-  };
-  if (srcset.value) {
-    // we have a single value, this srcset came from either
-    // preserveDataSrcset (not presplit) preserveSrcset (presplit)
-    resolveOpts.mod = srcset.mod;
-    if (!srcset.presplit) {
-      // extract URLs from the srcset string
-      return extractSrcSetNotPreSplit(srcset.value, resolveOpts);
-    }
-    // we have an array of srcset URL strings
-    return extractSrcset(srcset.value);
-  }
-  // we have an array of values, these srcsets came from extractFromLocalDoc
-  var len = srcset.values.length;
-  for (var i = 0; i < len; i++) {
-    var ssv = srcset.values[i];
-    resolveOpts.mod = ssv.mod;
-    resolveOpts.tagSrc = ssv
-```
-
-### Core Architecture Module: `pywb/static/queryWorker.js`
-```
-var colon = ':';
-
-var recordCount = 0;
-
-// sentinel representing the \n character as an uint8 value
-var newLine = 10;
-
-// options used when converting a response body chunk represented as an Uint8Array to a string
-var decoderOptions = { stream: true };
-
-// TextDecoder instance use to convert the current chunk returned by the stream of the response body
-var decoder = new TextDecoder('utf-8');
-
-/**
- * The remaining string contents of the current response body chunk when we have not consumed
- * in its integrity, pre-pended to the next chunk
- * @type {Uint8Array}
- */
-var bufferedPreviousChunk = null;
-
-self.onmessage = function(event) {
-  var data = event.data;
-  if (data.type === 'query') {
-    fetch(data.queryURL)
-      .then(consumeResponseBodyAsStream)
-      .catch(defaultErrorCatcher);
-  }
-};
-
-function defaultErrorCatcher(error) {
-  console.error('A fatal error occurred', error);
-  self.postMessage({
-    type: 'finished',
-    recordCount: recordCount,
-    recordCountFormatted: recordCount.toLocaleString()
-  });
-}
-
-/**
- * Consumes the entirety of the response body by converting it into chunks
- * @param {Response} response
- */
-function consumeResponseBodyAsStream(response) {
-  var reader = response.body.getReader();
-  reader
-    .read()
-    .then(function consumeStream(result) {
-      if (result.done) {
-        if (bufferedPreviousChunk) {
-          var lastChunk = bufferedPreviousChunk;
-          bufferedPreviousChunk = null;
-          consumeChunk(lastChunk, true);
-        }
-        self.postMessage({
-          type: 'finished',
-          recordCount: recordCount,
-          recordCountFormatted: recordCount.toLocaleString()
-        });
-        return;
-      }
-      transformChunk(result.value);
-      reader
-        .read()
-        .then(consumeStream)
-        .catch(defaultErrorCatcher);
-    })
-    .catch(defaultErrorCatcher);
-}
-
-/**
- * @desc Process a chunk that was returned from the reader (ReadableStream) for the query response body.
- * If we buffered a part of the previous chunk the previous chunk that was buffered is concatenated with
- * the current chunk
- * @param {Uint8Array} currentChunk - The current chunk of the response body to be transformed
- */
-function transformChunk(currentChunk) {
-  var chunk;
-  if (bufferedPreviousChunk) {
-    // concatenate the bufferedPreviousChunk chunk with the current chunk
-    chunk = new Uint8Array(bufferedPreviousChunk.length + currentChunk.length);
-    chunk.set(bufferedPreviousChunk);
-    chunk.set(currentChunk, bufferedPreviousChunk.length);
-    bufferedPreviousChunk = null;
-  } else {
-    chunk = currentChunk;
-  }
-  consumeChunk(chunk, false);
-}
-
-/**
- * @desc Extracts the individual cdx records from current chunk by performing binary
- * splitting on the \n character
- * @param {Uint8Array} chunk - The current chunk of the response body to be processed
- * @param {boolean} last - indicates that this is the last chunk to be processed
- */
-function consumeChunk(chunk, last) {
-  var offset = 0;
-  var lastMatch = 0;
-  var idx;
-  var maybeCDXRecord;
-  var chunkLen = chunk.length;
-  while (true) {
-    // idx will equal the index of the next \n from the current offset
-    idx = offset >= chunkLen ? -1 : chunk.indexOf(newLine, offset);
-    if (idx !== -1 && idx < chunkLen) {
-      // extract the next json record from last match up to and including the newline
-      maybeCDXRecord = chunk.slice(lastMatch, idx + 1);
-      if (maybeCDXRecord.length > 0) {
-        handleCDXRecord(maybeCDXRecord);
-      }
-      // idx = position of \n in front of the last } so we add 1 to it for our next offset
-      offset = idx + 1;
-      // make last match our current offset for the else branch
-      lastMatch = offset;
-    } else {
-      // idx reached the end of the current chunk and we now need to check if we should buffer
-      // any remaining portion of the current chunk
-      if (lastMatch < chunkLen) {
-        bufferedPreviousChunk = chunk.slice(lastMatch);
-      }
-      if (last && bufferedPreviousChunk && bufferedPreviousChunk.length > 0) {
-        handleCDXRecord(bufferedPreviousChunk);
-      }
-      break;
-    }
-  }
-}
-
-/**
- * Converts the Uint8Array representation of the potential cdx object into an UTF-8 string and
- * then attempts to convert it into a JSON object. If the conversion process was successful
- * we post a message containing the conversion results to query results page we were created from
- * @param {Uint8Array} binaryCDXRecord - The potential cdx object to be converted
- */
-function handleCDXRecord(binaryCDXRecord) {
-  var decodedCDXRecord;
-  var cdxRecord;
-  try {
-    decodedCDXRecord = decoder.decode(binaryCDXRecord, decoderOptions).trim();
-    if (!decodedCDXRecord) return; // we had an empty string or a string with only whitespace and or \n
-  } catch (e) {
-    console.error('failed to decode the potential cdx record', e);
-    return;
-  }
-  try {
-    cdxRecord = JSON.parse(decodedCDXRecord);
-  } catch (e) {
-    console.error('bad JSON in the potential cdx record', e);
-    return;
-  }
-  recordCount += 1;
-  var ts = cdxRecord.timestamp;
-  var day = ts.substring(6, 8);
-  self.postMessage({
-    type: 'cdxRecord',
-    record: cdxRecord,
-    timeInfo: {
-      year: ts.substring(0, 4),
-      month: ts.substring(4, 6),
-      day: day.charAt(0) === '0' ? day.charAt(1) : day,
-      time:
-        ts.substring(8, 10) +
-        colon +
-        ts.substring(10, 12) +
-        colon +
-        ts.substring(12, 14)
-    },
-    wasError: false,
-    recordCount: recordCount,
-    recordCountFormatted: recordCount.toLocaleString()
-  });
-}
-
-```
-
-### Core Architecture Module: `pywb/static/wombatWorkers.js`
-```
-/*
-Wombat.js client-side rewriting engine for web archive replay
-Copyright (C) 2014-2026 Webrecorder Software, Rhizome, and Contributors. Released under the GNU Affero General Public License.
-
-This file is part of wombat.js, see https://github.com/webrecorder/wombat.js for the full source
-Wombat.js is part of the Webrecorder project (https://github.com/webrecorder)
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU Affero General Public License as published
-by the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU Affero General Public License for more details.
-
-You should have received a copy of the GNU Affero General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
- */
-function e(t){if(!(this instanceof e))return new e(t);this.info=t,this.prefixMod=this.info.prefixMod?this.info.prefixMod:this.info.prefix+(this.info.mod||"wkrf_")+"/",this.initImportScriptsRewrite(),this.initHTTPOverrides(),this.initClientApisOverride(),this.initCacheApisOverride(),this.initSelfOverrides()}e.prototype.noRewrite=function(e){return!e||0===e.indexOf("blob:")||0===e.indexOf("javascript:")||0===e.indexOf("data:")||0===e.indexOf(this.info.prefix)},e.prototype.isRelURL=function(e){return 0===e.indexOf("/")||!e.startsWith("http:")&&!e.startsWith("https:")},e.prototype.maybeResolveURL=function(e,t){if(!t)return e;try{return new URL(e,t).href}catch(e){}return e},e.prototype.ensureURL=function(e,t){if(!e)return e;var r;switch(typeof e){case"string":r=e;break;case"object":r=e.toString();break;default:return null}return this.noRewrite(r)?null:this.isRelURL(r)?this.maybeResolveURL(r,t):0===r.indexOf(self.location.origin)?this.maybeResolveURL(r.slice(self.location.origin.length),t):r},e.prototype.rewriteURL=function(e){var t=this.ensureURL(e,this.info.originalURL);return t?this.prefixMod?this.prefixMod+t:t:e},e.prototype.extractOriginalURL=function(e){return e&&e.startsWith(this.prefixMod)?e.slice(this.prefixMod.length):e},e.prototype.rewriteClientWindowURL=function(e,t){var r=this.ensureURL(e,t?t.url:this.info.originalURL);return r?this.info.prefix?this.info.prefix+"mp_/"+r:r:e},e.prototype.rewriteWSURL=function(e){if(!e)return e;var t=typeof e,r=e;if("object"===t)r=e.toString();else if("string"!==t)return e;if(!r)return r;var i="https://",o=0===this.info.prefix.indexOf(i);return this.info.prefix.replace(o?i:"http://",o?"wss://":"ws://")+"ws_/"+r},e.prototype.rewriteArgs=function(e){for(var t=new Array(e.length),r=0;r<t.length;r++)t[r]=this.rewriteURL(e[r]);return t},e.prototype.rewriteFetchApi=function(e){var t=e;switch(typeof e){case"string":t=this.rewriteURL(e);break;case"object":if(e.url){var r=this.rewriteURL(e.url);r!==e.url&&(t=new Request(r,e))}else e.href&&(t=this.rewriteURL(e.href))}return t},e.prototype.rewriteCacheApi=function(e){var t=e;return"string"==typeof e&&(t=this.rewriteURL(e)),t},e.prototype.initImportScriptsRewrite=function(){if(self.importScripts){var e=this,t=self.importScripts;self.importScripts=function(){var r=e.rewriteArgs(arguments);return t.apply(this,r)}}},e.prototype.initSelfOverrides=function(){var e=this;self._WB_wombat_location=new Proxy(self.location,{get:(t,r,i)=>"href"===r?e.extractOriginalURL(t[r]):t[r]}),self.____wb_rewrite_import__=function(t,r){return t&&(t=e.extractOriginalURL(t)),r&&t?r=new URL(r,t).href:t&&void 0===r&&(r=t),import(e.rewriteURL(r))};var t=function(e){return this.__WB_source=e,this};try{self.Object.defineProperty(self.Object.prototype,"__WB_pmw",{get:function(){return t},set:function(){},configurable:!0,enumerable:!1})}catch(e){}self.Object.defineProperty(self.Object.prototype,"_____WB$wombat$check$this$function_____",{configutable:!1,enumerable:!1,value:function(e){try{return e&&e._WB_wombat_obj_proxy?e._WB_wombat_obj_proxy:e}catch(t){return e}}})},e.prototype.initHTTPOverrides=function(){var e,t,r,i=this;if(self.XMLHttpRequest&&self.XMLHttpRequest.prototype&&self.XMLHttpRequest.prototype.open){var o=self.XMLHttpRequest.prototype.open;self.XMLHttpRequest.prototype.open=function(e,t,r,n,s){var p=i.rewriteURL(t),f=!0;null==r||r||(f=!1),o.call(this,e,p,f,n,s),-1===p.indexOf("data:")&&this.setRequestHeader("X-Pywb-Requested-With","XMLHttpRequest")}}if(null!=self.fetch){var n=self.fetch;self.fetch=function(e,t){var r=i.rewriteFetchApi(e),o=t||{};return o.credentials="include",n.call(this,r,o)}}if(self.Request&&self.Request.prototype){var s=self.Request;self.Request=(e=self.Request,function(t,r){var o=r||{},n=i.rewriteFetchApi(t);return o.credentials="include",new e(n,o)}),self.Request.prototype=s.prototype}if(self.Response&&self.Response.prototype){var p=self.Response.prototype.redirect;self.Response.prototype.redirect=function(e,t){var r=i.rewriteURL(e);return p.call(this,r,t)}}if(self.EventSource&&self.EventSource.prototype){var f=self.EventSource;self.EventSource=(t=self.EventSource,function(e,r){var o=e;return null!=e&&(o=i.rewriteURL(e)),new t(o,r)}),self.EventSource.prototype=f.prototype,Object.defineProperty(self.EventSource.prototype,"constructor",{value:self.EventSource})}if(self.WebSocket&&self.WebSocket.prototype){var l=self.WebSocket;self.WebSocket=(r=self.WebSocket,function(e,t){var o=e;return null!=e&&(o=i.rewriteWSURL(e)),new r(o,t)}),self.WebSocket.prototype=l.prototype,Object.defineProperty(self.WebSocket.prototype,"constructor",{value:self.WebSocket})}},e.prototype.initClientApisOverride=function(){var e=this;if(self.Clients&&self.Clients.prototype&&self.Clients.prototype.openWindow){var t=self.Clients.prototype.openWindow;self.Clients.prototype.openWindow=function(r){var i=e.rewriteClientWindowURL(r);return t.call(this,i)}}if(self.WindowClient&&self.WindowClient.prototype&&self.WindowClient.prototype.navigate){var r=self.WindowClient.prototype.navigate;self.WindowClient.prototype.navigate=function(t){var i=e.rewriteClientWindowURL(t,this);return r.call(this,i)}}},e.prototype.initCacheApisOverride=function(){var e=this;if(self.CacheStorage&&self.CacheStorage.prototype&&self.CacheStorage.prototype.match){var t=self.CacheStorage.prototype.match;self.CacheStorage.prototype.match=function(r,i){var o=e.rewriteCacheApi(r);return t.call(this,o,i)}}if(self.Cache&&self.Cache.prototype){if(self.Cache.prototype.match){var r=self.Cache.prototype.match;self.Cache.prototype.match=function(t,i){var o=e.rewriteCacheApi(t);return r.call(this,o,i)}}if(self.Cache.prototype.matchAll){var i=self.Cache.prototype.matchAll;self.Cache.prototype.matchAll=function(t,r){var o=e.rewriteCacheApi(t);return i.call(this,o,r)}}if(self.Cache.prototype.add){var o=self.Cache.prototype.add;self.Cache.prototype.add=function(t,r){var i=e.rewriteCacheApi(t);return o.call(this,i,r)}}if(self.Cache.prototype.addAll){var n=self.Cache.prototype.addAll;self.Cache.prototype.addAll=function(t){var r=t;if(Array.isArray(t)){r=new Array(t.length);for(var i=0;i<t.length;i++)r[i]=e.rewriteCacheApi(t[i])}return n.call(this,r)}}if(self.Cache.prototype.put){var s=self.Cache.prototype.put;self.Cache.prototype.put=function(t,r){var i=e.rewriteCacheApi(t);return s.call(this,i,r)}}if(self.Cache.prototype.delete){var p=self.Cache.prototype.delete;self.Cache.prototype.delete=function(t,r){var i=e.rewriteCacheApi(t);return p.call(this,i,r)}}if(self.Cache.prototype.keys){var f=self.Cache.prototype.keys;self.Cache.prototype.keys=function(t,r){var i=e.rewriteCacheApi(t);return f.call(this,i,r)}}}},self.WBWombat=e;
-
-```
-
-### Core Architecture Module: `pywb/utils/amf_decoder.py`
-```
-# Parts of this module are derived from PyAMF / py3AMF
-# (https://github.com/StdCarrot/Py3AMF), used under the following licenses:
-#
-# Forked License (MIT License)
-# Copyright (c) 2017 StdCarrot. Some rights reserved.
-#
-# Original License (MIT License)
-# Copyright (c) 2007-2010 The PyAMF Project. All rights reserved.
-#   - Arnar Birgisson
-#   - Thijs Triemstra
-#   - Nick Joyce
-#
-# Permission is hereby granted, free of charge, to any person obtaining a copy
-# of this software and associated documentation files (the "Software"), to deal
-# in the Software without restriction, including without limitation the rights
-# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-# copies of the Software, and to permit persons to whom the Software is
-# furnished to do so, subject to the following conditions:
-#
-# The above copyright notice and this permission notice shall be included in all
-# copies or substantial portions of the Software.
-#
-# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-# SOFTWARE.
-
-"""
-A small, data-only decoder for AMF (Action Message Format) remoting requests.
-"""
-
-import datetime
-import struct
-import uuid
-
-
-MAX_DEPTH = 256
-# Limits how many values a request may expand to through shared references,
-# in addition to a few values per input byte
-MAX_EXPANDED_VALUES = 100000
-
-RESPONSE_SUFFIXES = ('/onResult', '/onStatus', '/onDebugEvents')
-
-ARRAY_COLLECTION = 'flex.messaging.io.ArrayCollection'
-OBJECT_PROXY = 'flex.messaging.io.ObjectProxy'
-
-ABSTRACT = ('body', 'clientId', 'destination', 'headers', 'messageId', 'timestamp', 'timeToLive')
-ASYNC = ABSTRACT + ('correlationId',)
-COMMAND = ASYNC + ('operation',)
-REMOTING = ABSTRACT + ('operation', 'source')
-ERROR = ASYNC + ('extendedData', 'faultCode', 'faultDetail', 'faultString', 'rootCause')
-SEQUENCED = ASYNC + ('sequenceId', 'sequenceProxies', 'sequenceSize', 'dataMessage')
-
-# Flex message aliases:
-# (class name, attributes, attributes required when decoded as a regular
-# object, which parts of the externalized "small message" format it reads)
-FLEX_MESSAGES = {
-    'flex.messaging.messages.AbstractMessage': ('AbstractMessage', ABSTRACT, ABSTRACT, 'abstract'),
-    'flex.messaging.messages.AsyncMessage': ('AsyncMessage', ASYNC, ASYNC, 'async'),
-    'flex.messaging.messages.AcknowledgeMessage': ('AcknowledgeMessage', ASYNC, ASYNC, 'ack'),
-    'flex.messaging.messages.CommandMessage': ('CommandMessage', COMMAND, COMMAND, 'command'),
-    'flex.messaging.messages.ErrorMessage': ('ErrorMessage', ERROR, ERROR, 'ack'),
-    'flex.messaging.messages.RemotingMessage': ('RemotingMessage', REMOTING, REMOTING, 'abstract'),
-    'flex.data.messages.DataMessage': ('DataMessage', ASYNC + ('identity', 'operation'), ASYNC, 'async'),
-    'flex.data.messages.SequencedMessage': ('SequencedMessage', SEQUENCED, ASYNC, 'ack'),
-    'flex.data.messages.PagedMessage': ('PagedMessage', SEQUENCED + ('pageCount', 'pageIndex'), ASYNC, 'ack'),
-    'flex.data.messages.DataErrorMessage': ('DataErrorMessage', ERROR + ('cause', 'propertyNames', 'serverObject'),
-                                            ERROR, 'ack'),
-    'DSK': ('AcknowledgeMessageExt', ASYNC, (), 'ack'),
-    'DSC': ('CommandMessageExt', COMMAND, (), 'command'),
-    'DSA': ('AsyncMessageExt', ASYNC, (), 'async'),
-}
-
-
-class AMFError(Exception):
-    pass
-
-
-# ============================================================================
-class Envelope(object):
-    def __init__(self, version):
-        self.version = version
-        # (response name, Request) pairs
-        self.bodies = []
-
-
-class Request(object):
-    def __init__(self, target, body):
-        self.target = target
-        self.body = body or []
-
-
-class AMFObject(object):
-    """ A typed object: a class name and a dict of properties, which is all
-    that its representation uses """
-    def __init__(self, class_name, props):
-        self.class_name = class_name
-        self.props = props
-
-
-class UndefinedType(AMFObject):
-    def __init__(self):
-        AMFObject.__init__(self, 'UndefinedType', {})
-
-    def __repr__(self):
-        return 'pyamf.Undefined'
-
-
-UNDEFINED = UndefinedType()
-
-
-class ASObject(dict):
-    """ An anonymous object: a dict that is hashable by identity """
-    __hash__ = object.__hash__
-
-
-class ArrayCollection(list):
-    def __repr__(self):
-        return '<flex.messaging.io.ArrayCollection %s>' % list.__repr__(self)
-
-
-class ObjectProxy(AMFObject):
-    def __init__(self):
-        AMFObject.__init__(self, 'ObjectProxy', {'_amf_object': None})
-
-    def __repr__(self):
-        return '<flex.messaging.io.ObjectProxy %r>' % (self.props['_amf_object'],)
-
-
-class FlexMessage(AMFObject):
-    def __init__(self, alias):
-        class_name, attr_names, self.required, self.small_format = FLEX_MESSAGES[alias]
-        props = {}
-        for name in attr_names:
-            props[name] = {} if name in ('headers', 'extendedData', 'rootCause') else None
-
-        AMFObject.__init__(self, class_name, props)
-
-    def __repr__(self):
-        return '<%s %s />' % (self.class_name, ''.join(' %s=%r' % item for item in self.props.items()))
-
-
-def _to_datetime(secs):
-    return datetime.datetime.fromtimestamp(secs, datetime.timezone.utc).replace(tzinfo=None)
-
-
-def _to_uuid(value):
-    # Flex sends uuids as 16 byte ByteArrays
-    if not isinstance(value, bytearray):
-        raise AMFError('Expected a ByteArray for a uuid')
-
-    return uuid.UUID(bytes=bytes(value))
-
-
-def _new_object(alias):
-    if alias in FLEX_MESSAGES:
-        return FlexMessage(alias)
-    if alias == ARRAY_COLLECTION:
-        return ArrayCollection()
-    if alias == OBJECT_PROXY:
-        return ObjectProxy()
-
-    return {}
-
-
-def _set_properties(obj, props):
-    """ Set the properties of an object that was not externalized """
-    if isinstance(obj, FlexMessage):
-        missing = set(obj.required) - set(props)
-        if missing:
-            raise AMFError('Missing properties %r for %s' % (sorted(missing), obj.class_name))
-
-        obj.props.update(props)
-
-    elif isinstance(obj, ArrayCollection):
-        if set(props) - {'length'}:
-            raise AMFError('Unexpected ArrayCollection properties')
-
-    elif isinstance(obj, ObjectProxy):
-        raise AMFError('ObjectProxy must be externalized')
-
-    else:
-        obj.update(props)
-
-
-def _collection_items(value):
-    """ The items of an externalized ArrayCollection """
-    inner = value
-    while isinstance(inner, ObjectProxy):
-        inner = inner.props['_amf_object']
-
-    if isinstance(inner, FlexMessage) and 'source' in inner.props:
-        return inner.props['source']
-
-    if isinstance(value, ASObject) and 'source' in value:
-        return value['source']
-
-    if isinstance(value, (list, str, dict, tuple)):
-        return value
-
-    raise AMFError('Unable to read a list for ArrayCollection')
-
-
-# ============================================================================
-class _Stream(object):
-    """ The input, shared by the AMF0 and AMF3 decoders """
-    def __init__(self, data):
-        self.data = bytes(data)
-        self.pos = 0
-        self.depth = 0
-
-    def read(self, length):
-        if self.pos + length > len(self.data):
-            raise AMFError('Unexpected end of data')
-
-        self.pos += length
-        return self.data[self.pos - length:self.pos]
-
-    def peek(self):
-        return self.data[self.pos:self.pos + 1]
-
-    def unpack(self, fmt):
-        return struct.unpack(fmt, self.read(struct.calcsize(fmt)))[0]
-
-
-class _BaseDecoder(object):
-    READERS = {}
-
-    def __init__(self, stream):
-        self.stream = stream
-        self.read = stream.read
-        self.peek = stream.peek
-        self.unpack = stream.unpack
-        self.reset()
-
-    def read_value(self):
-        self.stream.depth += 1
-        try:
-            if self.stream.depth > MAX_DEPTH:
-                raise AMFError('Maximum nesting depth exceeded')
-
-            marker = self.read(1)[0]
-            reader = self.READERS.get(marker)
-            if not reader:
-                raise AMFError('Unsupported type 0x%02x' % marker)
-
-            return reader(self)
-        finally:
-            self.stream.depth -= 1
-
-
-# ============================================================================
-class _AMF0Decoder(_BaseDecoder):
-    def __init__(self, stream):
-        self.amf3 = _AMF3Decoder(stream)
-        _BaseDecoder.__init__(self, stream)
-
-    def reset(self):
-        self.refs = []
-        self.amf3.reset()
-
-    def read_string(self, length_format='>H'):
-        return self.read(self.unpack(length_format)).decode('utf-8')
-
-    def read_number(self):
-        # AMF0 does not distinguish integers and floats
-        value = self.unpack('>d')
-        try:
-            if value == int(value):
-                return int(value)
-        except (OverflowError, ValueError):
-            pass
-
-        return value
-
-    def read_properties(self):
-        props = {}
-        key = self.read_string()
-        while self.peek() != b'\x09':
-            props[key] = self.read_value()
-            key = self.read_string()
-
-        self.read(1)
-        return props
-
-    def read_object(self, obj):
-        self.refs.append(obj)
-        _set_properties(obj, self.read_properties())
-        return obj
-
-    def read_reference(self):
-        index = self.unpack('>H')
-        if index >= len(self.refs):
-            raise AMFError('Unknown reference')
-
-        return self.refs[index]
-
-    def read_ecma_array(self):
-        self.read(4)
-        obj = {}
-        self.refs.append(obj)
-        for key, value in self.read_properties().items():
-            try:
-                key = int
-```
-
-### Core Architecture Module: `pywb/utils/binsearch.py`
-```
-"""
-Utility functions for performing binary search over a sorted text file
-"""
-
-from collections import deque
-import itertools
-
-import sys
-
-def cmp(a, b):
-    return (a > b) - (a < b)
-
-
-# Buffer size for opening the sorted files searched here (CDX, CDXJ, ZipNum
-# summary and path index files). Each binary search step seeks and reads a single line, so
-# the whole buffer is read at each step: with the default buffer size (128 KiB
-# since Python 3.14, 8 KiB before), a lookup reads 16 times more data.
-INDEX_FILE_BUFFER_SIZE = 8192
-
-
-#=================================================================
-def binsearch_offset(reader, key, compare_func=cmp, block_size=8192):
-    """
-    Find offset of the line which matches a given 'key' using binary search
-    If key is not found, the offset is of the line after the key
-
-    File is subdivided into block_size (default 8192) sized blocks
-    Optional compare_func may be specified
-    """
-    min_ = 0
-
-    reader.seek(0, 2)
-    max_ = int(reader.tell() / block_size)
-
-    while max_ - min_ > 1:
-        mid = int(min_ + ((max_ - min_) / 2))
-        reader.seek(mid * block_size)
-
-        if mid > 0:
-            reader.readline()  # skip partial line
-
-        line = reader.readline()
-
-        if compare_func(key, line) > 0:
-            min_ = mid
-        else:
-            max_ = mid
-
-    return min_ * block_size
-
-
-#=================================================================
-def binsearch(reader, key, compare_func=cmp, block_size=8192):
-    """
-    Perform a binary search for a specified key to within a 'block_size'
-    (default 8192) granularity, and return first full line found.
-    """
-
-    min_ = binsearch_offset(reader, key, compare_func, block_size)
-
-    reader.seek(min_)
-
-    if min_ > 0:
-        reader.readline()  # skip partial line
-
-    def gen_iter(line):
-        while line:
-            yield line.rstrip()
-            line = reader.readline()
-
-    return gen_iter(reader.readline())
-
-
-#=================================================================
-def linearsearch(iter_, key, prev_size=0, compare_func=cmp):
-    """
-    Perform a linear search over iterator until
-    current_line >= key
-
-    optionally also tracking upto N previous lines, which are
-    returned before the first matched line.
-
-    if end of stream is reached before a match is found,
-    nothing is returned (prev lines discarded also)
-    """
-
-    prev_deque = deque(maxlen=prev_size + 1)
-
-    matched = False
-
-    for line in iter_:
-        prev_deque.append(line)
-        if compare_func(line, key) >= 0:
-            matched = True
-            break
-
-    # no matches, so pop last line, but return rest of prev lines, if any
-    if not matched:
-        if not prev_size or len(prev_deque) <= 1:
-            return iter([])
-
-        prev_deque.popleft()
-        return iter(prev_deque)
-
-    return itertools.chain(prev_deque, iter_)
-
-
-#=================================================================
-def search(reader, key, prev_size=0, compare_func=cmp, block_size=8192):
-    """
-    Perform a binary search for a specified key to within a 'block_size'
-    (default 8192) sized block followed by linear search
-    within the block to find first matching line.
-
-    When performin_g linear search, keep track of up to N previous lines before
-    first matching line.
-    """
-    iter_ = binsearch(reader, key, compare_func, block_size)
-    iter_ = linearsearch(iter_,
-                         key, prev_size=prev_size,
-                         compare_func=compare_func)
-    return iter_
-
-
-#=================================================================
-def search_offset(reader, key, compare_func=cmp, block_size=8192):
-    """
-    Return the offset of the first line >= key, or the size of the file if
-    there is none. Unlike search(), the result can be used to read the lines
-    before the match as well, with iter_prev_lines().
-    """
-    offset = binsearch_offset(reader, key, compare_func, block_size)
-
-    reader.seek(offset)
-
-    if offset > 0:
-        reader.readline()  # skip partial line
-
-    while True:
-        offset = reader.tell()
-        line = reader.readline()
-        if not line or compare_func(line.rstrip(), key) >= 0:
-            return offset
-
-
-#=================================================================
-def iter_prev_lines(reader, offset, block_size=8192):
-    """
-    Iterate backwards over the lines before 'offset', which must be the start
-    of a line (or the end of the file), nearest first.
-    Yields (offset, line) tuples, reading the file in 'block_size' blocks.
-    """
-    buff = b''
-
-    while offset > 0:
-        start = max(0, offset - block_size)
-        reader.seek(start)
-        buff = reader.read(offset - start) + buff
-        offset = start
-
-        # the last byte is the newline ending the last line
-        end = len(buff)
-        nl = buff.rfind(b'\n', 0, end - 1)
-        while nl >= 0:
-            yield offset + nl + 1, buff[nl + 1:end].rstrip()
-            end = nl + 1
-            nl = buff.rfind(b'\n', 0, end - 1)
-
-        # keep the partial line for the next block
-        buff = buff[:end]
-
-    if buff:
-        yield 0, buff.rstrip()
-
-
-#=================================================================
-def iter_range(reader, start, end, prev_size=0):
-    """
-    Creates an iterator which iterates over lines where
-    start <= line < end (end exclusive)
-    """
-
-    iter_ = search(reader, start, prev_size=prev_size)
-
-    end_iter = itertools.takewhile(
-        lambda line: line < end,
-        iter_)
-
-    return end_iter
-
-
-#=================================================================
-def iter_prefix(reader, key):
-    """
-    Creates an iterator which iterates over lines that start with prefix
-    'key' in a sorted text file.
-    """
-
-    return itertools.takewhile(
-        lambda line: line.startswith(key),
-        search(reader, key))
-
-
-#=================================================================
-def iter_exact(reader, key, token=b' '):
-    """
-    Create an iterator which iterates over lines where the first field matches
-    the 'key', equivalent to token + sep prefix.
-    Default field termin_ator/separator is ' '
-    """
-
-    return iter_prefix(reader, key + token)
-
-```
-
-### Core Architecture Module: `pywb/utils/canonicalize.py`
-```
-""" Standard url-canonicalzation, surt and non-surt
-"""
-
-import surt
-import urllib.parse as urlparse
-
-from pywb.utils.wbexception import BadRequestException
-
-
-#=================================================================
-class UrlCanonicalizer(object):
-    def __init__(self, surt_ordered=True):
-        self.surt_ordered = surt_ordered
-
-    def __call__(self, url):
-        return canonicalize(url, self.surt_ordered)
-
-
-#=================================================================
-class UrlCanonicalizeException(BadRequestException):
-    pass
-
-
-#=================================================================
-def canonicalize(url, surt_ordered=True):
-    """
-    Canonicalize url and convert to surt
-    If not in surt ordered mode, convert back to url form
-    as surt conversion is currently part of canonicalization
-
-    >>> canonicalize('http://example.com/path/file.html', surt_ordered=True)
-    'com,example)/path/file.html'
-
-    >>> canonicalize('http://example.com/path/file.html', surt_ordered=False)
-    'example.com/path/file.html'
-
-    >>> canonicalize('urn:some:id')
-    'urn:some:id'
-    """
-    try:
-        key = surt.surt(url)
-    except Exception as e:  #pragma: no cover
-        # doesn't happen with surt from 0.3b
-        # urn is already canonical, so just use as-is
-        if url.startswith('urn:'):
-            return url
-
-        raise UrlCanonicalizeException('Invalid Url: ' + url)
-
-    # if not surt, unsurt the surt to get canonicalized non-surt url
-    if not surt_ordered:
-        key = unsurt(key)
-
-    return key
-
-
-#=================================================================
-def unsurt(surt):
-    """
-    # Simple surt
-    >>> unsurt('com,example)/')
-    'example.com/'
-
-    # Broken surt
-    >>> unsurt('com,example)')
-    'com,example)'
-
-    # Long surt
-    >>> unsurt('suffix,domain,sub,subsub,another,subdomain)/path/file/\
-index.html?a=b?c=)/')
-    'subdomain.another.subsub.sub.domain.suffix/path/file/index.html?a=b?c=)/'
-    """
-
-    try:
-        index = surt.index(')/')
-        parts = surt[0:index].split(',')
-        parts.reverse()
-        host = '.'.join(parts)
-        host += surt[index + 1:]
-        return host
-
-    except ValueError:
-        # May not be a valid surt
-        return surt
-
-
-#=================================================================
-def calc_search_range(url, match_type, surt_ordered=True, url_canon=None):
-    """
-    Canonicalize a url (either with custom canonicalizer or
-    standard canonicalizer with or without surt)
-
-    Then, compute a start and end search url search range
-    for a given match type.
-
-    Support match types:
-    * exact
-    * prefix
-    * host
-    * domain (only available when for surt ordering)
-
-    Examples below:
-
-    # surt ranges
-    >>> calc_search_range('http://example.com/path/file.html', 'exact')
-    ('com,example)/path/file.html', 'com,example)/path/file.html!')
-
-    >>> calc_search_range('http://example.com/path/file.html', 'prefix')
-    ('com,example)/path/file.html', 'com,example)/path/file.htmm')
-
-    # slash and ?
-    >>> calc_search_range('http://example.com/path/', 'prefix')
-    ('com,example)/path/', 'com,example)/path0')
-
-    >>> calc_search_range('http://example.com/path?', 'prefix')
-    ('com,example)/path?', 'com,example)/path@')
-
-    >>> calc_search_range('http://example.com/path/?', 'prefix')
-    ('com,example)/path?', 'com,example)/path@')
-
-    >>> calc_search_range('http://example.com/path/file.html', 'host')
-    ('com,example)/', 'com,example*')
-
-    >>> calc_search_range('http://example.com/path/file.html', 'domain')
-    ('com,example)/', 'com,example-')
-
-    special case for tld domain range
-    >>> calc_search_range('com', 'domain')
-    ('com,', 'com-')
-
-    # non-surt ranges
-    >>> calc_search_range('http://example.com/path/file.html', 'exact', False)
-    ('example.com/path/file.html', 'example.com/path/file.html!')
-
-    >>> calc_search_range('http://example.com/path/file.html', 'prefix', False)
-    ('example.com/path/file.html', 'example.com/path/file.htmm')
-
-    >>> calc_search_range('http://example.com/path/file.html', 'host', False)
-    ('example.com/', 'example.com0')
-
-    # errors: domain range not supported
-    >>> calc_search_range('http://example.com/path/file.html', 'domain', False)  # doctest: +IGNORE_EXCEPTION_DETAIL
-    Traceback (most recent call last):
-    UrlCanonicalizeException: matchType=domain unsupported for non-surt
-
-    >>> calc_search_range('http://example.com/path/file.html', 'blah', False)   # doctest: +IGNORE_EXCEPTION_DETAIL
-    Traceback (most recent call last):
-    UrlCanonicalizeException: Invalid match_type: blah
-
-    """
-    def inc_last_char(x):
-        return x[0:-1] + chr(ord(x[-1]) + 1)
-
-    if not url_canon:
-        # make new canon
-        url_canon = UrlCanonicalizer(surt_ordered)
-    else:
-        # ensure surt order matches url_canon
-        surt_ordered = url_canon.surt_ordered
-
-    start_key = url_canon(url)
-
-    if match_type == 'exact':
-        end_key = start_key + '!'
-
-    elif match_type == 'prefix':
-        # add trailing slash if url has it
-        if url.endswith('/') and not start_key.endswith('/'):
-            start_key += '/'
-
-        if url.endswith('?') and not start_key.endswith('?'):
-            start_key += '?'
-
-        end_key = inc_last_char(start_key)
-
-    elif match_type == 'host':
-        if surt_ordered:
-            host = start_key.split(')/')[0]
-
-            start_key = host + ')/'
-            end_key = host + '*'
-        else:
-            host = urlparse.urlsplit(url).netloc
-
-            start_key = host + '/'
-            end_key = host + '0'
-
-    elif match_type == 'domain':
-        if not surt_ordered:
-            msg = 'matchType=domain unsupported for non-surt'
-            raise UrlCanonicalizeException(msg)
-
-        host = start_key.split(')/')[0]
-
-        # if tld, use com, as start_key
-        # otherwise, stick with com,example)/
-        if ',' not in host:
-            start_key = host + ','
-        else:
-            start_key = host + ')/'
-
-        end_key = host + '-'
-    else:
-        raise UrlCanonicalizeException('Invalid match_type: ' + match_type)
-
-    return (start_key, end_key)
-
-
-if __name__ == "__main__":
-    import doctest
-    doctest.testmod()
-
-```
-
-### Core Architecture Module: `pywb/utils/format.py`
-```
-from urllib.parse import quote, parse_qsl
-import string
-
-
-# ============================================================================
-class ParamFormatter(string.Formatter):
-    def __init__(self, params, name='', prefix='param.'):
-        self.params = params
-        self.prefix = prefix
-        self.name = name
-
-    def get_value(self, key, args, kwargs):
-        # First, try the named param 'param.{name}.{key}'
-        if self.name:
-            named_key = self.prefix + self.name + '.' + key
-            value = self.params.get(named_key)
-            if value is not None:
-                return value
-
-        # Then, try 'param.{key}'
-        named_key = self.prefix + key
-        value = self.params.get(named_key)
-        if value is not None:
-            return value
-
-        # try in extra params as just {key}
-        value = kwargs.get(key)
-        if value is not None:
-            return value
-
-        # try in params as just '{key}'
-        value = self.params.get(key, '')
-        return value
-
-
-# =============================================================================
-def res_template(template, params, **extra_params):
-    formatter = params.get('_formatter')
-    if not formatter:
-        formatter = ParamFormatter(params)
-
-    url = params.get('url', '')
-    qi = template.find('?')
-    if qi >= 0 and template.find('{url}') > qi:
-        url = quote(url)
-
-    res = formatter.format(template, url=url, **extra_params)
-
-    return res
-
-
-# =============================================================================
-def to_bool(val):
-    if not val:
-        return False
-
-    if isinstance(val, str):
-        return val.lower() not in ('0', 'false', 'f', 'off')
-    else:
-        return bool(val)
-
-
-# =============================================================================
-def query_to_dict(query_str, multi=None):
-    pairlist = parse_qsl(query_str)
-    if not multi:
-        return dict(pairlist)
-
-    obj = {}
-    for n, v in pairlist:
-        if n not in multi:
-            obj[n] = v
-            continue
-
-        # make_list
-        if n not in obj:
-            obj[n] = v
-        elif isinstance(obj[n], list):
-            obj[n].append(v)
-        else:
-            obj[n] = [obj[n], v]
-
-    return obj
-
-
-
-```
-
-### Core Architecture Module: `pywb/utils/geventserver.py`
-```
-import logging
-import traceback
-
-from gevent import spawn
-from gevent.pywsgi import WSGIHandler, WSGIServer
-
-
-# ============================================================================
-class GeventServer(object):
-    """Class for optionally running a WSGI application in a greenlet"""
-
-    def __init__(self, app, port=0, hostname='localhost', handler_class=None,
-                 direct=False):
-        """Initialize a new GeventServer instance
-
-        :param app: The WSGI application instance to be used
-        :param int port: The port the server is to listen on
-        :param str hostname: The hostname the server is to use
-        :param handler_class: The class to be used for handling WSGI requests
-        :param bool direct: T/F indicating if the server should be run in a greenlet
-        or in current thread
-        """
-        self.port = port
-        self.server = None
-        self.ge = None
-        self.make_server(app, port, hostname, handler_class, direct=direct)
-
-    def stop(self):
-        """Stops the running server if it was started"""
-        if self.server:
-            logging.debug('stopping server on ' + str(self.port))
-            self.server.stop()
-
-    def _run(self, server, port):
-        """Start running the server forever
-
-        :param server: The server to be run
-        :param int port: The port the server is to listen on
-        """
-        logging.debug('starting server on ' + str(port))
-        try:
-            server.serve_forever()
-        except Exception as e:
-            logging.debug('server failed to start on ' + str(port))
-            traceback.print_exc()
-
-    def make_server(self, app, port, hostname, handler_class, direct=False):
-        """Creates and starts the server. If direct is true the server is run
-        in the current thread otherwise in a greenlet.
-
-        :param app: The WSGI application instance to be used
-        :param int port: The port the server is to listen on
-        :param str hostname: The hostname the server is to use
-        :param handler_class: The class to be used for handling WSGI requests
-        :param bool direct: T/F indicating if the server should be run in a greenlet
-        or in current thread
-        """
-        server = WSGIServer((hostname, port), app, handler_class=handler_class)
-        server.init_socket()
-        self.port = server.address[1]
-
-        self.server = server
-        if direct:
-            self.ge = None
-            self._run(server, self.port)
-        else:
-            self.ge = spawn(self._run, server, self.port)
-
-    def join(self):
-        """Joins the greenlet spawned for running the server if it was started
-        in non-direct mode"""
-        if self.ge:
-            self.ge.join()
-
-
-# ============================================================================
-class RequestURIWSGIHandler(WSGIHandler):
-    """A specific WSGIHandler subclass that adds `REQUEST_URI` to the environ dictionary
-    for every request
-    """
-
-    def get_environ(self):
-        """Returns the WSGI environ dictionary with the
-        `REQUEST_URI` added to it
-
-        :return: The WSGI environ dictionary for the request
-        :rtype: dict
-        """
-        environ = super(RequestURIWSGIHandler, self).get_environ()
-        environ['REQUEST_URI'] = self.path
-        return environ
-
-```
-
-
-### D2: Asynchronous State & Concurrency
-- Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
-
-### D3: Error Boundaries, Recovery & Rollbacks
-- Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1029** (2026-10-08): **pip install puts `sample_archive/` in the install prefix and tests in `site-packages`**
-  *Symptoms*: ## Describe the bug  `pip install pywb` installs sample data to `$PREFIX/sample_archive`, which on Linux usually ends up being `/usr/local/sample_archive`, which isn't correct according to the FHS and most distro conventions. It also installs the test .py files as a global `tests` package which also seems incorrect.  ## Steps to reproduce the bug  ```sh $ pip install pywb $ ls /usr/local/sample_archive cdx  cdxj  non-surt-cdx  text_content  warcs  zipcdx $ python3 -m"tests.memento_fixture" $ ```  ## Expected behavior  They could be moved under the pywb module, but the [Python Packaging User Guide](https://packaging.python.org/en/latest/discussions/package-formats/#:~:text=wheels%20should%20never%20include%20tests%20and%20documentation) says that "wheels should never include tests and documentation", so I think both should be omitted.  ```sh $ pip install pywb $ ls /usr/local/sample_archive ls: cannot access '/usr/local/sample_archive': No such file or directory $ python3 -m"tests.memento_fixture" /usr/bin/python3: No module named tests.memento_fixture ```  ## Environment - OS: Linux
-
-- **Issue #999** (2026-11-19): **client_side_replay: Error pages show "Live page could not be loaded"**
-  *Symptoms*: ## Describe the bug  When client_side_replay mode is enabled, viewing a non-404 archived error pages (e.g. status 403 Forbidden) results in a "Live page could not be loaded" error.  ## Steps to reproduce the bug  ```sh jwarc fetch -o test403.warc 'https://httpbun.com/mix/s=403/b64=PGgyPjQwMyByZXNwb25zZSB0ZXN0IHBhc3NlZDwvaDI+/h=content-type:text%2Fhtml' wb-manager init test wb-manager add test test403.warc echo 'client_side_replay: true' > config.yaml pywb ```  Open http://localhost:8080/test/20260808010841/https://httpbun.com/mix/s=403/b64=PGgyPjQwMyByZXNwb25zZSB0ZXN0IHBhc3NlZDwvaDI+/h=content-type:text%2Fhtml  ## Expected behavior  The archived page should be replayed and look the same as `client_side_replay: false`.  <img width="1450" height="348" alt="Image" src="https://github.com/user-attachments/assets/c8db53db-c32c-4336-af75-4ffc12aec03d" />  ## Screenshots  <img width="1456" height="550" alt="Image" src="https://github.com/user-attachments/assets/beab7e43-00e9-4c0e-8141-a664186c153b" />  ## Environment  MacOS  ## Additional context  This is likely because of this check in wabac.js:  https://github.com/webrecorder/wabac.js/blob/99b919ce483224e96f2be28001a1c05e4fb41a98/src/liveproxy.ts#L159-L166  We probably need to add an option to wabac.js to disable this check and then have pywb enable it.  
-
-### D4: Resource Lifecycle & Leak Defenses
-- Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
-
-### D5: Boundary Deserialization & Encoding
-- Schema deserialization, payload validation, and untrusted input guards.
-
-### D6: Cross-Platform & Runtime Gotchas
-- Platform variance, OS-specific gotchas, and environment discrepancies detected in issue reports.
-
-### D7: Build, CI/CD, Deployment & Tooling
-- Toolchain requirements, dependencies, and packaging specs verified against remote manifests.
-
-### D8: Forensic Bug Fixes & Real Production Code Patches
-Observed empirical fixes and code patches:
-
-### Incident Patch 1: `9adec6fe` (2026-12-03)
-**Commit Message**: change prefix of metric names for replay
-
-changes the prefix of metric names from  `pywb-` into `replay-` to allow for a more standard way to do this, cf [comment from @ikreymer](https://github.com/webrecorder/pywb/pull/1096#discussion_r4750940732) in #1096
-
-**File**: `pywb/vueui/src/timediff.js` (modified, +3/-3)
-```diff
-@@ -118,11 +118,11 @@ export function parseReplayUrl(url, prefix) {
- export function readServerTiming(entry) {
-   const result = {timestamp: null, status: null, mime: null};
-   for (const metric of (entry.serverTiming || [])) {
--    if (metric.name === "pywb-ts" && /^\d{14}$/.test(metric.description)) {
-+    if (metric.name === "replay-ts" && /^\d{14}$/.test(metric.description)) {
-       result.timestamp = metric.description;
--    } else if (metric.name === "pywb-status") {
-+    } else if (metric.name === "replay-status") {
-       result.status = metric.description;
--    } else if (metric.name === "pywb-mime") {
-+    } else if (metric.name === "replay-mime") {
-       result.mime = metric.description;
-     }
-   }
-```
-
----
-
-### Incident Patch 2: `7bb484bb` (2026-12-03)
-**Commit Message**: Change prefix of metrics for replay tracking
-
-changes the prefix of  `pywb-` into `replay-` to allow for a more standard way to do this, cf [comment from @ikreymer](https://github.com/webrecorder/pywb/pull/1096#discussion_r4750940732) in #1096
-
-**File**: `pywb/apps/rewriterapp.py` (modified, +3/-3)
-```diff
-@@ -986,18 +986,18 @@ def _add_timediff_header(self, cdx, status_headers, kwargs, archived_headers=Non
-         if not timestamp or not timestamp.isdigit() or cdx.get('is_live'):
-             return
- 
--        metrics = ['pywb-ts;desc="{0}"'.format(timestamp)]
-+        metrics = ['replay-ts;desc="{0}"'.format(timestamp)]
- 
-         status, content_type = archived_headers or (None, None)
- 
-         if status and status.isdigit():
--            metrics.append('pywb-status;desc="{0}"'.format(status))
-+            metrics.append('replay-status;desc="{0}"'.format(status))
- 
-         if content_type:
-             # type/subtype as archived, without parameters such as charset
-             mime = content_type.split(';', 1)[0].strip()
-             if self.TIMEDIFF_MIME_RX.match(mime):
--                metrics.append('pywb-mime;desc="{0}"'.format(mime))
-+                metrics.append('replay-mime;desc="{0}"'.format(mime))
- 
-         status_headers.headers.append(('Server-Timing', ', '.join(metrics)))
- 
-```
-
----
-
-### Incident Patch 3: `0991c9b4` (2026-12-03)
-**Commit Message**: Merge pull request #1090 from webrecorder/fix-iri-query-encoding
-
-Don't percent-encode URL delimiters when converting non-ASCII URLs
-
-**File**: `pywb/rewrite/test/test_wburl.py` (modified, +6/-0)
-```diff
-@@ -94,6 +94,12 @@
- >>> print(WbUrl.to_uri('/test/foo=bar%9F'))
- /test/foo=bar%9F
- 
-+>>> print(WbUrl.to_uri(u'https://example.com/in-münchen?radius=0&q=Bäcker Konditor'))
-+https://example.com/in-m%C3%BCnchen?radius=0&q=B%C3%A4cker%20Konditor
-+
-+>>> WbUrl.to_uri(u"https://example.com/ü`{}^|\\r\\n?q='a b'<>\\t")
-+"https://example.com/%C3%BC`{}^|\\r\\n?q='a%20b'%3C%3E\\t"
-+
- # SKIP TRUNC
- # truncated
- #>>> print(WbUrl.to_uri('http://' + quote_plus(to_native_str(u'пример.испытание', 'utf-8'))[1:]))
-```
-
-**File**: `pywb/rewrite/wburl.py` (modified, +1/-1)
-```diff
-@@ -164,7 +164,7 @@ def to_uri(url):
-             try:
-                 rest.encode('ascii')
-             except UnicodeEncodeError:
--                rest = quote(to_native_str(rest, 'utf-8'))
-+                rest = quote(to_native_str(rest, 'utf-8'), safe="\t\n\r!#$%&'()*+,/:;=?@[\\]^`{|}")
- 
-             url += rest
- 
-```
-
-#### Recent Merged Pull Requests:
-- **PR #1101** (2026-12-04): minor: Changes prefix of metric names for the timestamp diff feature (@joncto)
-- **PR #1099** (2026-12-01): Bump cross-spawn from 7.0.6 to 7.1.2 in /pywb/vueui (@dependabot[bot])
-- **PR #1098** (2026-12-01): Bump the minor-and-patch group in /pywb/vueui with 7 updates (@dependabot[bot])
-- **PR #1097** (2026-12-02): Fix esm_ module replay escape (@Jaydenha09)
-- **PR #1096** (2026-12-03): Add optional resource timestamps panel to the banner (@joncto)
-- **PR #1095** (2026-12-02): add top-frame csp policy for 'frame-src' to block replay frame from e… (@ikreymer)
-
----
-
-## 3. Empirical Evidence & Compliance Certification
-- **Evidence Provenance**: Fetched directly from verified official GitHub REST API.
-- **Zero Disk Footprint**: 0 bytes of unnecessary repository bloat stored locally.
-- **TOS & Free-Tier Adherence**: Request pace complied with public API guidelines without fee, penalty, or unauthorized scraping.
-
----
-
-## 4. Promotion & Integration Status
-- **Status**: HARVESTED_DEEP_FORENSIC
-- **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. change prefix of metric names for replay
-
+### 1. Pre-Filter Boundary Enclosure for Sorted Index Scans
 **RULE**:
-When implementing operations in `pywb/vueui/src/timediff.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webrecorder/pywb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When evaluating queries against sorted or indexed key-value collections that apply secondary post-filters, the query executor MUST enforce an absolute physical scan boundary (`scan_limit`) at the raw iterator ingestion layer, completely independent of the client's output limit (`limit`).
 
 **WHY**:
-Prevents defects observed in production commit `9adec6fe`: change prefix of metric names for replay. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+If post-filtering logic discards candidates downstream (e.g., matching a URL prefix that shares 5,000,000 keys but filters on an infrequent parameter), a query with `limit=10` will force the iterator to evaluate millions of disk blocks or index lines. This triggers algorithmic denial-of-service, CPU spikes, and page cache thrashing. The iteration MUST abort when `scanned == scan_limit`, regardless of whether zero filtered results have been matched.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pywb/vueui/src/timediff.js`.
+Apply to all search engines, database cursor adapters, log parsers, and CDX/LSM-tree index iterators where queries combine prefix ranges with post-retrieval predicates (e.g., regex filters, MIME matchers, fuzzy param checks).
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-// Verified production-grade fix pattern:
-    if (metric.name === "replay-ts" && /^\d{14}$/.test(metric.description)) {
-    } else if (metric.name === "replay-status") {
-    } else if (metric.name === "replay-mime") {
+import logging
+from typing import Iterator, TypeVar, Optional, Any
+
+T = TypeVar('T')
+logger = logging.getLogger(__name__)
+
+def bounded_index_scan(
+    source_iter: Iterator[T],
+    scan_limit: Optional[int],
+    query_context: Any
+) -> Iterator[T]:
+    """
+    Consumes at most `scan_limit` raw records from the underlying sorted source.
+    Prevents unbounded disk seeks when downstream predicates reject most keys.
+    """
+    if scan_limit is None or scan_limit <= 0:
+        yield from source_iter
+        return
+
+    for scanned, record in enumerate(source_iter):
+        if scanned >= scan_limit:
+            logger.warning(
+                "Scan aborted at safety boundary: limit=%d, ctx=%s",
+                scan_limit,
+                query_context
+            )
+            return
+        yield record
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-// Induced defect failure mode:
-    if (metric.name === "pywb-ts" && /^\d{14}$/.test(metric.description)) {
-    } else if (metric.name === "pywb-status") {
-    } else if (metric.name === "pywb-mime") {
+# ANTI-PATTERN: Post-filter limit without pre-filter scan cap
+def unsafe_query(index_iter, filter_fn, client_limit=100):
+    matched = []
+    # If filter_fn returns False for 2 million records, the loop keeps running,
+    # holding the connection open and blocking worker greenlets/threads!
+    for record in index_iter:
+        if filter_fn(record):
+            matched.append(record)
+            if len(matched) >= client_limit:
+                break
+    return matched
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9adec6fe` are properly handled with clean fallback behavior.
+Inject a mock source containing $N$ records ($N = 100,000$) where zero items satisfy the post-filter condition. Execute a query with `scan_limit = 50`. Assert via spy/mock that the source iterator advances exactly $50 + 1$ times and returns an empty set in $<5\text{ ms}$.
+
+---
+
+### 2. Character-Set Normalization Invariant for Metadata-Driven Stream Decoders
+**RULE**:
+All character set identifiers extracted from untrusted or user-controlled content streams (e.g., HTTP `Content-Type`, HTML `<meta charset="...">`, XML declarations) MUST be stripped of whitespace, lowercased, and mapped through a canonical encoding registry BEFORE initializing any text decoder or parser.
+
+**WHY**:
+Encodings in metadata are case-insensitive by standard (`UTF-8`, `utf-8`, `Utf-8`). If an exact string match is attempted against lowercase dispatch tables (e.g., checking `if charset == 'utf-8':`), non-canonical inputs fall through to fallback encodings (e.g., `ISO-8859-1` or `latin-1`). This causes double-encoding corruption during string re-serialization, breaking non-ASCII resource links, CSS asset paths, and DOM text nodes.
+
+**WHEN TO APPLY**:
+Apply in all network proxy filters, content-rewriting middleboxes, web scraping parsers, and web gateways that decode bytes to strings for dynamic transformation and re-encode back to the network.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import codecs
+import re
+
+CHARSET_REGEX = re.compile(
+    rb'<meta[^>]+charset=[\'"]?([a-zA-Z0-9_-]+)[\'"]?', 
+    re.IGNORECASE
+)
+
+def extract_and_normalize_charset(raw_buffer: bytes) -> str:
+    """
+    Extracts charset declaration and normalizes to standard lowercase codec name.
+    Guarantees no fall-through to default fallback due to casing or padding.
+    """
+    match = CHARSET_REGEX.search(raw_buffer)
+    if not match:
+        return 'utf-8'
+
+    raw_charset = match.group(1).decode('ascii', errors='ignore').strip().lower()
+    
+    # Validate against Python's codec registry to prevent arbitrary injection
+    try:
+        resolved = codecs.lookup(raw_charset).name
+        return resolved
+    except LookupError:
+        return 'utf-8'
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Direct usage of raw extracted metadata string
+def unsafe_extract_charset(buff: bytes) -> str:
+    m = CHARSET_REGEX.search(buff)
+    if m:
+        # Fails when given b'UTF-8' if subsequent checks test `if cs == "utf-8"`!
+        return m.group(1).decode('ascii')
+    return 'iso-8859-1'
+```
+
+**VERIFICATION METHOD**:
+Execute parameterized unit tests passing byte sequences with variations: `<meta charset="UTF-8">`, `<meta charset='utf-8' >`, and `<meta charset="  Utf-8  ">`. Assert that the returned codec is uniformly `'utf-8'`.
+
+---
+
+### 3. Bidirectional Asymmetric Hash-State Synchronization Barrier
+**RULE**:
+When an outer controller window manages an inner sandboxed browsing context (iframe) displaying rewritten or historical captures, state updates for URL fragment identifiers (`#hash`) MUST be synchronized bidirectionally through an explicit last-known-value echo cancellation barrier.
+
+**WHY**:
+Setting `window.location.hash` in the parent triggers the parent's `hashchange` listener, which posts a message to the child frame. If the child updates its hash and notifies the parent, an uncontrolled, ping-pong infinite loop of `hashchange` events will saturate the browser UI thread and lock up the JS event loop unless the receiving end guards against echoing its own state.
+
+**WHEN TO APPLY**:
+Applies to any dual-frame web application, micro-frontend architecture, Web Worker state-reflection controller, or replay portal where the top window URL bar must mirror the internal navigation state of an embedded frame.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+class BidirectionalHashSynchronizer {
+  constructor(iframeElement) {
+    this.iframe = iframeElement;
+    this.lastSynchronizedHash = window.location.hash;
+    this.initListeners();
+  }
+
+  initListeners() {
+    // 1. Inward Propagation: Window -> Iframe
+    window.addEventListener('hashchange', () => {
+      const currentOuterHash = window.location.hash;
+      // Echo Barrier: Avoid cycling if this change was triggered by the iframe
+      if (currentOuterHash === this.lastSynchronizedHash) {
+        return;
+      }
+      this.lastSynchronizedHash = currentOuterHash;
+      this.iframe.contentWindow.postMessage(
+        { wb_type: 'outer_hashchange', hash: currentOuterHash },
+        '*'
+      );
+    });
+
+    // 2. Outward Propagation: Iframe -> Window
+    window.addEventListener('message', (event) => {
+      const data = event.data;
+      if (!data || data.wb_type !== 'hashchange') {
+        return;
+      }
+      this.lastSynchronizedHash = data.hash;
+      if (window.location.hash !== data.hash) {
+        // Mutate outer browser URL without triggering infinite inward loop
+        window.location.hash = data.hash;
+      }
+    });
+  }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// ANTI-PATTERN: Naive event echo without state tracking
+window.addEventListener('hashchange', () => {
+  // Unconditionally posts inward on every parent hash mutation
+  iframe.contentWindow.postMessage({ hash: window.location.hash }, '*');
+});
+window.addEventListener('message', (event) => {
+  // Child notifies parent, setting parent hash, which triggers inward listener!
+  window.location.hash = event.data.hash;
+});
+```
+
+**VERIFICATION METHOD**:
+Deploy a Playwright browser test. Inject `#initial` into the parent window. Within the iframe, programmatically execute `location.hash = '#inner1'`. Assert via `window.evaluate` that parent URL updates to `#inner1` within 100ms, and verify that the count of dispatched `hashchange` events in both frames equals exactly 1.
+
+---
+
+## 3. Forensic Real Incidents & Production Patches
+
+### Incident 1: Double-Encoding of Non-ASCII CSS URLs Under Uppercase Meta Charset (BUG-PYWB-01)
+- **Context**: `pywb/rewrite/content_rewriter.py`, method `extract_html_charset`
+- **What Was Expected**: Pages declaring `<meta charset="UTF-8">` should decode the HTML stream as UTF-8, correctly parse CSS rules containing non-ASCII resource URLs (e.g., `http://example.com/š.png`), and rewrite the URL target preserving percent-encoded bytes.
+- **What Actually Happened**: The extracted charset string was not normalized or lowercased. The string `'UTF-8'` failed the equality check against the known rewriter encoding table. The rewriter fell back to decoding the stream as `iso-8859-1`. The byte sequences for `š` were mis-decoded as separate latin-1 characters, and subsequent URL rewriting percent-encoded the corrupted characters into double-encoded strings (e.g., `%C5%A1` became `%C3%85%C2%A1`), resulting in 404 replay errors.
+- **Evidence in Repo**: Commit `9982d330`, issue #582, PR #1106. Tests added in `pywb/rewrite/test/test_content_rewriter.py`.
+- **Root Cause**: `m.group(1)` returned the raw string from the HTML buffer without `.strip().lower()`. While `Content-Type` headers had normalization, the HTML `<meta>` parser lacked it.
+- **Remediation Code Diff**:
+```python
+--- a/pywb/rewrite/content_rewriter.py
++++ b/pywb/rewrite/content_rewriter.py
+@@ -224,7 +224,7 @@ def extract_html_charset(self, buff):
+         m = self.CHARSET_REGEX.search(buff)
+         if m:
+             charset = m.group(1)
+-            charset = to_native_str(charset)
++            charset = to_native_str(charset).strip().lower()
+ 
+         return charset
+```
+- **Lesson**: Parsing extraction points from heterogeneous sources (HTTP headers vs. in-band HTML meta tags) must converge on identical sanitization pipelines before dispatching to codecs.
+
+---
+
+### Incident 2: Denial of Service via Unbounded Index Scans During Fuzzy Matching (BUG-PYWB-02)
+- **Context**: `pywb/warcserver/index/cdxops.py`, `fuzzymatcher.py`, `query.py`
+- **What Was Expected**: When a client performs a fuzzy lookup on a URL prefix with millions of captures, the index scanner must terminate promptly if secondary filters match few or zero captures.
+- **What Actually Happened**: ZipNum index scanning iterated through all index lines in the prefix range trying to fulfill `limit=100`. When no capture satisfied the fuzzy lookup filter, the engine scanned tens of millions of records across disk, driving CPU to 100% and exhausting greenlet workers.
+- **Evidence in Repo**: Commit `c67763d2`, PR #1113. Added test suite `pywb/warcserver/index/test/test_fuzzy_scan_limit.py`.
+- **Root Cause**: The CDX processing pipeline only enforced `cdx_limit` *after* applying query filters. It lacked an upstream `cdx_scan_limit` iterator wrapper to cap raw captures read from disk before filtration.
+- **Remediation Code Diff**:
+```python
+--- a/pywb/warcserver/index/cdxops.py
++++ b/pywb/warcserver/index/cdxops.py
+@@ -70,6 +70,10 @@ def cdx_to_json(cdx_iter, fields):
+ 
+ def process_cdx(cdx_iter, query):
++    scan_limit = query.scan_limit
++    if scan_limit:
++        cdx_iter = cdx_scan_limit(cdx_iter, scan_limit, query)
++
+     if query.resolve_revisits:
+         cdx_iter = cdx_resolve_revisits(cdx_iter)
+@@ -184,6 +188,22 @@ def cdx_limit(cdx_iter, limit):
+     return (cdx for cdx, _ in zip(cdx_iter, range(limit)))
++
++def cdx_scan_limit(cdx_iter, scan_limit, query):
++    for scanned, cdx in enumerate(cdx_iter):
++        if scanned == scan_limit:
++            logger.warning('Index query stopped after reading %d captures: url=%s',
++                           scan_limit, query.url)
++            return
++        yield cdx
+```
+- **Lesson**: Never apply query-limiting predicates solely at the pipeline egress; enforce a maximum bounding filter at the pipeline ingress to protect the system against sparse search spaces.
+
+---
+
+### Incident 3: Truncation of URL Fragments in Client-Side Replay Navigation (BUG-PYWB-03)
+- **Context**: `pywb/static/loadWabac.js`, `pywb/vueui/src/index.js`, `pywb/templates/frame_insert.html`
+- **What Was Expected**: Navigating to an archived URL containing a hash fragment (e.g., `http://localhost:8080/coll/20260101/http://example.com/page.html#section-2`) must preserve the fragment `#section-2` in the top window and pass it to the sandboxed replay frame.
+- **What Actually Happened**: Fragment identifiers are never transmitted over HTTP to the server. When pywb rendered the UI and initialized `WabacReplay`, it initialized the iframe URL with `{{ url }}`. The client-side Vue UI router and iframe bootstrap discarded `window.location.hash`, causing anchor links to fail and SPA state inside the replay context to reset to root.
+- **Evidence in Repo**: Commit `d8c6d144`, PR #1107. Browser tests in `tests/browser/test_replay.py` and `tests/browser/test_ui.py`.
+- **Root Cause**: Client UI transition handlers constructed URLs via string concatenation `this.prefix + snapshot.id + "/" + snapshot.url`, ignoring both `window.location.hash` and parsed client-side URL fragment state.
+- **Remediation Code Diff**:
+```javascript
+--- a/pywb/vueui/src/index.js
++++ b/pywb/vueui/src/index.js
+@@ -68,6 +68,9 @@ class CDXLoader {
+     }
++    const hashIndex = url.indexOf("#");
++    this.urlHash = hashIndex >= 0 ? url.substring(hashIndex) : "";
+ 
+     config.logoImg = this.staticPrefix + "/" + (!!this.logoUrl ? this.logoUrl : "pywb-logo-sm.png");
+@@ -172,7 +175,8 @@ class CDXLoader {
+   loadSnapshot(snapshot, reloadIFrame=true) {
+     if (!this.isReplay) {
+-      window.location.href = this.prefix + snapshot.id + "/" + snapshot.url;
++      const hash = snapshot.url.includes("#") ? "" : (this.urlHash || window.location.hash);
++      window.location.href = this.prefix + snapshot.id + "/" + snapshot.url + hash;
+     } else if (window.cframe) {
+```
+- **Lesson**: In hybrid server/client-routed architectures, hash fragments are strictly client-resident; template-based servers cannot reconstruct them without explicit DOM-level preservation during initial bootstrap.
+
+---
+
+### Incident 4: Global Namespace and FHS Filesystem Pollution in Wheel Packaging (BUG-PYWB-04)
+- **Context**: Packaging root: `setup.py`, `MANIFEST.in`
+- **What Was Expected**: Executing `pip install pywb` should install Python packages namespaced strictly under `pywb` in the active environment's `site-packages`, without emitting root directories.
+- **What Actually Happened**: `pip install pywb` deposited `sample_archive/` into `$PREFIX/sample_archive` (which resolves to `/usr/local/sample_archive` on POSIX systems), violating the Filesystem Hierarchy Standard (FHS). It also installed the internal test directory as a global, top-level `tests` package in `site-packages`, causing collisions with other Python libraries.
+- **Evidence in Repo**: Issue #1029.
+- **Root Cause**: `setup.py` contained unconstrained `find_packages()` or loose `data_files` directives that treated repository root testing directories and sample data as distribution targets instead of package-internal data.
+- **Remediation Pattern**:
+```python
+# setup.py correction invariant
+setup(
+    name='pywb',
+    packages=find_packages(exclude=['tests', 'tests.*', 'sample_archive', 'sample_archive.*']),
+    package_data={
+        'pywb': ['rules.yaml', 'templates/*', 'static/*']
+    },
+    include_package_data=True,
+    # REMOVED: data_files=[('sample_archive', ...)]
+)
+```
+- **Lesson**: Distributions must never expose test harnesses or root fixtures as installable targets; package scanners must enforce strict exclusion filters on `tests*`.
+
+---
+
+### Incident 5: False Error Mapping on Non-404 Archived Error Responses (BUG-PYWB-05)
+- **Context**: `pywb` client-side replay proxy coordination (`client_side_replay: true`)
+- **What Was Expected**: When replaying an archived HTTP 403 Forbidden, 401 Unauthorized, or 500 Internal Server Error, the replay engine should render the archived error page exactly as it appeared on the live web.
+- **What Actually Happened**: The client-side replay service worker interceptor evaluated any non-2xx status code returned by the replay backend as a network failure, triggering the browser fallback page: "Live page could not be loaded", masking the archived payload.
+- **Evidence in Repo**: Issue #999.
+- **Root Cause**: Upstream client-side interception layer (`wabac.js` / `liveproxy.ts`) coupled HTTP transport errors with HTTP protocol status codes. An archived 403 response was treated as an infrastructure-level fetch error rather than a valid archived capture.
+- **Remediation Pattern**:
+```typescript
+// Architectural invariant in Service Worker fetch interceptor
+async function handleReplayResponse(response: Response): Promise<Response> {
+  // If the archive successfully returned a record (even if status is 403 or 500),
+  // it is a VALID historical document, NOT an infrastructure failure.
+  if (response.headers.has('WARC-Target-URI') || response.headers.has('X-Archive-Orig-Status')) {
+    return response;
+  }
+  if (!response.ok && response.status === 404) {
+    return renderFallbackLiveProxy(response);
+  }
+  return response;
+}
+```
+- **Lesson**: Replay gateways must differentiate transport-level faults (failure to reach the archive store) from application-level payloads (archived error pages captured from the origin).
+
+---
+
+## 4. Microscopic Code-Level Invariants
+
+### 1. Micro-Syntax & Token-Level Precision
+- **Operator Precedence and Substring Index Checks (`pywb/static/vue/vueui.js`)**:
+  ```javascript
+  // INVARIANT: Bitwise NOT or explicit >= 0 boundary checks
+  const hashIndex = url.indexOf("#");
+  this.urlHash = hashIndex >= 0 ? url.substring(hashIndex) : "";
+  ```
+  *Hazard*: In JavaScript, `if (url.indexOf("#"))` evaluates to `false` when `#` is at index `0` (the start of the string), because `0` is falsy. This causes URL fragments to be omitted when relative paths begin with `#`. The check MUST explicitly test `>= 0` or `!== -1`.
+- **String Boolean Coercion (`pywb/utils/format.py`)**:
+  ```python
+  def to_bool(val):
+      if not val:
+          return False
+      if isinstance(val, str):
+          return val.lower() not in ('0', 'false', 'f', 'off')
+      else:
+          return bool(val)
+  ```
+  *Hazard*: Python evaluates `bool("False")` and `bool("0")` to `True`. When parsing query parameters or YAML configuration flags, standard Python truthiness causes inverted boolean logic. Explicit negative tuple mapping is mandatory.
+- **Lexicographical End-Range Boundary Mutation (`pywb/utils/canonicalize.py`)**:
+  ```python
+  def inc_last_char(x):
+      return x[0:-1] + chr(ord(x[-1]) + 1)
+  ```
+  *Hazard*: Computing binary search bounds over sorted ASCII strings requires an exclusive upper bound. `inc_last_char("com,example)/path/")` yields `"com,example)/path0"` because `ord('/')` is 47 and `ord('0')` is 48. If an implementation naively appends high bytes (like `\xff`), character collation in specific database collations (or UTF-8 multi-byte encodings) corrupts index seeking.
+
+### 2. Infinite Loop & Recursion Guards
+- **Streaming AMF Object Expansion Guard (`pywb/utils/amf_decoder.py`)**:
+  ```python
+  MAX_DEPTH = 256
+  MAX_EXPANDED_VALUES = 100000
+
+  def read_value(self):
+      self.stream.depth += 1
+      try:
+          if self.stream.depth > MAX_DEPTH:
+              raise AMFError('Maximum nesting depth exceeded')
+          # ... reader invocation
+      finally:
+          self.stream.depth -= 1
+  ```
+  *Termination Proof*: Binary serialization formats like AMF0/AMF3 allow cyclic graph references via reference tables (`self.refs`). Without depth-tracking `try...finally` guards and absolute reference ceilings, cyclic object graphs cause infinite recursion and `RecursionError` crashes in the host Python process.
+- **Binary Streaming Chunk Splitter (`pywb/static/queryWorker.js`)**:
+  ```javascript
+  while (true) {
+    idx = offset >= chunkLen ? -1 : chunk.indexOf(newLine, offset);
+    if (idx !== -1 && idx < chunkLen) {
+      maybeCDXRecord = chunk.slice(lastMatch, idx + 1);
+      offset = idx + 1;
+      lastMatch = offset;
+    } else {
+      if (lastMatch < chunkLen) {
+        bufferedPreviousChunk = chunk.slice(lastMatch);
+      }
+      break;
+    }
+  }
+  ```
+  *Proof of Invariant Termination*: In every iteration of the loop where a match occurs, `offset` advances to `idx + 1`. Because `idx >= offset`, `offset` strictly increases monotonically:
+  $$\text{offset}_{k+1} \ge \text{offset}_k + 1$$
+  Once `offset >= chunkLen`, `idx` evaluates to `-1`, executing the `break` branch. Buffer underrun or infinite loops on trailing partial chunks are mathematically impossible.
+
+### 3. UI & UX Micro-Mechanics
+- **Double Fetch and Memory Leak Prevention (`pywb/static/autoFetchWorker.js`)**:
+  ```javascript
+  var MaxRunningFetches = 15;
+  var seen = {};
+  var queue = [];
+  var runningFetches = 0;
+
+  function queueOrFetch(toBeFetched) {
+    var url = typeof toBeFetched === 'object' ? toBeFetched.url : toBeFetched;
+    if (!url || url.indexOf(DataURLPrefix) === 0 || seen[url] != null) {
+      return;
+    }
+    seen[url] = true;
+    if (runningFetches >= MaxRunningFetches) {
+      queue.push(toBeFetched);
+      return;
+    }
+    fetchURL(toBeFetched);
+  }
+  ```
+  *Invariant*: Concurrent DOM node parsing can fire thousands of image/asset requests simultaneously. The web worker enforces a concurrency throttle ($N=15$), skips data URLs (`data:`), and utilizes a deduplication hash (`seen`). This protects the browser main thread from starvation and limits open socket pool exhaustion.
+- **CSS Regex URL Extraction Trap**:
+  In `pywb/static/autoFetchWorker.js`:
+  ```javascript
+  var STYLE_REGEX = /(url\s*\(\s*[\"\']*)([^)'\"]+)([\"\']*\

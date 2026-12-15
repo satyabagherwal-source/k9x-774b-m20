@@ -19094,3 +19094,7 @@
 | `CYCLE-20261215-1B3B` | `2026-12-15T09:56:29.159Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14148` | Yes (`4d4b817a...`) |
 | `CYCLE-20261215-1B4V` | `2026-12-15T09:56:29.215Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14148` | Yes (`1d72ae26...`) |
 | `CYCLE-20261215-1EEH` | `2026-12-15T09:56:33.449Z` | `kubernetes-sigs/aws-load-balancer-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14149` | Yes (`85bbdd62...`) |
+| `CYCLE-20261215-J3SI` | `2026-12-15T10:10:19.506Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14150` | Yes (`cbc91388...`) |
+| `CYCLE-20261215-NBIS` | `2026-12-15T10:13:36.148Z` | `webrecorder/pywb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14151, Rule 14152, Rule 14153` | Yes (`2e51a62f...`) |
+| `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T10:14:09.606Z` | `webrecorder-pywb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-9B235A89` [Domain J] | Yes (`a0367aa2...`) |
+| `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T10:14:44.265Z` | `webrecorder-pywb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-0323A2CA` [Domain H] | Yes (`dd16b97c...`) |

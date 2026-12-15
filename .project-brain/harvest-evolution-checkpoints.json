@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T09:56:42.080Z",
+  "last_updated": "2026-12-15T10:14:50.800Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-15T08:50:31.172Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-15T05:49:48.985Z",
+      "processed_at": "2026-12-15T10:14:49.034Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2773,9 +2773,9 @@
       "staged_for_review": 1
     },
     "duckdb-duckdb-learnings.md": {
-      "processed_at": "2026-12-12T09:29:33.478Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-15T10:14:47.158Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-facebook-sam3-learnings.md": {
       "processed_at": "2026-12-14T10:04:49.742Z",
@@ -3183,9 +3183,9 @@
       "staged_for_review": 1
     },
     "webrecorder-pywb-learnings.md": {
-      "processed_at": "2026-12-07T06:22:01.800Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-15T10:14:44.265Z",
+      "promoted_canonical": 2,
+      "staged_for_review": 0
     },
     "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md": {
       "processed_at": "2026-12-09T04:32:19.486Z",
@@ -4903,7 +4903,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10998,
-  "total_canonical_promoted": 976,
-  "total_staged_for_review": 8182
+  "total_dossiers_evaluated": 11001,
+  "total_canonical_promoted": 978,
+  "total_staged_for_review": 8184
 }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T06:27:05.529Z",
+  "timestamp": "2026-12-15T10:14:47.827Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-duckdb-duckdb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [duckdb-duckdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T06:27:05.529Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T10:14:47.827Z`  
 > **Learning ID**: `LEARN-EVO-duckdb-duckdb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 80%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from duckdb-duckdb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source**: github ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
-> **Source Version**: `6a96cedd`  
+> **Source Version**: `4c173439`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T06:26:57.989Z  
+> **Timestamp**: 2026-12-15T10:10:17.844Z  
 > **Learning ID**: `learn-github-duckdb-duckdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T06:26:57.982Z  
+> **Harvest Timestamp**: 2026-12-15T10:10:17.671Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DuckDB is a high-performance analytical database system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 43923 stars
+- **Stars / Engagement**: 43965 stars
 
 ---
 
@@ -1976,11 +1976,11 @@ struct ModeState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #30113** (2026-12-10): **Keep MVCC visibility selections alive for retained scan output**
-  *Symptoms*: A native scan can return a dictionary vector that references the MVCC visibility selection. If the caller retains that vector, scanning the next batch can overwrite its offsets and change which rows the earlier vector returns.  Before `RowVersionManager::GetSelVector` writes new offsets, it checks whether an earlier result still shares the selection. In that case it allocates a fresh buffer. A reader that has released its previous output continues to reuse the selection.  The regression test keeps one chunk alive while scanning the next vector and checks that the first chunk still returns the same rows after deletes.
+- **Issue #30388** (2026-12-15): **Honor collations in DISTINCT window aggregates**
+  *Symptoms*: ## Summary  `list(DISTINCT s) OVER ()` returned two values for `'A'` and `'a'` under `COLLATE NOCASE`, while the grouped aggregate returned one. Windowed DISTINCT now compares collation keys and keeps the original value in the result. The self-join rewrite keeps these aggregates in the window executor when they need separate comparison keys.  Fixes #30322.  ## Verification  The regression failed before the fix and passed after rebuilding on Windows. Ten targeted SQL test suites passed, including the window DISTINCT, streaming, collation, and self-join tests. Local verification used base commit `bdceff3c`. 
 
-- **Issue #30112** (2026-12-10): **Speed up Parquet dictionary validation and selection-vector operations**
-  *Symptoms*: This PR reduces the work done when scanning dictionaries and composing the selections produced by filters.  * `SelectFromBoolean` gathers eight indexed boolean values directly into the low and high halves of the existing lookup mask. Contiguous values still use the word multiply. * The Parquet string reader checks the encoded bytes once when it decodes a `VARCHAR` dictionary page, regardless of the number of entries. If every byte is ASCII, each string payload is valid UTF-8. Length and bounds checks still run for every entry. A high bit in a payload or length prefix takes the usual validation path. This proof is local to the call because the reader also tracks ASCII validation state for PLAIN data pages. * `SelectionVector::Slice` allocates the result before composing the input mappings. A private helper marks that fresh output as disjoint, which gives the compiler more freedom to schedule the indexed loads and stores. The two inputs can still share storage.  I measured the changes individually on warm, single-threaded TPC-H SF1 scans with Clang 15. The table shows changes in query elapsed time. The Parquet files used v1 encoding and were uncompressed.  | Change and workload | Arm Neoverse V1 | Intel Xeon 8488C | | --- | ---: | ---: | | Indexed boolean mask, native `count(*)`, `l_shipmode < 'REG AIR'` (57% match) | −2.5% to −3.5% | −2.5% in confirmation | | Indexed boolean mask, Parquet `count(*)`, same filter | −2.0% to −2.2% | −0.6% in confirmation, within timing variation
+- **Issue #30386** (2026-12-15): **Fix #28551: Avoid unnecessary collation copy on uncollated nested types in min/max**
+  *Symptoms*: Fixes #28551 (rebased follow-up to #28554, which was closed by the stale bot, updated for the `CollationType` signature in `MinMaxUsesCollation`).  ### Problem `MinMaxUsesCollation` in `src/function/aggregate/distributive/minmax.cpp` unconditionally returned `true` for all `STRUCT`, `LIST`, and `ARRAY` types regardless of whether their child types actually use collation. As a result, `BindMinMax` and `MinMaxNBind` called `arguments[0]->Copy()` even on uncollated nested expressions containing a subquery (e.g., `SELECT min((SELECT [1]))` or `SELECT max((SELECT {'k': x}))`), throwing `INTERNAL Error: Cannot copy BoundSubqueryExpression`.  ### Solution - Make `MinMaxUsesCollation` recursively inspect child types of unaliased `STRUCT`, `TUPLE`, `LIST`, and `ARRAY` types (preserving `CollationType` propagation) so uncollated nested types return `false` without cloning the bound argument. - Add regression tests in `test/sql/aggregate/aggregates/test_minmax_subquery_collation.test`.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1997,441 +1997,801 @@ struct ModeState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d29701b5` (2026-12-09)
-**Commit Message**: Catch the out-of-memory error of the C++ eviction test by error type, not by exception class
+### Incident Patch 1: `8d5ba44c` (2026-12-14)
+**Commit Message**: Avoid rebuilding incoming dependencies in DependencyManager::AlterObject on in-place ALTER (#30269)
 
-The C++ tests run inside the test extension, which statically links its own copy of DuckDB. A
-catch clause for OutOfMemoryException does not match an exception thrown by the buffer manager
-on macOS, where the exception type identity does not carry across the two images, so the
-exception escaped EvictEverything and failed "CompressedFileReader: input that the buffer manager
-destroyed is read again" on every run. Catching std::exception and classifying it through
-ErrorData works in both images, which is how the other tests in this file already treat
-exceptions from the reader.
+Hi team, in the current implementation,
+[`DependencyManager::AlterObject`](https://github.com/duckdb/duckdb/blob/3b0e3274be8ab4a2d651664a90259d6ec9644765/src/catalog/dependency_manager.cpp#L738-L837)
+treats every `ALTER` like a rename, unconditionally scanning and
+rebuilding all incoming dependent edges even when the object's identity
+(`old_info == new_info`) has not changed. This makes in-place `ALTER`s
+(e.g., `COMMENT ON`, `SET DEFAULT`, `ADD COLUMN`) $O(D)$ in the number
+of dependents, and turns creating or dropping $N$ foreign-key child
+tables on the same parent into $O(N^2)$ catalog work.
 
-**File**: `test/api/test_compressed_file_reader.cpp` (modified, +3/-2)
+In this PR, we add a fast path for in-place alters (`old_info ==
+new_info`): we skip `ScanDependents` when dependents are allowed, return
+in $O(1)$ if outgoing dependencies are unchanged, and otherwise replace
+only outgoing non-ownership edges while leaving incoming and `OWNED BY`
+edges untouched.
+
+Background
+
+**Before (`main`, `3b0e3274be8`)**
+
+```
+DependencyManager::AlterObject(old_obj, new_obj, alter_info)   [old_info == new_info, D incoming dependents]
+  -> ScanDependents(old_info)       
+
+**File**: `src/catalog/dependency_manager.cpp` (modified, +62/-55)
 ```diff
-@@ -282,8 +282,9 @@ static void EvictEverything(DuckDB &db) {
- 		for (idx_t i = 0; i <= buffer_manager.GetMaxMemory() / FILL_SIZE; i++) {
- 			pinned.push_back(buffer_manager.Allocate(MemoryTag::EXTENSION, FILL_SIZE, false));
- 		}
--	} catch (OutOfMemoryException &) {
--		out_of_memory = true;
-+	} catch (std::exception &ex) {
-+		ErrorData error(ex);
-+		out_of_memory = error.Type() == ExceptionType::OUT_OF_MEMORY;
- 	}
- 	REQUIRE(out_of_memory);
+@@ -735,6 +735,26 @@ void DependencyManager::ReorderEntries(catalog_entry_vector_t &entries, CatalogT
+ 	entries = reordered;
  }
-```
-
----
-
-### Incident Patch 2: `8ca81db2` (2026-12-09)
-**Commit Message**: Merge remote-tracking branch 'origin/main' into fix-ordered-copy-client-thread
-
-**File**: `.github/config/extensions/legacy_parser.cmake` (modified, +1/-0)
-```diff
-@@ -1,5 +1,6 @@
- duckdb_extension_load(legacy_parser
-     LOAD_TESTS
-+    APPLY_PATCHES
-     GIT_URL https://github.com/duckdb/duckdb-legacy-parser
-     GIT_TAG bcdf276132fe3a09afcc707c1cdff39096989404
-     INCLUDE_DIR src/include
-```
-
-**File**: `.github/patches/extensions/ducklake/0035-unset-identifier-absent-metadata-schema.patch` (added, +38/-0)
-```diff
-@@ -0,0 +1,38 @@
-+diff --git a/src/storage/ducklake_catalog.cpp b/src/storage/ducklake_catalog.cpp
-+index 82ee9e40..3d2128e8 100644
-+--- a/src/storage/ducklake_catalog.cpp
-++++ b/src/storage/ducklake_catalog.cpp
-+@@ -94,7 +94,8 @@ idx_t EstimateIdentifierMemory(const vector<Identifier> &names) {
-+ idx_t EstimateExpressionMemory(const ParsedExpression &expression) {
-+ 	// the largest expression node stands in for all of them
-+ 	idx_t estimate = sizeof(FunctionExpression) + ALLOCATION_OVERHEAD;
-+-	estimate += expression.GetAlias().GetIdentifierName().size();
-++	// an unaliased expression has an unset alias, which has no name to read
-++	estimate += expression.GetAlias().size();
-+ 	switch (expression.GetExpressionClass()) {
-+ 	case ExpressionClass::CONSTANT:
-+ 		estimate += expression.Cast<ConstantExpression>().GetLiteral().text.size();
-+@@ -131,7 +132,7 @@ idx_t EstimateTypeInfoMemory(const LogicalType &type) {
-+ 	case LogicalTypeId::STRUCT: {
-+ 		idx_t estimate = sizeof(StructTypeInfo);
-+ 		for (const auto &child : StructType::GetChildTypes(type)) {
-+-			estimate += sizeof(child) + child.first.GetIdentifierName().size() + EstimateTypeInfoMemory(child.second);
-++			estimate += sizeof(child) + child.first.size() + EstimateTypeInfoMemory(child.second);
-+ 		}
-+ 		return estimate;
-+ 	}
-+diff --git a/src/storage/ducklake_metadata_manager.cpp b/src/storage/ducklake_metadata_manager.cpp
-+index 9f64ddcb..0e3e4119 100644
-+--- a/src/storage/ducklake_metadata_manager.cpp
-++++ b/src/storage/ducklake_metadata_manager.cpp
-+@@ -2909,7 +2909,9 @@ void DuckLakeMetadataManager::SubstituteCatalogPlaceholders(string &query, const
-+ 	auto &ducklake_catalog = transaction.GetCatalog();
-+ 	auto catalog_identifier = SQLQuotedIdentifier::ToString(ducklake_catalog.MetadataDatabaseName());
-+ 	auto catalog_literal = SQLString::ToString(ducklake_catalog.MetadataDatabaseName());
-+-	auto schema_literal = SQLString::ToString(ducklake_catalog.MetadataSchemaName().GetIdentifierName());
-++	// the metadata schema is unset until the metadata catalog is attached and its default schema is known
-++	auto &metadata_schema = ducklake_catalog.MetadataSchemaName();
-++	auto schema_literal = SQLString::ToString(metadata_schema.IsSet() ? metadata_schema.GetIdentifierName() : string());
-+ 	auto metadata_path = SQLString::ToString(ducklake_catalog.MetadataPath());
-+ 	auto data_path = SQLString::ToString(ducklake_catalog.DataPath());
-+ 
-```
-
-**File**: `.github/patches/extensions/lance/0009-multi-column-admission.patch` (added, +32/-0)
-```diff
-@@ -0,0 +1,32 @@
-+diff --git a/src/lance_scan.cpp b/src/lance_scan.cpp
-+--- a/src/lance_scan.cpp
-++++ b/src/lance_scan.cpp
-+@@ -225,8 +225,11 @@
-+   return make_uniq<NodeStatistics>(count, count);
-+ }
-+
-+-static bool LancePushdownExpression(ClientContext &, const LogicalGet &,
-++static bool LancePushdownExpression(ClientContext &, const LogicalGet &get,
-+                                     Expression &expr) {
-++  if (!get.GetExpressionColumn(expr).IsValid()) {
-++    return false;
-++  }
-+   if (expr.GetExpressionClass() != ExpressionClass::BOUND_FUNCTION) {
-+     return true;
-+   }
-+diff --git a/src/lance_search.cpp b/src/lance_search.cpp
-+--- a/src/lance_search.cpp
-++++ b/src/lance_search.cpp
-+@@ -415,8 +415,11 @@
-+   }
-+ }
-+
-+-static bool LancePushdownExpression(ClientContext &, const LogicalGet &,
-++static bool LancePushdownExpression(ClientContext &, const LogicalGet &get,
-+                                     Expression &expr) {
-++  if (!get.GetExpressionColumn(expr).IsValid()) {
-++    return false;
-++  }
-+   if (!BoundComparisonExpression::IsComparison(expr)) {
-+     return false;
-+   }
-```
-
-**File**: `.github/patches/extensions/legacy_parser/0001-unset-identifiers-for-absent-names.patch` (added, +107/-0)
-```diff
-@@ -0,0 +1,107 @@
-+diff --git a/src/transform/expression/transform_columnref.cpp b/src/transform/expression/transform_columnref.cpp
-+index cb193b9..ea18661 100644
-+--- a/src/transform/expression/transform_columnref.cpp
-++++ b/src/transform/expression/transform_columnref.cpp
-+@@ -34,7 +34,7 @@ QualifiedColumnName TransformQualifiedColumnName(duckdb_libpgquery::PGList &list
-+ }
-+ 
-+ unique_ptr<ParsedExpression> Transformer::TransformStarExpression(duckdb_libpgquery::PGAStar &star) {
-+-	auto result = make_uniq<StarExpression>(Identifier(star.relation ? star.relation : string()));
-++	auto result = make_uniq<StarExpression>(star.relation ? Identifier(star.relation) : Identifier());
-+ 	if (star.except_list) {
-+ 		for (auto head = star.except_list->head; head; head = head->next) {
-+ 			auto exclude_column_list = PGPointerCast<duckdb_libpgquery::PGList>(head->data.ptr_value);
-+diff --git a/src/transform/expression/transform_function.cpp b/src/transform/expression/transform_function.cpp
-+index 307e9bb..d3184f3 100644
-+--- a/src/transform/expression/transform_function.cpp
-++++ b/src/transform/expression/transform_function.cpp
-+@@ -195,7 +195,7 @@ unique_ptr<ParsedExpression> Transformer::TransformFuncCall(duckdb_libpgquery::P
-+ 		}
-+ 
-+ 		for (auto &child : children) {
-+-			if (!child->GetAlias().empty()) {
-++			if (child->HasAlias()) {
-+ 				auto name = child->GetAlias();
-+ 				expr->GetArgumentsMutable().emplace_back(std::move(name), std::move(child));
-+ 			} else {
-+@@ -337,7 +337,7 @@ unique_ptr<ParsedExpression> Transformer::TransformFuncCall(duckdb_libpgquery::P
-+ 	// an aliased child is a named argument (name := value)
-+ 	vector<FunctionArgument> arguments;
-+ 	for (auto &child : children) {
-+-		if (!child->GetAlias().empty()) {
-++		if (child->HasAlias()) {
-+ 			auto name = child->GetAlias();
-+ 			arguments.emplace_back(std::move(name), std::move(child));
-+ 		} else {
-+diff --git a/src/transform/helpers/transform_typename.cpp b/src/transform/helpers/transform_typename.cpp
-+index 0c12b77..460dc75 100644
-+--- a/src/transform/helpers/transform_typename.cpp
-++++ b/src/transform/helpers/transform_typename.cpp
-+@@ -64,7 +64,7 @@ unique_ptr<ParsedExpression> Transformer::TransformTypeExpressionInternal(duckdb
-+ 	for (auto typemod = typmods ? typmods->head : nullptr; typemod; typemod = typemod->next) {
-+ 		// Type mods are always a list of (name, node) pairs
-+ 
-+-		string name_str;
-++		Identifier name;
-+ 		auto typemod_node = PGPointerCast<duckdb_libpgquery::PGNode>(typemod->data.ptr_value);
-+ 
-+ 		if (typemod_node->type == duckdb_libpgquery::T_PGList) {
-+@@ -82,7 +82,7 @@ unique_ptr<ParsedExpression> Transformer::TransformTypeExpressionInternal(duckdb
-+ 				if (name_node->type != duckdb_libpgquery::T_PGString) {
-+ 					throw ParserException("Expected a constant as type modifier name");
-+ 				}
-+-				name_str = PGPointerCast<duckdb_libpgquery::PGValue>(name_node.get())->val.str;
-++				name = Identifier(PGPointerCast<duckdb_libpgquery::PGValue>(name_node.get())->val.str);
-+ 			}
-+ 		}
-+ 
-+@@ -95,7 +95,7 @@ unique_ptr<ParsedExpression> Transformer::TransformTypeExpressionInternal(duckdb
-+ 		if (typemod_node->type == duckdb_libpgquery::T_PGTypeName) {
-+ 			auto type_node = *PGPointerCast<duckdb_libpgquery::PGTypeName>(typemod_node.get());
-+ 			auto type_expr = TransformTypeExpression(type_node);
-+-			type_expr->SetAlias(Identifier(std::move(name_str)));
-++			type_expr->SetAlias(std::move(name));
-+ 			type_params.push_back(std::move(type_expr));
-+ 		} else {
-+ 			// Expression
-+@@ -106,7 +106,7 @@ unique_ptr<ParsedExpression> Transformer::TransformTypeExpressionInternal(duckdb
-+ 				throw ParserException("Expected a constant as type modifier");
-+ 			}
-+ 
-+-			expr->SetAlias(Identifier(std::move(name_str)));
-++			expr->SetAlias(std::move(name));
-+ 			type_params.push_back(std::move(expr));
-+ 		}
-+ 	}
-+diff --git a/src/transform/statement/transform_attach.cpp b/src/transform/statement/transform_attach.cpp
-+index 1b3d24b..cf6b0dd 100644
-+--- a/src/transform/statement/transform_attach.cpp
-++++ b/src/transform/statement/transform_attach.cpp
-+@@ -8,7 +8,7 @@ namespace duckdb {
-+ unique_ptr<AttachStatement> Transformer::TransformAttach(duckdb_libpgquery::PGAttachStmt &stmt) {
-+ 	auto result = make_uniq<AttachStatement>();
-+ 	auto info = make_uniq<AttachInfo>();
-+-	info->name = Identifier(stmt.name ? stmt.name : string());
-++	info->name = stmt.name ? Identifier(stmt.name) : Identifier();
-+ 	info->path = stmt.path;
-+ 	info->on_conflict = TransformOnConflict(stmt.onconflict);
-+ 
-+diff --git a/src/transform/statement/transform_prepare.cpp b/src/transform/statement/transform_prepare.cpp
-+index 0518395..19a9b4a 100644
-+--- a/src/transform/statement/transform_prepare.cpp
-++++ b/src/transform/statement/transform_prepare.cpp
-+@@ -39,12 +39,12 @@ unique_ptr<ExecuteStatement> Transformer::TransformExecute(duckdb_libpgquery::PG
-+ 		if (!expr->IsScalar()) {
-+ 			throw InvalidInputException(NotAcceptedExpressionException());
-+ 		}
-+-		if (!exp
-```
-
-**File**: `.github/patches/extensions/mysql_scanner/0006-multi-column-admission.patch` (added, +19/-0)
-```diff
-@@ -0,0 +1,19 @@
-+diff --git a/src/mysql_filter_pushdown.cpp b/src/mysql_filter_pushdown.cpp
-+--- a/src/mysql_filter_pushdown.cpp
-++++ b/src/mysql_filter_pushdown.cpp
-+@@ -1,4 +1,5 @@
-+ #include "mysql_filter_pushdown.hpp"
-++#include "duckdb/planner/operator/logical_get.hpp"
-+
-+ #include "duckdb.hpp"
-+ #include "duckdb/common/enum_util.hpp"
-+@@ -85,6 +86,9 @@
-+ }
-+
-+ bool MySQLFilterPushdown::CanPushExpressionDown(ClientContext &ctx, const LogicalGet &get, Expression &expr) {
-++	if (!get.GetExpressionColumn(expr).IsValid()) {
-++		return false;
-++	}
-+ 	using namespace dbconnector;
-+
-+ 	auto catalog_name = GetCatalogName(get);
-```
-
-**File**: `.github/patches/extensions/postgres_scanner/0008-multi-column-admission.patch` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+diff --git a/src/postgres_filter_pushdown.cpp b/src/postgres_filter_pushdown.cpp
-+--- a/src/postgres_filter_pushdown.cpp
-++++ b/src/postgres_filter_pushdown.cpp
-+@@ -1,4 +1,5 @@
-+ #include "postgres_filter_pushdown.hpp"
-++#include "duckdb/planner/operator/logical_get.hpp"
-+
-+ #include "duckdb/common/enum_util.hpp"
-+ #include "duckdb/common/string_util.hpp"
-+@@ -33,7 +34,10 @@
-+ 	                                                "'::BYTEA", "C", WriteDistinctFrom);
-+ }
-+
-+-bool PostgresFilterPushdown::CanPushExpressionDown(ClientContext &, const LogicalGet &, Expression &expr) {
-++bool PostgresFilterPushdown::CanPushExpressionDown(ClientContext &, const LogicalGet &get, Expression &expr) {
-++	if (!get.GetExpressionColumn(expr).IsValid()) {
-++		return false;
-++	}
-+ 	using dbconnector::table_scan::FilterPushdown;
-+
-+ 	auto config = CreatePostgresConfig();
-```
-
-**File**: `.github/patches/extensions/sqlite_scanner/0006-multi-column-admission.patch` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+diff --git a/src/sqlite_filter_pushdown.cpp b/src/sqlite_filter_pushdown.cpp
-+--- a/src/sqlite_filter_pushdown.cpp
-++++ b/src/sqlite_filter_pushdown.cpp
-+@@ -1,4 +1,5 @@
-+ #include "sqlite_filter_pushdown.hpp"
-++#include "duckdb/planner/operator/logical_get.hpp"
-+
-+ #include "duckdb/common/enum_util.hpp"
-+ #include "duckdb/common/string_util.hpp"
-+@@ -108,7 +109,10 @@
-+ 	}
-+ }
-+
-+-bool SQLiteFilterPushdown::CanPushExpressionDown(ClientContext &, const LogicalGet &, Expression &expr) {
-++bool SQLiteFilterPushdown::CanPushExpressionDown(ClientContext &, const LogicalGet &get, Expression &expr) {
-++	if (!get.GetExpressionColumn(expr).IsValid()) {
-++		return false;
-++	}
-+ 	auto config = CreateSQLiteConfig();
-+ 	return !HasNulByteConstant(expr) && !FilterPushdown::TransformFilterExpression(config, "dummy", expr).empty();
-+ }
-```
-
-**File**: `.github/workflows/Main.yml` (modified, +47/-1)
-```diff
-@@ -160,6 +160,8 @@ jobs:
-           write_output_files: true
-           output_dir: .github/outputs
-           files_yaml: |
-+            tidy:
-+              - '**'
-             github:
-               - .github/**
-             osx:
-@@ -176,6 +178,7 @@ jobs:
-               - test/**/*.test_slow
-             format:
-               - CMakeLists.txt
-+              - api_spec/v2/**
-               - src/**
-               - benchmark/**
-               - test/**
-@@ -257,6 +260,33 @@ jobs:
-         with:
-           python-version: '3.12'
  
-+      - name: Prepare clang-tidy change manifest
-+        if: >-
-+          (github.event_name == 'pull_request' || github.event_name == 'merge_group') &&
-+          steps.version.outputs.is_release_build != 'true'
-+        shell: bash
-+        env:
-+          TIDY_ANY_CHANGED: ${{ steps.changed.outputs.tidy_any_modified }}
-+        run: |
-+          if [[ -f .github/outputs/tidy_all_modified_files.txt ]]; then
-+            cp .github/outputs/tidy_all_modified_files.txt "$RUNNER_TEMP/changed-tidy-files.txt"
-+          elif [[ "$TIDY_ANY_CHANGED" == "false" ]]; then
-+            : > "$RUNNER_TEMP/changed-tidy-files.txt"
-+          else
-+            echo "Missing clang-tidy change manifest" >&2
-+            exit 1
-+          fi
-+
-+      - name: Upload clang-tidy change manifest
-+        if: >-
-+          (github.event_name == 'pull_request' || github.event_name == 'merge_group') &&
-+          steps.version.outputs.is_release_build != 'true'
-+        uses: actions/upload-artifact@v7
-+        with:
-+          name: clang-tidy-changed-files
-+          path: ${{ runner.temp }}/changed-tidy-files.txt
-+          if-no-files-found: error
-+
-       - name: Run prepare checks
-         timeout-minutes: 10
-         run: |
-@@ -414,9 +444,25 @@ jobs:
-         fetch_depth: ${{ github.event_name == 'workflow_dispatch' && '0' || '1' }}
-         ref: ${{ needs.prepare.outputs.duckdb_commit }}
- 
-+    - name: Download clang-tidy change manifest
-+      if: >-
-+        (github.event_name == 'pull_request' || github.event_name == 'merge_group') &&
-+        needs.prepare.outputs.is_release_build != 'true'
-+      uses: actions/download-artifact@v8
-+      with:
-+        name: clang-tidy-changed-files
-+        path: ${{ runner.temp }}/clang-tidy-changed-files
-+
-     - name: Tidy Check (clang-tidy)
-       shell: bash
--      run: python3 scripts/ci/run_clang_tidy_check.py -- make tidy-check TIDY_BINARY=clang-tidy-20
-+      env:
-+        USE_CHANGED_FILES: ${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && needs.prepare.outputs.is_release_build != 'true' }}
-+      run: |
-+        tidy_args=()
-+        if [[ "$USE_CHANGED_FILES" == "true" ]]; then
-+          tidy_args+=("TIDY_CHANGED_FILES=$RUNNER_TEMP/clang-tidy-changed-files/changed-tidy-files.txt")
-+        fi
-+        python3 scripts/ci/run_clang_tidy_check.py -- make tidy-check TIDY_BINARY=clang-tidy-20 "${tidy_args[@]}"
- 
-     - name: Upload clang-tidy log
-       if: ${{ failure() }}
-```
-
----
-
-### Incident Patch 3: `b9acb3a9` (2026-12-10)
-**Commit Message**: Use more workers for in-memory hash join output (#30111)
-
-In-memory hash joins use the external join’s worker estimate when
-scanning build rows for output. Lower the threshold from 120 to 32
-vectors per worker for the in-memory scan. On the 192-core `c8g.metal`,
-this lets four workers emit the qualifying suppliers in TPC-H SF704 Q20
-and reduces query time from 235 ms to 217 ms (7.5%).
-
-**File**: `src/execution/operator/join/physical_hash_join.cpp` (modified, +6/-3)
-```diff
-@@ -1718,7 +1718,12 @@ class HashJoinGlobalSourceState : public GlobalSourceState {
- 		} else {
- 			return 0;
- 		}
--		return count / ((idx_t)STANDARD_VECTOR_SIZE * parallel_scan_chunk_count);
-+		// An in-memory source only scans the build rows for output after probing.
-+		idx_t chunks_per_thread = gstate.external ? 120 : 32;
-+		if (ClientConfig::GetConfig(gstate.context).verify_parallelism) {
-+			chunks_per_thread = 1;
++// Returns whether this alter is permitted when other catalog entries depend on the target object.
++static bool AlterAllowsDependents(const AlterInfo &alter_info) {
++	switch (alter_info.type) {
++	case AlterType::ALTER_TABLE:
++		switch (alter_info.Cast<AlterTableInfo>().alter_table_type) {
++		case AlterTableType::FOREIGN_KEY_CONSTRAINT:
++		case AlterTableType::ADD_COLUMN:
++		case AlterTableType::SET_DEFAULT:
++			return true;
++		default:
++			return false;
 +		}
-+		return count / (STANDARD_VECTOR_SIZE * chunks_per_thread);
++	case AlterType::SET_COLUMN_COMMENT:
++	case AlterType::SET_COMMENT:
++		return true;
++	default:
++		return false;
++	}
++}
++
+ void DependencyManager::AlterObject(CatalogTransaction transaction, CatalogEntry &old_obj, CatalogEntry &new_obj,
+                                     AlterInfo &alter_info) {
+ 	if (IsSystemEntry(new_obj)) {
+@@ -745,64 +765,55 @@ void DependencyManager::AlterObject(CatalogTransaction transaction, CatalogEntry
+ 
+ 	const auto old_info = GetLookupProperties(old_obj);
+ 	const auto new_info = GetLookupProperties(new_obj);
++	const bool identity_changed = !(old_info == new_info);
++	const bool allows_dependents = AlterAllowsDependents(alter_info);
+ 
+ 	vector<DependencyInfo> dependencies;
+-	// Other entries that depend on us
+-	ScanDependents(transaction, old_info, [&](DependencyEntry &dep) {
+-		// It makes no sense to have a schema depend on anything
+-		D_ASSERT(dep.EntryInfo().type != CatalogType::SCHEMA_ENTRY);
+-
+-		bool disallow_alter = true;
+-		switch (alter_info.type) {
+-		case AlterType::ALTER_TABLE: {
+-			auto &alter_table = alter_info.Cast<AlterTableInfo>();
+-			switch (alter_table.alter_table_type) {
+-			case AlterTableType::FOREIGN_KEY_CONSTRAINT: {
+-				// These alters are made as part of a CREATE or DROP table statement when a foreign key column is
+-				// present either adding or removing a reference to the referenced primary key table
+-				disallow_alter = false;
+-				break;
+-			}
+-			case AlterTableType::ADD_COLUMN:
+-			case AlterTableType::SET_DEFAULT: {
+-				disallow_alter = false;
+-				break;
+-			}
+-			default:
+-				break;
+-			}
+-			break;
+-		}
+-		case AlterType::SET_COLUMN_COMMENT:
+-		case AlterType::SET_COMMENT: {
+-			disallow_alter = false;
+-			break;
+-		}
+-		default:
+-			break;
+-		}
++	if (identity_changed || !allows_dependents) {
++		const bool renames_owning_table =
++		    alter_info.type == AlterType::ALTER_TABLE &&
++		    alter_info.Cast<AlterTableInfo>().alter_table_type == AlterTableType::RENAME_TABLE;
++		// Other entries that depend on us
++		ScanDependents(transaction, old_info, [&](DependencyEntry &dep) {
++			// It makes no sense to have a schema depend on anything
++			D_ASSERT(dep.EntryInfo().type != CatalogType::SCHEMA_ENTRY);
+ 
+-		bool renames_owning_table = alter_info.type == AlterType::ALTER_TABLE &&
+-		                            alter_info.Cast<AlterTableInfo>().alter_table_type == AlterTableType::RENAME_TABLE;
+-		if (dep.EntryInfo().type == CatalogType::TRIGGER_ENTRY && !dep.Dependent().flags.IsAlterBlocking() &&
+-		    !renames_owning_table) {
+ 			// a trigger does not prevent altering the table it is defined on unless its body reads from it too
+ 			// or the table is being renamed (its stored identity is keyed on the table's name)
+-			disallow_alter = false;
+-		}
+-		if (disallow_alter) {
+-			throw DependencyException("Cannot alter entry %s because there are entries that "
+-			                          "depend on it.",
+-			                          old_obj.name);
+-		}
++			const bool exempt_trigger = dep.EntryInfo().type == CatalogType::TRIGGER_ENTRY &&
++			                            !dep.Dependent().flags.IsAlterBlocking() && !renames_owning_table;
++			if (!allows_dependents && !exempt_trigger) {
++				throw DependencyException("Cannot alter entry %s because there are entries that "
++				                          "depend on it.",
++				                          old_obj.name);
++			}
++			if (identity_changed) {
++				auto dep_info = DependencyInfo::FromDependent(dep);
++				dep_info.subject.entry = new_info;
++				dependencies.emplace_back(dep_info);
++			}
++		});
++	}
+ 
+-		auto dep_info = DependencyInfo::FromDependent(dep);
+-		dep_info.subject.entry = new_info;
+-		dependencies.emplace_back(dep_info);
+-	});
++	bool has_new_dependencies = alter_info.new_dependencies.get();
++	if (!identity_changed) {
++		if (has_new_dependencies) {
++			// Only outgoing non-ownership dependencies changed; keep incoming and ownership edges intact
++			vector<DependencyInfo> to_remove;
++			ScanSubjects(transaction, old_info, [&](DependencyEntry &dep) {
++				if (!dep.Subject().flags.IsOwnership()) {
++					to_remove.push_back(DependencyInfo::FromSubject(dep));
++				}
++			});
++			for (auto &dep : to_remove) {
++				RemoveDependency(transaction, dep);
++			}
++			CreateDependencies(transaction, new_obj, *alter_info.new_dependencies);
++		}
++		return;
++	}
+ 
+ 	// Keep old dependencies
+-	bool has_new_dependencies = alte
+```
+
+**File**: `test/sql/catalog/dependencies/alter_in_place_preserves_dependencies.test` (added, +212/-0)
+```diff
+@@ -0,0 +1,212 @@
++# name: test/sql/catalog/dependencies/alter_in_place_preserves_dependencies.test
++# description: In-place ALTERs preserve incoming dependencies while updating outgoing dependencies
++# group: [dependencies]
++
++require skip_reload
++
++statement ok
++SET enable_view_dependencies = true;
++
++statement ok
++CREATE SCHEMA s;
++
++statement ok
++CREATE SEQUENCE s.seq1;
++
++statement ok
++CREATE SEQUENCE s.seq2;
++
++statement ok
++CREATE SEQUENCE s.seq3;
++
++statement ok
++CREATE TABLE s.parent (id INTEGER PRIMARY KEY, v INTEGER DEFAULT nextval('s.seq1'));
++
++statement ok
++CREATE TABLE s.c1 (pid INTEGER, FOREIGN KEY (pid) REFERENCES s.parent(id));
++
++statement ok
++CREATE TABLE s.c2 (pid INTEGER, FOREIGN KEY (pid) REFERENCES s.parent(id));
++
++statement ok
++CREATE VIEW s.v AS SELECT id, v FROM s.parent;
++
++# COMMENT ON TABLE (no new_dependencies) and COMMENT ON COLUMN (new_dependencies) preserve all edges
++statement ok
++COMMENT ON TABLE s.parent IS 'parent table';
++
++statement ok
++COMMENT ON COLUMN s.parent.v IS 'value column';
++
++statement error
++ALTER TABLE s.parent RENAME TO parent_renamed;
++----
++Dependency Error: Cannot alter entry "parent" because there are entries that depend on it.
++
++statement error
++DROP SEQUENCE s.seq1;
++----
++Cannot drop entry "seq1" because there are entries that depend on it.
++
++# SET DEFAULT, ADD COLUMN, and FK create/drop update outgoing edges without disturbing incoming edges
++statement ok
++ALTER TABLE s.parent ALTER COLUMN v SET DEFAULT nextval('s.seq2');
++
++statement ok
++DROP SEQUENCE s.seq1;
++
++statement ok
++ALTER TABLE s.parent ADD COLUMN extra INTEGER DEFAULT nextval('s.seq3');
++
++statement ok
++CREATE TABLE s.c3 (pid INTEGER, FOREIGN KEY (pid) REFERENCES s.parent(id));
++
++statement ok
++DROP TABLE s.c1;
++
++# Rolling back an in-place ALTER restores removed outgoing edges and keeps incoming edges
++statement ok
++BEGIN TRANSACTION;
++
++statement ok
++ALTER TABLE s.parent ALTER COLUMN v DROP DEFAULT;
++
++statement ok
++DROP SEQUENCE s.seq2;
++
++statement ok
++ROLLBACK;
++
++statement error
++DROP SEQUENCE s.seq2;
++----
++Cannot drop entry "seq2" because there are entries that depend on it.
++
++statement error
++DROP SEQUENCE s.seq3;
++----
++Cannot drop entry "seq3" because there are entries that depend on it.
++
++# Dropping FK children leaves the view dependency blocking DROP and RENAME
++statement ok
++DROP TABLE s.c2;
++
++statement ok
++DROP TABLE s.c3;
++
++statement error
++DROP TABLE s.parent;
++----
++Dependency Error: Cannot drop entry "parent" because there are entries that depend on it.
++
++statement error
++ALTER TABLE s.parent RENAME TO parent_renamed;
++----
++Dependency Error: Cannot alter entry "parent" because there are entries that depend on it.
++
++# Once all dependents are dropped, RENAME TABLE re-links outgoing dependencies to the new name
++statement ok
++DROP VIEW s.v;
++
++statement ok
++ALTER TABLE s.parent RENAME TO parent_renamed;
++
++statement error
++DROP SEQUENCE s.seq2;
++----
++table "parent_renamed" depends on sequence "seq2".
++
++statement error
++DROP SEQUENCE s.seq3;
++----
++table "parent_renamed" depends on sequence "seq3".
++
++statement error
++DROP SCHEMA s;
++----
++Cannot drop entry "s" because there are entries that depend on it.
++
++statement ok
++DROP TABLE s.parent_renamed;
++
++statement ok
++DROP SEQUENCE s.seq2;
++
++statement ok
++DROP SEQUENCE s.seq3;
++
++statement ok
++DROP SCHEMA s;
++
++# Concurrent in-place ALTER does not conflict with dropping a dependent view
++statement ok
++CREATE TABLE conc_t (i INTEGER);
++
++statement ok
++CREATE VIEW conc_v AS SELECT i FROM conc_t;
++
++statement ok con1
++BEGIN;
++
++statement ok con2
++BEGIN;
++
++statement ok con1
++COMMENT ON TABLE conc_t IS 'x';
++
++statement ok con2
++DROP VIEW conc_v;
++
++statement ok con1
++COMMIT;
++
++statement ok con2
++COMMIT;
++
++statement ok
++DROP TABLE conc_t;
++
++# Concurrent in-place ALTER with outgoing-edge replacement does not conflict with dropping a dependent view
++statement ok
++CREATE SEQUENCE conc_old_seq;
++
++statement ok
++CREATE SEQUENCE conc_new_seq;
++
++statement ok
++CREATE TABLE conc_t2 (i INTEGER DEFAULT nextval('conc_old_seq'));
++
++statement ok
++CREATE VIEW conc_v2 AS SELECT i FROM conc_t2;
++
++statement ok con1
++BEGIN;
++
++statement ok con2
++BEGIN;
++
++statement ok con1
++ALTER TABLE conc_t2 ALTER COLUMN i SET DEFAULT nextval('conc_new_seq');
++
++statement ok con2
++DROP VIEW conc_v2;
++
++statement ok con1
++COMMIT;
++
++statement ok con2
++COMMIT;
++
++statement ok
++DROP SEQUENCE conc_old_seq;
++
++statement error
++DROP SEQUENCE conc_new_seq;
++----
++table "conc_t2" depends on sequence "conc_new_seq".
++
++statement ok
++DROP TABLE conc_t2;
++
++statement ok
++DROP SEQUENCE conc_new_seq;
+```
+
+**File**: `test/sql/catalog/dependencies/test_alter_dependency_ownership.test` (modified, +49/-0)
+```diff
+@@ -536,3 +536,52 @@ statement error
+ SELECT nextval('sequence4');
+ ----
+ Catalog Error: Sequence with name sequence4 does not exist!
++
++##TEST: In-place ALTERs preserve ownership and incoming edges while updating outgoing dependencies
++statement ok
++CREATE SEQUENCE sequence1;
++
++statement ok
++CREATE SEQUENCE sequence2;
++
++statement ok
++CREATE TABLE tablename (id integer PRIMARY KEY, colname integer DEFAULT nextval('sequence2'));
++
++statement ok
++ALTER SEQUENCE sequence1 OWNED BY tablename;
++
++statement ok
++CREATE TABLE child_table (pid integer, FOREIGN KEY (pid) REFERENCES tablename(id));
++
++statement ok
++COMMENT ON TABLE tablename IS 'owned table';
++
++statement ok
++COMMENT ON COLUMN tablename.colname IS 'owned col';
++
++statement ok
++ALTER TABLE tablename ALTER COLUMN colname DROP DEFAULT;
++
++statement ok
++DROP SEQUENCE sequence2;
++
++statement error
++DROP SEQUENCE sequence1;
++----
++table "tablename" depends on sequence "sequence1".
++
++statement error
++ALTER TABLE tablename RENAME TO other_tablename;
++----
++Cannot alter entry "tablename" because there are entries that depend on it.
++
++statement ok
++DROP TABLE child_table;
++
++statement ok
++DROP TABLE tablename;
++
++statement error
++SELECT nextval('sequence1');
++----
++Catalog Error: Sequence with name sequence1 does not exist!
+```
+
+---
+
+### Incident Patch 2: `4c173439` (2026-12-15)
+**Commit Message**: Upgrade ccache and fix regression cleanup (#30363)
+
+Upgrade ccache-action from v1.2.22 to v1.2.28 and remove the Windows
+unzip shim. The new release includes
+https://github.com/hendrikmuhs/ccache-action/pull/488, which extracts
+Windows packages with the built-in `tar.exe`, handling Git for Windows
+installations that no longer ship `unzip`.
+
+The regression job runs a copy of the ccache wrapper from
+`.cache/actions`, keeping its definition stable when the workspace
+switches to the base revision. This prevents post-job cleanup from
+reloading a different composite step layout.
+
+Validation: actionlint passed. A checkout reproduction using the exact
+failing PR/base revisions confirmed the copied action survives `make
+clean` and the base checkout unchanged, while the base source tree stays
+clean.
+
+**File**: `.github/actions/ccache-action/action.yml` (modified, +1/-26)
+```diff
+@@ -27,36 +27,11 @@ runs:
+          fi
+          echo "key=duckdb-${release_line}-${CACHE_KEY}" >> "$GITHUB_OUTPUT"
+ 
+-     # ccache-action extracts its Windows binary with `unzip`, which Git for Windows 2.56.1 no longer ships
+-     # (hendrikmuhs/ccache-action#487); provide one backed by the bsdtar that ships with Windows.
+-     - name: Provide unzip on Windows
+-       if: ${{ github.workflow != 'NightlyTests' && runner.os == 'Windows' }}
+-       shell: bash
+-       run: |
+-         set -euo pipefail
+-         if command -v unzip >/dev/null 2>&1; then
+-           exit 0
+-         fi
+-         shim_dir="$RUNNER_TEMP/unzip-shim"
+-         mkdir -p "$shim_dir"
+-         cat > "$shim_dir/unzip" <<'EOF'
+-         #!/bin/sh
+-         set -e
+-         if [ "$#" -ne 3 ] || [ "$2" != "-d" ]; then
+-           echo "unzip shim: only 'unzip ARCHIVE -d DIR' is supported, got: $*" >&2
+-           exit 2
+-         fi
+-         mkdir -p "$3"
+-         exec "$(cygpath -u "${SYSTEMROOT:-C:/Windows}")/System32/tar.exe" -xf "$1" -C "$3"
+-         EOF
+-         chmod +x "$shim_dir/unzip"
+-         echo "$shim_dir" >> "$GITHUB_PATH"
+-
+      # Without ccache on PATH, CMake finds no compiler launcher and the build runs uncached
+      - name: Setup Ccache
+        if: ${{ github.workflow != 'NightlyTests' }}
+        continue-on-error: true
+-       uses: hendrikmuhs/ccache-action@v1.2.22
++       uses: hendrikmuhs/ccache-action@v1.2.28
+        with:
+          key: ${{ steps.cache-key.outputs.key }}
+          restore-keys: ${{ steps.cache-key.outputs.key }}
+```
+
+**File**: `.github/workflows/Regression.yml` (modified, +7/-1)
+```diff
+@@ -59,7 +59,13 @@ jobs:
+           fetch_depth: 0
+           ref: ${{ env.GIT_REF }}
+ 
+-      - uses: ./.github/actions/ccache-action
++      # Keep the action definition stable across the base checkout for post-job cleanup.
++      - name: Copy ccache action
++        run: |
++          mkdir -p .cache/actions
++          cp -R .github/actions/ccache-action .cache/actions/
++
++      - uses: ./.cache/actions/ccache-action
+ 
+       - name: Build current release
+         if: ${{ inputs.build_current_release }}
+```
+
+---
+
+### Incident Patch 3: `fccbedd5` (2026-12-15)
+**Commit Message**: Return singleton non-NULL dictionary matches as constants in Parquet and native scans (#30361)
+
+Both Parquet and native DICT_FSST scans evaluate cacheable predicates
+over dictionary entries. When a pure predicate selects exactly one
+non-NULL entry, every surviving row has the same value. Publish that
+value as a constant, keeping the selection in input-row coordinates
+until the scan compacts its output. The validity check happens once when
+the cache is built. NULL matches keep their dictionary representation.
+Adaptive predicates and multiple matching entries follow the dictionary
+path.
+
+Plain native dictionaries can borrow out-of-line string bytes from their
+storage block. Attach a block pin to the dictionary when those bytes can
+be referenced by a result. The pin is shared through the existing
+string-heap ownership mechanism and released with the final reference.
+
+On Graviton3, Clang 15 Release, one thread, warm TPC-H SF1, `WHERE
+l_returnflag='N'`, elapsed time for `sum(length(l_returnflag))` changed
+by -35.5% on native storage, -23.8% on uncompressed Parquet v1, and
+-24.5% on uncompressed Parquet v2. For `any_value(l_returnflag)` the
+changes were -10.4%, -6.7% and -7.3%. The spars
+
+**File**: `benchmark/parquet/dictionary_filter_single_match.benchmark` (added, +15/-0)
+```diff
+@@ -0,0 +1,15 @@
++# name: benchmark/parquet/dictionary_filter_single_match.benchmark
++# description: Aggregate a filtered string with one matching Parquet dictionary entry
++# group: [parquet]
++
++require parquet
++
++load
++COPY (SELECT CASE WHEN i % 2 = 0 THEN 'retained' ELSE 'other' END AS flag FROM range(4000000) t(i))
++TO '${BENCHMARK_DIR}/dictionary_filter_single_match.parquet' (FORMAT parquet, COMPRESSION uncompressed);
++
++run
++SELECT sum(length(flag)) FROM '${BENCHMARK_DIR}/dictionary_filter_single_match.parquet' WHERE flag = 'retained';
++
++result I
++16000000
+```
+
+**File**: `extension/parquet/decoder/dictionary_decoder.cpp` (modified, +9/-6)
+```diff
+@@ -115,7 +115,7 @@ idx_t DictionaryDecoder::GetValidValues(uint8_t *defines, idx_t read_count, idx_
+ 	return valid_count;
+ }
+ 
+-idx_t DictionaryDecoder::Read(uint8_t *defines, idx_t read_count, Vector &result, idx_t result_offset) {
++idx_t DictionaryDecoder::ReadIndices(uint8_t *defines, idx_t read_count, idx_t result_offset) {
+ 	if (!dictionary) {
+ 		throw std::runtime_error("Parquet file is likely corrupted, missing dictionary");
  	}
+@@ -141,6 +141,11 @@ idx_t DictionaryDecoder::Read(uint8_t *defines, idx_t read_count, Vector &result
+ #ifdef DEBUG
+ 	dictionary_selection_vector.Verify(read_count, dictionary_size + can_have_nulls);
+ #endif
++	return valid_count;
++}
++
++idx_t DictionaryDecoder::Read(uint8_t *defines, idx_t read_count, Vector &result, idx_t result_offset) {
++	auto valid_count = ReadIndices(defines, read_count, result_offset);
+ 	if (result_offset == 0) {
+ 		result.Dictionary(dictionary, dictionary_selection_vector, read_count);
+ 		D_ASSERT(result.GetVectorType() == VectorType::DICTIONARY_VECTOR);
+@@ -195,12 +200,10 @@ bool DictionaryDecoder::HasFilter(TableFilterState &state) {
  
- 	bool SupportsReuse() const override {
-@@ -1745,7 +1750,6 @@ class HashJoinGlobalSourceState : public GlobalSourceState {
+ void DictionaryDecoder::Filter(uint8_t *defines, const idx_t read_count, Vector &result, SelectionVector &sel,
+                                idx_t &approved_tuple_count) {
+-	if (!dictionary) {
+-		throw std::runtime_error("Parquet file is likely corrupted, missing dictionary");
+-	}
++	ReadIndices(defines, read_count, 0);
+ 	D_ASSERT(filter_cache);
+-	Read(defines, read_count, result, 0);
+-	filter_cache->Filter(dictionary_selection_vector, sel, approved_tuple_count);
++	filter_cache->FilterDictionary(dictionary, dictionary_selection_vector, read_count, result, sel,
++	                               approved_tuple_count);
+ }
  
- 	//! To determine the number of threads
- 	idx_t probe_count;
--	idx_t parallel_scan_chunk_count;
+ } // namespace duckdb
+```
+
+**File**: `extension/parquet/include/decoder/dictionary_decoder.hpp` (modified, +1/-0)
+```diff
+@@ -50,6 +50,7 @@ class DictionaryDecoder {
  
- 	//! For full/outer synchronization
- 	idx_t full_outer_chunk_idx = DConstants::INVALID_INDEX;
-@@ -1768,7 +1772,6 @@ class HashJoinGlobalSourceState : public GlobalSourceState {
- 		probe_chunk_done = 0;
- 		external_progress.Reset();
- 		probe_count = op.children[0].get().estimated_cardinality;
--		parallel_scan_chunk_count = ClientConfig::GetConfig(context).verify_parallelism ? 1 : 120;
- 		full_outer_chunk_idx = DConstants::INVALID_INDEX;
- 		full_outer_chunk_count = 0;
- 		full_outer_chunk_done = 0;
+ private:
+ 	void CreateFilterCache(TableFilterState &state);
++	idx_t ReadIndices(uint8_t *defines, idx_t read_count, idx_t result_offset);
+ 	idx_t GetValidValues(uint8_t *defines, idx_t read_count, idx_t result_offset);
+ 	void ConvertDictToSelVec(uint32_t *offsets, const SelectionVector &rows, idx_t count);
+ 
+```
+
+**File**: `src/include/duckdb/planner/table_filter_state.hpp` (modified, +7/-0)
+```diff
+@@ -12,6 +12,7 @@
+ #include "duckdb/execution/expression_executor.hpp"
+ #include "duckdb/common/shared_ptr.hpp"
+ #include "duckdb/common/optional.hpp"
++#include "duckdb/common/optional_idx.hpp"
+ 
+ namespace duckdb {
+ 
+@@ -29,6 +30,10 @@ class TableFilterCache {
+ 
+ 	bool IsValidFor(const TableFilterState &state) const;
+ 	void Filter(const SelectionVector &value_indices, SelectionVector &sel, idx_t &count);
++	//! Apply a cache built on dictionary->data. On a nonempty result, sel indexes the original input rows.
++	//! Only those positions may be read. With zero surviving rows, result is untouched.
++	void FilterDictionary(const buffer_ptr<DictionaryEntry> &dictionary, const SelectionVector &value_indices,
++	                      idx_t input_row_count, Vector &result, SelectionVector &sel, idx_t &selected_count);
+ 	void FilterConstant(idx_t value_index, idx_t &count);
+ 	//! Selection indexes runs; row_counts supplies the logical row weight of each run.
+ 	void FilterRuns(const SelectionVector &value_indices, array_ptr<const idx_t> row_counts, SelectionVector &sel,
+@@ -56,6 +61,8 @@ class TableFilterCache {
+ 
+ private:
+ 	friend struct TableFilterState;
++	//! Set only when an immutable predicate selects exactly one dictionary entry and that entry is non-NULL.
++	optional_idx single_matching_value_index;
+ 	shared_ptr<TableFilterCacheIdentity> identity;
+ };
+ 
+```
+
+**File**: `src/planner/table_filter_state.cpp` (modified, +25/-0)
+```diff
+@@ -130,6 +130,24 @@ void TableFilterCache::Filter(const SelectionVector &values, SelectionVector &se
+ 	FilterInternal(values, sel, count);
+ }
+ 
++void TableFilterCache::FilterDictionary(const buffer_ptr<DictionaryEntry> &dictionary,
++                                        const SelectionVector &value_indices, idx_t input_row_count, Vector &result,
++                                        SelectionVector &sel, idx_t &selected_count) {
++	D_ASSERT(selected_count <= input_row_count);
++	D_ASSERT(result.GetType() == dictionary->data.GetType());
++	Filter(value_indices, sel, selected_count);
++	if (selected_count == 0) {
++		return;
++	}
++	if (single_matching_value_index.IsValid()) {
++		auto &values = dictionary->data;
++		ConstantVector::Reference(result, count_t(input_row_count), values, single_matching_value_index.GetIndex(),
++		                          values.size());
++	} else {
++		result.Dictionary(dictionary, value_indices, input_row_count);
++	}
++}
++
+ void TableFilterCache::FilterConstant(idx_t value_index, idx_t &count) {
+ 	if (identity && !identity->valid) {
+ 		throw InternalException("Filter cache outlived its filter state");
+@@ -158,6 +176,13 @@ unique_ptr<TableFilterCache> TableFilterState::CreateCache(Vector &values, idx_t
+ 		auto selected_count = count;
+ 		ColumnSegment::FilterSelection(selected, values, *this, count, selected_count);
+ 		result = make_uniq<BooleanFilterCache>(selected, selected_count, count);
++		// Both storage readers supply flat dictionary entries. A NULL match has no value payload to propagate.
++		if (selected_count == 1 && values.GetVectorType() == VectorType::FLAT_VECTOR) {
++			auto index = selected.get_index(0);
++			if (!FlatVector::IsNull(values, index)) {
++				result->single_matching_value_index = index;
++			}
++		}
+ 	} else {
+ 		result = state.fast_executor->CreateCache(values, count);
+ 	}
+```
+
+**File**: `src/storage/compression/dict_fsst.cpp` (modified, +2/-2)
+```diff
+@@ -236,8 +236,8 @@ static void DictFSSTFilter(ColumnSegment &segment, ColumnScanState &state, idx_t
+ 			    filter_state.CreateCache(scan_state.dictionary->data, scan_state.layout.dict_count);
+ 		}
+ 		const auto &dict_sel = scan_state.GetSelVec(start, vector_count);
+-		scan_state.filter_cache->Filter(dict_sel, sel, sel_count);
+-		result.Dictionary(scan_state.dictionary, dict_sel, vector_count);
++		scan_state.filter_cache->FilterDictionary(scan_state.dictionary, dict_sel, vector_count, result, sel,
++		                                          sel_count);
+ 		return;
+ 	}
+ 	// fallback: scan + filter
+```
+
+**File**: `src/storage/compression/dict_fsst/decompression.cpp` (modified, +6/-0)
+```diff
+@@ -4,6 +4,7 @@
+ #include "duckdb/common/vector/dictionary_vector.hpp"
+ #include "duckdb/common/vector/flat_vector.hpp"
+ #include "duckdb/common/vector/string_vector.hpp"
++#include "duckdb/storage/buffer_manager.hpp"
+ #include "duckdb/storage/table/column_segment.hpp"
+ #include "fsst.h"
+ 
+@@ -245,6 +246,11 @@ bool CompressedStringScanState::EnsureDictionary() {
+ 	LoadStringLengths();
+ 	dictionary = DictionaryVector::CreateReusableDictionary(segment.GetType(), layout.dict_count);
+ 	auto &dict_data = dictionary->data;
++	if (layout.mode == DictFSSTMode::DICTIONARY && !all_values_inlined) {
++		// Out-of-line plain strings borrow bytes from the block, and the dictionary can outlive this scan.
++		auto &buffer_manager = BufferManager::GetBufferManager(segment.GetDatabase());
++		StringVector::AddHandle(dict_data, buffer_manager.Pin(segment.GetBlockHandle()));
++	}
+ 	auto dict_child_data = FlatVector::GetDataMutable<string_t>(dict_data);
+ 	auto &validity = FlatVector::ValidityMutable(dict_data);
+ 	D_ASSERT(layout.dict_count >= 1);
+```
+
+**File**: `test/api/test_compression_select.cpp` (modified, +49/-0)
+```diff
+@@ -98,6 +98,55 @@ TEST_CASE("Sparse DICT_FSST filtering retains strings from an already decoded di
+ 	con.Commit();
+ }
+ 
++TEST_CASE("A singleton filter result keeps a plain native dictionary block pinned",
++          "[storage][compression][dict_fsst]") {
++	auto path = TestCreatePath("dict_fsst_single_match_block.db");
++	DeleteDatabase(path);
++	DuckDB db(path);
++	Connection con(db);
++	REQUIRE_NO_FAIL(con.Query("SET threads=1"));
++	REQUIRE_NO_FAIL(con.Query("SET force_compression='dict_fsst'"));
++	const string prefix = "a long dictionary value ";
++	const auto rows = MaxValue<idx_t>(16384, STANDARD_VECTOR_SIZE);
++	REQUIRE_NO_FAIL(con.Query("CREATE TABLE data AS SELECT '" + prefix + "' || (i % 4)::VARCHAR AS v FROM range(" +
++	                          std::to_string(rows) + ") t(i)"));
++	REQUIRE_NO_FAIL(con.Query("CHECKPOINT"));
++	con.BeginTransaction();
++	auto &table =
++	    Catalog::GetEntry<TableCatalogEntry>(*con.context, QualifiedName(INVALID_CATALOG, DEFAULT_SCHEMA, "data"))
++	        .Cast<DuckTableEntry>();
++	auto &column = table.GetStorage().GetRowGroupCollection()->GetRowGroup(0)->GetRawColumnData(0);
++	auto node = column.GetSegmentTree().GetRootSegment();
++	REQUIRE(node);
++	auto &segment = node->GetNode();
++	auto &memory = segment.GetBlockHandle()->GetMemory();
++	auto readers_before = memory.GetReaders();
++	const Value expected(prefix + "0");
++	{
++		Vector result(LogicalType::VARCHAR);
++		{
++			ColumnScanState state(nullptr, *con.context);
++			state.current = node;
++			state.offset_in_column = node->GetRowStart();
++			segment.InitializeScan(state);
++			auto &scan = state.scan_state->Cast<dict_fsst::CompressedStringScanState>();
++			REQUIRE(scan.layout.mode == dict_fsst::DictFSSTMode::DICTIONARY);
++			auto filter = ExpressionFilter::CreateComparisonFilter(ExpressionType::COMPARE_EQUAL, expected);
++			auto filter_state = TableFilterState::Initialize(*con.context, *filter);
++			SelectionVector sel;
++			idx_t count = STANDARD_VECTOR_SIZE;
++			segment.Filter(state, STANDARD_VECTOR_SIZE, result, sel, count, *filter, *filter_state);
++			REQUIRE(count > 0);
++			REQUIRE(result.GetVectorType() == VectorType::CONSTANT_VECTOR);
++			result.Slice(sel, count);
++		}
++		REQUIRE(memory.GetReaders() == readers_before + 1);
++		REQUIRE(result.GetValue(0) == expected);
++	}
++	REQUIRE(memory.GetReaders() == readers_before);
++	con.Commit();
++}
++
+ static unique_ptr<ColumnSegment> MakeRLETestSegment(DuckDB &db, const CompressionFunction &function,
+                                                     const vector<uint16_t> &counts, idx_t row_count) {
+ 	auto &buffers = BufferManager::GetBufferManager(*db.instance);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #30113** (2026-12-10): Keep MVCC visibility selections alive for retained scan output (@lnkuiper)
-- **PR #30112** (2026-12-10): Speed up Parquet dictionary validation and selection-vector operations (@lnkuiper)
-- **PR #30111** (2026-12-10): Use more workers for in-memory hash join output (@lnkuiper)
-- **PR #30108** (2026-12-10): Skip a duplicate reset of the final pipeline output chunk (@lnkuiper)
-- **PR #30104** (2026-12-09): ADBC: run the driver on the V2 C API only (@h4nsmuller)
-- **PR #30100** (2026-12-09): Set C API introduction version to 2.1.0 for functions added after 2.0.0 (@HendrikLambert)
+- **PR #30388** (closed): Honor collations in DISTINCT window aggregates (@mkhlz)
+- **PR #30386** (2026-12-15): Fix #28551: Avoid unnecessary collation copy on uncollated nested types in min/max (@zaidrain06)
+- **PR #30379** (2026-12-15): Avoid spurious `WAITING` on FetchBlocking first chunk (@dentiny)
+- **PR #30376** (2026-12-15): Skip runtime filter row-count assertions at small vector sizes (@Robinho-MR)
+- **PR #30371** (2026-12-15): fix(stacktrace): demangle symbols when the path contains underscores (@gishor)
+- **PR #30369** (2026-12-15): Evaluate comparisons between columns during Parquet scans (@lnkuiper)
 
 ---
 
@@ -2451,34 +2811,97 @@ and reduces query time from 235 ms to 217 ms (7.5%).
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Catch the out-of-memory error of the C++ eviction test by error type, not by exc
+## X. Avoid rebuilding incoming dependencies in DependencyManager::AlterObject on in-p
 
 **RULE**:
-When implementing operations in `test/api/test_compressed_file_reader.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/catalog/dependency_manager.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d29701b5`: Catch the out-of-memory error of the C++ eviction test by error type, not by exception class. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8d5ba44c`: Avoid rebuilding incoming dependencies in DependencyManager::AlterObject on in-place ALTER. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/api/test_compressed_file_reader.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/catalog/dependency_manager.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-	} catch (std::exception &ex) {
-		ErrorData error(ex);
-		out_of_memory = error.Type() == ExceptionType::OUT_OF_MEMORY;
+// Returns whether this alter is permitted when other catalog entries depend on the target object.
+static bool AlterAllowsDependents(const AlterInfo &alter_info) {
+	switch (alter_info.type) {
+	case AlterType::ALTER_TABLE:
+		switch (alter_info.Cast<AlterTableInfo>().alter_table_type) {
+		case AlterTableType::FOREIGN_KEY_CONSTRAINT:
+		case AlterTableType::ADD_COLUMN:
+		case AlterTableType::SET_DEFAULT:
+			return true;
+		default:
+			return false;
+		}
+	case AlterType::SET_COLUMN_COMMENT:
+	case AlterType::SET_COMMENT:
+		return true;
+	default:
+		return false;
+	}
+}
+
+	const bool identity_changed = !(old_info == new_info);
+	const bool allows_dependents = AlterAllowsDependents(alter_info);
+	if (identity_changed || !allows_dependents) {
+		const bool renames_owning_table =
+		    alter_info.type == AlterType::ALTER_TABLE &&
+		    alter_info.Cast<AlterTableInfo>().alter_table_type == AlterTableType::RENAME_TABLE;
+		// Other entries that depend on us
+		ScanDependents(transaction, old_info, [&](DependencyEntry &dep) {
+			// It makes no sense to have a schema depend on anything
+			D_ASSERT(dep.EntryInfo().type != CatalogType::SCHEMA_ENTRY);
+			const bool exempt_trigger = dep.EntryInfo().type == Cat
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-	} catch (OutOfMemoryException &) {
-		out_of_memory = true;
+	// Other entries that depend on us
+	ScanDependents(transaction, old_info, [&](DependencyEntry &dep) {
+		// It makes no sense to have a schema depend on anything
+		D_ASSERT(dep.EntryInfo().type != CatalogType::SCHEMA_ENTRY);
+
+		bool disallow_alter = true;
+		switch (alter_info.type) {
+		case AlterType::ALTER_TABLE: {
+			auto &alter_table = alter_info.Cast<AlterTableInfo>();
+			switch (alter_table.alter_table_type) {
+			case AlterTableType::FOREIGN_KEY_CONSTRAINT: {
+				// These alters are made as part of a CREATE or DROP table statement when a foreign key column is
+				// present either adding or removing a reference to the referenced primary key table
+				disallow_alter = false;
+				break;
+			}
+			case AlterTableType::ADD_COLUMN:
+			case AlterTableType::SET_DEFAULT: {
+				disallow_alter = false;
+				break;
+			}
+			default:
+				break;
+			}
+			break;
+		}
+		case AlterType::SET_COLUMN_COMMENT:
+		case AlterType::SET_COMMENT: {
+			disallow_alter = false;
+			break;
+		}
+		default:
+			break;
+		}
+		bool renames_owning_table = alter_info.type == AlterType::ALTER_TABLE &&
+		                            alter_info.Cast<AlterTableInfo>().alter_table_type == AlterTableType::RENAME_TABLE;
+		if (dep
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d29701b5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8d5ba44c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

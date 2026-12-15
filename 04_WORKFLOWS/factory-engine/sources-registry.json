@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T09:56:37.043Z",
-    "lastVerified": "2026-12-15T09:56:37.043Z",
+    "lastChecked": "2026-12-15T10:13:40.650Z",
+    "lastVerified": "2026-12-15T10:13:40.650Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -133,8 +133,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T08:46:50.697Z",
-    "lastVerified": "2026-12-15T08:46:50.697Z",
+    "lastChecked": "2026-12-15T10:10:08.509Z",
+    "lastVerified": "2026-12-15T10:10:08.509Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -524,9 +524,9 @@
   "open-policy-agent-gatekeeper": {
     "name": "gatekeeper",
     "officialUrl": "https://github.com/open-policy-agent/gatekeeper",
-    "lastChecked": "2026-12-14T07:20:35.446Z",
+    "lastChecked": "2026-12-15T10:10:01.036Z",
     "revisionIdentifier": "134f98ca",
-    "lastVerified": "2026-12-14T07:20:35.446Z"
+    "lastVerified": "2026-12-15T10:10:01.036Z"
   },
   "nolabs-ai-nono": {
     "name": "nono",
@@ -1688,9 +1688,9 @@
   "sigstore-cosign": {
     "name": "cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
-    "lastChecked": "2026-12-15T03:24:34.325Z",
+    "lastChecked": "2026-12-15T10:10:03.538Z",
     "revisionIdentifier": "0958676c",
-    "lastVerified": "2026-12-15T03:24:34.325Z"
+    "lastVerified": "2026-12-15T10:10:03.538Z"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j/langchain4j",
@@ -4684,9 +4684,9 @@
   "async-rs-async-std": {
     "name": "async-std",
     "officialUrl": "https://github.com/async-rs/async-std",
-    "lastChecked": "2026-12-13T22:57:14.524Z",
+    "lastChecked": "2026-12-15T10:09:53.459Z",
     "revisionIdentifier": "844b5525",
-    "lastVerified": "2026-12-13T22:57:14.524Z"
+    "lastVerified": "2026-12-15T10:09:53.459Z"
   },
   "hf-mistralai-mixtral-8x7b-instruct-v0.1": {
     "name": "mistralai/Mixtral-8x7B-Instruct-v0.1",
@@ -6493,11 +6493,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "duckdb-duckdb": {
-    "name": "duckdb",
+    "name": "duckdb/duckdb",
     "officialUrl": "https://github.com/duckdb/duckdb",
-    "lastChecked": "2026-12-14T05:02:29.365Z",
-    "revisionIdentifier": "bdceff3c",
-    "lastVerified": "2026-12-14T05:02:29.365Z"
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-15T10:10:17.671Z",
+    "lastVerified": "2026-12-15T10:10:17.671Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-duckdb-duckdb",
+    "contentHash": "cbc9138832bfcb0c148b2dd8eca32e2df360ce8895c8b110106d90cf202a0c89",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 12,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "arxanas-git-branchless": {
     "name": "git-branchless",
@@ -9662,5 +9672,29 @@
     "lastChecked": "2026-12-15T09:56:13.020Z",
     "revisionIdentifier": "67e3ee9a",
     "lastVerified": "2026-12-15T09:56:13.020Z"
+  },
+  "webrecorder-pywb": {
+    "name": "webrecorder/pywb",
+    "officialUrl": "https://github.com/webrecorder/pywb",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-15T10:10:01.136Z",
+    "lastVerified": "2026-12-15T10:10:01.136Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-webrecorder-pywb",
+    "contentHash": "2e51a62f8293e2a6dfba6d6de336d088ac7b1a4d2d4d74155619df22cd4363f6",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "rechsteiner-parchment": {
+    "name": "Parchment",
+    "officialUrl": "https://github.com/rechsteiner/Parchment",
+    "lastChecked": "2026-12-15T10:09:58.429Z",
+    "revisionIdentifier": "dfb23ea5",
+    "lastVerified": "2026-12-15T10:09:58.429Z"
   }
 }

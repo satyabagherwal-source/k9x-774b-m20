@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T09:56:41.566Z",
-  "total_records": 4115,
+  "last_updated": "2026-12-15T10:14:50.236Z",
+  "total_records": 4117,
   "domains": {
     "A": {
       "total": 40,
@@ -2342,7 +2342,7 @@
       ]
     },
     "H": {
-      "total": 1084,
+      "total": 1085,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3427,7 +3427,8 @@
         "domain_intelligence-technical-construction-intelligence-vespa-engine-vespa-core-invariants",
         "DOM-H-E4C0EAF4",
         "DOM-H-D98B4473",
-        "domain_intelligence-technical-construction-intelligence-vespa-engine-vespa-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-vespa-engine-vespa-learnings-core-invariants",
+        "DOM-H-0323A2CA"
       ]
     },
     "I": {
@@ -3680,7 +3681,7 @@
       ]
     },
     "J": {
-      "total": 89,
+      "total": 90,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -3770,7 +3771,8 @@
         "DOM-J-604E00C6",
         "domain_intelligence-search-distribution-intelligence-melbahja-seo-learnings-core-invariants",
         "domain_intelligence-search-distribution-intelligence-tmolavi-siteprobe-core-invariants",
-        "domain_intelligence-search-distribution-intelligence-tmolavi-siteprobe-learnings-core-invariants"
+        "domain_intelligence-search-distribution-intelligence-tmolavi-siteprobe-learnings-core-invariants",
+        "DOM-J-9B235A89"
       ]
     },
     "K": {
@@ -10011,8 +10013,8 @@
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "repository": "duckdb/duckdb",
-      "content_hash": "e72d04a772ccbc2c95817f8df7edc049d91e36c2c0cf209ca7be9546a3cb6b7a",
-      "created_at": "2026-12-10T06:27:00.610Z"
+      "content_hash": "e54b79c581b7b2ac8f362557b924fa661281457619a50233e6b70f5693bacf53",
+      "created_at": "2026-12-15T10:10:20.170Z"
     },
     "DOM-D-A827EB1D": {
       "record_id": "DOM-D-A827EB1D",
@@ -16906,8 +16908,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "3c2736b902f6bb1560dfc3148403ec5ae93ae249ce0119a663d8b37d85ebcd7d",
-      "created_at": "2026-12-15T05:49:49.967Z"
+      "content_hash": "ccfe7e1d169db913ab0ab754351e6fc725694b08d9de0121071eee6a875a2434",
+      "created_at": "2026-12-15T10:14:50.236Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -20288,8 +20290,8 @@
       "title": "Architecture Intelligence: duckdb-duckdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-learnings-architecture-intelligence-duckdb-duckdb-learnings-core-i.md",
       "repository": "duckdb-duckdb-learnings",
-      "content_hash": "b133e018b40c9a6230b12eefde6b4b13664c4bf044cce96f81c09a5828f808c0",
-      "created_at": "2026-12-10T06:27:06.079Z"
+      "content_hash": "1e12a6bbae3ed809e99b7264bd1a6caace507934af8aeeb5213e2b30e879dd21",
+      "created_at": "2026-12-15T10:14:48.357Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants",
@@ -26072,8 +26074,8 @@
       "title": "Technical Construction Intelligence: webrecorder/pywb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrecorder-pywb-technical-construction-intelligence-webrecorder-pywb-core-invar.md",
       "repository": "webrecorder/pywb",
-      "content_hash": "2acdcba4b219c5b6558c8945b2dcf78653a17f47d3a55b22049297604f852e24",
-      "created_at": "2026-12-07T06:21:54.073Z"
+      "content_hash": "2393f264733063cefaf7af9df52f5bb6b8ced83f2c3daed669ee50bfaecd52d8",
+      "created_at": "2026-12-15T10:13:37.340Z"
     },
     "domain_intelligence-technical-construction-intelligence-0xcub3-wblock-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-0xcub3-wblock-core-invariants",
@@ -26124,8 +26126,8 @@
       "title": "Technical Construction Intelligence: webrecorder-pywb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrecorder-pywb-learnings-technical-construction-intelligence-webrecorder-pywb-.md",
       "repository": "webrecorder-pywb-learnings",
-      "content_hash": "3ee955ce1fdd5d7024af397ed108fbdfcf4fc027334a7b9ce5fbcc3d49e9ce48",
-      "created_at": "2026-12-07T06:22:04.197Z"
+      "content_hash": "a78520bf20759555ff3d55f9395e9805d6148ff16c7a51a17dacb5788d7aa70c",
+      "created_at": "2026-12-15T10:14:46.263Z"
     },
     "domain_intelligence-technical-construction-intelligence-0xcub3-wblock-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-0xcub3-wblock-learnings-core-invariants",
@@ -73098,6 +73100,82 @@
       "confidence": 0.64,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-15T09:32:50.525Z"
+    },
+    "DOM-J-9B235A89": {
+      "record_id": "DOM-J-9B235A89",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "F",
+          "id": "design",
+          "name": "Design Intelligence"
+        }
+      ],
+      "title": "Double-Encoding of Non-ASCII CSS URLs Under Uppercase Meta Charset (BUG-PYWB-01)",
+      "content": "Parsing extraction points from heterogeneous sources (HTTP headers vs. in-band HTML meta tags) must converge on identical sanitization pipelines before dispatching to codecs.",
+      "content_hash": "a0367aa2b56111e052051cb6ca4dc3488d622950b9150e3f6d4d646f03480ccb",
+      "summary": "`m.group(1)` returned the raw string from the HTML buffer without `.strip().lower()`. While `Content-Type` headers had normalization, the HT -> Parsing extraction points from heterogeneous sources (HTTP headers vs. in-band HTML meta tags) must converge on identical sanitization pipel",
+      "provenance": {
+        "source_uri": "project://webrecorder-pywb/webrecorder-pywb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-15T10:13:40.821Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (webrecorder-pywb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `9982d330`, issue #582, PR #1106. Tests added in `pywb/rewrite/test/test_content_rewriter.py`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "F"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.67,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-15T10:14:09.529Z"
+    },
+    "DOM-H-0323A2CA": {
+      "record_id": "DOM-H-0323A2CA",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Denial of Service via Unbounded Index Scans During Fuzzy Matching (BUG-PYWB-02)",
+      "content": "Never apply query-limiting predicates solely at the pipeline egress; enforce a maximum bounding filter at the pipeline ingress to protect the system against sparse search spaces.",
+      "content_hash": "dd16b97c8d05a1c91767cb535feed72867dd8ec9b18c7ce443bed98e117c6e48",
+      "summary": "The CDX processing pipeline only enforced `cdx_limit` *after* applying query filters. It lacked an upstream `cdx_scan_limit` iterator wrappe -> Never apply query-limiting predicates solely at the pipeline egress; enforce a maximum bounding filter at the pipeline ingress to protect th",
+      "provenance": {
+        "source_uri": "project://webrecorder-pywb/webrecorder-pywb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-15T10:13:40.821Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (webrecorder-pywb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `c67763d2`, PR #1113. Added test suite `pywb/warcserver/index/test/test_fuzzy_scan_limit.py`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-15T10:14:44.196Z"
     }
   }
 }

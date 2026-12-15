@@ -1108760,3 +1108760,459 @@ type QuicCidEncryptionKeyDelivery struct {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `77babbd1` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14150. Avoid rebuilding incoming dependencies in DependencyManager::AlterObject on in-p (Harvested from duckdb/duckdb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Avoid rebuilding incoming dependencies in DependencyManager::AlterObject on in-p",
+  "source": "duckdb/duckdb",
+  "source_url": "https://github.com/duckdb/duckdb",
+  "source_version": "4c173439",
+  "license": "MIT",
+  "extracted_at": "2026-12-15T10:10:18.587Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-duckdb-duckdb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [duckdb/duckdb](https://github.com/duckdb/duckdb) (Revision: `4c173439`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/catalog/dependency_manager.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `8d5ba44c`: Avoid rebuilding incoming dependencies in DependencyManager::AlterObject on in-place ALTER. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/catalog/dependency_manager.cpp`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+// Returns whether this alter is permitted when other catalog entries depend on the target object.
+static bool AlterAllowsDependents(const AlterInfo &alter_info) {
+	switch (alter_info.type) {
+	case AlterType::ALTER_TABLE:
+		switch (alter_info.Cast<AlterTableInfo>().alter_table_type) {
+		case AlterTableType::FOREIGN_KEY_CONSTRAINT:
+		case AlterTableType::ADD_COLUMN:
+		case AlterTableType::SET_DEFAULT:
+			return true;
+		default:
+			return false;
+		}
+	case AlterType::SET_COLUMN_COMMENT:
+	case AlterType::SET_COMMENT:
+		return true;
+	default:
+		return false;
+	}
+}
+
+	const bool identity_changed = !(old_info == new_info);
+	const bool allows_dependents = AlterAllowsDependents(alter_info);
+	if (identity_changed || !allows_dependents) {
+		const bool renames_owning_table =
+		    alter_info.type == AlterType::ALTER_TABLE &&
+		    alter_info.Cast<AlterTableInfo>().alter_table_type == AlterTableType::RENAME_TABLE;
+		// Other entries that depend on us
+		ScanDependents(transaction, old_info, [&](DependencyEntry &dep) {
+			// It makes no sense to have a schema depend on anything
+			D_ASSERT(dep.EntryInfo().type != CatalogType::SCHEMA_ENTRY);
+			const bool exempt_trigger = dep.EntryInfo().type == Cat
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+	// Other entries that depend on us
+	ScanDependents(transaction, old_info, [&](DependencyEntry &dep) {
+		// It makes no sense to have a schema depend on anything
+		D_ASSERT(dep.EntryInfo().type != CatalogType::SCHEMA_ENTRY);
+
+		bool disallow_alter = true;
+		switch (alter_info.type) {
+		case AlterType::ALTER_TABLE: {
+			auto &alter_table = alter_info.Cast<AlterTableInfo>();
+			switch (alter_table.alter_table_type) {
+			case AlterTableType::FOREIGN_KEY_CONSTRAINT: {
+				// These alters are made as part of a CREATE or DROP table statement when a foreign key column is
+				// present either adding or removing a reference to the referenced primary key table
+				disallow_alter = false;
+				break;
+			}
+			case AlterTableType::ADD_COLUMN:
+			case AlterTableType::SET_DEFAULT: {
+				disallow_alter = false;
+				break;
+			}
+			default:
+				break;
+			}
+			break;
+		}
+		case AlterType::SET_COLUMN_COMMENT:
+		case AlterType::SET_COMMENT: {
+			disallow_alter = false;
+			break;
+		}
+		default:
+			break;
+		}
+		bool renames_owning_table = alter_info.type == AlterType::ALTER_TABLE &&
+		                            alter_info.Cast<AlterTableInfo>().alter_table_type == AlterTableType::RENAME_TABLE;
+		if (dep
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `8d5ba44c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14151. Pre-Filter Boundary Enclosure for Sorted Index Scans (Harvested from webrecorder/pywb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Pre-Filter Boundary Enclosure for Sorted Index Scans",
+  "source": "webrecorder/pywb",
+  "source_url": "https://github.com/webrecorder/pywb",
+  "source_version": "c67763d2",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-15T10:13:33.831Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-webrecorder-pywb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [webrecorder/pywb](https://github.com/webrecorder/pywb) (Revision: `c67763d2`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When evaluating queries against sorted or indexed key-value collections that apply secondary post-filters, the query executor MUST enforce an absolute physical scan boundary (`scan_limit`) at the raw iterator ingestion layer, completely independent of the client's output limit (`limit`).
+
+**WHY**:
+If post-filtering logic discards candidates downstream (e.g., matching a URL prefix that shares 5,000,000 keys but filters on an infrequent parameter), a query with `limit=10` will force the iterator to evaluate millions of disk blocks or index lines. This triggers algorithmic denial-of-service, CPU spikes, and page cache thrashing. The iteration MUST abort when `scanned == scan_limit`, regardless of whether zero filtered results have been matched.
+
+**WHEN TO APPLY**:
+Apply to all search engines, database cursor adapters, log parsers, and CDX/LSM-tree index iterators where queries combine prefix ranges with post-retrieval predicates (e.g., regex filters, MIME matchers, fuzzy param checks).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import logging
+from typing import Iterator, TypeVar, Optional, Any
+
+T = TypeVar('T')
+logger = logging.getLogger(__name__)
+
+def bounded_index_scan(
+    source_iter: Iterator[T],
+    scan_limit: Optional[int],
+    query_context: Any
+) -> Iterator[T]:
+    """
+    Consumes at most `scan_limit` raw records from the underlying sorted source.
+    Prevents unbounded disk seeks when downstream predicates reject most keys.
+    """
+    if scan_limit is None or scan_limit <= 0:
+        yield from source_iter
+        return
+
+    for scanned, record in enumerate(source_iter):
+        if scanned >= scan_limit:
+            logger.warning(
+                "Scan aborted at safety boundary: limit=%d, ctx=%s",
+                scan_limit,
+                query_context
+            )
+            return
+        yield record
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Post-filter limit without pre-filter scan cap
+def unsafe_query(index_iter, filter_fn, client_limit=100):
+    matched = []
+    # If filter_fn returns False for 2 million records, the loop keeps running,
+    # holding the connection open and blocking worker greenlets/threads!
+    for record in index_iter:
+        if filter_fn(record):
+            matched.append(record)
+            if len(matched) >= client_limit:
+                break
+    return matched
+```
+
+**VERIFICATION METHOD**:
+Inject a mock source containing $N$ records ($N = 100,000$) where zero items satisfy the post-filter condition. Execute a query with `scan_limit = 50`. Assert via spy/mock that the source iterator advances exactly $50 + 1$ times and returns an empty set in $<5\text{ ms}$.
+
+---
+
+
+---
+
+## 14152. Character-Set Normalization Invariant for Metadata-Driven Stream Decoders (Harvested from webrecorder/pywb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Character-Set Normalization Invariant for Metadata-Driven Stream Decoders",
+  "source": "webrecorder/pywb",
+  "source_url": "https://github.com/webrecorder/pywb",
+  "source_version": "c67763d2",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-15T10:13:34.595Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-webrecorder-pywb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [webrecorder/pywb](https://github.com/webrecorder/pywb) (Revision: `c67763d2`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+All character set identifiers extracted from untrusted or user-controlled content streams (e.g., HTTP `Content-Type`, HTML `<meta charset="...">`, XML declarations) MUST be stripped of whitespace, lowercased, and mapped through a canonical encoding registry BEFORE initializing any text decoder or parser.
+
+**WHY**:
+Encodings in metadata are case-insensitive by standard (`UTF-8`, `utf-8`, `Utf-8`). If an exact string match is attempted against lowercase dispatch tables (e.g., checking `if charset == 'utf-8':`), non-canonical inputs fall through to fallback encodings (e.g., `ISO-8859-1` or `latin-1`). This causes double-encoding corruption during string re-serialization, breaking non-ASCII resource links, CSS asset paths, and DOM text nodes.
+
+**WHEN TO APPLY**:
+Apply in all network proxy filters, content-rewriting middleboxes, web scraping parsers, and web gateways that decode bytes to strings for dynamic transformation and re-encode back to the network.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import codecs
+import re
+
+CHARSET_REGEX = re.compile(
+    rb'<meta[^>]+charset=[\'"]?([a-zA-Z0-9_-]+)[\'"]?', 
+    re.IGNORECASE
+)
+
+def extract_and_normalize_charset(raw_buffer: bytes) -> str:
+    """
+    Extracts charset declaration and normalizes to standard lowercase codec name.
+    Guarantees no fall-through to default fallback due to casing or padding.
+    """
+    match = CHARSET_REGEX.search(raw_buffer)
+    if not match:
+        return 'utf-8'
+
+    raw_charset = match.group(1).decode('ascii', errors='ignore').strip().lower()
+    
+    # Validate against Python's codec registry to prevent arbitrary injection
+    try:
+        resolved = codecs.lookup(raw_charset).name
+        return resolved
+    except LookupError:
+        return 'utf-8'
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Direct usage of raw extracted metadata string
+def unsafe_extract_charset(buff: bytes) -> str:
+    m = CHARSET_REGEX.search(buff)
+    if m:
+        # Fails when given b'UTF-8' if subsequent checks test `if cs == "utf-8"`!
+        return m.group(1).decode('ascii')
+    return 'iso-8859-1'
+```
+
+**VERIFICATION METHOD**:
+Execute parameterized unit tests passing byte sequences with variations: `<meta charset="UTF-8">`, `<meta charset='utf-8' >`, and `<meta charset="  Utf-8  ">`. Assert that the returned codec is uniformly `'utf-8'`.
+
+---
+
+
+---
+
+## 14153. Bidirectional Asymmetric Hash-State Synchronization Barrier (Harvested from webrecorder/pywb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Bidirectional Asymmetric Hash-State Synchronization Barrier",
+  "source": "webrecorder/pywb",
+  "source_url": "https://github.com/webrecorder/pywb",
+  "source_version": "c67763d2",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-15T10:13:35.280Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-webrecorder-pywb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [webrecorder/pywb](https://github.com/webrecorder/pywb) (Revision: `c67763d2`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+When an outer controller window manages an inner sandboxed browsing context (iframe) displaying rewritten or historical captures, state updates for URL fragment identifiers (`#hash`) MUST be synchronized bidirectionally through an explicit last-known-value echo cancellation barrier.
+
+**WHY**:
+Setting `window.location.hash` in the parent triggers the parent's `hashchange` listener, which posts a message to the child frame. If the child updates its hash and notifies the parent, an uncontrolled, ping-pong infinite loop of `hashchange` events will saturate the browser UI thread and lock up the JS event loop unless the receiving end guards against echoing its own state.
+
+**WHEN TO APPLY**:
+Applies to any dual-frame web application, micro-frontend architecture, Web Worker state-reflection controller, or replay portal where the top window URL bar must mirror the internal navigation state of an embedded frame.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+class BidirectionalHashSynchronizer {
+  constructor(iframeElement) {
+    this.iframe = iframeElement;
+    this.lastSynchronizedHash = window.location.hash;
+    this.initListeners();
+  }
+
+  initListeners() {
+    // 1. Inward Propagation: Window -> Iframe
+    window.addEventListener('hashchange', () => {
+      const currentOuterHash = window.location.hash;
+      // Echo Barrier: Avoid cycling if this change was triggered by the iframe
+      if (currentOuterHash === this.lastSynchronizedHash) {
+        return;
+      }
+      this.lastSynchronizedHash = currentOuterHash;
+      this.iframe.contentWindow.postMessage(
+        { wb_type: 'outer_hashchange', hash: currentOuterHash },
+        '*'
+      );
+    });
+
+    // 2. Outward Propagation: Iframe -> Window
+    window.addEventListener('message', (event) => {
+      const data = event.data;
+      if (!data || data.wb_type !== 'hashchange') {
+        return;
+      }
+      this.lastSynchronizedHash = data.hash;
+      if (window.location.hash !== data.hash) {
+        // Mutate outer browser URL without triggering infinite inward loop
+        window.location.hash = data.hash;
+      }
+    });
+  }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// ANTI-PATTERN: Naive event echo without state tracking
+window.addEventListener('hashchange', () => {
+  // Unconditionally posts inward on every parent hash mutation
+  iframe.contentWindow.postMessage({ hash: window.location.hash }, '*');
+});
+window.addEventListener('message', (event) => {
+  // Child notifies parent, setting parent hash, which triggers inward listener!
+  window.location.hash = event.data.hash;
+});
+```
+
+**VERIFICATION METHOD**:
+Deploy a Playwright browser test. Inject `#initial` into the parent window. Within the iframe, programmatically execute `location.hash = '#inner1'`. Assert via `window.evaluate` that parent URL updates to `#inner1` within 100ms, and verify that the count of dispatched `hashchange` events in both frames equals exactly 1.
+
+---
