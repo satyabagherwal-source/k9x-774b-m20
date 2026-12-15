@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T04:53:47.274Z",
+  "last_updated": "2026-12-15T05:09:57.067Z",
   "total_verified_learnings": 9322,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35828,
+  "total_items": 35833,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212405,8 +212405,8 @@
       "slug": "argoproj-argo-workflows",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-workflows",
-      "source_version": "84d49448",
-      "content_hash": "8e2c3c0f92422c541c490c5c143899dc0876c431a176c86b6996979b3302e05d",
+      "source_version": "0cf65ed2",
+      "content_hash": "28b1d617f95b15c718e5bac5bb5cf590a58a765bc9dcea0cb9954c1c7f127d38",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "promoted_rules": [
@@ -212529,6 +212529,11 @@
           "number": 13912,
           "title": "add Simafri to USERS.md",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14106,
+          "title": "fail fast with the Tilt log when an E2E image build fails",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212536,7 +212541,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T03:12:06.149Z",
+      "verified_at": "2026-12-15T05:09:39.376Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212590,10 +212595,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-workflows-verification-protocol-empirical-defect-shield-for-argopr.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-workflows",
       "repository": "argoproj/argo-workflows",
-      "source_version": "84d49448",
-      "content_hash": "976024114550985931e9c7ab41d27120c77c5c54154466169bc3e4356eef54ea",
+      "source_version": "0cf65ed2",
+      "content_hash": "613606d9047ccc5e8ba29d7429162d8dcb4efbe37dc4db10d58571197585eecb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T03:12:07.381Z"
+      "persisted_at": "2026-12-15T05:09:40.624Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants",
@@ -212639,9 +212644,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for argoproj-argo-workflows-learnings",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "ddff9b77acfa82524bea0cca064b6f07538f2b5498dbf9ae6babc712f5a493ef",
+      "content_hash": "b7f60dc9ac507d2ab6db628d08af4b7fb9037cabd7c68796964b4e5f9d17228b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T03:12:13.606Z"
+      "persisted_at": "2026-12-15T05:09:54.097Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
@@ -235430,9 +235435,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f2d5477d797057e97377d4dce8d5f885d5a9ec615b5733a13ac98038cfcf430",
+      "content_hash": "b2729af1fe24642b2a86852bfa049b338db0c67cd488d24e960b0b287e68c1ef",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T04:14:41.673Z"
+      "persisted_at": "2026-12-15T05:09:56.814Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -235442,9 +235447,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "29e170f52199df853934bef4a537243a91373c7ab808c006504e246ff3a16a53",
+      "content_hash": "04ca9546ab7616bdffe21ead90ee3a1f5732adc3528f66d4c420315439ba5e4b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T04:14:41.906Z"
+      "persisted_at": "2026-12-15T05:09:57.067Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -241670,8 +241675,8 @@
       "slug": "trinodb-trino",
       "platform": "github",
       "source_url": "https://github.com/trinodb/trino",
-      "source_version": "dc2e9e07",
-      "content_hash": "d6b4ba31912f0c0b07fab22be5e01dadbf221cf84c40b196ff53a409646273b6",
+      "source_version": "36ecb862",
+      "content_hash": "7459676bbfd9c692118abcee21ba9551e1d17d1ab058ff464f62edb4e94c4ffa",
       "dossier_path": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "promoted_rules": [
@@ -241814,6 +241819,11 @@
           "number": 13904,
           "title": "map block hash tables after appending null",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14107,
+          "title": "Use sort key prefixes in PagesIndex sorting",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241821,7 +241831,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T00:59:17.817Z",
+      "verified_at": "2026-12-15T05:09:44.093Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241863,10 +241873,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "repository": "trinodb/trino",
-      "source_version": "dc2e9e07",
-      "content_hash": "c59787107b08790f3298d8c4341387eaa9af1a359e1f08d224d375f4a0d2508c",
+      "source_version": "36ecb862",
+      "content_hash": "bf7cbde1007f2192607737f6011e1dc9970fc4db4ffe05f850104fdba6930367",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T00:59:18.750Z"
+      "persisted_at": "2026-12-15T05:09:45.004Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino",
@@ -241875,10 +241885,10 @@
       "relative_path": "08_VERIFICATION/trinodb-trino-verification-protocol-empirical-defect-shield-for-trinodb-trino.md",
       "title": "Verification Protocol: Empirical Defect Shield for trinodb/trino",
       "repository": "trinodb/trino",
-      "source_version": "dc2e9e07",
-      "content_hash": "69e88041e21e4c559a3d0ea64bab2c7417aea6f58d7fe3c3bce3a3c91cfbf998",
+      "source_version": "36ecb862",
+      "content_hash": "0465a3abfe1828466e4b32d343bcbb1150aeb227d93b96a2d2e5783dc92f17ef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T00:59:18.999Z"
+      "persisted_at": "2026-12-15T05:09:45.326Z"
     },
     "candidate_directive-semantic-preserve-catch-and-var-binding-identities": {
       "item_id": "candidate_directive-semantic-preserve-catch-and-var-binding-identities",
@@ -268368,9 +268378,9 @@
       "title": "Architecture Intelligence: trinodb-trino-learnings Core Invariants",
       "repository": "trinodb-trino-learnings",
       "source_version": "HEAD",
-      "content_hash": "67acd962301f21ea3e575eaba61cdb1b97efc66acb1c9ae36a6d3e7f1d4ed7dc",
+      "content_hash": "c9b12f2fd0712b808938bfe1a470009cc64f763ab75477a00f675c945845166e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T00:59:23.538Z"
+      "persisted_at": "2026-12-15T05:09:55.369Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino-learnings",
@@ -268380,9 +268390,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for trinodb-trino-learnings",
       "repository": "trinodb-trino-learnings",
       "source_version": "HEAD",
-      "content_hash": "932acf9c56f6ac677ebdf6e601205b9140ee3820ba9ecb8cb917be7796b9687a",
+      "content_hash": "54842d7a632fc28382bd04f4935d88b51e76fc6b3ca2a0a31e2a33bb5d3e506b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T00:59:23.787Z"
+      "persisted_at": "2026-12-15T05:09:55.638Z"
     },
     "learn-github-adobe-structured-data-validator": {
       "learning_id": "learn-github-adobe-structured-data-validator",
@@ -346278,10 +346288,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "repository": "argoproj/argo-workflows",
-      "source_version": "84d49448",
-      "content_hash": "b076be146a7ffcadf941903238f902829ea2a6f6714f5e456a6b3752d800e66f",
+      "source_version": "0cf65ed2",
+      "content_hash": "689aef2e13547d2496a633258306ba4f029e10aa471646b044be9de99205f9fc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T03:12:07.115Z"
+      "persisted_at": "2026-12-15T05:09:40.303Z"
     },
     "candidate_directive-resource-ignore-unspecified-container-timestamps": {
       "item_id": "candidate_directive-resource-ignore-unspecified-container-timestamps",
@@ -346303,9 +346313,9 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "108e23bb7cf50298a5535e92023101b00a26220e87255a1ad12126b44811dfa3",
+      "content_hash": "29430540d3be858b1fc1d0ab380619027cf6f147436611f5b5df2f5cc713a537",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T03:12:13.364Z"
+      "persisted_at": "2026-12-15T05:09:53.846Z"
     },
     "rule-10064": {
       "learning_id": "rule-10064",
@@ -455685,13 +455695,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TR6L-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ST6I-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "92245daba29d0b1a954572945d8f709822515cedfb8d6e97c249c6e6a7faa578",
+      "content_hash": "2dd8657b824c8e196c93bdd9448ff8b8031b24abc6100c9afe390be8378219b5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-15T04:14:41.373Z"
+      "persisted_at": "2026-12-15T05:09:56.538Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -501147,6 +501157,70 @@
       "content_hash": "65c419b42064e785468025df860c0e56cd64d0981435f1296ff096cd3f2fcec0",
       "domain_letter": "D",
       "persisted_at": "2026-12-15T04:53:44.031Z"
+    },
+    "rule-14106": {
+      "learning_id": "rule-14106",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14106,
+      "title": "fail fast with the Tilt log when an E2E image build fails",
+      "source_url": "https://github.com/argoproj/argo-workflows",
+      "source_version": "0cf65ed2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T05:09:39.376Z"
+    },
+    "candidate_directive-fail-fast-with-the-tilt-log-when-an-e2e-image-build-fails": {
+      "item_id": "candidate_directive-fail-fast-with-the-tilt-log-when-an-e2e-image-build-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SGFW-fail-fast-with-the-tilt-log-when-an-e2e-image-build-fails.md",
+      "title": "fail fast with the Tilt log when an E2E image build fails",
+      "repository": "argoproj/argo-workflows",
+      "source_version": "0cf65ed2",
+      "content_hash": "f646431b1715322f6eada1067ccd1b70d5aaff3470a27e2045b794f1533c1eaf",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-15T05:09:40.029Z"
+    },
+    "rule-14107": {
+      "learning_id": "rule-14107",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14107,
+      "title": "Use sort key prefixes in PagesIndex sorting",
+      "source_url": "https://github.com/trinodb/trino",
+      "source_version": "36ecb862",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T05:09:44.093Z"
+    },
+    "candidate_directive-use-sort-key-prefixes-in-pagesindex-sorting": {
+      "item_id": "candidate_directive-use-sort-key-prefixes-in-pagesindex-sorting",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SS1U-use-sort-key-prefixes-in-pagesindex-sorting.md",
+      "title": "Use sort key prefixes in PagesIndex sorting",
+      "repository": "trinodb-trino-learnings",
+      "source_version": "HEAD",
+      "content_hash": "45f15d46c425c1d83cc6f881cd38771a3b2624fc46cee285f758693fe53afc0a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T05:09:55.075Z"
+    },
+    "candidate_directive-ci-fail-fast-with-the-tilt-log-when-an-e2e-image-build-fails": {
+      "item_id": "candidate_directive-ci-fail-fast-with-the-tilt-log-when-an-e2e-image-build-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SQVW-ci-fail-fast-with-the-tilt-log-when-an-e2e-image-build-fails.md",
+      "title": "ci: fail fast with the Tilt log when an E2E image build fails",
+      "repository": "argoproj-argo-workflows-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c9964934b29ecebdbb20356c795f0ab689feb673ee1487b3ff9e3ff402c9e4f4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-15T05:09:53.566Z"
     }
   },
   "ai-builder-brain": {

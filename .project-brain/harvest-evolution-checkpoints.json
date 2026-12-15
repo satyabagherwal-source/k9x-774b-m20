@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T04:53:47.549Z",
+  "last_updated": "2026-12-15T05:09:57.286Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-15T04:04:27.067Z",
@@ -98,7 +98,7 @@
       "staged_for_review": 1
     },
     "argoproj-argo-workflows-learnings.md": {
-      "processed_at": "2026-12-14T03:12:10.949Z",
+      "processed_at": "2026-12-15T05:09:48.299Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-15T04:14:40.801Z",
+      "processed_at": "2026-12-15T05:09:55.903Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -758,7 +758,7 @@
       "staged_for_review": 1
     },
     "trinodb-trino-learnings.md": {
-      "processed_at": "2026-12-14T00:59:22.564Z",
+      "processed_at": "2026-12-15T05:09:54.362Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4898,7 +4898,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10938,
+  "total_dossiers_evaluated": 10941,
   "total_canonical_promoted": 972,
-  "total_staged_for_review": 8124
+  "total_staged_for_review": 8127
 }

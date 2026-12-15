@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T04:53:41.725Z",
-    "lastVerified": "2026-12-15T04:53:41.725Z",
+    "lastChecked": "2026-12-15T05:09:48.080Z",
+    "lastVerified": "2026-12-15T05:09:48.080Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -134,8 +134,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T04:14:30.193Z",
-    "lastVerified": "2026-12-15T04:14:30.193Z",
+    "lastChecked": "2026-12-15T05:09:39.639Z",
+    "lastVerified": "2026-12-15T05:09:39.639Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -198,9 +198,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-14T23:21:46.379Z",
+    "lastChecked": "2026-12-15T05:09:34.534Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-14T23:21:46.379Z"
+    "lastVerified": "2026-12-15T05:09:34.534Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -3428,9 +3428,9 @@
   "mufeedvh-code2prompt": {
     "name": "code2prompt",
     "officialUrl": "https://github.com/mufeedvh/code2prompt",
-    "lastChecked": "2026-12-13T18:40:09.885Z",
+    "lastChecked": "2026-12-15T05:09:24.595Z",
     "revisionIdentifier": "d762d9bb",
-    "lastVerified": "2026-12-13T18:40:09.885Z"
+    "lastVerified": "2026-12-15T05:09:24.595Z"
   },
   "hf-qwen-qwen3-0.6b": {
     "name": "Qwen/Qwen3-0.6B",
@@ -5275,14 +5275,14 @@
     "officialUrl": "https://github.com/trinodb/trino",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-14T00:59:16.632Z",
-    "lastVerified": "2026-12-14T00:59:16.632Z",
+    "lastChecked": "2026-12-15T05:09:42.881Z",
+    "lastVerified": "2026-12-15T05:09:42.881Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trinodb-trino",
-    "contentHash": "d6b4ba31912f0c0b07fab22be5e01dadbf221cf84c40b196ff53a409646273b6",
+    "contentHash": "7459676bbfd9c692118abcee21ba9551e1d17d1ab058ff464f62edb4e94c4ffa",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5855,14 +5855,14 @@
     "officialUrl": "https://github.com/argoproj/argo-workflows",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-14T03:12:04.914Z",
-    "lastVerified": "2026-12-14T03:12:04.914Z",
+    "lastChecked": "2026-12-15T05:09:37.970Z",
+    "lastVerified": "2026-12-15T05:09:37.970Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-argoproj-argo-workflows",
-    "contentHash": "8e2c3c0f92422c541c490c5c143899dc0876c431a176c86b6996979b3302e05d",
+    "contentHash": "28b1d617f95b15c718e5bac5bb5cf590a58a765bc9dcea0cb9954c1c7f127d38",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9181,5 +9181,19 @@
     "lastChecked": "2026-12-15T04:53:22.698Z",
     "revisionIdentifier": "f37692b4",
     "lastVerified": "2026-12-15T04:53:22.698Z"
+  },
+  "giuucmp-seoaudit": {
+    "name": "seoaudit",
+    "officialUrl": "https://github.com/giuucmp/seoaudit",
+    "lastChecked": "2026-12-15T05:09:27.084Z",
+    "revisionIdentifier": "9d5b0d4f",
+    "lastVerified": "2026-12-15T05:09:27.084Z"
+  },
+  "badoo-reaktive": {
+    "name": "Reaktive",
+    "officialUrl": "https://github.com/badoo/Reaktive",
+    "lastChecked": "2026-12-15T05:09:29.598Z",
+    "revisionIdentifier": "9d6cb630",
+    "lastVerified": "2026-12-15T05:09:29.598Z"
   }
 }

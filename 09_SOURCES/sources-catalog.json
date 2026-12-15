@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "dc2e9e07",
+    "sourceVersion": "36ecb862",
     "license": "Apache-2.0",
-    "contentHash": "d6b4ba31912f0c0b07fab22be5e01dadbf221cf84c40b196ff53a409646273b6",
-    "lastHarvestedAt": "2026-12-14T00:59:18.124Z",
+    "contentHash": "7459676bbfd9c692118abcee21ba9551e1d17d1ab058ff464f62edb4e94c4ffa",
+    "lastHarvestedAt": "2026-12-15T05:09:44.404Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {
@@ -5913,10 +5913,10 @@
     "repository": "argoproj/argo-workflows",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-workflows",
-    "sourceVersion": "84d49448",
+    "sourceVersion": "0cf65ed2",
     "license": "Apache-2.0",
-    "contentHash": "8e2c3c0f92422c541c490c5c143899dc0876c431a176c86b6996979b3302e05d",
-    "lastHarvestedAt": "2026-12-14T03:12:06.473Z",
+    "contentHash": "28b1d617f95b15c718e5bac5bb5cf590a58a765bc9dcea0cb9954c1c7f127d38",
+    "lastHarvestedAt": "2026-12-15T05:09:39.701Z",
     "learningId": "learn-github-argoproj-argo-workflows"
   },
   "postgresml-postgresml": {

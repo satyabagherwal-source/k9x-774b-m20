@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T04:53:38.004Z",
-  "total_cycles_completed": 17944,
-  "total_learnings_persisted": 17944,
-  "total_rules_promoted": 15268,
+  "last_updated": "2026-12-15T05:09:44.410Z",
+  "total_cycles_completed": 17946,
+  "total_learnings_persisted": 17946,
+  "total_rules_promoted": 15270,
   "history": [
-    {
-      "timestamp": "2026-12-14T07:20:38.823Z",
-      "repository": "tw93/Mole",
-      "learningId": "learn-github-tw93-mole",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T07:30:35.771Z",
-      "repository": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
-      "learningId": "learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T07:30:38.325Z",
       "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-15T04:53:38.004Z",
       "repository": "arangodb/arangodb",
       "learningId": "learn-github-arangodb-arangodb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T05:09:39.706Z",
+      "repository": "argoproj/argo-workflows",
+      "learningId": "learn-github-argoproj-argo-workflows",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T05:09:44.410Z",
+      "repository": "trinodb/trino",
+      "learningId": "learn-github-trinodb-trino",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

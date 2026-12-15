@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T03:12:12.932Z",
+  "timestamp": "2026-12-15T05:09:53.400Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-argoproj-argo-workflows-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [argoproj-argo-workflows-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T03:12:12.932Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T05:09:53.400Z`  
 > **Learning ID**: `LEARN-EVO-argoproj-argo-workflows-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source**: github ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
-> **Source Version**: `84d49448`  
+> **Source Version**: `0cf65ed2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T03:12:04.918Z  
+> **Timestamp**: 2026-12-15T05:09:38.159Z  
 > **Learning ID**: `learn-github-argoproj-argo-workflows`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T03:12:04.914Z  
+> **Harvest Timestamp**: 2026-12-15T05:09:37.970Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Workflow Engine for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17157 stars
+- **Stars / Engagement**: 17159 stars
 
 ---
 
@@ -1141,14 +1141,13 @@ func validateNoCycles(depGraph map[string][]string) error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17954** (2026-12-13): **docs: add Simafri to USERS.md**
-  *Symptoms*: <!-- markdownlint-disable MD041 -- this is rendered within existing HTML, so allow starting without an H1 -->  See the [pull request guide](https://argo-workflows.readthedocs.io/en/latest/pull-requests/) for details on each item.  - [ ] Ran `make pre-commit -B` (not applicable: one line added to USERS.md) - [x] Signed-off commits with [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) messages - [x] PR title is a conventional commit message (it becomes the release notes entry) - [ ] Unit or e2e tests cover the change (not applicable: docs only) - [ ] For features: an associated issue and a feature description file (not applicable: docs only) - [ ] Opened as draft; will mark "Ready for review" once builds are green  ### Motivation  Simafri, a VPS and managed VPS hosting provider, uses Argo Workflows in production: a CronWorkflow restores the nightly Velero backup of our uptime monitoring cluster into a scratch namespace every night and checks that the restored configuration matches the running one.  ### Modifications  Adds Simafri to the list of organizations in USERS.md, in alphabetical order.  ### Verification  Checked the rendered Markdown and the alphabetical order.  ### Documentation  This PR is itself a documentation change.  ### AI  An AI assistant helped draft this entry; I reviewed it.   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * A
+- **Issue #17966** (2026-12-14): **chore(deps): update module github.com/argoproj/argo-events to v1.9.14 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [github.com/argoproj/argo-events](https://redirect.github.com/argoproj/argo-events) | `v1.9.13` → `v1.9.14` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fargoproj%2fargo-events/v1.9.14?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/github.com%2fargoproj%2fargo-events/v1.9.14?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/go/github.com%2fargoproj%2fargo-events/v1.9.13/v1.9.14?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fargoproj%2fargo-events/v1.9.13/v1.9.14?slim=true) |  ---  ### Release Notes  <details> <summary>argoproj/argo-events (github.com/argoproj/argo-events)</summary>  ### [`v1.9.14`](https://redirect.github.com/argoproj/argo-events/compare/v1.9.13...v1.9.14)  [Compare Source](https://redirect.github.com/argoproj/argo-events/compare/v1.9.13...v1.9.14)  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR is behind base branch, or you tick the reb
   **Post-Mortem & Fix Analysis**:
-  > <!-- pr-readiness-bot -->  <!-- pr-readiness:contributor -->  | Contributor activity in argoproj/argo-workflows | | |---|---:| | PRs (merged / open / closed) | 0 / 1 / 0 | | Issues (opened / commented on) | 0 / 0 | | Others' PRs commented on | 0 | | Account age | 4174 days (since 2015-07-08) | | Association | None |  --- <sub>🤖 Automated PR-readiness helper — it re-checks each time CI finishes. Unit/E2E test results are <b>not</b> covered here. Questions? See [the contributing guide](https://github.com/argoproj/argo-workflows/blob/main/docs/CONTRIBUTING.md) or ask a maintainer.</sub> <!-- Sticky Pull Request Commentpr-readiness-bot -->
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/argoproj/argo-workflows/pull/17954?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  <details> <summa
+  > ## [Codecov](https://app.codecov.io/gh/argoproj/argo-workflows/pull/17966?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 66.20%. Comparing base ([`6cecd40`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/6cecd40929d4f2592cb469030fab128fa6d2692b?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)) to head ([`1da8b8f`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/1da8b8f76774a5dd1485cb5c8b20856992004512?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)).  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff             @@ ##             main   #17966      +/-   
 
-- **Issue #17947** (2026-12-11): **chore(deps): update module github.com/upper/db/v4 to v4.19.5 (main)**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [github.com/upper/db/v4](https://redirect.github.com/upper/db) | `v4.19.4` → `v4.19.5` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fupper%2fdb%2fv4/v4.19.5?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/github.com%2fupper%2fdb%2fv4/v4.19.5?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/go/github.com%2fupper%2fdb%2fv4/v4.19.4/v4.19.5?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fupper%2fdb%2fv4/v4.19.4/v4.19.5?slim=true) |  ---  ### Release Notes  <details> <summary>upper/db (github.com/upper/db/v4)</summary>  ### [`v4.19.5`](https://redirect.github.com/upper/db/blob/HEAD/CHANGELOG.md#v4195---2026-12-10)  [Compare Source](https://redirect.github.com/upper/db/compare/v4.19.4...v4.19.5)  ##### Fixed  - Synchronize SQL template caching during concurrent compilation. - Preserve JSON map arguments and replace stale keys when scanning a new JSON map in MySQL and CockroachDB. - Require complete mapped keys for SQL record updates and deletes that match rows by primary key. - Synchronize logger configuration and settings reads. The
+- **Issue #17965** (2026-12-14): **chore(deps): update dependency prettier to v3.10.3 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [prettier](https://prettier.io) ([source](https://redirect.github.com/prettier/prettier)) | [`3.10.2` → `3.10.3`](https://renovatebot.com/diffs/npm/prettier/3.10.2/3.10.3) | ![age](https://developer.mend.io/api/mc/badges/age/npm/prettier/3.10.3?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/prettier/3.10.3?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/prettier/3.10.2/3.10.3?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/prettier/3.10.2/3.10.3?slim=true) |  ---  ### Release Notes  <details> <summary>prettier/prettier (prettier)</summary>  ### [`v3.10.3`](https://redirect.github.com/prettier/prettier/blob/HEAD/CHANGELOG.md#3103)  [Compare Source](https://redirect.github.com/prettier/prettier/compare/3.10.2...3.10.3)  [diff](https://redirect.github.com/prettier/prettier/compare/3.10.2...3.10.3)  ##### JavaScript: Fix extra semicolon after an ignored exported declaration ([#&#8203;20716](https://redirect.github.com/prettier/prettier/pull/20716) by [@&#8203;MIbtehajNasar](https://redirect.github.com/MIbtehajNasar), [#&#8203;20719](https://redirect.github.co
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1165,30 +1164,431 @@ func validateNoCycles(depGraph map[string][]string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `84d49448` (2026-12-13)
-**Commit Message**: docs: add Simafri to USERS.md (#17954)
+### Incident Patch 1: `b673b8ca` (2026-12-14)
+**Commit Message**: ci: fail fast with the Tilt log when an E2E image build fails (#17927)
 
-Signed-off-by: Simon Vasconcelos Lee <[REDACTED_EMAIL]>
+Signed-off-by: Alan Clucas <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `USERS.md` (modified, +1/-0)
+**File**: `.github/workflows/ci-build.yaml` (modified, +7/-26)
 ```diff
-@@ -189,6 +189,7 @@ Currently, the following organizations are **officially** using Argo Workflows:
- 1. [Semgrep](https://semgrep.com)
- 1. [Sendible](https://sendible.com)
- 1. [Sidecar Technologies](https://hello.getsidecar.com/)
-+1. [Simafri](https://www.simafri.com/en/)
- 1. [smallcase](https://smallcase.com/)
- 1. [Softonic](https://hello.softonic.com/)
- 1. [Sohu](https://www.sohu.com/)
+@@ -417,28 +417,18 @@ jobs:
+       - name: Build images and start Argo in-cluster
+         # tilt builds the production images, deploys them, and then keeps
+         # running through the test steps so its port-forwards (argo-server,
+-        # minio, databases) keep serving the tests over localhost. `tilt wait`
+-        # gates on every resource (image builds, deploys, readiness probes)
+-        # becoming Ready; the step timeout bounds the wait.
++        # minio, databases) keep serving the tests over localhost.
++        # hack/tilt/wait-ready.sh gates on every resource (image builds, deploys,
++        # readiness probes) becoming Ready.
+         run: |
+           tilt up --stream -- --mode=ci --profile=${{matrix.profile}} \
+             --api=${{matrix.use-api}} \
+             --secure=${{matrix.secure || 'false'}} \
+             --auth-mode=${{matrix.auth-mode || 'client'}} \
+             --initless=${{matrix.initless || 'false'}} \
+             --pod-status-capture-finalizer=true > /tmp/tilt.log 2>&1 &
+-          # resources only register once the Tiltfile finishes evaluating; wait
+-          # for one we know is always defined before trusting `--all`, which
+-          # would otherwise pass on the (Tiltfile) resource alone
+-          until tilt get uiresource workflow-controller >/dev/null 2>&1; do
+-            echo "waiting for Tilt to load..."
+-            sleep 2
+-          done
+-          until tilt wait --for=condition=Ready uiresource --all --timeout=15s 2>/dev/null; do
+-            echo "waiting for Tilt resources to become ready..."
+-            tilt get uiresources 2>/dev/null || true
+-            sleep 5
+-          done
++          # fails at once on a build error; gives up before the step timeout
++          hack/tilt/wait-ready.sh 840
+         timeout-minutes: 15
+       - name: Validate release manifests
+         run: make manifests-validate
+@@ -689,17 +679,8 @@ jobs:
+             --auth-mode=client \
+             --base-href=${{ matrix.base-href }} \
+             --pod-status-capture-finalizer=true > /tmp/tilt.log 2>&1 &
+-          # resources only register once the Tiltfile finishes evaluating; wait
+-          # for one we know is always defined before trusting `--all`
+-          until tilt get uiresource workflow-controller >/dev/null 2>&1; do
+-            echo "waiting for Tilt to load..."
+-            sleep 2
+-          done
+-          until tilt wait --for=condition=Ready uiresource --all --timeout=15s 2>/dev/null; do
+-            echo "waiting for Tilt resources to become ready..."
+-            tilt get uiresources 2>/dev/null || true
+-            sleep 5
+-          done
++          # fails at once on a build error; gives up before the step timeout
++          hack/tilt/wait-ready.sh 840
+         timeout-minutes: 15
+       - name: Wait for argo-server
+         # Tilt (--mode=ci) keeps its argo-server port-forward on :2746 serving
+```
+
+**File**: `hack/tilt/wait-ready.sh` (added, +71/-0)
+```diff
+@@ -0,0 +1,71 @@
++#!/usr/bin/env bash
++# Wait for every resource of a running `tilt up` to become ready, for CI.
++#
++# `tilt up` does not retry a failed build until its files change, so a build
++# error fails at once, with that resource's log, instead of polling until the
++# step times out. Tilt's own output goes to a file that the "Failure debug -
++# logs" step prints, so each failure here points there.
++#
++# Usage: hack/tilt/wait-ready.sh [TIMEOUT_SECONDS]
++# Keep TIMEOUT_SECONDS below the step's timeout-minutes, so this reports what is
++# not ready before GitHub kills the step.
++set -euo pipefail
++
++timeout_seconds=${1:-840}
++debug_hint="The full Tilt log is printed by the 'Failure debug - logs' step at the end of this job."
++
++# Print an error annotation (GitHub needs %, CR and LF escaped) and exit.
++fail() {
++  local msg="$1 $debug_hint"
++  msg=${msg//'%'/'%25'}
++  msg=${msg//$'\r'/'%0D'}
++  msg=${msg//$'\n'/'%0A'}
++  echo "::error::$msg"
++  exit 1
++}
++
++show_status() {
++  tilt get uiresources -o custom-columns=NAME:.metadata.name,BUILD:.status.updateStatus,RUNTIME:.status.runtimeStatus 2>/dev/null || true
++}
++
++# Fail with each errored resource's log if any build or deploy has failed.
++check_build_errors() {
++  local errored
++  errored=$(tilt get uiresources -o jsonpath='{range .items[?(@.status.updateStatus=="error")]}{.metadata.name}{"\n"}{end}' 2>/dev/null) || return 0
++  [ -n "$errored" ] || return 0
++  show_status
++  local resource
++  while read -r resource; do
++    echo "::group::Tilt log for $resource (last 100 lines)"
++    tilt logs "$resource" 2>&1 | tail -n 100 || true
++    # the log need not end in a newline, and ::endgroup:: must start a line
++    printf '\n::endgroup::\n'
++  done <<< "$errored"
++  fail "Tilt failed to build or deploy: ${errored//$'\n'/, }. Its log is above."
++}
++
++check_deadline() {
++  if (( SECONDS >= timeout_seconds )); then
++    show_status
++    fail "Tilt resources were not ready after ${timeout_seconds}s: $1"
++  fi
++}
++
++# Resources only register once the Tiltfile finishes evaluating; wait for one
++# we know is always defined before trusting `--all`, which would otherwise pass
++# on the (Tiltfile) resource alone.
++until tilt get uiresource workflow-controller >/dev/null 2>&1; do
++  echo "waiting for Tilt to load..."
++  check_build_errors
++  check_deadline "the Tiltfile did not finish loading."
++  sleep 2
++done
++
++until tilt wait --for=condition=Ready uiresource --all --timeout=15s 2>/dev/null; do
++  echo "waiting for Tilt resources to become ready..."
++  check_build_errors
++  check_deadline "see the BUILD and RUNTIME columns above."
++  show_status
++  sleep 5
++done
++show_status
+```
+
+---
+
+### Incident Patch 2: `b6e99c02` (2026-12-14)
+**Commit Message**: feat(ui): add previous runs section to sensor details page (#14851)
+
+Signed-off-by: puretension <[REDACTED_EMAIL]>
+
+**File**: `.features/pending/14809-sensor-previous-runs.md` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++Component: UI
++Issues: 14809
++Description: Add Previous Runs section to Sensor details page to display workflows triggered by sensors
++Author: [puretension](https://github.com/puretension)
++
++The Sensor details page now lists the Workflows that this Sensor's triggers created, below the Sensor editor.
++Use it to check whether a Sensor is firing and to open the Workflows it produced, instead of going to the workflow list and filtering by label yourself.
++When the Sensor has not triggered anything, the page tells you so.
++The list works the same way as the one on the CronWorkflow details page.
+```
+
+**File**: `ui/src/sensors/sensor-details.tsx` (modified, +24/-1)
+```diff
+@@ -9,13 +9,16 @@ import {uiUrl} from '../shared/base';
+ import {ErrorNotice} from '../shared/components/error-notice';
+ import {Node} from '../shared/components/graph/types';
+ import {Loading} from '../shared/components/loading';
++import {ZeroState} from '../shared/components/zero-state';
+ import {Context} from '../shared/context';
+ import {historyUrl} from '../shared/history';
+-import {Sensor} from '../shared/models';
++import * as models from '../shared/models';
++import {Sensor, Workflow} from '../shared/models';
+ import {services} from '../shared/services';
+ import {useCollectEvent} from '../shared/use-collect-event';
+ import {useEditableObject} from '../shared/use-editable-object';
+ import {useQueryParams} from '../shared/use-query-params';
++import {WorkflowDetailsList} from '../workflows/components/workflow-details-list/workflow-details-list';
+ import {SensorEditor} from './sensor-editor';
+ import {SensorSidePanel} from './sensor-side-panel';
+ 
+@@ -30,6 +33,8 @@ export function SensorDetails({match, location, history}: RouteComponentProps<an
+     const [namespace] = useState(match.params.namespace);
+     const [name] = useState(match.params.name);
+     const [tab, setTab] = useState<string>(queryParams.get('tab'));
++    const [workflows, setWorkflows] = useState<Workflow[]>();
++    const [columns, setColumns] = useState<models.Column[]>([]);
+ 
+     const {object: sensor, setObject: setSensor, resetObject: resetSensor, serialization, edited, lang, setLang} = useEditableObject<Sensor>();
+     const [selectedLogNode, setSelectedLogNode] = useState<Node>(queryParams.get('selectedLogNode'));
+@@ -66,6 +71,16 @@ export function SensorDetails({match, location, history}: RouteComponentProps<an
+             .catch(setError);
+     }, [namespace, name]);
+ 
++    useEffect(() => {
++        (async () => {
++            const workflowList = await services.workflows.list(namespace, null, [`${models.eventsLabels.sensor}=${name}`], {limit: 50});
++            const workflowsInfo = await services.info.getInfo();
++
++            setWorkflows(workflowList.items || []);
++            setColumns(workflowsInfo.columns);
++        })().catch(setError);
++    }, [namespace, name]);
++
+     useCollectEvent('openedSensorDetails');
+ 
+     const selected = (() => {
+@@ -142,6 +157,14 @@ export function SensorDetails({match, location, history}: RouteComponentProps<an
+                         onTabSelected={setTab}
+                     />
+                 )}
++                {workflows &&
++                    (workflows.length === 0 ? (
++                        <ZeroState title='No previous runs'>
++                            <p>No workflows have been triggered by this sensor yet.</p>
++                        </ZeroState>
++                    ) : (
++                        <WorkflowDetailsList workflows={workflows} columns={columns} />
++                    ))}
+             </>
+             {!!selectedLogNode && (
+                 <SensorSidePanel
+```
+
+**File**: `ui/src/shared/models/events.ts` (modified, +5/-0)
+```diff
+@@ -1,5 +1,10 @@
+ import {Arguments, kubernetes, WorkflowTemplateRef} from './index';
+ 
++// labels that Argo Events puts on the resources its Sensor triggers create
++export const eventsLabels = {
++    sensor: 'events.argoproj.io/sensor'
++};
++
+ export interface Event {
+     metadata: kubernetes.ObjectMeta;
+     involvedObject: {
+```
+
+---
+
+### Incident Patch 3: `eb32c07b` (2026-12-14)
+**Commit Message**: docs: make the release page and installation guide install commands work as written (#17850)
+
+Signed-off-by: Alan Clucas <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `Makefile` (modified, +5/-1)
+```diff
+@@ -1136,8 +1136,12 @@ pre-commit: codegen lint docs  ## Run the pre-commit hooks
+ 
+ # release
+ 
++# Read the Docs publishes docs per release branch (release-X.Y), not per tag.
++# Release candidates are tagged on main before that branch exists, so anything
++# that is not a final vX.Y.Z tag links to the docs for main (latest).
+ release-notes: /dev/null
+-	version=$(VERSION) envsubst '$$version' < hack/release-notes.md > release-notes
++	docs_version=$$(echo '$(VERSION)' | sed -nE 's/^v([0-9]+\.[0-9]+)\.[0-9]+$$/release-\1/p'); \
++	version=$(VERSION) docs_version=$${docs_version:-latest} envsubst '$$version $$docs_version' < hack/release-notes.md > release-notes
+ 
+ .PHONY: checksums
+ checksums:
+```
+
+**File**: `docs/installation.md` (modified, +54/-5)
+```diff
+@@ -10,15 +10,64 @@ If you just want to try out Argo Workflows in a non-production environment (incl
+ 
+ #### Official release manifests
+ 
+-To install Argo Workflows, navigate to the [releases page](https://github.com/argoproj/argo-workflows/releases/latest) and find the release you wish to use (the latest full release is preferred). Scroll down to the `Controller and Server` section and execute the `kubectl` commands.
++Choose a release on the [releases page](https://github.com/argoproj/argo-workflows/releases).
++Prefer the newest full release: the highest version number that is not a pre-release.
++
++Set the release in an environment variable, replacing `v4.1.7` with the release you chose:
++
++```bash
++ARGO_WORKFLOWS_VERSION="v4.1.7"
++```
++
++Install the Workflow Controller and Argo Server:
++
++```bash
++kubectl create namespace argo
++kubectl apply --server-side -n argo -f "https://github.com/argoproj/argo-workflows/releases/download/${ARGO_WORKFLOWS_VERSION}/install.yaml"
++```
++
++`--server-side` is required for the [full CRDs](#full-crds).
++
++`install.yaml` gives workflow pods no permissions, so a Workflow you submit now ends in `Error` with `workflowtaskresults.argoproj.io is forbidden`.
++First create the Role on the [workflow RBAC](workflow-rbac.md) page and bind it to the ServiceAccount your Workflows run as.
++The Argo Server asks for a login token: create an [access token](access-token.md) to use the UI or the API, and give its Role the permissions you need, such as `create` on `workflows` to submit Workflows from the UI.
+ 
+ You can use Kustomize to patch your preferred [configurations](managed-namespace.md) on top of the base manifest.
+ 
+ !!! Note "Use a full hash"
+-    If you are using a [remote base](https://github.com/kubernetes-sigs/kustomize/blob/ab519fdc13ded9875e42d70ac8a5b1b9023a2dbb/examples/remoteBuild.md) with Kustomize, you should specify a full commit hash, for example `?ref=960af331a8c0a3f2e263c8b90f1daf4303816ba8`.
+-
+-!!! Warning "`latest` vs stable"
+-    `latest` is the tip of the `main` branch and may not be stable.
++    If you are using a [remote base](https://github.com/kubernetes-sigs/kustomize/blob/ab519fdc13ded9875e42d70ac8a5b1b9023a2dbb/examples/remoteBuild.md) with Kustomize, you should specify the full commit hash of the release, not a tag or a branch name.
++
++This command prints the commit hash of the release:
++
++```bash
++git ls-remote https://github.com/argoproj/argo-workflows "refs/tags/${ARGO_WORKFLOWS_VERSION}"
++```
++
++For `v4.1.7`, the hash is `21748f1a8b8df09c8f8b1d8d3c8d701d93991f29`.
++The manifests in the repository use the `latest` image tag, even at a release commit, so also set the image tags to the release.
++This `kustomization.yaml` is a cluster install of `v4.1.7`:
++
++```yaml
++apiVersion: kustomize.config.k8s.io/v1beta1
++kind: Kustomization
++resources:
++  - https://github.com/argoproj/argo-workflows/manifests/cluster-install?ref=21748f1a8b8df09c8f8b1d8d3c8d701d93991f29
++images:
++  - name: quay.io/argoproj/argocli
++    newTag: v4.1.7
++  - name: quay.io/argoproj/workflow-controller
++    newTag: v4.1.7
++```
++
++Apply it, instead of `install.yaml`, from the directory that contains the file:
++
++```bash
++kubectl create namespace argo
++kubectl apply --server-side -k .
++```
++
++!!! Warning "The `latest` image tag"
++    The `latest` image tag is built from the tip of the `main` branch and may not be stable.
+     In production, you should use a specific release version.
+ 
+ #### Full CRDs
+```
+
+**File**: `hack/release-notes.md` (modified, +27/-21)
+```diff
+@@ -1,47 +1,53 @@
+-# Quick Start
+-
+ ## What's New?
+ 
+-Find out on [our blog](https://blog.argoproj.io) and [changelog](https://github.com/argoproj/argo-workflows/blob/main/CHANGELOG.md).
++The [changelog](https://github.com/argoproj/argo-workflows/blob/main/CHANGELOG.md) lists the changes in this release. For the features of this minor version, read [new features](https://argo-workflows.readthedocs.io/en/$docs_version/new-features/) and the announcement on [our blog](https://blog.argoproj.io).
+ 
+ ## Breaking Changes and Known Issues
+ 
+-Check the [upgrading guide](https://argo-workflows.readthedocs.io/en/latest/upgrading/) and search for [existing issues on GitHub](https://github.com/argoproj/argo-workflows/issues).
++Check the [upgrading guide](https://argo-workflows.readthedocs.io/en/$docs_version/upgrading/) and search for [existing issues on GitHub](https://github.com/argoproj/argo-workflows/issues).
+ 
+ ## Installation
+ 
++These commands install the CLI and the production manifest. To try Argo Workflows on a local cluster, follow the [quick start](https://argo-workflows.readthedocs.io/en/latest/quick-start/) instead.
++
+ ### CLI
+ 
+ #### Mac / Linux
+ 
+-Available via `curl`
++Available via `curl`. The block detects your OS and architecture, downloads the binary and the checksums, verifies the download, unzips it, installs it into your path and removes the downloaded files, then prints the installed version. Each step from the first download on runs only if the one before it succeeds. If you are root, leave out `sudo`.
+ 
+ ```bash
+-# Detect OS
+ ARGO_OS="darwin"
+ if [[ "$(uname -s)" != "Darwin" ]]; then
+   ARGO_OS="linux"
+ fi
+ 
+-# Download the binary
+-curl -sLO "https://github.com/argoproj/argo-workflows/releases/download/$version/argo-$ARGO_OS-amd64.gz"
+-
+-# Unzip
+-gunzip "argo-$ARGO_OS-amd64.gz"
+-
+-# Make binary executable
+-chmod +x "argo-$ARGO_OS-amd64"
+-
+-# Move binary to path
+-mv "./argo-$ARGO_OS-amd64" /usr/local/bin/argo
+-
+-# Test installation
+-argo version
++ARGO_ARCH="$(uname -m)"
++case "$ARGO_ARCH" in
++  x86_64) ARGO_ARCH="amd64" ;;
++  aarch64) ARGO_ARCH="arm64" ;;
++esac
++
++curl -fsSLO "https://github.com/argoproj/argo-workflows/releases/download/$version/argo-$ARGO_OS-$ARGO_ARCH.gz" &&
++  curl -fsSLO "https://github.com/argoproj/argo-workflows/releases/download/$version/argo-workflows-cli-checksums.txt" &&
++  if command -v shasum >/dev/null; then
++    grep "argo-$ARGO_OS-$ARGO_ARCH.gz" argo-workflows-cli-checksums.txt | shasum -a 256 -c -
++  else
++    grep "argo-$ARGO_OS-$ARGO_ARCH.gz" argo-workflows-cli-checksums.txt | sha256sum -c -
++  fi &&
++  gunzip -f "argo-$ARGO_OS-$ARGO_ARCH.gz" &&
++  sudo install -m 0755 "argo-$ARGO_OS-$ARGO_ARCH" /usr/local/bin/argo &&
++  rm "argo-$ARGO_OS-$ARGO_ARCH" argo-workflows-cli-checksums.txt &&
++  argo version
+ ```
+ 
+ ### Controller and Server
+ 
+ ```bash
+ kubectl create namespace argo
+-kubectl apply -n argo -f https://github.com/argoproj/argo-workflows/releases/download/$version/install.yaml
++kubectl apply --server-side -n argo -f https://github.com/argoproj/argo-workflows/releases/download/$version/install.yaml
+ ```
++
++`--server-side` is required. Without it, `kubectl apply` rejects the largest CRDs with `metadata.annotations: Too long` and the Workflow Controller fails to start.
++
++`install.yaml` gives workflow pods no permissions, so a workflow you submit now ends in `Error` with `workflowtaskresults.argoproj.io is forbidden`. First create the Role on the [workflow RBAC](https://argo-workflows.readthedocs.io/en/latest/workflow-rbac/) page and bind it to the service account your workflows run as. The Argo Server asks for a login token: create an [access token](https://argo-workflows.readthedocs.io/en/latest/access-token/) to use the UI or the API, and give its Role the permissions you need, such as `create` on `workflows` to submit Workflows from the UI.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17954** (2026-12-13): docs: add Simafri to USERS.md (@simon-vasconcelos-lee)
-- **PR #17947** (2026-12-11): chore(deps): update module github.com/upper/db/v4 to v4.19.5 (main) (@renovate[bot])
-- **PR #17946** (2026-12-11): chore(deps): update module github.com/expr-lang/expr to v1.18.2 (main) (@renovate[bot])
-- **PR #17945** (2026-12-11): chore(deps): update module golang.org/x/net to v0.64.0 [security] (release-4.1) (@renovate[bot])
-- **PR #17944** (2026-12-11): chore(deps): update module golang.org/x/net to v0.64.0 [security] (release-4.0) (@renovate[bot])
-- **PR #17943** (2026-12-11): chore(deps): update module github.com/aws/aws-sdk-go-v2/config to v1.33.30 (main) (@renovate[bot])
+- **PR #17966** (2026-12-14): chore(deps): update module github.com/argoproj/argo-events to v1.9.14 (main) (@renovate[bot])
+- **PR #17965** (2026-12-14): chore(deps): update dependency prettier to v3.10.3 (main) (@renovate[bot])
+- **PR #17963** (2026-12-14): chore(deps): update dependency minimatch to v11.0.13 (main) (@renovate[bot])
+- **PR #17962** (2026-12-14): chore(deps): update dependency linkify-it to v6.1.1 (main) (@renovate[bot])
+- **PR #17961** (2026-12-14): docs: make the release page and installation guide install commands work as written (cherry-pick #17850 for 4.0) (@argo-cd-cherry-pick-bot[bot])
+- **PR #17960** (2026-12-14): docs: make the release page and installation guide install commands work as written (cherry-pick #17850 for 4.1) (@argo-cd-cherry-pick-bot[bot])
 
 ---
 
@@ -1208,31 +1608,58 @@ Signed-off-by: Simon Vasconcelos Lee <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: add Simafri to USERS.md
+## X. ci: fail fast with the Tilt log when an E2E image build fails
 
 **RULE**:
-When implementing operations in `USERS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci-build.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `84d49448`: docs: add Simafri to USERS.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b673b8ca`: ci: fail fast with the Tilt log when an E2E image build fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `USERS.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci-build.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-1. [Simafri](https://www.simafri.com/en/)
+        # minio, databases) keep serving the tests over localhost.
+        # hack/tilt/wait-ready.sh gates on every resource (image builds, deploys,
+        # readiness probes) becoming Ready.
+          # fails at once on a build error; gives up before the step timeout
+          hack/tilt/wait-ready.sh 840
+          # fails at once on a build error; gives up before the step timeout
+          hack/tilt/wait-ready.sh 840
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        # minio, databases) keep serving the tests over localhost. `tilt wait`
+        # gates on every resource (image builds, deploys, readiness probes)
+        # becoming Ready; the step timeout bounds the wait.
+          # resources only register once the Tiltfile finishes evaluating; wait
+          # for one we know is always defined before trusting `--all`, which
+          # would otherwise pass on the (Tiltfile) resource alone
+          until tilt get uiresource workflow-controller >/dev/null 2>&1; do
+            echo "waiting for Tilt to load..."
+            sleep 2
+          done
+          until tilt wait --for=condition=Ready uiresource --all --timeout=15s 2>/dev/null; do
+            echo "waiting for Tilt resources to become ready..."
+            tilt get uiresources 2>/dev/null || true
+            sleep 5
+          done
+          # resources only register once the Tiltfile finishes evaluating; wait
+          # for one we know is always defined before trusting `--all`
+          until tilt get uiresource workflow-controller >/dev/null 2>&1; do
+            echo "waiting for Tilt to load..."
+            sleep 2
+          done
+          until tilt wait --for=condition=Ready 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `84d49448` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b673b8ca` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
