@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T23:08:23.345Z",
+  "last_updated": "2026-12-15T23:23:59.003Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3471,14 +3471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crate-crate",
-      "content_hash": "f68c034882e4b38a5029c820114a5dfbe63c8867a9fca4e317128fd5a1b98d72",
-      "verified_at": "2026-12-14T18:16:08.496Z",
+      "content_hash": "e86154a9fe1e4d5f8185b37cb8ac1578e07c441ace1a04b490c7f8f491115fd7",
+      "verified_at": "2026-12-15T23:23:59.002Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T18:16:08.496Z"
+      "last_updated": "2026-12-15T23:23:59.002Z"
     },
     "NucleoidAI/Nucleoid": {
       "repository": "NucleoidAI/Nucleoid",
@@ -6066,14 +6066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-events",
-      "content_hash": "c5fa825e19fbeadc817c613b77711b54207c3a0a5896751dd848f71be79f249a",
-      "verified_at": "2026-12-14T20:51:59.836Z",
+      "content_hash": "86c649ea4a97749b16e783819456afecec6e65fe971dcba0338c5eab1b0831da",
+      "verified_at": "2026-12-15T23:23:56.436Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T20:51:59.836Z"
+      "last_updated": "2026-12-15T23:23:56.436Z"
     },
     "HelixDB/helix-db": {
       "repository": "HelixDB/helix-db",
@@ -15216,14 +15216,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vitest-dev-vitest",
-      "content_hash": "354d75d61d3eddd5b172b283cc270457382bb57906fd5eeabe42f95ad4bbb80b",
-      "verified_at": "2026-12-07T17:18:28.606Z",
+      "content_hash": "db7de9876efb5a956f7d22929bc9140194bd940c366b4b2556d3ef92a7458ae3",
+      "verified_at": "2026-12-15T23:23:51.035Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T17:18:28.606Z"
+      "last_updated": "2026-12-15T23:23:51.035Z"
     },
     "Mijick/Popups": {
       "repository": "Mijick/Popups",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T23:08:36.804Z",
+  "last_updated": "2026-12-15T23:24:10.733Z",
   "total_verified_learnings": 9328,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36226,
+  "total_items": 36233,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222528,8 +222528,8 @@
       "slug": "crate-crate",
       "platform": "github",
       "source_url": "https://github.com/crate/crate",
-      "source_version": "8e043cc7",
-      "content_hash": "f68c034882e4b38a5029c820114a5dfbe63c8867a9fca4e317128fd5a1b98d72",
+      "source_version": "ff83b830",
+      "content_hash": "e86154a9fe1e4d5f8185b37cb8ac1578e07c441ace1a04b490c7f8f491115fd7",
       "dossier_path": "07_PROJECT_LEARNING/crate-crate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crate-crate-learnings.md",
       "promoted_rules": [
@@ -222632,6 +222632,11 @@
           "number": 14027,
           "title": "Add release notes for CVE fixes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14251,
+          "title": "RETURNING providing no results for synthetic sub-columns of ARRAY(OBJECT)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222639,7 +222644,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T18:16:08.174Z",
+      "verified_at": "2026-12-15T23:23:58.549Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222693,10 +222698,10 @@
       "relative_path": "08_VERIFICATION/crate-crate-verification-protocol-empirical-defect-shield-for-crate-crate.md",
       "title": "Verification Protocol: Empirical Defect Shield for crate/crate",
       "repository": "crate/crate",
-      "source_version": "8e043cc7",
-      "content_hash": "0c1d24145dad67a80595076b086a1c552c56fe9163272b755cbe1cc73fd99e35",
+      "source_version": "ff83b830",
+      "content_hash": "7b20c36ca4eae87d39b746e4f30257a9a775dde33b0c31f4acfedc151272c3bc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T18:16:09.436Z"
+      "persisted_at": "2026-12-15T23:24:00.322Z"
     },
     "candidate_directive-ci-add-risc-v-64-kernel-and-ovmf-binaries-docker-push-action": {
       "item_id": "candidate_directive-ci-add-risc-v-64-kernel-and-ovmf-binaries-docker-push-action",
@@ -240200,8 +240205,8 @@
       "slug": "argoproj-argo-events",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-events",
-      "source_version": "59cd07d9",
-      "content_hash": "c5fa825e19fbeadc817c613b77711b54207c3a0a5896751dd848f71be79f249a",
+      "source_version": "741df255",
+      "content_hash": "86c649ea4a97749b16e783819456afecec6e65fe971dcba0338c5eab1b0831da",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
       "promoted_rules": [
@@ -240244,6 +240249,11 @@
           "number": 13568,
           "title": "switch to github.com/expr-lang/expr (CVE-2025-29786, CVE-2025-68156)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14250,
+          "title": "update module github.com/itchyny/gojq to v0.12.21",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240251,7 +240261,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T20:51:59.415Z",
+      "verified_at": "2026-12-15T23:23:55.981Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240293,10 +240303,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-architecture-intelligence-argoproj-argo-events-core-invaria.md",
       "title": "Architecture Intelligence: argoproj/argo-events Core Invariants",
       "repository": "argoproj/argo-events",
-      "source_version": "59cd07d9",
-      "content_hash": "231c8e48fa8cd9348ae3753cea305ef2379d4b77e5c5b580a5c4748e05d50e12",
+      "source_version": "741df255",
+      "content_hash": "f43c68a5c14def0ff7a732709654968ef734655dbc39802e65eab141b790b986",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T20:52:00.447Z"
+      "persisted_at": "2026-12-15T23:23:57.317Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events",
@@ -240305,10 +240315,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-events-verification-protocol-empirical-defect-shield-for-argoproj-.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-events",
       "repository": "argoproj/argo-events",
-      "source_version": "59cd07d9",
-      "content_hash": "420ee23cdaae8bba2bc76840b216e7920d8eae314392e1be75ae856ce67f3b91",
+      "source_version": "741df255",
+      "content_hash": "c3c0b8765e1976efcf7dbd00d7e051bbd63cff9ba5cd8d95abbab99747807206",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T20:52:00.691Z"
+      "persisted_at": "2026-12-15T23:23:57.791Z"
     },
     "learn-github-rqlite-rqlite": {
       "learning_id": "learn-github-rqlite-rqlite",
@@ -240577,9 +240587,9 @@
       "title": "Architecture Intelligence: argoproj-argo-events-learnings Core Invariants",
       "repository": "argoproj-argo-events-learnings",
       "source_version": "HEAD",
-      "content_hash": "ccf43e139923b08338a10f403f6c176ad59307468d510708d704882180484dc2",
+      "content_hash": "05768997f8d51463c3d7f74ad7fd15a555ee040bb87411e3a2c0ab8ba9f928e9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T20:52:09.764Z"
+      "persisted_at": "2026-12-15T23:24:07.293Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events-learnings",
@@ -240589,9 +240599,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for argoproj-argo-events-learnings",
       "repository": "argoproj-argo-events-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c9b922a650526d82ab392b2da400d1f38a535d4244ed6ca0a7699fdb903bb5b",
+      "content_hash": "a729891246c0f8da008a5c4bae81100e921312d26ea73408b5403acf60fccea7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T20:52:10.094Z"
+      "persisted_at": "2026-12-15T23:24:07.659Z"
     },
     "learn-huggingface-lilylilith-qi_2-1_anyangle": {
       "learning_id": "learn-huggingface-lilylilith-qi_2-1_anyangle",
@@ -279254,10 +279264,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-crate-crate-quality-verification-intelligence-crate-crate-core-invariants.md",
       "title": "Quality & Verification Intelligence: crate/crate Core Invariants",
       "repository": "crate/crate",
-      "source_version": "1616bdb6",
-      "content_hash": "f401ebbdf6148be8bfbe250e097d901fd0798949104e541dbf94322734dc472c",
+      "source_version": "ff83b830",
+      "content_hash": "6df28f1aa066bae6da11dda17dcbd41c16b2adcd9056352d88f88526bbee4efd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T03:53:06.427Z"
+      "persisted_at": "2026-12-15T23:23:59.864Z"
     },
     "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-learnings-core-invariants",
@@ -286778,8 +286788,8 @@
       "slug": "vitest-dev-vitest",
       "platform": "github",
       "source_url": "https://github.com/vitest-dev/vitest",
-      "source_version": "a176097d",
-      "content_hash": "354d75d61d3eddd5b172b283cc270457382bb57906fd5eeabe42f95ad4bbb80b",
+      "source_version": "be0108d8",
+      "content_hash": "db7de9876efb5a956f7d22929bc9140194bd940c366b4b2556d3ef92a7458ae3",
       "dossier_path": "07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
       "promoted_rules": [
@@ -286822,6 +286832,11 @@
           "number": 12810,
           "title": "fix trace timeline with fake timer",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14249,
+          "title": "don't fail on events after environment is torn down",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -286829,7 +286844,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T17:18:28.208Z",
+      "verified_at": "2026-12-15T23:23:50.475Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286947,10 +286962,10 @@
       "relative_path": "08_VERIFICATION/vitest-dev-vitest-verification-protocol-empirical-defect-shield-for-vitest-dev-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for vitest-dev/vitest",
       "repository": "vitest-dev/vitest",
-      "source_version": "a176097d",
-      "content_hash": "c9d7edbbf56638136a96a56e99fe933209831683ad80e6539ca623ac77c65be1",
+      "source_version": "be0108d8",
+      "content_hash": "62990e6ce3b9b5ffb826e467e00f7589b1f3d130985313f558947a0d3505e2e8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T17:18:29.571Z"
+      "persisted_at": "2026-12-15T23:23:52.312Z"
     },
     "domain_intelligence-quality-verification-intelligence-vitest-dev-vitest-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-vitest-dev-vitest-learnings-core-invariants",
@@ -286984,9 +286999,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vitest-dev-vitest-learnings",
       "repository": "vitest-dev-vitest-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2c0b3cf313200518ef1bc2d00e6d6bb324466d39fd5f645ff1d554531b1cd4a",
+      "content_hash": "8b7408354f9ea4900eb188bb093eab2ca6588acfd48ecf55cde20bcdeaca1225",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T17:18:39.658Z"
+      "persisted_at": "2026-12-15T23:24:05.385Z"
     },
     "agent_contract-agent-contract-agent-field-agentfield-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-agent-field-agentfield-learnings-autonomous-specialist-persona",
@@ -309691,9 +309706,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crate-crate-learnings",
       "repository": "crate-crate-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e592ced51d3c1a9e20f2afb743a8aa1f76eba1907e0304a3be023d6ff99be2d",
+      "content_hash": "31dbd583ff168bdd8b15c69ccc59480c59b3649b5de1f653486a26d0dc66f763",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T16:44:22.745Z"
+      "persisted_at": "2026-12-15T23:24:10.733Z"
     },
     "rule-9245": {
       "learning_id": "rule-9245",
@@ -402512,9 +402527,9 @@
       "title": "Quality & Verification Intelligence: crate-crate-learnings Core Invariants",
       "repository": "crate-crate-learnings",
       "source_version": "HEAD",
-      "content_hash": "672c96b657e2f154488c3b3f1fa4048f9d92022e06281e1a913eb47bed8c157f",
+      "content_hash": "f202103b39fef97c949ba2dde403e2c3eee00479b8fab5caa2b1ba2d3491e352",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T16:44:22.383Z"
+      "persisted_at": "2026-12-15T23:24:10.373Z"
     },
     "rule-11492": {
       "learning_id": "rule-11492",
@@ -420579,10 +420594,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vitest-dev-vitest-architecture-intelligence-vitest-dev-vitest-core-invariants.md",
       "title": "Architecture Intelligence: vitest-dev/vitest Core Invariants",
       "repository": "vitest-dev/vitest",
-      "source_version": "fe3a7b27",
-      "content_hash": "23f4ee914a9484e8592046c14e13280aa64a32d43263171680568ec87b5cf175",
+      "source_version": "be0108d8",
+      "content_hash": "48634885bfc93d883cefacf8adebd4fb80464cd7d161da60b9e40fc022f0ccf4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T10:19:44.246Z"
+      "persisted_at": "2026-12-15T23:23:51.930Z"
     },
     "rule-11969": {
       "learning_id": "rule-11969",
@@ -420682,9 +420697,9 @@
       "title": "Architecture Intelligence: vitest-dev-vitest-learnings Core Invariants",
       "repository": "vitest-dev-vitest-learnings",
       "source_version": "HEAD",
-      "content_hash": "445227533deaef40ed3a0418868795171044637993c52074ed48542a27d947b4",
+      "content_hash": "e319bd600f35e6b746abe644e131a9004e84e346a3a49042444e8d2740afd2b9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T10:19:58.847Z"
+      "persisted_at": "2026-12-15T23:24:05.025Z"
     },
     "candidate_directive-readme-new-product-film": {
       "item_id": "candidate_directive-readme-new-product-film",
@@ -507023,6 +507038,96 @@
       "content_hash": "3ba522d5ed7bed06605bfb53f1ab3b67190beb4246f1397aa49fe9e95be3ec38",
       "domain_letter": "H",
       "persisted_at": "2026-12-15T23:08:30.871Z"
+    },
+    "rule-14249": {
+      "learning_id": "rule-14249",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14249,
+      "title": "don't fail on events after environment is torn down",
+      "source_url": "https://github.com/vitest-dev/vitest",
+      "source_version": "be0108d8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T23:23:50.475Z"
+    },
+    "candidate_directive-don-t-fail-on-events-after-environment-is-torn-down": {
+      "item_id": "candidate_directive-don-t-fail-on-events-after-environment-is-torn-down",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VVL0-don-t-fail-on-events-after-environment-is-torn-down.md",
+      "title": "don't fail on events after environment is torn down",
+      "repository": "vitest-dev-vitest-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d6d468a61065a22294236e44d931faf799aeffc995b912b044f428da6ecef9b5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T23:24:04.646Z"
+    },
+    "rule-14250": {
+      "learning_id": "rule-14250",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14250,
+      "title": "update module github.com/itchyny/gojq to v0.12.21",
+      "source_url": "https://github.com/argoproj/argo-events",
+      "source_version": "741df255",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T23:23:55.981Z"
+    },
+    "candidate_directive-update-module-github-com-itchyny-gojq-to-v0-12-21": {
+      "item_id": "candidate_directive-update-module-github-com-itchyny-gojq-to-v0-12-21",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VPLX-update-module-github-com-itchyny-gojq-to-v0-12-21.md",
+      "title": "update module github.com/itchyny/gojq to v0.12.21",
+      "repository": "argoproj/argo-events",
+      "source_version": "741df255",
+      "content_hash": "5d64cfb14e5b63bf8096f1a7403c88759dae25a2fa0ce63659f9a233d694deb0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T23:23:56.903Z"
+    },
+    "rule-14251": {
+      "learning_id": "rule-14251",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14251,
+      "title": "RETURNING providing no results for synthetic sub-columns of ARRAY(OBJECT)",
+      "source_url": "https://github.com/crate/crate",
+      "source_version": "ff83b830",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T23:23:58.549Z"
+    },
+    "candidate_directive-returning-providing-no-results-for-synthetic-sub-columns-of-array-object": {
+      "item_id": "candidate_directive-returning-providing-no-results-for-synthetic-sub-columns-of-array-object",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VZPF-returning-providing-no-results-for-synthetic-sub-columns-of-array-object.md",
+      "title": "RETURNING providing no results for synthetic sub-columns of ARRAY(OBJECT)",
+      "repository": "crate-crate-learnings",
+      "source_version": "HEAD",
+      "content_hash": "022ee102e119a7f8fb4247c6fdd96f2f8a75901404a0cbe4bd2fb9f59a8adf90",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-15T23:24:09.988Z"
+    },
+    "candidate_directive-deps-update-module-github-com-itchyny-gojq-to-v0-12-21": {
+      "item_id": "candidate_directive-deps-update-module-github-com-itchyny-gojq-to-v0-12-21",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VXBK-deps-update-module-github-com-itchyny-gojq-to-v0-12-21.md",
+      "title": "deps): update module github.com/itchyny/gojq to v0.12.21",
+      "repository": "argoproj-argo-events-learnings",
+      "source_version": "HEAD",
+      "content_hash": "18dd55a98f3eafa3f527257139d1c129bf404d581507865afb2c75820fd44920",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T23:24:06.897Z"
     }
   },
   "ai-builder-brain": {

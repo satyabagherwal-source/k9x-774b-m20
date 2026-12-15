@@ -19229,3 +19229,6 @@
 | `CYCLE-20261215-TACR` | `2026-12-15T22:54:04.203Z` | `pamburus/hl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14246` | Yes (`1425b520...`) |
 | `CYCLE-20261215-TKWI` | `2026-12-15T22:54:17.874Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14247` | Yes (`cb96bb0d...`) |
 | `CYCLE-20261215-BP99` | `2026-12-15T23:08:23.325Z` | `QwikDev/qwik` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14248` | Yes (`66f8b592...`) |
+| `CYCLE-20261215-VL2H` | `2026-12-15T23:23:51.017Z` | `vitest-dev/vitest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14249` | Yes (`db7de987...`) |
+| `CYCLE-20261215-VP8J` | `2026-12-15T23:23:56.419Z` | `argoproj/argo-events` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14250` | Yes (`86c649ea...`) |
+| `CYCLE-20261215-VR7T` | `2026-12-15T23:23:58.985Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14251` | Yes (`e86154a9...`) |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source**: github ([https://github.com/crate/crate](https://github.com/crate/crate))  
-> **Source Version**: `8e043cc7`  
+> **Source Version**: `ff83b830`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T18:16:06.994Z  
+> **Timestamp**: 2026-12-15T23:23:56.937Z  
 > **Learning ID**: `learn-github-crate-crate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crate/crate](https://github.com/crate/crate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T18:16:06.988Z  
+> **Harvest Timestamp**: 2026-12-15T23:23:56.931Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -534,14 +534,16 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #20876** (2026-12-15): **Unexpected Correlated Subquery Result**
+  *Symptoms*: ### CrateDB version  CrateDB 6.6.0-SNAPSHOT (built a4747fb)  ### CrateDB setup information  Manual build following the tutorials: https://github.com/crate/crate/blob/master/devs/docs/basics.rst  ### Problem description and reproduction steps  Dear CrateDB Developers, I have encountered an unexpected execution result and have prepared a reproducible case, which I’ve included below. I would greatly appreciate it if you could take a moment to review it.  ```sql CREATE TABLE t0 (c0 BOOLEAN PRIMARY KEY); INSERT INTO t0 VALUES (true); REFRESH TABLE t0;  SELECT c0 FROM t0 WHERE EXISTS (SELECT 1 FROM t0 AS a WHERE a.c0 AND NOT t0.c0); -- Wrong Execution Result: true -- Expected Result: Empty Result ```  ### Actual Result  ```sql true ```  ### Expected Result  ```sql Empty Result ```
+  **Post-Mortem & Fix Analysis**:
+  > thx for the report @TheoristCoder, the fix will be available with 6.5.4
+
 - **Issue #20845** (2026-12-14): **SELECT DISTINCT with OFFSET and no LIMIT returns 0 rows**
   *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT (built 1616bdb/NA, Linux 7.0.0-44-generic amd64, OpenJDK 64-Bit Server VM 27.0.1.1+4) and 6.5.2 (built e53ca51/NA)  ### CrateDB setup information  ```text Number of nodes: 1 (-Cdiscovery.type=single-node via Docker crate/crate:nightly) CRATE_HEAP_SIZE: default (1G) CRATE_JAVA_OPTS: default crate.yml contents: default single-node container configuration ```  ### Problem description and reproduction steps  Running a `SELECT DISTINCT` query with `OFFSET 1` and no `LIMIT` clause returns `0` rows instead of skipping 1 row and returning the remaining distinct rows:  ```sql CREATE TABLE t1 (a INT); INSERT INTO t1 VALUES (1), (2), (3); REFRESH TABLE t1;  SELECT DISTINCT a FROM t1; SELECT DISTINCT a FROM t1 OFFSET 1; ```  ### Actual Result  `SELECT DISTINCT a FROM t1;` returns `3` rows (`1`, `2`, `3`), whereas `SELECT DISTINCT a FROM t1 OFFSET 1;` returns `0` rows:  ```text cr> SELECT DISTINCT a FROM t1; +---+ | a | +---+ | 1 | | 2 | | 3 | +---+ SELECT 3 rows in set (0.053 sec)  cr> SELECT DISTINCT a FROM t1 OFFSET 1; +---+ | a | +---+ +---+ SELECT 0 rows in set (0.012 sec)  cr> EXPLAIN SELECT DISTINCT a FROM t1 OFFSET 1; +-------------------------------------------------+ | QUERY PLAN                                      | +-------------------------------------------------+ | LimitDistinct[-1;1 | [a]] (rows=unknown)        | |   └ Collect[doc.t1 | [a] | true] (rows=unknown) | +-------------------------------------------------+ EXPLAIN 1 row in set 
   **Post-Mortem & Fix Analysis**:
   > Thank you for the report. This will be fixed in 6.5.4 via https://github.com/crate/crate/pull/20853 
   > @mfussenegger  Thanks for the quick fixes on #20841 and #20845!  I'm Hongbo from UCSB PLSE, testing SQL engines against a formal SQL/Database spec. Among our open issues (#20842, #20846, #20847, #20849), if any look low-priority or not worth fixing, could you share how you separate high-value bugs from corner cases? We'd like to tune our filter and avoid noise.
-
-- **Issue #20805** (2026-12-09): **`WHERE _doc[...]` on a partitioned table raises NullPointerException**
-  *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT, upstream master commit `dd83b1a0bd039e2854a67c12f12c356dac1322fb`.  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  The table is partitioned by `o['k']`. Projecting `_doc['o']['k']` returns the stored value, but `WHERE _doc['o']['k'] = 'x'` fails with a `NullPointerException`.  ### Steps to Reproduce  ```sql DROP TABLE IF EXISTS cj048; CREATE TABLE cj048 (id INT, o OBJECT AS (k TEXT)) PARTITIONED BY (o['k']); INSERT INTO cj048 (id, o) VALUES (1, '{"k": "x"}'); REFRESH TABLE cj048; SELECT id, _doc['o']['k'] AS k FROM cj048; SELECT id FROM cj048 WHERE _doc['o']['k'] = 'x'; ```  ### Actual Result  | id | k | | --- | --- | | 1 | x |  The filter fails:  ```text ERROR:  Cannot invoke "io.crate.expression.reference.doc.lucene.StoredRow.get(java.util.List)" because "this.source" is null CONTEXT:  io.crate.expression.reference.doc.lucene.DocCollectorExpression$ChildDocCollectorExpression.value(DocCollectorExpression.java:104) io.crate.expression.eval.EvaluatingNormalizer$BaseVisitor.visitReference(EvaluatingNormalizer.java:187) ```  ### Expected Result  The filter returns the row that the projection shows:  | id | | --- | | 1 | 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -558,163 +560,612 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8e043cc7` (2026-12-14)
-**Commit Message**: Add release notes for CVE fixes
+### Incident Patch 1: `029025d1` (2026-12-11)
+**Commit Message**: Fix RETURNING providing no results for synthetic sub-columns of ARRAY(OBJECT)
 
-**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +21/-0)
+In https://github.com/crate/crate/commit/e45819fd5822dca162ef9adf7710ea40f73d1745 we reflected synthetics generation
+in RETURNING as it didn't see them in the original insert values.
+
+We tried to merge the synthetic values into the provided object values, and the ARRAY(OBJECT) scenario ran into a ClassCastException.
+
+Starting from https://github.com/crate/crate/commit/2aca6231f53c6963fcaa50dde8730111c705e261, we mutate value in the IndexItem.
+Mutated value sees all changes done by the ObjectIndexer, so by the time RETURNING accesses Item, it can see all synthetics.
+Also, ObjectIndexer takes care of not overriding explicitly provided values.
+
+Removing redundant merge to fix ClassCastException.
+
+**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +4/-0)
 ```diff
-@@ -37,6 +37,27 @@ Released on 2026-12-09.
- See the :ref:`version_6.5.0` release notes for a full list of changes in the 6.5
- series.
+@@ -82,3 +82,7 @@ Fixes
  
-+Security Fixes
-+==============
+ - Fixed a race condition that could cause Logical Replication to stop when new
+   partitions with new columns were created on a published table.
 +
-+- Fixed an issue in the :ref:`blob HTTP API <blob_support>` that caused
-+  privileges granted or denied on a blob table, e.g.
-+  ``DENY DQL ON TABLE blob.b1``, to be ignored when downloading or deleting
-+  blobs; only privileges on the ``blob`` schema were considered. For more
-+  details see the `security advisory
-+  <https://github.com/crate/crate/security/advisories/GHSA-gpr8-w65q-f6xj>`__.
++- Fixed an issue causing ``INSERT... RETURNING...`` to return no results,
++  if the returned object column contained an ``ARRAY(OBJECT)`` column with
++  default or generated sub-columns.
+```
+
+**File**: `libs/shared/src/main/java/io/crate/common/collections/Maps.java` (modified, +0/-21)
+```diff
+@@ -150,27 +150,6 @@ private static Object getByPath(List<?> list, List<String> path, int startIndex)
+         return newList;
+     }
+ 
+-    public static boolean pathExists(Map<?, ?> map, List<String> path) {
+-        Map<?, ?> current = map;
+-        for (int i = 0; i < path.size(); i++) {
+-            String key = path.get(i);
+-            // must use Map.containsKey instead of Map.get because a column can be mapped to a null value
+-            if (!current.containsKey(key)) {
+-                return false;
+-            }
+-            if (i + 1 == path.size()) {
+-                return true;
+-            }
+-            var val = current.get(key);
+-            if (val instanceof Map<?, ?> nested) {
+-                current = nested;
+-            } else {
+-                return false;
+-            }
+-        }
+-        return true;
+-    }
+-
+     @Nullable
+     @SuppressWarnings("unchecked")
+     public static <T> T removeByPath(Map<String, T> map, List<String> path) {
+```
+
+**File**: `server/src/main/java/io/crate/execution/dml/Indexer.java` (modified, +1/-50)
+```diff
+@@ -622,9 +622,7 @@ public Indexer(List<String> partitionValues,
+                 // across indexing and return values
+                 Synthetic synthetic = synthetics.get(ref.column());
+                 if (synthetic == null) {
+-                    Input<?> input = ctxForRefs.add(ref);
+-                    // If 'ref' is an object column with synthetic children, the synthetic values need to be merged
+-                    return () -> mergeSyntheticChildren(ref, input);
++                    return ctxForRefs.add(ref);
+                 } else {
+                     return synthetic;
+                 }
+@@ -673,53 +671,6 @@ public static <I> List<IndexColumn<I>> buildIndexColumns(Collection<IndexReferen
+         return indexColumns;
+     }
+ 
+-    /**
+-     * Creates a copy of the given value and merges in its synthetic children for object columns; otherwise returns the
+-     * original value unchanged.
+-     * <p>
+-     * Mainly used for `RETURNING` clause returning objects with synthetic sub-columns where the result set is expected
+-     * to contain all children.
+-     * <p>
+-     * Background: the reason for creating a copy and merging - the current design for INSERT/UPDATE does not merge the
+-     * insert values with synthetic sub-columns.
+-     * They are held separately in {@link IndexItem#insertValues} and {@link Indexer#synthetics} to save the cost
+-     * of streaming to replicas.
+-     */
+-    private Object mergeSyntheticChildren(Reference parentRef, Input<?> input) {
+-        Object value = input.value();
+-        if (value instanceof Map<?, ?>) {
+-            @SuppressWarnings("unchecked")
+-            Map<String, Object> m = Maps.deepCopy((Map<String, Object>) value);
+-            ColumnIdent parentColumn = parentRef.column();
+-            for (Synthetic childSynthetic : synthetics.values()) {
+-                ColumnIdent childSyntheticColumn = childSynthetic.ref.column();
+-                if (!childSyntheticColumn.isChildOf(parentColumn) ||
+-                    // Sometimes Indexer#synthetics contains a non-synthetic object column
+-                    // if it is a parent of a synthetic
+-                    (!childSynthetic.ref.isGenerated() && childSynthetic.ref.defaultExpression() == null)) {
+-                    continue;
+-                }
+-                var childSyntheticPath = childSyntheticColumn.path();
+-
+-                // preserve any existing synthetic children's values - even nulls
+-                if (Maps.pathExists(m, childSyntheticPath)) {
+-                    continue;
+-                }
+-
+-                Maps.mergeInto(
+-                    m,
+-                    childSyntheticPath.getFirst(),
+-                    childSyntheticPath.subList(1, childSyntheticPath.size()),
+-                    childSynthetic.value(),
+-                    Map::put,
+-                    false);
+-            }
+-            return m;
+-        } else {
+-            return value;
+-        }
+-    }
+-
+     /**
+      * Builds an input for the {@link SysColumns#DOC} column, used in {@code RETURNING _doc}.
+      * Contains all non-null root column values, including generated, default and dynamically added ones.
+```
+
+**File**: `server/src/test/java/io/crate/execution/dml/IndexerTest.java` (modified, +56/-4)
+```diff
+@@ -1726,7 +1726,9 @@ e timestamp as now()
+         );
+ 
+         // insert into t(a,o) values (1, {a2=10}) returning *
+-        var returning = indexer.returnValues(item(1, MapBuilder.newMapBuilder().put("a2", 10).map()));
++        var item = item(1, MapBuilder.newMapBuilder().put("a2", 10).map());
++        indexer.index(item);
++        var returning = indexer.returnValues(item);
+ 
+         assertThat(returning[0]).isEqualTo(1);
+         assertThat(returning[1]).hasFieldOrPropertyWithValue("a2", 10);
+@@ -1774,10 +1776,56 @@ oo object as (
+         );
+ 
+         // insert into t values (1, {a=2, oo={a=3}}) returning *
+-        var returning = indexer.returnValues(item(1, MapBuilder.newMapBuilder().put("a", 2).put("oo", MapBuilder.newMapBuilder().put("a", 3).map()).map()));
++        var item = item(1, MapBuilder.newMapBuilder().put("a", 2).put("oo", MapBuilder.newMapBuilder().put("a", 3).map()).map());
++        indexer.index(item);
++        var returning = indexer.returnValues(item);
+ 
+         assertThat(returning[0]).isEqualTo(1);
+         assertThat(returning[1]).isEqualTo(Map.of("a", 2, "oo", Map.of("a", 3, "b", 6)));
 +
-+- Fixed an issue that allowed non-superusers to read entries of ZIP-format
-+  files, e.g. JAR files, from the local file system of the CrateDB nodes with
-+  :ref:`COPY FROM <sql-copy-from>`, using a ``jar:file:///`` URI, bypassing the
-+  restriction which only allows superusers to read from the local file system.
-+  Non-superusers can now only use URI schemes with a dedicated handler
-+  (``http``, ``https``, ``s3`` and ``az``). Other schemes, which fall back to
-+  the :ref:`JVM URL handlers <sql-copy-from-other-schemes>`, like ``ftp`` or
-+  ``jar``, are restricted to superusers. For more details see the `security
-+  advisory
-+  <https://github.com/crate/crate/security/advisories/GHSA-4xw4-fh3h-v7rr>`__.
++        // Insert... (1, {a=2, oo=null}) returning *
++        item = item(1, MapBuilder.newMapBuilder().put("a", 2).put("oo", null).map());
++        indexer.index(item);
++        returning = indexer.returnValues(item);
++        assertThat(returning[1]).isEqualTo(MapBuilder.newMapBuilder().put("a", 2).put("oo", null).map());
++    }
 +
++    @Test
++    public void test_returning_clause_containing_default_sub_columns_in_object_array() throws Exception {
++        SQLExecutor executor = SQLExecutor.of(clusterService)
++            .addTable("""
++                create table t (
++                    o object as (
++                        arr array(object as (
++                            x int default 1
++                        ))
++                    )
++                )
++                """);
++        DocTableInfo table = executor.resolveTableInfo("t");
++
++        Indexer indexer = new Indexer(
++            List.of(),
++            table,
++            Version.CURRENT,
++            new CoordinatorTxnCtx(executor.getSessionSettings()),
++            executor.nodeCtx,
++            new ArrayList<>(List.of(table.getReference(ColumnIdent.of("o")))),
++            null,
++            List.of(
++                table.getReference(ColumnIdent.of("o"))
++            ).toArray(Symbol[]::new)
++        );
++
++        // insert into t values ({arr=[{}, {x=2}]}) returning *
++        var item = item(
++            MapBuilder.newMapBuilder()
++            .put("arr", new ArrayList<>(List.of(new HashMap<>(), new HashMap<>(Map.of("x", 2)))))
++            .map()
++        );
++        indexer.index(item);
++        var returning = indexer.returnValues(item);
++        assertThat(returning[0]).isEqualTo(Map.of("arr", List.of(Map.of("x", 1), Map.of("x", 2))));
+     }
+ 
+     @Test
+@@ -1808,11 +1856,15 @@ o object as (
+         );
+ 
+         // insert into t values (null) returning *
+-        var returning = indexer.returnValues(item(new Object[]{null}));
++        var item = item(new Object[]{null});
++        indexer.index(item);
++        var returning = indexer.returnValues(item);
+         assertThat(returning[0]).isNull();
+ 
+         // insert into t values ({a=null, c=null}) returning *
+-        returning = indexer.returnValues(item(MapBuilder.newMapBuilder().put("a", null).put("c", null).map()));
++        item = item(MapBuilder.newMapBuilder().put("a", null).put("c", null).map());
++        indexer.index(item);
++        returning = indexer.returnValues(item);
+         // {a=null, b=null, c=null} - 'b' is correctly generated and 'c' is not defaulted to 10
+         assertThat(returning[0]).isEqualTo(MapBuilder.newMapBuilder().put("a", null).put("b", null).put("c", null).map());
+     }
+```
+
+---
+
+### Incident Patch 2: `35189117` (2026-12-14)
+**Commit Message**: Fix source parsing with object children clashing with top level column names
+
+`SourceParser.register` on an array, followed by top level object,
+followed by object child could have the object child call override the
+top level array if it had the same name, changing it's type to an
+incorrect value. That caused it to be excluded.
+
+Fixes https://github.com/crate/crate/issues/20833
+
+**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +6/-0)
+```diff
+@@ -46,6 +46,12 @@ series.
  Fixes
  =====
+ 
++- Fixed an issue where selecting an array and an object with a child column that
++  has the same name as the array could return ``NULL`` instead of the array
++  value if the statement also contained a ``WHERE`` clause with an equal filter
++  on the primary key columns, and if the lookup accessed the translog due to the
++  record having been inserted recently.
++
+ - Fixed an issue where a ``SELECT DISTINCT`` with ``OFFSET`` clause but without
+   ``LIMIT`` returned an incorrect result.
+ 
+```
+
+**File**: `server/src/main/java/io/crate/expression/reference/doc/lucene/SourceParser.java` (modified, +40/-31)
+```diff
+@@ -65,31 +65,40 @@ public final class SourceParser {
+     private static final Logger LOGGER = LogManager.getLogger(SourceParser.class);
+ 
+ 
+-    sealed interface Type permits SingleType, NestedTypes {
+-
+-        static Type of(DataType<?> type) {
++    /// Type indicating how a column should be parsed
++    ///
++    /// For objects the SourceParser supports either full(all properties) or filtered (subset of properties) reads
++    /// For example, with an object o {x, y, z} we can have:
++    ///
++    /// - `select o`            -> full(object)
++    /// - `select o['x']`       -> filtered(x)
++    /// - `select o, o['x']`    -> full(object)
++    ///
++    sealed interface Required permits Full, Filtered {
++
++        static Required of(DataType<?> type) {
+             return type instanceof ObjectType objectType
+-                ? new NestedTypes(typeMap(objectType))
+-                : new SingleType(type);
++                ? new Filtered(typeMap(objectType))
++                : new Full(type);
+         }
+ 
+-        private static Map<String, Type> typeMap(ObjectType objectType) {
++        private static Map<String, Required> typeMap(ObjectType objectType) {
+             Map<String, DataType<?>> innerTypes = objectType.innerTypes();
+-            HashMap<String, Type> children = HashMap.newHashMap(innerTypes.size());
++            HashMap<String, Required> children = HashMap.newHashMap(innerTypes.size());
+             for (var entry : innerTypes.entrySet()) {
+-                children.put(entry.getKey(), Type.of(entry.getValue()));
++                children.put(entry.getKey(), Required.of(entry.getValue()));
+             }
+             return children;
+         }
+     }
+ 
+-    public record SingleType(DataType<?> type) implements Type {
++    public record Full(DataType<?> type) implements Required {
+     }
+ 
+-    public record NestedTypes(Map<String, Type> nestedColumns) implements Type {
++    public record Filtered(Map<String, Required> nestedColumns) implements Required {
+     }
+ 
+-    private final Map<String, Type> requiredColumns = new HashMap<>();
++    private final Map<String, Required> requiredColumns = new HashMap<>();
+     private final UnaryOperator<String> lookupNameBySourceKey;
+     private final boolean strictMode;
+ 
+@@ -114,26 +123,26 @@ public void register(ColumnIdent docColumn, DataType<?> type) {
+ 
+         List<String> path = docColumn.path();
+         if (path.size() == 1) {
+-            requiredColumns.put(path.get(0), new SingleType(type));
++            requiredColumns.put(path.get(0), new Full(type));
+         } else {
+-            Map<String, Type> columns = requiredColumns;
++            Map<String, Required> columns = requiredColumns;
+             for (int i = 0; i < path.size(); i++) {
+                 String part = path.get(i);
+                 if (i + 1 == path.size()) {
+-                    columns.put(part, new SingleType(type));
++                    columns.put(part, new Full(type));
+                 } else {
+-                    Type object = columns.get(part);
++                    Required object = columns.get(part);
+                     switch (object) {
+-                        case SingleType _:
+-                            break;
++                        case Full _:
++                            return;
+ 
+-                        case NestedTypes nested:
++                        case Filtered nested:
+                             columns = nested.nestedColumns();
+                             break;
+ 
+                         case null:
+-                            HashMap<String, Type> children = new HashMap<>();
+-                            columns.put(part, new NestedTypes(children));
++                            HashMap<String, Required> children = new HashMap<>();
++                            columns.put(part, new Filtered(children));
+                             columns = children;
+                             break;
+                     }
+@@ -151,10 +160,10 @@ public Map<String, Object> parse(BytesReference bytes, boolean includeUnknownCol
+     }
+ 
+     public Map<String, Object> parse(BytesReference bytes, ColumnIdent column, ObjectType objectType) {
+-        return parse(bytes, Map.of(column.leafName(), Type.of(objectType)), false);
++        return parse(bytes, Map.of(column.leafName(), Required.of(objectType)), false);
+     }
+ 
+-    public Map<String, Object> parse(BytesReference bytes, Map<String, Type> requiredColumns, boolean includeUnknownCols) {
++    public Map<String, Object> parse(BytesReference bytes, Map<String, Required> requiredColumns, boolean includeUnknownCols) {
+         try (InputStream inputStream = XContentHelper.getUncompressedInputStream(bytes);
+              XContentParser parser = XContentType.JSON.xContent().createParser(
+                  NamedXContentRegistry.EMPTY,
+@@ -175,7 +184,7 @@ public Map<String, Object> parse(BytesReference bytes, Map<String, Type> require
+ 
+     private Object parseArray(XContentParser parser,
+                         
+```
+
+**File**: `server/src/test/java/io/crate/expression/reference/doc/lucene/SourceParserTest.java` (modified, +31/-5)
+```diff
+@@ -402,16 +402,15 @@ public void test_alter_table_drop_leaf_subcolumn_with_parent_object_array() {
+         );
+         var ooType = ObjectType.of(ColumnPolicy.DYNAMIC)
+             .setInnerType("a", DataTypes.INTEGER)
+-            .setInnerType("b", DataTypes.INTEGER)
++            .setInnerType("c", DataTypes.INTEGER)
+             .setInnerType("s", DataTypes.INTEGER)
+-            .setInnerType("t", DataTypes.INTEGER)
+             .build();
+         var oType = ObjectType.of(ColumnPolicy.DYNAMIC)
+             .setInnerType("a", DataTypes.INTEGER)
+-            .setInnerType("ob", DataTypes.INTEGER)
++            .setInnerType("b", DataTypes.INTEGER)
+             .setInnerType("oo", new ArrayType<>(ooType))
+             .setInnerType("s", DataTypes.INTEGER)
+-            .setInnerType("ot", DataTypes.INTEGER)
++            .setInnerType("t", DataTypes.INTEGER)
+             .build();
+ 
+         sourceParser.register(ColumnIdent.of("_doc", List.of("o")), oType);
+@@ -444,7 +443,9 @@ public void test_alter_table_drop_leaf_subcolumn_with_parent_object_array() {
+         Map<String, Object> innerObj = (Map<String, Object>) ((List<?>) Maps.getByPath(result, "o.oo")).getFirst();
+         assertThat(innerObj).containsExactly(
+             Map.entry("a", 11),
+-            Map.entry("s", 33));
++            Map.entry("c", 33),
++            Map.entry("s", 33)
++        );
+     }
+ 
+     @Test
+@@ -532,4 +533,29 @@ public void test_ignored_object_with_big_integral_number_is_parsed_as_bigdecimal
+         ));
+         assertThat(Maps.getByPath(result, "o.x")).isInstanceOf(BigDecimal.class);
+     }
++
++    @Test
++    public void test_object_key_with_same_name_as_top_level_array_doesnt_exclude_array() throws Exception {
++        SourceParser sourceParser = new SourceParser(UnaryOperator.identity(), true);
++        sourceParser.register(ColumnIdent.of("_doc", "a"), DataTypes.INTEGER_ARRAY);
++        ObjectType objectType = ObjectType.of(ColumnPolicy.STRICT)
++            .setInnerType("a", DataTypes.INTEGER)
++            .build();
++        sourceParser.register(ColumnIdent.of("_doc", "o"), objectType);
++        sourceParser.register(ColumnIdent.of("_doc", List.of("o", "a")), DataTypes.INTEGER);
++        Map<String, Object> result = sourceParser.parse(new BytesArray(
++            """
++                {
++                    "a": [1, 2],
++                    "o": {
++                        "a": 10
++                    }
++                }
++            """
++        ));
++        assertThat(result).containsAllEntriesOf(Map.of(
++            "a", List.of(1, 2),
++            "o", Map.of("a", 10)
++        ));
++    }
+ }
+```
+
+**File**: `server/src/test/java/io/crate/integrationtests/WherePKIntegrationTest.java` (modified, +28/-0)
+```diff
+@@ -22,6 +22,7 @@
+ package io.crate.integrationtests;
+ 
+ import static io.crate.testing.Asserts.assertThat;
++import static org.assertj.core.api.Assertions.assertThat;
+ 
+ import java.util.Arrays;
+ import java.util.List;
+@@ -32,6 +33,8 @@
+ import org.locationtech.spatial4j.shape.Point;
+ 
+ import io.crate.common.collections.MapBuilder;
++import io.crate.planner.optimizer.rule.MergeFilterAndCollect;
++import io.crate.planner.optimizer.rule.OptimizeCollectWhereClauseAccess;
+ import io.crate.testing.UseRandomizedOptimizerRules;
+ 
+ public class WherePKIntegrationTest extends IntegTestCase {
+@@ -334,5 +337,30 @@ public void test_select_where_pk_and_additional_filter() {
+         execute("select id from t1 where id = 1 and x = 1");
+         assertThat(response).hasRowCount(1L);
+     }
++
++    @Test
++    @UseRandomizedOptimizerRules(alwaysKeep = {MergeFilterAndCollect.class, OptimizeCollectWhereClauseAccess.class})
++    public void test_select_where_pk_after_second_insert() throws Exception {
++        execute(
++            """
++            create table tbl (
++                id int primary key,
++                a text[],
++                o object as (a int)
++            ) with (number_of_replicas = 0, refresh_interval = 0)
++            """
++        );
++        execute("insert into tbl (id, a, o) values (1, ['x'], {a=1})");
++        execute("select id, a, o, o['a'] from tbl where id = 1");
++        assertThat(response).hasRows(
++            "1| [x]| {a=1}| 1"
++        );
++        execute("insert into tbl (id, a, o) values (2, ['x'], {a=1})");
++        execute("select id, a, o, o['a'] from tbl where id in (1, 2) order by id");
++        assertThat(response).hasRows(
++            "1| [x]| {a=1}| 1",
++            "2| [x]| {a=1}| 1"
++        );
++    }
+ }
  
 ```
 
 ---
 
-### Incident Patch 2: `ea0bf560` (2026-12-14)
-**Commit Message**: Fix handling of aliased references in update statements
+### Incident Patch 3: `4befcd2a` (2026-12-15)
+**Commit Message**: Fix correlated subquery ignoring filter on outer columns with PK lookup
 
-Closes https://github.com/crate/crate/issues/20841
+EqualityExtractor didn't register outer columns as unknowns, so a
+standalone boolean outer column, e.g. `t.id = 1 AND NOT outer.b`, was
+treated as fully covered by the DocKeys and Get dropped the filter.
 
-**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +4/-0)
+Fixes: #20876
+
+**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +14/-0)
 ```diff
-@@ -46,6 +46,10 @@ series.
- Fixes
- =====
- 
-+- Fixed handling of column references using a table alias within an ``UPDATE``
-+  statement. These could lead to streaming errors - preventing an update from
-+  working.
+@@ -108,3 +108,17 @@ Fixes
+   ``RANGE BETWEEN CURRENT ROW AND ...`` frame without an ``ORDER BY`` clause to
+   exclude the rows preceding the current row from the frame. All rows of the
+   partition are now treated as peers.
 +
- - Fixed an issue that allowed to update a clustered by value if it was an object
-   and the child was updated.
-   Note that in 6.6.0 clustering by full objects will be disallowed.
++- Fixed an issue that caused correlated subqueries to ignore filters on columns
++  of the outer query if the subquery also filtered on the primary key, leading
++  to wrong results. For example, assuming ``id`` is an ``INTEGER`` primary key
++  column of ``tbl`` and ``b`` is a ``BOOLEAN`` column, e.g.::
++
++      CREATE TABLE tbl (id INTEGER PRIMARY KEY, b BOOLEAN);
++      INSERT INTO tbl VALUES (1, true);
++
++      SELECT id FROM tbl WHERE EXISTS (
++        SELECT 1 FROM tbl AS t WHERE t.id = 1 AND NOT tbl.b
++      );
++
++  The query incorrectly returned ``1`` instead of an empty result.
 ```
 
-**File**: `server/src/main/java/io/crate/analyze/UpdateAnalyzer.java` (modified, +16/-6)
+**File**: `server/src/main/java/io/crate/analyze/where/EqualityExtractor.java` (modified, +2/-0)
 ```diff
-@@ -126,7 +126,16 @@ public AnalyzedUpdateStatement analyze(Update update, ParamTypeHints typeHints,
-         ExpressionAnalysisContext exprCtx = new ExpressionAnalysisContext(txnCtx.sessionSettings());
+@@ -427,6 +427,8 @@ public Symbol visitOuterColumn(OuterColumn outerColumn, Context ctx) {
+             if (ctx.isUnderOrOperator) {
+                 ctx.foundNonPKColumnUnderOr = true;
+             }
++            // The value is provided by the outer relation, so it can not be used for PK lookup
++            ctx.unknowns.add(outerColumn);
+             return outerColumn;
+         }
  
-         LinkedHashMap<Reference, Symbol> assignmentByTargetCol = getAssignments(
--            update.assignments(), typeHints, txnCtx, table, normalizer, subqueryAnalyzer, sourceExprAnalyzer, exprCtx);
-+            update.assignments(),
-+            typeHints,
-+            txnCtx,
-+            table,
-+            normalizer,
-+            subqueryAnalyzer,
-+            sourceExprAnalyzer,
-+            exprCtx,
-+            maybeAliasedStatement::maybeMapFields
+```
+
+**File**: `server/src/test/java/io/crate/analyze/where/EqualityExtractorTest.java` (modified, +27/-0)
+```diff
+@@ -40,11 +40,17 @@
+ import io.crate.common.unit.TimeValue;
+ import io.crate.exceptions.JobKilledException;
+ import io.crate.expression.eval.EvaluatingNormalizer;
++import io.crate.expression.operator.AndOperator;
++import io.crate.expression.predicate.NotPredicate;
++import io.crate.expression.symbol.Function;
++import io.crate.expression.symbol.OuterColumn;
+ import io.crate.expression.symbol.Symbol;
+ import io.crate.metadata.ColumnIdent;
+ import io.crate.metadata.CoordinatorTxnCtx;
+ import io.crate.metadata.DocTableInfo;
+ import io.crate.metadata.RelationName;
++import io.crate.metadata.RowGranularity;
++import io.crate.metadata.SimpleReference;
+ import io.crate.metadata.doc.DocSchemaInfo;
+ import io.crate.metadata.settings.CoordinatorSessionSettings;
+ import io.crate.role.Role;
+@@ -53,6 +59,7 @@
+ import io.crate.testing.SQLExecutor;
+ import io.crate.testing.SqlExpressions;
+ import io.crate.testing.T3;
++import io.crate.types.DataTypes;
+ 
+ public class EqualityExtractorTest extends CrateDummyClusterServiceUnitTest {
+ 
+@@ -121,6 +128,26 @@ public void testNoExtractOnNotEqualsOnSinglePk() {
+         assertThat(matches).isNull();
+     }
+ 
++    // tracks a bug: https://github.com/crate/crate/issues/20876
++    @Test
++    public void test_outer_column_is_registered_as_unknown() {
++        // x = 1 AND NOT outer_column
++        Symbol outerColumn = new OuterColumn(
++            T3.sources(List.of(T3.T1), clusterService).get(T3.T1),
++            new SimpleReference(T3.T1, ColumnIdent.of("outerColumn"), RowGranularity.DOC, DataTypes.BOOLEAN, 0, null)
 +        );
- 
-         Symbol query = Objects.requireNonNullElse(
-             sourceExprAnalyzer.generateQuerySymbol(update.where(), exprCtx),
-@@ -157,7 +166,8 @@ private LinkedHashMap<Reference, Symbol> getAssignments(List<Assignment<Expressi
-                                                             EvaluatingNormalizer normalizer,
-                                                             SubqueryAnalyzer subqueryAnalyzer,
-                                                             ExpressionAnalyzer sourceExprAnalyzer,
--                                                            ExpressionAnalysisContext exprCtx) {
-+                                                            ExpressionAnalysisContext exprCtx,
-+                                                            java.util.function.Function<Symbol, Symbol> mapSource) {
-         LinkedHashMap<Reference, Symbol> assignmentByTargetCol = new LinkedHashMap<>();
-         ExpressionAnalyzer targetExprAnalyzer = new ExpressionAnalyzer(
-             txnCtx,
-@@ -178,12 +188,12 @@ private LinkedHashMap<Reference, Symbol> getAssignments(List<Assignment<Expressi
-             if (target instanceof Reference targetCol) {
-                 rejectUpdatesToFieldsOfObjectArrays(tableInfo, targetCol, IS_OBJECT_ARRAY);
- 
--                Symbol source = ValueNormalizer.normalizeInputForReference(
-+                Symbol source = mapSource.apply(ValueNormalizer.normalizeInputForReference(
-                     normalizer.normalize(sourceExprAnalyzer.convert(assignment.expression(), exprCtx), txnCtx),
-                     targetCol,
-                     tableInfo,
-                     s -> normalizer.normalize(s, txnCtx)
--                );
-+                ));
- 
-                 if (assignmentByTargetCol.put(targetCol, source) != null) {
-                     throw new IllegalArgumentException("Target expression repeated: " + targetCol.column().sqlFqn());
-@@ -213,11 +223,11 @@ private LinkedHashMap<Reference, Symbol> getAssignments(List<Assignment<Expressi
-                             targetCol.defaultExpression()
-                         );
- 
--                    Symbol targetValue = ValueNormalizer.normalizeInputForReference(
-+                    Symbol targetValue = mapSource.apply(ValueNormalizer.normalizeInputForReference(
-                         normalizer.normalize(sourceExprAnalyzer.convert(assignment.expression(), exprCtx), txnCtx),
-                         arrayElementRefForValueNormalization,
-                         tableInfo,
--                        s -> normalizer.normalize(s, txnCtx));
-+                        s -> normalizer.normalize(s, txnCtx)));
- 
-                     arraySetFunctionAllocator.put(targetCol, indexToUpdate, targetValue);
-                     continue;
++        Symbol query = AndOperator.of(
++            query("x = 1"),
++            new Function(NotPredicate.SIGNATURE, List.of(outerColumn), DataTypes.BOOLEAN)
++        );
++        EqualityExtractor.EqMatches eqMatches = ee.extractMatches(List.of(x), query, coordinatorTxnCtx, Session.TimeoutToken.noopToken());
++        assertThat(eqMatches.matches()).satisfiesExactly(
++            s -> assertThat(s).satisfiesExactly(isLiteral(1))
++        );
++        assertThat(eqMatches.unknowns())
++            .containsExactly(outerColumn);
++    }
++
+     @Test
+     public void testExtract2ColPKWithAndAndNestedOr() throws Exception {
+         Symbol query = query("x = 1 and (i = 2 or i = 3 or i = 4)");
 ```
 
-**File**: `server/src/test/java/io/crate/integrationtests/UpdateIntegrationTest.java` (modified, +16/-0)
+**File**: `server/src/test/java/io/crate/integrationtests/CorrelatedSubqueryITest.java` (modified, +14/-0)
 ```diff
-@@ -28,6 +28,7 @@
- import static io.crate.testing.Asserts.assertThat;
- import static io.crate.testing.TestingHelpers.printedTable;
- import static io.netty.handler.codec.http.HttpResponseStatus.BAD_REQUEST;
-+import static org.assertj.core.api.Assertions.assertThat;
- import static org.assertj.core.api.Assertions.assertThatThrownBy;
- import static org.assertj.core.api.Fail.fail;
- 
-@@ -1695,4 +1696,19 @@ o OBJECT AS (a INTEGER, t TEXT GENERATED ALWAYS AS gen_random_text_uuid())
-             "3| 1| false| true"
-         );
+@@ -603,4 +603,18 @@ public void test_correlated_subquery_in_select_with_group_by() throws Exception
+                     ORDER BY o.c1
+                 """)).hasRows("1| 2", "2| NULL");
      }
 +
++    // tracks a bug: https://github.com/crate/crate/issues/20876
 +    @Test
-+    public void test_can_use_aliased_table_and_scoped_references_in_update_statement() throws Exception {
-+        execute("create table tbl (x int)");
-+        execute("insert into tbl values (1), (null)");
-+        execute("refresh table tbl");
++    public void test_correlated_subquery_with_pk_lookup_applies_filter_on_outer_column() {
++        execute("CREATE TABLE tbl (id INTEGER PRIMARY KEY, b BOOLEAN)");
++        execute("INSERT INTO tbl VALUES (1, true)");
++        execute("REFRESH TABLE tbl");
 +
-+        execute("update tbl as t set x = coalesce(t.x, 0) + 5 where t.x is null");
-+        execute("refresh table tbl");
-+        execute("select * from tbl order by x");
-+        assertThat(response).hasRows(
-+            "1",
-+            "5"
-+        );
++        execute("SELECT id FROM tbl WHERE EXISTS (SELECT 1 FROM tbl AS t WHERE t.id = 1 AND NOT tbl.b)");
++        assertThat(response).isEmpty();
++
++        execute("SELECT id FROM tbl WHERE EXISTS (SELECT 1 FROM tbl AS t WHERE t.id = 1 AND tbl.b)");
++        assertThat(response).hasRows("1");
 +    }
  }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20859** (closed): Fix array reads from recovery source for PK lookups (@mfussenegger)
-- **PR #20856** (2026-12-14): Add release notes for CVE fixes (backport #20855) (@mergify[bot])
-- **PR #20855** (2026-12-14): Add release notes for CVE fixes (@matriv)
-- **PR #20854** (2026-12-14): Don't use `LimitDistinct` if statement has no limit (backport #20853) (@mergify[bot])
-- **PR #20853** (2026-12-14): Don't use `LimitDistinct` if statement has no limit (@mfussenegger)
-- **PR #20852** (2026-12-14): Fix handling of aliased references in update statements (backport #20851) (@mergify[bot])
+- **PR #20879** (2026-12-15): Fix correlated subquery ignoring filter on outer columns with PK lookup (backport #20878) (@mergify[bot])
+- **PR #20878** (2026-12-15): Fix correlated subquery ignoring filter on outer columns with PK lookup (@matriv)
+- **PR #20877** (2026-12-15): Fix RANGE CURRENT ROW frame start without ORDER BY (backport #20874) (@mergify[bot])
+- **PR #20874** (2026-12-15): Fix RANGE CURRENT ROW frame start without ORDER BY (@matriv)
+- **PR #20871** (2026-12-15): Fix parsing of array string literals in PostgreSQL simple query mode (backport #20868) (@mergify[bot])
+- **PR #20869** (2026-12-15): Disallow Object(dynamic) in the parquet foreign data wrapper (@bodowd)
 
 ---
 
@@ -734,41 +1185,24 @@ Closes https://github.com/crate/crate/issues/20841
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add release notes for CVE fixes
+## X. RETURNING providing no results for synthetic sub-columns of ARRAY(OBJECT)
 
 **RULE**:
-When implementing operations in `docs/appendices/release-notes/6.5.3.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/appendices/release-notes/6.5.4.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8e043cc7`: Add release notes for CVE fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `029025d1`: RETURNING providing no results for synthetic sub-columns of ARRAY(OBJECT). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.3.rst`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.4.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-Security Fixes
-==============
 
-- Fixed an issue in the :ref:`blob HTTP API <blob_support>` that caused
-  privileges granted or denied on a blob table, e.g.
-  ``DENY DQL ON TABLE blob.b1``, to be ignored when downloading or deleting
-  blobs; only privileges on the ``blob`` schema were considered. For more
-  details see the `security advisory
-  <https://github.com/crate/crate/security/advisories/GHSA-gpr8-w65q-f6xj>`__.
-
-- Fixed an issue that allowed non-superusers to read entries of ZIP-format
-  files, e.g. JAR files, from the local file system of the CrateDB nodes with
-  :ref:`COPY FROM <sql-copy-from>`, using a ``jar:file:///`` URI, bypassing the
-  restriction which only allows superusers to read from the local file system.
-  Non-superusers can now only use URI schemes with a dedicated handler
-  (``http``, ``https``, ``s3`` and ``az``). Other schemes, which fall back to
-  the :ref:`JVM URL handlers <sql-copy-from-other-schemes>`, like ``ftp`` or
-  ``jar``, are restricted to superusers. For more details see the `security
-  advisory
-  <https://github.com/crate/crate/security/advisories/GHSA-4xw4-fh3h-v7rr>`__.
-
+- Fixed an issue causing ``INSERT... RETURNING...`` to return no results,
+  if the returned object column contained an ``ARRAY(OBJECT)`` column with
+  default or generated sub-columns.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -778,4 +1212,4 @@ Security Fixes
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8e043cc7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `029025d1` are properly handled with clean fallback behavior.

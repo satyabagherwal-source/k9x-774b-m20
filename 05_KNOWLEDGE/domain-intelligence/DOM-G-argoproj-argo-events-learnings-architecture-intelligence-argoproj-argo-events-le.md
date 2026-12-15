@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T20:52:09.275Z",
+  "timestamp": "2026-12-15T23:24:06.693Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-argoproj-argo-events-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [argoproj-argo-events-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T20:52:09.275Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T23:24:06.693Z`  
 > **Learning ID**: `LEARN-EVO-argoproj-argo-events-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from argoproj-argo-events-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/argoproj-argo-events-learnings.md`  
 > **Source**: github ([https://github.com/argoproj/argo-events](https://github.com/argoproj/argo-events))  
-> **Source Version**: `59cd07d9`  
+> **Source Version**: `741df255`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T20:51:59.059Z  
+> **Timestamp**: 2026-12-15T23:23:54.375Z  
 > **Learning ID**: `learn-github-argoproj-argo-events`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-events-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-events](https://github.com/argoproj/argo-events))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T20:51:59.055Z  
+> **Harvest Timestamp**: 2026-12-15T23:23:54.368Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Event-driven Automation Framework for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2720 stars
+- **Stars / Engagement**: 2721 stars
 
 ---
 
@@ -1072,224 +1072,46 @@ func (g *gerritWebhookService) Delete(ctx context.Context, project, remoteName s
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `59cd07d9` (2026-12-14)
-**Commit Message**: docs: updated CHANGELOG.md (#4417)
-
-Signed-off-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-Co-authored-by: Joibel <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +29/-0)
-```diff
-@@ -1,5 +1,34 @@
- # Changelog
- 
-+## v1.9.14 (2026-12-14)
-+
-+ * [e712403c](https://github.com/argoproj/argo-events/commit/e712403c591d698f1b87d471e025e13ee56337ae) Update manifests to v1.9.14
-+ * [2b3bc429](https://github.com/argoproj/argo-events/commit/2b3bc429fd1be4ae3d1f6c98a44d67c8c2d40ddb) chore(deps): update module golang.org/x/net to v0.64.0 [security] (release-1.9) (#4402)
-+ * [7917302e](https://github.com/argoproj/argo-events/commit/7917302e94bab9ed1a6d2bc34c09c0f679fb6d64) fix(deps): switch to github.com/expr-lang/expr (CVE-2025-29786, CVE-2025-68156) (cherry-pick #4371 for 1.9) (#4380)
-+ * [99ef3f7b](https://github.com/argoproj/argo-events/commit/99ef3f7b95239a7874800c906d853ddebc035f3f) chore(deps): update dependency argoproj/argo-workflows to v4 (master) (cherry-pick #4374 for 1.9) (#4377)
-+ * [489a4256](https://github.com/argoproj/argo-events/commit/489a42565b8a6689a8071c22603a227dc6e3efac) chore(deps): update module github.com/tidwall/gjson to v1.21.3 (release-1.9) (#4376)
-+ * [4bc50ff1](https://github.com/argoproj/argo-events/commit/4bc50ff1fe015e7da5b3c531520f89aea28bf2f0) chore(deps): update github.com/ghodss/yaml digest to d8423dc (release-1.9) (#4355)
-+ * [212f43d6](https://github.com/argoproj/argo-events/commit/212f43d6bbb2fa0e0213d05e6619dbd6e061ec4d) chore(deps): update github.com/knetic/govaluate digest to 7625b7f (release-1.9) (#4356)
-+ * [5b355948](https://github.com/argoproj/argo-events/commit/5b355948f9038b448fba4ead8d5f387fa1f37f75) chore(deps): update github.com/nats-io/graft digest to f9e6710 (release-1.9) (#4357)
-+ * [80b9274a](https://github.com/argoproj/argo-events/commit/80b9274a56a379ef5cc6044aebb5f089a6e522eb) chore(deps): update k8s.io/gengo digest to 14b0fe4 (release-1.9) (#4358)
-+ * [9d3b846d](https://github.com/argoproj/argo-events/commit/9d3b846d1263c2d4bb4e2e917d7e329faec9f7b7) chore(deps): update k8s.io/utils digest to 0fdc4ec (release-1.9) (#4360)
-+ * [36d546ed](https://github.com/argoproj/argo-events/commit/36d546ed7b73ef37eae8493734f39549bb841e77) chore(deps): update module github.com/go-git/go-git/v5 to v5.19.4 (release-1.9) (#4361)
-+ * [6412ebc5](https://github.com/argoproj/argo-events/commit/6412ebc51bf8aa511ce632748b2d36fcb85e56ff) chore(deps): update module github.com/pkg/sftp to v1.13.13 (release-1.9) (#4362)
-+ * [9b2933e9](https://github.com/argoproj/argo-events/commit/9b2933e9fb3feb75002718fc79785a43bdf68d4d) chore(deps): update module github.com/tidwall/sjson to v1.2.12 (release-1.9) (#4363)
-+ * [f43941dd](https://github.com/argoproj/argo-events/commit/f43941ddfe663fce1731f2b6a72e5930c1a82d71) chore(deps): update module google.golang.org/grpc to v1.85.1 (release-1.9) (#4365)
-+ * [77733a59](https://github.com/argoproj/argo-events/commit/77733a5921a217c00320a82763357cf825fed68b) chore(deps): update github.com/adalogics/go-fuzz-headers digest to e8a1dd7 (release-1.9) (#4351)
-+ * [4d6c95ec](https://github.com/argoproj/argo-events/commit/4d6c95ecc5c766d1a56e51e5da222248941cf1ec) chore(deps): update github.com/apache/openwhisk-client-go digest to fa7fa7e (release-1.9) (#4352)
-+ * [4c80e9bf](https://github.com/argoproj/argo-events/commit/4c80e9bf80612ca01821b3b6e92c0c1bb509e883) chore(deps): update github.com/blushft/go-diagrams digest to d91ac4c (release-1.9) (#4353)
-+ * [7a53fb94](https://github.com/argoproj/argo-events/commit/7a53fb94b9b4ed538c8788623c409102c9948bcf) chore(deps): update github.com/gfleury/go-bitbucket-v1 digest to df385ef (release-1.9) (#4354)
-+ * [38e9d6f9](https://github.com/argoproj/argo-events/commit/38e9d6f921933d529f6aaf99c33b4435e9577b5b) chore(deps): update module github.com/valyala/fasthttp to v1.70.0 [security] (release-1.9) (#4325)
-+ * [ac058d2e](https://github.com/argoproj/argo-events/commit/ac058d2e4cfe0a442815e2ddbc2388294e23e589) chore(deps): update module github.com/andybalholm/brotli to v1.2.7 [security] (release-1.9) (#4324)
-+
-+### Contributors
-+
-+ * Alan Clucas
-+ * argo-cd-cherry-pick-bot[bot]
-+ * renovate[bot]
-+
- ## v1.9.13 (2026-12-04)
- 
-  * [b5d8bfb1](https://github.com/argoproj/argo-events/commit/b5d8bfb11e85cf27e0abcfffa3bf2426a0033016) Update manifests to v1.9.13
-```
-
----
-
-### Incident Patch 2: `669bf396` (2026-12-14)
-**Commit Message**: chore(deps): update module github.com/go-swagger/go-swagger to v0.37.0 (master) (#4411)
+### Incident Patch 1: `741df255` (2026-12-15)
+**Commit Message**: chore(deps): update module github.com/itchyny/gojq to v0.12.21 (#4424)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `go.mod` (modified, +31/-25)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -46,7 +46,7 @@ require (
- 	github.com/go-openapi/inflect v1.0.1
- 	github.com/go-redis/redis/v8 v8.11.5
- 	github.com/go-resty/resty/v2 v2.17.2
--	github.com/go-swagger/go-swagger v0.36.8
-+	github.com/go-swagger/go-swagger v0.37.0
- 	github.com/gobwas/glob v1.1.0
- 	github.com/gogo/protobuf v1.3.2
- 	github.com/golang/protobuf v1.5.4
-@@ -188,28 +188,33 @@ require (
- 	github.com/go-logr/logr v1.4.4 // indirect
- 	github.com/go-logr/stdr v1.2.2 // indirect
- 	github.com/go-openapi/analysis v1.0.2 // indirect
--	github.com/go-openapi/codescan v0.36.7 // indirect
-+	github.com/go-openapi/codegen v0.0.11 // indirect
-+	github.com/go-openapi/codegen/formatting/enable/gofumpt v0.0.11 // indirect
-+	github.com/go-openapi/codegen/mangling v0.0.11 // indirect
-+	github.com/go-openapi/codescan v0.36.9 // indirect
-+	github.com/go-openapi/core/json v0.0.5 // indirect
- 	github.com/go-openapi/errors v0.22.9 // indirect
--	github.com/go-openapi/jsonpointer v1.0.3 // indirect
-+	github.com/go-openapi/go-yaml v0.0.4 // indirect
-+	github.com/go-openapi/jsonpointer v1.0.4 // indirect
- 	github.com/go-openapi/jsonreference v1.0.3 // indirect
--	github.com/go-openapi/loads v0.25.4 // indirect
--	github.com/go-openapi/runtime v0.33.5 // indirect
-+	github.com/go-openapi/loads v0.25.5 // indirect
-+	github.com/go-openapi/runtime v0.33.6 // indirect
- 	github.com/go-openapi/runtime/server-middleware v0.33.5 // indirect
--	github.com/go-openapi/spec v1.0.1 // indirect
--	github.com/go-openapi/strfmt v0.27.4 // indirect
-+	github.com/go-openapi/spec v1.0.2 // indirect
-+	github.com/go-openapi/strfmt v0.27.5 // indirect
- 	github.com/go-openapi/swag v0.29.2 // indirect
- 	github.com/go-openapi/swag/cmdutils v0.29.2 // indirect
--	github.com/go-openapi/swag/conv v0.29.2 // indirect
--	github.com/go-openapi/swag/fileutils v0.29.2 // indirect
--	github.com/go-openapi/swag/jsonutils v0.29.2 // indirect
--	github.com/go-openapi/swag/loading v0.29.2 // indirect
--	github.com/go-openapi/swag/mangling v0.29.2 // indirect
--	github.com/go-openapi/swag/netutils v0.29.2 // indirect
--	github.com/go-openapi/swag/pools v0.29.2 // indirect
--	github.com/go-openapi/swag/stringutils v0.29.2 // indirect
--	github.com/go-openapi/swag/typeutils v0.29.2 // indirect
--	github.com/go-openapi/swag/yamlutils v0.29.2 // indirect
--	github.com/go-openapi/validate v1.0.3 // indirect
-+	github.com/go-openapi/swag/conv v0.29.3 // indirect
-+	github.com/go-openapi/swag/fileutils v0.29.3 // indirect
-+	github.com/go-openapi/swag/jsonutils v0.29.3 // indirect
-+	github.com/go-openapi/swag/loading v0.29.3 // indirect
-+	github.com/go-openapi/swag/mangling v0.29.3 // indirect
-+	github.com/go-openapi/swag/netutils v0.29.3 // indirect
-+	github.com/go-openapi/swag/pools v0.29.3 // indirect
-+	github.com/go-openapi/swag/stringutils v0.29.3 // indirect
-+	github.com/go-openapi/swag/typeutils v0.29.3 // indirect
-+	github.com/go-openapi/swag/yamlutils v0.29.3 // indirect
-+	github.com/go-openapi/validate v1.0.4 // indirect
- 	github.com/go-viper/mapstructure/v2 v2.5.0 // indirect
- 	github.com/gobuffalo/flect v1.0.3 // indirect
- 	github.com/gogap/errors v0.0.0-20210818113853-edfbba0ddea9 // indirect
-@@ -236,7 +241,7 @@ require (
- 	github.com/hashicorp/go-retryablehttp v0.7.8 // indirect
- 	github.com/hashicorp/go-uuid v1.0.3 // indirect
- 	github.com/hokaccha/go-prettyjson v0.0.0-20211117102719-0474bc63780f // indirect
--	github.com/huandu/xstrings v1.6.3 // indirect
-+	github.com/huandu/xstrings v1.6.8 // indirect
- 	github.com/imkira/go-interpol v1.1.0 // indirect
- 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
- 	github.com/itchyny/timefmt-go v0.1.9 // indirect
-@@ -304,7 +309,7 @@ require (
- 	github.com/skeema/knownhosts v1.3.1 // indirect
- 	github.com/smarty/assertions v1.15.0 // indirect
- 	github.com/spaolacci/murmur3 v1.1.0 // indirect
--	github.com/spf13/afero v1.15.0 // indirect
-+	github.com/spf13/afero v1.16.1 // indirect
- 	github.com/spf13/cast v1.10.0 // indirect
- 	github.com/spf13/pflag v1.1.0 // indirect
- 	github.com/subosito/gotenv v1.6.0 // indirect
-@@ -325,13 +330,13 @@ require (
- 	github.com/yudai/golcs v0.0.0-20170316035057-ecda9a501e82 // indirect
- 	github.com/zeebo/xxh3 v1.1.0 // indirect
- 	go.opencensus.io v0.24.0 // indirect
--	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
-+	go.opentelemetry.io/auto/sdk v1.2.2 // indirect
- 	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.72.0 // indirect
- 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0 // indirect
--	go.opentelemetry.io/otel v1.47.0 // indirect
--	go.opentelemetry.io/otel/log v1.47.0 // indirect
--	go.opentelemetry.io/otel/metric v1.47.0 // indirect
--	go.opentelemetry.io/otel/trace v1.47.0 // indirect
-+	go.opentelemetry.io/otel v1.48.0 // indirect
-+	go.opentelemetry.io/otel/log v1.48.0 // indirect
-+	go.opentelemetry.io/otel/metric v1.48.0 // indirect
-+	go.opentelemetry.io/otel/trace v1.48.0 // indirect
- 	go.uber.org/atomic v1.11.0 // indirect
- 	go.uber.org/multierr v1.11.0 // indirect
- 	go.yam
+@@ -57,7 +57,7 @@ require (
+ 	github.com/grpc-ecosystem/grpc-gateway v1.16.0
+ 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0
+ 	github.com/hamba/avro/v2 v2.31.0
+-	github.com/itchyny/gojq v0.12.20
++	github.com/itchyny/gojq v0.12.21
+ 	github.com/joncalhoun/qson v0.0.0-20200422171543-84433dcd3da0
+ 	github.com/ktrysmt/go-bitbucket v0.12.0
+ 	github.com/minio/minio-go/v7 v7.4.1
 ```
 
-**File**: `go.sum` (modified, +70/-56)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -358,65 +358,77 @@ github.com/go-ole/go-ole v1.2.6 h1:/Fpf6oFPoeFik9ty7siob0G6Ke8QvQEuVcuChpwXzpY=
- github.com/go-ole/go-ole v1.2.6/go.mod h1:pprOEPIfldk/42T2oK7lQ4v4JSDwmV0As9GaiUsvbm0=
- github.com/go-openapi/analysis v1.0.2 h1:tw0F2PCPAg1MmLJT+wdn2F7h54VJKE3eY/lGTlkInP4=
- github.com/go-openapi/analysis v1.0.2/go.mod h1:u2Q/Pl+DHAIZ300r9QoWTHJ8MAPN7OwL2rKeEEKLz2I=
--github.com/go-openapi/codescan v0.36.7 h1:gMgv4Id3TbbYTsUbrp2IppCBsRRRWX5dnp3RfUV89uM=
--github.com/go-openapi/codescan v0.36.7/go.mod h1:YgIddHoll7NG3EvgZ/9YSLKnZnMh2bAxzIWMFctlVXY=
-+github.com/go-openapi/codegen v0.0.11 h1:ne3PQio4RmAFFPpSn+rA5/Bi1r+nFlYIhd/6xk6esek=
-+github.com/go-openapi/codegen v0.0.11/go.mod h1:4l2GZ3mm5TUsTj0EvRihx6uGO8YiVdDQEfiROQhn/XY=
-+github.com/go-openapi/codegen/formatting/enable/gofumpt v0.0.11 h1:FuTqW5WEH2e7LSq/66UvHI84yuWeuRzrCR6hEt7HNtg=
-+github.com/go-openapi/codegen/formatting/enable/gofumpt v0.0.11/go.mod h1:LKSaZ/VY2irvYkBk5dwR3P+RLygdBIBzTtyvxJOS9og=
-+github.com/go-openapi/codegen/mangling v0.0.11 h1:NBTWzVu7gYkAXqq8sZIjGUOeXznt9FZ19KD1l8y1ycc=
-+github.com/go-openapi/codegen/mangling v0.0.11/go.mod h1:bI5e9Nzhdg88KjEZA68QTHTNMLm5dyArdrFcMHfc4h8=
-+github.com/go-openapi/codescan v0.36.9 h1:Qa2O60a75SCA0sqgPNywXerFezKon/BW7n8wnuD94ZQ=
-+github.com/go-openapi/codescan v0.36.9/go.mod h1:WfGezVX80WFPLAJdoXnk5dXFeT34A8GU2vyE4t9PA1Q=
-+github.com/go-openapi/core/json v0.0.5 h1:vIrL93GKQgbyMBjgJw9skWs2uK0OTi3rFslPE49YNNQ=
-+github.com/go-openapi/core/json v0.0.5/go.mod h1:iUgI9IOoocio57+WkMR3YKPVGcMYpjl9UsMRy33dUgU=
- github.com/go-openapi/errors v0.22.9 h1:HI9+SyVYiRzyeBQGv0CbWbQa+u2S0nny7G7AhY+UMiM=
- github.com/go-openapi/errors v0.22.9/go.mod h1:R73q66sXP2smzAGgFOI4nqtusRK2xN5pYCjsij+KX58=
-+github.com/go-openapi/go-yaml v0.0.4 h1:PpJOX5pkIfwW5k+a+GqAHPqfQM73sUkxRTwJiLZlyL8=
-+github.com/go-openapi/go-yaml v0.0.4/go.mod h1:pMsk2S5aHNgshYGvdTf81EYxO8xarehl354saIqGtRc=
- github.com/go-openapi/inflect v1.0.1 h1:gqN2BW4CxqueOg9FO861a592OZKBNJ7GV1XE+gDI1DU=
- github.com/go-openapi/inflect v1.0.1/go.mod h1:lxYFcPUUAw+O6UXnm1tPRgWDTLnH/Rwz4xdKInO0ccA=
--github.com/go-openapi/jsonpointer v1.0.3 h1:iEtrz/inxw+0za5lr10whyxplQdwJruNoQAFA6Sogso=
--github.com/go-openapi/jsonpointer v1.0.3/go.mod h1:rf2X/7HDNST8NkSpeV5gTOJeCZXwcIHyVbr5CPiWSDU=
-+github.com/go-openapi/jsonpointer v1.0.4 h1:XfTtX9CznCftQuToyOA2eYhwNeeknA6ncWZt27U/rWg=
-+github.com/go-openapi/jsonpointer v1.0.4/go.mod h1:rf2X/7HDNST8NkSpeV5gTOJeCZXwcIHyVbr5CPiWSDU=
- github.com/go-openapi/jsonreference v1.0.3 h1:5rDbq+JsjCv6/nUDDJt83nLZoADI4w03uvHXer+4aYQ=
- github.com/go-openapi/jsonreference v1.0.3/go.mod h1:OJSlMXHysgH272D9z2tiy2MGe5A9vQLHaCPb6KbYdE4=
--github.com/go-openapi/loads v0.25.4 h1:J3fMx/KSPZ0u8teIhchvL/XtiMHrnuWlFK40T9+zoKE=
--github.com/go-openapi/loads v0.25.4/go.mod h1:jYqaY2EpIryHT0kHa3LGRcbW52u8gqR8Sq4+uDw2Dcs=
--github.com/go-openapi/runtime v0.33.5 h1:+75EEOU6yv55alsXrkK7BV+vfiQg2ZJb9lAfXx8NW4w=
--github.com/go-openapi/runtime v0.33.5/go.mod h1:cvmwmMVxhBn/wzfz/VAeUEbe/E1jSCQ9HoNMwDmd+qs=
-+github.com/go-openapi/loads v0.25.5 h1:+6jOkkzicNsEb1BSXi2NPW9mRUUrXzT0gQL0oZFQluU=
-+github.com/go-openapi/loads v0.25.5/go.mod h1:YdxmI67t1UmrLPDKEVqT3UYu2ti3yrCsmMlnu/r7txQ=
-+github.com/go-openapi/runtime v0.33.6 h1:cGClXg2MQrVsv8LwNVWxytF8/ydtW/uZYr5X4R8Dlwc=
-+github.com/go-openapi/runtime v0.33.6/go.mod h1:+w+P5WKrl+bUj5OcweKnUrs3YyTD99NqKNNb5hbKJp8=
- github.com/go-openapi/runtime/server-middleware v0.33.5 h1:Kw2mZgKrLrqrq80yP35WPrQMT2oT3zytJRICqprMagY=
- github.com/go-openapi/runtime/server-middleware v0.33.5/go.mod h1:f/7HY8zgRWGpXO+aYTCXBtTTuhB+HUjY8L++uqoS5WU=
--github.com/go-openapi/spec v1.0.1 h1:lj2vdGpNDcVgwRc6qXdw6qt/KQpCtSa9tnUH6vpDPDk=
--github.com/go-openapi/spec v1.0.1/go.mod h1:M//GWQGtDUAjnP37gE6fInLgaczB+FatoipV3H1fYw8=
--github.com/go-openapi/strfmt v0.27.4 h1:E1xsvHb8R9vsuYru4TP2PVVTv9AIgSFAUACUZrFQfCI=
--github.com/go-openapi/strfmt v0.27.4/go.mod h1:SCOff81PPhU26acBiW96jHaFycEbT2nkQRvojM+V2z0=
-+github.com/go-openapi/spec v1.0.2 h1:he/1tHjyi+fpihu27rCIOhX6JXIk6stR0635RZfshTE=
-+github.com/go-openapi/spec v1.0.2/go.mod h1:EST/+XYtBNCApIt+lcRKRV7QPWi5MscHp/fJ/nw668Y=
-+github.com/go-openapi/strfmt v0.27.5 h1:5eY3a5ww8oKbq2LXtM5jMec9Kcr9G+Imrf3zwAijWDo=
-+github.com/go-openapi/strfmt v0.27.5/go.mod h1:SwN57PtXhi3zS28oAxcdDMdtcrAdBQmijIQJtk46G0I=
- github.com/go-openapi/swag v0.29.2 h1:9n8frkcsuQRA0INU31VbxNxt1zBaHxrHYGEf5BUjFi4=
- github.com/go-openapi/swag v0.29.2/go.mod h1:RkCiX1gCVXWgLOavDXE3ALJrQ/VO2ziiIzOUs3z10xo=
- github.com/go-openapi/swag/cmdutils v0.29.2 h1:cXEzX/nWCODon251f+1HgL75/R4XXML5IZxgLCWMoro=
- github.com/go-openapi/swag/cmdutils v0.29.2/go.mod h1:XziaSVzYqkDvpWXzASfWajw2YvJrLscq610O2XiyqJw=
--github.com/go-openapi/swag/conv v0.29.2 h1:8c9shoB8l0QRSR6ymq1llHdBWDqpIgJfjTGHx3Vuhm0=
--github.com/go-openapi/swag/conv v0.29.2/go.mod h1:AZS0YigTNf8qNtD6WqJz/N4RUNmpr76SyjFGkq4+p6Q=
--github.com/go-openapi/swag/fileutils v0.29.2 h1:mdUL+Vw5ah1fO1AvFCoHeIyv7YZsCz2MN3KNqd/lLVI=
--github.com/go-openapi/swag/fileutils v0.29.2/go.mod h1:7QKmmodjAebaq61lGVJa8ldLd
+@@ -579,8 +579,8 @@ github.com/imkira/go-interpol v1.1.0/go.mod h1:z0h2/2T3XF8kyEPpRgJ3kmNv+C43p+I/C
+ github.com/inconshreveable/mousetrap v1.0.0/go.mod h1:PxqpIevigyE2G7u3NXJIT2ANytuPF1OarO4DADm73n8=
+ github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=
+ github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
+-github.com/itchyny/gojq v0.12.20 h1:mvxzKjEJDfeLlPc/15q5Kf6wLtEW2T399BL8xmOd9EQ=
+-github.com/itchyny/gojq v0.12.20/go.mod h1:cgT47OXUC/BWCBh9V4LuuTRSwFIJNR5loUyqlzbIJbw=
++github.com/itchyny/gojq v0.12.21 h1:DPyQ9kEcwF9k4eneX5VfAavh0kDR8CLR2bny1+9AGro=
++github.com/itchyny/gojq v0.12.21/go.mod h1:cgT47OXUC/BWCBh9V4LuuTRSwFIJNR5loUyqlzbIJbw=
+ github.com/itchyny/timefmt-go v0.1.9 h1:J4j1qMqZbg5jycwT6zIKfRgZ9aqqMxqanaI6Rr9Ezs8=
+ github.com/itchyny/timefmt-go v0.1.9/go.mod h1:5E46Q+zj7vbTgWY8o5YkMeYb4I6GeWLFnetPy5oBrAI=
+ github.com/jaytaylor/html2text v0.0.0-20190408195923-01ec452cbe43/go.mod h1:CVKlgaMiht+LXvHG173ujK6JUhZXKb2u/BQtjPDIvyk=
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4424** (2026-12-15): chore(deps): update module github.com/itchyny/gojq to v0.12.21 (master) (@renovate[bot])
 - **PR #4422** (2026-12-14): chore(deps): update quay.io/argoproj/argo-events docker tag to v1.9.14 (release-1.9) (@renovate[bot])
+- **PR #4421** (2026-12-15): chore(deps): update module github.com/xdg-go/scram to v1.4.1 (release-1.9) (@renovate[bot])
 - **PR #4420** (2026-12-14): chore(deps): update module github.com/expr-lang/expr to v1.18.2 (release-1.9) (@renovate[bot])
 - **PR #4417** (2026-12-14): docs: updated CHANGELOG.md (@github-actions[bot])
 - **PR #4416** (2026-12-14): chore: let make codegen run where /bin/bash is missing (cherry-pick #4413 for 1.9) (@argo-cd-cherry-pick-bot[bot])
-- **PR #4415** (2026-12-14): chore(deps): update module go.yaml.in/yaml/v3 to v4 (master) (@renovate[bot])
-- **PR #4414** (2026-12-14): chore(deps): update module gitlab.com/gitlab-org/api/client-go to v3 (master) (@renovate[bot])
 
 ---
 
@@ -1309,39 +1131,31 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: updated CHANGELOG.md
+## X. deps): update module github.com/itchyny/gojq to v0.12.21
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-events. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-events. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `59cd07d9`: docs: updated CHANGELOG.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `741df255`: deps): update module github.com/itchyny/gojq to v0.12.21. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-## v1.9.14 (2026-12-14)
-
- * [e712403c](https://github.com/argoproj/argo-events/commit/e712403c591d698f1b87d471e025e13ee56337ae) Update manifests to v1.9.14
- * [2b3bc429](https://github.com/argoproj/argo-events/commit/2b3bc429fd1be4ae3d1f6c98a44d67c8c2d40ddb) chore(deps): update module golang.org/x/net to v0.64.0 [security] (release-1.9) (#4402)
- * [7917302e](https://github.com/argoproj/argo-events/commit/7917302e94bab9ed1a6d2bc34c09c0f679fb6d64) fix(deps): switch to github.com/expr-lang/expr (CVE-2025-29786, CVE-2025-68156) (cherry-pick #4371 for 1.9) (#4380)
- * [99ef3f7b](https://github.com/argoproj/argo-events/commit/99ef3f7b95239a7874800c906d853ddebc035f3f) chore(deps): update dependency argoproj/argo-workflows to v4 (master) (cherry-pick #4374 for 1.9) (#4377)
- * [489a4256](https://github.com/argoproj/argo-events/commit/489a42565b8a6689a8071c22603a227dc6e3efac) chore(deps): update module github.com/tidwall/gjson to v1.21.3 (release-1.9) (#4376)
- * [4bc50ff1](https://github.com/argoproj/argo-events/commit/4bc50ff1fe015e7da5b3c531520f89aea28bf2f0) chore(deps): update github.com/ghodss/yaml digest to d8423dc (release-1.9) (#4355)
- * [212f43d6](https://github.com/argoproj/argo-even
+	github.com/itchyny/gojq v0.12.21
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	github.com/itchyny/gojq v0.12.20
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `59cd07d9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `741df255` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

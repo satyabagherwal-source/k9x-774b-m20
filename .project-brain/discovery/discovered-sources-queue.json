@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T23:08:30.325Z",
+  "updated_at": "2026-12-15T23:24:09.428Z",
   "stats": {
-    "total_discovered": 18925,
-    "approved_pending_harvest": 18011,
+    "total_discovered": 18932,
+    "approved_pending_harvest": 18018,
     "harvested_count": 0,
     "rejected_count": 914,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17950,
+      "COMMUNITY_AND_EXPERT": 17957,
       "OFFICIAL_DOCUMENTATION": 555,
       "STANDARDS_AND_SPECIFICATIONS": 236,
       "ENGINEERING_BLOGS": 11,
@@ -409982,6 +409982,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/qwikdev-qwik-learnings.md",
         "fileName": "qwikdev-qwik-learnings.md"
+      }
+    },
+    "SRC-C680A67D76C8": {
+      "id": "SRC-C680A67D76C8",
+      "url": "https://github.com/vitest-dev/vitest/pull/12271",
+      "title": "https://github.com/vitest-dev/vitest/pull/12271",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T23:24:04.060Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-A51AEFEBE55A": {
+      "id": "SRC-A51AEFEBE55A",
+      "url": "https://github.com/crate/crate/blob/master/devs/docs/basics.rst",
+      "title": "https://github.com/crate/crate/blob/master/devs/docs/basics.rst",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T23:24:08.371Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crate-crate-learnings.md",
+        "fileName": "crate-crate-learnings.md"
+      }
+    },
+    "SRC-31B50D7CF275": {
+      "id": "SRC-31B50D7CF275",
+      "url": "https://github.com/crate/crate/pull/20853",
+      "title": "https://github.com/crate/crate/pull/20853",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T23:24:08.573Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crate-crate-learnings.md",
+        "fileName": "crate-crate-learnings.md"
+      }
+    },
+    "SRC-F15208B887A8": {
+      "id": "SRC-F15208B887A8",
+      "url": "https://github.com/crate/crate/commit/e45819fd5822dca162ef9adf7710ea40f73d1745",
+      "title": "https://github.com/crate/crate/commit/e45819fd5822dca162ef9adf7710ea40f73d1745",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T23:24:08.824Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crate-crate-learnings.md",
+        "fileName": "crate-crate-learnings.md"
+      }
+    },
+    "SRC-551958FEC4C0": {
+      "id": "SRC-551958FEC4C0",
+      "url": "https://github.com/crate/crate/commit/2aca6231f53c6963fcaa50dde8730111c705e261",
+      "title": "https://github.com/crate/crate/commit/2aca6231f53c6963fcaa50dde8730111c705e261",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T23:24:09.027Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crate-crate-learnings.md",
+        "fileName": "crate-crate-learnings.md"
+      }
+    },
+    "SRC-243B8B929B35": {
+      "id": "SRC-243B8B929B35",
+      "url": "https://github.com/crate/crate/issues/20833",
+      "title": "https://github.com/crate/crate/issues/20833",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T23:24:09.220Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crate-crate-learnings.md",
+        "fileName": "crate-crate-learnings.md"
+      }
+    },
+    "SRC-C10F9124D2E0": {
+      "id": "SRC-C10F9124D2E0",
+      "url": "https://github.com/crate/crate/issues/20876",
+      "title": "https://github.com/crate/crate/issues/20876",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T23:24:09.428Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crate-crate-learnings.md",
+        "fileName": "crate-crate-learnings.md"
       }
     }
   }

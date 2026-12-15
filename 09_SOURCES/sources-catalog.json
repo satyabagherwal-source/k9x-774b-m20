@@ -2223,10 +2223,10 @@
     "repository": "crate/crate",
     "platform": "github",
     "sourceUrl": "https://github.com/crate/crate",
-    "sourceVersion": "8e043cc7",
+    "sourceVersion": "ff83b830",
     "license": "Apache-2.0",
-    "contentHash": "f68c034882e4b38a5029c820114a5dfbe63c8867a9fca4e317128fd5a1b98d72",
-    "lastHarvestedAt": "2026-12-14T18:16:08.487Z",
+    "contentHash": "e86154a9fe1e4d5f8185b37cb8ac1578e07c441ace1a04b490c7f8f491115fd7",
+    "lastHarvestedAt": "2026-12-15T23:23:58.991Z",
     "learningId": "learn-github-crate-crate"
   },
   "nucleoidai-nucleoid": {
@@ -3963,10 +3963,10 @@
     "repository": "argoproj/argo-events",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-events",
-    "sourceVersion": "59cd07d9",
+    "sourceVersion": "741df255",
     "license": "Apache-2.0",
-    "contentHash": "c5fa825e19fbeadc817c613b77711b54207c3a0a5896751dd848f71be79f249a",
-    "lastHarvestedAt": "2026-12-14T20:51:59.764Z",
+    "contentHash": "86c649ea4a97749b16e783819456afecec6e65fe971dcba0338c5eab1b0831da",
+    "lastHarvestedAt": "2026-12-15T23:23:56.424Z",
     "learningId": "learn-github-argoproj-argo-events"
   },
   "helixdb-helix-db": {
@@ -10113,10 +10113,10 @@
     "repository": "vitest-dev/vitest",
     "platform": "github",
     "sourceUrl": "https://github.com/vitest-dev/vitest",
-    "sourceVersion": "a176097d",
+    "sourceVersion": "be0108d8",
     "license": "MIT",
-    "contentHash": "354d75d61d3eddd5b172b283cc270457382bb57906fd5eeabe42f95ad4bbb80b",
-    "lastHarvestedAt": "2026-12-07T17:18:28.597Z",
+    "contentHash": "db7de9876efb5a956f7d22929bc9140194bd940c366b4b2556d3ef92a7458ae3",
+    "lastHarvestedAt": "2026-12-15T23:23:51.023Z",
     "learningId": "learn-github-vitest-dev-vitest"
   },
   "mijick-popups": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T23:08:35.589Z",
+  "last_updated": "2026-12-15T23:24:09.988Z",
   "directives": [
     {
       "id": "CD-001",
@@ -153321,6 +153321,68 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-6C9D85-stream-popover-fix-missing-archive-icon-.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-VVL0",
+      "directive_title": "don't fail on events after environment is torn down",
+      "source_repo": "vitest-dev-vitest-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VVL0-don-t-fail-on-events-after-environment-is-torn-down.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-VPLX",
+      "directive_title": "update module github.com/itchyny/gojq to v0.12.21",
+      "source_repo": "argoproj/argo-events",
+      "source_commit": "741df255",
+      "staged_file": "11_INBOX/candidate-directives/CD-VPLX-update-module-github-com-itchyny-gojq-to-v0-12-21.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-VZPF",
+      "directive_title": "RETURNING providing no results for synthetic sub-columns of ARRAY(OBJECT)",
+      "source_repo": "crate-crate-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VZPF-returning-providing-no-results-for-synthetic-sub-columns-of-array-object.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-33AB80",
+      "directive_title": "don't fail on events after environment is torn down",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "vitest-dev-vitest",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-33AB80-don-t-fail-on-events-after-environment-i.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-VXBK",
+      "directive_title": "deps): update module github.com/itchyny/gojq to v0.12.21",
+      "source_repo": "argoproj-argo-events-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VXBK-deps-update-module-github-com-itchyny-gojq-to-v0-12-21.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-4EF33C",
+      "directive_title": "RETURNING providing no results for synthetic sub-columns of ARRAY(OBJECT)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crate-crate",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4EF33C-returning-providing-no-results-for-synth.md",
       "staged_date": "2026-12-15"
     }
   ]

@@ -19262,3 +19262,6 @@ Every entry in this ledger must capture:
 | `learn-github-pamburus-hl` | `https://github.com/pamburus/hl` | `59281003` | Multi-dimensional audit evidence | 2026-12-15T22:54:04.210Z |
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `28a00a56` | Multi-dimensional audit evidence | 2026-12-15T22:54:17.880Z |
 | `learn-github-qwikdev-qwik` | `https://github.com/QwikDev/qwik` | `06cb7ae7` | Multi-dimensional audit evidence | 2026-12-15T23:08:23.332Z |
+| `learn-github-vitest-dev-vitest` | `https://github.com/vitest-dev/vitest` | `be0108d8` | Multi-dimensional audit evidence | 2026-12-15T23:23:51.023Z |
+| `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `741df255` | Multi-dimensional audit evidence | 2026-12-15T23:23:56.424Z |
+| `learn-github-crate-crate` | `https://github.com/crate/crate` | `ff83b830` | Multi-dimensional audit evidence | 2026-12-15T23:23:58.991Z |

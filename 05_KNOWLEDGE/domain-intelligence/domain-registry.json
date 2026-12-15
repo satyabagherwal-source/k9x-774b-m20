@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T23:08:36.020Z",
+  "last_updated": "2026-12-15T23:24:10.373Z",
   "total_records": 4148,
   "domains": {
     "A": {
@@ -18016,8 +18016,8 @@
       "title": "Architecture Intelligence: argoproj/argo-events Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-architecture-intelligence-argoproj-argo-events-core-invaria.md",
       "repository": "argoproj/argo-events",
-      "content_hash": "231c8e48fa8cd9348ae3753cea305ef2379d4b77e5c5b580a5c4748e05d50e12",
-      "created_at": "2026-12-14T20:52:00.447Z"
+      "content_hash": "f43c68a5c14def0ff7a732709654968ef734655dbc39802e65eab141b790b986",
+      "created_at": "2026-12-15T23:23:57.317Z"
     },
     "domain_intelligence-architecture-intelligence-rqlite-rqlite-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rqlite-rqlite-core-invariants",
@@ -18145,8 +18145,8 @@
       "title": "Architecture Intelligence: argoproj-argo-events-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-learnings-architecture-intelligence-argoproj-argo-events-le.md",
       "repository": "argoproj-argo-events-learnings",
-      "content_hash": "ccf43e139923b08338a10f403f6c176ad59307468d510708d704882180484dc2",
-      "created_at": "2026-12-14T20:52:09.764Z"
+      "content_hash": "05768997f8d51463c3d7f74ad7fd15a555ee040bb87411e3a2c0ab8ba9f928e9",
+      "created_at": "2026-12-15T23:24:07.293Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lilylilith-qi_2-1_anyangle-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lilylilith-qi_2-1_anyangle-core-invariants",
@@ -26808,8 +26808,8 @@
       "title": "Quality & Verification Intelligence: crate/crate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-crate-crate-quality-verification-intelligence-crate-crate-core-invariants.md",
       "repository": "crate/crate",
-      "content_hash": "f401ebbdf6148be8bfbe250e097d901fd0798949104e541dbf94322734dc472c",
-      "created_at": "2026-12-11T03:53:06.427Z"
+      "content_hash": "6df28f1aa066bae6da11dda17dcbd41c16b2adcd9056352d88f88526bbee4efd",
+      "created_at": "2026-12-15T23:23:59.864Z"
     },
     "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-learnings-core-invariants",
@@ -53375,8 +53375,8 @@
       "title": "Quality & Verification Intelligence: crate-crate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-crate-crate-learnings-quality-verification-intelligence-crate-crate-learnings-co.md",
       "repository": "crate-crate-learnings",
-      "content_hash": "672c96b657e2f154488c3b3f1fa4048f9d92022e06281e1a913eb47bed8c157f",
-      "created_at": "2026-12-09T16:44:22.383Z"
+      "content_hash": "f202103b39fef97c949ba2dde403e2c3eee00479b8fab5caa2b1ba2d3491e352",
+      "created_at": "2026-12-15T23:24:10.373Z"
     },
     "domain_intelligence-research-knowledge-intelligence-poseljacob-inkling-2-mini-tweet-v5-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-poseljacob-inkling-2-mini-tweet-v5-core-invarian",
@@ -56369,8 +56369,8 @@
       "title": "Architecture Intelligence: vitest-dev/vitest Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vitest-dev-vitest-architecture-intelligence-vitest-dev-vitest-core-invariants.md",
       "repository": "vitest-dev/vitest",
-      "content_hash": "23f4ee914a9484e8592046c14e13280aa64a32d43263171680568ec87b5cf175",
-      "created_at": "2026-12-03T10:19:44.246Z"
+      "content_hash": "48634885bfc93d883cefacf8adebd4fb80464cd7d161da60b9e40fc022f0ccf4",
+      "created_at": "2026-12-15T23:23:51.930Z"
     },
     "domain_intelligence-architecture-intelligence-vitest-dev-vitest-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vitest-dev-vitest-learnings-core-invariants",
@@ -56378,8 +56378,8 @@
       "title": "Architecture Intelligence: vitest-dev-vitest-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vitest-dev-vitest-learnings-architecture-intelligence-vitest-dev-vitest-learning.md",
       "repository": "vitest-dev-vitest-learnings",
-      "content_hash": "445227533deaef40ed3a0418868795171044637993c52074ed48542a27d947b4",
-      "created_at": "2026-12-03T10:19:58.847Z"
+      "content_hash": "e319bd600f35e6b746abe644e131a9004e84e346a3a49042444e8d2740afd2b9",
+      "created_at": "2026-12-15T23:24:05.025Z"
     },
     "DOM-K-879496B6": {
       "record_id": "DOM-K-879496B6",

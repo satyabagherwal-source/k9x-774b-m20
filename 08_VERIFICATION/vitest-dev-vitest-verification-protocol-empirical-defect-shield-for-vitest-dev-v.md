@@ -4,22 +4,22 @@
 {
   "source_repository": "vitest-dev/vitest",
   "source_url": "https://github.com/vitest-dev/vitest",
-  "source_version": "a176097d",
+  "source_version": "be0108d8",
   "license": "MIT",
-  "timestamp": "2026-12-07T17:18:28.968Z",
+  "timestamp": "2026-12-15T23:23:51.521Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vitest-dev-vitest",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vitest-dev/vitest](https://github.com/vitest-dev/vitest) (Revision: `a176097d`).  
-> **License**: MIT | **Timestamp**: `2026-12-07T17:18:28.968Z`  
+> **Provenance**: Harvested from [vitest-dev/vitest](https://github.com/vitest-dev/vitest) (Revision: `be0108d8`).  
+> **License**: MIT | **Timestamp**: `2026-12-15T23:23:51.521Z`  
 > **Learning ID**: `learn-github-vitest-dev-vitest`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `vitest-dev/vitest` (Commit: `a176097d`)
+- **Target Repository**: `vitest-dev/vitest` (Commit: `be0108d8`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vitest-dev/vitest](https://github.com/vitest-dev/vitest))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T17:18:27.011Z  
+> **Harvest Timestamp**: 2026-12-15T23:23:48.742Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Next generation testing framework powered by Vite.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 17704 stars
+- **Stars / Engagement**: 17613 stars
 
 ---
 
@@ -196,9 +196,11 @@ export interface BrowserRunnerState {
   viteConfig: {
     root: string
   }
-  providedContext: string
   type: 'tester' | 'orchestrator'
   disposeExceptionTracker: () => void
+  getLastShrinkSearchRun?: (
+    filepath: string | undefined,
+  ) => { id: string; name: string } | undefined
   wrapModule: <T>(module: (specifier?: unknown) => T, specifier?: unknown, importer?: string) => T
   iframeId?: string
   sessionId: string
@@ -1326,11 +1328,11 @@ export function setOwnState<State extends MatcherState = MatcherState>(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #12232** (2026-12-07): **Wrong agent environment detection**
-  *Symptoms*: ### Describe the bug  After installing the PI agent, when you manually run a command in the terminal, Vitest mistakenly identifies the environment as an AI agent. This is likely caused by this environment variable. ``` ~\.pi\agent\bin ```  ### Reproduction  1. install [pi](https://pi.dev/)     ```     powershell -c "irm https://pi.dev/install.ps1 | iex"     ``` 2. run `npx vitest`  ### System Info  ```shell System:     OS: Windows 11 10.0.26300     CPU: (6) x64 Intel(R) Core(TM) i5-8400 CPU @ 2.80GHz     Memory: 12.63 GB / 31.83 GB   Binaries:     Node: 24.22.2 - ~\AppData\Local\fnm_multishells\4280_1796638270161\node.EXE     Yarn: 1.22.22 - ~\AppData\Local\fnm_multishells\4280_1796638270161\yarn.CMD     npm: 12.2.2 - ~\AppData\Local\fnm_multishells\4280_1796638270161\npm.CMD     pnpm: 10.13.1 - ~\AppData\Local\fnm_multishells\4280_1796638270161\pnpm.CMD   Browsers:     Chrome: 158.0.8127.37     Edge: Chromium (158.0.4370.33)   npmPackages:     vitest: ^5.1.2 => 5.1.2 ```  ### Used Package Manager  npm  ### Validations  - [x] Follow our [Code of Conduct](https://github.com/vitest-dev/vitest/blob/main/CODE_OF_CONDUCT.md) - [x] Read the [Contributing Guidelines](https://github.com/vitest-dev/vitest/blob/main/CONTRIBUTING.md). - [x] Read the [docs](https://vitest.dev/guide/). - [x] Check that there isn't [already an issue](https://github.com/vitest-dev/vitest/issues) that reports the same bug to avoid creating a duplicate. - [x] Check that this is a concrete bug. For Q&A open a 
+- **Issue #12317** (2026-12-15): **fix(mocker): declare __require before parsing CommonJS re-exports**
+  *Symptoms*: Fixes #12137  In `collectModuleExports` (`packages/mocker/src/node/parsers.ts`), `let __require` was declared after the CommonJS branch that walks `reexports` and invokes `getModuleRequire()`. Under `experimental.viteModuleRunner: false`, mocking a CommonJS entry point that re-exports another file (`module.exports = require('./...')`) threw `ReferenceError: Cannot access '__require' before initialization`, which `tryParseModule` caught and returned `[]`, silently dropping the re-exported names.  This moves `let __require` to the top of `collectModuleExports` and adds a regression test in `test/e2e/test/no-module-runner.test.ts`. 
 
-- **Issue #12226** (2026-12-07): **fix(experimental): fix trace timeline with fake timer**
-  *Symptoms*: - follow-up to https://github.com/vitest-dev/vitest/pull/11753  Previously, the trace timeline read `performance.now()` directly, so it was affected by fake timers and the timings could get skewed. This PR fixes it by stashing `performance.now` like we do in other places.  Repro:  ```ts test('fake timers', async () => {   vi.useFakeTimers()   await vi.waitFor(() => {}, { timeout: 100 })   await expect.poll(() => 1, { timeout: 200 }).toBe(2) }) ```  | 🔴 Before | 🟢 After | | --- | --- | | ![Trace timeline before the fix](https://gist.githubusercontent.com/hi-ogawa/50f9e569f7bf0b6f0df0a977da1794b4/raw/trace-fake-timers-before.png) | ![Trace timeline after the fix](https://gist.githubusercontent.com/hi-ogawa/50f9e569f7bf0b6f0df0a977da1794b4/raw/trace-fake-timers-after.png) |  Before shows `+-43ms` (negative number with `+` prefix) because it computes `(faked now at vi.waitFor) - (real now at test start)` and "faked now" is zero initially while "real now" is non-zero.  
+- **Issue #12312** (2026-12-15): **perf(utils): drop undefined object values from serialization**
+  *Symptoms*: - stacked on https://github.com/vitest-dev/vitest/pull/12271  ### Why  `stringifyStructured` (#12271) writes each `undefined` as an extra side-list entry, so it round-trips. On a real blob, these entries are 76% of the side list and about 14% of the output. The blob reporter and the HTML report don't need them.  ### What  `stringifyStructured` and `encodeStructured` now write `undefined` like `JSON.stringify` by default: an object key holding `undefined` is dropped, and `undefined` in an array, `Map` or `Set` becomes `null`. Merged reports and the HTML report come back as they did with flatted before #12271.  `keepUndefined: true` keeps every `undefined`. Browser RPC (#12275) needs it so that values cross the browser boundary as they do between Node workers. Without it, `commands.foo(undefined)` would get `null`, which #11497 fixed.  ```js const value = { a: undefined, b: [undefined] }  parseStructured(stringifyStructured(value)) // before: { a: undefined, b: [undefined] } // after:  { b: [null] }  parseStructured(stringifyStructured(value, { keepUndefined: true })) // { a: undefined, b: [undefined] } ```  ### Numbers  Large captured blob (report part, no coverage), Node 26, median of 10:  | | before | after | | --- | --- | --- | | size | 36.90 MB | 30.03 MB (-19%) | | gzip | 3,179 KB | 2,141 KB (-33%) | | patches | 404,500 | 101,000 | | encode + `JSON.stringify` | 153–168 ms | 130 ms | | `JSON.parse` + decode | 96–100 ms | 59 ms |      
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1347,269 +1349,377 @@ export function setOwnState<State extends MatcherState = MatcherState>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a176097d` (2026-12-07)
-**Commit Message**: fix(experimental): fix trace timeline with fake timer (#12226)
+### Incident Patch 1: `fed8051b` (2026-12-12)
+**Commit Message**: fix: don't fail on events after environment is torn down (#12278)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `packages/vitest/src/runtime/trace-timeline.ts` (modified, +4/-2)
+**File**: `packages/vitest/src/node/core.ts` (modified, +1/-3)
 ```diff
-@@ -14,9 +14,11 @@ export interface TraceAttempt {
- const attempts = new WeakMap<Test, TraceAttempt>()
- // `vi.useFakeRandom()` replaces `Math.random`
- const random = Math.random
-+// `vi.useFakeTimers()` replaces `performance`
-+const now = performance.now.bind(performance)
+@@ -809,9 +809,7 @@ export class Vitest {
+     logs.sort((log1, log2) => log1.time - log2.time)
  
- export function startTraceAttempt(test: Test, options: { retry: number; repeats: number }): void {
--  attempts.set(test, { ...options, startTime: performance.now(), entries: [] })
-+  attempts.set(test, { ...options, startTime: now(), entries: [] })
- }
+     for (const log of logs) {
+-      await this._testRun.log(log).catch((error) => {
+-        this.state.catchError(serializeValue(error), 'Unhandled Reporter Error')
+-      })
++      await this._testRun.log(log)
+     }
  
- export function getTraceAttempt(test: Test): TraceAttempt | undefined {
-@@ -33,7 +35,7 @@ export function recordTraceEntry(
-   source: Error,
- ): void {
-   attempt.entries.push({
--    entry: { ...entry, startTime: performance.now() - attempt.startTime },
-+    entry: { ...entry, startTime: now() - attempt.startTime },
-     source,
-   })
+     await this._testRun.updated(packs, events).catch((error) => {
+```
+
+**File**: `packages/vitest/src/node/test-run.ts` (modified, +3/-1)
+```diff
+@@ -69,7 +69,9 @@ export class TestRun {
+ 
+   async log(log: UserConsoleLog): Promise<void> {
+     this.vitest.state.updateUserLog(log)
+-    await this.vitest.report('onUserConsoleLog', log)
++    await this.vitest.report('onUserConsoleLog', log).catch((error) => {
++      this.vitest.state.catchError(serializeValue(error), 'Unhandled Reporter Error')
++    })
+   }
+ 
+   async recordBenchmark(testId: string, benchmark: TestBenchmark): Promise<void> {
+```
+
+**File**: `packages/vitest/src/runtime/console.ts` (modified, +10/-17)
+```diff
+@@ -5,7 +5,7 @@ import { Writable } from 'node:stream'
+ import { getSafeTimers } from '@vitest/utils/timers'
+ import c from 'tinyrainbow'
+ import { getCurrentTask, isShrinkSearchRun } from './runner/test-state'
+-import { EnvironmentTeardownError, getWorkerState } from './utils'
++import { getWorkerState } from './utils'
+ 
+ const RealDate = globalThis.Date
+ 
+@@ -128,22 +128,15 @@ export function createCustomConsole(defaultState?: WorkerGlobalState): Console {
+   ) {
+     const timer = timers.get(key)!
+     const time = type === 'stderr' ? timer.stderrTime : timer.stdoutTime
+-    state()
+-      .rpc.onUserConsoleLog({
+-        type,
+-        content: content || '<empty line>',
+-        taskId: timer.taskId,
+-        time: time || RealDate.now(),
+-        size,
+-        origin,
+-        ...timer.attempt,
+-      })
+-      .catch((error) => {
+-        // the log is already sent, the worker only closed before the reporter answered
+-        if (!(error instanceof EnvironmentTeardownError)) {
+-          throw error
+-        }
+-      })
++    state().rpc.onUserConsoleLog({
++      type,
++      content: content || '<empty line>',
++      taskId: timer.taskId,
++      time: time || RealDate.now(),
++      size,
++      origin,
++      ...timer.attempt,
++    })
+   }
+ 
+   const stdout = new Writable({
+```
+
+**File**: `packages/vitest/src/runtime/moduleRunner/moduleRunner.ts` (modified, +4/-2)
+```diff
+@@ -48,6 +48,7 @@ export class VitestModuleRunner extends viteModuleRunner.ModuleRunner implements
+   public moduleExecutionInfo: ModuleExecutionInfo
+   private _otel: Traces
+   private _callstacks: WeakMap<EvaluatedModuleNode, string[]>
++  private _transport: VitestTransport
+ 
+   constructor(private vitestOptions: VitestModuleRunnerOptions) {
+     const options = vitestOptions
+@@ -65,6 +66,7 @@ export class VitestModuleRunner extends viteModuleRunner.ModuleRunner implements
+       options.evaluator,
+     )
+     this._callstacks = callstacks
++    this._transport = transport
+     this._otel = vitestOptions.traces || new Traces({ enabled: false })
+     this.moduleExecutionInfo = options.getWorkerState().moduleExecutionInfo
+     this.mocker =
+@@ -73,7 +75,7 @@ export class VitestModuleRunner extends viteModuleRunner.ModuleRunner implements
+         spyModule: options.spyModule,
+         context: options.vm?.context,
+         traces: this._otel,
+-        resolveId: options.transport.resolveId,
++        resolveId: (id, importer) => transport.resolveId(id, importer),
+         get root() {
+           return options.getWorkerState().config.root
+         },
+@@ -116,7 +118,7 @@ export class VitestModuleRunner extends viteModuleRunner.ModuleRunner implements
+         },
+       },
+       async (span) => {
+-        const result = await this.vitestOptions.transport.resolveId(rawId)
++        const result = await this._transport.resolveId(rawId)
+         if (result) {
+           span.setAttributes({
+             'vitest.module.url': result.url,
+```
+
+**File**: `packages/vitest/src/runtime/moduleRunner/moduleTransport.ts` (modified, +34/-14)
+```diff
+@@ -25,6 +25,17 @@ export class VitestTransport implements ModuleRunnerTransport {
+     private callstacks: WeakMap<EvaluatedModuleNode, string[]>,
+   ) {}
+ 
++  async resolveId(id: string, importer?: string): Promise<ResolveFunctionResult | null> {
++    try {
++      return await this.options.resolveId(id, importer)
++    } catch (cause) {
++      if (cause instanceof EnvironmentTeardownError) {
++        throw this.createTeardownError('resolve', cause, id, importer)
++      }
++      throw cause
++    }
++  }
++
+   async invoke(event: any): Promise<{ result: any } | { error: any }> {
+     if (event.type !== 'custom') {
+       return { error: new Error(`Vitest Module Runner doesn't support Vite HMR events.`) }
+@@ -47,22 +58,31 @@ export class VitestTransport implements ModuleRunnerTransport {
+     } catch (cause) {
+       if (cause instanceof EnvironmentTeardownError) {
+         const [id, importer] = data as Parameters<FetchFunction>
+-        let message =
+-          `Cannot load '${id}'${importer ? ` imported from ${importer}` : ''} after the environment was torn down. ` +
+-          `This is not a bug in Vitest.`
+-
+-        const moduleNode = importer ? this.evaluatedModules.getModuleById(importer) : undefined
+-        const callstack = moduleNode ? this.callstacks.get(moduleNode) : undefined
+-        if (callstack) {
+-          message += ` The last recorded callstack:\n- ${[...callstack, importer, id].reverse().join('\n- ')}`
+-        }
+-        const error = new EnvironmentTeardownError(message)
+-        if (cause.stack) {
+-          error.stack = cause.stack.replace(cause.message, error.message)
+-        }
+-        return { error }
++        return { error: this.createTeardownError('load', cause, id, importer) }
+       }
+       return { error: cause }
+     }
+   }
++
++  private createTeardownError(
++    action: 'load' | 'resolve',
++    cause: EnvironmentTeardownError,
++    id: string,
++    importer: string | undefined,
++  ): EnvironmentTeardownError {
++    let message =
++      `Cannot ${action} '${id}'${importer ? ` imported from ${importer}` : ''} after the environment was torn down. ` +
++      `This is not a bug in Vitest.`
++
++    const moduleNode = importer ? this.evaluatedModules.getModuleById(importer) : undefined
++    const callstack = moduleNode ? this.callstacks.get(moduleNode) : undefined
++    if (callstack) {
++      message += ` The last recorded callstack:\n- ${[...callstack, importer, id].reverse().join('\n- ')}`
++    }
++    const error = new EnvironmentTeardownError(message)
++    if (cause.stack) {
++      error.stack = cause.stack.replace(cause.message, error.message)
++    }
++    return error
++  }
  }
 ```
 
-**File**: `test/e2e/test/trace-timeline.test.ts` (modified, +38/-0)
+**File**: `packages/vitest/src/runtime/rpc.ts` (modified, +9/-3)
 ```diff
-@@ -407,3 +407,41 @@ test('prints the timeline of the replay seed, not of its replay', async () => {
-     ]
-   `)
- })
-+
-+test('times steps with the real clock under fake timers', async () => {
-+  const { stderr, errorTree } = await runInlineTests(
-+    {
-+      'basic.test.ts': /* ts */ `
-+      import { expect, test, vi } from 'vitest'
-+
-+      test('fake timers', async () => {
-+        vi.useFakeTimers()
-+        await vi.waitFor(() => {}, { timeout: 100 })
-+        await expect.poll(() => 1, { timeout: 200 }).toBe(2)
-+      })
-+    `,
-+    },
-+    {
-+      reporters: 'default',
-+      experimental: { traceTimeline: true },
-+    },
-+  )
-+
-+  expect(errorTree()).toMatchInlineSnapshot(`
-+    {
-+      "basic.test.ts": {
-+        "fake timers": [
-+          "expected 1 to be 2 // Object.is equality",
+@@ -53,12 +53,12 @@ function withSafeTimers(fn: () => void) {
+ 
+ const promises = new Set<Promise<unknown>>()
+ 
+-export async function rpcDone(): Promise<unknown[] | undefined> {
++export async function rpcDone(): Promise<void> {
+   if (!promises.size) {
+     return
+   }
+   const awaitable = Array.from(promises)
+-  return Promise.all(awaitable)
++  await Promise.allSettled(awaitable)
+ }
+ 
+ const onCancelCallbacks: ((reason: CancelReason) => void)[] = []
+@@ -84,7 +84,13 @@ export function createRuntimeRpc(
+         },
+       },
+       {
+-        eventNames: ['onCancel'],
++        eventNames: [
++          'onCancel',
++          'onTestModuleDependencies',
++          'onAsyncLeaks',
++          'onUnhandledError',
++          'onUserConsoleLog',
 +        ],
-+      },
-+    }
-+  `)
-+  expect(extractTimelines(stderr)).toMatchInlineSnapshot(`
-+    [
-+      "Trace:
-+    step                  start    duration  location
-+    vi.waitFor()          +<time>  <time>    basic.test.ts:6:18
-+    expect.poll().toBe()  +<time>  <time>    basic.test.ts:7:54",
-+    ]
-+  `)
-+})
+         timeout: -1,
+         ...options,
+       },
 ```
 
 ---
 
-### Incident Patch 2: `194a5049` (2026-12-04)
-**Commit Message**: fix: release finished runners in reused workers (#12184)
+### Incident Patch 2: `be0108d8` (2026-12-15)
+**Commit Message**: test: fix flaky row order in import-durations test (#12285)
 
-**File**: `packages/vitest/src/runtime/runner/fixture.ts` (modified, +6/-6)
+**File**: `test/e2e/fixtures/reporters/import-durations-25ms.ts` (modified, +2/-2)
 ```diff
-@@ -45,12 +45,12 @@ export class TestFixtures {
-   private static _fixtureScopes: string[] = ['test', 'file', 'worker']
-   private static _workerContextSuite = { type: 'worker' } as const
+@@ -1,3 +1,3 @@
+-await new Promise(resolve => setTimeout(resolve, 25))
++export { expect, test } from 'vitest'
  
--  static clearDefinitions(): void {
--    TestFixtures._definitions.length = 0
--  }
--
--  static getWorkerContexts(): Record<string, any>[] {
--    return TestFixtures._definitions.map((f) => f.getWorkerContext())
-+  static async cleanupWorkerContexts(): Promise<void> {
-+    await callFixtureCleanups(TestFixtures._definitions.map((f) => f.getWorkerContext())).finally(
-+      () => {
-+        TestFixtures._definitions.length = 0
-+      },
-+    )
-   }
- 
-   static getFileContexts(file: File): Record<string, any>[] {
+-export {}
++await new Promise(resolve => setTimeout(resolve, 25))
 ```
 
-**File**: `packages/vitest/src/runtime/runner/run.ts` (modified, +0/-11)
+**File**: `test/e2e/fixtures/reporters/import-durations-50ms.ts` (modified, +1/-1)
 ```diff
-@@ -1146,8 +1146,6 @@ async function runFiles(files: File[], runner: VitestRunner): Promise<void> {
-   }
- }
+@@ -1,3 +1,3 @@
+-import './import-durations-25ms'
++export { expect, test } from './import-durations-25ms'
  
--const workerRunners = new WeakSet<VitestRunner>()
--
- function defaultTrace<T>(_: string, attributes: any, cb?: () => T): T {
-   if (typeof attributes === 'function') {
-     return attributes() as T
-@@ -1173,15 +1171,6 @@ export async function startTests(
-     return cancel?.(reason)
-   }
- 
--  if (!workerRunners.has(runner)) {
--    runner.onCleanupWorkerContext?.(async () => {
--      await callFixtureCleanups(Array.from(TestFixtures.getWorkerContexts())).finally(() => {
--        TestFixtures.clearDefinitions()
--      })
--    })
--    workerRunners.add(runner)
--  }
--
-   try {
-     const paths = specs.map((f) => (typeof f === 'string' ? f : f.filepath))
-     await runner.onBeforeCollect?.(paths)
+ await new Promise(resolve => setTimeout(resolve, 50))
 ```
 
-**File**: `packages/vitest/src/runtime/runner/types.ts` (modified, +0/-2)
+**File**: `test/e2e/fixtures/reporters/import-durations.test.ts` (modified, +2/-2)
 ```diff
-@@ -1838,8 +1838,6 @@ export interface VitestRunner {
-    */
-   viteEnvironment?: string
+@@ -1,5 +1,5 @@
+-import { expect, test } from 'vitest'
+-import './import-durations-50ms'
++// Keep imports in one chain so each parent's total time includes its child.
++import { expect, test } from './import-durations-50ms'
  
--  onCleanupWorkerContext?: (cleanup: () => unknown) => void
--
-   // oxlint-disable-next-line typescript/method-signature-style
-   trace?<T>(name: string, cb: () => T): T
-   // oxlint-disable-next-line typescript/method-signature-style
+ test('works', async () => {
+   expect(true).toBe(true)
 ```
 
-**File**: `packages/vitest/src/runtime/runners/test.ts` (modified, +3/-6)
+**File**: `test/e2e/test/reporters/import-durations.test.ts` (modified, +6/-6)
 ```diff
-@@ -27,6 +27,7 @@ import { createFileTask, getNames, getTestName, getTests } from '../../utils/tas
- import { createBench, kFinalize } from '../benchmark'
- import { rpc } from '../rpc'
- import { getTestFakes, hasOwnRandomFakes, setTestFakesRestore } from '../runner/fakes'
-+import { TestFixtures } from '../runner/fixture'
- import { getFn, getHooks } from '../runner/map'
- import { getCurrentAttempt } from '../runner/run'
- import { createTaskCollector, getCurrentSuite } from '../runner/suite'
-@@ -61,11 +62,9 @@ export class TestRunner implements VitestTestRunner {
-     this.viteEnvironment = environment.viteEnvironment || environment.name
-     this.viteModuleRunner = config.experimental.viteModuleRunner
-     this.workerState.getCurrentAttempt = getCurrentAttempt
--    // vm pools downgrade worker-scoped fixtures to file scope, so the hook has
--    // nothing to tear down there; registering it anyway would keep the
--    // listener, an in-context closure, alive for the lifetime of the worker
-+    // vm pools downgrade worker-scoped fixtures to file scope
-     if (this.pool !== 'vmThreads' && this.pool !== 'vmForks') {
--      this.onCleanupWorkerContext = (listener) => this.workerState.onCleanup(listener)
-+      this.workerState.onCleanup(TestFixtures.cleanupWorkerContexts)
-     }
-   }
+@@ -47,7 +47,7 @@ describe('import durations', () => {
  
-@@ -96,8 +95,6 @@ export class TestRunner implements VitestTestRunner {
-     }
-   }
+     const file = capturedFiles[0]
  
--  onCleanupWorkerContext?: (listener: () => unknown) => void
--
-   onAfterRunFiles(_files: File[]): void {
-     this.snapshotClient.clear()
-     this.workerState.current = undefined
-```
-
-**File**: `test/e2e/test/provided-context-retention.test.ts` (added, +69/-0)
-```diff
-@@ -0,0 +1,69 @@
-+import { expect, test } from 'vitest'
-+import { runInlineTests } from '../../test-utils'
-+
-+const testFile = `
-+import { basename } from 'node:path'
-+import v8 from 'node:v8'
-+import vm from 'node:vm'
-+import { expect, inject, test } from 'vitest'
-+
-+// flags are shared by the worker threads of a process, so the flag stays on
-+v8.setFlagsFromString('--expose-gc')
-+const gc = vm.runInNewContext('gc')
-+
-+test('provided context of previous files is released', async () => {
-+  const previous = globalThis.contexts ?? []
-+  globalThis.contexts = [
-+    ...previous,
-+    { file: basename(expect.getState().testPath), ref: new WeakRef(inject('payload')) },
-+  ]
-+  let retained = []
-+  for (let attempt = 0; attempt < 10; attempt++) {
-+    await new Promise((resolve) => setTimeout(resolve, 10))
-+    gc()
-+    // the module runner keeps the state of the first file in the worker
-+    retained = previous.slice(1).filter(({ ref }) => ref.deref()).map(({ file }) => file)
-+    if (retained.length === 0) {
-+      break
-+    }
-+  }
-+  expect(retained).toEqual([])
-+})
-+`
-+
-+// every file is a separate run, so one of the two workers runs at least 3 of them
-+test.for(['forks', 'threads'] as const)(
-+  'isolate:false releases the provided context of previous files in %s',
-+  async (pool) => {
-+    const { stderr, errorTree } = await runInlineTests(
-+      Object.fromEntries(['a', 'b', 'c', 'd', 'e'].map((name) => [`${name}.test.ts`, testFile])),
-+      {
-+        pool,
-+        isolate: false,
-+        maxWorkers: 2,
-+        provide: { payload: { value: 'payload' } },
-+      },
-+    )
-+
+-    expect(file.importDurations).toBeDefined()
++    expect(Object.keys(file.importDurations!)).toHaveLength(4)
+ 
+     // The main file should be >=75ms because 50ms+25ms
+     expect(file.importDurations?.[file.filepath]?.totalTime).toBeGreaterThanOrEqual(75)
+@@ -108,27 +108,27 @@ describe('import durations', () => {
+   })
+ 
+   it('should print import breakdown when print is enabled', async () => {
+-    const { stdout } = await runVitest({
++    const { stdout, stderr } = await runVitest({
+       root,
+       include: ['**/import-durations.test.ts'],
+       experimental: {
+         importDurations: {
+           print: true,
+-          limit: 5,
++          limit: 3,
+         },
+       },
+     })
+ 
 +    expect(stderr).toBe('')
-+    expect(errorTree()).toMatchInlineSnapshot(`
-+      {
-+        "a.test.ts": {
-+          "provided context of previous files is released": "passed",
-+        },
-+        "b.test.ts": {
-+          "provided context of previous files is released": "passed",
-+        },
-+        "c.test.ts": {
-+          "provided context of previous files is released": "passed",
-+        },
-+        "d.test.ts": {
-+          "provided context of previous files is released": "passed",
-+        },
-+        "e.test.ts": {
-+          "provided context of previous files is released": "passed",
-+        },
-+      }
-+    `)
-+  },
-+)
+     expect(normalizeImportDurationsOutput(stdout)).toMatchInlineSnapshot(`
+-      "Import Duration Breakdown (Top 5)
++      "Import Duration Breakdown (Top 3)
+ 
+       Module Self Total
+       import-durations.test.ts XXX XXX [BAR]
+       import-durations-50ms.ts XXX XXX [BAR]
+       import-durations-25ms.ts XXX XXX [BAR]
+-      ../../../../packages/vitest/dist/index.js XXX XXX [BAR]
+ 
+-      Total imports: 4
++      Total imports: 3
+       Slowest import (total-time): XXX
+       Total import time (self/total): XXX / XXX"
+     `)
+```
+
+---
+
+### Incident Patch 3: `672f9e21` (2026-12-15)
+**Commit Message**: fix(client): prevent waitForConnection from returning a promise from an earlier reconnect attempt (#12304)
+
+**File**: `packages/browser/src/client/client.ts` (modified, +18/-13)
+```diff
+@@ -142,7 +142,7 @@ function createClient() {
+     },
+   )
+ 
+-  let openPromise: Promise<void>
++  const pendingConnections = new Map<() => void, ReturnType<typeof setTimeout>>()
+ 
+   function reconnect(reset = false) {
+     if (reset) {
+@@ -153,19 +153,13 @@ function createClient() {
+   }
+ 
+   function registerWS() {
+-    openPromise = new Promise((resolve, reject) => {
+-      const timeout = setTimeout(() => {
+-        reject(new Error(`Cannot connect to the server in ${connectTimeout / 1000} seconds`))
+-      }, connectTimeout)
+-      if (ctx.ws.OPEN === ctx.ws.readyState) {
+-        resolve()
+-      }
+-      // still have a listener even if it's already open to update tries
+-      ctx.ws.addEventListener('open', () => {
+-        tries = reconnectTries
+-        resolve()
++    ctx.ws.addEventListener('open', () => {
++      tries = reconnectTries
++      pendingConnections.forEach((timeout, resolve) => {
+         clearTimeout(timeout)
++        resolve()
+       })
++      pendingConnections.clear()
+     })
+     ctx.ws.addEventListener('message', (v) => {
+       onMessage(v.data)
+@@ -180,8 +174,19 @@ function createClient() {
+ 
+   registerWS()
+ 
++  // checks the current socket on every call: a cached promise would be stale
++  // after the socket drops or after a reconnect succeeds
+   function waitForConnection() {
+-    return openPromise
++    if (ctx.ws.readyState === WebSocket.OPEN) {
++      return Promise.resolve()
++    }
++    return new Promise<void>((resolve, reject) => {
++      const timeout = setTimeout(() => {
++        pendingConnections.delete(resolve)
++        reject(new Error(`Cannot connect to the server in ${connectTimeout / 1000} seconds`))
++      }, connectTimeout)
++      pendingConnections.set(resolve, timeout)
++    })
+   }
+ 
+   return ctx
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12226** (2026-12-07): fix(experimental): fix trace timeline with fake timer (@hi-ogawa)
-- **PR #12218** (closed): fix(cache): invalidate fsModuleCache when addWatchFile dependencies change (@Uhudsavasindankacanokcu2)
-- **PR #12215** (closed): fix: preserve `this` in `vi.when` fallbacks (@macarie)
-- **PR #12211** (2026-12-07): docs: stabilize snapshot matchers and aria snapshots (@hi-ogawa)
-- **PR #12208** (closed): fix(vitest): invalidate fsModuleCache when addWatchFile dependencies change (@aloneangel45)
-- **PR #12207** (2026-12-04): docs: add vlt to package manager code groups (@ErickWendel)
+- **PR #12317** (closed): fix(mocker): declare __require before parsing CommonJS re-exports (@DidoOke)
+- **PR #12312** (2026-12-15): perf(utils): drop undefined object values from serialization (@hi-ogawa)
+- **PR #12311** (2026-12-15): test(reporters): check task meta survives merge reports (@hi-ogawa)
+- **PR #12310** (closed): fix: pass --maxConcurrency, --execArgv, --expect and --diff to projects (@rdxrahul12)
+- **PR #12309** (2026-12-15): refactor(browser): remove unused provided context injection (@hi-ogawa)
+- **PR #12308** (2026-12-15): fix(utils): validate sparse-refs input when decoding (@hi-ogawa)
 
 ---
 
@@ -1629,35 +1739,33 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. experimental): fix trace timeline with fake timer
+## X. don't fail on events after environment is torn down
 
 **RULE**:
-When implementing operations in `packages/vitest/src/runtime/trace-timeline.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vitest-dev/vitest. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/vitest/src/node/core.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vitest-dev/vitest. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a176097d`: experimental): fix trace timeline with fake timer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fed8051b`: don't fail on events after environment is torn down. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/vitest/src/runtime/trace-timeline.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/vitest/src/node/core.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-// `vi.useFakeTimers()` replaces `performance`
-const now = performance.now.bind(performance)
-  attempts.set(test, { ...options, startTime: now(), entries: [] })
-    entry: { ...entry, startTime: now() - attempt.startTime },
+      await this._testRun.log(log)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  attempts.set(test, { ...options, startTime: performance.now(), entries: [] })
-    entry: { ...entry, startTime: performance.now() - attempt.startTime },
+      await this._testRun.log(log).catch((error) => {
+        this.state.catchError(serializeValue(error), 'Unhandled Reporter Error')
+      })
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a176097d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fed8051b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
