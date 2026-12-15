@@ -19131,3 +19131,7 @@ Every entry in this ledger must capture:
 | `learn-github-webrecorder-pywb` | `https://github.com/webrecorder/pywb` | `c67763d2` | Multi-dimensional audit evidence | 2026-12-15T10:13:36.152Z |
 | `learn-dom-j-9b235a89` | `project://webrecorder-pywb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md` | 2026-12-15T10:14:09.606Z |
 | `learn-dom-h-0323a2ca` | `project://webrecorder-pywb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md` | 2026-12-15T10:14:44.265Z |
+| `learn-github-webrecorder-browsertrix-crawler` | `https://github.com/webrecorder/browsertrix-crawler` | `09aa8fef` | Multi-dimensional audit evidence | 2026-12-15T10:35:53.508Z |
+| `learn-github-projectcontour-contour` | `https://github.com/projectcontour/contour` | `8cd8c20e` | Multi-dimensional audit evidence | 2026-12-15T10:35:59.046Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `ec7006ec` | Multi-dimensional audit evidence | 2026-12-15T10:36:02.271Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `88ac4462` | Multi-dimensional audit evidence | 2026-12-15T10:36:04.368Z |

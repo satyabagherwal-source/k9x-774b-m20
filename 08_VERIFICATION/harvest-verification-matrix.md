@@ -19098,3 +19098,7 @@
 | `CYCLE-20261215-NBIS` | `2026-12-15T10:13:36.148Z` | `webrecorder/pywb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14151, Rule 14152, Rule 14153` | Yes (`2e51a62f...`) |
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T10:14:09.606Z` | `webrecorder-pywb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-9B235A89` [Domain J] | Yes (`a0367aa2...`) |
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T10:14:44.265Z` | `webrecorder-pywb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-0323A2CA` [Domain H] | Yes (`dd16b97c...`) |
+| `CYCLE-20261215-FZFH` | `2026-12-15T10:35:53.501Z` | `webrecorder/browsertrix-crawler` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3041` | Yes (`5e3e6d32...`) |
+| `CYCLE-20261215-G3PC` | `2026-12-15T10:35:59.040Z` | `projectcontour/contour` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14154` | Yes (`4e2c15fa...`) |
+| `CYCLE-20261215-G66X` | `2026-12-15T10:36:02.265Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14155` | Yes (`6dec601f...`) |
+| `CYCLE-20261215-G7T6` | `2026-12-15T10:36:04.362Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14156` | Yes (`5b4c2510...`) |

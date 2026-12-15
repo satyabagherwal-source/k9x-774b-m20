@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "09fafd13",
+    "sourceVersion": "ec7006ec",
     "license": "Apache-2.0",
-    "contentHash": "ab8c75931fcbecb3e66a80d29072c0310092fb527b849b5555a605f550504b01",
-    "lastHarvestedAt": "2026-12-15T03:36:31.115Z",
+    "contentHash": "6dec601f20dcab6fd1e6519fe9e6d5803efb06dca91e403c85d68d10d5e73ea2",
+    "lastHarvestedAt": "2026-12-15T10:36:02.271Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "5719ab85",
+    "sourceVersion": "88ac4462",
     "license": "Apache-2.0",
-    "contentHash": "b5f91b4804f70864606bc6cc12ddb786c5fee9f94f38d158026ed5f3c2a6f8e7",
-    "lastHarvestedAt": "2026-12-14T05:15:40.394Z",
+    "contentHash": "5b4c2510f808af48483f9093b8886c071ce530d6dc6f5e4b8b5947a1c48b2f47",
+    "lastHarvestedAt": "2026-12-15T10:36:04.368Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {
@@ -6793,10 +6793,10 @@
     "repository": "projectcontour/contour",
     "platform": "github",
     "sourceUrl": "https://github.com/projectcontour/contour",
-    "sourceVersion": "33ed744c",
+    "sourceVersion": "8cd8c20e",
     "license": "Apache-2.0",
-    "contentHash": "dd0a28a3c95a9f911f65e431adfc6f76753f760dc23f1b14b74fd5c82b3885cc",
-    "lastHarvestedAt": "2026-12-11T04:29:42.669Z",
+    "contentHash": "4e2c15fa1d45e84ebec9dcc0ba76b64ef68be62e967ad1779783b7a9e38588a3",
+    "lastHarvestedAt": "2026-12-15T10:35:59.046Z",
     "learningId": "learn-github-projectcontour-contour"
   },
   "topoteretes-cognee": {
@@ -9253,10 +9253,10 @@
     "repository": "webrecorder/browsertrix-crawler",
     "platform": "github",
     "sourceUrl": "https://github.com/webrecorder/browsertrix-crawler",
-    "sourceVersion": "819c7c56",
+    "sourceVersion": "09aa8fef",
     "license": "AGPL-3.0",
-    "contentHash": "9eb8ef9f3bcb9c14fb1eb8522a39a2bebc1600d80a0fcaf19a21e211e71122c5",
-    "lastHarvestedAt": "2026-12-03T01:47:47.605Z",
+    "contentHash": "5e3e6d32c84a9c54c6bf9771a773d1785d2ba9cbc36571198a94b0b047f6673b",
+    "lastHarvestedAt": "2026-12-15T10:35:53.508Z",
     "learningId": "learn-github-webrecorder-browsertrix-crawler"
   },
   "pointfreeco-isowords": {

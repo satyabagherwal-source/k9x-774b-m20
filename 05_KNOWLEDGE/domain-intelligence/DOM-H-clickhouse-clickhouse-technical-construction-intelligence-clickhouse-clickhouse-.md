@@ -4,24 +4,24 @@
 {
   "source_repository": "ClickHouse/ClickHouse",
   "source_url": "https://github.com/ClickHouse/ClickHouse",
-  "source_version": "9dd491cb",
+  "source_version": "88ac4462",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-07T00:06:56.936Z",
+  "timestamp": "2026-12-15T10:36:04.833Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clickhouse-clickhouse",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `9dd491cb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T00:06:56.936Z`  
+> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `88ac4462`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T10:36:04.833Z`  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ClickHouse/ClickHouse:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T00:06:55.036Z  
+> **Harvest Timestamp**: 2026-12-15T10:36:02.317Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51409 stars
+- **Stars / Engagement**: 51530 stars
 
 ---
 
@@ -1563,11 +1563,11 @@ namespace Util
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #137911** (2026-12-05): **Temporary `Log` tables recreated with the same UUID read stale mmap data**
-  *Symptoms*: Recreating a temporary `Log` table with the same UUID returns the previous table's rows when `use_reader_executor = 1` and mmap reads are enabled. Disabling mmap reads returns the new rows.  Run the following in one client session (`clickhouse client --multiquery`). It needs `mmap_cache_size > 0` and permission to create arbitrary temporary tables:  ```sql CREATE TEMPORARY TABLE t UUID '58d85da8-549e-4cef-81df-673746ab0001' (a UInt64 CODEC(NONE)) ENGINE=Log; INSERT INTO t SELECT number+100 FROM numbers(100); SELECT count() FROM t WHERE a<50 SETTINGS use_reader_executor=1, local_filesystem_read_method='mmap', min_bytes_to_use_mmap_io=1; DROP TEMPORARY TABLE t; CREATE TEMPORARY TABLE t UUID '58d85da8-549e-4cef-81df-673746ab0001' (a UInt64 CODEC(NONE)) ENGINE=Log; INSERT INTO t SELECT number FROM numbers(100); SELECT count() FROM t WHERE a<50 SETTINGS use_reader_executor=1, local_filesystem_read_method='mmap', min_bytes_to_use_mmap_io=1; SELECT count() FROM t WHERE a<50 SETTINGS use_reader_executor=0, local_filesystem_read_method='read'; DROP TEMPORARY TABLE t;  ```  Expected query results: `0`, `50`, `50`. Actual results: `0`, `0`, `50`.  Reproduced with both the `Fast test` binary of `a35762bcf02b2cf6653076ef5204848cdf8bf061` and the master `Build (arm_release)` binary of `a8b2febb9e9b252c29b1598ca694bc350194a1ca` (`26.12.1.1788`), which does not contain the related PR. No released binaries were tested.  `TemporaryTableHolder` creates the on-disk table under a name derived fro
+- **Issue #140965** (2026-12-14): **Legacy `distributed_ddl_entry_format_version` 1/2 `CREATE ... ON CLUSTER ... AS other_table` skips source access checks**
+  *Symptoms*: ### Describe the situation  `CREATE TABLE ... ON CLUSTER ... AS other_table` still bypasses the source-definition checks when `distributed_ddl_entry_format_version` is `1` or `2`.  Confirmed on the base of https://github.com/ClickHouse/ClickHouse/pull/113073 while reviewing that PR.  With the default DDL entry format, a user without access to the source is denied on the initiator, matching the local path. With `SET distributed_ddl_entry_format_version = 2`, the same `ON CLUSTER` statement is accepted and stores the inherited engine definition.  ### Reproducer  ```sql -- Setup: `prot.rsrc` is a table whose stored definition reads a protected object, -- e.g. `ENGINE = Remote(..., prot, secret)`. The user has `CREATE TABLE` on `udb.*` -- and `CLUSTER`, but no privileges on `prot.rsrc`.  SET distributed_ddl_entry_format_version = 2;  CREATE TABLE udb.d ON CLUSTER c AS prot.rsrc; -- Actual: accepted, and the inherited definition is stored.  CREATE TABLE udb.local_d AS prot.rsrc; -- Actual local result: `ACCESS_DENIED`, requiring `SHOW COLUMNS ON prot.rsrc`. ```  ### Root cause  On this legacy serialization funnel, `executeQueryOnCluster` can still be reached before `setEngine` has resolved the inherited storage. The initiator therefore skips both the source `SHOW COLUMNS` check for `AS other_table` and any engine-specific preflight derived from the resolved engine. The queued query is then materialized on the worker under its default no-user context.  I could not determine which c
 
-- **Issue #137860** (2026-12-05): **REST catalog tables on a native GCS disk can terminate the server in the S3 disk configuration**
-  *Symptoms*: A `DataLakeCatalog` database using an allowed native GCS disk can terminate the server with `SIGSEGV` while loading an Iceberg table from an Iceberg REST catalog. The table can be empty and have valid metadata; no malformed files are needed.  Reproduced on master `b9728f2d25d9843a1bc7f75b0156725296d84322`, using its `Build (arm_release)` binary (`26.12.1.1762`). A local mock implementing the REST catalog protocol returned a normal Iceberg table and namespace location. The create request succeeded and the subsequent table load terminated the process.  With an allowed native GCS disk `review_gcs` rooted at `gs://review-bucket/root/`, and a REST catalog whose namespace `ns` has location `gs://review-bucket/root/ns`:  ```sql SET allow_database_iceberg = 1; CREATE DATABASE d ENGINE = DataLakeCatalog('<REST catalog URL>', 'unused-key', 'unused-secret') SETTINGS catalog_type = 'rest', warehouse = 'demo', disk = 'review_gcs';  CREATE TABLE d.`ns.t` (x Int32) ENGINE = IcebergS3; -- Expected: a usable empty table. -- Actual: the catalog publishes the table, then the process receives SIGSEGV. ```  The positional key pair lets the generic storage-credential resolution proceed; a native GCS disk supplies its own credentials.  The stack reaches `S3StorageParsedArguments::fromDisk`, `S3ObjectStorage::getS3Settings`, and an invalid settings copy through `StorageS3Configuration::fromDisk`, called by `DatabaseDataLake::tryGetTableImpl`.  `tryGetTableImpl` passes `table_metadata.getTableFormat(
+- **Issue #140675** (2026-12-15): **Silent wrong results: `tryPushDownLimit` pushes `LIMIT ... OFFSET` below stateful `ExpressionStep`**
+  *Symptoms*: ### Describe what's wrong  Under default settings, `tryPushDownLimit` (`src/Processors/QueryPlan/Optimizations/limitPushDown.cpp:156-165`) pushes a `LimitStep` with `offset > 0` below an `ExpressionStep` containing stateful functions (such as `rowNumberInAllBlocks`, `rowNumberInBlock`, `runningAccumulate`, `runningDifference`).  `ExpressionStep` (`src/Processors/QueryPlan/ExpressionStep.cpp:40`) sets `.preserves_number_of_rows = !actions.hasArrayJoin()` without considering `actions.hasStatefulFunctions()`, and `tryPushDownLimit` checks only `transform_traits.preserves_number_of_rows`. Moving `LimitStep(limit, offset)` below the stateful `ExpressionStep` discards the first `offset` rows before the stateful function sees them, silently corrupting the returned values.  Caused by: https://github.com/ClickHouse/ClickHouse/pull/19725  ### Does it reproduce on the most recent release?  Yes. Reproduced on both `master` (`70745e84f82`, `v26.12.1.2009-testing`) and `v26.11.1.551` (`e0ae5a4bbee`).  ### How to reproduce  ```sql -- Expected (query_plan_enable_optimizations = 0): rn = 10, 11, 12, 13, 14 SELECT x, rn FROM (SELECT number AS x, rowNumberInAllBlocks() AS rn FROM numbers(20)) LIMIT 5 OFFSET 10 SETTINGS query_plan_enable_optimizations = 0;  -- Actual (default settings): rn = 0, 1, 2, 3, 4 SELECT x, rn FROM (SELECT number AS x, rowNumberInAllBlocks() AS rn FROM numbers(20)) LIMIT 5 OFFSET 10; ```  ### Expected behavior  Returns `(10, 10), (11, 11), (12, 12), (13, 13), (14, 14)`, 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1584,337 +1584,625 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5e0ed8cd` (2026-12-06)
-**Commit Message**: Fix `BackfillDistroless`: run `clickhouse local` without `--tmp` in the distroless Dockerfiles
+### Incident Patch 1: `b0fd6fcf` (2026-12-14)
+**Commit Message**: Merge pull request #141433 from ClickHouse/azure-server-side-copy-adaptive-timeout
 
-`BackfillDistroless` rebuilds the distroless images of every tracked release from the
-`Dockerfile.distroless` files of master, with the packages of that release. Since
-https://github.com/ClickHouse/ClickHouse/pull/116042 these files pass `--tmp` to `clickhouse local`
-in the steps that check the installation. The releases before 26.11 do not have this option, so the
-build of every such release fails:
+Fix Azure native copy retried after timeout
 
-    RUN clickhouse-local --tmp -q 'SELECT * FROM system.build_options'
-    Code: 552. DB::Exception: Unrecognized option '--tmp'. Maybe you meant ['--time']. (UNRECOGNIZED_ARGUMENTS)
-
-The workflow passed in all 38 runs from 2026-09-11 to 2026-10-24 and failed in all 24 runs since
-2026-10-28, the day that pull request was merged. The last one:
-https://github.com/ClickHouse/ClickHouse/actions/runs/47657971230
-
-The option does nothing for these two images. `clickhouse local` runs there in the `ch-builder` stage,
-and only `/output` is copied from that stage, so the default data directory that a newer binary creates
-in the home never gets into the image. Run `clickhouse local` without the option,
-
-**File**: `docker/keeper/Dockerfile.distroless` (modified, +6/-3)
+**File**: `src/IO/AzureBlobStorage/PocoHTTPClient.cpp` (modified, +10/-5)
 ```diff
-@@ -98,9 +98,12 @@ RUN if [ -n "${single_binary_location_url}" ]; then \
-     fi
+@@ -303,12 +303,16 @@ PocoAzureHTTPClient::PocoAzureHTTPClient(const PocoAzureHTTPClientConfiguration
+ {}
  
- # Fall back to installation from the ClickHouse repository.
--# `--tmp` keeps `clickhouse local` from creating its default data directory in the home inside the image.
-+# `clickhouse local` is run without `--tmp` here and below. This file is also used with the packages of older
-+# releases (`.github/workflows/backfill_distroless.yml` rebuilds the images of every tracked release from it),
-+# and the releases before 26.11 do not have this option. It is not needed here either: the default data directory,
-+# which a newer binary creates in the home, stays in this stage, and only `/output` is copied to the image.
- # The check goes first, so that the whole `RUN` is a no-op when the packages are already installed.
--RUN clickhouse local --tmp -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
-+RUN clickhouse local -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
-     ; apt_update() { apt-get update --error-on=any || { sed -i -e "s|${apt_archive}|http://archive.ubuntu.com|g" -e "s|${apt_ports_archive}|http://ports.ubuntu.com|g" -e "s|${apt_security_archive}|http://security.ubuntu.com|g" /etc/apt/sources.list && apt-get update --error-on=any; }; } \
-     ; apt_update \
-     && apt-get install --yes --no-install-recommends dirmngr gnupg2 \
-@@ -132,7 +135,7 @@ RUN clickhouse local --tmp -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
- # Verify the installation.
- # Use "clickhouse local" (not "clickhouse-local") because the clickhouse-local symlink
- # is provided by clickhouse-server which is not installed here.
--RUN clickhouse local --tmp -q 'SELECT version()'
-+RUN clickhouse local -q 'SELECT version()'
  
- ARG DEFAULT_DATA_DIR="/var/lib/clickhouse"
- ARG DEFAULT_LOG_DIR="/var/log/clickhouse-keeper"
-```
-
-**File**: `docker/server/Dockerfile.distroless` (modified, +6/-3)
-```diff
-@@ -105,9 +105,12 @@ RUN if [ -n "${single_binary_location_url}" ]; then \
-     fi
- 
- # Fall back to installation from the ClickHouse repository.
--# `--tmp` keeps `clickhouse local` from creating its default data directory in the home inside the image.
-+# `clickhouse local` is run without `--tmp` here and below. This file is also used with the packages of older
-+# releases (`.github/workflows/backfill_distroless.yml` rebuilds the images of every tracked release from it),
-+# and the releases before 26.11 do not have this option. It is not needed here either: the default data directory,
-+# which a newer binary creates in the home, stays in this stage, and only `/output` is copied to the image.
- # The check goes first, so that the whole `RUN` is a no-op when the packages are already installed.
--RUN clickhouse local --tmp -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
-+RUN clickhouse local -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
-     ; apt_update() { apt-get update --error-on=any || { sed -i -e "s|${apt_archive}|http://archive.ubuntu.com|g" -e "s|${apt_ports_archive}|http://ports.ubuntu.com|g" -e "s|${apt_security_archive}|http://security.ubuntu.com|g" /etc/apt/sources.list && apt-get update --error-on=any; }; } \
-     ; apt_update \
-     && apt-get install --yes --no-install-recommends dirmngr gnupg2 \
-@@ -139,7 +142,7 @@ RUN clickhouse local --tmp -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
- #docker-official-library:on
- 
- # Verify the installation.
--RUN clickhouse-local --tmp -q 'SELECT * FROM system.build_options'
-+RUN clickhouse-local -q 'SELECT * FROM system.build_options'
- 
- # Assemble the output directory tree that will be COPYed into the distroless image.
- # Symlinks pointing to /usr/bin/clickhouse are preserved by Docker COPY.
-```
-
----
-
-### Incident Patch 2: `89c43325` (2026-12-06)
-**Commit Message**: Merge pull request #138041 from ClickHouse/revert-137993-revert-137928-no-merge-functions-aarch64
-
-Revert "Revert "Do not merge functions in the aarch64 release build until the alias crash of lld is solved""
-
-**File**: `CMakeLists.txt` (modified, +12/-13)
-```diff
-@@ -723,20 +723,19 @@ if (ENABLE_THINLTO AND NOT ENABLE_TESTS AND NOT SANITIZE)
-         # The cost in diagnostics is the one of `--icf=all`: a stack trace or a profile attributes a merged function
-         # to the remaining copy, or to no function in the last case.
-         option (ENABLE_MERGE_FUNCTIONS "Merge identical functions in the ThinLTO backend of lld" ON)
--        if (ENABLE_MERGE_FUNCTIONS)
-+        # With `-mergefunc-use-aliases` the pass makes a merged function an alias of the remaining copy instead
-+        # of a jump to it, when the address of the function is not significant: constructors, destructors and
-+        # virtual methods. That removes most of the jumps (124 thousand functions -> 17 thousand), and the jumps
-+        # are not free: each one is one more line of the instruction cache in the code that runs once per block.
-+        # On aarch64 (Neoverse V2), in the queries with cheap blocks that the performance tests flagged, the binary
-+        # with the jumps needed 16-24% more cycles than the one without the merging for the same number of
-+        # instructions, and the binary with aliases 0-9%.
-+        # But lld 23 crashes in the pass with this option (https://github.com/ClickHouse/ClickHouse/issues/137457):
-+        # in the x86-64 build, and in the aarch64 build as well, where it failed every `Build (arm_release)` of
-+        # master and a third of the builds of pull requests. So the option is not used: x86-64 merges with the
-+        # jumps, and aarch64, where the jumps cost that much, does not merge until the crash is solved.
-+        if (ENABLE_MERGE_FUNCTIONS AND NOT ARCH_AARCH64)
-             set(CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO "${CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO} -Wl,-mllvm,-enable-merge-functions")
--            # With `-mergefunc-use-aliases` the pass makes a merged function an alias of the remaining copy instead
--            # of a jump to it, when the address of the function is not significant: constructors, destructors and
--            # virtual methods. That removes most of the jumps (124 thousand functions -> 17 thousand), and the jumps
--            # are not free: each one is one more line of the instruction cache in the code that runs once per block.
--            # On aarch64 (Neoverse V2), in the queries with cheap blocks that the performance tests flagged, the binary
--            # with the jumps needed 16-24% more cycles than the one without the merging for the same number of
--            # instructions, and the binary with aliases 0-9%.
--            # lld 23 crashes in the pass with this option in the x86-64 build
--            # (https://github.com/ClickHouse/ClickHouse/issues/137457), so it is used on aarch64 only.
--            if (ARCH_AARCH64)
--                set(CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO "${CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO} -Wl,-mllvm,-mergefunc-use-aliases")
--            endif ()
-         endif ()
-         # lld caches the native object of each ThinLTO backend job, so a later link optimizes only the modules whose inputs changed.
-         option (ENABLE_THINLTO_CACHE "Cache the ThinLTO backend results of lld between links" ON)
-```
-
----
-
-### Incident Patch 3: `72929a94` (2026-12-06)
-**Commit Message**: Merge pull request #138059 from groeneai/http-error-path-no-throw-on-memory-limit
-
-Do not throw `MEMORY_LIMIT_EXCEEDED` on the error path of the HTTP handler
-
-**File**: `src/Server/HTTP/WriteBufferFromHTTPServerResponse.cpp` (modified, +3/-0)
-```diff
-@@ -8,6 +8,7 @@
- #include <IO/WriteIntText.h>
- #include <Common/ErrorCodes.h>
- #include <Common/Exception.h>
-+#include <Common/LockMemoryExceptionInThread.h>
- #include <Common/StackTrace.h>
- #include <Common/getRandomASCIIString.h>
- #include <Common/logger_useful.h>
-@@ -412,6 +413,8 @@ bool WriteBufferFromHTTPServerResponse::cancelWithException(HTTPServerRequest &
-     }
-     catch (...)
-     {
-+        /// The handler allocates only a bounded amount, so a memory limit must not refuse it.
-+        LockMemoryExceptionInThread lock_memory_tracker(VariableContext::Global);
-         tryLogCurrentException(__PRETTY_FUNCTION__, "Failed to send exception to the response write buffer.");
- 
-         if (use_compression_buffer)
-```
-
-**File**: `src/Server/HTTP/sendExceptionToHTTPClient.cpp` (modified, +12/-14)
-```diff
-@@ -2,6 +2,7 @@
- 
- #include <Server/HTTP/HTTPServerRequest.h>
- #include <Server/HTTP/HTTPServerResponse.h>
-+#include <Common/LockMemoryExceptionInThread.h>
- #include <Common/Logger.h>
- #include <Common/logger_useful.h>
- 
-@@ -10,6 +11,7 @@ namespace DB
+-ConnectionTimeouts PocoAzureHTTPClient::getTimeouts(const std::string & method, bool first_attempt, bool first_byte) const
++ConnectionTimeouts PocoAzureHTTPClient::getTimeouts(const std::string & method, bool first_attempt, bool first_byte, bool server_side_copy) const
  {
+     if (!use_adaptive_timeouts)
+         return timeouts;
  
- void drainRequestIfNeeded(HTTPServerRequest & request, HTTPServerResponse & response) noexcept
-+try
- {
-     auto input_stream = request.getStream();
-     if (input_stream->isCanceled())
-@@ -35,23 +37,19 @@ void drainRequestIfNeeded(HTTPServerRequest & request, HTTPServerResponse & resp
+-    return timeouts.getAdaptiveTimeouts(method, first_attempt, first_byte);
++    auto result = timeouts.getAdaptiveTimeouts(method, first_attempt, first_byte);
++    /// Azure answers a synchronous server-side copy only after copying the data.
++    if (server_side_copy && !first_byte)
++        result.withReceiveTimeout(timeouts.receive_timeout);
++    return result;
+ }
+ 
+ PocoAzureHTTPClient::AzureLatencyType PocoAzureHTTPClient::getByteLatencyType(size_t sdk_attempt, size_t ch_attempt) const
+@@ -368,6 +372,7 @@ std::unique_ptr<Azure::Core::Http::RawResponse> PocoAzureHTTPClient::makeRequest
+     const auto & headers = request.GetHeaders();
+     const auto & method = request.GetMethod().ToString();
+     const auto url = request.GetUrl();
++    const bool server_side_copy = headers.contains("x-ms-copy-source");
+ 
+     /// Enforce remote_url_allow_hosts on the host actually used: only redirects
+     /// were re-checked before, but the request host can differ from the endpoint
+@@ -465,7 +470,7 @@ std::unique_ptr<Azure::Core::Http::RawResponse> PocoAzureHTTPClient::makeRequest
+         uri.setPort(url.GetPort());
+         uri.setPath("/");
+ 
+-        auto adaptive_timeouts = getTimeouts(method, first_attempt, true);
++        auto adaptive_timeouts = getTimeouts(method, first_attempt, /*first_byte*/ true, server_side_copy);
+ 
+         auto group = for_disk_azure ? HTTPConnectionGroupType::DISK : HTTPConnectionGroupType::STORAGE;
+         auto session = makeHTTPSession(
+@@ -491,7 +496,7 @@ std::unique_ptr<Azure::Core::Http::RawResponse> PocoAzureHTTPClient::makeRequest
+ 
+         if (auto * body_stream = request.GetBodyStream(); body_stream != nullptr && body_stream->Length() > 0)
          {
-             response.setKeepAlive(false);
-         }
--        else
-+        else if (!input_stream->eof())
-         {
--            try
--            {
--                if (!input_stream->eof())
--                {
--                    size_t ignored_bytes = input_stream->ignoreAll();
--                    LOG_DEBUG(getLogger("sendExceptionToHTTPClient"), "Drained {} bytes", ignored_bytes);
--                }
--            }
--            catch (...)
--            {
--                tryLogCurrentException("sendExceptionToHTTPClient", "Cannot read remaining request body during exception handling. Set keep alive to false on the response.");
--                response.setKeepAlive(false);
--            }
-+            size_t ignored_bytes = input_stream->ignoreAll();
-+            LOG_DEBUG(getLogger("sendExceptionToHTTPClient"), "Drained {} bytes", ignored_bytes);
-         }
-     }
- }
-+catch (...)
-+{
-+    /// The handler allocates only a bounded amount, so a memory limit must not refuse it.
-+    LockMemoryExceptionInThread lock_memory_tracker(VariableContext::Global);
-+    tryLogCurrentException("sendExceptionToHTTPClient", "Cannot read remaining request body during exception handling. Set keep alive to false on the response.");
-+    response.setKeepAlive(false);
-+}
+-            setTimeouts(*session, getTimeouts(method, first_attempt, /*first_byte*/ false));
++            setTimeouts(*session, getTimeouts(method, first_attempt, /*first_byte*/ false, server_side_copy));
+             body_stream->Rewind();
  
- }
+             /// The SDK writes into the memory of the request buffer, which is sent to the socket
+@@ -514,7 +519,7 @@ std::unique_ptr<Azure::Core::Http::RawResponse> PocoAzureHTTPClient::makeRequest
+         request_body->finalize();
+ 
+         // Set timeouts for receiving response
+-        setTimeouts(*session, getTimeouts(method, first_attempt, /*first_byte=*/false));
++        setTimeouts(*session, getTimeouts(method, first_attempt, /*first_byte*/ false, server_side_copy));
+ 
+         // Get response
+         Poco::Net::HTTPResponse poco_response;
 ```
 
-**File**: `src/Server/tests/gtest_http_server_request.cpp` (modified, +99/-0)
+**File**: `src/IO/AzureBlobStorage/PocoHTTPClient.h` (modified, +1/-1)
 ```diff
-@@ -3,7 +3,13 @@
- #include <Server/HTTP/HTTPContext.h>
- #include <Server/HTTP/HTTPServerRequest.h>
- #include <Server/HTTP/HTTPServerResponse.h>
-+#include <Server/HTTP/WriteBufferFromHTTPServerResponse.h>
-+#include <Server/HTTP/sendExceptionToHTTPClient.h>
-+#include <Common/CurrentMemoryTracker.h>
-+#include <Common/CurrentThread.h>
-+#include <Common/MemoryTracker.h>
- #include <Common/NetException.h>
-+#include <Common/ThreadStatus.h>
+@@ -110,7 +110,7 @@ class PocoAzureHTTPClient : public Azure::Core::Http::HttpTransport
+         const Azure::Core::Context & context,
+         size_t redirects_left);
  
- #include <Poco/Exception.h>
- #include <Poco/Net/HTTPServerParams.h>
-@@ -23,6 +29,7 @@
- namespace DB::ErrorCodes
- {
-     extern const int NETWORK_ERROR;
-+    extern const int MEMORY_LIMIT_EXCEEDED;
- }
+-    [[nodiscard]] ConnectionTimeouts getTimeouts(const std::string & method, bool first_attempt, bool first_byte) const;
++    [[nodiscard]] ConnectionTimeouts getTimeouts(const std::string & method, bool first_attempt, bool first_byte, bool server_side_copy) const;
  
- namespace
-@@ -126,3 +133,95 @@ TEST(HTTPServerRequest, RestoresBodyTimeoutsAfterReadingHeaders)
-     EXPECT_EQ(connection.server->getReceiveTimeout(), context->getReceiveTimeout());
-     EXPECT_EQ(connection.server->getSendTimeout(), context->getSendTimeout());
- }
+     [[nodiscard]] AzureLatencyType getByteLatencyType(size_t sdk_attempt, size_t ch_attempt) const;
+     void addMetric(const std::string & method, AzureMetricType type, ProfileEvents::Count amount = 1) const;
+```
+
+**File**: `src/IO/tests/gtest_azure_server_side_copy_timeout.cpp` (added, +171/-0)
+```diff
+@@ -0,0 +1,171 @@
++#include "config.h"
 +
-+/// Sanitizers replace `operator new`, so its allocations are not tracked and cannot hit the memory limit.
-+#if !defined(SANITIZER)
++#if USE_AZURE_BLOB_STORAGE
++
++#include <atomic>
++#include <chrono>
++#include <memory>
++#include <thread>
++
++#include <Disks/DiskObjectStorage/ObjectStorages/AzureBlobStorage/AzureBlobStorageCommon.h>
++#include <IO/AzureBlobStorage/PocoHTTPClient.h>
++#include <IO/AzureBlobStorage/copyAzureBlobStorageFile.h>
++#include <IO/ReadSettings.h>
++#include <Server/tests/TestHTTPServer.h>
++#include <Common/RemoteHostFilter.h>
++#include <Common/Stopwatch.h>
++
++#include <Poco/Net/HTTPRequestHandler.h>
++#include <Poco/Net/HTTPRequestHandlerFactory.h>
++#include <Poco/Net/HTTPServerParams.h>
++#include <Poco/Net/HTTPServerRequest.h>
++#include <Poco/Net/HTTPServerResponse.h>
++#include <Poco/Net/ServerSocket.h>
++
++#include <azure/storage/blobs/blob_container_client.hpp>
++
++#include <gtest/gtest.h>
++
 +namespace
 +{
 +
-+/// While armed, every tracked allocation throws `MEMORY_LIMIT_EXCEEDED`.
-+class MemoryLimitReached
++constexpr size_t blob_size = 100;
++
++/// Longer than the 3 s first-attempt receive timeout of a `PUT`, far below the configured request timeout.
++constexpr auto server_side_copy_delay = std::chrono::milliseconds(3500);
++
++/// An endpoint that, like Azure, answers a synchronous `Copy Blob From URL` only after `copy_delay`.
++class ServerSideCopyStubServer
 +{
 +public:
-+    MemoryLimitReached()
++    explicit ServerSideCopyStubServer(std::chrono::milliseconds copy_delay_)
++        : server_socket(std::make_unique<Poco::Net::ServerSocket>(0))
++        , factory(new Factory(*this))
++        , server(std::make_unique<DB::TestHTTPServer>(factory, *server_socket, makeServerParams()))
++        , copy_delay(copy_delay_)
 +    {
-+        DB::MainThreadStatus::getInstance();
-+        auto & thread = DB::CurrentThread::get();
-+        saved_untracked_limit = thread.untracked_memory_limit;
-+        saved_thread_hard_limit = thread.memory_tracker.getHardLimit();
-+        saved_total_hard_limit = total_memory_tracker.getHardLimit();
-+        saved_min_alloc_to_throw = CurrentMemoryTracker::getMinAllocationSizeBytesToThrow();
-+
-+        CurrentMemoryTracker::setMinAllocationSizeBytesToThrow(1);
-+        thread.untracked_memory_limit = 0;
-+        DB::CurrentThread::flushUntrackedMemory();
-+        total_memory_tracker.resetCounters();
-+        thread.memory_tracker.resetCounters();
-+        total_memory_tracker.setHardLimit(1);
-+        thread.memory_tracker.setHardLimit(1);
++        server->start();
 +    }
 +
-+    ~MemoryLimitReached() { disarm(); }
++    ~ServerSideCopyStubServer() { server->stop(); }
 +
-+    void disarm()
-+    {
-+        if (!armed)
-+            return;
-+        armed = false;
-+        auto & thread = DB::CurrentThread::get();
-+        total_memory_tracker.setHardLimit(saved_total_hard_limit);
-+        thread.memory_tracker.setHardLimit(saved_thread_hard_limit);
-+        thread.untracked_memory_limit = saved_untracked_limit;
-+        CurrentMemoryTracker::setMinAllocationSizeBytesToThrow(saved_min_alloc_to_throw);
-+    }
++    String getUrl() const { return "http://" + server_socket->address().toString(); }
++
++    std::atomic<size_t> copy_requests = 0;
++    std::atomic<size_t> other_requests = 0;
 +
 +private:
-+    bool armed = true;
-+    Int64 saved_untracked_limit = 0;
-+    Int64 saved_thread_hard_limit = 0;
-+    Int64 saved_total_hard_limit = 0;
-+    UInt64 saved_min_alloc_to_throw = 0;
++    /// Keep-alive is disabled so stopping the server does not wait for an idle connection.
++    static Poco::AutoPtr<Poco::Net::HTTPServerParams> makeServerParams()
++    {
++        Poco::AutoPtr<Poco::Net::HTTPServerParams> params(new Poco::Net::HTTPServerParams());
++        params->setKeepAlive(false);
++        return params;
++    }
++
++    class Handler : public Poco::Net::HTTPRequestHandler
++    {
++    public:
++        explicit Handler(ServerSideCopyStubServer & stub_) : stub(stub_), copy_delay(stub_.copy_delay) {}
++
++        void handleRequest(Poco::Net::HTTPServerRequest & request, Poco::Net::HTTPServerResponse & response) override
++        {
++            const bool is_copy = request.getMethod() == Poco::Net::HTTPRequest::HTTP_PUT && request.has("x-ms-copy-source");
++            if (!is_copy)
++            {
++                ++stub.other_requests;
++                response.setStatus(Poco::Net::HTTPResponse::HTTP_NOT_FOUND);
++                response.setContentLength(0);
++                response.send();
++                return;
++            }
++
++            ++stub.copy_requests;
++
++            /// The stub is not touched after the delay: the client may have given up on this request already.
++            std::this_thread::sleep_for(copy_delay);
++
++            response.setStatus(Poco::Net::HTTPResponse::HTTP_ACCEPTED);
++            response.setContentLength(0);
++            response.set("ETag", "\"0x8DA000000000001\"");
++            response.set("Last-Modified", "Wed, 21 Oct 2015 07:28:00 GMT");
++            response.set("x-ms-copy-id", "copy-id");
++            response.set("x-ms-copy-status", "success");
++            response.send();
++        }
++
++    private:
++        ServerSideCopyStubServer & stub;
++        const std::chrono::milliseconds copy_delay;
++    };
++
++    class Factory : public Poco::Net::HTTPRequestHandlerFactory
++    {
++    public:
++        explicit Factory(ServerSideCopyStubServer & stub_) : stub(stub_) {}
++
++        Poco::Net::HTTPRequestHandler * createRequestHandler(const Poco::Net::HTTPServerRequest &) override
++        {
++            return new Handler(stub);
++        }
++
++    private:
++        ServerSideCopyStubServer & stub;
++    };
++
++    std::unique_ptr<Poco::Net::ServerSocket> server_socket;
++    Poco::SharedPtr<Factory> factory;
++    std::unique_ptr<DB::TestHTTPServer> server;
++    const std::chrono::milliseconds copy_delay;
 +};
 +
 +}
 +
-+/// `drainRequestIfNeeded` is `noexcept`, so an exception leaving it calls `std::terminate`. Without the fix this test aborts.
-+TEST(HTTPServerRequest, DrainDoesNotThrowOnMemoryLimit)
++TEST(AzureNativeCopy, SynchronousCopyIsNotRetriedAfterTheAdaptiveTimeout)
 +{
-+    LoopbackConnection connection(/* reset_on_read */ false);
-+    const std::string request_text = "POST / HTTP/1.1\r\nHost: localhost\r\nContent-Length: 5\r\n\r\nhello";
-+    connection.client.sendBytes(request_text.data(), static_cast<int>(request_text.size()));
++    ServerSideCopyStubServer server(server_side_copy_delay);
 +
-+    Poco::Net::HTTPServerSession session(*connection.server, new Poco::Net::HTTPServerParams);
-+    DB::HTTPServerResponse response(session);
-+    DB::HTTPServerRequest request(std::make_shared<TestHTTPContext>(), response, session);
-+    response.setKeepAlive(true);
++    DB::RemoteHostFilter remote_host_filter;
++    DB::PocoAzureHTTPClientConfiguration configuration{
++        .remote_host_filter = remote_host_filter,
++        .max_redirects = 0,
++        .for_disk_azure = false,
++        .request_throttler = {},
++        .extra_headers = {},
++        .request_timeout_ms = 30 * 1000,
++        .use_adaptive_timeouts = true,
++    };
 +
-+    MemoryLimitReached memory_limit_reached;
-+    DB::drainRequestIfNeeded(request, response);
-+    memory_limit_reached.disarm();
++    Azure::Storage::Blobs::BlobClientOptions client_options;
++    /// A cut attempt is resent, so it shows up as a second copy request.
++    client_options.Retry.MaxRetries = 1;
++    client_options.Transport.Transport = std::make_shared<DB::PocoA
+```
+
+---
+
+### Incident Patch 2: `347f704a` (2026-12-14)
+**Commit Message**: Merge pull request #130227 from groeneai/fix-merge-nested-member-converted-from-non-array
+
+Fix data loss in merges of parts that store a `Nested` member as a non-array type
+
+**File**: `src/Storages/MergeTree/MergeTask.cpp` (modified, +87/-0)
+```diff
+@@ -42,6 +42,7 @@
+ #include <Processors/QueryPlan/UnionStep.h>
+ #include <Processors/Transforms/FilterTransform.h>
+ #include <Processors/Transforms/MaterializingTransform.h>
++#include <Processors/Transforms/NestedElementsValidationTransform.h>
+ #include <Processors/Transforms/TTLTransform.h>
+ #include <Processors/Transforms/ExpressionTransform.h>
+ #include <QueryPipeline/QueryPipelineBuilder.h>
+@@ -261,6 +262,43 @@ class BuildStatisticsStep : public ITransformingStep
+     std::shared_ptr<BuildStatisticsTransform> transform;
+ };
+ 
++class ValidateNestedArraySizesStep : public ITransformingStep
++{
++public:
++    explicit ValidateNestedArraySizesStep(SharedHeader input_header_)
++        : ITransformingStep(input_header_, input_header_, getTraits())
++    {
++    }
 +
-+    EXPECT_FALSE(response.getKeepAlive());
++    void transformPipeline(QueryPipelineBuilder & pipeline, const BuildQueryPipelineSettings &) override
++    {
++        pipeline.addSimpleTransform([](const SharedHeader & header) { return std::make_shared<NestedElementsValidationTransform>(header); });
++    }
++
++    void updateOutputHeader() override
++    {
++        output_header = input_headers.front();
++    }
++
++    [[nodiscard]] String getName() const override { return "ValidateNestedArraySizes"; }
++
++private:
++    static Traits getTraits()
++    {
++        return Traits
++        {
++            {
++                .returns_single_stream = true,
++                .preserves_number_of_streams = true,
++                .preserves_sorting = true,
++            },
++            {
++                .preserves_number_of_rows = true,
++            }
++        };
++    }
++};
++
+ static void throwIfPipelineCancelled(const QueryPipeline & pipeline)
+ {
+     const auto process_list_element = pipeline.getProcessListElement();
+@@ -299,6 +337,41 @@ static void addMissedColumnsToSerializationInfos(
+     }
+ }
+ 
++/// Whether `part`, or a patch applied to it, stores a `Nested` array member as another type: its sizes after the conversion
++/// on read are then not the sizes stored for the other members, which share one sizes stream with it in the merged part.
++static bool storesNestedMemberAsNonArray(
++    const MergeTreeDataPartPtr & part, const AlterConversions & conversions, const NamesAndTypesList & storage_columns)
++{
++    const auto & columns_in_part = part->getColumnsDescription();
++    const auto patches = conversions.getAllPatches();
++    for (const auto & column : storage_columns)
++    {
++        if (!isArray(column.type) || Nested::splitName(column.name).second.empty())
++            continue;
++
++        String name_in_part = conversions.isColumnRenamed(column.name) ? conversions.getColumnOldName(column.name) : column.name;
++        if (conversions.isColumnDropped(name_in_part, /*share_nested_offsets=*/ true))
++            continue;
++
++        auto column_in_part = columns_in_part.tryGetPhysical(name_in_part);
++        if (column_in_part && !isArray(column_in_part->type))
++            return true;
++
++        for (const auto & patch : patches)
++        {
++            const auto & patch_conversions = patch.part->getAlterConversions();
++            String name_in_patch = patch_conversions && patch_conversions->isColumnRenamed(column.name)
++                ? patch_conversions->getColumnOldName(column.name)
++                : column.name;
++
++            auto column_in_patch = patch.part->getColumnsDescription().tryGetPhysical(name_in_patch);
++            if (column_in_patch && !isArray(column_in_patch->type))
++                return true;
++        }
++    }
++    return false;
 +}
 +
-+/// `cancelWithException` is `noexcept`, so an exception leaving it calls `std::terminate`. Without the fix this test aborts.
-+TEST(WriteBufferFromHTTPServerResponse, CancelWithExceptionDoesNotThrowOnMemoryLimit)
-+{
-+    LoopbackConnection connection(/* reset_on_read */ false);
-+    const std::string request_text = "POST / HTTP/1.1\r\nHost: localhost\r\nContent-Length: 5\r\n\r\nhello";
-+    connection.client.sendBytes(request_text.data(), static_cast<int>(request_text.size()));
+ bool MergeTask::GlobalRuntimeContext::isCancelled() const
+ {
+     /// Once cancellation is detected, persist it so that subsequent checks still see it
+@@ -3998,6 +4071,10 @@ void MergeTask::ExecuteAndFinalizeHorizontalPart::createMergedStream() const
+             global_ctx->context,
+             ctx->log);
+ 
++        if ((*merge_tree_settings)[MergeTreeSetting::share_nested_offsets]
++            && storesNestedMemberAsNonArray(part, *global_ctx->alter_conversions[i], global_ctx->storage_columns))
++            plan_for_part->addStep(std::make_unique<ValidateNestedArraySizesStep>(plan_for_part->getCurrentHeader()));
 +
-+    Poco::Net::HTTPServerSession session(*connection.server, new Poco::Net::HTTPServerParams);
-+    DB::HTTPServerResponse response(session);
-+    DB::HTTPServerRequest request(std::make_shared<TestHTTPContext>(), response, session);
-+    response.setKeepAlive(true);
-+    DB::WriteBufferFromHTTPServerResponse out(response, /* is_http_method_head */ false);
+         /// Add steps for building missed text indexes and statistics for single parts.
+         /// Otherwise they are rebuilt for the resulting part in the end of the pipeline.
+         if (!global_ctx->rebuild_text_indexes)
+@@ -4328,6 +4405,16 @@ MergeAlgorithm MergeTask::ExecuteAndFinalizeHorizontalPart::chooseMergeAlgorithm
+ 
+     bool no_parts_overflow = global_ctx->future_part->parts.size() <= RowSourcePart::MAX_PARTS;
+ 
++    if ((*merge_tree_settings)[MergeTreeSetting::share_nested_offsets])
++    {
++        /// The array sizes of a Nested member converted on read are checked against the other members in one block.
++        for (size_t i = 0; i < global_ctx->future_part->parts.size(); ++i)
++        {
++            if (storesNestedMemberAsNonArray(global_ctx->future_part->parts[i], *global_ctx->alter_conversions[i], global_ctx->
+```
+
+**File**: `tests/queries/0_stateless/05615_merge_nested_member_converted_from_non_array.reference` (added, +60/-0)
+```diff
+@@ -0,0 +1,60 @@
++-- wide part, horizontal merge
++0	[1,2]	['p','q']	[]
++1	[3]	['r']	[]
++2	[4]	['s']	[4]
++-- wide part, vertical merge settings
++0	[1,2]	['p','q']	[]
++1	[3]	['r']	[]
++2	[4]	['s']	[4]
++-- compact parts, then a merge into a wide part
++0	[1,2]	['p','q']	[]
++1	[3]	['r']	[]
++2	[4]	['s']	[4]
++0	[1,2]	['p','q']	[]
++1	[3]	['r']	[]
++2	[4]	['s']	[4]
++-- converted member declared after the other members
++0	[1,2]	['p','q']	[]
++1	[3]	['r']	[]
++2	[4]	['s']	[4]
++-- single part
++0	[1,2]	['p','q']	[]
++1	[3]	['r']	[]
++-- projection
++0	[1,2]	['p','q']	[]
++1	[3]	['r']	[]
++2	[4]	['s']	[4]
++0	[1,2]	['p','q']	[]
++1	[3]	['r']	[]
++2	[4]	['s']	[4]
++-- converted member stored only in a patch part
++0	[1,2]	['p','q']	[7]
++1	[3]	['r']	[7]
++-- control: converted sizes match the other members
++0	[1,2]	['p','q']	[7,8]
++1	[3]	['r']	[9]
++2	[4]	['s']	[4]
++1	Array(UInt64)
++-- control: share_nested_offsets = 0
++0	[1,2]	['p','q']	[]
++1	[3]	['r']	[]
++2	[4]	['s']	[4]
++-- recovery: MODIFY COLUMN back to the stored type
++0	[1,2]	['p','q']	[]	String
++1	[3]	['r']	[]	String
++2	[4]	['s']	[4]	String
++-- control: ordinary Nested table keeps the vertical merge
++0	[1,2]	[3,4]
++1	[5]	[6]
++-- merge outcomes
++t_compact	1	0	0
++t_member_last	1	0	0
++t_no_shared_offsets	0	1	0
++t_patch	1	0	0
++t_projection	1	0	0
++t_recovery	1	1	0
++t_single_part	1	0	0
++t_sizes_match	0	1	0
++t_vertical	1	0	0
++t_vertical_normal	0	1	1
++t_wide	1	0	0
+```
+
+**File**: `tests/queries/0_stateless/05615_merge_nested_member_converted_from_non_array.sql` (added, +187/-0)
+```diff
+@@ -0,0 +1,187 @@
++-- A killed `MODIFY COLUMN` leaves parts that store a Nested member as `String` while the table says `Array`.
++-- Merging such a part writes the converted member under the sizes shared by the group, so it must fail
++-- instead of emptying or shifting the arrays of the other members.
 +
-+    MemoryLimitReached memory_limit_reached;
-+    const bool sent = out.cancelWithException(request, DB::ErrorCodes::MEMORY_LIMIT_EXCEEDED, "test", nullptr);
-+    memory_limit_reached.disarm();
++SET mutations_sync = 0, alter_sync = 0;
 +
-+    EXPECT_FALSE(sent);
-+    EXPECT_TRUE(out.isCanceled());
-+}
-+#endif
++SELECT '-- wide part, horizontal merge';
++DROP TABLE IF EXISTS t_wide;
++CREATE TABLE t_wide (id UInt64, `n.x` String, `n.a` Array(UInt64), `n.c` Array(String))
++ENGINE = MergeTree ORDER BY id
++SETTINGS share_nested_offsets = 1, min_bytes_for_wide_part = 0, min_rows_for_wide_part = 0, min_bytes_for_full_part_storage = 0;
++INSERT INTO t_wide VALUES (0, '[]', [1, 2], ['p', 'q']), (1, '[]', [3], ['r']);
++SYSTEM STOP MERGES t_wide;
++ALTER TABLE t_wide MODIFY COLUMN `n.x` Array(UInt64);
++KILL MUTATION WHERE database = currentDatabase() AND table = 't_wide' SYNC FORMAT Null;
++INSERT INTO t_wide VALUES (2, [4], [4], ['s']);
++SYSTEM START MERGES t_wide;
++OPTIMIZE TABLE t_wide FINAL; -- { serverError SIZES_OF_ARRAYS_DONT_MATCH }
++SELECT id, n.a, n.c, n.x FROM t_wide ORDER BY id;
++
++SELECT '-- wide part, vertical merge settings';
++DROP TABLE IF EXISTS t_vertical;
++CREATE TABLE t_vertical (id UInt64, `n.x` String, `n.a` Array(UInt64), `n.c` Array(String))
++ENGINE = MergeTree ORDER BY id
++SETTINGS share_nested_offsets = 1, min_bytes_for_wide_part = 0, min_rows_for_wide_part = 0, min_bytes_for_full_part_storage = 0,
++    enable_vertical_merge_algorithm = 1, vertical_merge_algorithm_min_rows_to_activate = 1,
++    vertical_merge_algorithm_min_columns_to_activate = 1, vertical_merge_algorithm_min_bytes_to_activate = 0;
++INSERT INTO t_vertical VALUES (0, '[]', [1, 2], ['p', 'q']), (1, '[]', [3], ['r']);
++SYSTEM STOP MERGES t_vertical;
++ALTER TABLE t_vertical MODIFY COLUMN `n.x` Array(UInt64);
++KILL MUTATION WHERE database = currentDatabase() AND table = 't_vertical' SYNC FORMAT Null;
++INSERT INTO t_vertical VALUES (2, [4], [4], ['s']);
++SYSTEM START MERGES t_vertical;
++OPTIMIZE TABLE t_vertical FINAL; -- { serverError SIZES_OF_ARRAYS_DONT_MATCH }
++SELECT id, n.a, n.c, n.x FROM t_vertical ORDER BY id;
++
++SELECT '-- compact parts, then a merge into a wide part';
++DROP TABLE IF EXISTS t_compact;
++CREATE TABLE t_compact (id UInt64, `n.x` String, `n.a` Array(UInt64), `n.c` Array(String))
++ENGINE = MergeTree ORDER BY id
++SETTINGS share_nested_offsets = 1, min_bytes_for_wide_part = '10G', min_rows_for_wide_part = 1000000, min_bytes_for_full_part_storage = 0;
++INSERT INTO t_compact VALUES (0, '[]', [1, 2], ['p', 'q']), (1, '[]', [3], ['r']);
++SYSTEM STOP MERGES t_compact;
++ALTER TABLE t_compact MODIFY COLUMN `n.x` Array(UInt64);
++KILL MUTATION WHERE database = currentDatabase() AND table = 't_compact' SYNC FORMAT Null;
++INSERT INTO t_compact VALUES (2, [4], [4], ['s']);
++SYSTEM START MERGES t_compact;
++OPTIMIZE TABLE t_compact FINAL; -- { serverError SIZES_OF_ARRAYS_DONT_MATCH }
++SELECT id, n.a, n.c, n.x FROM t_compact ORDER BY id;
++ALTER TABLE t_compact MODIFY SETTING min_bytes_for_wide_part = 0, min_rows_for_wide_part = 0;
++OPTIMIZE TABLE t_compact FINAL; -- { serverError SIZES_OF_ARRAYS_DONT_MATCH }
++SELECT id, n.a, n.c, n.x FROM t_compact ORDER BY id;
++
++SELECT '-- converted member declared after the other members';
++DROP TABLE IF EXISTS t_member_last;
++CREATE TABLE t_member_last (id UInt64, `n.a` Array(UInt64), `n.c` Array(String), `n.x` String)
++ENGINE = MergeTree ORDER BY id
++SETTINGS share_nested_offsets = 1, min_bytes_for_wide_part = 0, min_rows_for_wide_part = 0, min_bytes_for_full_part_storage = 0;
++INSERT INTO t_member_last (id, `n.x`, `n.a`, `n.c`) VALUES (0, '[]', [1, 2], ['p', 'q']), (1, '[]', [3], ['r']);
++SYSTEM STOP MERGES t_member_last;
++ALTER TABLE t_member_last MODIFY COLUMN `n.x` Array(UInt64);
++KILL MUTATION WHERE database = currentDatabase() AND table = 't_member_last' SYNC FORMAT Null;
++INSERT INTO t_member_last (id, `n.x`, `n.a`, `n.c`) VALUES (2, [4], [4], ['s']);
++SYSTEM START MERGES t_member_last;
++OPTIMIZE TABLE t_member_last FINAL; -- { serverError SIZES_OF_ARRAYS_DONT_MATCH }
++SELECT id, n.a, n.c, n.x FROM t_member_last ORDER BY id;
++
++SELECT '-- single part';
++DROP TABLE IF EXISTS t_single_part;
++CREATE TABLE t_single_part (id UInt64, `n.x` String, `n.a` Array(UInt64), `n.c` Array(String))
++ENGINE = MergeTree ORDER BY id
++SETTINGS share_nested_offsets = 1, min_bytes_for_wide_part = 0, min_rows_for_wide_part = 0, min_bytes_for_full_part_storage = 0;
++INSERT INTO t_single_part VALUES (0, '[]', [1, 2], ['p', 'q']), (1, '[]', [3], ['r']);
++SYSTEM STOP MERGES t_single_part;
++ALTER TABLE t_single_part MODIFY COLUMN `n.x` Array(UInt64);
++KILL MUTATION WHERE database = currentDatabase() AND table = 't_single_part' SYNC FORMAT Null;
++SYSTEM START MERGES t_single_part;
++OPTIMIZE TABLE t_single_part FINAL; -- { serverError SIZES_OF_ARRAYS_DONT_MATCH }
++SELECT id, n.a, n.c, n.x FROM t_single_part ORDER BY id;
++
++SELECT '-- projection';
++DROP TABLE IF EXISTS t_projection
+```
+
+---
+
+### Incident Patch 3: `94c0a506` (2026-12-14)
+**Commit Message**: Merge pull request #137295 from lazerg/fix/issue-137238-rename-text-index-argument
+
+Keep the names of the arguments of a `text` index in `RENAME COLUMN`
+
+**File**: `src/Storages/AlterCommands.cpp` (modified, +26/-1)
+```diff
+@@ -39,6 +39,7 @@
+ #include <Parsers/ASTColumnDeclaration.h>
+ #include <Parsers/ASTConstraintDeclaration.h>
+ #include <Parsers/ASTExpressionList.h>
++#include <Parsers/ASTFunction.h>
+ #include <Parsers/ASTIdentifier.h>
+ #include <Parsers/ASTIndexDeclaration.h>
+ #include <Parsers/ASTProjectionDeclaration.h>
+@@ -1444,7 +1445,31 @@ void AlterCommand::apply(
+                     index.column_names = {rename_to};
+             }
+             else
+-                rename_in(index.definition_ast, rename_data);
++            {
++                const auto & declaration = index.definition_ast->as<const ASTIndexDeclaration &>();
++                ASTPtr expression = declaration.getExpression();
++                rename_in(expression, rename_data);
++
++                /// Of the named arguments of a `text` index, only the values of `preprocessor` and `postprocessor` can reference columns.
++                auto index_type = declaration.getType();
++                if (index_type && index_type->arguments)
++                {
++                    for (auto argument : index_type->arguments->children)
++                    {
++                        const auto * function = argument->as<ASTFunction>();
++                        if (function && function->name == "equals" && function->arguments && function->arguments->children.size() == 2)
++                        {
++                            if (const auto * key = function->arguments->children[0]->as<ASTIdentifier>())
++                            {
++                                if (key->name() != "preprocessor" && key->name() != "postprocessor")
++                                    continue;
++                                argument = function->arguments->children[1];
++                            }
++                        }
++                        rename_in(argument, rename_data);
++                    }
++                }
++            }
+         }
+     }
+     else if (type == MODIFY_SQL_SECURITY)
+```
+
+**File**: `tests/queries/0_stateless/02346_text_index_bug137238.reference` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++s	text(tokenizer = \'splitByNonAlpha\')
++1	1
++tokenizer	text(tokenizer = \'splitByNonAlpha\', preprocessor = lower(tokenizer), postprocessor = upper(tokenizer))
++1	a
++s	text(tokenizer = \'splitByNonAlpha\', preprocessor = p)
++1
++s	text(tokenizer = splitByNonAlpha)
++1	1
+```
+
+**File**: `tests/queries/0_stateless/02346_text_index_bug137238.sql` (added, +41/-0)
+```diff
+@@ -0,0 +1,41 @@
++-- Regression test for https://github.com/ClickHouse/ClickHouse/issues/137238.
++-- `RENAME COLUMN` renames the column in the values of the arguments of a `text` index, but not the names of the arguments.
++
++SET enable_full_text_index = 1;
++
++DROP TABLE IF EXISTS tab;
++
++CREATE TABLE tab (id UInt64, s String, tokenizer UInt64, INDEX idx s TYPE text(tokenizer = 'splitByNonAlpha')) ENGINE = MergeTree ORDER BY id;
++INSERT INTO tab VALUES (1, 'foo bar', 1), (2, 'baz', 2);
++ALTER TABLE tab RENAME COLUMN tokenizer TO tk;
++DETACH TABLE tab;
++ATTACH TABLE tab;
++SELECT expr, type_full FROM system.data_skipping_indices WHERE database = currentDatabase() AND table = 'tab';
++SELECT id, tk FROM tab WHERE hasToken(s, 'foo');
++DROP TABLE tab;
++
++CREATE TABLE tab (id UInt64, s String, preprocessor String, INDEX idx s TYPE text(tokenizer = 'splitByNonAlpha', preprocessor = lower(s), postprocessor = upper(s))) ENGINE = MergeTree ORDER BY id;
++INSERT INTO tab VALUES (1, 'Foo Bar', 'a'), (2, 'Baz', 'b');
++ALTER TABLE tab RENAME COLUMN preprocessor TO p;
++ALTER TABLE tab RENAME COLUMN s TO tokenizer;
++DETACH TABLE tab;
++ATTACH TABLE tab;
++SELECT expr, type_full FROM system.data_skipping_indices WHERE database = currentDatabase() AND table = 'tab';
++SELECT id, p FROM tab WHERE hasToken(tokenizer, 'Foo');
++DROP TABLE tab;
++
++CREATE TABLE tab (id UInt64, s String, preprocessor String ALIAS lower(s), INDEX idx s TYPE text(tokenizer = 'splitByNonAlpha', preprocessor = preprocessor)) ENGINE = MergeTree ORDER BY id;
++INSERT INTO tab VALUES (1, 'Foo Bar'), (2, 'Baz');
++ALTER TABLE tab RENAME COLUMN preprocessor TO p;
++SELECT expr, type_full FROM system.data_skipping_indices WHERE database = currentDatabase() AND table = 'tab';
++SELECT id FROM tab WHERE hasToken(s, 'foo');
++DROP TABLE tab;
++
++CREATE TABLE tab (id UInt64, s String, splitByNonAlpha UInt64, INDEX idx s TYPE text(tokenizer = splitByNonAlpha)) ENGINE = MergeTree ORDER BY id;
++INSERT INTO tab VALUES (1, 'foo bar', 1), (2, 'baz', 2);
++ALTER TABLE tab RENAME COLUMN splitByNonAlpha TO x;
++DETACH TABLE tab;
++ATTACH TABLE tab;
++SELECT expr, type_full FROM system.data_skipping_indices WHERE database = currentDatabase() AND table = 'tab';
++SELECT id, x FROM tab WHERE hasToken(s, 'foo');
++DROP TABLE tab;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #138122** (2026-12-06): Fix `BackfillDistroless`: run `clickhouse local` without `--tmp` in the distroless Dockerfiles (@alexey-milovidov)
-- **PR #138099** (2026-12-06): Fix flaky test_shutdown_cancels_backup (@groeneai)
-- **PR #138097** (2026-12-06): Do not resolve a table the user may not list in `system.columns` (@groeneai)
-- **PR #138095** (2026-12-06): Add Note For AI (@Michicosun)
-- **PR #138092** (2026-12-06): Do not throw `MEMORY_LIMIT_EXCEEDED` from the `noexcept` `ThreadPool::trySchedule` (@groeneai)
-- **PR #138091** (2026-12-06): UNIQUE KEY: skip parts whose key range misses the inserted keys (@murphy-4o)
+- **PR #141883** (2026-12-15): Backport #140649 to 26.11: Reject `TRUNCATE DICTIONARY` and `TEMPORARY` tables `ON CLUSTER` before queueing them (@robot-clickhouse)
+- **PR #141864** (2026-12-15): Backport #140890 to 26.11: Charge the reads of `INSERT ... SELECT` and refreshable views to the read quota (@robot-ch-test-poll3)
+- **PR #141857** (2026-12-15): Backport #135396 to 26.11: Reject bcrypt_password passwords that contain a zero byte (@robot-clickhouse)
+- **PR #141856** (2026-12-15): Backport #135396 to 26.10: Reject bcrypt_password passwords that contain a zero byte (@robot-clickhouse)
+- **PR #141849** (2026-12-15): Cherry pick #135396 to 26.11: Reject bcrypt_password passwords that contain a zero byte (@robot-clickhouse)
+- **PR #141848** (2026-12-15): Cherry pick #135396 to 26.10: Reject bcrypt_password passwords that contain a zero byte (@robot-clickhouse)
 
 ---
 
@@ -1934,38 +2222,44 @@ Do not throw `MEMORY_LIMIT_EXCEEDED` on the error path of the HTTP handler
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. `BackfillDistroless`: run `clickhouse local` without `--tmp` in the distroless D
+## X. Empirical Invariant Guard in PocoHTTPClient.cpp
 
 **RULE**:
-When implementing operations in `docker/keeper/Dockerfile.distroless`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/IO/AzureBlobStorage/PocoHTTPClient.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5e0ed8cd`: `BackfillDistroless`: run `clickhouse local` without `--tmp` in the distroless Dockerfiles. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b0fd6fcf`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docker/keeper/Dockerfile.distroless`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/IO/AzureBlobStorage/PocoHTTPClient.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-# `clickhouse local` is run without `--tmp` here and below. This file is also used with the packages of older
-# releases (`.github/workflows/backfill_distroless.yml` rebuilds the images of every tracked release from it),
-# and the releases before 26.11 do not have this option. It is not needed here either: the default data directory,
-# which a newer binary creates in the home, stays in this stage, and only `/output` is copied to the image.
-RUN clickhouse local -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
-RUN clickhouse local -q 'SELECT version()'
+ConnectionTimeouts PocoAzureHTTPClient::getTimeouts(const std::string & method, bool first_attempt, bool first_byte, bool server_side_copy) const
+    auto result = timeouts.getAdaptiveTimeouts(method, first_attempt, first_byte);
+    /// Azure answers a synchronous server-side copy only after copying the data.
+    if (server_side_copy && !first_byte)
+        result.withReceiveTimeout(timeouts.receive_timeout);
+    return result;
+    const bool server_side_copy = headers.contains("x-ms-copy-source");
+        auto adaptive_timeouts = getTimeouts(method, first_attempt, /*first_byte*/ true, server_side_copy);
+            setTimeouts(*session, getTimeouts(method, first_attempt, /*first_byte*/ false, server_side_copy));
+        setTimeouts(*session, getTimeouts(method, first_attempt, /*first_byte*/ false, server_side_copy));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-# `--tmp` keeps `clickhouse local` from creating its default data directory in the home inside the image.
-RUN clickhouse local --tmp -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
-RUN clickhouse local --tmp -q 'SELECT version()'
+ConnectionTimeouts PocoAzureHTTPClient::getTimeouts(const std::string & method, bool first_attempt, bool first_byte) const
+    return timeouts.getAdaptiveTimeouts(method, first_attempt, first_byte);
+        auto adaptive_timeouts = getTimeouts(method, first_attempt, true);
+            setTimeouts(*session, getTimeouts(method, first_attempt, /*first_byte*/ false));
+        setTimeouts(*session, getTimeouts(method, first_attempt, /*first_byte=*/false));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5e0ed8cd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b0fd6fcf` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

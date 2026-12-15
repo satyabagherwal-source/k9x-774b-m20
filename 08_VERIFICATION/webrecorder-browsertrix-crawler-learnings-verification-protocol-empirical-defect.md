@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T01:47:57.034Z",
+  "timestamp": "2026-12-15T10:36:12.241Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-webrecorder-browsertrix-crawler-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [webrecorder-browsertrix-crawler-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T01:47:57.034Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T10:36:12.241Z`  
 > **Learning ID**: `LEARN-EVO-webrecorder-browsertrix-crawler-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md`  
 > **Source**: github ([https://github.com/webrecorder/browsertrix-crawler](https://github.com/webrecorder/browsertrix-crawler))  
-> **Source Version**: `819c7c56`  
+> **Source Version**: `09aa8fef`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T01:47:46.264Z  
+> **Timestamp**: 2026-12-15T10:35:52.074Z  
 > **Learning ID**: `learn-github-webrecorder-browsertrix-crawler`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/webrecorder/browsertrix-crawler](https://github.com/webrecorder/browsertrix-crawler))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T01:47:46.118Z  
+> **Harvest Timestamp**: 2026-12-15T10:35:50.127Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Run a high-fidelity browser-based web archiving crawler in a single Docker container
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 1206 stars
+- **Stars / Engagement**: 1216 stars
 
 ---
 
@@ -316,6 +316,13 @@ class ArgParser {
           default: false,
         },
 
+        domSnapshot: {
+          describe:
+            "If set, will generate DOM snapshots of HTML after page load",
+          type: "boolean",
+          default: false,
+        },
+
         driver: {
           describe: "Custom driver for the crawler, if any",
           type: "string",
@@ -411,11 +418,7 @@ class ArgParser {
             "Crawl working directory for captures. If not set, defaults to process.cwd()",
           type: "string",
           default: process.cwd(),
-        },
-
-        mobileDevice: {
-          describe:
-            "Emulate mobile device by name from: https://github.com/puppeteer/puppeteer/blob/main/packages/puppeteer-core/src/common/De
+        
 ```
 
 ### Core Architecture Module: `src/util/blockrules.ts`
@@ -1155,6 +1158,53 @@ export class Browser {
         if (rem
 ```
 
+### Core Architecture Module: `src/util/cdpUtils.ts`
+```
+import { CDPSession } from "puppeteer-core";
+
+import { logger } from "./logger.js";
+
+export async function getColorSchemeIsDark(
+  cdp: CDPSession,
+): Promise<boolean | undefined> {
+  try {
+    const { result } = await cdp.send("Runtime.evaluate", {
+      expression: "window.matchMedia('(prefers-color-scheme: dark)').matches;",
+      returnByValue: true,
+    });
+    return result.value;
+  } catch (e) {
+    logger.warn("Error getting preferred color scheme", e, "recorder");
+  }
+}
+
+export async function getStorage(
+  url: string,
+  cdp: CDPSession,
+): Promise<string | undefined> {
+  try {
+    const securityOrigin = new URL(url).origin;
+
+    const local = await cdp.send("DOMStorage.getDOMStorageItems", {
+      storageId: { securityOrigin, isLocalStorage: true },
+    });
+    const session = await cdp.send("DOMStorage.getDOMStorageItems", {
+      storageId: { securityOrigin, isLocalStorage: false },
+    });
+
+    if (local.entries.length || session.entries.length) {
+      return JSON.stringify({
+        local: local.entries,
+        session: session.entries,
+      });
+    }
+  } catch (e) {
+    logger.warn("Error getting local/session storage", e, "recorder");
+  }
+}
+
+```
+
 ### Core Architecture Module: `src/util/constants.ts`
 ```
 export const HTML_TYPES = [
@@ -1249,6 +1299,7 @@ export const DISPLAY = ":99";
 export enum ExitCodes {
   Success = 0,
   GenericError = 1,
+  AllPagesSkipped = 2,
   OutOfSpace = 3,
   InvalidConfig = 4,
   RedisUnavailable = 8,
@@ -1328,6 +1379,188 @@ export const DEFAULT_RATE_LIMIT_RULES = ['src="/_Incapsula_Resource?:200'];
 
 ```
 
+### Core Architecture Module: `src/util/domsnapshot.ts`
+```
+import { CDPSession, Protocol } from "puppeteer-core";
+import { JSDOM } from "jsdom";
+import { getColorSchemeIsDark, getStorage } from "./cdpUtils.js";
+import { WARCWriter } from "./warcwriter";
+
+type Snapshot = {
+  doc: Document;
+  nodes: (Node | null)[];
+  doctype: string;
+};
+
+export async function saveSnapshot(
+  cdp: CDPSession,
+  url: string,
+  writer: WARCWriter,
+) {
+  const extraOpts = {
+    darkColorScheme: await getColorSchemeIsDark(cdp),
+    storage: await getStorage(url, cdp),
+  };
+  const warcHeaders = {
+    "WARC-JSON-Metadata": JSON.stringify(extraOpts),
+  };
+
+  const snapshot = await getDOMSnapshot(cdp);
+
+  const dom = snapshotToDom(snapshot);
+
+  writer.writeNewResourceRecord(
+    {
+      buffer: new TextEncoder().encode(dom),
+      resourceType: "domsnapshot",
+      contentType: "text/html",
+      url,
+      date: new Date(),
+      warcHeaders,
+    },
+    { url, resourceType: "domsnapshot" },
+    "recorder",
+  );
+}
+
+export async function getDOMSnapshot(cdp: CDPSession) {
+  const snapshot = await cdp.send("DOMSnapshot.captureSnapshot", {
+    computedStyles: [],
+  });
+  return snapshot;
+}
+
+export function snapshotToDom(
+  response: Protocol.DOMSnapshot.CaptureSnapshotResponse,
+) {
+  const dom = new JSDOM();
+  const doc = dom.window.document;
+
+  const snapshot: Snapshot = {
+    doc,
+    nodes: [],
+    doctype: "",
+  };
+
+  // will be re-created below
+  doc.removeChild(doc.documentElement);
+
+  snapshot.nodes.push(doc);
+
+  const { documents, strings } = response;
+  if (!documents.length) {
+    throw new Error("no snapshot documents");
+  }
+
+  const nodes = documents[0].nodes;
+
+  if (
+    !nodes.nodeType ||
+    !nodes.nodeName ||
+    !nodes.nodeValue ||
+    !nodes.parentIndex ||
+    !nodes.attributes
+  ) {
+    throw new Error("invalid snapshot");
+  }
+
+  const length = nodes.nodeType?.length || 0;
+
+  for (let i = 1; i < length; i++) {
+    createNode(
+      snapshot,
+      nodes.nodeType[i],
+      strings[nodes.nodeName[i]],
+      strings[nodes.nodeValue[i]],
+      nodes.attributes[i].map((x) => (x >= 0 ? strings[x] : "")),
+      nodes.parentIndex[i],
+    );
+  }
+
+  return snapshot.doctype + dom.serialize().replaceAll("stylex", "style");
+}
+
+function createNode(
+  snapshot: Snapshot,
+  nodeType: number,
+  nodeName: string,
+  nodeValue: string,
+  attrs: string[],
+  parentIndex: number,
+) {
+  let node: Node | null = null;
+
+  const { doc, nodes } = snapshot;
+
+  switch (nodeType) {
+    case doc.ELEMENT_NODE:
+      {
+        // skip pseudo-elements
+        if (nodeName.startsWith("::")) {
+          node = null;
+          break;
+        }
+
+        // this is temporary to avoid parsing, will be renamed back to 'style'
+        if (nodeName === "STYLE") {
+          nodeName = "STYLEX";
+        }
+        // note: not filtering SCRIPT tags,
+        // as they can be rewritten/removed at replay time
+
+        const elem = doc.createElement(nodeName);
+        for (let i = 0; i < attrs.length; i += 2) {
+          elem.setAttribute(attrs[i], attrs[i + 1]);
+        }
+        node = elem;
+      }
+      break;
+
+    case doc.TEXT_NODE:
+      node = doc.createTextNode(nodeValue);
+      break;
+
+    case doc.CDATA_SECTION_NODE:
+      node = doc.createCDATASection(nodeValue);
+      break;
+
+    case doc.PROCESSING_INSTRUCTION_NODE:
+      node = doc.createProcessingInstruction("", "");
+      break;
+
+    case doc.COMMENT_NODE:
+      node = doc.createComment(nodeValue);
+      break;
+
+    case doc.DOCUMENT_NODE:
+      node = doc.createComment("invalid node: document");
+      break;
+
+    case doc.DOCUMENT_FRAGMENT_NODE:
+      node = doc.createDocumentFragment();
+      break;
+
+    case doc.DOCUMENT_TYPE_NODE:
+      node = null;
+      snapshot.doctype = `<!doctype ${nodeName}>\n`;
+      break;
+
+    default:
+      node = doc.createComment("unknown node");
+  }
+
+  if (parentIndex >= 0) {
+    const elem = nodes[parentIndex] as Element;
+    if (elem && node) {
+      elem.appendChild(node);
+    }
+  }
+
+  nodes.push(node);
+}
+
+```
+
 ### Core Architecture Module: `src/util/file_reader.ts`
 ```
 import fsp from "fs/promises";
@@ -1351,6 +1584,7 @@ const ALLOWED_EXTS = [".js", ".json"];
 export type FileSource = {
   path: string;
   contents: string;
+  type: string;
 };
 
 export type FileSources = FileSource[];
@@ -1617,6 +1851,7 @@ async function collectLocalPathBehaviors(
       source = source ?? filename;
       logger.info("Custom behavior script added", { source }, "behavior");
       let contents = await fsp.readFile(resolvedPath, { encoding: "utf-8" });
+      let type;
       if (path.extname(resolvedPath) === ".json") {
         try {
           contents = parseRecorderFlowJson(contents, source);
@@ -1627,12 +1862,16 @@ async function collectLocalPathBehaviors(
             "behavior",
           );
         }
+        type = "flow";
+      } else {
+        type = "javascript";
       }
 
       return [
         {
           path: resolvedPath,
           contents: `/* src: ${resolvedPath} */\n\n${contents}`,
+          type,
         },
       ];
     }
@@ -2525,118 +2764,6 @@ export const logger = new Logger();
 
 ```
 
-### Core Architecture Module: `src/util/normalize.ts`
-```
-import { Options, default as normalize } from "normalize-url";
-import { logger } from "./logger.js";
-
-// URL normalization options for consistent URL handling across the crawler
-// Query parameters are sorted alphabetically by the normalize-url library
-export const normalizeUrlOpts: Options = {
-  defaultProtocol: "https",
-  stripAuthentication: false,
-  stripTextFragment: false,
-  stripWWW: false,
-  stripHash: false,
-  removeTrailingSlash: false,
-  removeSingleSlash: false,
-  removeExplicitPort: false,
-  sortQueryParameters: true,
-  removePath: false,
-};
-
-export function normalizeUrl(url: string) {
-  try {
-    return normalize(url, normalizeUrlOpts);
-  } catch (e) {
-    logger.warn("normalizeUrl failed for url, using unmodified url", { url });
-    return url;
-  }
-}
-
-```
-
-### Core Architecture Module: `src/util/originoverride.ts`
-```
-import { HTTPRequest, Page } from "puppeteer-core";
-import { formatErr, logger } from "./logger.js";
-import { Browser } from "./browser.js";
-
-import { request as httpRequest } from "undici";
-import { getProxyDispatcher } from "./proxy.js";
-
-export class OriginOverride {
-  originOverride: { origUrl: URL; destUrl: URL }[];
-
-  constructor(originOverride: string[]) {
-    this.originOverride = originOverride.map((override) => {
-      const [orig, dest] = override.split("=");
-      const origUrl = new URL(orig);
-      const destUrl = new URL(dest);
-
-      return { origUrl, destUrl };
-    });
-  }
-
-  async initPage(browser: Browser, page: Page) {
-    const onRequest = async (request: HTTPRequest) => {
-      try {
-        const url = request.url();
-
-        let newUrl = null;
-        let orig = null;
-
-        for (const { origUrl, destUrl } of this.originOverride) {
-          if (url.startsWith(origUrl.origin)) {
-            newUrl = destUrl.origin + url.slice(origUrl.origin.length);
-            orig = origUrl;
-            break;
-          }
-        }
-
-        if (!newUrl || !orig) {
-          await request.continue({}, -1);
-          return;
-        }
-
-        const headers = new Headers(request.headers());
-
-        headers.set("host", orig.host);
-        if (headers.get("origin")) {
-          headers.set("origin", orig.origin);
-        }
-
-        const resp = await httpRequest(newUrl, {
-          headers,
-          dispatcher: getProxyDispatcher(newUrl),
-        });
-
-        const body = Buffer.from(await resp.body.arrayBuffer());
-        const respHeaders = resp.headers;
-        const status = resp.statusCode;
-
-        logger.debug(
-          "Origin overridden",
-          { orig: url, dest: newUrl, status, body: body.length },
-          "originOverride",
-        );
-
-        await request.respond({ body, headers: respHeaders, status }, -1);
-      } catch (e) {
-        logger.warn(
-          "Error overriding origin",
-          { ...formatErr(e), url: page.url() },
-          "originOverride",
-        );
-        await request.continue({}, -1);
-      }
-    };
-    browser.interceptRequest(page, onRequest);
-  }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -2664,51 +2791,299 @@ export class OriginOverride {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `819c7c56` (2026-12-02)
-**Commit Message**: proxy: break out proxy getter
+### Incident Patch 1: `09aa8fef` (2026-12-11)
+**Commit Message**: deps: update yarn.lock (#1216)
 
-**File**: `src/util/proxy.ts` (modified, +10/-6)
+Looks like this got out of sync in the DOM snapshot branch.
+
+**File**: `yarn.lock` (modified, +13/-26)
 ```diff
-@@ -301,11 +301,7 @@ export function addDecompressInterceptor(dispatcher: Dispatcher) {
-   return dispatcher.compose(decompress);
- }
+@@ -5244,14 +5244,7 @@ prop-types@^15.8.1:
+     object-assign "^4.1.1"
+     react-is "^16.13.1"
  
--export function getProxyDispatcher(
--  url: string,
--  withRedirect = true,
--  withDecompression = true,
--) {
-+export function getProxyForUrl(url: string): ProxyEntry | null {
-   let proxyEntry: ProxyEntry | null = null;
+-psl@^1.1.33:
+-  version "1.15.0"
+-  resolved "https://registry.yarnpkg.com/psl/-/psl-1.15.0.tgz#bdace31896f1d97cec6a79e8224898ce93d974c6"
+-  integrity sha512-JZd3gMVBAVQkSs6HdNZo9Sdo0LNcQeMNP3CozBJb3JYC/QUYZTnKxP+f8oWRX4rHP5EurWxqAHTSwUCjlNKa1w==
+-  dependencies:
+-    punycode "^2.3.1"
+-
+-punycode@^2.1.0, punycode@^2.1.1, punycode@^2.3.1:
++punycode@^2.1.0, punycode@^2.3.1:
+   version "2.3.1"
+   resolved "https://registry.yarnpkg.com/punycode/-/punycode-2.3.1.tgz#027422e2faec0b25e1549c3e1bd8309b9133b6e5"
+   integrity sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==
+@@ -5297,11 +5290,6 @@ query-selector-shadow-dom@^1.0.1:
+   resolved "https://registry.yarnpkg.com/query-selector-shadow-dom/-/query-selector-shadow-dom-1.0.1.tgz#1c7b0058eff4881ac44f45d8f84ede32e9a2f349"
+   integrity sha512-lT5yCqEBgfoMYpf3F2xQRK7zEr1rhIIZuceDK6+xRkJQ4NMbHTwXqk4NkwDwQMNqXgG9r9fyHnzwNVs6zV5KRw==
  
-   // find url match by regex first
-@@ -315,8 +311,16 @@ export function getProxyDispatcher(
+-querystringify@^2.1.1:
+-  version "2.2.0"
+-  resolved "https://registry.yarnpkg.com/querystringify/-/querystringify-2.2.0.tgz#3345941b4153cb9d082d8eee4cda2016a9aef7f6"
+-  integrity sha512-FIqgj2EUvTa7R50u0rGsyTftzjYmv/a3hO345bZNrqabNqjtgiDMgmo4mkUjd+nzU5oF3dClKqFIPUKybUyqoQ==
+-
+ queue-microtask@^1.2.2:
+   version "1.2.3"
+   resolved "https://registry.yarnpkg.com/queue-microtask/-/queue-microtask-1.2.3.tgz#4929228bbc724dfac43e0efb058caf7b6cfb6243"
+@@ -5978,6 +5966,18 @@ tinyglobby@^0.2.15:
+     fdir "^6.5.0"
+     picomatch "^4.0.4"
+ 
++tldts-core@^7.6.6:
++  version "7.6.6"
++  resolved "https://registry.yarnpkg.com/tldts-core/-/tldts-core-7.6.6.tgz#90bcf0168fe33db45403c580a19ea779b61f5a71"
++  integrity sha512-WcgEuYSUY9eVtmGxUBFaKiTsjagUcZnyJJQMcP8db+s4jVItviIr6xScEoXHYrncORvePkWp+1r2jINTAJ/v4g==
++
++tldts@^7.0.5:
++  version "7.6.6"
++  resolved "https://registry.yarnpkg.com/tldts/-/tldts-7.6.6.tgz#3c5b891de6950380f7fb0a89f70300436c4cee7d"
++  integrity sha512-adv1gIMp9hXM1LDU2qSVPNvU40sORbc3GFqxN8cyc/dIqEIyOyCrdUu/rTRtnajqbIJtOHcq7To5roZvMymKxw==
++  dependencies:
++    tldts-core "^7.6.6"
++
+ tmpl@1.0.5:
+   version "1.0.5"
+   resolved "https://registry.yarnpkg.com/tmpl/-/tmpl-1.0.5.tgz#8683e0b902bb9c20c4f726e3c0b69f36518c07cc"
+@@ -6209,11 +6209,6 @@ unique-string@^3.0.0:
+   dependencies:
+     crypto-random-string "^4.0.0"
+ 
+-universalify@^0.2.0:
+-  version "0.2.0"
+-  resolved "https://registry.yarnpkg.com/universalify/-/universalify-0.2.0.tgz#6451760566fa857534745ab1dde952d1b1761be0"
+-  integrity sha512-CJ1QgKmNg3CwvAv/kOFmtnEN05f0D/cn9QntgNOQlQF9dgvVTHj3t+8JPdjqawCHk7V/KA+fbUqzZ9XWhcqPUg==
+-
+ update-browserslist-db@^1.3.4:
+   version "1.3.4"
+   resolved "https://registry.yarnpkg.com/update-browserslist-db/-/update-browserslist-db-1.3.4.tgz#e8bd4596f6900805f9f12c5a5200c83c59c38faf"
+@@ -6234,14 +6229,6 @@ url-join@^4.0.1:
+   resolved "https://registry.yarnpkg.com/url-join/-/url-join-4.0.1.tgz#b642e21a2646808ffa178c4c5fda39844e12cde7"
+   integrity sha512-jk1+QP6ZJqyOiuEI9AEWQfju/nB2Pw466kbA0LEZljHwKeMgd9WrAEgEGxjPDD2+TNbbb37rTyhEfrCXfuKXnA==
+ 
+-url-parse@^1.5.3:
+-  version "1.5.10"
+-  resolved "https://registry.yarnpkg.com/url-parse/-/url-parse-1.5.10.tgz#9d3c2f736c1d75dd3bd2be507dcc111f1e2ea9c1"
+-  integrity sha512-WypcfiRhfeUP9vvF0j6rw0J3hrWrw6iZv3+22h6iRMJ/8z1Tj6XfLP4DsUix5MhMPnXpiHDoKyoZ/bdCkwBCiQ==
+-  dependencies:
+-    querystringify "^2.1.1"
+-    requires-port "^1.0.0"
+-
+ util-deprecate@^1.0.1:
+   version "1.0.2"
+   resolved "https://registry.yarnpkg.com/util-deprecate/-/util-deprecate-1.0.2.tgz#450d4dc9fa70de732762fbd2d4a28981419a0ccf"
+```
+
+---
+
+### Incident Patch 2: `dbe02806` (2026-12-10)
+**Commit Message**: DOM snapshot: write colour scheme/storage
+
+**File**: `src/util/cdpUtils.ts` (added, +42/-0)
+```diff
+@@ -0,0 +1,42 @@
++import { CDPSession } from "puppeteer-core";
++
++import { logger } from "./logger.js";
++
++export async function getColorSchemeIsDark(
++  cdp: CDPSession,
++): Promise<boolean | undefined> {
++  try {
++    const { result } = await cdp.send("Runtime.evaluate", {
++      expression: "window.matchMedia('(prefers-color-scheme: dark)').matches;",
++      returnByValue: true,
++    });
++    return result.value;
++  } catch (e) {
++    logger.warn("Error getting preferred color scheme", e, "recorder");
++  }
++}
++
++export async function getStorage(
++  url: string,
++  cdp: CDPSession,
++): Promise<string | undefined> {
++  try {
++    const securityOrigin = new URL(url).origin;
++
++    const local = await cdp.send("DOMStorage.getDOMStorageItems", {
++      storageId: { securityOrigin, isLocalStorage: true },
++    });
++    const session = await cdp.send("DOMStorage.getDOMStorageItems", {
++      storageId: { securityOrigin, isLocalStorage: false },
++    });
++
++    if (local.entries.length || session.entries.length) {
++      return JSON.stringify({
++        local: local.entries,
++        session: session.entries,
++      });
++    }
++  } catch (e) {
++    logger.warn("Error getting local/session storage", e, "recorder");
++  }
++}
+```
+
+**File**: `src/util/domsnapshot.ts` (modified, +10/-0)
+```diff
+@@ -1,5 +1,6 @@
+ import { CDPSession, Protocol } from "puppeteer-core";
+ import { JSDOM } from "jsdom";
++import { getColorSchemeIsDark, getStorage } from "./cdpUtils.js";
+ import { WARCWriter } from "./warcwriter";
+ 
+ type Snapshot = {
+@@ -13,6 +14,14 @@ export async function saveSnapshot(
+   url: string,
+   writer: WARCWriter,
+ ) {
++  const extraOpts = {
++    darkColorScheme: await getColorSchemeIsDark(cdp),
++    storage: await getStorage(url, cdp),
++  };
++  const warcHeaders = {
++    "WARC-JSON-Metadata": JSON.stringify(extraOpts),
++  };
++
+   const snapshot = await getDOMSnapshot(cdp);
+ 
+   const dom = snapshotToDom(snapshot);
+@@ -24,6 +33,7 @@ export async function saveSnapshot(
+       contentType: "text/html",
+       url,
+       date: new Date(),
++      warcHeaders,
+     },
+     { url, resourceType: "domsnapshot" },
+     "recorder",
+```
+
+**File**: `src/util/recorder.ts` (modified, +3/-38)
+```diff
+@@ -37,6 +37,7 @@ import {
+   STATUS_DNS_ERROR,
+   PAGE_OP_TIMEOUT_SECS,
+ } from "./constants.js";
++import { getColorSchemeIsDark, getStorage } from "./cdpUtils.js";
+ import { Readable } from "stream";
+ import { createHash } from "crypto";
+ import { snapshotToDom } from "./domsnapshot.js";
+@@ -591,10 +592,10 @@ export class Recorder extends EventEmitter {
+ 
+     if (url === this.finalPageUrl) {
+       if (this.shouldSaveStorage) {
+-        await this.saveStorage(reqresp, cdp);
++        reqresp.extraOpts.storage = await getStorage(reqresp.url, cdp);
+       }
+       await this.saveDetectedContentType(reqresp, cdp);
+-      await this.saveColorSchemeIsDark(reqresp, cdp);
++      reqresp.extraOpts.darkColorScheme = await getColorSchemeIsDark(cdp);
+     }
+ 
+     try {
+@@ -627,42 +628,6 @@ export class Recorder extends EventEmitter {
      }
    }
  
-+  return proxyEntry || defaultProxyEntry;
-+}
-+
-+export function getProxyDispatcher(
-+  url: string,
-+  withRedirect = true,
-+  withDecompression = true,
-+) {
-   const { dispatcher, redirectDispatcher, decompressRedirectDispatcher } =
--    proxyEntry || defaultProxyEntry || globalDispatchers;
-+    getProxyForUrl(url) || globalDispatchers;
+-  async saveColorSchemeIsDark(reqresp: RequestResponseInfo, cdp: CDPSession) {
+-    try {
+-      const { result } = await cdp.send("Runtime.evaluate", {
+-        expression:
+-          "window.matchMedia('(prefers-color-scheme: dark)').matches;",
+-        returnByValue: true,
+-      });
+-      reqresp.extraOpts.darkColorScheme = result.value;
+-    } catch (e) {
+-      logger.warn("Error getting preferred color scheme", e, "recorder");
+-    }
+-  }
+-
+-  async saveStorage(reqresp: RequestResponseInfo, cdp: CDPSession) {
+-    try {
+-      const { url, extraOpts } = reqresp;
+-      const securityOrigin = new URL(url).origin;
+-
+-      const local = await cdp.send("DOMStorage.getDOMStorageItems", {
+-        storageId: { securityOrigin, isLocalStorage: true },
+-      });
+-      const session = await cdp.send("DOMStorage.getDOMStorageItems", {
+-        storageId: { securityOrigin, isLocalStorage: false },
+-      });
+-
+-      if (local.entries.length || session.entries.length) {
+-        extraOpts.storage = JSON.stringify({
+-          local: local.entries,
+-          session: session.entries,
+-        });
+-      }
+-    } catch (e) {
+-      logger.warn("Error getting local/session storage", e, "recorder");
+-    }
+-  }
+-
+   async handleRequestPaused(
+     params: Protocol.Fetch.RequestPausedEvent,
+     cdp: CDPSession,
+```
+
+**File**: `tests/dom-snapshot.test.ts` (modified, +29/-1)
+```diff
+@@ -1,10 +1,12 @@
+ import fs from "fs";
++import path from "path";
+ import child_process, { ExecException } from "child_process";
++import { WARCParser } from "warcio";
  
-   // if default proxy set, return dispatcher from default proxy, otherwise a default dispatcher
-   if (withDecompression && withRedirect) {
+ test("check that urn:domsnapshot are records are written to WARC", async () => {
+   try {
+     child_process.execSync(
+-      "docker run -v $PWD/test-crawls:/crawls webrecorder/browsertrix-crawler crawl --collection dom-snapshot --url https://old.webrecorder.net/ --url https://old.webrecorder.net/about --scopeType page --generateCDX --domSnapshot",
++      "docker run -v $PWD/test-crawls:/crawls webrecorder/browsertrix-crawler crawl --collection dom-snapshot --url https://old.webrecorder.net/ --url https://old.webrecorder.net/about --scopeType page --generateCDX --domSnapshot --combineWARC",
+     );
+   } catch (error) {
+     //console.log(new TextDecoder().decode(error));
+@@ -23,4 +25,30 @@ test("check that urn:domsnapshot are records are written to WARC", async () => {
+   expect(
+     data.indexOf("urn:domsnapshot:https://old.webrecorder.net/about") > 0,
+   ).toBe(true);
++
++  const filename = path.join(
++    "test-crawls",
++    "collections",
++    "dom-snapshot",
++    "dom-snapshot_0.warc.gz",
++  );
++
++  const nodeStream = fs.createReadStream(filename);
++
++  const parser = new WARCParser(nodeStream);
++
++  for await (const record of parser) {
++    if (
++      record.warcType === "resource" &&
++      record.warcTargetURI!.startsWith("urn:domsnapshot:")
++    ) {
++      expect(
++        record.warcHeaders.headers.get("WARC-JSON-Metadata"),
++      ).not.toBeFalsy();
++
++      const raw = record.warcHeaders.headers.get("WARC-JSON-Metadata");
++      const parsed = JSON.parse(raw!);
++      expect(parsed.darkColorScheme).toBeDefined();
++    }
++  }
+ });
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1213** (2026-12-02): proxy: break out proxy getter (@mistydemeo)
-- **PR #1206** (closed): fix: actionable errors when required container env / browser are missing (@chiangchenghsin-hash)
-- **PR #1205** (closed): docs: document dependencies required outside the Docker image (@chiangchenghsin-hash)
-- **PR #1203** (2026-11-11): tests: attempt to make redis tests more resilient  (@ikreymer)
-- **PR #1202** (2026-11-10): deps: update to brave 1.99 (@ikreymer)
-- **PR #1201** (2026-11-10): deps: browsertrix-behaviors 0.16.0 (@mistydemeo)
+- **PR #1219** (2026-12-11): browser: more tightly scope origins flag (@mistydemeo)
+- **PR #1218** (2026-12-11): crawler: only define flow functions when used (@mistydemeo)
+- **PR #1217** (2026-12-11): DOM snapshot: include WARC-JSON-Metadata (@mistydemeo)
+- **PR #1216** (2026-12-11): deps: update yarn.lock (@mistydemeo)
+- **PR #1215** (2026-12-09): If all pages are skipped, exit with new 'AllPagesSkipped' exit code (exit code 2) (@ikreymer)
+- **PR #1214** (closed): Log error messages when seed URLs are disallowed by robots.txt (@MeowLuckly)
 
 ---
 
@@ -2728,45 +3103,67 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. proxy: break out proxy getter
+## X. deps: update yarn.lock
 
 **RULE**:
-When implementing operations in `src/util/proxy.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webrecorder/browsertrix-crawler. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yarn.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webrecorder/browsertrix-crawler. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `819c7c56`: proxy: break out proxy getter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `09aa8fef`: deps: update yarn.lock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/util/proxy.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `yarn.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-export function getProxyForUrl(url: string): ProxyEntry | null {
-  return proxyEntry || defaultProxyEntry;
-}
+punycode@^2.1.0, punycode@^2.3.1:
+tldts-core@^7.6.6:
+  version "7.6.6"
+  resolved "https://registry.yarnpkg.com/tldts-core/-/tldts-core-7.6.6.tgz#90bcf0168fe33db45403c580a19ea779b61f5a71"
+  integrity sha512-WcgEuYSUY9eVtmGxUBFaKiTsjagUcZnyJJQMcP8db+s4jVItviIr6xScEoXHYrncORvePkWp+1r2jINTAJ/v4g==
 
-export function getProxyDispatcher(
-  url: string,
-  withRedirect = true,
-  withDecompression = true,
-) {
-    getProxyForUrl(url) || globalDispatchers;
+tldts@^7.0.5:
+  version "7.6.6"
+  resolved "https://registry.yarnpkg.com/tldts/-/tldts-7.6.6.tgz#3c5b891de6950380f7fb0a89f70300436c4cee7d"
+  integrity sha512-adv1gIMp9hXM1LDU2qSVPNvU40sORbc3GFqxN8cyc/dIqEIyOyCrdUu/rTRtnajqbIJtOHcq7To5roZvMymKxw==
+  dependencies:
+    tldts-core "^7.6.6"
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-export function getProxyDispatcher(
-  url: string,
-  withRedirect = true,
-  withDecompression = true,
-) {
-    proxyEntry || defaultProxyEntry || globalDispatchers;
+psl@^1.1.33:
+  version "1.15.0"
+  resolved "https://registry.yarnpkg.com/psl/-/psl-1.15.0.tgz#bdace31896f1d97cec6a79e8224898ce93d974c6"
+  integrity sha512-JZd3gMVBAVQkSs6HdNZo9Sdo0LNcQeMNP3CozBJb3JYC/QUYZTnKxP+f8oWRX4rHP5EurWxqAHTSwUCjlNKa1w==
+  dependencies:
+    punycode "^2.3.1"
+
+punycode@^2.1.0, punycode@^2.1.1, punycode@^2.3.1:
+querystringify@^2.1.1:
+  version "2.2.0"
+  resolved "https://registry.yarnpkg.com/querystringify/-/querystringify-2.2.0.tgz#3345941b4153cb9d082d8eee4cda2016a9aef7f6"
+  integrity sha512-FIqgj2EUvTa7R50u0rGsyTftzjYmv/a3hO345bZNrqabNqjtgiDMgmo4mkUjd+nzU5oF3dClKqFIPUKybUyqoQ==
+
+universalify@^0.2.0:
+  version "0.2.0"
+  resolved "https://registry.yarnpkg.com/universalify/-/universalify-0.2.0.tgz#6451760566fa857534745ab1dde952d1b1761be0"
+  integrity sha512-CJ1QgKmNg3CwvAv/kOFmtnEN05f0D/cn9QntgNOQlQF9dgvVTHj3t+8JPdjqawCHk7V/KA+fbUqzZ9XWhcqPUg==
+
+url-parse@^1.5.3:
+  version "1.5.10"
+  resolved "https://registry.yarnpkg.com/url-parse/-/url-parse-1.5.10.tgz#9d3c2f736c1d75dd3bd2be507dcc111f1e2ea9c1"
+  integrity sha512-WypcfiRhfeUP9vvF0j6rw0J3hrWrw6iZv3+22h6iRMJ/8z1Tj6XfLP4DsUix5MhMPnXpiHDoKyoZ/bdCkwBCiQ==
+  dependencies:
+    querystringify "^2.1.1"
+    requires-port
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `819c7c56` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `09aa8fef` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

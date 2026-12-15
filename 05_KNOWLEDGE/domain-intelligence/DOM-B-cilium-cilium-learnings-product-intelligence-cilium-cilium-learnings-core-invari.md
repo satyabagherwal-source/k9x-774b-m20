@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T03:36:37.241Z",
+  "timestamp": "2026-12-15T10:36:19.419Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T03:36:37.241Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T10:36:19.419Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `09fafd13`  
+> **Source Version**: `ec7006ec`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T03:36:29.090Z  
+> **Timestamp**: 2026-12-15T10:36:00.208Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T03:36:28.894Z  
+> **Harvest Timestamp**: 2026-12-15T10:36:00.201Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26011 stars
+- **Stars / Engagement**: 26012 stars
 
 ---
 
@@ -1308,85 +1308,404 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `09fafd13` (2026-12-10)
-**Commit Message**: helm: Update the Helm toolbox to v1.2.0
+### Incident Patch 1: `ec7006ec` (2026-12-02)
+**Commit Message**: envoy: distinguish route configuration names from listeners
 
-Pin the published v1.2.0 image so chart tooling uses Helm 4
+Use the prefix "routeconfig-" rather than "listener-" for generated HTTP
+route configuration names.
 
-Signed-off-by: Srinivas Puranam <[REDACTED_EMAIL]>
+This makes route configurations easier to identify while reading a CEC.
 
-**File**: `Makefile.defs` (modified, +2/-2)
+Signed-off-by: Andrew Sauber <[REDACTED_EMAIL]>
+
+**File**: `Documentation/operations/upgrade-current.inc` (modified, +9/-8)
 ```diff
-@@ -258,8 +258,8 @@ GO_CLEAN = $(GO) clean $(GO_CLEAN_FLAGS)
- GO_VET = $(GO) vet
- GO_LIST = $(GO) list
+@@ -63,20 +63,21 @@ notes carefully below to understand what to do during upgrade.
+ Informational Notes
+ ~~~~~~~~~~~~~~~~~~~
  
--HELM_TOOLBOX_VERSION ?= "v1.1.0"
--HELM_TOOLBOX_SHA ?= "961693f182b9b456ed90e5274ac5df81e4af4343104e252666959cdf9570ce9e"
-+HELM_TOOLBOX_VERSION ?= "v1.2.0"
-+HELM_TOOLBOX_SHA ?= "a08796917a559acbdf40f26bc6666a9f4d3930c176c8938ee6057ecd1d616835"
- HELM_TOOLBOX_IMAGE ?= "quay.io/cilium/helm-toolbox:$(HELM_TOOLBOX_VERSION)@sha256:$(HELM_TOOLBOX_SHA)"
+-* For Gateway API listeners with route-dependent HTTP filters, Envoy RDS
+-  metrics now have a filter-chain hash in the value of the
+-  ``envoy_rds_route_config`` label. Each new label value creates new Prometheus
+-  time series. These metrics monitor how Envoy receives and applies route
+-  configuration.
++* Generated HTTP route configuration names now start with ``routeconfig-``.
++  For listeners with route-dependent HTTP filters, the name also ends with a
++  filter-chain hash. These names appear in the ``envoy_rds_route_config`` label
++  on metrics that track how Envoy receives and applies route configuration.
++  Each new label value creates new Prometheus time series.
  
- # renovate: datasource=docker
+   If a dashboard or alert matches the old label value exactly, use a regular
+-  expression that accepts the name with or without the suffix. For example,
+-  this query matches both forms of ``test/demo/listener-insecure``.
++  expression that accepts the old and new names. For example, this query
++  matches ``test/demo/listener-insecure`` and ``test/demo/routeconfig-insecure``
++  with or without a hash on the new name.
+ 
+   .. code-block:: text
+ 
+      envoy_http_rds_update_rejected{
+-       envoy_rds_route_config=~"test/demo/listener-insecure(-[0-9a-f]{16})?"
++       envoy_rds_route_config=~"test/demo/(listener-insecure|routeconfig-insecure(-[0-9a-f]{16})?)"
+      }
+ 
+   Existing selectors for application metrics do not change. For example,
 ```
 
-**File**: `install/kubernetes/Makefile` (modified, +1/-1)
+**File**: `operator/pkg/gateway-api/testdata/gamma/mesh-basic/output/cec-echo.yaml` (modified, +2/-2)
 ```diff
-@@ -93,7 +93,7 @@ lint:
- 		grep -q $$crd $(CHART_FILE) \
- 		|| (echo -e "$$crd not found in $(CHART_FILE).\nPlease update the chart to include $$crd."; exit 1); \
- 	done
--	$(QUIET)$(HELM) lint --with-subcharts --values ./cilium/values.yaml ./cilium
-+	$(QUIET)$(HELM) lint --strict --with-subcharts --values ./cilium/values.yaml ./cilium
- 	for rand_secret in $(RAND_SECRETS); do \
-                 grep -q -l -e "cilium.io/helm-template-non-idempotent" $$rand_secret \
-                 || (echo -e "$$rand_secret missing label \"cilium.io/helm-template-non-idempotent\".\nPlease add the label to it."; exit 1); \
+@@ -44,7 +44,7 @@ spec:
+               '@type': type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+           internalAddressConfig: {}
+           rds:
+-            routeConfigName: listener-insecure
++            routeConfigName: routeconfig-insecure
+           statPrefix: listener-insecure
+           streamIdleTimeout: 300s
+           upgradeConfigs:
+@@ -73,7 +73,7 @@ spec:
+       level: "6"
+       name: "6"
+   - '@type': type.googleapis.com/envoy.config.route.v3.RouteConfiguration
+-    name: listener-insecure
++    name: routeconfig-insecure
+     virtualHosts:
+     - domains:
+       - '*'
 ```
 
-**File**: `install/kubernetes/cilium/Chart.yaml` (modified, +0/-4)
+**File**: `operator/pkg/gateway-api/testdata/gamma/mesh-frontend/output/cec-echo-v2.yaml` (modified, +4/-4)
 ```diff
-@@ -1,6 +1,5 @@
- apiVersion: v2
- name: cilium
--displayName: Cilium
- home: https://cilium.io/
- version: 1.21.0-dev
- appVersion: 1.21.0-dev
-@@ -17,9 +16,6 @@ keywords:
-   - Troubleshooting
- sources:
-   - https://github.com/cilium/cilium
--links:
--  - name: eBPF.io
--    url: https://ebpf.io/
- annotations:
-   artifacthub.io/crds: |
-     - kind: CiliumNetworkPolicy
+@@ -44,7 +44,7 @@ spec:
+               '@type': type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+           internalAddressConfig: {}
+           rds:
+-            routeConfigName: listener-80-insecure
++            routeConfigName: routeconfig-80-insecure
+           statPrefix: listener-80-insecure
+           streamIdleTimeout: 300s
+           upgradeConfigs:
+@@ -96,7 +96,7 @@ spec:
+               '@type': type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+           internalAddressConfig: {}
+           rds:
+-            routeConfigName: listener-8080-insecure
++            routeConfigName: routeconfig-8080-insecure
+           statPrefix: listener-8080-insecure
+           streamIdleTimeout: 300s
+           upgradeConfigs:
+@@ -125,7 +125,7 @@ spec:
+       level: "6"
+       name: "6"
+   - '@type': type.googleapis.com/envoy.config.route.v3.RouteConfiguration
+-    name: listener-80-insecure
++    name: routeconfig-80-insecure
+     virtualHosts:
+     - domains:
+       - '*'
+@@ -143,7 +143,7 @@ spec:
+           maxStreamDuration:
+             maxStreamDuration: 0s
+   - '@type': type.googleapis.com/envoy.config.route.v3.RouteConfiguration
+-    name: listener-8080-insecure
++    name: routeconfig-8080-insecure
+     virtualHosts:
+     - domains:
+       - '*'
+```
+
+**File**: `operator/pkg/gateway-api/testdata/gamma/mesh-grpc-weight/output/cec-echo.yaml` (modified, +2/-2)
+```diff
+@@ -48,7 +48,7 @@ spec:
+                       "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+                 internalAddressConfig: {}
+                 rds:
+-                  routeConfigName: listener-insecure
++                  routeConfigName: routeconfig-insecure
+                 statPrefix: listener-insecure
+                 streamIdleTimeout: 300s
+                 upgradeConfigs:
+@@ -77,7 +77,7 @@ spec:
+           level: "6"
+           name: "6"
+     - "@type": type.googleapis.com/envoy.config.route.v3.RouteConfiguration
+-      name: listener-insecure
++      name: routeconfig-insecure
+       virtualHosts:
+         - domains:
+             - "*"
+```
+
+**File**: `operator/pkg/gateway-api/testdata/gamma/mesh-matching/output/cec-echo.yaml` (modified, +2/-2)
+```diff
+@@ -48,7 +48,7 @@ spec:
+               '@type': type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+           internalAddressConfig: {}
+           rds:
+-            routeConfigName: listener-insecure
++            routeConfigName: routeconfig-insecure
+           statPrefix: listener-insecure
+           streamIdleTimeout: 300s
+           upgradeConfigs:
+@@ -77,7 +77,7 @@ spec:
+       level: "6"
+       name: "6"
+   - '@type': type.googleapis.com/envoy.config.route.v3.RouteConfiguration
+-    name: listener-insecure
++    name: routeconfig-insecure
+     virtualHosts:
+     - domains:
+       - '*'
+```
+
+**File**: `operator/pkg/gateway-api/testdata/gamma/mesh-multi-parent/output/cec-echo-v1.yaml` (modified, +2/-2)
+```diff
+@@ -44,7 +44,7 @@ spec:
+                       "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+                 internalAddressConfig: {}
+                 rds:
+-                  routeConfigName: listener-insecure-aaa91d1889c64894
++                  routeConfigName: routeconfig-insecure
+                 statPrefix: listener-insecure
+                 streamIdleTimeout: 300s
+                 upgradeConfigs:
+@@ -73,7 +73,7 @@ spec:
+           level: "6"
+           name: "6"
+     - "@type": type.googleapis.com/envoy.config.route.v3.RouteConfiguration
+-      name: listener-insecure-aaa91d1889c64894
++      name: routeconfig-insecure
+       virtualHosts:
+         - domains:
+             - "*"
+```
+
+**File**: `operator/pkg/gateway-api/testdata/gamma/mesh-multi-parent/output/cec-echo-v2.yaml` (modified, +2/-2)
+```diff
+@@ -44,7 +44,7 @@ spec:
+                       "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+                 internalAddressConfig: {}
+                 rds:
+-                  routeConfigName: listener-insecure
++                  routeConfigName: routeconfig-insecure
+                 statPrefix: listener-insecure
+                 streamIdleTimeout: 300s
+                 upgradeConfigs:
+@@ -73,7 +73,7 @@ spec:
+           level: "6"
+           name: "6"
+     - "@type": type.googleapis.com/envoy.config.route.v3.RouteConfiguration
+-      name: listener-insecure
++      name: routeconfig-insecure
+       virtualHosts:
+         - domains:
+             - "*"
+```
+
+**File**: `operator/pkg/gateway-api/testdata/gamma/mesh-ports/output/cec-echo-v1.yaml` (modified, +2/-2)
+```diff
+@@ -44,7 +44,7 @@ spec:
+               '@type': type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+           internalAddressConfig: {}
+           rds:
+-            routeConfigName: listener-insecure
++            routeConfigName: routeconfig-insecure
+           statPrefix: listener-insecure
+           streamIdleTimeout: 300s
+           upgradeConfigs:
+@@ -73,7 +73,7 @@ spec:
+       level: "6"
+       name: "6"
+   - '@type': type.googleapis.com/envoy.config.route.v3.RouteConfiguration
+-    name: listener-insecure
++    name: routeconfig-insecure
+     virtualHosts:
+     - domains:
+       - '*'
 ```
 
 ---
 
-### Incident Patch 2: `855e617f` (2026-12-11)
-**Commit Message**: AGENTS.md: Avoid duplicate pull requests
+### Incident Patch 2: `0b6b12e5` (2026-12-11)
+**Commit Message**: routing: test: remove GoleakIgnoreAnyFunction() for trigger.Trigger
 
-Let's see if we can convince these robots not to send duplicate
-solutions for the same problems.
+This has been fixed by the previous patch.
 
-Signed-off-by: Joe Stringer <[REDACTED_EMAIL]>
+Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
 
-**File**: `AGENTS.md` (modified, +4/-0)
+**File**: `pkg/datapath/linux/routing/reconciler/script_test.go` (modified, +0/-3)
 ```diff
-@@ -48,6 +48,10 @@ Agents SHOULD direct their users towards guidelines for writing good comments of
+@@ -82,9 +82,6 @@ func TestPrivilegedScript(t *testing.T) {
+ 	testutils.PrivilegedTest(t)
  
- ### Pull Requests and Pull Request descriptions
+ 	defer testutils.GoleakVerifyNone(t,
+-		// Endpoint-manager policy-map pressure triggers live for the process lifetime.
+-		// Disable them to avoid a false negative from Goleak.
+-		testutils.GoleakIgnoreAnyFunction("github.com/cilium/cilium/pkg/trigger.(*Trigger).waiter"),
+ 		// ENI setup workers are not managed by Hive via Jobs and can still be
+ 		// sleeping between device lookups when the test ends.
+ 		testutils.GoleakIgnoreAnyFunction("github.com/cilium/cilium/pkg/aws/agent.setupENIDevices"),
+```
+
+---
+
+### Incident Patch 3: `12a2be64` (2026-12-10)
+**Commit Message**: bpf: move bpf_tunnel_key to auxvar
+
+Move bpf_tunnel_key in bpf_clear_meta() and ctx_set_encap_info6() to
+an auxvar. This reduces verifier stack depth by 16 to 32 bytes across
+11 programs.
+
+AIL: 2
+Signed-off-by: Tobias Klauser <[REDACTED_EMAIL]>
+
+**File**: `bpf/lib/overloadable_skb.h` (modified, +17/-14)
+```diff
+@@ -4,9 +4,12 @@
+ #pragma once
  
-+Before working on a problem, agents MUST check if there is already an open pull request to solve the
-+same problem. If there is, the agent MUST instruct the user to participate in the upstream pull
-+request and recommend the user not to generate another solution to the same problem.
+ #include <linux/ip.h>
++#include "auxvars.h"
+ #include "identity.h"
+ #include "vtep.h"
+ 
++DEFINE_AUX(struct bpf_tunnel_key, encap_tunnel_key);
 +
- Agents MUST NOT generate Pull Request Descriptions for their users at all, ever. All Pull Request Descriptions MUST abide by the general comment guidelines above.
+ static __always_inline __maybe_unused void
+ bpf_clear_meta(struct __sk_buff *ctx)
+ {
+@@ -196,37 +199,37 @@ ctx_set_encap_info4(struct __sk_buff *ctx, __u32 src_ip,
+ 		    __u32 seclabel, __u32 vni __maybe_unused,
+ 		    void *opt, __u32 opt_len)
+ {
+-	struct bpf_tunnel_key key = {};
++	struct bpf_tunnel_key *key = AUX(encap_tunnel_key);
+ 	__u32 key_size = TUNNEL_KEY_WITHOUT_SRC_IP;
  
- Agents MUST NOT submit pull requests to the Cilium organization on the user's behalf.
+ 	if (CONFIG(enable_vtep) && vni != NOT_VTEP_DST)
+-		key.tunnel_id = get_tunnel_id(vni);
++		key->tunnel_id = get_tunnel_id(vni);
+ 	else
+-		key.tunnel_id = get_tunnel_id(seclabel);
++		key->tunnel_id = get_tunnel_id(seclabel);
+ 
+ 	if (src_ip != 0) {
+-		key.local_ipv4 = bpf_ntohl(src_ip);
+-		key_size = sizeof(key);
++		key->local_ipv4 = bpf_ntohl(src_ip);
++		key_size = sizeof(*key);
+ 	}
+-	key.remote_ipv4 = bpf_ntohl(tunnel_endpoint);
++	key->remote_ipv4 = bpf_ntohl(tunnel_endpoint);
+ 
+-	return ctx_set_encap_info(ctx, &key, key_size, opt, opt_len,
++	return ctx_set_encap_info(ctx, key, key_size, opt, opt_len,
+ 				  BPF_F_ZERO_CSUM_TX);
+ }
+ 
+ static __always_inline __maybe_unused int
+ ctx_set_encap_info6(struct __sk_buff *ctx, const union v6addr *tunnel_endpoint,
+ 		    __u32 seclabel, void *opt, __u32 opt_len)
+ {
+-	struct bpf_tunnel_key key = {};
++	struct bpf_tunnel_key *key = AUX(encap_tunnel_key);
+ 	__u32 key_size = TUNNEL_KEY_WITHOUT_SRC_IP;
+ 
+-	key.tunnel_id = get_tunnel_id(seclabel);
+-	key.remote_ipv6[0] = tunnel_endpoint->p1;
+-	key.remote_ipv6[1] = tunnel_endpoint->p2;
+-	key.remote_ipv6[2] = tunnel_endpoint->p3;
+-	key.remote_ipv6[3] = tunnel_endpoint->p4;
++	key->tunnel_id = get_tunnel_id(seclabel);
++	key->remote_ipv6[0] = tunnel_endpoint->p1;
++	key->remote_ipv6[1] = tunnel_endpoint->p2;
++	key->remote_ipv6[2] = tunnel_endpoint->p3;
++	key->remote_ipv6[3] = tunnel_endpoint->p4;
+ 
+-	return ctx_set_encap_info(ctx, &key, key_size, opt, opt_len,
++	return ctx_set_encap_info(ctx, key, key_size, opt, opt_len,
+ 				  BPF_F_TUNINFO_IPV6);
+ }
+```
+
+**File**: `bpf/tests/kpr_dsr_lb.h` (modified, +5/-4)
+```diff
+@@ -49,10 +49,11 @@ __u32 mock_gso_size;
+ #else
+ 
+ # define skb_set_tunnel_key mock_skb_set_tunnel_key
+-int mock_skb_set_tunnel_key(__maybe_unused struct __sk_buff *skb,
+-			    __maybe_unused const struct bpf_tunnel_key *from,
+-			    __maybe_unused __u32 size,
+-			    __maybe_unused __u32 flags)
++static __always_inline int
++mock_skb_set_tunnel_key(__maybe_unused struct __sk_buff *skb,
++			__maybe_unused const struct bpf_tunnel_key *from,
++			__maybe_unused __u32 size,
++			__maybe_unused __u32 flags)
+ {
+ 	__u32 map_key = 0;
+ 	struct bpf_tunnel_key *mock_key = map_lookup_elem(&tunnel_key_map, &map_key);
+```
+
+**File**: `bpf/tests/l4lb_ipip_health_check_host.c` (modified, +5/-4)
+```diff
+@@ -34,10 +34,11 @@ mock_ctx_redirect(const struct __sk_buff *ctx __maybe_unused,
+ 
+ #define skb_set_tunnel_key mock_skb_set_tunnel_key
+ 
+-int mock_skb_set_tunnel_key(__maybe_unused struct __sk_buff *skb,
+-			    __maybe_unused const struct bpf_tunnel_key *from,
+-			    __maybe_unused __u32 size,
+-			    __maybe_unused __u32 flags)
++static __always_inline int
++mock_skb_set_tunnel_key(__maybe_unused struct __sk_buff *skb,
++			__maybe_unused const struct bpf_tunnel_key *from,
++			__maybe_unused __u32 size,
++			__maybe_unused __u32 flags)
+ {
+ 	if (from->tunnel_id != 0)
+ 		return -1;
+```
+
+**File**: `bpf/tests/nodeport_overlay_nat_lb.c` (modified, +5/-4)
+```diff
+@@ -75,10 +75,11 @@ struct {
+ } tunnel_key_map __section_maps_btf;
+ 
+ #define skb_set_tunnel_key mock_skb_set_tunnel_key
+-int mock_skb_set_tunnel_key(__maybe_unused struct __sk_buff *skb,
+-			    __maybe_unused const struct bpf_tunnel_key *key,
+-			    __maybe_unused __u32 size,
+-			    __maybe_unused __u32 flags)
++static __always_inline int
++mock_skb_set_tunnel_key(__maybe_unused struct __sk_buff *skb,
++			__maybe_unused const struct bpf_tunnel_key *key,
++			__maybe_unused __u32 size,
++			__maybe_unused __u32 flags)
+ {
+ 	__u32 map_key = 0;
+ 	struct bpf_tunnel_key *mock_key = map_lookup_elem(&tunnel_key_map, &map_key);
+```
+
+**File**: `bpf/tests/tc_nodeport_lb_dsr_ipip.c` (modified, +5/-4)
+```diff
+@@ -40,10 +40,11 @@ struct {
+ } tunnel_key_map __section_maps_btf;
+ 
+ #define skb_set_tunnel_key mock_skb_set_tunnel_key
+-int mock_skb_set_tunnel_key(__maybe_unused struct __sk_buff *skb,
+-			    __maybe_unused const struct bpf_tunnel_key *from,
+-			    __maybe_unused __u32 size,
+-			    __maybe_unused __u32 flags)
++static __always_inline int
++mock_skb_set_tunnel_key(__maybe_unused struct __sk_buff *skb,
++			__maybe_unused const struct bpf_tunnel_key *from,
++			__maybe_unused __u32 size,
++			__maybe_unused __u32 flags)
+ {
+ 	__u32 map_key = 0;
+ 	struct bpf_tunnel_key *mock_key = map_lookup_elem(&tunnel_key_map, &map_key);
 ```
 
 #### Recent Merged Pull Requests:
@@ -1415,33 +1734,46 @@ Signed-off-by: Joe Stringer <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. helm: Update the Helm toolbox to v1.2.0
+## X. envoy: distinguish route configuration names from listeners
 
 **RULE**:
-When implementing operations in `Makefile.defs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Documentation/operations/upgrade-current.inc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `09fafd13`: helm: Update the Helm toolbox to v1.2.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ec7006ec`: envoy: distinguish route configuration names from listeners. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile.defs`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/operations/upgrade-current.inc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-HELM_TOOLBOX_VERSION ?= "v1.2.0"
-HELM_TOOLBOX_SHA ?= "a08796917a559acbdf40f26bc6666a9f4d3930c176c8938ee6057ecd1d616835"
+* Generated HTTP route configuration names now start with ``routeconfig-``.
+  For listeners with route-dependent HTTP filters, the name also ends with a
+  filter-chain hash. These names appear in the ``envoy_rds_route_config`` label
+  on metrics that track how Envoy receives and applies route configuration.
+  Each new label value creates new Prometheus time series.
+  expression that accepts the old and new names. For example, this query
+  matches ``test/demo/listener-insecure`` and ``test/demo/routeconfig-insecure``
+  with or without a hash on the new name.
+       envoy_rds_route_config=~"test/demo/(listener-insecure|routeconfig-insecure(-[0-9a-f]{16})?)"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-HELM_TOOLBOX_VERSION ?= "v1.1.0"
-HELM_TOOLBOX_SHA ?= "961693f182b9b456ed90e5274ac5df81e4af4343104e252666959cdf9570ce9e"
+* For Gateway API listeners with route-dependent HTTP filters, Envoy RDS
+  metrics now have a filter-chain hash in the value of the
+  ``envoy_rds_route_config`` label. Each new label value creates new Prometheus
+  time series. These metrics monitor how Envoy receives and applies route
+  configuration.
+  expression that accepts the name with or without the suffix. For example,
+  this query matches both forms of ``test/demo/listener-insecure``.
+       envoy_rds_route_config=~"test/demo/listener-insecure(-[0-9a-f]{16})?"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `09fafd13` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ec7006ec` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T10:13:40.650Z",
-    "lastVerified": "2026-12-15T10:13:40.650Z",
+    "lastChecked": "2026-12-15T10:36:08.499Z",
+    "lastVerified": "2026-12-15T10:36:08.499Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -211,9 +211,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-15T09:11:10.281Z",
+    "lastChecked": "2026-12-15T10:35:58.391Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-15T09:11:10.281Z"
+    "lastVerified": "2026-12-15T10:35:58.391Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -615,11 +615,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "projectcontour-contour": {
-    "name": "contour",
+    "name": "projectcontour/contour",
     "officialUrl": "https://github.com/projectcontour/contour",
-    "lastChecked": "2026-12-14T07:30:42.340Z",
-    "revisionIdentifier": "33ed744c",
-    "lastVerified": "2026-12-14T07:30:42.340Z"
+    "sourceType": "github",
+    "technology": "HTML",
+    "lastChecked": "2026-12-15T10:35:56.922Z",
+    "lastVerified": "2026-12-15T10:35:56.922Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-projectcontour-contour",
+    "contentHash": "4e2c15fa1d45e84ebec9dcc0ba76b64ef68be62e967ad1779783b7a9e38588a3",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 12,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hashicorp-boundary": {
     "name": "boundary",
@@ -1762,14 +1772,14 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T03:36:28.894Z",
-    "lastVerified": "2026-12-15T03:36:28.894Z",
+    "lastChecked": "2026-12-15T10:36:00.201Z",
+    "lastVerified": "2026-12-15T10:36:00.201Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "ab8c75931fcbecb3e66a80d29072c0310092fb527b849b5555a605f550504b01",
+    "contentHash": "6dec601f20dcab6fd1e6519fe9e6d5803efb06dca91e403c85d68d10d5e73ea2",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4729,9 +4739,9 @@
   "datadog-glommio": {
     "name": "glommio",
     "officialUrl": "https://github.com/DataDog/glommio",
-    "lastChecked": "2026-12-13T23:10:45.591Z",
+    "lastChecked": "2026-12-15T10:35:43.380Z",
     "revisionIdentifier": "84348159",
-    "lastVerified": "2026-12-13T23:10:45.591Z"
+    "lastVerified": "2026-12-15T10:35:43.380Z"
   },
   "hf-meta-llama-llama-2-7b": {
     "name": "meta-llama/Llama-2-7b",
@@ -6552,14 +6562,14 @@
     "officialUrl": "https://github.com/ClickHouse/ClickHouse",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-14T05:15:38.469Z",
-    "lastVerified": "2026-12-14T05:15:38.469Z",
+    "lastChecked": "2026-12-15T10:36:02.317Z",
+    "lastVerified": "2026-12-15T10:36:02.317Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clickhouse-clickhouse",
-    "contentHash": "b5f91b4804f70864606bc6cc12ddb786c5fee9f94f38d158026ed5f3c2a6f8e7",
+    "contentHash": "5b4c2510f808af48483f9093b8886c071ce530d6dc6f5e4b8b5947a1c48b2f47",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9696,5 +9706,29 @@
     "lastChecked": "2026-12-15T10:09:58.429Z",
     "revisionIdentifier": "dfb23ea5",
     "lastVerified": "2026-12-15T10:09:58.429Z"
+  },
+  "webrecorder-browsertrix-crawler": {
+    "name": "webrecorder/browsertrix-crawler",
+    "officialUrl": "https://github.com/webrecorder/browsertrix-crawler",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-15T10:35:50.127Z",
+    "lastVerified": "2026-12-15T10:35:50.127Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-webrecorder-browsertrix-crawler",
+    "contentHash": "5e3e6d32c84a9c54c6bf9771a773d1785d2ba9cbc36571198a94b0b047f6673b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "johnbean393-sidekick": {
+    "name": "Sidekick",
+    "officialUrl": "https://github.com/johnbean393/Sidekick",
+    "lastChecked": "2026-12-15T10:35:48.388Z",
+    "revisionIdentifier": "83b3e6e0",
+    "lastVerified": "2026-12-15T10:35:48.388Z"
   }
 }

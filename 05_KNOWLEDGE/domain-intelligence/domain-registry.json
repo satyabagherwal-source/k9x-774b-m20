@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T10:14:50.236Z",
+  "last_updated": "2026-12-15T10:36:20.010Z",
   "total_records": 4117,
   "domains": {
     "A": {
@@ -9860,8 +9860,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "16206cc1038e3a166f07f929a80de67afe1f19695eae473c0bafec7de80c80b0",
-      "created_at": "2026-12-15T03:36:31.912Z"
+      "content_hash": "ca82c2d35614b2bbef43c4a8944f8ff3c9474565613be63dc589a9a55767677f",
+      "created_at": "2026-12-15T10:36:03.169Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9878,8 +9878,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "a3077649ab6369448603e74d4afcb7bc07a4e2b9c0ac3a1fe2ffe3e601cb52fc",
-      "created_at": "2026-12-15T03:36:37.823Z"
+      "content_hash": "7b2f2349169e1e8d2c095775ef38ed5613602e59e717a3399325305e40a2d8cf",
+      "created_at": "2026-12-15T10:36:20.010Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -10118,8 +10118,8 @@
       "title": "Technical Construction Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clickhouse-clickhouse-technical-construction-intelligence-clickhouse-clickhouse-.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "a49f4fad94d7fe2fb66b972ed4c2572766c4fb6ecca92ea9644a90f7711b5ba1",
-      "created_at": "2026-12-07T00:06:57.200Z"
+      "content_hash": "ce411e88cdd3e66a255d4fe0f923212f80297d2e39721c1bfb6d855db4e4d88d",
+      "created_at": "2026-12-15T10:36:05.217Z"
     },
     "DOM-D-303E5CE5": {
       "record_id": "DOM-D-303E5CE5",
@@ -32964,8 +32964,8 @@
       "title": "Content & Information Intelligence: projectcontour/contour Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-content-information-intelligence-projectcontour-contour-c.md",
       "repository": "projectcontour/contour",
-      "content_hash": "c4a7b46def155bec687b1ec97d568bba0677e229ca88c57cea694d465924ce6b",
-      "created_at": "2026-12-11T04:29:43.486Z"
+      "content_hash": "f7b03785693f7dc1a11514edb9f8f72545c82f8f6a27e0747b7eb95f67624c9e",
+      "created_at": "2026-12-15T10:35:59.916Z"
     },
     "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant": {
       "record_id": "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant",
@@ -32973,8 +32973,8 @@
       "title": "Content & Information Intelligence: projectcontour-contour-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-learnings-content-information-intelligence-projectcontour.md",
       "repository": "projectcontour-contour-learnings",
-      "content_hash": "d85858522d97f66b42a568c7f26ab81f1fc2dc67a57d6965a528cb038d31c06b",
-      "created_at": "2026-12-11T04:29:52.164Z"
+      "content_hash": "6f4de33476779c87e41f127126aa8bfe746b246b68182efbb6778200d48ef0dc",
+      "created_at": "2026-12-15T10:36:17.930Z"
     },
     "domain_intelligence-research-knowledge-intelligence-automattic-harper-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-automattic-harper-core-invariants",
@@ -49662,8 +49662,8 @@
       "title": "Technical Construction Intelligence: webrecorder/browsertrix-crawler Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrecorder-browsertrix-crawler-technical-construction-intelligence-webrecorder-.md",
       "repository": "webrecorder/browsertrix-crawler",
-      "content_hash": "977e252a9734863a7518fbc446fbf0544d8530b7c68ce01cbc50169d2cadb363",
-      "created_at": "2026-12-03T01:47:48.125Z"
+      "content_hash": "48a49c4fe65db52060f5fe9de3c7ff1f471cb37b0d8c3deb458b5fe437f3b71c",
+      "created_at": "2026-12-15T10:35:54.397Z"
     },
     "domain_intelligence-technical-construction-intelligence-webrecorder-browsertrix-crawler-learnings-co": {
       "record_id": "domain_intelligence-technical-construction-intelligence-webrecorder-browsertrix-crawler-learnings-co",
@@ -49671,8 +49671,8 @@
       "title": "Technical Construction Intelligence: webrecorder-browsertrix-crawler-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrecorder-browsertrix-crawler-learnings-technical-construction-intelligence-we.md",
       "repository": "webrecorder-browsertrix-crawler-learnings",
-      "content_hash": "a16e6b4e0cecd58192784bdb568c93f0d7f5921abcec8184e1c9258237fb9919",
-      "created_at": "2026-12-03T01:47:57.412Z"
+      "content_hash": "0bb2e55da2fb523016a79cf6047fe06d6b86ab98c0a7415fffdb522fed69c805",
+      "created_at": "2026-12-15T10:36:12.828Z"
     },
     "DOM-H-797E7DCD": {
       "record_id": "DOM-H-797E7DCD",

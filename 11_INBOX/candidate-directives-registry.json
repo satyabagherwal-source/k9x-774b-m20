@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T10:14:49.846Z",
+  "last_updated": "2026-12-15T10:36:19.627Z",
   "directives": [
     {
       "id": "CD-001",
@@ -150917,6 +150917,83 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4CAA4B-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-FZTH",
+      "directive_title": "update yarn.lock",
+      "source_repo": "webrecorder/browsertrix-crawler",
+      "source_commit": "09aa8fef",
+      "staged_file": "11_INBOX/candidate-directives/CD-FZTH-update-yarn-lock.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-G42M",
+      "directive_title": "fix the tracing Collector example",
+      "source_repo": "projectcontour/contour",
+      "source_commit": "8cd8c20e",
+      "staged_file": "11_INBOX/candidate-directives/CD-G42M-fix-the-tracing-collector-example.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-G6KV",
+      "directive_title": "distinguish route configuration names from listeners",
+      "source_repo": "cilium/cilium",
+      "source_commit": "ec7006ec",
+      "staged_file": "11_INBOX/candidate-directives/CD-G6KV-distinguish-route-configuration-names-from-listeners.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-G868",
+      "directive_title": "Empirical Invariant Guard in PocoHTTPClient.cpp",
+      "source_repo": "ClickHouse/ClickHouse",
+      "source_commit": "88ac4462",
+      "staged_file": "11_INBOX/candidate-directives/CD-G868-empirical-invariant-guard-in-pocohttpclient-cpp.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-GE1N",
+      "directive_title": "deps: update yarn.lock",
+      "source_repo": "webrecorder-browsertrix-crawler-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GE1N-deps-update-yarn-lock.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-GHYQ",
+      "directive_title": "docs: fix the tracing Collector example",
+      "source_repo": "projectcontour-contour-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GHYQ-docs-fix-the-tracing-collector-example.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-GJL6",
+      "directive_title": "envoy: distinguish route configuration names from listeners",
+      "source_repo": "cilium-cilium-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GJL6-envoy-distinguish-route-configuration-names-from-listeners.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "B"
     }
   ]
 }

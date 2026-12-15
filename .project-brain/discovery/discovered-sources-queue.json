@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T10:14:47.507Z",
+  "updated_at": "2026-12-15T10:36:16.918Z",
   "stats": {
-    "total_discovered": 18554,
-    "approved_pending_harvest": 17649,
+    "total_discovered": 18583,
+    "approved_pending_harvest": 17678,
     "harvested_count": 0,
     "rejected_count": 905,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17586,
+      "COMMUNITY_AND_EXPERT": 17615,
       "OFFICIAL_DOCUMENTATION": 551,
       "STANDARDS_AND_SPECIFICATIONS": 235,
       "ENGINEERING_BLOGS": 10,
@@ -401883,6 +401883,644 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
         "fileName": "duckdb-duckdb-learnings.md"
+      }
+    },
+    "SRC-DBB09974A7E5": {
+      "id": "SRC-DBB09974A7E5",
+      "url": "https://registry.yarnpkg.com/psl/-/psl-1.15.0.tgz",
+      "title": "https://registry.yarnpkg.com/psl/-/psl-1.15.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:09.181Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
+        "fileName": "webrecorder-browsertrix-crawler-learnings.md"
+      }
+    },
+    "SRC-9633112DB32E": {
+      "id": "SRC-9633112DB32E",
+      "url": "https://registry.yarnpkg.com/punycode/-/punycode-2.3.1.tgz",
+      "title": "https://registry.yarnpkg.com/punycode/-/punycode-2.3.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:09.384Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
+        "fileName": "webrecorder-browsertrix-crawler-learnings.md"
+      }
+    },
+    "SRC-FDCC3A91241E": {
+      "id": "SRC-FDCC3A91241E",
+      "url": "https://registry.yarnpkg.com/querystringify/-/querystringify-2.2.0.tgz",
+      "title": "https://registry.yarnpkg.com/querystringify/-/querystringify-2.2.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:09.671Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
+        "fileName": "webrecorder-browsertrix-crawler-learnings.md"
+      }
+    },
+    "SRC-47D7931CE5CD": {
+      "id": "SRC-47D7931CE5CD",
+      "url": "https://registry.yarnpkg.com/queue-microtask/-/queue-microtask-1.2.3.tgz",
+      "title": "https://registry.yarnpkg.com/queue-microtask/-/queue-microtask-1.2.3.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:09.874Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
+        "fileName": "webrecorder-browsertrix-crawler-learnings.md"
+      }
+    },
+    "SRC-9965C2D47C4C": {
+      "id": "SRC-9965C2D47C4C",
+      "url": "https://registry.yarnpkg.com/tldts-core/-/tldts-core-7.6.6.tgz",
+      "title": "https://registry.yarnpkg.com/tldts-core/-/tldts-core-7.6.6.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:10.076Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
+        "fileName": "webrecorder-browsertrix-crawler-learnings.md"
+      }
+    },
+    "SRC-AFC7E211F84E": {
+      "id": "SRC-AFC7E211F84E",
+      "url": "https://registry.yarnpkg.com/tldts/-/tldts-7.6.6.tgz",
+      "title": "https://registry.yarnpkg.com/tldts/-/tldts-7.6.6.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:10.274Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
+        "fileName": "webrecorder-browsertrix-crawler-learnings.md"
+      }
+    },
+    "SRC-4B298FFA1AE3": {
+      "id": "SRC-4B298FFA1AE3",
+      "url": "https://registry.yarnpkg.com/tmpl/-/tmpl-1.0.5.tgz",
+      "title": "https://registry.yarnpkg.com/tmpl/-/tmpl-1.0.5.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:10.474Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
+        "fileName": "webrecorder-browsertrix-crawler-learnings.md"
+      }
+    },
+    "SRC-1337E13DC6CF": {
+      "id": "SRC-1337E13DC6CF",
+      "url": "https://registry.yarnpkg.com/universalify/-/universalify-0.2.0.tgz",
+      "title": "https://registry.yarnpkg.com/universalify/-/universalify-0.2.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:10.677Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
+        "fileName": "webrecorder-browsertrix-crawler-learnings.md"
+      }
+    },
+    "SRC-E0F2E9CA2083": {
+      "id": "SRC-E0F2E9CA2083",
+      "url": "https://registry.yarnpkg.com/update-browserslist-db/-/update-browserslist-db-1.3.4.tgz",
+      "title": "https://registry.yarnpkg.com/update-browserslist-db/-/update-browserslist-db-1.3.4.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:10.875Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
+        "fileName": "webrecorder-browsertrix-crawler-learnings.md"
+      }
+    },
+    "SRC-D9A78FE15065": {
+      "id": "SRC-D9A78FE15065",
+      "url": "https://registry.yarnpkg.com/url-join/-/url-join-4.0.1.tgz",
+      "title": "https://registry.yarnpkg.com/url-join/-/url-join-4.0.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:11.074Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
+        "fileName": "webrecorder-browsertrix-crawler-learnings.md"
+      }
+    },
+    "SRC-AAC5E6FD9C8F": {
+      "id": "SRC-AAC5E6FD9C8F",
+      "url": "https://registry.yarnpkg.com/url-parse/-/url-parse-1.5.10.tgz",
+      "title": "https://registry.yarnpkg.com/url-parse/-/url-parse-1.5.10.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:11.274Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
+        "fileName": "webrecorder-browsertrix-crawler-learnings.md"
+      }
+    },
+    "SRC-D5CAC43A344E": {
+      "id": "SRC-D5CAC43A344E",
+      "url": "https://registry.yarnpkg.com/util-deprecate/-/util-deprecate-1.0.2.tgz",
+      "title": "https://registry.yarnpkg.com/util-deprecate/-/util-deprecate-1.0.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:11.470Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
+        "fileName": "webrecorder-browsertrix-crawler-learnings.md"
+      }
+    },
+    "SRC-D315701569A4": {
+      "id": "SRC-D315701569A4",
+      "url": "https://old.webrecorder.net/",
+      "title": "https://old.webrecorder.net/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:11.670Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
+        "fileName": "webrecorder-browsertrix-crawler-learnings.md"
+      }
+    },
+    "SRC-3253B7AB6A74": {
+      "id": "SRC-3253B7AB6A74",
+      "url": "https://old.webrecorder.net/about",
+      "title": "https://old.webrecorder.net/about",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:11.870Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
+        "fileName": "webrecorder-browsertrix-crawler-learnings.md"
+      }
+    },
+    "SRC-1550E03B160A": {
+      "id": "SRC-1550E03B160A",
+      "url": "https://app.codecov.io/gh/projectcontour/contour/pull/7881?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/projectcontour/contour/pull/7881?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:14.323Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-531021020D2B": {
+      "id": "SRC-531021020D2B",
+      "url": "https://app.codecov.io/gh/projectcontour/contour/commit/d35c88e42955220da926af49fe63cf07a7b08bd3?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/projectcontour/contour/commit/d35c88e42955220da926af49fe63cf07a7b08bd3?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:14.504Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-9BB1D3C4CB7F": {
+      "id": "SRC-9BB1D3C4CB7F",
+      "url": "https://app.codecov.io/gh/projectcontour/contour/commit/d78faaa31bcdf39d14e4edaeb885fa20535f41a7?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/projectcontour/contour/commit/d78faaa31bcdf39d14e4edaeb885fa20535f41a7?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:14.710Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-BB1722CF1E93": {
+      "id": "SRC-BB1722CF1E93",
+      "url": "https://app.codecov.io/gh/projectcontour/contour",
+      "title": "https://app.codecov.io/gh/projectcontour/contour",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:14.886Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-034B86726773": {
+      "id": "SRC-034B86726773",
+      "url": "https://app.codecov.io/gh/projectcontour/contour/pull/7880?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/projectcontour/contour/pull/7880?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:15.069Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-0E3E56F14986": {
+      "id": "SRC-0E3E56F14986",
+      "url": "https://app.codecov.io/gh/projectcontour/contour/commit/5c56ece677eadf773da399abceebba200636a094?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/projectcontour/contour/commit/5c56ece677eadf773da399abceebba200636a094?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:15.250Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-AD4266C29063": {
+      "id": "SRC-AD4266C29063",
+      "url": "https://app.codecov.io/gh/projectcontour/contour/commit/98bcda0bf2c40067dd3e5d5bf7ae7ff093721513?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/projectcontour/contour/commit/98bcda0bf2c40067dd3e5d5bf7ae7ff093721513?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:15.430Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-81F143EEFBB1": {
+      "id": "SRC-81F143EEFBB1",
+      "url": "https://github.com/open-telemetry/opentelemetry-operator/releases/latest/download/opentelemetry-operator.yaml",
+      "title": "https://github.com/open-telemetry/opentelemetry-operator/releases/latest/download/opentelemetry-operator.yaml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:15.609Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-B5062218B63C": {
+      "id": "SRC-B5062218B63C",
+      "url": "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/observability/tracing",
+      "title": "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/observability/tracing",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:15.813Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-7CE423050AD5": {
+      "id": "SRC-7CE423050AD5",
+      "url": "https://opentelemetry.io/",
+      "title": "https://opentelemetry.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:15.988Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-A25C38C29637": {
+      "id": "SRC-A25C38C29637",
+      "url": "https://cert-manager.io/docs/installation",
+      "title": "https://cert-manager.io/docs/installation",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:16.171Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-0EA20D1C88C6": {
+      "id": "SRC-0EA20D1C88C6",
+      "url": "https://github.com/envoyproxy/go-control-plane",
+      "title": "https://github.com/envoyproxy/go-control-plane",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:16.352Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-792F9A31463D": {
+      "id": "SRC-792F9A31463D",
+      "url": "https://github.com/envoyproxy/go-control-plane/releases",
+      "title": "https://github.com/envoyproxy/go-control-plane/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:16.531Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-288AD0FE5197": {
+      "id": "SRC-288AD0FE5197",
+      "url": "https://github.com/envoyproxy/go-control-plane/blob/main/CHANGELOG.md",
+      "title": "https://github.com/envoyproxy/go-control-plane/blob/main/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:16.712Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-570109FCA6D5": {
+      "id": "SRC-570109FCA6D5",
+      "url": "https://github.com/envoyproxy/go-control-plane/compare/v0.14.0...v0.15.0",
+      "title": "https://github.com/envoyproxy/go-control-plane/compare/v0.14.0...v0.15.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:36:16.918Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
       }
     }
   }

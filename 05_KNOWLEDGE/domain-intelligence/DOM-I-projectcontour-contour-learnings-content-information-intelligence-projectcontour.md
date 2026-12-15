@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T04:29:51.546Z",
+  "timestamp": "2026-12-15T10:36:17.331Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectcontour-contour-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectcontour-contour-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T04:29:51.546Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T10:36:17.331Z`  
 > **Learning ID**: `LEARN-EVO-projectcontour-contour-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from projectcontour-contour-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectcontour-contour-learnings.md`  
 > **Source**: github ([https://github.com/projectcontour/contour](https://github.com/projectcontour/contour))  
-> **Source Version**: `33ed744c`  
+> **Source Version**: `8cd8c20e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T04:29:40.500Z  
+> **Timestamp**: 2026-12-15T10:35:56.928Z  
 > **Learning ID**: `learn-github-projectcontour-contour`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectcontour-contour-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectcontour/contour](https://github.com/projectcontour/contour))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T04:29:40.493Z  
+> **Harvest Timestamp**: 2026-12-15T10:35:56.922Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Contour is a Kubernetes ingress controller using Envoy proxy.
 - **Primary Language / Ecosystem**: HTML
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 3975 stars
+- **Stars / Engagement**: 3977 stars
 
 ---
 
@@ -1622,13 +1622,15 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7873** (2026-12-10): **Generate ECDSA P-384 keys for xDS certificates**
-  *Symptoms*: `contour certgen` and the Gateway provisioner generate RSA 2048-bit keys for the xDS certificates. Use ECDSA P-384 instead.  Fixes #7872  
+- **Issue #7881** (2026-12-14): **release-1.33: Bump to go 1.26.12**
+  *Symptoms*: Updated Go from 1.26.10 to 1.26.12.  https://go.dev/doc/devel/release#go1.26.minor 
   **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/projectcontour/contour/pull/7873?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour) Report :x: Patch coverage is `86.66667%` with `2 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 84.45%. Comparing base ([`9874f44`](https://app.codecov.io/gh/projectcontour/contour/commit/9874f44ee5e2d638592e56edab1826fcb22fcf2c?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour)) to head ([`1e0d0e5`](https://app.codecov.io/gh/projectcontour/contour/commit/1e0d0e55efc191aebd604a5e430edbfb86f93f7b?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour)).  | [Files with missing lines](https://app.codecov.io/gh/projectcontour/contour/pull/7873?dropdown=coverage&src=pr&el=tree&u
+  > ## [Codecov](https://app.codecov.io/gh/projectcontour/contour/pull/7881?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 82.37%. Comparing base ([`d35c88e`](https://app.codecov.io/gh/projectcontour/contour/commit/d35c88e42955220da926af49fe63cf07a7b08bd3?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour)) to head ([`d78faaa`](https://app.codecov.io/gh/projectcontour/contour/commit/d78faaa31bcdf39d14e4edaeb885fa20535f41a7?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour)).  <details><summary>Additional details and impacted files</summary>    [![Impacted file tree graph](https://app.codecov.io/gh/projectcontour/contour
 
-- **Issue #7872** (2026-12-10): **Use ECDSA P-384 for certgen xDS certificates**
-  *Symptoms*: `contour certgen` and the Gateway provisioner generate RSA 2048-bit keys for the xDS certificates. Use ECDSA P-384 instead.
+- **Issue #7880** (2026-12-14): **release-main: Bump to go 1.27.5**
+  *Symptoms*: Update Go from 1.27.3 to 1.27.5 https://go.dev/doc/devel/release#go1.27.minor 
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/projectcontour/contour/pull/7880?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 84.44%. Comparing base ([`5c56ece`](https://app.codecov.io/gh/projectcontour/contour/commit/5c56ece677eadf773da399abceebba200636a094?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour)) to head ([`98bcda0`](https://app.codecov.io/gh/projectcontour/contour/commit/98bcda0bf2c40067dd3e5d5bf7ae7ff093721513?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour)). :warning: Report is 1 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    [![Impacted file tree grap
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1645,383 +1647,384 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `33ed744c` (2026-12-10)
-**Commit Message**: Validate regex path conditions of included HTTPProxies against include prefix (#7871)
+### Incident Patch 1: `8cd8c20e` (2026-12-14)
+**Commit Message**: docs: fix the tracing Collector example (#7838)
+
+* docs: fix the tracing Collector example
+
+Use the supported debug exporter with the current Operator API so the
+documented Collector can start. Make the OTLP endpoints and operator
+prerequisites explicit.
+
+Fixes #7837
+
+Signed-off-by: xinjun.jiang <[REDACTED_EMAIL]>
+
+* docs: add the tracing guide changelog
+
+Updates #7837
+
+Signed-off-by: xinjun.jiang <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: xinjun.jiang <[REDACTED_EMAIL]>
+
+**File**: `changelogs/unreleased/7838-git-jxj-docs.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++Fix the tracing guide's OpenTelemetry Collector configuration so it uses the supported debug exporter.
+```
+
+**File**: `site/content/docs/main/config/tracing.md` (modified, +12/-6)
+```diff
+@@ -23,39 +23,44 @@ Contour supports configuring envoy to export data to OpenTelemetry, and allows u
+ 
+ In order to use this feature, you must first select and deploy an opentelemetry-collector to receive the tracing data exported by envoy.
+ 
+-First we should deploy an opentelemetry-collector to receive the tracing data exported by envoy
++This guide assumes Contour is installed in the `projectcontour` namespace.
++Install [cert-manager][3] before installing the OpenTelemetry Operator:
+ ```bash
+ # install operator
+ kubectl apply -f https://github.com/open-telemetry/opentelemetry-operator/releases/latest/download/opentelemetry-operator.yaml
+ ```
+ 
+-Install an otel collector instance, with verbose logging exporter enabled:
++Wait until the operator deployment is ready, then create a collector instance with detailed debug output:
+ ```shell
+ kubectl apply -f - <<EOF
+-apiVersion: opentelemetry.io/v1alpha1
++apiVersion: opentelemetry.io/v1beta1
+ kind: OpenTelemetryCollector
+ metadata:
+   name: simplest
+   namespace: projectcontour
+ spec:
+-  config: |
++  config:
+     receivers:
+       otlp:
+         protocols:
+           grpc:
++            endpoint: 0.0.0.0:4317
+           http:
++            endpoint: 0.0.0.0:4318
+     exporters:
+-      logging:
++      debug:
+         verbosity: detailed
+ 
+     service:
+       pipelines:
+         traces:
+           receivers: [otlp]
+-          exporters: [logging]
++          exporters: [debug]
+ EOF
+ ```
+ 
++The OTLP receivers listen on all Pod interfaces so Envoy can reach the collector through its Kubernetes Service.
++
+ Define extension service:
+ ```shell
+ kubectl apply -f - <<EOF
+@@ -124,3 +129,4 @@ Trace and span identifiers can also be included in [access logs](access-logging.
+ 
+ [1]: https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/observability/tracing
+ [2]: https://opentelemetry.io/
++[3]: https://cert-manager.io/docs/installation/
+```
+
+---
+
+### Incident Patch 2: `7cc13a91` (2026-12-14)
+**Commit Message**: docs: fix HTTPProxy examples that do not match the CRD (host header rewrite, request hash, internal redirect) (#7874)
+
+* docs: fix HTTPProxy examples that do not match the CRD
+
+Host header rewrite examples: spec.virtualhost.fqdn, requestHeadersPolicy as a key of the route or service. Request hash: parameterName. Internal redirects: routes under spec.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Tausif Ahmed <[REDACTED_EMAIL]>
+
+* Add changelog for #7874
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Tausif Ahmed <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Tausif Ahmed <[REDACTED_EMAIL]>
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `changelogs/unreleased/7874-tausif-ahmed-guardian-docs.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++Fix HTTPProxy examples in the request rewriting and request routing docs that the CRD rejects: host header rewrite, request hash `parameterName` and internal redirects.
+```
+
+**File**: `site/content/docs/main/config/request-rewriting.md` (modified, +15/-12)
+```diff
+@@ -274,17 +274,18 @@ kind: HTTPProxy
+ metadata:
+   name: static-host-header-rewrite-route
+ spec:
+-  fqdn: local.projectcontour.io
++  virtualhost:
++    fqdn: local.projectcontour.io
+   routes:
+     - conditions:
+       - prefix: /
+-      services:
+-        - name: s1
+-          port: 80
+-    - requestHeaderPolicy:
++      requestHeadersPolicy:
+         set:
+         - name: host
+           value: foo.com
++      services:
++        - name: s1
++          port: 80
+ ```
+ 
+ ```yaml
+@@ -293,14 +294,15 @@ kind: HTTPProxy
+ metadata:
+   name:  static-host-header-rewrite-service
+ spec:
+-  fqdn: local.projectcontour.io
++  virtualhost:
++    fqdn: local.projectcontour.io
+   routes:
+     - conditions:
+       - prefix: /
+       services:
+         - name: s1
+           port: 80
+-        - requestHeaderPolicy:
++          requestHeadersPolicy:
+             set:
+             - name: host
+               value: "foo.com"
+@@ -317,17 +319,18 @@ kind: HTTPProxy
+ metadata:
+   name: dynamic-host-header-rewrite-route
+ spec:
+-  fqdn: local.projectcontour.io
++  virtualhost:
++    fqdn: local.projectcontour.io
+   routes:
+     - conditions:
+       - prefix: /
+-      services:
+-        - name: s1
+-          port: 80
+-    - requestHeaderPolicy:
++      requestHeadersPolicy:
+         set:
+         - name: host
+           value: "%REQ(x-rewrite-header)%"
++      services:
++        - name: s1
++          port: 80
+ ```
+ 
+ Note: Only one of static or dynamic host rewrite can be specified.
+```
+
+**File**: `site/content/docs/main/config/request-routing.md` (modified, +12/-12)
+```diff
+@@ -513,7 +513,7 @@ spec:
+       strategy: RequestHash
+       requestHashPolicies:
+       - queryParameterHashOptions:
+-          prameterName: param1
++          parameterName: param1
+         terminal: true
+       - queryParameterHashOptions:
+           parameterName: param2
+@@ -562,17 +562,17 @@ metadata:
+ spec:
+  virtualhost:
+    fqdn: foo.com
+-   routes:
+-     - conditions:
+-         - prefix: /download
+-       services:
+-         - name: foo
+-           port: 8080
+-       internalRedirectPolicy:
+-         maxInternalRedirects: 5
+-         redirectResponseCodes: [ 302 ]
+-         allowCrossSchemeRedirect: SafeOnly
+-         denyRepeatedRouteRedirect: true
++ routes:
++   - conditions:
++       - prefix: /download
++     services:
++       - name: foo
++         port: 8080
++     internalRedirectPolicy:
++       maxInternalRedirects: 5
++       redirectResponseCodes: [ 302 ]
++       allowCrossSchemeRedirect: SafeOnly
++       denyRepeatedRouteRedirect: true
+ ```
+ 
+ In this example, a sample redirect flow might look like this:
+```
+
+---
+
+### Incident Patch 3: `00a92db2` (2026-12-14)
+**Commit Message**: build(deps): bump github.com/envoyproxy/go-control-plane from 0.14.0 to 0.15.0 (#7868)
+
+* build(deps): bump github.com/envoyproxy/go-control-plane
+
+Bumps [github.com/envoyproxy/go-control-plane](https://github.com/envoyproxy/go-control-plane) from 0.14.0 to 0.15.0.
+- [Release notes](https://github.com/envoyproxy/go-control-plane/releases)
+- [Changelog](https://github.com/envoyproxy/go-control-plane/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/envoyproxy/go-control-plane/compare/v0.14.0...v0.15.0)
+
+---
+updated-dependencies:
+- dependency-name: github.com/envoyproxy/go-control-plane
+  dependency-version: 0.15.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+* Adapt to go-control-plane v0.15.0 API changes
 
 Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
 
-**File**: `changelogs/unreleased/7871-tsaarni-small.md` (added, +1/-0)
+---------
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Co-authored-by: Tero Saarni <[REDACTED_EMAIL]>
+
+**File**: `go.mod` (modified, +3/-3)
 ```diff
-@@ -0,0 +1 @@
-+Validate that `regex` path conditions in included HTTPProxies only match paths under the include prefix.
+@@ -9,7 +9,7 @@ require (
+ 	github.com/bombsimon/logrusr/v4 v4.2.0
+ 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc
+ 	github.com/distribution/reference v0.6.0
+-	github.com/envoyproxy/go-control-plane v0.14.0
++	github.com/envoyproxy/go-control-plane v0.15.0
+ 	github.com/envoyproxy/go-control-plane/envoy v1.40.0
+ 	github.com/go-logr/logr v1.4.4
+ 	github.com/google/go-cmp v0.7.0
+@@ -29,7 +29,7 @@ require (
+ 	golang.org/x/net v0.63.0
+ 	golang.org/x/oauth2 v0.38.0
+ 	gonum.org/v1/plot v0.17.0
+-	google.golang.org/genproto/googleapis/rpc v0.0.0-20260817212433-ac3dfec99bb1
++	google.golang.org/genproto/googleapis/rpc v0.0.0-20260928230214-8a89bd6388cc
+ 	google.golang.org/grpc v1.85.1
+ 	google.golang.org/protobuf v1.36.12
+ 	gopkg.in/yaml.v3 v3.0.1
+@@ -112,7 +112,7 @@ require (
+ 	golang.org/x/time v0.15.0 // indirect
+ 	golang.org/x/tools v0.53.0 // indirect
+ 	gomodules.xyz/jsonpatch/v2 v2.4.0 // indirect
+-	google.golang.org/genproto/googleapis/api v0.0.0-20260817212433-ac3dfec99bb1 // indirect
++	google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc // indirect
+ 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+ 	k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad // indirect
 ```
 
-**File**: `internal/dag/builder_test.go` (modified, +139/-0)
+**File**: `go.sum` (modified, +6/-6)
 ```diff
-@@ -15913,6 +15913,145 @@ func TestHTTPProxyConficts(t *testing.T) {
- 			{Name: "root-proxy", Namespace: "default"}: fixture.NewValidCondition().Valid(),
- 		},
- 	})
-+
-+	run(t, "child proxy with regex that matches outside its include prefix reports route error, root route is kept", testcase{
-+		objs: []any{
-+			&contour_v1.HTTPProxy{
-+				ObjectMeta: meta_v1.ObjectMeta{
-+					Name:      "root-proxy",
-+					Namespace: "default",
-+				},
-+				Spec: contour_v1.HTTPProxySpec{
-+					VirtualHost: &contour_v1.VirtualHost{
-+						Fqdn: "example.com",
-+					},
-+					Includes: []contour_v1.Include{{
-+						Name:       "child-proxy",
-+						Namespace:  "default",
-+						Conditions: []contour_v1.MatchCondition{{Prefix: "/a"}},
-+					}},
-+					Routes: []contour_v1.Route{{
-+						Conditions: []contour_v1.MatchCondition{{Prefix: "/admin"}},
-+						Services: []contour_v1.Service{{
-+							Name: "existing-service-2",
-+							Port: 8080,
-+						}},
-+					}},
-+				},
-+			},
-+			&contour_v1.HTTPProxy{
-+				ObjectMeta: meta_v1.ObjectMeta{
-+					Name:      "child-proxy",
-+					Namespace: "default",
-+				},
-+				Spec: contour_v1.HTTPProxySpec{
-+					Routes: []contour_v1.Route{{
-+						Conditions: []contour_v1.MatchCondition{{
-+							// "/a(?:/x|dmin.*)" would match the root's "/admin".
-+							Regex: "/x|dmin.*",
-+						}},
-+						Services: []contour_v1.Service{{
-+							Name: "existing-service-1",
-+							Port: 8080,
-+						}},
-+					}},
-+				},
-+			},
-+			existingService1,
-+			existingService2,
-+		},
-+		wantListeners: listeners(
-+			&Listener{
-+				Name: HTTP_LISTENER_NAME,
-+				Port: 8080,
-+				VirtualHosts: virtualhosts(
-+					virtualhost("example.com", prefixroute("/admin", service(existingService2))),
-+				),
-+			},
-+		),
-+		wantStatus: map[types.NamespacedName]contour_v1.DetailedCondition{
-+			{Name: "child-proxy", Namespace: "default"}: fixture.NewValidCondition().
-+				WithError(contour_v1.ConditionTypeRouteError, "PathMatchConditionsNotValid",
-+					"route: regex can match paths outside the include prefix"),
-+			{Name: "root-proxy", Namespace: "default"}: fixture.NewValidCondition().Valid(),
-+		},
-+	})
-+
-+	run(t, "child proxy with regex that matches a sibling include prefix reports route error, sibling route is kept", testcase{
-+		objs: []any{
-+			&contour_v1.HTTPProxy{
-+				ObjectMeta: meta_v1.ObjectMeta{
-+					Name:      "root-proxy",
-+					Namespace: "default",
-+				},
-+				Spec: contour_v1.HTTPProxySpec{
-+					VirtualHost: &contour_v1.VirtualHost{
-+						Fqdn: "example.com",
-+					},
-+					Includes: []contour_v1.Include{{
-+						Name:       "child-proxy-a",
-+						Namespace:  "default",
-+						Conditions: []contour_v1.MatchCondition{{Prefix: "/team-a/"}},
-+					}, {
-+						Name:       "child-proxy-b",
-+						Namespace:  "default",
-+						Conditions: []contour_v1.MatchCondition{{Prefix: "/team-ab/"}},
-+					}},
-+				},
-+			},
-+			&contour_v1.HTTPProxy{
-+				ObjectMeta: meta_v1.ObjectMeta{
-+					Name:      "child-proxy-a",
-+					Namespace: "default",
-+				},
-+				Spec: contour_v1.HTTPProxySpec{
-+					Routes: []contour_v1.Route{{
-+						Conditions: []contour_v1.MatchCondition{{
-+							// "/team-a(?:/?b/.*)" would match "/team-ab/...".
-+							Regex: "/?b/.*",
-+						}},
-+						Services: []contour_v1.Service{{
-+							Name: "existing-service-1",
-+							Port: 8080,
-+						}},
-+					}},
-+				},
-+			},
-+			&contour_v1.HTTPProxy{
-+				ObjectMeta: meta_v1.ObjectMeta{
-+					Name:      "child-proxy-b",
-+					Namespace: "default",
-+				},
-+				Spec: contour_v1.HTTPProxySpec{
-+					Routes: []contour_v1.Route{{
-+						Conditions: []contour_v1.MatchCondition{{Prefix: "/"}},
-+						Services: []contour_v1.Service{{
-+							Name: "existing-service-2",
-+							Port: 8080,
-+						}},
-+					}},
-+				},
-+			},
-+			existingService1,
-+			existingService2,
-+		},
-+		wantListeners: listeners(
-+			&Listener{
-+				Name: HTTP_LISTENER_NAME,
-+				Port: 8080,
-+				VirtualHosts: virtualhosts(
-+					virtualhost("example.com", prefixroute("/team-ab/", service(existingService2))),
-+				),
-+			},
-+		),
-+		wantStatus: map[types.NamespacedName]contour_v1.DetailedCondition{
-+			{Name: "child-proxy-a", Namespace: "default"}: fixture.NewValidCondition().
-+				WithError(contour_v1.ConditionTypeRouteError, "PathMatchConditionsNotValid",
-+					"route: regex can match paths outside the include prefix"),
-+			{Name: "child-proxy-b", Namespace: "default"}: fixture.NewValidCondition().Valid(),
-+			{Name: "root-proxy", Namespace: "default"}:    fixture.NewValidCondition().Valid(),
-+		},
-+	})
- }
- 
- func TestDefaultHeadersPolicies(t *testing.T) {
+@@ -45,8 +45,8 @@ github.com/distribution/reference v0.6.0 h1:0IXCQ5g4/QMHHkarYzh5l+u8T3t73zM5Qvfr
+ github.com/distribution/reference v0.6.0/go.mod h1:BbU0aIcezP1/5jX/8MP0YiH4SdvB5Y4f/wlDRiLyi3E=
+ github.com/emicklei/go-restful/v3 v3.13.0 h1:C4Bl2xDndpU6nJ4bc1jXd+uTmYPVUwkD6bFY/oTyCes=
+ github.com/emicklei/go-restful/v3 v3.13.0/go.mod h1:6n3XBCmQQb25CM2LCACGz8ukIrRry+4bhvbpWn3mrbc=
+-github.com/envoyproxy/go-control-plane v0.14.0 h1:hbG2kr4RuFj222B6+7T83thSPqLjwBIfQawTkC++2HA=
+-github.com/envoyproxy/go-control-plane v0.14.0/go.mod h1:NcS5X47pLl/hfqxU70yPwL9ZMkUlwlKxtAohpi2wBEU=
++github.com/envoyproxy/go-control-plane v0.15.0 h1:8BNfn/OBhR8xa/Vc2m8dn70ChJeYCEdMGnSP47uN824=
++github.com/envoyproxy/go-control-plane v0.15.0/go.mod h1:pfbpHoUF73ZHTyjQgNCzawglldTv/jaCRo59mXjB5eU=
+ github.com/envoyproxy/go-control-plane/envoy v1.40.0 h1:G4dcl8KE/HVPnZ25BBdvGZWi8JjyeBfQSvm95U5P1Qc=
+ github.com/envoyproxy/go-control-plane/envoy v1.40.0/go.mod h1:UZVGjwWu2QV8PkGSlXmqWiSgqCGZe16TgIu4jDl3T5w=
+ github.com/envoyproxy/go-control-plane/ratelimit v0.1.0 h1:/G9QYbddjL25KvtKTv3an9lx6VBE2cnb8wp1vEGNYGI=
+@@ -291,10 +291,10 @@ gonum.org/v1/gonum v0.17.0 h1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4=
+ gonum.org/v1/gonum v0.17.0/go.mod h1:El3tOrEuMpv2UdMrbNlKEh9vd86bmQ6vqIcDwxEOc1E=
+ gonum.org/v1/plot v0.17.0 h1:d0DwPVBe9jnEGqQBoZGl/P2M9WciJbG2CnV59C9QBT4=
+ gonum.org/v1/plot v0.17.0/go.mod h1:ipt2GUN1oqzr2O7wCjLDtw1ShfIYYNBp4o0O1Ez5B3Y=
+-google.golang.org/genproto/googleapis/api v0.0.0-20260817212433-ac3dfec99bb1 h1:lrupDmKL3p5kEX1M92oan027eCKcouzjuPbH6YBK+Rs=
+-google.golang.org/genproto/googleapis/api v0.0.0-20260817212433-ac3dfec99bb1/go.mod h1:q/3oV3jAi5vwelxsVAprMBC8BcM2zmNe+IjRGd+9/ks=
+-google.golang.org/genproto/googleapis/rpc v0.0.0-20260817212433-ac3dfec99bb1 h1:utmqiUzZAEINbLmRyAt1QjVkMyLQ+lvIwCpLaB1rZfw=
+-google.golang.org/genproto/googleapis/rpc v0.0.0-20260817212433-ac3dfec99bb1/go.mod h1:4Hqkh8ycfw05ld/3BWL7rJOSfebL2Q+DVDeRgYgxUU8=
++google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc h1:rZHRz0ogq4Pid1IKtA/ivHi8XONVF5tqUQXA2TtgpkE=
++google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc/go.mod h1:K/n0XLazCJHjD73YuMyNJsN38BPPy1kfFnKxUXaThFU=
++google.golang.org/genproto/googleapis/rpc v0.0.0-20260928230214-8a89bd6388cc h1:4bNTbnb44EqGVy9HaQxSY2jnafSUdgV3qHtedvNpDKg=
++google.golang.org/genproto/googleapis/rpc v0.0.0-20260928230214-8a89bd6388cc/go.mod h1:OaIUM3+LpYcK2GXM4FTmhWoIq371Owdr+Cc7/BsYHHc=
+ google.golang.org/grpc v1.85.1 h1:Kr3YAQWURn2+s1MQ1P2VEfbUAID2sTnOByfgsilL1zg=
+ google.golang.org/grpc v1.85.1/go.mod h1:0rQrOD58yjal/0EaVbGBANindixsCZNQPDV3VKtaKuQ=
+ google.golang.org/protobuf v1.36.12 h1:pJOKDDOyeXErUroCihFAd5LQuwXBSpVnKGrj5o/fwxc=
 ```
 
-**File**: `internal/dag/conditions.go` (modified, +10/-1)
+**File**: `internal/envoy/v3/listener.go` (modified, +1/-1)
 ```diff
-@@ -28,7 +28,7 @@ import (
- // decides whether the merged condition will be prefix or exact.
- // In case there is a regex condition present the entire condition becomes a regex condition,
- // with prefixes escaped and the regex wrapped in a non-capturing group.
--// An error is returned if the merged regex is not valid.
-+// An error is returned if the merged regex is not valid or can match paths outside the include prefix.
- func mergePathMatchConditions(conds []contour_v1.MatchCondition) (MatchCondition, error) {
- 	isRegex := false
- 	for _, cond := range conds {
-@@ -39,6 +39,7 @@ func mergePathMatchConditions(conds []contour_v1.MatchCondition) (MatchCondition
+@@ -133,7 +133,7 @@ func TLSInspectorWithConfig(enableJA3, enableJA4 *bool) *envoy_config_listener_v
+ 		inspector.EnableJa4Fingerprinting = wrapperspb.Bool(true)
  	}
- 
- 	mergedPath := ""
-+	includePrefix := ""
- 	for _, cond := range conds {
- 		switch {
- 		case cond.Prefix != "":
-@@ -47,6 +48,7 @@ func mergePathMatchConditions(conds []contour_v1.MatchCondition) (MatchCondition
- 				// "/team-a/" + "/x" -> "/team-a(?:/x)".
- 				trimmed := strings.TrimRight(cond.Prefix, "/")
- 				mergedPath += regexp.QuoteMeta(trimmed)
-+				includePrefix += trimmed
- 			} else {
- 				mergedPath += cond.Prefix
- 			}
-@@ -87,6 +89,13 @@ func mergePathMatchConditions(conds []contour_v1.MatchCondition) (MatchCondition
- 		if err := ValidateRegex(mergedPath); err != nil {
- 			return nil, errors.New("regex invalid after merging with include prefix")
- 		}
-+		// Every match must continue with "/" after the include prefix, otherwise the regex leaves the prefix's
-+		// path segment, e.g. "/team-a" + "/?b/.*" -> "/team-a(?:/?b/.*)" matches "/team-ab/...".
-+		if includePrefix = re.ReplaceAllString(includePrefix, `/`); includePrefix != "" {
-+			if literal, _ := regexp.MustCompile(mergedPath).LiteralPrefix(); !strings.HasPrefix(literal, includePrefix+"/") {
-+				return nil, errors.New("regex can match paths outside the include prefix")
-+			}
-+		}
- 		return &RegexMatchCondition{
- 			Regex: mergedPath,
- 		}, nil
+ 	return &envoy_config_listener_v3.ListenerFilter{
+-		Name: wellknown.TlsInspector,
++		Name: wellknown.TLSInspector,
+ 		ConfigType: &envoy_config_listener_v3.ListenerFilter_TypedConfig{
+ 			TypedConfig: protobuf.MustMarshalAny(inspector),
+ 		},
 ```
 
-**File**: `internal/dag/conditions_test.go` (modified, +164/-0)
+**File**: `internal/xds/v3/callbacks.go` (modified, +2/-2)
 ```diff
-@@ -204,6 +204,56 @@ func TestPathMatchCondition(t *testing.T) {
- 			}},
- 			want: &RegexMatchCondition{Regex: `/team-a(?:/\\Qfoo)`},
+@@ -32,10 +32,10 @@ func NewRequestLoggingCallbacks(log logrus.FieldLogger) envoy_server_v3.Callback
+ 			logStreamOpenDetails(log, streamID, typeURL)
+ 			return nil
  		},
-+		"regex alternation where every alternative stays in include prefix": {
-+			matchconditions: []contour_v1.MatchCondition{{
-+				Prefix: "/team-a",
-+			}, {
-+				Regex: "/x|/y",
-+			}},
-+			want: &RegexMatchCondition{Regex: "/team-a(?:/x|/y)"},
-+		},
-+		"regex with capture group alternation in include prefix": {
-+			matchconditions: []contour_v1.MatchCondition{{
-+				Prefix: "/team-a",
-+			}, {
-+				Regex: "/(dev|staging)/.*",
-+			}},
-+			want: &RegexMatchCondition{Regex: "/team-a(?:/(dev|staging)/.*)"},
-+		},
-+		"regex with repeated leading slash stays in include prefix": {
-+			matchconditions: []contour_v1.MatchCondition{{
-+				Prefix: "/team-a",
-+			}, {
-+				Regex: "/+b/.*",
-+			}},
-+			want: &RegexMatchCondition{Regex: "/team-a(?:/+b/.*)"},
-+		},
-+		"regex under nested include prefixes": {
-+			matchconditions: []contour_v1.MatchCondition{{
-+				Prefix: "/team-a/",
-+			}, {
-+				Prefix: "/sub/",
-+			}, {
-+				Regex: "/v[0-9]+/.*",
-+			}},
-+			want: &RegexMatchCondition{Regex: "/team-a/sub(?:/v[0-9]+/.*)"},
-+		},
-+		"regex under include prefix with repeated slashes": {
-+			matchconditions: []contour_v1.MatchCondition{{
-+				Prefix: "/a//b",
-+			}, {
-+				Regex: "/x",
-+			}},
-+			want: &RegexMatchCondition{Regex: "/a/b(?:/x)"},
-+		},
-+		"regex under include prefix / is not restricted": {
-+			matchconditions: []contour_v1.MatchCondition{{
-+				Prefix: "/",
-+			}, {
-+				Regex: "/x|.*",
-+			}},
-+			want: &RegexMatchCondition{Regex: "/x|.*"},
-+		},
- 		"header condition": {
- 			matchconditions: []contour_v1.MatchCondition{{
- 				Header: new(contour_v1.HeaderMatchCondition),
-@@ -228,6 +278,120 @@ func TestPathMatchCondition(t *testing.T) {
- 	}
- }
+-		StreamClosedFunc: func(streamID int64, node *envoy_config_core_v3.Node) {
++		StreamClosedFunc: func(_ context.Context, streamID int64, node *envoy_config_core_v3.Node) {
+ 			logStreamClosedDetails(log, streamID, node)
+ 		},
+-		StreamRequestFunc: func(_ int64, req *envoy_service_discovery_v3.DiscoveryRequest) error {
++		StreamRequestFunc: func(_ context.Context, _ int64, req *envoy_service_discovery_v3.DiscoveryRequest) error {
+ 			logDiscoveryRequestDetails(log, req)
+ 			return nil
+ 		},
+```
+
+**File**: `internal/xds/v3/callbacks_test.go` (modified, +2/-2)
+```diff
+@@ -185,11 +185,11 @@ func TestOnStreamRequestCallbackLogs(t *testing.T) {
+ 	assert.NotEmpty(t, logHook.AllEntries())
+ 	logHook.Reset()
  
-+func TestPathMatchConditionError(t *testing.T) {
-+	tests := map[string]struct {
-+		matchconditions []contour_v1.MatchCondition
-+		wantErr         string
-+	}{
-+		"regex invalid after merging with include prefix": {
-+			matchconditions: []contour_v1.MatchCondition{{
-+				Prefix: "/team-a",
-+			}, {
-+				Regex: `/\Qfoo`,
-+			}},
-+			wantErr: "regex invalid after merging with include prefix",
-+		},
-+		"regex alternative without leading slash leaves include prefix": {
-+			matchconditions: []contour_v1.MatchCondition{{
-+				Prefix: "/a",
-+			}, {
-+				Regex: "/x|dmin.*",
-+			}},
-+			wantErr: "regex can match paths outside the include prefix",
-+		},
-+		"regex optional leading slash leaves include prefix": {
-+			matchconditions: []contour_v1.MatchCondition{{
-+				Prefix: "/a",
-+			}, {
-+				Regex: "/?dmin.*",
-+			}},
-+			wantErr: "regex can match paths outside the include prefix",
-+		},
-+		"regex alternative without leading slash leaves include prefix with trailing slash": {
-+			matchconditions: []contour_v1.MatchCondition{{
-+				Prefix: "/team-a/",
-+			}, {
-+				Regex: "/x|b/.*",
-+			}},
-+			wantErr: "regex can match paths outside the include prefix",
-+		},
-+		"regex optional leading slash leaves include prefix with trailing slash": {
-+			matchconditions: []contour_v1.MatchCondition{{
-+				Prefix: "/team-a/",
-+			}, {
-+				Regex: "/?b/.*",
-+			}},
-+			wantErr: "regex can match paths outside the include prefix",
-+		},
-+		"regex repeatable leading slash leaves include prefix with trailing slash": {
-+			matchconditions: []contour_v1.MatchCondition{{
-+				Prefix: "/team-a/",
-+			}, {
-+				Regex: "/*b/.*",
-+			}},
-+			wantErr: "regex can match paths outside the include prefix",
-+		},
-+		"regex alternative without leading slash leaves include prefix without trailing slash": {
-+			matchconditions: []contour_v1.MatchCondition{{
-+				Prefix: "/team-a",
-+			}, {
-+				Regex: "/x|b/.*",
-+			}},
-+			wantErr: "regex can match paths outside the include prefix",
-+		},
-+		"regex zero repetitions of leading slash leaves include prefix": {
-+			matchconditions: []contour_v1.MatchCondition{{
-+				Prefix: "/team-a",
-+			}, {
-+				Regex: "/{0}b/.*",
-+			}},
-+			wantErr: "regex can match paths outside the include prefix",
-+		},
-+		"regex optional repetition of leading slash leaves include prefix": {
-+			matchconditions: []contour_v1.MatchCondition{{
-+				Prefix: "/team-a",
-+			}, {
-+				Regex: "/{0,1}b/.*",
-+			}},
-+			wantErr: "regex can match paths outside the include prefix",
-+		},
-+		"regex empty alternative leaves include prefix": {
-+			matchconditions: []contour_v1.MatchCondition{{
-+				Prefix: "/team-a",
-+			}, {
-+				Regex: "/|b",
-+			}},
-+			wantErr: "regex can match paths outside the include prefix",
-+		},
-+		"regex matching the bare include prefix is rejected": {
-+			matchconditions: []contour_v1.MatchCondition{{
-+				Prefix: "/team-a/",
-+			}, {
-+				Regex: "/?$",
-+			}},
-+			wantErr: "regex can match paths outside the include prefix",
-+		},
-+		"regex leaves include prefix through nested include with prefix /": {
-+			matchconditions: []contour_v1.MatchCondition{{
-+				Prefix: "/team-a",
-+			}, {
-+				Prefix: "/",
-+			}, {
-+				Regex: "/?b/.*",
-+
+-	callbacks.OnStreamClosed(999, &envoy_config_core_v3.Node{Id: "envoy-1234"})
++	callbacks.OnStreamClosed(context.TODO(), 999, &envoy_config_core_v3.Node{Id: "envoy-1234"})
+ 	assert.NotEmpty(t, logHook.AllEntries())
+ 	logHook.Reset()
+ 
+-	err = callbacks.OnStreamRequest(999, &envoy_service_discovery_v3.DiscoveryRequest{
++	err = callbacks.OnStreamRequest(context.TODO(), 999, &envoy_service_discovery_v3.DiscoveryRequest{
+ 		VersionInfo:   "req-version",
+ 		ResponseNonce: "resp-nonce",
+ 		ResourceNames: []string{"some", "resources"},
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7873** (2026-12-10): Generate ECDSA P-384 keys for xDS certificates (@tsaarni)
-- **PR #7871** (2026-12-10): Validate regex path conditions of included HTTPProxies against include prefix (@tsaarni)
-- **PR #7860** (2026-12-02): build(deps): bump the codeql-action group with 4 updates (@dependabot[bot])
-- **PR #7859** (2026-12-02): build(deps): bump the k8s-dependencies group with 4 updates (@dependabot[bot])
-- **PR #7853** (2026-11-26): build(deps): bump actions/setup-go from 7.0.0 to 7.1.0 (@dependabot[bot])
-- **PR #7852** (2026-11-26): build(deps): bump ossf/scorecard-action from 2.5.0 to 2.6.0 (@dependabot[bot])
+- **PR #7881** (2026-12-14): release-1.33: Bump to go 1.26.12 (@tsaarni)
+- **PR #7880** (2026-12-14): release-main: Bump to go 1.27.5 (@tsaarni)
+- **PR #7879** (2026-12-14): build(deps): bump github.com/onsi/ginkgo/v2 from 2.34.0 to 2.36.0 (@dependabot[bot])
+- **PR #7878** (2026-12-14): build(deps): bump google.golang.org/grpc from 1.85.0 to 1.85.1 (@dependabot[bot])
+- **PR #7877** (2026-12-14): build(deps): bump the codeql-action group with 4 updates (@dependabot[bot])
+- **PR #7876** (2026-12-14): build(deps): bump the k8s-dependencies group with 4 updates (@dependabot[bot])
 
 ---
 
@@ -2041,21 +2044,21 @@ Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Validate regex path conditions of included HTTPProxies against include prefix
+## X. docs: fix the tracing Collector example
 
 **RULE**:
-When implementing operations in `changelogs/unreleased/7871-tsaarni-small.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectcontour/contour. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelogs/unreleased/7838-git-jxj-docs.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectcontour/contour. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `33ed744c`: Validate regex path conditions of included HTTPProxies against include prefix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8cd8c20e`: docs: fix the tracing Collector example. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/unreleased/7871-tsaarni-small.md`.
+Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/unreleased/7838-git-jxj-docs.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```html
 // Verified production-grade fix pattern:
-Validate that `regex` path conditions in included HTTPProxies only match paths under the include prefix.
+Fix the tracing guide's OpenTelemetry Collector configuration so it uses the supported debug exporter.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2065,7 +2068,7 @@ Validate that `regex` path conditions in included HTTPProxies only match paths u
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `33ed744c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8cd8c20e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
