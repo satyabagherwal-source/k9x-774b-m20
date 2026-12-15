@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T11:16:30.717Z",
+  "timestamp": "2026-12-15T12:42:23.449Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-volcengine-openviking-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [volcengine-openviking-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T11:16:30.717Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T12:42:23.449Z`  
 > **Learning ID**: `LEARN-EVO-volcengine-openviking-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from volcengine-openviking-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source**: github ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
-> **Source Version**: `435740bf`  
+> **Source Version**: `b047cdd0`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T11:10:38.359Z  
+> **Timestamp**: 2026-12-15T12:42:13.934Z  
 > **Learning ID**: `learn-github-volcengine-openviking`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T11:10:38.354Z  
+> **Harvest Timestamp**: 2026-12-15T12:42:13.928Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 43574 stars
+- **Stars / Engagement**: 43680 stars
 
 ---
 
@@ -1306,11 +1306,11 @@ async def run_cached_scenario(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #9368** (2026-12-15): **MCP: list tool description quotes the root URI (defaults to "viking://") — gateway validators silently drop the tool**
+  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  The `list` tool's description (as served by `tools/list` on the MCP endpoint) quotes the root URI:  ``` uri: File or directory URI; defaults to "viking://" like tree and glob. ```  MCP gateways commonly screen federated tool descriptions for injection patterns before admitting them to their catalog. IBM ContextForge (mcp-context-forge) v1.1.0 rejects any quoted string containing `//` — its polyglot pattern `['"].*//['"]` in `SecurityValidator.sanitize_display_text` treats a `//` inside quotes as a JS line-comment polyglot marker. So when OpenViking is federated into such a gateway, the `list` tool is **silently skipped**: 27 of the 28 tools federate, `list` is absent from the gateway catalog, and the rejection reason is only visible in the gateway's refresh `validationErrors`.  Every other OpenViking tool mentions `viking://` unquoted and passes validation — `list` is the only casualty, but it is the primary paginated directory-listing tool (`offset` / `limit` / `sort_by` / `sort_order`), so `viking://` navigation is degraded for any agent reaching OpenViking through an affected gateway.  ### Steps to Reproduce  1. Deploy OpenViking server v0.5.9 (MCP endpoint /mcp). 2. Register it as an upstream MCP server in IBM ContextForge (mcp-context-forge) v1.1.0 (STREAMABLEHTTP), or use any gateway that applies strict polyglot-injection screening to tool descriptions. 3. Trigger tool federation / refr
+
 - **Issue #9280** (2026-12-11): **[Bug]: Startup aborts with AGFSInternalError when pathlock probes a legacy sidecar under a regular file**
   *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  After building the server from source and starting it (`docker compose up`), the ASGI startup fails during system-asset reconciliation. The filesystem pathlock provider probes the legacy in-directory token `<target>/.path.ovlock`. When `<target>` is a regular file (here `_system/system_assets_manifest.json`), localfs `read()` returns `ENOTDIR` as a generic plugin error, which propagates as `PathLockError::Io` → `AGFSInternalError` and aborts startup. The container then restart-loops because of `restart: unless-stopped`.  This is a regression from `52dc8cee4` ("perf(localfs): remove redundant metadata check from file reads"). Previously `read()` ran `fs::metadata(...).map_err(|_| Error::NotFound(...))`, so `ENOTDIR` was treated as an absent token.  ### Steps to Reproduce  1. Checkout `92241fbee`. 2. Use a workspace where `_system/system_assets_manifest.json` already exists as    a regular file (created by any normal earlier run), with the default    pathlock provider (`filesystem`). 3. Start the server, e.g. `docker compose up --build -d` (or `openviking-server`). 4. Startup crashes; the container restart-loops.  ### Expected Behavior  The server starts and `/health` returns `{"status":"ok","healthy":true}`.  ### Actual Behavior  Startup aborts with `AGFSInternalError`; the process exits before becoming healthy:  ``` openviking.pyagfs.exceptions.AGFSInternalError: lock I/O error: failed to rea
-
-- **Issue #8944** (2026-12-08): **[Bug]: Gateway connection test returns `passed` for `/v1/models` responses over 1 MiB**
-  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  After #8905, the Gateway validates complete model catalogs up to 1 MiB. If a 2xx response is larger, the connection test returns `passed` without validating the catalog. Studio then shows the same success state as for a validated catalog. The original #6823 report includes a 1.37 MB catalog.  ### Steps to Reproduce  1. On upstream main at `2b68740`, configure a mocked OpenAI-compatible upstream with a test key. 2. Return HTTP 200 from `GET /v1/models` with a valid JSON catalog of 1,048,577 bytes (1 MiB + 1 byte). Use an otherwise equivalent 1,048,576-byte catalog as a control. 3. Call `POST /gateway/admin/upstreams/{id}/test` with `{}` and compare the `reason` values.  ### Expected Behavior  The 1 MiB control returns `passed`. For the oversized response, keep the existing model test available but indicate that the key could not be verified by the connection probe. Leave the read limit and 401/403 handling unchanged.  ### Actual Behavior  Both responses return `ok: true`, `status: 200`, and `reason: "passed"`. The oversized body is not parsed.  ### Minimal Reproducible Example  ```python  ```  ### Error Logs  ```shell  ```  ### OpenViking Version  Upstream main at 2b68740 (includes #8905)  ### Python Version  3.12.16  ### Operating System  Linux  ### Model Backend  _No response_  ### Additional Context  Reproduced locally through the real Gateway test endpoint with a mocked upstream. No live p
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1327,657 +1327,564 @@ async def run_cached_scenario(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `435740bf` (2026-12-11)
-**Commit Message**: fix(localfs): preserve directory read errors and parallelize listings (#9276)
+### Incident Patch 1: `8f0d9b62` (2026-12-14)
+**Commit Message**: fix(ragfs): keep late path-lock release idempotent after expiry cleanup (#9308)
 
-* fix(localfs): preserve directory read errors and parallelize listings
+Signed-off-by: wangshun <[REDACTED_EMAIL]>
 
-Inspect metadata only after failed file reads to preserve directory
-errors on Windows without adding checks to successful file reads.
-
-Process entry metadata concurrently for listings with more than four
-entries under a shared process-wide budget, preserving listing results.
-
-Refs: #9271
-
-* fix(localfs): preserve permission errors after failed metadata reads
-
-Classify missing paths only when metadata returns NotFound. Preserve
-the original read error for inaccessible parent directories so clients
-continue to receive permission errors instead of missing-file errors.
-
-Cover parent-directory permissions, directory reads, and missing files.
-
-* test(localfs): remove parent permission regression test
-
-* fix(localfs): bound metadata work and skip redundant error checks
-
-Reuse the NAS grep concurrency window and cap metadata work at 64 jobs
-per process to reduce contention on Tokio's shared blocking pool.
-
-Return definite filesystem errors without another metadata lookup while
-preserving the fallback for ambiguous directory and permission e
-
-**File**: `crates/ragfs/src/plugins/localfs/mod.rs` (modified, +135/-38)
+**File**: `crates/ragfs-python/src/binding/client/coordination.rs` (modified, +16/-14)
 ```diff
-@@ -4,10 +4,12 @@
- //! providing direct access to local files and directories.
- 
- use async_trait::async_trait;
-+use futures::{StreamExt, TryStreamExt};
- use std::fs;
- use std::path::{Path, PathBuf};
- use std::sync::atomic::{AtomicUsize, Ordering};
--use std::sync::{Arc, Mutex};
-+use std::sync::{Arc, LazyLock, Mutex};
-+use tokio::sync::Semaphore;
- 
- use std::io::{self, ErrorKind};
- 
-@@ -28,6 +30,17 @@ use crate::core::types::{
-     GrepResult, PluginConfig, WriteFlag,
- };
- 
-+const SERIAL_METADATA_THRESHOLD: usize = 4;
-+const METADATA_IO_BUDGET: usize = 64;
-+static METADATA_IO: LazyLock<Arc<Semaphore>> =
-+    LazyLock::new(|| Arc::new(Semaphore::new(METADATA_IO_BUDGET)));
-+
-+/// Hold completed small listings or entries awaiting parallel metadata reads.
-+enum DirectoryListing {
-+    Ready(Vec<FileInfo>),
-+    Pending(Vec<io::Result<fs::DirEntry>>),
-+}
-+
- struct LocalGrepSink<'a> {
-     file: String,
-     collector: GrepLineCollector<'a>,
-@@ -358,18 +371,29 @@ impl LocalFileSystem {
-         }
+@@ -454,15 +454,16 @@ impl RAGFSBindingClient {
+             let lr = lease_ref.clone();
+             let ownership = ownership_ref.clone();
+             async move {
+-                let lease = mgr
++                match mgr
+                     .get_releasable_lease_by_capability(&lr, &ownership)
+                     .await
+-                    .ok_or_else(|| {
+-                        PathLockError::InvalidRequest(format!(
+-                            "owned lease capability does not match ref '{lr}'"
+-                        ))
+-                    })?;
+-                mgr.release(&lease).await
++                {
++                    Some(lease) => mgr.release(&lease).await,
++                    None if mgr.is_retired_lease_capability(&lr, &ownership) => Ok(()),
++                    None => Err(PathLockError::InvalidRequest(format!(
++                        "owned lease capability does not match ref '{lr}'"
++                    ))),
++                }
+             }
+         })
+         .map_err(pathlock_err_to_py)?;
+@@ -487,15 +488,16 @@ impl RAGFSBindingClient {
+             let ownership = ownership_ref.clone();
+             let paths = lock_paths.clone();
+             async move {
+-                let lease = mgr
++                match mgr
+                     .get_releasable_lease_by_capability(&lr, &ownership)
+                     .await
+-                    .ok_or_else(|| {
+-                        PathLockError::InvalidRequest(format!(
+-                            "owned lease capability does not match ref '{lr}'"
+-                        ))
+-                    })?;
+-                mgr.release_selected(&lease, &paths).await
++                {
++                    Some(lease) => mgr.release_selected(&lease, &paths).await,
++                    None if mgr.is_retired_lease_capability(&lr, &ownership) => Ok(()),
++                    None => Err(PathLockError::InvalidRequest(format!(
++                        "owned lease capability does not match ref '{lr}'"
++                    ))),
++                }
+             }
+         })
+         .map_err(pathlock_err_to_py)?;
+```
+
+**File**: `crates/ragfs/src/lock/manager/lease.rs` (modified, +36/-1)
+```diff
+@@ -93,8 +93,27 @@ impl PathLockManager {
+         Ok(result.to_string())
      }
  
-+    /// Return target file information for `entry`, or None if its target disappeared.
-+    fn read_entry_info(entry: fs::DirEntry) -> Result<Option<FileInfo>> {
-+        Ok(Self::read_entry_metadata(&entry)?.map(|metadata| FileInfo::new(
-+            entry.file_name().to_string_lossy().to_string(),
-+            metadata.len(),
-+            if metadata.is_dir() { 0o755 } else { 0o644 },
-+            metadata.modified().unwrap_or(std::time::SystemTime::UNIX_EPOCH),
-+            metadata.is_dir(),
-+        )))
++    /// Recognize a retired capability after an invalidated lease was cleaned up.
++    ///
++    /// The binding still resolves a release capability before calling
++    /// [`PathLockManager::release`], so expose the same idempotent transition for
++    /// callers that hold only the lease reference.
++    pub fn is_retired_lease_capability(&self, lease_ref: &str, ownership_ref: &str) -> bool {
++        self.lease_registry
++            .retired_matches(lease_ref, ownership_ref)
++    }
++
+     /// Release an owned lease.
+     pub async fn release(&self, lease: &OwnedPathLockLease) -> PathLockResult<()> {
++        // A lease invalidated at its confirmation deadline may already have been
++        // cleaned up by the heartbeat. Its late release is a no-op, not a new
++        // capability mismatch.
++        if self
++            .lease_registry
++            .retired_matches(&lease.lease.lease_ref, &lease.ownership_ref)
++        {
++            return Ok(());
++        }
+         let owner = self
+             .lease_registry
+             .resolve(&lease.lease.lease_ref)
+@@ -135,6 +154,12 @@ impl PathLockManager {
+         lease: &OwnedPathLockLease,
+         lock_paths: &[String],
+     ) -> PathLockResult<()> {
++        if self
++            .lease_registry
++            .retired_matches(&lease.lease.lease_ref, &lease.ownership_ref)
++        {
++            return Ok(());
++        }
+         let owner = self
+             .lease_registry
+             .resolve(&lease.lease.lease_ref)
+@@ -186,6 +211,9 @@ impl PathLockManager {
+                 )));
+             }
+         }
++        // Once an invalidated entry is cleaned up, retain only enough identity to
++        // make a later release from the original owner idempotent.
++        let retired_ownership = entry.invalidation.map(|_| entry.ownership_ref.clone());
+         if let Some(window) = cleanup_window {
+             let Some(invalidation) = entry.invalidation else {
+                 return Ok(false);
+@@ -197,6 +225,9 @@ impl PathLockManager {
+                     "pathlock cleanup retry window exhausted; forgetting local lease");
+                 lease_registry.unpublish(lease_ref, &owner)?;
+                 owner_registry.rollback_insert(lease_ref);
++                if let Some(ownership_ref) = retired_ownership {
++                    lease_registry.retire(lease_ref, &ownership_ref);
++                }
+                 return Ok(true);
+             }
+         }
+@@ -263,12 +294,16 @@ impl PathLockManager {
+         }
+ 
+         let removed = !owner_registry.entries.contains_key(lease_ref);
++        if removed {
++            if let Some(ownership_ref) = retired_ownership {
++                lease_registry.retire(lease_ref, &ownership_ref);
++            }
++        }
+         if let Some(error) = first_error {
+             if ownership_ref.is_some() || !removed {
+                 return Err(error);
+             }
+         }
+         Ok(removed)
+     }
+-
+ }
+```
+
+**File**: `crates/ragfs/src/lock/manager/registry.rs` (modified, +50/-0)
+```diff
+@@ -326,11 +326,27 @@ impl OwnerState {
+     }
+ }
+ 
++/// Retain a bounded tombstone for leases cleaned up after invalidation.
++///
++/// The original caller can still hold the capability and release it after the
++/// background cleanup has removed its local entry. Retiring the capability lets
++/// that late release succeed without resurrecting authorization.
++#[derive(Debug)]
++struct RetiredLease {
++    ownership_ref: String,
++    at: Instant,
++}
++
++/// Keep late-release idempotence bounded in long-running processes.
++const RETIRED_LEASE_LIMIT: usize = 4096;
++const RETIRED_LEASE_RETENTION: Duration = Duration::from_secs(3600);
++
+ #[derive(Debug, Default)]
+ struct LeaseIndex {
+     by_lease: HashMap<String, Arc<OwnerState>>,
+     account_by_lease: HashMap<String, String>,
+     by_owner: HashMap<String, Weak<OwnerState>>,
++    retired: HashMap<String, RetiredLease>,
+ }
+ 
+ #[derive(Debug, Default)]
+@@ -416,6 +432,40 @@ impl LeaseRegistry {
+         Ok(())
+     }
+ 
++    /// Remember an invalidated capability whose local entry was already cleaned up.
++    pub(super) fn retire(&self, lease_ref: &str, ownership_ref: &str) {
++        let now = Instant::now();
++        let mut index = self.lock();
++        index.retired.retain(|_, retired| {
++            now.saturating_duration_since(retired.at) < RETIRED_LEASE_RETENTION
++        });
++        if index.retired.len() >= RETIRED_LEASE_LIMIT {
++            if let Some(oldest) = index
++                .retired
++                .iter()
++                .min_by_key(|(_, retired)| retired.at)
++                .map(|(lease_ref, _)| lease_ref.clone())
++            {
++                index.retired.remove(&oldest);
++            }
++        }
++        index.retired.insert(
++            lease_ref.to_string(),
++            RetiredLease {
++                ownership_ref: ownership_ref.to_string(),
++                at: now,
++            },
++        );
++    }
++
++    /// Recognize a retired capability so repeated releases remain no-ops.
++    pub(super) fn retired_matches(&self, lease_ref: &str, ownership_ref: &str) -> bool {
++        self.lock()
++            .retired
++            .get(lease_ref)
++            .is_some_and(|retired| retired.ownership_ref == ownership_ref)
++    }
++
+     /// Atomically move one published lease reference to a fresh key.
+     /// Snapshot published leases without holding the index across async work.
+     pub(super) fn snapshot(&self) -> Vec<(String, Arc<OwnerState>)> {
+```
+
+**File**: `crates/ragfs/src/lock/tests/test_lease.rs` (modified, +49/-0)
+```diff
+@@ -499,6 +499,55 @@ async fn bounded_cleanup_forgets_only_local_refs_and_preserves_valid_shared_toke
+     manager.release(&valid).await.unwrap();
+ }
+ 
++#[tokio::test]
++async fn expired_lease_cleanup_keeps_late_release_idempotent() {
++    let (manager, _provider) = fixture().await;
++    let lease = manager
++        .acquire_tree("/data", Duration::ZERO, None)
++        .await
++        .unwrap();
++    age_token(
++        &manager,
++        &lease,
++        &lease.lease.lock_paths[0],
++        Duration::from_secs(25),
++    )
++    .await;
++    assert!(manager
++        .require_covered_lease_ref(&lease.lease.lease_ref, &lease.lease.covered_paths)
++        .await
++        .is_err());
++    assert_eq!(
++        lease_invalidation(&manager, &lease).await.reason,
++        InvalidationReason::ConfirmationDeadlineExceeded
++    );
++
++    // Model the heartbeat cleaning an invalidated lease before its caller
++    // reaches the release in a finally block.
++    let owner = manager
++        .lease_registry
++        .resolve(&lease.lease.lease_ref)
++        .unwrap();
++    assert!(PathLockManager::release_lease_paths_with(
++        &manager.provider,
++        &manager.lease_registry,
++        owner,
++        &lease.lease.lease_ref,
++        None,
++        None,
++        None,
++    )
++    .await
++    .unwrap());
++    assert!(manager
++        .lease_registry
++        .resolve(&lease.lease.lease_ref)
++        .is_none());
++
++    manager.release(&lease).await.unwrap();
++    manager.release(&lease).await.unwrap();
++}
++
+ #[tokio::test]
+ async fn late_refresh_success_does_not_resurrect_an_expired_lease() {
+     let fs = Arc::new(MemFileSystem::new());
+```
+
+---
+
+### Incident Patch 2: `1cc72dc9` (2026-12-15)
+**Commit Message**: fix(ingest): keep replay reconcile stable across commits (#8694)
+
+* fix(ingest): keep replay reconcile stable across commits
+
+append_batch persists the server's live message count as the pending
+baseline, and reconcile() decides whether a crashed batch landed by
+comparing the current count against baseline + pending_count. A commit
+between the crash and the restart (a client, the idle auto-commit
+scheduler, or another replay process) moves the appended messages out of
+the live window, so message_count drops back and reconcile concludes the
+batch never landed. It then re-reads from the confirmed cursor and appends
+the same messages again.
+
+Session metadata already exposes a monotonic total_message_count that a
+commit does not reset. Prefer it when the server reports it, and keep the
+live message_count only for sessions written before that field existed.
+
+* test(ingest): prune redundant replay reconcile tests
+
+* test(ingest): revert all test changes in replay reconcile PR
+
+---------
+
+Co-authored-by: Kiko0301 <[REDACTED_EMAIL]>
+Co-authored-by: qin-ctx <[REDACTED_EMAIL]>
+
+**File**: `openviking/ingest/replay.py` (modified, +8/-0)
+```diff
+@@ -95,6 +95,14 @@ async def pending_tokens(self, ov_session_id: str) -> int:
+ 
+     async def message_count(self, ov_session_id: str) -> int:
+         info = await self._session_info(ov_session_id)
++        # ``message_count`` only covers live messages: a commit (client, idle
++        # auto-commit or another replay process) moves them out of the session
++        # window and the count drops back even though the append landed.
++        # Prefer the server's monotonic total so crash recovery cannot mistake
++        # an already-landed batch for a missing one and append it again.
++        total = info.get("total_message_count")
++        if isinstance(total, int) and not isinstance(total, bool):
++            return total
+         return int(info.get("message_count", 0) or 0)
+ 
+     async def delete(self, ov_session_id: str) -> None:
+```
+
+---
+
+### Incident Patch 3: `db7a4c84` (2026-12-15)
+**Commit Message**: fix(ragfs): bound LocalFS reads to the requested byte range (#8698)
+
+* fix(ragfs): bound LocalFS reads to the requested byte range
+
+* fix(ragfs): preserve LocalFS path errors and stream reads
+
+Restore the metadata error mapping for Python callers. Skip the prefix sequentially on non-seekable inputs and collect the requested range.
+
+* fix(ragfs): drain non-seekable LocalFS reads to EOF
+
+Retain the requested range and consume the remaining stream so FIFO writers can finish. Cover 4 MiB writes with zero and nonzero read offsets through the Python mount.
+
+* test(ragfs): pass the FIFO writer script explicitly
+
+---------
+
+Co-authored-by: Leeminjing <[REDACTED_EMAIL]>
+
+**File**: `crates/ragfs/src/plugins/localfs/mod.rs` (modified, +113/-23)
+```diff
+@@ -11,7 +11,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
+ use std::sync::{Arc, LazyLock, Mutex};
+ use tokio::sync::Semaphore;
+ 
+-use std::io::{self, ErrorKind};
++use std::io::{self, ErrorKind, Read, Seek, SeekFrom};
+ 
+ use grep_regex::RegexMatcher;
+ use grep_searcher::{
+@@ -382,6 +382,44 @@ impl LocalFileSystem {
+         )))
+     }
+ 
++    fn read_file_range(path: &Path, offset: u64, size: u64) -> io::Result<Vec<u8>> {
++        let mut file = fs::File::open(path)?;
++        let is_stream = match file.seek(SeekFrom::Start(offset)) {
++            Ok(_) => false,
++            Err(error) if offset == 0 || error.kind() == ErrorKind::NotSeekable => true,
++            Err(error) => {
++                // A filesystem may reject positions beyond its maximum file offset.
++                let invalid_offset =
++                    offset > i64::MAX as u64 || error.kind() == ErrorKind::InvalidInput;
++                if invalid_offset {
++                    let metadata = file.metadata()?;
++                    if metadata.is_file() && offset >= metadata.len() {
++                        return Ok(Vec::new());
++                    }
++                }
++                return Err(error);
++            }
++        };
++        if is_stream && offset != 0 {
++            // Discard the prefix of the stream without storing it in memory.
++            let skipped = io::copy(&mut (&mut file).take(offset), &mut io::sink())?;
++            if skipped < offset {
++                return Ok(Vec::new());
++            }
++        }
++
++        let limit = if size == 0 { u64::MAX } else { size };
++        let mut data = Vec::new();
++        let mut reader = (&mut file).take(limit);
++        reader.read_to_end(&mut data)?;
++
++        if is_stream && size != 0 && reader.limit() == 0 {
++            // Keep the read end open through EOF so stream writers can finish.
++            io::copy(&mut file, &mut io::sink())?;
++        }
++        Ok(data)
 +    }
 +
      /// Map local file failures into stable filesystem error categories.
      fn map_error(path: &str, error: std::io::Error) -> Error {
--        if error.kind() == std::io::ErrorKind::NotFound {
-+        if matches!(error.kind(), ErrorKind::NotFound | ErrorKind::NotADirectory) {
-             return Error::NotFound(path.to_string());
-         }
--        if error.kind() == std::io::ErrorKind::IsADirectory {
-+        if error.kind() == ErrorKind::IsADirectory {
-             return Error::plugin(format!("is a directory: {}", path));
-         }
-         Error::plugin(format!("failed to read file: {}", error))
-     }
- 
--    /// Run blocking local filesystem work on a dedicated thread.
-+    /// Run blocking local filesystem work on Tokio's shared blocking pool.
-     async fn run_blocking_fs<T, F>(job: F) -> Result<T>
-     where
-         T: Send + 'static,
-@@ -380,6 +404,20 @@ impl LocalFileSystem {
-             .map_err(|e| Error::Internal(format!("spawn_blocking failed: {}", e)))?
-     }
- 
-+    /// Run `job` under the shared metadata budget and return its result.
-+    async fn run_metadata_io<T, F>(job: F) -> Result<T>
-+    where
-+        T: Send + 'static,
-+        F: FnOnce() -> Result<T> + Send + 'static,
-+    {
-+        let permit = METADATA_IO.clone().acquire_owned().await
-+            .map_err(|e| Error::Internal(format!("metadata I/O budget closed: {}", e)))?;
-+        Self::run_blocking_fs(move || {
-+            let _permit = permit;
-+            job()
-+        }).await
-+    }
-+
-     /// Convert an exclude path (plugin-relative "virtual mount" form, often starts with "/")
-     /// into a query-root-relative path.
-     ///
-@@ -1013,11 +1051,23 @@ impl FileSystem for LocalFileSystem {
-         Ok(())
-     }
- 
-+    /// Read bytes for path, offset and size; return legacy filesystem errors on failure.
+         if matches!(error.kind(), ErrorKind::NotFound | ErrorKind::NotADirectory) {
+@@ -1055,34 +1093,29 @@ impl FileSystem for LocalFileSystem {
      async fn read(&self, path: &str, offset: u64, size: u64) -> Result<Vec<u8>> {
          let local_path = self.resolve_path(path)?;
  
-         // Read file
--        let data = fs::read(&local_path).map_err(|e| Self::map_error(path, e))?;
-+        let data = fs::read(&local_path).map_err(|e| {
-+            if matches!(e.kind(), ErrorKind::NotFound | ErrorKind::IsADirectory | ErrorKind::NotADirectory) {
-+                return Self::map_error(path, e);
-+            }
-+            match fs::metadata(&local_path) {
-+                Err(error) if error.kind() == ErrorKind::NotFound => Error::NotFound(path.to_string()),
-+                Ok(metadata) if metadata.is_dir() => {
-+                    Error::plugin(format!("is a directory: {}", path))
-+                }
-+                _ => Self::map_error(path, e),
-+            }
-+        })?;
- 
-         // Apply offset and size
-         let file_size = data.len() as u64;
-@@ -1111,6 +1161,8 @@ impl FileSystem for LocalFileSystem {
-         Self::run_blocking_fs(move || Self::compare_and_remove_locked(local_path, expected)).await
-     }
- 
-+    /// List `path` entries with `offset`, `limit`, `sort_by`, and `sort_order`.
-+    /// Returns file information or an error if the directory cannot be read.
-     async fn read_dir(
-         &self,
-         path: &str,
-@@ -1122,46 +1174,52 @@ impl FileSystem for LocalFileSystem {
-         let local_path = self.resolve_path(path)?;
-         let path = path.to_string();
- 
--        let entries = Self::run_blocking_fs(move || {
--            // Check if directory exists
--            if !local_path.exists() {
--                ret
-```
-
----
-
-### Incident Patch 2: `5573452c` (2026-12-11)
-**Commit Message**: fix(compile): tolerate empty L0 and bound target tag retries (#9266)
-
-Compile target tagging retried forever when a directory refresh left an empty-body .abstract.md: finalize_compile_directories raised InvalidArgumentError, which the processor treated as retryable.
-
-Write a deterministic fallback for an empty L0 and skip an empty L1, then classify failures in the processor: business/argument errors fail immediately, lock contention keeps waiting, and other failures stop after 60 attempts. Retries log at WARNING and only the terminal failure logs an ERROR with the existing safe error_stack filter.
-
-**File**: `openviking/service/fs_service.py` (modified, +7/-1)
-```diff
-@@ -2406,7 +2406,13 @@ async def finalize_compile_directories(
-                     )
-                     await viking_fs.write_file(f"{uri}/{name}", raw, ctx=ctx, lease_ref=lease)
-                 if not body_for_preview(raw).strip():
--                    raise InvalidArgumentError(f"Directory summary is empty: {uri}/{name}")
-+                    # An empty L0 cannot be tagged; an empty L1 is optional.
-+                    if level == 1:
-+                        continue
-+                    raw = render_abstract_overview(
-+                        ContextLevel.ABSTRACT, uri, "This is the compile generated folder"
-+                    )
-+                    await viking_fs.write_file(f"{uri}/{name}", raw, ctx=ctx, lease_ref=lease)
-                 summaries[level] = raw
-         finally:
-             await run_to_completion(lambda: agfs.pathlock_release(lease))
-```
-
-**File**: `openviking/storage/queuefs/compile_target_tag_processor.py` (modified, +50/-9)
-```diff
-@@ -19,16 +19,22 @@
-     extract_task_metadata,
- )
- from openviking.storage.errors import HandoffRecoveryRequired
--from openviking.storage.pathlock_recovery import is_stale_compile_lease
-+from openviking.storage.pathlock_recovery import (
-+    is_compile_lock_conflict,
-+    is_stale_compile_lease,
-+)
- from openviking.storage.pathlock_transfer import PathLockGuard
- from openviking.storage.queuefs import QueueManager, get_queue_manager
- from openviking.storage.queuefs.named_queue import DequeueHandlerBase
- from openviking.storage.queuefs.process_result import ProcessResult
-+from openviking_cli.exceptions import InvalidArgumentError
- from openviking_cli.session.user_id import UserIdentifier
- from openviking_cli.utils import get_logger
- 
- logger = get_logger(__name__)
- ATTEMPT_TIMEOUT_SECONDS = 30.0
-+# Lock contention waits indefinitely; other failures stop after this many attempts.
-+MAX_RETRY_ATTEMPTS = 60
- 
- 
- class CompileTargetTagProcessor(DequeueHandlerBase):
-@@ -87,6 +93,7 @@ async def on_dequeue(self, data: dict | None) -> ProcessResult:
-         guard = PathLockGuard(agfs)
-         try:
-             with bind_task_context_from_message(data):
-+                lock_wait = False
-                 try:
-                     async with timeout(ATTEMPT_TIMEOUT_SECONDS):
-                         if handoff:
-@@ -115,9 +122,31 @@ async def on_dequeue(self, data: dict | None) -> ProcessResult:
-                         ):
-                             return ProcessResult.success()
-                 except Exception as exc:
--                    self._warn(payload, retry, exc)
-+                    # Business/argument failures cannot converge by retrying.
-+                    if isinstance(exc, InvalidArgumentError):
-+                        self._log_terminal(payload, exc, "finalize")
-+                        return ProcessResult.failed(
-+                            f"Compile target tag failed: {type(exc).__name__}: {exc}"
-+                        )
-+                    # A reindex/refresh legitimately holds the tree; wait for it.
-+                    lock_wait = is_compile_lock_conflict(exc)
-+                    if not lock_wait and retry + 1 >= MAX_RETRY_ATTEMPTS:
-+                        self._log_terminal(payload, exc, "finalize")
-+                        return ProcessResult.failed(
-+                            "Compile target tag retry limit reached: "
-+                            f"{type(exc).__name__}"
-+                        )
-+                    self._warn(payload, retry, exc, "finalize")
-+                if not lock_wait and retry + 1 >= MAX_RETRY_ATTEMPTS:
-+                    self._log_terminal(payload, None, "index")
-+                    return ProcessResult.failed(
-+                        "Compile target tag retry limit reached: directory index not visible"
-+                    )
-+                delay_cap = 10.0 if lock_wait else 60.0
-                 payload["retry_count"] = retry + 1
--                return await self._requeue(payload, min(60.0, 5.0 * 2 ** min(retry, 4)), guard)
-+                return await self._requeue(
-+                    payload, min(delay_cap, 5.0 * 2 ** min(retry, 4)), guard
-+                )
-         except CancelledError:
-             if guard.lease is None and not guard.transferred:
-                 await run_to_completion(lambda: self.on_cancelled(payload))
-@@ -154,19 +183,31 @@ async def enqueue():
-                     await self.on_cancelled(payload)
-                 return ProcessResult.cancelled()
-             except Exception as exc:
--                self._warn(payload, failures, exc)
-+                self._warn(payload, failures, exc, "requeue")
-                 if lease is not None and guard.lease is lease and is_stale_compile_lease(exc):
-                     guard.detach()
-                 failures += 1
-                 delay = min(60.0, delay * 2)
- 
-     @staticmethod
--    def _warn(payload: dict, attempt: int, error: Exception) -> None:
--        """Log the first failure and exponentially spaced repeats without raw errors."""
--        if attempt == 0 or attempt & (attempt - 1) == 0:
--            logger.info(
--                "Compile target tag retry attempt=%d error_type=%s",
-+    def _warn(payload: dict, attempt: int, error: Exception, stage: str) -> None:
-+        """Log retryable failures without a stack; only terminal failures carry one."""
-+        if attempt <= 3 or attempt & (attempt - 1) == 0:
-+            logger.warning(
-+                "Compile target tag retry attempt=%d stage=%s error_type=%s",
-                 attempt + 1,
-+                stage,
-                 type(error).__name__,
-                 extra=safe_log_fields({"task_id": payload.get("task_id")}),
-             )
+-        // Read file
+-        let data = fs::read(&local_path).map_err(|e| {
+-            if matches!(e.kind(), ErrorKind::NotFound | ErrorKind::IsADirectory | ErrorKind::NotADirectory) {
+-                return Self::map_error(path, e);
++        let data = if offset == 0 && size == 0 {
++            fs::read(&local_path)
++        } else {
++            Self::read_file_range(&local_path, offset, size)
++        };
 +
-+    @staticmethod
-+    def _log_terminal(payload: dict, error: Exception | None, stage: str) -> None:
-+        """Log the one terminal failure with a safe stack."""
-+        logger.error(
-+            "Compile target tag terminal failure stage=%s error_type=%s",
-+        
++        data.map_err(|error| {
++            if matches!(
++                error.kind(),
++                ErrorKind::NotFound | ErrorKind::IsADirectory | ErrorKind::NotADirectory
++            ) {
++                return Self::map_error(path, error);
+             }
+             match fs::metadata(&local_path) {
+-                Err(error) if error.kind() == ErrorKind::NotFound => Error::NotFound(path.to_string()),
++                Err(metadata_error) if metadata_error.kind() == ErrorKind::NotFound => {
++                    Error::NotFound(path.to_string())
++                }
+                 Ok(metadata) if metadata.is_dir() => {
+                     Error::plugin(format!("is a directory: {}", path))
+                 }
+-                _ => Self::map_error(path, e),
++                _ => Self::map_error(path, error),
+             }
+-        })?;
+-
+-        // Apply offset and size
+-        let file_size = data.len() as u64;
+-        let start = offset.min(file_size) as usize;
+-        let end = if size == 0 {
+-            data.len()
+-        } else {
+-            (offset + size).min(file_size) as usize
+-        };
+-
+-        if start >= data.len() {
+-            Ok(vec![])
+-        } else {
+-            Ok(data[start..end].to_vec())
+-        }
++        })
+     }
+ 
+     async fn write(&self, path: &str, data: &[u8], offset: u64, flags: WriteFlag) -> Result<u64> {
+@@ -1627,6 +1660,63 @@ mod tests {
+         }
+     }
+ 
++    #[tokio::test]
++    async fn test_localfs_read_range() {
++        let (dir, fs) = localfs();
++        write_file(dir.path(), "file", "0123456789");
++        write_file(dir.path(), "empty", "");
++
++        let cases: &[(u64, u64, &[u8])] = &[
++            (3, 4, b"3456"),
++            (8, 5, b"89"),
++            (4, 0, b"456789"),
++            (0, 0, b"0123456789"),
++            (10, 1, b""),
++            (11, 0, b""),
++            (u64::MAX, 1, b""),
++            (u64::MAX, 0, b""),
++            (3, u64::MAX, b"3456789"),
++        ];
++        for &(offset, size, expected) in cases {
++            assert_eq!(
++                fs.read("/file", offset, size).await.unwrap(),
++                expected,
++                "offset={offset}, size={size}"
++     
 ```
 
-**File**: `tests/storage/test_content_write_processor.py` (modified, +47/-2)
+**File**: `tests/agfs/test_localfs_read.py` (added, +67/-0)
 ```diff
-@@ -5,13 +5,15 @@
- 
- from openviking.server.identity import RequestContext, Role
- from openviking.service import fs_service as fs_module
-+from openviking.service.fs_service import FSService
- from openviking.service.task_store import PersistentTaskStore
- from openviking.service.task_tracker import TaskTracker, set_task_tracker
- from openviking.storage.errors import LockAcquisitionError
- from openviking.storage.queuefs import compile_target_tag_processor as tag_module
- from openviking.storage.queuefs.content_write_msg import ContentWriteMsg
- from openviking.storage.queuefs.content_write_processor import ContentWriteProcessor
- from openviking.storage.queuefs.process_result import ProcessOutcome
-+from openviking_cli.exceptions import InvalidArgumentError
- from openviking_cli.session.user_id import UserIdentifier
- from tests.test_task_tracker import _FakeAgfs
- 
-@@ -107,17 +109,60 @@ async def test_compile_tag_retry_preserves_work_and_progress(monkeypatch, pendin
-         "last_index_enqueue": 42,
-     }
-     if isinstance(pending, LockAcquisitionError):
--        payload.update(retry_count=512, lock_retry_count=500)
-+        payload.update(retry_count=2)
-     result = await tag_module.CompileTargetTagProcessor(fs).on_dequeue(payload)
-     assert result.outcome is ProcessOutcome.REQUEUED
-     retry = manager.enqueue.await_args.args[1]
-     assert retry == {**payload, "retry_count": payload.get("retry_count", 0) + 1}
--    tag_module.sleep.assert_awaited_once_with(60.0 if "retry_count" in payload else 5.0)
-+    tag_module.sleep.assert_awaited_once_with(10.0 if "retry_count" in payload else 5.0)
-     result = await tag_module.CompileTargetTagProcessor(fs).on_dequeue(retry)
-     assert result.outcome is ProcessOutcome.SUCCESS
-     manager.enqueue.assert_awaited_once()
- 
- 
+@@ -0,0 +1,67 @@
++# Copyright (c) 2026 Beijing Volcano Engine Technology Co., Ltd.
++# SPDX-License-Identifier: AGPL-3.0
++
++import os
++import subprocess
++import sys
++
++import pytest
++
++from openviking.pyagfs import AGFSNotFoundError, AGFSPluginError
++
++
++@pytest.fixture
++def localfs_client(ragfs_client_type, tmp_path):
++    client = ragfs_client_type()
++    try:
++        client.mount("localfs", "/local", {"local_dir": str(tmp_path)})
++        yield client
++    finally:
++        client.close()
++
++
++@pytest.mark.parametrize("path", ["/local/missing", "/local/file/child"])
++def test_read_missing_path(localfs_client, tmp_path, path):
++    (tmp_path / "file").write_bytes(b"0123456789")
++
++    with pytest.raises(AGFSNotFoundError):
++        localfs_client.read(path, offset=0, size=1)
++
++
++def test_read_directory(localfs_client, tmp_path):
++    (tmp_path / "dir").mkdir()
++
++    with pytest.raises(AGFSPluginError, match="is a directory"):
++        localfs_client.read("/local/dir", offset=0, size=1)
++
++
++@pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="requires a POSIX FIFO")
 +@pytest.mark.parametrize(
-+    "error,retry_count,outcome,needle",
++    ("offset", "size", "expected", "payload_size"),
 +    [
-+        (InvalidArgumentError("Directory summary is empty"), 0, ProcessOutcome.FAILED, "empty"),
-+        (OSError("store offline"), tag_module.MAX_RETRY_ATTEMPTS - 1, ProcessOutcome.FAILED, "limit"),
-+        (LockAcquisitionError("busy"), tag_module.MAX_RETRY_ATTEMPTS + 10, ProcessOutcome.REQUEUED, None),
++        (3, 4, b"3456", 10),
++        (4, -1, b"456789", 10),
++        (12, 4, b"", 10),
++        (3, 4, b"3456", 4 * 1024 * 1024),
++        (0, 4, b"0123", 4 * 1024 * 1024),
 +    ],
 +)
-+async def test_compile_tag_failure_policy(monkeypatch, error, retry_count, outcome, needle):
-+    """Business errors fail, other transient errors are bounded, locks keep waiting."""
-+    fs = SimpleNamespace(finalize_compile_directories=AsyncMock(side_effect=error))
-+    manager = SimpleNamespace(enqueue=AsyncMock())
-+    monkeypatch.setattr(tag_module, "get_queue_manager", lambda: manager)
-+    monkeypatch.setattr(tag_module, "sleep", AsyncMock())
-+    payload = {
-+        "uri": "viking://resources/output", "account_id": "account", "user_id": "user",
-+        "task_id": "tag-task", "_task_work_id": "tag-work", "retry_count": retry_count,
-+    }
-+    result = await tag_module.CompileTargetTagProcessor(fs).on_dequeue(payload)
-+    assert result.outcome is outcome
-+    if needle:
-+        assert needle in result.error
-+        manager.enqueue.assert_not_awaited()
-+    else:
-+        assert manager.enqueue.await_args.args[1]["retry_count"] == retry_count + 1
-+
-+
-+async def test_finalize_regenerates_empty_abstract():
-+    agfs = SimpleNamespace(pathlock_acquire_tree=AsyncMock(return_value={}), pathlock_release=AsyncMock())
-+    vfs = SimpleNamespace(
-+        stat_raw=AsyncMock(return_value={"isDir": True}), _ensure_access=AsyncMock(),
-+        _async_agfs=agfs, _uri_to_path=lambda *a, **k: "/p", write_file=AsyncMock(),
-+        read_file=AsyncMock(side_effect=["---\ndirectory: viking://resources/out/\n---\n", FileNotFoundError()]),
++def test_read_fifo_range(localfs_client, tmp_path, offset, size, expected, payload_size):
++    fifo = tmp_path / "fifo"
++    os.mkfifo(fifo)
++    writer_script = (
++        "from pathlib import Path; import sys; "
++        "payload = b'0123456789'.ljust(int(sys.argv[2]), b'x'); "
++        "sys.exit(Path(sys.argv[1]).write_bytes(payload) != len(payload))"
 +    )
-+    svc = SimpleNamespace(
-+        _ensure_initialized=lambda: vfs, _reject_storage_internal_target=lambda u: None,
-+        _directory_index_records=AsyncMock(side_effect=RuntimeError("stop")),
-+    )
-+    with pytest.raises(RuntimeError, match="stop"):
-+        await FSService.finalize_compile_directories(svc, "viking://resources/out", _ctx(), progress={})
-+    assert "compile generated folder" in vfs.write_file.await_args.args[1]
++    with subprocess.Popen(
++        [sys.executable, "-c", writer_script, str(fifo), str(payload_size)]
++    ) as writer:
++        try:
++            data = localfs_client.read("/local/fifo", offset=offset, size=size)
++            assert writer.wait(timeout=5) == 0
++        finally:
++            if writer.poll() is None:
++                writer.kill()
 +
-+
- async def test_compile_tag_requeues_and_reacquires_stale_lease(monkeypatch):
-     stale = ValueError("invalid lock request: owned lease capability does not match ref 'old'")
-     scope = [{"path": "/local/_system/compile_locks/account/output", "kind": "tree"}]
-```
-
----
-
-### Incident Patch 3: `840e997d` (2026-12-10)
-**Commit Message**: fix(retrieval): count recall requests for dedup cooldown (#8925)
-
-* fix(retrieval): count recall requests for dedup cooldown
-
-Signed-off-by: wangshun <[REDACTED_EMAIL]>
-
-* fix(retrieval): cool dedup_turns over the next N recalls
-
-Follow-up on the recall-counter clock:
-
-- cooled_uris compares with <=, so dedup_turns=N skips a served URI on
-  the next N recalls (dedup_turns=1 had no effect before).
-- Drop the message-count seed: the clock is the stored updated_turn + 1,
-  or 1 when the ledger is missing or unreadable. An existing ledger keeps
-  counting up from its stored value, so upgrading keeps its cooldowns.
-- record() skips the write when nothing was served and the ledger holds
-  no entries, so cold sessions write no file and an empty recall after a
-  failed read cannot wipe the ledger.
-- Replace the fake-filesystem pipeline test with N+1 boundary checks in
-  the AGFS round-trip test, parametrized over dedup_turns 1 and 5.
-- Docs: the window counts recalls (one per user prompt in the shared
-  flow); drop the capture-off limit that no longer applies.
-
----------
-
-Signed-off-by: wangshun <[REDACTED_EMAIL]>
-Co-authored-by: Zhengxiao Wu <[REDACTED_EMAIL]>
-
-**File**: `docs/en/agent-integrations/16-capability-reference.md` (modified, +1/-2)
-```diff
-@@ -244,8 +244,7 @@ The server handles a session ID in two ways:
- Cross-turn deduplication (`dedup_turns`):
- 
- - The server default in context mode is **0**, which disables it. The shared flow sends 5 (`recallDedupTurns`). A direct API caller must send `dedup_turns` itself; a session ID alone does not turn deduplication on.
--- The window counts messages, not conversation rounds. When both user and assistant messages are captured, 5 covers about two rounds.
--- With automatic capture off and recall on, the message count never moves, so a memory already injected stays suppressed for the rest of the session. Set `OPENVIKING_RECALL_DEDUP_TURNS=0` to turn deduplication off.
-+- The window counts recalls on the session, not messages. The shared flow recalls once per user prompt, so 5 skips a served memory for the next five prompts, however many messages each turn appends and whether or not automatic capture is on. Set `OPENVIKING_RECALL_DEDUP_TURNS=0` to turn deduplication off.
- - OpenClaw now uses the shared flow from `before_prompt_build`, with the same cross-turn deduplication. It caches the accepted block for retries of that prompt. Counterpart hosts include the current peer in recall cache and duplicate-prompt keys, so identical prompts from different senders are queried separately.
- 
- <a id="_3-2-2-decision-matrix"></a>
-```
-
-**File**: `docs/en/api/06-retrieval.md` (modified, +1/-1)
-```diff
-@@ -740,7 +740,7 @@ Injecting context every turn used to mean searching per type, reading each hit b
- | `quotas` | object | None | Per-bucket first-pass limits whose sum caps the candidates; slots a bucket leaves unused go to the best remaining hits of the other buckets, and `0` turns a bucket off. Keys are `events`/`entities`/`preferences`/`experiences`/`resources`/`skills`. Explicit quotas ignore `limit` |
- | `purpose` | `chat` \| `coding` | None | Enables six-domain bucket sampling with the preset quotas below. Applies only when `quotas` is not given |
- | `detail` | `abstract` \| `overview` \| `full` \| object | None | Requests one starting/maximum tier for every entry. Entries whose requested tier is unavailable or does not fit step down instead of being truncated. Omitted, each category takes its default tier (below). Also accepts a per-category object such as `{"events":"overview","preferences":"abstract"}`; categories left out keep their default. `"auto"` is a deprecated spelling and behaves as if omitted |
--| `dedup_turns` | int | 0 | Cooldown window in turns; needs `session_id`. Ledger lives at `{session_uri}/.recall_log.json` |
-+| `dedup_turns` | int | 0 | Cooldown window counted in recalls on the session (the shared flow recalls once per user prompt): a URI served by one recall is skipped by the next N; needs `session_id`. Ledger lives at `{session_uri}/.recall_log.json` |
- | `exclude_uris` | string[] | [] | Stateless dedup fallback, up to 200 entries, unioned with `dedup_turns`. A directory URI excludes its whole subtree, so echo a served directory as its `.abstract.md` and `.overview.md` URIs to exclude just that node; `dedup_turns` cools served URIs exactly |
- | `peer_scope` | `actor` \| `all` | `all` | `actor` excludes other peers while keeping global, self-owned and current-actor content |
- | `other_peer_penalty` | number \| object | per-category defaults | Score penalty applied to other-peer hits |
-```
-
-**File**: `docs/zh/agent-integrations/16-capability-reference.md` (modified, +1/-2)
-```diff
-@@ -244,8 +244,7 @@ Hermes 目录插件使用当前 profile 的 `config.yaml` 中的 `mcp_servers.op
- 跨轮去重（`dedup_turns`）：
- 
- - 服务端在 context 模式下的默认值是 **0**，即关闭。共享流程发送 5（`recallDedupTurns`）。直接调用 API 时必须自己发送 `dedup_turns`，只带会话 ID 不会开启去重。
--- 窗口按消息条数计算，不按对话轮。同时捕获用户和助手消息时，5 大约覆盖两轮。
--- 关闭自动捕获但开启召回时，消息数不会增长，已注入过的记忆会在整个会话里一直被抑制。设置 `OPENVIKING_RECALL_DEDUP_TURNS=0` 可以关闭去重。
-+- 窗口按该会话的召回次数计算，不按消息条数。共享流程每次用户提问召回一次，所以 5 表示已注入的记忆在接下来五次提问中跳过，与每轮追加多少条消息、是否开启自动捕获都无关。设置 `OPENVIKING_RECALL_DEDUP_TURNS=0` 可以关闭去重。
- - OpenClaw 现在从 `before_prompt_build` 调用共享流程，使用相同的跨轮去重，并为本轮重试缓存已接纳的上下文块。聊天对象类型的宿主将当前 peer 纳入召回缓存和重复提问判定，不同发送者的相同提问会分别查询。
- 
- <a id="_3-2-2-decision-matrix"></a>
-```
-
-**File**: `docs/zh/api/06-retrieval.md` (modified, +1/-1)
-```diff
-@@ -740,7 +740,7 @@ Agent 插件每轮注入上下文时，过去需要按类型逐个检索、再
- | `quotas` | object | None | 各桶首轮条数上限，总和即候选上限；某个桶用不满的名额会让给其他桶剩余的最佳命中，`0` 表示关闭该桶。键取 `events`/`entities`/`preferences`/`experiences`/`resources`/`skills`。显式传入后忽略 `limit` |
- | `purpose` | `chat` \| `coding` | None | 按下表的分类配额启用六域分桶采样；仅在未显式传 `quotas` 时生效 |
- | `detail` | `abstract` \| `overview` \| `full` \| object | None | 为每条结果请求同一个起始档和最高档；请求档不可用或装不进预算时仍逐档退档而不截断。省略时按类别取默认档（见下）。也可传按类别的对象，如 `{"events":"overview","preferences":"abstract"}`，未列出的类别仍取默认档。`"auto"` 是已废弃的写法，等价于省略 |
--| `dedup_turns` | int | 0 | 跨轮冷却轮数，需要 `session_id`；账本存在 `{session_uri}/.recall_log.json` |
-+| `dedup_turns` | int | 0 | 冷却窗口，按该会话的召回次数计算（共享流程每次用户提问召回一次）：某次召回返回的 URI 在接下来 N 次召回中跳过；需要 `session_id`；账本存在 `{session_uri}/.recall_log.json` |
- | `exclude_uris` | string[] | [] | 无状态去重兜底，最多 200 条，与 `dedup_turns` 取并集。目录 URI 会排除整棵子树；只想排除已返回的目录节点本身时，回传它的 `.abstract.md` 和 `.overview.md` URI；`dedup_turns` 只冷却原样返回过的 URI |
- | `peer_scope` | `actor` \| `all` | `all` | `actor` 排除其他 peer，但仍保留全局、User 自有和当前 Actor Peer 内容 |
- | `other_peer_penalty` | number \| object | 按类型默认值 | 对其他 peer 结果施加的分数折损 |
-```
-
-**File**: `openviking/retrieve/context_assembler/ledger.py` (modified, +23/-23)
-```diff
-@@ -25,34 +25,22 @@
- MAX_LEDGER_URIS = 500
- 
- 
--def _record_turn(record: Any) -> Optional[int]:
--    """Turn a stored record was written at, or ``None`` when it is unusable.
-+def _record_turn(record: Any, key: str = "turn") -> Optional[int]:
-+    """Turn stored under ``key`` in a record, or ``None`` when it is unusable.
- 
-     The ledger is a file on disk: a half-written or hand-edited record must
-     degrade to "no dedup for that URI", never fail the request that reads it.
-     """
-     if not isinstance(record, dict):
-         return None
-     try:
--        return int(record.get("turn", 0))
-+        return int(record.get(key, 0))
-     except (TypeError, ValueError):
-         return None
- 
- 
--def _resolve_turn(session: Any) -> int:
--    """Monotonic message counter used as the turn clock."""
--    meta = getattr(session, "meta", None)
--    total = getattr(meta, "total_message_count", None) if meta is not None else None
--    live = len(getattr(session, "messages", None) or [])
--    try:
--        total_int = int(total) if total is not None else 0
--    except (TypeError, ValueError):
--        total_int = 0
--    return max(total_int, live)
--
--
- class RecallLedger:
--    """Turn-distance cooldown over URIs already served in this session."""
-+    """Recall-distance cooldown over URIs already served in this session."""
- 
-     def __init__(
-         self,
-@@ -94,7 +82,7 @@ async def load(
-             service=service,
-             ctx=ctx,
-             session_uri=session_uri,
--            turn=_resolve_turn(session),
-+            turn=0,
-             dedup_turns=dedup_turns,
-         )
-         try:
-@@ -117,6 +105,8 @@ async def load(
-             )
-             ledger._data = {}
-             ledger.status = "new"
-+        # The clock counts recalls: each one runs one past the last persisted.
-+        ledger._turn = (_record_turn(ledger._data, "updated_turn") or 0) + 1
-         return ledger
- 
-     @property
-@@ -128,27 +118,37 @@ def _entries(self) -> Dict[str, Any]:
-         return entries if isinstance(entries, dict) else {}
- 
-     def cooled_uris(self) -> Set[str]:
--        """URIs served within the last ``dedup_turns`` turns."""
-+        """URIs served by any of the previous ``dedup_turns`` recalls."""
-         cooled: Set[str] = set()
-         for uri, record in self._entries().items():
-             served_turn = _record_turn(record)
-             if served_turn is None or served_turn > self._turn:
--                # Archive rotation reset the clock; treat the record as expired.
-+                # Only corrupt data puts a record ahead of the clock; treat it as expired.
-                 continue
-             if record.get("detail") == "uri":
-                 # A bare URI carried no content, so the next turn is free to
-                 # serve it again — the entry lost to budget pressure, not to
-                 # the reader having already seen it.
-                 continue
--            if self._turn - served_turn < self._dedup_turns:
-+            if self._turn - served_turn <= self._dedup_turns:
-                 cooled.add(str(uri))
-         return cooled
- 
-     async def record(self, entries: Iterable[Any]) -> None:
--        """Upsert served URIs at the current turn; failures are non-fatal."""
-+        """Persist the current recall turn and any served URIs.
-+
-+        Every recall calls this, even one that served nothing, so the clock
-+        advances once per request instead of once per appended message.
-+        Failures are non-fatal.
-+        """
-         viking_fs = getattr(self._service, "viking_fs", None)
-         if viking_fs is None:
-             return
-+        entries = list(entries)
-+        if not entries and not self._entries():
-+            # Nothing to cool: skip the write, so a cold session creates no file
-+            # and an empty recall after a failed read cannot wipe the ledger.
-+            return
-         stored = dict(self._entries())
-         for entry in entries:
-             uri = str(getattr(entry, "uri", "") or "")
-@@ -158,8 +158,8 @@ async def record(self, entries: Iterable[Any]) -> None:
- 
-         keep_from = self._turn - (self._dedup_turns * 4)
-         turns = {uri: _record_turn(record) for uri, record in stored.items()}
--        # A record ahead of the clock survived an archive rotation and can never
--        # expire on its own; drop it here rather than let it hold a slot.
-+        # A record ahead of the clock (only corrupt data) can never expire on its
-+        # own; drop it here rather than let it hold a slot.
-         pruned = {
-             uri: record
-             for uri, record in stored.items()
-```
-
-**File**: `openviking/retrieve/context_assembler/pipeline.py` (modified, +3/-2)
-```diff
-@@ -240,9 +240,10 @@ async def assemble_context(
-     # A digest that reports no relevant memory blanks the block, so this turn
-     # served nothing: recording those URIs would cool them for `dedup_turns`
-     # turns without the reader ever having seen them, and hold them back from
--    # the later turn they are relevant to.
-+    # the later turn they are relevant to. The ledger still records the empty
-+    # turn so its recall clock advances.
-     served = plan.entries if rewrite_status != "no_relevant" else []
--    if ledger and served:
-+    if ledger:
-         try:
-             await ledger.record(served)
-         except Exception as exc:
-```
-
-**File**: `tests/server/test_api_search_context.py` (modified, +17/-4)
-```diff
-@@ -308,10 +308,12 @@ async def fake_find(**kwargs):
-     assert by_uri[directory_uri]["text"] == "Entities directory: projects, people and software."
- 
- 
-+@pytest.mark.parametrize("dedup_turns", [1, 5])
- async def test_context_mode_dedup_ledger_round_trips_through_agfs(
-     client: httpx.AsyncClient,
-     service,
-     monkeypatch,
-+    dedup_turns,
- ):
-     file_uri = "viking://user/default/memories/events/repeat.md"
-     ctx = RequestContext(user=UserIdentifier.the_default_user("default"), role=Role.ROOT)
-@@ -328,7 +330,7 @@ async def fake_find(**kwargs):
-         "query": "repeat",
-         "mode": "context",
-         "session_id": session_id,
--        "dedup_turns": 3,
-+        "dedup_turns": dedup_turns,
-         "query_expansion": "off",
-     }
- 
-@@ -339,9 +341,20 @@ async def fake_find(**kwargs):
-     ledger = json.loads(await service.viking_fs.read_file(ledger_uri, ctx=ctx))
-     assert file_uri in ledger["entries"]
- 
--    second = await client.post("/api/v1/search/search", json=payload)
--    assert second.json()["result"]["entries"] == []
--    assert second.json()["result"]["stats"]["dedup"]["cooled"] == 1
-+    # The window counts recalls, not messages: a turn appending many messages
-+    # keeps the URI cooled for the next N recalls, and recall N+1 serves it again.
-+    for _ in range(dedup_turns):
-+        for i in range(6):
-+            await client.post(
-+                f"/api/v1/sessions/{session_id}/messages",
-+                json={"role": "user", "content": f"tool output {i}"},
-+            )
-+        cooled = await client.post("/api/v1/search/search", json=payload)
-+        assert cooled.json()["result"]["entries"] == []
-+        assert cooled.json()["result"]["stats"]["dedup"]["cooled"] == 1
-+
-+    again = await client.post("/api/v1/search/search", json=payload)
-+    assert [entry["uri"] for entry in again.json()["result"]["entries"]] == [file_uri]
- 
- 
- async def test_context_mode_first_recall_materializes_session_and_records_ledger(
++    assert data == expected
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9297** (closed): feat(tags): preserve case and allow equals in values (@zhoujh01)
-- **PR #9281** (closed): fix(localfs): treat ENOTDIR as absent when reading a file path component (@xixi-box)
-- **PR #9276** (2026-12-11): fix(localfs): preserve directory read errors and parallelize listings (@baojun-zhang)
-- **PR #9275** (2026-12-11): refactor(tasks): remove legacy in-memory delivery guards (@runyunzhou)
-- **PR #9271** (2026-12-11): perf(localfs): remove redundant metadata check from file reads (@baojun-zhang)
-- **PR #9269** (2026-12-11): feat(grep): 在搜索匹配结果中返回完整文件大小 (@hezhang-1216)
+- **PR #9415** (closed): fix(web-studio): keep header scope switcher on one line (@LIEGU0317)
+- **PR #9412** (2026-12-15): Backport/0.5.9 http store observer isolation (@runyunzhou)
+- **PR #9409** (2026-12-15): feat(superagent): add 10s activity auto-refresh and redesign task session tool-call UI (@yufeng201)
+- **PR #9408** (closed): fix(grep): 索引加速结果使用索引中的文件大小 (@hezhang-1216)
+- **PR #9407** (2026-12-15): perf(ovpack): 向量快照恢复改用分批 upsert_many (@qin-ctx)
+- **PR #9400** (closed): fix(resources): keep the parse mode on queued watch refreshes (@ChaoDiDiaoAA)
 
 ---
 
@@ -1997,66 +1904,59 @@ Co-authored-by: Zhengxiao Wu <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. localfs): preserve directory read errors and parallelize listings
+## X. ragfs): keep late path-lock release idempotent after expiry cleanup
 
 **RULE**:
-When implementing operations in `crates/ragfs/src/plugins/localfs/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/ragfs-python/src/binding/client/coordination.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `435740bf`: localfs): preserve directory read errors and parallelize listings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8f0d9b62`: ragfs): keep late path-lock release idempotent after expiry cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ragfs/src/plugins/localfs/mod.rs`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ragfs-python/src/binding/client/coordination.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-use futures::{StreamExt, TryStreamExt};
-use std::sync::{Arc, LazyLock, Mutex};
-use tokio::sync::Semaphore;
-const SERIAL_METADATA_THRESHOLD: usize = 4;
-const METADATA_IO_BUDGET: usize = 64;
-static METADATA_IO: LazyLock<Arc<Semaphore>> =
-    LazyLock::new(|| Arc::new(Semaphore::new(METADATA_IO_BUDGET)));
-
-/// Hold completed small listings or entries awaiting parallel metadata reads.
-enum DirectoryListing {
-    Ready(Vec<FileInfo>),
-    Pending(Vec<io::Result<fs::DirEntry>>),
-}
-
-    /// Return target file information for `entry`, or None if its target disappeared.
-    fn read_entry_info(entry: fs::DirEntry) -> Result<Option<FileInfo>> {
-        Ok(Self::read_entry_metadata(&entry)?.map(|metadata| FileInfo::new(
-            entry.file_name().to_string_lossy().to_string(),
-            metadata.len(),
-            if metadata.is_dir() { 0o755 } else { 0o644 },
-            metadata.modified().unwrap_or(std::time::SystemTime::UNIX_EPOCH),
-            metadata.is_dir(),
-        )))
-    }
-
-        if matches!(error.kind(), ErrorKind::NotFound | ErrorKind::NotADirectory) {
-        if error.kind() == ErrorKind::IsADirectory {
-    /// Run blocking local filesystem work on Tokio's shared blocking
+                match mgr
+                {
+                    Some(lease) => mgr.release(&lease).await,
+                    None if mgr.is_retired_lease_capability(&lr, &ownership) => Ok(()),
+                    None => Err(PathLockError::InvalidRequest(format!(
+                        "owned lease capability does not match ref '{lr}'"
+                    ))),
+                }
+                match mgr
+                {
+                    Some(lease) => mgr.release_selected(&lease, &paths).await,
+                    None if mgr.is_retired_lease_capability(&lr, &ownership) => Ok(()),
+                    None => Err(PathLockError::InvalidRequest(format!(
+                        "owned lease capability does not match ref '{lr}'"
+                    ))),
+                }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-use std::sync::{Arc, Mutex};
-        if error.kind() == std::io::ErrorKind::NotFound {
-        if error.kind() == std::io::ErrorKind::IsADirectory {
-    /// Run blocking local filesystem work on a dedicated thread.
-        let data = fs::read(&local_path).map_err(|e| Self::map_error(path, e))?;
-        let entries = Self::run_blocking_fs(move || {
-            // Check if directory exists
-            if !local_path.exists() {
-                ret
+                let lease = mgr
+                    .ok_or_else(|| {
+                        PathLockError::InvalidRequest(format!(
+                            "owned lease capability does not match ref '{lr}'"
+                        ))
+                    })?;
+                mgr.release(&lease).await
+                let lease = mgr
+                    .ok_or_else(|| {
+                        PathLockError::InvalidRequest(format!(
+                            "owned lease capability does not match ref '{lr}'"
+                        ))
+                    })?;
+                mgr.release_selected(&lease, &paths).await
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `435740bf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8f0d9b62` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

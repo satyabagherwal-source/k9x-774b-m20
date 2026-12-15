@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-15T11:22:58.410Z",
-    "lastVerified": "2026-12-15T11:22:58.410Z",
+    "lastChecked": "2026-12-15T12:42:11.329Z",
+    "lastVerified": "2026-12-15T12:42:11.329Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T12:24:40.542Z",
-    "lastVerified": "2026-12-15T12:24:40.542Z",
+    "lastChecked": "2026-12-15T12:42:19.461Z",
+    "lastVerified": "2026-12-15T12:42:19.461Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1062,9 +1062,9 @@
   "emberstack-kubernetes-reflector": {
     "name": "kubernetes-reflector",
     "officialUrl": "https://github.com/emberstack/kubernetes-reflector",
-    "lastChecked": "2026-12-14T09:24:03.165Z",
+    "lastChecked": "2026-12-15T12:42:03.807Z",
     "revisionIdentifier": "0bc04b2f",
-    "lastVerified": "2026-12-14T09:24:03.165Z"
+    "lastVerified": "2026-12-15T12:42:03.807Z"
   },
   "provablehq-snarkos": {
     "name": "snarkOS",
@@ -2238,9 +2238,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-15T04:53:27.697Z",
+    "lastChecked": "2026-12-15T12:42:06.517Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-15T04:53:27.697Z"
+    "lastVerified": "2026-12-15T12:42:06.517Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -5112,9 +5112,9 @@
   "gotham-rs-gotham": {
     "name": "gotham",
     "officialUrl": "https://github.com/gotham-rs/gotham",
-    "lastChecked": "2026-12-14T00:24:32.395Z",
+    "lastChecked": "2026-12-15T12:41:56.298Z",
     "revisionIdentifier": "53fe844b",
-    "lastVerified": "2026-12-14T00:24:32.395Z"
+    "lastVerified": "2026-12-15T12:41:56.298Z"
   },
   "hf-pablodawson-minimax-h3-360-orbit-lora": {
     "name": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
@@ -6911,14 +6911,14 @@
     "officialUrl": "https://github.com/volcengine/OpenViking",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-14T06:34:47.642Z",
-    "lastVerified": "2026-12-14T06:34:47.642Z",
+    "lastChecked": "2026-12-15T12:42:13.928Z",
+    "lastVerified": "2026-12-15T12:42:13.928Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-volcengine-openviking",
-    "contentHash": "7023196b7d84d3f331376795e007ba30420182e946bf52dd35107bab712db00c",
+    "contentHash": "19c68138ecc54592ed346862481569bdee97df4cc92aca5a1c9a41b92bfecb4b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 18,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9862,5 +9862,29 @@
     "lastChecked": "2026-12-15T12:24:30.530Z",
     "revisionIdentifier": "777ed534",
     "lastVerified": "2026-12-15T12:24:30.530Z"
+  },
+  "inikulin-parse5": {
+    "name": "inikulin/parse5",
+    "officialUrl": "https://github.com/inikulin/parse5",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-15T12:42:03.867Z",
+    "lastVerified": "2026-12-15T12:42:03.867Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-inikulin-parse5",
+    "contentHash": "a7b380bcd732ba10f37581ed62488ea331a3c17691ce5c781a65f75b3d76da14",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "pointfreeco-isowords": {
+    "name": "isowords",
+    "officialUrl": "https://github.com/pointfreeco/isowords",
+    "lastChecked": "2026-12-15T12:42:01.266Z",
+    "revisionIdentifier": "c727d3a7",
+    "lastVerified": "2026-12-15T12:42:01.266Z"
   }
 }

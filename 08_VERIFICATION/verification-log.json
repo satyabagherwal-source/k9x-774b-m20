@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-BL33",
-    "timestamp": "2026-12-13T03:29:13.599Z",
-    "repository": "ratatui/ratatui",
-    "learningId": "learn-github-ratatui-ratatui",
-    "contentHash": "d0810afa4febaa13261df01dd9743e76a50e9dbdec8a44bffb6ccef1808f345f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-BONI",
-    "timestamp": "2026-12-13T03:29:18.222Z",
-    "repository": "rainbow-me/rainbow",
-    "learningId": "learn-github-rainbow-me-rainbow",
-    "contentHash": "e0f0abfa3e1f0cceb1ab8b8427c21736c79893ad6afb3d4e376e62bc88636d97",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-TX7H",
     "timestamp": "2026-12-13T03:43:29.117Z",
     "repository": "1jehuang/jcode",
@@ -7490,6 +7460,36 @@
     "repository": "fb55/htmlparser2",
     "learningId": "learn-github-fb55-htmlparser2",
     "contentHash": "586ca1e9277705febf886d71364b2b79950f21765c8472e6817cddd3fac1cc57",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-YA6W",
+    "timestamp": "2026-12-15T12:42:05.720Z",
+    "repository": "inikulin/parse5",
+    "learningId": "learn-github-inikulin-parse5",
+    "contentHash": "a7b380bcd732ba10f37581ed62488ea331a3c17691ce5c781a65f75b3d76da14",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-YHVN",
+    "timestamp": "2026-12-15T12:42:15.683Z",
+    "repository": "volcengine/OpenViking",
+    "learningId": "learn-github-volcengine-openviking",
+    "contentHash": "19c68138ecc54592ed346862481569bdee97df4cc92aca5a1c9a41b92bfecb4b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

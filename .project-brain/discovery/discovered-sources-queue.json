@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T12:24:45.301Z",
+  "updated_at": "2026-12-15T12:42:21.835Z",
   "stats": {
-    "total_discovered": 18608,
-    "approved_pending_harvest": 17702,
+    "total_discovered": 18615,
+    "approved_pending_harvest": 17709,
     "harvested_count": 0,
     "rejected_count": 906,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17640,
+      "COMMUNITY_AND_EXPERT": 17647,
       "OFFICIAL_DOCUMENTATION": 551,
       "STANDARDS_AND_SPECIFICATIONS": 235,
       "ENGINEERING_BLOGS": 10,
@@ -403064,6 +403064,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fb55-htmlparser2-learnings.md",
         "fileName": "fb55-htmlparser2-learnings.md"
+      }
+    },
+    "SRC-DC7BD6762E6C": {
+      "id": "SRC-DC7BD6762E6C",
+      "url": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
+      "title": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T12:42:20.906Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/inikulin-parse5-learnings.md",
+        "fileName": "inikulin-parse5-learnings.md"
+      }
+    },
+    "SRC-7C18A96D9998": {
+      "id": "SRC-7C18A96D9998",
+      "url": "https://registry.npmjs.org/@changesets/apply-release-plan/-/apply-release-plan-8.2.0.tgz",
+      "title": "https://registry.npmjs.org/@changesets/apply-release-plan/-/apply-release-plan-8.2.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T12:42:21.066Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/inikulin-parse5-learnings.md",
+        "fileName": "inikulin-parse5-learnings.md"
+      }
+    },
+    "SRC-269F2C87B6EF": {
+      "id": "SRC-269F2C87B6EF",
+      "url": "https://registry.npmjs.org/@changesets/assemble-release-plan/-/assemble-release-plan-7.1.0.tgz",
+      "title": "https://registry.npmjs.org/@changesets/assemble-release-plan/-/assemble-release-plan-7.1.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T12:42:21.219Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/inikulin-parse5-learnings.md",
+        "fileName": "inikulin-parse5-learnings.md"
+      }
+    },
+    "SRC-C4FBE5E7F392": {
+      "id": "SRC-C4FBE5E7F392",
+      "url": "https://registry.npmjs.org/@changesets/changelog-git/-/changelog-git-1.0.1.tgz",
+      "title": "https://registry.npmjs.org/@changesets/changelog-git/-/changelog-git-1.0.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T12:42:21.374Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/inikulin-parse5-learnings.md",
+        "fileName": "inikulin-parse5-learnings.md"
+      }
+    },
+    "SRC-782065526C64": {
+      "id": "SRC-782065526C64",
+      "url": "https://registry.npmjs.org/@changesets/cli/-/cli-3.1.0.tgz",
+      "title": "https://registry.npmjs.org/@changesets/cli/-/cli-3.1.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T12:42:21.529Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/inikulin-parse5-learnings.md",
+        "fileName": "inikulin-parse5-learnings.md"
+      }
+    },
+    "SRC-2BCC09ABC634": {
+      "id": "SRC-2BCC09ABC634",
+      "url": "https://registry.npmjs.org/@changesets/config/-/config-4.1.0.tgz",
+      "title": "https://registry.npmjs.org/@changesets/config/-/config-4.1.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T12:42:21.682Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/inikulin-parse5-learnings.md",
+        "fileName": "inikulin-parse5-learnings.md"
+      }
+    },
+    "SRC-98778A292A4A": {
+      "id": "SRC-98778A292A4A",
+      "url": "https://github.com/whatwg/html/pull/13199",
+      "title": "https://github.com/whatwg/html/pull/13199",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T12:42:21.835Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/inikulin-parse5-learnings.md",
+        "fileName": "inikulin-parse5-learnings.md"
       }
     }
   }

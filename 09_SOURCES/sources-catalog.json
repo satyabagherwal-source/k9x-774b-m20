@@ -1603,10 +1603,10 @@
     "repository": "volcengine/OpenViking",
     "platform": "github",
     "sourceUrl": "https://github.com/volcengine/OpenViking",
-    "sourceVersion": "78db1d56",
+    "sourceVersion": "b047cdd0",
     "license": "AGPL-3.0",
-    "contentHash": "7023196b7d84d3f331376795e007ba30420182e946bf52dd35107bab712db00c",
-    "lastHarvestedAt": "2026-12-14T06:34:49.347Z",
+    "contentHash": "19c68138ecc54592ed346862481569bdee97df4cc92aca5a1c9a41b92bfecb4b",
+    "lastHarvestedAt": "2026-12-15T12:42:15.689Z",
     "learningId": "learn-github-volcengine-openviking"
   },
   "saffsanity-sill": {
@@ -9373,10 +9373,10 @@
     "repository": "inikulin/parse5",
     "platform": "github",
     "sourceUrl": "https://github.com/inikulin/parse5",
-    "sourceVersion": "d3446e58",
+    "sourceVersion": "33bbf0ea",
     "license": "MIT",
-    "contentHash": "44d0e92e5a95ce58dfae0edf21194fe50b5def8304e6f914b656a0d332697dea",
-    "lastHarvestedAt": "2026-12-07T07:38:57.716Z",
+    "contentHash": "a7b380bcd732ba10f37581ed62488ea331a3c17691ce5c781a65f75b3d76da14",
+    "lastHarvestedAt": "2026-12-15T12:42:05.726Z",
     "learningId": "learn-github-inikulin-parse5"
   },
   "kitlangton-hex": {

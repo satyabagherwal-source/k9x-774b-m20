@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T12:24:34.494Z",
-  "total_cycles_completed": 18002,
-  "total_learnings_persisted": 18002,
-  "total_rules_promoted": 15333,
+  "last_updated": "2026-12-15T12:42:15.697Z",
+  "total_cycles_completed": 18004,
+  "total_learnings_persisted": 18004,
+  "total_rules_promoted": 15335,
   "history": [
-    {
-      "timestamp": "2026-12-14T12:59:05.108Z",
-      "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
-      "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T12:59:15.488Z",
-      "repository": "chaos-mesh/chaos-mesh",
-      "learningId": "learn-github-chaos-mesh-chaos-mesh",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T12:59:20.558Z",
       "repository": "tursodatabase/turso",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-15T12:24:34.494Z",
       "repository": "fb55/htmlparser2",
       "learningId": "learn-github-fb55-htmlparser2",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T12:42:05.733Z",
+      "repository": "inikulin/parse5",
+      "learningId": "learn-github-inikulin-parse5",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T12:42:15.697Z",
+      "repository": "volcengine/OpenViking",
+      "learningId": "learn-github-volcengine-openviking",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

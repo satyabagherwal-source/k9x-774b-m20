@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T12:24:49.047Z",
+  "last_updated": "2026-12-15T12:42:26.887Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-15T08:50:31.172Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-15T09:11:37.804Z",
+      "processed_at": "2026-12-15T12:42:24.553Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -703,7 +703,7 @@
       "staged_for_review": 1
     },
     "inikulin-parse5-learnings.md": {
-      "processed_at": "2026-12-07T07:39:09.130Z",
+      "processed_at": "2026-12-15T12:42:19.718Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1043,8 +1043,8 @@
       "staged_for_review": 1
     },
     "volcengine-openviking-learnings.md": {
-      "processed_at": "2026-12-12T11:16:30.413Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-15T12:42:23.240Z",
+      "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "vercel-labs-agent-desktop-learnings.md": {
@@ -4903,7 +4903,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11019,
+  "total_dossiers_evaluated": 11022,
   "total_canonical_promoted": 979,
-  "total_staged_for_review": 8201
+  "total_staged_for_review": 8204
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T12:24:34.500Z",
+  "last_updated": "2026-12-15T12:42:15.700Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2541,14 +2541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-volcengine-openviking",
-      "content_hash": "7023196b7d84d3f331376795e007ba30420182e946bf52dd35107bab712db00c",
-      "verified_at": "2026-12-14T06:34:49.356Z",
+      "content_hash": "19c68138ecc54592ed346862481569bdee97df4cc92aca5a1c9a41b92bfecb4b",
+      "verified_at": "2026-12-15T12:42:15.700Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T06:34:49.356Z"
+      "last_updated": "2026-12-15T12:42:15.700Z"
     },
     "Saffsanity/sill": {
       "repository": "Saffsanity/sill",
@@ -14106,14 +14106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-inikulin-parse5",
-      "content_hash": "44d0e92e5a95ce58dfae0edf21194fe50b5def8304e6f914b656a0d332697dea",
-      "verified_at": "2026-12-07T07:38:57.728Z",
+      "content_hash": "a7b380bcd732ba10f37581ed62488ea331a3c17691ce5c781a65f75b3d76da14",
+      "verified_at": "2026-12-15T12:42:05.736Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T07:38:57.728Z"
+      "last_updated": "2026-12-15T12:42:05.736Z"
     },
     "kitlangton/Hex": {
       "repository": "kitlangton/Hex",

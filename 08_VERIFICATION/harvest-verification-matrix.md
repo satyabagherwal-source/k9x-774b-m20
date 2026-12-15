@@ -19114,3 +19114,5 @@
 | `CYCLE-20261215-G674` | `2026-12-15T12:00:01.120Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14164` | Yes (`c139a2d1...`) |
 | `CYCLE-20261215-BQEN` | `2026-12-15T12:24:33.647Z` | `Xudong-Huang/may` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14165` | Yes (`3c75c2f3...`) |
 | `CYCLE-20261215-BR1T` | `2026-12-15T12:24:34.481Z` | `fb55/htmlparser2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14166` | Yes (`586ca1e9...`) |
+| `CYCLE-20261215-YA6W` | `2026-12-15T12:42:05.720Z` | `inikulin/parse5` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14167` | Yes (`a7b380bc...`) |
+| `CYCLE-20261215-YHVN` | `2026-12-15T12:42:15.683Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14168` | Yes (`19c68138...`) |

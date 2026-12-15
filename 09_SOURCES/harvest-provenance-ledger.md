@@ -19147,3 +19147,5 @@ Every entry in this ledger must capture:
 | `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `9d2f49d1` | Multi-dimensional audit evidence | 2026-12-15T12:00:01.126Z |
 | `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `982bc397` | Multi-dimensional audit evidence | 2026-12-15T12:24:33.653Z |
 | `learn-github-fb55-htmlparser2` | `https://github.com/fb55/htmlparser2` | `133f4c6e` | Multi-dimensional audit evidence | 2026-12-15T12:24:34.487Z |
+| `learn-github-inikulin-parse5` | `https://github.com/inikulin/parse5` | `33bbf0ea` | Multi-dimensional audit evidence | 2026-12-15T12:42:05.726Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `b047cdd0` | Multi-dimensional audit evidence | 2026-12-15T12:42:15.689Z |

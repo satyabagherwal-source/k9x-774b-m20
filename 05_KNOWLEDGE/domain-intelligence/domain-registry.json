@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T12:24:48.381Z",
+  "last_updated": "2026-12-15T12:42:26.564Z",
   "total_records": 4118,
   "domains": {
     "A": {
@@ -10695,8 +10695,8 @@
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "repository": "volcengine/OpenViking",
-      "content_hash": "41505ae78095619044bcfd6da56c137ce4c999140c3b72fcbe9e4df5e7d6aced",
-      "created_at": "2026-12-14T06:34:49.999Z"
+      "content_hash": "2dc3700152577b3d30d2bd527f4df542c43f44e597ae2f64c57828d82642fd3c",
+      "created_at": "2026-12-15T12:42:16.369Z"
     },
     "DOM-D-E243BB51": {
       "record_id": "DOM-D-E243BB51",
@@ -10764,8 +10764,8 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-learnings-technical-construction-intelligence-volcengine-o.md",
       "repository": "volcengine-openviking-learnings",
-      "content_hash": "63654f07ba5cfde491b3d0760ef19049d0856b8d579b9a149141e94cc0258096",
-      "created_at": "2026-12-12T11:16:31.244Z"
+      "content_hash": "7026c566f516e47e1f19613a6b0b63654e23a76a2c11ad00ba1c099c5c7b1106",
+      "created_at": "2026-12-15T12:42:23.956Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -19768,8 +19768,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "87842bd31ddfbf7ed7865900557022a3597b162f81cc8fd823fc76774b243103",
-      "created_at": "2026-12-15T09:11:40.011Z"
+      "content_hash": "0e311b4f77cfe85a09c0bf54f1abdb4ee7dc763eaa2f6b9a4b6dbcb4161e6350",
+      "created_at": "2026-12-15T12:42:26.564Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -26520,8 +26520,8 @@
       "title": "Technical Construction Intelligence: inikulin/parse5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-inikulin-parse5-technical-construction-intelligence-inikulin-parse5-core-invaria.md",
       "repository": "inikulin/parse5",
-      "content_hash": "65b8c53e0716da9bb6d5844949051330b0a94bc46dac83945cee47c2da114db7",
-      "created_at": "2026-12-07T07:38:58.474Z"
+      "content_hash": "24d85b1b6c6f78b61b2feedcf9a19084970cce9624166b6343b89c0b6ad974f9",
+      "created_at": "2026-12-15T12:42:06.408Z"
     },
     "domain_intelligence-architecture-intelligence-wquguru-cicada-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-wquguru-cicada-core-invariants",
@@ -26538,8 +26538,8 @@
       "title": "Technical Construction Intelligence: inikulin-parse5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-inikulin-parse5-learnings-technical-construction-intelligence-inikulin-parse5-le.md",
       "repository": "inikulin-parse5-learnings",
-      "content_hash": "5977df77de31e13104abd4d5771a1822a303712617d62b402b536bfd51bd6f11",
-      "created_at": "2026-12-07T07:39:10.808Z"
+      "content_hash": "20b589ffeb1b46b395fe7620bb3986daa3497fb2ab2462c3fdfc157f4d6ec455",
+      "created_at": "2026-12-15T12:42:22.654Z"
     },
     "domain_intelligence-architecture-intelligence-wquguru-cicada-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-wquguru-cicada-learnings-core-invariants",

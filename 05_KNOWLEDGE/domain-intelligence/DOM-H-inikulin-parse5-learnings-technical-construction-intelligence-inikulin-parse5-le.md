@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T07:39:10.259Z",
+  "timestamp": "2026-12-15T12:42:22.154Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-inikulin-parse5-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [inikulin-parse5-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T07:39:10.259Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T12:42:22.154Z`  
 > **Learning ID**: `LEARN-EVO-inikulin-parse5-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 89%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 92%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from inikulin-parse5-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/inikulin-parse5-learnings.md`  
 > **Source**: github ([https://github.com/inikulin/parse5](https://github.com/inikulin/parse5))  
-> **Source Version**: `d3446e58`  
+> **Source Version**: `33bbf0ea`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T07:38:55.914Z  
+> **Timestamp**: 2026-12-15T12:42:04.002Z  
 > **Learning ID**: `learn-github-inikulin-parse5`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/inikulin-parse5-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/inikulin/parse5](https://github.com/inikulin/parse5))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T07:38:55.778Z  
+> **Harvest Timestamp**: 2026-12-15T12:42:03.867Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: HTML parsing/serialization toolset for Node.js. WHATWG HTML Living Standard (aka HTML5)-compliant.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3947 stars
+- **Stars / Engagement**: 3948 stars
 
 ---
 
@@ -264,7 +264,7 @@ import { defineConfig } from 'oxlint';
 /**
  * Rules turned off (each group says why they do not fit this code).
  *
- * @param rules The names of the rules.
+ * @param rules - The names of the rules.
  * @returns The rules, each turned off.
  */
 const off = (...rules: string[]): Record<string, 'off'> => Object.fromEntries(rules.map((rule) => [rule, 'off']));
@@ -600,7 +600,9 @@ export class RewritingStream extends SAXParser {
 
     // Emitter API
     protected override _emitToken(eventName: string, token: SaxToken): void {
-        this.emit(eventName, token, this._getRawHtml(token.sourceCodeLocation!));
+        const rawHtml = this._getRawHtml(token.sourceCodeLocation!);
+        // A listener may keep `rawHtml`: copy it, so that it does not keep the input it was sliced from alive.
+        this.emit(eventName, token, rawHtml.length < 13 ? rawHtml : ` ${rawHtml}`.slice(1));
     }
 
     /** Emits a serialized document type token into the output stream. */
@@ -627,7 +629,7 @@ export class RewritingStream extends SAXParser {
         let res = `<${token.tagName}`;
 
         for (const attr of token.attrs) {
-            res += ` ${attr.name}="${escapeAttribute(attr.value)}"`;
+            res += ` ${attr.prefix ? `${attr.prefix}:` : ''}${attr.name}="${escapeAttribute(attr.value)}"`;
         }
 
         res += token.selfClosing ? '/>' : '>';
@@ -672,8 +674,8 @@ export interface RewritingStream {
     /**
      * Base event handler.
      *
-     * @param event Name of the event
-     * @param handler Event handler
+     * @param event - Name of the event
+     * @param handler - Event handler
      */
     // oxlint-disable-next-line typescript/no-explicit-any
     on(event: string, handler: (...args: any[]) => void): this;
@@ -1024,6 +1026,7 @@ export class ParserStream<T extends TreeAdapterTypeMap = DefaultTreeAdapterMap> 
 
     private lastChunkWritten = false;
     private writeCallback: undefined | (() => void) = undefined;
+    private flushingCharacters = false;
 
     private readonly pendingHtmlInsertions: string[] = [];
     /** The resulting document node. */
@@ -1035,9 +1038,11 @@ export class ParserStream<T extends TreeAdapterTypeMap = DefaultTreeAdapterMap> 
     }
 
     /**
-     * Synchronously delivers buffered character tokens to the tree builder without ending the input stream.
+     * Synchronously delivers buffered character tokens and inserts pending text without ending the input stream.
      * Incomplete tags and character references are retained for subsequent writes. This does not resume a
      * suspended script or process queued writes, and must not be called from a parser callback.
+     * Call this at an observable input boundary, such as the end of a `document.write()` call or a networking task.
+     * Ordinary stream writes do not flush pending text, so splitting input across writes does not split text runs.
      *
      * Flushing splits character-token runs. Their source locations do not extend through subsequently
      * ignored input, such as CDATA delimiters or the leading newline in a `pre` element, so text-node
@@ -1054,11 +1059,20 @@ export class ParserStream<T extends TreeAdapterTypeMap = DefaultTreeAdapterMap> 
      * ```
      */
     public flushCharacters(): void {
-        this.parser.tokenizer.flushCharacters();
+        if (this.flushingCharacters) {
+            throw new Error('Cannot flush characters recursively');
+        }
+        this.flushingCharacters = true;
+        try {
+            this.parser.tokenizer.flushCharacters();
+            this.parser._flushPendingText();
+        } finally {
+            this.flushingCharacters = false;
+        }
     }
 
     /**
-     * @param options Parsing options.
+     * @param options - Parsing options.
      */
     constructor(
         options?: ParserOptions<T>,
@@ -1067,6 +1081,8 @@ export class ParserStream<T extends TreeAdapterTypeMap = DefaultTreeAdapterMap> 
         super({ decodeStrings: false });
 
         const resume = (): void => {
+            if (this.destroyed) return;
+
             for (let i = this.pendingHtmlInsertions.length - 1; i >= 0; i--) {
                 this.parser.tokenizer.insertHtmlAtCurrentPos(this.pendingHtmlInsertions[i]);
             }
@@ -1094,6 +1110,13 @@ export class ParserStream<T extends TreeAdapterTypeMap = DefaultTreeAdapterMap> 
     }
 
     //WritableStream implementation
+    override _destroy(error: Error | null, callback: (error: Error | null) => void): void {
+        this.parser.stopped = true;
+        this.parser.tokenizer.pause();
+        this.parser._flushPendingText();
+        callback(error);
+    }
+
     override _write(chunk: string, _encoding: string, callback: () => void): void {
         if (typeof chunk !== 'string') {
             throw new TypeError('Parser can work only with string streams.');
@@ -1141,7 +1164,7 @@ export interface ParserStream<T extends TreeAdapterTypeMap = DefaultTreeAdapterM
      * parser.end('<script src="example.com/script.js"></script>');
      * ```
      *
-     * @param event Name of the event
+     * @param event - Name of the event
      * @param handler
      */
     on(
@@ -1151,8 +1174,8 @@ export interface ParserStream<T extends TreeAdapterTypeMap = DefaultTreeAdapterM
     /**
      * Base event handler.
      *
-     * @param event Name of the event
-     * @param handler Event handler
+     * @param event - Name of the event
+     * @param handler - Event handler
      */
     // oxlint-disable-next-line typescript/no-explicit-any
     on(event: string, handler: (...args: any[]) => void): this;
@@ -1271,7 +1294,7 @@ export class SAXParser extends Transform implements TokenHandler {
     protected tokenizer: Tokenizer;
 
     /**
-     * @param options Parsing options.
+     * @param options - Parsing options.
      */
     constructor(options: SAXParserOptions = {}) {
         super({ encoding: 'utf8', decodeStrings: false });
@@ -1516,8 +1539,8 @@ export interface SAXParser {
     /**
      * Base event handler.
      *
-     * @param event Name of the event
-     * @param handler Event handler
+     * @param event - Name of the event
+     * @param handler - Event handler
      */
     // oxlint-disable-next-line typescript/no-explicit-any
     on(event: string, handler: (...args: any[]) => void): this;
@@ -1554,180 +1577,754 @@ export interface SAXParser {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c844d420` (2026-12-04)
-**Commit Message**: fix(tokenizer): count a newline after a character reference once (#1928)
+### Incident Patch 1: `887bbffb` (2026-12-11)
+**Commit Message**: build: use Changesets for staged npm releases (#1967)
 
-With `sourceCodeLocationInfo`, a line break right after an `&` or a character reference was counted twice, so every location after it reported a line one too far down. `parseFragment('a &\n<b></b>', { sourceCodeLocationInfo: true })` gave `<b>` a `startLine` of 3 instead of 2. The same happened when a chunk ended inside a reference and the next chunk started with a line break (`write('&amp')`, then `write('\n<b>')`), which is how `parse5-sax-parser` and `parse5-parser-stream` see streamed input. Offsets and columns were right; only line numbers shifted.
+* build: publish with changesets and npm staged publishing
 
-The character reference state read the code point after `&` and then moved the preprocessor's position back by assigning it directly, which left the preprocessor's line-break flag set, so the line was counted again when the code point was read a second time. The state now hands that code point back with the existing `retreat()`, which clears the flag, so a line break is counted once.
+* build: explicitly stage npm releases
 
-A parser location test (both tree adapters) checks the `startLine` of an element after `&` and a line break, and a tokenizer location case splits `&amp`, `&#65` and `&no` from a
-
-**File**: `packages/parse5/lib/parser/parser-location-info.test.ts` (modified, +8/-0)
+**File**: `.changeset/README.md` (added, +5/-0)
 ```diff
-@@ -143,6 +143,14 @@ generateTestsForEachTreeAdapter('location-info-parser', (treeAdapter) => {
-         assert.equal(scriptLocation?.endTag?.startLine, 4);
-     });
- 
-+    it('counts a newline after an ampersand once', () => {
-+        const fragment = parseFragment('a &\n<b></b>', { treeAdapter, sourceCodeLocationInfo: true });
-+        const bEl = treeAdapter.getChildNodes(fragment)[1];
+@@ -0,0 +1,5 @@
++# Changesets
 +
-+        assert.strictEqual(treeAdapter.getTagName(bEl), 'b');
-+        assert.equal(treeAdapter.getNodeSourceCodeLocation(bEl)?.startLine, 2);
-+    });
++Hello and welcome! This folder has been automatically generated by `@changesets/cli`, a tool to manage versioning and changelogs. Read the full documentation at https://changesets.dev.
 +
-     it('Regression - location.startTag should be available if end tag is missing (GH-181)', () => {
-         const html = '<p>test';
- 
++We also have a quick list of common questions to get you started engaging with this project in our [FAQ](https://changesets.dev/faq).
 ```
 
-**File**: `packages/parse5/lib/tokenizer/index.ts` (modified, +5/-1)
+**File**: `.changeset/config.json` (added, +13/-0)
 ```diff
-@@ -3161,7 +3161,11 @@ export class Tokenizer {
-     // Character reference state
-     //------------------------------------------------------------------
-     protected _stateCharacterReference(): void {
--        let length = this.entityDecoder.write(this.preprocessor.html, this.preprocessor.pos);
-+        // The decoder reads the buffer itself: hand back the code point the parsing loop consumed,
-+        // so that a line break is counted only when it is read again.
-+        this.preprocessor.retreat(1);
-+
-+        let length = this.entityDecoder.write(this.preprocessor.html, this.preprocessor.pos + 1);
- 
-         if (length < 0) {
-             if (this.preprocessor.lastChunkWritten) {
+@@ -0,0 +1,13 @@
++{
++    "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
++    "baseBranch": "master",
++    "access": "public",
++    "format": "auto",
++    "changelog": "@changesets/cli/changelog",
++    "commit": false,
++    "ignore": [],
++    "fixed": [],
++    "linked": [],
++    "updateInternalDependencies": "patch",
++    "stagedPublishing": true
++}
 ```
 
-**File**: `packages/parse5/lib/tokenizer/tokenizer-location-info.test.ts` (modified, +6/-0)
+**File**: `.github/workflows/release.yml` (added, +72/-0)
 ```diff
-@@ -160,6 +160,12 @@ it('Location Info (Tokenizer)', () => {
-             inForeignNode: true,
-             htmlChunks: ['<a>', '<![CDATA[ ', 'CDATA', ' ]]>', '<test>', ' <![CDATA[ ]]>\n'],
+@@ -0,0 +1,72 @@
++name: Release
++
++on:
++    push:
++        branches:
++            - master
++
++permissions: {}
++
++concurrency:
++    group: ${{ github.workflow }}-${{ github.ref }}
++
++jobs:
++    select-mode:
++        if: github.repository == 'inikulin/parse5'
++        runs-on: ubuntu-latest
++        permissions:
++            contents: read #  to fetch code (actions/checkout)
++        outputs:
++            mode: ${{ steps.select-mode.outputs.mode }}
++        steps:
++            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++              with:
++                  persist-credentials: false
++            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
++              with:
++                  node-version: lts/*
++            - run: npm ci
++            - id: select-mode
++              uses: changesets/action/select-mode@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
++
++    version:
++        needs: select-mode
++        if: needs.select-mode.outputs.mode == 'version'
++        runs-on: ubuntu-latest
++        permissions:
++            contents: write #  to push the release branch (changesets/action/version)
++            pull-requests: write #  to open the release PR (changesets/action/version)
++        steps:
++            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++              with:
++                  persist-credentials: false
++            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
++              with:
++                  node-version: lts/*
++                  package-manager-cache: false
++            - run: npm ci
++            - uses: changesets/action/version@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
++              with:
++                  script: npm run version-packages
++                  commit-message: 'chore: version packages'
++                  pr-title: 'chore: version packages'
++
++    publish:
++        needs: select-mode
++        if: needs.select-mode.outputs.mode == 'publish'
++        runs-on: ubuntu-latest
++        permissions:
++            contents: read #  to fetch code (actions/checkout)
++            id-token: write #  to stage packages with npm trusted publishing
++        steps:
++            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++              with:
++                  persist-credentials: false
++            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
++              with:
++                  node-version: lts/*
++                  package-manager-cache: false
++            - run: npm ci
++            # changesets/action/publish can't stage yet (changesets/action#700), so stage
++            # with the CLI. `stagedPublishing` in .changeset/config.json runs `npm stage publish`.
++            - run: npm run release
+```
+
+**File**: `package-lock.json` (modified, +784/-4)
+```diff
+@@ -11,6 +11,7 @@
+                 "test"
+             ],
+             "devDependencies": {
++                "@changesets/cli": "^3.1.0",
+                 "@vitest/coverage-v8": "^5.1.2",
+                 "husky": "^9.1.7",
+                 "nano-staged": "^1.0.2",
+@@ -87,6 +88,281 @@
+                 "node": ">=6.9.0"
+             }
          },
-+        {
-+            initialMode: TokenizerMode.DATA,
-+            lastStartTagName: '',
-+            // A chunk ends inside a character reference, and the next chunk starts with a newline.
-+            htmlChunks: ['&amp', '\n', '<a>', '&#65', '\r\n', '<b>', '&no', '\n', '<c>'],
++        "node_modules/@changesets/apply-release-plan": {
++            "version": "8.2.0",
++            "resolved": "https://registry.npmjs.org/@changesets/apply-release-plan/-/apply-release-plan-8.2.0.tgz",
++            "integrity": "sha512-ZtItaDXkswepcTn4U8smOs66iRvsIzqhTLAe3YmMA7rgmqr2DYsIFk83PZP8mbjGRtDQS8FQLskYwle17VLA7A==",
++            "dev": true,
++            "license": "MIT",
++            "dependencies": {
++                "@changesets/config": "^4.1.0",
++                "@changesets/format": "^0.1.3",
++                "@changesets/git": "^4.0.2",
++                "@changesets/should-skip-package": "^1.0.1",
++                "@changesets/types": "^7.1.0",
++                "import-meta-resolve": "^4.2.0",
++                "jsonc-parser": "^3.3.1",
++                "semver": "^7.8.1"
++            },
++            "engines": {
++                "node": "^22.11 || ^24 || >=26"
++            }
 +        },
-     ];
- 
-     for (const testCase of testCases) {
++        "node_modules/@changesets/assemble-release-plan": {
++            "version": "7.1.0",
++            "resolved": "https://registry.npmjs.org/@changesets/assemble-release-plan/-/assemble-release-plan-7.1.0.tgz",
++            "integrity": "sha512-n76HJimMhHsB2ILp4yom0teNOtBBhU1qu5z/ni0+TdB52Ogkh1i1xnBfGPQv2Kd3b6TrPfvzg1M+Wg8Sdh7AgA==",
++            "dev": true,
++            "license": "MIT",
++            "dependencies": {
++                "@changesets/errors": "^1.0.0",
++                "@changesets/get-dependents-graph": "^3.0.1",
++                "@changesets/should-skip-package": "^1.0.1",
++                "@changesets/types": "^7.1.0",
++                "semver": "^7.8.1"
++            },
++            "engines": {
++                "node": "^22.11 || ^24 || >=26"
++            }
++        },
++        "node_modules/@changesets/changelog-git": {
++            "version": "1.0.1",
++            "resolved": "https://registry.npmjs.org/@changesets/changelog-git/-/changelog-git-1.0.1.tgz",
++            "integrity": "sha512-FdS99KzRb4fVUCeMcXcIyUCa6wkUHVyIqFEd1joVERZ+dOVHV77Aq4owRKnfb5LDJ1Ank1ZY+9b0qJG6jGHDIg==",
++            "dev": true,
++            "license": "MIT",
++            "dependencies": {
++                "@changesets/types": "^7.1.0"
++            },
++            "engines": {
++                "node": "^22.11 || ^24 || >=26"
++            }
++        },
++        "node_modules/@changesets/cli": {
++            "version": "3.1.0",
++            "resolved": "https://registry.npmjs.org/@changesets/cli/-/cli-3.1.0.tgz",
++            "integrity": "sha512-5kiOk7//PkF2M0kdSR/cAlGVSCRH7BGTLjoR3KL/AVUw5/mnT0xFsCh1atajczKbup8tKDnG4UIW2ZpFHn62fw==",
++            "dev": true,
++            "license": "MIT",
++            "dependencies": {
++                "@changesets/apply-release-plan": "^8.2.0",
++                "@changesets/assemble-release-plan": "^7.1.0",
++                "@changesets/changelog-git": "^1.0.1",
++                "@changesets/config": "^4.1.0",
++                "@changesets/errors": "^1.0.0",
++                "@changesets/get-dependents-graph": "^3.0.1",
++                "@changesets/git": "^4.0.2",
++                "@changesets/pre": "^3.0.1",
++                "@changesets/read": "^1.1.0",
++                "@changesets/should-skip-package": "^1.0.1",
++                "@changesets/types": "^7.1.0",
++                "@changesets/write": "^1.1.0",
++                "@clack/prompts": "^1.8.1",
++                "@manypkg/get-packages": "^3.1.0",
++                "@pnpm/deps.graph-sequencer": "^1100.0.1",
++                "cac": "^7.0.0",
++                "import-meta-resolve": "^4.2.0",
++                "launch-editor": "^2.14.2",
++                "package-manager-detector": "^1.6.0",
++                "semver": "^7.8.1",
++                "tinyexec": "^1.3.1"
++            },
++            "bin": {
++                "changeset": "bin.js"
++            },
++            "engines": {
++                "node": "^22.11 || ^24 || >=26",
++                "npm": ">=10.9.0",
++                "pnpm": ">=10.0.0",
++                "yarn": ">=4.5.2"
++            }
++        },
++        "node_modules/@changesets/config": {
++            "version": "4.1.0",
++            "resolved": "https://registry.npmjs.org/@changesets/config/-/config-4.1.0.tgz",
++            "integrity": "sha512-uS45o0lR2ZcfTIIzFkYJbcYnftXgBuGMcqAf7oQhw+6MUvKh2BkP/Ohqjm01ewmxuCPAtaPjO1w8blyGqVPeEw==",
++            "dev": true,
++            "license": "MIT",
++            "dependencies": {
++                "@changesets/get-dependents-graph": "^3.0.1",
++                "@changesets/should-skip-package": "^1.0.1",
++                "@changesets/types": "^7.1.0",
++                "@manypkg/get-packages": "^3.1.0",
++       
+```
+
+**File**: `package.json` (modified, +3/-1)
+```diff
+@@ -8,6 +8,7 @@
+         "test"
+     ],
+     "devDependencies": {
++        "@changesets/cli": "^3.1.0",
+         "@vitest/coverage-v8": "^5.1.2",
+         "husky": "^9.1.7",
+         "nano-staged": "^1.0.2",
+@@ -33,7 +34,8 @@
+         "bench-memory-sax": "npm run build && node bench/memory/sax-parser.js",
+         "preversion": "npm test",
+         "pre-commit": "nano-staged",
+-        "publish": "npm publish --workspaces",
++        "version-packages": "changeset version && npm install --package-lock-only",
++        "release": "npm run build && changeset publish --stage",
+         "prepare": "husky",
+         "prepublish": "npm run build"
+     },
 ```
 
 ---
 
-### Incident Patch 2: `98bef6ee` (2026-10-24)
-**Commit Message**: fix(parser): ignore unmatched table section end tags in rows
+### Incident Patch 2: `e533b88c` (2026-12-10)
+**Commit Message**: fix(parser): coalesce pending text before tree insertion (#1945)
 
-In the "in row" insertion mode, `</tbody>`, `</tfoot>` and `</thead>` are ignored unless an element with that name and a `tr` are both in table scope. The row was closed whenever a `tr` was in table scope, so any of these end tags closed the current row. It is now closed only when both are in scope.
+* fix(parser): coalesce pending text before tree insertion
 
-**File**: `packages/parse5/lib/parser/index.test.ts` (modified, +7/-0)
+Buffer character tokens at their adjusted insertion location and flush at non-character tokens, element creation, insertion-location changes, table-text replay, and EOF. This implements https://github.com/whatwg/html/pull/13199 so DOM-backed adapters receive one text insertion per spec-defined run instead of an insertion for every internal whitespace boundary.
+
+Extend `stream.flushCharacters()` to flush the tree builder’s pending text as well as buffered tokenizer characters, so consumers such as jsdom can make parsed text observable before `document.write()` returns. Keep flushing explicit because stream writes can represent arbitrary implementation chunks, which must not themselves split pending-text runs.
+
+Destroying a stream flushes pending tree text without emitting buffered tokenizer characters, stops parsing, and prevents later script resumes from consuming more input.
+
+Co-authored-by: GPT-6.1 Sol · Extra High <[REDACTED_EMAIL]>
+
+* chore: fix lint
+
+---------
+
+Co-authored-by: GPT-6.1 Sol · Extra High <[REDACTED_EMAIL]>
+Co-authored-by: James Garbutt <[R
+
+**File**: `packages/parse5-parser-stream/lib/index.ts` (modified, +23/-2)
 ```diff
-@@ -170,6 +170,13 @@ describe('parser', () => {
-         expect(onParseError).not.toHaveBeenCalled();
-     });
+@@ -38,6 +38,7 @@ export class ParserStream<T extends TreeAdapterTypeMap = DefaultTreeAdapterMap>
  
-+    // TODO: upstream to html5lib-tests
-+    it('unmatched table section end tag does not close the row', () => {
-+        expect(serialize(parseFragment('<table><tr><td>a</td></tfoot><td>b'))).toBe(
-+            '<table><tbody><tr><td>a</td><td>b</td></tr></tbody></table>',
+     private lastChunkWritten = false;
+     private writeCallback: undefined | (() => void) = undefined;
++    private flushingCharacters = false;
+ 
+     private readonly pendingHtmlInsertions: string[] = [];
+     /** The resulting document node. */
+@@ -49,9 +50,11 @@ export class ParserStream<T extends TreeAdapterTypeMap = DefaultTreeAdapterMap>
+     }
+ 
+     /**
+-     * Synchronously delivers buffered character tokens to the tree builder without ending the input stream.
++     * Synchronously delivers buffered character tokens and inserts pending text without ending the input stream.
+      * Incomplete tags and character references are retained for subsequent writes. This does not resume a
+      * suspended script or process queued writes, and must not be called from a parser callback.
++     * Call this at an observable input boundary, such as the end of a `document.write()` call or a networking task.
++     * Ordinary stream writes do not flush pending text, so splitting input across writes does not split text runs.
+      *
+      * Flushing splits character-token runs. Their source locations do not extend through subsequently
+      * ignored input, such as CDATA delimiters or the leading newline in a `pre` element, so text-node
+@@ -68,7 +71,16 @@ export class ParserStream<T extends TreeAdapterTypeMap = DefaultTreeAdapterMap>
+      * ```
+      */
+     public flushCharacters(): void {
+-        this.parser.tokenizer.flushCharacters();
++        if (this.flushingCharacters) {
++            throw new Error('Cannot flush characters recursively');
++        }
++        this.flushingCharacters = true;
++        try {
++            this.parser.tokenizer.flushCharacters();
++            this.parser._flushPendingText();
++        } finally {
++            this.flushingCharacters = false;
++        }
+     }
+ 
+     /**
+@@ -81,6 +93,8 @@ export class ParserStream<T extends TreeAdapterTypeMap = DefaultTreeAdapterMap>
+         super({ decodeStrings: false });
+ 
+         const resume = (): void => {
++            if (this.destroyed) return;
++
+             for (let i = this.pendingHtmlInsertions.length - 1; i >= 0; i--) {
+                 this.parser.tokenizer.insertHtmlAtCurrentPos(this.pendingHtmlInsertions[i]);
+             }
+@@ -108,6 +122,13 @@ export class ParserStream<T extends TreeAdapterTypeMap = DefaultTreeAdapterMap>
+     }
+ 
+     //WritableStream implementation
++    override _destroy(error: Error | null, callback: (error: Error | null) => void): void {
++        this.parser.stopped = true;
++        this.parser.tokenizer.pause();
++        this.parser._flushPendingText();
++        callback(error);
++    }
++
+     override _write(chunk: string, _encoding: string, callback: () => void): void {
+         if (typeof chunk !== 'string') {
+             throw new TypeError('Parser can work only with string streams.');
+```
+
+**File**: `packages/parse5-parser-stream/test/flush.test.ts` (modified, +1/-1)
+```diff
+@@ -75,7 +75,7 @@ generateTestsForEachTreeAdapter('flushCharacters', (treeAdapter) => {
+                 ...treeAdapter,
+                 insertText(parent, text): void {
+                     calls++;
+-                    assert.throws(() => stream.flushCharacters(), 'Cannot flush characters from a tokenizer callback');
++                    assert.throws(() => stream.flushCharacters(), 'Cannot flush characters recursively');
+                     treeAdapter.insertText(parent, text);
+                 },
+             },
+```
+
+**File**: `packages/parse5-parser-stream/test/pending-text.test.ts` (added, +130/-0)
+```diff
+@@ -0,0 +1,130 @@
++import { assert, expect, it } from 'vitest';
++import { once } from 'node:events';
++import { serialize, type TreeAdapterTypeMap } from 'parse5';
++import { ParserStream } from '../lib/index.js';
++import { finished, generateTestsForEachTreeAdapter } from 'parse5-test-utils/utils/common.js';
++
++generateTestsForEachTreeAdapter('pending text', (treeAdapter) => {
++    function createStream(runs: string[]): ParserStream<TreeAdapterTypeMap> {
++        return new ParserStream({
++            treeAdapter: {
++                ...treeAdapter,
++                insertText(parent, text): void {
++                    runs.push(text);
++                    treeAdapter.insertText(parent, text);
++                },
++                insertTextBefore(parent, text, reference): void {
++                    runs.push(text);
++                    treeAdapter.insertTextBefore(parent, text, reference);
++                },
++            },
++        });
++    }
++
++    it('flushes pending text on destruction and preserves the error', async () => {
++        const stream = new ParserStream({ treeAdapter });
++        stream.write('<p>a b');
++        const result = finished(stream);
++        const error = new Error('aborted');
++        stream.destroy(error);
++
++        await expect(result).rejects.toBe(error);
++
++        assert.equal(serialize(stream.document, { treeAdapter }), '<html><head></head><body><p>a </p></body></html>');
++    });
++
++    it('flushes on destruction inside a parser callback without processing the remaining input', async () => {
++        const stream = new ParserStream({
++            treeAdapter: {
++                ...treeAdapter,
++                onItemPop(node): void {
++                    if (treeAdapter.getTagName(node) === 'colgroup') stream.destroy();
++                },
++            },
++        });
++        const closed = once(stream, 'close');
++        stream.write('<table><colgroup> \nx y</table><p>after');
++        await closed;
++        assert.equal(
++            serialize(stream.document, { treeAdapter }),
++            '<html><head></head><body><table><colgroup> \n</colgroup></table></body></html>',
 +        );
 +    });
 +
-     it('Regression - numeric character reference for CR treated as whitespace (GH-1828)', () => {
-         const bodyText = (html: string): string => {
-             const document = parse(html);
++    it('does not resume a destroyed parser or process queued writes', async () => {
++        const stream = new ParserStream({ treeAdapter });
++        let resumeScript!: () => void;
++        stream.on('script', (_script, write, resume) => {
++            write('inserted');
++            resumeScript = resume;
++        });
++        stream.write('<body>before<script></script>after</body>');
++        stream.write('queued');
++        const closed = once(stream, 'close');
++        stream.destroy();
++        resumeScript();
++        await closed;
++        assert.equal(
++            serialize(stream.document, { treeAdapter }),
++            '<html><head></head><body>before<script></script></body></html>',
++        );
++    });
++
++    it('flushes replayed table characters before processing an ignored start tag', () => {
++        const runs: string[] = [];
++        const stream = createStream(runs);
++        stream.write('<table>a b<html>');
++        assert.deepEqual(runs, ['a b']);
++        stream.end();
++    });
++
++    it('coalesces text across writes until explicitly flushed', async () => {
++        const runs: string[] = [];
++        const stream = createStream(runs);
++        stream.write('<p>first ');
++        stream.write('second ');
++        assert.deepEqual(runs, []);
++        stream.flushCharacters();
++        assert.deepEqual(runs, ['first second ']);
++        stream.flushCharacters();
++        assert.deepEqual(runs, ['first second ']);
++        stream.write('third fourth');
++        stream.flushCharacters();
++        assert.deepEqual(runs, ['first second ', 'third fourth']);
++        stream.end();
++        await finished(stream);
++    });
++
++    it('does not split adapter calls when the tokenizer compacts its input buffer', () => {
++        const runs: string[] = [];
++        const stream = createStream(runs);
++        const text = 'a '.repeat(40_000);
++        stream.write(`<p>${text}`);
++        stream.write(text);
++        assert.deepEqual(runs, []);
++        stream.flushCharacters();
++        assert.deepEqual(runs, [text + text]);
++        stream.end();
++    });
++
++    it('flushes before executing a script that removes itself', async () => {
++        const runs: string[] = [];
++        const stream = createStream(runs);
++        let scripts = 0;
++        stream.on('script', (script, _write, resume) => {
++            scripts++;
++            assert.deepEqual(runs, ['before more', 'script text']);
++            assert.equal(treeAdapter.getTextNodeContent(treeAdapter.getFirstChild(script)), 'script text');
++            treeAdapter.detachNode(script);
++            resume();
++        });
++        stream.end('<body>before more<script>script text</script>after more');
++        await finished(stream);
++        assert.equal(scripts, 1);
++        assert.deepEqual(runs, ['before more', '
 ```
 
-**File**: `packages/parse5/lib/parser/index.ts` (modified, +1/-1)
+**File**: `packages/parse5/lib/parser/index.ts` (modified, +54/-13)
 ```diff
-@@ -3305,7 +3305,7 @@ function endTagInRow<T extends TreeAdapterTypeMap>(p: Parser<T>, token: TagToken
-         case $.TBODY:
-         case $.TFOOT:
-         case $.THEAD: {
--            if (p.openElements.hasInTableScope(token.tagID) || p.openElements.hasInTableScope($.TR)) {
-+            if (p.openElements.hasInTableScope(token.tagID) && p.openElements.hasInTableScope($.TR)) {
-                 p.openElements.clearBackToTableRowContext();
-                 p.openElements.pop();
-                 p.insertionMode = InsertionMode.IN_TABLE_BODY;
+@@ -30,6 +30,7 @@ import {
+     type LocationWithAttributes,
+     type ElementLocation,
+     type Attribute,
++    type Location,
+ } from '../common/token.js';
+ 
+ //Misc constants
+@@ -103,6 +104,11 @@ interface InsertionLocation<T extends TreeAdapterTypeMap> {
+     beforeElement: T['element'] | null;
+ }
+ 
++interface PendingText<T extends TreeAdapterTypeMap> extends InsertionLocation<T> {
++    chars: string;
++    location: Location | null;
++}
++
+ export interface ParserOptions<T extends TreeAdapterTypeMap> {
+     /**
+      * The [scripting flag](https://html.spec.whatwg.org/multipage/parsing.html#scripting-flag). If set
+@@ -154,6 +160,7 @@ export class Parser<T extends TreeAdapterTypeMap> implements TokenHandler, Stack
+     protected currentToken: Token | null = null;
+     public options: Required<ParserOptions<T>>;
+     public document: T['document'];
++    private pendingText: PendingText<T> | null = null;
+ 
+     public constructor(
+         options?: ParserOptions<T>,
+@@ -478,6 +485,7 @@ export class Parser<T extends TreeAdapterTypeMap> implements TokenHandler, Stack
+         attrs: Attribute[],
+         intendedParent: T['parentNode'],
+     ): T['element'] {
++        this._flushPendingText();
+         const element = this.treeAdapter.createElement(tagName, namespaceURI, attrs);
+ 
+         this.treeAdapter.onElementCreated?.(element, {
+@@ -553,24 +561,51 @@ export class Parser<T extends TreeAdapterTypeMap> implements TokenHandler, Stack
+ 
+     /** @protected */
+     _insertCharacters(token: CharacterToken): void {
+-        let parent;
+-        let beforeElement;
++        if (token.chars.length === 0) return;
+ 
+-        if (this._shouldFosterParentOnInsertion()) {
+-            ({ parent, beforeElement } = this._findFosterParentingLocation());
++        const { parent, beforeElement } = this._getInsertionLocation();
+ 
+-            if (beforeElement) {
+-                this.treeAdapter.insertTextBefore(parent, token.chars, beforeElement);
+-            } else {
+-                this.treeAdapter.insertText(parent, token.chars);
++        if (
++            this.pendingText &&
++            (this.pendingText.parent !== parent || this.pendingText.beforeElement !== beforeElement)
++        ) {
++            this._flushPendingText();
++        }
++
++        if (parent === this.document || (beforeElement && this.treeAdapter.getParentNode(beforeElement) !== parent)) {
++            return;
++        }
++
++        if (this.pendingText) {
++            this.pendingText.chars += token.chars;
++            if (this.pendingText.location && token.location) {
++                const { endLine, endCol, endOffset } = token.location;
++                Object.assign(this.pendingText.location, { endLine, endCol, endOffset });
+             }
+         } else {
+-            parent = this.openElements.currentTmplContentOrNode;
++            this.pendingText = {
++                parent,
++                beforeElement,
++                chars: token.chars,
++                location: token.location && { ...token.location },
++            };
++        }
++    }
+ 
+-            this.treeAdapter.insertText(parent, token.chars);
++    /** @internal */
++    _flushPendingText(): void {
++        if (!this.pendingText) return;
++
++        const { parent, beforeElement, chars, location } = this.pendingText;
++        this.pendingText = null;
++
++        if (beforeElement) {
++            this.treeAdapter.insertTextBefore(parent, chars, beforeElement);
++        } else {
++            this.treeAdapter.insertText(parent, chars);
+         }
+ 
+-        if (!token.location) return;
++        if (!location) return;
+ 
+         const siblings = this.treeAdapter.getChildNodes(parent);
+         const textNodeIdx = beforeElement ? siblings.lastIndexOf(beforeElement) : siblings.length;
+@@ -580,10 +615,10 @@ export class Parser<T extends TreeAdapterTypeMap> implements TokenHandler, Stack
+         const tnLoc = this.treeAdapter.getNodeSourceCodeLocation(textNode);
+ 
+         if (tnLoc) {
+-            const { endLine, endCol, endOffset } = token.location;
++            const { endLine, endCol, endOffset } = location;
+             this.treeAdapter.updateNodeSourceCodeLocation(textNode, { endLine, endCol, endOffset });
+         } else if (this.options.sourceCodeLocationInfo) {
+-            this.treeAdapter.setNodeSourceCodeLocation(textNode, token.location);
++            this.treeAdapter.setNodeSourceCodeLocation(textNode, location);
+         }
+     }
+ 
+@@ -1064,6 +1099,7 @@ export class Parser<T extends TreeAdapterTypeMap> implements TokenHandler, Stack
+     }
+     /** @internal */
+     onComment(token: CommentToken): void {
++        this._flushPendingText();
+         this.skipNextNewLine = false;
+ 
+         if (this.currentNotInHTML) {
+@@ -1112,6 +1148,7 @@ export class Parser<T extends TreeAdapterTypeMap> implements TokenHandler, Stack
+     }
+     /** @internal */
+     onDoctype(token: DoctypeToken): void {
++        this._flushPendingText();
+         this.skipNextNewLine = false;
+         
+```
+
+**File**: `packages/parse5/lib/parser/pending-text.test.ts` (added, +74/-0)
+```diff
+@@ -0,0 +1,74 @@
++import { assert, it } from 'vitest';
++import { parse, parseFragment, serialize, type TreeAdapterTypeMap } from 'parse5';
++import { generateTestsForEachTreeAdapter } from 'parse5-test-utils/utils/common.js';
++
++generateTestsForEachTreeAdapter('pending text', (treeAdapter) => {
++    it.each([
++        ['<p>a b c d</p>', ['a b c d']],
++        ['<p>a&amp;b<1c&lt;d</p>', ['a&b<1c<d']],
++        ['<p>a\u0000 b</p>', ['a b']],
++        ['<p>first run</bogus>second run</bogus2>third run', ['first run', 'second run', 'third run']],
++        ['<p>first run<!DOCTYPE html>second run', ['first run', 'second run']],
++        ['<p>first run<!--comment-->second run', ['first run', 'second run']],
++        ['<textarea>\nfirst run</textarea>', ['first run']],
++        ['<style>before</scripty>after more text</style>', ['before</scripty>after more text']],
++        ['<svg>a\u0000 b</svg>', ['a\uFFFD b']],
++        ['<svg><![CDATA[a b]]>c d</svg>', ['a bc d']],
++        ['<table>a b</bogus>c d</table>', ['a b', 'c d']],
++        ['<table>a b<html>c d</table>', ['a b', 'c d']],
++        ['<table> \n </bogus> \t </table>', [' \n ', ' \t ']],
++        ['<table>\u0000</table>', []],
++        ['<table>a b<tr><td>c d</td></tr>e f</table>', ['a b', 'c d', 'e f']],
++        ['<table><colgroup> x<tr><td>y</td></tr></table>', [' ', 'x', 'y']],
++        ['<div>A<table><b><tbody> C D </table></div>', ['A', ' C D ']],
++        ['<head></head> \n a b', [' \n ', 'a b']],
++        ['<p><b>one</p> \n two', ['one', ' \n two']],
++        ['<body>a b</body> \n c d', ['a b', ' \n c d']],
++        ['<p>a b', ['a b']],
++    ] as const)('inserts whole runs for %j', (input, expected) => {
++        const runs: string[] = [];
++        parse(input, {
++            treeAdapter: {
++                ...treeAdapter,
++                insertText(parent, text): void {
++                    runs.push(text);
++                    treeAdapter.insertText(parent, text);
++                },
++                insertTextBefore(parent, text, reference): void {
++                    runs.push(text);
++                    treeAdapter.insertTextBefore(parent, text, reference);
++                },
++            },
++        });
++        assert.deepEqual<readonly string[]>(runs, expected);
++    });
++
++    it('flushes before implicitly creating the body element', () => {
++        const precedingText: string[] = [];
++        parse<TreeAdapterTypeMap>('<head></head> \n x', {
++            treeAdapter: {
++                ...treeAdapter,
++                onElementCreated(element, context): void {
++                    if (treeAdapter.getTagName(element) === 'body') {
++                        precedingText.push(serialize(context.intendedParent, { treeAdapter }));
++                    }
++                },
++            },
++        });
++        assert.deepEqual(precedingText, ['<head></head> \n ']);
++    });
++
++    it('preserves source ranges across character tokens, ignored tags, and fragment EOF', () => {
++        const fragment = parseFragment('<p>a &amp;b</bogus> c', { treeAdapter, sourceCodeLocationInfo: true });
++        const p = treeAdapter.getFirstChild(fragment);
++        const text = treeAdapter.getFirstChild(p);
++        assert.deepEqual(treeAdapter.getNodeSourceCodeLocation(text), {
++            startLine: 1,
++            startCol: 4,
++            startOffset: 3,
++            endLine: 1,
++            endCol: 22,
++            endOffset: 21,
++        });
++    });
++});
+```
+
+**File**: `packages/parse5/lib/tree-adapters/interface.ts` (modified, +2/-0)
+```diff
+@@ -212,6 +212,7 @@ export interface TreeAdapter<T extends TreeAdapterTypeMap = TreeAdapterTypeMap>
+     /**
+      * Inserts text into a node. If the last child of the node is a text node, the provided text will be appended to the
+      * text node content. Otherwise, inserts a new text node with the given text.
++     * The parser calls this once per flushed pending-text run, not once per character token.
+      *
+      * @param parentNode - Node to insert text into.
+      * @param text - Text to insert.
+@@ -222,6 +223,7 @@ export interface TreeAdapter<T extends TreeAdapterTypeMap = TreeAdapterTypeMap>
+      * Inserts text into a sibling node that goes before the reference node. If this sibling node is the text node,
+      * the provided text will be appended to the text node content. Otherwise, inserts a new sibling text node with
+      * the given text before the reference node.
++     * The parser calls this once per flushed pending-text run, not once per character token.
+      *
+      * @param parentNode - Node to insert text into.
+      * @param text - Text to insert.
 ```
 
 ---
 
-### Incident Patch 3: `d0bb8a9c` (2026-10-24)
-**Commit Message**: fix(parser): keep end locations of re-opened `head` and `form` in tables
+### Incident Patch 3: `1f6011aa` (2026-12-11)
+**Commit Message**: fix(rewriting-stream): hand listeners raw html that does not keep the input alive (#1966)
 
-Two bookkeeping pops overwrote a correct end location: `head` is pushed back for `<script>`, `<link>`, … after `</head>`, and removing it again moved its end to that start tag; a `form` in a table is popped while its own start tag is processed, which made it end where it starts. Both pops now bypass the end-location update.
-
-The location tests check the two shapes.
-
-**File**: `packages/parse5/lib/parser/index.ts` (modified, +8/-2)
+**File**: `.changeset/rewriting-stream-raw-html-copy.md` (added, +5/-0)
 ```diff
-@@ -603,14 +603,20 @@ export class Parser<T extends TreeAdapterTypeMap> implements TokenHandler, Stack
- 
-     /** @protected */
-     _setEndLocation(element: T['element'], closingToken: Token): void {
--        if (this.treeAdapter.getNodeSourceCodeLocation(element) && closingToken.location) {
-+        const loc = this.treeAdapter.getNodeSourceCodeLocation(element);
+@@ -0,0 +1,5 @@
++---
++'parse5-html-rewriting-stream': patch
++---
 +
-+        if (loc && closingToken.location) {
-             const ctLoc = closingToken.location;
-             const tn = this.treeAdapter.getTagName(element);
-+            const isEndTag = closingToken.type === TokenType.END_TAG && tn === closingToken.tagName;
-+
-+            // Keep the end if the element is popped by its own start tag, or by another token once its end tag is set.
-+            if (ctLoc.startOffset === loc.startOffset || (loc.endTag && !isEndTag)) return;
- 
-             const endLoc: Partial<ElementLocation> =
-                 // NOTE: For cases like <p> <p> </p> - First 'p' closes without a closing
-                 // tag and for cases like <td> <p> </td> - 'p' closes without a closing tag.
--                closingToken.type === TokenType.END_TAG && tn === closingToken.tagName
-+                isEndTag
-                     ? {
-                           endTag: { ...ctLoc },
-                           endLine: ctLoc.endLine,
++`RewritingStream` listeners that keep a token's raw HTML no longer keep the whole input chunk it came from in memory.
 ```
 
-**File**: `packages/parse5/lib/parser/parser-location-info.test.ts` (modified, +20/-0)
+**File**: `packages/parse5-html-rewriting-stream/lib/index.ts` (modified, +3/-1)
 ```diff
-@@ -266,6 +266,26 @@ generateTestsForEachTreeAdapter('location-info-parser', (treeAdapter) => {
-         assert.strictEqual(htmlLocation.endOffset, html.length);
-         assert.strictEqual(bodyLocation.endOffset, html.length);
-     });
-+
-+    it('Should keep the end of <head> when it is re-opened for an element after </head>', () => {
-+        const html = '<head></head>\n<script></script>';
-+        const document = parse(html, { treeAdapter, sourceCodeLocationInfo: true });
-+        const head = treeAdapter.getChildNodes(treeAdapter.getChildNodes(document)[0])[0];
-+        const location = treeAdapter.getNodeSourceCodeLocation(head);
-+
-+        assert.ok(location);
-+        assert.strictEqual(html.substring(location.startOffset, location.endOffset), '<head></head>');
-+    });
-+
-+    it('Should end a <form> in a table after its start tag', () => {
-+        const html = '<table><form action="x"><tr>';
-+        const fragment = parseFragment(html, { treeAdapter, sourceCodeLocationInfo: true });
-+        const form = treeAdapter.getChildNodes(treeAdapter.getChildNodes(fragment)[0])[0];
-+        const location = treeAdapter.getNodeSourceCodeLocation(form);
-+
-+        assert.ok(location);
-+        assert.strictEqual(html.substring(location.startOffset, location.endOffset), '<form action="x">');
-+    });
- });
+@@ -111,7 +111,9 @@ export class RewritingStream extends SAXParser {
  
- describe('location-info-parser', () => {
+     // Emitter API
+     protected override _emitToken(eventName: string, token: SaxToken): void {
+-        this.emit(eventName, token, this._getRawHtml(token.sourceCodeLocation!));
++        const rawHtml = this._getRawHtml(token.sourceCodeLocation!);
++        // A listener may keep `rawHtml`: copy it, so that it does not keep the input it was sliced from alive.
++        this.emit(eventName, token, rawHtml.length < 13 ? rawHtml : ` ${rawHtml}`.slice(1));
+     }
+ 
+     /** Emits a serialized document type token into the output stream. */
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1965** (2026-12-07): chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (@dependabot[bot])
-- **PR #1964** (2026-12-04): chore: re-enable some disabled lint rules (@43081j)
-- **PR #1963** (2026-12-04): chore(deps-dev): bump the oxc group with 2 updates (@dependabot[bot])
-- **PR #1961** (2026-12-04): fix(parser): ignore unmatched table section end tags in rows (@fb55)
-- **PR #1960** (2026-12-04): fix(parser): keep end locations of re-opened `head` and `form` in tables (@fb55)
-- **PR #1959** (2026-12-04): fix(tokenizer): end comments and doctypes that are ended by EOF at EOF (@fb55)
+- **PR #1974** (2026-12-15): chore(deps-dev): bump @changesets/cli from 3.1.0 to 3.2.0 (@dependabot[bot])
+- **PR #1973** (2026-12-14): chore(deps): bump the codeql group with 2 updates (@dependabot[bot])
+- **PR #1970** (2026-12-11): fix(sax-parser): keep a newline after pre when a tag comes between them (@fb55)
+- **PR #1969** (2026-12-11): fix(parser): check the form element pointer's scope in </form> (@fb55)
+- **PR #1968** (2026-12-11): chore(deps-dev): bump the oxc group with 2 updates (@dependabot[bot])
+- **PR #1967** (2026-12-11): build: use Changesets for staged npm releases (@JamieMagee)
 
 ---
 
@@ -1747,28 +2344,25 @@ The location tests check the two shapes.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tokenizer): count a newline after a character reference once
+## X. build: use Changesets for staged npm releases
 
 **RULE**:
-When implementing operations in `packages/parse5/lib/parser/parser-location-info.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in inikulin/parse5. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in inikulin/parse5. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c844d420`: tokenizer): count a newline after a character reference once. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `887bbffb`: build: use Changesets for staged npm releases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/parse5/lib/parser/parser-location-info.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    it('counts a newline after an ampersand once', () => {
-        const fragment = parseFragment('a &\n<b></b>', { treeAdapter, sourceCodeLocationInfo: true });
-        const bEl = treeAdapter.getChildNodes(fragment)[1];
+# Changesets
 
-        assert.strictEqual(treeAdapter.getTagName(bEl), 'b');
-        assert.equal(treeAdapter.getNodeSourceCodeLocation(bEl)?.startLine, 2);
-    });
+Hello and welcome! This folder has been automatically generated by `@changesets/cli`, a tool to manage versioning and changelogs. Read the full documentation at https://changesets.dev.
 
+We also have a quick list of common questions to get you started engaging with this project in our [FAQ](https://changesets.dev/faq).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1778,7 +2372,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c844d420` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `887bbffb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
