@@ -3703,10 +3703,10 @@
     "repository": "gravitl/netmaker",
     "platform": "github",
     "sourceUrl": "https://github.com/gravitl/netmaker",
-    "sourceVersion": "1c336c19",
+    "sourceVersion": "2912f3f0",
     "license": "NOASSERTION",
-    "contentHash": "44af842345457562dd1637c4fd1cec0d827f2e0dbca0d04b949c48ce8f4181b1",
-    "lastHarvestedAt": "2026-12-15T06:36:09.732Z",
+    "contentHash": "ec733c12f4e6cfd3cf3ca124dff7e0b72ff26617d6d43dbcd4cf1be27671a417",
+    "lastHarvestedAt": "2026-12-15T15:20:51.118Z",
     "learningId": "learn-github-gravitl-netmaker"
   },
   "pixeltable-pixeltable": {
@@ -5223,10 +5223,10 @@
     "repository": "StarRocks/starrocks",
     "platform": "github",
     "sourceUrl": "https://github.com/StarRocks/starrocks",
-    "sourceVersion": "bd1cae93",
+    "sourceVersion": "9cd3baea",
     "license": "Apache-2.0",
-    "contentHash": "4bdbd5f8530dcadce65ab963f922dfee9acc8d18f7cd02e9d22c5fe285b00108",
-    "lastHarvestedAt": "2026-12-14T08:20:41.033Z",
+    "contentHash": "adc636bb5f68bc46a33dba836720cca833115d087b9d712a13a8bb918c4a7599",
+    "lastHarvestedAt": "2026-12-15T15:20:54.805Z",
     "learningId": "learn-github-starrocks-starrocks"
   },
   "lobehub-lobe-ui": {
@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "43c3fa20",
+    "sourceVersion": "e7a7d5c8",
     "license": "MPL-2.0",
-    "contentHash": "267a493a5396aa609c4822beb06df344716c099a0d25065b7e199e6432887ec7",
-    "lastHarvestedAt": "2026-12-14T11:48:24.989Z",
+    "contentHash": "8475e52a3295f8976c53e08ff52178235b6591e8c2cdaf563775d39f5210d68e",
+    "lastHarvestedAt": "2026-12-15T15:20:48.948Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {
@@ -14898,5 +14898,15 @@
     "contentHash": "9bc43ded585da0cd449290ca8086167b2f3768dd15aea0f57ca27e8f0662ab74",
     "lastHarvestedAt": "2026-12-15T14:35:50.459Z",
     "learningId": "learn-github-walidboulanouar-freefall"
+  },
+  "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf": {
+    "repository": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+    "sourceVersion": "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf",
+    "license": "Open-Source",
+    "contentHash": "91ae6a14f1acd522ed6ed33ed93fe8e1656e14eef099fd1d5c67eebf1b023627",
+    "lastHarvestedAt": "2026-12-15T15:20:36.311Z",
+    "learningId": "learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf"
   }
 }

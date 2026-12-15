@@ -19171,3 +19171,7 @@ Every entry in this ledger must capture:
 | `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `ab9e4d57` | Multi-dimensional audit evidence | 2026-12-15T15:07:10.648Z |
 | `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `09ab542f` | Multi-dimensional audit evidence | 2026-12-15T15:07:12.233Z |
 | `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `a6c7e3d3` | Multi-dimensional audit evidence | 2026-12-15T15:07:15.056Z |
+| `learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf` | `https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF` | `hf-huihui-` | Multi-dimensional audit evidence | 2026-12-15T15:20:36.311Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `e7a7d5c8` | Multi-dimensional audit evidence | 2026-12-15T15:20:48.948Z |
+| `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `2912f3f0` | Multi-dimensional audit evidence | 2026-12-15T15:20:51.118Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `9cd3baea` | Multi-dimensional audit evidence | 2026-12-15T15:20:54.805Z |

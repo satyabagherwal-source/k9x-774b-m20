@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T15:07:27.078Z",
+  "last_updated": "2026-12-15T15:21:04.194Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-15T08:50:31.172Z",
@@ -178,9 +178,9 @@
       "staged_for_review": 1
     },
     "gravitl-netmaker-learnings.md": {
-      "processed_at": "2026-12-10T01:24:55.793Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-15T15:21:02.442Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "tw93-pake-learnings.md": {
       "processed_at": "2026-12-12T17:34:51.044Z",
@@ -483,7 +483,7 @@
       "staged_for_review": 1
     },
     "siderolabs-talos-learnings.md": {
-      "processed_at": "2026-12-14T11:48:35.783Z",
+      "processed_at": "2026-12-15T15:21:00.462Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4906,9 +4906,14 @@
       "processed_at": "2026-12-15T14:36:02.965Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings.md": {
+      "processed_at": "2026-12-15T15:20:59.346Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11043,
+  "total_dossiers_evaluated": 11046,
   "total_canonical_promoted": 981,
-  "total_staged_for_review": 8224
+  "total_staged_for_review": 8227
 }

@@ -24223,5 +24223,17 @@
     "qualityScore": 2028,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-15T14:33:39.836Z"
+  },
+  {
+    "name": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+    "fullName": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+    "url": "https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF (433 likes, 1655161 downloads)",
+    "likes": 433,
+    "downloads": 1655161,
+    "qualityScore": 6330,
+    "discoveredAt": "2026-12-15T15:18:20.801Z"
   }
 ]

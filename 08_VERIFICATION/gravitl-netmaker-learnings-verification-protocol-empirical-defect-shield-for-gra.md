@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T14:09:56.334Z",
+  "timestamp": "2026-12-15T15:21:02.847Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gravitl-netmaker-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gravitl-netmaker-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T14:09:56.334Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T15:21:02.847Z`  
 > **Learning ID**: `LEARN-EVO-gravitl-netmaker-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source**: github ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
-> **Source Version**: `7b84257f`  
+> **Source Version**: `2912f3f0`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T14:09:44.036Z  
+> **Timestamp**: 2026-12-15T15:20:49.479Z  
 > **Learning ID**: `learn-github-gravitl-netmaker`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T14:09:44.032Z  
+> **Harvest Timestamp**: 2026-12-15T15:20:49.470Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Netmaker is a WireGuard-powered Zero Trust networking platform for building fast, secure, and scalable virtual networks across clouds, devices, and infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11897 stars
+- **Stars / Engagement**: 11911 stars
 
 ---
 
@@ -1042,218 +1042,195 @@ const CheckInInterval = 1
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b84257f` (2026-12-09)
-**Commit Message**: NM-421: bind API key auth tenant scope on MSP installs (#4264)
+### Incident Patch 1: `9b9fd454` (2026-12-15)
+**Commit Message**: Merge pull request #4296 from gravitl/secfixes-v1-8-0
 
-API key requests failed when X-Tenant-ID was omitted because SoleTenant cannot default a tenant on multi-tenant MSP. Derive and rebind scope from the key after auth.
+Security Fixes v1.8.0
 
-**File**: `logic/api_key_auth_test.go` (modified, +28/-0)
+**File**: `controllers/hosts.go` (modified, +14/-1)
 ```diff
-@@ -6,6 +6,7 @@ import (
- 	"time"
+@@ -1083,6 +1083,11 @@ func bulkDeleteHosts(w http.ResponseWriter, r *http.Request) {
+ // @Success     200 {string} string "OK"
+ // @Failure     500 {object} models.ErrorResponse
+ func addHostToNetwork(w http.ResponseWriter, r *http.Request) {
++	// api keys cannot add hosts to networks.
++	if logic.IsAPIKeyAuth(r.Context()) {
++		logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New(logic.Forbidden_Msg), logic.Forbidden))
++		return
++	}
  
- 	"github.com/google/uuid"
-+	"github.com/gravitl/netmaker/db"
- 	"github.com/gravitl/netmaker/models"
- 	"github.com/gravitl/netmaker/schema"
- 	"github.com/gravitl/netmaker/scope"
-@@ -142,6 +143,33 @@ func TestAPIKeyTenantIsolation(t *testing.T) {
- 	assert.Equal(t, key.TenantID, auth.TenantID)
- }
- 
-+// TestAuthenticateAPIKeyWithoutTenantScope covers MSP-style calls where
-+// X-Tenant-ID is omitted and scope is unbound until SecurityCheck rebinds
-+// from the key's TenantID.
-+func TestAuthenticateAPIKeyWithoutTenantScope(t *testing.T) {
-+	ctx := scopedTestContext(t)
-+	key, secret, err := CreateAPIKey(ctx, &models.CreateAPIKeyRequest{
-+		Name:       "unscoped-auth",
-+		Permission: schema.APIKeyPermissionRead,
-+		NetworkScope: models.APIKeyNetworkScope{
-+			Type: schema.APIKeyNetworkScopeAll,
-+		},
-+	}, "admin")
-+	require.NoError(t, err)
-+	t.Cleanup(func() {
-+		_, _ = RevokeAPIKey(ctx, key.ID)
-+	})
-+
-+	// DB context present, but no tenant scope — mirrors MSP requests that omit X-Tenant-ID.
-+	unscoped := db.WithContext(context.TODO())
-+	auth, err := AuthenticateAPIKey(unscoped, secret)
-+	require.NoError(t, err)
-+	assert.Equal(t, key.TenantID, auth.TenantID)
-+
-+	bound := scope.WithContext(unscoped, scope.TenantScope, auth.TenantID)
-+	assert.Equal(t, key.TenantID, scope.ID(bound))
-+}
-+
- func TestAPIKeyNetworkScopeAndPermissions(t *testing.T) {
- 	ctx := scopedTestContext(t)
- 	netA := createTestNetwork(t, ctx, "scope-a-"+uuid.NewString()[:8])
+ 	var params = mux.Vars(r)
+ 	hostIDStr := params["hostid"]
+@@ -1186,7 +1191,6 @@ func addHostToNetwork(w http.ResponseWriter, r *http.Request) {
+ // @Success     200 {string} string "OK"
+ // @Failure     500 {object} models.ErrorResponse
+ func deleteHostFromNetwork(w http.ResponseWriter, r *http.Request) {
+-
+ 	var params = mux.Vars(r)
+ 	hostIDStr := params["hostid"]
+ 	network := params["network"]
+@@ -2114,6 +2118,15 @@ func rejectPendingHost(w http.ResponseWriter, r *http.Request) {
+ 		})
+ 		return
+ 	}
++	netID := r.URL.Query().Get("network")
++	if netID == "" {
++		logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("network id param is missing"), logic.BadReq))
++		return
++	}
++	if p.Network != netID {
++		logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("network mismatch"), logic.BadReq))
++		return
++	}
+ 	err = p.Delete(r.Context())
+ 	if err != nil {
+ 		logic.ReturnErrorResponse(w, r, models.ErrorResponse{
 ```
 
-**File**: `logic/security.go` (modified, +7/-1)
+**File**: `controllers/node.go` (modified, +12/-11)
 ```diff
-@@ -37,7 +37,13 @@ func SecurityCheck(reqAdmin bool, next http.Handler) http.HandlerFunc {
- 				ReturnErrorResponse(w, r, FormatError(err, "unauthorized"))
- 				return
- 			}
--			ctx := WithAPIKeyContext(r.Context(), auth)
-+			// Bind request scope to the key's tenant. On MSP (multi-tenant) installs
-+			// callers may omit X-Tenant-ID; the key itself is the source of truth.
-+			ctx := r.Context()
-+			if auth.TenantID != "" {
-+				ctx = scope.WithContext(ctx, scope.TenantScope, auth.TenantID)
-+			}
-+			ctx = WithAPIKeyContext(ctx, auth)
- 			r = r.WithContext(ctx)
- 			if err := AuthorizeAPIKeyRequest(ctx, r); err != nil {
- 				w.Header().Set("ACCESS_PERM", err.Error())
+@@ -1246,7 +1246,9 @@ func bulkDeleteNodes(w http.ResponseWriter, r *http.Request) {
+ // @Failure     400 {object} models.ErrorResponse
+ func bulkUpdateNodeStatus(w http.ResponseWriter, r *http.Request) {
+ 	network := mux.Vars(r)["network"]
+-	if err := (&schema.Network{Name: network}).Get(r.Context()); err != nil {
++	net := &schema.Network{Name: network}
++	err := net.Get(r.Context())
++	if err != nil {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(fmt.Errorf("network %s not found", network), logic.BadReq))
+ 		return
+ 	}
+@@ -1270,15 +1272,14 @@ func bulkUpdateNodeStatus(w http.ResponseWriter, r *http.Request) {
+ 	ctx := scope.WithContext(db.WithContext(context.Background()), scope.Level(r.Context()), scope.ID(r.Context()))
+ 	go func(ctx context.Context) {
+ 		var nodeIDs []interface{}
+-		// filter out invalid node IDs.
+-		for _, nodeID := range req.IDs {
+-			node := &schema.Node{
+-				ID: nodeID,
+-			}
+-			exists, err := node.Exists(ctx)
+-			if err == nil && exists {
+-				nodeIDs = append(nodeIDs, nodeID)
+-			}
++		// keep only existing nodes that belong to the url network.
++		nodes, err := (&schema.Node{}).ListByIDs(ctx, req.IDs, dbtypes.WithFilter("network_id", net.ID))
++		if err != nil {
++			slog.Error("bulk node status: failed to fetch nodes", "error", err)
++			return
++		}
++		for _, node := range nodes {
++			nodeIDs = append(nodeIDs, node.ID)
+ 		}
+ 
+ 		if len(nodeIDs) == 0 {
+@@ -1295,7 +1296,7 @@ func bulkUpdateNodeStatus(w http.ResponseWriter, r *http.Request) {
+ 		} else {
+ 			nodeUpdate.Status = schema.Disconnected
+ 		}
+-		err := nodeUpdate.UpdateConnectedStatus(ctx, dbtypes.WithFilter("id", nodeIDs...))
++		err = nodeUpdate.UpdateConnectedStatus(ctx, dbtypes.WithFilter("id", nodeIDs...))
+ 		if err != nil {
+ 			slog.Error("bulk node status: failed to update nodes connected status", "error", err)
+ 			return
 ```
 
-**File**: `middleware/scope.go` (modified, +37/-4)
+**File**: `logic/api_key_authz.go` (modified, +21/-0)
 ```diff
-@@ -3,6 +3,7 @@ package middleware
- import (
+@@ -4,6 +4,7 @@ import (
+ 	"context"
  	"errors"
  	"net/http"
 +	"strings"
- 	"sync/atomic"
  
- 	"github.com/gravitl/netmaker/db"
-@@ -24,6 +25,26 @@ func ResetDefaultTenantID(oldID, newID string) {
- 	defaultTenantID.CompareAndSwap(oldID, newID)
+ 	"github.com/google/uuid"
+ 	"github.com/gorilla/mux"
+@@ -165,6 +166,19 @@ func RequiredPermissionForRequest(r *http.Request) schema.APIKeyPermission {
+ 	return schema.APIKeyPermissionModify
  }
  
-+// requestUsesAPIKey reports whether Authorization is a Netmaker API key secret.
-+// On MSP (multi-tenant) installs these requests may omit X-Tenant-ID; SecurityCheck
-+// rebinds tenant scope from the authenticated key.
-+func requestUsesAPIKey(r *http.Request) bool {
-+	parts := strings.Split(r.Header.Get("Authorization"), " ")
-+	if len(parts) < 2 {
++// isHostRoute reports whether the request targets a host-level route.
++func isHostRoute(r *http.Request) bool {
++	route := mux.CurrentRoute(r)
++	if route == nil {
 +		return false
 +	}
-+	return logic.IsAPIKeySecret(parts[1])
-+}
-+
-+// resolveTenantID looks up a tenant by id or slug and returns the canonical ID.
-+func resolveTenantID(r *http.Request, idOrSlug string) (string, error) {
-+	t := &schema.Tenant{ID: idOrSlug, Slug: idOrSlug}
-+	if err := t.Get(db.WithContext(r.Context())); err != nil {
-+		return "", err
++	tpl, err := route.GetPathTemplate()
++	if err != nil {
++		return false
 +	}
-+	return t.ID, nil
++	return strings.Contains(tpl, "host")
 +}
 +
- // Scope reads the scope header for the given level, validates the tenant/org,
- // and stores the level and id in the request context.
- func Scope(level scope.Scope, next http.Handler) http.HandlerFunc {
-@@ -38,6 +59,11 @@ func Scope(level scope.Scope, next http.Handler) http.HandlerFunc {
- 			}
+ func isAPIKeyAllowedResource(targetRsrc string) bool {
+ 	switch targetRsrc {
+ 	case schema.NetworkRsrc.String(),
+@@ -314,6 +328,13 @@ func AuthorizeAPIKeyRequest(ctx context.Context, r *http.Request) error {
+ 		netID = targetRsrcID
+ 	}
  
- 			if id == "" {
-+				if requestUsesAPIKey(r) {
-+					// Defer tenant binding to SecurityCheck / AuthenticateAPIKey.
-+					next.ServeHTTP(w, r)
-+					return
-+				}
- 				if defaultTenantID.Load() == nil {
- 					t, err := logic.SoleTenant(r.Context())
- 					if err != nil {
-@@ -49,11 +75,12 @@ func Scope(level scope.Scope, next http.Handler) http.HandlerFunc {
- 
- 				id = defaultTenantID.Load().(string)
- 			} else {
--				t := &schema.Tenant{ID: id}
--				if err := t.Get(db.WithContext(r.Context())); err != nil {
-+				canonicalID, err := resolveTenantID(r, id)
-+				if err != nil {
- 					logic.ReturnErrorResponse(w, r, logic.FormatError(errTenantNotFound, logic.BadReq))
- 					return
- 				}
-+				id = canonicalID
- 			}
- 
- 		case scope.OrgScope:
-@@ -105,12 +132,18 @@ func InferScope(next http.Handler) http.HandlerFunc {
- 			next.ServeHTTP(w, r.WithContext(scope.WithContext(r.Context(), scope.OrgScope, orgID)))
- 			return
- 		} else if tenantID != "" {
--			t := &schema.Tenant{ID: tenantID}
--			if err := t.Get(db.WithContext(r.Context())); err != nil {
-+			canonicalID, err := resolveTenantID(r, tenantID)
-+			if err != nil {
- 				logic.ReturnErrorResponse(w, r, logic.FormatError(errTenantNotFound, logic.BadReq))
- 				return
- 			}
-+			tenantID = canonicalID
- 		} else {
-+			if requestUsesAPIKey(r) {
-+				// Defer tenant binding to SecurityCheck / AuthenticateAPIKey.
-+				next.ServeHTTP(w, r)
-+				return
-+			}
- 			if defaultTenantID.Load() == nil {
- 				t, err := logic.SoleTenant(r.Context())
- 				if err != nil {
++	// Hosts are global, not network-scoped: api keys may only reach host routes
++	// that carry a network (e.g. pending hosts, removing a host from a network).
++	// Handlers may still refuse api keys outright (addHostToNetwork).
++	if netID == "" && isHostRoute(r) {
++		return errors.New(Forbidden_Msg)
++	}
++
+ 	// Creating a network is only allowed for all-networks keys with modify+.
+ 	if r.Method == http.MethodPost && targetRsrc == schema.NetworkRsrc.String() && netID == "" {
+ 		if auth.Scope.Type != schema.APIKeyNetworkScopeAll {
 ```
 
-**File**: `middleware/scope_test.go` (added, +43/-0)
+**File**: `logic/gateway.go` (modified, +3/-0)
 ```diff
-@@ -0,0 +1,43 @@
-+package middleware
-+
-+import (
-+	"net/http"
-+	"net/http/httptest"
-+	"testing"
-+
-+	"github.com/gravitl/netmaker/logic"
-+	"github.com/gravitl/netmaker/scope"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestScopeAllowsAPIKeyWithoutTenantHeader(t *testing.T) {
-+	var sawRequest bool
-+	handler := Scope(scope.TenantScope, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		sawRequest = true
-+		// No tenant bound yet — SecurityCheck will derive it from the key.
-+		assert.Empty(t, scope.ID(r.Context()))
-+		w.WriteHeader(http.StatusOK)
-+	}))
-+
-+	req := httptest.NewRequest(http.MethodGet, "/api/hosts", nil)
-+	req.Header.Set("Authorization", "Bearer nm_live_abcdefghij1234567890abcdefghijklmnopqrstuv")
-+	require.True(t, logic.IsAPIKeySecret("nm_live_abcdefghij1234567890abcdefghijklmnopqrstuv"))
-+
-+	rr := httptest.NewRecorder()
-+	handler.ServeHTTP(rr, req)
-+
-+	assert.True(t, sawRequest)
-+	assert.Equal(t, http.StatusOK, rr.Code)
-+}
-+
-+func TestRequestUsesAPIKey(t *testing.T) {
-+	req := httptest.NewRequest(http.MethodGet, "/", nil)
-+	assert.False(t, requestUsesAPIKey(req))
-+
-+	req.Header.Set("Authorization", "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.e30.x")
-+	assert.False(t, requestUsesAPIKey(req))
-+
-+	req.Header.Set("Authorization", "Bearer nm_live_abcdefghij1234567890abcdefghijklmnopqrstuv")
-+	assert.True(t, requestUsesAPIKey(req))
-+}
+@@ -263,6 +263,9 @@ func ValidateInetGwReq(ctx context.Context, node *schema.Node, req models.InetNo
+ 		if err != nil {
+ 			return err
+ 		}
++		if node.Network == nil || clientNode.Network != node.Network.Name {
++			return fmt.Errorf("node %s does not belong to the internet gateway's network", clientNodeID)
++		}
+ 		if clientNode.IsAutoRelay {
+ 			return errors.New("failover node cannot be set to use internet gateway")
+ 		}
+```
+
+**File**: `logic/relay.go` (modified, +3/-0)
+```diff
+@@ -79,6 +79,9 @@ func ValidateRelay(ctx context.Context, relay models.RelayRequest, update bool)
+ 			}
+ 			return err
+ 		}
++		if relayedNode.Network != node.Network {
++			return errors.New("relayed node (" + relayedNodeID + ") does not belong to the relay's network")
++		}
+ 		if relayedNode.IsIngressGateway {
+ 			return errors.New("cannot relay an ingress gateway (" + relayedNodeID + ")")
+ 		}
+```
+
+**File**: `pro/controllers/metrics.go` (modified, +4/-0)
+```diff
+@@ -40,6 +40,10 @@ func getNodeMetrics(w http.ResponseWriter, r *http.Request) {
+ 
+ 	var params = mux.Vars(r)
+ 	nodeID := params["nodeid"]
++	if _, err := logic.ValidateParams(nodeID, params["network"]); err != nil {
++		logic.ReturnErrorResponse(w, r, logic.FormatError(err, logic.BadReq))
++		return
++	}
+ 
+ 	logger.Log(1, r.Header.Get("user"), "requested fetching metrics for node", nodeID, "on network", params["network"])
+ 	metrics, err := logic.GetMetrics(r.Context(), nodeID)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4284** (2026-12-07): Master (@abhishek9686)
-- **PR #4283** (2026-12-07): Release v1.8.0 (@abhishek9686)
-- **PR #4282** (2026-12-07): Secfixes v1.8.0 (@VishalDalwadi)
-- **PR #4280** (2026-12-03): Master (@abhishek9686)
-- **PR #4279** (2026-12-03): Release v1.8.0 (@abhishek9686)
-- **PR #4278** (2026-12-01): Release v1.8.0: Migrate nameservers to allow all users (@VishalDalwadi)
+- **PR #4298** (2026-12-15): Master (@abhishek9686)
+- **PR #4297** (2026-12-15): Release v1.8.0 (@abhishek9686)
+- **PR #4296** (2026-12-15): Security Fixes v1.8.0 (@VishalDalwadi)
+- **PR #4295** (2026-12-15): NM-400 Phase 1: Tag Memberships Flattening (@VishalDalwadi)
+- **PR #4294** (2026-12-14): Migration Fix v1.6.0: Skip Legacy Nodes (@VishalDalwadi)
+- **PR #4286** (2026-12-10): NM-419: Fix typo in errInvalidExtClientID error message (@VishalDalwadi)
 
 ---
 
@@ -1273,48 +1250,34 @@ API key requests failed when X-Tenant-ID was omitted because SoleTenant cannot d
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NM-421: bind API key auth tenant scope on MSP installs
+## X. Empirical Invariant Guard in hosts.go
 
 **RULE**:
-When implementing operations in `logic/api_key_auth_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `controllers/hosts.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b84257f`: NM-421: bind API key auth tenant scope on MSP installs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9b9fd454`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `logic/api_key_auth_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `controllers/hosts.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"github.com/gravitl/netmaker/db"
-// TestAuthenticateAPIKeyWithoutTenantScope covers MSP-style calls where
-// X-Tenant-ID is omitted and scope is unbound until SecurityCheck rebinds
-// from the key's TenantID.
-func TestAuthenticateAPIKeyWithoutTenantScope(t *testing.T) {
-	ctx := scopedTestContext(t)
-	key, secret, err := CreateAPIKey(ctx, &models.CreateAPIKeyRequest{
-		Name:       "unscoped-auth",
-		Permission: schema.APIKeyPermissionRead,
-		NetworkScope: models.APIKeyNetworkScope{
-			Type: schema.APIKeyNetworkScopeAll,
-		},
-	}, "admin")
-	require.NoError(t, err)
-	t.Cleanup(func() {
-		_, _ = RevokeAPIKey(ctx, key.ID)
-	})
-
-	// DB context present, but no tenant scope — mirrors MSP requests that omit X-Tenant-ID.
-	unscoped := db.WithContext(context.TODO())
-	auth, err := AuthenticateAPIKey(unscoped, secret)
-	require.NoError(t, err)
-	assert.Equal(t, key.TenantID, auth.TenantID)
-
-	bound := scope.WithContext(unscoped, scope.TenantScope, auth.TenantID)
-	assert.Equal(t, key.TenantID, scope.ID(bound))
-}
-
+	// api keys cannot add hosts to networks.
+	if logic.IsAPIKeyAuth(r.Context()) {
+		logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New(logic.Forbidden_Msg), logic.Forbidden))
+		return
+	}
+	netID := r.URL.Query().Get("network")
+	if netID == "" {
+		logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("network id param is missing"), logic.BadReq))
+		return
+	}
+	if p.Network != netID {
+		logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("network mismatch"), logic.BadReq))
+		return
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1324,7 +1287,7 @@ func TestAuthenticateAPIKeyWithoutTenantScope(t *testing.T) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b84257f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9b9fd454` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

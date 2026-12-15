@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T15:07:25.418Z",
+  "updated_at": "2026-12-15T15:21:00.704Z",
   "stats": {
-    "total_discovered": 18683,
-    "approved_pending_harvest": 17774,
+    "total_discovered": 18685,
+    "approved_pending_harvest": 17776,
     "harvested_count": 0,
     "rejected_count": 909,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17712,
+      "COMMUNITY_AND_EXPERT": 17714,
       "OFFICIAL_DOCUMENTATION": 553,
       "STANDARDS_AND_SPECIFICATIONS": 235,
       "ENGINEERING_BLOGS": 10,
@@ -404693,6 +404693,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/defguard-defguard-learnings.md",
         "fileName": "defguard-defguard-learnings.md"
+      }
+    },
+    "SRC-4BCBED01D818": {
+      "id": "SRC-4BCBED01D818",
+      "url": "https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+      "title": "https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T15:20:59.437Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings.md",
+        "fileName": "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings.md"
+      }
+    },
+    "SRC-239B149CE620": {
+      "id": "SRC-239B149CE620",
+      "url": "https://github.com/siderolabs/talos/issues/15301",
+      "title": "https://github.com/siderolabs/talos/issues/15301",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T15:21:00.704Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
+        "fileName": "siderolabs-talos-learnings.md"
       }
     }
   }

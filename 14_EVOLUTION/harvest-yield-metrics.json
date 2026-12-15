@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T15:07:15.065Z",
-  "total_cycles_completed": 18024,
-  "total_learnings_persisted": 18024,
-  "total_rules_promoted": 15352,
+  "last_updated": "2026-12-15T15:20:54.813Z",
+  "total_cycles_completed": 18028,
+  "total_learnings_persisted": 18028,
+  "total_rules_promoted": 15355,
   "history": [
-    {
-      "timestamp": "2026-12-14T15:34:09.114Z",
-      "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
-      "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T15:34:12.177Z",
-      "repository": "erkamyaman/rust-anything",
-      "learningId": "learn-github-erkamyaman-rust-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T15:34:19.106Z",
-      "repository": "ParthJadhav/app-store-screenshots",
-      "learningId": "learn-github-parthjadhav-app-store-screenshots",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T15:34:23.364Z",
-      "repository": "karmada-io/karmada",
-      "learningId": "learn-github-karmada-io-karmada",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T15:34:23.755Z",
       "repository": "mitmproxy/mitmproxy",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-15T15:07:15.065Z",
       "repository": "ShayanAbbas1/dbdelve",
       "learningId": "learn-github-shayanabbas1-dbdelve",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T15:20:36.319Z",
+      "repository": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+      "learningId": "learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T15:20:48.956Z",
+      "repository": "siderolabs/talos",
+      "learningId": "learn-github-siderolabs-talos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T15:20:51.126Z",
+      "repository": "gravitl/netmaker",
+      "learningId": "learn-github-gravitl-netmaker",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T15:20:54.813Z",
+      "repository": "StarRocks/starrocks",
+      "learningId": "learn-github-starrocks-starrocks",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

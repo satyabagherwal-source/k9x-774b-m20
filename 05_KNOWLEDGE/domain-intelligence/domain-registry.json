@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T15:07:26.380Z",
-  "total_records": 4124,
+  "last_updated": "2026-12-15T15:21:03.490Z",
+  "total_records": 4126,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1375,
+      "total": 1377,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1490,7 +1490,9 @@
         "domain_intelligence-research-knowledge-intelligence-hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3",
         "DOM-D-D8D55741",
         "DOM-D-02D5EA94",
-        "DOM-D-1C608839"
+        "DOM-D-1C608839",
+        "domain_intelligence-research-knowledge-intelligence-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-",
+        "domain_intelligence-research-knowledge-intelligence-hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gg"
       ]
     },
     "E": {
@@ -14829,8 +14831,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "d996cef51248948275a39ed4371f2b4027ef7731ec217eafa0d5c11566ad6223",
-      "created_at": "2026-12-14T11:48:25.627Z"
+      "content_hash": "4652af8b263c9f79ad2a95391c762d5270e105c0403248c365d58f34cda5cbfa",
+      "created_at": "2026-12-15T15:20:49.885Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -14951,8 +14953,8 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-learnings-technical-construction-intelligence-siderolabs-talos-.md",
       "repository": "siderolabs-talos-learnings",
-      "content_hash": "399b745efb17808fad18b93ea04933b04d2f720c93686fcb97ef4a998dc65f09",
-      "created_at": "2026-12-14T11:48:36.507Z"
+      "content_hash": "05d704564fb5660579a19588eddb7d8a072d0bd00b839c2e67b4b469e4310ecd",
+      "created_at": "2026-12-15T15:21:01.676Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants",
@@ -18685,8 +18687,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "a3534dbfa2fdc239398e9e7da92fdae95c3fe195a63d1162389ed6b8d60a0265",
-      "created_at": "2026-12-14T08:20:42.853Z"
+      "content_hash": "3cbcb67c4ffae5ea3d030399ef61aaa498b0e983db949a354b77d93f33e44c28",
+      "created_at": "2026-12-15T15:20:55.699Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -22451,8 +22453,8 @@
       "title": "Content & Information Intelligence: gravitl-netmaker-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-learnings-content-information-intelligence-gravitl-netmaker-lea.md",
       "repository": "gravitl-netmaker-learnings",
-      "content_hash": "0edc82ecdb9a1731291c050f5ed49bb95f895bae142b9dc8ad475842de536d06",
-      "created_at": "2026-12-10T01:24:56.293Z"
+      "content_hash": "e02ca274c16047670311f1daf9a8c719792a8156123ce411606cb403522c89a3",
+      "created_at": "2026-12-15T15:21:03.490Z"
     },
     "domain_intelligence-architecture-intelligence-tuist-tuist-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tuist-tuist-core-invariants",
@@ -29579,8 +29581,8 @@
       "title": "Content & Information Intelligence: gravitl/netmaker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-content-information-intelligence-gravitl-netmaker-core-invarian.md",
       "repository": "gravitl/netmaker",
-      "content_hash": "919895a1820b52fa96c122e002826c66703ca9154a09af988424a0b918c7fd81",
-      "created_at": "2026-12-15T06:36:10.343Z"
+      "content_hash": "28822672e4db8bb82c23266c2b4de31a8ba4a9c11d94068d634e1a5bee695283",
+      "created_at": "2026-12-15T15:20:51.999Z"
     },
     "DOM-D-8E8B1BED": {
       "record_id": "DOM-D-8E8B1BED",
@@ -73337,6 +73339,24 @@
       "repository": "walidboulanouar-freefall-learnings",
       "content_hash": "75babf858d09ed3b159bc4fd188ec788e042225442fd423cde745de0fd80e040",
       "created_at": "2026-12-15T14:36:04.088Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-research-knowledge-intelligen.md",
+      "repository": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+      "content_hash": "a44ccd59ed8ecbb41a54700d1c7ca595aa2585ab5b3c30dcf8eaf53395268c56",
+      "created_at": "2026-12-15T15:20:36.812Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gg": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gg",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings-research-knowledge-.md",
+      "repository": "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings",
+      "content_hash": "99399fd588eb3255a2a142ed9aaa25820ad8a098ae5765505c67769900f5f401",
+      "created_at": "2026-12-15T15:21:00.016Z"
     }
   }
 }
