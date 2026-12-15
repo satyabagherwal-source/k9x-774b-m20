@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T08:05:06.376Z",
+  "last_updated": "2026-12-15T08:20:02.619Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7686,14 +7686,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-webrtc-rs-webrtc",
-      "content_hash": "0f28a65ed278b611500dfb0339aa124fdb22aa3fec4adb490f81ce79d682e1f2",
-      "verified_at": "2026-12-13T22:03:09.494Z",
+      "content_hash": "20ab3c15447bf2e48d8ca573aac6f03caf05feb860714d82bb04660388269fce",
+      "verified_at": "2026-12-15T08:19:06.874Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T22:03:09.494Z"
+      "last_updated": "2026-12-15T08:19:06.874Z"
     },
     "midudev/preguntas-entrevista-react": {
       "repository": "midudev/preguntas-entrevista-react",
@@ -8931,14 +8931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vespa-engine-vespa",
-      "content_hash": "88ded3f792ac3f3cab1b7db359b991fe45c7f34405d403628ed8884e8c9029d7",
-      "verified_at": "2026-12-14T04:00:48.372Z",
+      "content_hash": "3d88bc08f47e569644fcdab1d5f3653cc41ed2e6abe2a817f745c40926e14e8a",
+      "verified_at": "2026-12-15T08:20:02.618Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T04:00:48.372Z"
+      "last_updated": "2026-12-15T08:20:02.618Z"
     },
     "radix-ui/themes": {
       "repository": "radix-ui/themes",

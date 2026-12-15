@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-15T08:05:38.334Z",
+  "updated_at": "2026-12-15T08:21:26.067Z",
   "statistics": {
-    "total_nodes": 986,
+    "total_nodes": 988,
     "total_edges": 354,
     "domain_distribution": {
       "D": 503,
       "M": 1,
-      "H": 244,
+      "H": 246,
       "J": 30,
       "K": 85,
       "L": 23,
@@ -21974,6 +21974,50 @@
       ],
       "created_at": "2026-12-15T08:05:38.334Z",
       "updated_at": "2026-12-15T08:05:38.334Z"
+    },
+    "DOM-H-E4C0EAF4": {
+      "id": "DOM-H-E4C0EAF4",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Driver Event Loop Panic on Async Socket Recv Disruption (BUG-SOCK-02)",
+      "summary": "`poll_recv` errors were handled with direct termination (`return Poll::Ready(Err(e))`) or treated as fatal unrecoverable conditions inside t -> UDP sockets are inherently connectionless; OS network stacks frequently surface ICMP port unreachable notifications via `recv` on subsequent",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://webrtc-rs-webrtc/webrtc-rs-webrtc-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-15T08:20:07.420Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (webrtc-rs-webrtc)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-15T08:20:41.401Z",
+      "updated_at": "2026-12-15T08:20:41.401Z"
+    },
+    "DOM-H-D98B4473": {
+      "id": "DOM-H-D98B4473",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Algorithmic Complexity Degeneracy in Tensor Subspace Parser (BUG-VESPA-TENSOR-02)",
+      "summary": "Structural discovery logic lacked position locality; it scanned globally ahead into the raw input buffer rather than testing immediate looka -> Parsing state machines must operate exclusively on immediate local context. Global index searches inside recursive or looping sub-parsers ar",
+      "confidence": 0.9,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://vespa-engine-vespa/vespa-engine-vespa-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-15T08:20:44.743Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (vespa-engine-vespa)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-15T08:21:26.067Z",
+      "updated_at": "2026-12-15T08:21:26.067Z"
     }
   },
   "edges": [

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T08:05:06.369Z",
-  "total_cycles_completed": 17973,
-  "total_learnings_persisted": 17973,
-  "total_rules_promoted": 15297,
+  "last_updated": "2026-12-15T08:20:02.615Z",
+  "total_cycles_completed": 17975,
+  "total_learnings_persisted": 17975,
+  "total_rules_promoted": 15303,
   "history": [
-    {
-      "timestamp": "2026-12-14T10:21:09.645Z",
-      "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
-      "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T10:22:25.126Z",
-      "repository": "goharbor/harbor",
-      "learningId": "learn-github-goharbor-harbor",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T10:45:51.127Z",
       "repository": "tokio-rs/tokio",
@@ -1403,6 +1389,20 @@
       "repository": "MariaDB/server",
       "learningId": "learn-github-mariadb-server",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T08:19:06.871Z",
+      "repository": "webrtc-rs/webrtc",
+      "learningId": "learn-github-webrtc-rs-webrtc",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T08:20:02.615Z",
+      "repository": "vespa-engine/vespa",
+      "learningId": "learn-github-vespa-engine-vespa",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

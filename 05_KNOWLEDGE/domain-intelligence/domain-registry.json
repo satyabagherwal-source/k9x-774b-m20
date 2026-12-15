@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T08:05:46.202Z",
-  "total_records": 4108,
+  "last_updated": "2026-12-15T08:21:29.766Z",
+  "total_records": 4112,
   "domains": {
     "A": {
       "total": 40,
@@ -2340,7 +2340,7 @@
       ]
     },
     "H": {
-      "total": 1080,
+      "total": 1084,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3421,7 +3421,11 @@
         "domain_intelligence-technical-construction-intelligence-nitrictech-nitric-core-invariants",
         "domain_intelligence-technical-construction-intelligence-nitrictech-nitric-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-trailbaseio-trailbase-learnings-core-invaria",
-        "DOM-H-BDB0F47D"
+        "DOM-H-BDB0F47D",
+        "domain_intelligence-technical-construction-intelligence-vespa-engine-vespa-core-invariants",
+        "DOM-H-E4C0EAF4",
+        "DOM-H-D98B4473",
+        "domain_intelligence-technical-construction-intelligence-vespa-engine-vespa-learnings-core-invariants"
       ]
     },
     "I": {
@@ -13499,8 +13503,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "0a2e1f11db8d892f8f8cfefcd6827f723b510264491c75294b2433b71364a0d2",
-      "created_at": "2026-12-15T05:49:51.409Z"
+      "content_hash": "a09fb52dddefe9063e7988e1676fc20ff8b4c9de5c1afb7842fc532a777af1a2",
+      "created_at": "2026-12-15T08:21:29.766Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -52461,8 +52465,8 @@
       "title": "Technical Construction Intelligence: webrtc-rs/webrtc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrtc-rs-webrtc-technical-construction-intelligence-webrtc-rs-webrtc-core-invar.md",
       "repository": "webrtc-rs/webrtc",
-      "content_hash": "52e31b92b529ebca29509c83426f12b0ed88e8e5edc1b45f1e049a3319ba1525",
-      "created_at": "2026-12-13T22:03:10.466Z"
+      "content_hash": "cea5e00ed3d5b1e2f00f5e2ec2ed51c3226595f66d080341ca790be3cc25294d",
+      "created_at": "2026-12-15T08:19:08.120Z"
     },
     "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-learnings-core-invariants",
@@ -52470,8 +52474,8 @@
       "title": "Technical Construction Intelligence: webrtc-rs-webrtc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrtc-rs-webrtc-learnings-technical-construction-intelligence-webrtc-rs-webrtc-.md",
       "repository": "webrtc-rs-webrtc-learnings",
-      "content_hash": "51294425accf1d3c472177cdae47f4870e6efdf96e08a2d24a511ac3ab966d70",
-      "created_at": "2026-12-13T22:03:22.484Z"
+      "content_hash": "b8ef996d94b7d7e07032bfe74a8d2859f0be27cbcd381544b37a1d0cf929fdac",
+      "created_at": "2026-12-15T08:20:44.111Z"
     },
     "DOM-D-D07C6E5F": {
       "record_id": "DOM-D-D07C6E5F",
@@ -72945,6 +72949,92 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-15T08:05:38.287Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-vespa-engine-vespa-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-vespa-engine-vespa-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: vespa-engine/vespa Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vespa-engine-vespa-technical-construction-intelligence-vespa-engine-vespa-core-i.md",
+      "repository": "vespa-engine/vespa",
+      "content_hash": "5c74dc9e653c64d1e715c9bb426add5ea176004623b9bc167ea9ecfab6ee7bd5",
+      "created_at": "2026-12-15T08:20:03.890Z"
+    },
+    "DOM-H-E4C0EAF4": {
+      "record_id": "DOM-H-E4C0EAF4",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Driver Event Loop Panic on Async Socket Recv Disruption (BUG-SOCK-02)",
+      "content": "UDP sockets are inherently connectionless; OS network stacks frequently surface ICMP port unreachable notifications via `recv` on subsequent read calls. A robust UDP driver must never treat connection reset/refused errors as fatal socket failures.",
+      "content_hash": "116230c6f2d2b0426f50d008f1882f1f8063389a7893ba794c4096e53d0cb2c3",
+      "summary": "`poll_recv` errors were handled with direct termination (`return Poll::Ready(Err(e))`) or treated as fatal unrecoverable conditions inside t -> UDP sockets are inherently connectionless; OS network stacks frequently surface ICMP port unreachable notifications via `recv` on subsequent",
+      "provenance": {
+        "source_uri": "project://webrtc-rs-webrtc/webrtc-rs-webrtc-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-15T08:20:07.420Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (webrtc-rs-webrtc)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Closed Issue #777: *\"better handling on socket recv error\"*."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-15T08:20:41.334Z"
+    },
+    "DOM-H-D98B4473": {
+      "record_id": "DOM-H-D98B4473",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Algorithmic Complexity Degeneracy in Tensor Subspace Parser (BUG-VESPA-TENSOR-02)",
+      "content": "Parsing state machines must operate exclusively on immediate local context. Global index searches inside recursive or looping sub-parsers are catastrophic complexity hazards.",
+      "content_hash": "a3bcf672fd73a0323a2b109c1744a7d009f77c7efa972f655aece8595e2c106d",
+      "summary": "Structural discovery logic lacked position locality; it scanned globally ahead into the raw input buffer rather than testing immediate looka -> Parsing state machines must operate exclusively on immediate local context. Global index searches inside recursive or looping sub-parsers ar",
+      "provenance": {
+        "source_uri": "project://vespa-engine-vespa/vespa-engine-vespa-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-15T08:20:44.743Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (vespa-engine-vespa)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `6adce171`. Files: `TensorParser.java`, `TensorParserTestCase.java`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.9,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-15T08:21:26.005Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-vespa-engine-vespa-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-vespa-engine-vespa-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: vespa-engine-vespa-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vespa-engine-vespa-learnings-technical-construction-intelligence-vespa-engine-ve.md",
+      "repository": "vespa-engine-vespa-learnings",
+      "content_hash": "6c20f392422e542e7565718bf1e7cb3c994ba6a6a15520a24e072b4b40b7d8db",
+      "created_at": "2026-12-15T08:21:27.652Z"
     }
   }
 }

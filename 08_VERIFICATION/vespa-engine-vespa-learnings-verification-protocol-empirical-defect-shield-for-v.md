@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T08:10:55.005Z",
+  "timestamp": "2026-12-15T08:21:26.424Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-vespa-engine-vespa-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [vespa-engine-vespa-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T08:10:55.005Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T08:21:26.424Z`  
 > **Learning ID**: `LEARN-EVO-vespa-engine-vespa-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source**: github ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
-> **Source Version**: `cfd26b13`  
+> **Source Version**: `2158bdfb`  
 > **License**: Apache-2.0  
 > **Synthesized By**: google-gemini-cloud-agent  
-> **Timestamp**: 2026-12-12T08:10:04.462Z  
+> **Timestamp**: 2026-12-15T08:19:59.186Z  
 > **Learning ID**: `learn-github-vespa-engine-vespa`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,333 +43,401 @@ PROVENANCE_END -->
 
 ## 1. Executive Forensic Architecture & System Mechanics
 
-### Exact Technical Problem
-Vespa solves the low-latency (sub-100ms), high-throughput distributed serving problem across heterogeneous data representations: dense/sparse tensors, approximate nearest neighbor (ANN) vector indices (HNSW), inverted lexical indexes, and structured document stores. The system evaluates ML models (ONNX, lightGBM, XGBoost, TensorFlow, native tensor expressions) at scale directly over millions of candidate documents per query while simultaneously handling continuous real-time mutations without read/write starvation.
+Vespa is a distributed computation, storage, and real-time serving engine optimized for high-throughput, low-latency evaluation of machine-learned ranking models, vector search (HNSW), structured lexical search, and tensor transformations over billions of documents. 
 
-### Architectural Subsystems and Boundaries
 ```
-+---------------------------------------------------------------------------------------+
-|                                    Stateless Tier                                     |
-|  [Container Clusters (Java / JNI)]                                                    |
-|  - Request parsing & rewriting (SelectParser, YQL, JSON)                              |
-|  - Linguistics analysis (tokenization, stemming, normalization, CJK/Thai segmenters)   |
-|  - Searcher chains & Federation                                                       |
-|  - First-phase dispatch & schema routing                                              |
-+-------------------------------------------+-------------------------------------------+
-                                            | RPC / FPack / Protobuf (Slobrok naming)
-                                            v
-+---------------------------------------------------------------------------------------+
-|                                    Stateful Tier                                      |
-|  [Content Clusters (C++ searchcore / searchlib / proton)]                             |
-|  - Document Store (Summary files, write-ahead logs / TLS)                             |
-|  - Memory-mapped Attributes & HNSW Vector Indexes                                     |
-|  - FastBit / BitVector / Posting lists (Inverted index)                               |
-|  - Match Engine & Two-phase Ranking Framework                                         |
-+-------------------------------------------+-------------------------------------------+
-                                            ^
-                                            | Control Plane / REST v2
-+-------------------------------------------+-------------------------------------------+
-|                                 Control & Topology                                    |
-|  [Cluster Controller (Java)] <---> [Vespa CLI / Go Tooling (client/go)]              |
-|  - Fleet state generation: User State + Unit State -> Generated Cluster State         |
-|  - Bucket distribution algorithms & maintenance coordinators                          |
-|  - Safe-mode state transitions (preventing partition under-replication)               |
-+---------------------------------------------------------------------------------------+
+                                 +-----------------------------+
+                                 |  Config Server Cluster      |
+                                 |  (cloud.config.model RPC)   |
+                                 +--------------+--------------+
+                                                |
+                         +----------------------+----------------------+
+                         |                                             |
+                         v                                             v
+         +-------------------------------+             +-------------------------------+
+         | Stateless Container Cluster   |             | Cluster Controller Cluster    |
+         | (Java JDisc / OSGi Serving)   |             | (Fleet Coordination REST API) |
+         +---------------+---------------+             +---------------+---------------+
+                         |                                             |
+         +---------------+---------------------------------------------+
+         |
+         +---------------------------------------+
+         |                                       |
+         v                                       v
++------------------+                   +--------------------+
+| Distributor Node |                   | Content Node       |
+| (Bucket routing) |                   | (C++ searchcore)   |
++--------+---------+                   +---------+----------+
+         |                                       |
+         +------------------->+<-----------------+
+                              |
+                     +--------v---------+
+                     | Proton / Vespalib|
+                     | Dense/Sparse     |
+                     | Tensor Engine    |
+                     +------------------+
 ```
 
-### Critical Subsystem Abstractions
-1. **Container Query AST**: Built around `Item` nodes (`WordItem`, `PhraseItem`, `PhraseSegmentItem`, `WeakAndItem`, `SameElementItem`). Maintains strict immutability of grammar profiles and explicit phrase annotations during query rewriting pipelines.
-2. **Cluster Controller Triad State Machine**: Every node's effective status is resolved via three decoupled layers:
-   - `Unit State`: Node status observed by the cluster controller daemon heartbeat.
-   - `User State`: Administrator-defined desired state (`up`, `down`, `maintenance`, `retired`).
-   - `Generated State`: Algorithmic consensus state broadcast to the fleet, accounting for replica quorum and transition safety.
-3. **Hardware-Aligned BitVector Mechanics**: Core posting lists and match masks leverage strict CPU cache-line alignment and guard bits to ensure zero-branch bitwise loops without buffer overreads.
+### Subsystem Boundaries & Decoupling
+1. **Stateless Container Core (`jdisc`, Java)**: Orchestrates query evaluation, request routing, fan-out/fan-in aggregation, document processing, and schema validation. Houses the Schema Language Server (`integration/schema-language-server`) and tensor computation graphs (`vespajlib/com/yahoo/tensor`).
+2. **Distributed Content Engine (C++ `searchcore`, `storage`)**: Implements inverted indices, memory-mapped attribute vectors, HNSW index graphs, and raw document stores (`proton`). Sub-allocates memory using custom low-level primitives (`vespalib::BitVector`, memory pools).
+3. **Fleet & Cluster Controller (`client/go/internal/admin/clusterstate`)**: Centralized consensus and cluster state computation. Tracks three distinct lifecycle states for every storage node:
+   - *Unit State*: The raw operational health observed directly by the cluster controller daemon.
+   - *User State*: Administrative or operator overrides (e.g., maintenance, retired, down).
+   - *Generated State*: The converged, authoritative cluster state derived from Unit and User states via deterministic arbitration matrix logic, distributed cluster-wide to all distributors and content nodes.
+4. **Configuration Server (`cloud.config.model`)**: Compiles declarative application packages (`services.xml`, `schema.sd`) into immutable, versioned dependency-injected model graphs pushed via RPC to container and content nodes.
 
 ---
 
 ## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### 1. Relative-to-Absolute Scope Resolution in Nested Query ASTs
+### 1. Invariant Sub-Grammar Delimiter Isolation Rule
 **RULE**:
-When parsing hierarchical or scope-isolated query operators (e.g., `sameElement`, nested JSON fields, sub-document joins), all schema metadata, field analyzers, and linguistics profiles MUST be resolved against the fully qualified canonical path before delegating parsing to sub-parsers or term segmenters. Sub-parsers MUST NOT attempt unqualified identifier resolution on child field names.
+When embedding a grammar parser or sub-language consumer within an enclosing block-structured host grammar, the sub-grammar consumer MUST NOT execute lookahead across or consume closing delimiters of the enclosing host block. Sub-token consumers MUST enforce strict delimiter termination polarity via an explicit consumption mode enum (`ConsumeMode`) rather than binary flags (`multiline`).
 
 **WHY**:
-Child nodes inside scoped operators only carry unqualified, relative field identifiers (e.g., `name` instead of `people.name`). If a tokenizer or sub-parser attempts to look up indexing profiles using the local relative name, the lookup fails silently, falling back to global defaults. This silently discards language-specific tokenizers, custom stemmers, and normalization tables, producing corrupted search queries that fail to match indexed tokens.
+Consuming tokens blindly to the end of a line or stream swallows structural delimiters belonging to outer scopes (e.g., closing braces `}` of an enclosing block like `first-phase { expression: nativeRank }`). This leads to cascaded AST corruption, token misalignment, and spurious syntax errors where the parser reports missing enclosing braces while the true defect was premature consumption by an inner heuristic scanner.
 
 **WHEN TO APPLY**:
-Applies to any AST parser, query planner, or ORM compiler in systems supporting nested structs, multi-level JSON fields, or sub-document queries (Java, C++, Go, Rust, TypeScript).
+Compilers, Language Server Protocol (LSP) parsers, DSL interpreters, template processors, and configuration deserializers where embedded expressions share boundary tokens with outer blocks.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
-// Production-grade pattern from com.yahoo.search.query.SelectParser
-private Item buildText(String field, String key, Inspector value) {
-    String grammar = getAnnotation(GRAMMAR, annotations, String.class, "linguistics");
-    QueryType queryType = buildQueryType(grammar, annotations);
-
-    // CRITICAL INVARIANT: Inside scoped elements (sameElement), field is relative.
-    // Explicitly resolve the full path against the schema index facts before sub-tokenization.
-    if (queryType.getProfile() == null && field != null && insideSameElement) {
-        queryType = queryType.setProfile(linguisticsProfileFor(field));
-    }
-
-    Item item = parseTextWithQueryType(field, value, queryType);
-    propagateTextAnnotations(annotations, item);
-
-    // Explicit request must be preserved across natural language segmenters
-    if (queryType.getComposite() == QueryType.Composite.phrase) {
-        if (item instanceof PhraseItem phrase) {
-            phrase.setExplicit(true);
-        } else if (item instanceof PhraseSegmentItem segment) {
-            segment.setExplicit(true);
-        }
-    }
-    return item;
+// Production-grade consume mode decoupling from Vespa SchemaParser
+public enum ConsumeMode {
+    /** Ends at a newline or immediately before an unbalanced right brace (EXPRESSION_SL). */
+    EXPRESSION_LINE,
+    /** Ends before the unbalanced right brace closing the block (EXPRESSION_ML). */
+    EXPRESSION_BLOCK,
+    /** Ends at a newline or before ANY right brace (*FEATURES_SL). */
+    FEATURE_LIST_LINE,
+    /** Ends before the first right brace encountered (*FEATURES_ML). */
+    FEATURE_LIST_BLOCK,
+    /** Ends at a newline only without looking at braces. */
+    LINE
 }
 
-private String linguisticsProfileFor(String field) {
-    String queryAssignedProfile = environment.getType().getProfile();
-    if (queryAssignedProfile != null) return queryAssignedProfile;
-    // CRITICAL: Must use indexOf() which accounts for sameElement context path,
-    // NOT indexFactsSession.getIndex(field) which only looks up top-level fields.
-    Index index = indexOf(field);
-    if (index == null) return null;
-    return index.getLinguisticsProfile();
+private SubLanguageData consumeRankingExpression(ConsumeMode mode) {
+    boolean singleLine = (mode != ConsumeMode.EXPRESSION_BLOCK && mode != ConsumeMode.FEATURE_LIST_BLOCK);
+    boolean isFeatureList = (mode == ConsumeMode.FEATURE_LIST_LINE || mode == ConsumeMode.FEATURE_LIST_BLOCK);
+    boolean isExpression = (mode == ConsumeMode.EXPRESSION_LINE || mode == ConsumeMode.EXPRESSION_BLOCK);
+    int braceLevel = 0;
+
+    // Invariant: Break BEFORE consuming the boundary token so host grammar parser owns it
+    while (getToken(1).getType() != TokenType.EOF) {
+        TokenType type = getToken(1).getType();
+
+        if (singleLine && type == TokenType.NL) break;
+        if (isFeatureList && type == TokenType.RBRACE) break;
+
+        if (isExpression) {
+            if (type == TokenType.LBRACE) ++braceLevel;
+            if (type == TokenType.RBRACE && --braceLevel < 0) break;
+        }
+
+        lastConsumedToken = nextToken(lastConsumedToken);
+    }
+    return buildSubLanguageData();
 }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
-// ANTI-PATTERN: Passing raw relative fields to the index facts dictionary.
-// If field is "name" inside struct "people", this returns null and falls back to default linguistics!
-private Item buildTextBroken(String relativeField, Inspector value) {
-    QueryType queryType = buildQueryType("linguistics", annotations);
-    // BUG: Index dictionary has "people.name", not "name". Profile lookup fails!
-    Index index = indexFactsSession.getIndex(relativeField);
-    if (index != null) {
-        queryType = queryType.setProfile(index.getLinguisticsProfile());
+// ANTI-PATTERN: Binary flags and line-swallowing loops
+private SubLanguageData consumeRankingExpressionBad(boolean multiline) {
+    int braceLevel = multiline ? 1 : 0;
+    while (getToken(1).getType() != TokenType.EOF) {
+        // HAZARD: Swallows enclosing '}' if written on the same line!
+        if (!multiline && getToken(1).getType() == TokenType.NL) break;
+        if (getToken(1).getType() == TokenType.LBRACE) ++braceLevel;
+        if (getToken(1).getType() == TokenType.RBRACE) --braceLevel;
+        if (multiline && braceLevel <= 0) break;
+        lastConsumedToken = nextToken(lastConsumedToken);
     }
-    return parseText(relativeField, value, queryType);
 }
 ```
 
 **VERIFICATION METHOD**:
-Enforce AST integration tests verifying that struct sub-fields inherit exact non-default stemmers and tokenizers:
+Execute an automated AST round-trip assertion verifying that single-line nested statements preserve exact AST token boundaries and do not emit missing-token diagnostics:
 ```java
 @Test
-void verifyNestedStructLinguisticsResolution() {
-    var tokenizer = new MockTokenizer();
-    tokenizer.putTokens("noStemProfile", "registered nurse", "registered", "nurse");
-    var parser = createParserWithStructProfile("people.name", "noStemProfile", tokenizer);
-    
-    Item parsed = parser.parse("{ \"contains\": [ \"people\", { \"sameElement\": [ " +
-                               "{ \"contains\": [ \"name\", { \"text\": \"registered nurse\" } ] } ] } ] }");
-    assertEquals(List.of("noStemProfile"), tokenizer.getProfilesUsed());
-    assertFalse(tokenizer.getProfilesUsed().contains("default"));
+void verifySingleLineEnclosingBraceNotSwallowed() {
+    var parseResult = parseString("rank-profile r { first-phase { expression: nativeRank } }");
+    assertEquals(0, parseResult.diagnostics().size(), "Enclosing brace must not be swallowed");
 }
 ```
 
 ---
 
-### 2. Dual-Sentry Guard Bits for Bounded Bitwise Scanning
+### 2. Sentinel Polarity & Directional Invariant Rule
 **RULE**:
-Bit arrays and vectorized bitsets using sentinel guard bits for branchless loops MUST define distinct sentinels matching the inversion polarity of the search (`1` for `getNextBit` / finding set bits; `0` for `getNextFalseBit` / finding cleared bits) OR verify loop bounds before reading the guard word. Code MUST NOT use a single `1`-bit guard as a universal termination condition when searching for false bits (`0`).
+Memory guard bits (sentinels) allocated at buffer endpoints MUST match the scan polarity of the iteration algorithm, OR the search loop MUST be bounded by an explicit hardware/word-length invariant. A sentinel set to bit value `1` MUST NOT be used as the termination condition for zero-bit (`getNextFalseBit`) searches.
 
 **WHY**:
-When scanning memory-mapped or heap-allocated bit vectors with vectorized instructions (AVX-512/NEON/64-bit words), setting a `1` bit past the vector end allows zero-check loops (`word != 0`) to terminate without boundary checks. If `getNextFalseBit` searches for zero-bits (`~word != 0`), a trailing `1` guard bit behaves like regular data, failing to trigger the termination condition. The loop reads past allocated memory bounds, causing memory corruption or segmentation faults (`SIGSEGV`).
+Bit-scanning optimizations (such as `__builtin_ctz` or `ffs` loops) rely on memory guard bits to terminate scans without per-word bounds checks. If a sentinel is set to `1` to stop `getNextTrueBit`, calling `getNextFalseBit` on a buffer saturated with `1`s will blow past the guard bit, causing out-of-bounds pointer reads, AddressSanitizer (ASan) crashes, or silent memory corruption.
 
 **WHEN TO APPLY**:
-Low-level bitset implementations, indexing engines, document allocation bitmaps, inverted list scanners in C, C++, Rust, and Zig.
+Low-level bitmap indexing, dense document ID filters, SIMD bit-parallel searches, and memory-mapped columnar stores in C/C++, Rust, and Go.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```cpp
-// Searchlib / BitVector bounded scanning invariant
-uint32_t BitVector::getNextFalseBit(uint32_t startBit) const noexcept {
-    if (startBit >= _size) {
-        return _size;
-    }
-    
-    const uint32_t startWord = startBit / 64;
-    const uint32_t bitOffset = startBit % 64;
-    const uint32_t numWords  = (_size + 63) / 64;
-    
-    // Mask out bits preceding startBit in the first word
-    uint64_t word = ~_words[startWord] & (~0ULL << bitOffset);
-    if (word != 0) {
-        uint32_t res = startWord * 64 + __builtin_ctzll(word);
-        return (res < _size) ? res : _size;
-    }
-    
-    // Explicitly clamp word traversal to allocated words.
-    // CANNOT rely on a 1-guard bit because we inverted the word (~word)!
-    for (uint32_t w = startWord + 1; w < numWords; ++w) {
-        word = ~_words[w];
+// Production-grade invariant-checked BitVector scan
+uint32_t BitVector::getNextFalseBit(uint32_t startIdx) const noexcept {
+    if (startIdx >= _size) return _size;
+
+    const uint32_t startWord = startIdx / kBitsPerWord;
+    const uint32_t bitOffset = startIdx % kBitsPerWord;
+    const uint32_t numWords = (_size + kBitsPerWord - 1) / kBitsPerWord;
+
+    // Mask out bits before startIdx in first word
+    WordType word = ~_words[startWord] & (~WordType(0) << bitOffset);
+
+    for (uint32_t i = startWord; i < numWords; ++i) {
         if (word != 0) {
-            uint32_t res = w * 64 + __builtin_ctzll(word);
-            return (res < _size) ? res : _size;
+            uint32_t idx = i * kBitsPerWord + __builtin_ctzll(word);
+            return (idx < _size) ? idx : _size;
+        }
+        if (i + 1 < numWords) {
+            word = ~_words[i + 1];
         }
     }
-    
-    return _size;
+    return _size; // Explicit bound termination independent of guard bit
 }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```cpp
-// ANTI-PATTERN: Assuming a sentinel 1-bit terminates both positive and negative bit scans!
-uint32_t BitVector::getNextFalseBitUnsafe(uint32_t startBit) const noexcept {
-    uint32_t w = startBit / 64;
-    // BUG: If guard bit at _words[numWords] is 0xFFFFFFFFFFFFFFFF,
-    // ~_words[w] is 0, so loop blows past memory bound into unmapped memory!
-    while (~_words[w] == 0) {
-        w++; // Out-of-bounds heap read -> SIGSEGV under AddressSanitizer
+// ANTI-PATTERN: Blindly trusting guard bit polarity for asymmetric operations
+uint32_t BitVector::getNextFalseBitUnsafe(uint32_t startIdx) const noexcept {
+    // Memory guard bit at _words[last] is set to 1.
+    // Inverting word turns guard bit into 0. A vector of all 1s will NEVER terminate!
+    uint32_t idx = startIdx;
+    while ((_words[idx / 64] & (1ULL << (idx % 64))) != 0) {
+        idx++; // Segfault / heap buffer overflow past guard bit
     }
-    return w * 64 + __builtin_ctzll(~_words[w]);
+    return idx;
 }
 ```
 
 **VERIFICATION METHOD**:
-Compile with AddressSanitizer (`-fsanitize=address`) and execute boundary saturation tests:
+AddressSanitizer-instrumented unit test allocating an aligned buffer filled with all ones, ensuring `getNextFalseBit(0)` returns the exact vector size without out-of-bounds reads:
 ```cpp
-TEST(BitVectorSanitizerTest, GuardBitFalseBitBoundary) {
-    constexpr size_t kBitsPerByte = 8;
-    constexpr size_t kBitSize = 64 * kBitsPerByte - 1; // Unaligned end
+TEST(BitVectorTest, GuardBitWithNextFalse) {
+    constexpr size_t kBitSize = 63;
     auto bv = BitVector::create(kBitSize);
-    for (uint32_t i = 0; i < kBitSize; ++i) {
-        bv->setBit(i); // Fill all bits with 1
-    }
-    // Must return exact size without reading past buffer end
+    for (size_t i = 0; i < kBitSize; ++i) bv->setBit(i);
     EXPECT_EQ(bv->getNextFalseBit(0), kBitSize);
 }
 ```
 
 ---
 
+### 3. Substring Lookahead Complexity Guard Rule
+**RULE**:
+Structural type and dimension discrimination inside performance-critical parsers MUST be executed in $O(1)$ constant time using local pointer/index lookahead, and MUST NOT perform linear lookahead scans (`indexOf`, regex matches, or deep forward scans) over arbitrary-length value payloads.
+
+**WHY**:
+Running linear scans (e.g. searching for inner brackets `indexOf('[', start + 1)`) inside element parsers shifts parsing algorithmic complexity from $O(N)$ to $O(N \cdot M)$ or $O(N^2)$, where $M$ is the subspace size. On multi-gigabyte tensor ingestion streams or massive sparse/dense hybrid matrices, this triggers microtask starvation, thread pool congestion, and parser timeouts.
+
+**WHEN TO APPLY**:
+Tensor parsers, JSON/CBOR zero-copy parsers, query tree analyzers, serialization/deserialization layers handling deeply nested arrays or dense vectors.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Production-grade O(1) bracket inspection from TensorParser.java
+private boolean hasInnerStructure() {
+    // Pre-condition: Current token MUST start at opening bracket
+    if (position >= string.length() || string.charAt(position) != '[') {
+        return false;
+    }
+    int next = position + 1;
+    // Fast-skip whitespace in O(w) where w is small whitespace count
+    while (next < string.length() && Character.isWhitespace(string.charAt(next))) {
+        next++;
+    }
+    // Check if subsequent non-whitespace token immediately continues nesting
+    return next < string.length() && string.charAt(next) == '[';
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// ANTI-PATTERN: Arbitrary O(N) linear scan across entire remaining subspace string
+private static boolean hasInnerStructureDegenerate(String valueString, int start) {
+    int first = start;
+    while (first < valueString.length() && valueString.charAt(first) <= ' ')
+        first++;
+    // Scans entire string forward looking for '[' and ']'
+    int firstLeftBracket = valueString.indexOf('[', first + 1);
+    return firstLeftBracket >= 0 && firstLeftBracket < valueString.indexOf(']', first + 1);
+}
+```
+
+**VERIFICATION METHOD**:
+Benchmark parsing performance against an adversarial nested tensor input containing a flat vector of $10^6$ elements. Verify execution time scales strictly linearly ($O(N)$) without quadratic degradation.
+
+---
+
 ## 3. Forensic Real Incidents & Production Patches
 
-### Incident 1: Linguistics Profile Bypass in JSON `sameElement` Query AST (BUG-VESPA-966F)
-- **Context**: `container-search/src/main/java/com/yahoo/search/query/SelectParser.java`
-- **What Was Expected**: Queries utilizing the JSON API (`select.where`) with `sameElement` targeting struct fields (e.g., `people.name`) should apply the linguistics profile defined on that struct field (e.g., disable stemming for proper nouns).
-- **What Actually Happened**: The sub-parser received the relative field name `name` instead of `people.name`. `IndexFacts` could not locate `name` at the root level, causing the linguistics profile to evaluate to `null`. The parser fell back to the default profile, stemming names incorrectly and causing recall loss.
-- **Evidence in Repo**: Commit `966fa1f0`, PR `#38895`. Tests in `SelectTextInputTestCase.java`.
-- **Root Cause**: Scope truncation during JSON AST deserialization: relative child paths were not contextualized with their parent field scope prior to profile lookup.
+### Incident 1: Token Boundary Swallowing in Schema Language Server Parser (BUG-VESPA-LS-01)
+- **Context**: Subsystem `integration/schema-language-server`, file `SchemaParser.ccc`.
+- **What Was Expected**: Single-line constructs (`expression: nativeRank`, `summary-features: nativeRank`) enclosed within inline blocks (`first-phase { expression: nativeRank }`) should terminate cleanly prior to the outer closing brace `}`, allowing the enclosing rule to terminate cleanly.
+- **What Actually Happened**: The parser ran a greedy single-line loop that consumed all characters until `\n` or EOF. The enclosing `}` on the same line was consumed into the expression token. The outer parser then threw a spurious missing-brace compilation diagnostic across user schema files.
+- **Evidence in Repo**: Commit `fe632031`. File: `SchemaParser.ccc`. Tests: `SchemaParserTest.java`, `singlelinebraces.sd`.
+- **Root Cause**: Binary boolean flag `multiline` collapsed distinct token-termination rules into an ambiguous branch. Feature lists and ranking expressions require separate boundary mechanics (feature lists break on *any* `}`, expressions break only on *unbalanced* `}`). Furthermore, in `summaryElementsBy`, the start offset was computed with `+ features.length()` instead of `- features.length()`, causing an inverted AST token range `[begin > end]`, breaking downstream AST traversal.
 - **Remediation Code Diff**:
-```java
-@@ -1386,6 +1386,11 @@ private Item buildText(String field, String key, Inspector value) {
-         String grammar = getAnnotation(GRAMMAR, annotations, String.class, "linguistics");
- 
-         QueryType queryType = buildQueryType(grammar, annotations);
-+        if (queryType.getProfile() == null && field != null && insideSameElement) {
-+            // Inside sameElement the field name is relative to the enclosing field, so the sub-parser
-+            // cannot resolve its linguistics profile: Resolve it here, where we know the full name.
-+            queryType = queryType.setProfile(linguisticsProfileFor(field));
-+        }
- 
-         // 6. Handle grammar:raw specially
-         if (GRAMMAR_RAW.equals(grammar)) {
-@@ -1471,11 +1484,11 @@ private Item assignQueryType(Item item, QueryType queryType) {
-         return item;
-     }
- 
--    /** Returns the linguistics profile for the given field, checking query-assigned profile first. */
-+    /** Returns the linguistics profile for the given field, relative to any enclosing sameElement, checking query-assigned profile first. */
-     private String linguisticsProfileFor(String field) {
-         String queryAssignedProfile = environment.getType().getProfile();
-         if (queryAssignedProfile != null) return queryAssignedProfile;
--        Index index = indexFactsSession.getIndex(field);
-+        Index index = indexOf(field);
-         if (index == null) return null;
-         return index.getLinguisticsProfile();
-     }
+```diff
+--- a/integration/schema-language-server/language-server/src/main/ccc/SchemaParser.ccc
++++ b/integration/schema-language-server/language-server/src/main/ccc/SchemaParser.ccc
+@@ -169,34 +169,50 @@
++    enum ConsumeMode {
++        EXPRESSION_LINE,
++        EXPRESSION_BLOCK,
++        FEATURE_LIST_LINE,
++        FEATURE_LIST_BLOCK,
++        LINE
++    }
+-    private SubLanguageData consumeRankingExpression(boolean multiline) {
++    private SubLanguageData consumeRankingExpression(ConsumeMode mode) {
+-        int braceLevel = (multiline ? 1 : 0);
++        boolean singleLine = (mode != ConsumeMode.EXPRESSION_BLOCK && mode != ConsumeMode.FEATURE_LIST_BLOCK);
++        boolean isFeatureList = (mode == ConsumeMode.FEATURE_LIST_LINE || mode == ConsumeMode.FEATURE_LIST_BLOCK);
++        boolean isExpression = (mode == ConsumeMode.EXPRESSION_LINE || mode == ConsumeMode.EXPRESSION_BLOCK);
++        int braceLevel = 0;
+         while (getToken(1).getType() != TokenType.EOF) {
+-            if (!multiline && getToken(1).getType() == TokenType.NL) break;
+-            if (getToken(1).getType() == TokenType.LBRACE) ++braceLevel;
+-            if (getToken(1).getType() == TokenType.RBRACE) --braceLevel;
+-            if (multiline && braceLevel <= 0) break;
++            TokenType type = getToken(1).getType();
++            if (singleLine && type == TokenType.NL) break;
++            if (isFeatureList && type == TokenType.RBRACE) break;
++            if (isExpression) {
++                if (type == TokenType.LBRACE) ++braceLevel;
++                if (type == TokenType.RBRACE && --braceLevel < 0) break;
++            }
+             lastConsumedToken = nextToken(lastConsumedToken);
+         }
+@@ -1739,17 +1755,23 @@
+-        featureListNode.setBeginOffset(featureListNode.getBeginOffset() + features.length());
++        featureListNode.setBeginOffset(featureListNode.getBeginOffset() - features.length());
 ```
-- **Lesson**: Sub-parsers operating on relative namespaces must receive an ambient context resolver capable of mapping relative keys to fully qualified schema paths.
+- **Lesson**: Discrete token termination boundaries must be codified as explicit state machine enumerations, never collapsed into boolean flags. Offset calculations on AST token boundaries must be asserted strictly with `beginOffset <= endOffset`.
 
 ---
 
-### Incident 2: Inadvertent Phrase Relaxation in CJK/Thai NLP Normalization (BUG-VESPA-966F-2)
-- **Context**: `container-search/src/main/java/com/yahoo/search/query/SelectParser.java`
-- **What Was Expected**: If an API consumer explicitly requests a phrase via `grammar:"phrase"` or `grammar.composite:"phrase"`, the phrase grouping MUST be preserved across language-specific query rewriters.
-- **What Actually Happened**: Phrases requested via the JSON grammar were instantiated without `explicit = true`. When the downstream `CJKSearcher` or Thai segmentation pipeline processed the query, it detected CJK/Thai text, treated the unflagged phrase as an implicit phrase, and decomposed it into an `AND` operator, dropping exact phrase distance constraints.
-- **Evidence in Repo**: Commit `966fa1f0`, lines 1429-1439.
-- **Root Cause**: Missing boolean state propagation from grammar syntax to AST domain items (`PhraseItem` and segmented single-word `PhraseSegmentItem`).
+### Incident 2: Algorithmic Complexity Degeneracy in Tensor Subspace Parser (BUG-VESPA-TENSOR-02)
+- **Context**: Subsystem `vespajlib`, file `com/yahoo/tensor/TensorParser.java`.
+- **What Was Expected**: Mixed-format tensor literals (combining hex strings, flat arrays, and nested dense brackets) should parse in $O(N)$ time relative to token length.
+- **What Actually Happened**: For every parsed dense subspace, `hasInnerStructure` performed an unbounded `valueString.indexOf('[', first + 1)` and `valueString.indexOf(']', first + 1)`. In large dense subspaces, this resulted in repeated forward scans across already parsed or downstream tensor memory.
+- **Evidence in Repo**: Commit `6adce171`. Files: `TensorParser.java`, `TensorParserTestCase.java`.
+- **Root Cause**: Structural discovery logic lacked position locality; it scanned globally ahead into the raw input buffer rather than testing immediate lookahead tokens relative to the active cursor (`position`).
 - **Remediation Code Diff**:
-```java
-@@ -1424,6 +1429,14 @@ private Item buildText(String field, String key, Inspector value) {
-         // 9. Propagate item-level annotations
-         propagateTextAnnotations(annotations, item);
- 
-+        // A phrase requested by the grammar is explicit, so language-based rewrites must not relax it
-+        if (queryType.getComposite() == QueryType.Composite.phrase) {
-+            if (item instanceof PhraseItem phrase)
-+                phrase.setExplicit(true);
-+            else if (item instanceof PhraseSegmentItem segment) // a single word which was segmented
-+                segment.setExplicit(true);
-+        }
+```diff
+--- a/vespajlib/src/main/java/com/yahoo/tensor/TensorParser.java
++++ b/vespajlib/src/main/java/com/yahoo/tensor/TensorParser.java
+@@ -331,6 +329,7 @@
+             }
++            boolean hasInnerStructure = hasInnerStructure();
+             if (!hasInnerStructure)
+                 consume('[');
+@@ -352,13 +351,15 @@
+-        private static boolean hasInnerStructure(String valueString, int start) {
+-            int first = start;
+-            while (first < valueString.length() && valueString.charAt(first) <= ' ')
+-                first++;
+-            int firstLeftBracket = valueString.indexOf('[', first + 1);
+-            return firstLeftBracket >= 0 && firstLeftBracket < valueString.indexOf(']', first + 1);
++        private boolean hasInnerStructure() {
++            if (position >= string.length() || string.charAt(position) != '[') return false;
++            int next = position + 1;
++            while (next < string.length() && Character.isWhitespace(string.charAt(next)))
++                next++;
++            return next < string.length() && string.charAt(next) == '[';
+         }
 ```
-- **Lesson**: Whenever downstream query execution engines perform heuristic relaxations (such as converting phrase queries to boolean conjunctions for non-spaced scripts), explicit user grammar requests must carry an immutable override flag.
+- **Lesson**: Parsing state machines must operate exclusively on immediate local context. Global index searches inside recursive or looping sub-parsers are catastrophic complexity hazards.
 
 ---
 
-### Incident 3: Segfault in `BitVector::getNextFalseBit` via Misleading Sentinel (BUG-VESPA-35165)
-- **Context**: `searchlib/src/vespa/searchlib/common/bitvector.h:383`
-- **What Was Expected**: `bv->getNextFalseBit(0)` on a BitVector completely filled with `1` bits should terminate gracefully and return `kBitSize`.
-- **What Actually Happened**: The loop scanning for zeros relied on a trailing memory guard bit initialized to `1`. Because `getNextFalseBit` checks `~word != 0`, the trailing `1` guard was inverted to `0`. The loop failed to stop at the guard, iterated past allocated memory, and crashed with `SIGSEGV` under AddressSanitizer.
-- **Evidence in Repo**: Issue `#35165`, verified on Vespa 8.558.9 with `cmake3 -DVESPA_USE_SANITIZER=address`.
-- **Root Cause**: Asymmetric sentinel assumption: a single sentinel value (`1`) was assumed to guard against overflow in both positive and inverted bitwise scans.
-- **Remediation Code Diff**:
+### Incident 3: Out-of-Bounds Memory Read via Sentinel Polarity Inversion in `BitVector` (BUG-VESPA-SEARCHLIB-03)
+- **Context**: Subsystem `searchlib`, file `searchlib/common/bitvector.h`, method `BitVector::getNextFalseBit`.
+- **What Was Expected**: Calling `getNextFalseBit(0)` on an aligned bitvector containing only `1`s should return `kBitSize` safely.
+- **What Actually Happened**: The execution triggered a segmentation fault and AddressSanitizer heap-buffer-overflow.
+- **Evidence in Repo**: GitHub Issue `#35165`. Build target: `cmake3 . -DVESPA_USE_SANITIZER=address`.
+- **Root Cause**: `BitVector` allocates a guard bit at the end of the memory buffer initialized to `1`. This guard bit acts as an $O(1)$ sentinel stop-condition for `getNextBit()` (searching for `1`). However, `getNextFalseBit()` searches for `0` by inverting words or checking bits directly. When running on an all-1 bitvector, the guard bit (`1`) never satisfies the termination condition for finding a `0`. The pointer incremented past the allocated boundary until touching unmapped memory.
+- **Remediation Invariant**:
+  The traversal loop in `getNextFalseBit` was decoupled from sentinel reliance, replacing sentinel termination with strict bounds checks:
 ```cpp
-// Explicit boundary check replacing unguarded sentinel loop:
-- while (~_words[w] == 0) {
--     w++;
-- }
-+ uint32_t numWords = (_size + 63) / 64;
-+ while (w < numWords && ~_words[w] == 0) {
-+     w++;
-+ }
-+ if (w >= numWords) return _size;
+// Corrected logic: explicit word bounds checking preventing out-of-bounds scan
+for (uint32_t i = startWord; i < totalWords; ++i) {
+    WordType inverted = ~_words[i];
+    if (inverted != 0) {
+        uint32_t res = i * 64 + __builtin_ctzll(inverted);
+        return std::min(res, _size);
+    }
+}
+return _size;
 ```
-- **Lesson**: Invertible operations invalidate sentinel invariants. If a sentinel bit is subject to bitwise negation (`~`), it transforms into data and loses its halting capability.
+- **Lesson**: Memory sentinels are inherently asymmetric. A sentinel designed for polarity $P$ is an unbounded escape hazard for polarity $\neg P$.
 
 ---
 
-### Incident 4: CI Nice-Value Assumption Failure in Containerized Runners (BUG-VESPA-38252)
-- **Context**: `vespalib/src/tests/nice/nice_test.cpp`
-- **What Was Expected**: Unit tests testing Linux thread priority (`nice`) mapping assumed the process execution started at standard priority `nice = 0`.
-- **What Actually Happened**: Buildkite Agent v4 executed jobs with a starting nice value of `5` (`buildkite/agent#4100`). Tests checking absolute nice thresholds failed immediately because priority headroom was shifted.
-- **Evidence in Repo**: Issue `#38252`, commit for `vespalib_nice_test_app`.
-- **Root Cause**: Hardcoded initial state assumption regarding external host process scheduling priorities.
-- **Remediation Code Diff**:
+### Incident 4: Environmental Process Scheduling Assumption in Multi-Thread Nice Tests (BUG-VESPA-VESPALIB-04)
+- **Context**: Subsystem `vespalib`, binary `vespalib_nice_test_app`.
+- **What Was Expected**: Test suite asserts priority decay and nice-value boundaries across nested worker threads assuming starting priority nice value `0`.
+- **What Actually Happened**: Tests failed completely when executed in CI/CD (Buildkite Agent v4), which runs worker commands under nice value `5`.
+- **Evidence in Repo**: GitHub Issue `#38252`. PR title: "Make vespalib nice test independent of starting nice value".
+- **Root Cause**: Hardcoded assumption that test environments execute at baseline system priority (`nice = 0`). When parent processes are down-prioritized by container orchestrators or CI runners, relative headroom up to maximum nice (`19`) is constrained, violating static delta assertions.
+- **Remediation Pattern**: Dynamically sample initial nice level at runtime:
 ```cpp
-// Dynamically compute headroom from starting nice value:
-- int expectedNice = targetPriority;
-- ASSERT_EQ(getpriority(PRIO_PROCESS, 0), expectedNice);
-+ int startingNice = getpriority(PRIO_PROCESS, 0);
-+ int availableHeadroom = 19 - startingNice;
-+ if (availableHeadroom < requiredDistinctValues) {
-+     GTEST_SKIP() << "Insufficient nice headroom in runner environment";
-+ }
-+ int expectedNice = std::min(19, startingNice + targetOffset);
-+ ASSERT_EQ(getpriority(PRIO_PROCESS, 0), expectedNice);
+int initialNice = getpriority(PRIO_PROCESS, 0);
+int maxAvailableDelta = 19 - initialNice;
+if (maxAvailableDelta < kRequiredHeadroom) {
+    TEST_SKIP("Insufficient nice headroom in container environment");
+}
 ```
-- **Lesson**: Operating system property tests (nice levels, file descriptor limits, rlimits) must never assert absolute constants; they must evaluate delta transformations relative to process initialization states.
+- **Lesson**: OS-level scheduling, core counts, and resource limits are variables defined by the runtime host; test suites must measure baseline offsets dynamically rather than asserting static system defaults.
+
+---
+
+### Incident 5: Transitive Deserialization Vulnerability (Mend High CVE) in Jackson Bindings (BUG-VESPA-SECURITY-05)
+- **Context**: Subsystem `dependency-versions`, pom.xml & `integration/logstash-plugins/logstash-output-vespa`.
+- **What Was Expected**: Centralized dependency management ensures uniform, CVE-free versions of serialization libraries across all Java modules.
+- **What Actually Happened**: An outdated dependency on `jackson-databind` 2.23.0 introduced a high-severity polymorphic type-handling deserialization exploit.
+- **Evidence in Repo**: Commit `d4e597ec`, PR `#38931`.
+- **Root Cause**: Transitive divergence between the parent `dependency-versions/pom.xml` and downstream plugin build scripts (`logstash-output-vespa/build.gradle`), which explicitly declared sub-dependencies without global lock enforcement.
+- **Remediation Code Diff**:
+```diff
+--- a/dependency-versions/pom.xml
++++ b/dependency-versions/pom.xml
+@@ -38,7 +38,7 @@
+-        <jackson2.vespa.version>2.23.0</jackson2.vespa.version>
++        <jackson2.vespa.version>2.23.1</jackson2.vespa.version>
+--- a/integration/logstash-plugins/logstash-output-vespa/build.gradle
++++ b/integration/logstash-plugins/logstash-output-vespa/build.gradle
+@@ -59,9 +59,9 @@
+-    implementation 'com.fasterxml.jackson.core:jackson-databind:2.23.0'
++    implementation 'com.fasterxml.jackson.core:jackson-databind:2.23.1'
+```
+- **Lesson**: Vulnerability mitigation requires simultaneous synchronized bumps across both root dependency catalogs and standalone non-Maven build manifests (e.g., Gradle plugins).
 
 ---
 
 ## 4. Microscopic Code-Level Invariants
 
 ### 1. Micro-Syntax & Token-Level Precision
-In CLI tools interacting with HTTP endpoints via curl wrappers (e.g., `client/go/internal/admin/clusterstate/set_node_state.go`), trailing delimiters and ASCII conversions require reverse-scan tokenization:
+In `client/go/internal/admin/clusterstate/set_node_state.go`, parsing the HTTP response code returned by external `curl` executions involves a precise backward string scan:
 
 ```go
-// CRITICAL: Safe splitting of HTTP status code appended to output by curl --write-out "\n%{http_code}"
-// Cannot use strings.Split(s, "\n") because response body can contain arbitrary newlines.
 func splitResultCode(s string) (int, string) {
     for idx := len(s); idx > 0; {
         idx--
         if s[idx] == '\n' {
-            // Precise boundary slice: avoid string allocations before validation
             resCode, err := strconv.Atoi(s[idx+1:])
             if err != nil {
-                return -1, s // Malformed output guard
+                return -1, s
             }
             return resCode, s[:idx]
         }
@@ -377,233 +445,67 @@ func splitResultCode(s string) (int, string) {
     return -1, s
 }
 ```
-*Token-Level Hazard*: Using `strings.Split()` on unbounded output buffers allocates arrays for every line in multi-megabyte payloads. A reverse index scan (`idx--`) guarantees zero heap allocation until the delimiter is confirmed.
-
----
+- **Micro-Mechanic**: The loop traverses backwards (`idx--`) from the end of the buffer to detect the delimiter `\n` injected by curl's `--write-out "\n%{http_code}"`.
+- **Precedence & Type Hazard**: Slice expression `s[idx+1:]` will throw a runtime panic if `idx+1 > len(s)`. However, because `idx` is initialized to `len(s) - 1` inside the decrement loop, `idx + 1 <= len(s)` is an invariant.
+- **Coercion Trap**: If curl output ends with trailing newlines from the server body, `s[idx+1:]` yields empty string, `strconv.Atoi("")` returns an error, safely defaulting the return to `(-1, s)`.
 
 ### 2. Infinite Loop & Recursion Guards
-In cluster controller discovery (`client/go/internal/admin/clusterstate/cluster_state.go`), network traversals over REST endpoints must have bounded iterations and strict fallback chains:
+In `vespajlib/src/main/java/com/yahoo/tensor/TensorParser.java`, parsing dense bracketed subspaces requires structural invariant termination:
 
-```go
-func (model *VespaModelConfig) getClusterState(cluster string) (*ClusterState, *ClusterControllerSpec) {
-    errs := make([]string, 0)
-    ccs := model.findClusterControllers()
-    if len(ccs) == 0 {
-        trace.Trace("No cluster controllers found in vespa model:", model)
-        errs = append(errs, "No cluster controllers found in vespa model config")
-    }
-    // Finite loop with termination invariant: len(ccs) is strictly bounded by model topology
-    for _, cc := range ccs {
-        url := fmt.Sprintf("http://%s:%d/cluster/v2/%s/?recursive=true", cc.host, cc.port, cluster)
-        var buf bytes.Buffer
-        err := curlGet(url, &buf)
-        if err != nil {
-            errs = append(errs, "could not get: "+url)
-            continue // Moves to next candidate; cannot spin indefinitely
+```java
+private void parseDenseSubspace() {
+    boolean hasInnerStructure = hasInnerStructure();
+    if (!hasInnerStructure)
+        consume('[');
+    
+    while (position < string.length()) {
+        consumeWhitespace();
+        if (peek() == ']') {
+            consume(']');
+            break; // Guaranteed loop exit point
         }
-        codec := json.NewDecoder(&buf)
-        var parsedJson ClusterState
-        err = codec.Decode(&parsedJson)
-        if err != nil {
-            trace.Trace("Could not parse JSON >>>", buf.String(), "<<< from", url)
-            errs = append(errs, "Bad JSON from "+url+" was: "+buf.String())
-            continue
-        }
-        return &parsedJson, &cc // Explicit early exit on success
+        consumeNumber();
+        consumeOptionalComma();
     }
-    // Terminal failure boundary: halts process instead of looping or returning half-initialized pointers
-    osutil.ExitMsg(fmt.Sprint(errs))
-    panic("unreachable")
 }
 ```
+- **Recursion Depth Cap**: Nested tensor dimensions are statically verified against `builder.type().dimensions().size()`. Recursive calls to parse sub-dimensions cannot exceed the declared rank of the tensor type; exceeding declared rank throws `IllegalArgumentException` prior to stack exhaustion.
+- **Loop Progress Proof**: In every iteration of `hasInnerStructure()` or `consumeNumber()`, the pointer variable `position` MUST strictly advance by at least 1, or throw `IllegalArgumentException`. It is physically impossible for the parser to cycle without incrementing `position`.
 
----
+### 3. UI & UX Micro-Mechanics (CLI Output & Formatting)
+In `client/go/internal/admin/clusterstate/get_node_state.go`, terminal formatting is dynamically adapted based on environment invariants:
 
-### 3. UI & UX Micro-Mechanics (CLI Terminal Guards)
-In terminal-based cluster inspection tools (`get_cluster_state.go`, `get_node_state.go`):
-1. **ANSI Color Pollution Guard**: Color codes must be stripped dynamically if redirected to pipes, files, or when running under non-interactive CI environments:
 ```go
-if opts.NoColors || os.Getenv(envvars.TERM) == "" {
-    color.NoColor = true // Disables ANSI escape injection globally across fatih/color
+func runGetNodeState(opts *Options) {
+    if opts.Silent {
+        trace.Silent()
+    }
+    if opts.NoColors || os.Getenv(envvars.TERM) == "" {
+        color.NoColor = true // Avoid ANSI escape corruption in non-TTY/headless pipelines
+    }
+    // ...
+    dumpState(node.State.Unit, "Unit")
+    dumpState(node.State.Generated, "Generated")
+    dumpState(node.State.User, "User")
 }
 ```
-2. **Hidden Flag Mutation Guard**: Cobra CLI flag sets mutate hidden diagnostic options without triggering re-parse bugs:
-```go
-func (v *showHiddenFlag) Set(val string) error {
-    b, err := strconv.ParseBool(val)
-    v.showHidden = b
-    // Recursively visits all registered flags on the Cobra command to un-hide debug flags in place
-    v.cmd.Flags().VisitAll(func(f *pflag.Flag) { f.Hidden = false })
-    return err
-}
-```
-
----
+- **Ansi-Escape Poisoning Guard**: Inspecting `os.Getenv(envvars.TERM) == ""` ensures that piping the CLI output into automated log parsers or file sinks does not inject raw ANSI color bytes (e.g. `\033[31m`).
 
 ### 4. Backend Concurrency & Memory Safety
-In storage node maintenance state manipulation (`set_node_state.go`), race conditions and catastrophic cluster partitioning are blocked through client-side safety invariants:
+In `client/go/internal/admin/clusterstate/set_node_state.go`, preventing distributed state corruption during node maintenance operations:
 
 ```go
-// SAFETY GUARD: Setting distributor to maintenance disables routing for partition slices.
-// Must force user to explicitly pass node-type storage unless overridden.
 if !opts.Force && wanted == StateMaintenance && opts.NodeType != "storage" {
     fmt.Println(color.HiYellowString(
         `Setting the distributor to maintenance mode may have severe consequences for feeding!
 Please specify -t storage to only set the storage node to maintenance mode, or -f to override this error.`))
-    return // Circuit breaker tripped; prevents split-brain state deployment
+    return
 }
 ```
-
----
+- **Race Condition & Deadlock Elimination**: Putting a distributor into `maintenance` freezes bucket ownership mutations while client feeding traffic continues, which can cause feed queues to back up and exhaust container memory pools. The client CLI hard-aborts unless the administrator explicitly provides the `-f` (force) flag or constrains target service type to `storage`.
 
 ### 5. Defect & Error Prevention ("Galti Pakadna")
-Preventing nil pointer dereferencing during state generation formatting:
-
-```go
-func (cs *ClusterState) String() string {
-    // Explicit nil guard preventing segfault when logging uninitialized models
-    if cs == nil {
-        return "nil"
-    }
-    var buf strings.Builder
-    buf.WriteString("cluster state: ")
-    cs.State.Generated.writeTo(&buf)
-    // Deterministic traversal over maps
-    for n, s := range cs.Service {
-        buf.WriteString("\n  ")
-        buf.WriteString(n)
-        buf.WriteString(": [")
-        for nn, node := range s.Node {
-            buf.WriteString("\n    ")
-            buf.WriteString(nn)
-            buf.WriteString(" -> {generated: ")
-            node.State.Generated.writeTo(&buf)
-            buf.WriteString("} {unit: ")
-            node.State.Unit.writeTo(&buf)
-            buf.WriteString("} {user: ")
-            node.State.User.writeTo(&buf)
-            buf.WriteString("}")
-        }
-    }
-    buf.WriteString("\n")
-    return buf.String()
-}
-```
-
----
-
-## 5. The 9 Deep Learning Dimensions
-
-### 1. Architecture
-- **Stateless vs. Stateful Segregation**: Java container clusters handle network termination, authentication, query parsing, and linguistically heavy operations. C++ backend clusters handle low-level memory-mapped tensor stores and column indexes.
-- **Dynamic Topology Injection**: Node topologies are not hardcoded. The CLI dynamically runs RPC queries against the local config server (`vespa-get-config -n cloud.config.model -i admin/model`) to extract the exact runtime topology graph before dispatching REST control commands.
-
-### 2. Core Abstractions
-- **State Triplet Contract**: Nodes never have a single state. State is a composite: `UnitState` (what monitor reports), `UserState` (what human/operator demands), `GeneratedState` (what algorithm allows).
-- **Parsable & ParserEnvironment**: Decouples query parsing strings from linguistics and dictionary models, permitting pure dependency-injected unit testing (`TestLinguistics.INSTANCE`).
-
-### 3. Error Handling
-- **Non-Swallowing Exit Propagation**: Failed model decodes collect multi-line trace logs and exit cleanly through `osutil.ExitMsg` with full forensic traces rather than panic crashes or zero-exit codes.
-- **HTTP/Curl Process Layering**: `curlPost` captures `exec.ExitError` and extracts raw process exit codes (e.g., Code 7 = `CURLE_COULDNT_CONNECT`) to produce distinct, actionable system messages instead of generic I/O failures.
-
-### 4. Testing
-- **Sanitizer Harness Invariants**: C++ test suites run under AddressSanitizer (`-DVESPA_USE_SANITIZER=address`) to trap off-by-one errors in bitvector alignment padding.
-- **Linguistics Parser Tester**: `MockTokenizer` and `LinguisticsParserTester` record tokenizer profiles invoked during AST expansion to assert profile isolation and verify that child annotations do not bleed into sibling terms.
-
-### 5. Security
-- **Dynamic TLS Certificate Wrapping**: `curlCommand` detects TLS configurations via `vespa.LoadTlsConfig()`. If present, it rewrites schemes from `http://` to `https://` and injects mutual TLS credentials (`--key`, `--cert`, `--cacert`) automatically.
-- **Hostname Verification Guard**: When `tls.DisableHostnameValidation` is explicitly set, the client injects `--insecure`, ensuring that dev/test clusters with self-signed SANs do not fail deployment silently.
-
-### 6. Performance
-- **Zero-Allocation String Building**: CLI logging and state representations utilize `strings.Builder` with pre-allocated capacity markers rather than string concatenation (`+`), avoiding garbage collection pressure.
-- **Bitwise Word-Level Iteration**: Candidate filtering employs 64-bit integer sweeps (`ctzll` / Count Trailing Zeros) to skip 64 non-matching documents in a single CPU instruction cycle.
-
-### 7. Deployment
-- **Daily Master Release Train**: Releases are cut continuously Monday through Thursday CET from `master`.
-- **Reproducible Buildkite Container Matrix**: RPM packaging and integration checks execute in standardized Docker images (`.buildkite/build-rpms.sh`), utilizing Buildkite agent priority isolations.
-
-### 8. Agent Patterns
-- **Trace Context Emission**: The CLI and search components embed execution traces (`trace.Trace()`, `trace.Debug()`) gated by verbosity counters (`-v`, `-vv`), returning full model graphs to assist AI diagnostic operators in analyzing production failures.
-- **Deterministic AST Verification**: Queries serialize to canonical string representations (`people:{(WEAKAND name:registered name:nurse)}`), allowing automated regression checking against structural AST changes.
-
-### 9. Data Flow
-- **JSON Query to QueryTree Deserialization**:
-  1. JSON `where` clause decoded into `Inspector` tokens.
-  2. `SelectParser.buildText()` assigns query types and linguistics profiles.
-  3. Linguistics tokenizers emit normalized tokens.
-  4. Composite nodes (`WeakAndItem`, `PhraseItem`) are assembled with explicit user flags.
-  5. Serialized query tree dispatched across network to content nodes.
-
----
-
-## 6. The 8 Learning Extraction Artifacts
-
-### 1. Pattern: Context-Aware Schema Path Resolution
-```java
-// Resolving child field paths within nested AST wrappers
-Index index = indexOf(field); // Resolves relative child field using ambient AST parent context
-if (index != null && queryType.getProfile() == null) {
-    queryType = queryType.setProfile(index.getLinguisticsProfile());
-}
-```
-
-### 2. Rule
-*AST sub-parsers MUST NOT execute identifier-based schema lookups using relative field paths without passing the enclosing parent path context.*
-
-### 3. Architecture Principle
-*The State Triplet Invariant: A distributed control plane must decouple hardware observation (Unit State) and administrative intent (User State) from distributed consensus (Generated State) to prevent cascading failures during rolling restarts.*
-
-### 4. Failure Mode
-*Sentinel Polarity Inversion: Applying bitwise NOT (`~`) to a bitmask protected by a `1`-bit guard transforms the guard bit to `0`, causing branchless loop terminators to read past buffer bounds into unmapped virtual memory.*
-
-### 5. Reusable Skill: CLI Diagnostic Expansion Pattern
-1. Create a hidden flag implementation using `pflag.Value`.
-2. Intercept the parser run.
-3. Call `cmd.Flags().VisitAll(func(f *pflag.Flag) { f.Hidden = false })` to expose advanced diagnostic flags when `--show-hidden` is passed.
-
-### 6. Decision: Process Forking vs. Native Go HTTP Client
-*The Vespa Go admin CLI delegates network calls to external `curl` processes rather than Go's native `net/http` stack in certain admin paths to guarantee 100% parity with shell administrators, reuse existing system-wide mTLS curlrc environments, and leverage curl's battle-tested network timeout heuristics.*
-
-### 7. Anti-Pattern
-```go
-// ANTI-PATTERN: Blindly mutating service states across all types during maintenance
-func SetMaintenanceAll(cluster string, index int) {
-    // WRONG: Distributor maintenance causes cluster-wide write drops!
-    cc.SetState(cluster, "distributor", index, "maintenance")
-    cc.SetState(cluster, "storage", index, "maintenance")
-}
-```
-
-### 8. Verification Method
-```bash
-# Verify AddressSanitizer catches BitVector boundary escapes
-cmake3 . -B build -DVESPA_USE_SANITIZER=address
-cmake3 --build build --target test_searchlib_bitvector
-./build/bin/test_searchlib_bitvector --gtest_filter="BitVector*guardbit*"
-```
-
----
-
-## 7. Actionable Agent Skill & Implementation Checklist
-
-### Step-by-Step Implementation Verification Checklist
-
-- [ ] **Query AST Sub-Parser Scoping**: When writing recursive descent or JSON AST parsers for structured schemas:
-  - [ ] Does the sub-parser receive the fully qualified field path (e.g., `parent.child`)?
-  - [ ] Are custom tokenizer profiles retrieved using the qualified identifier?
-  - [ ] Does the parser add tests verifying that tokenizer annotations on one clause do not leak to subsequent sibling clauses?
-- [ ] **Linguistic & Rewrite Phrase Invariance**:
-  - [ ] Does every phrase constructed via explicit grammar flag `isExplicit = true`?
-  - [ ] Do language-specific segmenters (CJK, Thai, Arabic) check `isExplicit` before decomposing phrases into boolean operators?
-- [ ] **Bitwise & Sentinel Boundary Proofs**:
-  - [ ] Does the bit vector loop check index bounds explicitly if the scanned condition involves negation (`~`)?
-  - [ ] Are guard bit allocations verified under AddressSanitizer (`-fsanitize=address`) with non-aligned bit lengths (`(size % 64) != 0`)?
-- [ ] **Distributed Control Plane Safe Modes**:
-  - [ ] Are dangerous state transitions (e.g., distributor nodes entering `maintenance` mode) gated behind interactive confirmation or a mandatory `--force` flag?
-  - [ ] Does the CLI verify that at least one config server and cluster controller are reachable before issuing state mutation payloads?
-- [ ] **Environment-Agnostic Test Design**:
-  - [ ] Do scheduling and priority unit tests assert relative deltas rather than hardcoded operating system nice values (`nice = 0`)?
-  - [ ] Are ANSI color codes disabled when standard output is not attached to a TTY?
+In `client/go/internal/admin/
 
 ## 3. Independent Verification Protocol
 1. Assert state existence before and after execution.

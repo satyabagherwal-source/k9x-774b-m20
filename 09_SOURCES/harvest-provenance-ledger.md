@@ -19112,3 +19112,7 @@ Every entry in this ledger must capture:
 | `learn-github-scrapy-plugins-scrapy-playwright` | `https://github.com/scrapy-plugins/scrapy-playwright` | `dd0fd459` | Multi-dimensional audit evidence | 2026-12-15T08:04:17.285Z |
 | `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `3527e3bc` | Multi-dimensional audit evidence | 2026-12-15T08:05:06.284Z |
 | `learn-dom-d-d8d55741` | `project://scrapy-plugins-scrapy-playwright` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-plugins-scrapy-playwright-learnings.md` | 2026-12-15T08:05:38.339Z |
+| `learn-github-webrtc-rs-webrtc` | `https://github.com/webrtc-rs/webrtc` | `cb0c6dcf` | Multi-dimensional audit evidence | 2026-12-15T08:19:06.864Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `2158bdfb` | Multi-dimensional audit evidence | 2026-12-15T08:20:02.609Z |
+| `learn-dom-h-e4c0eaf4` | `project://webrtc-rs-webrtc` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md` | 2026-12-15T08:20:41.406Z |
+| `learn-dom-h-d98b4473` | `project://vespa-engine-vespa` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md` | 2026-12-15T08:21:26.072Z |

@@ -1106995,3 +1106995,725 @@ async def unsafe_worker(coro: Awaitable[Any], target_deferred: Deferred) -> None
 Run multi-threaded loop integration tests under Python's thread sanitizer or stress test harness with 1,000 rapid concurrent dispatches, verifying no `RuntimeError: Non-thread-safe operation invoked on an event loop other than the current one`.
 
 ---
+
+
+---
+
+## 14133. Object-Safe JoinHandle Drop-Detach Contract (Harvested from webrtc-rs/webrtc)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Object-Safe JoinHandle Drop-Detach Contract",
+  "source": "webrtc-rs/webrtc",
+  "source_url": "https://github.com/webrtc-rs/webrtc",
+  "source_version": "cb0c6dcf",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-15T08:19:04.276Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-webrtc-rs-webrtc",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [webrtc-rs/webrtc](https://github.com/webrtc-rs/webrtc) (Revision: `cb0c6dcf`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Any custom async task handle that wraps a cancellation-on-drop underlying future (such as `async_executor::Task` or `tokio::task::JoinHandle`) MUST explicitly implement `Drop` to call `.detach()`, UNLESS cancellation on scope drop is an explicit, verified contract of the design.
+
+**WHY**:
+In asynchronous runtime abstractions, different executor libraries enforce conflicting default behaviors upon dropping a task handle. For instance, dropping an `async_executor::Task` immediately cancels and aborts the task at its next await point, whereas dropping a `tokio::task::JoinHandle` leaves the task running in the background (detached). When authoring a generic `Runtime` trait with a custom `JoinHandle` abstraction, failing to implement `Drop` with an explicit `detach()` invocation causes internal driver loops and background workers to be silently terminated the moment the caller ignores the return value of `runtime.spawn(...)`.
+
+**WHEN TO APPLY**:
+Apply to any Rust codebase writing runtime-agnostic executor shims, custom task pools, or wrapper types over `async-task`, `smol`, or `async-executor`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::sync::Mutex;
+
+pub trait JoinHandle: Send + Sync {
+    fn detach(&self);
+    fn abort(&self);
+    fn is_finished(&self) -> bool;
+}
+
+pub struct CustomJoinHandle {
+    // Wrap the internal cancel-on-drop task handle in an option guarded by a mutex
+    task: Mutex<Option<async_executor::Task<()>>>,
+}
+
+impl CustomJoinHandle {
+    pub fn new(task: async_executor::Task<()>) -> Self {
+        Self {
+            task: Mutex::new(Some(task)),
+        }
+    }
+}
+
+// Invariant: Dropping the JoinHandle wrapper must DETACH rather than abort
+impl Drop for CustomJoinHandle {
+    fn drop(&mut self) {
+        self.detach();
+    }
+}
+
+impl JoinHandle for CustomJoinHandle {
+    fn detach(&self) {
+        if let Ok(mut guard) = self.task.lock() {
+            if let Some(task) = guard.take() {
+                task.detach();
+            }
+        }
+    }
+
+    fn abort(&self) {
+        if let Ok(mut guard) = self.task.lock() {
+            // Dropping an async_executor::Task aborts it at its next yield point
+            guard.take();
+        }
+    }
+
+    fn is_finished(&self) -> bool {
+        self.task
+            .lock()
+            .map(|guard| guard.as_ref().map_or(true, |t| t.is_finished()))
+            .unwrap_or(true)
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// CRITICAL BUG: Omitting Drop causes async-executor tasks to cancel 
+// immediately if the caller does not store the JoinHandle!
+pub struct LeakyJoinHandle {
+    task: Mutex<Option<async_executor::Task<()>>>,
+}
+
+impl JoinHandle for LeakyJoinHandle {
+    fn detach(&self) {
+        if let Some(task) = self.task.lock().unwrap().take() {
+            task.detach();
+        }
+    }
+    fn abort(&self) {
+        self.task.lock().unwrap().take();
+    }
+    fn is_finished(&self) -> bool {
+        self.task.lock().unwrap().as_ref().is_none_or(|t| t.is_finished())
+    }
+}
+// When `runtime.spawn(Box::pin(async { ... }))` is called and the handle is dropped,
+// `task` is dropped without `.detach()`, killing the background worker immediately!
+```
+
+**VERIFICATION METHOD**:
+Enforce via an automated unit test that spawns a task onto the runtime, immediately drops the returned `JoinHandle`, and asserts that a side-effect (e.g., writing to an `async_channel` or atomic counter) successfully occurs within a deterministic timeout:
+```rust
+#[test]
+fn verify_join_handle_drop_detaches() {
+    let rt = MyRuntime::new();
+    let (tx, rx) = async_channel::bounded::<()>(1);
+    
+    // Drop the returned handle immediately
+    let _ = rt.spawn(Box::pin(async move {
+        let _ = tx.send(()).await;
+    }));
+    
+    futures_lite::future::block_on(async {
+        let res = async_io::Timer::after(std::time::Duration::from_millis(100)).await;
+        assert!(rx.try_recv().is_ok(), "Task was canceled on handle drop instead of detached!");
+    });
+}
+```
+
+---
+
+
+---
+
+## 14134. Runtime-Decoupled Shared State via Bit-Preserving Atomicity (Harvested from webrtc-rs/webrtc)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Runtime-Decoupled Shared State via Bit-Preserving Atomicity",
+  "source": "webrtc-rs/webrtc",
+  "source_url": "https://github.com/webrtc-rs/webrtc",
+  "source_version": "cb0c6dcf",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-15T08:19:05.136Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-webrtc-rs-webrtc",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [webrtc-rs/webrtc](https://github.com/webrtc-rs/webrtc) (Revision: `cb0c6dcf`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When publishing high-frequency numerical protocol feedback (e.g., Congestion Control bitrates, RTT measurements) across runtime-agnostic boundaries where third-party watch channels cannot be linked, the producer MUST store the floating-point values into an `AtomicU64` using `f64::to_bits` with `Ordering::Release` (or `Relaxed` when sampled independently) and the consumer MUST reconstruct via `f64::from_bits` with `Ordering::Acquire` (or `Relaxed`).
+
+**WHY**:
+Async WebRTC implementations must operate identically across Tokio, Smol, or custom single-threaded microcontrollers. Relying on `tokio::sync::watch::Sender` tightly couples interceptors and bandwidth estimation filters to a heavy runtime dependency. Using an atomic bit-preserving pattern eliminates all lock contention, prevents data races, guarantees zero-allocation cross-task observability, and allows readers that miss an update to safely sample the latest coherent value on the next frame.
+
+**WHEN TO APPLY**:
+Subsystems providing telemetry, dynamic bitrate adjustment, loss fraction estimation, or sensor readings shared between protocol interceptor pipelines and external streaming/encoding worker threads.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::sync::Arc;
+use std::sync::atomic::{AtomicU64, Ordering};
+
+pub struct BitratePublisher {
+    bitrate_bits: Arc<AtomicU64>,
+}
+
+pub struct BitrateSubscriber {
+    bitrate_bits: Arc<AtomicU64>,
+}
+
+impl BitratePublisher {
+    pub fn new(initial_bitrate_bps: f64) -> (Self, BitrateSubscriber) {
+        let atomic = Arc::new(AtomicU64::new(initial_bitrate_bps.to_bits()));
+        (
+            Self { bitrate_bits: Arc::clone(&atomic) },
+            BitrateSubscriber { bitrate_bits: atomic },
+        )
+    }
+
+    #[inline(always)]
+    pub fn update(&self, new_bitrate: f64) {
+        // Canonical f64 to u64 bitcast preserving IEEE-754 bit pattern
+        self.bitrate_bits.store(new_bitrate.to_bits(), Ordering::Release);
+    }
+}
+
+impl BitrateSubscriber {
+    #[inline(always)]
+    pub fn sample(&self) -> f64 {
+        f64::from_bits(self.bitrate_bits.load(Ordering::Acquire))
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Forcing a specific async runtime's watch channel into a generic protocol core
+use tokio::sync::watch; // Hard dependency on Tokio!
+
+pub struct NonPortableEstimator {
+    // Fails to compile under --no-default-features or with runtime-smol
+    sender: watch::Sender<f64>,
+}
+```
+
+**VERIFICATION METHOD**:
+Compile target with `--no-default-features --features runtime-smol` and run concurrency fuzzing ensuring round-trip exact bit fidelity across threads:
+```rust
+#[test]
+fn test_f64_atomic_roundtrip() {
+    let (pub_node, sub_node) = BitratePublisher::new(1_250_000.50);
+    assert_eq!(sub_node.sample(), 1_250_000.50);
+    pub_node.update(3_000_000.75);
+    assert_eq!(sub_node.sample(), 3_000_000.75);
+}
+```
+
+---
+
+
+---
+
+## 14135. Generational Session Ownership for Multiplexed Transports (Harvested from webrtc-rs/webrtc)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Generational Session Ownership for Multiplexed Transports",
+  "source": "webrtc-rs/webrtc",
+  "source_url": "https://github.com/webrtc-rs/webrtc",
+  "source_version": "cb0c6dcf",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-15T08:19:05.966Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-webrtc-rs-webrtc",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [webrtc-rs/webrtc](https://github.com/webrtc-rs/webrtc) (Revision: `cb0c6dcf`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When multiplexing multiple logical sessions (e.g., ICE candidates, WebRTC DataChannels) over a shared physical transport or socket demultiplexer, every peer connection registration MUST include a monotonically increasing `generation` counter (`u64`), and all asynchronous termination or teardown signals MUST pass `(session_id, generation)` to prevent race-induced cancellation of reincarnated sessions.
+
+**WHY**:
+In high-concurrency environments or web reconnect scenarios, a client session may disconnect and rapidly reconnect using the identical session identifier while the previous connection's teardown event is still traversing asynchronous channel pipelines. If the teardown listener purges entries from the routing table solely by `session_id`, it will inadvertently terminate the newly registered session, triggering a connection failure cascade (TOCTOU).
+
+**WHEN TO APPLY**:
+Stateful network multiplexers (UDP mux, TCP mux), signaling handlers, HTTP/WebSocket connection managers, and distributed connection brokers.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::collections::HashMap;
+use std::sync::Arc;
+
+pub struct MultiplexRouter<T> {
+    next_generation: u64,
+    sessions: HashMap<String, ActiveSession<T>>,
+}
+
+pub struct ActiveSession<T> {
+    pub generation: u64,
+    pub session_handle: Arc<T>,
+}
+
+impl<T> MultiplexRouter<T> {
+    pub fn new() -> Self {
+        Self {
+            next_generation: 0,
+            sessions: HashMap::new(),
+        }
+    }
+
+    pub fn register(&mut self, id: String, session_handle: Arc<T>) -> Result<u64, &'static str> {
+        if self.sessions.contains_key(&id) {
+            return Err("Session conflict: ID already active");
+        }
+        let generation = self.next_generation;
+        self.next_generation = self.next_generation.checked_add(1)
+            .expect("Generation counter overflow");
+        
+        self.sessions.insert(id, ActiveSession {
+            generation,
+            session_handle,
+        });
+        Ok(generation)
+    }
+
+    pub fn handle_disconnect(&mut self, id: &str, generation: u64) -> bool {
+        if let Some(active) = self.sessions.get(id) {
+            // Guard: Only remove if the generation matches the one that failed
+            if active.generation == generation {
+                self.sessions.remove(id);
+                return true;
+            }
+        }
+        false // Stale teardown event safely ignored
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// DEFECT PATTERN: Naked ID teardown without generational fence
+pub fn handle_disconnect_leaky(sessions: &mut HashMap<String, Arc<Peer>>, id: &str) {
+    // If a new session with the same ID was registered while this signal was queued,
+    // this removes the NEW active session!
+    sessions.remove(id); 
+}
+```
+
+**VERIFICATION METHOD**:
+Create a concurrent test simulating rapid reconnection:
+1. Register session `"sess-1"` (generation 0).
+2. Queue teardown signal for `"sess-1"` with generation 0.
+3. Unregister generation 0, immediately register `"sess-1"` (generation 1).
+4. Dispatch the queued generation 0 teardown signal.
+5. Assert that `"sess-1"` (generation 1) remains in the session table.
+
+---
+
+
+---
+
+## 14136. Invariant Sub-Grammar Delimiter Isolation Rule (Harvested from vespa-engine/vespa)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Invariant Sub-Grammar Delimiter Isolation Rule",
+  "source": "vespa-engine/vespa",
+  "source_url": "https://github.com/vespa-engine/vespa",
+  "source_version": "2158bdfb",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-15T08:20:00.018Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-vespa-engine-vespa",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `2158bdfb`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When embedding a grammar parser or sub-language consumer within an enclosing block-structured host grammar, the sub-grammar consumer MUST NOT execute lookahead across or consume closing delimiters of the enclosing host block. Sub-token consumers MUST enforce strict delimiter termination polarity via an explicit consumption mode enum (`ConsumeMode`) rather than binary flags (`multiline`).
+
+**WHY**:
+Consuming tokens blindly to the end of a line or stream swallows structural delimiters belonging to outer scopes (e.g., closing braces `}` of an enclosing block like `first-phase { expression: nativeRank }`). This leads to cascaded AST corruption, token misalignment, and spurious syntax errors where the parser reports missing enclosing braces while the true defect was premature consumption by an inner heuristic scanner.
+
+**WHEN TO APPLY**:
+Compilers, Language Server Protocol (LSP) parsers, DSL interpreters, template processors, and configuration deserializers where embedded expressions share boundary tokens with outer blocks.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Production-grade consume mode decoupling from Vespa SchemaParser
+public enum ConsumeMode {
+    /** Ends at a newline or immediately before an unbalanced right brace (EXPRESSION_SL). */
+    EXPRESSION_LINE,
+    /** Ends before the unbalanced right brace closing the block (EXPRESSION_ML). */
+    EXPRESSION_BLOCK,
+    /** Ends at a newline or before ANY right brace (*FEATURES_SL). */
+    FEATURE_LIST_LINE,
+    /** Ends before the first right brace encountered (*FEATURES_ML). */
+    FEATURE_LIST_BLOCK,
+    /** Ends at a newline only without looking at braces. */
+    LINE
+}
+
+private SubLanguageData consumeRankingExpression(ConsumeMode mode) {
+    boolean singleLine = (mode != ConsumeMode.EXPRESSION_BLOCK && mode != ConsumeMode.FEATURE_LIST_BLOCK);
+    boolean isFeatureList = (mode == ConsumeMode.FEATURE_LIST_LINE || mode == ConsumeMode.FEATURE_LIST_BLOCK);
+    boolean isExpression = (mode == ConsumeMode.EXPRESSION_LINE || mode == ConsumeMode.EXPRESSION_BLOCK);
+    int braceLevel = 0;
+
+    // Invariant: Break BEFORE consuming the boundary token so host grammar parser owns it
+    while (getToken(1).getType() != TokenType.EOF) {
+        TokenType type = getToken(1).getType();
+
+        if (singleLine && type == TokenType.NL) break;
+        if (isFeatureList && type == TokenType.RBRACE) break;
+
+        if (isExpression) {
+            if (type == TokenType.LBRACE) ++braceLevel;
+            if (type == TokenType.RBRACE && --braceLevel < 0) break;
+        }
+
+        lastConsumedToken = nextToken(lastConsumedToken);
+    }
+    return buildSubLanguageData();
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// ANTI-PATTERN: Binary flags and line-swallowing loops
+private SubLanguageData consumeRankingExpressionBad(boolean multiline) {
+    int braceLevel = multiline ? 1 : 0;
+    while (getToken(1).getType() != TokenType.EOF) {
+        // HAZARD: Swallows enclosing '}' if written on the same line!
+        if (!multiline && getToken(1).getType() == TokenType.NL) break;
+        if (getToken(1).getType() == TokenType.LBRACE) ++braceLevel;
+        if (getToken(1).getType() == TokenType.RBRACE) --braceLevel;
+        if (multiline && braceLevel <= 0) break;
+        lastConsumedToken = nextToken(lastConsumedToken);
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+Execute an automated AST round-trip assertion verifying that single-line nested statements preserve exact AST token boundaries and do not emit missing-token diagnostics:
+```java
+@Test
+void verifySingleLineEnclosingBraceNotSwallowed() {
+    var parseResult = parseString("rank-profile r { first-phase { expression: nativeRank } }");
+    assertEquals(0, parseResult.diagnostics().size(), "Enclosing brace must not be swallowed");
+}
+```
+
+---
+
+
+---
+
+## 14137. Sentinel Polarity & Directional Invariant Rule (Harvested from vespa-engine/vespa)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Sentinel Polarity & Directional Invariant Rule",
+  "source": "vespa-engine/vespa",
+  "source_url": "https://github.com/vespa-engine/vespa",
+  "source_version": "2158bdfb",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-15T08:20:00.855Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-vespa-engine-vespa",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `2158bdfb`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Memory guard bits (sentinels) allocated at buffer endpoints MUST match the scan polarity of the iteration algorithm, OR the search loop MUST be bounded by an explicit hardware/word-length invariant. A sentinel set to bit value `1` MUST NOT be used as the termination condition for zero-bit (`getNextFalseBit`) searches.
+
+**WHY**:
+Bit-scanning optimizations (such as `__builtin_ctz` or `ffs` loops) rely on memory guard bits to terminate scans without per-word bounds checks. If a sentinel is set to `1` to stop `getNextTrueBit`, calling `getNextFalseBit` on a buffer saturated with `1`s will blow past the guard bit, causing out-of-bounds pointer reads, AddressSanitizer (ASan) crashes, or silent memory corruption.
+
+**WHEN TO APPLY**:
+Low-level bitmap indexing, dense document ID filters, SIMD bit-parallel searches, and memory-mapped columnar stores in C/C++, Rust, and Go.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```cpp
+// Production-grade invariant-checked BitVector scan
+uint32_t BitVector::getNextFalseBit(uint32_t startIdx) const noexcept {
+    if (startIdx >= _size) return _size;
+
+    const uint32_t startWord = startIdx / kBitsPerWord;
+    const uint32_t bitOffset = startIdx % kBitsPerWord;
+    const uint32_t numWords = (_size + kBitsPerWord - 1) / kBitsPerWord;
+
+    // Mask out bits before startIdx in first word
+    WordType word = ~_words[startWord] & (~WordType(0) << bitOffset);
+
+    for (uint32_t i = startWord; i < numWords; ++i) {
+        if (word != 0) {
+            uint32_t idx = i * kBitsPerWord + __builtin_ctzll(word);
+            return (idx < _size) ? idx : _size;
+        }
+        if (i + 1 < numWords) {
+            word = ~_words[i + 1];
+        }
+    }
+    return _size; // Explicit bound termination independent of guard bit
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```cpp
+// ANTI-PATTERN: Blindly trusting guard bit polarity for asymmetric operations
+uint32_t BitVector::getNextFalseBitUnsafe(uint32_t startIdx) const noexcept {
+    // Memory guard bit at _words[last] is set to 1.
+    // Inverting word turns guard bit into 0. A vector of all 1s will NEVER terminate!
+    uint32_t idx = startIdx;
+    while ((_words[idx / 64] & (1ULL << (idx % 64))) != 0) {
+        idx++; // Segfault / heap buffer overflow past guard bit
+    }
+    return idx;
+}
+```
+
+**VERIFICATION METHOD**:
+AddressSanitizer-instrumented unit test allocating an aligned buffer filled with all ones, ensuring `getNextFalseBit(0)` returns the exact vector size without out-of-bounds reads:
+```cpp
+TEST(BitVectorTest, GuardBitWithNextFalse) {
+    constexpr size_t kBitSize = 63;
+    auto bv = BitVector::create(kBitSize);
+    for (size_t i = 0; i < kBitSize; ++i) bv->setBit(i);
+    EXPECT_EQ(bv->getNextFalseBit(0), kBitSize);
+}
+```
+
+---
+
+
+---
+
+## 14138. Substring Lookahead Complexity Guard Rule (Harvested from vespa-engine/vespa)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Substring Lookahead Complexity Guard Rule",
+  "source": "vespa-engine/vespa",
+  "source_url": "https://github.com/vespa-engine/vespa",
+  "source_version": "2158bdfb",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-15T08:20:01.754Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-vespa-engine-vespa",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `2158bdfb`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Structural type and dimension discrimination inside performance-critical parsers MUST be executed in $O(1)$ constant time using local pointer/index lookahead, and MUST NOT perform linear lookahead scans (`indexOf`, regex matches, or deep forward scans) over arbitrary-length value payloads.
+
+**WHY**:
+Running linear scans (e.g. searching for inner brackets `indexOf('[', start + 1)`) inside element parsers shifts parsing algorithmic complexity from $O(N)$ to $O(N \cdot M)$ or $O(N^2)$, where $M$ is the subspace size. On multi-gigabyte tensor ingestion streams or massive sparse/dense hybrid matrices, this triggers microtask starvation, thread pool congestion, and parser timeouts.
+
+**WHEN TO APPLY**:
+Tensor parsers, JSON/CBOR zero-copy parsers, query tree analyzers, serialization/deserialization layers handling deeply nested arrays or dense vectors.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Production-grade O(1) bracket inspection from TensorParser.java
+private boolean hasInnerStructure() {
+    // Pre-condition: Current token MUST start at opening bracket
+    if (position >= string.length() || string.charAt(position) != '[') {
+        return false;
+    }
+    int next = position + 1;
+    // Fast-skip whitespace in O(w) where w is small whitespace count
+    while (next < string.length() && Character.isWhitespace(string.charAt(next))) {
+        next++;
+    }
+    // Check if subsequent non-whitespace token immediately continues nesting
+    return next < string.length() && string.charAt(next) == '[';
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// ANTI-PATTERN: Arbitrary O(N) linear scan across entire remaining subspace string
+private static boolean hasInnerStructureDegenerate(String valueString, int start) {
+    int first = start;
+    while (first < valueString.length() && valueString.charAt(first) <= ' ')
+        first++;
+    // Scans entire string forward looking for '[' and ']'
+    int firstLeftBracket = valueString.indexOf('[', first + 1);
+    return firstLeftBracket >= 0 && firstLeftBracket < valueString.indexOf(']', first + 1);
+}
+```
+
+**VERIFICATION METHOD**:
+Benchmark parsing performance against an adversarial nested tensor input containing a flat vector of $10^6$ elements. Verify execution time scales strictly linearly ($O(N)$) without quadratic degradation.
+
+---

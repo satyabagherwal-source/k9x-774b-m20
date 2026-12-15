@@ -5043,10 +5043,10 @@
     "repository": "webrtc-rs/webrtc",
     "platform": "github",
     "sourceUrl": "https://github.com/webrtc-rs/webrtc",
-    "sourceVersion": "8e79a67a",
+    "sourceVersion": "cb0c6dcf",
     "license": "Apache-2.0",
-    "contentHash": "0f28a65ed278b611500dfb0339aa124fdb22aa3fec4adb490f81ce79d682e1f2",
-    "lastHarvestedAt": "2026-12-13T22:03:09.482Z",
+    "contentHash": "20ab3c15447bf2e48d8ca573aac6f03caf05feb860714d82bb04660388269fce",
+    "lastHarvestedAt": "2026-12-15T08:19:06.864Z",
     "learningId": "learn-github-webrtc-rs-webrtc"
   },
   "midudev-preguntas-entrevista-react": {
@@ -5873,10 +5873,10 @@
     "repository": "vespa-engine/vespa",
     "platform": "github",
     "sourceUrl": "https://github.com/vespa-engine/vespa",
-    "sourceVersion": "46ca6b69",
+    "sourceVersion": "2158bdfb",
     "license": "Apache-2.0",
-    "contentHash": "88ded3f792ac3f3cab1b7db359b991fe45c7f34405d403628ed8884e8c9029d7",
-    "lastHarvestedAt": "2026-12-14T04:00:48.360Z",
+    "contentHash": "3d88bc08f47e569644fcdab1d5f3653cc41ed2e6abe2a817f745c40926e14e8a",
+    "lastHarvestedAt": "2026-12-15T08:20:02.609Z",
     "learningId": "learn-github-vespa-engine-vespa"
   },
   "radix-ui-themes": {

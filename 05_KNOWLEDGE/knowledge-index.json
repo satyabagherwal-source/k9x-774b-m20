@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T08:05:46.202Z",
+  "last_updated": "2026-12-15T08:21:30.102Z",
   "total_verified_learnings": 9322,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35898,
+  "total_items": 35912,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222124,9 +222124,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a2e1f11db8d892f8f8cfefcd6827f723b510264491c75294b2433b71364a0d2",
+      "content_hash": "a09fb52dddefe9063e7988e1676fc20ff8b4c9de5c1afb7842fc532a777af1a2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T05:49:51.409Z"
+      "persisted_at": "2026-12-15T08:21:29.766Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222136,9 +222136,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef772e186d7d128d9bb01feead6f331bdb5cd7e70cccaf22382bc54e93695899",
+      "content_hash": "a8be6b2b573590d12564ae1c6b9e05df33202342e18f67d25f33c06196c39ccf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T05:49:51.680Z"
+      "persisted_at": "2026-12-15T08:21:30.102Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -247965,8 +247965,8 @@
       "slug": "vespa-engine-vespa",
       "platform": "github",
       "source_url": "https://github.com/vespa-engine/vespa",
-      "source_version": "46ca6b69",
-      "content_hash": "88ded3f792ac3f3cab1b7db359b991fe45c7f34405d403628ed8884e8c9029d7",
+      "source_version": "2158bdfb",
+      "content_hash": "3d88bc08f47e569644fcdab1d5f3653cc41ed2e6abe2a817f745c40926e14e8a",
       "dossier_path": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "promoted_rules": [
@@ -248074,6 +248074,21 @@
           "number": 13634,
           "title": "Dual-Sentry Guard Bits for Bounded Bitwise Scanning",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14136,
+          "title": "Invariant Sub-Grammar Delimiter Isolation Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14137,
+          "title": "Sentinel Polarity & Directional Invariant Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14138,
+          "title": "Substring Lookahead Complexity Guard Rule",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248081,7 +248096,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T04:00:47.881Z",
+      "verified_at": "2026-12-15T08:20:02.238Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248135,10 +248150,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/vespa-engine-vespa-agent-contract-vespa-engine-vespa-autonomous-specialist-perso.md",
       "title": "Agent Contract: vespa-engine/vespa Autonomous Specialist Persona",
       "repository": "vespa-engine/vespa",
-      "source_version": "46ca6b69",
-      "content_hash": "8c497d92f7046f0d8c1d2a78f85fffac8136d9d89e320a5ab005a30375d187d5",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-14T04:00:49.174Z"
+      "source_version": "2158bdfb",
+      "content_hash": "12cf4e38295e2fa303dff2b96dfd8a25750591fe77d3605d0d066cc5737bdd24",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T08:20:04.173Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa",
@@ -248147,10 +248162,10 @@
       "relative_path": "08_VERIFICATION/vespa-engine-vespa-verification-protocol-empirical-defect-shield-for-vespa-engin.md",
       "title": "Verification Protocol: Empirical Defect Shield for vespa-engine/vespa",
       "repository": "vespa-engine/vespa",
-      "source_version": "cfd26b13",
-      "content_hash": "3ca1fde6a4f7564a983718f377b83ae5c9343f4bee86998e8a204d27d4b8bd75",
+      "source_version": "2158bdfb",
+      "content_hash": "5fee634a80f7b8bdcd4976f3138017bedd6cf9094acb26b68b9018725ac318e3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T08:10:09.772Z"
+      "persisted_at": "2026-12-15T08:20:04.441Z"
     },
     "candidate_directive-update-lock-file": {
       "item_id": "candidate_directive-update-lock-file",
@@ -248395,9 +248410,9 @@
       "title": "Agent Contract: vespa-engine-vespa-learnings Autonomous Specialist Persona",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "62870a7b72c2b88d5af9ebe71a0c37853fc12374c37be3353dde0fe6757f6ed0",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-12T08:10:57.027Z"
+      "content_hash": "e26f93a50e57041402742f6a10d27c3ea96ab2ce2a0503704dbd473d4cec54e5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T08:21:27.988Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa-learnings",
@@ -248407,9 +248422,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vespa-engine-vespa-learnings",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "76328bf46558cb5825c664fd4e07772798b9defaef8bcd1f11741f20d31f3499",
+      "content_hash": "75ef912e4b38f2dc70661ff3bd2fea4500fea6e48f2427e4f9208a1b16c0327c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T08:10:57.360Z"
+      "persisted_at": "2026-12-15T08:21:28.295Z"
     },
     "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2": {
       "learning_id": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
@@ -397451,8 +397466,8 @@
       "slug": "webrtc-rs-webrtc",
       "platform": "github",
       "source_url": "https://github.com/webrtc-rs/webrtc",
-      "source_version": "8e79a67a",
-      "content_hash": "0f28a65ed278b611500dfb0339aa124fdb22aa3fec4adb490f81ce79d682e1f2",
+      "source_version": "cb0c6dcf",
+      "content_hash": "20ab3c15447bf2e48d8ca573aac6f03caf05feb860714d82bb04660388269fce",
       "dossier_path": "07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
       "promoted_rules": [
@@ -397475,6 +397490,21 @@
           "number": "EXISTING",
           "title": "multiplex peer connections over a single UDP socket (UDPMux)",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 14133,
+          "title": "Object-Safe JoinHandle Drop-Detach Contract",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14134,
+          "title": "Runtime-Decoupled Shared State via Bit-Preserving Atomicity",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14135,
+          "title": "Generational Session Ownership for Multiplexed Transports",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -397482,7 +397512,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T22:03:09.037Z",
+      "verified_at": "2026-12-15T08:19:06.500Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -397524,10 +397554,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrtc-rs-webrtc-technical-construction-intelligence-webrtc-rs-webrtc-core-invar.md",
       "title": "Technical Construction Intelligence: webrtc-rs/webrtc Core Invariants",
       "repository": "webrtc-rs/webrtc",
-      "source_version": "8e79a67a",
-      "content_hash": "52e31b92b529ebca29509c83426f12b0ed88e8e5edc1b45f1e049a3319ba1525",
+      "source_version": "cb0c6dcf",
+      "content_hash": "cea5e00ed3d5b1e2f00f5e2ec2ed51c3226595f66d080341ca790be3cc25294d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T22:03:10.466Z"
+      "persisted_at": "2026-12-15T08:19:08.120Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc",
@@ -397536,10 +397566,10 @@
       "relative_path": "08_VERIFICATION/webrtc-rs-webrtc-verification-protocol-empirical-defect-shield-for-webrtc-rs-web.md",
       "title": "Verification Protocol: Empirical Defect Shield for webrtc-rs/webrtc",
       "repository": "webrtc-rs/webrtc",
-      "source_version": "8e79a67a",
-      "content_hash": "4c6e01591dcb5ee46974ae82ad5b06dcc8f1de76175c0d64ea7018a0bd9e5a68",
+      "source_version": "cb0c6dcf",
+      "content_hash": "46f19c3dd4177b5d8a24a078725bde53a512c2700e4ff4920b76a97f47156d4e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T22:03:10.829Z"
+      "persisted_at": "2026-12-15T08:19:08.439Z"
     },
     "rule-11369": {
       "learning_id": "rule-11369",
@@ -397613,9 +397643,9 @@
       "title": "Technical Construction Intelligence: webrtc-rs-webrtc-learnings Core Invariants",
       "repository": "webrtc-rs-webrtc-learnings",
       "source_version": "HEAD",
-      "content_hash": "51294425accf1d3c472177cdae47f4870e6efdf96e08a2d24a511ac3ab966d70",
+      "content_hash": "b8ef996d94b7d7e07032bfe74a8d2859f0be27cbcd381544b37a1d0cf929fdac",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T22:03:22.484Z"
+      "persisted_at": "2026-12-15T08:20:44.111Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc-learnings",
@@ -397625,9 +397655,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for webrtc-rs-webrtc-learnings",
       "repository": "webrtc-rs-webrtc-learnings",
       "source_version": "HEAD",
-      "content_hash": "3abaa23038a2f68ecb4aafa875c29dffff2d141f89525d2a21a457b9daa9824b",
+      "content_hash": "1a915351f4d1e21363fb3e2db3f0d6d9425e858e071f1ff5aa62cbac5955353a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T22:03:22.826Z"
+      "persisted_at": "2026-12-15T08:20:44.450Z"
     },
     "rule-11371": {
       "learning_id": "rule-11371",
@@ -477436,13 +477466,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-84TY-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-N54O-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "8cde8566928f9415d7e7c6b44346bdf4d348196d5a48ef04abdedfe9103f5e19",
+      "content_hash": "007bb57a296f65885a81554100ce9cb7ae0c4c003e6f6deae678a19e517520cf",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T05:49:51.094Z"
+      "persisted_at": "2026-12-15T08:21:29.401Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -502181,6 +502211,186 @@
       "content_hash": "c19240d5ecdfe7b4e606692a9f1f7875152f37533501c0f74aa1105ae9478c76",
       "domain_letter": "H",
       "persisted_at": "2026-12-15T08:05:41.462Z"
+    },
+    "rule-14133": {
+      "learning_id": "rule-14133",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14133,
+      "title": "Object-Safe JoinHandle Drop-Detach Contract",
+      "source_url": "https://github.com/webrtc-rs/webrtc",
+      "source_version": "cb0c6dcf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T08:19:06.500Z"
+    },
+    "rule-14134": {
+      "learning_id": "rule-14134",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14134,
+      "title": "Runtime-Decoupled Shared State via Bit-Preserving Atomicity",
+      "source_url": "https://github.com/webrtc-rs/webrtc",
+      "source_version": "cb0c6dcf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T08:19:06.500Z"
+    },
+    "rule-14135": {
+      "learning_id": "rule-14135",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14135,
+      "title": "Generational Session Ownership for Multiplexed Transports",
+      "source_url": "https://github.com/webrtc-rs/webrtc",
+      "source_version": "cb0c6dcf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T08:19:06.500Z"
+    },
+    "candidate_directive-object-safe-joinhandle-drop-detach-contract": {
+      "item_id": "candidate_directive-object-safe-joinhandle-drop-detach-contract",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M4II-object-safe-joinhandle-drop-detach-contract.md",
+      "title": "Object-Safe JoinHandle Drop-Detach Contract",
+      "repository": "webrtc-rs-webrtc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b3d9383df5882d4c22408c7f900bf3457aefbde5bcd6a9c94985008d94f99f56",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T08:20:41.948Z"
+    },
+    "candidate_directive-runtime-decoupled-shared-state-via-bit-preserving-atomicity": {
+      "item_id": "candidate_directive-runtime-decoupled-shared-state-via-bit-preserving-atomicity",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M4IJ-runtime-decoupled-shared-state-via-bit-preserving-atomicity.md",
+      "title": "Runtime-Decoupled Shared State via Bit-Preserving Atomicity",
+      "repository": "webrtc-rs-webrtc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fb120ebdcd96c9f75c4665e845db3433f0177c91e45fc80e37894dc7f37b7042",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T08:20:43.406Z"
+    },
+    "candidate_directive-generational-session-ownership-for-multiplexed-transports": {
+      "item_id": "candidate_directive-generational-session-ownership-for-multiplexed-transports",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M4IJ-generational-session-ownership-for-multiplexed-transports.md",
+      "title": "Generational Session Ownership for Multiplexed Transports",
+      "repository": "webrtc-rs-webrtc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4d501e97a593ba12b19d23cb0a4a532a79e9b146f9228bbeee9c2b65abb0706b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T08:20:43.763Z"
+    },
+    "rule-14136": {
+      "learning_id": "rule-14136",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14136,
+      "title": "Invariant Sub-Grammar Delimiter Isolation Rule",
+      "source_url": "https://github.com/vespa-engine/vespa",
+      "source_version": "2158bdfb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T08:20:02.238Z"
+    },
+    "rule-14137": {
+      "learning_id": "rule-14137",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14137,
+      "title": "Sentinel Polarity & Directional Invariant Rule",
+      "source_url": "https://github.com/vespa-engine/vespa",
+      "source_version": "2158bdfb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T08:20:02.238Z"
+    },
+    "rule-14138": {
+      "learning_id": "rule-14138",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14138,
+      "title": "Substring Lookahead Complexity Guard Rule",
+      "source_url": "https://github.com/vespa-engine/vespa",
+      "source_version": "2158bdfb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T08:20:02.238Z"
+    },
+    "candidate_directive-invariant-sub-grammar-delimiter-isolation-rule": {
+      "item_id": "candidate_directive-invariant-sub-grammar-delimiter-isolation-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N2YW-invariant-sub-grammar-delimiter-isolation-rule.md",
+      "title": "Invariant Sub-Grammar Delimiter Isolation Rule",
+      "repository": "vespa-engine-vespa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "af7c464f29f59cd54ea604aa57c452d06965502f744ba81eddc1fd0210875d2a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-15T08:21:26.602Z"
+    },
+    "candidate_directive-sentinel-polarity-directional-invariant-rule": {
+      "item_id": "candidate_directive-sentinel-polarity-directional-invariant-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N2YX-sentinel-polarity-directional-invariant-rule.md",
+      "title": "Sentinel Polarity & Directional Invariant Rule",
+      "repository": "vespa-engine-vespa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "00eb10cfe2907acae665de31cfd3b6319bb6b009a580d2f24d328c11a9fc1abc",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-15T08:21:26.956Z"
+    },
+    "candidate_directive-substring-lookahead-complexity-guard-rule": {
+      "item_id": "candidate_directive-substring-lookahead-complexity-guard-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N2YX-substring-lookahead-complexity-guard-rule.md",
+      "title": "Substring Lookahead Complexity Guard Rule",
+      "repository": "vespa-engine-vespa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7c5c832597d1bbd5ad7cc793792942a03d30238413a2d968806167f414ad50b3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T08:21:27.305Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-vespa-engine-vespa-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-vespa-engine-vespa-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vespa-engine-vespa-technical-construction-intelligence-vespa-engine-vespa-core-i.md",
+      "title": "Technical Construction Intelligence: vespa-engine/vespa Core Invariants",
+      "repository": "vespa-engine/vespa",
+      "source_version": "2158bdfb",
+      "content_hash": "5c74dc9e653c64d1e715c9bb426add5ea176004623b9bc167ea9ecfab6ee7bd5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T08:20:03.890Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-vespa-engine-vespa-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-vespa-engine-vespa-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vespa-engine-vespa-learnings-technical-construction-intelligence-vespa-engine-ve.md",
+      "title": "Technical Construction Intelligence: vespa-engine-vespa-learnings Core Invariants",
+      "repository": "vespa-engine-vespa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6c20f392422e542e7565718bf1e7cb3c994ba6a6a15520a24e072b4b40b7d8db",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T08:21:27.652Z"
     }
   },
   "ai-builder-brain": {

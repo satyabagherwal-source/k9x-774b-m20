@@ -19079,3 +19079,7 @@
 | `CYCLE-20261215-10QN` | `2026-12-15T08:04:17.279Z` | `scrapy-plugins/scrapy-playwright` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14130, Rule 14131, Rule 14132` | Yes (`1ada7224...`) |
 | `CYCLE-20261215-22JQ` | `2026-12-15T08:05:06.278Z` | `MariaDB/server` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/mariadb-server-learnings.md` | Yes (`8ad1e113...`) |
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T08:05:38.339Z` | `scrapy-plugins-scrapy-playwright` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-D8D55741` [Domain D] | Yes (`5b7f7c58...`) |
+| `CYCLE-20261215-K356` | `2026-12-15T08:19:06.858Z` | `webrtc-rs/webrtc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14133, Rule 14134, Rule 14135` | Yes (`20ab3c15...`) |
+| `CYCLE-20261215-LA5N` | `2026-12-15T08:20:02.603Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14136, Rule 14137, Rule 14138` | Yes (`3d88bc08...`) |
+| `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T08:20:41.406Z` | `webrtc-rs-webrtc` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-E4C0EAF4` [Domain H] | Yes (`116230c6...`) |
+| `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T08:21:26.072Z` | `vespa-engine-vespa` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-D98B4473` [Domain H] | Yes (`a3bcf672...`) |

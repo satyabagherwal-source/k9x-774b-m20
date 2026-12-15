@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T08:05:46.483Z",
+  "last_updated": "2026-12-15T08:21:30.403Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-15T07:26:54.698Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-15T05:49:50.522Z",
+      "processed_at": "2026-12-15T08:21:28.644Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -933,7 +933,7 @@
       "staged_for_review": 1
     },
     "vespa-engine-vespa-learnings.md": {
-      "processed_at": "2026-12-12T08:10:54.397Z",
+      "processed_at": "2026-12-15T08:21:26.072Z",
       "promoted_canonical": 1,
       "staged_for_review": 1
     },
@@ -4123,9 +4123,9 @@
       "staged_for_review": 1
     },
     "webrtc-rs-webrtc-learnings.md": {
-      "processed_at": "2026-12-13T22:03:20.482Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-15T08:20:41.407Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "goss-org-goss-learnings.md": {
       "processed_at": "2026-12-15T02:21:51.003Z",
@@ -4898,7 +4898,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10983,
-  "total_canonical_promoted": 973,
-  "total_staged_for_review": 8169
+  "total_dossiers_evaluated": 10986,
+  "total_canonical_promoted": 975,
+  "total_staged_for_review": 8171
 }
