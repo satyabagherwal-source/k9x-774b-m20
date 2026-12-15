@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source**: github ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
-> **Source Version**: `bc2e1c1c`  
+> **Source Version**: `8ddcc04b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T02:00:41.493Z  
+> **Timestamp**: 2026-12-15T06:11:32.829Z  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T02:00:41.488Z  
+> **Harvest Timestamp**: 2026-12-15T06:11:32.825Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6895 stars
+- **Stars / Engagement**: 6897 stars
 
 ---
 
@@ -1760,11 +1760,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #11167** (2026-12-13): **fix(operator): drop exemplars whose source cannot be resolved instead of failing the batch**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  Closes #11138  ## What's changed and what's your intention?  ### Problem  `Inserter::handle_exemplar_inserts` rejects the whole exemplar batch on the first source it cannot resolve, and on the first inherited tag the destination table lacks. Remote write and OTLP commit the samples of the same request first, so the client gets an error for a request whose samples landed, and one stale metric name keeps failing every exemplar sent with it.  ### Change  - `resolve_exemplar_sources` (`src/operator/src/insert.rs`) leaves a source out of the resolved IDs, with a `debug!` log, when it is missing, is not a logical metric-engine table, or needs new tags while automatic DDL is disabled. It used to return an error for each of these. - `handle_exemplar_inserts` keeps only the exemplars whose source resolved. After the destination is created or altered, it drops the exemplars whose series labels name a tag the destination does not have. If nothing is left, it returns a metered 0-row output, the same one an empty batch already gets (now `meter_empty_exemplar_write`). - `ExemplarBatch::retain` (`src/operator/src/insert/exemplar.rs`) filters the batch and rebuilds `sources` and `distinct_tags`, so the destination's request schema and the sparse encoding only see the kept exemplars. - New counter `greptime_table_operator_exemplar_dropped_rows{reason=
+- **Issue #11223** (2026-12-15): **fix(deps): upgrade tokio to 1.53.3 to resolve RUSTSEC-2026-0386**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  [RUSTSEC-2026-0386](https://rustsec.org/advisories/RUSTSEC-2026-0386.html)  ## What's changed and what's your intention?  ### Problem  Tokio 1.52.3 is affected by RUSTSEC-2026-0386, an I/O safety issue in `AsyncFd::new` and related constructors.  ### Change  Upgrade `tokio` from 1.52.3 to 1.53.3 in `Cargo.lock`.  ### Verification  - `cargo nextest run -p common-runtime` passed all 23 tests. - `cargo clippy -p common-runtime --all-targets -- -D warnings` passed.  ## PR Checklist  Please convert it to a draft if some of the following conditions are not met.  - [ ] I have written the necessary rustdoc comments. - [ ] I have added the necessary unit tests and integration tests. - [ ] This PR requires documentation updates. - [ ] API changes are backward compatible. - [ ] Schema or data changes are backward compatible. - [ ] This PR needs to be backported to release branches, and I have added the `backport-<target>` labels (e.g. `backport-v1.3` targets `release/v1.3`).  ## Merge timing  - [ ] Skip nightly merge 
 
-- **Issue #11152** (2026-12-12): **docs: tighten the release-note skill and fix stale native PromQL scope docs**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue.  ## What's changed and what's your intention?  ### Problem  The v1.4.0-beta.1 release note generated with `greptimedb-release-note` ran to 644 lines: 569 raw PR bullets including CI, test, and chore entries, highlights that described internals without examples or numbers, and a breaking-change list that repeated the upgrade notes. Separately, the docs for `query.experimental_native_promql` say native PromQL applies only to standalone queries over in-process region transport, but the planner places `FusedSeries` below `MergeScan` in distributed mode.  ### Change  - `greptimedb-release-note` skill:   - §3 trims the published list to Features, Bug Fixes, Performance, Security, and Revert, after moving user-visible bullets out of the dropped groups, and ends it with a compare link.   - §4 and §5 run the contributor rebuild and the cross-check before the trim.   - §6 limits the intro to two sentences and has the author confirm highlight picks first. Each highlight needs a snippet, a measured number, or a docs link. Upgrade notes are one or two sentences each and mark incompatible changes `**Breaking:**`, replacing the separate breaking list. Pre-releases get a `Try it` section. Changes with one theme share a subsection with one bullet each, features that were not picked go into `Other new features`, and interfaces used only
+- **Issue #11222** (2026-12-15): **Workflow run 'GreptimeDB Development Build' failed**
+  *Symptoms*: @GreptimeTeam/db-approver New failure: https://github.com/GreptimeTeam/greptimedb/actions/runs/49425260328 
+  **Post-Mortem & Fix Analysis**:
+  > @GreptimeTeam/db-approver Back to success: https://github.com/GreptimeTeam/greptimedb/actions/runs/49429688617
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1781,1098 +1783,445 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bc2e1c1c` (2026-12-13)
-**Commit Message**: fix(operator): drop exemplars whose source cannot be resolved instead of failing the batch (#11167)
+### Incident Patch 1: `c8f3a80b` (2026-12-14)
+**Commit Message**: fix(promql): reject invalid query_range steps and an end before start (#11052)
 
-* test(operator): pin exemplar writes with unresolvable sources
-
-Add a regression test for #11138: a batch with a missing source, a
-non-logical source, a source needing new tags while automatic DDL is
-disabled, and a tag missing from the destination should write the
-exemplars that resolve. It fails on main because the first unresolvable
-source rejects the whole batch.
+* test(promql): cover invalid query_range steps and an end before start
 
 Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
 
-* fix(operator): drop exemplars whose source cannot be resolved
+* fix(promql): reject invalid query_range steps and an end before start
 
-Resolve exemplar sources one by one. Exemplars of a missing source, a
-source that is not a logical metric-engine table, or a source that needs
-new tags while automatic DDL is disabled are dropped, logged and counted
-instead of failing the batch. Exemplars whose series labels name a tag
-the destination lacks are dropped the same way after the destination is
-reconciled.
-
-Closes #11138
+A zero or sub-millisecond step panicked during execution, and a negative step panicked in parse_duration. Validate the step in parse_promql, and return Prometheus' error when query_range gets an end before its start instead of an empty result.
 
 Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
 
-* test(operator): count exemplar drops only for successful writes
+* refactor(promql): drop the unreachable planner step check and duplicate HTTP step cases
 
-A failed exemplar write already counted its dropped exemplars, so each
-client retry of the same request counted them
+Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
 
-**File**: `src/operator/src/insert.rs` (modified, +522/-54)
+* test(promql): cover a step duration component that overflows u32
+
+Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
+
+* fix(promql): reject a step duration component that overflows u32
+
+Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
+
+* test(promql): accept a step duration unit count above u32::MAX
+
+Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
+
+* fix(promql): parse step duration strings with parse_duration_string
+
+#11056 added parse_duration_string for lookback, which adds unit counts
+with overflow che
+
+**File**: `src/query/src/parser.rs` (modified, +83/-5)
 ```diff
-@@ -432,35 +432,34 @@ impl Inserter {
+@@ -45,6 +45,8 @@ pub const EXPLAIN_VERBOSE_NODE_NAME: &str = "EXPLAIN VERBOSE";
+ pub const ANALYZE_NODE_NAME: &str = "ANALYZE";
+ pub const ANALYZE_VERBOSE_NODE_NAME: &str = "ANALYZE VERBOSE";
+ pub const ALIAS_NODE_NAME: &str = "ALIAS";
++/// The smallest step the PromQL planner can evaluate, as it works in milliseconds.
++const MIN_PROMQL_STEP: Duration = Duration::from_millis(1);
  
-     /// Inserts exemplars using sparse bulk ingestion, Flow dirty-window notification, and
-     /// nanosecond auto-create defaults.
-+    ///
-+    /// Exemplars whose source cannot be resolved, or whose inherited tags the destination
-+    /// lacks, are dropped instead of failing the batch. Drops are counted only once the
-+    /// write succeeds, so a client retrying a failed request does not count them again. When
-+    /// the output carries write completions, as confirmed writes do, the drops are counted
-+    /// once those completions are awaited and report no error.
-     pub async fn handle_exemplar_inserts(
-         &self,
--        exemplars: ExemplarBatch,
-+        mut exemplars: ExemplarBatch,
-         ctx: QueryContextRef,
-         statement_executor: &StatementExecutor,
-         sources: &[TableInfoRef],
-     ) -> Result<Output> {
-         if exemplars.is_empty() {
--            let catalog = ctx.current_catalog();
--            let schema = ctx.current_schema();
--            let metered = InstantAndNormalInsertRequests::default();
--            let write_cost = write_meter!(
--                catalog,
--                schema.clone(),
--                metered,
--                ctx.write_rows_to_admit(catalog, &schema, 0),
--                ctx.channel() as u8
--            )
--            .await
--            .context(WriteRejectedSnafu)?;
--            return Ok(Output::new(
--                OutputData::AffectedRows(0),
--                OutputMeta::new_with_cost(write_cost as _),
--            ));
-+            return meter_empty_exemplar_write(&ctx).await;
-         }
- 
-         let resolved_table_ids = self
-             .resolve_exemplar_sources(&exemplars, &ctx, sources, statement_executor)
-             .await?;
-+        let mut drops = ExemplarDrops {
-+            unresolved_source: exemplars
-+                .retain(|exemplar| resolved_table_ids.contains_key(exemplar.metric.as_ref())),
-+            missing_destination_tag: 0,
-+        };
-+        if exemplars.is_empty() {
-+            return Ok(drops.record_on_success(meter_empty_exemplar_write(&ctx).await?));
-+        }
- 
-         let mut schema_requests = RowInsertRequests {
-             inserts: vec![RowInsertRequest {
-@@ -492,17 +491,44 @@ impl Inserter {
-             .context(TableNotFoundSnafu {
-                 table_name: METRICS_EXEMPLARS_TABLE,
+ #[derive(Debug, Clone)]
+ pub enum QueryStatement {
+@@ -245,11 +247,7 @@ impl QueryLanguageParser {
+                 query: &query.query,
              })?;
-+        let missing_tags = exemplars
-+            .distinct_tags()
-+            .iter()
-+            .filter(|tag| !destination.meta.schema.contains_column(tag.as_str()))
-+            .cloned()
-+            .collect::<BTreeSet<_>>();
-+        if !missing_tags.is_empty() {
-+            debug!(
-+                "Dropping exemplars with tags {missing_tags:?} missing from {}",
-+                destination.name
-+            );
-+            drops.missing_destination_tag = exemplars.retain(|exemplar| {
-+                exemplar
-+                    .series_labels
-+                    .keys()
-+                    .all(|tag| !missing_tags.contains(tag))
-+            });
-+            if exemplars.is_empty() {
-+                return Ok(drops.record_on_success(meter_empty_exemplar_write(&ctx).await?));
-+            }
-+        }
  
--        self.execute_exemplar_write(
--            exemplars,
--            resolved_table_ids,
--            destination,
--            !instant_table_ids.is_empty(),
--            ctx,
--        )
--        .await
-+        let output = self
-+            .execute_exemplar_write(
-+                exemplars,
-+                resolved_table_ids,
-+                destination,
-+                !instant_table_ids.is_empty(),
-+                ctx,
-+            )
-+            .await?;
-+        Ok(drops.record_on_success(output))
+-        let step = query
+-            .step
+-            .parse::<u64>()
+-            .map(Duration::from_secs)
+-            .or_else(|_| promql_parser::util::parse_duration(&query.step))
++        let step = Self::parse_promql_step(&query.step)
+             .map_err(|msg| BoxedError::new(PlainError::new(msg, StatusCode::InvalidArguments)))
+             .context(QueryParseSnafu {
+                 query: &query.query,
+@@ -286,6 +284,36 @@ impl QueryLanguageParser {
+         eval_stmt
      }
  
-+    /// Resolves the table ID of every exemplar source that can be written.
-+    ///
-+    /// Sources that are missing, are not logical metric-engine tables, or need new tags while
-+    /// automatic DDL is disabled are left out of the result.
-     async fn resolve_exemplar_sources(
-         &self,
-         exemplars: &ExemplarBatch,
-@@ -529,35 +555,37 @@ impl Inserter {
- 
-         for name in exemplars.sources() {
-             if !tables.contains_key(name) {
--                let table = self
-+                let Some(table) = self
-                     .get_table(ctx.current_catalog(), &ctx.current_schema(), name)
-                     .await?
--                    .with_context(|| InvalidInsertRequestSnafu {
--                        reason: format!(
--                            "exemplar source {name} must be an existing logical metric-engine table"
--                        ),
--                    })?;
-+                else {
-+                    debug!("Dropping exemplars of missing source {name}");
-+                    continue;
-+                };
-                 tables.insert(name.clone(), table.table_info());
-             }
-             let info = &tables[name];
--            ensure!(
--                inf
-```
-
-**File**: `src/operator/src/insert/exemplar.rs` (modified, +28/-0)
-```diff
-@@ -150,6 +150,34 @@ impl ExemplarBatch {
-         &self.distinct_tags
-     }
- 
-+    /// Keeps only the exemplars matching `keep`, and returns how many were dropped.
-+    pub(crate) fn retain(&mut self, keep: impl FnMut(&Exemplar) -> bool) -> usize {
-+        let before = self.exemplars.len();
-+        self.exemplars.retain(keep);
-+        let dropped = before - self.exemplars.len();
-+        if dropped == 0 {
-+            return 0;
-+        }
-+        self.sources.clear();
-+        self.distinct_tags.clear();
-+        let mut last_series: Option<&BTreeMap<String, String>> = None;
-+        for exemplar in &self.exemplars {
-+            if !self.sources.contains(exemplar.metric.as_ref()) {
-+                self.sources.insert(exemplar.metric.to_string());
++    /// Parses the evaluation step like Prometheus: a number of seconds or a duration string.
++    /// The planner evaluates in whole milliseconds, so a step below 1ms is rejected rather
++    /// than truncated to zero.
++    fn parse_promql_step(step: &str) -> std::result::Result<Duration, String> {
++        // A plain number is a count of seconds, as in Prometheus.
++        let duration = match step.parse::<f64>() {
++            Ok(secs) if secs <= 0.0 => {
++                return Err(
++                    "zero or negative query resolution step widths are not accepted. Try a positive integer"
++                        .to_string(),
++                );
 +            }
-+            let series: &BTreeMap<String, String> = &exemplar.series_labels;
-+            if !last_series.is_some_and(|prev| std::ptr::eq(prev, series)) {
-+                for name in series.keys() {
-+                    if !self.distinct_tags.contains(name) {
-+                        self.distinct_tags.insert(name.clone());
-+                    }
-+                }
-+                last_series = Some(series);
-+            }
++            Ok(secs) => Duration::try_from_secs_f64(secs)
++                .map_err(|e| format!("cannot parse {step:?} to a valid duration: {e}"))?,
++            Err(_) => parse_duration_string(step)?,
++        };
++        if duration < MIN_PROMQL_STEP {
++            return Err(format!(
++                "query resolution step width {step} is not supported, it must be at least 1ms"
++            ));
 +        }
-+        dropped
++        // Prometheus keeps the step in int64 nanoseconds; a larger one would wrap in the planner.
++        if i64::try_from(duration.as_nanos()).is_err() {
++            return Err(format!(
++                "cannot parse {step:?} to a valid duration. It overflows int64"
++            ));
++        }
++        Ok(duration)
 +    }
 +
-     /// Builds the 0-row request schema used for schema reconciliation on `greptime_metrics_exemplars`.
-     pub(crate) fn request_schema(&self) -> Result<Vec<ColumnSchema>> {
-         let mut schema = Vec::with_capacity(self.distinct_tags.len() + 6);
-```
-
-**File**: `src/operator/src/metrics.rs` (modified, +6/-0)
-```diff
-@@ -52,6 +52,12 @@ lazy_static! {
-         "table operator notification timestamps dropped because the pending timestamp limit was exceeded"
-     )
-     .unwrap();
-+    pub static ref EXEMPLAR_DROPPED_ROW_COUNT: IntCounterVec = register_int_counter_vec!(
-+        "greptime_table_operator_exemplar_dropped_rows",
-+        "table operator exemplars dropped because their source or destination tags cannot be resolved",
-+        &["reason"]
-+    )
-+    .unwrap();
-     pub static ref DIST_DELETE_ROW_COUNT: IntCounterVec = register_int_counter_vec!(
-         "greptime_table_operator_delete_rows",
-         "table operator delete rows",
-```
-
-**File**: `tests-integration/src/tests/instance_test.rs` (modified, +17/-27)
-```diff
-@@ -4885,17 +4885,13 @@ async fn test_exemplar_source_identity_policy() {
-         "CREATE TABLE ordinary_source (ts TIMESTAMP TIME INDEX, val DOUBLE)",
-     )
-     .await;
-+    // Exemplars of an unresolvable source are dropped instead of failing the write.
-     for name in ["missing_source", "ordinary_source"] {
--        let error = frontend
-+        let output = frontend
-             .write_exemplars_prepared(request(name), QueryContext::arc())
-             .await
--            .unwrap_err();
--        assert!(
--            error
--                .output_msg()
--                .contains("existing logical metric-engine table"),
--            "{error:?}"
--        );
-+            .unwrap();
-+        assert!(matches!(output.data, OutputData::AffectedRows(0)));
+     pub fn parse_promql_timestamp(timestamp: &str) -> Result<SystemTime> {
+         // try rfc3339 format
+         let rfc3339_result = DateTime::parse_from_rfc3339(timestamp)
+@@ -608,6 +636,56 @@ mod test {
+         assert_eq!(format!("{result:?}"), expected);
      }
-     assert!(
-         frontend
-@@ -5466,12 +5462,11 @@ async fn test_exemplar_source_tag_reconciliation() {
-     let mut ctx = QueryContext::arc().fork();
-     ctx.set_extension(AUTO_CREATE_TABLE_KEY, "false");
-     let blocked = ExemplarBatch::try_new(vec![exemplar("first", "blocked", "present")]).unwrap();
--    assert!(
--        frontend
--            .write_exemplars_prepared(blocked, Arc::new(ctx))
--            .await
--            .is_err()
--    );
-+    let output = frontend
-+        .write_exemplars_prepared(blocked, Arc::new(ctx))
-+        .await
-+        .unwrap();
-+    assert!(matches!(output.data, OutputData::AffectedRows(0)));
-     assert!(ExemplarBatch::try_new(vec![exemplar("first", "__table_id", "present")]).is_err());
-     let after = get_table(frontend, "first").await.table_info();
-     assert_eq!(source, after);
-@@ -6260,12 +6255,11 @@ async fn test_exemplar_concurrent_ddl_and_precreated_contract() {
-         .await;
-     let frontend = disabled.fe_instance();
-     create_exemplar_source(frontend, "public", "concurrent").await;
--    assert!(
--        frontend
--            .write_exemplars_prepared(request("tag".into(), 0), QueryContext::arc())
--            .await
--            .is_err()
--    );
-+    let output = frontend
-+        .write_exemplars_prepared(request("tag".into(), 0), QueryContext::arc())
-+        .await
-+        .unwrap();
-+    assert!(matches!(output.data, OutputData::AffectedRows(0)));
-     assert!(
-         frontend
-             .catalog_manager()
-@@ -6291,15 +6285,11 @@ async fn test_exemplar_concurrent_ddl_and_precreated_contract() {
-             )
-             .await;
-         }
--        let error = frontend
-+        let output = frontend
-             .write_exemplars_prepared(request("host".into(), 0), QueryContext::arc())
-             .await
--            .unwrap_err();
--        assert_eq!(error.status_code(), StatusCode::InvalidArguments);
--        assert!(
--            error.output_msg().contains("is missing tag host"),
--            "{error}"
--        );
-+            .unwrap();
-+        assert!(matches!(output.data, OutputData::AffectedRows(0)));
-     }
- }
- 
-```
-
----
-
-### Incident Patch 2: `f9a81a56` (2026-12-12)
-**Commit Message**: fix(mito2): correct disk cache accounting and fix the recovery race (#11076)
-
-* fix(mito2): correct disk cache weight accounting
-
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
-
-* fix(mito2): isolate staged files from cache recovery
-
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
-
-* Revert "fix(mito2): isolate staged files from cache recovery"
-
-This reverts commit 50403db10e4c35a96aadf7255e68a5c5dac97a1a.
-
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
-
-* fix(mito2): skip new files during asynchronous cache recovery
-
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
-(cherry picked from commit b8e155e91ad621727e40cafae8e3f8eb0c06f7d5)
-
----------
-
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
-
-**File**: `src/mito2/src/cache/cache_size.rs` (modified, +46/-0)
-```diff
-@@ -21,6 +21,25 @@ pub fn parquet_meta_size(meta: &ParquetMetaData) -> usize {
-     meta.memory_size()
- }
- 
-+/// Chooses the smallest power-of-two scale that reserves Moka's largest weight.
-+pub(crate) fn disk_cache_bytes_per_unit(budget: u64) -> u64 {
-+    let mut bytes_per_unit = 1;
-+    while budget / bytes_per_unit >= u64::from(u32::MAX) {
-+        bytes_per_unit *= 2;
-+    }
-+    bytes_per_unit
-+}
-+
-+/// Rounds an entry up to a whole weight unit.
-+pub(crate) fn disk_cache_weight(bytes: u64, bytes_per_unit: u64) -> u32 {
-+    u32::try_from(bytes.div_ceil(bytes_per_unit)).unwrap_or(u32::MAX)
-+}
-+
-+/// Converts exact file sizes at the boundary of the signed byte gauge.
-+pub(crate) fn disk_cache_metric_bytes(bytes: u64) -> i64 {
-+    i64::try_from(bytes).unwrap_or(i64::MAX)
-+}
-+
- #[cfg(test)]
- mod tests {
-     use std::sync::Arc;
-@@ -31,6 +50,33 @@ mod tests {
- 
-     use super::*;
  
 +    #[test]
-+    fn disk_cache_weight_scales_budget_down_and_entries_up() {
-+        let max = u64::from(u32::MAX);
-+        let byte_budget = max - 1;
-+        let byte_scale = disk_cache_bytes_per_unit(byte_budget);
-+        assert_eq!(byte_scale, 1);
-+        assert_eq!(byte_budget / byte_scale, max - 1);
-+        assert_eq!(disk_cache_weight(max - 1, byte_scale), u32::MAX - 1);
-+        assert_eq!(disk_cache_weight(max + 1, byte_scale), u32::MAX);
++    fn parse_promql_validates_step() {
++        let parse = |step: &str| {
++            let promql = PromQuery {
++                query: "vector(1)".to_string(),
++                start: "0".to_string(),
++                end: "10".to_string(),
++                step: step.to_string(),
++                ..Default::default()
++            };
++            QueryLanguageParser::parse_promql(&promql, &QueryContext::arc())
++        };
 +
-+        let pair_scale = disk_cache_bytes_per_unit(max);
-+        assert_eq!(pair_scale, 2);
-+        assert_eq!(max / pair_scale, max / 2);
-+        assert_eq!(disk_cache_weight(max, pair_scale), (max / 2 + 1) as u32);
-+        assert_eq!(disk_cache_weight(0, pair_scale), 0);
-+        assert_eq!(disk_cache_weight(1, pair_scale), 1);
++        for (step, expected) in [
++            ("1", Duration::from_secs(1)),
++            ("0.5", Duration::from_millis(500)),
++            ("0.001", Duration::from_millis(1)),
++            ("15s", Duration::from_secs(15)),
++            // Unit counts above u32::MAX are kept, as in Prometheus.
++            ("4294967296s", Duration::from_secs(4_294_967_296)),
++        ] {
++            let Ok(QueryStatement::Promql(eval_stmt, _)) = parse(step) else {
++                panic!("step {step} should parse");
++            };
++            assert_eq!(expected, eval_stmt.interval, "{step}");
++        }
 +
-+        let largest_scale = disk_cache_bytes_per_unit(u64::MAX);
-+        let largest_capacity = u64::MAX / largest_scale;
-+        assert_eq!(largest_scale, 1 << 33);
-+        assert!(largest_capacity < max);
-+        assert_eq!(
-+            u64::from(disk_cache_weight(u64::MAX, largest_scale)),
-+            largest_capacity + 1
-+        );
++        let non_positive = "zero or negative query resolution step widths are not accepted";
++        for (step, error) in [
++            ("0", non_positive),
++            ("-1", non_positive),
++            ("-0.5", non_positive),
++            ("0.0001", "it must be at least 1ms"),
++            ("NaN", "cannot parse \"NaN\" to a valid duration"),
++            ("1e30", "cannot parse \"1e30\" to a valid duration"),
++            ("inf", "cannot parse \"inf\" to a valid duration"),
++            (
++                "2305843009213693952",
++                "cannot parse \"2305843009213693952\" to a valid duration. It overflows int64",
++            ),
++            (
++                "4294967296y1s",
++                "cannot parse \"4294967296y1s\" to a valid duration",
++            ),
++        ] {
++            let error_msg = common_error::ext::ErrorExt::output_msg(&parse(step).unwrap_err());
++            assert!(error_msg.contains(error), "{step}: {error_msg}");
++        }
 +    }
 +
      #[test]
-     fn parquet_meta_size_counts_byte_array_column_index_buffers() {
-         let field = Arc::new(
+     fn test_parse_promql_lookback() {
+         let parse = |lookback: &str| {
 ```
 
-**File**: `src/mito2/src/cache/file_cache.rs` (modified, +250/-129)
+**File**: `src/servers/src/http/prometheus.rs` (modified, +49/-0)
 ```diff
-@@ -17,7 +17,7 @@
- use std::fmt;
- use std::ops::Range;
- use std::sync::Arc;
--use std::time::{Duration, Instant};
-+use std::time::{Duration, Instant, SystemTime};
- 
- use bytes::Bytes;
- use common_base::readable_size::ReadableSize;
-@@ -35,6 +35,9 @@ use store_api::storage::{FileId, RegionId};
- use tokio::sync::mpsc::{Sender, UnboundedReceiver};
- 
- use crate::access_layer::TempFileCleaner;
-+use crate::cache::cache_size::{
-+    disk_cache_bytes_per_unit, disk_cache_metric_bytes, disk_cache_weight,
-+};
- use crate::cache::{
-     CachedSstMeta, FILE_TYPE, INDEX_TYPE, SstMetaPreparation, decode_sst_meta, prepare_sst_meta,
- };
-@@ -77,103 +80,117 @@ struct FileCacheInner {
-     /// Local store to cache files.
-     local_store: ObjectStore,
-     /// Index to track cached Parquet files.
--    parquet_index: Cache<IndexKey, IndexValue>,
-+    parquet_index: FileCacheIndex,
-     /// Index to track cached Puffin files.
--    puffin_index: Cache<IndexKey, IndexValue>,
-+    puffin_index: FileCacheIndex,
-+}
-+
-+#[derive(Debug)]
-+struct FileCacheIndex {
-+    cache: Cache<IndexKey, IndexValue>,
-+    bytes_per_unit: u64,
-+}
-+
-+impl FileCacheIndex {
-+    fn can_fit(&self, size: u64, used_weight: u64) -> bool {
-+        let capacity = self.cache.policy().max_capacity().unwrap_or(0);
-+        capacity != 0
-+            && u64::from(disk_cache_weight(size, self.bytes_per_unit))
-+                <= capacity.saturating_sub(used_weight)
-+    }
-+
-+    /// Accounts for the file before inserting, since Moka may evict during insertion.
-+    async fn insert(&self, key: IndexKey, value: IndexValue, store: &ObjectStore) {
-+        CACHE_BYTES
-+            .with_label_values(&[key.file_type.metric_label()])
-+            .add(disk_cache_metric_bytes(value.file_size));
-+        // Moka skips insertion and notification when its capacity is zero.
-+        if self.cache.policy().max_capacity() == Some(0) {
-+            delete_cached_file(store, key, value).await;
-+        } else {
-+            self.cache.insert(key, value).await;
-+        }
-+    }
- }
- 
- impl FileCacheInner {
-     /// Returns the appropriate memory index for the given file type.
--    fn memory_index(&self, file_type: FileType) -> &Cache<IndexKey, IndexValue> {
-+    fn index(&self, file_type: FileType) -> &FileCacheIndex {
-         match file_type {
-             FileType::Parquet | FileType::Samples(_) => &self.parquet_index,
-             FileType::Puffin(_) | FileType::Series(_) => &self.puffin_index,
-         }
-     }
- 
-+    fn memory_index(&self, file_type: FileType) -> &Cache<IndexKey, IndexValue> {
-+        &self.index(file_type).cache
-+    }
-+
-     /// Returns the cache file path for the key.
-     fn cache_file_path(&self, key: IndexKey) -> String {
-         cache_file_path(FILE_DIR, key)
-     }
- 
--    /// Puts a file into the cache index.
--    ///
--    /// The `WriteCache` should ensure the file is in the correct path.
-+    /// Registers a file already written to its final cache path.
-     async fn put(&self, key: IndexKey, value: IndexValue) {
--        CACHE_BYTES
--            .with_label_values(&[key.file_type.metric_label()])
--            .add(value.file_size.into());
--        let index = self.memory_index(key.file_type);
--        index.insert(key, value).await;
--
--        // Since files are large items, we run the pending tasks immediately.
--        index.run_pending_tasks().await;
-+        let index = self.index(key.file_type);
-+        index.insert(key, value, &self.local_store).await;
-+        index.cache.run_pending_tasks().await;
-     }
- 
-     /// Recovers the index from local store.
--    async fn recover(&self) -> Result<()> {
-+    async fn recover(&self, modified_before: Option<SystemTime>) -> Result<()> {
-         let now = Instant::now();
-         let mut lister = self
-             .local_store
-             .lister_with(FILE_DIR)
-             .await
-             .context(OpenDalSnafu)?;
--        // Use i64 for total_size to reduce the risk of overflow.
--        // It is possible that the total size of the cache is larger than i32::MAX.
--        let (mut total_size, mut total_keys) = (0i64, 0);
--        let (mut parquet_size, mut puffin_size) = (0i64, 0i64);
-+        let (mut total_size, mut total_keys) = (0u128, 0);
-         while let Some(entry) = lister.try_next().await.context(OpenDalSnafu)? {
--            let meta = entry.metadata();
--            if !meta.is_file() {
-+            if !entry.metadata().is_file() {
-                 continue;
-             }
-             let Some(key) = parse_index_key(entry.name()) else {
-                 continue;
-             };
- 
--            let meta = self
--                .local_store
--                .stat(entry.path())
--                .await
--                .context(OpenDalSnafu)?;
--            let file_size = meta.content_length() as u32;
--            let index = self.memory_index(key.file_type);
--            index.insert(key, IndexValue { file_size }).await;
--            let size = i64::from(file_size);
--            total
-```
-
-**File**: `src/mito2/src/cache/manifest_cache.rs` (modified, +86/-37)
-```diff
-@@ -28,6 +28,9 @@ use object_store::ObjectStore;
- use object_store::util::join_path;
- use snafu::ResultExt;
- 
-+use crate::cache::cache_size::{
-+    disk_cache_bytes_per_unit, disk_cache_metric_bytes, disk_cache_weight,
-+};
- use crate::error::{OpenDalSnafu, Result};
- use crate::metrics::{CACHE_BYTES, CACHE_HIT, CACHE_MISS};
- 
-@@ -82,15 +85,18 @@ impl ManifestCache {
-         capacity: u64,
-         ttl: Option<Duration>,
-     ) -> Cache<String, IndexValue> {
--        let cache_store = local_store;
-+        let bytes_per_unit = disk_cache_bytes_per_unit(capacity);
-         let mut builder = Cache::builder()
-             .eviction_policy(EvictionPolicy::lru())
--            .weigher(|key: &String, value: &IndexValue| -> u32 {
--                key.len() as u32 + value.file_size
-+            .weigher(move |key: &String, value: &IndexValue| {
-+                disk_cache_weight(
-+                    value.file_size.saturating_add(key.len() as u64),
-+                    bytes_per_unit,
-+                )
-             })
--            .max_capacity(capacity)
-+            .max_capacity(capacity / bytes_per_unit)
-             .async_eviction_listener(move |key: Arc<String>, value: IndexValue, cause| {
--                let store = cache_store.clone();
-+                let store = local_store.clone();
-                 // Stores files under MANIFEST_DIR.
-                 let file_path = join_path(MANIFEST_DIR, &key);
-                 async move {
-@@ -99,20 +105,11 @@ impl ManifestCache {
-                         // file but updates the metrics as the file is already replaced by users.
-                         CACHE_BYTES
-                             .with_label_values(&[MANIFEST_TYPE])
--                            .sub(value.file_size.into());
-+                            .sub(disk_cache_metric_bytes(value.file_size));
-                         return;
-                     }
- 
--                    match store.delete(&file_path).await {
--                        Ok(()) => {
--                            CACHE_BYTES
--                                .with_label_values(&[MANIFEST_TYPE])
--                                .sub(value.file_size.into());
--                        }
--                        Err(e) => {
--                            warn!(e; "Failed to delete cached manifest file {}", file_path);
--                        }
--                    }
-+                    delete_cached_manifest(&store, &file_path, value.file_size).await;
-                 }
-                 .boxed()
-             });
-@@ -126,15 +123,29 @@ impl ManifestCache {
-     ///
-     /// The caller should ensure the file is in the correct path.
-     pub(crate) async fn put(&self, key: String, value: IndexValue) {
--        CACHE_BYTES
--            .with_label_values(&[MANIFEST_TYPE])
--            .add(value.file_size.into());
--        self.index.insert(key, value).await;
-+        self.insert(key, value).await;
- 
-         // Since files can be large items, we run the pending tasks immediately.
-         self.index.run_pending_tasks().await;
-     }
- 
-+    async fn insert(&self, key: String, value: IndexValue) {
-+        CACHE_BYTES
-+            .with_label_values(&[MANIFEST_TYPE])
-+            .add(disk_cache_metric_bytes(value.file_size));
-+        if self.index.policy().max_capacity() == Some(0) {
-+            // A disabled Moka cache does not notify its eviction listener.
-+            delete_cached_manifest(
-+                &self.local_store,
-+                &self.cache_file_path(&key),
-+                value.file_size,
-+            )
-+            .await;
-+        } else {
-+            self.index.insert(key, value).await;
-+        }
-+    }
-+
-     /// Gets the index value for the key.
-     pub(crate) async fn get(&self, key: &str) -> Option<IndexValue> {
-         self.index.get(key).await
-@@ -175,29 +186,24 @@ impl ManifestCache {
-             .recursive(true)
-             .await
-             .context(OpenDalSnafu)?;
--        let (mut total_size, mut total_keys) = (0i64, 0);
-+        let (mut total_size, mut total_keys) = (0u128, 0);
-         while let Some(entry) = lister.try_next().await.context(OpenDalSnafu)? {
-             let meta = entry.metadata();
-             if !meta.is_file() {
-                 continue;
-             }
- 
--            let meta = self
--                .local_store
--                .stat(entry.path())
--                .await
--                .context(OpenDalSnafu)?;
--            let file_size = meta.content_length() as u32;
-+            let file_size = match self.local_store.stat(entry.path()).await {
-+                Ok(meta) => meta.content_length(),
-+                Err(error) if error.kind() == object_store::ErrorKind::NotFound => continue,
-+                Err(error) => return Err(error).context(OpenDalSnafu),
-+            };
-             let key = entry.path().trim_start_matches(MANIFEST_DIR).to_string();
-             common_telemetry::debug!("Manifest cache recover {}, size: {}", key, file_size);
--            self.index.insert
-```
-
-**File**: `src/mito2/src/cache/write_cache.rs` (modified, +54/-35)
-```diff
-@@ -447,15 +447,14 @@ impl WriteCache {
-         self.file_cache.remove(index_key).await
-     }
- 
--    /// Downloads a file in `remote_path` from the remote object store to the local cache
--    /// (specified by `index_key`).
-+    /// Downloads a file into the write cache and reports whether it fit and was downloaded.
-     pub(crate) async fn download(
-         &self,
-         index_key: IndexKey,
-         remote_path: &str,
-         remote_store: &ObjectStore,
-         file_size: u64,
--    ) -> Result<()> {
-+    ) -> Result<bool> {
-         self.file_cache
-             .download(index_key, remote_path, remote_store, file_size)
-             .await
-@@ -575,7 +574,7 @@ impl WriteCache {
-         );
- 
-         let index_value = IndexValue {
--            file_size: bytes_written as _,
-+            file_size: bytes_written,
-         };
-         // Register to file cache
-         self.file_cache.put(index_key, index_value).await;
-@@ -1122,48 +1121,59 @@ mod tests {
-         }
-     }
- 
-+    #[rstest::rstest]
-+    #[case::fits(ReadableSize::mb(10), true)]
-+    #[case::oversized(ReadableSize(32), false)]
-+    #[case::disabled_capacity(ReadableSize(0), false)]
-     #[tokio::test]
--    async fn test_upload_uses_wrapped_remote_store() {
-+    async fn test_upload_uses_wrapped_remote_store(
-+        #[case] capacity: ReadableSize,
-+        #[case] retained: bool,
-+    ) {
-         let env = TestEnv::new().await;
--        let local_store = ObjectStore::new(Memory::default()).unwrap();
-+        let dir = create_temp_dir("wrapped-upload-cache");
-+        let local_store = new_fs_store(dir.path().to_str().unwrap());
-         let original_store = ObjectStore::new(Memory::default()).unwrap();
-         let target_store = ObjectStore::new(Memory::default()).unwrap();
-         let wrapper = Arc::new(RedirectUploadStoreWrapper {
-             target_store: target_store.clone(),
-             last_op_type: Mutex::new(None),
-         });
--        let write_cache = WriteCache::new(
--            local_store.clone(),
--            ReadableSize::mb(10),
--            None,
--            None,
--            false,
--            env.get_puffin_manager(),
--            env.get_intermediate_manager(),
--            None,
--        )
--        .await
--        .unwrap()
--        .with_upload_store_wrapper(Some(wrapper.clone()));
-+        let write_cache = Arc::new(
-+            WriteCache::new(
-+                local_store.clone(),
-+                capacity,
-+                None,
-+                None,
-+                false,
-+                env.get_puffin_manager(),
-+                env.get_intermediate_manager(),
-+                None,
-+            )
-+            .await
-+            .unwrap()
-+            .with_upload_store_wrapper(Some(wrapper.clone())),
+@@ -680,6 +680,14 @@ pub async fn range_query(
+         @output_msg ParsedPromQuery::parse(prom_query, &query_ctx),
+         StatusCode::InvalidArguments
+     );
++    if let QueryStatement::Promql(eval_stmt, _) = prom_query.statement()
++        && eval_stmt.end < eval_stmt.start
++    {
++        return PrometheusJsonResponse::error(
++            StatusCode::InvalidArguments,
++            "end timestamp must not be before start time",
 +        );
++    }
+     let promql_expr = prom_query.expr();
+     // Prometheus rejects a range-vector expression in a range query even when start == end,
+     // which the planner cannot tell apart from an instant query.
+@@ -3236,6 +3244,47 @@ mod tests {
+         assert!(handler.queries.lock().unwrap().is_empty());
+     }
  
-         let region_id = RegionId::new(1024, 1);
-         let file_id = FileId::random();
--        let key = IndexKey::new(region_id, file_id, FileType::Parquet);
--        let cache_path = write_cache.file_cache.cache_file_path(key);
--        let upload_path = "wrapped-upload.parquet";
-+        let key = IndexKey::new(region_id, file_id, FileType::Series(0));
-+        let artifact_dir = crate::sst::location::narthex_series_index_dir("region", file_id);
-+        let upload_path = format!("{artifact_dir}part-0.series");
-+        let staged_path = WriteCache::narthex_stage(&upload_path);
-         let data = Bytes::from_static(b"wrapped upload data");
--        local_store.write(&cache_path, data.clone()).await.unwrap();
-+        local_store.write(&staged_path, data.clone()).await.unwrap();
- 
--        write_cache
--            .upload(
--                key,
--                upload_path,
--                &original_store,
--                UploadOptions {
--                    op_type: OperationType::Compact,
--                    write_buffer_size: DEFAULT_WRITE_BUFFER_SIZE,
--                },
--            )
-+        let mut upload = NarthexUpload::new(
-+            &write_cache,
-+            &original_store,
-+            artifact_dir,
-+            RegionFileId::new(region_id, file_id),
-+            OperationType::Compact,
++    #[tokio::test]
++    async fn range_query_rejects_reversed_range() {
++        let handler = Arc::new(TestPrometheusHandler {
++            catalog_manager: MemoryCatalogManager::new(),
++            deny_operation: false,
++            denied_table: None,
++            metric_names: Vec::new(),
++            label_metric_names: Vec::new(),
++            label_lookups: Mutex::new(Vec::new()),
++            queries: Mutex::new(Vec::new()),
++            ordered_outputs: Mutex::new(Vec::new()),
++            nocache: Mutex::new(Vec::new()),
++        });
++        let response = range_query(
 +            None,
++            State(handler.clone() as PrometheusHandlerRef),
++            Query(RangeQuery {
++                query: Some("vector(1)".to_string()),
++                start: Some("10".to_string()),
++                end: Some("0".to_string()),
++                step: Some("1".to_string()),
++                ..Default::default()
++            }),
++            Extension(QueryContext::with(
++                DEFAULT_CATALOG_NAME,
++                DEFAULT_SCHEMA_NAME,
++            )),
++            Form(RangeQuery::default()),
++        )
++        .await;
++
++        assert_eq!(Some(StatusCode::InvalidArguments), response.status_code);
++        // The message is the one Prometheus' `queryRange` returns.
++        let error_msg = response.error.unwrap_or_default();
++        assert!(
++            error_msg.contains("end timestamp must not be before start time"),
++            "{error_msg}"
 +        );
-+        upload
-+            .upload_closed(&upload_path, FileType::Series(0))
-             .await
-             .unwrap();
- 
-@@ -1172,9 +1182,18 @@ mod tests {
-             Some(OperationType::Compact)
-         );
- 
--        assert!(original_store.stat(upload_path).await.is_err());
-+        assert!(!local_store.exists(&staged_path).await.unwrap());
-+        assert_eq!(write_cache.file_cache.contains_key(&key), retained);
-+        assert_eq!(
-+            local_store
-+                .exists(&write_cache.file_cache.cache_file_path(key))
-+                .await
-+                .unwrap(),
-+            retained
-+        );
-+        assert!(original_store.stat(&upload_path).await.is_err());
-         assert_eq!(
--            target_store.read(upload_path).await.unwrap().to_vec(),
-+            target_store.read(&upload_path).await.unwrap().to_vec(),
-
-```
-
-**File**: `src/mito2/src/region/opener.rs` (modified, +7/-11)
-```diff
-@@ -1168,9 +1168,6 @@ impl RegionLoadCacheTask {
-                     WRITE_CACHE_INFLIGHT_DOWNLOAD.inc();
-                     let mut downloaded = false;
-                     for (key, path, size) in &inventory {
--                        if !file_cache.can_retain(*key, *size) {
--                            continue;
--                        }
-                         match file_cache
-                             .download_if_absent(*key, path, layer.object_store(), *size)
-                             .await
-@@ -1275,20 +1272,18 @@ impl RegionLoadCacheTask {
- 
-         let mut remaining = files_to_download.into_iter();
-         while let Some((index_key, file_size, _max_timestamp, path, _pin)) = remaining.next() {
--            let current_size = file_cache.puffin_cache_size();
--            let capacity = file_cache.puffin_cache_capacity();
-             let region_state = region.state();
-             if !can_load_cache(region_state) {
-                 info!(
--                    "Stopping index cache by state: {:?}, region: {}, current_size: {}, capacity: {}",
--                    region_state, region_id, current_size, capacity
-+                    "Stopping index cache preload by state: {:?}, region: {}",
-+                    region_state, region_id
-                 );
-                 CACHE_FILL_PENDING_FILES.sub((remaining.len() + 1) as i64);
-                 break;
-             }
- 
-             // Checks if adding this file would exceed capacity
--            if file_size > capacity.saturating_sub(current_size) {
-+            if !file_cache.can_preload(index_key, file_size) {
-                 files_skipped_for_capacity += 1;
-                 CACHE_FILL_PENDING_FILES.dec();
-                 continue;
-@@ -1298,23 +1293,23 @@ impl RegionLoadCacheTask {
-                 .download(index_key, &path, object_store, file_size)
-                 .await
-             {
--                Ok(_) => {
-+                Ok(true) => {
-                     debug!(
-                         "Downloaded index file to write cache, region: {}, file_id: {}",
-                         region_id, index_key.file_id
-                     );
-                     files_downloaded += 1;
-                     CACHE_FILL_DOWNLOADED_FILES.inc_by(1);
--                    CACHE_FILL_PENDING_FILES.dec();
-                 }
-+                Ok(false) => files_skipped_for_capacity += 1,
-                 Err(e) => {
-                     warn!(
-                         e; "Failed to download index file to write cache, region: {}, file_id: {}",
-                         region_id, index_key.file_id
-                     );
--                    CACHE_FILL_PENDING_FILES.dec();
-                 }
-             }
-+            CACHE_FILL_PENDING_FILES.dec();
-         }
- 
-         info!(
-@@ -1945,6 +1940,7 @@ mod tests {
-     #[rstest::rstest]
-     #[case::known_size(7, true)]
-     #[case::unknown_size(0, false)]
-+    #[case::exceeds_budget(1024 * 1024, false)]
++        assert!(handler.queries.lock().unwrap().is_empty());
++    }
++
      #[tokio::test]
-     async fn test_preload_column_only_index(
-         #[case] index_file_size: u64,
+     async fn test_promql_timer_records_parse_errors() {
+         let handler: PrometheusHandlerRef = Arc::new(TestPrometheusHandler {
 ```
 
-**File**: `src/mito2/src/sst/parquet/push_decoder.rs` (modified, +5/-19)
+**File**: `tests/cases/standalone/common/tql/basic.result` (modified, +13/-0)
 ```diff
-@@ -129,15 +129,8 @@ impl SstParquetRangeFetcher {
-                         self.region_file_id.file_id(),
-                         FileType::Parquet,
-                     );
--                    let files = cache.file_cache();
--                    if files.get(key).await.is_some() {
--                        // The write-cache index uses u32 sizes, so stat the actual
--                        // file instead. Eviction or local I/O failure falls back below.
--                        if let Ok(meta) =
--                            files.local_store().stat(&files.cache_file_path(key)).await
--                        {
--                            return Ok(meta.content_length());
--                        }
-+                    if let Some(value) = cache.file_cache().get(key).await {
-+                        return Ok(value.file_size);
-                     }
-                 }
-                 Ok(self
-@@ -735,14 +728,7 @@ mod tests {
-         file.seek(SeekFrom::Start(offset)).unwrap();
-         file.write_all(b"page").unwrap();
-         drop(file);
--        files
--            .put(
--                key,
--                IndexValue {
--                    file_size: size as u32,
--                },
--            )
--            .await;
-+        files.put(key, IndexValue { file_size: size }).await;
-         let remote = ObjectStore::new(Memory::default()).unwrap();
-         let strategy = CacheStrategy::EnableAll(Arc::new(
-             CacheManager::builder()
-@@ -765,8 +751,8 @@ mod tests {
-             vec![Bytes::from_static(b"page")]
-         );
+@@ -256,6 +256,19 @@ TQL EVAL (0, 10, 0.5) test;
+ | 2.0 | 1970-01-01T00:00:10     | a |
+ +-----+-------------------------+---+
  
--        // Keep the stale index entry but remove its file; a fresh fetcher must stat remote.
--        std::fs::remove_file(&path).unwrap();
-+        // Once the entry is evicted, a fresh fetcher gets the size from remote.
-+        files.remove(key).await;
-         remote
-             .write("remote.parquet", b"remote".as_slice())
-             .await
++-- zero, negative and sub-millisecond steps are rejected
++TQL EVAL (0, 10, 0) test;
++
++Error: 2000(InvalidSyntax), zero or negative query resolution step widths are not accepted. Try a positive integer
++
++TQL EVAL (0, 10, '-1') test;
++
++Error: 2000(InvalidSyntax), zero or negative query resolution step widths are not accepted. Try a positive integer
++
++TQL EVAL (0, 10, '0.0001') test;
++
++Error: 2000(InvalidSyntax), query resolution step width 0.0001 is not supported, it must be at least 1ms
++
+ TQL EVAL ('1970-01-01T00:00:00'::timestamp, '1970-01-01T00:00:00'::timestamp + '10 seconds'::interval, '1s') test{k="a"};
+ 
+ +-----+---------------------+---+
+```
+
+**File**: `tests/cases/standalone/common/tql/basic.sql` (modified, +7/-0)
+```diff
+@@ -56,6 +56,13 @@ TQL EVAL (0, 10, '0.5') test;
+ -- SQLNESS SORT_RESULT 2 1
+ TQL EVAL (0, 10, 0.5) test;
+ 
++-- zero, negative and sub-millisecond steps are rejected
++TQL EVAL (0, 10, 0) test;
++
++TQL EVAL (0, 10, '-1') test;
++
++TQL EVAL (0, 10, '0.0001') test;
++
+ 
+ TQL EVAL ('1970-01-01T00:00:00'::timestamp, '1970-01-01T00:00:00'::timestamp + '10 seconds'::interval, '1s') test{k="a"};
+ 
+```
+
+**File**: `tests/narthex-native-results/standalone/common/tql/basic.result` (modified, +13/-0)
+```diff
+@@ -259,6 +259,19 @@ TQL EVAL (0, 10, 0.5) test;
+ | 1970-01-01T00:00:10     | 2.0  | a | test     |
+ +-------------------------+------+---+----------+
+ 
++-- zero, negative and sub-millisecond steps are rejected
++TQL EVAL (0, 10, 0) test;
++
++Error: 2000(InvalidSyntax), zero or negative query resolution step widths are not accepted. Try a positive integer
++
++TQL EVAL (0, 10, '-1') test;
++
++Error: 2000(InvalidSyntax), zero or negative query resolution step widths are not accepted. Try a positive integer
++
++TQL EVAL (0, 10, '0.0001') test;
++
++Error: 2000(InvalidSyntax), query resolution step width 0.0001 is not supported, it must be at least 1ms
++
+ TQL EVAL ('1970-01-01T00:00:00'::timestamp, '1970-01-01T00:00:00'::timestamp + '10 seconds'::interval, '1s') test{k="a"};
+ 
+ +---------------------+-------------+---+----------+
 ```
 
 ---
 
-### Incident Patch 3: `9877c5e9` (2026-12-12)
-**Commit Message**: docs: tighten the release-note skill and fix stale native PromQL scope docs (#11152)
+### Incident Patch 2: `7882c9cc` (2026-12-14)
+**Commit Message**: fix(meta-srv): reject sub-millisecond failure detector min_std_deviation (#11144)
 
-* docs: tighten the release-note skill and fix stale native PromQL scope docs
+* fix(meta-srv): reject sub-millisecond failure detector min_std_deviation
 
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+The phi accrual failure detector converts `min_std_deviation` to whole
+milliseconds, so `0s` or any sub-millisecond value becomes a zero floor.
+Once every interval in the heartbeat history is identical, the observed
+standard deviation is also zero and `phi()` hits its non-zero assertion,
+panicking the region supervisor task and silently stopping region
+failover.
 
-* docs(skills): group release-note highlights by theme and list other features
+Reject such values in `MetasrvBuilder::build`, next to the GC options
+validation, so every construction path fails fast at startup instead.
 
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
-* docs(skills): limit a release-note rewrite to releases published before it
+* fix(meta-srv): gate min_std_deviation check on region failover and document minimum
 
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
 ---------
 
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-**File**: `.agents/skills/greptimedb-release-note/SKILL.md` (modified, +59/-15)
-```diff
-@@ -37,6 +37,12 @@ tags (e.g. `v1.3.0-alpha.1-3c0e2a8d5-20260928-1790639248`).
-   v1.2 a `.0` tag sits on `release/vX.Y`, not on `main`.
- Double-check with the user.
- 
-+When rewriting a published release, consider only releases published before the target
-+(`gh release list --json tagName,publishedAt`). This applies to every "previous", "latest",
-+and "published" release in §2 and §3: the base tag, the shipped-PR subtraction set, and the
-+compare link. Otherwise a later tag becomes the base (`v1.3.0-beta.2..v1.3.0-beta.1` is
-+empty), or PRs that later patches backported are subtracted.
-+
- ## 3. Pick the range and generate
- 
- For every release type, use the release tag's commit as `<tip>` when the tag exists.
-@@ -184,6 +190,20 @@ because no parser matches them; move a user-facing `build(deps)` fix to Bug Fixe
- Miscellaneous Tasks. Keep each bullet list free of blank lines; a blank line turns it into a
- loose list that renders with different spacing.
- 
-+### Trim the list to what users and operators read
-+The published list keeps only `🚀 Features`, `🐛 Bug Fixes`, `⚡ Performance` and `🛡️ Security`
-+(plus `◀️ Revert` when a reverted change had shipped). Before deleting the other groups
-+(Refactor, Documentation, Styling, Testing, Miscellaneous Tasks), move any of their bullets
-+that change user-visible behavior, configuration, or compatibility (often `refactor!:`) into
-+Features or Bug Fixes. Inside the kept groups, drop bullets whose scope is `ci`, `test`,
-+`bench` or `fuzz`. Do not rewrite PR titles. Leave `### Breaking changes` in place; §6
-+resolves it. End the list with a compare link:
-+`**Full changelog**: https://github.com/GreptimeTeam/greptimedb/compare/<prev-tag>...vX.Y.Z`,
-+where `<prev-tag>` is the previous version from §2; for a first pre-release, use the newest
-+published `vX.(Y-1).*` tag. The compare view may list PRs the note subtracted; that is fine.
-+Trim after computing the contributor sections (§4) and after the §5 cross-check, so authors
-+of trimmed PRs keep their credit.
-+
- ## 4. Rebuild contributor sections after subtracting
- 
- `cliff` computes `New Contributors` / `All Contributors` over the full range, so after removing
-@@ -192,7 +212,7 @@ lines, recompute from the **remaining** commit bullets:
-   lines (drop bots like `dependabot[bot]`).
- - **New Contributors** = drop any entry whose first-contribution PR was removed (their only
-   in-range PR shipped in a patch).
--Do this in the same script that subtracts the PRs.
-+Do this in the same script that subtracts the PRs, before trimming groups (§3).
- 
- When the bullets are built by hand (§3 (b), pre-releases), `git cliff` computes no New
- Contributors, and GitHub's generated notes don't either (they only see the backport PRs). An
-@@ -211,24 +231,42 @@ ships.
- 
- ## 5. Verify
- 
--Cross-check the result against `git log <base>..<tip>`: no subtracted PR remains, and no
--genuine new PR was dropped. Optionally drop the mechanical `chore: bump version to vX.Y.Z`
--line (ask the user; some prefer to keep it).
-+Before trimming (§3), cross-check the result against `git log <base>..<tip>`: no
-+subtracted PR remains, and no genuine new PR was dropped.
- 
- ## 6. Human-curated sections (insert after the `Release date:` line)
- 
- Write concise, factual English. Rank changes by their impact and explain what changed,
- why it matters, and any required action. Verify claims against the release's PRs, code,
- and documentation; preserve their conditions and limitations.
- 
--- **Short intro** — summarize the release in one or two sentences.
--- **`### 👍 Highlights`** — select the most consequential changes, including new features,
--  correctness, security, performance, and substantial architectural improvements. Internal changes can
--  be highlights when their technical significance or benefit is supported by evidence;
--  change size alone is not a reason to feature them. Explain enough of the mechanism to
--  make the benefit clear, without turning the note into an implementation walkthrough.
--  Keep related changes together and distinguish shipped benefits from future possibilities.
--  Include usage examples only when needed, and verify them against the released version.
-+Write for someone deciding whether to upgrade, not for the PR reviewers. Avoid internal
-+names (SST, Puffin, flat range, Narthex, manifest, region worker) unless the reader acts on
-+them; name the user-visible effect instead. Each fact appears in one curated section only.
-+
-+- **Short intro** — at most two sentences: what this release is for and the two or three
-+  biggest changes. Do not list every highlight. For a pre-release, the second sentence asks
-+  readers to try it; the feedback links live in `### Try it`.
-+- **Pick highlights with the user first** (minor releases and pre-releases). Group the PRs
-+  left after subtraction, before trimming, into clusters by user-facing area and list the
-+  candidate clusters (PR count, one-line benefit, whether the feature is enabled, documented,
-+  or st
-```
-
-**File**: `AGENTS.md` (modified, +6/-0)
-```diff
-@@ -161,6 +161,12 @@ install it as described in [`.agents/README.md`](.agents/README.md).
-    onto each target branch and opens a backport PR automatically; on conflicts
-    it aborts and files an issue for a manual backport.
- 
-+## Release notes
-+
-+Generate every release note, and every rewrite of a published one, with the
-+`greptimedb-release-note` skill from the latest `main`, not a personal skill of
-+the same purpose and not by hand.
-+
- ## More
- 
- - Agent skills and resources: [`.agents/`](.agents/) (see [`.agents/README.md`](.agents/README.md))
-```
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
 **File**: `config/config.md` (modified, +1/-1)
 ```diff
-@@ -409,7 +409,7 @@
- | `meta_client.metadata_cache_ttl` | String | `10m` | TTL of the metadata cache. |
- | `meta_client.metadata_cache_tti` | String | `5m` | -- |
- | `query` | -- | -- | The query engine options. |
--| `query.experimental_native_promql` | Bool | `false` | Enable experimental native PromQL execution for compatible standalone queries.<br/>Requires in-process region transport. This is the engine-wide default: a<br/>session SET query.experimental_native_promql = true or a per-request<br/>query.experimental_native_promql option overrides it, in that order.<br/>Default: false |
-+| `query.experimental_native_promql` | Bool | `false` | Enable experimental native PromQL execution for compatible queries.<br/>This is the engine-wide default: a session<br/>SET query.experimental_native_promql = true or a per-request<br/>query.experimental_native_promql option overrides it, in that order.<br/>Default: false |
- | `query.parallelism` | Integer | `0` | Parallelism of the query engine.<br/>Default to 0, which means the number of CPU cores. |
- | `query.allow_query_fallback` | Bool | `false` | Whether to allow query fallback when push down optimize fails.<br/>Default to false, meaning when push down optimize failed, return error msg |
- | `query.memory_pool_size` | String | 0 | Memory pool size for query execution operators (aggregation, sorting, join).<br/>Supports absolute size (e.g., "4GB", "8GB") or percentage of system memory (e.g., "30%").<br/>Setting it to 0 disables the limit. Defaults to 0 (unlimited); this example sets it to `50%`.<br/>When this limit is reached, queries will fail with ResourceExhausted error.<br/>This pool applies to operators on this frontend. Datanodes use their own query<br/>pools for local operators and internal series merges during table scans. |
+@@ -538,7 +538,7 @@
+ | `procedure.max_running_procedures` | Integer | `128` | Max running procedures.<br/>The maximum number of procedures that can be running at the same time.<br/>If the number of running procedures exceeds this limit, the procedure will be rejected. |
+ | `failure_detector` | -- | -- | -- |
+ | `failure_detector.threshold` | Float | `8.0` | Maximum acceptable φ before the peer is treated as failed.<br/>Lower values react faster but yield more false positives. |
+-| `failure_detector.min_std_deviation` | String | `100ms` | The minimum standard deviation of the heartbeat intervals.<br/>So tiny variations don’t make φ explode. Prevents hypersensitivity when heartbeat intervals barely vary. |
++| `failure_detector.min_std_deviation` | String | `100ms` | The minimum standard deviation of the heartbeat intervals.<br/>So tiny variations don’t make φ explode. Prevents hypersensitivity when heartbeat intervals barely vary.<br/>Must be at least `1ms` when `enable_region_failover` is enabled. |
+ | `failure_detector.acceptable_heartbeat_pause` | String | `10000ms` | The acceptable pause duration between heartbeats.<br/>Additional extra grace period to the learned mean interval before φ rises, absorbing temporary network hiccups or GC pauses. |
+ | `datanode` | -- | -- | Datanode options. |
+ | `datanode.client` | -- | -- | Datanode client options. |
 ```
 
-**File**: `config/frontend.example.toml` (modified, +3/-3)
+**File**: `config/metasrv.example.toml` (modified, +1/-0)
 ```diff
-@@ -402,9 +402,9 @@ metadata_cache_tti = "5m"
- ## The query engine options.
- [query]
- 
--## Enable experimental native PromQL execution for compatible standalone queries.
--## Requires in-process region transport. This is the engine-wide default: a
--## session SET query.experimental_native_promql = true or a per-request
-+## Enable experimental native PromQL execution for compatible queries.
-+## This is the engine-wide default: a session
-+## SET query.experimental_native_promql = true or a per-request
- ## query.experimental_native_promql option overrides it, in that order.
- ## Default: false
- #+ experimental_native_promql = false
+@@ -267,6 +267,7 @@ max_running_procedures = 128
+ threshold = 8.0
+ ## The minimum standard deviation of the heartbeat intervals.
+ ## So tiny variations don’t make φ explode. Prevents hypersensitivity when heartbeat intervals barely vary.
++## Must be at least `1ms` when `enable_region_failover` is enabled.
+ min_std_deviation = "100ms"
+ ## The acceptable pause duration between heartbeats.
+ ## Additional extra grace period to the learned mean interval before φ rises, absorbing temporary network hiccups or GC pauses.
 ```
 
-**File**: `src/promql/AGENTS.md` (modified, +2/-2)
+**File**: `src/meta-srv/src/metasrv/builder.rs` (modified, +50/-0)
 ```diff
-@@ -21,8 +21,8 @@ functions, vector matching and extension operators. Statement planning lives in
+@@ -232,6 +232,17 @@ impl MetasrvBuilder {
  
- ## Native execution boundary
+         let options = options.unwrap_or_default();
+         options.gc.validate()?;
++        if options.enable_region_failover {
++            // `PhiAccrualFailureDetector::from_options` truncates `min_std_deviation` to
++            // whole milliseconds, so a sub-millisecond floor becomes `0.0` and `phi()`
++            // panics once every recent heartbeat interval is identical.
++            ensure!(
++                options.failure_detector.min_std_deviation >= Duration::from_millis(1),
++                error::InvalidArgumentsSnafu {
++                    err_msg: "failure_detector.min_std_deviation must be at least 1ms",
++                }
++            );
++        }
+         if let Some(plugins) = &plugins
+             && plugins.get::<auth::UserProviderRef>().is_some()
+         {
+@@ -1039,6 +1050,45 @@ mod tests {
+         );
+     }
  
--Native PromQL is an experimental, standalone evaluation route alongside the
--existing DataFusion PromQL path. A region may supply multiple scan partitions.
-+Native PromQL is an experimental evaluation route alongside the existing
-+DataFusion PromQL path, in standalone and distributed deployments. A region may supply multiple scan partitions.
- Where a boundary must answer one logical series once, `SeriesRepartitionExec`
- merges that identity's fragments and recomputes a single close for it. A table
- partitioned on a non-tag column splits series across regions; the planner reads
++    #[tokio::test]
++    async fn test_builder_rejects_sub_millisecond_min_std_deviation() {
++        for min_std_deviation in ["0s", "500us"] {
++            let options: MetasrvOptions = toml::from_str(&format!(
++                "enable_region_failover = true\nallow_region_failover_on_local_wal = true\n[failure_detector]\nmin_std_deviation = \"{min_std_deviation}\"\n"
++            ))
++            .unwrap();
++
++            let err = MetasrvBuilder::new()
++                .options(options)
++                .build()
++                .await
++                .err()
++                .unwrap();
++            assert!(matches!(err, error::Error::InvalidArguments { .. }));
++            assert!(err.to_string().contains("min_std_deviation"));
++        }
++
++        let options: MetasrvOptions = toml::from_str(
++            "enable_region_failover = true\nallow_region_failover_on_local_wal = true\n[failure_detector]\nmin_std_deviation = \"1ms\"\n",
++        )
++        .unwrap();
++        MetasrvBuilder::new()
++            .options(options)
++            .build()
++            .await
++            .unwrap();
++
++        let options: MetasrvOptions = toml::from_str(
++            "enable_region_failover = false\nallow_region_failover_on_local_wal = true\n[failure_detector]\nmin_std_deviation = \"0s\"\n",
++        )
++        .unwrap();
++        MetasrvBuilder::new()
++            .options(options)
++            .build()
++            .await
++            .unwrap();
++    }
++
+     #[tokio::test]
+     async fn test_builder_skips_gc_validation_when_gc_is_disabled() {
+         let mut options = MetasrvOptions::default();
 ```
 
-**File**: `src/query/src/options.rs` (modified, +1/-2)
+---
+
+### Incident Patch 3: `4ef8e6c0` (2026-12-15)
+**Commit Message**: fix(deps): upgrade tokio to 1.53.3 to resolve RUSTSEC-2026-0386 (#11223)
+
+fix(deps): bump locked tokio to 1.53.3
+
+Signed-off-by: fys <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -166,8 +166,7 @@ pub struct QueryOptions {
-     /// - `fair`: Fair divides memory available after unspillable reservations
-     ///   evenly among spillable reservations and may trigger earlier spills.
-     pub experimental_memory_pool_policy: QueryMemoryPoolPolicy,
--    /// Enables the experimental native PromQL execution path for compatible queries. This
--    /// path currently applies only to standalone queries using in-process region transport.
-+    /// Enables the experimental native PromQL execution path for compatible queries.
-     ///
-     /// This is the engine-wide default. A session `SET query.experimental_native_promql = true`
-     /// or a per-request `query.experimental_native_promql` option overrides it, in that order, so
+@@ -15773,9 +15773,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "tokio"
+-version = "1.52.3"
++version = "1.53.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8fc7f01b389ac15039e4dc9531aa973a135d7a4135281b12d7c1bc79fd57fffe"
++checksum = "ce3335fa71841cda333a58d7615b03901380ecf09d59b3296d21f8bbac0dde4e"
+ dependencies = [
+  "bytes",
+  "libc",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11167** (2026-12-13): fix(operator): drop exemplars whose source cannot be resolved instead of failing the batch (@dayan02dev)
-- **PR #11152** (2026-12-12): docs: tighten the release-note skill and fix stale native PromQL scope docs (@killme2008)
-- **PR #11137** (2026-12-11): fix(gc): fail route discovery instead of silently skipping a table (@discord9)
-- **PR #11133** (2026-12-11): fix: skip GC tables whose route can't be read and unstick one-window flow retries (@killme2008)
-- **PR #11129** (2026-12-11): feat(meta)!: negotiate admin responses and remove gRPC-port admin routes (@WenyXu)
-- **PR #11126** (2026-12-11): perf: skip unread time index and internal columns in unordered scans (@killme2008)
+- **PR #11223** (2026-12-15): fix(deps): upgrade tokio to 1.53.3 to resolve RUSTSEC-2026-0386 (@fengys1996)
+- **PR #11217** (2026-12-15): fix(servers): omit NULL tags from Prometheus series results [Backport release/v1.4] (@killme2008)
+- **PR #11211** (2026-12-15): fix(servers): describe the procedure id row of ddl submitted with wait = false [Backport release/v1.4] (@killme2008)
+- **PR #11199** (2026-12-14): ci(perf): scrape Mito write metrics in the object store WAL bench (@fengjiachun)
+- **PR #11198** (2026-12-14): feat(store-api): query sketch items and share group diagnostics (@WenyXu)
+- **PR #11197** (2026-12-14): fix(mito2): fail compaction on a missing input SST (@v0y4g3r)
 
 ---
 
@@ -2892,84 +2241,53 @@ Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. operator): drop exemplars whose source cannot be resolved instead of failing the
+## X. promql): reject invalid query_range steps and an end before start
 
 **RULE**:
-When implementing operations in `src/operator/src/insert.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/query/src/parser.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bc2e1c1c`: operator): drop exemplars whose source cannot be resolved instead of failing the batch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c8f3a80b`: promql): reject invalid query_range steps and an end before start. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/operator/src/insert.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/src/parser.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    ///
-    /// Exemplars whose source cannot be resolved, or whose inherited tags the destination
-    /// lacks, are dropped instead of failing the batch. Drops are counted only once the
-    /// write succeeds, so a client retrying a failed request does not count them again. When
-    /// the output carries write completions, as confirmed writes do, the drops are counted
-    /// once those completions are awaited and report no error.
-        mut exemplars: ExemplarBatch,
-            return meter_empty_exemplar_write(&ctx).await;
-        let mut drops = ExemplarDrops {
-            unresolved_source: exemplars
-                .retain(|exemplar| resolved_table_ids.contains_key(exemplar.metric.as_ref())),
-            missing_destination_tag: 0,
+/// The smallest step the PromQL planner can evaluate, as it works in milliseconds.
+const MIN_PROMQL_STEP: Duration = Duration::from_millis(1);
+        let step = Self::parse_promql_step(&query.step)
+    /// Parses the evaluation step like Prometheus: a number of seconds or a duration string.
+    /// The planner evaluates in whole milliseconds, so a step below 1ms is rejected rather
+    /// than truncated to zero.
+    fn parse_promql_step(step: &str) -> std::result::Result<Duration, String> {
+        // A plain number is a count of seconds, as in Prometheus.
+        let duration = match step.parse::<f64>() {
+            Ok(secs) if secs <= 0.0 => {
+                return Err(
+                    "zero or negative query resolution step widths are not accepted. Try a positive integer"
+                        .to_string(),
+                );
+            }
+            Ok(secs) => Duration::try_from_secs_f64(secs)
+                .map_err(|e| format!("cannot parse {step:?} to a valid duration: {e}"))?,
+            Err(_) => parse_duration_string(step)?,
         };
-        if exemplars.is_empty() {
-            return Ok(drops.record_on_success(meter_empty_exemplar_write(&ctx).await?));
-        }
-        let missing_tags = exemplars
-            .distinct_tags()
-            .iter()
-            .filter(|tag| !destination.meta.schema.contains_column(tag.as_str()))
-            .cloned()
-            .collect::<BTreeSet<_>>();
-        if !missing_tags.is_empty() {
-            debug!(
-                "D
+        if duration < MIN_PROMQL_STEP {
+            return Err(format!(
+                "query resolution step width {step} 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        exemplars: ExemplarBatch,
-            let catalog = ctx.current_catalog();
-            let schema = ctx.current_schema();
-            let metered = InstantAndNormalInsertRequests::default();
-            let write_cost = write_meter!(
-                catalog,
-                schema.clone(),
-                metered,
-                ctx.write_rows_to_admit(catalog, &schema, 0),
-                ctx.channel() as u8
-            )
-            .await
-            .context(WriteRejectedSnafu)?;
-            return Ok(Output::new(
-                OutputData::AffectedRows(0),
-                OutputMeta::new_with_cost(write_cost as _),
-            ));
-        self.execute_exemplar_write(
-            exemplars,
-            resolved_table_ids,
-            destination,
-            !instant_table_ids.is_empty(),
-            ctx,
-        )
-        .await
-                let table = self
-                    .with_context(|| InvalidInsertRequestSnafu {
-                        reason: format!(
-                            "exemplar source {name} must be an existing logical metric-engine table"
-                        ),
-                    })?;
-            ensure!(
-                inf
+        let step = query
+            .step
+            .parse::<u64>()
+            .map(Duration::from_secs)
+            .or_else(|_| promql_parser::util::parse_duration(&query.step))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bc2e1c1c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c8f3a80b` are properly handled with clean fallback behavior.

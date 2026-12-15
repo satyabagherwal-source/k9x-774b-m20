@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T06:01:32.026Z",
+  "last_updated": "2026-12-15T06:11:43.729Z",
   "total_records": 4107,
   "domains": {
     "A": {
@@ -19094,8 +19094,8 @@
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "repository": "GreptimeTeam/greptimedb",
-      "content_hash": "f4335e16e58f18041d4f34f2a840e5f51f681c8496d56a9ee945fc76d1ebc74c",
-      "created_at": "2026-12-14T02:00:43.705Z"
+      "content_hash": "6784ef2eb40344a61840cf83a4ed815347e069a132598c3119df4127b95ba19f",
+      "created_at": "2026-12-15T06:11:34.912Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants",
@@ -19163,8 +19163,8 @@
       "title": "Architecture Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-learnings-architecture-intelligence-greptimeteam-greptim.md",
       "repository": "greptimeteam-greptimedb-learnings",
-      "content_hash": "680bd0c5a926d8b691935d470cf04c5e3f6e11be7e663029a1a19e5d4673517e",
-      "created_at": "2026-12-14T02:00:51.699Z"
+      "content_hash": "9bc1b2ee1f80fc88ccf35c4126ad052ba0a43088a1f977daf3200c99e4028872",
+      "created_at": "2026-12-15T06:11:41.666Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar",
@@ -19757,8 +19757,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "143e849fc138a9dcd01039ed7f9716451ffbd56903ece2bbf5090affba6967b4",
-      "created_at": "2026-12-15T05:49:48.651Z"
+      "content_hash": "1ad3d845d710c9a93e4d927698db93be1261fbe903d88ef7542eb8cfa9b29738",
+      "created_at": "2026-12-15T06:11:43.729Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -25611,8 +25611,8 @@
       "title": "Content & Information Intelligence: mikepenz/multiplatform-markdown-renderer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mikepenz-multiplatform-markdown-renderer-content-information-intelligence-mikepe.md",
       "repository": "mikepenz/multiplatform-markdown-renderer",
-      "content_hash": "4a6a513031f3afc0c1537f9a5d63581cea488fcd41dd3acc92124b9765627ce2",
-      "created_at": "2026-12-08T11:45:16.413Z"
+      "content_hash": "0fe4ca941b66f5d2d6c7b8cf4a942259f5bcc3cf5f6aaefaf6c676dd0a0f066e",
+      "created_at": "2026-12-15T06:11:26.637Z"
     },
     "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-learni": {
       "record_id": "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-learni",
@@ -25620,8 +25620,8 @@
       "title": "Content & Information Intelligence: mikepenz-multiplatform-markdown-renderer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mikepenz-multiplatform-markdown-renderer-learnings-content-information-intellige.md",
       "repository": "mikepenz-multiplatform-markdown-renderer-learnings",
-      "content_hash": "81c228d0984a16076b808eef02ba5c513edde68ad9d06b2829b896842ea264ea",
-      "created_at": "2026-12-08T11:48:06.874Z"
+      "content_hash": "fb685fd7c5696b4c05abe8e4fd0448bbee53a6b56f5a4c10e6773e9e4b07118a",
+      "created_at": "2026-12-15T06:11:39.980Z"
     },
     "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-learnings-core-invariants",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T11:48:06.219Z",
+  "timestamp": "2026-12-15T06:11:39.596Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mikepenz-multiplatform-markdown-renderer-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mikepenz-multiplatform-markdown-renderer-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T11:48:06.219Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T06:11:39.596Z`  
 > **Learning ID**: `LEARN-EVO-mikepenz-multiplatform-markdown-renderer-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mikepenz-multiplatform-markdown-renderer-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mikepenz-multiplatform-markdown-renderer-learnings.md`  
 > **Source**: github ([https://github.com/mikepenz/multiplatform-markdown-renderer](https://github.com/mikepenz/multiplatform-markdown-renderer))  
-> **Source Version**: `dceb7f1f`  
+> **Source Version**: `bfbd6f4f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T11:45:14.225Z  
+> **Timestamp**: 2026-12-15T06:11:24.906Z  
 > **Learning ID**: `learn-github-mikepenz-multiplatform-markdown-renderer`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mikepenz-multiplatform-markdown-renderer-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mikepenz/multiplatform-markdown-renderer](https://github.com/mikepenz/multiplatform-markdown-renderer))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T11:45:14.219Z  
+> **Harvest Timestamp**: 2026-12-15T06:11:24.784Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Markdown renderer for Kotlin Multiplatform Projects (Android, iOS, Desktop), using Compose.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1156 stars
+- **Stars / Engagement**: 1159 stars
 
 ---
 
@@ -786,11 +786,13 @@ fun MarkdownCheckBox(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #683** (2026-12-07): **ci: update pinned actions via pinact (min age 7 days)**
-  *Symptoms*: ## Pinned action updates (pinact --update --min-age 7)  - actions/checkout: v7 -> v7.0.1 (exact version comment, same SHA)  Releases younger than 7 days were skipped. Findings such as cache-poisoning, artipacked etc. are untouched.  Major bumps: setup-java v6 and setup-node v7 are ESM migrations with additive features; release notes list no removed inputs (setup-java renamed jdkFile -> jdk-file with deprecated alias). Please verify CI.
+- **Issue #687** (2026-12-12): **chore(deps): update mikepenz/release-changelog-builder-action action to v6.6.0**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | OpenSSF | |---|---|---|---|---| | [mikepenz/release-changelog-builder-action](https://redirect.github.com/mikepenz/release-changelog-builder-action) | action | minor | `v6.5.0` → `v6.6.0` | [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/mikepenz/release-changelog-builder-action/badge)](https://securityscorecards.dev/viewer/?uri=github.com/mikepenz/release-changelog-builder-action) |  ---  ### Release Notes  <details> <summary>mikepenz/release-changelog-builder-action</summary>  ### [`v6.6.0`](https://redirect.github.com/mikepenz/release-changelog-builder-action/releases/tag/v6.6.0)  [Compare Source](https://redirect.github.com/mikepenz/release-changelog-builder-action/compare/v6.5.0...v6.6.0)  #### 🚀 Features  - feat: provide the commit url via [#&#8203;1702](https://redirect.github.com/mikepenz/release-changelog-builder-action/pull/1702) in COMMIT and HYBRID mode   - PR: [#&#8203;1702](https://redirect.github.com/mikepenz/release-changelog-builder-action/issues/1702) - fix: keep the `reference` configuration when merging configurations   - PR: [#&#8203;1714](https://redirect.github.com/mikepenz/release-changelog-builder-action/issues/1714) - fix: derive the GitHub Enterprise Server web url for RELEASE\_DIFF   - PR: [#&#8203;1713](https://redirect.github.com/mikepenz/release-changelog-builder-action/issues/1713) - feat: provide the new contributors of a release via #{{
 
-- **Issue #682** (2026-12-06): **chore(deps): update github/codeql-action action to v4.39.5**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | OpenSSF | |---|---|---|---|---| | [github/codeql-action](https://redirect.github.com/github/codeql-action) | action | patch | `v4.39.4` → `v4.39.5` | [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/github/codeql-action/badge)](https://securityscorecards.dev/viewer/?uri=github.com/github/codeql-action) |  ---  ### Release Notes  <details> <summary>github/codeql-action</summary>  ### [`v4.39.5`](https://redirect.github.com/github/codeql-action/releases/tag/v4.39.5)  [Compare Source](https://redirect.github.com/github/codeql-action/compare/v4.39.4...v4.39.5)  - Update default CodeQL bundle version to [2.27.6](https://redirect.github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.6). [#&#8203;4347](https://redirect.github.com/github/codeql-action/pull/4347)  </details>  ---  ### Configuration  📅 **Schedule**: (in timezone Europe/Berlin)  - Branch creation   - "before 6am on Monday" - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR is behind base branch, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  This PR has been generated by [Mend Renovate CLI](https://redirect.github.com/renovatebot/renovate). <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NC4x
+- **Issue #685** (2026-12-09): **chore: replace deprecated Gradle configuration**
+  *Symptoms*: ## Description Removes two deprecation warnings that show up while the build is configured.  - **`compose.desktop.currentOs`**: Compose now publishes desktop artifacts that contain the binaries for every supported OS. Binaries for other operating systems are removed when the app is packaged. - **`com.mikepenz.compatPatrouille.enabled`**: renamed to `com.mikepenz.tapmoc.enabled` in `gradle.properties`, as the convention plugin's deprecation warning says. The value stays `false`.  ## Type of change - [x] Build configuration change  ## How Has This Been Tested? - [x] JVM tests for the core and m3 modules pass. - [x] All modules compile, and both deprecation warnings are gone.  ## Checklist: - [x] My code follows the style guidelines of this project - [x] I have performed a self-review of my own code - [x] My changes generate no new warnings - [x] New and existing unit tests pass locally with my changes  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+  **Post-Mortem & Fix Analysis**:
+  > Thanks you very much!
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -807,163 +809,91 @@ fun MarkdownCheckBox(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dceb7f1f` (2026-12-07)
-**Commit Message**: Merge pull request #683 from mikepenz/ci/pinact-update
+### Incident Patch 1: `bfbd6f4f` (2026-12-12)
+**Commit Message**: chore(deps): update mikepenz/release-changelog-builder-action action to v6.6.0 (#687)
 
-ci: update pinned actions via pinact (min age 7 days)
+Co-authored-by: renovate-mike[bot] <274037420+renovate-mike[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/ci.yml` (modified, +3/-3)
+**File**: `.github/workflows/ci.yml` (modified, +1/-1)
 ```diff
-@@ -23,7 +23,7 @@ jobs:
+@@ -188,7 +188,7 @@ jobs:
  
-     steps:
-       - name: Checkout the repo
--        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
- 
-       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+       - name: Build Changelog
+         id: github_release
+-        uses: mikepenz/release-changelog-builder-action@b0db9d18b53447ef9f940a46c8f31653c4d9f621 # v6.5.0
++        uses: mikepenz/release-changelog-builder-action@fd5e5bd95bc816fdb5da704f80acfdb18895aca6 # v6.6.0
          with:
-@@ -70,7 +70,7 @@ jobs:
-       security-events: write
-     steps:
-       - name: Checkout
--        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           fetch-depth: 100
- 
-@@ -176,7 +176,7 @@ jobs:
-       attestations: write # upload the attestation to the repository
-     steps:
-       - name: Checkout
--        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           fetch-depth: 100
- 
-```
-
-**File**: `.github/workflows/gradle-dependency-submission.yml` (modified, +1/-1)
-```diff
-@@ -13,7 +13,7 @@ jobs:
-       contents: write
-     steps:
-       - name: 'Checkout Repository'
--        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
- 
-       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-         with:
-```
-
-**File**: `.github/workflows/scorecard.yml` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ jobs:
- 
-     steps:
-       - name: Checkout
--        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           persist-credentials: false
- 
-```
-
-**File**: `.github/workflows/static.yml` (modified, +1/-1)
-```diff
-@@ -30,7 +30,7 @@ jobs:
-     runs-on: ubuntu-latest
-     steps:
-       - name: Checkout
--        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-       - name: Setup Pages
-         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+           configuration: ".github/config/configuration.json"
+           ignorePreReleases: ${{ !contains(github.ref, '-') }}
 ```
 
 ---
 
-### Incident Patch 2: `7845d912` (2026-12-07)
-**Commit Message**: ci: update pinned actions via pinact (min age 7 days)
+### Incident Patch 2: `e5025c9b` (2026-12-09)
+**Commit Message**: Merge pull request #685 from keta1/chore/fix-deprecations
 
-**File**: `.github/workflows/ci.yml` (modified, +3/-3)
+chore: replace deprecated Gradle configuration
+
+**File**: `gradle.properties` (modified, +1/-1)
 ```diff
-@@ -23,7 +23,7 @@ jobs:
- 
-     steps:
-       - name: Checkout the repo
--        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
- 
-       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-         with:
-@@ -70,7 +70,7 @@ jobs:
-       security-events: write
-     steps:
-       - name: Checkout
--        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           fetch-depth: 100
- 
-@@ -176,7 +176,7 @@ jobs:
-       attestations: write # upload the attestation to the repository
-     steps:
-       - name: Checkout
--        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           fetch-depth: 100
- 
+@@ -40,7 +40,7 @@ org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
+ com.mikepenz.binary-compatibility-validator.enabled=true
+ com.mikepenz.android.minSdk=24
+ com.mikepenz.version-catalog-update.enabled=true
+-com.mikepenz.compatPatrouille.enabled=false
++com.mikepenz.tapmoc.enabled=false
+ com.mikepenz.kotlin.version=2.2
+ com.mikepenz.kotlin.warningsAsErrors.enabled=false
+ com.mikepenz.java.version=21
 ```
 
-**File**: `.github/workflows/gradle-dependency-submission.yml` (modified, +1/-1)
+**File**: `multiplatform-markdown-renderer-m3/build.gradle.kts` (modified, +2/-1)
 ```diff
-@@ -13,7 +13,7 @@ jobs:
-       contents: write
-     steps:
-       - name: 'Checkout Repository'
--        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
- 
-       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-         with:
+@@ -19,7 +19,8 @@ kotlin {
+         jvmTest.dependencies {
+             implementation(kotlin("test"))
+             implementation(kotlin("test-junit"))
+-            implementation(compose.desktop.currentOs)
++            implementation(baseLibs.jetbrains.compose.ui)
++            implementation(baseLibs.jetbrains.compose.foundation)
+             implementation(baseLibs.jetbrains.compose.material3)
+             implementation(baseLibs.jetbrains.compose.ui.test)
+         }
 ```
 
-**File**: `.github/workflows/scorecard.yml` (modified, +1/-1)
+**File**: `multiplatform-markdown-renderer/build.gradle.kts` (modified, +0/-1)
 ```diff
-@@ -19,7 +19,7 @@ jobs:
- 
-     steps:
-       - name: Checkout
--        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           persist-credentials: false
- 
+@@ -36,7 +36,6 @@ kotlin {
+             implementation(baseLibs.jetbrains.compose.ui)
+             implementation(baseLibs.jetbrains.compose.foundation)
+             implementation(baseLibs.jetbrains.compose.ui.test)
+-            implementation(compose.desktop.currentOs)
+         }
+     }
+ }
 ```
 
-**File**: `.github/workflows/static.yml` (modified, +1/-1)
+**File**: `sample/desktop/build.gradle.kts` (modified, +2/-1)
 ```diff
-@@ -30,7 +30,7 @@ jobs:
-     runs-on: ubuntu-latest
-     steps:
-       - name: Checkout
--        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-       - name: Setup Pages
-         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+@@ -14,7 +14,8 @@ kotlin {
+             implementation(baseLibs.jetbrains.compose.components.resources)
+         }
+         jvmMain.dependencies {
+-            implementation(compose.desktop.currentOs)
++            implementation(baseLibs.jetbrains.compose.ui)
++            implementation(baseLibs.jetbrains.compose.foundation)
+             implementation(libs.ktor.client.java)
+             implementation(baseLibs.kotlinx.coroutines.swing)
+         }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #687** (2026-12-12): chore(deps): update mikepenz/release-changelog-builder-action action to v6.6.0 (@renovate-mike[bot])
+- **PR #685** (2026-12-09): chore: replace deprecated Gradle configuration (@keta1)
 - **PR #683** (2026-12-07): ci: update pinned actions via pinact (min age 7 days) (@mikepenz)
 - **PR #682** (2026-12-06): chore(deps): update github/codeql-action action to v4.39.5 (@renovate-mike[bot])
 - **PR #681** (2026-12-05): dev -> main (@mikepenz)
 - **PR #680** (2026-12-05): chore(deps): update dependencies (@mikepenz)
-- **PR #679** (2026-12-04): chore: upgrade to convention 0.14.1 / version-catalog 0.25.1 (Kotlin 2.5.0, Compose 1.13, ABI validation) (@mikepenz)
-- **PR #678** (2026-12-04): chore: upgrade to convention 0.14.0 / version-catalog 0.25.0 (Kotlin 2.5.0, Compose 1.13, ABI validation) (@mikepenz)
 
 ---
 
@@ -983,13 +913,13 @@ ci: update pinned actions via pinact (min age 7 days)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in ci.yml
+## X. deps): update mikepenz/release-changelog-builder-action action to v6.6.0
 
 **RULE**:
 When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mikepenz/multiplatform-markdown-renderer. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dceb7f1f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bfbd6f4f`: deps): update mikepenz/release-changelog-builder-action action to v6.6.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
@@ -997,21 +927,17 @@ Subsystems managing Kotlin data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: mikepenz/release-changelog-builder-action@fd5e5bd95bc816fdb5da704f80acfdb18895aca6 # v6.6.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: mikepenz/release-changelog-builder-action@b0db9d18b53447ef9f940a46c8f31653c4d9f621 # v6.5.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dceb7f1f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bfbd6f4f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

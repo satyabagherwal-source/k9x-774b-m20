@@ -19089,3 +19089,5 @@ Every entry in this ledger must capture:
 | `learn-github-citusdata-citus` | `https://github.com/citusdata/citus` | `bc21072c` | Multi-dimensional audit evidence | 2026-12-15T05:38:11.962Z |
 | `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `1721d07a` | Multi-dimensional audit evidence | 2026-12-15T06:01:18.060Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `f1b6c13d` | Multi-dimensional audit evidence | 2026-12-15T06:01:23.654Z |
+| `learn-github-mikepenz-multiplatform-markdown-renderer` | `https://github.com/mikepenz/multiplatform-markdown-renderer` | `bfbd6f4f` | Multi-dimensional audit evidence | 2026-12-15T06:11:25.980Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `8ddcc04b` | Multi-dimensional audit evidence | 2026-12-15T06:11:34.293Z |

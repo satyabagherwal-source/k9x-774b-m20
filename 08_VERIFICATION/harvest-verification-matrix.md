@@ -19056,3 +19056,5 @@
 | `CYCLE-20261215-T5DH` | `2026-12-15T05:38:11.957Z` | `citusdata/citus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14110` | Yes (`78152331...`) |
 | `CYCLE-20261215-MUW7` | `2026-12-15T06:01:18.055Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14111` | Yes (`d119ad90...`) |
 | `CYCLE-20261215-MZ7L` | `2026-12-15T06:01:23.649Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14112` | Yes (`9b022762...`) |
+| `CYCLE-20261215-ZVYV` | `2026-12-15T06:11:25.975Z` | `mikepenz/multiplatform-markdown-renderer` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13920` | Yes (`49758b42...`) |
+| `CYCLE-20261215-02DS` | `2026-12-15T06:11:34.288Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14113` | Yes (`6dc4bea7...`) |

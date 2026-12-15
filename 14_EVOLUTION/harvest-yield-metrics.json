@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T06:01:23.660Z",
-  "total_cycles_completed": 17951,
-  "total_learnings_persisted": 17951,
-  "total_rules_promoted": 15275,
+  "last_updated": "2026-12-15T06:11:34.298Z",
+  "total_cycles_completed": 17953,
+  "total_learnings_persisted": 17953,
+  "total_rules_promoted": 15277,
   "history": [
-    {
-      "timestamp": "2026-12-14T07:57:24.761Z",
-      "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
-      "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T07:57:35.434Z",
-      "repository": "gardener/gardener",
-      "learningId": "learn-github-gardener-gardener",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T07:57:38.757Z",
       "repository": "ShayanAbbas1/dbdelve",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-15T06:01:23.660Z",
       "repository": "yugabyte/yugabyte-db",
       "learningId": "learn-github-yugabyte-yugabyte-db",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T06:11:25.986Z",
+      "repository": "mikepenz/multiplatform-markdown-renderer",
+      "learningId": "learn-github-mikepenz-multiplatform-markdown-renderer",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T06:11:34.298Z",
+      "repository": "GreptimeTeam/greptimedb",
+      "learningId": "learn-github-greptimeteam-greptimedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
