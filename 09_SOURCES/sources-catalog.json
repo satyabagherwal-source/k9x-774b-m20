@@ -7473,10 +7473,10 @@
     "repository": "pamburus/hl",
     "platform": "github",
     "sourceUrl": "https://github.com/pamburus/hl",
-    "sourceVersion": "c82c99b9",
+    "sourceVersion": "59281003",
     "license": "MIT",
-    "contentHash": "bf5ebe37a8b4a067e338f8a705ff94aa4ddd654adb8270ac433dc2f9a62c6b45",
-    "lastHarvestedAt": "2026-12-14T07:44:07.690Z",
+    "contentHash": "1425b5207d9edc31b8e8120115473b63fea6ca716e2193e0f4e20715ccbde9f4",
+    "lastHarvestedAt": "2026-12-15T22:54:04.210Z",
     "learningId": "learn-github-pamburus-hl"
   },
   "linkwarden-linkwarden": {
@@ -7613,10 +7613,10 @@
     "repository": "infiniflow/infinity",
     "platform": "github",
     "sourceUrl": "https://github.com/infiniflow/infinity",
-    "sourceVersion": "d24c9383",
+    "sourceVersion": "28a00a56",
     "license": "Apache-2.0",
-    "contentHash": "a366a11ee999dcb69e72061bf2a3b061c016f21b299ba1ecb016d3117c4b1543",
-    "lastHarvestedAt": "2026-12-12T19:26:59.604Z",
+    "contentHash": "cb96bb0d16f7abc3524bc8d8e1a4ffddc4a94a91cd81ff2365f4b173d7546da8",
+    "lastHarvestedAt": "2026-12-15T22:54:17.880Z",
     "learningId": "learn-github-infiniflow-infinity"
   },
   "astral-sh-ruff": {

@@ -4,22 +4,22 @@
 {
   "source_repository": "pamburus/hl",
   "source_url": "https://github.com/pamburus/hl",
-  "source_version": "c82c99b9",
+  "source_version": "59281003",
   "license": "MIT",
-  "timestamp": "2026-12-14T07:44:08.238Z",
+  "timestamp": "2026-12-15T22:54:04.565Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pamburus-hl",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pamburus/hl](https://github.com/pamburus/hl) (Revision: `c82c99b9`).  
-> **License**: MIT | **Timestamp**: `2026-12-14T07:44:08.238Z`  
+> **Provenance**: Harvested from [pamburus/hl](https://github.com/pamburus/hl) (Revision: `59281003`).  
+> **License**: MIT | **Timestamp**: `2026-12-15T22:54:04.565Z`  
 > **Learning ID**: `learn-github-pamburus-hl`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `pamburus/hl` (Commit: `c82c99b9`)
+- **Target Repository**: `pamburus/hl` (Commit: `59281003`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pamburus-hl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pamburus/hl](https://github.com/pamburus/hl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T07:44:05.181Z  
+> **Harvest Timestamp**: 2026-12-15T22:54:02.366Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A fast and powerful log viewer and processor that converts JSON logs or logfmt logs into a clear human-readable format.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 3355 stars
+- **Stars / Engagement**: 3358 stars
 
 ---
 
@@ -230,6 +230,38 @@ mod tests {
 
 ```
 
+### Core Architecture Module: `.markdownlint-cli2.mjs`
+```
+// Use the index so local lint and CI select the same files, even when the
+// worktree contains untracked drafts or generated files.
+import { execFileSync } from "node:child_process";
+import { statSync } from "node:fs";
+
+const paths = execFileSync(
+  "git",
+  [
+    "ls-files", "-z", "--cached", "--deduplicate", "--", "*.md",
+    ":(exclude).agents/skills/speckit-*/**",
+    ":(exclude).claude/skills/speckit-*/**",
+    ":(exclude).github/agents/speckit.*",
+    ":(exclude).github/prompts/speckit.*",
+  ],
+  { encoding: "utf8" },
+).split("\0").filter(Boolean);
+
+// The constitution is maintained here even though .specify is vendored.
+const maintained = paths.filter(
+  (path) => !path.startsWith(".specify/") || path === ".specify/memory/constitution.md",
+);
+
+export default {
+  globs: maintained
+    .filter((path) => statSync(path, { throwIfNoEntry: false })?.isFile())
+    .map((path) => ":" + path),
+};
+
+```
+
 ### Core Architecture Module: `benches/bench/main.rs`
 ```
 // std imports
@@ -269,6 +301,12 @@ fn hash<T: Hash>(value: T) -> String {
     value.hash(&mut hasher);
     let hash = hasher.finish().to_be_bytes();
     base32::encode(Alphabet::Rfc4648Lower { padding: false }, &hash[..])
+}
+
+// Reference benchmarks measure third-party code and language or library primitives rather than the workspace code.
+// Setting HL_BENCH_NO_REFERENCE skips them, so that comparing with a baseline shows only changes in the workspace code.
+fn reference() -> bool {
+    std::env::var_os("HL_BENCH_NO_REFERENCE").is_none()
 }
 
 trait BencherExt {
@@ -315,7 +353,7 @@ impl<'a> BencherExt for Bencher<'a> {
                 }
                 let overhead = start.elapsed();
 
-                total += elapsed - min(elapsed, overhead);
+                total += elapsed.saturating_sub(overhead);
 
                 n -= k as u64;
             }
@@ -354,7 +392,7 @@ impl<'a> BencherExt for Bencher<'a> {
                 }
                 let overhead = start.elapsed();
 
-                total += elapsed - min(elapsed, overhead);
+                total += elapsed.saturating_sub(overhead);
 
                 black_box(inputs);
 
@@ -390,13 +428,17 @@ use const_str::concat as strcat;
 use criterion::{BatchSize, Criterion, criterion_group};
 
 // local imports
-use super::{BencherExt, ND};
+use super::{BencherExt, ND, reference};
 
 criterion_group!(benches, bench);
 
 const GROUP: &str = strcat!(super::GROUP, ND, "fncall");
 
 fn bench(c: &mut Criterion) {
+    if !reference() {
+        return;
+    }
+
     let mut group = c.benchmark_group(GROUP);
     group.warm_up_time(Duration::from_secs(1));
     group.measurement_time(Duration::from_secs(5));
@@ -438,13 +480,17 @@ use memchr::{memchr, memchr2, memchr3};
 use rand::random;
 
 // local imports
-use super::{BencherExt, ND};
+use super::{BencherExt, ND, reference};
 
 criterion_group!(benches, bench);
 
 const GROUP: &str = strcat!(super::GROUP, ND, "mem");
 
 fn bench(c: &mut Criterion) {
+    if !reference() {
+        return;
+    }
+
     let mut group = c.benchmark_group(GROUP);
     group.warm_up_time(Duration::from_secs(1));
     group.measurement_time(Duration::from_secs(5));
@@ -525,7 +571,7 @@ fn bench(c: &mut Criterion) {
 ### Core Architecture Module: `benches/bench/misc/mod.rs`
 ```
 // workspace imports
-use super::{BencherExt, ND, hash};
+use super::{BencherExt, ND, hash, reference};
 
 const GROUP: &str = "misc";
 
@@ -545,14 +591,16 @@ use const_str::concat as strcat;
 use criterion::{BatchSize, BenchmarkId, Criterion, Throughput, criterion_group};
 
 // local imports
-use super::{BencherExt, ND, hash};
+use super::{BencherExt, ND, hash, reference};
 
 criterion_group!(benches, bench);
 
 const GROUP: &str = strcat!(super::GROUP, ND, "wildcard");
 
 fn bench(c: &mut Criterion) {
-    bench_with::<wildmatch::WildMatch>(c, "wildmatch");
+    if reference() {
+        bench_with::<wildmatch::WildMatch>(c, "wildmatch");
+    }
     bench_with::<wildcard::Pattern>(c, "wildcard");
 }
 
@@ -677,187 +725,17 @@ pub(crate) mod ipsum01 {
 
 ```
 
-### Core Architecture Module: `benches/bench/ws/encstr.rs`
-```
-// std imports
-use std::{hint::black_box, time::Duration};
-
-// third-party imports
-use const_str::concat as strcat;
-use criterion::{BatchSize, BenchmarkId, Criterion, Throughput, criterion_group};
-use json::de::{Read, StrRead};
-
-// local imports
-use super::{BencherExt, ND, hash, samples};
-use encstr::{AnyEncodedString, Builder, Handler, Ignorer, json::JsonEncodedString, raw::RawString};
-
-criterion_group!(benches, bench);
-
-const GROUP: &str = strcat!(super::GROUP, ND, "encstr");
-
-fn bench(c: &mut Criterion) {
-    for (input, batch) in [
-        (samples::str::query01::JSON, BatchSize::SmallInput),
-        (samples::str::ipsum01::JSON, BatchSize::SmallInput),
-    ] {
-        bench_with(c, "json", input, Json, batch);
-    }
-    for (input, batch) in [
-        (samples::str::query01::RAW, BatchSize::SmallInput),
-        (samples::str::ipsum01::RAW, BatchSize::SmallInput),
-    ] {
-        bench_with(c, "raw", input, Raw, batch);
-    }
-}
-
-fn bench_with<I: InputConstruct>(
-    c: &mut Criterion,
-    title: &str,
-    input: &'static str,
-    constructor: I,
-    batch: BatchSize,
-) {
-    let param = format!("{}:{}:{}", title, input.len(), hash(input));
-
-    let mut group = c.benchmark_group(GROUP);
-    group.warm_up_time(Duration::from_secs(1));
-    group.measurement_time(Duration::from_secs(5));
-    group.throughput(Throughput::Bytes(input.len() as u64));
-
-    if title == "json" {
-        group.bench_function(BenchmarkId::new("serde-json:parse-str", &param), |b| {
-            let setup = || String::from(input);
-            b.iter_batched_ref_fixed(
-                setup,
-                |input| {
-                    let _: json::Value = json::from_str(input).unwrap();
-                },
-                batch,
-            );
-        });
-
-        group.bench_function(BenchmarkId::new("serde-json:parse-str-raw", &param), |b| {
-            let setup = || (Vec::with_capacity(4096), String::from(input));
-            b.iter_batched_ref_fixed(
-                setup,
-                |(buf, input)| {
-                    let mut reader = black_box(StrRead::new(&input[1..]));
-                    reader.parse_str_raw(buf).unwrap();
-                },
-                batch,
-            );
-        });
-
-        group.bench_function(BenchmarkId::new("serde-json:ignore-str", &param), |b| {
-            let setup = || String::from(input);
-            b.iter_batched_ref_fixed(
-                setup,
-                |input| {
-                    let mut reader = black_box(StrRead::new(&input[1..]));
-                    reader.ignore_str().unwrap()
-                },
-                batch,
-            );
-        });
-    }
-
-    group.bench_function(BenchmarkId::new("decode:ignore", &param), |b| {
-        let mut target = Ignorer;
-        let setup = || String::from(input);
-        b.iter_batched_ref_fixed(
-            setup,
-            |input| {
-                let input = black_box(constructor.new_input(input));
-                input.decode(&mut target).unwrap()
-            },
-            batch,
-        );
-    });
-
-    group.bench_function(BenchmarkId::new("decode:build", &param), |b| {
-        let setup = || (Builder::with_capacity(4096), String::from(input));
-        b.iter_batched_ref_fixed(
-            setup,
-            |(buf, input)| {
-                let input = black_box(constructor.new_input(input));
-                input.decode(buf).unwrap()
-            },
-            batch,
-        );
-    });
-
-    group.bench_function(BenchmarkId::new("tokens:ignore", &param), |b| {
-        let setup = || String::from(input);
-        b.iter_batched_ref_fixed(
-            setup,
-            |input| {
-                let input = black_box(constructor.new_input(input));
-                for token in input.tokens() {
-                    token.unwrap();
-                }
-            },
-            batch,
-        );
-    });
-
-    group.bench_function(BenchmarkId::new("tokens:build", &param), |b| {
-        let setup = || (Builder::with_capacity(4096), String::from(input));
-        b.iter_batched_ref_fixed(
-            setup,
-            |(buf, input)| {
-                let input = black_box(constructor.new_input(input));
-                for token in input.tokens() {
-                    buf.handle(token.unwrap()).unwrap();
-                }
-            },
-            batch,
-        );
-    });
-
-    group.finish();
-}
-
-trait InputConstruct {
-    type Output<'a>: AnyEncodedString<'a>;
-
-    fn new_input<'a>(&self, input: &'a str) -> Self::Output<'a>;
-}
-
-struct Json;
-
-impl InputConstruct for Json {
-    type Output<'a> = JsonEncodedString<'a>;
-
-    #[inline(always)]
-    fn new_input<'a>(&self, input: &'a str) -> Self::Output<'a> {
-        JsonEncodedString::new(input)
-    }
-}
-
-struct Raw;
-
-impl InputConstruct for Raw {
-    type Output<'a> = RawString<'a>;
-
-    #[inline(always)]
-    fn new_input<'a>(&self, input: &'a str) -> Self::Output<'a> {
-        RawString::new(input)
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2303** (2026-12-13): **Restore working stable and master after the v0.36.6 release**
-  *Symptoms*: ## Current breakage  Both `stable` and `master`, along with the `latest` tag, point to `814d538499d62a6465666b27e9af43ba84ac0642`. That commit has an empty Nix binary hash map for v0.36.6, and the immutable release contains only `hl-macos.tar.gz`. Nix flake checks fail and users cannot download the missing platform archives. [Release](https://github.com/pamburus/hl/releases/tag/v0.36.6) · [Failed Nix check](https://github.com/pamburus/hl/actions/runs/49106499074/job/151056221530)  ## Recovery  - Restore a working Nix flake on `stable` and verify it with `nix flake check`. - Publish a corrective patch release from `stable`. Verify the complete expected archive set and the Nix binary hashes against the actual archives before publishing. Preserve the immutable v0.36.6 release and tag. - Verify that `master` fast-forwards to the corrective release, `latest` points to it, and the published assets and Nix binary package work from both branches.  This tracks recovery of the live branches under #2300. The broader release workflow improvements are tracked in #2280. 
+- **Issue #2354** (2026-12-15): **Performance gate displays an unevaluated expression as a step name**
+  *Symptoms*: ### Bug  The Performance / Gate job displays a verdict-recording step with a literal GitHub Actions expression as its name:  ```text ${{ env.VERDICT_SCOPE }} / accepted ${{ ((steps.compare.outputs.mode == "report-only") || ((steps.compare.outputs.mode == '') && (env.ACCEPTED == 'true'))) }} ```  This exposes workflow syntax in the run UI and makes it difficult to tell which verdict scope and acceptance mode were recorded.  ### Expected behavior  Show a readable step name with the resolved scope and acceptance state. Preserve the verdict lookup and reuse behavior. The marker currently records the mode the comparison actually used, falls back to the acceptance flag when there is no comparison mode, and runs only when the job is recording a fresh verdict. Verify the rendered name on a GitHub Actions run and cover both accepted and unaccepted verdicts.  ### Where to look  The corresponding step is in `.github/workflows/ci-perf-gate.yml`. The checked-in name uses a `format(...)` expression, so compare the workflow revision used by an affected run with the current definition before changing the marker. Related to #2241. 
 
-- **Issue #2300** (2026-12-13): **v0.36.6 published with missing binary archives and empty Nix hashes**
-  *Symptoms*: ## What happened  The stable release workflow published v0.36.6 with only `hl-macos.tar.gz`. The build jobs reported successful uploads, but GitHub's release asset list is missing the other archives. The reason those uploads are absent is still unknown. The published release is immutable. [Release run](https://github.com/pamburus/hl/actions/runs/49105670402) · [Published release](https://github.com/pamburus/hl/releases/tag/v0.36.6)  The hash generation step in [release.yml](https://github.com/pamburus/hl/blob/814d538499d62a6465666b27e9af43ba84ac0642/.github/workflows/release.yml#L159-L185) accepted the empty set of matching archives and replaced the previous Nix hashes with `{ "0.36.6" = { }; }`. The Nix binary package requires a hash for the host platform, so `nix flake check` fails on the release commit and the stable-to-develop PR. [Hash commit](https://github.com/pamburus/hl/commit/814d538499d62a6465666b27e9af43ba84ac0642) · [Failed Nix job](https://github.com/pamburus/hl/actions/runs/49106499074/job/151056221530)  ## Reproduce  * Run `gh release view v0.36.6 --repo pamburus/hl --json assets --jq '.assets[].name'`. * Run `nix flake check` at `814d538499d62a6465666b27e9af43ba84ac0642` with Nix installed.  ## Expected behavior  * Verify the complete build matrix asset set and the digests required by Nix before publishing or advancing release refs. * Restore the full binary distribution and working Nix hashes in a follow-up patch release.  ## Related  * #2280 * #2298 
+- **Issue #2329** (2026-12-15): **ANSI reset sequences in timestamp formats misalign continuation lines**
+  *Symptoms*: ### Bug Description  A literal ANSI SGR sequence in a timestamp format can push continuation lines to the right of the first line's level marker. The escape sequence consumes bytes but occupies no terminal cells.  ### Steps to Reproduce  ```sh format=$(printf '%%s\033[0m') printf '%s\n' '{"ts":"2024-02-29T00:15:06Z","level":"info","data":{"n":1}}' |   hl --config - --paging never --color never --time-zone UTC \      --time-format "$format" --expansion always ```  ### Expected Behavior  Strip ANSI escape sequences supplied through the timestamp format in every color mode. Themes control timestamp styling. In the reproduction above, the rendered timestamp contains no literal reset, and the first line’s level marker and the continuation marker start in the same terminal column.  ### Actual Behavior  The timestamp retains the literal reset sequence. The following line has extra spaces before its level marker, so the two markers start in different terminal columns.  ### Environment Details  Reproduced on macOS with a build of stable commit `e58efcdc385a02ab4e489c823ceea2f90694dfc7`, version 0.36.7.  ### Additional Context  The existing width accounting treats some or all bytes in the escape sequence as visible. This case is separate from numeric Unix epoch display and from Unicode sequences combining across a directive boundary. Measure the timestamp’s terminal cell width after stripping ANSI escapes so continuation lines align. Update the structured-logs specification to reflect 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -874,342 +752,516 @@ impl InputConstruct for Raw {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c82c99b9` (2026-12-13)
-**Commit Message**: build(nix): update binary hashes for v0.36.7
+### Incident Patch 1: `16df00eb` (2026-12-14)
+**Commit Message**: build(deps): lock file maintenance (stable) (#2375)
 
-**File**: `nix/binary-hashes.nix` (modified, +5/-5)
+* build(deps): lock file maintenance
+
+* fix(deps): keep psm compatible with Rust 1.86
+
+Pin psm to 0.1.24 so lockfile maintenance cannot select the build dependency that uses Rust 1.88 let chains.
+
+* fix(deps): exclude the psm pin from musl builds
+
+Keep the version constraint for the native Pest stack guard without adding an unused direct dependency to musl release builds.
+
+---------
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Co-authored-by: Pavel Ivanov <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +122/-110)
 ```diff
-@@ -1,8 +1,8 @@
- {
--  "0.36.5" = {
--    "hl-linux-arm64-musl.tar.gz" = "sha256-AO/cbhuN44F0CJVV8dw4Rsk9ufuSUhQ6ELGpHznbp+g=";
--    "hl-linux-x86_64-musl.tar.gz" = "sha256-446M0Va/fbN32mzmgBZtDjMKC3fe1fQe9paWrQ6BR7w=";
--    "hl-macos-arm64.tar.gz" = "sha256-zT7NnXkUF1wS4tgTfqGymaDXG6UU62CipnORcHXtPrc=";
--    "hl-macos-x86_64.tar.gz" = "sha256-cWsQkukwFsW/f6GKItT67WLKLYfHQ9f46d5NXWNJqVA=";
-+  "0.36.7" = {
-+    "hl-linux-arm64-musl.tar.gz" = "sha256-T3++HMHVOH9I/k3qA4hQUiFxoEFz6uObjv0yTUzMlL8=";
-+    "hl-linux-x86_64-musl.tar.gz" = "sha256-URLp2NLizyj774Ev4oTzd08BRGzluOYC4tyfNaOvjeY=";
-+    "hl-macos-arm64.tar.gz" = "sha256-SK2aDbwsdf3VeGn28DJKJNSqx2HT7zXMpa+VVZN9RLM=";
-+    "hl-macos-x86_64.tar.gz" = "sha256-73D+J6WEqVXDmtriNJ/EEciR88lVE7YGDUMEowuSRGA=";
-   };
+@@ -39,9 +39,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "android_system_properties"
+-version = "0.1.6"
++version = "0.1.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
++checksum = "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f"
+ dependencies = [
+  "libc",
+ ]
+@@ -54,9 +54,9 @@ checksum = "4b46cbb362ab8752921c97e041f5e366ee6297bd428a31275b9fcf1e380f7299"
+ 
+ [[package]]
+ name = "anstream"
+-version = "1.0.0"
++version = "1.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
++checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
+ dependencies = [
+  "anstyle",
+  "anstyle-parse",
+@@ -69,37 +69,37 @@ dependencies = [
+ 
+ [[package]]
+ name = "anstyle"
+-version = "1.0.14"
++version = "1.0.15"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
++checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
+ 
+ [[package]]
+ name = "anstyle-parse"
+-version = "1.0.0"
++version = "1.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
++checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
+ dependencies = [
+  "utf8parse",
+ ]
+ 
+ [[package]]
+ name = "anstyle-query"
+-version = "1.1.5"
++version = "1.1.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
++checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
+ dependencies = [
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+ name = "anstyle-wincon"
+-version = "3.0.11"
++version = "3.0.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
++checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
+ dependencies = [
+  "anstyle",
+  "once_cell_polyfill",
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+@@ -133,9 +133,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "autocfg"
+-version = "1.5.1"
++version = "1.5.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
++checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
+ 
+ [[package]]
+ name = "base32"
+@@ -166,9 +166,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "block-buffer"
+-version = "0.12.1"
++version = "0.12.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
++checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
+ dependencies = [
+  "hybrid-array",
+ ]
+@@ -210,9 +210,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "byteorder"
+-version = "1.5.0"
++version = "1.5.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
++checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
+ 
+ [[package]]
+ name = "bytes"
+@@ -255,9 +255,9 @@ checksum = "37b2a672a2cb129a2e41c10b1224bb368f9f37a2b16b612598138befd7b37eb5"
+ 
+ [[package]]
+ name = "cc"
+-version = "1.12.0"
++version = "1.14.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
++checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
+ dependencies = [
+  "find-msvc-tools",
+  "jobserver",
+@@ -284,14 +284,14 @@ dependencies = [
+ 
+ [[package]]
+ name = "chrono"
+-version = "0.4.45"
++version = "0.4.46"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
++checksum = "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb"
+ dependencies = [
+  "iana-time-zone",
+  "num-traits",
+  "serde",
+- "windows-link",
++ "windows-link 0.2.1",
+ ]
+ 
+ [[package]]
+@@ -442,15 +442,15 @@ dependencies = [
+ 
+ [[package]]
+ name = "colorchoice"
+-version = "1.0.5"
++version = "1.0.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
++checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
+ 
+ [[package]]
+ name = "combine"
+-version = "4.6.9"
++version = "4.6.10"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4356eba6976435498d05a311ee9fc486da3bc81c200d3f0d7dd9703b41913f92"
++checksum = "4975c25ba6a0c525b83d1595ce81a38c8fdfe494c9d54a16d4b5509c57f8dc22"
+ dependencies = [
+  "bytes",
+  "memchr",
+@@ -497,7 +497,7 @@ versi
+```
+
+**File**: `Cargo.toml` (modified, +4/-0)
+```diff
+@@ -272,6 +272,10 @@ ureq = { version = "~3.5", default-features = false, features = ["gzip", "native
+ [target.'cfg(not(all(target_os = "windows", target_arch = "aarch64")))'.build-dependencies]
+ ureq = "~3.5"
+ 
++# Pin pest's stack helper to a Rust 1.86-compatible version. Pest does not use it on musl.
++[target.'cfg(not(target_env = "musl"))'.dependencies]
++psm = "=0.1.24"
++
+ [target.'cfg(target_os = "macos")'.dependencies]
+ kqueue.workspace = true
+ 
+```
+
+---
+
+### Incident Patch 2: `37ea23e5` (2026-12-14)
+**Commit Message**: build(just): backport Criterion benchmark comparison to stable
+
+Default the recipe to the stable line and hold the shared checkout lock through the baseline build and run.
+
+(cherry picked from commit 55418dc2ab664477a054b5ad59de9d77ff4eabc0)
+
+Closes: #2351
+
+**File**: `benches/bench/main.rs` (modified, +6/-0)
+```diff
+@@ -37,6 +37,12 @@ fn hash<T: Hash>(value: T) -> String {
+     base32::encode(Alphabet::Rfc4648Lower { padding: false }, &hash[..])
+ }
+ 
++// Reference benchmarks measure third-party code and language or library primitives rather than the workspace code.
++// Setting HL_BENCH_NO_REFERENCE skips them, so that comparing with a baseline shows only changes in the workspace code.
++fn reference() -> bool {
++    std::env::var_os("HL_BENCH_NO_REFERENCE").is_none()
++}
++
+ trait BencherExt {
+     fn iter_batched_fixed<I, O, S, R>(&mut self, setup: S, routine: R, size: BatchSize)
+     where
+```
+
+**File**: `benches/bench/misc/fncall.rs` (modified, +5/-1)
+```diff
+@@ -6,13 +6,17 @@ use const_str::concat as strcat;
+ use criterion::{BatchSize, Criterion, criterion_group};
+ 
+ // local imports
+-use super::{BencherExt, ND};
++use super::{BencherExt, ND, reference};
+ 
+ criterion_group!(benches, bench);
+ 
+ const GROUP: &str = strcat!(super::GROUP, ND, "fncall");
+ 
+ fn bench(c: &mut Criterion) {
++    if !reference() {
++        return;
++    }
++
+     let mut group = c.benchmark_group(GROUP);
+     group.warm_up_time(Duration::from_secs(1));
+     group.measurement_time(Duration::from_secs(5));
+```
+
+**File**: `benches/bench/misc/mem.rs` (modified, +5/-1)
+```diff
+@@ -8,13 +8,17 @@ use memchr::{memchr, memchr2, memchr3};
+ use rand::random;
+ 
+ // local imports
+-use super::{BencherExt, ND};
++use super::{BencherExt, ND, reference};
+ 
+ criterion_group!(benches, bench);
+ 
+ const GROUP: &str = strcat!(super::GROUP, ND, "mem");
+ 
+ fn bench(c: &mut Criterion) {
++    if !reference() {
++        return;
++    }
++
+     let mut group = c.benchmark_group(GROUP);
+     group.warm_up_time(Duration::from_secs(1));
+     group.measurement_time(Duration::from_secs(5));
+```
+
+**File**: `benches/bench/misc/mod.rs` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ // workspace imports
+-use super::{BencherExt, ND, hash};
++use super::{BencherExt, ND, hash, reference};
+ 
+ const GROUP: &str = "misc";
+ 
+```
+
+**File**: `benches/bench/misc/wildcard.rs` (modified, +5/-1)
+```diff
+@@ -6,13 +6,17 @@ use const_str::concat as strcat;
+ use criterion::{BatchSize, BenchmarkId, Criterion, Throughput, criterion_group};
+ 
+ // local imports
+-use super::{BencherExt, ND, hash};
++use super::{BencherExt, ND, hash, reference};
+ 
+ criterion_group!(benches, bench);
+ 
+ const GROUP: &str = strcat!(super::GROUP, ND, "wildcard");
+ 
+ fn bench(c: &mut Criterion) {
++    if !reference() {
++        return;
++    }
++
+     bench_with::<wildmatch::WildMatch>(c, "wildmatch");
+     bench_with::<wildcard::Pattern>(c, "wildcard");
  }
 ```
 
----
-
-### Incident Patch 2: `33df0430` (2026-12-13)
-**Commit Message**: fix(release): verify staged binaries before publishing (#2304)
-
-Closes: #2300
-
-**File**: `.github/actions/ci-inputs/action.yml` (modified, +3/-0)
+**File**: `benches/bench/ws/encstr.rs` (modified, +2/-2)
 ```diff
-@@ -50,6 +50,9 @@ outputs:
-   changed-python-scan:
-     description: Whether inputs in the python-scan group changed
-     value: ${{ steps.detect.outcome == 'success' && steps.detect.outputs.changed-python-scan || '' }}
-+  changed-release-assets-test:
-+    description: Whether inputs in the release-assets-test group changed
-+    value: ${{ steps.detect.outcome == 'success' && steps.detect.outputs.changed-release-assets-test || '' }}
-   changed-release-notes-test:
-     description: Whether inputs in the release-notes-test group changed
-     value: ${{ steps.detect.outcome == 'success' && steps.detect.outputs.changed-release-notes-test || '' }}
+@@ -7,7 +7,7 @@ use criterion::{BatchSize, BenchmarkId, Criterion, Throughput, criterion_group};
+ use json::de::{Read, StrRead};
+ 
+ // local imports
+-use super::{BencherExt, ND, hash, samples};
++use super::{BencherExt, ND, hash, reference, samples};
+ use encstr::{AnyEncodedString, Builder, Handler, Ignorer, json::JsonEncodedString, raw::RawString};
+ 
+ criterion_group!(benches, bench);
+@@ -43,7 +43,7 @@ fn bench_with<I: InputConstruct>(
+     group.measurement_time(Duration::from_secs(5));
+     group.throughput(Throughput::Bytes(input.len() as u64));
+ 
+-    if title == "json" {
++    if title == "json" && reference() {
+         group.bench_function(BenchmarkId::new("serde-json:parse-str", &param), |b| {
+             let setup = || String::from(input);
+             b.iter_batched_ref_fixed(
 ```
 
-**File**: `.github/workflows/build.yml` (modified, +8/-7)
+**File**: `benches/bench/ws/hl/mod.rs` (modified, +1/-1)
 ```diff
-@@ -22,8 +22,6 @@ on:
-         type: string
-         default: ""
+@@ -3,7 +3,7 @@ use const_str::concat as strcat;
+ use criterion::criterion_group;
  
--# The release caller grants contents: write. The rehearsal caller grants contents: read.
+ // local imports
+-use super::{BencherExt, ND, hash, samples};
++use super::{BencherExt, ND, hash, reference, samples};
+ 
+ mod combined;
+ mod delimiter;
+```
+
+**File**: `benches/bench/ws/hl/timestamp.rs` (modified, +42/-38)
+```diff
+@@ -6,7 +6,7 @@ use const_str::concat as strcat;
+ use criterion::{BatchSize, BenchmarkId, Criterion, Throughput};
+ 
+ // local imports
+-use super::{BencherExt, ND};
++use super::{BencherExt, ND, reference};
+ use hl::timestamp::Timestamp;
+ 
+ const GROUP: &str = strcat!(super::GROUP, ND, "timestamp");
+@@ -33,12 +33,14 @@ pub(super) mod parsing {
+         for (name, input) in variants {
+             c.throughput(Throughput::Bytes(input.len() as u64));
+ 
+-            c.bench_function(BenchmarkId::new("regex:match", name), |b| {
+-                let setup = || input;
+-                let routine = |input| re.is_match(input);
+-                assert!(routine(setup()));
+-                b.iter_batched_fixed(setup, routine, BatchSize::SmallInput);
+-            });
++            if reference() {
++                c.bench_function(BenchmarkId::new("regex:match", name), |b| {
++                    let setup = || input;
++                    let routine = |input| re.is_match(input);
++                    assert!(routine(setup()));
++                    b.iter_batched_fixed(setup, routine, BatchSize::SmallInput);
++                });
++            }
+ 
+             c.bench_function(BenchmarkId::new("as-rfc3339", name), |b| {
+                 let setup = || Timestamp::new(input);
+@@ -94,38 +96,40 @@ pub mod formatting {
+         let ts = || tsr().parse().unwrap();
+         let tz = |secs| Tz::FixedOffset(FixedOffset::east_opt(secs).unwrap());
+ 
+-        c.bench_function("chrono:naive-local", |b| {
+-            let routine = |ts: DateTime<FixedOffset>| ts.naive_local();
+-            b.iter_batched_fixed(ts, routine, BatchSize::SmallInput);
+-        });
 -
- jobs:
-   build:
-     name: Compile for ${{ matrix.name }}
-@@ -223,9 +221,12 @@ jobs:
-         if: ${{ !inputs.rehearsal && matrix.archiver == 'tar.gz' && matrix.universal == true }}
-         run: tar -C ./target -cz -f ${{ matrix.asset }} hl
- 
--      - name: Upload binaries to release
-+      - name: Stage release archive
-         if: ${{ !inputs.rehearsal }}
--        run: |
--          gh release upload "${{ inputs.release }}" "${{ matrix.asset }}" --clobber
--        env:
--          GH_TOKEN: ${{ github.token }}
-+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-+        with:
-+          name: release-binary-${{ matrix.name }}
-+          path: ${{ matrix.asset }}
-+          if-no-files-found: error
-+          compression-level: 0
-+          overwrite: true
-```
-
-**File**: `.github/workflows/ci-basic.yml` (modified, +5/-0)
-```diff
-@@ -454,6 +454,11 @@ jobs:
-         timeout-minutes: 2
-         run: scripts/test-ci-inputs.py
- 
-+      - name: Test release asset verification
-+        if: ${{ !cancelled() && steps.uv.outcome == 'success' && steps.inputs.outputs.changed-release-assets-test != 'false' }}
-+        timeout-minutes: 2
-+        run: scripts/test-release-assets.py
+-        c.bench_function("chrono:methods", |b| {
+-            let setup = || ts().naive_local();
+-            let routine = |tsn: NaiveDateTime| {
+-                tsn.year() as i64
+-                    + tsn.month() as i64
+-                    + tsn.day() as i64
+-                    + tsn.hour() as i64
+-                    + tsn.minute() as i64
+-                    + tsn.second() as i64
+-                    + tsn.nanosecond() as i64
++        if reference() {
++            c.bench_function("chrono:naive-local", |b| {
++                let routine = |ts: DateTime<FixedOffset>| ts.naive_local();
++                b.iter_batched_fixed(ts, routine, BatchSize::SmallInput);
++            });
 +
-       - name: Test Cross installation
-         if: ${{ !cancelled() && steps.uv.outcome == 'success' && steps.inputs.outputs.changed-python != 'false' }}
-         timeout-minutes: 2
-```
-
-**File**: `.github/workflows/release.yml` (modified, +171/-91)
-```diff
-@@ -14,6 +14,10 @@ on:
- 
- permissions: {}
- 
-+concurrency:
-+  group: release
-+  cancel-in-progress: false
++            c.bench_function("chrono:methods", |b| {
++                let setup = || ts().naive_local();
++                let routine = |tsn: NaiveDateTime| {
++                    tsn.year() as i64
++                        + tsn.month() as i64
++                        + tsn.day() as i64
++                        + tsn.hour() as i64
++                        + tsn.minute() as i64
++                        + tsn.second() as i64
++                        + tsn.nanosecond() as i64
++                };
++                assert!(routine(setup()) != 0);
++                b.iter_batched_fixed(setup, routine, BatchSize::SmallInput);
++            });
 +
- defaults:
-   run:
-     shell: bash -euxo pipefail {0}
-@@ -28,7 +32,7 @@ jobs:
-     runs-on: ubuntu-24.04
-     outputs:
-       version: ${{ steps.prepare.outputs.version }}
--      release-tag: ${{ steps.create-release.outputs.release-tag }}
-+      prepared-sha: ${{ steps.commit.outputs.sha }}
-       temp-branch: ${{ steps.create-temp-branch.outputs.branch }}
- 
-     steps:
-@@ -70,7 +74,7 @@ jobs:
-       - name: Create temporary branch
-         id: create-temp-branch
-         run: |
--          TEMP_BRANCH="release-prep-$(date +%s)"
-+          TEMP_BRANCH="release-prep-${GITHUB_RUN_ID:?}-${GITHUB_RUN_ATTEMPT:?}"
-           git checkout -b "${TEMP_BRANCH:?}"
-           echo "branch=${TEMP_BRANCH:?}" >> "$GITHUB_OUTPUT"
- 
-@@ -80,28 +84,16 @@ jobs:
-         with:
-           release-type: ${{ inputs.release-type }}
- 
--      - name: Create draft release
--        id: create-release
--        run: |
--          VERSION=${{ steps.prepare.outputs.version }}
++            let setup = || {
++                let items = StrftimeItems::new("%y-%m-%d %T.%3f");
++                let buf = Vec::<u8>::with_capacity(128);
++                (items, buf, ts())
+             };
+-            assert!(routine(setup()) != 0);
+-            b.iter_batched_fixed(setup, routine, BatchSize::SmallInput);
+-        });
 -
--          # Check if version is a pre-release (contains hyphen)
--          if [[ "${VERSION}" == *-* ]]; then
--            PRERELEASE_FLAG="--prerelease"
--          else
--            PRERELEASE_FLAG=""
--          fi
--
--          gh release create "v${VERSION:?}" \
--            --title "v${VERSION:?}" \
--            --notes-file RELEASE_NOTES.md \
--            --draft \
--            ${PRERELEASE_FLAG}
--          echo "release-tag=v${VERSION:?}" >> "$GITHUB_OUTPUT"
--        env:
--          GH_TOKEN: ${{ github.token }}
-+      - name: Stage release notes
-+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-+        with:
-+          name: release-notes
-+          path: RELEASE_NOTES.md
-+          if-no-files-found: error
-+          overwrite: true
+-        let setup = || {
+-            let items = StrftimeItems::new("%y-%m-%d %T.%3f");
+-            let buf = Vec::<u8>::with_capacity(128);
+-            (items, buf, ts())
+-        };
+-        let routine = |(items, mut buf, ts): (StrftimeItems, Vec<u8>, DateTime<FixedOffset>)| {
+-            write!(&mut buf, "{}", ts.format_with_items(items)).map(|_| buf.len())
+-        };
+-        c.throughput(Throughput::Bytes(routine(setup()).unwrap() as u64));
+-        c.bench_function(BenchmarkId::new("chrono:format-with-items", "ymdT3f"), |b| {
+-            b.iter_batched_fixed(setup, routine, BatchSize::SmallInput);
+-        });
++            let routine = |(items, mut buf, ts): (StrftimeItems, Vec<u8>, DateTime<FixedOffset>)| {
++                write!(&mut buf, "{}", ts.format_with_items(items)).map(|_| buf.len())
++            };
++            c.throughput(Throughput::Bytes(routine(setup()).unwrap() as u64));
++            c.bench_function(BenchmarkId::new("chrono:format-with-items", "ymdT3f"), |b| {
++                b.iter_batched_fixed(setup, routine, BatchSize::SmallInput);
++            });
++        }
  
-       - name: Commit version update
-+        id: commit
-         run: |
-           git config --local user.name "missionis[bot]"
-           git config --local user.email "234988995+missionis[bot]@users.noreply.github.com"
-@@ -110,16 +102,17 @@ jobs:
-           git add -u "*.schema.json" || true
-           git commit -m "chore(release): bump version to ${{ steps.prepare.outputs.version }}"
-           git push origin "refs/heads/${{ steps.create-temp-branch.outputs.branch }}"
-+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
- 
-   build:
-     name: Build
-     needs: prepare-release
-     uses: ./.github/workflows/build.yml
-     with:
--      release: ${{ needs.prepare-release.outputs.release-tag }}
--      ref: ${{ needs.prepare-release.outputs.temp-branch }}
-+      release: v${{ needs.prepare-release.outputs.version }}
-+      ref: ${{ needs.prepare-release.outputs.prepared-sha }}
-     permissions:
--      contents: write
-+      contents: read
- 
-   finalize-release:
-     name: Finalize
-@@ -142,7 +135,7 @@ jobs:
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           token: ${{ steps.generate-token.outputs.token }}
--          ref: ${{ needs.prepare-release.outputs.temp-branch }}
-+          ref: ${{ needs.prepare-release.outputs.prepared-sha }}
-           fetch-depth: 0
- 
-       # For the version of develop after the release.
-@@ -155,112 +148,199 @@ jobs:
-       - name: Install Nix
-         uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
- 
--      - name: Generate Nix binary hashes file
--        run: |
--          VERSION=${{ needs.prepare-release.outputs.version }}
--          RELEASE_TAG=${{ needs.prepare-release.outputs.release-tag }}
-+      - name: Setup uv
-+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
- 
--          # Install nixfmt for pretty formatting
--          nix profile add nixpkgs#nixfmt
-+      - name: Download staged release archives
-+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-+        with:
-+          pattern: release-binary-*
-+          merge-multiple: true
-+          path: ${{ runner.temp }}/release-binaries
- 
--          # Get filtered assets and convert hex hashes to SRI format
--          gh release view "${RELEASE_TAG:?}" --json assets --jq '.assets
--            | map(select(.name | test("^${{ github.event.repository.name }}-(linux-(x86_64|arm64)-musl|macos-(x86_64|arm64))\\.tar\\.gz$")))
--            | .[] | .name + ":" + (.digest | ltrimstr("sha256:"))' | \
--            while IFS=':' read -r name hex; do
--              echo "${name:?}:sha256-$(echo -n "${hex:?}" | xxd -r -p | base64)"
--            done > /tmp/assets-sri.txt
--
--          # Convert SRI hashes to JSON format
--          jq -R -s --arg version "${VERSION:?}" '
--            {($version): (
--              split("\n")
--              | map(select(length > 0) | split(":") | {key: .[0], value: .[1]})
--              | from_entries
--            )}' < /tmp/assets-sri.txt > /tmp/hashes.json
--
--          # Convert JSON to Nix and fo
-```
-
-**File**: `docs/guidelines/branches-and-versioning.md` (modified, +8/-0)
-```diff
-@@ -33,6 +33,14 @@ Run the release workflow on `stable` for a patch release, on `develop` for a min
- 
- A release from `develop` replaces the latest release, so it MUST include every change on `stable`: the workflow refuses to run until `stable` is merged into `develop`, and checks it again before it publishes anything. It then fast-forwards `stable` to the release, which becomes the base of the next patch releases, and sets the version of `develop` to the next minor, as `X.(Y+1).0-alpha.0`, so that `stable` stays an older line that forward merges accept. Before starting the release, review the [Renovate branch exceptions](dependency-updates.md) against the versions and tools it will promote.
- 
-+### Recovering after the release refs change
-+
-+The workflow publishes the verified archives before advancing the release branches. It updates Latest and starts package distribution only after the branch push succeeds. If the push fails after publication, inspect the target refs and rerun the failed finalization job once the tagged release can be merged safely. It verifies the existing tag and assets before trying the ref update again.
-+
-+If a release from `develop` stops before publication because `stable` advanced beyond the tag, first check that the release is still a draft and its tag matches the failed run's commit. After the run has stopped, delete that unpublished draft and its matching tag. Merge `stable` into `develop` before starting a fresh run for the same version.
-+
-+If a release from `develop` was published and `stable` advanced to a commit the release tag does not contain, that tag cannot replace `stable`. Keep the published release and its immutable tag as a historical release. Merge `stable` into `develop`, then use a pull request to advance the development version to the next unused patch version in pre-release form. For example, after an unpromoted `v0.37.0`, set `0.37.1-alpha.1` with `cargo set-version --package hl 0.37.1-alpha.1`. Once that pull request lands, run a patch release from `develop`. The replacement tag includes the intervening stable changes and can become Latest.
-+
- ## Fixes for released lines
- 
- Choose the source line using [Branches](#branches), then merge the change forward into each newer line, in the order `release/*` branches, `stable`, `develop`. Cherry-picks are only for backports, where a change made on a newer line is needed on an older one. Make them as described in [Issue references](commits.md#issue-references).
-```
-
-**File**: `justfile` (modified, +5/-1)
-```diff
-@@ -175,7 +175,7 @@ platform:
-     @echo {{ HL_TOOLS_PLATFORM }}
- 
- [doc('Run the standard local CI checks')]
--ci: check test lint audit fmt-check check-schema test-check-toml check-tool-versions test-release-notes test-label-resolved-issues test-check-pr-issues test-cargo-audit-fix test-ci-inputs test-lint-files test-retarget-prs test-setup-nightly test-setup-run test-wait-pr test-install-cross
-+ci: check test lint audit fmt-check check-schema test-check-toml check-tool-versions test-release-notes test-label-resolved-issues test-check-pr-issues test-cargo-audit-fix test-ci-inputs test-lint-files test-retarget-prs test-setup-nightly test-setup-run test-wait-pr test-install-cross test-release-assets
-     @echo "✅ All local CI checks passed"
- 
- [doc('Dry-run Renovate against GitHub using the local config')]
-@@ -213,6 +213,10 @@ test-ci-inputs: check-uv
- test-install-cross: check-uv
-     @scripts/test-install-cross.py
- 
-+[doc('Test draft release asset verification and Nix hash generation')]
-+test-release-assets: check-uv
-+    @scripts/test-release-assets.py
-+
- [doc('Check that the linters check only the files of the repository, also from a git hook')]
- test-lint-files: check-uv
-     @scripts/test-lint-files.py
-```
-
-**File**: `nix/binary-assets.json` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+{
-+  "x86_64-linux": "hl-linux-x86_64-musl.tar.gz",
-+  "aarch64-linux": "hl-linux-arm64-musl.tar.gz",
-+  "x86_64-darwin": "hl-macos-x86_64.tar.gz",
-+  "aarch64-darwin": "hl-macos-arm64.tar.gz"
-+}
-```
-
-**File**: `nix/binary-package.nix` (modified, +4/-11)
-```diff
-@@ -24,19 +24,12 @@ let
-         acc: v: if builtins.compareVersions v acc > 0 then v else acc
-       ) (builtins.head availableVersions) availableVersions;
- 
--  # Map Nix system to asset name
--  getAssetName =
--    system:
--    {
--      "x86_64-linux" = "hl-linux-x86_64-musl.tar.gz";
--      "aarch64-linux" = "hl-linux-arm64-musl.tar.gz";
--      "x86_64-darwin" = "hl-macos-x86_64.tar.gz";
--      "aarch64-darwin" = "hl-macos-arm64.tar.gz";
--    }
--    .${system} or (throw "Unsupported system: ${system}");
-+  binaryAssets = builtins.fromJSON (builtins.readFile ./binary-assets.json);
- 
-   # Build the download URL
--  assetName = getAssetName stdenv.hostPlatform.system;
-+  assetName =
-+    binaryAssets.${stdenv.hostPlatform.system}
-+      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   downloadUrl = "https://github.com/pamburus/hl/releases/download/v${version}/${assetName}";
- 
-   # Get hash for the current version and asset
+         let zones = &[("utc", 0), ("cet", 3600)];
+         let formats = &[("ymdTN", "%y-%m-%d %T.%N"), ("bdTN", "%b %d %T.%N")];
 ```
 
 ---
 
-### Incident Patch 3: `7371205d` (2026-12-13)
-**Commit Message**: fix(nix): restore the v0.36.5 binary downloads (#2305)
+### Incident Patch 3: `555cfb07` (2026-12-13)
+**Commit Message**: build(time): satisfy forward-merge Clippy checks (#2339)
 
-Closes: #2303
+Give the timestamp literal UTF-8 invariants explicit panic messages so the stable fix can pass the production Rust lints on develop.
 
-**File**: `nix/binary-hashes.nix` (modified, +8/-1)
+Regressed-by: #2332
+
+**File**: `Cargo.lock` (modified, +1/-1)
 ```diff
-@@ -1 +1,8 @@
--{ "0.36.6" = { }; }
-+{
-+  "0.36.5" = {
-+    "hl-linux-arm64-musl.tar.gz" = "sha256-AO/cbhuN44F0CJVV8dw4Rsk9ufuSUhQ6ELGpHznbp+g=";
-+    "hl-linux-x86_64-musl.tar.gz" = "sha256-446M0Va/fbN32mzmgBZtDjMKC3fe1fQe9paWrQ6BR7w=";
-+    "hl-macos-arm64.tar.gz" = "sha256-zT7NnXkUF1wS4tgTfqGymaDXG6UU62CipnORcHXtPrc=";
-+    "hl-macos-x86_64.tar.gz" = "sha256-cWsQkukwFsW/f6GKItT67WLKLYfHQ9f46d5NXWNJqVA=";
-+  };
-+}
+@@ -1161,7 +1161,7 @@ checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
+ 
+ [[package]]
+ name = "hl"
+-version = "0.36.8-alpha.3"
++version = "0.36.8-alpha.4"
+ dependencies = [
+  "anstream",
+  "anyhow",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -129,7 +129,7 @@ wyhash = "0.6"
+ yaml = { package = "yaml-peg", version = "~1.0" }
+ 
+ [workspace.package]
+-version = "0.36.8-alpha.3"
++version = "0.36.8-alpha.4"
+ edition = "2024"
+ repository = "https://github.com/pamburus/hl"
+ license = "MIT"
+```
+
+**File**: `src/datefmt.rs` (modified, +7/-2)
+```diff
+@@ -101,11 +101,16 @@ impl DateTimeFormatter {
+ 
+     fn unix_timestamp_columns(&self) -> usize {
+         let literal_width = |literal: &[u8], follows_directive| {
+-            let standalone = std::str::from_utf8(&literal[1..]).unwrap().width();
++            let standalone = std::str::from_utf8(&literal[1..])
++                .expect("date format literal is UTF-8")
++                .width();
+             if follows_directive {
+                 // A preceding ASCII field can form a keycap with the literal. Measure both
+                 // forms because joining an emoji can also make the sequence narrower.
+-                let joined = std::str::from_utf8(literal).unwrap().width().saturating_sub(1);
++                let joined = std::str::from_utf8(literal)
++                    .expect("date format literal with ASCII prefix is UTF-8")
++                    .width()
++                    .saturating_sub(1);
+                 standalone.max(joined)
+             } else {
+                 standalone
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2348** (2026-12-14): build: merge stable into develop with locked benchmark checkout (@pamburus)
-- **PR #2347** (closed): build: merge stable into develop (@missionis[bot])
-- **PR #2346** (2026-12-14): test(perf-gate): preserve comment assertions across forward merges (@pamburus)
-- **PR #2345** (2026-12-14): build: merge stable into develop (@missionis[bot])
-- **PR #2343** (2026-12-14): Resolve conflicts merging stable into develop (@missionis[bot])
-- **PR #2340** (2026-12-14): ci(perf-gate): remove stale performance report comments (@pamburus)
+- **PR #2405** (2026-12-15): build: merge stable into develop (@missionis[bot])
+- **PR #2404** (2026-12-15): docs: clarify commit types and release note subjects (@pamburus)
+- **PR #2402** (2026-12-15): build: merge stable into develop (@missionis[bot])
+- **PR #2398** (2026-12-15): ci: detect nested ShellCheck configuration changes (@pamburus)
+- **PR #2397** (2026-12-15): build(deps): prefer lockfile-first Cargo updates on develop (@pamburus)
+- **PR #2396** (2026-12-15): revert: undo grouped Rust dependency update (#2394) (@pamburus)
 
 ---
 
@@ -1229,39 +1281,83 @@ Closes: #2303
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(nix): update binary hashes for v0.36.7
+## X. build(deps): lock file maintenance (stable)
 
 **RULE**:
-When implementing operations in `nix/binary-hashes.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pamburus/hl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pamburus/hl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c82c99b9`: build(nix): update binary hashes for v0.36.7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `16df00eb`: build(deps): lock file maintenance (stable). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `nix/binary-hashes.nix`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  "0.36.7" = {
-    "hl-linux-arm64-musl.tar.gz" = "sha256-T3++HMHVOH9I/k3qA4hQUiFxoEFz6uObjv0yTUzMlL8=";
-    "hl-linux-x86_64-musl.tar.gz" = "sha256-URLp2NLizyj774Ev4oTzd08BRGzluOYC4tyfNaOvjeY=";
-    "hl-macos-arm64.tar.gz" = "sha256-SK2aDbwsdf3VeGn28DJKJNSqx2HT7zXMpa+VVZN9RLM=";
-    "hl-macos-x86_64.tar.gz" = "sha256-73D+J6WEqVXDmtriNJ/EEciR88lVE7YGDUMEowuSRGA=";
+version = "0.1.7"
+checksum = "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f"
+version = "1.0.1"
+checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
+version = "1.0.15"
+checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
+version = "1.0.1"
+checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
+version = "1.1.6"
+checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
+ "windows-sys 0.101.0",
+version = "3.0.12"
+checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
+ "windows-sys 0.101.0",
+version = "1.5.2"
+checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
+version = "0.12.2"
+checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
+version = "1.5.1"
+checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
+version = "1.14.0"
+checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
+version = "0.4.46"
+checksum = "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb"
+ "windows-link 0.2.1",
+version = "1.0.6"
+checksum = "8f7f11958434c85b6efac08f8299dc08bd2631
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  "0.36.5" = {
-    "hl-linux-arm64-musl.tar.gz" = "sha256-AO/cbhuN44F0CJVV8dw4Rsk9ufuSUhQ6ELGpHznbp+g=";
-    "hl-linux-x86_64-musl.tar.gz" = "sha256-446M0Va/fbN32mzmgBZtDjMKC3fe1fQe9paWrQ6BR7w=";
-    "hl-macos-arm64.tar.gz" = "sha256-zT7NnXkUF1wS4tgTfqGymaDXG6UU62CipnORcHXtPrc=";
-    "hl-macos-x86_64.tar.gz" = "sha256-cWsQkukwFsW/f6GKItT67WLKLYfHQ9f46d5NXWNJqVA=";
+version = "0.1.6"
+checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
+version = "1.0.0"
+checksum = "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
+version = "1.0.14"
+checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
+version = "1.0.0"
+checksum = "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
+version = "1.1.5"
+checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
+ "windows-sys 0.61.2",
+version = "3.0.11"
+checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
+ "windows-sys 0.61.2",
+version = "1.5.1"
+checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+version = "0.12.1"
+checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
+version = "1.5.0"
+checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
+version = "1.12.0"
+checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
+version = "0.4.45"
+checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
+ "windows-link",
+version = "1.0.5"
+checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c5368
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c82c99b9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `16df00eb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

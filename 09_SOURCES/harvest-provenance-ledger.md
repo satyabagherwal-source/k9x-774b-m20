@@ -19259,3 +19259,5 @@ Every entry in this ledger must capture:
 | `learn-github-tanstack-query` | `https://github.com/TanStack/query` | `6a85e7fc` | Multi-dimensional audit evidence | 2026-12-15T22:41:45.758Z |
 | `learn-github-rafsoh-dimeapp` | `https://github.com/rafsoh/dimeApp` | `7966a215` | Multi-dimensional audit evidence | 2026-12-15T22:41:49.176Z |
 | `learn-dom-l-4cafe6e5` | `project://agent-of-empires-agent-of-empires` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md` | 2026-12-15T22:42:24.946Z |
+| `learn-github-pamburus-hl` | `https://github.com/pamburus/hl` | `59281003` | Multi-dimensional audit evidence | 2026-12-15T22:54:04.210Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `28a00a56` | Multi-dimensional audit evidence | 2026-12-15T22:54:17.880Z |

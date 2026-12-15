@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T22:41:49.186Z",
+  "last_updated": "2026-12-15T22:54:17.890Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11256,14 +11256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pamburus-hl",
-      "content_hash": "bf5ebe37a8b4a067e338f8a705ff94aa4ddd654adb8270ac433dc2f9a62c6b45",
-      "verified_at": "2026-12-14T07:44:07.707Z",
+      "content_hash": "1425b5207d9edc31b8e8120115473b63fea6ca716e2193e0f4e20715ccbde9f4",
+      "verified_at": "2026-12-15T22:54:04.219Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T07:44:07.707Z"
+      "last_updated": "2026-12-15T22:54:04.219Z"
     },
     "linkwarden/linkwarden": {
       "repository": "linkwarden/linkwarden",
@@ -11466,14 +11466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-infiniflow-infinity",
-      "content_hash": "a366a11ee999dcb69e72061bf2a3b061c016f21b299ba1ecb016d3117c4b1543",
-      "verified_at": "2026-12-12T19:26:59.614Z",
+      "content_hash": "cb96bb0d16f7abc3524bc8d8e1a4ffddc4a94a91cd81ff2365f4b173d7546da8",
+      "verified_at": "2026-12-15T22:54:17.889Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T19:26:59.614Z"
+      "last_updated": "2026-12-15T22:54:17.889Z"
     },
     "astral-sh/ruff": {
       "repository": "astral-sh/ruff",

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-RYUT",
-    "timestamp": "2026-12-13T15:49:47.957Z",
-    "repository": "xerj-org/xerj",
-    "learningId": "learn-github-xerj-org-xerj",
-    "contentHash": "7be940d7a977ab7fece49e94e637fc0508a8db863bab2cb87f96e05f8f39fd41",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-GVT8",
-    "timestamp": "2026-12-13T16:09:10.412Z",
-    "repository": "PSRben/VisionHOPE",
-    "learningId": "learn-huggingface-psrben-visionhope",
-    "contentHash": "1dbdfbe1579690a48c7c46c7d3803f290a8797698936f62903205d8add8817f3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-0LQ0",
     "timestamp": "2026-12-13T16:24:30.456Z",
     "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
@@ -7490,6 +7460,36 @@
     "repository": "rafsoh/dimeApp",
     "learningId": "learn-github-rafsoh-dimeapp",
     "contentHash": "3ea603afd9862effc98f1cf2e0ab5f152b1d318acfbb23b3583158e752490643",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-TACR",
+    "timestamp": "2026-12-15T22:54:04.203Z",
+    "repository": "pamburus/hl",
+    "learningId": "learn-github-pamburus-hl",
+    "contentHash": "1425b5207d9edc31b8e8120115473b63fea6ca716e2193e0f4e20715ccbde9f4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-TKWI",
+    "timestamp": "2026-12-15T22:54:17.874Z",
+    "repository": "infiniflow/infinity",
+    "learningId": "learn-github-infiniflow-infinity",
+    "contentHash": "cb96bb0d16f7abc3524bc8d8e1a4ffddc4a94a91cd81ff2365f4b173d7546da8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -19226,3 +19226,5 @@
 | `CYCLE-20261215-DGK8` | `2026-12-15T22:41:45.752Z` | `TanStack/query` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14244` | Yes (`54f9d5af...`) |
 | `CYCLE-20261215-DJ76` | `2026-12-15T22:41:49.170Z` | `rafsoh/dimeApp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14245` | Yes (`3ea603af...`) |
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T22:42:24.946Z` | `agent-of-empires-agent-of-empires` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-4CAFE6E5` [Domain L] | Yes (`cee211ad...`) |
+| `CYCLE-20261215-TACR` | `2026-12-15T22:54:04.203Z` | `pamburus/hl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14246` | Yes (`1425b520...`) |
+| `CYCLE-20261215-TKWI` | `2026-12-15T22:54:17.874Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14247` | Yes (`cb96bb0d...`) |

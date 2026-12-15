@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T22:42:31.810Z",
+  "last_updated": "2026-12-15T22:54:26.124Z",
   "total_verified_learnings": 9328,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36218,
+  "total_items": 36223,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221562,8 +221562,8 @@
       "slug": "infiniflow-infinity",
       "platform": "github",
       "source_url": "https://github.com/infiniflow/infinity",
-      "source_version": "d24c9383",
-      "content_hash": "a366a11ee999dcb69e72061bf2a3b061c016f21b299ba1ecb016d3117c4b1543",
+      "source_version": "28a00a56",
+      "content_hash": "cb96bb0d16f7abc3524bc8d8e1a4ffddc4a94a91cd81ff2365f4b173d7546da8",
       "dossier_path": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "promoted_rules": [
@@ -221691,6 +221691,11 @@
           "number": 13746,
           "title": "limit durability syncs to written files",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14247,
+          "title": "speed up crash recovery",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221698,7 +221703,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T19:26:59.165Z",
+      "verified_at": "2026-12-15T22:54:17.509Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221752,10 +221757,10 @@
       "relative_path": "08_VERIFICATION/infiniflow-infinity-verification-protocol-empirical-defect-shield-for-infiniflow.md",
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow/infinity",
       "repository": "infiniflow/infinity",
-      "source_version": "d24c9383",
-      "content_hash": "527114c8382c2b5175c49ee5652f874e6fec1f57d533e30625d6b80cdb789d05",
+      "source_version": "28a00a56",
+      "content_hash": "60d033c8f5766e98d0123cfb9444df1cbe1964e0b748b176f26ced546fd75d0c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T19:27:00.652Z"
+      "persisted_at": "2026-12-15T22:54:18.903Z"
     },
     "learn-github-bitterbot-ai-bitterbot-desktop": {
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -221985,9 +221990,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow-infinity-learnings",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef7b019d2bb7c3b031d30bc284921ea590e16b7df7d7161665288029104f61ae",
+      "content_hash": "c18d8acf1ed6778440bf77939f2a47d0bc1a40b8550bd9182b989bce54543dff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T19:27:07.351Z"
+      "persisted_at": "2026-12-15T22:54:24.590Z"
     },
     "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase": {
       "item_id": "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase",
@@ -222214,9 +222219,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "c894847f67ccec3610e62e3834d708c6bbf44bd82356dd9d562181710d498e0e",
+      "content_hash": "f9cbab291cb9beecc9302173d16fd6ca8b981ee4b38a10f0f41e56ae2b975fb0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T11:41:40.884Z"
+      "persisted_at": "2026-12-15T22:54:25.786Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222226,9 +222231,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "25cd54aa417b6bc02388fdf3688fa076cf24356334ef22f0130fd9a5e1d78ca5",
+      "content_hash": "cc92b297bf528cbde067a2d07dc0cf7eed39732d272cd54e18f7b7202098b911",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T11:41:41.220Z"
+      "persisted_at": "2026-12-15T22:54:26.124Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -317957,10 +317962,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infiniflow-infinity-technical-construction-intelligence-infiniflow-infinity-core.md",
       "title": "Technical Construction Intelligence: infiniflow/infinity Core Invariants",
       "repository": "infiniflow/infinity",
-      "source_version": "d24c9383",
-      "content_hash": "efe503821aa825cb8955cd3d287ab1d120b4823f6e126d4a6568da44a0c0270a",
+      "source_version": "28a00a56",
+      "content_hash": "f02863df2d1a4f83bdca036ad514cebc08064ed0f9725d8d0f506690f74490f9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T19:27:00.358Z"
+      "persisted_at": "2026-12-15T22:54:18.551Z"
     },
     "rule-9426": {
       "learning_id": "rule-9426",
@@ -338463,9 +338468,9 @@
       "title": "Technical Construction Intelligence: infiniflow-infinity-learnings Core Invariants",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "0db77ea7a6d1d7a2d885d86072a3903517e64400a67c84652b7549027d454911",
+      "content_hash": "2696e5217701153e0c0c41fde7e6b67d5aa5de0ddc70f406fd16f401aaf74255",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T19:27:07.033Z"
+      "persisted_at": "2026-12-15T22:54:24.294Z"
     },
     "rule-9884": {
       "learning_id": "rule-9884",
@@ -477976,13 +477981,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SKW9-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TQRO-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "d06254c36582c02e35d16ea2d74255b06e68f95bbe181154f22122a2b7fbd33d",
+      "content_hash": "f1df208d9623b4e07fa0ab9072a1fb466229c6a8810b098354e15503bbdd3f1d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T11:41:40.425Z"
+      "persisted_at": "2026-12-15T22:54:25.477Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -495456,14 +495461,19 @@
       "slug": "pamburus-hl",
       "platform": "github",
       "source_url": "https://github.com/pamburus/hl",
-      "source_version": "c82c99b9",
-      "content_hash": "bf5ebe37a8b4a067e338f8a705ff94aa4ddd654adb8270ac433dc2f9a62c6b45",
+      "source_version": "59281003",
+      "content_hash": "1425b5207d9edc31b8e8120115473b63fea6ca716e2193e0f4e20715ccbde9f4",
       "dossier_path": "07_PROJECT_LEARNING/pamburus-hl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pamburus-hl-learnings.md",
       "promoted_rules": [
         {
           "number": 13930,
           "title": "build(nix): update binary hashes for v0.36.7",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14246,
+          "title": "build(deps): lock file maintenance (stable)",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -495472,7 +495482,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T07:44:07.074Z",
+      "verified_at": "2026-12-15T22:54:03.835Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -495514,10 +495524,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pamburus-hl-architecture-intelligence-pamburus-hl-core-invariants.md",
       "title": "Architecture Intelligence: pamburus/hl Core Invariants",
       "repository": "pamburus/hl",
-      "source_version": "c82c99b9",
-      "content_hash": "1a4d7afa0f35cc9b82c5a7bb819e2c334daa37363731f3c70805479a66395346",
+      "source_version": "59281003",
+      "content_hash": "8908910c198c4730e0d5afeb85785984c293724881426c592a674d97100ea12e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T07:44:08.647Z"
+      "persisted_at": "2026-12-15T22:54:04.895Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pamburus-hl": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pamburus-hl",
@@ -495526,10 +495536,10 @@
       "relative_path": "08_VERIFICATION/pamburus-hl-verification-protocol-empirical-defect-shield-for-pamburus-hl.md",
       "title": "Verification Protocol: Empirical Defect Shield for pamburus/hl",
       "repository": "pamburus/hl",
-      "source_version": "c82c99b9",
-      "content_hash": "b5afd6c70f8363d399dd81df706d1954aa976d17e75c40ef87941e8a915b1462",
+      "source_version": "59281003",
+      "content_hash": "07684277944d73199631b3c206fecb1e01de0c8b6893a9730f6f26c480b4e61d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T07:44:09.040Z"
+      "persisted_at": "2026-12-15T22:54:05.247Z"
     },
     "rule-13931": {
       "learning_id": "rule-13931",
@@ -495591,9 +495601,9 @@
       "title": "Architecture Intelligence: pamburus-hl-learnings Core Invariants",
       "repository": "pamburus-hl-learnings",
       "source_version": "HEAD",
-      "content_hash": "351de6a70b38ded61b65b0f0a9a2e967b6b087848dc1625befdec96aa6f6745e",
+      "content_hash": "a9fcf4ff4221c37f3fbeff71e9bc9ac5f8fe4df9946408a4c3396f01a276ca7a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T07:44:27.725Z"
+      "persisted_at": "2026-12-15T22:54:22.824Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pamburus-hl-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pamburus-hl-learnings",
@@ -495603,9 +495613,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pamburus-hl-learnings",
       "repository": "pamburus-hl-learnings",
       "source_version": "HEAD",
-      "content_hash": "590f66adee0b34702db9a44fb6a85a14f4dd125b76d93e845fdf50a9841bb9a2",
+      "content_hash": "5c5c95445afdb52c326e0bbaa58ccfe96f9c502b8b23dd05185093b578307ce0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T07:44:28.094Z"
+      "persisted_at": "2026-12-15T22:54:23.110Z"
     },
     "candidate_directive-core-update-css-what-to-8-1-0-and-refresh-vulnerable-dev-dependencies": {
       "item_id": "candidate_directive-core-update-css-what-to-8-1-0-and-refresh-vulnerable-dev-dependencies",
@@ -506906,6 +506916,70 @@
       "content_hash": "dec5fc70ce17ead0931f1ae49e67b3c36f42957e8b3ab05bea4ed1ee8da94fbc",
       "domain_letter": "H",
       "persisted_at": "2026-12-15T22:42:27.352Z"
+    },
+    "rule-14246": {
+      "learning_id": "rule-14246",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14246,
+      "title": "build(deps): lock file maintenance (stable)",
+      "source_url": "https://github.com/pamburus/hl",
+      "source_version": "59281003",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T22:54:03.835Z"
+    },
+    "candidate_directive-build-deps-lock-file-maintenance-stable": {
+      "item_id": "candidate_directive-build-deps-lock-file-maintenance-stable",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TOHM-build-deps-lock-file-maintenance-stable.md",
+      "title": "build(deps): lock file maintenance (stable)",
+      "repository": "pamburus-hl-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2541ad3da01bb9a28b63d0074b5d90513c54c3aed502aad28cbafe38f4a1f596",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T22:54:22.523Z"
+    },
+    "rule-14247": {
+      "learning_id": "rule-14247",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14247,
+      "title": "speed up crash recovery",
+      "source_url": "https://github.com/infiniflow/infinity",
+      "source_version": "28a00a56",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T22:54:17.509Z"
+    },
+    "candidate_directive-speed-up-crash-recovery": {
+      "item_id": "candidate_directive-speed-up-crash-recovery",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TL6F-speed-up-crash-recovery.md",
+      "title": "speed up crash recovery",
+      "repository": "infiniflow/infinity",
+      "source_version": "28a00a56",
+      "content_hash": "2f473d3ede172098c8e01d86c7d8cb7e3698777a10eecc871e05ca476c2fd391",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T22:54:18.232Z"
+    },
+    "candidate_directive-rust-engine-speed-up-crash-recovery": {
+      "item_id": "candidate_directive-rust-engine-speed-up-crash-recovery",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TPKU-rust-engine-speed-up-crash-recovery.md",
+      "title": "rust-engine): speed up crash recovery",
+      "repository": "infiniflow-infinity-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1b7d7219f4ee1d3744df3c4b51bf22d12796f5a5cb582a3e9889aaf129f2f71b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T22:54:23.935Z"
     }
   },
   "ai-builder-brain": {
